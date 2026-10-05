@@ -7,17 +7,22 @@
 -- p.superbits  one page of Superbits as the screen lays it out (page=0, 1, 2)
 -- p.palette    the Palette board, colour by colour as the screen lays it out
 -- p.mutations  every mutation's effect, the plant's name from Data:Gaming Notes
--- p.shellRanks the plant evolutions each Elegant Seashell rank needs
+-- p.shellRanks the plant evolutions each Elegant Seashell rank needs, and a
+--              box for any rank past the table
+-- p.fertilizer the three Fertilizer upgrades: effect and cost at any level
 -- p.bogLog     each Bog Log guess: the time it wins and the chance it is safe
 -- p.snails     every snail rank's title
 -- p.paletteTips the Palette screen's instructions
 --
--- Both are boards (Module:GameTable's p.cards): the game's shape on every
--- screen, full text on a wide one, numbered tiles and a key on a phone.
+-- Superbits and Palette are boards (Module:GameTable's p.cards): the game's
+-- shape on every screen, full text on a wide one, numbered tiles and a key on a
+-- phone. Every amount of bits is written by Module:BitDisplay, as the game
+-- writes it.
 
 local data = mw.loadJsonData('Module:Gaming/data.json')
 local T = require('Module:GameTable')
 local PerLevel = require('Module:PerLevel')
+local BitDisplay = require('Module:BitDisplay')
 
 local p = {}
 
@@ -33,9 +38,9 @@ local function said(text)
     return (mw.text.trim(out):gsub('(%b{})', "'''%1'''"))
 end
 
--- A cost in full, as {{Bitsdisplay}} takes it: no exponent notation.
+-- A cost in bits, as the game writes it.
 local function cost(value)
-    return '{{Bitsdisplay|' .. string.format('%.0f', value) .. '}}'
+    return BitDisplay.amount(value)
 end
 
 -- One page of Superbits as a board of cards: the screen's rows of 6, each card
@@ -161,14 +166,55 @@ function p.shellRanks(frame)
                     "<br>'''To Rank Up:''' " .. up
             end
         end
+        local need = (#ranks > 1 and '\n' or '') .. table.concat(lines, '\n')
+        -- The last picture's cell holds a box for any rank past it, from the
+        -- game's rule (the bot's formula on the rank the screen shows, L).
+        if picture == last and data.shellRankFormula then
+            local before = data.shellRankFormula:gsub('%f[%w]L%f[%W]', '(L - 1)')
+            need = need .. '\n' .. T.atLevel({ name = 'shellRank', label = 'Rank', min = final + 1, outputs = {
+                { label = 'Total', formula = data.shellRankFormula, format = 'full' },
+                { label = 'To Rank Up', formula = data.shellRankFormula .. ' - ' .. before, format = 'full' } } })
+        end
         rows[#rows + 1] = { key = string.format('%d', picture), cells = {
             rank = '[[File:Elegant Seashell Tier ' .. string.format('%d', picture + 1) .. ".png|link=]]<br>'''" .. label .. "'''",
-            need = (#ranks > 1 and '\n' or '') .. table.concat(lines, '\n'),
+            need = need,
         } }
     end
     return T.draw(frame, { name = 'shellRanks', form = 'table', class = 'wikitable mw-collapsible', perRow = 3, head = false,
         caption = 'Total Plants Evolved Requirement For Rank Up', rows = rows,
         columns = { { id = 'rank', align = 'center' }, { id = 'need' } } })
+end
+
+-- The three Fertilizer upgrades as cards. Each has a level box: typed a level,
+-- the effect at it and the cost of the next level, what reaching it spent and,
+-- where the game caps the effect, what is left to the cap, from the bot's
+-- formulas. The game's { is filled with the effect written out. Costs and a
+-- value in bits are written as the game writes bits.
+function p.fertilizer(frame)
+    local rows = {}
+    local server = data.fertilizerServer
+    for _, one in ipairs(data.fertilizer or {}) do
+        local bits = one.effectUnit == 'bits'
+        local effect = said((one.text:gsub('{', (one.effectFill:gsub('%%', '%%%%'))))) ..
+            T.costs({ formula = one.effectFormula, lines = { { 'At This Level', 'next' } },
+                format = bits and 'bits' or 'full', unit = not bits and (' ' .. one.effectUnit) or nil })
+        local costs = T.costs({ formula = one.costFormula, max = one.maxLevel, format = 'bits',
+            today = "'''Level 0:''' " .. cost(one.firstCost) })
+        -- Sprout Value's price reads a value the game's server holds.
+        if one.index == 0 and server then
+            costs = costs .. "<br><small>Priced with the game server's " .. server.name .. ' of ' ..
+                string.format('%d', server.value) .. ', read ' ..
+                mw.getContentLanguage():formatDate('j F Y', server.taken) ..
+                '; the developer can change it without a patch.</small>'
+        end
+        rows[#rows + 1] = { key = one.name, maxLevel = one.maxLevel, cells = {
+            picture = '[[File:Gaming Fertilizer ' .. string.format('%d', one.index + 1) .. '.png|link=]]',
+            name = one.name, effect = effect, cost = costs,
+        } }
+    end
+    return T.draw(frame, { name = 'fertilizer', caption = 'Fertilizer Upgrades', rows = rows, columns = {
+        { id = 'picture', head = 'Image', role = 'image' }, { id = 'name', head = 'Upgrade' },
+        { id = 'effect', head = 'Effect' }, { id = 'cost', head = 'Cost' } } })
 end
 
 function p.bogLog(frame)

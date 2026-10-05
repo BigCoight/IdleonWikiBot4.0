@@ -1338,5 +1338,13 @@
  {
   "file": "Module_RoyalGuardian.lua",
   "title": "Module:RoyalGuardian"
+ },
+ {
+  "file": "Module_BitDisplay.lua",
+  "title": "Module:BitDisplay"
+ },
+ {
+  "file": "Module_BitDisplay_bits.json",
+  "title": "Module:BitDisplay/bits.json"
  }
 ]

@@ -26,7 +26,8 @@ Palette's instructions.
 - **Fertilizer** (`GamingUpgradeRepo`, `GamingFertilizerRepo`): each of the three
   upgrades' name and text, its effect and its next level's cost at level ``L``
   as formulas in the gadget's language (``effectFormula``, ``costFormula``),
-  ``effectFill`` what the game's text writes at its ``{``, for a reader, and ``maxLevel`` where the
+  ``effectFill`` what the game's text writes at its ``{``, for a reader,
+  ``effectUnit`` what the effect counts (bits, seconds, sprouts), and ``maxLevel`` where the
   game caps the effect. Costs are in bits. ``fertilizerServer`` names the
   server variable Sprout Value's price reads, its value and when it was read:
   the developer can change it without a patch.
@@ -151,15 +152,16 @@ def palette(source: Source) -> list[dict[str, Any]]:
     return rows
 
 
-def fertilizer_formulas(server: float) -> list[tuple[str, str, str]]:
-    """Each Fertilizer upgrade's ``(costFormula, effectFormula, effectFill)`` on ``L``.
+def fertilizer_formulas(server: float) -> list[tuple[str, str, str, str]]:
+    """Each Fertilizer upgrade's ``(costFormula, effectFormula, effectFill, effectUnit)`` on ``L``.
 
     From ``GamingStatType``'s ``FertilizerUpgCosts`` (by upgrade),
     ``SproutValueBase``, ``SproutGrowthTime`` and ``SproutCapacity``, with every
     bonus but the level at none. ``server`` is ``GamingFertCostExpA``, which the
     game clamps to a base of 1.13 to 1.25, written as the game computes it so
     the base is the game's to the last bit. ``effectFill`` is what the game's
-    text writes at its ``{``, for a reader. :func:`fertilizer` refuses a formula
+    text writes at its ``{``, for a reader, and ``effectUnit`` what the effect
+    counts. :func:`fertilizer` refuses a formula
     that disagrees with `GamingFertilizerRepo`, which runs the game's own rules.
     """
     base = f"min(1.25, max(1.13, 1 + {number(server)} / 1000))"
@@ -168,10 +170,10 @@ def fertilizer_formulas(server: float) -> list[tuple[str, str, str]]:
     capacity_cost = ("ifless(L, 11, (25 * (L + 1) + pow(L + 1, 3)) * pow(5 + 3.7 * L, L), "
                      "9999 * pow(10, 39 + 2 * L))")
     return [
-        (check(value_cost), check("(1 + 4 * L) * pow(1.065, L)"), "{(1 + 4 × level) × 1.065^level} bits"),
+        (check(value_cost), check("(1 + 4 * L) * pow(1.065, L)"), "{(1 + 4 × level) × 1.065^level} bits", "bits"),
         (check("(2 + (5 * L + pow(L, 2))) * pow(1.22, L)"), check("5000 / (1 + 2 * L / 100)"),
-         "{5,000 ÷ (1 + 0.02 × level)} seconds"),
-        (check(capacity_cost), check("jsround(min(24, 3 + L))"), "{3 + level, at most 24}"),
+         "{5,000 ÷ (1 + 0.02 × level)} seconds", "seconds"),
+        (check(capacity_cost), check("jsround(min(24, 3 + L))"), "{3 + level, at most 24}", "sprouts"),
     ]
 
 
@@ -190,16 +192,16 @@ def fertilizer(source: Source) -> tuple[list[dict[str, Any]], dict[str, Any] | N
         raise ValueError(f"{SERVER_VAR} is {reading.value!r}, not a number")
     formulas = fertilizer_formulas(float(reading.value))
     for one in levels.as_list:
-        cost, effect, _ = formulas[one.upgrade]
+        cost, effect, _, _ = formulas[one.upgrade]
         for formula, game in ((cost, one.cost), (effect, one.effect)):
             if cost_formula.at(formula, one.level) != game:
                 raise ValueError(f"Fertilizer {one.upgrade} at level {one.level}: {formula} is not the game's {game}")
     rows = []
     for index, upgrade in enumerate(source.repo(GamingUpgradeRepo).as_list):
         first = levels.require(f"{index}:0")
-        cost, effect, fill = formulas[index]
+        cost, effect, fill, unit = formulas[index]
         rows.append({"index": index, "name": said(upgrade.name), "text": said(upgrade.desc),
-                     "costFormula": cost, "effectFormula": effect, "effectFill": fill,
+                     "costFormula": cost, "effectFormula": effect, "effectFill": fill, "effectUnit": unit,
                      "firstCost": first.cost, "firstEffect": first.effect, "maxLevel": first.max_level})
     return rows, {"name": SERVER_VAR, "value": reading.value, "taken": reading.taken}
 

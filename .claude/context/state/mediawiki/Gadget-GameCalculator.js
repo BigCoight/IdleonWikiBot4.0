@@ -39,6 +39,8 @@
  *  - a scope holds up to 2,000 fields (mediawiki.org's script: 200);
  *  - coins reads its coins from Module:CoinDisplay/coins.json (the full number until it
  *    arrives) and writes a figure below one coin as the figure;
+ *  - bits reads its colours from Module:BitDisplay/bits.json and writes an amount as the
+ *    game writes bits: floored on its ladder, in the colour it is counted in;
  *  - a fill of kind intervalAdd computes as intervaladd(level, x1, x2), and every kind
  *    counts from the level plus data-offset.
  * Built by IdleonWikiBot from mediawiki.org's script and these additions; a change
@@ -1127,6 +1129,81 @@
 		}
 		elm.title = fullNumber( Math.floor( res ) );
 	};
+	// idleon.wiki: Gaming bits as the game writes them (NotateNumber with "Bits"). The
+	// colours are Module:BitDisplay/bits.json, the one list every bit price on the wiki
+	// reads (Module:BitDisplay reads it too); each has its picture's name and the power
+	// of ten one bit of it is worth. While the amount is above the next colour's worth
+	// it is divided by the step and counted in that colour. The figure is floored, not
+	// rounded: under 10,000 whole, then K, M, B, T and Q at three figures; the last
+	// colour writes 1e18 or more as 4.2e35, its exponent from the game's own logarithm
+	// (natural logarithm / 2.30259). The full amount is on hover. Fetched once per page
+	// through the API, as the coins are.
+	var BITS = null;
+	var bitsLoaded = $.getJSON( mw.config.get( 'wgScriptPath' ) + '/api.php', {
+		action: 'query', prop: 'revisions', rvprop: 'content', rvslots: 'main',
+		titles: 'Module:BitDisplay/bits.json', format: 'json', formatversion: 2,
+		maxage: 3600, smaxage: 3600
+	} ).then( function ( answer ) {
+		BITS = JSON.parse( answer.query.pages[ 0 ].revisions[ 0 ].slots.main.content );
+	} );
+	// Below each limit: the amount divided by `by`, floored to `places` decimals, and
+	// the suffix; divided in the game's order, so each figure floors where the game's does.
+	var BIT_LADDER = [
+		[ 1e4, 1, 0, '' ], [ 1e5, 1e3, 1, 'K' ], [ 1e6, 1e3, 0, 'K' ],
+		[ 1e7, 1e6, 2, 'M' ], [ 1e8, 1e6, 1, 'M' ], [ 1e9, 1e6, 0, 'M' ],
+		[ 1e10, 1e9, 2, 'B' ], [ 1e11, 1e9, 1, 'B' ], [ 1e12, 1e9, 0, 'B' ],
+		[ 1e13, 1e12, 2, 'T' ], [ 1e14, 1e12, 1, 'T' ], [ 1e15, 1e12, 0, 'T' ],
+		[ 1e16, 1e15, 2, 'Q' ], [ 1e17, 1e15, 1, 'Q' ], [ 1e18, 1e15, 0, 'Q' ]
+	];
+	var bitFigure = function ( value ) {
+		for ( var i = 0; i < BIT_LADDER.length; i++ ) {
+			var step = BIT_LADDER[ i ];
+			if ( value < step[ 0 ] ) {
+				var scale = Math.pow( 10, step[ 2 ] );
+				return Math.floor( value / ( step[ 1 ] / scale ) ) / scale + step[ 3 ];
+			}
+		}
+		var power = Math.floor( Math.log( Math.max( value, 1 ) ) / 2.30259 );
+		return Math.floor( value / Math.pow( 10, power ) * 100 ) / 100 + 'e' + power;
+	};
+	// The colour an amount is counted in and the amount in it.
+	var bitColour = function ( value ) {
+		var colour = 0;
+		while ( colour < BITS.length - 1 ) {
+			var step = Math.pow( 10, BITS[ colour + 1 ].power - BITS[ colour ].power );
+			if ( !( value > step ) ) {
+				break;
+			}
+			value = value / step;
+			colour++;
+		}
+		return [ colour, value ];
+	};
+	var bits = function ( elm, res ) {
+		if ( !isFinite( res ) || res < 0 ) {
+			elm.textContent = String( res );
+			return;
+		}
+		// Before the list arrives: the full number, and the bits once it does, from
+		// the field's latest value (a field drawn at page load is drawn again).
+		if ( !BITS ) {
+			elm.gtBitValue = res;
+			elm.textContent = fullNumber( Math.floor( res ) );
+			bitsLoaded.then( function () {
+				bits( elm, elm.gtBitValue );
+			} );
+			return;
+		}
+		var counted = bitColour( res );
+		var shown = bitFigure( counted[ 1 ] );
+		var full = fullNumber( Math.floor( res ) );
+		elm.textContent = '';
+		var figure = document.createElement( 'span' );
+		elm.appendChild( figure );
+		hover( figure, shown, full !== shown ? full : '' );
+		elm.appendChild( document.createTextNode( ' ' ) );
+		elm.appendChild( picture( 'Gaming_Bits_-_' + BITS[ counted[ 0 ] ].name + '.png' ) );
+	};
 	var gameFormat = function ( elm, res ) {
 		// idleon.wiki: "pick" writes the entry of data-calculator-choices at the value.
 		if ( elm.dataset.calculatorFormat === 'pick' ) {
@@ -1140,6 +1217,11 @@
 		}
 		if ( elm.dataset.calculatorFormat === 'coins' ) {
 			coins( elm, res );
+			return;
+		}
+		// idleon.wiki: "bits" writes an amount of Gaming bits as the game does.
+		if ( elm.dataset.calculatorFormat === 'bits' ) {
+			bits( elm, res );
 			return;
 		}
 		if ( elm.dataset.calculatorFormat === 'picture' ) {
