@@ -41,8 +41,12 @@ FOLDER = paths.REPO_ROOT / "wiki"
 #: derived.
 MANIFEST = "_pages.json"
 
-#: The prose that explains the folder to a person. Not a page.
-NOT_A_PAGE = frozenset({"README.md", MANIFEST})
+#: The ledger of the pages the bot created (`core/wiki/ledger.py`).
+LEDGER = "_bot_pages.json"
+
+#: The files in the folder that are not pages: the prose that explains it to a
+#: person, the manifest, and the ledger.
+NOT_A_PAGE = frozenset({"README.md", MANIFEST, LEDGER})
 
 #: The only namespaces a page here may be in. **The article namespace is
 #: deliberately absent**: these pages are created without a marker, so nothing

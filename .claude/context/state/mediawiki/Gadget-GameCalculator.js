@@ -1038,11 +1038,17 @@
 	// as markup. Until the extension has loaded, the span's title holds the same text.
 	var hover = function ( elm, shown, text ) {
 		var tip = elm.firstElementChild;
-		if ( !tip || !tip.classList.contains( 'simple-tooltip' ) ) {
-			if ( !text ) {
-				elm.textContent = shown;
-				return;
+		// No hover: the value as plain text. A tooltip an earlier value made goes with
+		// its span, unbound first where the extension had bound it, so no blank
+		// tooltip is left behind.
+		if ( !text ) {
+			if ( tip && tip.classList.contains( 'simple-tooltip' ) && $( tip ).hasClass( 'tooltipstered' ) ) {
+				$( tip ).tooltipster( 'destroy' );
 			}
+			elm.textContent = shown;
+			return;
+		}
+		if ( !tip || !tip.classList.contains( 'simple-tooltip' ) ) {
 			elm.textContent = '';
 			tip = document.createElement( 'span' );
 			tip.className = 'simple-tooltip simple-tooltip-inline';
@@ -2464,9 +2470,17 @@
 					elm.removeAttribute( 'title' );
 				}
 			}
-			// idleon.wiki: data-calculator-suffix follows a value, and only a value.
+			// idleon.wiki: data-calculator-suffix follows a value, and only a value. It is
+			// its own element, replaced on every draw: a value drawn with a hover keeps
+			// its tooltip span, so a suffix left as loose text would pile up.
+			Array.prototype.forEach.call( elm.querySelectorAll( ':scope > .gt-calc-suffix' ), function ( old ) {
+				old.remove();
+			} );
 			if ( elm.dataset.calculatorSuffix && typeof res === 'number' && !isNaN( res ) ) {
-				elm.appendChild( document.createTextNode( elm.dataset.calculatorSuffix ) );
+				var suffix = document.createElement( 'span' );
+				suffix.className = 'gt-calc-suffix';
+				suffix.textContent = elm.dataset.calculatorSuffix;
+				elm.appendChild( suffix );
 			}
 		}
 	}
