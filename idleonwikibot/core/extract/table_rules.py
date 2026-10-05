@@ -103,8 +103,10 @@ EQUINOX_BAR = rules_fact(
     "the Equinox bar's fill requirement by total upgrade levels",
 )
 GAMING_RULES = rules_fact(
-    "gaming_rules", "GamingStatType", ("ShellRankREQ",),
-    "the evolutions each Elegant Seashell rank needs",
+    "gaming_rules", "GamingStatType",
+    ("ShellRankREQ", "FertilizerUpgCosts", "SproutValueBase", "SproutGrowthTime", "SproutCapacity"),
+    "the evolutions each Elegant Seashell rank needs, and each Fertilizer upgrade's "
+    "cost and effect by level",
 )
 SAILING_RULES = rules_fact(
     "sailing_rules", "Sailing", ("NewCaptBoatSlot", "BoatFrame"),

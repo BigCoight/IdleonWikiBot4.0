@@ -107,6 +107,41 @@ idleonwikibot/
   conversion. `docs/architecture.md` and `docs/adding-a-data-type.md` gain the
   folder, and the Architect is told: the folder map is the Architect's.
 
+## Notes tables (the maintainer, 2026-10-05: "needs to account for note tables too")
+
+Notes reach tables two ways today, and the declared form covers both:
+
+- **59 `Data:X Notes` pages** read through `Module:Notes` (`T.notes`, 95
+  calls). Editors write `{{TableNote|table|key|field=…}}`; the fields vary by
+  table (most used: `crop` 330, `name` 293, `id`, `img`, `note`, `type`,
+  `notes`, `column`, `pass`, `info`, `achievement`).
+- **13 note templates stored to Cargo**: TalentNote, NPCNote, CompanionNote,
+  GemShopNote, TomeNote, CavernsNote, EnemyNote, QuestNote, SailingNote,
+  SkillMasteryNote, SpelunkingNote, TasksNote and TableNote, each with its own
+  fields and page.
+
+What the declaration does with them:
+
+1. **A `Table` declares its notes**: the notes page (default `Data:<Subject>
+   Notes`), the key a note is matched on (the table's key), and each field an
+   editor may set, with what it does (a note under the row, `after`/`before`
+   text, a column's value the wiki owns, a picture name). The generic renderer
+   applies them through `Module:Notes` as the modules do now.
+2. **`new-subject` writes the notes page stub**: its usage box, one example
+   line per declared field, and the table's keys an editor can note.
+3. **The Data notice** (`{{TableNotes}}`) is drawn from the declaration, so a
+   page names its notes pages without a hand-kept list.
+4. **The notes rule holds**: a declared notes field may not supply a game fact
+   (a table must stand with its notes page emptied); `notes_audit.py` runs in
+   the check and fails a field that does.
+5. **The 13 Cargo-stored note templates**: surveyed in step 1. Whether each is
+   declared as a notes source as it stands (editors' syntax unchanged) or
+   moved onto `TableNote` is a question for the maintainer, shown with real
+   rows.
+6. **Nothing an editor wrote is lost**: the render check of step 3 covers the
+   notes, and every existing notes page and note call keeps working unchanged
+   unless the maintainer approves a move.
+
 ## What it builds
 
 1. **The framework**: `Subject`, `Table`, the column kinds and discovery in

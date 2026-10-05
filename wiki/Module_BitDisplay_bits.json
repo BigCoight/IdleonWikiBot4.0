@@ -1,0 +1,26 @@
+[
+	{
+		"name": "White",
+		"power": 0
+	},
+	{
+		"name": "Green",
+		"power": 18
+	},
+	{
+		"name": "Red",
+		"power": 36
+	},
+	{
+		"name": "Purple",
+		"power": 54
+	},
+	{
+		"name": "Blue",
+		"power": 72
+	},
+	{
+		"name": "Gold",
+		"power": 90
+	}
+]

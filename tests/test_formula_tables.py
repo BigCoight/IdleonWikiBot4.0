@@ -36,6 +36,7 @@ from idleonwikibot.repos.world4.cooking_meal_level_cost_repo import (
 from idleonwikibot.repos.world5.divinity_offering_cost_repo import (
     DivinityOfferingCostRepo,
 )
+from idleonwikibot.repos.world5.gaming_fertilizer_repo import GamingFertilizerRepo
 from idleonwikibot.repos.world5.gaming_seashell_rank_repo import GamingSeashellRankRepo
 from idleonwikibot.repos.world5.sailing_chest_tier_repo import SailingChestTierRepo
 from idleonwikibot.repos.world5.sailing_ship_frame_repo import SailingShipFrameRepo
@@ -179,3 +180,22 @@ def test_kitchens(v122: Version) -> None:
     one = kitchens.require("1")
     assert (one.coin_cost, one.speed_spice, one.fire_spice, one.luck_spice) == (8_200_000, 2, 3, 4)
     assert kitchens.require("0").coin_cost is None
+
+
+def test_fertilizer_levels(v122: Version) -> None:
+    levels = GamingFertilizerRepo.load(v122)
+    # Sprout Value at level 25: (1 + 75 + 625) x 1.132^25 bits, the server's
+    # GamingFertCostExpA of 132 giving the base; the game shows 15.5K.
+    assert levels.require("0:25").cost == pytest.approx(15_555.3106711)
+    assert levels.require("0:25").effect == pytest.approx(487.5976099)
+    # Past level 50 the base grows towards 1.132 + 0.15.
+    assert levels.require("0:200").cost == pytest.approx(1.053847845e22)
+    assert levels.require("1:10").cost == pytest.approx(1_110.3039751)
+    assert levels.require("1:200").effect == 1000
+    # Sprout Capacity stops at 24 sprouts, level 21; from level 11 the price is
+    # 9999 x 10^(39 + 2L).
+    assert (levels.require("2:21").effect, levels.require("2:21").max_level) == (24, 21)
+    assert levels.get("2:22") is None
+    assert levels.require("2:13").cost == pytest.approx(9.999e68)
+    # Neither Value nor Speed has a cap.
+    assert levels.require("0:500").max_level is None
