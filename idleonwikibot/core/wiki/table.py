@@ -1,0 +1,167 @@
+"""What a subject declares: a table, a board, and the options they take.
+
+A `Table` draws a repository's rows (or a subject method's) in columns made of
+parts (``columns.py``); a `Board` places each row as a card on a game's board.
+Both are written as class attributes of a `Subject` (``subject.py``), which
+publishes them.
+"""
+
+from __future__ import annotations
+
+import dataclasses
+from collections.abc import Iterator, Sequence
+from dataclasses import KW_ONLY, dataclass
+from typing import Any, ClassVar
+
+from idleonwikibot.core.wiki.part import Part
+
+
+@dataclass(frozen=True, slots=True)
+class Group:
+    """Heading rows: one before each run of rows sharing ``field``'s value.
+
+    ``title`` is a format string over the first row of the run (``"{hand}"``);
+    ``heads`` maps a column id to the heading it takes under this group, where
+    a group repeats the column heads with its own words.
+    """
+
+    field: str
+    title: str = "{value}"
+    heads: dict[str, str] = dataclasses.field(default_factory=dict)
+
+
+@dataclass(frozen=True, slots=True)
+class Notes:
+    """Where a table's notes come from: a page of ``{{TableNote}}`` calls, by default.
+
+    A Cargo-stored note template (``TalentNote``) is declared as it stands,
+    with ``template``, ``table`` and ``key``: editors keep writing what they
+    write, and the readers of its Cargo table keep reading it.
+    """
+
+    page: str
+    template: str = "TableNote"
+    table: str | None = None
+    key: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class LevelBox:
+    """A board card's level box (``T.levelGroup``): named by ``name``'s field, bounded by ``max``'s.
+
+    ``parts`` is how many of the body's lines it drives, from the first; all
+    where left out.
+    """
+
+    name: str
+    max: str
+    parts: int | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class AtLevel:
+    """A box over a per-level table (``T.atLevel``): a number N, and each output at N."""
+
+    name: str
+    label: str
+    outputs: tuple[tuple[str, str], ...]
+    least: int = 1
+
+
+@dataclass
+class Table:
+    """One table a subject declares.
+
+    Args:
+        rows: The repository whose rows it draws, or the name of a subject
+            method returning them (filtered, joined, ordered).
+        key: The field naming a row: what notes match and a level box is named by.
+        columns: The parts drawn, in order.
+        caption: Its title.
+        notes: Its notes; the subject's notes page by default, False for none.
+        form: ``table``, ``upgrade`` or ``numbers`` where the content chooses wrongly.
+        collapsible, collapsed, sortable: The table folds, starts folded, sorts.
+        max_level, min_level: Fields bounding a row's level box.
+        level: False draws no level boxes.
+        digits, placeholder: A level box's width and its empty text.
+        title: The id of the column naming a row, or False for none.
+        per_row: Entries drawn side by side.
+        group: Heading rows (`Group`).
+        head: False leaves out the heading row.
+        at_level: A box over the table computing each output at a typed N.
+        across, wide, style, attrs: As ``T.draw`` takes them.
+    """
+
+    rows: type[Any] | str
+    _: KW_ONLY
+    key: str
+    columns: Sequence[Part]
+    caption: str = ""
+    notes: Notes | str | bool = True
+    form: str | None = None
+    collapsible: bool = False
+    collapsed: bool = False
+    sortable: bool = False
+    max_level: str | None = None
+    min_level: str | int | None = None
+    level: bool = True
+    digits: int | None = None
+    placeholder: str | None = None
+    title: str | bool | None = None
+    per_row: int | None = None
+    group: Group | None = None
+    head: bool = True
+    at_level: AtLevel | None = None
+    across: int | None = None
+    wide: bool = False
+    style: str | None = None
+    attrs: str | None = None
+
+    #: The options passed to the Lua as they are, when set.
+    PASSED: ClassVar[tuple[str, ...]] = (
+        "form", "collapsible", "collapsed", "sortable", "max_level", "min_level", "level", "digits",
+        "placeholder", "title", "per_row", "head", "across", "wide", "style", "attrs",
+    )
+
+    def parts(self) -> Iterator[Part]:
+        yield from self.columns
+
+
+@dataclass
+class Board:
+    """A game's board (``T.cards``): each row a card at its place.
+
+    Args:
+        rows: The repository, or a subject method returning the cards in the game's order.
+        key: The field naming a card.
+        row, column: Fields placing it (from 0).
+        half: A field true for a card set half a card to the right.
+        label: A field labelling its tile and key line, in place of its number.
+        style: A field holding the card's own CSS.
+        body: The parts drawn on the card, one line each.
+        level_box: A `LevelBox` over the body's lines.
+        columns: The board's width in cards; the widest row when left out.
+        id: The board's anchor, unique on the page.
+        compact: Tiles and a key at every width.
+    """
+
+    rows: type[Any] | str
+    _: KW_ONLY
+    key: str
+    row: str
+    column: str
+    body: Sequence[Part]
+    id: str  # noqa: A003
+    caption: str = ""
+    half: str | None = None
+    label: str | None = None
+    style: str | None = None
+    level_box: LevelBox | None = None
+    columns: int | None = None
+    compact: bool = False
+
+    def parts(self) -> Iterator[Part]:
+        yield from self.body
+
+
+__all__ = ["AtLevel", "Board", "Group", "LevelBox", "Notes", "Table"]

@@ -102,7 +102,7 @@ def add_parser(
     update.set_defaults(handler=run_wiki_update)
 
 
-def _log_in(wiki: Wiki, args: argparse.Namespace, required: bool) -> str | None:
+def log_in(wiki: Wiki, args: argparse.Namespace, required: bool) -> str | None:
     """Log in; the problem as text, or None when logged in or not required.
 
     A dry run logs in when it can, because the last editor is judged against the
@@ -154,7 +154,7 @@ def run_wiki_update(args: argparse.Namespace) -> int:
 
     wiki = Wiki(api_for(args.api))
     try:
-        problem = _log_in(wiki, args, required=args.upload)
+        problem = log_in(wiki, args, required=args.upload)
         if problem:
             return fail(problem)
         live = wiki.revisions([one.title for one in owned])
@@ -203,12 +203,12 @@ def run_wiki_update(args: argparse.Namespace) -> int:
         print(f"{len(sending)} page(s) would be sent. Pass --upload to send them.")
         return 0
     try:
-        return _send(wiki, sending, label, args.scan_all)
+        return send_pages(wiki, sending, label, args.scan_all)
     except WikiError as error:
         return fail(error)
 
 
-def _send(wiki: Wiki, sending: list[Entry], label: str, scan_all: bool) -> int:
+def send_pages(wiki: Wiki, sending: list[Entry], label: str, scan_all: bool) -> int:
     filled = data_tables.filled_by_data_page()
     sent: list[str] = []
     for one in sending:

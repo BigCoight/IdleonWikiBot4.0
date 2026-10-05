@@ -186,6 +186,22 @@ section, with the section's first row beside each column. The start of
 python -m idleonwikibot new-repo ZenithMarketUpgrade --section ZenithMarket --area world7 --category Worlds/7
 ```
 
+### `new-subject`
+
+Writes a first draft of a wiki subject: its module, with one table per
+repository and one column per model field carrying row 0's value, a test, its
+notes page's first text, and its row in
+[publishing-to-the-wiki.md](publishing-to-the-wiki.md). The start of
+[adding-a-wiki-table.md](adding-a-wiki-table.md).
+
+- `--repo` -- the repositories its tables draw, separated by commas.
+- `--section` -- start from a section instead, writing its model and repository
+  first, as `new-repo` does (`--model`, `--area`, `--category` as there).
+
+```bash
+python -m idleonwikibot new-subject ZenithMarket --repo ZenithMarketUpgradeRepo
+```
+
 ---
 
 ## Inspect
@@ -418,6 +434,23 @@ last saved by an editor stops the run, named. See
 ```bash
 python -m idleonwikibot wiki-update
 python -m idleonwikibot wiki-update --upload
+```
+
+### `wiki-preview`
+
+One declared subject's tables on a sandbox page. It checks every picture the
+tables name is on the wiki, plans the subject's data page as `wiki-update`
+would and a page under the account's sandbox holding one
+`{{#invoke:GameTable|table|<Subject>|<table>}}` per table, and prints the plan.
+With `--upload` it sends both and prints the sandbox page's link. The data page
+keeps every key the subject's own module still reads, so publishing it first
+changes no live table.
+
+- `--module GameTable/sandbox` -- draw through a draft of the generic module.
+
+```bash
+python -m idleonwikibot wiki-preview Divinity
+python -m idleonwikibot wiki-preview Divinity --upload
 ```
 
 ### `wiki-data`
