@@ -108,6 +108,7 @@ FOLDER_OF: dict[str, str] = {
     # archive/ -- what a build is called.
     "versions": "archive",
     # wiki/ -- how the wiki writes something this project already holds.
+    "bonus_pictures": "wiki",
     "bonus_systems": "wiki",
     "embargoes": "wiki",
     "event_editions": "wiki",

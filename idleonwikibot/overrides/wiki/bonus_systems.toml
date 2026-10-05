@@ -26,6 +26,11 @@
 #                                        #   that much a level
 #   counter    = "tier"                  # what the curve grows with, where not a level
 #   amount     = "..."                   # a fixed amount the game writes as "["
+#   picture    = "Compass {name}.png"    # the wiki's file for the row, by the
+#                                        #   wiki's own naming: {field} from the
+#                                        #   row, {#i} its place from 0, {#n} from 1.
+#                                        #   Drawn only where the wiki holds the
+#                                        #   file (overrides/wiki/bonus_pictures.toml)
 #
 # **A name two rows share is told apart where it is drawn**, not here: the
 # subject adds the box's bonus number, or the stat the row feeds, in brackets
@@ -85,6 +90,7 @@ system = "Talents"
 page = "Talents"
 case = "title"
 curve = "detail.first,detail.second"
+picture = "{name}.png"
 
 [[system]]
 repository = "AlchemyBubbleRepo"
@@ -92,38 +98,45 @@ system = "Alchemy Bubbles"
 page = "Alchemy"
 case = "title"
 curve = "scaling"
+picture = "{name}.png"
 
 [[system]]
 repository = "CompassUpgradeRepo"
 system = "Compass"
 page = "Compass"
+picture = "Compass {name}.png"
 
 [[system]]
 repository = "AchievementRepo"
 system = "Achievements"
 page = "Achievements"
+picture = "{name} Achievement.png"
 
 [[system]]
 repository = "StarSignRepo"
 system = "Star Signs"
 page = "Star Signs"
+picture = "{name}.png"
 
 [[system]]
 repository = "HoleBuildingRepo"
 system = "The Caverns"
 page = "The Caverns"
+picture = "{name}.png"
 
 [[system]]
 repository = "CompanionRepo"
 system = "Companions"
 page = "Companions"
 name = "{displayName}"
+picture = "{displayName}.png"
 
 [[system]]
 repository = "VaultUpgradeRepo"
 system = "Upgrade Vault"
 page = "Upgrade Vault"
 curve = "value"
+picture = "Upgrade Vault {name}.png"
 
 [[system]]
 repository = "ArcadeBonusRepo"
@@ -136,12 +149,14 @@ curve = "scaling"
 repository = "CookingMealRepo"
 system = "Meals"
 page = "Cooking"
+picture = "{name}.png"
 
 [[system]]
 repository = "ResearchGridBonusRepo"
 system = "Research"
 page = "Research"
 curve = "bonusPerLevel"
+picture = "{name}.png"
 
 [[system]]
 repository = "SummoningUpgradeRepo"
@@ -152,6 +167,7 @@ page = "Summoning"
 repository = "SushiRepo"
 system = "Sushi Station"
 page = "Sushi Station"
+picture = "{name}.png"
 
 [[system]]
 repository = "ExoticMarketUpgradeRepo"
@@ -179,6 +195,7 @@ page = "The Caverns"
 repository = "GrimoireUpgradeRepo"
 system = "Grimoire"
 page = "Grimoire"
+picture = "GrimoireUpg{#i}.png"
 
 [[system]]
 repository = "RiftSkillMasteryRepo"
@@ -201,33 +218,39 @@ page = "Spelunking"
 repository = "ArmoryUpgradeRepo"
 system = "Royal Armory"
 page = "Royal Armory"
+picture = "Royal Armory Upgrade {#n}.png"
 
 [[system]]
 repository = "EventShopUpgradeRepo"
 system = "Event Shop"
 page = "Event Shop"
+picture = "{name}.png"
 
 [[system]]
 repository = "JarCollectibleRepo"
 system = "Jar Collectibles"
 page = "The Caverns/Underground Overgrowth"
 case = "title"
+picture = "{name}.png"
 
 [[system]]
 repository = "WorshipPrayerRepo"
 system = "Prayers"
 page = "Prayers"
+picture = "{name}.png"
 
 [[system]]
 repository = "SneakingItemRepo"
 system = "Sneaking"
 page = "Sneaking"
+picture = "{name}.png"
 
 [[system]]
 repository = "StatueRepo"
 system = "Statues"
 page = "Statues"
 name = "{name} Statue"
+picture = "{name} Statue.png"
 
 [[system]]
 repository = "BallotBonusRepo"
@@ -250,6 +273,7 @@ page = "Sushi Station"
 repository = "LegendTalentRepo"
 system = "Legend Talents"
 page = "Legend Talents"
+picture = "{name}.png"
 
 [[system]]
 repository = "GamingPaletteRepo"
@@ -265,12 +289,14 @@ page = "Jelly Operation"
 repository = "SailingArtifactRepo"
 system = "Artifacts"
 page = "Sailing"
+picture = "{name}.png"
 
 [[system]]
 repository = "MonumentRewardRepo"
 system = "Monuments"
 page = "The Caverns"
 name = "{monumentName} Monument"
+picture = "{monumentName} Monument Icon.png"
 
 [[system]]
 repository = "JadeEmporiumUpgradeRepo"
@@ -281,6 +307,7 @@ page = "Sneaking"
 repository = "SneakingUpgradeRepo"
 system = "Sneaking"
 page = "Sneaking"
+picture = "{name}.png"
 
 [[system]]
 repository = "MeritocracyBonusRepo"
@@ -297,6 +324,7 @@ page = "Farming"
 repository = "MineheadOpponentRepo"
 system = "Minehead"
 page = "Minehead"
+picture = "Minehead {name}.png"
 
 [[system]]
 repository = "BubbaUpgradeRepo"
@@ -320,11 +348,13 @@ case = "title"
 repository = "BribeRepo"
 system = "Bribes"
 page = "Bribes"
+picture = "{name}.png"
 
 [[system]]
 repository = "LabChipRepo"
 system = "Lab Chips"
 page = "Laboratory"
+picture = "{name}.png"
 
 [[system]]
 repository = "HoleMeasurementRepo"
@@ -364,6 +394,7 @@ repository = "GuildBonusRepo"
 system = "Guild Bonuses"
 page = "Guild Bonuses"
 curve = "scaling"
+picture = "{name}.png"
 
 [[system]]
 repository = "GambitBonusRepo"
@@ -381,6 +412,7 @@ name = "Card Set Bonus"
 repository = "AtomColliderRepo"
 system = "Atom Collider"
 page = "Atom Collider"
+picture = "{name}.png"
 
 [[system]]
 repository = "MsaBonusRepo"
@@ -392,6 +424,7 @@ name = "MSA Bonus"
 repository = "DivinityGodRepo"
 system = "Divinity"
 page = "Divinity"
+picture = "{name}.png"
 
 [[system]]
 repository = "LampWishRepo"
@@ -414,6 +447,7 @@ name = "Emperor Bonus"
 repository = "ConstructionShrineRepo"
 system = "Shrines"
 page = "Construction"
+picture = "{name}.png"
 
 [[system]]
 repository = "BigFishBonusRepo"
@@ -506,3 +540,34 @@ repository = "SpelunkingElixirRepo"
 system = "Elixirs"
 page = "Spelunking"
 name = "Elixir"
+
+[[system]]
+repository = "LabBonusRepo"
+system = "Laboratory"
+page = "Laboratory"
+picture = "{name} Lab Bonus.png"
+
+[[system]]
+repository = "LabJewelRepo"
+system = "Lab Jewels"
+page = "Laboratory"
+picture = "Console Jewel {name}.png"
+
+[[system]]
+repository = "AlchemySigilRepo"
+system = "Sigils"
+page = "Alchemy"
+case = "title"
+picture = "{name} Sigil.png"
+
+[[system]]
+repository = "BreedingUpgradeRepo"
+system = "Breeding Upgrades"
+page = "Breeding"
+name = "{upgradeName}"
+
+[[system]]
+repository = "BreedingArenaBonusRepo"
+system = "Pet Arena"
+page = "Breeding"
+name = "Arena Bonus"

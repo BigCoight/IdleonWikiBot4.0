@@ -84,3 +84,23 @@ def test_a_stat_list_names_bonuses_the_page_holds(page: dict[str, Any]) -> None:
 
 def test_the_page_stays_under_the_wikis_page_size(page: dict[str, Any]) -> None:
     assert len(json.dumps(page, ensure_ascii=False, indent=1).encode()) < 2_097_152
+
+
+def test_a_picture_is_named_the_way_the_wiki_names_its_files() -> None:
+    from idleonwikibot.core.wiki.subjects.bonuses import picture_name
+
+    vault = System("VaultUpgradeRepo", "Upgrade Vault", picture="Upgrade Vault {name}.png")
+    armory = System("ArmoryUpgradeRepo", "Royal Armory", picture="Royal Armory Upgrade {#n}.png")
+    sigil = System("AlchemySigilRepo", "Sigils", case="title", picture="{name} Sigil.png")
+    assert picture_name(vault, {"name": "Bigger Damage"}, 0) == "Upgrade Vault Bigger Damage.png"
+    assert picture_name(armory, {}, 9) == "Royal Armory Upgrade 10.png"
+    assert picture_name(sigil, {"name": "BIG MUSCLE"}, 0) == "Big Muscle Sigil.png"
+    assert picture_name(System("X", "X"), {"name": "A"}, 0) == ""
+
+
+def test_a_picture_the_wiki_does_not_hold_is_not_named(page: dict[str, Any]) -> None:
+    # A file the wiki lacks would draw a red file link on every list holding it.
+    from idleonwikibot.core.wiki.subjects.bonuses import wiki_pictures
+
+    held = wiki_pictures()
+    assert all(one["picture"] in held for one in page["bonuses"].values() if "picture" in one)

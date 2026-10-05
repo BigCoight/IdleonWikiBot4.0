@@ -54,6 +54,9 @@ class System:
     counter: str = "level"
     #: A fixed amount the game writes as ``[`` (a golden food's bonus).
     amount: str = ""
+    #: The wiki's file for a row, by the wiki's naming: ``{field}`` from the
+    #: row, ``{#i}`` its place from 0, ``{#n}`` from 1.
+    picture: str = ""
 
 
 @cache
@@ -98,16 +101,41 @@ def _cased(text: str) -> str:
                      for word in words)
 
 
-def _named(system: System, row: dict[str, Any], key: str) -> str:
+def _filled(pattern: str, row: dict[str, Any], place: int) -> str:
+    """``pattern`` with ``{field}`` from the row and ``{#i}``/``{#n}`` its place."""
     def fill(part: str) -> str:
         field, _, rest = part.partition("}")
+        if field == "#i":
+            return str(place) + rest
+        if field == "#n":
+            return str(place + 1) + rest
         value = _field(row, field, None)
         return ("" if value is None else str(value)) + rest
 
-    pieces = system.name.split("{")
-    name = pieces[0] + "".join(fill(one) for one in pieces[1:])
-    name = name.strip() or key
+    pieces = pattern.split("{")
+    return pieces[0] + "".join(fill(one) for one in pieces[1:])
+
+
+def _named(system: System, row: dict[str, Any], key: str) -> str:
+    name = _filled(system.name, row, 0).strip() or key
     return _cased(name) if system.case == "title" else name
+
+
+def picture_name(system: System, row: dict[str, Any], place: int) -> str:
+    """The wiki file a row's picture would be, by its system's naming; "" for none."""
+    if not system.picture:
+        return ""
+    name = _filled(system.picture, row, place)
+    stem, dot, suffix = name.rpartition(".")
+    if system.case == "title":
+        stem = _cased(stem)
+    return f"{stem}{dot}{suffix}" if dot else name
+
+
+@cache
+def wiki_pictures() -> frozenset[str]:
+    """The picture files ``overrides/wiki/bonus_pictures.toml`` records the wiki holds."""
+    return frozenset(str(one) for one in load("bonus_pictures").get("files", []))
 
 
 def _curve(system: System, row: dict[str, Any], slot: int | None) -> dict[str, Any] | None:
@@ -166,6 +194,7 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
                 feeds[_identity(grant)].append(stat.name)
             feeds.setdefault(_identity(grant), [])
     rows = _rows(source, {one.repository for one in feeds})
+    places = {repo: {key: at for at, key in enumerate(held)} for repo, held in rows.items()}
     drawn: dict[_Bonus, dict[str, Any]] = {}
     for bonus in feeds:
         row = rows.get(bonus.repository, {}).get(bonus.key, {})
@@ -187,6 +216,9 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
         amount = _field(row, system.amount, bonus.slot) if system.amount else None
         if isinstance(amount, int | float) and not isinstance(amount, bool):
             entry["amount"] = amount
+        picture = picture_name(system, row, places.get(bonus.repository, {}).get(bonus.key, 0))
+        if picture and picture in wiki_pictures():
+            entry["picture"] = picture
         drawn[bonus] = entry
     names = _distinct(drawn, feeds)
     out = {}
@@ -225,6 +257,24 @@ def _distinct(drawn: dict[_Bonus, dict[str, Any]], feeds: dict[_Bonus, list[str]
                 qualifier = f"{qualifier}, {bonus.key}" if qualifier != bonus.key else qualifier
             names[bonus] = f"{base} ({qualifier})"
     return names
+
+
+def picture_candidates(source: Source) -> set[str]:
+    """Every file a bonus's picture could be, by its system's naming."""
+    systems, _ = bonus_systems()
+    wanted: dict[str, set[str]] = defaultdict(set)
+    for stat in source.repo(StatBonusRepo).as_list:
+        for grant in stat.grants:
+            if systems.get(grant.repository, System("", "")).picture:
+                wanted[grant.repository].add(grant.key)
+    rows = _rows(source, set(wanted))
+    found: set[str] = set()
+    for repository, keys in wanted.items():
+        held = rows.get(repository, {})
+        for place, (key, row) in enumerate(held.items()):
+            if key in keys:
+                found.add(picture_name(systems[repository], row, place))
+    return found - {""}
 
 
 def bonuses_data(source: Source, version: str) -> DataPage:

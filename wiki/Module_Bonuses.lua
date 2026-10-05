@@ -10,8 +10,11 @@
 -- formula reads. IdleonWikiBot rewrites the data every update; nothing typed
 -- there survives.
 --
--- WHAT THE GAME DOES NOT SAY is a TableNote on the page's notes page
--- (Data:<page> Notes, or the page `notes=` names), keyed by the list's title:
+-- WHAT THE GAME DOES NOT SAY is a TableNote. On Data:Bonus Notes, under the
+-- table `all`, it applies to the bonus in every list:
+--       {{TableNote|all|Big Pick|name={{TalentIcon|Big Pick|Warrior|y}}}}
+-- On the page's notes page (Data:<page> Notes, or the page `notes=` names),
+-- keyed by the list's title, it applies to that list and stands over `all`:
 --   * a note on a row the list has changes that row's cells:
 --       {{TableNote|Mining Power & Efficiency|Viking Cap|text=10% Mining Efficiency (Warriors only)}}
 --   * a note naming a bonus the list does not have adds it, at the end:
@@ -28,6 +31,7 @@ local PerLevel = require('Module:PerLevel')
 local p = {}
 
 local DATA = 'Module:Bonuses/data.json'
+local SHARED = 'Data:Bonus Notes'
 
 local function split(list)
     local out = {}
@@ -36,6 +40,19 @@ local function split(list)
         if one ~= '' then out[#out + 1] = one end
     end
     return out
+end
+
+-- The notes Data:Bonus Notes writes for every list (table `all`), by bonus.
+local shared
+local function sharedNotes()
+    if shared then return shared end
+    shared = {}
+    for _, one in ipairs(Notes.read(SHARED, 'TableNote').notes) do
+        if mw.text.trim(one.args[1] or '') == 'all' then
+            shared[mw.text.trim(one.args[2] or '')] = one.args
+        end
+    end
+    return shared
 end
 
 local function link(page, words)
@@ -47,6 +64,7 @@ end
 local function nameCell(name, bonus)
     local shown = bonus.item or name
     if bonus.icon == 'item' then return '{{ItemDisplay|' .. shown .. '}}' end
+    if bonus.picture then return '[[File:' .. bonus.picture .. '|32px|link=]] ' .. shown end
     return shown
 end
 
@@ -67,11 +85,18 @@ local function row(name, data)
             text = '<span class="error">No bonus called ' .. mw.text.nowiki(name) ..
                 ' in ' .. DATA .. '</span>' } }
     end
-    return { key = name, cells = {
+    local cells = {
         name = nameCell(name, bonus),
         system = link(bonus.page, bonus.system),
         text = textCell(bonus),
-    } }
+    }
+    local note = sharedNotes()[name]
+    if note then
+        for _, column in ipairs({ 'name', 'system', 'text' }) do
+            if note[column] and note[column] ~= '' then cells[column] = note[column] end
+        end
+    end
+    return { key = name, cells = cells }
 end
 
 -- The rows the notes page adds: a TableNote for this list naming a bonus the
