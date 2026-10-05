@@ -51,10 +51,24 @@ local function figure(value)
 end
 
 -- A land rank upgrade's bonus: its value per level, or a curve reaching
--- curveMost times its value.
+-- curveMost times its value; the repository's curve where the data gives it.
 local function rankBonus(one)
+    if one.curve then return PerLevel.text(one.curve) end
     if not one.curveMost then return T.perLevel(one.value) end
     return '{' .. figure(one.curveMost * one.value) .. ' × level ÷ (' .. figure(one.curveHalf) .. ' + level)}'
+end
+
+-- A sticker's bonus, counted per sticker owned: the repository's curve where the
+-- data gives it, its `}` one plus it in hundredths.
+local function stickerFill(one)
+    if not one.curve then
+        return { ['{'] = '{' .. figure(one.perSticker) .. ' per sticker}',
+            ['}'] = '(1 + {' .. figure(one.perSticker / 100) .. ' per sticker})' }
+    end
+    local curve = {}
+    for key, value in pairs(one.curve) do curve[key] = value end
+    curve.counter = 'sticker'
+    return { ['{'] = PerLevel.text(curve), ['}'] = PerLevel.text(curve, 'multi') }
 end
 
 function p.landRanks(frame)
@@ -80,9 +94,7 @@ function p.stickers(frame)
         rows[#rows + 1] = { key = one.name, cells = {
             image = '[[File:' .. one.image .. '|40px|link=]]',
             -- { is the bonus per sticker owned, } that as a multiplier (the game's StickerBonus).
-            name = one.name, seed = T.name(one.seed), bonus = T.text(one.text, {
-                ['{'] = '{' .. figure(one.perSticker) .. ' per sticker}',
-                ['}'] = '(1 + {' .. figure(one.perSticker / 100) .. ' per sticker})' }),
+            name = one.name, seed = T.name(one.seed), bonus = T.text(one.text, stickerFill(one)),
         } }
     end
     -- The event-shop upgrades the Sticker Depot draws after the farmed stickers.
