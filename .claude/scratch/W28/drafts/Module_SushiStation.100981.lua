@@ -160,7 +160,7 @@ function p.upgrades(frame)
             end
             -- Typed a level, its costs from the bot's formula, before discounts.
             local first = amount(one.firstCost)
-            if one.costFormula then
+            if one.costFormula and one.maxLevel ~= 1 then
                 first = T.costs({ formula = one.costFormula, max = one.costToMax and one.maxLevel, today = first,
                     note = 'Before discounts.' })
             end

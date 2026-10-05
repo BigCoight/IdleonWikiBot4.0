@@ -65,7 +65,7 @@ function p.upgrades(frame)
         local unbought = one.maxLevel == 0
         -- Typed a level, its costs from the bot's formula, before discounts.
         local first = unbought and 'Cannot be bought' or cost(one.firstCost)
-        if one.costFormula and not unbought then
+        if one.costFormula and not unbought and one.maxLevel ~= 1 then
             first = T.costs({ formula = one.costFormula, max = one.maxLevel <= NO_LIMIT and one.maxLevel or nil,
                 today = first, note = 'Before discounts.' })
         end

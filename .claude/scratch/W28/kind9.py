@@ -93,8 +93,9 @@ WW_NEW = """            local cost = dust(one.dust) .. "<br>'''Base Cost: '''" .
                 "<br>'''Increment: '''" .. string.format('%.10g', one.growth) .. '&times;' ..
                 "<br>'''Total Cost: '''" .. T.amount(one.costToMax)
             -- Typed a level, its costs in dust from the bot's formula: at the least
-            -- dust price, before the reductions a save gives.
-            if one.costFormula then
+            -- dust price, before the reductions a save gives. A one-level purchase
+            -- keeps its price as it is.
+            if one.costFormula and one.maxLevel ~= 1 then
                 cost = dust(one.dust) .. T.costs({ formula = one.costFormula, max = one.costToMax and one.maxLevel,
                     today = "<br>'''Base Cost: '''" .. T.amount(one.cost) .. "<br>'''Increment: '''" ..
                         string.format('%.10g', one.growth) .. '&times;' .. "<br>'''Total Cost: '''" ..
@@ -112,7 +113,7 @@ SU_OLD = """            drawn[#drawn + 1] = { key = tostring(one.name), cells = 
             } }"""
 SU_NEW = """            -- Typed a level, its costs from the bot's formula, before discounts.
             local first = amount(one.firstCost)
-            if one.costFormula then
+            if one.costFormula and one.maxLevel ~= 1 then
                 first = T.costs({ formula = one.costFormula, max = one.costToMax and one.maxLevel, today = first,
                     note = 'Before discounts.' })
             end
@@ -130,7 +131,7 @@ JO_OLD = """        local unbought = one.maxLevel == 0
 JO_NEW = """        local unbought = one.maxLevel == 0
         -- Typed a level, its costs from the bot's formula, before discounts.
         local first = unbought and 'Cannot be bought' or cost(one.firstCost)
-        if one.costFormula and not unbought then
+        if one.costFormula and not unbought and one.maxLevel ~= 1 then
             first = T.costs({ formula = one.costFormula, max = one.maxLevel <= NO_LIMIT and one.maxLevel or nil,
                 today = first, note = 'Before discounts.' })
         end
@@ -152,8 +153,10 @@ MH_OLD = """            effect = T.text(one.text, { ['{'] = PerLevel.text(one.cu
                 ['}'] = PerLevel.text(one.curve, 'multi'), ['$'] = dollar(one) }),"""
 MH_NEW = """            effect = T.text(one.text, { ['{'] = PerLevel.text(one.curve),
                 ['}'] = PerLevel.text(one.curve, 'multi'), ['$'] = dollar(one) }) ..
-                -- Typed a level, its costs from the bot's formula, before discounts.
-                (one.costFormula and T.costs({ formula = one.costFormula, max = one.maxLevel,
+                -- Typed a level, its costs from the bot's formula, before discounts. A
+                -- max past 998 is no limit a player reaches: no To Max line.
+                ((one.costFormula and one.maxLevel ~= 1) and T.costs({ formula = one.costFormula,
+                    max = one.maxLevel <= 998 and one.maxLevel or nil,
                     note = 'Before discounts, at the server\\'s mine cost of ' .. tostring(data.mineCost) .. '.' }) or ''),"""
 MH_ROW_OLD = """        rows[#rows + 1] = { key = one.name, cells = {
             image = '[[File:Minehead Upgrade ' .. at .. '.png|link=]]',"""

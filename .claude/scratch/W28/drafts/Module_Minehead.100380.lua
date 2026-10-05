@@ -46,8 +46,10 @@ function p.upgrades(frame)
             -- { is the bonus, } the bonus as a multiplier, $ what the screen fills.
             effect = T.text(one.text, { ['{'] = PerLevel.text(one.curve),
                 ['}'] = PerLevel.text(one.curve, 'multi'), ['$'] = dollar(one) }) ..
-                -- Typed a level, its costs from the bot's formula, before discounts.
-                (one.costFormula and T.costs({ formula = one.costFormula, max = one.maxLevel,
+                -- Typed a level, its costs from the bot's formula, before discounts. A
+                -- max past 998 is no limit a player reaches: no To Max line.
+                ((one.costFormula and one.maxLevel ~= 1) and T.costs({ formula = one.costFormula,
+                    max = one.maxLevel <= 998 and one.maxLevel or nil,
                     note = 'Before discounts, at the server\'s mine cost of ' .. tostring(data.mineCost) .. '.' }) or ''),
             research = one.research and T.amount(one.research) or '',
         } }

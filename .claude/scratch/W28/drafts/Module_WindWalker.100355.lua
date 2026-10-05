@@ -105,8 +105,9 @@ function p.compass(frame)
                 "<br>'''Increment: '''" .. string.format('%.10g', one.growth) .. '&times;' ..
                 "<br>'''Total Cost: '''" .. T.amount(one.costToMax)
             -- Typed a level, its costs in dust from the bot's formula: at the least
-            -- dust price, before the reductions a save gives.
-            if one.costFormula then
+            -- dust price, before the reductions a save gives. A one-level purchase
+            -- keeps its price as it is.
+            if one.costFormula and one.maxLevel ~= 1 then
                 cost = dust(one.dust) .. T.costs({ formula = one.costFormula, max = one.costToMax and one.maxLevel,
                     today = "<br>'''Base Cost: '''" .. T.amount(one.cost) .. "<br>'''Increment: '''" ..
                         string.format('%.10g', one.growth) .. '&times;' .. "<br>'''Total Cost: '''" ..
