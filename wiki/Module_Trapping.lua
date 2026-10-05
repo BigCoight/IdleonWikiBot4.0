@@ -45,27 +45,14 @@ local function number(value)
     return string.format('%.10g', value)
 end
 
--- The value at the slider's tier: switch(tier, 1, a, 2, b, ..., last).
-local function atTier(values)
-    local parts = { 'switch(tier' }
+-- The value at the slider `tier`'s tier: switch(tier, 1, a, 2, b, ..., last).
+local function atTier(tier, values)
+    local parts = { 'switch(' .. tier }
     for at, value in ipairs(values) do
         if at < #values then parts[#parts + 1] = at end
         parts[#parts + 1] = number(value)
     end
     return table.concat(parts, ',') .. ')'
-end
-
--- A multiplier at the slider's tier, written as {{Numdisplay}} writes it,
--- with its rate an hour (the multiplier over the tier's length) beneath. A 0
--- the game gives is written as 0. The unit is text after the field, not the
--- gadget's suffix: a suffix is appended again on every refresh of a value
--- with a hover.
-local function multiplier(id, values, rates)
-    local game = { { 'type', 'plain' }, { 'format', 'game' } }
-    return field(id, { game[1], game[2], { 'formula', atTier(values) } }, T.amount(values[1])) ..
-        '&times;<br><small>' ..
-        field(id .. 'Rate', { game[1], game[2], { 'formula', atTier(rates) } }, T.amount(rates[1])) ..
-        '&times;/h</small>'
 end
 
 -- A box multiplies experience or shiny chance, never both (the game's kind
@@ -77,53 +64,70 @@ local function isShiny(box)
     return false
 end
 
--- A box's tiers, inside its card: a slider over the tiers, and the time and
--- multipliers of the tier it is on. Its own gtc-container, so each card's
--- slider moves only its card. Before the gadget runs, the first tier shows.
-local function tiers(box, shiny)
-    local count, times, qty, qtyRate, other, otherRate = 0, {}, {}, {}, {}, {}
-    for at, tier in ipairs(box.tiers) do
+-- A box's card cells: a slider over its tiers in the text, and the time and
+-- multipliers of the tier it is on as foot fields, each multiplier written as
+-- {{Numdisplay}} writes it with its rate an hour (the multiplier over the
+-- tier's length) beneath. A 0 the game gives is written as 0; the multiplier
+-- the box does not have is left out. Each field's id names its box
+-- (trap3tier), so a slider moves only its own card; the fields are the page's
+-- (outside every gtc-container). Before the gadget runs the first tier shows.
+-- A unit is text after its field, not the gadget's suffix.
+local function cells(box, shiny)
+    local id = 'trap' .. box.box
+    local tier = id .. 'tier'
+    local count, times, values = 0, {}, { qty = {}, xp = {}, shiny = {} }
+    local rates = { qty = {}, xp = {}, shiny = {} }
+    for at, one in ipairs(box.tiers) do
         count = at
-        local multi = shiny and tier.shiny or tier.xp
-        times[at] = time(tier.minutes)
-        qty[at], qtyRate[at] = tier.qty, HOUR / tier.minutes * tier.qty
-        other[at], otherRate[at] = multi, HOUR / tier.minutes * multi
+        times[at] = time(one.minutes)
+        for _, kind in ipairs({ 'qty', 'xp', 'shiny' }) do
+            values[kind][at], rates[kind][at] = one[kind], HOUR / one.minutes * one[kind]
+        end
+    end
+    local function pick(name, choices)
+        return field(id .. name, { { 'type', 'plain' }, { 'formula', tier .. '-1' }, { 'format', 'pick' },
+            { 'choices', mw.text.jsonEncode(choices) } }, choices[1])
+    end
+    local function multiplier(kind)
+        local game = { { 'type', 'plain' }, { 'format', 'game' } }
+        return field(id .. kind, { game[1], game[2], { 'formula', atTier(tier, values[kind]) } },
+                T.amount(values[kind][1])) .. '&times;<br><small>' ..
+            field(id .. kind .. 'Rate', { game[1], game[2], { 'formula', atTier(tier, rates[kind]) } },
+                T.amount(rates[kind][1])) .. '&times;/h</small>'
     end
     local labels = {}
     for at = 1, count do labels[at] = 'Tier ' .. at .. ' of ' .. count end
-    local index = { { 'type', 'plain' }, { 'formula', 'tier-1' }, { 'format', 'pick' } }
-    local function pick(id, choices)
-        local attrs = { index[1], index[2], index[3], { 'choices', mw.text.jsonEncode(choices) } }
-        return field(id, attrs, choices[1])
-    end
-    return '<div class="gtc-container">' ..
-        field('tier', { { 'type', 'range' }, { 'min', '1' }, { 'max', tostring(count) }, { 'step', '1' } },
-            '1', 'Tier') .. ' ' .. pick('tierName', labels) ..
-        '<table class="wikitable" style="width:100%;text-align:center;margin:0.4em 0 0">' ..
-        '<tr><th>Time</th><th>Qty</th><th>' .. (shiny and 'Shiny' or 'EXP') .. '</th></tr>' ..
-        '<tr><td>' .. pick('time', times) .. '</td><td>' .. multiplier('qty', qty, qtyRate) ..
-        '</td><td>' .. multiplier('other', other, otherRate) .. '</td></tr></table></div>'
+    return {
+        slider = field(tier, { { 'type', 'range' }, { 'min', '1' }, { 'max', tostring(count) }, { 'step', '1' } },
+            '1', 'Tier') .. ' ' .. pick('tierName', labels),
+        time = pick('time', times),
+        qty = multiplier('qty'),
+        xp = (not shiny) and multiplier('xp') or nil,
+        shiny = shiny and multiplier('shiny') or nil,
+    }
 end
 
--- One card a box: its picture, its name, what it multiplies, and its tiers.
--- `own` marks the box the page's trap adds.
+-- One card a box: its picture, its name, what it multiplies, its slider, and
+-- the tier's time and multipliers. `own` marks the box the page's trap adds.
 local function draw(frame, last, caption, own)
     local rows = {}
     for _, box in ipairs(data.boxes) do
         if box.box <= last then
             local shiny = isShiny(box)
-            rows[#rows + 1] = { key = box.name, cells = {
-                image = '[[File:' .. box.name .. '.png|link=' .. box.name .. ']]',
-                name = '[[' .. box.name .. ']]',
-                kind = shiny and 'Qty and Shiny' or 'Qty and EXP',
-                added = (box.box == own) and 'Added by this trap' or nil,
-                tiers = tiers(box, shiny) } }
+            local row = cells(box, shiny)
+            row.image = '[[File:' .. box.name .. '.png|link=' .. box.name .. ']]'
+            row.name = '[[' .. box.name .. ']]'
+            row.kind = shiny and 'Qty and Shiny' or 'Qty and EXP'
+            row.added = (box.box == own) and 'Added by this trap' or nil
+            rows[#rows + 1] = { key = box.name, cells = row }
         end
     end
     return T.draw(frame, { name = 'boxes', form = 'upgrade', caption = caption, rows = rows, columns = {
         { id = 'image', head = 'Image', role = 'image' }, { id = 'name', head = 'Box' },
         { id = 'kind', head = 'Multiplies', chip = 'small' }, { id = 'added', head = 'Trap', chip = 'small' },
-        { id = 'tiers', head = 'Tiers', role = 'long' } } }) ..
+        { id = 'slider', head = 'Tier', role = 'long' },
+        { id = 'time', head = 'Time', chip = 'big' }, { id = 'qty', head = 'Qty', chip = 'big' },
+        { id = 'xp', head = 'EXP', chip = 'big' }, { id = 'shiny', head = 'Shiny', chip = 'big' } } }) ..
         -- The GameCalculator gadget loads only on pages in its category.
         '[[Category:Pages using gadget GameCalculator]]'
 end
