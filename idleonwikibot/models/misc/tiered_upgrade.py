@@ -90,6 +90,10 @@ class ArmoryUpgrade(TieredUpgrade):
     filler_1: Numeric = at(7)
     #: The developer's notes: `filler`. `0` on all 83 rows.
     filler_2: Numeric = at(8)
+    #: What the screen fills the text's ``$`` with at each level, where it
+    #: follows the upgrade's own level (``ArmoryUpgradeRepo`` sets it from the
+    #: Armory's constants); None where it is a constant or follows another row.
+    dollar_curve: LevelCurve | None = None
 
     #: The shelf holding this upgrade, counting from 0: its position in
     #: `Research[43]`. None for the 14 upgrades the list leaves out, which the

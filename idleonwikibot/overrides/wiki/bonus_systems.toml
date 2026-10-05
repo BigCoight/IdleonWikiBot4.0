@@ -291,6 +291,7 @@ repository = "ArmoryUpgradeRepo"
 system = "Royal Armory"
 page = "Royal Armory"
 curve = "bonusCurve"
+dollar = "dollarCurve"
 picture = "Royal Armory Upgrade {#n}.png"
 family = "World 7"
 
