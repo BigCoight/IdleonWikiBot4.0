@@ -47,6 +47,8 @@ from idleonwikibot.repos.misc.compass_upgrade_fill_repo import CompassUpgradeFil
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo, stat_views
 from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.registry import all_repositories
+from idleonwikibot.repos.world5.gaming_palette_rule_repo import ONLY as PALETTE_RULE
+from idleonwikibot.repos.world5.gaming_palette_rule_repo import GamingPaletteRuleRepo
 from idleonwikibot.repos.world5.hole.fountain_upgrade_fill_repo import (
     FountainUpgradeFillRepo,
 )
@@ -79,6 +81,14 @@ class System:
     #: The curve ``}`` stands for where the row has one of its own (a talent's
     #: second scaling); otherwise ``}`` is one plus ``{`` over 100.
     second: str = ""
+    #: A fixed amount the row gives (no level): ``{`` is the number and ``}``
+    #: one plus it over 100, as the sushi screen fills an unlock; with
+    #: ``fixed_raw`` both are the number as it is (a lab jewel's).
+    fixed: str = ""
+    fixed_raw: bool = False
+    #: Characters of the text that are display marks, not fills (an
+    #: achievement's reward writes ``*``, ``{`` and ``&`` around a fixed amount).
+    strip: str = ""
     #: The effect's words where the row holds them in pieces: ``{field}`` from
     #: the row, ``{#a}`` the amount's mark. "" takes the game's text as it is.
     text: str = ""
@@ -174,20 +184,20 @@ def _number(value: Any) -> float | None:
     return float(value) if isinstance(value, int | float) and not isinstance(value, bool) else None
 
 
-def _prayer_curve(row: dict[str, Any], slot: int | None) -> dict[str, Any] | None:
+def _prayer_curve(row: dict[str, Any], slot: int | None, source: Source) -> dict[str, Any] | None:
     """A prayer's bonus (slot 0) or curse (slot 1): ``round(q × max(1, 1 + (level − 1)/10))``
     over ``PrayerInfo[i][3 + slot]`` (``prayersReal``): ``0.9q + q/10`` a level."""
     q = _number(row.get("curseQuantityPerLevel" if slot == 1 else "baseQuantity"))
     return curve("add", per=round(q / 10, 10), base=round(q * 0.9, 10)) if q else None
 
 
-def _exotic_curve(row: dict[str, Any], slot: int | None) -> dict[str, Any] | None:
+def _exotic_curve(row: dict[str, Any], slot: int | None, source: Source) -> dict[str, Any] | None:
     """An Exotic Market upgrade, as ``Module:Farming`` draws it (``exotic_curve``)."""
     value = _number(row.get("bonusValue"))
     return exotic_curve(value, row.get("diminishing") == 1) if value else None
 
 
-def _land_rank_curve(row: dict[str, Any], slot: int | None) -> dict[str, Any] | None:
+def _land_rank_curve(row: dict[str, Any], slot: int | None, source: Source) -> dict[str, Any] | None:
     """A land rank upgrade: the value a level, or ``most × value × level ÷ (half + level)``
     where the game's code gives the curve (``core.extract.farming_rules``)."""
     value, most, half = (_number(row.get(key)) for key in ("value", "curveMost", "curveHalf"))
@@ -198,7 +208,7 @@ def _land_rank_curve(row: dict[str, Any], slot: int | None) -> dict[str, Any] | 
     return curve("decay", x1=round(most * value, 10), x2=half)
 
 
-def _statue_curve(row: dict[str, Any], slot: int | None) -> dict[str, Any] | None:
+def _statue_curve(row: dict[str, Any], slot: int | None, source: Source) -> dict[str, Any] | None:
     """A royal statue's ``base + per × (level − 1)``; its ``}`` is one plus that over 100."""
     base, per = _number(row.get("baseBonus")), _number(row.get("bonusPerLevel"))
     if base is None or not per:
@@ -206,10 +216,32 @@ def _statue_curve(row: dict[str, Any], slot: int | None) -> dict[str, Any] | Non
     return curve("add", per=per, base=round(base - per, 10))
 
 
+def _shrine_curve(row: dict[str, Any], slot: int | None, source: Source) -> dict[str, Any] | None:
+    """A shrine's ``(level − 1) × increment + base`` (``Shrine``, over ``ShrineInfo``)."""
+    base, per = _number(row.get("baseBonus")), _number(row.get("increment"))
+    if base is None or not per:
+        return None
+    return curve("add", per=per, base=round(base - per, 10))
+
+
+def _palette_curve(row: dict[str, Any], slot: int | None, source: Source) -> dict[str, Any] | None:
+    """A Gaming palette colour, as ``Module:Gaming`` draws it (``palette_curve``): its
+    value a level, or ``value × level ÷ (decay_half + level)`` for a decay colour."""
+    value = _number(row.get("bonusValue"))
+    rule = source.repo(GamingPaletteRuleRepo).by_key.get(PALETTE_RULE)
+    if not value or rule is None:
+        return None
+    if int(row.get("usesDecay") or 0):
+        return curve("decay", x1=value, x2=float(rule.decay_half))
+    return curve("add", per=value)
+
+
 #: The systems whose curve is the game's rule over several fields of the row.
 #: Each belongs on the repository as one field; until then it is put together
 #: here, once (`.claude`-side residue lists them).
-CURVE_RULES: dict[str, Callable[[dict[str, Any], int | None], dict[str, Any] | None]] = {
+CURVE_RULES: dict[str, Callable[[dict[str, Any], int | None, Source], dict[str, Any] | None]] = {
+    "ConstructionShrineRepo": _shrine_curve,
+    "GamingPaletteRepo": _palette_curve,
     "WorshipPrayerRepo": _prayer_curve,
     "ExoticMarketUpgradeRepo": _exotic_curve,
     "FarmingLandRankUpgradeRepo": _land_rank_curve,
@@ -265,14 +297,15 @@ def _fill_curves(source: Source, repository: str, row: dict[str, Any], at: int,
     return out
 
 
-def _curve(system: System, row: dict[str, Any], slot: int | None) -> dict[str, Any] | None:
+def _curve(system: System, row: dict[str, Any], slot: int | None,
+           source: Source | None = None) -> dict[str, Any] | None:
     """The row's per-level curve: a scaling, or a number a level.
 
     ``a,b`` picks the path by the slot (a talent's first or second scaling).
     """
     rule = CURVE_RULES.get(system.repository)
-    if rule is not None:
-        return rule(row, slot)
+    if rule is not None and source is not None:
+        return rule(row, slot, source)
     paths = [one.strip() for one in system.curve.split(",") if one.strip()]
     if not paths:
         return None
@@ -351,11 +384,20 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
         if system.icon:
             entry["icon"] = system.icon
         text = _filled(system.text, row, 0, bonus.slot).strip() if system.text else bonus.text
+        if system.strip:
+            # `&` is the game's line break; the other marks are dropped.
+            kept = "".join(" " if one == "&" else "" if one in system.strip else one for one in text)
+            text = re.sub(r"\s+", " ", kept).strip()
         if text:
             entry["text"] = text
-        made = _curve(system, row, bonus.slot)
+        made = _curve(system, row, bonus.slot, source)
         if made is not None:
             entry["curve"] = made
+        fixed = _number(_field(row, system.fixed, bonus.slot)) if system.fixed else None
+        if fixed is not None and made is None:
+            entry["fixed"] = fixed
+            if system.fixed_raw:
+                entry["fixedRaw"] = True
         if system.second:
             other = _curve(System(system.repository, system.system, curve=system.second), row, bonus.slot)
             if other is not None:

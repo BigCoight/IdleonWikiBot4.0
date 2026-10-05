@@ -29,6 +29,11 @@
 #   second     = "detail.second"         # the curve `}` stands for where the row
 #                                        #   has its own (a talent's second scaling);
 #                                        #   otherwise `}` is one plus `{` over 100
+#   fixed      = "bonusValue"            # a fixed amount (no level): `{` is the
+#                                        #   number, `}` one plus it over 100
+#   fixed_raw  = true                    #   ...or both marks the number as it is
+#   strip      = "*{&"                   # marks in the text that are display marks
+#                                        #   and not fills (an achievement's reward)
 #   counter    = "tier"                  # what the curve grows with, where not a level
 #   amount     = "..."                   # a fixed amount the game writes as "["
 #   text       = "+{#a}{x} {y}"          # the effect's words where the row holds
@@ -131,6 +136,7 @@ family = "World 7"
 repository = "AchievementRepo"
 system = "Achievements"
 page = "Achievements"
+strip = "*{&"
 picture = "{name} Achievement.png"
 family = "Account"
 
@@ -153,6 +159,7 @@ repository = "CompanionRepo"
 system = "Companions"
 page = "Companions"
 name = "{displayName}"
+strip = "{"
 picture = "{displayName}.png"
 family = "Account"
 
@@ -192,12 +199,14 @@ family = "World 7"
 repository = "SummoningUpgradeRepo"
 system = "Summoning"
 page = "Summoning"
+curve = "bonusQuantity"
 family = "World 6"
 
 [[system]]
 repository = "SushiRepo"
 system = "Sushi Station"
 page = "Sushi Station"
+fixed = "unlockBonus"
 picture = "{name}.png"
 family = "World 7"
 
@@ -262,6 +271,7 @@ family = "World 7"
 repository = "ArmoryUpgradeRepo"
 system = "Royal Armory"
 page = "Royal Armory"
+curve = "value"
 picture = "Royal Armory Upgrade {#n}.png"
 family = "World 7"
 
@@ -308,6 +318,7 @@ repository = "BallotBonusRepo"
 system = "Bonus Ballot"
 page = "Bonus Ballot"
 name = "Bonus Ballot"
+fixed = "bonus"
 family = "World 6"
 
 [[system]]
@@ -390,6 +401,7 @@ family = "World 6"
 repository = "MineheadOpponentRepo"
 system = "Minehead"
 page = "Minehead"
+fixed = "bonusAmount"
 picture = "Minehead {name}.png"
 family = "World 7"
 
@@ -426,6 +438,7 @@ family = "World 1"
 repository = "LabChipRepo"
 system = "Lab Chips"
 page = "Laboratory"
+fixed = "baseValue"
 picture = "{name}.png"
 family = "World 4"
 
@@ -441,6 +454,7 @@ repository = "EquipmentSetRepo"
 system = "Equipment Sets"
 page = "Equipment Sets"
 case = "title"
+fixed = "bonusValue"
 family = "Equipment"
 
 [[system]]
@@ -497,6 +511,7 @@ family = "Cards"
 repository = "AtomColliderRepo"
 system = "Atom Collider"
 page = "Atom Collider"
+curve = "bonusPerLv"
 picture = "{name}.png"
 family = "World 3"
 
@@ -551,6 +566,8 @@ family = "World 7"
 repository = "FarmingStickerRepo"
 system = "Stickers"
 page = "Farming"
+curve = "valuePerSticker"
+counter = "sticker"
 family = "World 6"
 
 [[system]]
@@ -565,6 +582,7 @@ repository = "FarmingMarketUpgradeRepo"
 system = "Farming Market"
 page = "Farming"
 case = "title"
+curve = "bonusPerLevel"
 family = "World 6"
 
 [[system]]
@@ -578,6 +596,7 @@ family = "World 5"
 repository = "OrbletMarketUpgradeRepo"
 system = "Orblet Market"
 page = "Orblet"
+curve = "bonusPerLevel"
 family = "World 7"
 
 [[system]]
@@ -647,6 +666,7 @@ repository = "SaltLickRepo"
 system = "Salt Lick"
 page = "Salt Lick"
 name = "{displayName}"
+curve = "baseBonus"
 family = "World 3"
 
 [[system]]
@@ -681,6 +701,8 @@ family = "World 4"
 repository = "LabJewelRepo"
 system = "Lab Jewels"
 page = "Laboratory"
+fixed = "bonusGiven"
+fixed_raw = true
 picture = "Console Jewel {name}.png"
 family = "World 4"
 
@@ -724,6 +746,7 @@ family = "World 3"
 repository = "JellyObstructionRepo"
 system = "Jelly Operation"
 page = "Jelly Operation"
+fixed = "bonusAmount"
 family = "World 7"
 
 [[system]]

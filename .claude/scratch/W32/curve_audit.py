@@ -14,7 +14,7 @@ for one in data["stats"].values():
         listed |= set(place["bonuses"])
 missing = collections.Counter()
 for name, bonus in data["bonuses"].items():
-    if name in listed and re.search(r"[{}$]", bonus.get("text", "")) and "curve" not in bonus and "amount" not in bonus:
+    if name in listed and re.search(r"[{}$]", bonus.get("text", "")) and "curve" not in bonus and "amount" not in bonus and "fixed" not in bonus:
         missing[bonus["system"]] += 1
 systems, _ = bonus_systems()
 repo_of = {one.system: one.repository for one in systems.values()}
