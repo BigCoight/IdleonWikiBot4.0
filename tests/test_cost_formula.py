@@ -40,6 +40,7 @@ from idleonwikibot.core.wiki.subjects import (
     tesseract,
     tome,
     upgrade_vault,
+    windwalker,
     zenith_market,
 )
 from idleonwikibot.core.wiki.subjects.caverns import camp as caverns_camp
@@ -56,9 +57,11 @@ from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_rules import GameRule, game_rules
 from idleonwikibot.repos.dungeons.dungeon_item_repo import RARITIES, DungeonItemRepo
 from idleonwikibot.repos.misc.arcane_crystal_step_repo import ArcaneCrystalStepRepo
+from idleonwikibot.repos.misc.compass_upgrade_repo import CompassUpgradeRepo
 from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
 from idleonwikibot.repos.misc.killroy_prime_repo import KillroyPrimeRepo
 from idleonwikibot.repos.misc.minigame_upgrade_repo import MinigameUpgradeRepo
+from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.misc.tome_line_repo import TomeLineRepo
 from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.grimoire_upgrade_repo import GrimoireUpgradeRepo
@@ -733,4 +736,39 @@ def test_every_market_cost_formula_is_the_games_rule(v122: Version) -> None:
                 "Thingies(...)": lambda *_: 0, "FarmingStuffs(...)": lambda *_: 0, "DNSM": {"h": {}},
                 "CustomLists": {"h": {"MarketInfo": {at: {4: one["cost"], 5: one["costExponent"]}}}},
                 "FarmUpg": {2 + at: level}})
+            assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (one["name"], level)
+
+
+#: The upgrade's place in its path's list, a list method the evaluator binds by name.
+COMPASS_POSITION = ('CustomLists.h.RANDOlist[Math.round(105+c.asNumber(a.engine.getGameAttribute("CustomLists")'
+                    '.h.CompassUpg[0|t][10]))].indexOf(""+t)')
+
+
+def test_every_compass_cost_formula_is_the_games_rule(v122: Version) -> None:
+    # CompassUpgCost reads upgrade t's row from CompassUpg[t], its level from
+    # Compass[0][t] and its path's list from RANDOlist[105 + path]. The dust
+    # price is at its floor (the server's DustCost under it), and every
+    # reduction a save gives is bound to none. It keeps its terms in DNSM.
+    repo = CompassUpgradeRepo.load(v122)
+    rules = game_rules(repo, "compass_cost_rule")
+    if rules is None:
+        pytest.skip("1.22's facts predate compass_cost_rule: extract --facts-only --version 1.22")
+    source = Source.for_version(v122)
+    rows = {one["index"]: one for one in json.loads(windwalker.windwalker_data(source, "1.22").text)["compass"]}
+    lists = {at: [str(x) for x in one.elements] for at, one in enumerate(RandoListRepo.load(v122).as_list)}
+    upgrades = list(repo.as_list)
+    assert len(rows) > 100
+    for at, one in rows.items():
+        if one["costFormula"] is None:
+            continue
+        upgrade = upgrades[at]
+        row = {number: windwalker._column(upgrade, number) for number in range(12)}
+        listed = lists.get(105 + int(upgrade.path), [])
+        position = listed.index(str(at)) if str(at) in listed else -1
+        for level in (0, 6, 30):
+            game = rules["CompassUpgCost"].run(at, 0, bindings={
+                COMPASS_POSITION: position,
+                "DNSM": {"h": {}}, "Windwalker(...)": lambda *_: 0, "Summoning(...)": lambda *_: 1,
+                "server.DustCost": 0, "Compass": {0: {at: level}},
+                "CustomLists": {"h": {"CompassUpg": {at: row}, "RANDOlist": lists}}})
             assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (one["name"], level)

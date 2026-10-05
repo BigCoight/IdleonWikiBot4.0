@@ -244,6 +244,10 @@ MARKET_COST = rules_fact(
     "market_cost_rule", "FarmingStuffs", ("MarketCostQTY",),
     "a Day or Night Market upgrade's cost by its level",
 )
+COMPASS_COST = rules_fact(
+    "compass_cost_rule", "Windwalker", ("CompassUpgCost",),
+    "a Compass upgrade's cost by its level",
+)
 TOME_POINTS = rules_fact(
     "tome_points_rules", "Summoning", ("TomePCT", "TomePTS"),
     "a Tome line's share and points by the player's quantity",
@@ -571,6 +575,7 @@ TABLE_RULES: tuple[Fact, ...] = (
     MEASUREMENT_COST,
     CAVERNS_SHOP_COSTS,
     MARKET_COST,
+    COMPASS_COST,
     ARCANE_COST,
     FLAG_RULES,
     WORSHIP_MOB_RULES,

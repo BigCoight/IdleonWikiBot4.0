@@ -25,6 +25,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from idleonwikibot.core.wiki.cost_formula import check, geometric, number
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import (
     JSON_MODEL,
@@ -121,6 +122,17 @@ def windwalker_data(source: Source, version: str) -> DataPage:
     )
 
 
+def compass_cost_formula(rules: Any, first: float, growth: float, surplus: bool) -> str:
+    """A Compass upgrade's next level at level ``L``, at the least dust price and
+    before the reductions a save gives: the game's ``CompassUpgCost``,
+    ``first × growth^L``, plus ``((a·L)² + b·L) × c^L`` on a Path upgrade."""
+    formula = geometric(first, growth)
+    if surplus:
+        formula += (f" + (pow({number(float(rules.surplus_times))} * L, 2) + {number(float(rules.surplus_add))} * L)"
+                    f" * pow({number(float(rules.surplus_growth))}, L)")
+    return check(formula)
+
+
 def _upgrade(one: Any, at: int, group: str, rules: Any, items: ItemRepo, rando: RandoListRepo) -> dict[str, Any]:
     most = int(one.max_level)
     # The surplus test reads the column the fact names; the price's list is the
@@ -138,6 +150,8 @@ def _upgrade(one: Any, at: int, group: str, rules: Any, items: ItemRepo, rando: 
         "growth": one.cost_scaling,
         "maxLevel": most,
         "costToMax": sum(cost(level) for level in range(most)) if cost and most < UNBOUNDED else None,
+        # The surplus term is 0 at level 0: the first level's cost is the factor.
+        "costFormula": compass_cost_formula(rules, cost(0), float(one.cost_scaling), surplus) if cost else None,
         "value": one.bonus_value,
         "text": said(one.description),
     }
