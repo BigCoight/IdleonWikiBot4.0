@@ -14,7 +14,10 @@ Writes, under `User:BigCoight/`:
 Every page is created only if it does not exist, or written on the revision read
 just before. Without --write it prints the plan and writes nothing.
 
-    python .claude/scratch/W36/sandbox_pass.py [--write]
+    python .claude/scratch/W36/sandbox_pass.py [--write] [--no-gadget]
+
+``--no-gadget`` leaves `Calculator.js` as it is; the change list then says the
+build is handed over without a test copy.
 """
 
 from __future__ import annotations
@@ -87,7 +90,7 @@ def live(w: Wiki, title: str) -> str:
     return (w.read(title) or "").replace("\r\n", "\n")
 
 
-def changes(w: Wiki) -> str:
+def changes(w: Wiki, gadget: bool) -> str:
     out = ["Gaming's Fertilizer upgrades and bits as the game writes them: what a later go would write. "
            "Nothing here changes a live page.", "", "== Modules and templates =="]
     for title, path, note in PAGES:
@@ -105,7 +108,8 @@ def changes(w: Wiki) -> str:
                    f"{nowiki(json.dumps(value, ensure_ascii=False))}")
     out.append("== Gadget ==\n`MediaWiki:Gadget-GameCalculator.js`, installed by the maintainer: the current build "
                "with a `bits` format reading [[Module:BitDisplay/bits.json]]. "
-               f"Test copy: [[{GADGET_PAGE}]].")
+               + (f"Test copy: [[{GADGET_PAGE}]]." if gadget else
+                  "Handed over as a build; no test copy is on the wiki."))
     out.append(f"== Draft ==\n* [[{DRAFT}]]")
     return "\n\n".join(out)
 
@@ -124,7 +128,10 @@ def revision(w: Wiki, title: str) -> dict[str, object] | None:
 def main() -> int:
     w = Wiki(DEFAULT_API)
     draft = without_categories((HERE / "sandbox" / "Gaming.wiki").read_text(encoding="utf-8"))
-    pages = [(DRAFT, draft), (CHANGES, changes(w)), (GADGET_PAGE, GADGET.read_text(encoding="utf-8"))]
+    gadget = "--no-gadget" not in sys.argv
+    pages = [(DRAFT, draft), (CHANGES, changes(w, gadget))]
+    if gadget:
+        pages.append((GADGET_PAGE, GADGET.read_text(encoding="utf-8")))
     before = {title: revision(w, title) for title, _ in pages}
     for title, text in pages:
         print(f"{title}: {len(text):,} characters, now {before[title] or 'missing'}")
