@@ -1,11 +1,12 @@
 """Sources the game hands over for doing something: quests, post office orders,
-a random event's boss, and what the game's own code grants where no table
+a random event's boss, an Arcade ball, a tier of the Idle Skilling Crossover,
+the Level Up Gift bubble, and what the game's own code grants where no table
 describes it.
 """
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from idleonwikibot.core.extract.event_boxes import INVENTORY
 from idleonwikibot.core.extract.event_minigames import SCREEN
@@ -15,10 +16,15 @@ from idleonwikibot.models.enums.source_named_by import SourceNamedBy
 from idleonwikibot.models.item.item_source import ItemSource
 
 if TYPE_CHECKING:
+    from idleonwikibot.repos.arcade.arcade_grant_repo import ArcadeGrantRepo
+    from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
     from idleonwikibot.repos.item.item_code_grant_repo import ItemCodeGrantRepo
     from idleonwikibot.repos.item.sources import Found, Namer
+    from idleonwikibot.repos.misc.crossover_reward_repo import CrossoverRewardRepo
     from idleonwikibot.repos.misc.random_event_reward_repo import RandomEventRewardRepo
     from idleonwikibot.repos.npc.npc_repo import NpcRepo
+    from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
+    from idleonwikibot.repos.world2.alchemy_rules_repo import AlchemyLevelUpGiftRepo
     from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo
 
 #: The behaviour each named route reads, by the kinds it gives. A code grant
@@ -149,3 +155,100 @@ def code_grants(
                     runtime=grant.runtime,
                 )
             )
+
+
+def arcade(odds: ArcadeOddsRepo, grants: ArcadeGrantRepo, found: Found) -> None:
+    """Every item an Arcade ball can win, at its odds per ball launched.
+
+    `ArcadeOddsRepo` holds a row per reward, split per item where the reward
+    is one of several; a reward of one item is that item. A reward that gives
+    no item (balls, currencies, a portal) has no source.
+    """
+    for row in odds.as_list:
+        grant = grants.get(str(row.reward))
+        held = list(grant.items) if grant is not None else []
+        if row.item:
+            given = [one for one in held if str(one.item) == str(row.item)]
+        else:
+            given = held if len(held) == 1 else []
+        for one in given:
+            found[str(one.item)].append(
+                ItemSource(
+                    kind=SourceKind.Arcade,
+                    reference=str(row.reward),
+                    named_by=SourceNamedBy.Kind,
+                    origin="ArcadeOddsRepo",
+                    chance=float(row.per_launch),
+                    quantity=float(one.qty),
+                )
+            )
+
+
+def crossover(tiers: CrossoverRewardRepo | None, found: Found) -> None:
+    """Every item a tier of the Idle Skilling Crossover drops.
+
+    Referenced by the tier. A drop repeated in a loop gives the loop's count
+    times its quantity; a count or quantity the code computes gives none.
+    """
+    for tier in tiers.as_list if tiers else []:
+        for drop in tier.drops:
+            times = drop.times if drop.times_computed is None else None
+            quantity = (
+                float(drop.quantity) * float(times)
+                if drop.quantity is not None and times is not None
+                else None
+            )
+            found[str(drop.item)].append(
+                ItemSource(
+                    kind=SourceKind.Crossover,
+                    reference=str(tier.tier),
+                    named_by=SourceNamedBy.Kind,
+                    origin="CrossoverRewardRepo",
+                    quantity=quantity,
+                )
+            )
+
+
+#: The bonus key of the bubble the Level Up Gift rolls for: the level-up
+#: handler rolls a gift while ``R < AlchBubbles.LevelUpACTIVE / 100``.
+GIFT_BUBBLE = "LevelUpACTIVE"
+
+
+def level_up_gift(
+    gift: AlchemyLevelUpGiftRepo, bubbles: AlchemyBubbleRepo, found: Found
+) -> None:
+    """Every item the Level Up Gift bubble can drop, named by the bubble.
+
+    The reference is the bubble's cauldron, which is where a reader finds it.
+
+    **No chance is stated.** A band's range starts where the band below it
+    ends, but a band behind a condition (a class level, a skill, a stamp not
+    yet found, the gifts given today) hands its range to the next band when the
+    condition fails, so every band's odds move with the player's state.
+    """
+    bubble = next(
+        (one for one in bubbles.as_list if str(one.bonus_key) == GIFT_BUBBLE), None
+    )
+    held = gift.get("alchemy")
+    if bubble is None or held is None:
+        return
+    items: list[str] = []
+
+    def walk(bands: list[Any]) -> None:
+        for band in bands:
+            items.extend(str(one) for one in band.items)
+            items.extend(str(one) for one in band.otherwise or [])
+            walk(band.bands or [])
+
+    walk(held.bands)
+    items.append(str(held.also))
+    for item in dict.fromkeys(items):
+        found[item].append(
+            ItemSource(
+                kind=SourceKind.Bubble,
+                reference=str(bubble.cauldron),
+                name=str(bubble.name),
+                named_by=SourceNamedBy.Row,
+                origin="AlchemyLevelUpGiftRepo",
+            )
+        )

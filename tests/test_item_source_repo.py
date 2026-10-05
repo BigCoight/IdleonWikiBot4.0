@@ -18,6 +18,7 @@ from idleonwikibot.models.enums.component_kind import ComponentKind
 from idleonwikibot.models.enums.source_kind import SourceKind
 from idleonwikibot.models.enums.source_named_by import SourceNamedBy
 from idleonwikibot.models.item.item_source import ItemSource
+from idleonwikibot.models.world2.alchemy_rules import AlchemyShopReward, AlchemyShopStep
 from idleonwikibot.repos.base import Loader
 from idleonwikibot.repos.item.item_code_grant_repo import ItemCodeGrantRepo
 from idleonwikibot.repos.item.item_source_repo import ItemSourceRepo, _numbered, _unique
@@ -118,7 +119,9 @@ def _repo() -> ItemSourceRepo:
             )
         }
     )
-    repo.flurbo = _Rows({"Key0": SimpleNamespace(int_id="Key0")})  # type: ignore[assignment]
+    repo.flurbo = _Rows(  # type: ignore[assignment]
+        {"Key0": SimpleNamespace(int_id="Key0", display_name="Mini Keychain")}
+    )
     repo.skulls = _Rows(  # type: ignore[assignment]
         {"9": SimpleNamespace(rewards=[SimpleNamespace(item="Ladle", share=1)], quantity=3)}
     )
@@ -205,9 +208,90 @@ def _repo() -> ItemSourceRepo:
         {"EquipmentHats78": SimpleNamespace(item="EquipmentHats78", boss="mushG", one_in=80)}
     )
     repo.names = SimpleNamespace(  # type: ignore[assignment]
-        resolved=lambda _source, key: {"Quest49": "Summer Cooler", "Quest71": "Gem Envelope"}.get(key)
+        resolved=lambda _source, key: NAMES.get(key)
+    )
+    repo.cards = _Rows(  # type: ignore[assignment]
+        {
+            "CardPack1:CardsA0": SimpleNamespace(
+                pack="CardPack1", item="CardsA0", chance=0.1, quantity=None
+            )
+        }
+    )
+    repo.liquid_rewards = _Rows(  # type: ignore[assignment]
+        {"2": AlchemyShopReward(index=2, item="PureWater", quantity=1.0)}
+    )
+    repo.liquid_purchases = _Rows(  # type: ignore[assignment]
+        {"2:0": SimpleNamespace(item=2, name="DISTILLED WATER")}
+    )
+    repo.gift = _Rows(  # type: ignore[assignment]
+        {
+            "alchemy": SimpleNamespace(
+                bands=[SimpleNamespace(items=["ExpBalloon1"], otherwise=None, bands=None)],
+                also="Quest26",
+            )
+        }
+    )
+    repo.bubbles = _Rows(  # type: ignore[assignment]
+        {
+            "Kazam Cauldron:3": SimpleNamespace(
+                bonus_key="LevelUpACTIVE", cauldron="Kazam Cauldron", name="LEVEL UP GIFT"
+            )
+        }
+    )
+    repo.arcade_odds = _Rows(  # type: ignore[assignment]
+        {"a10": SimpleNamespace(reward="a10", item=None, per_launch=0.005)}
+    )
+    repo.arcade_grants = _Rows(  # type: ignore[assignment]
+        {"a10": SimpleNamespace(items=[SimpleNamespace(item="Timecandy1", qty=1)])}
+    )
+    repo.crossover = _Rows(  # type: ignore[assignment]
+        {
+            "0": SimpleNamespace(
+                tier=0,
+                drops=[
+                    SimpleNamespace(
+                        item="PremiumGem", quantity=30, times=10, times_computed=None
+                    )
+                ],
+            )
+        }
+    )
+    repo.nodes = _Rows(  # type: ignore[assignment]
+        {"Copper": SimpleNamespace(id="Copper", skill="MINING", name="Copper")}
+    )
+    repo.critters = _Rows(  # type: ignore[assignment]
+        {"Critter1": SimpleNamespace(internal_name="Critter1", display_name="Froge")}
+    )
+    repo.ores = _Rows(  # type: ignore[assignment]
+        {"Copper": SimpleNamespace(item="Copper", bar="CopperBar")}
+    )
+    repo.obols = _Rows(  # type: ignore[assignment]
+        {"ObolBronze0": SimpleNamespace(item="ObolBronze0", tier=0, combine_chance=0.25)}
+    )
+    repo.rarities = _Rows(  # type: ignore[assignment]
+        {
+            "0": SimpleNamespace(index=0, name="Bronze"),
+            "1": SimpleNamespace(index=1, name="Silver"),
+        }
+    )
+    repo.keychains = _Rows(  # type: ignore[assignment]
+        {"EquipmentKeychain0": SimpleNamespace(name="EquipmentKeychain0", tier=1)}
     )
     return repo
+
+
+#: The display names the stubbed `DisplayNameRepo` answers. A route that checks
+#: an item exists before sourcing it finds these and nothing else.
+NAMES = {
+    "Quest49": "Summer Cooler",
+    "Quest71": "Gem Envelope",
+    "CardPack1": "Newbie Card Pack",
+    "Copper": "Copper Ore",
+    "Critter1": "Froge",
+    "Critter1A": "Golden Froge",
+    "ObolBronze0": "Bronze STR Obol",
+    "ObolSilver0": "Silver STR Obol",
+}
 
 
 class _DefaultDict(dict[str, list[ItemSource]]):
@@ -244,6 +328,15 @@ ROUTES = (
     ("_timely", "TimelySourceRepo"),
     ("_item_uses", "ItemUseOutcomeRepo"),
     ("_random_events", "RandomEventRewardRepo"),
+    ("_card_packs", "CardPackCardRepo"),
+    ("_level_up_gift", "AlchemyLevelUpGiftRepo"),
+    ("_arcade", "ArcadeOddsRepo"),
+    ("_crossover", "CrossoverRewardRepo"),
+    ("_harvests", "SkillingNodeRepo"),
+    ("_trapping", "TrappingCritterRepo"),
+    ("_forge", "ForgeOreRepo"),
+    ("_obol_combining", "ObolRuleRepo"),
+    ("_liquid_shop", "AlchemyShopRewardRepo"),
 )
 
 
@@ -637,3 +730,98 @@ def test_task_shops_are_laid_out_in_world_order(
         assert spelled.lower() in text.replace("'", "").replace("-", "").lower(), (
             f"shop {shop} does not name {world}: {text}"
         )
+
+
+def test_a_flurbo_keychain_row_sells_its_tier_not_the_key_its_id_spells() -> None:
+    # Row 0's id is `Key0` and rows 1 to 3 spell dungeon keys (`Key1` is the
+    # Forest Villa Key). Reading the id as the item would tell a reader the
+    # Flurbo Shop sells dungeon keys; the row draws a keychain of its tier.
+    found = _DefaultDict()
+    _repo()._shops(found)
+    assert "Key0" not in found
+    [one] = found["EquipmentKeychain0"]
+    assert (one.kind, one.reference, one.chance) == (SourceKind.FlurboShop, "Key0", 1.0)
+
+
+def test_a_combined_obol_is_the_next_rarity_at_the_odds_of_one_try() -> None:
+    [one] = _run("_obol_combining")
+    found = _DefaultDict()
+    _repo()._obol_combining(found)
+    assert list(found) == ["ObolSilver0"]
+    assert (one.reference, one.name, one.chance) == ("ObolBronze0", "Bronze STR Obol", 0.25)
+
+
+def test_a_trap_gives_its_critter_and_the_critters_shiny() -> None:
+    found = _DefaultDict()
+    _repo()._trapping(found)
+    assert sorted(found) == ["Critter1", "Critter1A"]
+    assert {one.name for sources in found.values() for one in sources} == {"Froge"}
+
+
+def test_a_node_whose_id_names_no_item_yields_nothing() -> None:
+    # A Spelunking node's id (`Spelunking0`) is no item; sourcing it would add
+    # an item nobody can find.
+    repo = _repo()
+    repo.nodes = _Rows(  # type: ignore[assignment]
+        {
+            "Copper": SimpleNamespace(id="Copper", skill="MINING", name="Copper"),
+            "Spelunking0": SimpleNamespace(
+                id="Spelunking0", skill="SPELUNKING", name="Fearful Tunnel"
+            ),
+            "Bug99": SimpleNamespace(id="Bug99", skill="CATCHING", name="Nothing"),
+        }
+    )
+    found = _DefaultDict()
+    repo._harvests(found)
+    assert [(item, [one.kind for one in sources]) for item, sources in found.items()] == [
+        ("Copper", [SourceKind.Mining])
+    ]
+
+
+def test_a_random_liquid_shop_purchase_gives_each_item_at_its_share_of_the_roll() -> None:
+    repo = _repo()
+    repo.liquid_rewards = _Rows(  # type: ignore[assignment]
+        {
+            "0": AlchemyShopReward(
+                index=0,
+                steps=[
+                    AlchemyShopStep(below=0.25, items=["ObolBronze0"]),
+                    AlchemyShopStep(below=None, items=["ObolBronze1", "ObolBronze2"]),
+                ],
+            )
+        }
+    )
+    repo.liquid_purchases = _Rows(  # type: ignore[assignment]
+        {"0:0": SimpleNamespace(item=0, name="MEDIOCRE OBOLS")}
+    )
+    found = _DefaultDict()
+    repo._liquid_shop(found)
+    assert {item: sources[0].chance for item, sources in found.items()} == {
+        "ObolBronze0": 0.25,
+        "ObolBronze1": 0.375,
+        "ObolBronze2": 0.375,
+    }
+    assert {sources[0].name for sources in found.values()} == {"MEDIOCRE OBOLS"}
+
+
+def test_the_level_up_gift_is_named_by_its_bubble_and_states_no_chance() -> None:
+    # A band behind a condition hands its range to the next band when the
+    # condition fails, so no band has one fixed chance; stating one would be
+    # a rate the game does not have.
+    written = _run("_level_up_gift")
+    assert {one.name for one in written} == {"LEVEL UP GIFT"}
+    assert {one.reference for one in written} == {"Kazam Cauldron"}
+    assert {one.chance for one in written} == {None}
+    found = _DefaultDict()
+    _repo()._level_up_gift(found)
+    assert sorted(found) == ["ExpBalloon1", "Quest26"]
+
+
+def test_an_arcade_reward_of_one_item_is_that_item_at_its_odds_per_ball() -> None:
+    [one] = _run("_arcade")
+    assert (one.kind, one.chance, one.quantity) == (SourceKind.Arcade, 0.005, 1.0)
+
+
+def test_a_crossover_drop_in_a_loop_gives_the_loops_count_times_its_quantity() -> None:
+    [one] = _run("_crossover")
+    assert (one.reference, one.quantity) == ("0", 300.0)

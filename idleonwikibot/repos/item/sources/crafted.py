@@ -1,7 +1,9 @@
-"""Sources that are made: anvil recipes, anvil production and the refinery.
+"""Sources that are made: anvil recipes, anvil production, the refinery, the
+forge and obol combining.
 
-A made item's source is the machine that makes it and nothing else, so each of
-these is named by its kind (`SourceNamedBy.Kind`) and carries no reference.
+A made item's source is the machine that makes it, so the machines are named by
+their kind (`SourceNamedBy.Kind`); a forge bar is referenced by its ore and a
+combined obol by the obol it was combined from.
 """
 
 from __future__ import annotations
@@ -15,7 +17,10 @@ from idleonwikibot.models.item.item_source import ItemSource
 if TYPE_CHECKING:
     from idleonwikibot.repos.item.anvil_production_repo import AnvilProductionRepo
     from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
-    from idleonwikibot.repos.item.sources import Found
+    from idleonwikibot.repos.item.sources import Found, Namer
+    from idleonwikibot.repos.misc.obol_rule_repo import ObolRuleRepo
+    from idleonwikibot.repos.namedlist.obol_rarity_repo import ObolRarityRepo
+    from idleonwikibot.repos.world1.forge_material_repo import ForgeOreRepo
     from idleonwikibot.repos.world3.refinery_cost_repo import RefineryCostRepo
 
 
@@ -56,5 +61,54 @@ def refinery(salts: RefineryCostRepo, found: Found) -> None:
                 kind=SourceKind.Refinery,
                 named_by=SourceNamedBy.Kind,
                 origin="RefineryCostRepo",
+            )
+        )
+
+
+def forge(ores: ForgeOreRepo, found: Found) -> None:
+    """Every bar the forge smelts, referenced by its ore.
+
+    `ForgeOreRepo` holds each ore the forge takes and the bar it makes; how
+    many ores a bar takes is a cost, which belongs to `ItemUsageRepo`.
+    """
+    for ore in ores.as_list:
+        found[str(ore.bar)].append(
+            ItemSource(
+                kind=SourceKind.Forge,
+                reference=str(ore.item),
+                named_by=SourceNamedBy.Kind,
+                origin="ForgeOreRepo",
+            )
+        )
+
+
+def obol_combining(
+    rules: ObolRuleRepo, rarities: ObolRarityRepo, item: Namer, found: Found
+) -> None:
+    """Every obol made by combining two of the tier below, at the odds of one try.
+
+    A successful combine replaces the obol's rarity in its id with the next
+    rarity (``ObolRarities[ID]`` with ``ObolRarities[ID + 1]``), and succeeds on
+    `combine_chance` of tries. An obol whose id does not carry its rarity, or
+    whose next one is no item, combines into nothing here. Named by the obol
+    combined.
+    """
+    names = [str(one.name) for one in sorted(rarities.as_list, key=lambda one: int(one.index))]
+    for rule in rules.as_list:
+        tier = int(rule.tier)
+        if tier + 1 >= len(names) or names[tier] not in str(rule.item):
+            continue
+        made = str(rule.item).replace(names[tier], names[tier + 1])
+        if made == str(rule.item) or not item(made)[0]:
+            continue
+        name, named_by = item(str(rule.item))
+        found[made].append(
+            ItemSource(
+                kind=SourceKind.ObolCombining,
+                reference=str(rule.item),
+                name=name,
+                named_by=named_by,
+                origin="ObolRuleRepo",
+                chance=float(rule.combine_chance),
             )
         )

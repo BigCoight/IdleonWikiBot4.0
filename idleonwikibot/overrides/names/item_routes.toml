@@ -149,10 +149,10 @@ reason = "the keychain's bonuses; nothing here says where a keychain comes from"
 
 [[route]]
 repository = "TrappingCritterRepo"
-verdict = "Mention"
-fields = "<key>"
+verdict = "Source"
+fields = "internalName"
 sample = 11
-reason = "which critter the item is"
+reason = "opening a trap drops this critter, and at the shiny rate its id with A appended (DropSomething(PlacedTraps[..][3]+\"A\"), 1.22)"
 
 [[route]]
 repository = "MonsterMapRepo"
@@ -292,7 +292,7 @@ repository = "DungeonFlurboShopRepo"
 verdict = "Source"
 fields = "intId"
 sample = 14
-reason = "the Flurbo shop sells it"
+reason = "the Flurbo shop sells it, except rows 0 to 3, which draw a keychain of a tier (flurbo_keychains.toml) and sell no item"
 
 [[route]]
 repository = "AnvilProductionRepo"
@@ -454,3 +454,59 @@ verdict = "Source"
 fields = "offers[].item"
 sample = 85
 reason = "what a Limited Specials period sold; read through TimelySourceRepo"
+
+[[route]]
+repository = "CardPackCardRepo"
+verdict = "Source"
+fields = "item"
+sample = 244
+reason = "opening the pack rolls this card on one of its pulls; chance is a new account's odds per pack (1.22)"
+
+[[route]]
+repository = "AlchemyShopRewardRepo"
+verdict = "Source"
+fields = "steps.items, item"
+sample = 58
+reason = "the Liquid Shop purchase gives this item, by its roll's threshold or as its fixed item (1.22)"
+
+[[route]]
+repository = "AlchemyLevelUpGiftRepo"
+verdict = "Source"
+fields = "bands.items, bands.otherwise, also"
+sample = 25
+reason = "the level-up handler drops this item as the Level Up Gift while the bubble is equipped (1.22)"
+
+[[route]]
+repository = "ArcadeOddsRepo"
+verdict = "Source"
+fields = "item"
+sample = 22
+reason = "a launched Arcade ball wins the reward that hands this item over, at per_launch (1.22)"
+
+[[route]]
+repository = "CrossoverRewardRepo"
+verdict = "Source"
+fields = "drops.item"
+sample = 11
+reason = "the Idle Skilling Crossover tier drops this item (DropSomething in GiveIdleSkillingReward, 1.22)"
+
+[[route]]
+repository = "SkillingNodeRepo"
+verdict = "Source"
+fields = "id"
+sample = 46
+reason = "harvesting the node creates the drop its own id names: the node's animation for Mining, DropSomething(AFKtarget) for Spelunking (1.22); a Spelunking id names no item"
+
+[[route]]
+repository = "ForgeOreRepo"
+verdict = "SourceAndUse"
+fields = "bar, item"
+sample = 12
+reason = "the forge smelts the ore (item, spent) into the bar (bar, made)"
+
+[[route]]
+repository = "ObolRuleRepo"
+verdict = "Source"
+fields = "item"
+sample = 72
+reason = "combining two of this obol succeeds at combineChance and makes the obol of the next rarity (ObolRarities[ID] replaced by ObolRarities[ID+1] in its id, 1.22)"

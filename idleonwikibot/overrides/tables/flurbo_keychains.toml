@@ -1,0 +1,43 @@
+# Which keychain tier each Flurbo Shop keychain purchase gives.
+#
+# The Flurbo Shop's first four entries (`DungFlurboShop` rows 0 to 3, ids `Key0`
+# to `Key3`) are not items. Buying one runs the dungeon screen's purchase branch,
+# which draws a keychain instead:
+#
+#   4 > i ? (0 == i ? keychainn(0, "FlurboShop")
+#          : 1 == i ? keychainn(1, "FlurboShop")
+#          : 2 == i ? keychainn(2, "FlurboShop")
+#          :          keychainn(0, "FlurboShop"))
+#
+# `keychainn(t, ...)` draws a row uniformly from the tier's `RANDOlist` list
+# (`id_t1_keychains`, `id_t2_keychains`, `id_t3_keychains`) and gives
+# `DungKEYCHAINS[row][0]`, so every keychain of the tier is equally likely. Rows
+# 4 to 8 give a Star Talent book and row 9 on gives the item the row names.
+#
+# ## An entry
+#
+#   [[entry]]
+#   index = 0    # the row of DungFlurboShop
+#   tier  = 1    # the tier keychainn draws from: its first argument + 1
+#
+# Evidence: build 1.22 (bundle 49a106e5ea60), the branch above in the dungeon
+# screen's behaviour. A new entry needs the same branch read on the build that
+# adds it.
+#
+# WRITTEN BY CODE: no.
+
+[[entry]]
+index = 0
+tier = 1
+
+[[entry]]
+index = 1
+tier = 2
+
+[[entry]]
+index = 2
+tier = 3
+
+[[entry]]
+index = 3
+tier = 1

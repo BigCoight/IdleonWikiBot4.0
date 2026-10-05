@@ -56,5 +56,27 @@ class SourceKind(StrEnum):
     ItemUse = "ItemUse"
     #: Dropped by a random event's boss.
     RandomEvent = "RandomEvent"
+    #: Pulled from a card pack.
+    CardPack = "CardPack"
+    #: Bought from Alchemy's Liquid Shop.
+    LiquidShop = "LiquidShop"
+    #: Given by an Alchemy bubble: the Level Up Gift's drops.
+    Bubble = "Bubble"
+    #: Won by an Arcade ball.
+    Arcade = "Arcade"
+    #: Given by a tier of the Idle Skilling Crossover.
+    Crossover = "Crossover"
+    #: Harvested from a Mining node.
+    Mining = "Mining"
+    #: Harvested from a Choppin tree.
+    Choppin = "Choppin"
+    #: Harvested from a Catching node.
+    Catching = "Catching"
+    #: Caught in a trap: a critter, or its shiny.
+    Trapping = "Trapping"
+    #: Smelted at the forge from its ore.
+    Forge = "Forge"
+    #: Made by combining obols of the tier below.
+    ObolCombining = "ObolCombining"
     #: Written down by hand, because nothing in the game says.
     Custom = "Custom"

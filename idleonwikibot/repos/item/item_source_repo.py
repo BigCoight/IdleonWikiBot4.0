@@ -32,8 +32,13 @@ from collections import defaultdict
 
 from idleonwikibot.models.enums.source_named_by import SourceNamedBy
 from idleonwikibot.models.item.item_source import ItemSource, ItemSources
+from idleonwikibot.repos.arcade.arcade_grant_repo import ArcadeGrantRepo
+from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.dungeons.dungeon_flurbo_shop_repo import DungeonFlurboShopRepo
+from idleonwikibot.repos.dungeons.dungeon_keychain_bonus_repo import (
+    DungeonKeychainBonusRepo,
+)
 from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
 from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo
 from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
@@ -52,18 +57,33 @@ from idleonwikibot.repos.item.sources import (
 from idleonwikibot.repos.item.sources.custom import CUSTOM_ORIGIN
 from idleonwikibot.repos.item.sources.drops import ITEM_DROPS, rolled_chance
 from idleonwikibot.repos.item.timely_source_repo import TimelySourceRepo
+from idleonwikibot.repos.item.trapping_critter_repo import TrappingCritterRepo
 from idleonwikibot.repos.item.vendor_repo import VendorRepo
+from idleonwikibot.repos.misc.card_pack_card_repo import CardPackCardRepo
+from idleonwikibot.repos.misc.crossover_reward_repo import CrossoverRewardRepo
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
 from idleonwikibot.repos.misc.item_use_outcome_repo import ItemUseOutcomeRepo
 from idleonwikibot.repos.misc.killroy_skull_shop_repo import KillroySkullShopRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
+from idleonwikibot.repos.misc.obol_rule_repo import ObolRuleRepo
 from idleonwikibot.repos.misc.random_event_reward_repo import RandomEventRewardRepo
 from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
+from idleonwikibot.repos.namedlist.obol_rarity_repo import ObolRarityRepo
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.overrides import code_grant_names, worlds
 from idleonwikibot.repos.weeklyboss.weekly_boss_shop_repo import WeeklyBossShopRepo
+from idleonwikibot.repos.world1.forge_material_repo import ForgeOreRepo
+from idleonwikibot.repos.world1.skilling_node_repo import SkillingNodeRepo
+from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
+from idleonwikibot.repos.world2.alchemy_liquid_shop_cost_repo import (
+    AlchemyLiquidShopCostRepo,
+)
+from idleonwikibot.repos.world2.alchemy_rules_repo import (
+    AlchemyLevelUpGiftRepo,
+    AlchemyShopRewardRepo,
+)
 from idleonwikibot.repos.world2.fishing_pool_repo import FishingPoolRepo
 from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo
 from idleonwikibot.repos.world3.refinery_cost_repo import RefineryCostRepo
@@ -87,15 +107,18 @@ SCENES_SECTION = "_scenes"
 class ItemSourceRepo(Repository[ItemSources]):
     """Every item, with every place it comes from, keyed by internal name.
 
-    An aggregator. Sixteen routes run: a monster's own drops and the shared
-    drop tables it can roll onto, anvil recipes and anvil production, the
-    refinery, the fishing pools, five kinds of shop, quest rewards, post office
-    rewards, the time-limited sources (event boxes, event minigames and the
-    Limited Specials, every edition and period), what one item gives when
-    used, a random event boss's unique drop, what the game's own code hands
-    out, and the hand-written table for what the game says nowhere. A code
-    grant compiled into the behaviour a named route reads is that route's
-    hand-out, unnamed, and is left out where the route gives the item.
+    An aggregator. The routes, by family (`repos/item/sources/`): a monster's
+    own drops and the shared drop tables it can roll onto, the fishing pools,
+    the harvesting nodes and the traps; six kinds of shop, the Liquid Shop
+    among them; the time-limited sources (event boxes, event minigames and the
+    Limited Specials, every edition and period), card packs and what one item
+    gives when used; quest and post office rewards, a random event boss's
+    unique drop, Arcade balls, the Idle Skilling Crossover and the Level Up
+    Gift bubble; anvil recipes and production, the refinery, the forge and
+    obol combining; what the game's own code hands out; and the hand-written
+    table for what the game says nowhere. A code grant compiled into the
+    behaviour a named route reads is that route's hand-out, unnamed, and is
+    left out where the route gives the item.
 
     **A repository may only be a route here if it has been decided to be one.**
     `overrides/names/item_routes.toml` holds the verdict for every repository
@@ -145,6 +168,22 @@ class ItemSourceRepo(Repository[ItemSources]):
     #: None for a build older than this table; see `Repository.optional_dependencies`.
     random_events: RandomEventRewardRepo | None
     names: DisplayNameRepo
+    #: The routes added for what the game hands out outside its tables. Each is
+    #: None for a build older than its table and its route then gives nothing.
+    cards: CardPackCardRepo | None
+    liquid_rewards: AlchemyShopRewardRepo | None
+    liquid_purchases: AlchemyLiquidShopCostRepo | None
+    gift: AlchemyLevelUpGiftRepo | None
+    bubbles: AlchemyBubbleRepo | None
+    arcade_odds: ArcadeOddsRepo | None
+    arcade_grants: ArcadeGrantRepo | None
+    crossover: CrossoverRewardRepo | None
+    nodes: SkillingNodeRepo | None
+    critters: TrappingCritterRepo | None
+    ores: ForgeOreRepo | None
+    obols: ObolRuleRepo | None
+    rarities: ObolRarityRepo | None
+    keychains: DungeonKeychainBonusRepo | None
 
     def build(self) -> None:
         found: dict[str, list[ItemSource]] = defaultdict(list)
@@ -152,6 +191,10 @@ class ItemSourceRepo(Repository[ItemSources]):
         self._timely(found)
         self._item_uses(found)
         self._random_events(found)
+        self._card_packs(found)
+        self._level_up_gift(found)
+        self._arcade(found)
+        self._crossover(found)
 
         self._drops(found)
         self._drop_tables(found)
@@ -159,7 +202,12 @@ class ItemSourceRepo(Repository[ItemSources]):
         self._anvil(found)
         self._refinery(found)
         self._fishing(found)
+        self._harvests(found)
+        self._trapping(found)
+        self._forge(found)
+        self._obol_combining(found)
         self._shops(found)
+        self._liquid_shop(found)
         self._weekly_shop(found)
         self._task_shop(found)
         self._quests(found)
@@ -294,7 +342,7 @@ class ItemSourceRepo(Repository[ItemSources]):
     def _shops(self, found: dict[str, list[ItemSource]]) -> None:
         shops.vendors(self.vendors, self._map, found)
         shops.gem_shop(self.gems, found)
-        shops.flurbo_shop(self.flurbo, found)
+        shops.flurbo_shop(self.flurbo, self.keychains, found)
         shops.skull_shop(self.skulls, found)
 
     def _weekly_shop(self, found: dict[str, list[ItemSource]]) -> None:
@@ -329,6 +377,41 @@ class ItemSourceRepo(Repository[ItemSources]):
 
     def _refinery(self, found: dict[str, list[ItemSource]]) -> None:
         crafted.refinery(self.refinery, found)
+
+    def _harvests(self, found: dict[str, list[ItemSource]]) -> None:
+        if self.nodes is not None:
+            drops.harvests(self.nodes, self._item, found)
+
+    def _trapping(self, found: dict[str, list[ItemSource]]) -> None:
+        if self.critters is not None:
+            drops.trapping(self.critters, self._item, found)
+
+    def _liquid_shop(self, found: dict[str, list[ItemSource]]) -> None:
+        if self.liquid_rewards is not None and self.liquid_purchases is not None:
+            shops.liquid_shop(self.liquid_rewards, self.liquid_purchases, found)
+
+    def _card_packs(self, found: dict[str, list[ItemSource]]) -> None:
+        if self.cards is not None:
+            opened.card_packs(self.cards, self._item, found)
+
+    def _level_up_gift(self, found: dict[str, list[ItemSource]]) -> None:
+        if self.gift is not None and self.bubbles is not None:
+            rewards.level_up_gift(self.gift, self.bubbles, found)
+
+    def _arcade(self, found: dict[str, list[ItemSource]]) -> None:
+        if self.arcade_odds is not None and self.arcade_grants is not None:
+            rewards.arcade(self.arcade_odds, self.arcade_grants, found)
+
+    def _crossover(self, found: dict[str, list[ItemSource]]) -> None:
+        rewards.crossover(self.crossover, found)
+
+    def _forge(self, found: dict[str, list[ItemSource]]) -> None:
+        if self.ores is not None:
+            crafted.forge(self.ores, found)
+
+    def _obol_combining(self, found: dict[str, list[ItemSource]]) -> None:
+        if self.obols is not None and self.rarities is not None:
+            crafted.obol_combining(self.obols, self.rarities, self._item, found)
 
     def _custom(self, found: dict[str, list[ItemSource]]) -> None:
         custom.custom(self.version.problem, found)

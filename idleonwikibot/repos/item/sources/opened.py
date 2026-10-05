@@ -1,7 +1,8 @@
 """Sources that are opened or used: event boxes, event minigames and the Limited
-Specials (every edition and period), and what one item gives when used.
+Specials (every edition and period), card packs, and what one item gives when
+used.
 
-A box and an item used are items themselves, so each is named by its item's
+A box, a pack and an item used are items themselves, so each is named by its item's
 display name and links the page under that name.
 """
 
@@ -16,6 +17,7 @@ from idleonwikibot.models.item.item_source import ItemSource
 if TYPE_CHECKING:
     from idleonwikibot.repos.item.sources import Found, Namer
     from idleonwikibot.repos.item.timely_source_repo import TimelySourceRepo
+    from idleonwikibot.repos.misc.card_pack_card_repo import CardPackCardRepo
     from idleonwikibot.repos.misc.item_use_outcome_repo import ItemUseOutcomeRepo
 
 
@@ -69,5 +71,26 @@ def item_uses(uses: ItemUseOutcomeRepo, item: Namer, found: Found) -> None:
                 origin="ItemUseOutcomeRepo",
                 quantity=outcome.quantity,
                 chance=None if outcome.states else outcome.chance,
+            )
+        )
+
+
+def card_packs(cards: CardPackCardRepo, item: Namer, found: Found) -> None:
+    """Every card a card pack gives, at the odds of one pack giving it.
+
+    `CardPackCardRepo` holds a new account's odds: at least one copy from one
+    pack opened, over all its pulls. Named by the pack's item.
+    """
+    for card in cards.as_list:
+        name, named_by = item(card.pack)
+        found[card.item].append(
+            ItemSource(
+                kind=SourceKind.CardPack,
+                reference=card.pack,
+                name=name,
+                named_by=named_by,
+                origin="CardPackCardRepo",
+                chance=card.chance,
+                quantity=card.quantity,
             )
         )

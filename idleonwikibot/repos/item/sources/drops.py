@@ -1,5 +1,5 @@
-"""Sources that fall: a monster's own drops, the shared tables it rolls onto, and
-the fishing pools.
+"""Sources that fall or are gathered: a monster's own drops, the shared tables it
+rolls onto, the fishing pools, the harvesting nodes and the traps.
 
 **A reference to a monster is named, or the gap is admitted.** Five references
 in the drop tables are tables rather than monsters -- a boss's shared list, the
@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING
 
 from idleonwikibot.models.enums.drop_kind import DropKind
 from idleonwikibot.models.enums.source_kind import SourceKind
+from idleonwikibot.models.enums.source_named_by import SourceNamedBy
 from idleonwikibot.models.item.item_source import ItemSource
 
 if TYPE_CHECKING:
@@ -22,6 +23,8 @@ if TYPE_CHECKING:
     from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo
     from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
     from idleonwikibot.repos.item.sources import Found, Namer
+    from idleonwikibot.repos.item.trapping_critter_repo import TrappingCritterRepo
+    from idleonwikibot.repos.world1.skilling_node_repo import SkillingNodeRepo
     from idleonwikibot.repos.world2.fishing_pool_repo import FishingPoolRepo
 
 #: The drop kinds that name an item. A card is an item -- `CardsA0` is in the
@@ -155,5 +158,65 @@ def fishing(pools: FishingPoolRepo, found: Found) -> None:
                     reference=str(entry.pool),
                     origin="FishingPoolRepo",
                     chance=entry.card_chance,
+                )
+            )
+
+
+#: Each harvesting skill's ``afkType``, to the kind its nodes' yields are. A
+#: Spelunking node's id names no item, so Spelunking has no entry.
+HARVESTS = {
+    "MINING": SourceKind.Mining,
+    "CHOPPIN": SourceKind.Choppin,
+    "CATCHING": SourceKind.Catching,
+}
+
+#: What the game appends to a critter's id for its shiny: opening a trap drops
+#: ``PlacedTraps[..][3] + "A"`` at the shiny rate.
+SHINY = "A"
+
+
+def harvests(nodes: SkillingNodeRepo, item: Namer, found: Found) -> None:
+    """The item each Mining, Choppin and Catching node yields when harvested.
+
+    **A node yields the item its own id names.** A Mining hit creates the drop
+    named by the node's animation, which is its id, and a Spelunking hit calls
+    ``DropSomething(AFKtarget, ...)``; the drop tables never list it, so no
+    other route has this row. A node whose id names no item yields nothing here.
+    Named by the node; the yield per hit depends on efficiency and carries no
+    chance.
+    """
+    for node in nodes.as_list:
+        kind = HARVESTS.get(str(node.skill))
+        if kind is None or not item(str(node.id))[0]:
+            continue
+        found[str(node.id)].append(
+            ItemSource(
+                kind=kind,
+                reference=str(node.id),
+                name=str(node.name),
+                named_by=SourceNamedBy.Row,
+                origin="SkillingNodeRepo",
+            )
+        )
+
+
+def trapping(critters: TrappingCritterRepo, item: Namer, found: Found) -> None:
+    """Every critter a trap catches, and its shiny.
+
+    Opening a trap drops the trapped critter, and at the shiny rate the
+    critter's id with `SHINY` appended. Named by the critter; the shiny rate
+    moves with the trap and the player's bonuses and carries no chance.
+    """
+    for critter in critters.as_list:
+        for caught in (str(critter.internal_name), str(critter.internal_name) + SHINY):
+            if not item(caught)[0]:
+                continue
+            found[caught].append(
+                ItemSource(
+                    kind=SourceKind.Trapping,
+                    reference=str(critter.internal_name),
+                    name=str(critter.display_name),
+                    named_by=SourceNamedBy.Row,
+                    origin="TrappingCritterRepo",
                 )
             )

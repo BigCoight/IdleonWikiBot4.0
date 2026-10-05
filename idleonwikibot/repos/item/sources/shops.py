@@ -1,5 +1,5 @@
 """Sources that are bought: the map vendors, the Gem Shop, the Flurbo and Skull
-shops, the weekly boss's shop and the task shops.
+shops, the weekly boss's shop, the task shops and Alchemy's Liquid Shop.
 
 A vendor is named by the map it stands on and the Gem Shop names its own
 entries. The token shops are one shop each, so the kind is the whole answer and
@@ -13,11 +13,14 @@ from typing import TYPE_CHECKING
 from idleonwikibot.models.enums.source_kind import SourceKind
 from idleonwikibot.models.enums.source_named_by import SourceNamedBy
 from idleonwikibot.models.item.item_source import ItemSource
-from idleonwikibot.repos.overrides import placeholder_names
+from idleonwikibot.repos.overrides import load, placeholder_names
 
 if TYPE_CHECKING:
     from idleonwikibot.repos.dungeons.dungeon_flurbo_shop_repo import (
         DungeonFlurboShopRepo,
+    )
+    from idleonwikibot.repos.dungeons.dungeon_keychain_bonus_repo import (
+        DungeonKeychainBonusRepo,
     )
     from idleonwikibot.repos.item.sources import Found, Namer
     from idleonwikibot.repos.item.vendor_repo import VendorRepo
@@ -25,6 +28,10 @@ if TYPE_CHECKING:
     from idleonwikibot.repos.misc.killroy_skull_shop_repo import KillroySkullShopRepo
     from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
     from idleonwikibot.repos.weeklyboss.weekly_boss_shop_repo import WeeklyBossShopRepo
+    from idleonwikibot.repos.world2.alchemy_liquid_shop_cost_repo import (
+        AlchemyLiquidShopCostRepo,
+    )
+    from idleonwikibot.repos.world2.alchemy_rules_repo import AlchemyShopRewardRepo
 
 #: The weekly boss shop's two halves. Only the second sells items -- the first is
 #: interface skins whose `internal_name` is `UImain_a` and not an item at all --
@@ -71,9 +78,39 @@ def gem_shop(gems: GemShopItemRepo, found: Found) -> None:
         )
 
 
-def flurbo_shop(flurbo: DungeonFlurboShopRepo | None, found: Found) -> None:
-    """Everything the dungeons' Flurbo Shop sells. None on a build without it."""
-    for row in flurbo.as_list if flurbo else []:
+def flurbo_shop(
+    flurbo: DungeonFlurboShopRepo | None,
+    keychains: DungeonKeychainBonusRepo | None,
+    found: Found,
+) -> None:
+    """Everything the dungeons' Flurbo Shop sells. None on a build without it.
+
+    **A keychain row is not an item.** The rows `overrides/tables/
+    flurbo_keychains.toml` lists (``Key0`` to ``Key3``) give a keychain drawn
+    from a tier, every keychain of the tier equally likely; their ids happen to
+    spell dungeon keys (``Key1`` is the Forest Villa Key), which the shop never
+    sells. Every other row gives the item its id names.
+    """
+    tiers = {int(one["index"]): int(one["tier"]) for one in load("flurbo_keychains")["entry"]}
+    members: dict[int, list[str]] = {}
+    for keychain in keychains.as_list if keychains else []:
+        if keychain.tier is not None:
+            members.setdefault(int(keychain.tier), []).append(str(keychain.name))
+    for index, row in enumerate(flurbo.as_list if flurbo else []):
+        if index in tiers:
+            drawn = members.get(tiers[index], [])
+            for drawn_one in drawn:
+                found[drawn_one].append(
+                    ItemSource(
+                        kind=SourceKind.FlurboShop,
+                        reference=str(row.int_id or ""),
+                        name=str(row.display_name),
+                        named_by=SourceNamedBy.Row,
+                        origin="DungeonFlurboShopRepo",
+                        chance=1 / len(drawn),
+                    )
+                )
+            continue
         item = str(row.int_id or "")
         if item:
             found[item].append(
@@ -144,3 +181,38 @@ def task_shop(shop_rows: TaskShopUpgradeRepo, world: Namer, found: Found) -> Non
                 origin="TaskShopUpgradeRepo",
             )
         )
+
+
+def liquid_shop(
+    rewards: AlchemyShopRewardRepo, purchases: AlchemyLiquidShopCostRepo, found: Found
+) -> None:
+    """Everything a Liquid Shop purchase gives, named by the shop's own title.
+
+    A random purchase gives one item of its roll at that item's odds
+    (`AlchemyShopReward.odds`); a fixed one gives its item, with its quantity
+    where the code states one. A purchase that raises a bonus gives no item and
+    has no reward row.
+    """
+    titles: dict[int, str] = {}
+    for purchase in purchases.as_list:
+        titles.setdefault(int(purchase.item), str(purchase.name))
+    for reward in rewards.as_list:
+        name = titles.get(int(reward.index), "")
+        named_by = SourceNamedBy.Row if name else SourceNamedBy.Unnamed
+        given = (
+            [(item, chance, None) for item, chance in reward.odds()]
+            if reward.steps
+            else [(reward.item, None, reward.quantity)] if reward.item else []
+        )
+        for item, chance, quantity in given:
+            found[str(item)].append(
+                ItemSource(
+                    kind=SourceKind.LiquidShop,
+                    reference=str(reward.index),
+                    name=name,
+                    named_by=named_by,
+                    origin="AlchemyShopRewardRepo",
+                    chance=chance,
+                    quantity=quantity,
+                )
+            )
