@@ -208,6 +208,10 @@
   "title": "Data:Minehead Notes"
  },
  {
+  "file": "Data_Minigames_Notes.wiki",
+  "title": "Data:Minigames Notes"
+ },
+ {
   "file": "Data_Multi_Meritocracy_Notes.wiki",
   "title": "Data:Multi Meritocracy Notes"
  },
@@ -634,6 +638,10 @@
  {
   "file": "Module_Minehead.lua",
   "title": "Module:Minehead"
+ },
+ {
+  "file": "Module_Minigames.lua",
+  "title": "Module:Minigames"
  },
  {
   "file": "Module_MultiMeritocracy.lua",

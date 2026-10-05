@@ -343,6 +343,7 @@ sends nothing.
 | `Module:LimitedSpecials/data.json` | none: drawn from the JSON |
 | `Module:Mechanics/data.json` | none: drawn from the JSON |
 | `Module:Minehead/data.json` | none: drawn from the JSON |
+| `Module:Minigames/data.json` | none: drawn from the JSON |
 | `Module:MultiMeritocracy/data.json` | none: drawn from the JSON |
 | `Module:NPC/data.json` | `NPCData` |
 | `Module:NPCDialogue/data.json` | `NPCDialogue` |

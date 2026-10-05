@@ -33,14 +33,15 @@ end
 
 -- A family bonus's curve, as every generated table writes one, in the
 -- per-level braces. lv is the class level past the one the bonus counts from.
+--
+-- Module:PerLevel writes the three kinds, so the row's level box (the class
+-- level) computes them; the bonus counts the level less `from`, its offset.
+local PerLevel = require('Module:PerLevel')
+
 local function curve(one)
     local x1, x2 = plain(one.x1), plain(one.x2)
-    if one.form == 'decay' then
-        return "'''{" .. x1 .. ' × lv ÷ (' .. x2 .. " + lv)}'''"
-    elseif one.form == 'decayMulti' then
-        return "'''{1 + " .. x1 .. ' × lv ÷ (' .. x2 .. " + lv)}'''"
-    elseif one.form == 'intervalAdd' then
-        return "'''{" .. x1 .. ' + 1 per ' .. x2 .. " lv}'''"
+    if one.form == 'decay' or one.form == 'decayMulti' or one.form == 'intervalAdd' then
+        return "'''" .. PerLevel.text({ kind = one.form, x1 = one.x1, x2 = one.x2, offset = -(one.from or 0) }) .. "'''"
     end
     return "'''(" .. x1 .. '/' .. x2 .. ' ' .. one.form .. ")'''"
 end
@@ -86,7 +87,10 @@ function p.arcaneCrystal(frame)
         } }
         before = one.kills
     end
-    return T.draw(frame, { name = 'arcaneCrystal', notes = reader(), class = 'wikitable mw-collapsible',
+    -- Any kill count, past the listed steps too, from the bot's formula.
+    local box = data.arcaneCrystalFormula and T.atLevel({ name = 'arcaneCrystal', label = 'Kills', min = 0,
+        outputs = { { label = 'Bonus', formula = data.arcaneCrystalFormula } } }) or ''
+    return box .. T.draw(frame, { name = 'arcaneCrystal', notes = reader(), class = 'wikitable mw-collapsible',
         caption = frame.args.caption or 'Required Kills To Level Up Bonus', rows = rows, columns = {
             { id = 'bonus', head = 'Bonus' }, { id = 'diff', head = 'Kills Diff.' }, { id = 'total', head = 'Total Kills' } } })
 end

@@ -36,7 +36,7 @@ and <code><nowiki><td></nowiki></code> do not care where they sit, which is why
 <td>{{{UnlockLevel|}}}</td>
 <td>{{#if:{{#cargo_query:tables=TomeNotes|fields=Display|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Display LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}|{{#cargo_query:tables=TomeNotes|fields=Display|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Display LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}|{{{Name|}}}}}</td>
 <td>{{Numdisplay|{{{KeyQuantity|}}}}}</td>
-<td>{{{TotalValue|}}}</td>
+<td>{{{TotalValue|}}}{{#invoke:Tome|points|{{{NameKey|}}}}}</td>
 <td>{{{ScalingId|}}}{{#if:{{{Scaling|}}}|&#32;<small>({{{Scaling}}})</small>}}</td>
 <td>{{#cargo_query:tables=TomeNotes|fields=Note|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Note LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}{{#if:{{#cargo_query:tables=TomeNotes|fields=Source|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Source LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}|<br/><small>'''Source''': {{#cargo_query:tables=TomeNotes|fields=Source|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Source LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}</small>}}</td>
 </tr>}}</includeonly>

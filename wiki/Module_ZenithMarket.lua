@@ -17,13 +17,17 @@ function p.purchases(frame)
     local notes = T.notes('Data:Zenith Market Notes')
     local rows = {}
     for _, one in ipairs(data.purchases) do
-        local multi = string.format('%.10g', 1 + one.perLevel / 100)
-        rows[#rows + 1] = { key = T.name(one.name), cells = {
+        -- { is the bonus per level, } the bonus as a multiplier, both computed by
+        -- the row's level box.
+        rows[#rows + 1] = { key = T.name(one.name), maxLevel = one.maxLevel, cells = {
             name = T.name(one.name),
-            bonus = T.text(one.text, { ['{'] = string.format('%.10g', one.perLevel), ['}'] = multi }),
+            bonus = T.text(one.text, { ['{'] = T.perLevel(one.perLevel),
+                ['}'] = '(1 + ' .. T.perLevel(one.perLevel / 100) .. ')' }),
             max = T.amount(one.maxLevel),
             cost = T.amount(one.unlockCost),
-            total = T.amount(one.costToMax),
+            -- Typed a level, the cost from it: the bot's formula.
+            total = one.costFormula and T.costs({ formula = one.costFormula, max = one.maxLevel,
+                today = T.amount(one.costToMax) }) or T.amount(one.costToMax),
         } }
     end
     return T.draw(frame, { name = 'purchases', notes = notes, caption = frame.args.caption,

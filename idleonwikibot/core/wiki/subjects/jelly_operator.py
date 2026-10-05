@@ -34,6 +34,9 @@ import json
 from fractions import Fraction
 from typing import Any
 
+from idleonwikibot.core.wiki.cost_formula import check
+from idleonwikibot.core.wiki.cost_formula import geometric as cost_geometric
+from idleonwikibot.core.wiki.cost_formula import number as formula_number
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import (
     JSON_MODEL,
@@ -175,6 +178,9 @@ def _upgrade(
         "firstCost": price(first) if first is not None else None,
         "costMultiplier": whole(growth),
         "costToMax": price(total) if total is not None else None,
+        # The next level at level L, before discounts: the first level's price x
+        # growth^L, as the game's jelly UpgCost.
+        "costFormula": cost_geometric(float(first), growth) if first is not None else None,
     }
     if cell:
         upgrade["cell"] = cell
@@ -271,6 +277,11 @@ def cell_level_rows(rules: JellyRules) -> list[dict[str, Any]]:
     return rows
 
 
+def cell_damage_formula(rules: JellyRules) -> str:
+    """A cell's damage bonus at level ``L``: ``L × 100 ÷ divisor``."""
+    return check(f"L * 100 / {formula_number(float(rules.level_damage_divisor))}")
+
+
 def jelly_operator_data(source: Source, version: str) -> DataPage:
     """The Jelly Operator's upgrades, obstructions and cells."""
     rules = source.repo(JellyRulesRepo).get(ONLY)
@@ -281,6 +292,10 @@ def jelly_operator_data(source: Source, version: str) -> DataPage:
             "obstructions": obstruction_rows(source, rules),
             "cells": cell_rows(source, rules),
             "cellLevels": cell_level_rows(rules),
+            # Any level, past the drawn ones: the EXP a cell at level L needs to
+            # reach the next, and its damage bonus.
+            "cellExpFormula": cost_geometric(float(rules.exp_base), float(rules.exp_growth)),
+            "cellDamageFormula": cell_damage_formula(rules),
         }
     return DataPage(
         title="Module:JellyOperator/data.json",

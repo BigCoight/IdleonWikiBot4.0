@@ -18,6 +18,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from idleonwikibot.core.wiki.cost_formula import check
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.repos.misc.arcane_crystal_step_repo import ArcaneCrystalStepRepo
@@ -74,6 +75,18 @@ def _masters(source: Source) -> list[dict[str, Any]]:
     return out
 
 
+#: The game's ``getLOG`` and ``Log2`` of the kills, as the formula language writes them.
+_LOG10 = "(log(max(L, 1)) / 2.30259)"
+_LOG2 = "(log(max(L, 1)) / log(2))"
+
+#: The crystal's multiplier at ``L`` kills on its map: 1 plus ``ArcaneMapMulti`` in
+#: hundredths, before the cap a talent and an Arcane upgrade set.
+ARCANE_CRYSTAL_FORMULA = check(
+    f"1 + ifless(L, 1, 0, (2 * max(0, {_LOG10} - 3.5) + max(0, {_LOG2} - 12)) * ({_LOG10} / 2.5)"
+    f" + min(2, L / 1000) + max(5 * ({_LOG10} - 5), 0)) / 100"
+)
+
+
 def classes_data(source: Source, version: str) -> DataPage:
     """The family bonuses, their breakpoints, the Arcane Cultist's crystal and the master class tasks."""
     family = _family(source)
@@ -85,6 +98,7 @@ def classes_data(source: Source, version: str) -> DataPage:
             {"multiplier": one.multiplier, "kills": one.kills_required}
             for one in source.repo(ArcaneCrystalStepRepo).as_list
         ],
+        "arcaneCrystalFormula": ARCANE_CRYSTAL_FORMULA,
         "masters": _masters(source),
     }
     return DataPage(

@@ -104,6 +104,12 @@ function p.battles(frame)
     return out
 end
 
+-- Typed a level, the essence it costs: the bot's formula, before discounts.
+local function costs(one, today)
+    if not one.costFormula then return today end
+    return T.costs({ formula = one.costFormula, max = one.maxLevel, today = today, note = 'Before discounts.' })
+end
+
 function p.upgrades(frame)
     local colour = colourOf(frame)
     if colour == nil then return notColour(frame) end
@@ -113,15 +119,15 @@ function p.upgrades(frame)
     for _, one in ipairs(data.upgrades) do
         if one.colour == colour then
             count = count + 1
-            rows[#rows + 1] = { key = one.name, cells = {
+            rows[#rows + 1] = { key = one.name, maxLevel = one.maxLevel, cells = {
                 image = '[[File:Summoning_Upgrade_' .. shown.letter .. ' ' .. count .. '.png|link=]]',
                 name = one.name,
                 -- } is the bonus as a discount where the board draws it as one.
                 description = T.text(T.withoutTotals(one.text), { ['{'] = T.perLevel(one.perLevel),
                     ['}'] = one.discount and ('100 × (1 − 1 ÷ (1 + ' .. T.perLevel(one.perLevel) .. ' ÷ 100))') or nil }),
                 -- An upgrade with one level is bought once: its increment is never used.
-                cost = "'''Base Cost:''' " .. T.amount(one.cost) .. (one.maxLevel == 1 and '' or
-                    ("<br>'''Increment:''' " .. string.format('%.10g', one.costExponent) .. 'x')),
+                cost = costs(one, "'''Base Cost:''' " .. T.amount(one.cost) .. (one.maxLevel == 1 and '' or
+                    ("<br>'''Increment:''' " .. string.format('%.10g', one.costExponent) .. 'x'))),
                 max = one.maxLevel and T.amount(one.maxLevel) or '&mdash;',
             } }
         end

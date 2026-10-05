@@ -1,4 +1,8 @@
-"""``Module:Gemshop/data.json``: what the gem shop sells, one row each."""
+"""``Module:Gemshop/data.json``: what the gem shop sells, one row each.
+
+A purchase whose price climbs carries ``costFormula``: the price of the next
+purchase with ``L`` bought, in the calculator gadget's language.
+"""
 
 from __future__ import annotations
 
@@ -6,6 +10,7 @@ import json
 import string
 from typing import Any
 
+from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.card_pack import pack_summary
 from idleonwikibot.core.wiki.subjects.shared import (
@@ -94,7 +99,15 @@ def gem_shop_rows(source: Source) -> list[dict[str, Any]]:
                 "no": whole(one.purchase_index),
             }
         )
+        if one.cost is not None and one.cost_increment:
+            rows[-1]["costFormula"] = cost_formula(float(one.cost), float(one.cost_increment))
     return rows
+
+
+def cost_formula(cost: float, step: float) -> str:
+    """The price of the next purchase with ``L`` bought: the game's ``GemCost``,
+    ``round(L × step + cost)``, in the calculator gadget's language."""
+    return check(f"jsround(L * {number(step)} + {number(cost)})")
 
 
 def _described(source: Source, item: str, text: str) -> str:

@@ -13,6 +13,9 @@ left out, for the editors' notes.
 (`BreedingUpgradeEffectRepo`), the bonus at its max level, the Breeding level
 it opens at, and what every level costs in all, in Dead DNA and in its meal:
 level ``L`` costs ``base * (1 + L) * scale ** L`` of each (``PetUpgCostREAL``).
+``effectText`` is the game's line with its ``}`` mark. ``curve`` is the bonus by
+level in Module:PerLevel's shape, for a level box to fill. ``bonusFormula`` is
+used in its place for a ``power`` bonus, which has no curve.
 """
 
 from __future__ import annotations
@@ -20,6 +23,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
+from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import figure, per_level
 from idleonwikibot.models.types import GameText
@@ -82,6 +86,24 @@ def bonus_text(effect: BreedingUpgradeEffect) -> str:
     return "{ceil(" + figure(effect.scale) + " × level^" + figure(effect.power or 1) + ")}"
 
 
+def bonus_curve(effect: BreedingUpgradeEffect) -> dict[str, Any] | None:
+    """The bonus by level as Module:PerLevel's curve, filling the ``}`` mark:
+    ``scale × level``, or ``1 + scale × level``. None for ``power``, which has no curve."""
+    if effect.kind == "linear":
+        return {"kind": "add", "per": effect.scale}
+    if effect.kind == "one_plus":
+        return {"kind": "add", "per": effect.scale, "base": 1}
+    return None
+
+
+def bonus_formula(effect: BreedingUpgradeEffect) -> str | None:
+    """A ``power`` bonus at level ``L``, ``ceil(scale × L^power)``, in the calculator
+    gadget's language; None for a kind with a curve."""
+    if effect.kind != "power":
+        return None
+    return check(f"ceil({number(effect.scale)} * pow(L, {number(float(effect.power or 1))}))")
+
+
 def meal_of(one: BreedingUpgrade) -> int | None:
     """The meal an upgrade is paid in, by index; None for ``Blank``, none."""
     try:
@@ -92,6 +114,12 @@ def meal_of(one: BreedingUpgrade) -> int | None:
 
 def total_cost(base: float, scale: float, most: int) -> float:
     return sum(base * (1 + level) * scale**level for level in range(most))
+
+
+def cost_formula(base: float, scale: float) -> str:
+    """The cost of the next level at level ``L``, in one currency: the game's
+    ``PetUpgCostREAL``, ``base × (1 + L) × scale^L``, in the calculator gadget's language."""
+    return check(f"{number(base)} * (1 + L) * pow({number(scale)}, L)")
 
 
 def upgrade_row(one: BreedingUpgrade, effect: BreedingUpgradeEffect, meals: list[str],
@@ -105,11 +133,19 @@ def upgrade_row(one: BreedingUpgrade, effect: BreedingUpgradeEffect, meals: list
         # The game writes `_` for an upgrade with no effect line (No Upgrade Selected).
         "effect": said(one.boost_effect).strip().replace("}", bonus_text(effect)),
         "atMax": bonus_at(effect, most),
+        "effectText": said(one.boost_effect).strip(),
         "dna": total_cost(float(one.base_mat_cost), float(one.cost_mat_scale), most),
+        "dnaCostFormula": cost_formula(float(one.base_mat_cost), float(one.cost_mat_scale)),
     }
+    curve, formula = bonus_curve(effect), bonus_formula(effect)
+    if curve is not None:
+        row["curve"] = curve
+    if formula is not None:
+        row["bonusFormula"] = formula
     if meal_index is not None:
         row["meal"] = meals[meal_index]
         row["mealCost"] = total_cost(float(one.base_cost), float(one.cost_scale), most)
+        row["mealCostFormula"] = cost_formula(float(one.base_cost), float(one.cost_scale))
     if effect.achievement is not None:
         times = min(effect.most or 1, 1 + (effect.step or 0))
         row["achievement"] = {"name": achievements.get(effect.achievement, ""), "times": times,

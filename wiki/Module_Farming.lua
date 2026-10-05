@@ -179,12 +179,20 @@ function p.market(frame)
             if market == 'day' then cost = cost .. ' {{Icons|FarmCrop' .. string.format('%d', one.cropId) .. '|20}}' end
             lines[#lines + 1] = cost
             if one.maxLevel > 1 then lines[#lines + 1] = "'''Increment:''' " .. figure(one.costExponent) .. 'x/Lvl' end
+            -- Typed a level, its costs from the bot's formula, before the Emperor's and
+            -- the Exotic Market's cuts. The Day Market's crop changes with the level,
+            -- so it shows the next level's count only.
+            if one.costFormula and one.maxLevel > 1 then
+                lines[#lines + 1] = T.costs({ formula = one.costFormula, max = one.maxLevel,
+                    lines = market == 'day' and { { 'Next Level', 'next' } } or nil,
+                    unit = market == 'day' and ' crops' or nil })
+            end
             if market == 'day' then
                 lines[#lines + 1] = 'Next Crop To Upgrade Every ' .. string.format('%d', math.ceil(1 / one.cropIdIncrement - 1e-9)) .. ' Lvl'
             end
             lines[#lines + 1] = one.cropsFound > 0 and ("'''Find " .. string.format('%d', one.cropsFound) .. " Crops in Total to Unlock'''")
                 or "'''Initially unlocked'''"
-            rows[#rows + 1] = { key = one.name, cells = { card = table.concat(lines, '<br>') } }
+            rows[#rows + 1] = { key = one.name, maxLevel = one.maxLevel, cells = { card = table.concat(lines, '<br>') } }
         end
     end
     return T.draw(frame, { name = 'market', notes = reader(), form = 'table', style = 'text-align:center', perRow = 4, head = false,

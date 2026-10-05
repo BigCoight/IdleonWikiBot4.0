@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from idleonwikibot.core.wiki.cost_formula import check
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import (
     JSON_MODEL,
@@ -132,6 +133,12 @@ def prime(source: Source) -> list[dict[str, Any]]:
     ]
 
 
+#: Killroy Prime's percent at ``L`` total kills (the game's ``KillroyDMG``), and the
+#: damage it adds, which counts the percent up to 200.
+PRIME_FORMULA = check("floor(pow(L, 0.4))")
+PRIME_DAMAGE_FORMULA = check("min(2, floor(pow(L, 0.4)) / 100)")
+
+
 def killroy_data(source: Source, version: str) -> DataPage:
     """Killroy's Skull Shop, room upgrades and Killroy Prime."""
     payload = {
@@ -139,6 +146,8 @@ def killroy_data(source: Source, version: str) -> DataPage:
         "shop": shop(source),
         "rooms": rooms(source),
         "prime": prime(source),
+        "primeFormula": PRIME_FORMULA,
+        "primeDamageFormula": PRIME_DAMAGE_FORMULA,
     }
     return DataPage(
         title="Module:Killroy/data.json",

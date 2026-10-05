@@ -2,8 +2,10 @@
 
 - **Upgrades** (`VaultUpgradeRepo`): each upgrade in the game's order, with its
   two lines of text, amount per level, highest level, the upgrades it needs
-  bought first, its base cost, cost growth per level and total cost, and from the
-  game's code the Vault Mastery that boosts it and any extra levels its bonus has.
+  bought first, its base cost and cost growth per level, the cost of a level as
+  a formula on ``L`` (``costFormula``, in the calculator gadget's language) and
+  the total cost summed from it, and from the game's code the Vault Mastery
+  that boosts it and any extra levels its bonus has.
 - **Glimbo** (`MineheadGlimboTradeRepo`): each of Glimbo's trades: the item it
   takes, the vault upgrade whose most levels it raises, and whether that raise
   is doubled by the Glimbo VIP Pass (``bogo``).
@@ -13,6 +15,7 @@ from __future__ import annotations
 
 import json
 
+from idleonwikibot.core.wiki.cost_formula import level_plus, total
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.misc.tiered_upgrade import VaultUpgrade
@@ -27,16 +30,22 @@ def said(text: object) -> str:
     return raw.replace("_", " ")
 
 
-def total_cost(one: VaultUpgrade) -> float | None:
-    """Every level's cost summed, before discounts: the game's ``VaultUpgCost``.
+def cost_formula(one: VaultUpgrade) -> str | None:
+    """The cost of the next level at level ``L``, before discounts: the game's ``VaultUpgCost``.
 
     Level ``L`` costs ``L + (base + L) * scaling ** L``, times the upgrade's
-    position multiplier; the discounts that follow are the player's own.
+    position multiplier; the discounts that follow are the player's own. None
+    where the game gives the upgrade no position multiplier.
     """
     if one.cost_multiplier is None:
         return None
-    levels = range(int(one.max_level))
-    return sum(level + (one.base_cost + level) * one.cost_scaling**level for level in levels) * one.cost_multiplier
+    return level_plus(float(one.base_cost), float(one.cost_scaling), float(one.cost_multiplier))
+
+
+def total_cost(one: VaultUpgrade) -> float | None:
+    """Every level's cost summed, before discounts: :func:`cost_formula` from 0 to the most."""
+    formula = cost_formula(one)
+    return total(formula, 0, int(one.max_level)) if formula else None
 
 
 def upgrade_vault_data(source: Source, version: str) -> DataPage:
@@ -54,6 +63,7 @@ def upgrade_vault_data(source: Source, version: str) -> DataPage:
                 "requires": one.unlock_requirement,
                 "baseCost": one.base_cost,
                 "costScaling": one.cost_scaling,
+                "costFormula": cost_formula(one),
                 "totalCost": total_cost(one),
                 "mastery": one.mastery,
                 "extraLevels": one.extra_levels,

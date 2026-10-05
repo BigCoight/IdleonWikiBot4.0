@@ -192,7 +192,10 @@ end
 local function purchase_text(one)
     local per = (string.format('%.10g', one.bonusPerPurchase))
     local text = one.text:gsub('}', function() return table.concat(one.fills or {}, ' / ') end)
-    text = text:gsub('{', function() return '{' .. per .. ' per level}' end)
+    -- Module:PerLevel's fill: the row's level box (purchases made) computes it.
+    text = text:gsub('{', function()
+        return require('Module:PerLevel').text({ kind = 'add', per = one.bonusPerPurchase })
+    end)
     text = text:gsub('%s+', ' ')
     return Autolink.text({ args = { text } })
 end
@@ -214,7 +217,7 @@ function p.shop(frame)
             needs = "<br><small>''Requires [[#" .. one.requiredTask .. '|' .. one.requiredTask .. ']] tier ' ..
                 amount(one.requiredTier) .. ", one more for each purchase''</small>"
         end
-        rows[#rows + 1] = { key = one.position + 1, cells = {
+        rows[#rows + 1] = { key = one.position + 1, maxLevel = one.maxPurchases, cells = {
             image = image ~= '' and ('[[File:' .. image .. '.png|50px|link=]]') or '',
             text = purchase_text(one) .. needs,
             cost = '[[File:' .. WORLDS[world.world] .. ' Merit.png|20px|link=]] ' .. amount(one.cost),

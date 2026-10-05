@@ -30,7 +30,9 @@ local function draw(frame, list, name, picture)
         rows[#rows + 1] = { key = one.name, cells = {
             image = '[[File:' .. picture .. at .. '.png|link=]]',
             name = one.name,
-            effect = T.text(one.text, fill),
+            -- Typed a level, its cost follows: the bot's formula, before discounts.
+            effect = T.text(one.text, fill) .. (one.costFormula and
+                T.costs({ formula = one.costFormula, note = 'Before discounts.' }) or ''),
         } }
     end
     return T.draw(frame, { name = name, notes = notes, caption = frame.args.caption,

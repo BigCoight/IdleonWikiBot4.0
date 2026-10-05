@@ -304,8 +304,18 @@ function p.showdowns(frame)
         rows[#rows + 1] = { key = row.showdown, cells = { showdown = amount(row.showdown), health = amount(row.health),
             reward = row.reward or '&mdash;' } }
     end
-    return T.draw(frame, { name = 'showdowns', class = 'wikitable mw-collapsible mw-collapsed',
-        caption = string.format('The first %s showdowns', #showdowns.rows), rows = rows, columns = {
+    -- Any showdown from the bot's formulas, past the listed rows too.
+    local box = ''
+    if showdowns.healthFormula and showdowns.rewardFormula and showdowns.rewards then
+        local rewards = {}
+        for _, one in ipairs(showdowns.rewards) do rewards[#rewards + 1] = one or '' end
+        box = T.atLevel({ name = 'showdowns', label = 'Showdown', outputs = {
+            { label = 'Health', formula = showdowns.healthFormula },
+            { label = 'Reward', formula = showdowns.rewardFormula, format = 'pick', choices = rewards } } })
+    end
+    -- #rows is 0 on mw.loadJsonData's read-only table: the rows drawn are counted.
+    return box .. T.draw(frame, { name = 'showdowns', class = 'wikitable mw-collapsible mw-collapsed',
+        caption = string.format('The first %d showdowns', #rows), rows = rows, columns = {
             { id = 'showdown', head = 'Showdown' }, { id = 'health', head = 'Health' }, { id = 'reward', head = 'Reward' } } })
 end
 

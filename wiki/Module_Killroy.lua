@@ -273,8 +273,14 @@ function p.prime(frame)
         end
         rows[#rows + 1] = { key = step.kills, cells = { kills = count(step.kills), multiplier = shown } }
     end
+    -- Any total of kills, past the listed steps too, from the bot's formulas: the
+    -- multiplier the Rift prints and the one damage takes.
+    local box = (data.primeFormula and data.primeDamageFormula) and T.atLevel({ name = 'prime',
+        label = 'Total Kills', min = 0, outputs = {
+            { label = 'Multiplier', formula = '1 + (' .. data.primeFormula .. ') / 100' },
+            { label = 'Damage takes', formula = '1 + ' .. data.primeDamageFormula } } }) or ''
     -- Five steps to a row, each its kills and multiplier: it stays a table.
-    local out = { T.draw(frame, { class = 'wikitable mw-collapsible', head = false, perRow = per,
+    local out = { box .. T.draw(frame, { class = 'wikitable mw-collapsible', head = false, perRow = per,
         caption = (caption and caption.text) or 'Damage Multiplier For Total Kills',
         columns = { { id = 'kills' }, { id = 'multiplier' } }, rows = rows }) }
     if capped then

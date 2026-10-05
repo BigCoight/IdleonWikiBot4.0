@@ -107,12 +107,28 @@ local function units(frame, list)
             { id = 'level', head = 'Level' }, { id = 'unit', head = 'Unit' }, { id = 'world', head = 'World' } } })
 end
 
+-- A fill the bot wrote as per-level notation ({4 per level}, {1 + 0.04 per level})
+-- becomes Module:PerLevel's span, so the row's level box computes it. Only these
+-- two forms are the bot's; any other text is left as it is.
+local PerLevel = require('Module:PerLevel')
+local NUMBER = '(%-?%d+%.?%d*)'
+
+local function computed(text)
+    text = text:gsub('{' .. NUMBER .. ' %+ ' .. NUMBER .. ' per level}', function(base, per)
+        return PerLevel.text({ kind = 'add', per = tonumber(per), base = tonumber(base) })
+    end)
+    text = text:gsub('{' .. NUMBER .. ' per level}', function(per)
+        return PerLevel.text({ kind = 'add', per = tonumber(per) })
+    end)
+    return text
+end
+
 -- The Bonus cell: the bot's filled text, what its values follow in small
 -- type, and Kingdom Sovereignty's recruits. `{4 per level}` is the level times
 -- 4; a line under it names another upgrade a value follows.
 local function bonus(frame, row)
     if row.bonus == nil then return said(row.description) end
-    local out = lines(row.bonus)
+    local out = computed(lines(row.bonus))
     if row.explain then
         local small = {}
         for _, one in ipairs(row.explain) do small[#small + 1] = one end
@@ -130,11 +146,16 @@ function p.table(frame)
     for _, row in ipairs(data.upgrades) do
         if row.shelf ~= nil then
             local shelf = tostring(row.shelf)
-            rows[#rows + 1] = { key = tostring(row.name), cells = {
+            -- The game writes 999999 for no highest level: such a box has no cap.
+            local most = row.maxLevel and row.maxLevel < 99999 and row.maxLevel or nil
+            rows[#rows + 1] = { key = tostring(row.name), maxLevel = most, cells = {
                 shelf = shelf, image = '[[File:Royal Armory Upgrade ' .. shelf .. '.png|link=]]',
                 name = "'''" .. tostring(row.name) .. "'''", bonus = bonus(frame, row), resource = resource(row.resource),
                 requires = amount(row.requires), max = amount(row.maxLevel), first = amount(row.firstCost),
-                scaling = amount(row.costScaling), toMax = amount(row.costToMax),
+                scaling = amount(row.costScaling),
+                -- Typed a level, the cost from it: the bot's formula, before discounts.
+                toMax = row.costFormula and T.costs({ formula = row.costFormula, max = most,
+                    today = amount(row.costToMax), note = 'Before discounts.' }) or amount(row.costToMax),
             } }
         end
     end

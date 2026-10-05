@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import json
+import math
 from collections.abc import Callable
 from typing import Any
+
+import pytest
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
@@ -65,8 +68,15 @@ def test_the_atoms_cost_to_the_cap_the_game_computes(extracted: Callable[[str], 
     assert page["available"] == 11
     assert [one["feature"] for one in page["opens"]] == ["Compass", "Compass", "Jelly Operation", "Minehead", "Sushi Station"]
     hydrogen = page["atoms"][0]
-    # (2 + 1 * level) * 1.35 ** level summed over levels 0 to 69; the wiki summed to 50: 452014374.
-    assert hydrogen["totalCost"] == sum((2 + level) * 1.35**level for level in range(70))
+    # (2 + 1 * level) * 1.35 ** level over levels 0 to 69, each price floored below a
+    # million as AtomCost floors it: the unfloored sum overstates it by about 19.
+    priced = [(2 + level) * 1.35**level for level in range(70)]
+    game = 0.0
+    for price in priced:
+        game += math.floor(price) if price < 1e6 else price
+    assert hydrogen["totalCost"] == pytest.approx(game, rel=1e-15)
+    assert sum(priced) - hydrogen["totalCost"] > 10
+    # The wiki summed to 50, unfloored: 452014374.
     assert int(sum((2 + level) * 1.35**level for level in range(50))) == 452014374
 
 

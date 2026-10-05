@@ -41,6 +41,21 @@ function p.store(frame)
     return frame:preprocess(table.concat(out, '\n'))
 end
 
+-- A line's points at a quantity, for Template:TomeTable/row: a box for how much
+-- of the line's metric the player has, and the points the Tome gives for it,
+-- from the bot's formula (the game's TomePTS).
+function p.points(frame)
+    local key = frame.args[1]
+    for _, one in ipairs(data.lines) do
+        if one.nameKey == key and one.pointsFormula then
+            return T.levelGroup({ name = 'tome' .. tostring(one.position), minLevel = 0, digits = 8,
+                placeholder = 'Qty', body = T.costs({ formula = one.pointsFormula, format = 'full',
+                    lines = { { 'Points', 'next' } } }) })
+        end
+    end
+    return ''
+end
+
 function p.count()
     -- `#data.lines` is 0, not the count. mw.loadJsonData hands back a
     -- read-only proxy whose length operator is not implemented; `ipairs`

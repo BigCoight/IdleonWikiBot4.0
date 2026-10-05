@@ -163,6 +163,115 @@ ARCADE_COST = rules_fact(
     "arcade_cost_rule", "DungeonCalc", ("ArcadeCost",),
     "an arcade bonus's cost in balls by its level",
 )
+SUMMONING_COSTS = rules_fact(
+    "summoning_cost_rules", "Summoning",
+    ("VaultUpgCost", "GrimoireUpgCost", "UpgCost", "OwlCost", "RooCost", "RooCost_T"),
+    "the cost of an upgrade's next level in the Upgrade Vault, the Grimoire, Summoning, Orion's and Poppy's",
+)
+BUBBA_COST = rules_fact(
+    "bubba_cost_rule", "Bubbastuff", ("UpgCost",),
+    "a Bubba upgrade's cost by its level and position",
+)
+ATOM_COST = rules_fact(
+    "atom_cost_rule", "AtomCollider", ("AtomCost",),
+    "an atom's cost by its level",
+)
+ARMORY_COST = rules_fact(
+    "armory_cost_rule", "RoyalG", ("ArmoryUpgCost",),
+    "a Royal Armory upgrade's cost by its level and shelf",
+)
+SPELUNKING_COST = rules_fact(
+    "spelunking_cost_rule", "Spelunk", ("ShopUpgCost",),
+    "a spelunking shop upgrade's cost by its level and place",
+)
+CLAMWORKS_COST = rules_fact(
+    "clamworks_cost_rules", "Thingies", ("Clam_Cost", "Clam_PearlUpgReq"),
+    "a Clamworks upgrade's cost by its level and the promotion",
+)
+DUNGEON_ITEM_COST = rules_fact(
+    "dungeon_item_cost_rule", "DungeonCalc", ("RngUpgCost",),
+    "a dungeon RNG item's upgrade cost by its level and rarity",
+)
+SNEAKING_COST = rules_fact(
+    "sneaking_cost_rule", "Ninja", ("JadeUpgCost",),
+    "a Ninja Knowledge upgrade's cost by its level and position",
+)
+BREEDING_COST = rules_fact(
+    "breeding_cost_rule", "Breeding", ("PetUpgCostREAL",),
+    "a Breeding upgrade's cost in DNA or its meal by its level",
+)
+MINIGAME_COSTS = rules_fact(
+    "minigame_cost_rules", "Thingies", ("HoopsUpgCost", "DartsUpgCost"),
+    "a Hoops or Darts upgrade's cost in points by its level",
+)
+def read_gem_cost(root: Node, source: bytes) -> Record:
+    """``GemCost``: a gem shop purchase's price, as the shop draws and charges it.
+
+    ``Math.round(GemItemsPurchased[info[4]] * info[7] + info[3])``, ``info``
+    the purchase's ``MTXinfo`` row (``this._PurchaseInfoList``): its count
+    slot, increment and base cost. The shop writes it three times, the same
+    expression each time.
+
+    Raises:
+        FactNotFound: If no expression, or two different ones, match.
+    """
+    cost = sub_expression(
+        root, source, "a gem purchase's price",
+        "^Math[.]round[(].*GemItemsPurchased.*_PurchaseInfoList.4.*_PurchaseInfoList.7.*_PurchaseInfoList.3",
+    )
+    return {"block": "", "rules": {"GemCost": {"inputs": [], "statements": [], "expression": cost}}}
+
+
+GEM_COST = Fact(
+    name="gem_cost_rule",
+    block=None,
+    about="a gem shop purchase's price by how many were bought",
+    read=read_gem_cost,
+)
+CORAL_COSTS = rules_fact(
+    "coral_cost_rules", "Thingies", ("ReefCost", "CoralKidUpgCost"),
+    "a coral's and a Coral Kid upgrade's cost by its level",
+)
+MEASUREMENT_COST = rules_fact(
+    "measurement_cost_rule", "Holes", ("MeasurementCost",),
+    "a Caverns measurement's cost by its level and position",
+)
+CAVERNS_SHOP_COSTS = rules_fact(
+    "caverns_shop_cost_rules", "Holes2", ("Cost_FountainUPG", "Cglunko_upgCost"),
+    "a Fountain or Cove upgrade's cost by its level",
+)
+MARKET_COST = rules_fact(
+    "market_cost_rule", "FarmingStuffs", ("MarketCostQTY",),
+    "a Day or Night Market upgrade's cost by its level",
+)
+COMPASS_COST = rules_fact(
+    "compass_cost_rule", "Windwalker", ("CompassUpgCost",),
+    "a Compass upgrade's cost by its level",
+)
+SUSHI_COST = rules_fact(
+    "sushi_cost_rule", "SushiStuff", ("UpgCost",),
+    "a Sushi Station upgrade's cost by its level and place",
+)
+JELLY_COST = rules_fact(
+    "jelly_cost_rule", "JellyOperation", ("UpgCost",),
+    "a Jelly Operator upgrade's cost by its level and place",
+)
+MINEHEAD_COST = rules_fact(
+    "minehead_cost_rule", "Minehead", ("UpgCost",),
+    "a Minehead upgrade's cost by its level and place",
+)
+TOME_POINTS = rules_fact(
+    "tome_points_rules", "Summoning", ("TomePCT", "TomePTS"),
+    "a Tome line's share and points by the player's quantity",
+)
+PALETTE_LEVEL_UP = rules_fact(
+    "palette_level_up_rule", "GamingStatType", ("LVupChance",),
+    "a Palette colour's chance to level up by its level",
+)
+ARCANE_COST = rules_fact(
+    "arcane_cost_rule", "ArcaneType", ("ArcaneUpgCost",),
+    "a Tesseract upgrade's cost by its level and position",
+)
 FLAG_RULES = rules_fact(
     "flag_rules", "WorkbenchStuff", ("FlagReq",),
     "a Construction board slot's flag requirement by its slot",
@@ -461,6 +570,28 @@ TABLE_RULES: tuple[Fact, ...] = (
     POST_OFFICE_RULES,
     DUNGEON_PARTY,
     ARCADE_COST,
+    SUMMONING_COSTS,
+    BUBBA_COST,
+    ATOM_COST,
+    ARMORY_COST,
+    SPELUNKING_COST,
+    CLAMWORKS_COST,
+    DUNGEON_ITEM_COST,
+    SNEAKING_COST,
+    BREEDING_COST,
+    MINIGAME_COSTS,
+    PALETTE_LEVEL_UP,
+    GEM_COST,
+    TOME_POINTS,
+    CORAL_COSTS,
+    MEASUREMENT_COST,
+    CAVERNS_SHOP_COSTS,
+    MARKET_COST,
+    COMPASS_COST,
+    SUSHI_COST,
+    JELLY_COST,
+    MINEHEAD_COST,
+    ARCANE_COST,
     FLAG_RULES,
     WORSHIP_MOB_RULES,
     RIFT_RULES,

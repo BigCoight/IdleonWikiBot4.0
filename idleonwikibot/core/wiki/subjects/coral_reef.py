@@ -23,6 +23,7 @@ import json
 import re
 from typing import Any
 
+from idleonwikibot.core.wiki.cost_formula import geometric
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import (
     JSON_MODEL,
@@ -82,6 +83,14 @@ def kid_rules(rules: CoralRules | None, index: int) -> dict[str, Any]:
     }
 
 
+def _with_cost(row: dict[str, Any]) -> dict[str, Any]:
+    """A Coral Kid upgrade with ``costFormula``, ``cost × growth^L`` (the game's
+    ``CoralKidUpgCost``), where its cost is known."""
+    if row.get("cost") is not None and row.get("costGrowth") is not None:
+        row["costFormula"] = geometric(float(row["cost"]), float(row["costGrowth"]))
+    return row
+
+
 def _corals(source: Source) -> list[dict[str, Any]]:
     fills = source.repo(CoralReefFillRepo).as_list
     out = []
@@ -92,6 +101,7 @@ def _corals(source: Source) -> list[dict[str, Any]]:
         row: dict[str, Any] = {
             "index": at, "text": text, "maxLevel": one.max_level,
             "costBase": one.cost_base, "costGrowth": one.cost_scaling,
+            "costFormula": geometric(float(one.cost_base), float(one.cost_scaling)),
             "perLevel": {fill.mark: fill.per_level for fill in fills if fill.coral == at and fill.per_level},
             "fills": {fill.mark: drawn for fill in fills
                       if fill.coral == at and (drawn := fitted_curve(fill.curve)) is not None},
@@ -119,7 +129,7 @@ def coral_reef_data(source: Source, version: str) -> DataPage:
             for _key, one in source.repo(CoralReefFishRepo).items()
         ],
         "kid": [
-            {"index": one.index, "text": said(one.description), **kid_rules(rules, one.index)}
+            _with_cost({"index": one.index, "text": said(one.description), **kid_rules(rules, one.index)})
             for _key, one in source.repo(CoralKidUpgradeRepo).items()
         ],
         "dancing": [

@@ -1,5 +1,8 @@
 """``Module:Tome/data.json``: the tome's lines and the account level each unlocks at, and its bonuses.
 
+Each line carries ``pointsFormula``: its points with ``L`` its quantity, for a
+calculator.
+
 The bonuses come in the Tome page's three groups:
 
 - **pages** (`TomeRulesRepo`, `TomeBonusRepo`): each of ``Summoning("TomeBonus")``'s
@@ -18,6 +21,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import (
     JSON_MODEL,
@@ -78,8 +82,33 @@ def tome_rows(source: Source) -> list[dict[str, Any]]:
                 "scalingId": one.scaling_id,
             }
         )
+        formula = points_formula(int(one.scaling_id), float(one.key_quantity), float(one.total_value))
+        if formula is not None:
+            rows[-1]["pointsFormula"] = formula
     rows.sort(key=lambda row: row["position"])
     return rows
+
+
+#: The game's ``getLOG`` of the quantity, as the formula language writes it.
+_LOG10 = "(log(max(L, 1)) / 2.30259)"
+
+
+def points_formula(shape: int, key: float, points: float) -> str | None:
+    """A line's points with ``L`` its quantity: the game's ``TomePTS``,
+    ``ceil(TomePCT × points)``, ``TomePCT`` the line's shape (`TomeScaling`) of
+    ``L`` and its key quantity, in the calculator gadget's language. None for a
+    shape the game's number names none of."""
+    k, q = number(key), "L"
+    shares = {
+        0: f"pow(1.7 * {q} / ({q} + {k}), 0.7)",
+        1: f"2.4 * {_LOG10} / (2 * {_LOG10} + {k})",
+        2: f"min(1, {q} / {k})",
+        3: f"ifless({number(5 * key)}, {q}, 0, pow(1.2 * ({number(6 * key)} - {q}) / ({number(7 * key)} - {q}), 5))",
+        4: f"pow(2 * min({k}, {q}) / (min({k}, {q}) + {k}), 0.7)",
+    }
+    if shape not in shares:
+        return None
+    return check(f"ceil({shares[shape]} * {number(points)})")
 
 
 def said(text: object) -> str:

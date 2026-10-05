@@ -81,10 +81,14 @@ function p.upgrades(frame)
     for _, one in ipairs(data.upgrades) do
         -- A name ending in $ has the player's count drawn in its place (- 1M ores mined).
         local name = mw.text.trim((one.name:gsub('%$', '')))
-        rows[#rows + 1] = { key = one.name, line = one.mastery and HIGHLIGHT[one.mastery] or nil, cells = {
+        rows[#rows + 1] = { key = one.name, maxLevel = one.maxLevel,
+            line = one.mastery and HIGHLIGHT[one.mastery] or nil, cells = {
             upgrade = '[[File:Upgrade_Vault_' .. name .. '.png|link=]]<br><h6>' .. name,
             bonus = bonus(one),
-            cost = cost(one),
+            -- Typed a level, the cost shows as the game prices it there: the
+            -- bot's formula, in coins, before the player's discounts.
+            cost = one.costFormula and T.costs({ formula = one.costFormula, max = one.maxLevel, format = 'coins',
+                today = cost(one), note = 'Before discounts.' }) or cost(one),
             requires = one.requires == 0 and 'Initially' or T.amount(one.requires),
             note = '',
         } }

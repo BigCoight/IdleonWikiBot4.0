@@ -15,10 +15,10 @@ its own figure.
 from __future__ import annotations
 
 import json
-import math
 from collections.abc import Container
 from typing import Any
 
+from idleonwikibot.core.wiki.cost_formula import check, number, total
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import (
     JSON_MODEL,
@@ -58,23 +58,40 @@ _ARCADE_COSTS: tuple[tuple[Container[int], float, float, float], ...] = (
 _ARCADE_STANDARD: tuple[float, float, float] = (5, 3, 1.3)
 
 
-def _arcade_step(at: int, level: int) -> int:
-    """What buying one more level of an arcade bonus costs, at that level.
+def _arcade_curve(func: str, x1: object, x2: object) -> dict[str, Any] | None:
+    """The bonus at a level as a per-level curve, the shape ``Module:PerLevel`` fills from.
 
-    From the game's ``ArcadeCost``. Rounded the way the game rounds -- half
-    away from zero -- rather than the way Python does, which is half to even and
-    would be a coin toss off on every level ending in .5.
+    The game's ``add`` with no ``x2`` is ``x1`` a level, ``decay`` is
+    ``x1 × level ÷ (x2 + level)`` and ``intervalAdd`` is ``x1 + ⌊level ÷ x2⌋``;
+    every shop bonus is one of the three. Any other kind has no curve, and its
+    bonus is drawn as the game's text alone.
+    """
+    if func == "add" and not x2:
+        return {"kind": "add", "per": x1}
+    if func in ("decay", "intervalAdd"):
+        return {"kind": func, "x1": x1, "x2": x2}
+    return None
+
+
+def _arcade_cost_formula(at: int) -> str:
+    """What buying the next level of an arcade bonus costs at level ``L``, as a formula.
+
+    From the game's ``ArcadeCost``, in the calculator gadget's language
+    (:mod:`core.wiki.cost_formula`). Rounded with ``jsround``, the game's
+    ``Math.round`` -- halves up -- rather than the way Python rounds, which is
+    half to even and would be a coin toss off on every level ending in .5.
     """
     flat, rate, power = _ARCADE_STANDARD
     for which, one_flat, one_rate, one_power in _ARCADE_COSTS:
         if at in which:
             flat, rate, power = one_flat, one_rate, one_power
             break
-    return math.floor(flat + rate * level + (level**power if power else 0) + 0.5)
+    grows = f" + pow(L, {number(power)})" if power else ""
+    return check(f"jsround({number(flat)} + {number(rate)} * L{grows})")
 
 
 def _arcade_cost_to_max(at: int) -> int:
-    """Every gold ball a bonus costs, from nothing to full.
+    """Every gold ball a bonus costs, from nothing to full: :func:`_arcade_cost_formula` summed.
 
     **Levels 0 to 99, not 1 to 100.** The cost of the next level is worked out
     from the level you are on, so the hundredth is bought at level 99; the
@@ -85,7 +102,7 @@ def _arcade_cost_to_max(at: int) -> int:
     figure one step high -- 33,155 for a standard bonus where the game charges
     32,457.
     """
-    return sum(_arcade_step(at, level) for level in range(ARCADE_MAX_LEVEL))
+    return int(total(_arcade_cost_formula(at), 0, ARCADE_MAX_LEVEL))
 
 
 def arcade_shop_rows(source: Source) -> list[dict[str, Any]]:
@@ -100,12 +117,15 @@ def arcade_shop_rows(source: Source) -> list[dict[str, Any]]:
     ``isPercent`` says whether the mark stood in front of a ``%``, because a
     page printing *15* where the game means *15%* has published a wrong number.
 
-    ``costToMax`` is what the whole hundred levels cost. The Gold Ball Stamp
-    discounts it by up to 40%, which reads a save and is left out.
+    ``costFormula`` is what the next level costs at level ``L``, in the
+    calculator gadget's language, and ``costToMax`` is it summed over the
+    whole hundred levels. The Gold Ball Stamp discounts it by up to 40%,
+    which reads a save and is left out.
 
-    The curve is published beside the value it produces, so a page wanting the
-    bonus at some other level has what it needs and cannot disagree with this
-    one.
+    ``curve`` is the bonus at a level as ``Module:PerLevel`` fills it (none for
+    a kind it has no curve for). The curve is published beside the value it
+    produces, so a page wanting the bonus at some other level has what it
+    needs and cannot disagree with this one.
     """
     rows: list[dict[str, Any]] = []
     for at, one in enumerate(source.repo(ArcadeBonusRepo).as_list):
@@ -121,9 +141,11 @@ def arcade_shop_rows(source: Source) -> list[dict[str, Any]]:
                 "maxBonus": whole(curve.at(ARCADE_MAX_LEVEL)) if curve else None,
                 "maxLevel": ARCADE_MAX_LEVEL,
                 "costToMax": _arcade_cost_to_max(at),
+                "costFormula": _arcade_cost_formula(at),
                 "func": str(curve.func) if curve else "",
                 "x1": whole(curve.x1) if curve else None,
                 "x2": whole(curve.x2) if curve else None,
+                "curve": _arcade_curve(str(curve.func), whole(curve.x1), whole(curve.x2)) if curve else None,
             }
         )
     return rows

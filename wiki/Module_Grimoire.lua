@@ -17,7 +17,7 @@ local p = {}
 function p.upgrades(frame)
     local rows = {}
     for at, one in ipairs(data.upgrades) do
-        rows[#rows + 1] = { key = one.name, cells = {
+        rows[#rows + 1] = { key = one.name, maxLevel = one.maxLevel, cells = {
             -- The game marks a name with (#) where its screen shows a count.
             image = '[[File:GrimoireUpg' .. (at - 1) .. '.png|link=]]', name = (one.name:gsub('%s*%(#%)', '')),
             -- } is the bonus as a multiplier; "Target: $" names the player's current target.
@@ -25,7 +25,11 @@ function p.upgrades(frame)
                 ['{'] = T.perLevel(one.perLevel),
                 ['}'] = '(1 + ' .. T.perLevel(one.perLevel / 100) .. ')',
             }),
-            bone = '{{Icons|' .. one.cost.id:lower() .. '|text=' .. one.cost.name .. '}}',
+            -- Typed a level, the bones it costs: the bot's formula, before discounts.
+            bone = one.costFormula and T.costs({ formula = one.costFormula, max = one.maxLevel,
+                unit = 'x ' .. one.cost.name, note = 'Before discounts.',
+                today = '{{Icons|' .. one.cost.id:lower() .. '|text=' .. one.cost.name .. '}}' })
+                or '{{Icons|' .. one.cost.id:lower() .. '|text=' .. one.cost.name .. '}}',
             requires = T.amount(one.requires),
             max = one.maxLevel and T.amount(one.maxLevel) or '', note = '',
         } }

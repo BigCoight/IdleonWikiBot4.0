@@ -17,6 +17,7 @@
 
 local data = mw.loadJsonData('Module:Gaming/data.json')
 local T = require('Module:GameTable')
+local PerLevel = require('Module:PerLevel')
 
 local p = {}
 
@@ -55,17 +56,38 @@ end
 -- The Palette as a board of cards: the board's alternating rows of 7 and 8 (a
 -- row of 7 sits half a colour over), each card a numbered tile in its own
 -- colour with a key below it on a narrow screen.
+-- A colour's text with each mark filled from its curve, in bold: { and # the
+-- bonus, } one plus it in hundredths. Module:PerLevel's spans, so a level box
+-- around them computes them.
+local function filled(one)
+    local fills = { ['{'] = PerLevel.text(one.curve), ['#'] = PerLevel.text(one.curve),
+        ['}'] = PerLevel.text(one.curve, 'multi') }
+    local out = one.effect:gsub('[{}#]', function(mark) return "'''" .. fills[mark] .. "'''" end)
+    out = out:gsub('₣', ' Bits'):gsub('%s*@%s*', '<br>'):gsub('%s+', ' ')
+    return mw.text.trim(out)
+end
+
 function p.palette(frame)
     local cards, columns = {}, 0
     for _, one in ipairs(data.palette) do
         columns = math.max(columns, one.column + 1)
+        local chances = "'''Lvl Up Chance:''' " .. T.chance(one.levelUp) ..
+            "<br>'''Lvl Up Chance Scale:''' " .. T.amount(one.levelUpScale) .. 'x per level'
+        local body = "'''" .. one.name .. "'''<br>''" .. said(one.text) .. "''<br><small>" ..
+            "'''Unlock Chance:''' " .. T.chance(one.unlock) .. '<br>' .. chances .. '</small>'
+        -- Typed a level, the colour's bonus and its chance to level up there:
+        -- the bot's curve and formula, before Palette Luck.
+        if one.curve and one.levelUpFormula then
+            body = T.levelGroup({ name = 'palette' .. one.index, minLevel = 0, digits = 5,
+                body = "<br>'''" .. one.name .. "'''<br>''" .. filled(one) .. "''<br><small>" ..
+                    "'''Unlock Chance:''' " .. T.chance(one.unlock) .. '<br>' ..
+                    T.costs({ formula = one.levelUpFormula, prefix = '1 in ', today = chances,
+                        lines = { { 'Lvl Up Chance', 'next' } }, note = 'Before Palette Luck.' }) .. '</small>' })
+        end
         cards[#cards + 1] = { row = one.row, column = one.column, half = not one.shifted,
             style = ' background-color: rgba(' .. table.concat({ one.rgb[1], one.rgb[2], one.rgb[3] }, ', ') ..
                 ', 0.5);',
-            body = "'''" .. one.name .. "'''<br>''" .. said(one.text) .. "''<br><small>" ..
-                "'''Unlock Chance:''' " .. T.chance(one.unlock) ..
-                "<br>'''Lvl Up Chance:''' " .. T.chance(one.levelUp) ..
-                "<br>'''Lvl Up Chance Scale:''' " .. T.amount(one.levelUpScale) .. 'x per level</small>' }
+            body = body }
     end
     return T.cards(frame, { id = 'palette', columns = columns, cards = cards })
 end

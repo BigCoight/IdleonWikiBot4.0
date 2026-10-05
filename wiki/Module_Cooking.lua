@@ -178,7 +178,12 @@ function p.levels(frame)
         cards[#cards + 1] = { row = math.floor(plate / columns), column = plate % columns, label = tostring(at),
             body = table.concat(lines, '<br>') }
     end
-    local out = T.cards(frame, { id = frame.args.id or 'meal-levels', caption = frame.args.caption or 'Meal Level Requirements',
+    -- Any meal level, from the bot's formula: the cost of reaching it and the
+    -- total from level 1, as the cards list them.
+    local box = data.mealLevelFormula and T.atLevel({ name = 'mealLevel', label = 'Meal LV', min = 1, outputs = {
+        { label = 'Cost', formula = 'atlevel(L - 1, ' .. data.mealLevelFormula .. ')' },
+        { label = 'Total', formula = 'sumlevels(1, L, ' .. data.mealLevelFormula .. ')' } } }) or ''
+    local out = box .. T.cards(frame, { id = frame.args.id or 'meal-levels', caption = frame.args.caption or 'Meal Level Requirements',
         columns = columns, cards = cards })
     for _, line in ipairs(notes.problems('plates')) do out = out .. '\n' .. line end
     return out

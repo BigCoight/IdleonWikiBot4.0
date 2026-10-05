@@ -170,6 +170,9 @@ end
 ---   unit     what a cost is counted in, after each figure: 'x Femur' writes
 ---            1.38 Kx Femur, a quantity before its item
 ---   from     the least level, had without buying it: spent counts from it
+---   lines    in place of the three: a list of { label, what }, what one of
+---            'next', 'spent' and 'tomax' ({ { 'Lvl Up Chance', 'next' } })
+---   prefix   before each figure: '1 in ' for a chance written as tries
 function p.costs(spec)
     -- Levels below `from` are had without buying them (an item found at level 1):
     -- they cost nothing in what is spent.
@@ -178,14 +181,19 @@ function p.costs(spec)
         formula = 'ifless(L, ' .. string.format('%d', spec.from) .. ', 0, ' .. formula .. ')'
     end
     local function line(label, what)
-        return "<span class=\"gt-calc-line\" style=\"display:block\">'''" .. label .. ":''' " ..
+        return "<span class=\"gt-calc-line\" style=\"display:block\">'''" .. label .. ":''' " .. (spec.prefix or '') ..
             '<span class="gt-calc-cost" style="display:inline" data-cost-what="' ..
             what .. '" data-cost-formula="' .. attribute(formula) .. '"' ..
             (spec.max and (' data-cost-max="' .. string.format('%d', spec.max) .. '"') or '') ..
             ' data-cost-format="' .. (spec.format or 'game') .. '"></span>' .. (spec.unit or '') .. '</span>'
     end
-    local lines = { line('Next Level', 'next'), line('Spent', 'spent') }
-    if spec.max then lines[#lines + 1] = line('To Max', 'tomax') end
+    local lines = {}
+    if spec.lines then
+        for _, one in ipairs(spec.lines) do lines[#lines + 1] = line(one[1], one[2]) end
+    else
+        lines = { line('Next Level', 'next'), line('Spent', 'spent') }
+        if spec.max then lines[#lines + 1] = line('To Max', 'tomax') end
+    end
     if spec.note then lines[#lines + 1] = '<small style="display:block">' .. spec.note .. '</small>' end
     -- Not gt-cost or gt-costs: those are the card foot's own classes (Template:GameTable/styles.css).
     return '<span class="gt-calc-block"><span class="gt-calc-today">' .. (spec.today or '') .. '</span>' ..
@@ -525,11 +533,12 @@ local PLACES = {
 
 local function levelBox(name, row, place)
     local max = row.maxLevel and string.format('%d', row.maxLevel)
-    local digits = math.max(2, max and #max or 3)
+    local digits = row.digits or math.max(2, max and #max or 3)
     return '<span class="gt-level" style="flex-shrink:0;font-size:0.85em' ..
         (PLACES[place] or '') .. '">' ..
         '<span class="gtc-field" id="gtc-field-' .. name ..
-        '" data-calculator-type="number" data-calculator-placeholder="Lv" data-calculator-min="' ..
+        '" data-calculator-type="number" data-calculator-placeholder="' .. (row.placeholder or 'Lv') ..
+        '" data-calculator-min="' ..
         string.format('%d', row.minLevel or 0) .. '"' ..
         (max and (' data-calculator-max="' .. max .. '"') or '') ..
         ' style="width:calc(' .. digits .. 'ch + 30px);box-sizing:border-box;font:inherit;font-weight:bold;' ..
@@ -890,9 +899,13 @@ function p.cards(frame, spec)
             '; grid-column: ' .. tostring(start) .. ' / span 2;' .. style .. '">' ..
             '<div class="gt-card-number">[[#' .. anchor .. '|' .. (card.label or tostring(number)) .. ']]</div>' ..
             '<div class="gt-card-text">\n' .. card.body .. '\n</div></div>'
+        -- The key's copy of a level group (p.levelGroup) gets its own box: a field
+        -- id is drawn once on a page.
+        local keyBody = card.body:gsub('data%-gt%-level="lvl', 'data-gt-level="keylvl')
+            :gsub('id="gtc%-field%-lvl', 'id="gtc-field-keylvl')
         key[#key + 1] = '<div class="gt-cards-line" id="' .. anchor .. '" style="' .. style .. '">' ..
             '<div class="gt-cards-line-number">[[#' .. spec.id .. '|' .. (card.label or tostring(number)) .. ']]</div>' ..
-            '<div>\n' .. card.body .. '\n</div></div>'
+            '<div>\n' .. keyBody .. '\n</div></div>'
     end
     board[#board + 1] = '</div>'
     key[#key + 1] = '</div>'
@@ -922,6 +935,8 @@ end
 --- box): its fills and cost lines compute at the box's level, as a row's do.
 ---   name      the box's name, lvl<name>
 ---   maxLevel, minLevel  its limits
+---   digits    how many digits the box shows (default: the max level's, else 3)
+---   placeholder  what the empty box reads (default 'Lv'): 'Qty' for a quantity
 ---   body      the text the box drives
 function p.levelGroup(spec)
     local name = 'lvl' .. tostring(spec.name):gsub('[^%w_]', '_')

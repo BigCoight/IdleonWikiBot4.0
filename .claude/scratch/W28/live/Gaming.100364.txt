@@ -1,0 +1,147 @@
+{{TableNotes|Skill Mastery}}
+{{InfoSkill
+|type=AFK
+|world=Smolderin' Plateau
+|class=Divine Knight
+}}
+Welcome to Plant Pickers! I mean Gaming!
+
+==The Field==
+This is the main screen that you see when you open up the Gaming view. There's quite a bit that can go on here, but initially you won't see much.
+
+Sprouts grow in random places at their various stages of growth. The box icon in the top left displays the amount of sprouts the Garden currently has and the total amount it can hold.
+
+Import items that have been unlocked are placed on the field. Some Sprouts have ranged effects when collected so their placement matters, they can't be moved so some strategic trimming may be in order if your field (sometimes called garden) gets full. Collecting plants earn you {{ItemDisplay|Bits}} and Gaming EXP.
+
+Earned [[File:Gaming Bits - White.png]] can upgrade the skill itself, buy Superbits upgrades, upgrade [[Alchemy|Bubbles]], boost the blessings on [[Divinity#The Divines|Divinity Gods]] and more!
+
+The right side of the screen has the amount of current bits owned, the LOG BOOK, and various other features.
+
+Logbook details all of the plants and their growth stages that have been reached and gives the total multiplier.
+
+Bits are also colored in either White, Green, Red, Purple, Blue, or Gold and they change color freely and automatically once 1QQ is either harvested or held. 
+* {{Icons|Gaming Bits - Green}} = 1e18 Bits
+* {{Icons|Gaming Bits - Red}} = 1e36 Bits
+* {{Icons|Gaming Bits - Purple}} = 1e54 Bits
+* {{Icons|Gaming Bits - Blue}} = 1e72 Bits
+* {{Icons|Gaming Bits - Gold}} = 1e90 Bits
+
+===Fertilizer===
+Initially unlocked, this provides the first set of 3 upgrades at the cost of Bits: [[File:Gaming Fertilizer 1.png|32px]]Base bit value, [[File:Gaming Fertilizer 2.png|32px]]Growth cycle time, and the [[File:Gaming Fertilizer 3.png|32px]]Maximum amount of Sprouts the garden can have.
+===Mutation===
+Unlocked at level 10, is where new breeds of Sprouts can be unlocked by using DNA from harvesting sprouts; more DNA equates to higher chance, though the rate slows with each new Sprout. If the unlock fails a new mutation, the next attempt has a higher chance! Bits can be spent to increase the chance for a Sprout to evolve or move to the next growth stage, every growth cycle.<br>
+Mutation levels are acquired from:
+* 4 Base Levels
+* 3 Levels from [[File: Gaming Skill Icon.png|24px]][[Gaming#Superbits|Superbits]]: 20x, 250x, and 5,000x rarer
+* 1 Level from {{Skillicon|Sneaking|y}} [[Sneaking#Jade_Emporium|Jade Emporium]]: 50,000x rarer
+* 2 levels from [[File: Gaming Skill Icon.png|24px]][[Gaming#Zuperbits|Zuperbits]]: 250Kx and 10Mx rarer
+Note: rarities are based on unlocked mutation level, not source (i.e. if the Jade Emporium level is unlocked first, it is 20x rarer because it is the 5th level)
+{{#invoke:Gaming|mutations}}
+
+===Imports===
+Unlocked at level 20, these expensive boxes from Idlezon give various abilities that can be upgraded. When unlocked, each import will show on the field and can be clicked to interact with it.
+
+In the upper left corner of the Gaming view, next to the sprout counter, are icons that display information about some of the imports and are displayed in order they are unlocked. The first icon is how much charge your Sprinkler (first unlock) has, the second is your biggest nugget ever found with the Dirty Shovel (second unlock) etc. Refer to chart below for the unlock order.
+
+{| class='wikitable'
+! Image!!Name !! Flavor Text & Effect !! Bonus Per Upgrade !! Unlock Cost
+|-
+|[[File:Gaming_Imports_Little_Splinker.png|link=]]||Little Sprinkler||''A small metal sprinkler, and a trusty ally to have in the garden. It's heart is in the right place, but it won't do much if your garden has no space.''<br/>Instantly grows sprouts when activated. Recharges over time.
+'''Notes:''' 
+
+The Sprinkler icon might not appear until upgrading it to at least Level 1.
+
+Though the [[Gem_Shop#World_5|Golden Sprinkler]] gem shop purchase states "Each additional purchase boosts this chance by 1.5x", each upgrade actually provides a 30%, 43%, 53% or 60% chance to not use its charge. This value is additive with the Palette bonus and caps at 82%.
+|Recharges +1% Faster||{{Bitsdisplay|2e5}}
+|-
+|[[File:Gaming_Imports_Dirty Shovel.png|link=]]||Dirty Shovel||''It may be rusty and old, but this reliable tool can find pure gold! With rumors of a million multiplier nugget, this is sure to come in handy!''<br/>Digs up gold nuggets that have accumulated over time when activated. Only the biggest nugget found affects Bits multi.||+% Big Nugget Luck||{{Bitsdisplay|3e6}}
+|-
+|[[File:Gaming_Imports_Autumn Squirrel.png|link=]]||Autumn Squirrel||''Everyones favorite garden rodent, other than the king rat of olde. This furry fella just cant help but gather all the nuts it can find!''<br/>Accumulates acorns over time and gives all acorns it has found since your last visit when clicked. Acorns are spent in the Acorn Shop||+5% Acorns Found||{{Bitsdisplay|5e8}}
+|-
+|[[File:Gaming_Imports_Elegant Seashell.png|link=]]||Elegant Seashell||''The seashell emits a soothing ocean noise. The good vibes stop once you realize that ninja tsunamis will use this as a distraction to sneak up on you.''<br/>Boosts Bits from plants based on Shell Rank. Increase Shell Rank when enough plants evolve.<br>
+{{#invoke:Gaming|shellRanks}}
+||+1% Bits Per Rank||{{Bitsdisplay|1e12}}
+|-
+|[[File:Gaming_Imports_Kitsune Roxie.png|link=]]||Kitsune Roxie||''Totally kawaii, totally enjoys sleeping! '''IMPORTANT:''' Kitsune Rock cannot be toggled while plants are unpicked.''<br/>Plants grow 4x faster but all give 3x less Bits. Tap rock to turn this effect ON or OFF.||+1% Faster Active Bonus||{{Bitsdisplay|15e14}}
+|-
+|[[File:Gaming_Imports_Bog Log.png|link=]]||Bog Log||''Underneath each log lies either a star, which will give you instant garden growth, or death, which will end your career as a log flipper.''<br/>Play the log minigame. Forwards time for the Gaming Garden depending on how many times you correctly uncover the star card in the Log minigame. Recharges over time.<br>
+{{#invoke:Gaming|bogLog}}
+||+% Chance For Free Game<br>''Capped at 80% Total Chance''||{{Bitsdisplay|8e18}}
+|-
+|[[File:Gaming_Imports_Pong Controller.png|link=]]||Pong Controller||''Retro technology capable of moving a rectangle into the direct path of a circle, in the hopes that the other rectangle will not be able to replicate your feat of skill.''<br/>Multiplies bit gain, depending on on highscore.
+{|class='wikitable mw-collapsible mw-collapsed'
+|+How Poing Score Works
+!
+|-
+|There are 3 ways to gain points in pong:<br>
+# Score a goal in the enemy's side<br>
+# Hit the wall with the ball<br>
+# Hit the ball back with your paddle<br>
+<br>
+Scoring a goal gives: 50 * (1 + goals so far)<br>
+Hitting the ball with your paddle gives: 5 * (1 + goals so far)<br>
+Hitting the wall gives: 2 * (1 + goals so far)<br>
+|-
+|<math>
+{\mathrm{PongMultiplier}} = \left( 1 + \frac{\sqrt{\mathrm{HighScore}}}{100} \right)
+</math>
+|-
+|<math>
+{\mathrm{Speed}} = 2.3 + \frac{ \min \big( 15, 9 + 0.5 \cdot {\mathrm{Goals}} \big) \cdot \big( 20 + {\mathrm{PaddleReturn}} \big) }{ {\mathrm{PaddleReturn}} + 100 }
+</math>
+|}
+||No Bonus. It's All Skill.||{{Bitsdisplay|375e21}}
+|-
+|[[File:Gaming_Imports_Immortal Snail.png|link=]]||Immortal Snail||''This snail will slowly drive you crazy. With each Lv, the snail grows stronger, and thanks to the Snail Sprout Treaty of 1951, your garden does too. Every day, the snail will collect mail. Spend the mail to upgrade the snail.
+{{#invoke:Gaming|snails}}
+||+1% Chance For Extra Daily Mail||{{Bitsdisplay|611e27}}
+|-
+|[[File:Gaming_Imports_King_Rat_of_Olde.png|link=]]
+|King Rat of Olde
+|''He used to rule the garden... IMPORTANT INFO: Higher evolved Royale Sprouts have higher chances of finding new Crowns!''
+Boosts {{Icons|bits|24}} for every Crown found, and generates KIng Tokens to spend on upgrades
+| +1% chance to find Crowns
+|{{Bitsdisplay|1e50}}
+|}
+
+===Superbits===
+Unlocked at level 40, spend bits to unlock account-wide bonuses across the game. The bonuses are displayed in a two-dimensional table, where in order to make a certain bonus unlockable, the bonus to the left or above it must be unlocked first.
+
+<tabber>
+|-|Superbits =
+''Note: MSA is the "Miniature Soul Apparatus" of the [[Automation Arm]] unlocked through [[Construction]].''
+{{#invoke:Gaming|superbits|page=0}}
+{{Sources/datarow|Item=Bits}}
+|-|Duperbits =
+Unlocked by defeating {{Skillicon|Spelunking}} [[Spelunking#Lore Bosses|Spelunking 2nd Lore Boss]].
+
+{{#invoke:Gaming|superbits|page=1}}
+{{Sources/datarow|Item=Bits}}
+|-|Zuperbits =
+Unlocked by purchasing {{Skillicon|Research|y}} H8 Grid tile.
+
+{{#invoke:Gaming|superbits|page=2}}
+{{Sources/datarow|Item=Bits}}
+</tabber>
+
+===Palette===
+Unlocked at level 150, the Palette offers additional account-wide rewards that are leveled via picking colored plants. When Palette mode is turned on, plants give 100x bits but grow 100x slower. Plants will grow in the default white color unless a color below is added to the Palette, in which case plants will spawn in any of the added colors (and not the default white). When Palette mode is turned on or off, all plants from the board are picked instantly, and sprinkler and log charge will stay the same. This allows swapping out of Palette mode to farm for Chemical mutations in order to speed up sprinkler and log charge for use in Palette mode.<br><br>
+The Palette initially has two slots to add colors to and more can be unlocked from:
+* {{Skillicon|Sneaking}} [[Jade Emporium]]
+* Duperbits
+
+{{#invoke:Gaming|paletteTips}}
+
+{{#invoke:Gaming|palette}}
+
+Bonuses that have no clear description of what they give per level are calculated differently:
+<pre>
+PaletteLevel / (PaletteLevel + 25) * PalettesRawBonusValue
+</pre>
+
+==Gaming Bonuses==
+{{Template:Skillingbonus/Gaming}}
+
+== Skill Mastery ==
+Upon completing Rift 16 in World 4, Skill Mastery unlocks. Skill Mastery gives account wide bonuses based on the skill's total level across every player.
+{{SkillMasteryTable|Gaming}}

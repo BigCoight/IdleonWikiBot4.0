@@ -1,0 +1,42 @@
+<noinclude>
+One row of [[Template:TomeTable]], called by its Cargo query.
+Presentation only; safe to edit.
+
+=== The Metric column ===
+The bot publishes '''the game's name'''. Where the page should show something
+else — a link, the wiki's own wording, a tidied leftover — a
+[[Template:TomeNote|TomeNotes]] row supplies <code>display</code> and it is
+shown instead. 91 of the lines have one.
+
+The join is on <code>NameKey</code>, the game's name with apostrophes removed,
+so '''changing what the page displays never breaks the match'''.
+
+=== The Scaling Type column ===
+The game's own number, which is what the formula below the table takes. The
+shape's name is shown beside it where the bot knows one; a line whose number is
+new shows the number alone rather than not appearing.
+
+The space before the shape's name is <code>&amp;#32;</code>. Parser functions
+strip whitespace off their arguments, so a plain space written there is eaten
+and the row reads <code>0(decay)</code>.
+
+=== It emits HTML rows, not wiki table syntax ===
+'''<code>{{!}}-</code> does not work here.''' Cargo joins
+<code>format=template</code> results without putting each on its own line, and
+a row separator only counts at the start of one — so every row runs into the
+last and the whole table renders as a single line. <code><nowiki><tr></nowiki></code>
+and <code><nowiki><td></nowiki></code> do not care where they sit, which is why
+[[Template:CompanionTable/row]] and [[Template:GemShopTable/row]] use them too.
+
+=== Guards on every lookup ===
+* <code>more results text=</code> — otherwise Cargo appends a '''More...''' link to the value.
+* <code>AND <Field> LIKE '_%'</code> — a row that exists with an empty field is not the same as no row. Without this the field's label renders with nothing after it.
+* Joins on <code>NameKey</code>, which the bot writes. An apostrophe cannot be carried into a Cargo query.
+</noinclude><includeonly>{{#if:{{#cargo_query:tables=TomeNotes|fields=Hide|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Hide LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}||<tr>
+<td>{{{UnlockLevel|}}}</td>
+<td>{{#if:{{#cargo_query:tables=TomeNotes|fields=Display|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Display LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}|{{#cargo_query:tables=TomeNotes|fields=Display|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Display LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}|{{{Name|}}}}}</td>
+<td>{{Numdisplay|{{{KeyQuantity|}}}}}</td>
+<td>{{{TotalValue|}}}{{#invoke:Tome|points|{{{NameKey|}}}}}</td>
+<td>{{{ScalingId|}}}{{#if:{{{Scaling|}}}|&#32;<small>({{{Scaling}}})</small>}}</td>
+<td>{{#cargo_query:tables=TomeNotes|fields=Note|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Note LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}{{#if:{{#cargo_query:tables=TomeNotes|fields=Source|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Source LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}|<br/><small>'''Source''': {{#cargo_query:tables=TomeNotes|fields=Source|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Source LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}</small>}}</td>
+</tr>}}</includeonly>

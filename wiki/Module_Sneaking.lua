@@ -160,8 +160,13 @@ function p.upgrades(frame)
             -- { is the bonus, } the bonus as a multiplier.
             bonus = T.text(one.text, { ['{'] = T.perLevel(one.perLevel),
                 ['}'] = '(1 + ' .. T.perLevel(one.perLevel / 100) .. ')' }),
-            cost = "'''Base Cost:''' " .. T.amount(one.costBase) .. "<br>'''Increment:''' " ..
-                string.format('%.10g', one.costExponent) .. 'x',
+            -- Typed a level, the jade it costs: the bot's formula, before discounts.
+            cost = (function(today)
+                if not one.costFormula then return today end
+                return T.costs({ formula = one.costFormula, unit = 'x Jade Coin', today = today,
+                    note = 'Before discounts.' })
+            end)("'''Base Cost:''' " .. T.amount(one.costBase) .. "<br>'''Increment:''' " ..
+                string.format('%.10g', one.costExponent) .. 'x'),
         } }
     end
     return T.draw(frame, { name = 'upgrades', notes = reader(), class = 'wikitable mw-collapsible',

@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from idleonwikibot.core.wiki.cost_formula import check
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
@@ -83,6 +84,13 @@ def _companies(source: Source) -> list[dict[str, Any]]:
     return rows
 
 
+#: The bonus boxes an order gives at streak ``L``: the game's chain, the first of
+#: its tests (a multiple of 100, of 50, of 20, of 5) the streak passes.
+STREAK_FORMULA = check(
+    "ifequal(L % 100, 0, 9, ifequal(L % 50, 0, 5, ifequal(L % 20, 0, 3, ifequal(L % 5, 0, 1, 0))))"
+)
+
+
 def post_office_data(source: Source, version: str) -> DataPage:
     """The Post Office's streaks, shipments and companies."""
     payload = {
@@ -91,6 +99,7 @@ def post_office_data(source: Source, version: str) -> DataPage:
             {"streak": one.streak, "boxes": one.bonus_boxes}
             for one in source.repo(PostOfficeStreakRepo).as_list
         ],
+        "streakFormula": STREAK_FORMULA,
         "boxes": _boxes(source),
         "companies": _companies(source),
     }

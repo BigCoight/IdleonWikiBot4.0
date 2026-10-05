@@ -16,7 +16,8 @@
   cost (none for the first) and the spice each of its three upgrades costs.
 - **Meal levels** (`CookingMealLevelCostRepo`): from the level a meal starts at
   (1) to the highest it reaches, the meals each level-up costs and the running
-  total from level 1, with no reductions. Entry ``i`` is the step from level
+  total from level 1, with no reductions; ``mealLevelFormula`` is a level-up
+  from level ``L`` as a formula, for a calculator. Entry ``i`` is the step from level
   ``i`` to ``i + 1``.
 """
 
@@ -25,6 +26,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from idleonwikibot.core.wiki.cost_formula import check
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
@@ -50,6 +52,14 @@ def combo(one: CookingRecipeCombo | None) -> dict[str, object] | None:
     if one is None:
         return None
     return {"spices": one.spices, "fire": one.fire, "chance": one.chance}
+
+
+#: A meal's level-up from level ``L``, with no reductions: the game's
+#: ``CookingMenuMealCosts``, the same for every meal.
+MEAL_LEVEL_FORMULA = check(
+    "pow(10, 22 * floor((L + 1000) / 1111)) * (10 + L + pow(L, 2)) * pow(1.2 + 0.05 * L, L)"
+    " * pow(1 + 0.4 * floor((L + 1000) / 1111), L)"
+)
 
 
 def _meal_levels(source: Source) -> list[dict[str, Any]]:
@@ -98,6 +108,7 @@ def cooking_data(source: Source, version: str) -> DataPage:
             for one in source.repo(CookingKitchenRepo).as_list
         ],
         "mealLevels": _meal_levels(source),
+        "mealLevelFormula": MEAL_LEVEL_FORMULA,
     }
     return DataPage(
         title="Module:Cooking/data.json",

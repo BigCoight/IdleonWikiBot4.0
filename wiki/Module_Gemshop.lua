@@ -49,13 +49,25 @@ function p.store(frame)
     return frame:preprocess(table.concat(out, '\n'))
 end
 
+-- A purchase's cost lines, for Template:GemShopTable/row: typed how many are
+-- bought, the next one's price, the gems spent and the gems to buy the rest,
+-- from the bot's formula. The row passes its NameKey and Cost (Insta Operation
+-- is sold twice under one name, at two prices). Nothing for a fixed price.
+function p.costs(frame)
+    local key, cost = frame.args[1], tonumber(frame.args[2])
+    for _, one in ipairs(data.purchasables) do
+        if one.nameKey == key and one.cost == cost and one.costFormula then
+            local T = require('Module:GameTable')
+            return T.levelGroup({ name = 'gem' .. tostring(one.order), minLevel = 0, maxLevel = one.maxPurchases,
+                body = T.costs({ formula = one.costFormula, max = one.maxPurchases, format = 'full',
+                    unit = ' gems' }) })
+        end
+    end
+    return ''
+end
+
 function p.count()
-    -- `#data.purchasables` is 0, not the count. mw.loadJsonData hands back a
-    -- read-only proxy whose length operator is not implemented; `ipairs`
-    -- walks it correctly, so counting by walking is the one that works.
-    local found = 0
-    for _ in ipairs(data.purchasables) do found = found + 1 end
-    return found
+    return #data.purchasables
 end
 
 return p

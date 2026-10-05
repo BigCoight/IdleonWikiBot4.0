@@ -18,8 +18,7 @@
  * (revision 8138392, by Bawolff, CC BY-SA 3.0/4.0) with the wiki's additions, each
  * marked "idleon.wiki". It runs beside the Calculator gadget: its classes and ids
  * are gtc-field, gtc-container, ... (Template:GameCalculator writes them), so each
- * script sees only its own fields. Built by IdleonWikiBot's .claude/scratch/W25/build_gadget.py;
- * a change goes there, not here.
+ * script sees only its own fields.
  *
  * Additions:
  *  - the game's formula kinds as formula functions: add, decay, decaymulti, adddecay,
@@ -29,7 +28,21 @@
  *    thousands separators; the wiki's hover (SimpleTooltip) holds the formula and full figure;
  *  - a per-level fill (span.gt-per from Module:PerLevel) in a row naming its level box
  *    (data-gt-level) becomes a formula field reading that box, and the box keeps to
- *    whole levels within its min and max.
+ *    whole levels within its min and max;
+ *  - atlevel(level, expr) and sumlevels(from, to, expr): expr with L bound to a level,
+ *    and summed over whole levels from `from` to `to` - 1 (the bot's cost formulas);
+ *  - a cost line (span.gt-calc-cost from Module:GameTable's costs) in a row naming its level
+ *    box becomes the next level's cost, the cost spent to reach the level, or the cost
+ *    from it to the max; its block shows the row's own text until a level is typed;
+ *  - data-calculator-format "pick" writes the entry of data-calculator-choices at the
+ *    value's index;
+ *  - a scope holds up to 2,000 fields (mediawiki.org's script: 200);
+ *  - coins reads its coins from Module:CoinDisplay/coins.json (the full number until it
+ *    arrives) and writes a figure below one coin as the figure;
+ *  - a fill of kind intervalAdd computes as intervaladd(level, x1, x2), and every kind
+ *    counts from the level plus data-offset.
+ * Built by IdleonWikiBot from mediawiki.org's script and these additions; a change
+ * goes into that build, not here.
  */
 (function () {
 
@@ -37,7 +50,7 @@
 		'log', 'log10', 'log2', 'log1p', 'max', 'min', 'pow', 'random', 'sign', 'sin', 'sinh', 'sqrt', 'tan', 'tanh', 'trunc', 'clz32' ];
 	var otherFuncs = [
 		'ifzero', 'coalesce', 'iffinite', 'ifnan', 'ifpositive', 'ifequal', 'round', 'jsround', 'not', 'and', 'or', 'bool', 'ifless', 'iflessorequal', 'ifgreater', 'ifgreaterorequal', 'ifbetween', 'xor',
-		'index', 'switch', 'radiogroup', 'bitand', 'bitor', 'bitxor', 'bitnot', 'bitleftshift', 'bitlogicrightshift', 'bitarithrightshift', 'if', 'getclick', 'timer', 'timeriterations', 'timertime'
+		'index', 'switch', 'radiogroup', 'bitand', 'bitor', 'bitxor', 'bitnot', 'bitleftshift', 'bitlogicrightshift', 'bitarithrightshift', 'if', 'getclick', 'timer', 'timeriterations', 'timertime', 'atlevel', 'sumlevels'
 	];
 	var allFuncs = mathFuncs.concat(otherFuncs);
 	// idleon.wiki: the game's formula kinds, (level, x1, x2), as MediaWiki:Common.js's
@@ -431,6 +444,10 @@
 			return ast.value;
 		}
 		if ( ast instanceof Ident ) {
+			// idleon.wiki: L is the level atlevel() and sumlevels() bind.
+			if ( ast.value === 'L' && this.boundLevel !== undefined ) {
+				return this.boundLevel;
+			}
 			elm = elmList[ast.value];
 			// idleon.wiki: a name this scope does not define is read from the page fields.
 			if ( elm === undefined && pageScope && pageScope !== this && pageScope.elmList[ast.value] !== undefined ) {
@@ -443,6 +460,35 @@
 			return getValueOfElm( elm, this.mappingInput[elm.id.replace( /^(?:gtcdisambig-\d+-)?gtc-field-/, '' )] );
 		}
 		if ( ast instanceof Operator ) {
+			// idleon.wiki: atlevel(level, expr) and sumlevels(from, to, expr) evaluate expr
+			// with L bound to each whole level; a sum over more than 1,000,000 levels is NaN.
+			if ( ast.op === 'atlevel' || ast.op === 'sumlevels' ) {
+				var body = ast.args[ast.args.length - 1];
+				var outer = this.boundLevel, total = 0, at, from, to;
+				if ( ast.op === 'atlevel' ) {
+					if ( ast.args.length !== 2 ) {
+						return NaN;
+					}
+					this.boundLevel = this.evaluate( ast.args[0] );
+					total = isNaN( this.boundLevel ) ? NaN : this.evaluate( body );
+					this.boundLevel = outer;
+					return total;
+				}
+				if ( ast.args.length !== 3 ) {
+					return NaN;
+				}
+				from = Math.ceil( this.evaluate( ast.args[0] ) );
+				to = Math.ceil( this.evaluate( ast.args[1] ) );
+				if ( isNaN( from ) || isNaN( to ) || to - from > 1000000 ) {
+					return NaN;
+				}
+				for ( at = from; at < to; at++ ) {
+					this.boundLevel = at;
+					total += this.evaluate( body );
+				}
+				this.boundLevel = outer;
+				return total;
+			}
 			// Special case, index() does not directly eval first arg
 			// index() is like an array index operator (sort of)
 			// It evaluates its second argument and concats that to the first identifier
@@ -808,6 +854,17 @@
 		if ( tree instanceof Operator ) {
 			var res = new Set([]);
 			var i = 0;
+			// idleon.wiki: the L that atlevel() and sumlevels() bind is not a field.
+			if ( tree.op === 'atlevel' || tree.op === 'sumlevels' ) {
+				tree.args.forEach( function ( arg, at ) {
+					getIdentifiers( arg ).forEach( function ( x ) {
+						if ( x !== 'L' || at < tree.args.length - 1 ) {
+							res.add( x );
+						}
+					} );
+				} );
+				return res;
+			}
 			if ( tree.op === 'index' && tree.args.length > 0 ) {
 				// Special case - index allows indirect references decided at runtime
 				// A future version might handle this more dynamically.
@@ -1014,25 +1071,73 @@
 		}
 		return img;
 	};
-	// Coins as the game draws them, from Polarity down to Copper, as Common.js's
-	// coindisplay: each coin is a hundred of the one below.
-	var COINS = [ 'Copper', 'Silver', 'Gold', 'Platinum', 'Dementia', 'Void', 'Lustre', 'Starfire', 'Dreadlo',
-		'Godshard', 'Sunder', 'Tydal', 'Marbiglass', 'Orberal', 'Eclipse', 'Neuro', 'Isometric', 'Cyber', 'Synthesis',
-		'Polarity' ];
+	// The coins in the game, ordered by value, from Module:CoinDisplay/coins.json:
+	// the one list every coin display on the wiki reads (Module:CoinDisplay and
+	// Common.js read it too). A new coin is added there, not here. Each coin is a
+	// hundred of the one below, and the highest takes whatever is left. Fetched
+	// once per page through the API (index.php?action=raw is behind a Cloudflare
+	// challenge for scripts); the browser keeps it for an hour.
+	var COINS = null;
+	var coinsLoaded = $.getJSON( mw.config.get( 'wgScriptPath' ) + '/api.php', {
+		action: 'query', prop: 'revisions', rvprop: 'content', rvslots: 'main',
+		titles: 'Module:CoinDisplay/coins.json', format: 'json', formatversion: 2,
+		maxage: 3600, smaxage: 3600
+	} ).then( function ( answer ) {
+		COINS = JSON.parse( answer.query.pages[ 0 ].revisions[ 0 ].slots.main.content );
+	} );
+	// A whole number's decimal digits: the 15 a double holds, zeros below them,
+	// so a coin past the 15th digit shows nothing rather than rounding noise.
+	var digitsOf = function ( n ) {
+		if ( n < 1e15 ) {
+			return String( n );
+		}
+		var parts = n.toExponential( 14 ).split( 'e+' );
+		var digits = parts[ 0 ].replace( '.', '' );
+		for ( var zeros = Number( parts[ 1 ] ) - 14; zeros > 0; zeros-- ) {
+			digits += '0';
+		}
+		return digits;
+	};
 	var coins = function ( elm, res ) {
-		var n = Math.floor( res );
+		// Before the list arrives: the full number, and the coins once it does, from
+		// the field's latest value (a field drawn at page load is drawn again).
+		if ( !COINS ) {
+			elm.gtCoinValue = res;
+			elm.textContent = fullNumber( Math.floor( res ) );
+			elm.title = fullNumber( Math.floor( res ) );
+			coinsLoaded.then( function () {
+				coins( elm, elm.gtCoinValue );
+			} );
+			return;
+		}
+		var digits = digitsOf( Math.floor( res ) );
 		elm.textContent = '';
-		for ( var i = 38; i >= 0; i -= 2 ) {
-			var expo = Math.pow( 10, i );
-			if ( n > expo ) {
-				elm.appendChild( picture( COINS[i / 2] + '_Coin.png' ) );
-				elm.appendChild( document.createTextNode( Math.floor( n / expo ) + ' ' ) );
-				n = n % expo;
+		for ( var coin = 0; digits.length > 0; coin++ ) {
+			var take = coin === COINS.length - 1 ? digits.length : Math.min( 2, digits.length );
+			var quantity = Number( digits.slice( -take ) );
+			if ( quantity > 0 ) {
+				elm.insertBefore( document.createTextNode( quantity + ' ' ), elm.firstChild );
+				elm.insertBefore( picture( COINS[ coin ] + '_Coin.png' ), elm.firstChild );
 			}
+			digits = digits.slice( 0, -take );
+		}
+		// idleon.wiki: a figure below one coin (a cost of 0) is written as the figure.
+		if ( !elm.firstChild ) {
+			elm.textContent = fullNumber( Math.floor( res ) );
 		}
 		elm.title = fullNumber( Math.floor( res ) );
 	};
 	var gameFormat = function ( elm, res ) {
+		// idleon.wiki: "pick" writes the entry of data-calculator-choices at the value.
+		if ( elm.dataset.calculatorFormat === 'pick' ) {
+			var choices = [];
+			try {
+				choices = JSON.parse( elm.dataset.calculatorChoices || '[]' );
+			} catch ( e ) {}
+			var choice = choices[Math.floor( res )];
+			elm.textContent = typeof choice === 'string' ? choice : '';
+			return;
+		}
 		if ( elm.dataset.calculatorFormat === 'coins' ) {
 			coins( elm, res );
 			return;
@@ -1059,6 +1164,11 @@
 		return value < 0 ? '(0 - ' + text.slice( 1 ) + ')' : text;
 	};
 	var curveFormula = function ( data, level ) {
+		// idleon.wiki: every kind counts from the level plus data-offset (Module:PerLevel's
+		// offset); ceil adds its own inside its rounding.
+		if ( data.kind !== 'ceil' && parseFloat( data.offset ) ) {
+			level = '(' + level + ' + ' + literal( parseFloat( data.offset ) ) + ')';
+		}
 		var number = function ( key, fallback ) {
 			var value = parseFloat( data[key] );
 			return literal( isNaN( value ) ? fallback : value );
@@ -1087,6 +1197,10 @@
 				break;
 			case 'ceil':
 				value = per + ' * ceil((' + level + ' + ' + number( 'offset', 0 ) + ') / ' + number( 'every', 1 ) + ')';
+				break;
+			case 'intervalAdd':
+				// idleon.wiki: x1 + 1 per x2 levels, the game's intervalAdd.
+				value = 'intervaladd(' + level + ', ' + number( 'x1', 0 ) + ', ' + number( 'x2', 1 ) + ')';
 				break;
 			default:
 				return null;
@@ -1161,6 +1275,35 @@
 			if ( !this.dataset.calculatorFormat ) {
 				this.dataset.calculatorFormat = 'game';
 			}
+			this.classList.add( 'gtc-field' );
+		} );
+		// idleon.wiki: each cost line becomes a field on its row's level box: the next
+		// level's cost, the cost spent from 0, or the cost from the level to the max.
+		$content.find( '[data-gt-level] .gt-calc-cost' ).each( function () {
+			var level = this.closest( '[data-gt-level]' ).getAttribute( 'data-gt-level' );
+			var cost = this.dataset.costFormula, max = parseFloat( this.dataset.costMax ), formula;
+			if ( !/^[a-zA-Z_][a-zA-Z0-9_]*$/.test( level ) || !cost || this.classList.contains( 'gtc-field' ) ) {
+				return;
+			}
+			switch ( this.dataset.costWhat ) {
+				case 'next':
+					formula = 'atlevel(' + level + ', ' + cost + ')';
+					break;
+				case 'spent':
+					formula = 'sumlevels(0, ' + level + ', ' + cost + ')';
+					break;
+				case 'tomax':
+					if ( isNaN( max ) ) {
+						return;
+					}
+					formula = 'sumlevels(' + level + ', ' + literal( max ) + ', ' + cost + ')';
+					break;
+				default:
+					return;
+			}
+			this.dataset.calculatorType = 'plain';
+			this.dataset.calculatorFormula = formula;
+			this.dataset.calculatorFormat = this.dataset.costFormat || 'game';
 			this.classList.add( 'gtc-field' );
 		} );
 	};
@@ -1314,7 +1457,8 @@
 		this.mappingOutput = Object.create(null);
 		this.repeatInfo = null;
 
-		if (elms.length > 200) {
+		// idleon.wiki: a table of upgrades with level boxes and cost lines holds hundreds.
+		if (elms.length > 2000) {
 			console.log( "Too many calculator widgets on page" );
 			return;
 		}
@@ -2205,6 +2349,19 @@
 				}
 			} else {
 				elm.textContent = format( res, elm.dataset, mappingOut );
+			}
+			// idleon.wiki: a cost block shows its row's own text until a level is typed.
+			if ( elm.classList.contains( 'gt-calc-cost' ) && elm.closest( '.gt-calc-block' ) ) {
+				var block = elm.closest( '.gt-calc-block' ), typed = typeof res === 'number' && !isNaN( res );
+				Array.prototype.forEach.call( block.querySelectorAll( '.gt-calc-today' ), function ( part ) {
+					part.style.display = typed ? 'none' : '';
+				} );
+				Array.prototype.forEach.call( block.querySelectorAll( '.gt-calc-lines' ), function ( part ) {
+					part.style.display = typed ? 'block' : 'none';
+				} );
+				if ( !typed ) {
+					elm.removeAttribute( 'title' );
+				}
 			}
 			// idleon.wiki: data-calculator-suffix follows a value, and only a value.
 			if ( elm.dataset.calculatorSuffix && typeof res === 'number' && !isNaN( res ) ) {

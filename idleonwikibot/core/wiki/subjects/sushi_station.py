@@ -7,6 +7,7 @@ import math
 from fractions import Fraction
 from typing import Any
 
+from idleonwikibot.core.wiki.cost_formula import geometric as cost_geometric
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import (
     JSON_MODEL,
@@ -109,6 +110,23 @@ def _sushi_research_level(slot: int) -> int:
     )
 
 
+def _sushi_first(slot: int, multiplier: float) -> Fraction:
+    """The first level's price of the upgrade in ``slot``, before discounts."""
+    scale = Fraction(str(multiplier)) if multiplier else Fraction(1)
+    return (
+        max(Fraction(1, 10), scale)
+        * (5 + slot + max(0, slot - 1) ** 2)
+        * (Fraction(3, 2) + Fraction(max(0, slot - 3), 16)) ** max(0, slot - 4)
+        * Fraction(13, 10) ** max(0, slot - 20)
+    )
+
+
+def sushi_cost_formula(slot: int, multiplier: float, exponent: float) -> str:
+    """The upgrade's next level at level ``L``, before discounts: its first
+    level's price × ``exponent^L``, as the game's sushi ``UpgCost``."""
+    return cost_geometric(float(_sushi_first(slot, multiplier)), exponent)
+
+
 def _sushi_costs(
     slot: int, multiplier: float, exponent: float, most: int | None
 ) -> tuple[str | None, str | None]:
@@ -127,13 +145,7 @@ def _sushi_costs(
     """
     if most == 0:
         return None, None
-    scale = Fraction(str(multiplier)) if multiplier else Fraction(1)
-    first = (
-        max(Fraction(1, 10), scale)
-        * (5 + slot + max(0, slot - 1) ** 2)
-        * (Fraction(3, 2) + Fraction(max(0, slot - 3), 16)) ** max(0, slot - 4)
-        * Fraction(13, 10) ** max(0, slot - 20)
-    )
+    first = _sushi_first(slot, multiplier)
     if most is None:
         return price(first), None
     ratio = Fraction(str(exponent))
@@ -187,6 +199,8 @@ def sushi_upgrade_rows(source: Source) -> list[dict[str, Any]]:
                 "costMultiplier": whole(one.cost_multiplier),
                 "firstCost": first,
                 "costToMax": total,
+                "costFormula": (sushi_cost_formula(slot, float(one.cost_multiplier), float(one.cost_exponent))
+                                if slot >= 0 and most != 0 else None),
                 "curve": curve("add", per=float(one.bonus_per_level)),
             }
         )

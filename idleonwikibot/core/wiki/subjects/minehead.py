@@ -7,7 +7,9 @@ stands for) and its ``$`` as the upgrades screen fills it
 (`MineheadUpgradeFillRepo`). `MineheadOpponentRepo` holds the opponents
 in the fight order, and `MineheadOpponentFightRepo` their hit points and a new
 account's depth charges; ``lowers`` names the three bonuses that each remove
-one depth charge.
+one depth charge. Each upgrade's ``costFormula`` is its next level at level
+``L`` before discounts, at the server's mine cost (``mineCost``, the
+``A_MineCost`` the server held when the build was read).
 """
 
 from __future__ import annotations
@@ -15,6 +17,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from idleonwikibot.core.wiki.cost_formula import geometric
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import (
     JSON_MODEL,
@@ -26,6 +29,7 @@ from idleonwikibot.core.wiki.subjects.shared import (
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world7.minehead_upgrade_fill import MineheadUpgradeFill
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
+from idleonwikibot.repos.server.server_var_repo import ServerVarRepo
 from idleonwikibot.repos.world5.gaming_superbit_repo import GamingSuperbitRepo
 from idleonwikibot.repos.world6.jade_emporium_upgrade_repo import JadeEmporiumUpgradeRepo
 from idleonwikibot.repos.world7.minehead_opponent_fight_repo import (
@@ -102,9 +106,24 @@ def _dollar(fill: MineheadUpgradeFill | None) -> dict[str, Any]:
     return {"dollarUnread": True}
 
 
+#: The server variable the later upgrades' prices grow by, and its least value.
+MINE_COST = "A_MineCost"
+
+
+def minehead_cost_formula(position: int, growth: float, mine_cost: float) -> str:
+    """Upgrade ``position``'s next level at level ``L``, before discounts: the
+    game's Minehead ``UpgCost``, ``(5 + t + max(0, t − 2)^1.3) × 2^max(0, t − 4)
+    × max(1, mine cost)^max(0, t − 9) × growth^L``, the mine cost the server's."""
+    t = position
+    first = (5 + t + max(0, t - 2) ** 1.3) * 2 ** max(0, t - 4) * max(1.0, mine_cost) ** max(0, t - 9)
+    return geometric(first, growth)
+
+
 def minehead_data(source: Source, version: str) -> DataPage:
     """Mr Minehead's upgrades."""
     rules = source.repo(MineheadRulesRepo).by_key.get("minehead")
+    server = source.repo(ServerVarRepo).by_key.get(MINE_COST)
+    mine_cost = float(server.value) if server is not None and isinstance(server.value, int | float) else None
     fills = {int(one.row): one for one in source.repo(MineheadUpgradeFillRepo).as_list}
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
@@ -114,6 +133,8 @@ def minehead_data(source: Source, version: str) -> DataPage:
                 "maxLevel": one.max_level,
                 "perLevel": one.bonus_per_level,
                 "costExponent": one.cost_exponent,
+                "costFormula": (minehead_cost_formula(at, float(one.cost_exponent), mine_cost)
+                                if mine_cost is not None else None),
                 "text": said(one.description),
                 "research": rules.research_level(at) if rules else None,
                 "curve": curve("add", per=float(one.bonus_per_level)),
@@ -121,6 +142,7 @@ def minehead_data(source: Source, version: str) -> DataPage:
             }
             for at, (_key, one) in enumerate(source.repo(MineheadUpgradeRepo).items())
         ],
+        "mineCost": mine_cost,
         "opponents": _opponents(source),
         "lowers": _lowers(source),
     }

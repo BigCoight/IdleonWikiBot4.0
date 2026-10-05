@@ -176,6 +176,12 @@ function p.all(frame)
         buying[tonumber(one)] = true
     end
 
+    -- The bot's own row for each bonus, by its order: the curve its level box
+    -- fills the bonus from, and the formula its costs are priced by.
+    local byOrder = {}
+    for _, one in ipairs(data.bonuses or {}) do byOrder[one.order] = one end
+    local PerLevel = require('Module:PerLevel')
+
     local drawn = {}
     for _, row in ipairs(rows) do
         -- A row with no Ordering is not a bonus. Saving `Module:Arcade` leaves
@@ -185,8 +191,20 @@ function p.all(frame)
         if row.Ordering ~= nil and tostring(row.Ordering) ~= '' then
             local most = tostring(row.MaxBonus or '')
             if tostring(row.IsPercent) == '1' then most = most .. '%' end
-            drawn[#drawn + 1] = { key = tostring(row.Ordering), cells = {
+            local one = byOrder[tonumber(row.Ordering)] or {}
+            -- The game's sentence with its mark filled by the curve: +{1 per level} Base Damage.
+            local effect = one.curve and tostring(one.effect or ''):gsub('{', function()
+                return PerLevel.text(one.curve)
+            end, 1) or ''
+            -- Typed a level, the costs show under the bonus, so a narrow screen reads
+            -- the box, the bonus and its costs without scrolling the table sideways.
+            if one.costFormula then
+                effect = effect .. T.costs({ formula = one.costFormula, max = one.maxLevel, format = 'full',
+                    note = 'Before the Gold Ball Stamp.' })
+            end
+            drawn[#drawn + 1] = { key = tostring(row.Ordering), maxLevel = one.maxLevel, cells = {
                 bonus = '{{Icons|Gold Ball Shop ' .. tostring(row.Ordering) .. '|text=' .. tostring(row.Bonus or '') .. '}}',
+                effect = effect,
                 most = most, cost = commas(row.CostToMax),
                 buying = buying[tonumber(row.Ordering)] and 'Purchasable' or '',
             } }
@@ -198,7 +216,7 @@ function p.all(frame)
     return T.draw(frame, { name = 'all', form = 'table', class = 'wikitable wikitable-sortable',
         attrs = 'data-sortable-options="Purchasable" data-sortable-default="Purchasable"',
         caption = frame.args.caption, rows = drawn, columns = {
-            { id = 'bonus', head = ' Bonus ' }, { id = 'most', head = ' Max Bonus ' },
+            { id = 'bonus', head = ' Bonus ' }, { id = 'effect', head = ' Effect ' }, { id = 'most', head = ' Max Bonus ' },
             { id = 'cost', head = ' Cost to Max ' }, { id = 'buying', head = ' ' } } })
 end
 

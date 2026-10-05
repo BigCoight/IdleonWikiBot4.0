@@ -2,14 +2,19 @@
 
 - **Upgrades** (`TesseractUpgradeRepo`): each upgrade in the game's order, with
   its index (its picture's number), its text, amount per level, the upgrades it needs bought first, and its highest
-  level (``None`` where the game's 999999 stands for no highest level). A slot
-  the game holds for an unwritten upgrade (``These pages are missing...``) is left out.
+  level (``None`` where the game's 999999 stands for no highest level), and the
+  cost of a level in tachyons as a formula on ``L`` (``costFormula``, in the
+  calculator gadget's language): the game's ``ArcaneUpgCost``,
+  ``3 × 1.04^index × (L + (base + L) × (growth + 0.01)^L)``, before the
+  player's masterclass discounts and the Arcane bonus that cuts it. A slot the
+  game holds for an unwritten upgrade (``These pages are missing...``) is left out.
 """
 
 from __future__ import annotations
 
 import json
 
+from idleonwikibot.core.wiki.cost_formula import level_plus
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.misc.tiered_upgrade import TesseractUpgrade
@@ -30,6 +35,16 @@ def said(text: object) -> str:
     """The game's text with its underscores made spaces."""
     raw = text.raw if isinstance(text, GameText) else str(text)
     return raw.replace("_", " ")
+
+
+#: ``ArcaneUpgCost``'s price for the upgrade at ``index``: ``3 × STEP^index``
+#: times the level's own price, whose growth is the table's plus ``GROWTH_ADD``.
+TIMES, STEP, GROWTH_ADD = 3, 1.04, 0.01
+
+
+def cost_formula(index: int, one: TesseractUpgrade) -> str:
+    """The cost of the next level at level ``L``, before discounts: ``ArcaneUpgCost``."""
+    return level_plus(float(one.base_cost), float(one.cost_scaling) + GROWTH_ADD, TIMES * STEP**index)
 
 
 #: The items the upgrades are bought with: ``Tach<cost type>``.
@@ -76,6 +91,7 @@ def tesseract_data(source: Source, version: str) -> DataPage:
                 "perLevel": one.value,
                 "requires": one.unlock_requirement,
                 "maxLevel": None if one.max_level == NO_HIGHEST_LEVEL else one.max_level,
+                "costFormula": cost_formula(index, one),
             }
             for index, one in enumerate(source.repo(TesseractUpgradeRepo).as_list)
             if isinstance(one, TesseractUpgrade) and said(one.description) != PLACEHOLDER

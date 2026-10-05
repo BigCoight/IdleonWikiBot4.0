@@ -63,14 +63,20 @@ function p.upgrades(frame)
         local text = effect(one, perLevelMarks(one))
         if one.cell then text = text .. '<br>Offers the [[#Cells|' .. one.cell .. ']] cell.' end
         local unbought = one.maxLevel == 0
-        rows[#rows + 1] = { key = one.name, cells = {
+        -- Typed a level, its costs from the bot's formula, before discounts.
+        local first = unbought and 'Cannot be bought' or cost(one.firstCost)
+        if one.costFormula and not unbought and one.maxLevel ~= 1 then
+            first = T.costs({ formula = one.costFormula, max = one.maxLevel <= NO_LIMIT and one.maxLevel or nil,
+                today = first, note = 'Before discounts.' })
+        end
+        rows[#rows + 1] = { key = one.name, maxLevel = one.maxLevel <= NO_LIMIT and one.maxLevel or nil, cells = {
             order = T.amount(one.order),
             image = '[[File:JellyUpg' .. one.row .. '.png|link=]]',
             name = "'''" .. one.name .. "'''",
             max = one.maxLevel > NO_LIMIT and 'No limit' or T.amount(one.maxLevel),
             effect = text,
             research = T.amount(one.researchLevel),
-            first = unbought and 'Cannot be bought' or cost(one.firstCost),
+            first = first,
             growth = one.maxLevel <= 1 and '&mdash;' or T.amount(one.costMultiplier),
             total = cost(one.costToMax),
         } }
@@ -200,7 +206,13 @@ function p.cellLevels(frame)
             damage = '+' .. T.amount(one.damageBonus) .. '%',
         } }
     end
-    return T.draw(frame, { name = 'cellLevels', form = 'table', notes = notes, caption = frame.args.caption,
+    -- Any level, past the listed ones, from the bot's formulas.
+    local box = (data.cellExpFormula and data.cellDamageFormula) and T.atLevel({ name = 'cellLevels',
+        label = 'Cell LV', min = 0, outputs = {
+            { label = 'EXP to Next LV', formula = data.cellExpFormula },
+            { label = 'EXP from LV 0', formula = 'sumlevels(0, L, ' .. data.cellExpFormula .. ')' },
+            { label = 'Damage Bonus %', formula = data.cellDamageFormula } } }) or ''
+    return box .. T.draw(frame, { name = 'cellLevels', form = 'table', notes = notes, caption = frame.args.caption,
         columns = { { id = 'level', head = 'LV', align = 'center' },
             { id = 'next', head = 'EXP to Next LV', align = 'center' },
             { id = 'total', head = 'EXP from LV 0', align = 'center' },

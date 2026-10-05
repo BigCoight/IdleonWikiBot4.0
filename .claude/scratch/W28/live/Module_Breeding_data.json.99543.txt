@@ -1,0 +1,2616 @@
+{
+	"_generated": {
+		"by": "IdleonWikiBot",
+		"from": "1.22",
+		"notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+	},
+	"genes": [
+		{
+			"name": "Fighter",
+			"type": "Red",
+			"cooldown": 5,
+			"fighting": "Throws a Rusty Sword, which deals 200% Damage",
+			"secondary": "When in combat, all Mobs on team deal 1.20x Damage"
+		},
+		{
+			"name": "Defender",
+			"type": "Red",
+			"cooldown": 10,
+			"fighting": "Throws an Armored Shield, which gives 85% block chance to Mobs it passes over, and deals 50% Damage",
+			"secondary": "When in combat, all Mobs have +12% Block Chance"
+		},
+		{
+			"name": "Forager",
+			"type": "Green",
+			"cooldown": 12,
+			"fighting": "Heals all Mobs by 25% HP",
+			"secondary": "When foraging, this Mob contributes 2x Foraging Speed"
+		},
+		{
+			"name": "Fleeter",
+			"type": "Green",
+			"cooldown": 13,
+			"fighting": "Boosts ability recharge rate for all Mobs by +30% for 8 sec. Doesn't boost other Fleeter Mobs though.",
+			"secondary": "When foraging, all Mobs contribute 1.30x more Foraging Speed"
+		},
+		{
+			"name": "Breeder",
+			"type": "Special",
+			"cooldown": 17,
+			"fighting": "Every 1 sec, heal whatever Mob you are holding down on for 10% HP. On PC, you just need you mouse over the Mob. On Phones, your finger must be on the Mob. This lasts 15 seconds.",
+			"secondary": "When in Fence Yard, increases Breedability Multiplier of this Mob species"
+		},
+		{
+			"name": "Shiny",
+			"type": "Unsure",
+			"cooldown": 15,
+			"fighting": "Thinks very happy thoughts. You can't see this of course, but trust me that lil' guy out there is happy!",
+			"secondary": "When in Fence Yard, levels up the Shiny Passive Bonus of this Mob species over time"
+		},
+		{
+			"name": "Mercenary",
+			"type": "Red",
+			"cooldown": 4,
+			"fighting": "Throws 2-3 small daggers which deal 150% Damage",
+			"secondary": "No bonus."
+		},
+		{
+			"name": "Boomer",
+			"type": "Red",
+			"cooldown": 7,
+			"fighting": "Throws a boomerang, which deals 60% Damage and has an 80% chance to bounce",
+			"secondary": "When in combat, the Mob in front of this one has ability reset to 30%"
+		},
+		{
+			"name": "Sniper",
+			"type": "Red",
+			"cooldown": 9,
+			"fighting": "Fires a bullet at farthest enemy. 200% Damage, +30% Crit chance, 4x Crit DMG",
+			"secondary": "When in combat, all Mobs have +25% Crit DMG"
+		},
+		{
+			"name": "Amplifier",
+			"type": "Red",
+			"cooldown": 10,
+			"fighting": "Summons a spiral, which deals 100% Damage, and +50% more Damage for each attack that moves through it",
+			"secondary": "When in combat, all Mobs have +10% Crit Chance"
+		},
+		{
+			"name": "Tsar",
+			"type": "Red",
+			"cooldown": 40,
+			"fighting": "Drop da bomba...",
+			"secondary": "No bonus, only boom."
+		},
+		{
+			"name": "Rattler",
+			"type": "Red",
+			"cooldown": 4,
+			"fighting": "Throws 5 bones. Bones deal 5% Damage, +1% more damage for each bone ever thrown",
+			"secondary": "When in combat, this Mob's Basic Attack is now a Bone instead of a Fist"
+		},
+		{
+			"name": "Cursory",
+			"type": "Red",
+			"cooldown": 3,
+			"fighting": "Shoots a Cursed Skull, which deals 50% Damage, and makes all future attacks deal +5% more dmg",
+			"secondary": "When in combat, Mobs in front and behind this one deal 1.50x Damage"
+		},
+		{
+			"name": "Fastidious",
+			"type": "Green",
+			"cooldown": 10,
+			"fighting": "Permanently gives all Mobs +1% Crit Chance, +5% Crit DMG, and +2% ability regen speed. After 20 stacks, additional stacks give less bonus.",
+			"secondary": "When foraging, all Mobs contribute 1.50x more Foraging Speed if there is at least 1 Combat Pet in team"
+		},
+		{
+			"name": "Flashy",
+			"type": "Green",
+			"cooldown": 18,
+			"fighting": "Duplicates all friendly attacks instantly, almost like magic!",
+			"secondary": "When foraging, all Mobs contribute 1.50x more Foraging Speed if there are no Combat Pets in team"
+		},
+		{
+			"name": "Opticular",
+			"type": "Green",
+			"cooldown": 7,
+			"fighting": "Permanently boosts the Crit Chance of all Mobs. Only recharges when an attack Critical Hits",
+			"secondary": "When foraging, this Mob contributes 3x Foraging Speed if it has the largest Number on the team"
+		},
+		{
+			"name": "Monolithic",
+			"type": "Green",
+			"cooldown": 20,
+			"fighting": "Freezes time for 6 seconds. During this, Mob continue to shoot Basic Attacks and regenerate abilities",
+			"secondary": "When foraging, the requirement to fill the reward bar goes up less every time it is filled"
+		},
+		{
+			"name": "Alchemic",
+			"type": "Green",
+			"cooldown": 9,
+			"fighting": "Turns all friendly attacks into Cursed Skulls",
+			"secondary": "When foraging, there is a 50% chance for 2 spices when filling the reward bar"
+		},
+		{
+			"name": "Badumdum",
+			"type": "Green",
+			"cooldown": 7,
+			"fighting": "Permanently boost the Basic Attack speed of all Mobs. Only recharges when a Basic Attack hits",
+			"secondary": "When foraging, the Mobs in the territory above and below contribute 1.20x Foraging Speed"
+		},
+		{
+			"name": "Defstone",
+			"type": "Red",
+			"cooldown": 5,
+			"fighting": "Shoots multiple rocks based on the total number of blocks by your team. Rocks deal 250% Damage. Resets total number of blocks when activated",
+			"secondary": "When in combat, all Mobs start 2x max HP. Multiplies with other defstone Mobs."
+		},
+		{
+			"name": "Targeter",
+			"type": "Green",
+			"cooldown": 8,
+			"fighting": "The next non Basic Attack fired will deal x2.50 Damage.",
+			"secondary": "When foraging, this Mob contributes 5x Foraging Speed if the Mob above this one is also a Targeter"
+		},
+		{
+			"name": "Looter",
+			"type": "Green",
+			"cooldown": 6,
+			"fighting": "Activates a random ability, selected from all the abilites across all Mobs you've ever unlocked",
+			"secondary": "When foraging, there is a small chance to find extra spices when filling the reward bar many times before claiming"
+		},
+		{
+			"name": "Refiller",
+			"type": "Green",
+			"cooldown": 30,
+			"fighting": "For 5 seconds, every non Basic Attack that hits a monster refills a random ability on the team by 5%",
+			"secondary": "When in combat, all abilites start at +25% filled"
+		},
+		{
+			"name": "Eggshell",
+			"type": "Green",
+			"cooldown": 12,
+			"fighting": "For 10 seconds, every critical hit boosts the block chance of all Mobs by 1%",
+			"secondary": "When in Fence Yard, randomly lays eggs which can be picked up and will appear in your incubator. Egg laying time takes MANY hours, but will stay until you revisit the Mob yard personally, you don't need to stand around personally and wait."
+		},
+		{
+			"name": "Lazarus",
+			"type": "Red",
+			"cooldown": 5,
+			"fighting": "Fires a laser, dealing 100% Damage to all enemies every 1 sec. Strangely enough, the laser will continue zapping as long as you dont click anything.",
+			"secondary": "When in combat, all Mobs have their abilities fill up +10% faster"
+		},
+		{
+			"name": "Trasher",
+			"type": "Green",
+			"cooldown": 20,
+			"fighting": "The next 6 taps delete any enemy attack you tap on. This ability will not refill while you have taps remaining",
+			"secondary": "When in Fence Yard, +25 daily spice claims. Only works if Mob is in Fence Yard before the start of the day."
+		},
+		{
+			"name": "Miasma",
+			"type": "Green",
+			"cooldown": 60,
+			"fighting": "Fully heal all Mobs. Also, for 60 sec all enemies have -100% crit chance and all Mobs have +20% block chance. Always starts 100% filled",
+			"secondary": "When foraging, all Mobs on the team contribute 4.00x more Foraging Speed if there aren't two Mobs of the same type."
+		},
+		{
+			"name": "Converter",
+			"type": "Green",
+			"cooldown": 25,
+			"fighting": "For 15 seconds, all basic fist attacks have a 30% chance to turn into the weapon of that Mob's ability, but only if their ability is a weapon.",
+			"secondary": "When foraging, there is a 50% chance to not reset trekking progress when claiming, essentially giving you FREE SPICE! Multiple converter Mobs won't stack. @ WARNING: Placing this Mob in a territory will reset that territory's trekking progress."
+		},
+		{
+			"name": "Heavyweight",
+			"type": "Red",
+			"cooldown": 10,
+			"fighting": "Shoots a giant fist that deals 300% Damage. The giant fist itself shoots a basic fist attack every 1 sec.",
+			"secondary": "When in combat, all Mobs shoot their basic fist attacks +10% faster"
+		},
+		{
+			"name": "Fastihoop",
+			"type": "Red",
+			"cooldown": 13,
+			"fighting": "Shoots a gold hoop, which deals 50% Damage. Each bullet that passes through the hoop has a 30% chance to give a permanent +1 Fastidious buff.",
+			"secondary": "When in combat, all Mobs have a +20% crit chance"
+		},
+		{
+			"name": "Ninja",
+			"type": "Red",
+			"cooldown": 5,
+			"fighting": "Shoots 4 ninja stars, which deal 175% Damage each",
+			"secondary": "When in combat, adjacent Mobs and this one throw ninja stars instead of basic attacks"
+		},
+		{
+			"name": "Superboomer",
+			"type": "Red",
+			"cooldown": 9,
+			"fighting": "Throws 2 super boomerangs, which deal 100% Damage and has an 80% chance to bounce",
+			"secondary": "When in combat, all Mobs deal 1.40x Damage"
+		},
+		{
+			"name": "Peapeapod",
+			"type": "Red",
+			"cooldown": 6,
+			"fighting": "Shoot 10 tiny peas which deal 75% damage. Pow pow pow pow pow pow pow pow pow pow!!!",
+			"secondary": "When in combat, all Mobs have a 25% chance to shoot another basic attack. This can happen multiple times in a row."
+		},
+		{
+			"name": "Borger",
+			"type": "Green",
+			"cooldown": 7,
+			"fighting": "Shoots 2 basic attacks, but would much rather have shot 2 burgers into its mouth",
+			"secondary": "When in combat, this Mob has +2000% hp. Big borger, big health. @ When foraging, this Mob contributes 10x more foraging speed if the territory above has at least one Forager type (the Green Leaf type) Mob."
+		}
+	],
+	"territories": [
+		{
+			"group": "The Grass Gang",
+			"forage": 5,
+			"enemies": [
+				{
+					"name": "Green Mushroom",
+					"health": 10
+				},
+				{
+					"name": "Frog",
+					"health": 30
+				},
+				{
+					"name": "Bored Bean",
+					"health": 50
+				}
+			]
+		},
+		{
+			"group": "The Carrot Crew",
+			"forage": 20,
+			"enemies": [
+				{
+					"name": "Carrotman",
+					"health": 20
+				},
+				{
+					"name": "Carrotman",
+					"health": 50
+				},
+				{
+					"name": "Carrotman",
+					"health": 70
+				},
+				{
+					"name": "Carrotman",
+					"health": 150
+				}
+			]
+		},
+		{
+			"group": "Big Boy Plank and the Gs",
+			"forage": 100,
+			"enemies": [
+				{
+					"name": "Glublin",
+					"health": 200
+				},
+				{
+					"name": "Glublin",
+					"health": 200
+				},
+				{
+					"name": "Wode Board",
+					"health": 500
+				}
+			]
+		},
+		{
+			"group": "Branchial Heirarchy",
+			"forage": 250,
+			"enemies": [
+				{
+					"name": "Walking Stick",
+					"health": 100
+				},
+				{
+					"name": "Walking Stick",
+					"health": 300
+				},
+				{
+					"name": "Walking Stick",
+					"health": 600
+				},
+				{
+					"name": "Walking Stick",
+					"health": 1200
+				}
+			]
+		},
+		{
+			"group": "Dr. Def, phD MD",
+			"forage": 1000,
+			"enemies": [
+				{
+					"name": "Dr Defecaus",
+					"health": 5000
+				},
+				{
+					"name": "Dr Defecaus",
+					"health": 10
+				}
+			]
+		},
+		{
+			"group": "Confetti Cake Brigade",
+			"forage": 2000,
+			"enemies": [
+				{
+					"name": "Crabcake",
+					"health": 200
+				},
+				{
+					"name": "Crabcake",
+					"health": 800
+				},
+				{
+					"name": "Crabcake",
+					"health": 2000
+				},
+				{
+					"name": "Crabcake",
+					"health": 3000
+				},
+				{
+					"name": "Crabcake",
+					"health": 6000
+				}
+			]
+		},
+		{
+			"group": "The Giant Grumblo",
+			"forage": 5000,
+			"enemies": [
+				{
+					"name": "Grumblo",
+					"health": 40000
+				}
+			]
+		},
+		{
+			"group": "The Beach Boys",
+			"forage": 10000,
+			"enemies": [
+				{
+					"name": "Mafioso",
+					"health": 10000
+				},
+				{
+					"name": "Mafioso",
+					"health": 50000
+				},
+				{
+					"name": "Mashed Potato",
+					"health": 10000
+				},
+				{
+					"name": "Mashed Potato",
+					"health": 50000
+				}
+			]
+		},
+		{
+			"group": "The Sands of Time",
+			"forage": 20000,
+			"enemies": [
+				{
+					"name": "Biggie Hours",
+					"health": 140000
+				},
+				{
+					"name": "Sand Giant",
+					"health": 10000
+				},
+				{
+					"name": "Sand Giant",
+					"health": 10000
+				}
+			]
+		},
+		{
+			"group": "The Dungeoneering Duo",
+			"forage": 30000,
+			"enemies": [
+				{
+					"name": "King Doot",
+					"health": 200000
+				},
+				{
+					"name": "Snakenhotep",
+					"health": 500000
+				}
+			]
+		},
+		{
+			"group": "The Stray Flock",
+			"forage": 50000,
+			"enemies": [
+				{
+					"name": "Sheepie",
+					"health": 200000
+				},
+				{
+					"name": "Sheepie",
+					"health": 600000
+				},
+				{
+					"name": "Sheepie",
+					"health": 200000
+				},
+				{
+					"name": "Sheepie",
+					"health": 600000
+				},
+				{
+					"name": "Sheepie",
+					"health": 200000
+				}
+			]
+		},
+		{
+			"group": "The Permafrost Brothers",
+			"forage": 100000,
+			"enemies": [
+				{
+					"name": "Bloque",
+					"health": 1200000
+				},
+				{
+					"name": "Snowman",
+					"health": 1200000
+				}
+			]
+		},
+		{
+			"group": "The Coolest Beats",
+			"forage": 250000,
+			"enemies": [
+				{
+					"name": "Bop Box",
+					"health": 1500000
+				},
+				{
+					"name": "Bop Box",
+					"health": 1500000
+				},
+				{
+					"name": "Ice Guard",
+					"health": 5000000
+				}
+			]
+		},
+		{
+			"group": "The Cursed Shepherd Boy",
+			"forage": 500000,
+			"enemies": [
+				{
+					"name": "Dedotated Ram",
+					"health": 2000000
+				},
+				{
+					"name": "Dedotated Ram",
+					"health": 5000000
+				},
+				{
+					"name": "Bloodbone",
+					"health": 12000000
+				},
+				{
+					"name": "Dedotated Ram",
+					"health": 5000000
+				},
+				{
+					"name": "Dedotated Ram",
+					"health": 3000000
+				}
+			]
+		},
+		{
+			"group": "BRuh",
+			"forage": 800000,
+			"enemies": [
+				{
+					"name": "Dig Doug",
+					"health": 50
+				},
+				{
+					"name": "Dig Doug",
+					"health": 50
+				},
+				{
+					"name": "Dig Doug",
+					"health": 125
+				}
+			]
+		},
+		{
+			"group": "The Blue Jeans Group",
+			"forage": 1250000,
+			"enemies": [
+				{
+					"name": "Demon Genie",
+					"health": 5000000
+				},
+				{
+					"name": "Demon Genie",
+					"health": 10000000
+				},
+				{
+					"name": "Demon Genie",
+					"health": 15000000
+				},
+				{
+					"name": "Demon Genie",
+					"health": 20000000
+				}
+			]
+		},
+		{
+			"group": "The Big Fissure Wurm",
+			"forage": 1500000,
+			"enemies": [
+				{
+					"name": "Biggole Wurm",
+					"health": 10000000
+				}
+			]
+		},
+		{
+			"group": "Calamity Clammies",
+			"forage": 3000000,
+			"enemies": [
+				{
+					"name": "Clammie",
+					"health": 25000000
+				},
+				{
+					"name": "Clammie",
+					"health": 25000000
+				}
+			]
+		},
+		{
+			"group": "The Suggma Ballers",
+			"forage": 5000000,
+			"enemies": [
+				{
+					"name": "Suggma",
+					"health": 40000000
+				},
+				{
+					"name": "Suggma",
+					"health": 40000000
+				},
+				{
+					"name": "Suggma",
+					"health": 40000000
+				},
+				{
+					"name": "Suggma",
+					"health": 40000000
+				}
+			]
+		},
+		{
+			"group": "The Juicer Gang",
+			"forage": 10000000,
+			"enemies": [
+				{
+					"name": "Citringe",
+					"health": 60000000
+				},
+				{
+					"name": "Citringe",
+					"health": 60000000
+				},
+				{
+					"name": "Citringe",
+					"health": 60000000
+				},
+				{
+					"name": "Citringe",
+					"health": 60000000
+				}
+			]
+		},
+		{
+			"group": "The Ultrawurm et All",
+			"forage": 15000000,
+			"enemies": [
+				{
+					"name": "Tremor Wurm",
+					"health": 90000000
+				},
+				{
+					"name": "Crawler",
+					"health": 90000000
+				},
+				{
+					"name": "Crawler",
+					"health": 90000000
+				},
+				{
+					"name": "Crawler",
+					"health": 90000000
+				},
+				{
+					"name": "Crawler",
+					"health": 90000000
+				}
+			]
+		},
+		{
+			"group": "The Dihydrogen Monoxiders",
+			"forage": 50000000,
+			"enemies": [
+				{
+					"name": "Sprout Spirit",
+					"health": 200000000
+				},
+				{
+					"name": "Sprout Spirit",
+					"health": 200000000
+				},
+				{
+					"name": "River Spirit",
+					"health": 200000000
+				}
+			]
+		},
+		{
+			"group": "Mama Mia and the Babbies",
+			"forage": 100000000,
+			"enemies": [
+				{
+					"name": "Mama Troll",
+					"health": 700000000
+				},
+				{
+					"name": "Baby Troll",
+					"health": 700000000
+				},
+				{
+					"name": "Baby Troll",
+					"health": 200000000
+				},
+				{
+					"name": "Baby Troll",
+					"health": 100000000
+				},
+				{
+					"name": "Baby Troll",
+					"health": 1000
+				}
+			]
+		},
+		{
+			"group": "Mr Johnson's Pottery Class",
+			"forage": 300000000,
+			"enemies": [
+				{
+					"name": "Ceramic Spirit",
+					"health": 1500000000
+				},
+				{
+					"name": "Ceramic Spirit",
+					"health": 700000000
+				},
+				{
+					"name": "Ceramic Spirit",
+					"health": 500000000
+				},
+				{
+					"name": "Ceramic Spirit",
+					"health": 300000000
+				},
+				{
+					"name": "Ceramic Spirit",
+					"health": 200000000
+				}
+			]
+		},
+		{
+			"group": "Green Eggs and BLAM",
+			"forage": 500000000,
+			"enemies": [
+				{
+					"name": "Royal Egg",
+					"health": 4000000000
+				},
+				{
+					"name": "Royal Egg",
+					"health": 1000000000
+				}
+			]
+		},
+		{
+			"group": "The Doodling School",
+			"forage": 1000000000,
+			"enemies": [
+				{
+					"name": "Doodlefish",
+					"health": 25000000000
+				},
+				{
+					"name": "Doodlefish",
+					"health": 25000000000
+				},
+				{
+					"name": "Doodlefish",
+					"health": 25000000000
+				},
+				{
+					"name": "Doodlefish",
+					"health": 25000000000
+				},
+				{
+					"name": "Doodlefish",
+					"health": 25000000000
+				}
+			]
+		},
+		{
+			"group": "The Koi Gee Biv Crew",
+			"forage": 1500000000,
+			"enemies": [
+				{
+					"name": "Trench Fish",
+					"health": 50000000000
+				},
+				{
+					"name": "Trench Fish",
+					"health": 60000000000
+				},
+				{
+					"name": "Trench Fish",
+					"health": 120000000000
+				},
+				{
+					"name": "Trench Fish",
+					"health": 170000000000
+				}
+			]
+		}
+	],
+	"arena": [
+		{
+			"rank": 0,
+			"text": "UNLOCKS 3RD MOB|BATTLE SLOT",
+			"round": 2
+		},
+		{
+			"rank": 1,
+			"text": "+25% LIBRARY|VIP MEMBERSHIP",
+			"round": 5
+		},
+		{
+			"rank": 2,
+			"text": "1.20X TOTAL|DAMAGE",
+			"round": 8
+		},
+		{
+			"rank": 3,
+			"text": "NEW POST OFFICE|UPGRADE CRATE",
+			"round": 12
+		},
+		{
+			"rank": 4,
+			"text": "UNLOCKS 4TH MOB|BATTLE SLOT",
+			"round": 15
+		},
+		{
+			"rank": 5,
+			"text": "1.5X MONSTER|CASH",
+			"round": 20
+		},
+		{
+			"rank": 6,
+			"text": "NEW POST OFFICE|UPGRADE CRATE",
+			"round": 25
+		},
+		{
+			"rank": 7,
+			"text": "-50% KITCHEN|UPGRADE COSTS",
+			"round": 35
+		},
+		{
+			"rank": 8,
+			"text": "UNLOCKS 5TH MOB|BATTLE SLOT",
+			"round": 50
+		},
+		{
+			"rank": 9,
+			"text": "NEW POST OFFICE|UPGRADE CRATE",
+			"round": 65
+		},
+		{
+			"rank": 10,
+			"text": "+60% LIBRARY|VIP MEMBERSHIP",
+			"round": 80
+		},
+		{
+			"rank": 11,
+			"text": "CAN EQUIP 3rd|LARGE BUBBLE",
+			"round": 100
+		},
+		{
+			"rank": 12,
+			"text": "UNLOCKS 6TH MOB|BATTLE SLOT",
+			"round": 125
+		},
+		{
+			"rank": 13,
+			"text": "+20% LINE WIDTH|FOR ALL PLAYERS",
+			"round": 150
+		},
+		{
+			"rank": 14,
+			"text": "2X MONSTER CASH",
+			"round": 175
+		},
+		{
+			"rank": 15,
+			"text": "1.40X TOTAL|DAMAGE",
+			"round": 200
+		}
+	],
+	"mobs": [
+		{
+			"world": 1,
+			"order": 1,
+			"id": "mushG",
+			"name": "Green Mushroom",
+			"gene": "Fighter",
+			"shiny": "+{% Faster Shiny Mob Lv Up Rate",
+			"shinyPerLevel": 3
+		},
+		{
+			"world": 1,
+			"order": 2,
+			"id": "Pet0",
+			"name": "Squirrel",
+			"gene": "Forager",
+			"shiny": "+{ Infinite Star Signs",
+			"shinyPerLevel": 2,
+			"from": "Green Mushroom"
+		},
+		{
+			"world": 1,
+			"order": 3,
+			"id": "frogG",
+			"name": "Frog",
+			"gene": "Boomer",
+			"shiny": "+{% Total Damage",
+			"shinyPerLevel": 1,
+			"from": "Squirrel"
+		},
+		{
+			"world": 1,
+			"order": 4,
+			"id": "beanG",
+			"name": "Bored Bean",
+			"gene": "Fleeter",
+			"shiny": "+{% Faster Refinery Speed",
+			"shinyPerLevel": 2,
+			"from": "Frog"
+		},
+		{
+			"world": 1,
+			"order": 5,
+			"id": "mushR",
+			"name": "Red Mushroom",
+			"gene": "Fighter",
+			"shiny": "+{% Bonuses from All Meals",
+			"shinyPerLevel": 1,
+			"from": "Bored Bean"
+		},
+		{
+			"world": 1,
+			"order": 6,
+			"id": "slimeG",
+			"name": "Slime",
+			"gene": "Cursory",
+			"shiny": "+{% Drop Rate",
+			"shinyPerLevel": 1,
+			"from": "Red Mushroom"
+		},
+		{
+			"world": 1,
+			"order": 8,
+			"id": "Pet1",
+			"name": "Mr Pig",
+			"gene": "Amplifier",
+			"shiny": "+{ Infinite Star Signs",
+			"shinyPerLevel": 2,
+			"from": "Slime"
+		},
+		{
+			"world": 1,
+			"order": 9,
+			"id": "snakeG",
+			"name": "Baby Boa",
+			"gene": "Targeter",
+			"shiny": "+{% Multikill Per Tier",
+			"shinyPerLevel": 1,
+			"from": "Mr Pig"
+		},
+		{
+			"world": 1,
+			"order": 11,
+			"id": "carrotO",
+			"name": "Carrotman",
+			"gene": "Mercenary",
+			"shiny": "+{ Base Efficiency for All Skills",
+			"shinyPerLevel": 20,
+			"from": "Baby Boa"
+		},
+		{
+			"world": 1,
+			"order": 13,
+			"id": "goblinG",
+			"name": "Glublin",
+			"gene": "Refiller",
+			"shiny": "+{ Infinite Star Signs",
+			"shinyPerLevel": 2,
+			"from": "Carrotman"
+		},
+		{
+			"world": 1,
+			"order": 16,
+			"id": "plank",
+			"name": "Wode Board",
+			"gene": "Miasma",
+			"shiny": "+{% Faster Shiny Mob Lv Up Rate",
+			"shinyPerLevel": 3,
+			"from": "Glublin"
+		},
+		{
+			"world": 1,
+			"order": 19,
+			"id": "frogBIG",
+			"name": "Gigafrog",
+			"gene": "Amplifier",
+			"shiny": "+{ Base Efficiency for All Skills",
+			"shinyPerLevel": 20,
+			"from": "Wode Board"
+		},
+		{
+			"world": 1,
+			"order": 22,
+			"id": "Pet2",
+			"name": "Wild Boar",
+			"gene": "Heavyweight",
+			"shiny": "+{ Base AGI",
+			"shinyPerLevel": 2,
+			"from": "Gigafrog"
+		},
+		{
+			"world": 1,
+			"order": 28,
+			"id": "branch",
+			"name": "Walking Stick",
+			"gene": "Refiller",
+			"shiny": "+{ Base Critters per Trap",
+			"shinyPerLevel": 1,
+			"from": "Wild Boar"
+		},
+		{
+			"world": 1,
+			"order": 33,
+			"id": "acorn",
+			"name": "Nutto",
+			"gene": "Borger",
+			"shiny": "+{% Total Damage",
+			"shinyPerLevel": 1,
+			"from": "Walking Stick"
+		},
+		{
+			"world": 1,
+			"order": 38,
+			"id": "poopSmall",
+			"name": "Poop",
+			"gene": "Tsar",
+			"shiny": "+{% Farming EXP gain",
+			"shinyPerLevel": 1,
+			"from": "Nutto"
+		},
+		{
+			"world": 1,
+			"order": 44,
+			"id": "ratB",
+			"name": "Rat",
+			"gene": "Monolithic",
+			"shiny": "+{% Multikill Per Tier",
+			"shinyPerLevel": 1,
+			"from": "Poop"
+		},
+		{
+			"world": 2,
+			"order": 7,
+			"id": "jarSand",
+			"name": "Sandy Pot",
+			"gene": "Looter",
+			"shiny": "+{% Class EXP",
+			"shinyPerLevel": 1
+		},
+		{
+			"world": 2,
+			"order": 10,
+			"id": "mimicA",
+			"name": "Mimic",
+			"gene": "Defender",
+			"shiny": "+{ Tab 1 Talent Pts",
+			"shinyPerLevel": 2,
+			"from": "Sandy Pot"
+		},
+		{
+			"world": 2,
+			"order": 12,
+			"id": "crabcake",
+			"name": "Crabcake",
+			"gene": "Fleeter",
+			"shiny": "+{% Skill EXP",
+			"shinyPerLevel": 2,
+			"from": "Mimic"
+		},
+		{
+			"world": 2,
+			"order": 14,
+			"id": "coconut",
+			"name": "Mafioso",
+			"gene": "Forager",
+			"shiny": "+{ Tab 2 Talent Pts",
+			"shinyPerLevel": 2,
+			"from": "Crabcake"
+		},
+		{
+			"world": 2,
+			"order": 15,
+			"id": "Pet3",
+			"name": "Mallay",
+			"gene": "Opticular",
+			"shiny": "+{% Line Width in Lab",
+			"shinyPerLevel": 1,
+			"from": "Mafioso"
+		},
+		{
+			"world": 2,
+			"order": 17,
+			"id": "sandcastle",
+			"name": "Sand Castle",
+			"gene": "Defstone",
+			"shiny": "+{ Base STR",
+			"shinyPerLevel": 2,
+			"from": "Mallay"
+		},
+		{
+			"world": 2,
+			"order": 18,
+			"id": "pincermin",
+			"name": "Pincermin",
+			"gene": "Fighter",
+			"shiny": "+{% Total Damage",
+			"shinyPerLevel": 1,
+			"from": "Sand Castle"
+		},
+		{
+			"world": 2,
+			"order": 19,
+			"id": "potato",
+			"name": "Mashed Potato",
+			"gene": "Amplifier",
+			"shiny": "+{ Base Efficiency for All Skills",
+			"shinyPerLevel": 20,
+			"from": "Pincermin"
+		},
+		{
+			"world": 2,
+			"order": 20,
+			"id": "steak",
+			"name": "Tyson",
+			"gene": "Fastidious",
+			"shiny": "+{% Higher Artifact Find Chance",
+			"shinyPerLevel": 2,
+			"from": "Mashed Potato"
+		},
+		{
+			"world": 2,
+			"order": 24,
+			"id": "Pet4",
+			"name": "Whale",
+			"gene": "Badumdum",
+			"shiny": "+{% Faster Refinery Speed",
+			"shinyPerLevel": 2,
+			"from": "Tyson"
+		},
+		{
+			"world": 2,
+			"order": 26,
+			"id": "moonman",
+			"name": "Moonmoon",
+			"gene": "Mercenary",
+			"shiny": "+{ Base WIS",
+			"shinyPerLevel": 2,
+			"from": "Whale"
+		},
+		{
+			"world": 2,
+			"order": 30,
+			"id": "sandgiant",
+			"name": "Sand Giant",
+			"gene": "Rattler",
+			"shiny": "+{ Base Efficiency for All Skills",
+			"shinyPerLevel": 20,
+			"from": "Moonmoon"
+		},
+		{
+			"world": 2,
+			"order": 35,
+			"id": "snailZ",
+			"name": "Snelbie",
+			"gene": "Monolithic",
+			"shiny": "+{ Tab 4 Talent Pts",
+			"shinyPerLevel": 2,
+			"from": "Sand Giant"
+		},
+		{
+			"world": 2,
+			"order": 46,
+			"id": "shovelR",
+			"name": "Dig Doug",
+			"gene": "Lazarus",
+			"shiny": "+{% Farming EXP gain",
+			"shinyPerLevel": 1,
+			"from": "Snelbie"
+		},
+		{
+			"world": 2,
+			"order": 53,
+			"id": "steakR",
+			"name": "Beefie",
+			"gene": "Trasher",
+			"shiny": "+{ Base LUK",
+			"shinyPerLevel": 2,
+			"from": "Dig Doug"
+		},
+		{
+			"world": 2,
+			"order": 60,
+			"id": "potatoB",
+			"name": "Crescent Spud",
+			"gene": "Monolithic",
+			"shiny": "+{% Faster Shiny Mob Lv Up Rate",
+			"shinyPerLevel": 3,
+			"from": "Beefie"
+		},
+		{
+			"world": 2,
+			"order": 62,
+			"id": "Pet5",
+			"name": "Chippy",
+			"gene": "Eggshell",
+			"shiny": "+{% Summoning EXP gain",
+			"shinyPerLevel": 1,
+			"from": "Crescent Spud"
+		},
+		{
+			"world": 3,
+			"order": 21,
+			"id": "sheep",
+			"name": "Sheepie",
+			"gene": "Sniper",
+			"shiny": "+{% Bonuses from All Meals",
+			"shinyPerLevel": 1
+		},
+		{
+			"world": 3,
+			"order": 23,
+			"id": "flake",
+			"name": "Frost Flake",
+			"gene": "Ninja",
+			"shiny": "+{ Tab 3 Talent Pts",
+			"shinyPerLevel": 2,
+			"from": "Sheepie"
+		},
+		{
+			"world": 3,
+			"order": 25,
+			"id": "stache",
+			"name": "Sir Stache",
+			"gene": "Eggshell",
+			"shiny": "+{ Infinite Star Signs",
+			"shinyPerLevel": 2,
+			"from": "Frost Flake"
+		},
+		{
+			"world": 3,
+			"order": 27,
+			"id": "skele",
+			"name": "Xylobone",
+			"gene": "Opticular",
+			"shiny": "+{% Drop Rate",
+			"shinyPerLevel": 1,
+			"from": "Sir Stache"
+		},
+		{
+			"world": 3,
+			"order": 29,
+			"id": "Pet6",
+			"name": "Bunny",
+			"gene": "Flashy",
+			"shiny": "+{ Base LUK",
+			"shinyPerLevel": 2,
+			"from": "Xylobone"
+		},
+		{
+			"world": 3,
+			"order": 31,
+			"id": "bloque",
+			"name": "Bloque",
+			"gene": "Alchemic",
+			"shiny": "+{% Multikill Per Tier",
+			"shinyPerLevel": 1,
+			"from": "Bunny"
+		},
+		{
+			"world": 3,
+			"order": 32,
+			"id": "mamoth",
+			"name": "Mamooth",
+			"gene": "Looter",
+			"shiny": "+{% Higher Artifact Find Chance",
+			"shinyPerLevel": 2,
+			"from": "Bloque"
+		},
+		{
+			"world": 3,
+			"order": 34,
+			"id": "snowball",
+			"name": "Snowman",
+			"gene": "Defstone",
+			"shiny": "+{% Class EXP",
+			"shinyPerLevel": 1,
+			"from": "Mamooth"
+		},
+		{
+			"world": 3,
+			"order": 36,
+			"id": "penguin",
+			"name": "Penguin",
+			"gene": "Fastidious",
+			"shiny": "+{ Infinite Star Signs",
+			"shinyPerLevel": 2,
+			"from": "Snowman"
+		},
+		{
+			"world": 3,
+			"order": 37,
+			"id": "thermostat",
+			"name": "Thermister",
+			"gene": "Sniper",
+			"shiny": "+{% Skill EXP",
+			"shinyPerLevel": 2,
+			"from": "Penguin"
+		},
+		{
+			"world": 3,
+			"order": 39,
+			"id": "glass",
+			"name": "Quenchie",
+			"gene": "Boomer",
+			"shiny": "+{% Faster Shiny Mob Lv Up Rate",
+			"shinyPerLevel": 3,
+			"from": "Thermister"
+		},
+		{
+			"world": 3,
+			"order": 40,
+			"id": "snakeB",
+			"name": "Cryosnake",
+			"gene": "Eggshell",
+			"shiny": "+{ Star Talent Pts",
+			"shinyPerLevel": 2,
+			"from": "Quenchie"
+		},
+		{
+			"world": 3,
+			"order": 43,
+			"id": "Pet7",
+			"name": "Mechanical Mouse",
+			"gene": "Trasher",
+			"shiny": "+{ Base STR",
+			"shinyPerLevel": 2,
+			"from": "Cryosnake"
+		},
+		{
+			"world": 3,
+			"order": 51,
+			"id": "speaker",
+			"name": "Bop Box",
+			"gene": "Converter",
+			"shiny": "+{ Infinite Star Signs",
+			"shinyPerLevel": 2,
+			"from": "Mechanical Mouse"
+		},
+		{
+			"world": 3,
+			"order": 54,
+			"id": "eye",
+			"name": "Neyeptune",
+			"gene": "Lazarus",
+			"shiny": "+{% Farming EXP gain",
+			"shinyPerLevel": 1,
+			"from": "Bop Box"
+		},
+		{
+			"world": 3,
+			"order": 58,
+			"id": "ram",
+			"name": "Dedotated Ram",
+			"gene": "Amplifier",
+			"shiny": "+{% Multikill Per Tier",
+			"shinyPerLevel": 1,
+			"from": "Neyeptune"
+		},
+		{
+			"world": 3,
+			"order": 61,
+			"id": "skele2",
+			"name": "Bloodbone",
+			"gene": "Targeter",
+			"shiny": "+{% Farming EXP gain",
+			"shinyPerLevel": 1,
+			"from": "Dedotated Ram"
+		},
+		{
+			"world": 3,
+			"order": 64,
+			"id": "Pet8",
+			"name": "Panda",
+			"gene": "Converter",
+			"shiny": "+{% Total Damage",
+			"shinyPerLevel": 1,
+			"from": "Bloodbone"
+		},
+		{
+			"world": 4,
+			"order": 38,
+			"id": "mushP",
+			"name": "Purp Mushroom",
+			"gene": "Tsar",
+			"shiny": "+{% Farming EXP gain",
+			"shinyPerLevel": 1
+		},
+		{
+			"world": 4,
+			"order": 41,
+			"id": "w4a2",
+			"name": "TV",
+			"gene": "Rattler",
+			"shiny": "+{% Sail Captain EXP Gain",
+			"shinyPerLevel": 3,
+			"from": "Purp Mushroom"
+		},
+		{
+			"world": 4,
+			"order": 42,
+			"id": "w4a3",
+			"name": "Donut",
+			"gene": "Flashy",
+			"shiny": "+{% Summoning EXP gain",
+			"shinyPerLevel": 1,
+			"from": "TV"
+		},
+		{
+			"world": 4,
+			"order": 45,
+			"id": "demonP",
+			"name": "Demon Genie",
+			"gene": "Superboomer",
+			"shiny": "+{% Faster Refinery Speed",
+			"shinyPerLevel": 2,
+			"from": "Donut"
+		},
+		{
+			"world": 4,
+			"order": 47,
+			"id": "w4b1",
+			"name": "Flying Worm",
+			"gene": "Borger",
+			"shiny": "+{ Base AGI",
+			"shinyPerLevel": 2,
+			"from": "Demon Genie"
+		},
+		{
+			"world": 4,
+			"order": 48,
+			"id": "Pet9",
+			"name": "Dog",
+			"gene": "Peapeapod",
+			"shiny": "+{% Lower Minimum Travel Time for Sailing",
+			"shinyPerLevel": 1,
+			"from": "Flying Worm"
+		},
+		{
+			"world": 4,
+			"order": 49,
+			"id": "w4b2",
+			"name": "Soda Can",
+			"gene": "Fastihoop",
+			"shiny": "+{% Higher Artifact Find Chance",
+			"shinyPerLevel": 2,
+			"from": "Dog"
+		},
+		{
+			"world": 4,
+			"order": 50,
+			"id": "w4b3",
+			"name": "Gelatinous Cuboid",
+			"gene": "Flashy",
+			"shiny": "+{% Total Damage",
+			"shinyPerLevel": 1,
+			"from": "Soda Can"
+		},
+		{
+			"world": 4,
+			"order": 52,
+			"id": "w4b4",
+			"name": "Choccie",
+			"gene": "Superboomer",
+			"shiny": "+{% Drop Rate",
+			"shinyPerLevel": 1,
+			"from": "Gelatinous Cuboid"
+		},
+		{
+			"world": 4,
+			"order": 55,
+			"id": "w4b5",
+			"name": "Biggole Wurm",
+			"gene": "Tsar",
+			"shiny": "+{% Class EXP",
+			"shinyPerLevel": 1,
+			"from": "Choccie"
+		},
+		{
+			"world": 4,
+			"order": 56,
+			"id": "Pet10",
+			"name": "Cool Bird",
+			"gene": "Borger",
+			"shiny": "+{ Base STR",
+			"shinyPerLevel": 2,
+			"from": "Biggole Wurm"
+		},
+		{
+			"world": 4,
+			"order": 57,
+			"id": "w4c1",
+			"name": "Clammie",
+			"gene": "Mercenary",
+			"shiny": "+{% Skill EXP",
+			"shinyPerLevel": 2,
+			"from": "Cool Bird"
+		},
+		{
+			"world": 4,
+			"order": 59,
+			"id": "w4c2",
+			"name": "Octodar",
+			"gene": "Cursory",
+			"shiny": "+{ Base Critters per Trap",
+			"shinyPerLevel": 1,
+			"from": "Clammie"
+		},
+		{
+			"world": 4,
+			"order": 63,
+			"id": "w4c3",
+			"name": "Flombeige",
+			"gene": "Trasher",
+			"shiny": "+{ Base AGI",
+			"shinyPerLevel": 2,
+			"from": "Octodar"
+		},
+		{
+			"world": 4,
+			"order": 65,
+			"id": "w4c4",
+			"name": "Stilted Seeker",
+			"gene": "Borger",
+			"shiny": "+{ Base WIS",
+			"shinyPerLevel": 2,
+			"from": "Flombeige"
+		},
+		{
+			"world": 4,
+			"order": 66,
+			"id": "Pet11",
+			"name": "Hedgehog",
+			"gene": "Peapeapod",
+			"shiny": "+{ Base LUK",
+			"shinyPerLevel": 2,
+			"from": "Stilted Seeker"
+		}
+	],
+	"upgrades": [
+		{
+			"index": 0,
+			"name": "No Upgrade Selected",
+			"sprite": null,
+			"description": "TAP AN UPGRADE ABOVE! Also, as a reward for reading this, I'll let you know that upgrading this 'nothing' bonus actually boosts breeding exp gain 1% per LV lmao",
+			"unlock": 1,
+			"max": 100,
+			"effect": "",
+			"atMax": 100,
+			"dna": 14436870.744739769
+		},
+		{
+			"index": 1,
+			"name": "Gene Splicing",
+			"sprite": "PetUpg0",
+			"description": "Unlocks Gene Boosting, which increases chance to breed new Mobs. Use the DNA Splicer tool from the Town Shop to get Genes.",
+			"unlock": 1,
+			"max": 20,
+			"effect": "-{4 per level}% Gene Boost Cost",
+			"atMax": 80,
+			"dna": 4636.499969595366,
+			"meal": "Turkey of Thank",
+			"mealCost": 3516712848.188656
+		},
+		{
+			"index": 2,
+			"name": "Egg Capacity",
+			"sprite": "PetUpg1",
+			"description": "Increases the maximum number of eggs your incubator can hold. The more eggs you currently hold, the rarer it is to get a new one.",
+			"unlock": 5,
+			"max": 5,
+			"effect": "+{1 per level} Egg Max",
+			"atMax": 5,
+			"dna": 991.25,
+			"meal": "Pie",
+			"mealCost": 5040302010
+		},
+		{
+			"index": 3,
+			"name": "Breedability Mobs",
+			"sprite": "PetUpg2",
+			"description": "Unlocks Breedability, which increases chance to breed new Mobs. Put a 'pink' Mobs in the Fenceyard to increase their multiplier.",
+			"unlock": 10,
+			"max": 10,
+			"effect": "+{25 per level}% Breedability Spd",
+			"atMax": 250,
+			"dna": 1197.5870895385742,
+			"meal": "Corn",
+			"mealCost": 4629455470
+		},
+		{
+			"index": 4,
+			"name": "Fence Extension",
+			"sprite": "PetUpg3",
+			"description": "Increases the number of slots in your Fence Yard, allowing for more Mobs to roam around, free range style!",
+			"unlock": 15,
+			"max": 10,
+			"effect": "+{1 per level} Fenceyard Slots",
+			"atMax": 10,
+			"dna": 4273.66528967572,
+			"meal": "Pancakes",
+			"mealCost": 33787450
+		},
+		{
+			"index": 5,
+			"name": "Rarity of the Egg",
+			"sprite": "PetUpg4",
+			"description": "Unlocks the 3rd Multi, Egg Rarity. When the egg incubator is full, theres a chance to increase the rarity of another egg!",
+			"unlock": 20,
+			"max": 10,
+			"effect": "{1 + 0.25 per level}x Chance",
+			"atMax": 3.5,
+			"dna": 8383.10962677002,
+			"meal": "Potato P Pastry",
+			"mealCost": 43039994950,
+			"achievement": {
+				"name": "Gilded Shells",
+				"times": 1.1,
+				"atMax": 3.8500000000000005
+			}
+		},
+		{
+			"index": 6,
+			"name": "Blooming Axe",
+			"sprite": "PetUpg5",
+			"description": "All Mobs do more damage in battle!",
+			"unlock": 25,
+			"max": 10,
+			"effect": "+{6 per level}% Mob Damage",
+			"atMax": 60,
+			"dna": 4000.0000000000023,
+			"meal": "Cannoli",
+			"mealCost": 109876543210,
+			"mineheadMax": true
+		},
+		{
+			"index": 7,
+			"name": "Pastpresent Brood",
+			"sprite": "PetUpg6",
+			"description": "Unlocks the 4th Breeding Multi, Pastpres. This increases based on the number of different Mobs discovered from the previous world.",
+			"unlock": 30,
+			"max": 5,
+			"effect": "{1 + 0.15 per level}x Bigger Multi",
+			"atMax": 1.75,
+			"dna": 2746.4400000000005,
+			"meal": "Wild Boar",
+			"mealCost": 14368889610
+		},
+		{
+			"index": 8,
+			"name": "Paint Bucket",
+			"sprite": "PetUpg7",
+			"description": "Unlocks Shiny Mob Breeding. Shiny Mobs come in 1 of 5 colours, and boost their Special Passive bonus when in the Fenceyard.",
+			"unlock": 40,
+			"max": 100,
+			"effect": "+{1 + 2 per level}% Base Shiny Chance",
+			"atMax": 201,
+			"dna": 10540100.627704315,
+			"meal": "Orange",
+			"mealCost": 29972272873182650
+		},
+		{
+			"index": 9,
+			"name": "Overwhelmed Golden Egg",
+			"sprite": "PetUpg8",
+			"description": "Your New Mob Chance is multiplied for every 100 kitchen upgrade levels across all kitchens! So 200 Lvs would apply it twice!!",
+			"unlock": 50,
+			"max": 20,
+			"effect": "{1 + 0.02 per level}x Multiplier every 100 Upg",
+			"atMax": 1.4,
+			"dna": 20316822.801856983,
+			"meal": "Pretzel",
+			"mealCost": 4708766937255860
+		},
+		{
+			"index": 10,
+			"name": "Failsafe Restitution Cloud",
+			"sprite": "PetUpg9",
+			"description": "Unlocks the 5th Breeding Multiplier, Failure. This increases every time you fail to get a new/shiny Mob, up to a max, and depletes when you succeed.",
+			"unlock": 60,
+			"max": 25,
+			"effect": "{10 per level} Maximum Times",
+			"atMax": 250,
+			"dna": 73579.45496455618,
+			"meal": "Eel",
+			"mealCost": 45005595555081600
+		},
+		{
+			"index": 11,
+			"name": "Shattershell Iteration",
+			"sprite": "PetUpg10",
+			"description": "Every time you use up your last incubator egg, there is a chance to produce 2 more eggs immediately.",
+			"unlock": 70,
+			"max": 10,
+			"effect": "{ceil(12 × level^0.698)}% Chance",
+			"atMax": 60,
+			"dna": 15568.632164001465,
+			"meal": "Buncha Banana",
+			"mealCost": 6236733526957450
+		},
+		{
+			"index": 12,
+			"name": "Grand Martial of Shinytown",
+			"sprite": "PetUpg11",
+			"description": "Boosts the rate at which Shiny Mobs level up from being in the fenceyard. This will help you rack up those 100+ Day requirements!",
+			"unlock": 80,
+			"max": 300,
+			"effect": "+{5 per level}% Shiny Mob LV Up Rate",
+			"atMax": 1500,
+			"dna": 1217307.9757154658,
+			"meal": "Bill Jack Pep",
+			"mealCost": 4.598585975259417e+141
+		}
+	],
+	"eggs": [
+		{
+			"rarity": 1,
+			"exp": 1.85,
+			"power": 1.2,
+			"nextPet": 1.2513717421124828,
+			"rankUp": 0.09
+		},
+		{
+			"rarity": 2,
+			"exp": 3.4225000000000003,
+			"power": 1.4,
+			"nextPet": 1.7475454505853496,
+			"rankUp": 0.026999999999999996
+		},
+		{
+			"rarity": 3,
+			"exp": 6.331625000000001,
+			"power": 1.9000000000000001,
+			"nextPet": 3.1638841804365194,
+			"rankUp": 0.0081
+		},
+		{
+			"rarity": 4,
+			"exp": 11.713506250000002,
+			"power": 2.1,
+			"nextPet": 8.359756819322012,
+			"rankUp": 0.0024299999999999994
+		},
+		{
+			"rarity": 5,
+			"exp": 21.669986562500004,
+			"power": 2.3,
+			"nextPet": 24.813037930939437,
+			"rankUp": 0.0007289999999999998
+		},
+		{
+			"rarity": 6,
+			"exp": 40.08947514062501,
+			"power": 2.5,
+			"nextPet": 68.07150876661883,
+			"rankUp": 0.00021869999999999995
+		},
+		{
+			"rarity": 7,
+			"exp": 74.16552901015628,
+			"power": 3,
+			"nextPet": 166.19542403434014,
+			"rankUp": 6.560999999999998e-5
+		},
+		{
+			"rarity": 8,
+			"exp": 137.20622866878912,
+			"power": 3.2,
+			"nextPet": 365.1887577546931,
+			"rankUp": 1.9682999999999994e-5
+		},
+		{
+			"rarity": 9,
+			"exp": 253.83152303725987,
+			"power": 3.4,
+			"nextPet": 735.4185055418816,
+			"rankUp": 5.9048999999999975e-6
+		},
+		{
+			"rarity": 10,
+			"exp": 469.5883176189308,
+			"power": 3.6,
+			"nextPet": 1379.0218285616274,
+			"rankUp": 1.7714699999999993e-6
+		},
+		{
+			"rarity": 11,
+			"exp": 868.738387595022,
+			"power": 4.1,
+			"nextPet": 2438.3009497792523,
+			"rankUp": 5.314409999999998e-7
+		}
+	],
+	"hearts": [
+		{
+			"heart": 1,
+			"multi": 1,
+			"breedability": 0
+		},
+		{
+			"heart": 2,
+			"multi": 2.000000001,
+			"breedability": 2.9722
+		},
+		{
+			"heart": 3,
+			"multi": 3.378414231,
+			"breedability": 25.591
+		},
+		{
+			"heart": 4,
+			"multi": 4.94822204,
+			"breedability": 230.7881
+		},
+		{
+			"heart": 5,
+			"multi": 6.65685425,
+			"breedability": 2445.852
+		},
+		{
+			"heart": 6,
+			"multi": 8.476743907,
+			"breedability": 30113.1433
+		},
+		{
+			"heart": 7,
+			"multi": 10.39050748,
+			"breedability": 421857.0282
+		},
+		{
+			"heart": 8,
+			"multi": 12.386035932,
+			"breedability": 6615176.2319
+		},
+		{
+			"heart": 9,
+			"multi": 14.454342645,
+			"breedability": 114686627.0217
+		},
+		{
+			"heart": 10,
+			"multi": 16.588457269,
+			"breedability": 2177232410.1512
+		}
+	],
+	"shinyLevels": [
+		{
+			"level": 1,
+			"days": 0
+		},
+		{
+			"level": 2,
+			"days": 3
+		},
+		{
+			"level": 3,
+			"days": 11
+		},
+		{
+			"level": 4,
+			"days": 33
+		},
+		{
+			"level": 5,
+			"days": 85
+		},
+		{
+			"level": 6,
+			"days": 200
+		},
+		{
+			"level": 7,
+			"days": 448
+		},
+		{
+			"level": 8,
+			"days": 964
+		},
+		{
+			"level": 9,
+			"days": 2013
+		},
+		{
+			"level": 10,
+			"days": 4107
+		},
+		{
+			"level": 11,
+			"days": 8227
+		},
+		{
+			"level": 12,
+			"days": 16234
+		},
+		{
+			"level": 13,
+			"days": 31633
+		},
+		{
+			"level": 14,
+			"days": 60989
+		},
+		{
+			"level": 15,
+			"days": 116522
+		},
+		{
+			"level": 16,
+			"days": 220874
+		},
+		{
+			"level": 17,
+			"days": 415802
+		},
+		{
+			"level": 18,
+			"days": 778022
+		},
+		{
+			"level": 19,
+			"days": 1447955
+		},
+		{
+			"level": 20,
+			"days": 2681786
+		}
+	],
+	"arenaWaves": [
+		{
+			"wave": 1,
+			"enemies": [
+				"Dig Doug",
+				"Dig Doug",
+				"Dig Doug"
+			],
+			"health": [
+				273,
+				4044453.4564464167,
+				6637940589.66478,
+				6535825887861.313
+			]
+		},
+		{
+			"wave": 2,
+			"enemies": [
+				"Green Mushroom",
+				"Bored Bean"
+			],
+			"health": [
+				271.19999999999993,
+				3789427.069991787,
+				6115852635.472616,
+				5985125346698.402
+			]
+		},
+		{
+			"wave": 3,
+			"enemies": [
+				"Carrotman",
+				"Baby Boa",
+				"Gigafrog"
+			],
+			"health": [
+				510.2492399999998,
+				6653066.546888856,
+				10563424641.974154,
+				10275701524931.19
+			]
+		},
+		{
+			"wave": 4,
+			"enemies": [
+				"Glublin"
+			],
+			"health": [
+				250.4869191999999,
+				3026540.9568964522,
+				4729453546.160626,
+				4573499369623.835
+			]
+		},
+		{
+			"wave": 5,
+			"enemies": [
+				"Nutto",
+				"Globohopper"
+			],
+			"health": [
+				589.2531626539998,
+				6571151.375827992,
+				10110265787.801805,
+				9720097574469.02
+			]
+		},
+		{
+			"wave": 6,
+			"enemies": [
+				"Gigafrog",
+				"Gigafrog"
+			],
+			"health": [
+				689.8077311299196,
+				7087407.202575553,
+				10740727882.806658,
+				10267169332678.21
+			]
+		},
+		{
+			"wave": 7,
+			"enemies": [
+				"Rat",
+				"Rat",
+				"Rat"
+			],
+			"health": [
+				1457.3662268262992,
+				13794633.605406648,
+				20598897210.561405,
+				19579771852596.348
+			]
+		},
+		{
+			"wave": 8,
+			"enemies": [
+				"Poop",
+				"Poop",
+				"Poop",
+				"Poop"
+			],
+			"health": [
+				2674.441910173478,
+				23346698.55474655,
+				34363944888.17596,
+				32482552477808.566
+			]
+		},
+		{
+			"wave": 9,
+			"enemies": [
+				"Green Mushroom",
+				"Red Mushroom",
+				"Wood Mushroom"
+			],
+			"health": [
+				2678.116679933938,
+				21601445.672586247,
+				31351236071.524075,
+				29472792475053.055
+			]
+		},
+		{
+			"wave": 10,
+			"enemies": [
+				"Ghost",
+				"Ghost",
+				"Ghost",
+				"Moonmoon"
+			],
+			"health": [
+				4251.3201506353325,
+				31759035.593030542,
+				45465150197.54205,
+				42510864064567.55
+			]
+		},
+		{
+			"wave": 11,
+			"enemies": [
+				"Sandy Pot"
+			],
+			"health": [
+				919.9277626689216,
+				6381853.035921215,
+				9014416034.88871,
+				8383937003314.196
+			]
+		},
+		{
+			"wave": 12,
+			"enemies": [
+				"Mimic",
+				"Mimic",
+				"Sandy Pot"
+			],
+			"health": [
+				4833.185049771256,
+				31225025.266476378,
+				43531953643.25897,
+				40275536872344.6
+			]
+		},
+		{
+			"wave": 13,
+			"enemies": [
+				"Sandy Pot"
+			],
+			"health": [
+				2582.508863094204,
+				15582522.085714802,
+				21448062636.864845,
+				19741354725766.43
+			]
+		},
+		{
+			"wave": 14,
+			"enemies": [
+				"Sandy Pot",
+				"Mimic"
+			],
+			"health": [
+				3565.752083141685,
+				20151972.918854203,
+				27392948010.01837,
+				25085084997647.797
+			]
+		},
+		{
+			"wave": 15,
+			"enemies": [
+				"Crabcake",
+				"Sand Castle",
+				"Ghost",
+				"Ghost"
+			],
+			"health": [
+				12366.8510902007,
+				65646844.44333518,
+				88151071909.6389,
+				80320027305909.31
+			]
+		},
+		{
+			"wave": 16,
+			"enemies": [
+				"Mafioso",
+				"Crabcake",
+				"Mafioso"
+			],
+			"health": [
+				9816.702784833642,
+				49078086.234661534,
+				65119563485.17828,
+				59041587917414.11
+			]
+		},
+		{
+			"wave": 17,
+			"enemies": [
+				"Sand Castle",
+				"Pincermin"
+			],
+			"health": [
+				8056.751100549629,
+				38034840.26601991,
+				49880323126.16791,
+				45004537672742.8
+			]
+		},
+		{
+			"wave": 18,
+			"enemies": [
+				"Pincermin"
+			],
+			"health": [
+				4944.979401798397,
+				22098739.132169083,
+				28651602200.03096,
+				25726814837756.066
+			]
+		},
+		{
+			"wave": 19,
+			"enemies": [
+				"Mashed Potato",
+				"Mashed Potato",
+				"Tyson"
+			],
+			"health": [
+				20178.26317011624,
+				85565229.39703365,
+				109703096076.96776,
+				98038125874209.53
+			]
+		},
+		{
+			"wave": 20,
+			"enemies": [
+				"Biggie Hours",
+				"Mashed Potato",
+				"Moonmoon",
+				"Snelbie",
+				"Crystal Crabal"
+			],
+			"health": [
+				41882.85492678917,
+				168902801.64477575,
+				214191162615.20505,
+				190521950136212.03
+			]
+		},
+		{
+			"wave": 21,
+			"enemies": [
+				"Moonmoon",
+				"Tyson",
+				"Tyson",
+				"Sand Castle"
+			],
+			"health": [
+				45878.28547051527,
+				201322776.54022056,
+				288385732008.05536,
+				291531626114717.5
+			]
+		},
+		{
+			"wave": 22,
+			"enemies": [
+				"Sand Giant"
+			],
+			"health": [
+				15418.64217666853,
+				64612781.70068883,
+				91588032280.60211,
+				92166467996267.39
+			]
+		},
+		{
+			"wave": 23,
+			"enemies": [
+				"Grumblo",
+				"Snelbie"
+			],
+			"health": [
+				30455.89047245236,
+				122111609.7023668,
+				171320868098.17056,
+				171630092165678.56
+			]
+		},
+		{
+			"wave": 24,
+			"enemies": [
+				"Snelbie",
+				"Cactopunk",
+				"Grumblo",
+				"Grumblo",
+				"Cactopunk"
+			],
+			"health": [
+				90933.50886359347,
+				349465314.8350648,
+				485379155474.2402,
+				484104755698277.6
+			]
+		},
+		{
+			"wave": 25,
+			"enemies": [
+				"King Doot"
+			],
+			"health": [
+				27518.894496568944,
+				101541486.43905574,
+				139647206000.1224,
+				138672746837497.36
+			]
+		},
+		{
+			"wave": 26,
+			"enemies": [
+				"Snelbie",
+				"Grumblo"
+			],
+			"health": [
+				62339.666554682364,
+				221210947.43043804,
+				301295295203.151,
+				297904408461675.9
+			]
+		},
+		{
+			"wave": 27,
+			"enemies": [
+				"Sheepie"
+			],
+			"health": [
+				25060.069560150558,
+				85647151.27008094,
+				115552255158.15706,
+				113766211423282.08
+			]
+		},
+		{
+			"wave": 28,
+			"enemies": [
+				"Frost Flake",
+				"Sheepie"
+			],
+			"health": [
+				72406.66813260307,
+				238682555.22103417,
+				319040839776.63513,
+				312791926217319.94
+			]
+		},
+		{
+			"wave": 29,
+			"enemies": [
+				"Sir Stache",
+				"Bloque"
+			],
+			"health": [
+				87025.47658172679,
+				277069838.925538,
+				366988905627.7421,
+				358311048439755.5
+			]
+		},
+		{
+			"wave": 30,
+			"enemies": [
+				"Frost Flake",
+				"Mamooth",
+				"Sir Stache"
+			],
+			"health": [
+				174052.5368845924,
+				535897379.0087627,
+				703491943527.6475,
+				684049562225750
+			]
+		},
+		{
+			"wave": 31,
+			"enemies": [
+				"Bloque",
+				"Sheepie",
+				"Frost Flake",
+				"Frost Flake"
+			],
+			"health": [
+				323256.3302594489,
+				963684591.4538808,
+				1254006492791.3086,
+				1214428985068020
+			]
+		},
+		{
+			"wave": 32,
+			"enemies": [
+				"Bloque",
+				"Sir Stache"
+			],
+			"health": [
+				149720.68305520574,
+				432670017.0969589,
+				558188035749.5935,
+				538417351054729.25
+			]
+		},
+		{
+			"wave": 33,
+			"enemies": [
+				"Sir Stache",
+				"Bloque"
+			],
+			"health": [
+				178898.13459924798,
+				501698250.8944729,
+				641792494179.7354,
+				616625108441637.8
+			]
+		},
+		{
+			"wave": 34,
+			"enemies": [
+				"Mamooth",
+				"Mamooth"
+			],
+			"health": [
+				231274.40200557956,
+				630052218.3562479,
+				799326949149.1953,
+				764998396142956.2
+			]
+		},
+		{
+			"wave": 35,
+			"enemies": [
+				"Snowman",
+				"Penguin",
+				"Snowman",
+				"Quenchie"
+			],
+			"health": [
+				636100.8261140897,
+				1685058147.7496858,
+				2120431978622.9849,
+				2021580131745674.5
+			]
+		},
+		{
+			"wave": 36,
+			"enemies": [
+				"Mamooth",
+				"Penguin",
+				"Mamooth"
+			],
+			"health": [
+				504823.6860371616,
+				1301592732.8880544,
+				1624837741820.5903,
+				1543219901834833
+			]
+		},
+		{
+			"wave": 37,
+			"enemies": [
+				"Quenchie",
+				"Snowman"
+			],
+			"health": [
+				390179.91917290934,
+				980016431.9043219,
+				1213824308048.6826,
+				1148537348679993.5
+			]
+		},
+		{
+			"wave": 38,
+			"enemies": [
+				"Penguin",
+				"Quenchie"
+			],
+			"health": [
+				534752.0168752858,
+				1309549274.0376167,
+				1609505263472.4834,
+				1517305624911567.5
+			]
+		},
+		{
+			"wave": 39,
+			"enemies": [
+				"Snowman"
+			],
+			"health": [
+				380706.9535028904,
+				909728051.9907491,
+				1109657918582.874,
+				1042271094620800.6
+			]
+		},
+		{
+			"wave": 40,
+			"enemies": [
+				"Thermister",
+				"Penguin",
+				"Penguin",
+				"Thermister",
+				"Thermister"
+			],
+			"health": [
+				1554401.625934687,
+				3627181805.0578403,
+				4391482601724.4155,
+				4109914947123691.5
+			]
+		},
+		{
+			"wave": 41,
+			"enemies": [
+				"Cryosnake"
+			],
+			"health": [
+				330023.8493969292,
+				858966580.8861966,
+				1178309398443.4746,
+				1254154411700273.2
+			]
+		},
+		{
+			"wave": 42,
+			"enemies": [
+				"Bop Box"
+			],
+			"health": [
+				469799.0423399189,
+				1195778645.7056415,
+				1628577480578.3884,
+				1727298971189728.8
+			]
+		},
+		{
+			"wave": 43,
+			"enemies": [
+				"Neyeptune",
+				"Bop Box"
+			],
+			"health": [
+				1113636.7059114685,
+				2773832218.742257,
+				3751158237695.87,
+				3964697527520867
+			]
+		},
+		{
+			"wave": 44,
+			"enemies": [
+				"Neyeptune",
+				"Valenslime",
+				"Neyeptune",
+				"Valenslime",
+				"Valenslime"
+			],
+			"health": [
+				3956369.499459842,
+				9649589967.794178,
+				12959053465984.768,
+				13649645938886848
+			]
+		},
+		{
+			"wave": 45,
+			"enemies": [
+				"Dedotated Ram",
+				"Dedotated Ram",
+				"Bop Box"
+			],
+			"health": [
+				2600764.4124703733,
+				6215178848.285176,
+				8289868439668.95,
+				8701952346279210
+			]
+		},
+		{
+			"wave": 46,
+			"enemies": [
+				"Sheepie",
+				"Sheepie",
+				"Quenchie"
+			],
+			"health": [
+				3074932.194398599,
+				7204146788.225514,
+				9544545440434.344,
+				9985331582437088
+			]
+		},
+		{
+			"wave": 47,
+			"enemies": [
+				"Bloodbone",
+				"Bop Box",
+				"Bloodbone"
+			],
+			"health": [
+				3996070.6060421085,
+				9183696932.225449,
+				12086952522981.215,
+				12603151504497464
+			]
+		},
+		{
+			"wave": 48,
+			"enemies": [
+				"Xylobone",
+				"Quenchie",
+				"Neyeptune",
+				"Thermister"
+			],
+			"health": [
+				6433079.731958988,
+				14510203034.255356,
+				18973438782256.47,
+				19718783488786956
+			]
+		},
+		{
+			"wave": 49,
+			"enemies": [
+				"Bloodbone",
+				"Bloque",
+				"Xylobone",
+				"Bloodbone"
+			],
+			"health": [
+				7336289.254840015,
+				16248912823.67123,
+				21111336713466.152,
+				21869450411309320
+			]
+		},
+		{
+			"wave": 50,
+			"enemies": [
+				"Crystal Cattle",
+				"Crystal Cattle",
+				"Crystal Cattle",
+				"Dedotated Ram",
+				"Dedotated Ram"
+			],
+			"health": [
+				9543627.224935379,
+				20766755966.03314,
+				26811642535961.99,
+				27685328882001230
+			]
+		}
+	]
+}

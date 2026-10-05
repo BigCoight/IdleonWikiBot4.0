@@ -51,12 +51,15 @@ function p.upgrades(frame)
     local rows = {}
     for _, one in ipairs(data.upgrades) do
         local per = T.perLevel(one.bonus)
-        rows[#rows + 1] = { key = one.name, cells = {
+        rows[#rows + 1] = { key = one.name, maxLevel = one.maxLevel, cells = {
             image = '[[File:BubbaUpgrade' .. (one.index + 1) .. '.png|link=]]',
             name = one.name,
-            -- { is the bonus, } the bonus as a multiplier.
+            -- { is the bonus, } the bonus as a multiplier; typed a level, its cost
+            -- follows: the bot's formula, before discounts.
             effect = T.text(withoutTimers(one.text), { ['{'] = per,
-                ['}'] = '(1 + ' .. T.perLevel(one.bonus / 100) .. ')', ['$'] = dollar(one, per) }),
+                ['}'] = '(1 + ' .. T.perLevel(one.bonus / 100) .. ')', ['$'] = dollar(one, per) }) ..
+                (one.costFormula and T.costs({ formula = one.costFormula, max = one.maxLevel,
+                    note = 'Before discounts.' }) or ''),
         } }
     end
     return T.draw(frame, { name = 'upgrades', notes = reader(), caption = frame.args.caption,

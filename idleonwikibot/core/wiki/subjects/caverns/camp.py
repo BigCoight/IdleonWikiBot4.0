@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.core.wiki.cost_formula import check
+from idleonwikibot.core.wiki.cost_formula import number as formula_number
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.caverns.values import UNMADE, game, number, said
 from idleonwikibot.repos.world5.hole.bolaia_study_repo import BolaiaStudyRepo
@@ -18,7 +20,7 @@ STUDY_CAP = {3: 32}
 
 def measurement_rows(source: Source) -> list[dict[str, Any]]:
     """Every measurement Minau offers: what it gives, the stat that multiplies
-    it, and the resource it is paid in."""
+    it, the resource it is paid in and its cost by level."""
     return [
         {
             "position": one.index,
@@ -26,9 +28,17 @@ def measurement_rows(source: Source) -> list[dict[str, Any]]:
             "statIndex": one.stat_index,
             "stat": said(game(one.stat)),
             "currency": one.cost_resource,
+            "costFormula": measurement_cost_formula(int(one.index)),
         }
         for one in source.repo(HoleMeasurementRepo).as_list
     ]
+
+
+def measurement_cost_formula(position: int) -> str:
+    """A measurement's next level at level ``L``, before the Fountain's cut: the
+    game's ``MeasurementCost``, ``(250 + 50L) × 1.6^(t − 6⌊t/10⌋) × 1.1^L``."""
+    times = 1.6 ** (position - 6 * (position // 10))
+    return check(f"(250 + 50 * L) * pow(1.1, L) * {formula_number(times)}")
 
 
 def study_rows(source: Source) -> list[dict[str, Any]]:

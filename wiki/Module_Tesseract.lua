@@ -55,7 +55,11 @@ function p.upgrades(frame)
                 ['}'] = '(1 + ' .. T.perLevel(one.perLevel / 100) .. ')',
                 ['$'] = special(index, one),
             }),
-            tachyon = '[[File:' .. one.cost.name .. '.png|32px|link=]] ' .. one.cost.name,
+            -- Typed a level, the tachyons it costs: the bot's formula, before discounts.
+            tachyon = one.costFormula and T.costs({ formula = one.costFormula, max = one.maxLevel,
+                unit = 'x ' .. one.cost.name, note = 'Before discounts.',
+                today = '[[File:' .. one.cost.name .. '.png|32px|link=]] ' .. one.cost.name })
+                or '[[File:' .. one.cost.name .. '.png|32px|link=]] ' .. one.cost.name,
             requires = T.amount(one.requires),
             max = one.maxLevel and T.amount(one.maxLevel) or '',
         }, maxLevel = one.maxLevel }
