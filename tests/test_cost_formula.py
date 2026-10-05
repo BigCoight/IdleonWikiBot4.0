@@ -840,3 +840,18 @@ def test_the_meal_level_formula_is_the_games_rule(v122: Version) -> None:
     for one in steps:
         level = int(one.level)
         assert cost_formula.at(cooking.MEAL_LEVEL_FORMULA, level) == pytest.approx(float(one.cost), rel=1e-12), level
+
+
+def test_the_jelly_cell_formulas_are_the_rules(v122: Version) -> None:
+    # The cell levels table draws JellyRules.exp_to_level and level x 100 /
+    # divisor at its listed levels; the formulas give the same at any level.
+    rules = JellyRulesRepo.load(v122).by_key.get(JELLY_RULES)
+    if rules is None:
+        pytest.skip("1.22's facts predate the jelly rules")
+    data = json.loads(jelly_operator.jelly_operator_data(Source.for_version(v122), "1.22").text)
+    for level in (0, 13, 77):
+        assert cost_formula.at(data["cellExpFormula"], level) == pytest.approx(rules.exp_to_level(level), rel=1e-12)
+        assert cost_formula.at(data["cellDamageFormula"], level) == pytest.approx(
+            level * 100 / rules.level_damage_divisor, rel=1e-12)
+    for one in data["cellLevels"]:
+        assert cost_formula.total(data["cellExpFormula"], 0, one["level"]) == pytest.approx(one["expFromZero"], abs=0.01)
