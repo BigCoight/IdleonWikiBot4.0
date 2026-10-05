@@ -159,7 +159,7 @@ Bandit Bob Mask,Bandit Bob Mask,Falloween Event,Events/Falloween|Falloween Treat
 Bandit Bob Mask,Bandit Bob Mask,Gem Shop,Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
 Baseball Hat,Baseball Hat,Character Creation,Character Creation,None,None,other:Character Creation,"C: no game source; kept, with a Category",,
 Baseball Hat,Baseball Hat,Starter Hat,Starter Hat,None,None,other:Starter Hat,A: read from the game; the row can go,Custom: Starter Hat,
-Basement Cube,Basement Cube,Dungeons: Igloo's Basement,Dungeons#Igloo's Basement,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Basement Cube,Basement Cube,Dungeons: Igloo's Basement,Dungeons#Igloo's Basement,None,None,dungeon,A: read from the game; the row can go,Dungeon: Glacial Basement,
 Beach Bro,Beach Bro,Gem Shop,Gem Shop#Seasonal/Limited Time Packs|Gem Shop,Seasonal Pack,None,limited,A: read from the game; the row can go,Bundle: ,
 Beach Bro,Beach Bro,Summer Bundle Gem Offer,Summer Bundle Gem Offer,None,None,other:Summer Bundle Gem Offer,A: read from the game; the row can go,Bundle: Summer Bundle Gem Offer,
 Beach Oyster,Beach Oyster,Summer Break Event,Events/Summer Break|Summer Cooler,None,Event,event,A: read from the game; the row can go,EventBox: Summer Cooler,
@@ -168,7 +168,7 @@ Bedsheet with Holes,Bedsheet with Holes,Falloween Event,Events/Falloween|Fallowe
 Bedsheet with Holes,Bedsheet with Holes,Giftmas 2024,Events/Giftmas|Giftmas Present,None,Event,event,A: read from the game; the row can go,EventBox: Giftmas Present,
 Bedsheet with Holes,Bedsheet with Holes,Giftmas 2025,Events/Giftmas|Giftmas Gift,None,Event,event,A: read from the game; the row can go,EventBox: Giftmas Gift,
 Beefie Card,Beefie Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
-Beefie Card,Beefie Card,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Beefie Card,Beefie Card,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,A: read from the game; the row can go,Dungeon: Crypt of Snakenhotep,
 Beeg Egg,Beeg Egg,Gem Shop,Gem Shop#Limited Specials|Gem Shop - Random Wing,Limited,None,limited,A: read from the game; the row can go,GemShop: ,
 Beholder Statue,Beholder Statue,Random Events,Random Events,World 3+,None,randomevent,A: read from the game; the row can go,RandomEvent: ,
 Bejeweled Ring,Bejeweled Ring,Dungeons,Dungeons#Flurbo Shop|Flurbo Shop,None,Dungeon Shop,flurbo,A: read from the game; the row can go,FlurboShop: ,
@@ -284,14 +284,14 @@ Bunny,Bunny,Trapping Normal,Trapping#Critters|Trapping,None,Skilling,trapping,A:
 Bunny Card,Bunny Card,Eternal Card Pack,Eternal Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Eternal Card Pack,
 Bunny Ears,Bunny Ears,Easter Event,Easter Event,None,None,other:Easter Event,"C: no game source; kept, with a Category",,
 Bunny Ears,Bunny Ears,Easter Event,Events/Easter|Egg Capsule,None,Event,event,A: read from the game; the row can go,EventBox: Egg Capsule,
-Buried Treasure,Buried Treasure,Dungeons,Dungeons/Crypt of Snakenhotep|Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
-Buried Treasure,Buried Treasure,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
-Buried Treasure,Buried Treasure,Dungeons/Crypt of Snakenhotep,Dungeons/Crypt of Snakenhotep|Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Buried Treasure,Buried Treasure,Dungeons,Dungeons/Crypt of Snakenhotep|Crypt of Snakenhotep,None,None,dungeon,A: read from the game; the row can go,Dungeon: Crypt of Snakenhotep,
+Buried Treasure,Buried Treasure,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,A: read from the game; the row can go,Dungeon: Crypt of Snakenhotep,
+Buried Treasure,Buried Treasure,Dungeons/Crypt of Snakenhotep,Dungeons/Crypt of Snakenhotep|Crypt of Snakenhotep,None,None,dungeon,A: read from the game; the row can go,Dungeon: Crypt of Snakenhotep,
 Butter Bar,Butter Bar,Butterfly Bar,Butterfly Bar,None,None,other:Butterfly Bar,"C: no game source; kept, with a Category",,
 Butterfly,Butterfly,Catching-Butterfly Bar,Catching,[[Butterfly Bar]],Skilling,skilling,A: read from the game; the row can go,Catching: Butterflies,
 Butterfly Card,Butterfly Card,Newbie Card Pack,Newbie Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Newbie Card Pack,
 Cactopunk Card,Cactopunk Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
-Cactopunk Card,Cactopunk Card,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Cactopunk Card,Cactopunk Card,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,A: read from the game; the row can go,Dungeon: Crypt of Snakenhotep,
 Cactus Chain,Cactus Chain,Flurbo Shop - Tier 2 Keychain,Dungeons#Keychains|Flurbo Shop,Random Tier 2,Flurbo Shop,keychain,A: read from the game; the row can go,FlurboShop: Average Keychain,
 Candy Canes,Candy Canes,Choco Box,Choco Box,None,None,event,A?: event row; check the edition by item,EventBox: 2021 Giftmas Box,
 Candy Canes,Candy Canes,Giftmas 2020,Events/Giftmas|Giftmas Box,None,Event,event,A?: event row; check the edition by item,EventBox: 2021 Giftmas Box,
@@ -305,7 +305,7 @@ Cascading Scaled Cape of Krieg,Cascading Scaled Cape of Krieg,Gem Shop,Gem Shop#
 Cauldron Statue,Cauldron Statue,Random Events,Random Events,World 3+,None,randomevent,A: read from the game; the row can go,RandomEvent: ,
 Caulifish,Caulifish,Island Expeditions,Island Expeditions,Seasalt Island,None,island,"C: no game source; kept, with a Category",,Island Expeditions
 Caustic Glaciaxus Card,Caustic Glaciaxus Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
-Caustic Glaciaxus Card,Caustic Glaciaxus Card,Dungeons: Igloo's Basement,Dungeons#Igloo's Basement,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Caustic Glaciaxus Card,Caustic Glaciaxus Card,Dungeons: Igloo's Basement,Dungeons#Igloo's Basement,None,None,dungeon,A: read from the game; the row can go,Dungeon: Glacial Basement,
 Cedar Pendant,Cedar Pendant,Dungeons,Dungeons#Flurbo Shop|Flurbo Shop,None,Dungeon Shop,flurbo,A: read from the game; the row can go,FlurboShop: ,
 Celebration Mane,Celebration Mane,4th Anniversary Event Anniversary 2025,Events/Anniversary|4th Anniversary Event,None,None,event,A: read from the game; the row can go,EventBox: Anniversary Box,
 Chain Link,Chain Link,Smithing,Smithing#Anvil Production|Anvil Production,[[File:Smithing Skill IconMini.png|link=Smithing]] 17+,Smithing,anvil,A: read from the game; the row can go,AnvilProduce: ,
@@ -350,7 +350,7 @@ Chogg Nog,Chogg Nog,Giftmas 2020,Events/Giftmas|Giftmas Box,None,Event,event,A?:
 Chogg Nog,Chogg Nog,Giftmas 2021,Events/Giftmas|2021 Giftmas Box,None,Event,event,A: read from the game; the row can go,EventBox: 2021 Giftmas Box,
 Chogg Nog,Chogg Nog,Giftmas 2024,Events/Giftmas|Giftmas Present,None,Event,event,A: read from the game; the row can go,EventBox: Giftmas Present,
 Chromatium Frog Card,Chromatium Frog Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
-Chromatium Frog Card,Chromatium Frog Card,Dungeons: Grandfrog's Gazebo,Dungeons#Grandfrog's Gazebo,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Chromatium Frog Card,Chromatium Frog Card,Dungeons: Grandfrog's Gazebo,Dungeons#Grandfrog's Gazebo,None,None,dungeon,A: read from the game; the row can go,Dungeon: Grandfrog's Gazebo,
 Cinder Forge Card,Cinder Forge Card,Ancient Card Pack,Ancient Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Ancient Card Pack,
 Cinder Forge Card,Cinder Forge Card,Forging,Forging,None,None,forge,"C: no game source; kept, with a Category",,
 Citringe Card,Citringe Card,Smolderin Card Pack,Smolderin Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Smolderin Card Pack,
@@ -360,8 +360,8 @@ Coastiolyte Card,Coastiolyte Card,Anniversary Box Anniversary 2024,Events/Annive
 Coastiolyte Card,Coastiolyte Card,Summer Break Event,Events/Summer Break|Summer Cooler,None,Event,event,A: read from the game; the row can go,EventBox: Summer Cooler,
 Coastiolyte Card,Coastiolyte Card,Summer Cooler,Summer Cooler,None,None,event,A: read from the game; the row can go,EventBox: Summer Cooler,
 Cobalt Robe,Cobalt Robe,Gem Shop,Gem Shop#Rotating Packs|Gem Shop,Rotating Pack,None,bundle,A: read from the game; the row can go,Bundle: ,
-Coin,Coin,Dungeons,Dungeons/Crypt of Snakenhotep|Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
-Coin,Coin,Dungeons/Crypt of Snakenhotep,Dungeons/Crypt of Snakenhotep|Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Coin,Coin,Dungeons,Dungeons/Crypt of Snakenhotep|Crypt of Snakenhotep,None,None,dungeon,A: read from the game; the row can go,Dungeon: Crypt of Snakenhotep,
+Coin,Coin,Dungeons/Crypt of Snakenhotep,Dungeons/Crypt of Snakenhotep|Crypt of Snakenhotep,None,None,dungeon,A: read from the game; the row can go,Dungeon: Crypt of Snakenhotep,
 Cooking Ladle,Cooking Ladle,Killroy's Skull Shop,Killroy's Slaughterhouse#Skull Shop|Killroy,Skull Shop,None,skullshop,A: read from the game; the row can go,SkullShop: ,
 Copper Bar,Copper Bar,Forging,Forging|Forged from Ore,None,None,forge,A: read from the game; the row can go,Forge: ,
 Copper Ore,Copper Ore,Mining-Copper Vein,Mining,[[Copper Vein]],Skilling,skilling,A: read from the game; the row can go,Mining: Copper,
@@ -381,7 +381,7 @@ Crawler Card,Crawler Card,Smolderin Card Pack,Smolderin Card Pack,None,None,card
 Crescent Moon Pendant,Crescent Moon Pendant,Gem Shop,Gem Shop#Limited Specials|Gem Shop,Limited,None,limited,A: read from the game; the row can go,LimitedSpecial: ,
 Crescent Scorpie,Crescent Scorpie,Trapping Shiny,Trapping#Critters|Trapping,Scorpie,Skilling,trapping,A: read from the game; the row can go,Trapping: Scorpie,
 Crescent Spud Card,Crescent Spud Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
-Crescent Spud Card,Crescent Spud Card,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Crescent Spud Card,Crescent Spud Card,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,A: read from the game; the row can go,Dungeon: Crypt of Snakenhotep,
 Critter Numnums,Critter Numnums,Giftmas 2024,Events/Giftmas|Giftmas Present,None,Event,event,"C: no game source; kept, with a Category",,
 Cryosnake Card,Cryosnake Card,Eternal Card Pack,Eternal Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Eternal Card Pack,
 Crystal Capybara Card,Crystal Capybara Card,Smolderin Card Pack,Smolderin Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Smolderin Card Pack,
@@ -510,7 +510,7 @@ Elf Twist Ring,Elf Twist Ring,Dungeons,Dungeons#Flurbo Shop|Flurbo Shop,None,Dun
 Elite Class Swap Token,Elite Class Swap Token,Gem Shop,Gem Shop#Limited Specials|Gem Shop,Limited,None,limited,A: read from the game; the row can go,LimitedSpecial: ,
 Emerald Bling Pendant,Emerald Bling Pendant,Gem Shop,Gem Shop#Limited Specials|Gem Shop,Limited,None,limited,A: read from the game; the row can go,LimitedSpecial: ,
 Enraged Snakenhotep Card,Enraged Snakenhotep Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
-Enraged Snakenhotep Card,Enraged Snakenhotep Card,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Enraged Snakenhotep Card,Enraged Snakenhotep Card,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,A: read from the game; the row can go,Dungeon: Crypt of Snakenhotep,
 Epic Santa Hat,Epic Santa Hat,Giftmas 2024,Events/Giftmas|Giftmas Present,None,Event,event,A: read from the game; the row can go,EventBox: Giftmas Present,
 Epic Santa Hat,Epic Santa Hat,Giftmas 2025,Events/Giftmas|Giftmas Gift,None,Event,event,A: read from the game; the row can go,EventBox: Giftmas Gift,
 Equinox Fish,Equinox Fish,Fishing-Equinox Pound Pool,Fishing|Equinox Pound Pool,All Depth,Skilling,skilling,A: read from the game; the row can go,Drop: Fishing Equinox Fish,
@@ -563,7 +563,7 @@ Forest Soul Card,Forest Soul Card,Ancient Card Pack,Ancient Card Pack,None,None,
 Forest Villas Flyer Thingy,Forest Villas Flyer Thingy,Tiki Chief,"Tiki Chief|Three Strikes, you're Out!",None,None,other:Tiki Chief,A: read from the game; the row can go,"Quest: Tiki Chief: Three Strikes, you're Out!",
 Forest Villas Flyer Thingy,Forest Villas Flyer Thingy,"Tiki Chief: Three Strikes, you're Out!","Tiki Chief#Three Strikes, you're Out!",None,None,other:Tiki Chief,A: read from the game; the row can go,"Quest: Tiki Chief: Three Strikes, you're Out!",
 Forlorn Grandfrogger Card,Forlorn Grandfrogger Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
-Forlorn Grandfrogger Card,Forlorn Grandfrogger Card,Dungeons: Grandfrog's Gazebo,Dungeons#Grandfrog's Gazebo,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Forlorn Grandfrogger Card,Forlorn Grandfrogger Card,Dungeons: Grandfrog's Gazebo,Dungeons#Grandfrog's Gazebo,None,None,dungeon,A: read from the game; the row can go,Dungeon: Grandfrog's Gazebo,
 Frigid Soul,Frigid Soul,Worship,Worship#Totems|Worship,Frosty Firefight,None,worship,A: read from the game; the row can go,Worship: Rollin' Tundra,
 Frigid Soul Card,Frigid Soul Card,Eternal Card Pack,Eternal Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Eternal Card Pack,
 Frigid Soul Card,Frigid Soul Card,Galaxy Card Pack,Galaxy Card Pack,None,None,cardpack,A!: proven wrong by the code; the row goes,CardPack: Eternal Card Pack,
@@ -656,11 +656,11 @@ Gilded Key Chain,Gilded Key Chain,Dungeon Loot Dice,Dungeon Loot Dice,Random,Non
 Gilded Key Chain,Gilded Key Chain,Flurbo Shop - Tier 3 Keychain,Dungeons#Keychains|Flurbo Shop,Random Tier 3,Flurbo Shop,keychain,A: read from the game; the row can go,GemShop: Tier 3 Keychain,
 Gingerbread Nametag,Gingerbread Nametag,Giftmas 2025,Events/Giftmas|Giftmas Ticket,None,Event,event,A: read from the game; the row can go,EventMinigame: ,
 Glaciaxus Card,Glaciaxus Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
-Glaciaxus Card,Glaciaxus Card,Dungeons: Igloo's Basement,Dungeons#Igloo's Basement,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Glaciaxus Card,Glaciaxus Card,Dungeons: Igloo's Basement,Dungeons#Igloo's Basement,None,None,dungeon,A: read from the game; the row can go,Dungeon: Glacial Basement,
 Glacier Quartz,Glacier Quartz,Efaunt,Efaunt,Any Difficulty,Custom Drops,other:Efaunt,A: read from the game; the row can go,Drop: Efaunt,
 Glass Shard,Glass Shard,Random Events,Random Events,World 2,None,randomevent,A: read from the game; the row can go,RandomEvent: ,
 Globohopper Card,Globohopper Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
-Globohopper Card,Globohopper Card,Dungeons: Grandfrog's Gazebo,Dungeons#Grandfrog's Gazebo,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Globohopper Card,Globohopper Card,Dungeons: Grandfrog's Gazebo,Dungeons#Grandfrog's Gazebo,None,None,dungeon,A: read from the game; the row can go,Dungeon: Grandfrog's Gazebo,
 Gloomie Mushroom Card,Gloomie Mushroom Card,Smolderin Card Pack,Smolderin Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Smolderin Card Pack,
 Glublin Card,Glublin Card,Newbie Card Pack,Newbie Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Newbie Card Pack,
 Glublin Mask,Glublin Mask,Falloween Event,Events/Falloween|Falloween Treat,None,Event,event,A: read from the game; the row can go,EventBox: Falloween Treat,
@@ -707,7 +707,7 @@ Golden Gift,Golden Gift,Giftmas 2024,Events/Giftmas|Giftmas Present,None,Event,e
 Golden Giftmas Box Card,Golden Giftmas Box Card,2021 Giftmas Box,2021 Giftmas Box,None,None,event,A: read from the game; the row can go,EventBox: 2021 Giftmas Box,
 Golden Giftmas Box Card,Golden Giftmas Box Card,Giftmas 2021,Events/Giftmas|2021 Giftmas Box,None,Event,event,A: read from the game; the row can go,EventBox: 2021 Giftmas Box,
 Golden Glaciaxus Card,Golden Glaciaxus Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
-Golden Glaciaxus Card,Golden Glaciaxus Card,Dungeons: Igloo's Basement,Dungeons#Igloo's Basement,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Golden Glaciaxus Card,Golden Glaciaxus Card,Dungeons: Igloo's Basement,Dungeons#Igloo's Basement,None,None,dungeon,A: read from the game; the row can go,Dungeon: Glacial Basement,
 Golden Ham,Golden Ham,4th Anniversary Event Anniversary 2025,Events/Anniversary|4th Anniversary Event,None,None,event,A: read from the game; the row can go,EventBox: Anniversary Box,
 Golden Ham,Golden Ham,Anniversary Box Anniversary 2024,Events/Anniversary|3rd Anniversary Event Boxes,None,None,event,A: read from the game; the row can go,EventBox: Anniversary Box,
 Golden Ham,Golden Ham,Giftmas 2024,Events/Giftmas|Giftmas Present,None,Event,event,A?: event row; check the edition by item,EventBox: Summer Cooler,
@@ -771,14 +771,14 @@ Goldfish,Goldfish,Fishing-Small Fish Pool,Fishing|Small Fish Pool,Green Depth,Sk
 Goldfish (Dungeon),Goldfish (Dungeon),Dungeons: Igloo's Basement,Dungeons#Igloo's Basement,None,None,dungeon,A: read from the game; the row can go,Dungeon: Dungeons: Igloo's Basement,
 Goldfish Card,Goldfish Card,Newbie Card Pack,Newbie Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Newbie Card Pack,
 Grandfrogger Card,Grandfrogger Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
-Grandfrogger Card,Grandfrogger Card,Dungeons: Grandfrog's Gazebo,Dungeons#Grandfrog's Gazebo,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Grandfrogger Card,Grandfrogger Card,Dungeons: Grandfrog's Gazebo,Dungeons#Grandfrog's Gazebo,None,None,dungeon,A: read from the game; the row can go,Dungeon: Grandfrog's Gazebo,
 Green Beanie,Green Beanie,Gem Shop,Gem Shop#Limited Specials|Gem Shop,Limited,None,limited,"C: no game source; kept, with a Category",,Limited
 Green Mushroom Card,Green Mushroom Card,Newbie Card Pack,Newbie Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Newbie Card Pack,
 Grey Beret,Grey Beret,Character Creation,Character Creation,None,None,other:Character Creation,"C: no game source; kept, with a Category",,
 Grey Beret,Grey Beret,Starter Hat,Starter Hat,None,None,other:Starter Hat,A: read from the game; the row can go,Custom: Starter Hat,
 Grumbie the Hatchet Hammer,Grumbie the Hatchet Hammer,Random Events,Random Events,Mega Grumblo,None,randomevent,A: read from the game; the row can go,RandomEvent: Grumblo,
 Grumblo Card,Grumblo Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
-Grumblo Card,Grumblo Card,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Grumblo Card,Grumblo Card,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,A: read from the game; the row can go,Dungeon: Crypt of Snakenhotep,
 Grumpy Obol of the Grandfrogger,Grumpy Obol of the Grandfrogger,Random Events,Random Events,Angry Frogs,None,randomevent,A: read from the game; the row can go,RandomEvent: Grandfrogger,
 Guild Giftbox,Guild Giftbox,Alchemy: Level up Gift,Alchemy#Level up Gift,None,None,levelupgift,A: read from the game; the row can go,Custom: Alchemy: Level up Gift,
 Guild Giftbox,Guild Giftbox,Guild Gifts,Guilds#Guild Giftboxes|Guilds,None,Guild Talent,other:Guilds,"C: no game source; kept, with a Category",,
@@ -831,13 +831,13 @@ Ice Age 3,Ice Age 3,Random Events,Random Events,World 3,None,randomevent,A: read
 Ice Cream Sundae,Ice Cream Sundae,Valentslimes Day 2025,Events/Valentslimes Day|Choco Box,None,Event,event,A: read from the game; the row can go,EventBox: Choco Box,
 Ice Dollar,Ice Dollar,Dungeons: Igloo's Basement,Dungeons#Igloo's Basement,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
 Ice Guard Card,Ice Guard Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
-Ice Guard Card,Ice Guard Card,Dungeons: Igloo's Basement,Dungeons#Igloo's Basement,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Ice Guard Card,Ice Guard Card,Dungeons: Igloo's Basement,Dungeons#Igloo's Basement,None,None,dungeon,A: read from the game; the row can go,Dungeon: Glacial Basement,
 Ice Guard Helmet,Ice Guard Helmet,Random Events,Random Events,Glacial Guild,None,randomevent,A: read from the game; the row can go,RandomEvent: Ice Guard,
 Icefish,Icefish,Island Expeditions,Island Expeditions,Seasalt Island,None,island,"C: no game source; kept, with a Category",,Island Expeditions
 Idle Skiller,Idle Skiller,Idle Skilling Crossover Event,Events/Idle Skilling Crossover|Idle Skilling Crossover,None,Event,crossover,A: read from the game; the row can go,Crossover: ,
 IdleOn 4th Anniversary Card,IdleOn 4th Anniversary Card,4th Anniversary Event Anniversary 2025,Events/Anniversary|4th Anniversary Event,None,None,event,A: read from the game; the row can go,EventBox: Anniversary Box,
 Inevitable Snakenhotep Card,Inevitable Snakenhotep Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
-Inevitable Snakenhotep Card,Inevitable Snakenhotep Card,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Inevitable Snakenhotep Card,Inevitable Snakenhotep Card,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,A: read from the game; the row can go,Dungeon: Crypt of Snakenhotep,
 Inventory Bag U,Inventory Bag U,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: Item Backpack Space,
 Inventory Bag V,Inventory Bag V,Gem Shop,Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
 Inventory Bag V,Inventory Bag V,Gem Shop,Gem Shop#Inventory & Storage|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
@@ -871,7 +871,7 @@ Keychain Fragment,Keychain Fragment,Gem Shop,Gem Shop#Goods & Services|Gem Shop,
 King Doot Card,King Doot Card,Ancient Card Pack,Ancient Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Ancient Card Pack,
 King Doot Card,King Doot Card,Eternal Card Pack,Eternal Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Eternal Card Pack,
 King Frog Card,King Frog Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
-King Frog Card,King Frog Card,Dungeons: Grandfrog's Gazebo,Dungeons#Grandfrog's Gazebo,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+King Frog Card,King Frog Card,Dungeons: Grandfrog's Gazebo,Dungeons#Grandfrog's Gazebo,None,None,dungeon,A: read from the game; the row can go,Dungeon: Grandfrog's Gazebo,
 Kraken,Kraken,Fishing-Medium Fish Pool,Fishing|Medium Fish Pool,Purple Depth,Skilling,skilling,A: read from the game; the row can go,Drop: Fishing Medium Fish,
 Kraken Card,Kraken Card,Galaxy Card Pack,Galaxy Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Galaxy Card Pack,
 Krunk Token,Krunk Token,Krunk,Krunk,None,None,other:Krunk,A: read from the game; the row can go,Drop: Krunk,
@@ -885,9 +885,9 @@ Large Experience Balloon,Large Experience Balloon,Guild Giftbox,Guild Giftbox,No
 Large Experience Balloon,Large Experience Balloon,Summer Break Event,Events/Summer Break|Summer Cooler,None,Event,event,A?: event row; check the edition by item,EventBox: Falloween Treat,
 Lava Sez Buy More Gems,Lava Sez Buy More Gems,Gem Shop,Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
 Lava Slimer Card,Lava Slimer Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
-Lava Slimer Card,Lava Slimer Card,Dungeons: Grandfrog's Gazebo,Dungeons#Grandfrog's Gazebo,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Lava Slimer Card,Lava Slimer Card,Dungeons: Grandfrog's Gazebo,Dungeons#Grandfrog's Gazebo,None,None,dungeon,A: read from the game; the row can go,Dungeon: Grandfrog's Gazebo,
 Lazlo Card,Lazlo Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
-Lazlo Card,Lazlo Card,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Lazlo Card,Lazlo Card,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,A: read from the game; the row can go,Dungeon: Crypt of Snakenhotep,
 Leafy Chain,Leafy Chain,Dungeon Loot Dice,Dungeon Loot Dice,Random,None,lootdice,A: read from the game; the row can go,Dungeon: Loot Dice,
 Leafy Chain,Leafy Chain,Flurbo Shop - Tier 1 Keychain,Dungeons#Keychains|Flurbo Shop,Random Tier 1,Flurbo Shop,keychain,A: read from the game; the row can go,FlurboShop: No Keychain,
 Leafy Ring,Leafy Ring,Gem Shop,Gem Shop#Limited Specials|Gem Shop,Limited,None,limited,A: read from the game; the row can go,GemShop: All Natural Chat Ring,
@@ -940,9 +940,9 @@ Meaning of Giftmas Card,Meaning of Giftmas Card,Giftmas 2020,Events/Giftmas|Gift
 Meaning of Giftmas Card,Meaning of Giftmas Card,Giftmas 2021,Events/Giftmas|2021 Giftmas Box,None,Event,event,A: read from the game; the row can go,EventBox: 2021 Giftmas Box,
 Meaning of Giftmas Card,Meaning of Giftmas Card,Giftmas 2024,Events/Giftmas|Giftmas Present,None,Event,event,A: read from the game; the row can go,EventBox: Giftmas Present,
 Meaning of Giftmas Card,Meaning of Giftmas Card,Giftmas 2025,Events/Giftmas|Giftmas Gift,None,Event,event,A: read from the game; the row can go,EventBox: Giftmas Gift,
-Meat Cube,Meat Cube,Dungeons,Dungeons/Crypt of Snakenhotep|Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
-Meat Cube,Meat Cube,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
-Meat Cube,Meat Cube,Dungeons/Crypt of Snakenhotep,Dungeons/Crypt of Snakenhotep|Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Meat Cube,Meat Cube,Dungeons,Dungeons/Crypt of Snakenhotep|Crypt of Snakenhotep,None,None,dungeon,A: read from the game; the row can go,Dungeon: Crypt of Snakenhotep,
+Meat Cube,Meat Cube,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,A: read from the game; the row can go,Dungeon: Crypt of Snakenhotep,
+Meat Cube,Meat Cube,Dungeons/Crypt of Snakenhotep,Dungeons/Crypt of Snakenhotep|Crypt of Snakenhotep,None,None,dungeon,A: read from the game; the row can go,Dungeon: Crypt of Snakenhotep,
 Med FB Tundra NPC Token,Med FB Tundra NPC Token,Hoggindaz: The Fresh Prince of the Tundra,Hoggindaz#The Fresh Prince of the Tundra,None,None,other:Hoggindaz,A: read from the game; the row can go,Quest: Hoggindaz: The Fresh Prince of the Tundra,
 Medium Experience Balloon,Medium Experience Balloon,4th Anniversary Event Anniversary 2025,Events/Anniversary|4th Anniversary Event,None,None,event,A: read from the game; the row can go,EventBox: Anniversary Box,
 Medium Experience Balloon,Medium Experience Balloon,Arcade,Arcade#Gold-0|Arcade,Gold,None,arcade,A: read from the game; the row can go,Arcade: ,
@@ -1094,7 +1094,7 @@ Platinum WIS Obol,Platinum WIS Obol,Gem Shop: Marvelous Obol Stack,Gem Shop#Marv
 Platinum WIS Obol,Platinum WIS Obol,Obols,Obols#Obol_Combining|Obol Altar,Combining,None,obolcombine,A: read from the game; the row can go,ObolCombining: Gold WIS Obol,
 Poison Froge,Poison Froge,Trapping Shiny,Trapping#Critters|Trapping,Froge,Skilling,trapping,A: read from the game; the row can go,Trapping: Froge,
 Poisonic Frog Card,Poisonic Frog Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
-Poisonic Frog Card,Poisonic Frog Card,Dungeons: Grandfrog's Gazebo,Dungeons#Grandfrog's Gazebo,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Poisonic Frog Card,Poisonic Frog Card,Dungeons: Grandfrog's Gazebo,Dungeons#Grandfrog's Gazebo,None,None,dungeon,A: read from the game; the row can go,Dungeon: Grandfrog's Gazebo,
 Poop Card,Poop Card,Newbie Card Pack,Newbie Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Newbie Card Pack,
 Pop Cat,Pop Cat,4th Anniversary Event Anniversary 2025,Events/Anniversary|4th Anniversary Event,None,None,event,A: read from the game; the row can go,EventBox: Anniversary Box,
 Pop Cat,Pop Cat,Summer Break Event,Events/Summer Break|Summer Cooler,None,Event,event,A: read from the game; the row can go,EventBox: Summer Cooler,
@@ -1156,16 +1156,16 @@ Riftwalker Wings,Riftwalker Wings,Gem Shop,Gem Shop#Rotating Packs|Gem Shop,Rota
 Rooted Soul,Rooted Soul,Worship,Worship#Totems|Worship,Acorn Assault,None,worship,A: read from the game; the row can go,Worship: The Roots,
 Rooted Soul Card,Rooted Soul Card,Eternal Card Pack,Eternal Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Eternal Card Pack,
 Rotting Grandfrogger Card,Rotting Grandfrogger Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
-Rotting Grandfrogger Card,Rotting Grandfrogger Card,Dungeons: Grandfrog's Gazebo,Dungeons#Grandfrog's Gazebo,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Rotting Grandfrogger Card,Rotting Grandfrogger Card,Dungeons: Grandfrog's Gazebo,Dungeons#Grandfrog's Gazebo,None,None,dungeon,A: read from the game; the row can go,Dungeon: Grandfrog's Gazebo,
 Rudolph Antlers,Rudolph Antlers,Giftmas 2025,Events/Giftmas|Giftmas Gift,None,Event,event,A: read from the game; the row can go,EventBox: Giftmas Gift,
 Rustic Key Chain,Rustic Key Chain,Dungeon Loot Dice,Dungeon Loot Dice,Random,None,lootdice,A: read from the game; the row can go,Dungeon: Loot Dice,
 Rustic Key Chain,Rustic Key Chain,Flurbo Shop - Tier 2 Keychain,Dungeons#Keychains|Flurbo Shop,Random Tier 2,Flurbo Shop,keychain,A: read from the game; the row can go,GemShop: Tier 2 Keychain,
 Sacrilegious Kattlekruk Card,Sacrilegious Kattlekruk Card,Smolderin Card Pack,Smolderin Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Smolderin Card Pack,
 Sand Castle Card,Sand Castle Card,Ancient Card Pack,Ancient Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Ancient Card Pack,
 Sand Giant Card,Sand Giant Card,Ancient Card Pack,Ancient Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Ancient Card Pack,
-Sand Pile,Sand Pile,Dungeons,Dungeons/Crypt of Snakenhotep|Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
-Sand Pile,Sand Pile,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
-Sand Pile,Sand Pile,Dungeons/Crypt of Snakenhotep,Dungeons/Crypt of Snakenhotep|Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Sand Pile,Sand Pile,Dungeons,Dungeons/Crypt of Snakenhotep|Crypt of Snakenhotep,None,None,dungeon,A: read from the game; the row can go,Dungeon: Crypt of Snakenhotep,
+Sand Pile,Sand Pile,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,A: read from the game; the row can go,Dungeon: Crypt of Snakenhotep,
+Sand Pile,Sand Pile,Dungeons/Crypt of Snakenhotep,Dungeons/Crypt of Snakenhotep|Crypt of Snakenhotep,None,None,dungeon,A: read from the game; the row can go,Dungeon: Crypt of Snakenhotep,
 Sand Shark,Sand Shark,Fishing-Medium Fish Pool,Fishing|Medium Fish Pool,Yellow Depth,Skilling,skilling,A: read from the game; the row can go,Drop: Fishing Medium Fish,
 Sand Shark Card,Sand Shark Card,Galaxy Card Pack,Galaxy Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Galaxy Card Pack,
 Sandy Pot Card,Sandy Pot Card,Ancient Card Pack,Ancient Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Ancient Card Pack,
@@ -1252,9 +1252,9 @@ Skelefish,Skelefish,Fishing-Medium Fish Pool,Fishing|Medium Fish Pool,Green Dept
 Skelefish Card,Skelefish Card,Galaxy Card Pack,Galaxy Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Galaxy Card Pack,
 Skelefish Stamp,Skelefish Stamp,Island Expeditions,Island Expeditions,Trash Island,None,island,A: read from the game; the row can go,IslandExpedition: ,
 Skewered Snek,Skewered Snek,Random Events,Random Events,Snake Swarm,None,randomevent,A: read from the game; the row can go,RandomEvent: Snakenhotep,
-Skull Coin,Skull Coin,Dungeons,Dungeons/Crypt of Snakenhotep|Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
-Skull Coin,Skull Coin,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
-Skull Coin,Skull Coin,Dungeons/Crypt of Snakenhotep,Dungeons/Crypt of Snakenhotep|Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Skull Coin,Skull Coin,Dungeons,Dungeons/Crypt of Snakenhotep|Crypt of Snakenhotep,None,None,dungeon,A: read from the game; the row can go,Dungeon: Crypt of Snakenhotep,
+Skull Coin,Skull Coin,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,A: read from the game; the row can go,Dungeon: Crypt of Snakenhotep,
+Skull Coin,Skull Coin,Dungeons/Crypt of Snakenhotep,Dungeons/Crypt of Snakenhotep|Crypt of Snakenhotep,None,None,dungeon,A: read from the game; the row can go,Dungeon: Crypt of Snakenhotep,
 Slime Card,Slime Card,Newbie Card Pack,Newbie Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Newbie Card Pack,
 Small EXP Potion,Small EXP Potion,Alchemy: Level up Gift,Alchemy#Level up Gift,None,None,levelupgift,A: read from the game; the row can go,Bubble: Level Up Gift,
 Small EXP Potion,Small EXP Potion,Level Up Gift,Alchemy#Level Up Gift Rewards|Level Up Gift Bubble,None,Bubble,levelupgift,A: read from the game; the row can go,Bubble: Level Up Gift,
@@ -1271,7 +1271,7 @@ Smitty&#039;s Bubble Blowing Hat,Smitty&#039;s Bubble Blowing Hat,Gem Shop,Gem S
 Smitty&#039;s Bubble Blowing Hat,Smitty&#039;s Bubble Blowing Hat,Gem Shop,Gem Shop#Retired Shop Items|Gem Shop,Retired,None,limited,A: read from the game; the row can go,GemShop: ,
 Smolderin Card Pack,Smolderin Card Pack,Gem Shop,Gem Shop#Cards|Gem Shop,None,None,gemshop,A: read from the game; the row can go,GemShop: ,
 Snakenhotep Card,Snakenhotep Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
-Snakenhotep Card,Snakenhotep Card,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Snakenhotep Card,Snakenhotep Card,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,A: read from the game; the row can go,Dungeon: Crypt of Snakenhotep,
 Snelbie Card,Snelbie Card,Ancient Card Pack,Ancient Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Ancient Card Pack,
 Snowflake Nametag,Snowflake Nametag,Giftmas 2024,Events/Giftmas|Giftmas Present,None,Event,event,A: read from the game; the row can go,EventBox: Giftmas Present,
 Snowflake Nametag,Snowflake Nametag,Giftmas 2025,Events/Giftmas|Giftmas Gift,None,Event,event,A: read from the game; the row can go,EventBox: Giftmas Gift,
@@ -1388,7 +1388,7 @@ Talent Point Tab 3,Talent Point Tab 3,Killroy&#39;s Slaughterhouse,Killroy&#39;s
 Talent Point Tab 4,Talent Point Tab 4,Killroy&#39;s Slaughterhouse,Killroy&#39;s Slaughterhouse,None,None,other:Killroy&,"C: no game source; kept, with a Category",,
 Tangled Cords,Tangled Cords,Smithing,Smithing#Anvil Production|Anvil Production,[[File:Smithing Skill IconMini.png|link=Smithing]] 60+,Smithing,anvil,A: read from the game; the row can go,AnvilProduce: ,
 Target Card,Target Card,Dungeon Card Pack,Dungeon Card Pack,None,None,cardpack,A: read from the game; the row can go,CardPack: Dungeon Card Pack,
-Target Card,Target Card,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,"C: no game source; kept, with a Category",,Dungeon
+Target Card,Target Card,Dungeons: Crypt of Snakenhotep,Dungeons#Crypt of Snakenhotep,None,None,dungeon,A: read from the game; the row can go,Dungeon: Crypt of Snakenhotep,
 Tenacity Ring,Tenacity Ring,Dungeons,Dungeons#Flurbo Shop|Flurbo Shop,None,Dungeon Shop,flurbo,A: read from the game; the row can go,FlurboShop: ,
 The Classic,The Classic,Anniversary Box Anniversary 2024,Events/Anniversary|3rd Anniversary Event Boxes,None,None,event,A: read from the game; the row can go,EventBox: Anniversary Box,
 The Classic,The Classic,Gem Shop,Gem Shop#Limited Specials|Gem Shop,Limited,None,limited,A: read from the game; the row can go,LimitedSpecial: ,
