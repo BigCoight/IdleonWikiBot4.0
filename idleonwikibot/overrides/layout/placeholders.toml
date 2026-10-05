@@ -57,6 +57,8 @@ names = [
   # table's 327 slots, and `_` fills the empty breeding worlds.
   "z",
   "_",
+  # The display name of map 324 (uAquaB10), the one unwritten map name in 1.22.
+  "fillername",
   # The gem shop's unwritten slots, 16 of them on 1.20a.
   "name of item",
   "description of item",

@@ -111,7 +111,7 @@ function p.outposts(frame)
     local rows = {}
     for at, one in ipairs(data.outposts) do
         rows[#rows + 1] = { key = tostring(at), cells = {
-            world = one.world or '&mdash;', map = '[[' .. one.map .. ']]', kills = T.amount(one.kills) } }
+            world = one.world or '&mdash;', map = T.area(one.map), kills = T.amount(one.kills) } }
     end
     return T.draw(frame, { name = 'outposts', form = 'table', class = 'wikitable sortable mw-collapsible',
         caption = frame.args.caption or 'Outposts', rows = rows, columns = {

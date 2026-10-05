@@ -141,3 +141,10 @@ def test_the_command_rank_card_carries_its_units(extracted: Callable[[str], Vers
 def test_the_birthday_card_page_names_the_recipe_by_its_item(extracted: Callable[[str], Version]) -> None:
     drops = _page(birthday_card.birthday_card_data, extracted("1.22"))["drops"]
     assert [(one["item"], one["recipe"]) for one in drops] == [("Birthday Hat", True), ("Spore Cap", False)]
+
+
+def test_an_unwritten_map_name_is_left_out_of_the_outposts(extracted: Callable[[str], Version]) -> None:
+    outposts = _page(royal_guardian.royal_guardian_data, extracted("1.22"))["outposts"]
+    # Map 324 is named `fillername` by the game: an outpost the rule allows, with no name.
+    assert len(outposts) == 116
+    assert "fillername" not in {one["map"].lower() for one in outposts}

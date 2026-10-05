@@ -13,7 +13,8 @@ Four tables from the Royal Guardian's repositories:
   every price the game's rule gives before it is published.
 - **flairs**: `StatueFlairRepo`, named by the statue's item.
 - **outposts**: `RoyalOutpostRepo`, with each map's name and world from
-  `MapRepo`.
+  `MapRepo`; a map whose name the game has not written (a placeholder) is
+  left out.
 """
 
 from __future__ import annotations
@@ -29,6 +30,7 @@ from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.item.statue_flair_repo import StatueFlairRepo
 from idleonwikibot.repos.item.statue_repo import StatueRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
+from idleonwikibot.repos.overrides import is_placeholder
 from idleonwikibot.repos.world7.orblet_glorification_repo import OrbletGlorificationRepo
 from idleonwikibot.repos.world7.orblet_market_price_repo import OrbletMarketPriceRepo
 from idleonwikibot.repos.world7.orblet_market_upgrade_repo import OrbletMarketUpgradeRepo
@@ -148,6 +150,8 @@ def _outposts(source: Source) -> list[dict[str, Any]]:
     out = []
     for one in source.repo(RoyalOutpostRepo).as_list:
         place = maps.get(one.map_id)
+        if place is not None and is_placeholder(str(place.name)):
+            continue
         out.append({
             "map": said(place.name) if place and str(place.name) else one.map,
             "world": place.world if place else None,
