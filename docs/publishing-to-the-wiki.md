@@ -300,6 +300,7 @@ sends nothing.
 | `Module:AtomCollider/data.json` | none: drawn from the JSON |
 | `Module:Beanstalk/data.json` | none: drawn from the JSON |
 | `Module:BigFish/data.json` | none: drawn from the JSON |
+| `Module:Stamps/data.json` | none: drawn from the JSON |
 | `Module:BirthdayCard/data.json` | none: drawn from the JSON |
 | `Module:BonusBallot/data.json` | none: drawn from the JSON |
 | `Module:Bonuses/data.json` | none: drawn from the JSON |

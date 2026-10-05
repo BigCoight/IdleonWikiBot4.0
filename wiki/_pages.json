@@ -1354,5 +1354,9 @@
  {
   "file": "Module_BitDisplay_bits.json",
   "title": "Module:BitDisplay/bits.json"
+ },
+ {
+  "file": "Module_Stamps.lua",
+  "title": "Module:Stamps"
  }
 ]
