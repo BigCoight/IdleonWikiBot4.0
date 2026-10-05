@@ -1,0 +1,68 @@
+# Task W42 — Masterclass enemy drops pages, and the Friend Bonuses page
+
+**Model:** Opus · **Size:** M · **Touches:** new repositories and code facts (masterclass drops, friend bonuses), new subject modules and data pages, two new `Death Bringer/Enemies Drops` and `Arcane Cultist/Enemies Drops` pages, a new `Friend Bonuses` page
+
+**Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first.**
+
+## Source
+
+GitHub issue #4 on `BigCoight/IdleonWikiBot4.0`, "Claude To-Do List (Part 3)",
+two items added 2026-10-06 by tomxc. Quoted as given.
+
+> Add an Enemies Drops subpage for Death Bringer and Arcane Cultist that lists
+> information about masterclass specific drops (bones, tachyons) for each of
+> the two masterclasses when in those special modes, similar to how Wind Walker
+> has a page at `/wiki/Wind_Walker/Enemies_Drops`
+>
+> Create a new page called `Friend Bonuses` that list out each possible friend
+> bonus with a calculator that lets you see how much each bonus stat is worth
+> at any account level up to what the game deems as maximum. Also display dates
+> for when each friend bonus is available, such as when the Coins friend bonus
+> stopped being available and when the Extra Kills bonus started being
+> available (display date ranges) (this will require referring to older builds
+> of the game)
+
+## What there is, measured 2026-10-06
+
+- **`Wind Walker/Enemies Drops`** (2,580 bytes) is drawn by `Module:WindWalker`
+  `p.drops`: one world's fighting monsters and what each drops in Tempest
+  mode, in `{{Special/FeaturesBox}}` boxes. The model for the two new pages.
+- **No repository** reads the Death Bringer's bones or the Arcane Cultist's
+  tachyons per monster, and none reads the friend bonuses. `Death Bringer/Enemies
+  Drops`, `Arcane Cultist/Enemies Drops` and `Friend Bonuses` do not exist.
+- **Older builds** are in the archive (W20 read event-shop history across them);
+  the friend bonuses' date ranges come from comparing builds the same way.
+
+## What it builds
+
+1. **Masterclass drops**: for the Death Bringer (bones) and the Arcane Cultist
+   (tachyons), what each monster drops in that class's special mode, read from
+   the game's code into repositories, drawn on the two new subpages in Wind
+   Walker's shape.
+2. **Friend Bonuses**: every friend bonus the game has offered, its value by
+   account level from the game's formula up to the game's maximum, a
+   calculator (a level box) per bonus, and the date range each was available,
+   read across the archived builds (with the build each changed in).
+3. The new pages linked from their parents (Death Bringer, Arcane Cultist, and
+   wherever the game's friend screen is written up).
+
+## How it runs
+
+1. **Read-only, a stop**: the drop rules and the friend-bonus formula with
+   their code lines, the builds each friend bonus appears and disappears in,
+   and the three pages drafted on the sandbox at 375 px and desktop.
+2. **The repositories and facts**, named by Task 8's rule.
+3. **The pages created**, with the maintainer's go (new pages need their own go).
+
+## Coordination
+
+W34 (subjects declared) converts every subject; the new subjects here are
+W42's until it merges. Messages copy the wiki agent.
+
+## Acceptance
+
+- Both drops pages list every monster with its masterclass drop, as the game
+  gives it.
+- Friend Bonuses gives every bonus's value at any account level, with its date
+  range, checked against the game at three levels.
+- **CHECK, DON'T RECALL**: every figure re-read from its source.
