@@ -123,7 +123,7 @@ def minehead_data(source: Source, version: str) -> DataPage:
     """Mr Minehead's upgrades."""
     rules = source.repo(MineheadRulesRepo).by_key.get("minehead")
     server = source.repo(ServerVarRepo).by_key.get(MINE_COST)
-    mine_cost = float(server.value) if server is not None else None
+    mine_cost = float(server.value) if server is not None and isinstance(server.value, int | float) else None
     fills = {int(one.row): one for one in source.repo(MineheadUpgradeFillRepo).as_list}
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
