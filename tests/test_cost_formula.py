@@ -24,6 +24,7 @@ from idleonwikibot.core.wiki.subjects import (
     bubba,
     clamworks,
     classes,
+    cooking,
     coral_reef,
     dungeon_items,
     farming,
@@ -77,6 +78,9 @@ from idleonwikibot.repos.world4.breeding_upgrade_effect_repo import (
     BreedingUpgradeEffectRepo,
 )
 from idleonwikibot.repos.world4.breeding_upgrade_repo import BreedingUpgradeRepo
+from idleonwikibot.repos.world4.cooking_meal_level_cost_repo import (
+    CookingMealLevelCostRepo,
+)
 from idleonwikibot.repos.world5.gaming_palette_repo import GamingPaletteRepo
 from idleonwikibot.repos.world5.gaming_palette_rule_repo import ONLY as PALETTE_RULE
 from idleonwikibot.repos.world5.gaming_palette_rule_repo import GamingPaletteRuleRepo
@@ -824,3 +828,15 @@ def test_every_station_cost_formula_is_the_games_rule(v122: Version) -> None:
             game = mine["UpgCost"].run(t, 0, bindings={**none, "server.A_MineCost": data["mineCost"],
                 "Research": {8: {t: level}}, "CustomLists": {"h": {"MineheadUPG": {t: {2: one["costExponent"]}}}}})
             assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (one["name"], level)
+
+
+def test_the_meal_level_formula_is_the_games_rule(v122: Version) -> None:
+    # CookingMealLevelCostRepo runs CookingMenuMealCosts at every level a meal
+    # reaches, with no reductions; the formula is held to each.
+    steps = CookingMealLevelCostRepo.load(v122).as_list
+    if not steps:
+        pytest.skip("1.22's facts predate cooking_rules")
+    assert len(steps) > 100
+    for one in steps:
+        level = int(one.level)
+        assert cost_formula.at(cooking.MEAL_LEVEL_FORMULA, level) == pytest.approx(float(one.cost), rel=1e-12), level
