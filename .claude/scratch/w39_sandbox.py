@@ -96,5 +96,5 @@ if __name__ == "__main__":
         print("  wrote", title)
     for title in pages:
         html = w.rendered(title)
-        rows = sum(t.count("<tr") - 1 for t in re.findall(r'<table class="wikitable sortable gt-table.*?</table>', html, re.S))
+        rows = html.count("&#215;/h</small>") // 2
         print(f"  {title}: {len(html):,} bytes, tier rows {rows}, {scan(html)}")
