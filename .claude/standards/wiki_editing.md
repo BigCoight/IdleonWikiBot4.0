@@ -337,6 +337,12 @@ Decisions 17–28 in `context/decisions/look_w19.md`.
   level box from `Module:PerLevel`. No calculator carries a hand-written
   formula. In the gadget's formula language `ifnan(x, then, else)` is a test;
   a default is `coalesce(x, 0)`.
+- **The gadget has one source, main's copy**:
+  `.claude/context/state/mediawiki/Gadget-GameCalculator.js`. A change is made
+  there on the live text, and **the bot publishes it** to
+  `MediaWiki:Gadget-GameCalculator.js` with the maintainer's go (the bot
+  account holds `editsitejs` since 2026-10-06); a worker hands its change over
+  as a commit to that file, never as a build of its own.
 - **`#replace` stops at 1,000 characters**; use `Module:String`'s replace.
 - **A template's named arguments are trimmed**: write a leading space as
   `&nbsp;`.

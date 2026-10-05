@@ -1038,11 +1038,17 @@
 	// as markup. Until the extension has loaded, the span's title holds the same text.
 	var hover = function ( elm, shown, text ) {
 		var tip = elm.firstElementChild;
-		if ( !tip || !tip.classList.contains( 'simple-tooltip' ) ) {
-			if ( !text ) {
-				elm.textContent = shown;
-				return;
+		// No hover: the value as plain text. A tooltip an earlier value made goes with
+		// its span, unbound first where the extension had bound it, so no blank
+		// tooltip is left behind.
+		if ( !text ) {
+			if ( tip && tip.classList.contains( 'simple-tooltip' ) && $( tip ).hasClass( 'tooltipstered' ) ) {
+				$( tip ).tooltipster( 'destroy' );
 			}
+			elm.textContent = shown;
+			return;
+		}
+		if ( !tip || !tip.classList.contains( 'simple-tooltip' ) ) {
 			elm.textContent = '';
 			tip = document.createElement( 'span' );
 			tip.className = 'simple-tooltip simple-tooltip-inline';
