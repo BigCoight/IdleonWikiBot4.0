@@ -250,3 +250,18 @@ form is 473 px inside the skin's scrolling wrapper.
   ballot and the Bravery Monument; Drop Rate misses 146).
 - On the wiki and not in the formula: Drop Rate's Silkrode Motherboard, Omega
   Nanochip, Omega Motherboard, Science Highlighter and Measurement 16.
+
+**20. Published, 2026-10-05, with the maintainer's go:** `Module:Bonuses/data.json`
+(rev 101430, 1.22, parses equal to the local build: 3,770 bonuses, 146 stats),
+`Module:Bonuses` (101431), `Template:BonusModifiers` (101432). Rendered live on
+Mining: Glimbo 3 cards, Mining Power & Efficiency by stat 41, Drop Rate 163;
+0 errors, 0 leaked braces; an unknown stat and name each draw their error row.
+
+**21. Wiki-only rows get another pass through the game code first;** what the
+code still does not reach becomes a note, word for word.
+
+**22. Lists on `Template:Skillingbonus` subpages share one notes page,**
+`Data:Skilling Bonus Notes`, named with `notes=`; an article drawing its own
+lists (Coins, Drop Rate, Coral Reef, Crystal Monster, Glimbo's Swap Meet,
+3D Printer) keeps `Data:<Article> Notes`. Rejected: each article's own notes
+page, which would repeat a /General row on ten pages.
