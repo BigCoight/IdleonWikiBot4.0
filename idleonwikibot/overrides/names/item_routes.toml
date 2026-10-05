@@ -524,3 +524,10 @@ verdict = "Source"
 fields = "<index>"
 sample = 8
 reason = "a totem battle rewards Soul (1 + the totem's index): DropSomething(\"Soul\" + (1 + WorshipStuff(\"TrialType\", map))) (1.22)"
+
+[[route]]
+repository = "EventBoxDropRepo"
+verdict = "Source"
+fields = "item, tokens.item"
+sample = 4
+reason = "the kill branch drops the running event's box, and each token once, while the event is on (Event_BoxDrop, 1.22)"

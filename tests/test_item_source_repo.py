@@ -278,6 +278,9 @@ def _repo() -> ItemSourceRepo:
         {"EquipmentKeychain0": SimpleNamespace(name="EquipmentKeychain0", tier=1)}
     )
     repo.totems = _Rows({"0": SimpleNamespace(index=0, map_index=0)})  # type: ignore[assignment]
+    repo.box_drops = _Rows(  # type: ignore[assignment]
+        {"drop": SimpleNamespace(item="Quest109", tokens=[])}
+    )
     repo.stacks = _Rows(  # type: ignore[assignment]
         {"GemP25:ObolHyper0": SimpleNamespace(stack="GemP25", item="ObolHyper0", chance=0.25)}
     )
@@ -350,6 +353,7 @@ ROUTES = (
     ("_worship", "WorshipTotemRepo"),
     ("_ability_drops", "overrides/tables/ability_drops.toml"),
     ("_loot_dice", "DungeonKeychainBonusRepo"),
+    ("_event_box_drops", "EventBoxDropRepo"),
 )
 
 
@@ -985,3 +989,14 @@ def test_a_souls_own_drop_list_becomes_the_battles_named_by_the_totems_map() -> 
     assert [(one.kind, one.name, one.chance) for one in found["Soul1"]] == [
         (SourceKind.Worship, "Blunder Hills", 1.0)
     ]
+
+
+def test_the_running_events_box_and_tokens_drop_from_any_monster() -> None:
+    repo = _repo()
+    repo.box_drops = _Rows(  # type: ignore[assignment]
+        {"drop": SimpleNamespace(item="Quest109", tokens=[SimpleNamespace(item="Quest111")])}
+    )
+    found = _DefaultDict()
+    repo._event_box_drops(found)
+    assert sorted(found) == ["Quest109", "Quest111"]
+    assert {one.kind for sources in found.values() for one in sources} == {SourceKind.EventDrop}

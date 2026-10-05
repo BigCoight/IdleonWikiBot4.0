@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from idleonwikibot.repos.item.sources import Found, Namer
     from idleonwikibot.repos.item.timely_source_repo import TimelySourceRepo
     from idleonwikibot.repos.misc.card_pack_card_repo import CardPackCardRepo
+    from idleonwikibot.repos.misc.event_box_drop_repo import EventBoxDropRepo
     from idleonwikibot.repos.misc.item_use_outcome_repo import ItemUseOutcomeRepo
 
 
@@ -116,3 +117,25 @@ def obol_stacks(stacks: ObolStackRepo, item: Namer, found: Found) -> None:
                 quantity=1,
             )
         )
+
+
+def event_box_drops(drops: EventBoxDropRepo, found: Found) -> None:
+    """The running event's box, and its tokens, as any monster drops them.
+
+    `EventBoxDropRepo` reads the kill branch: while the event is on, a kill
+    above the level floor drops the box at one in a number that grows with
+    the character's level, so no chance is stated; each token drops once,
+    while the player holds none.
+    """
+    for drop in drops.as_list:
+        given = [str(drop.item)] if drop.item else []
+        given += [str(token.item) for token in drop.tokens]
+        for item in given:
+            found[item].append(
+                ItemSource(
+                    kind=SourceKind.EventDrop,
+                    named_by=SourceNamedBy.Kind,
+                    origin="EventBoxDropRepo",
+                    quantity=1,
+                )
+            )

@@ -88,5 +88,7 @@ class SourceKind(StrEnum):
     StarSign = "StarSign"
     #: Traded for on one of World 2's islands.
     IslandExpedition = "IslandExpedition"
+    #: Dropped by any monster while an event runs: the event's box, and its tokens.
+    EventDrop = "EventDrop"
     #: Written down by hand, because nothing in the game says.
     Custom = "Custom"

@@ -40,6 +40,7 @@ local KIND = {
     Talent = 'Talent',
     StarSign = 'Star Sign',
     IslandExpedition = 'Island Expedition',
+    EventDrop = 'Event drop',
     Code = 'Game code',
     Custom = 'Other',
 }
@@ -63,6 +64,7 @@ local KIND_PAGE = {
     Forge = 'Forging',
     RandomEvent = 'Random Events',
     Dungeon = 'Dungeons',
+    EventDrop = 'Events',
     Trapping = 'Trapping',
     LiquidShop = 'Alchemy#Liquid_Shop',
 }
@@ -102,6 +104,7 @@ local TYPE_PAGE = {
     Talent = 'Talents',
     StarSign = 'Star Signs',
     IslandExpedition = 'Island Expeditions',
+    EventDrop = 'Events',
 }
 
 -- The kinds named by a Gem Shop offer: the shop's link, then the offer's own

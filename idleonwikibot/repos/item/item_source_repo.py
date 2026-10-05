@@ -64,6 +64,7 @@ from idleonwikibot.repos.item.vendor_repo import VendorRepo
 from idleonwikibot.repos.misc.card_pack_card_repo import CardPackCardRepo
 from idleonwikibot.repos.misc.crossover_reward_repo import CrossoverRewardRepo
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
+from idleonwikibot.repos.misc.event_box_drop_repo import EventBoxDropRepo
 from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
 from idleonwikibot.repos.misc.item_use_outcome_repo import ItemUseOutcomeRepo
 from idleonwikibot.repos.misc.killroy_skull_shop_repo import KillroySkullShopRepo
@@ -189,6 +190,7 @@ class ItemSourceRepo(Repository[ItemSources]):
     keychains: DungeonKeychainBonusRepo | None
     stacks: ObolStackRepo | None
     totems: WorshipTotemRepo | None
+    box_drops: EventBoxDropRepo | None
 
     def build(self) -> None:
         found: dict[str, list[ItemSource]] = defaultdict(list)
@@ -200,6 +202,7 @@ class ItemSourceRepo(Repository[ItemSources]):
         self._ability_drops(found)
         self._card_packs(found)
         self._obol_stacks(found)
+        self._event_box_drops(found)
         self._level_up_gift(found)
         self._arcade(found)
         self._crossover(found)
@@ -443,6 +446,10 @@ class ItemSourceRepo(Repository[ItemSources]):
     def _obol_stacks(self, found: dict[str, list[ItemSource]]) -> None:
         if self.stacks is not None:
             opened.obol_stacks(self.stacks, self._item, found)
+
+    def _event_box_drops(self, found: dict[str, list[ItemSource]]) -> None:
+        if self.box_drops is not None:
+            opened.event_box_drops(self.box_drops, found)
 
     def _level_up_gift(self, found: dict[str, list[ItemSource]]) -> None:
         if self.gift is not None and self.bubbles is not None:
