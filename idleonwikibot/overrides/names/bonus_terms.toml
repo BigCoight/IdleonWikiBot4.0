@@ -530,8 +530,8 @@ call = "Divinity"
 dispatch = "Bonus_Minor"
 key = 2
 repository = "DivinityGodRepo"
-match = "#position"
-text = "passiveBonus"
+match = "bonusIndex"
+text = "grantedPassive"
 evidence = "Divinity(\"Bonus_Minor\", t, i): the god whose GodsInfo[...][13] minor-bonus kind is i."
 
 [[source]]
@@ -539,9 +539,9 @@ call = "Divinity"
 dispatch = "Bonus_MAJOR"
 key = 2
 repository = "DivinityGodRepo"
-match = "#position"
-text = "majorBonus"
-evidence = "Divinity(\"Bonus_MAJOR\", t, i): god i's major bonus."
+match = "bonusIndex"
+text = "grantedMajor"
+evidence = "Divinity(\"Bonus_MAJOR\", t, i): 1 where the linked god's GodsInfo[g][13] is i; the major bonus of row i."
 
 [[source]]
 call = "Holes"

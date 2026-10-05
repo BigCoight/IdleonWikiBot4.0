@@ -222,4 +222,8 @@ def test_tiers_gemstones_and_gods(page: dict[str, Any]) -> None:
     assert gem["brace"] == "+" and gem["secondCurve"]["kind"] == "decay"
     # A pristine charm is fixed, and does not take the gemstones' `+`.
     assert "brace" not in page["bonuses"]["Gumball Necklace"]
-    assert page["bonuses"]["Arctis (Skill EXP)"]["curve"]["kind"] == "decay"
+    # A god's link bonuses are the row its GodsInfo[g][13] names, as the game
+    # reads them: Flutterbis grants the skill EXP written on Arctis's row.
+    assert page["bonuses"]["Flutterbis (Skill EXP)"]["curve"] == {"kind": "decay", "x1": 150, "x2": 60}
+    assert page["bonuses"]["Omniphau (Class EXP)"]["text"] == "+{% Class EXP"
+    assert page["bonuses"]["Arctis (Laboratory Connection Range)"]["text"].startswith("This character is always active")

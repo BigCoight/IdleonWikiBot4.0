@@ -568,7 +568,7 @@ family = "World 5"
 repository = "DivinityGodRepo"
 system = "Divinity"
 page = "Divinity"
-curve = "passiveCurve@passiveBonus,blessingCurve@blessingBonus"
+curve = "passiveCurve@grantedPassive,blessingCurve@blessingBonus"
 picture = "{name}.png"
 family = "World 5"
 

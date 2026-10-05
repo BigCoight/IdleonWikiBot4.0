@@ -46,7 +46,17 @@ class DivinityGod(BonusCurved):
     #: The divinity level a passive is half grown at (``60 + level``).
     PASSIVE_HALF: ClassVar[int] = 60
 
-    #: The passive at each divinity level: ``passiveMax × level ÷ (60 + level)`` (``DivMinorBonus``).
+    #: What linking to this god grants: the major bonus, the passive bonus and
+    #: its maximum of row ``bonus_index``, which the game reads for this god
+    #: (``Bonus_MAJOR`` and ``Bonus_Minor`` sum the gods whose ``GodsInfo[g][13]``
+    #: is the bonus asked for; ``DivMinorBonus`` takes ``GodsInfo[GodsInfo[g][13]][3]``).
+    #: Set by the repository, beside the row's own columns.
+    granted_major: DisplayText | None = None
+    granted_passive: DisplayText | None = None
+    granted_passive_max: Count | None = None
+
+    #: The passive this god grants at each divinity level: ``grantedPassiveMax ×
+    #: level ÷ (60 + level)`` (``DivMinorBonus``). Set by the repository.
     passive_curve: LevelCurve | None = None
 
     #: The blessing at each blessing level: ``blessingPerLevel`` a level (``BlesssBonus``).
@@ -55,6 +65,5 @@ class DivinityGod(BonusCurved):
     def other_curves(self) -> dict[str, LevelCurve | None]:
         """The curves of the row's other marks, by field."""
         return {
-            "passive_curve": LevelCurve.decayed(self.passive_max, self.PASSIVE_HALF),
             "blessing_curve": LevelCurve.per_level(self.blessing_per_level),
         }
