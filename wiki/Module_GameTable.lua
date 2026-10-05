@@ -502,14 +502,24 @@ local function levelNames(frame, spec)
         if not row.raw then
             local cells = noted(spec, row)
             local name = 'lvl' .. tostring(row.key or at):gsub('[^%w_]', '_')
-            local fill = false
+            local fill, counted = false, {}
             for _, column in ipairs(spec.columns) do
                 local cell = tostring(cells[column.id] or '')
                 for span in cell:gmatch('<span class="gt%-per"[^>]*>') do
-                    if not span:find('data-counter=', 1, true) then fill = true end
+                    local counter = span:match('data%-counter="([^"]*)"')
+                    if not counter or counter == 'level' then fill = true else counted[counter] = true end
                 end
                 if cell:find('<span class="gt-calc-cost"', 1, true) then fill = true end
                 if cell:find('formula', 1, true) and cell:find('%f[%w_]' .. name .. '%f[^%w_]') then fill = true end
+            end
+            -- A row whose fills all count one thing other than the level (a card's
+            -- tier) gets a box for that thing, named for it; a row that mixes the
+            -- two keeps its level box, and its counted fills stay as written.
+            local only = next(counted)
+            if not fill and only and next(counted, only) == nil then
+                fill = true
+                row.counter = only
+                if not row.placeholder then row.placeholder = (only:gsub('^%l', string.upper)) end
             end
             if fill then
                 if used[name] then name = name .. '_' .. at end
@@ -633,7 +643,10 @@ local function drawTable(frame, spec, role, title, filled, cards)
             -- One entry a row marks the row; entries side by side (perRow) share a
             -- row, so each entry's cells carry its mark.
             local shared = (spec.perRow or 1) > 1
-            if level and not shared then rowAttr = (rowAttr or '') .. ' data-gt-level="' .. level .. '"' end
+            if level and not shared then
+                rowAttr = (rowAttr or '') .. ' data-gt-level="' .. level .. '"' ..
+                    (row.counter and (' data-gt-counter="' .. row.counter .. '"') or '')
+            end
             if level then boxed = true end
             local attrs = row.attrs or {}
             for at, column in ipairs(spec.columns) do
@@ -728,7 +741,10 @@ local function drawUpgrades(frame, spec, role, title, filled)
             local cells, note = noted(spec, row)
             local line = row.line or ''
             if note and note.row and note.row ~= '' then line = ' ' .. note.row end
-            if levels[row] then line = line .. ' data-gt-level="' .. levels[row] .. '"' end
+            if levels[row] then
+                line = line .. ' data-gt-level="' .. levels[row] .. '"' ..
+                    (row.counter and (' data-gt-counter="' .. row.counter .. '"') or '')
+            end
             -- A cell's id (an anchor other pages link to) moves to the card.
             for _, attr in pairs(row.attrs or {}) do
                 local id = attr:match('id="([^"]*)"')

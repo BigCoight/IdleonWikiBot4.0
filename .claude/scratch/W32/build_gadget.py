@@ -33,7 +33,9 @@ HEADER_OLD = """ *  - a fill of kind intervalAdd computes as intervaladd(level, 
 """
 HEADER_NEW = """ *  - a fill of kind intervalAdd computes as intervaladd(level, x1, x2), a fill of kind
  *    addRising (the game's add with an x2) as x1 * level + x2 * level * (level + 1) / 2,
- *    and every kind counts from the level plus data-offset.
+ *    and every kind counts from the level plus data-offset; a fill counting something
+ *    other than the level computes from its row's box where the row's data-gt-counter
+ *    names the same thing (a card's tier).
 """
 
 CASE_OLD = """\t\t\tcase 'intervalAdd':
@@ -48,9 +50,19 @@ CASE_NEW = CASE_OLD + """\t\t\tcase 'addRising':
 """
 
 
+#: A fill counting something other than the level (a card's tier) computes from
+#: its row's box where the row says its box counts that (`data-gt-counter`,
+#: from Module:GameTable), and is left as written elsewhere.
+COUNTER_OLD = """				( this.dataset.counter && this.dataset.counter !== 'level' ) ) {
+"""
+COUNTER_NEW = """				( this.dataset.counter && this.dataset.counter !== 'level' &&
+					this.dataset.counter !== this.closest( '[data-gt-level]' ).getAttribute( 'data-gt-counter' ) ) ) {
+"""
+
+
 def patches() -> list[tuple[str, str]]:
     """Each addition as (text in W36's build, its replacement)."""
-    return [(HEADER_OLD, HEADER_NEW), (CASE_OLD, CASE_NEW)]
+    return [(HEADER_OLD, HEADER_NEW), (CASE_OLD, CASE_NEW), (COUNTER_OLD, COUNTER_NEW)]
 
 
 def w36():

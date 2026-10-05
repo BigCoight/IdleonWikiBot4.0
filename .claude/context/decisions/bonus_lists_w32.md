@@ -393,3 +393,12 @@ level}`, each with a level box; the gadget computes `x1·L + x2·L(L+1)/2` and
 report of every system's own page (does it draw the per-level value, and its
 value at three levels against the bonus list); then sandbox drafts as template
 calls, published in sets, each with the maintainer's go.
+
+**41. Cards fill their effect, and keep the star columns.** The maintainer,
+2026-10-05: the Cards page's effect reads `+{5 per tier}% Total Drop Rate` with
+a tier box, from `Card.bonus_curve`; the Base and star columns stay.
+
+**42. Stamps get a table of their own on the Stamps page.** A new
+`Module:Stamps` draws each category's stamps from the stamp repository: the
+bonus per level with a level box, and the source, in place of the page's
+`{{ItemTable}}` calls. The shared item templates are left alone.

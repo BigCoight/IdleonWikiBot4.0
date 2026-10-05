@@ -1,5 +1,6 @@
 local p = {}
 local T = require('Module:GameTable')
+local PerLevel = require('Module:PerLevel')
 
 -- Lists the cards of a set. Called by {{CardTable}}.
 --
@@ -63,6 +64,17 @@ local function unmarked(text)
     return (text:gsub('[{}@]', ''))
 end
 
+--- A card's effect with its mark filled per tier: `{` is the bonus once for
+--- every tier (`Card.bonus_curve`, the bonus a tier, which `CardData.Bonus`
+--- carries), `}` one plus it in hundredths. A card counts its tiers from 1, the
+--- base; each star is a tier more.
+local function filled(text, bonus)
+    if text == nil then return '' end
+    if not bonus then return unmarked(text) end
+    local curve = { kind = 'add', per = bonus, counter = 'tier' }
+    return T.text((text:gsub('@', ' ')), { ['{'] = PerLevel.text(curve), ['}'] = PerLevel.text(curve, 'multi') })
+end
+
 --- The list.
 --
 -- @param category one or more `CardData.Category` values, separated by commas
@@ -119,7 +131,7 @@ function p.render(frame)
         local name = row.Name or ''
         local bonus = tonumber(row.Bonus)
         local cells = { name = '[[' .. name .. ']]', img = '[[File:' .. name .. '.png|center|50px|link=]]',
-            effect = unmarked(row.Effect) }
+            effect = filled(row.Effect, bonus) }
         -- Base, then what the card is worth at each star: the bonus once more
         -- for every star it carries.
         for at = 0, STARS do
@@ -139,7 +151,7 @@ function p.render(frame)
         cells.chance = chance and ('{{Chancedisplay|' .. figure(chance) .. '}}') or ''
         -- Sorted by what the card asks for, not by the six numbers as text;
         -- and by the rate, not by the words `1 in 20`.
-        drawn[#drawn + 1] = { key = name, cells = cells, attrs = {
+        drawn[#drawn + 1] = { key = name, cells = cells, placeholder = 'Tier', attrs = {
             tiers = 'align="center" data-sort-value="' .. figure(tonumber(row.TierRequirement) or 0) .. '"',
             chance = 'align="center" data-sort-value="' .. (chance and figure(chance) or '0') .. '"' } }
     end
