@@ -112,3 +112,57 @@ draws an error row. The 375 px and desktop check needs a saved sandbox page.
 `core/tools/reports/bonuses.py`, `core/wiki/subjects/shared.py`,
 `core/wiki/subjects/spelunking/shop.py`, `repos/misc/text_mark_readout_repo.py`
 and five test files.
+
+## The maintainer's answers, 2026-10-05
+
+**1. Lists by name and by stat.** `{{BonusModifiers|bonuses=A, B}}` and
+`{{BonusModifiers|stat=Mining Efficiency}}` both draw. A stat list is every
+bonus the repository finds feeding that stat. Rejected: names only (the
+recommendation; the per-stat list would have lived only in the check report).
+
+**2. One `Data:Bonuses` page.** One `{{Bonus|<name>|icon=|category=|text=}}`
+line per bonus, read through `Module:Notes`. About 180 KB. A bonus listed in
+several areas has one text. Rejected: a page per area.
+
+**3. Seed the most common wording; list every conflict.** A tie takes the
+longest. Every conflict is listed for the maintainer; a disagreement on a
+number (Printer Sampling, +0.075%/Max 17.5% against +0.1%/Max 10%) is
+reported separately against the game.
+
+**4. Unique names with a qualifier in the wiki's style.** "Dwarven Supplies
+(Bonus 1)", "Bonus Ballot (Mining)", "Purrmep (Major)". Each entry also
+carries its game key (seeded by the bot), which the check uses to tie it to
+the repository.
+
+**5. The tabber stays; the new template comes first.** `Template:BonusModifiers`
+and `Module:Bonuses` are built and published first, then the pages are
+rewritten to call them. The maintainer would drop the tabber if there were
+another way; offered sections (all expanded, or others collapsed), the
+answer was to keep it. So `Template:Skillingbonus` keeps its tabber and its
+subpages, and each `Skillingbonus/head` table becomes a `{{BonusModifiers}}`
+call.
+
+**6. A per-page change is a note on `Data:<Article> Notes`**, the page being
+read: `{{TableNote|<list title>|<bonus name>|text=…}}`. `/General`'s list on
+Mining reads `Data:Mining Notes`. A missing notes page is created only with a
+go.
+
+**7. Cards, per the guide's rule.** An article may still pass `|style=table`.
+
+**8. The stat set is the 379 rules where two or more bonus sources meet.**
+Rejected: the 139 rules on the stat pages (misses Sigil Speed, Boat Speed,
+Artifact Chance, Bucket Fill Rate), and a hand map of the wiki's tables.
+
+**9. `stat=` takes a readable name** ("Mining Efficiency", "Sigil Speed"),
+mapped to the game's rule in a hand-written override file, one line per stat.
+An unknown name draws an error.
+
+**10. A bonus a stat list reaches with no `Data:Bonuses` text** is drawn from
+the repository: the game's name and its own effect text, marked as having no
+wiki text yet. Unlabelled terms (`CalcTalentMAP[43]`, `ExtraMinEff`,
+`OptionsListAccount[180]`, `[422]`) are left out and go to
+`reports/questions-for-the-developer.md`.
+
+**11. Drop Rate's three hand-written tables (35 rows) are in scope.** They do
+not use `Skillingbonus`; the maintainer answered "You can do it", so they
+move to `{{BonusModifiers}}` in this task.
