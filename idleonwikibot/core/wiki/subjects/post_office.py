@@ -14,11 +14,17 @@ than simulated.
 from __future__ import annotations
 
 import json
+import math
 from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import check
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.subjects.shared import (
+    JSON_MODEL,
+    NOTICE,
+    DataPage,
+    fitted_curve,
+)
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.world2.post_office_box_cap_repo import PostOfficeBoxCapRepo
 from idleonwikibot.repos.world2.post_office_box_upgrade_repo import (
@@ -33,6 +39,19 @@ def said(text: object) -> str:
     """The game's text with its underscores made spaces."""
     raw = text.raw if isinstance(text, GameText) else str(text)
     return raw.replace("_", " ").strip()
+
+
+def _fill(one: Any) -> dict[str, Any]:
+    """A box bonus's curve over the boxes spent in its box: the repository's curve,
+    counted from the boxes past the bonus's threshold (``investment_req``, which
+    the game reads rounded up: 24.9 is 25)."""
+    drawn = fitted_curve(one.bonus_curve) if one.bonus_curve is not None else None
+    if drawn is None:
+        return {}
+    after = math.ceil(float(one.investment_req or 0))
+    if after:
+        drawn["offset"] = -after
+    return {"fill": drawn}
 
 
 def _boxes(source: Source) -> list[dict[str, Any]]:
@@ -52,6 +71,7 @@ def _boxes(source: Source) -> list[dict[str, Any]]:
                     "x2": one.scaling.x2 if one.scaling else None,
                     "after": one.investment_req,
                     "atMost": cap.at_most[at] if cap else None,
+                    **_fill(one),
                 }
                 for at, one in enumerate(box.bonuses)
             ],
