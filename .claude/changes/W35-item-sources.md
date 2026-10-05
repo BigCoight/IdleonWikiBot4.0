@@ -39,13 +39,20 @@ renderer: false
   its own, after the sources the game gives, and never replaces one;
   `Remove=yes` takes a read source off an item's page, its pages listed in a
   tracking category.
+- **The old source system retired on the wiki.** No item page reads
+  `ExtraSourceData` or `Module:SourcesQuery` any more. The 25 game items whose
+  pages kept the old infoboxes draw `{{ItemInfobox}}` and `{{ItemSources}}`;
+  the old infoboxes no longer query a Source line or a card's drop chance.
+  `Module:Skilling`, `Module:RandomEvents` and the Critters, Refinery and
+  Skilling row templates no longer emit `{{Sources/datarow}}`; the template
+  and the module are marked retired.
 - **Measured.** Build 1.22's data page: 7,211 sources on 2,084 items, from
   6,367 before. Of the 1,473 written sources on item pages, 1,306 are read
   from the game and 12 contradicted by it, and are removed; 70 event rows and
   84 others have no game source and stay, each with a Category. Of the 1,107
   `Sources/datarow` calls on hub pages, 972 are read from the game, 12
-  contradicted and 88 already on the item's page, and are removed; 13 move to
-  their item's page; 22 stay for pages the old infoboxes still draw.
+  contradicted and 88 already on the item's page; 13 moved to their item's
+  page and the rest are removed. 158 written sources remain on item pages.
 
 `format: false`: `ItemSourceRepo`'s exported keys and its TypeScript model
 are identical between `main` and this branch (both exported from build 1.22);

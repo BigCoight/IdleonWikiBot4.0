@@ -1,0 +1,182 @@
+--- Module:Skilling
++++ Module:Skilling
+@@ -9,4 +9,3 @@
+ --                page's own by default): the efficiency each yield needs, with
+---                no other bonus, the EXP and the area. Each node's item also
+---                stores its source for the item's page ({{Sources/datarow}}).
++--                no other bonus, the EXP and the area.
+ -- p.fish         every fishing pool's fish by depth
+@@ -55,5 +54,3 @@
+             image = '[[File:' .. named .. '.png|50px|link=' .. named .. ']]',
+-            product = '{{ItemDisplay|' .. one.product .. '}}' ..
+-                '{{Sources/datarow|Item=' .. one.product .. '|Source=' .. skill .. '-' .. named ..
+-                '|Link=' .. skill .. '|SpecialText=[[' .. named .. ']]|Category=Skilling}}',
++            product = '{{ItemDisplay|' .. one.product .. '}}',
+             first = T.amount(one.firstChance), every = T.amount(one.everyHit),
+@@ -109,4 +106,3 @@
+             time = T.amount(one.seconds) .. ' Seconds ({{#invoke:SecondsToTime|Main|Time=' .. whole(one.seconds) .. '}})',
+-            bar = '{{ItemDisplay|' .. one.bar .. '}}' ..
+-                '{{Sources/datarow|Item=' .. one.bar .. '|Link=Forging{{!}}Forged from Ore}}',
++            bar = '{{ItemDisplay|' .. one.bar .. '}}',
+         } }
+--- Module:Skilling/sandbox
++++ Module:Skilling/sandbox
+@@ -9,4 +9,3 @@
+ --                page's own by default): the efficiency each yield needs, with
+---                no other bonus, the EXP and the area. Each node's item also
+---                stores its source for the item's page ({{Sources/datarow}}).
++--                no other bonus, the EXP and the area.
+ -- p.fish         every fishing pool's fish by depth
+@@ -55,5 +54,3 @@
+             image = '[[File:' .. named .. '.png|50px|link=' .. named .. ']]',
+-            product = '{{ItemDisplay|' .. one.product .. '}}' ..
+-                '{{Sources/datarow|Item=' .. one.product .. '|Source=' .. skill .. '-' .. named ..
+-                '|Link=' .. skill .. '|SpecialText=[[' .. named .. ']]|Category=Skilling}}',
++            product = '{{ItemDisplay|' .. one.product .. '}}',
+             first = T.amount(one.firstChance), every = T.amount(one.everyHit),
+@@ -109,4 +106,3 @@
+             time = T.amount(one.seconds) .. ' Seconds ({{#invoke:SecondsToTime|Main|Time=' .. whole(one.seconds) .. '}})',
+-            bar = '{{ItemDisplay|' .. one.bar .. '}}' ..
+-                '{{Sources/datarow|Item=' .. one.bar .. '|Link=Forging{{!}}Forged from Ore}}',
++            bar = '{{ItemDisplay|' .. one.bar .. '}}',
+         } }
+--- Module:RandomEvents
++++ Module:RandomEvents
+@@ -9,4 +9,3 @@
+ -- p.events  every random event: its picture, its unique drops and their
+---           chances, its task. Each drop also stores its source for the item's
+---           page ({{Sources/datarow}}), with the event's name.
++--           chances, its task.
+ 
+@@ -22,6 +21,5 @@
+         local named = (notes.get('events', one.event) or {}).event or one.boss
+-        local drops, stored = {}, {}
++        local drops = {}
+         for _, reward in ipairs(one.rewards) do
+             drops[#drops + 1] = '{{ItemDisplay|' .. reward.item .. '}} (' .. T.chance(reward.chance) .. ')'
+-            stored[#stored + 1] = '{{Sources/datarow|Item=' .. reward.item .. '|SpecialText=' .. named .. '}}'
+         end
+@@ -29,3 +27,3 @@
+             picture = '[[File:RE - ' .. named .. '.png|link=|' .. named .. ']]',
+-            rewards = table.concat(drops, ', ') .. table.concat(stored),
++            rewards = table.concat(drops, ', '),
+             task = '',
+--- Template:Critters/row
++++ Template:Critters/row
+@@ -1,3 +1,3 @@
+ <includeonly><tr>
+-<td>[[{{{1}}}]]{{Sources/datarow|Item={{{1}}}|Source=Trapping Normal|Link=Trapping#Critters{{!}}Trapping|Category=Skilling}}</td>
++<td>[[{{{1}}}]]</td>
+ <td>[[File:{{{1}}}.png]]</td>
+@@ -5,3 +5,3 @@
+ <td>{{{3|Undefined}}}%</td>
+-<td>{{#if:{{{4|}}}|{{ItemDisplay|{{{4}}}}}{{Sources/datarow|Item={{{4}}}|Source=Trapping Shiny|Link=Trapping#Critters{{!}}Trapping|SpecialText={{{1}}}|Category=Skilling}}|Undefined}}</td>
++<td>{{#if:{{{4|}}}|{{ItemDisplay|{{{4}}}}}|Undefined}}</td>
+ <td data-sort-value="{{{5}}}">{{numdisplay|{{{5}}}}}</td>
+--- Template:Refinery/row
++++ Template:Refinery/row
+@@ -1,3 +1,3 @@
+ <includeonly>|-
+-| {{ItemDisplay|{{{1}}}}}{{Sources/datarow|Item={{{1}}}|Link=Construction#Refinery{{!}}Refining}}
++| {{ItemDisplay|{{{1}}}}}
+ | align="center" | {{#if:{{{2|}}}|{{{2}}} [[File:{{{3}}}.png|50px|link={{{3}}}]]{{Usedin/datarow|icon=Refinery|item={{{3}}}|amount=Lots|source=Construction#Refinery{{!}}{{{1}}}|type=Refining}}|}}
+--- Template:Skilling/row
++++ Template:Skilling/row
+@@ -10,3 +10,3 @@
+  {{!}}data-sort-value="{{{4}}}"{{!}}{{{4}}}
+-  {{!}}{{#if:{{{5|}}}|{{Area|{{{5}}}}}|Undefined}}{{#if:{{{nocargo|}}}||{{Sources/datarow|Item={{{2}}}|Source={{PAGENAME}}-{{{1}}}|Link={{PAGENAME}}|SpecialText=[[{{{1}}}]]|Category=Skilling}}}}</includeonly><noinclude>
++  {{!}}{{#if:{{{5|}}}|{{Area|{{{5}}}}}|Undefined}}</includeonly><noinclude>
+ <pre>
+--- Template:Skilling/smithingrow
++++ Template:Skilling/smithingrow
+@@ -1,2 +1,2 @@
+ <includeonly>|-
+-| {{ItemDisplay|{{{1|Copper}}} Ore}} x{{{2|1}}} || {{{3|0}}} Seconds ({{#invoke:SecondsToTime|Main|Time={{{3|0}}}}}) || {{ItemDisplay|{{{1|Copper}}} Bar}}{{Sources/datarow|Item={{{1|Copper}}} Bar|Link=Forging{{!}}Forged from Ore}}</includeonly>
++| {{ItemDisplay|{{{1|Copper}}} Ore}} x{{{2|1}}} || {{{3|0}}} Seconds ({{#invoke:SecondsToTime|Main|Time={{{3|0}}}}}) || {{ItemDisplay|{{{1|Copper}}} Bar}}</includeonly>
+--- Gem Shop
++++ Gem Shop
+@@ -471,11 +471,4 @@
+ <!-- "Gem Shop" or the more standard array of purchases that are more permanently fixed. -->
+-{{Sources/datarow|Item=Pet Egg|Source=Gem Shop|Link=Gem Shop#World 4{{!}}Gem Shop}}
+ <!--   "Limited Specials"  For things for the Limited Specials section. These will stick around in this section even after removal unless Lava states they will be retired permanently. Alphabetical order!!!  -->
+-{{Sources/datarow|Item=Hyper DMG Obol|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Hyper Pyre Obol|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Hyper Six Obol|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Hyper Skull Obol|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-<!-- Query to fill out all Random Wing possibilities) -->{{#invoke:ItemRows|rows|template=Sources/datarow|itemarg=Item|arg_Link=Gem Shop#Limited Specials{{!}}Gem Shop - Random Wing|arg_SpecialText=Limited|type=Cape|exclude=Lava Wings|order=name}}
+-<!--  "Retired Items"    Items that Lava has confirmed will not be coming back.   -->
+-{{Sources/datarow|Item=Snowman (Premium Helmet)|Source=Gem Shop|Link=Gem Shop#Retired Shop Items{{!}}Gem Shop|SpecialText=Retired}}
++<!-- Query to fill out all Random Wing possibilities) --><!--  "Retired Items"    Items that Lava has confirmed will not be coming back.   -->
+ <!--   "Retired Packs"   Items from packs confirmed to not be returning. By packs we mean the Banners that you pay with Real money.  -->
+--- Dungeons
++++ Dungeons
+@@ -55,5 +55,2 @@
+ {{#invoke:Dungeons|shop|group=keychains}}<!-- List as source for Keychains. Dynamically generated through Cargo. -->
+-{{#invoke:ItemRows|rows|template=Sources/datarow|itemarg=Item|arg_Source=Flurbo Shop - Tier 1 Keychain|arg_Link=Dungeons#Keychains{{!}}Flurbo Shop|arg_SpecialText=Random Tier 1|arg_Category=Flurbo Shop|type=Keychain|defence=1|order=name}}
+-{{#invoke:ItemRows|rows|template=Sources/datarow|itemarg=Item|arg_Source=Flurbo Shop - Tier 2 Keychain|arg_Link=Dungeons#Keychains{{!}}Flurbo Shop|arg_SpecialText=Random Tier 2|arg_Category=Flurbo Shop|type=Keychain|defence=3|order=name}}
+-{{#invoke:ItemRows|rows|template=Sources/datarow|itemarg=Item|arg_Source=Flurbo Shop - Tier 3 Keychain|arg_Link=Dungeons#Keychains{{!}}Flurbo Shop|arg_SpecialText=Random Tier 3|arg_Category=Flurbo Shop|type=Keychain|defence=10|order=name}}
+ 
+--- Dungeon Loot Dice
++++ Dungeon Loot Dice
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{#invoke:ItemRows|rows|template=Sources/datarow|itemarg=Item|arg_Source=Dungeon Loot Dice|arg_Link=Dungeon Loot Dice|arg_SpecialText=Random|type=Keychain|exclude=Key to Desert Chain, Key to Mountains Chain, Key to Purgatory Chain, Eye Owe Ess Chain|order=name}}
+ {{ItemWrittenSourceStore|Item=Dungeon Loot Dice|Source=Killroy's Skull Shop|Link=Killroy's Slaughterhouse#Skull Shop{{!}}Killroy|SpecialText=Skull Shop|Category=Skull Shop}}
+--- Alchemy
++++ Alchemy
+@@ -70,9 +70,5 @@
+ *  At Alchemy Level 1 the {{ItemDisplay|Water Droplets}} cauldron is automatically available.  This is used primarily to upgrade vials, low level bubbles, and used to buy [[Distilled_Water|Distilled Water]] to use as a material in recipes.
+-{{Sources/datarow|Item=Water Droplets|Source=Alchemy|Link=Alchemy#Liquids{{!}}Water Cauldron|SpecialText={{Skillicon|Alchemy}} 1+|Category=Alchemy}}
+ * At Alchemy Level 20, the {{ItemDisplay|Liquid Nitrogen}} cauldron becomes available. 
+-{{Sources/datarow|Item=Liquid Nitrogen|Source=Alchemy|Link=Alchemy#Liquids{{!}}Liquid Nitrogen Cauldron|SpecialText={{Skillicon|Alchemy}} 20+|Category=Alchemy}}
+ * At Alchemy Level 35, the {{ItemDisplay|Trench Seawater}} cauldron becomes available. This is used primarily to upgrade high level bubbles and to buy [[Dense_Water|Dense Water]] in the shop.
+-{{Sources/datarow|Item=Trench Seawater|Source=Alchemy|Link=Alchemy#Liquids{{!}}Trench Seawater Cauldron|SpecialText={{Skillicon|Alchemy}} 35+|Category=Alchemy}}
+ * At Alchemy Level 80, the {{ItemDisplay|Toxic Mercury}} cauldron becomes available. 
+-{{Sources/datarow|Item=Toxic Mercury|Source=Alchemy|Link=Alchemy#Liquids{{!}}Trench Seawater Cauldron|SpecialText={{Skillicon|Alchemy}} 35+|Category=Alchemy}}
+ 
+@@ -179,3 +175,2 @@
+ {{#invoke:Alchemy|gift|caption=Level up Gift drops}}
+-{{Sources/datarow|Item=Fun Flags|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+ 
+--- Killroy's Slaughterhouse
++++ Killroy's Slaughterhouse
+@@ -45,2 +45 @@
+ 
+-{{Sources/datarow|Item=Pet Egg|Source=Killroy's Skull Shop|Link=Killroy's Slaughterhouse#Skull Shop{{!}}Killroy|SpecialText=Skull Shop}}
+--- Hyper Obol Stack
++++ Hyper Obol Stack
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{Sources/datarow|Item=Hyper DMG Obol}}{{Sources/datarow|Item=Hyper Pyre Obol}}{{Sources/datarow|Item=Hyper Six Obol}}{{Sources/datarow|Item=Hyper Skull Obol}}
+ {{ItemSources}}
+--- Events/Spring Splendor
++++ Events/Spring Splendor
+@@ -81,2 +81 @@
+ </div></div>
+-{{Sources/datarow|Item=Valentslime Card|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+--- Pet Crystal
++++ Pet Crystal
+@@ -6,3 +6 @@
+ 
+-{{Sources/datarow|Item=Pet Crystal|Source=Gem Shop Packs|Link=Gem Shop}}
+-{{Sources/datarow|Item=Pet Crystal|Source=Recycling Pets|Link=Pets|SpecialText=Recycling}}
+--- Twitch Prizes
++++ Twitch Prizes
+@@ -25,2 +25 @@
+ * '' Last verified: 29 March, 2024. ''
+-{{Sources/datarow|Item=Snowman (Premium Helmet)}}
+--- Events/Giftmas/2024
++++ Events/Giftmas/2024
+@@ -25,2 +25 @@
+ 
+-{{Sources/datarow|Item=Giftmas Presentmas Box Card|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+--- Events/Anniversary/2025
++++ Events/Anniversary/2025
+@@ -29,2 +29 @@
+ 
+-{{Sources/datarow|Item=NOTHING|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+--- Events/Valenslimes Day/2025
++++ Events/Valenslimes Day/2025
+@@ -21,2 +21 @@
+ 
+-{{Sources/datarow|Item=Valentslime Card|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}

@@ -7,8 +7,7 @@
 --
 -- p.nodes        one skill's nodes (skill=Mining, Choppin, Catching or Spelunking; the
 --                page's own by default): the efficiency each yield needs, with
---                no other bonus, the EXP and the area. Each node's item also
---                stores its source for the item's page ({{Sources/datarow}}).
+--                no other bonus, the EXP and the area.
 -- p.fish         every fishing pool's fish by depth
 -- p.anvilPoints  the monster drops Anvil points are bought with, per step
 -- p.forgeTimes   each ore the forge smelts: ores and seconds a bar
@@ -53,9 +52,7 @@ function p.nodes(frame)
         rows[#rows + 1] = { key = one.id, cells = {
             name = '[[' .. named .. ']]',
             image = '[[File:' .. named .. '.png|50px|link=' .. named .. ']]',
-            product = '{{ItemDisplay|' .. one.product .. '}}' ..
-                '{{Sources/datarow|Item=' .. one.product .. '|Source=' .. skill .. '-' .. named ..
-                '|Link=' .. skill .. '|SpecialText=[[' .. named .. ']]|Category=Skilling}}',
+            product = '{{ItemDisplay|' .. one.product .. '}}',
             first = T.amount(one.firstChance), every = T.amount(one.everyHit),
             two = T.amount(one.twoItems), three = T.amount(one.threeItems), four = T.amount(one.fourItems),
             exp = T.amount(one.exp), area = #areas > 0 and table.concat(areas, '<br>') or '&mdash;',
@@ -107,8 +104,7 @@ function p.forgeTimes(frame)
         rows[#rows + 1] = { key = one.ore, cells = {
             ore = T.amount(one.ores) .. 'x {{ItemDisplay|' .. one.ore .. '}}',
             time = T.amount(one.seconds) .. ' Seconds ({{#invoke:SecondsToTime|Main|Time=' .. whole(one.seconds) .. '}})',
-            bar = '{{ItemDisplay|' .. one.bar .. '}}' ..
-                '{{Sources/datarow|Item=' .. one.bar .. '|Link=Forging{{!}}Forged from Ore}}',
+            bar = '{{ItemDisplay|' .. one.bar .. '}}',
         } }
     end
     return T.draw(frame, { name = 'forgeTimes', notes = reader(), rows = rows, columns = {
