@@ -17,7 +17,8 @@ from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.caverns.values import game, number, said
-from idleonwikibot.core.wiki.subjects.shared import curve
+from idleonwikibot.core.wiki.subjects.shared import curve, fitted_curve
+from idleonwikibot.models.world5.hole.monument_reward import MonumentReward
 from idleonwikibot.repos.world5.hole.amp_debuff_repo import AmpDebuffRepo
 from idleonwikibot.repos.world5.hole.bravery_enemy_repo import BraveryEnemyRepo
 from idleonwikibot.repos.world5.hole.bravery_line_repo import BraveryLineRepo
@@ -35,8 +36,9 @@ from idleonwikibot.repos.world5.hole.monument_unlock_repo import MonumentUnlockR
 
 #: The monuments with pages, in the game's order (``HolesInfo[41]``).
 MONUMENTS = ("Bravery", "Justice", "Wisdom")
-#: A reward value at or above this decays toward it rather than adding per level.
-DECAYS_FROM = 30
+#: A reward value at or above this decays toward it rather than adding per level,
+#: as its repository row holds it.
+DECAYS_FROM = MonumentReward.DECAYS_FROM
 
 #: Score multi per amplifier level, in hundredths (``AmpMulti``'s coefficients).
 AMP_SCORE = (11, 9, 8, 10, 8, 7, 10, 7)
@@ -69,6 +71,7 @@ def monument_rows(source: Source) -> list[dict[str, Any]]:
                     "bonus": said(game(one.description)),
                     "decays": number(one.value) >= DECAYS_FROM,
                     "value": number(one.value),
+                    **({"curve": drawn} if (drawn := fitted_curve(one.bonus_curve)) is not None else {}),
                     **_wave(waves.get(f"{at}:{one.position}")),
                 }
                 for one in sorted(mine, key=lambda one: one.position)

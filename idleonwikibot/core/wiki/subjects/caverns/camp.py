@@ -8,6 +8,7 @@ from idleonwikibot.core.wiki.cost_formula import check
 from idleonwikibot.core.wiki.cost_formula import number as formula_number
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.caverns.values import UNMADE, game, number, said
+from idleonwikibot.core.wiki.subjects.shared import fitted_curve
 from idleonwikibot.repos.world5.hole.bolaia_study_repo import BolaiaStudyRepo
 from idleonwikibot.repos.world5.hole.hole_measurement_repo import HoleMeasurementRepo
 from idleonwikibot.repos.world5.hole.well_sediment_repo import WellSedimentRepo
@@ -29,6 +30,7 @@ def measurement_rows(source: Source) -> list[dict[str, Any]]:
             "stat": said(game(one.stat)),
             "currency": one.cost_resource,
             "costFormula": measurement_cost_formula(int(one.index)),
+            **({"curve": drawn} if (drawn := fitted_curve(one.bonus_curve)) is not None else {}),
         }
         for one in source.repo(HoleMeasurementRepo).as_list
     ]
