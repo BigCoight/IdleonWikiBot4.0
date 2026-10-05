@@ -96,5 +96,5 @@ if __name__ == "__main__":
         print("  wrote", title)
     for title in pages:
         html = w.rendered(title)
-        rows = html.count("&#215;/h</small>") // 2
-        print(f"  {title}: {len(html):,} bytes, tier rows {rows}, {scan(html)}")
+        rows = html.count('data-calculator-type="range"')
+        print(f"  {title}: {len(html):,} bytes, sliders {rows}, {scan(html)}")
