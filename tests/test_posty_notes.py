@@ -15,7 +15,7 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.posty_notes import read_posty_notes
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import research
+from idleonwikibot.core.wiki.subjects.research import Research
 from idleonwikibot.repos.version import Version
 
 LEVEL = 'c.asNumber(a.engine.getGameAttribute("Lv0")[20])'
@@ -33,6 +33,6 @@ def test_another_rule_is_refused() -> None:
 
 
 def test_build_122_places_and_levels(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(research.research_data(Source.for_version(extracted("1.22")), "1.22").text)
-    assert page["observations"][0]["found"] == "Valley Of The Beans"
-    assert [one["level"] for one in page["postyNotes"]][:3] == [10, 20, 30]
+    tables = json.loads(Research(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+    assert tables["observations"]["rows"][0]["found_on"] == "Valley Of The Beans"
+    assert [one["research_level"] for one in tables["postyNotes"]["rows"]][:3] == [10, 20, 30]

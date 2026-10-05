@@ -66,11 +66,13 @@ end
 --- a run of them one, none at either end. A line with no Latin letter or digit
 --- in it (the game's picture glyphs, 貴貯) is left out. `screen`, where given,
 --- names the screen that writes the text, and its glyphs are drawn (p.glyphs).
-function p.text(text, fill, screen)
+--- `marks`, where given, are further characters the screen fills ('|').
+function p.text(text, fill, screen, marks)
     fill = fill or {}
+    local class = '[{}%$~%^#%]' .. (marks and marks:gsub('[%^%]%%%-]', '%%%0') or '') .. ']'
     -- One pass over the game's text, so a filled mark's own braces are never
     -- read as marks.
-    local out = tostring(text or ''):gsub('[{}%$~%^#%]]', function(mark) return fill[mark] or 'X' end)
+    local out = tostring(text or ''):gsub(class, function(mark) return fill[mark] or 'X' end)
     local lines = {}
     for line in mw.text.gsplit(out, '@', true) do
         line = mw.text.trim(line)
@@ -238,16 +240,19 @@ end
 --- A reader of one subject's notes page. `get(table, row)` returns the note's
 --- arguments (and records the row as drawn); `problems(table)` returns error
 --- lines for unreadable calls and for notes on `table` that matched no row.
-function p.notes(page)
-    local read = Notes.read(page, 'TableNote')
+--- `template`, where given, is a note template of a subject's own
+--- ({{TalentNote|<row>|...}}): its first argument is the row, for every table.
+function p.notes(page, template)
+    local own = template and template ~= 'TableNote'
+    local read = Notes.read(page, template or 'TableNote')
     local by, used = {}, {}
     for _, one in ipairs(read.notes) do
-        local key = (one.args[1] or '') .. '|' .. (one.args[2] or '')
+        local key = own and ('*|' .. (one.args[1] or '')) or ((one.args[1] or '') .. '|' .. (one.args[2] or ''))
         by[key] = one.args
     end
     local reader = {}
     function reader.get(tableName, row)
-        local key = tableName .. '|' .. tostring(row)
+        local key = (own and '*' or tableName) .. '|' .. tostring(row)
         used[key] = true
         return by[key]
     end
@@ -256,6 +261,9 @@ function p.notes(page)
         for _, problem in ipairs(read.problems) do
             out[#out + 1] = '<span class="error">' .. page .. ', ' .. problem .. '</span>'
         end
+        -- A note template of the subject's own serves several tables: a note one
+        -- table does not draw may be another's.
+        if own then return out end
         local prefix, stray = tableName .. '|', {}
         for key, _ in pairs(by) do
             if key:sub(1, #prefix) == prefix and not used[key] then stray[#stray + 1] = key end
@@ -965,6 +973,354 @@ function p.levelGroup(spec)
     local name = 'lvl' .. tostring(spec.name):gsub('[^%w_]', '_')
     return '<span data-gt-level="' .. name .. '">' .. levelBox(name, spec) .. ' ' .. spec.body .. '</span>' ..
         '[[Category:Pages using gadget GameCalculator]]'
+end
+
+-- Declared tables ------------------------------------------------------------
+--
+-- A subject declares its tables in the bot's Python, and its data page
+-- (Module:<Subject>/data.json) carries them under _tables: each table's
+-- caption, options, columns and rows. {{#invoke:GameTable|table|<Subject>|<table>}}
+-- draws one through p.draw (or p.cards for a board) with no Lua of the
+-- subject's own.
+--
+-- A column is a part: { kind = 'amount', field = 'max_level', ... }. Its kind
+-- is a function in KINDS below, of the same name as the bot's Python class
+-- for it; a new kind is one function here and one class there. A part reads
+-- row[part.field], and parts nest: a text's fills, the lines under it, a
+-- cost's price while no level is typed. An option written { field = 'x' } is
+-- read from each row instead of written once.
+
+local KINDS = {}
+p.KINDS = KINDS
+
+-- An option as the row gives it: written once, or { field = 'x' } read per row.
+local function option(value, row)
+    if type(value) == 'table' and value.field and not value.kind then return row[value.field] end
+    return value
+end
+
+-- Text on either side of a part, and its bold, italic or small type. A part
+-- with nothing to show draws nothing, its words and type included.
+local function dressed(part, text)
+    if text == '' then return '' end
+    text = (part.before or '') .. text .. (part.after or '')
+    if part.bold then text = "'''" .. text .. "'''" end
+    if part.italic then text = "''" .. text .. "''" end
+    if part.small then text = '<small>' .. text .. '</small>' end
+    return text
+end
+
+--- One part of a cell drawn from a row. `value` stands in for row[part.field]
+--- (an entry of a spread or a list); `nested` is true for a part inside another,
+--- which draws nothing where it has no value. A column with no value draws its
+--- `empty`, or its kind's own (a dash for an amount).
+local function drawPart(part, row, value, nested)
+    if value == nil and part.field then value = row[part.field] end
+    if value == nil and part.field then
+        if part.empty ~= nil then return part.empty end
+        if nested then return nil end
+    end
+    local kind = KINDS[part.kind]
+    if not kind then
+        return '<span class="error">Module:GameTable: no column kind ' .. mw.text.nowiki(tostring(part.kind)) .. '</span>'
+    end
+    local drawn = kind(value, part, row)
+    if drawn == nil then return nil end
+    return dressed(part, drawn)
+end
+p.drawPart = drawPart
+
+-- A number written in full: a whole one as digits, else to ten figures.
+local function figure(value)
+    if value == math.floor(value) and math.abs(value) < 1e15 then return string.format('%d', value) end
+    return (string.format('%.10f', value):gsub('0+$', ''):gsub('%.$', ''))
+end
+
+-- Digits with a comma between each three: 261,725.
+local function commas(value)
+    local text = figure(value)
+    local sign, whole, rest = text:match('^(%-?)(%d+)(.*)$')
+    whole = whole:reverse():gsub('(%d%d%d)', '%1,'):reverse():gsub('^,', '')
+    return sign .. whole .. rest
+end
+
+function KINDS.plain(value) return tostring(value or '') end
+function KINDS.name(value) return p.name(value) end
+function KINDS.amount(value) return p.amount(value) end
+function KINDS.chance(value) return p.chance(value) end
+function KINDS.area(value) return p.area(value) end
+function KINDS.note() return '' end
+
+function KINDS.number(value, part)
+    if value == nil then return '&mdash;' end
+    if part.format then return string.format(part.format, value) end
+    if part.commas then return commas(value) end
+    return figure(value)
+end
+
+function KINDS.text(value, part, row)
+    local text = tostring(value or '')
+    if part.without_totals then text = p.withoutTotals(text) end
+    local fill = {}
+    for mark, sub in pairs(part.fill or {}) do
+        local drawn = drawPart(sub, row, nil, true)
+        if drawn ~= nil then fill[mark] = part.bold_fills and ("'''" .. drawn .. "'''") or drawn end
+    end
+    local out = p.text(text, fill, part.screen, part.marks)
+    if part.autolink then out = '{{Autolink|1=' .. out .. '}}' end
+    for _, sub in ipairs(part.under or {}) do
+        local drawn = drawPart(sub, row, nil, true)
+        if drawn and drawn ~= '' then out = out .. '<br>' .. drawn end
+    end
+    if part.costs then out = out .. (drawPart(part.costs, row, nil, true) or '') end
+    return out
+end
+
+function KINDS.picture(value, part, row)
+    if not value or value == '' then return '' end
+    local link = option(part.link, row)
+    local out = '[[File:' .. value .. (part.params and ('|' .. part.params) or '') ..
+        (part.size and ('|' .. string.format('%d', part.size) .. 'px') or '') ..
+        (link == false and '' or ('|link=' .. tostring(link or ''))) .. ']]'
+    if part.name then
+        local name = tostring(row[part.name] or '')
+        out = out .. (part.sep or ' ') .. (part.name_link and ('[[' .. name .. ']]') or name)
+    end
+    return out
+end
+
+function KINDS.link(value, part, row)
+    if not value or value == '' then return '' end
+    local to = option(part.to, row)
+    return '[[' .. (to and (tostring(to) .. '|') or '') .. tostring(value) .. ']]'
+end
+
+function KINDS.item(value, part, row)
+    if not value or value == '' then return '' end
+    local quantity = part.quantity and drawPart(part.quantity, row, nil, true)
+    return (quantity and (quantity .. 'x ') or '') .. '{{ItemDisplay|' .. tostring(value) .. '}}'
+end
+
+function KINDS.coins(value)
+    if value == nil then return '&mdash;' end
+    return '{{Coindisplay|' .. string.format('%.17g', value) .. '}}'
+end
+
+function KINDS.bits(value)
+    if value == nil then return '&mdash;' end
+    return '{{Bitsdisplay|' .. string.format('%.17g', value) .. '}}'
+end
+
+-- The currencies a price is paid in, where not as an amount alone: a template,
+-- or the amount followed by the currency's picture.
+local CURRENCIES = {
+    Bits = KINDS.bits,
+    Coins = KINDS.coins,
+    Treasure = { file = 'Sailing Treasure 0.png', link = 'Sailing' },
+    Atoms = { file = 'Atoms.png', link = 'Construction#Atom_Collider-0' },
+}
+
+function KINDS.price(value, part, row)
+    local currency = CURRENCIES[option(part.currency, row) or '']
+    if type(currency) == 'function' then return currency(value) end
+    if currency then
+        return p.amount(value) .. ' [[File:' .. currency.file .. '|32px|link=' .. currency.link .. ']]'
+    end
+    return p.amount(value)
+end
+
+function KINDS.template(_, part, row)
+    local function filled(text)
+        return (tostring(text):gsub('{([%w_]+)}', function(name) return tostring(row[name] or '') end))
+    end
+    local out = { '{{' .. part.template }
+    for _, arg in ipairs(part.args or {}) do out[#out + 1] = filled(arg) end
+    local names = {}
+    for name in pairs(part.named or {}) do names[#names + 1] = name end
+    table.sort(names)
+    for _, name in ipairs(names) do out[#out + 1] = name .. '=' .. filled(part.named[name]) end
+    return table.concat(out, '|') .. '}}'
+end
+
+function KINDS.perLevel(value, part)
+    if value == nil then return nil end
+    local PerLevel = require('Module:PerLevel')
+    if type(value) == 'number' then
+        return PerLevel.text({ kind = 'add', per = value * (part.scale or 1) }, part.form)
+    end
+    return PerLevel.text(value, part.form)
+end
+
+function KINDS.costs(_, part, row)
+    local today = part.today and drawPart(part.today, row, nil, true) or nil
+    local formula = option(part.formula, row)
+    if not formula then return today or '' end
+    return p.costs({ formula = formula, max = option(part.max, row), format = option(part.format, row),
+        unit = option(part.unit, row), today = today, note = part.note, prefix = part.prefix,
+        lines = part.lines, from = option(part.least, row) })
+end
+
+function KINDS.list(value, part)
+    local out = {}
+    for _, entry in ipairs(value or {}) do
+        local isRecord = type(entry) == 'table'
+        local drawn = drawPart(part.each, isRecord and entry or {}, (not isRecord) and entry or nil, true)
+        if drawn and drawn ~= '' then out[#out + 1] = drawn end
+    end
+    return table.concat(out, part.sep or '<br>')
+end
+
+-- The columns a declaration draws, a spread made one column per head, cut to
+-- the ids `wanted` names (all where it names none).
+local function declaredColumns(declared, wanted)
+    local columns, makers = {}, {}
+    for _, column in ipairs(declared.columns) do
+        if column.kind == 'spread' then
+            for at, head in ipairs(column.heads) do
+                local id = column.id .. at
+                if not wanted or wanted[column.id] or wanted[id] then
+                    columns[#columns + 1] = { id = id, head = head }
+                    makers[#makers + 1] = { id = id, draw = function(row)
+                        local list = row[column.field]
+                        return drawPart(column.each, row, list and list[at]) or ''
+                    end }
+                end
+            end
+        elseif not wanted or wanted[column.id] then
+            columns[#columns + 1] = { id = column.id, head = column.head, role = column.role, chip = column.chip,
+                align = column.align }
+            makers[#makers + 1] = { id = column.id, draw = function(row) return drawPart(column, row) or '' end }
+        end
+    end
+    return columns, makers
+end
+
+-- The #invoke's options that are not a filter on a field.
+local RESERVED = { caption = true, style = true, collapsed = true, columns = true, level = true, id = true }
+
+-- Whether a row passes the #invoke's filters: <field>=<value>, by the value as text.
+local function kept(row, args)
+    for name, value in pairs(args) do
+        if type(name) == 'string' and not RESERVED[name] and tostring(row[name]) ~= value then return false end
+    end
+    return true
+end
+
+-- A group's heading row: its title across every column, then the heads again
+-- with the group's own words where it has them.
+local function groupHead(group, row, columns)
+    local function filled(text)
+        return (tostring(text):gsub('{([%w_]+)}', function(name)
+            return tostring(name == 'value' and row[group.field] or row[name] or '')
+        end))
+    end
+    local raw = '! colspan="' .. #columns .. '" | ' .. filled(group.title)
+    local heads = {}
+    for name in pairs(group.heads or {}) do heads[#heads + 1] = name end
+    if #heads == 0 then return raw end
+    local cells = {}
+    for _, column in ipairs(columns) do
+        local own = group.heads[column.id]
+        cells[#cells + 1] = own and filled(own) or headText(column.head)
+    end
+    return raw .. '\n|-\n!' .. table.concat(cells, '!!')
+end
+
+-- A board (p.cards) from its declaration: each row a card at its place.
+local function drawBoard(frame, name, declared)
+    local cards, widest = {}, 0
+    for _, row in ipairs(declared.rows) do
+        if kept(row, frame.args) then
+            -- The level box drives the first `parts` lines (all where it names none).
+            local box = declared.levelBox
+            local boxed, rest = {}, {}
+            for at, part in ipairs(declared.body) do
+                local drawn = drawPart(part, row, nil, true)
+                if drawn and drawn ~= '' then
+                    local into = (box and (not box.parts or at <= box.parts)) and boxed or rest
+                    into[#into + 1] = drawn
+                end
+            end
+            local body = table.concat(boxed, '<br>')
+            if box then
+                body = p.levelGroup({ name = row[box.name], maxLevel = row[box.max], body = body })
+            end
+            if #rest > 0 then body = body .. (body ~= '' and '<br>' or '') .. table.concat(rest, '<br>') end
+            local column = row[declared.column]
+            widest = math.max(widest, column + 1)
+            cards[#cards + 1] = { row = row[declared.row], column = column, body = body,
+                half = declared.half and row[declared.half] or nil,
+                label = declared.label and tostring(row[declared.label]) or nil,
+                style = declared.style and row[declared.style] or nil }
+        end
+    end
+    local caption = frame.args.caption
+    return p.cards(frame, { id = frame.args.id or declared.id or name, columns = declared.columns or widest,
+        compact = declared.compact, cards = cards,
+        caption = (caption and caption ~= '') and caption or declared.caption })
+end
+
+--- {{#invoke:GameTable|table|<Subject>|<table>}}: a table a subject declares
+--- on its data page. Options: caption=, style= (table, upgrade or numbers),
+--- collapsed=yes, level=no, columns= (column ids, comma-separated: those
+--- columns, in that order), and <field>=<value> to keep only the rows whose
+--- field holds that value (world=3).
+function p.table(frame)
+    local args = frame.args
+    local subject, name = mw.text.trim(args[1] or ''), mw.text.trim(args[2] or '')
+    local data = mw.loadJsonData('Module:' .. subject .. '/data.json')
+    local declared = data._tables and data._tables[name]
+    if not declared then
+        return '<strong class="error">Module:GameTable: Module:' .. mw.text.nowiki(subject) ..
+            '/data.json declares no table ' .. mw.text.nowiki(name) .. '</strong>'
+    end
+    if declared.board then return drawBoard(frame, name, declared) end
+    local wanted
+    if args.columns and args.columns ~= '' then
+        wanted = {}
+        for id in mw.text.gsplit(args.columns, ',', true) do wanted[mw.text.trim(id)] = true end
+    end
+    local columns, makers = declaredColumns(declared, wanted)
+    if wanted then
+        local order = {}
+        for at, id in ipairs(mw.text.split(args.columns, '%s*,%s*')) do order[id] = at end
+        local function place(column) return order[column.id] or order[(column.id:gsub('%d+$', ''))] or 0 end
+        table.sort(columns, function(a, b) return place(a) < place(b) end)
+    end
+    local rows, group = {}, declared.group
+    local last
+    for _, row in ipairs(declared.rows) do
+        if kept(row, args) then
+            if group and row[group.field] ~= last then
+                rows[#rows + 1] = { raw = groupHead(group, row, columns) }
+                last = row[group.field]
+            end
+            local cells = {}
+            for _, maker in ipairs(makers) do cells[maker.id] = maker.draw(row) end
+            rows[#rows + 1] = { key = row[declared.key], cells = cells,
+                maxLevel = declared.max_level and row[declared.max_level] or nil,
+                minLevel = type(declared.min_level) == 'string' and row[declared.min_level] or declared.min_level,
+                digits = declared.digits, placeholder = declared.placeholder }
+        end
+    end
+    local collapsed = args.collapsed == 'yes'
+    local class = 'wikitable' .. (declared.sortable and ' sortable' or '') ..
+        ((declared.collapsible or declared.collapsed or collapsed) and ' mw-collapsible' or '') ..
+        ((declared.collapsed or collapsed) and ' mw-collapsed' or '')
+    local notes = declared.notes and p.notes(declared.notes.page,
+        declared.notes.template ~= 'TableNote' and declared.notes.template or nil) or nil
+    local drawn = p.draw(frame, { name = name, caption = (args.caption and args.caption ~= '') and args.caption or
+        declared.caption, class = class, form = declared.form, title = declared.title, head = declared.head,
+        perRow = declared.per_row, across = declared.across, wide = declared.wide, style = declared.style,
+        attrs = declared.attrs, level = declared.level, notes = notes, rows = rows, columns = columns })
+    if declared.atLevel then
+        local box = declared.atLevel
+        local outputs = {}
+        for _, output in ipairs(box.outputs) do outputs[#outputs + 1] = { label = output[1], formula = output[2] } end
+        drawn = frame:preprocess(p.atLevel({ name = box.name, label = box.label, min = box.least,
+            outputs = outputs })) .. drawn
+    end
+    return drawn
 end
 
 return p

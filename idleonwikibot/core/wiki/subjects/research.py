@@ -20,14 +20,12 @@
 
 from __future__ import annotations
 
-import json
 from typing import Any
 
+from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Board, LevelBox, Subject, Table
 from idleonwikibot.core.wiki.subjects.shared import (
-    JSON_MODEL,
-    NOTICE,
-    DataPage,
     curve,
     fitted_curve,
     without_phrases,
@@ -127,11 +125,10 @@ def _lenses(source: Source) -> list[dict[str, Any]]:
     return out
 
 
-def research_data(source: Source, version: str) -> DataPage:
-    """Research's observations, Posty Notes and shapes."""
+def legacy(source: Source) -> dict[str, Any]:
+    """The keys ``Module:Research`` reads until its tables are drawn from ``_tables``."""
     maps = source.repo(MapNameRepo).as_list
-    payload = {
-        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
+    return {
         "observations": [
             {"name": said(one.name), "level": one.study_level_requirement,
              "roll": one.roll_requirement, "hint": said(one.description),
@@ -149,9 +146,105 @@ def research_data(source: Source, version: str) -> DataPage:
         "grid": grid(source),
         "lenses": _lenses(source),
     }
-    return DataPage(
-        title="Module:Research/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Research-data.json",
+
+
+#: Column letters of the grid's coordinates (A is the leftmost column).
+LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+
+class Research(Subject):
+    """Research's observations, Posty Notes, shapes, the Grid and the lenses."""
+
+    observations = Table(
+        OccurrenceRepo, key="name", caption="List of Observations",
+        columns=[
+            col.picture("Observation", file="Research Observation {position}.png", size=40, id="name",
+                        name="name"),
+            col.amount("Research level required", "study_level_requirement", id="level"),
+            col.amount("Roll required", "roll_requirement", id="roll"),
+            col.text("Location Hint", "description", id="hint"),
+            col.area("Location Found", "found_on", id="found"),
+        ],
     )
+    postyNotes = Table(  # noqa: N815 -- the table's name on the wiki
+        ResearchPostyNoteRepo, key="number", caption="Posty Notes",
+        columns=[
+            col.picture("Posty Note", file="Research Posty Note {number}.png", size=80, id="image"),
+            col.text("Description", "description"),
+            col.amount("Level unlocked", "research_level", id="level", empty=""),
+        ],
+    )
+    shapes = Table(
+        ResearchShapeRepo, key="name", caption="Shapes",
+        columns=[
+            col.picture("Image", file="Research Shape {name}.png", size=40, id="image"),
+            col.plain("Shape", "name"),
+            col.text("Effect", "description", id="effect", fill={
+                "{": col.number(field="bonus", format="%.10g"),
+                "}": col.number(field="multiplier", format="%.10g"),
+            }),
+        ],
+    )
+    grid = Board(
+        "grid_squares", key="square", row="grid_row", column="grid_column", label="grid_label",
+        id="research-grid", caption="The Grid", compact=True,
+        level_box=LevelBox("grid_box", "maxLevel", parts=2),
+        body=[
+            col.plain(field="name", before="'''", after="''' "),
+            col.text(field="text", italic=True, bold_fills=True, marks="|", fill={
+                "{": col.per_level(field="curve"),
+                "}": col.per_level(field="curve", form="multi"),
+                "|": col.per_level(field="one_per_level"),
+                "$": col.per_level(field="dollar"),
+            }),
+            col.list_of("", "explain", col.plain(small=True)),
+            col.amount(field="maxLevel", before="'''Max LV:''' ", small=True),
+        ],
+    )
+    lenses = Table(
+        ResearchMagnifierRepo, key="name", caption="Lenses",
+        columns=[
+            col.picture("Lens", file="Research Lens {name}.png", size=40, link=False, name="name", sep=""),
+            col.text("Effect", "description", id="effect",
+                     fill={"{": col.number(field="lens_fill", format="%.10g")}),
+        ],
+    )
+
+    def found_on(self, one: Any) -> str | None:
+        """The map an observation is found on."""
+        maps = self.source.repo(MapNameRepo).as_list
+        return said(maps[int(one.found_on_map)].name) if int(one.found_on_map) < len(maps) else None
+
+    def number(self, one: Any) -> int:
+        """A Posty Note's number, from 1, as its picture is named."""
+        return int(one.index) + 1
+
+    def multiplier(self, one: Any) -> float:
+        """A shape's ``}``: one plus its bonus in hundredths."""
+        return 1 + float(one.bonus) / 100
+
+    def lens_fill(self, one: Any) -> float | None:
+        """The figure the screen writes for a lens's ``{``, where it has one."""
+        found = self.source.repo(ResearchLensFillRepo).get(str(one.index))
+        return None if found is None else found.value
+
+    def grid_squares(self) -> list[dict[str, Any]]:
+        """Every named square, placed on the board cut to the columns and rows holding one."""
+        shape = grid(self.source)
+        squares = shape.get("squares", [])
+        if not squares:
+            return []
+        width, rows = shape["width"], shape["rows"]
+        left = min(one["square"] % width for one in squares)
+        top = min(one["square"] // width for one in squares)
+        out = []
+        for one in sorted(squares, key=lambda square: square["square"]):
+            column, row = one["square"] % width, one["square"] // width
+            out.append({"curve": None, "dollar": None, "explain": []} | one | {
+                              "grid_row": row - top, "grid_column": column - left,
+                              "grid_label": LETTERS[column] + str(rows - row),
+                              "grid_box": f"grid{one['square']}", "one_per_level": 1})
+        return out
+
+    def legacy(self) -> dict[str, Any]:
+        return legacy(self.source)

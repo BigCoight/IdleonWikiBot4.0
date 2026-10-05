@@ -32,7 +32,9 @@ from __future__ import annotations
 
 from collections.abc import Callable, Sequence
 
+from idleonwikibot.core.wiki import subjects as subjects_package
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, discover
 from idleonwikibot.core.wiki.subjects import (
     alchemy,
     anvil,
@@ -56,7 +58,6 @@ from idleonwikibot.core.wiki.subjects import (
     construction,
     cooking,
     coral_reef,
-    divinity,
     dungeon,
     dungeon_items,
     dungeons,
@@ -95,7 +96,6 @@ from idleonwikibot.core.wiki.subjects import (
     post_office,
     quest,
     random_events,
-    research,
     royal_armory,
     royal_guardian,
     sailing,
@@ -120,7 +120,6 @@ from idleonwikibot.core.wiki.subjects import (
     windwalker,
     worlds,
     worship,
-    zenith_market,
 )
 from idleonwikibot.core.wiki.subjects.caverns import page as caverns_page
 from idleonwikibot.core.wiki.subjects.events import page as events_page
@@ -160,7 +159,9 @@ def only_data(pages: Sequence[DataPage]) -> list[DataPage]:
     return list(pages)
 
 
-#: Every page's builder, one per subject module, in the order the manifest lists them.
+#: The builders of the subjects not yet declared as a `Subject`, one per
+#: subject module, in the order the manifest lists them. A declared subject is
+#: discovered (`declared`) and listed after them.
 BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     companion.companion_data,
     talent.talent_data,
@@ -186,7 +187,6 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     classes.classes_data,
     set_bonuses.set_bonuses_data,
     mechanics.mechanics_data,
-    divinity.divinity_data,
     spelunking_page.spelunking_data,
     arcade.arcade_data,
     royal_armory.royal_armory_data,
@@ -215,11 +215,9 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     jelly_operator.jelly_operator_data,
     coral_reef.coral_reef_data,
     legend_talents.legend_talents_data,
-    zenith_market.zenith_market_data,
     forging.forging_data,
     clamworks.clamworks_data,
     minigames.minigames_data,
-    research.research_data,
     farming.farming_data,
     sneaking.sneaking_data,
     summoning.summoning_data,
@@ -264,6 +262,11 @@ ON_REQUEST: dict[Callable[[Source, str], DataPage], str] = {
 }
 
 
+def declared() -> list[type[Subject]]:
+    """Every subject declared as a `Subject` class, found under the subjects package."""
+    return discover(subjects_package)
+
+
 def pages(source: Source, version: str, only: str | None = None) -> list[DataPage]:
     """Every page this project owns, for one build.
 
@@ -277,8 +280,9 @@ def pages(source: Source, version: str, only: str | None = None) -> list[DataPag
             only when this text is in its page's title.
     """
     wanted = (only or "").lower()
-    return [
+    built = [
         build(source, version)
         for build in BUILDERS
         if build not in ON_REQUEST or (wanted and wanted in ON_REQUEST[build].lower())
     ]
+    return built + [subject(source, version).page() for subject in declared()]

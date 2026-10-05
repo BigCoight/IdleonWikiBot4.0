@@ -1,0 +1,253 @@
+"""What a declared table's columns are made of: the part, and how it reads a row.
+
+A **part** is one thing a cell draws from a row: it names the value it reads
+and the Lua kind in ``Module:GameTable`` that draws it. A column is a part with
+a heading. Parts nest: a text's fills, the line under it, a cost's price while
+no level is typed, an item's quantity are parts of their own, drawn from the
+same row. The kinds themselves are in ``columns.py``.
+
+**What a part reads.** ``field`` names, in this order, a method of the subject
+(called with the row: a value worked out in Python) or an attribute of the row
+(a model's field). The value is published in the row under that name, so the
+data page carries the model's own field names and the Lua reads them back by
+the same name. ``value=`` computes one inline instead, published under the
+part's ``field`` or, for a column, its id.
+
+**A part never writes wikitext into the data.** It publishes values; the Lua
+kind of the same name draws them. A kind's class refuses an option it does not
+know rather than publishing one the Lua ignores.
+
+Any option can be read from the row instead of written once: ``Field("cost_unit")``
+publishes the row's value and the Lua reads it per row.
+"""
+from __future__ import annotations
+
+import re
+import string
+from collections.abc import Callable, Iterator, Mapping, Sequence
+from dataclasses import dataclass
+from enum import Enum
+from typing import Any, ClassVar
+
+from idleonwikibot.models.types import GameText, writes_as_integer
+
+
+class UnknownField(AttributeError):
+    """A part names a field neither the subject nor the row has."""
+
+
+@dataclass(frozen=True, slots=True)
+class Field:
+    """An option read from each row instead of written once: ``unit=Field("cost_unit")``."""
+
+    name: str
+
+
+def said(value: Any) -> Any:
+    """A value as a page shows it: the game's underscores made spaces, numbers plain.
+
+    Text keeps everything else the game wrote, its marks and ``@`` breaks
+    included; the Lua draws those. A whole float is written as an integer
+    (``160.0`` reaches a page as ``160`` otherwise), and a list or a mapping is
+    walked.
+    """
+    if isinstance(value, GameText):
+        return value.raw.replace("_", " ")
+    if isinstance(value, str):
+        return value.replace("_", " ")
+    if isinstance(value, bool) or value is None or isinstance(value, int):
+        return value
+    if isinstance(value, float):
+        return int(value) if writes_as_integer(value) else value
+    if isinstance(value, Mapping):
+        return {str(key): said(one) for key, one in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [said(one) for one in value]
+    if isinstance(value, Enum):
+        return said(value.value)
+    raise TypeError(
+        f"{type(value).__name__} cannot be published as it stands; a list of records "
+        f"is a List column, and anything else is a value= or a subject method"
+    )
+
+
+def shown_name(text: str) -> str:
+    """A name as a table shows it, the rule ``Module:GameTable``'s ``p.name`` draws by.
+
+    The game's own, except one it writes wholly in capitals (``TRUE ZEN``),
+    which is written with each word capitalised; a Roman numeral (``III``) stays
+    in capitals. A table keyed by its shown name keys its notes and its level
+    boxes by this, so the two copies of the rule must agree.
+    """
+    if re.search(r"[a-z]", text):
+        return text
+
+    def word(match: re.Match[str]) -> str:
+        found = match.group(0)
+        return found.upper() if re.fullmatch(r"[ivx]+", found) else found[0].upper() + found[1:]
+
+    return re.sub(r"[0-9A-Za-z][0-9A-Za-z']*", word, text.lower())
+
+
+class Part:
+    """One thing a cell draws from a row.
+
+    Args:
+        head: The column's heading. Empty for a part inside another, and for a
+            column sitting under the heading before it.
+        field: The value read: a method of the subject (called with the row)
+            or an attribute of the row. Published under this name.
+        id: The column's id, which notes name (``{{TableNote|table|row|<id>=}}``).
+            Defaults to ``field``; a converted table keeps its live ids.
+        value: A function of the row whose result is published, in place of
+            reading ``field``.
+        before, after: Text written on either side of the drawn value.
+        bold, italic, small: Wrap the drawn value, ``before`` and ``after`` included.
+        empty: What the cell draws when the value is missing; the kind's own
+            (a dash for an amount) when left out.
+        role, chip, align: Passed to ``T.draw`` for the column as they are.
+    """
+
+    #: The Lua function in ``Module:GameTable``'s ``KINDS`` that draws this part.
+    kind: ClassVar[str] = ""
+    #: Every kind, by name.
+    kinds: ClassVar[dict[str, type[Part]]] = {}
+    #: The options this kind publishes beside the common ones.
+    options: ClassVar[tuple[str, ...]] = ()
+
+    def __init_subclass__(cls, **kwargs: Any) -> None:
+        super().__init_subclass__(**kwargs)
+        if not cls.kind:
+            return
+        if cls.kind in Part.kinds and Part.kinds[cls.kind] is not cls:
+            raise TypeError(f"two column kinds are called {cls.kind!r}")
+        Part.kinds[cls.kind] = cls
+
+    def __init__(
+        self,
+        head: str = "",
+        field: str | None = None,
+        *,
+        id: str | None = None,  # noqa: A002 -- the name T.draw and the notes use
+        value: Callable[[Any], Any] | None = None,
+        before: str = "",
+        after: str = "",
+        bold: bool = False,
+        italic: bool = False,
+        small: bool = False,
+        empty: str | None = None,
+        role: str | None = None,
+        chip: str | None = None,
+        align: str | None = None,
+        **options: Any,
+    ) -> None:
+        unknown = set(options) - set(self.options)
+        if unknown:
+            raise TypeError(f"{type(self).__name__} takes no option {', '.join(sorted(unknown))}")
+        if value is not None and not (field or id):
+            raise TypeError(f"{type(self).__name__}: a value= needs a field= or id= to be published under")
+        self.head = head
+        self.field = field or (id if value is not None else None)
+        self.id = id or field or _ident(head)
+        self.value = value
+        self.common = {
+            "before": before, "after": after, "bold": bold, "italic": italic, "small": small,
+            "empty": empty, "role": role, "chip": chip, "align": align,
+        }
+        self.settings = options
+
+    def parts(self) -> Iterator[Part]:
+        """The parts inside this one, each published from the same row."""
+        for one in self.settings.values():
+            yield from _parts_in(one)
+
+    def publish(self, read: Reader, row: Any, into: dict[str, Any]) -> None:
+        """Write the values this part and the parts inside it read, into a row's data."""
+        if self.field:
+            found = self.value(row) if self.value is not None else read(row, self.field)
+            into[self.field] = self.prepare(found)
+        for name, one in self.settings.items():
+            if isinstance(one, Field):
+                into[one.name] = said(read(row, one.name))
+            elif name not in self.nested_rows:
+                for part in _parts_in(one):
+                    part.publish(read, row, into)
+
+    #: Options whose parts read the elements of a list, not the row (a list's ``each``).
+    nested_rows: ClassVar[tuple[str, ...]] = ()
+
+    def prepare(self, value: Any) -> Any:
+        """The value as the data page carries it."""
+        return said(value)
+
+    def declaration(self, read: Reader, rows: Sequence[Any]) -> dict[str, Any]:
+        """The part as the data page declares it, for the Lua kind to read."""
+        out: dict[str, Any] = {"kind": self.kind}
+        if self.head:
+            out["head"] = self.head
+        if self.id and (self.head or self.id != self.field):
+            out["id"] = self.id
+        if self.field:
+            out["field"] = self.field
+        out |= {name: value for name, value in self.common.items() if value not in (None, "", False)}
+        for name, one in self.settings.items():
+            out[name] = _declared(one, read, rows)
+        return out
+
+
+def _ident(head: str) -> str | None:
+    """A column id from its heading: ``Level Requirement`` -> ``level_requirement``."""
+    found = re.sub(r"[^0-9a-z]+", "_", head.lower()).strip("_")
+    return found or None
+
+
+#: A reader of a row's fields: a subject method or the row's own attribute.
+Reader = Callable[[Any, str], Any]
+
+
+def _parts_in(one: Any) -> Iterator[Part]:
+    if isinstance(one, Part):
+        yield one
+    elif isinstance(one, Mapping):
+        for each in one.values():
+            yield from _parts_in(each)
+    elif isinstance(one, (list, tuple)):
+        for each in one:
+            yield from _parts_in(each)
+
+
+def _declared(one: Any, read: Reader, rows: Sequence[Any]) -> Any:
+    if isinstance(one, Part):
+        return one.declaration(read, rows)
+    if isinstance(one, Field):
+        return {"field": one.name}
+    if isinstance(one, Mapping):
+        return {str(key): _declared(each, read, rows) for key, each in one.items()}
+    if isinstance(one, (list, tuple)):
+        return [_declared(each, read, rows) for each in one]
+    return one
+
+
+class RowFields(dict[str, Any]):
+    """The row's fields for a file-name rule, read on demand."""
+
+    def __init__(self, read: Reader, row: Any) -> None:
+        super().__init__()
+        self.read, self.row = read, row
+
+    def __missing__(self, key: str) -> Any:
+        return said(self.read(self.row, key))
+
+
+def named_in(formats: Sequence[str]) -> Iterator[str]:
+    """The fields a format string names: ``"{class}"`` -> ``class``."""
+    for one in formats:
+        for _text, name, _spec, _conversion in string.Formatter().parse(one):
+            if name:
+                yield name
+
+
+def entry_reader(entry: Any, name: str) -> Any:
+    if isinstance(entry, Mapping):
+        return entry[name]
+    return getattr(entry, name)

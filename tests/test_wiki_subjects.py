@@ -2,7 +2,7 @@
 
 1. One Python module builds one ``data.json`` page: no title is built by two
    modules, no module builds two pages, and every page builder is listed in
-   `data_pages.BUILDERS`.
+   `data_pages.BUILDERS` or is a `Subject` class, found by discovery.
 2. Wiki code reads game data through repositories: no module under
    ``core/wiki/`` calls ``.section(...)``, whether on a `Version` or a
    repository.
@@ -19,6 +19,10 @@ from idleonwikibot.core.wiki import data_pages
 
 WIKI = Path(__file__).resolve().parents[1] / "idleonwikibot" / "core" / "wiki"
 PACKAGE = "idleonwikibot.core.wiki"
+
+#: The one generic page builder: `Subject.page`, which titles a declared
+#: subject's page by its class. The declared subjects are checked by name below.
+GENERIC = WIKI / "subject.py"
 
 
 def _module(path: Path) -> str:
@@ -41,6 +45,8 @@ def _page_builds() -> list[tuple[str, str, str]]:
     """Every ``DataPage(title=...)`` call: its module, its function, its title."""
     found = []
     for path, tree in _sources():
+        if path == GENERIC:
+            continue
         for function in ast.walk(tree):
             if not isinstance(function, ast.FunctionDef):
                 continue
@@ -60,9 +66,15 @@ def _page_builds() -> list[tuple[str, str, str]]:
     return found
 
 
+def _all_pages() -> list[tuple[str, str]]:
+    """Every page's module and title: the builders' and the declared subjects'."""
+    built = [(module, title) for module, _function, title in _page_builds()]
+    return built + [(one.__module__, one.title()) for one in data_pages.declared()]
+
+
 def test_each_page_title_is_built_by_one_module() -> None:
     by_title: dict[str, list[str]] = {}
-    for module, _function, title in _page_builds():
+    for module, title in _all_pages():
         by_title.setdefault(title, []).append(module)
     shared = {title: modules for title, modules in by_title.items() if len(modules) > 1}
     assert shared == {}, f"titles built in more than one place: {shared}"
@@ -70,7 +82,7 @@ def test_each_page_title_is_built_by_one_module() -> None:
 
 def test_each_module_builds_one_page() -> None:
     by_module: dict[str, list[str]] = {}
-    for module, _function, title in _page_builds():
+    for module, title in _all_pages():
         by_module.setdefault(module, []).append(title)
     many = {module: titles for module, titles in by_module.items() if len(titles) > 1}
     assert many == {}, f"modules building more than one page: {many}"
@@ -86,7 +98,7 @@ def test_every_page_builder_is_listed() -> None:
 
 def test_page_builders_live_under_subjects() -> None:
     outside = [
-        module for module, _function, _title in _page_builds()
+        module for module, _title in _all_pages()
         if not module.startswith(f"{PACKAGE}.subjects.")
     ]
     assert outside == [], f"pages built outside core/wiki/subjects/: {outside}"

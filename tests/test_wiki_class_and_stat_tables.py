@@ -8,7 +8,8 @@ from typing import Any
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import classes, divinity, mechanics, set_bonuses
+from idleonwikibot.core.wiki.subjects import classes, mechanics, set_bonuses
+from idleonwikibot.core.wiki.subjects.divinity import Divinity
 from idleonwikibot.repos.version import Version
 
 
@@ -18,8 +19,15 @@ def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
 
 
 def test_the_pages_are_listed_once() -> None:
-    for builder in (classes.classes_data, divinity.divinity_data, mechanics.mechanics_data, set_bonuses.set_bonuses_data):
+    for builder in (classes.classes_data, mechanics.mechanics_data, set_bonuses.set_bonuses_data):
         assert data_pages.BUILDERS.count(builder) == 1
+    assert data_pages.declared().count(Divinity) == 1
+
+
+def _divinity(version: Version) -> dict[str, Any]:
+    """Divinity's declared tables, each its declaration and rows."""
+    tables: dict[str, Any] = json.loads(Divinity(Source.for_version(version), "1.22").page().text)["_tables"]
+    return tables
 
 
 def test_family_bonuses_follow_the_family_screen(extracted: Callable[[str], Version]) -> None:
@@ -52,26 +60,34 @@ def test_general_rules(extracted: Callable[[str], Version]) -> None:
 
 
 def test_divinity_offerings_and_styles(extracted: Callable[[str], Version]) -> None:
-    page = _page(divinity.divinity_data, extracted("1.22"))
+    tables = _divinity(extracted("1.22"))
     # The game's first row is 49 and 97 at 50% and 100%, not the wiki's 50 and 100.
-    assert page["offerings"][0]["costs"] == [1, 5, 10, 25, 49, 97]
-    assert [one["name"] for one in page["styles"]][:2] == ["Kinesis", "Chakra"]
+    assert tables["offerings"]["rows"][0]["costs"] == [1, 5, 10, 25, 49, 97]
+    # One column per offering, headed by its odds.
+    assert tables["offerings"]["columns"][1]["heads"] == ["1%", "5%", "10%", "25%", "50%", "100%"]
+    assert [one["name"] for one in tables["styles"]["rows"]][:2] == ["Kinesis", "Chakra"]
 
 
 def test_divinity_styles_open_at_the_games_levels(extracted: Callable[[str], Version]) -> None:
-    styles = _page(divinity.divinity_data, extracted("1.22"))["styles"]
-    assert [one["level"] for one in styles] == [0, 5, 10, 15, 25, 40, 60, 80]
+    styles = _divinity(extracted("1.22"))["styles"]["rows"]
+    assert [one["level_required"] for one in styles] == [0, 5, 10, 15, 25, 40, 60, 80]
 
 
 def test_divinity_gods_grant_what_their_bonus_index_names(extracted: Callable[[str], Version]) -> None:
-    gods = {one["name"]: one for one in _page(divinity.divinity_data, extracted("1.22"))["gods"]}
+    tables = _divinity(extracted("1.22"))
+    gods = {one["name"]: one for one in tables["links"]["rows"]}
     # Arctis grants the Lab link written on Nobisect's row, and Flutterbis the
     # skill EXP written on Arctis's (GodsInfo[g][13]).
-    assert gods["Arctis"]["major"].startswith("This character is always active within the Lab Mainframe")
-    assert gods["Flutterbis"]["passive"] == "+{% skill exp"
-    assert gods["Flutterbis"]["passiveCurve"] == {"kind": "decay", "x1": 150, "x2": 60}
+    assert gods["Arctis"]["granted_major"].startswith("This character is always active within the Lab Mainframe")
+    assert gods["Flutterbis"]["granted_passive"] == "+{% skill exp"
+    assert gods["Flutterbis"]["passive_curve"] == {"kind": "decay", "x1": 150, "x2": 60}
     # A blessing is priced base × increment^level in its god's currency, up to level 100:
     # Arctis's every level to 100 is 10 × (1.15^100 − 1) ÷ 0.15 Treasure.
-    arctis = gods["Arctis"]
-    assert (arctis["currency"], arctis["blessingMax"], round(arctis["totalCost"])) == ("Treasure", 100, 78287497)
-    assert [gods[name]["currency"] for name in ("Snehebatu", "Harriep", "Omniphau")] == ["Bits", "Coins", "Atoms"]
+    blessings = {one["name"]: one for one in tables["blessings"]["rows"]}
+    arctis = blessings["Arctis"]
+    assert (arctis["blessing_currency"], arctis["blessing_max_level"], round(arctis["total_cost"])) == (
+        "Treasure", 100, 78287497)
+    assert [blessings[name]["blessing_currency"] for name in ("Snehebatu", "Harriep", "Omniphau")] == [
+        "Bits", "Coins", "Atoms"]
+    # The wiki's file for Kattlekruk's name spells it Kattlecruk.
+    assert blessings["Kattlekruk"]["name_file"] == "Divine Name- Kattlecruk.png"

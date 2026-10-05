@@ -15,7 +15,7 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.zenith_market_cost import read_zenith_market_cost
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import zenith_market
+from idleonwikibot.core.wiki.subjects.zenith_market import ZenithMarket
 from idleonwikibot.models.world7.zenith_market_cost import ZenithMarketCost
 from idleonwikibot.repos.version import Version
 
@@ -50,6 +50,9 @@ def test_every_level_is_summed() -> None:
 
 
 def test_build_122_prices_every_purchase(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(zenith_market.zenith_market_data(Source.for_version(extracted("1.22")), "1.22").text)
-    kruk = next(one for one in page["purchases"] if one["name"] == "KRUK BUBBLES")
-    assert kruk["costToMax"] == 3120
+    page = json.loads(ZenithMarket(Source.for_version(extracted("1.22")), "1.22").page().text)
+    rows = page["_tables"]["purchases"]["rows"]
+    kruk = next(one for one in rows if one["name"] == "KRUK BUBBLES")
+    assert kruk["cost_to_max"] == 3120
+    # Keyed by the name as the table shows it, which names the row's level box.
+    assert kruk["shown_name"] == "Kruk Bubbles"

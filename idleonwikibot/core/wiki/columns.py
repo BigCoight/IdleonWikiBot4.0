@@ -1,0 +1,321 @@
+"""The column kinds a declared table is made of: ``col.amount("Max Level", "max_level")``.
+
+Each kind is a `Part` (``part.py``) registered under its ``kind``, the name of
+the function in ``Module:GameTable``'s ``KINDS`` that draws it. **A new kind is
+a class here and a function there, under the same name**; its ``options`` are
+what it publishes beside the common ones (``head``, ``field``, ``id``,
+``value``, ``before``, ``after``, ``bold``, ``italic``, ``small``, ``empty``).
+
+A subject writes the kinds by their lowercase names, through the module:
+``from idleonwikibot.core.wiki import columns as col``.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Mapping, Sequence
+from typing import Any
+
+from idleonwikibot.core.wiki.part import (
+    Field,
+    Part,
+    Reader,
+    RowFields,
+    UnknownField,
+    entry_reader,
+    named_in,
+    said,
+)
+from idleonwikibot.core.wiki.subjects.shared import fitted_curve
+
+
+class Plain(Part):
+    """The value as it stands: a name, a word the game writes."""
+
+    kind = "plain"
+
+
+class Name(Part):
+    """A name as a table shows it: one the game writes in capitals gets capital initials (``T.name``)."""
+
+    kind = "name"
+
+
+class Amount(Part):
+    """An amount, as ``{{Numdisplay}}`` draws it: the game's notation, the figure on hover."""
+
+    kind = "amount"
+
+
+class Number(Part):
+    """A number written in full: ``format`` a Lua format (``%.2f``), ``commas`` for an exact price.
+
+    Plain digits by default (``0, 1, 2``); ``commas=True`` writes ``261,725``,
+    as the guide asks of a price the reader pays.
+    """
+
+    kind = "number"
+    options = ("format", "commas")
+
+
+class Chance(Part):
+    """A probability from 0 to 1, as ``{{Chancedisplay}}`` draws it. A chance of 0 draws a dash."""
+
+    kind = "chance"
+
+
+class Text(Part):
+    """The game's text: marks filled, ``@`` a line break, glyphs drawn (``T.text``).
+
+    Options:
+        fill: A mark to the part that fills it: ``{"{": PerLevel(field="per")}``.
+        under: Parts drawn on lines of their own below the text, each where it has a value.
+        costs: A ``Costs`` part drawn straight after the text (a row's cost lines).
+        without_totals: Leave out the lines reporting the player's running total.
+        screen: The screen that writes the text, whose glyphs are drawn.
+        marks: Further characters the screen fills, beyond the usual ``{}$~^#]``.
+        bold_fills: Each fill in bold, as a board's text draws them.
+        autolink: Link the terms ``Module:Autolink`` knows.
+    """
+
+    kind = "text"
+    options = ("fill", "under", "costs", "without_totals", "screen", "marks", "bold_fills", "autolink")
+
+
+class Picture(Part):
+    """A picture, its file named by a rule on the row.
+
+    Args:
+        file: The file name, a format string over the row's fields
+            (``"Divinity Style {name}.png"``; ``{position}`` is the row's place,
+            from 1) or a function of the row. Published as ``<id>_file``.
+        size: Its width in pixels.
+        link: Where the picture links: a page, or "" for nowhere (the default).
+            ``Field("name")`` links each to the row's own page.
+        name: A field drawn after the picture, as text.
+        sep: What sits between the picture and the name (a space).
+        name_link: Link the name to its page.
+    """
+
+    kind = "picture"
+    options = ("size", "link", "name", "sep", "name_link", "params")
+
+    def __init__(self, head: str = "", file: str | Callable[[Any], str] = "", **kw: Any) -> None:
+        if not file:
+            raise TypeError("a picture needs file=, the rule naming its file")
+        super().__init__(head, None, **kw)
+        # Published beside the row's own fields, never over one: a picture of a
+        # god is drawn from the god's name, and the name stays the key.
+        self.field = f"{self.id}_file"
+        self.rule = file
+
+    def publish(self, read: Reader, row: Any, into: dict[str, Any]) -> None:
+        name = self.rule(row) if callable(self.rule) else self.rule.format_map(RowFields(read, row))
+        into[self.field or ""] = name
+        for name_, one in self.settings.items():
+            if isinstance(one, Field):
+                into[one.name] = said(read(row, one.name))
+            elif name_ == "name" and isinstance(one, str):
+                into[one] = said(read(row, one))
+
+
+class Link(Part):
+    """A link to the page the value names; ``to`` a field holding another target."""
+
+    kind = "link"
+    options = ("to",)
+
+
+class Area(Part):
+    """A map's name as ``{{Area}}`` draws it: a link to its place, the world map on hover."""
+
+    kind = "area"
+
+
+class Item(Part):
+    """An item, as ``{{ItemDisplay}}`` draws it; ``quantity`` a part written before it (``1x``)."""
+
+    kind = "item"
+    options = ("quantity",)
+
+
+class Coins(Part):
+    """A price in coins, as ``{{Coindisplay}}`` draws it."""
+
+    kind = "coins"
+
+
+class Bits(Part):
+    """A price in bits, as ``{{Bitsdisplay}}`` draws it."""
+
+    kind = "bits"
+
+
+class Price(Part):
+    """A price in the currency the row names (``currency``, a field): bits and coins as
+    their templates draw them, any other as an amount and the currency's picture."""
+
+    kind = "price"
+    options = ("currency",)
+
+
+class Template(Part):
+    """Any wiki template, its arguments written from the row's fields.
+
+    ``Template("Class", "ClassIcon", "{class}", size=38)`` draws
+    ``{{ClassIcon|Warrior|size=38}}``. Each argument is a format string over the
+    row's fields; the fields it names are published.
+    """
+
+    kind = "template"
+
+    def __init__(self, head: str, template: str, *args: str, id: str | None = None,  # noqa: A002
+                 **named: Any) -> None:
+        common = {key: named.pop(key) for key in ("before", "after", "bold", "italic", "small", "empty",
+                                                  "role", "chip", "align") if key in named}
+        super().__init__(head, None, id=id or template.lower(), **common)
+        self.template, self.args, self.named = template, list(args), {k: str(v) for k, v in named.items()}
+
+    def publish(self, read: Reader, row: Any, into: dict[str, Any]) -> None:
+        for key in named_in([*self.args, *self.named.values()]):
+            into[key] = said(read(row, key))
+
+    def declaration(self, read: Reader, rows: Sequence[Any]) -> dict[str, Any]:
+        return super().declaration(read, rows) | {"template": self.template, "args": self.args, "named": self.named}
+
+
+class PerLevel(Part):
+    """A value that grows with a level, as ``Module:PerLevel`` writes it.
+
+    The field holds a curve (``fitted_curve``'s dict) or a number per level.
+    ``form`` is the mark it stands for (``value``, ``multi``, ``up``);
+    ``scale`` multiplies a number per level first (``0.01``, for a ``}`` written
+    ``(1 + {0.05 per level})``).
+    """
+
+    kind = "perLevel"
+    options = ("form", "scale")
+
+    def prepare(self, value: Any) -> Any:
+        """A fitted curve (``models.common.level_curve``) as its data; a number as it is.
+
+        A constant curve is published as None: the mark is then the game's
+        number, which a page writes as it stands.
+        """
+        if hasattr(value, "kind") and not isinstance(value, Mapping):
+            return fitted_curve(value)
+        return said(value)
+
+
+class Costs(Part):
+    """Cost lines a row's level box drives (``T.costs``).
+
+    Args:
+        formula: The field holding the next level's cost at level ``L``, in
+            the calculator gadget's language. A row without one draws ``today``.
+        max: The field holding the most levels.
+        today: The part drawn while no level is typed (the cost to max).
+        format: How a cost is written (``game``, ``full``, ``coins``, ``bits``);
+            a ``Field`` where it differs by row.
+        unit, note, prefix, lines, least: As ``T.costs`` takes them (``least`` is its ``from``).
+    """
+
+    kind = "costs"
+    options = ("formula", "max", "today", "format", "unit", "note", "prefix", "lines", "least")
+
+    def publish(self, read: Reader, row: Any, into: dict[str, Any]) -> None:
+        super().publish(read, row, into)
+        for name in ("formula", "max", "least"):
+            found = self.settings.get(name)
+            if isinstance(found, str):
+                into[found] = said(read(row, found))
+
+    def declaration(self, read: Reader, rows: Sequence[Any]) -> dict[str, Any]:
+        out = super().declaration(read, rows)
+        for name in ("formula", "max", "least"):
+            if isinstance(self.settings.get(name), str):
+                out[name] = {"field": self.settings[name]}
+        return out
+
+
+class Note(Part):
+    """A column the notes page fills: empty until a ``TableNote`` sets it by the column's id."""
+
+    kind = "note"
+
+    def __init__(self, head: str = "Notes", id: str = "note", **kw: Any) -> None:  # noqa: A002
+        super().__init__(head, None, id=id, **kw)
+
+
+class List(Part):
+    """Every entry of a list field, each drawn by ``each``, joined by ``sep``.
+
+    ``List("Recipe", "costs", Item(field="item", quantity=Amount(field="quantity")),
+    sep="<br>")``: an entry that is a record is read as a row of its own; a
+    plain entry is the value ``each`` draws.
+    """
+
+    kind = "list"
+    options = ("each", "sep")
+    nested_rows = ("each",)
+
+    def __init__(self, head: str, field: str, each: Part | type[Part], *, sep: str = "<br>",
+                 **kw: Any) -> None:
+        each = each() if isinstance(each, type) else each
+        super().__init__(head, field, each=each, sep=sep, **kw)
+        self.each = each
+
+    def publish(self, read: Reader, row: Any, into: dict[str, Any]) -> None:
+        entries = self.value(row) if self.value is not None else read(row, self.field or "")
+        published = []
+        for entry in entries or []:
+            if self.each.field is None and not list(self.each.parts()):
+                published.append(self.each.prepare(entry))
+                continue
+            record: dict[str, Any] = {}
+            self.each.publish(entry_reader, entry, record)
+            published.append(record)
+        into[self.field or ""] = published
+
+
+class Spread(Part):
+    """One column per entry of a list field, headed by another list.
+
+    ``Spread("costs", heads="odds", head=lambda odds: f"{odds * 100:g}%", each=Amount())``:
+    the heads are read from the first row's ``odds`` and written by ``head``;
+    a fixed list of heads is given as ``heads=[...]``. Column ids are the
+    spread's id with the entry's number (``c1``, ``c2``).
+    """
+
+    kind = "spread"
+    options = ("each",)
+
+    def __init__(self, field: str, *, heads: str | Sequence[str], each: Part | type[Part],
+                 head: Callable[[Any], str] = str, id: str | None = None, **kw: Any) -> None:  # noqa: A002
+        each = each() if isinstance(each, type) else each
+        super().__init__("", field, id=id or field, each=each, **kw)
+        self.heads, self.head_of, self.each = heads, head, each
+
+    def publish(self, read: Reader, row: Any, into: dict[str, Any]) -> None:
+        found = self.value(row) if self.value is not None else read(row, self.field or "")
+        into[self.field or ""] = [self.each.prepare(one) for one in found or []]
+
+    def declaration(self, read: Reader, rows: Sequence[Any]) -> dict[str, Any]:
+        out = super().declaration(read, rows)
+        if isinstance(self.heads, str):
+            listed = list(read(rows[0], self.heads) or []) if rows else []
+            out["heads"] = [self.head_of(one) for one in listed]
+        else:
+            out["heads"] = [self.head_of(one) for one in self.heads]
+        return out
+
+
+#: The kinds by the names a subject writes them: ``col.amount("Max Level", "max_level")``.
+plain, name, amount, number, chance, text = Plain, Name, Amount, Number, Chance, Text
+picture, link, area, item, coins, bits, price = Picture, Link, Area, Item, Coins, Bits, Price
+template, per_level, costs, note, list_of, spread = Template, PerLevel, Costs, Note, List, Spread
+
+__all__ = [
+    "Amount", "Area", "Bits", "Chance", "Coins", "Costs", "Field", "Item", "Link", "List", "Name",
+    "Note", "Number", "Part", "PerLevel", "Picture", "Plain", "Price", "Spread", "Template", "Text",
+    "UnknownField", "said",
+]
