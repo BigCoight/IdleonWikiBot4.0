@@ -202,6 +202,7 @@ def test_nothing_is_hidden_unless_a_model_says_so() -> None:
         "MapSceneRepo",
         "ItemSourceRepo",
         "SpecificItemRepo",
+        "TalentBookRepo",
         "TalentRepo",
         "ItemUsageRepo",
     }
