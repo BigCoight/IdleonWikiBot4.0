@@ -499,7 +499,8 @@ function p.fountain(frame)
     for _, one in ipairs(water) do
         rows[#rows + 1] = {
             picture('HoleFountainUpg' .. number .. '_' .. one.index),
-            one.name, resource(one.currency), figure(one.baseCost), figure(one.costScaling),
+            one.name, resource(one.currency), figure(one.baseCost),
+            figure(one.costScaling) .. (one.costFormula and T.costs({ formula = one.costFormula }) or ''),
             T.glyphs(perLevel(one.description, one.perLevel, nil, one.dollarCurve), 'Caverns Fountain'),
         }
     end
@@ -519,7 +520,9 @@ function p.cove(frame)
             if one.costTimes ~= 1 then cost = written(one.costTimes) .. ' &times; (' .. cost .. ')' end
             rows[#rows + 1] = {
                 one.name, perLevel(one.description, one.perLevel, nil, one.dollarCurve),
-                currency(one.shape, CURRENCY) .. ' [[' .. one.shape .. ']]', cost,
+                currency(one.shape, CURRENCY) .. ' [[' .. one.shape .. ']]',
+                cost .. (one.costFormula and T.costs({ formula = one.costFormula,
+                    note = 'Before the discounts a save gives.' }) or ''),
             }
         end
     end
@@ -534,7 +537,10 @@ function p.measurements(frame)
         rows[#rows + 1] = {
             tostring(one.position + 1), image,
             T.glyphs(titled(said(one.bonus, nil, true)), 'Caverns Measurements'),
-            STATS[one.statIndex] or titled(one.stat), resource(one.currency),
+            STATS[one.statIndex] or titled(one.stat),
+            -- Typed a level, its costs from the bot's formula, before the Fountain's cut.
+            resource(one.currency) .. (one.costFormula and T.costs({ formula = one.costFormula,
+                note = "Before the Fountain's cut." }) or ''),
         }
     end
     return drawn(frame, classOf(frame), frame.args.caption or 'Measurements',

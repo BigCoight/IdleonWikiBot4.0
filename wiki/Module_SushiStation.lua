@@ -158,11 +158,17 @@ function p.upgrades(frame)
             elseif one.dollarReadsSave then
                 text = withoutReadouts(text)
             end
-            drawn[#drawn + 1] = { key = tostring(one.name), cells = {
+            -- Typed a level, its costs from the bot's formula, before discounts.
+            local first = amount(one.firstCost)
+            if one.costFormula and one.maxLevel ~= 1 then
+                first = T.costs({ formula = one.costFormula, max = one.costToMax and one.maxLevel, today = first,
+                    note = 'Before discounts.' })
+            end
+            drawn[#drawn + 1] = { key = tostring(one.name), maxLevel = one.costToMax and one.maxLevel, cells = {
                 image = '[[File:SushiUpg' .. tostring(one.row) .. '.png|link=]]',
                 research = amount(one.researchLevel), name = "'''" .. tostring(one.name) .. "'''",
                 bonus = said(text, fill), perLevel = amount(one.bonusPerLevel), max = amount(one.maxLevel),
-                first = amount(one.firstCost), mult = amount(one.costExponent), toMax = amount(one.costToMax),
+                first = first, mult = amount(one.costExponent), toMax = amount(one.costToMax),
             } }
         end
     end

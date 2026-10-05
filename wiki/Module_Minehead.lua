@@ -39,13 +39,18 @@ function p.upgrades(frame)
     local notes = T.notes('Data:Minehead Notes')
     local rows = {}
     for at, one in ipairs(data.upgrades) do
-        rows[#rows + 1] = { key = one.name, cells = {
+        rows[#rows + 1] = { key = one.name, maxLevel = one.maxLevel, cells = {
             image = '[[File:Minehead Upgrade ' .. at .. '.png|link=]]',
             name = one.name,
             max = T.amount(one.maxLevel),
             -- { is the bonus, } the bonus as a multiplier, $ what the screen fills.
             effect = T.text(one.text, { ['{'] = PerLevel.text(one.curve),
-                ['}'] = PerLevel.text(one.curve, 'multi'), ['$'] = dollar(one) }),
+                ['}'] = PerLevel.text(one.curve, 'multi'), ['$'] = dollar(one) }) ..
+                -- Typed a level, its costs from the bot's formula, before discounts. A
+                -- max past 998 is no limit a player reaches: no To Max line.
+                ((one.costFormula and one.maxLevel ~= 1) and T.costs({ formula = one.costFormula,
+                    max = one.maxLevel <= 998 and one.maxLevel or nil,
+                    note = 'Before discounts, at the server\'s mine cost of ' .. tostring(data.mineCost) .. '.' }) or ''),
             research = one.research and T.amount(one.research) or '',
         } }
     end

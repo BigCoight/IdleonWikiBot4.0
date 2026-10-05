@@ -85,6 +85,8 @@ function p.kid(frame)
         end
         if one.cost then
             cost = "'''Base: '''" .. T.amount(one.cost) .. "<br>'''Increment: ''' " .. figure(one.costGrowth) .. 'x'
+            -- Typed a level, its costs from the bot's formula.
+            if one.costFormula then cost = T.costs({ formula = one.costFormula, today = cost }) end
         end
         -- A note's `after` is a line under the game's text.
         local after = (reader().get('kid', tostring(one.index + 1)) or {}).after
@@ -137,17 +139,13 @@ local function levelList(frame, one)
             { id = 'level', head = 'Level' }, { id = 'upgrade', head = pillar and 'Upgrade Unlocked' or 'Upgrade' } } })
 end
 
--- The next level's cost at the level in the coral's level box (lvl<index>,
--- drawn by Module:GameTable because the formula names it): base x
--- growth^(levels owned), rounded up, in full as the reef's screen shows it.
--- Before a level is typed it is the first level's cost; at the most levels
--- there is none.
+-- The coral's costs at the level in its row's box, from the bot's formula
+-- (base x growth^level, the game's ReefCost): the next level, spent and to max.
+-- Before a level is typed it is the first level's cost.
 local function nextCost(one)
-    local level = 'coalesce(lvl' .. one.index .. ', 0)'
-    return "Next level: '''{{GameCalculator|type=plain|format=full|formula=ifless(" .. level .. ', ' ..
-        figure(one.maxLevel) .. ', ceil(' .. figure(one.costBase) .. ' * pow(' .. figure(one.costGrowth) ..
-        ', ' .. level .. ')), 0/0)|NaN-text=none (max level)|default=' ..
-        T.amount(math.ceil(one.costBase)) .. "}}'''"
+    local first = "Next level: '''" .. T.amount(math.ceil(one.costBase)) .. "'''"
+    if not one.costFormula then return first end
+    return T.costs({ formula = one.costFormula, max = one.maxLevel, today = first })
 end
 
 function p.corals(frame)
