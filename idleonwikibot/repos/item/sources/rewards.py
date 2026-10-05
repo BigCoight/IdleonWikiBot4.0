@@ -14,6 +14,7 @@ from idleonwikibot.models.enums.component_kind import ComponentKind
 from idleonwikibot.models.enums.source_kind import SourceKind
 from idleonwikibot.models.enums.source_named_by import SourceNamedBy
 from idleonwikibot.models.item.item_source import ItemSource
+from idleonwikibot.repos.overrides import load
 
 if TYPE_CHECKING:
     from idleonwikibot.repos.arcade.arcade_grant_repo import ArcadeGrantRepo
@@ -250,5 +251,41 @@ def level_up_gift(
                 name=str(bubble.name),
                 named_by=SourceNamedBy.Row,
                 origin="AlchemyLevelUpGiftRepo",
+            )
+        )
+
+
+#: Where a random event boss's loot besides its unique drops is written down.
+RANDOM_EVENT_LOOT = "overrides/tables/random_event_loot.toml"
+
+
+def random_event_loot(item: Namer, found: Found) -> None:
+    """What a random event's boss drops besides its unique items, per kill.
+
+    Read from `RANDOM_EVENT_LOOT`, the boss-kill branch's pushes written down
+    with their chances. A drop that starts in a later world says so in its
+    ``condition``; a statue's chance depends on how many statues the map allows
+    and is left out. An id that names no item is left out.
+    """
+    held = load("random_event_loot")
+    rows = [
+        (str(one["item"]), one.get("chance"), one.get("quantity"), one.get("world"))
+        for one in held.get("drop", [])
+    ]
+    for family in held.get("family", []):
+        for at in range(int(family["low"]), int(family["high"]) + 1):
+            world = (at - 1) // int(family["per_world"]) + 1
+            rows.append((f"{family['family']}{at}", None, None, world))
+    for given, chance, quantity, world in rows:
+        if not item(given)[0]:
+            continue
+        found[given].append(
+            ItemSource(
+                kind=SourceKind.RandomEvent,
+                named_by=SourceNamedBy.Kind,
+                origin=RANDOM_EVENT_LOOT,
+                chance=float(chance) if chance is not None else None,
+                quantity=float(quantity) if quantity is not None else None,
+                condition=f"World {world}+" if world and world > 1 else "",
             )
         )

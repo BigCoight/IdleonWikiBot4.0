@@ -15,6 +15,7 @@ from idleonwikibot.models.enums.source_named_by import SourceNamedBy
 from idleonwikibot.models.item.item_source import ItemSource
 
 if TYPE_CHECKING:
+    from idleonwikibot.repos.item.obol_stack_repo import ObolStackRepo
     from idleonwikibot.repos.item.sources import Found, Namer
     from idleonwikibot.repos.item.timely_source_repo import TimelySourceRepo
     from idleonwikibot.repos.misc.card_pack_card_repo import CardPackCardRepo
@@ -92,5 +93,26 @@ def card_packs(cards: CardPackCardRepo, item: Namer, found: Found) -> None:
                 origin="CardPackCardRepo",
                 chance=card.chance,
                 quantity=card.quantity,
+            )
+        )
+
+
+def obol_stacks(stacks: ObolStackRepo, item: Namer, found: Found) -> None:
+    """Every obol an obol stack gives when used, at the odds of one stack.
+
+    An obol stack is an item used, so the source is `SourceKind.ItemUse`,
+    named by the stack's item.
+    """
+    for obol in stacks.as_list:
+        name, named_by = item(obol.stack)
+        found[obol.item].append(
+            ItemSource(
+                kind=SourceKind.ItemUse,
+                reference=obol.stack,
+                name=name,
+                named_by=named_by,
+                origin="ObolStackRepo",
+                chance=obol.chance,
+                quantity=1,
             )
         )

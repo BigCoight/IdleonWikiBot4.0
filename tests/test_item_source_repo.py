@@ -277,6 +277,9 @@ def _repo() -> ItemSourceRepo:
     repo.keychains = _Rows(  # type: ignore[assignment]
         {"EquipmentKeychain0": SimpleNamespace(name="EquipmentKeychain0", tier=1)}
     )
+    repo.stacks = _Rows(  # type: ignore[assignment]
+        {"GemP25:ObolHyper0": SimpleNamespace(stack="GemP25", item="ObolHyper0", chance=0.25)}
+    )
     return repo
 
 
@@ -291,6 +294,9 @@ NAMES = {
     "Critter1A": "Golden Froge",
     "ObolBronze0": "Bronze STR Obol",
     "ObolSilver0": "Silver STR Obol",
+    "GemP25": "Hyper Obol Stack",
+    "Pearl4": "Black Pearl",
+    "EquipmentStatues13": "Beholder Statue",
 }
 
 
@@ -337,6 +343,8 @@ ROUTES = (
     ("_forge", "ForgeOreRepo"),
     ("_obol_combining", "ObolRuleRepo"),
     ("_liquid_shop", "AlchemyShopRewardRepo"),
+    ("_obol_stacks", "ObolStackRepo"),
+    ("_random_event_loot", "overrides/tables/random_event_loot.toml"),
 )
 
 
@@ -825,3 +833,17 @@ def test_an_arcade_reward_of_one_item_is_that_item_at_its_odds_per_ball() -> Non
 def test_a_crossover_drop_in_a_loop_gives_the_loops_count_times_its_quantity() -> None:
     [one] = _run("_crossover")
     assert (one.reference, one.quantity) == ("0", 300.0)
+
+
+def test_a_random_event_drop_from_a_later_world_says_so_and_a_statue_states_no_chance() -> None:
+    found = _DefaultDict()
+    _repo()._random_event_loot(found)
+    [pearl] = found["Pearl4"]
+    [statue] = found["EquipmentStatues13"]
+    assert (pearl.kind, pearl.chance, pearl.condition) == (SourceKind.RandomEvent, 0.06, "")
+    assert (statue.chance, statue.condition) == (None, "World 3+")
+
+
+def test_an_obol_stack_is_an_item_used() -> None:
+    [one] = _run("_obol_stacks")
+    assert (one.kind, one.name, one.chance) == (SourceKind.ItemUse, "Hyper Obol Stack", 0.25)

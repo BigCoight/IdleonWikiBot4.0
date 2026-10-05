@@ -46,6 +46,7 @@ from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.anvil_production_repo import AnvilProductionRepo
 from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.item.item_code_grant_repo import ItemCodeGrantRepo
+from idleonwikibot.repos.item.obol_stack_repo import ObolStackRepo
 from idleonwikibot.repos.item.sources import (
     crafted,
     custom,
@@ -184,6 +185,7 @@ class ItemSourceRepo(Repository[ItemSources]):
     obols: ObolRuleRepo | None
     rarities: ObolRarityRepo | None
     keychains: DungeonKeychainBonusRepo | None
+    stacks: ObolStackRepo | None
 
     def build(self) -> None:
         found: dict[str, list[ItemSource]] = defaultdict(list)
@@ -191,7 +193,9 @@ class ItemSourceRepo(Repository[ItemSources]):
         self._timely(found)
         self._item_uses(found)
         self._random_events(found)
+        self._random_event_loot(found)
         self._card_packs(found)
+        self._obol_stacks(found)
         self._level_up_gift(found)
         self._arcade(found)
         self._crossover(found)
@@ -360,6 +364,9 @@ class ItemSourceRepo(Repository[ItemSources]):
     def _random_events(self, found: dict[str, list[ItemSource]]) -> None:
         rewards.random_event_bosses(self.random_events, self._monster, found)
 
+    def _random_event_loot(self, found: dict[str, list[ItemSource]]) -> None:
+        rewards.random_event_loot(self._item, found)
+
     def _quests(self, found: dict[str, list[ItemSource]]) -> None:
         rewards.quests(self.quests, found)
 
@@ -393,6 +400,10 @@ class ItemSourceRepo(Repository[ItemSources]):
     def _card_packs(self, found: dict[str, list[ItemSource]]) -> None:
         if self.cards is not None:
             opened.card_packs(self.cards, self._item, found)
+
+    def _obol_stacks(self, found: dict[str, list[ItemSource]]) -> None:
+        if self.stacks is not None:
+            opened.obol_stacks(self.stacks, self._item, found)
 
     def _level_up_gift(self, found: dict[str, list[ItemSource]]) -> None:
         if self.gift is not None and self.bubbles is not None:

@@ -510,3 +510,10 @@ verdict = "Source"
 fields = "item"
 sample = 72
 reason = "combining two of this obol succeeds at combineChance and makes the obol of the next rarity (ObolRarities[ID] replaced by ObolRarities[ID+1] in its id, 1.22)"
+
+[[route]]
+repository = "ObolStackRepo"
+verdict = "Source"
+fields = "item"
+sample = 85
+reason = "using the stack draws this obol from its RANDOlist list or family (the inventory's GemP9/GemP10/GemP19/GemP25/GemP35 branch, 1.22)"

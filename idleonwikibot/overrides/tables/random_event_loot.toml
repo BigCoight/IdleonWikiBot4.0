@@ -1,0 +1,93 @@
+# What a random event's boss drops besides its unique items, per kill.
+#
+# The unique drops (`RANDOlist[82 + event]`, each at 1 in its `RandoMap` odds)
+# are `RandomEventRewardRepo`'s. This file is the rest of the `BossKilledNice`
+# branch of `_customBlock_RandomEvent`, which pushes a list of drops, each on
+# its own roll, and drops them all:
+#
+#   .12 > R ? push(1 == randomInt(1, 2) ? "Pearl4" : "Pearl5"), quantity 1
+#   .3  > R ? push("ExpBalloon" + randomInt(1, 2)), quantity 1
+#   .4  > R ? push("GemP16"), quantity randomInt(1, 3)
+#   .4  > R ? push("Gfoodcoupon"), quantity randomInt(1, 3)      -- twice
+#   .2  > R ? push("EquipmentStatues" + randomInt(1, min(18, 6 * ceil(map / 50)))),
+#             quantity 5 * randomInt(1, 4)                       -- twice
+#   world 2 (floor(map / 50) == 1) and .5 > R ? push("DesertA1b"), randomInt(1, 3)
+#   world 3 (floor(map / 50) == 2) and .5 > R ? push(.33 > R ? "SnowA2a"
+#             : .33 > R ? "SnowB2a" : "SnowC4a"), randomInt(1, 3)
+#
+# A party can make the branch run twice (`PtySizeLootBonus`); the chances here
+# are for one run.
+#
+# ## An entry
+#
+#   [[drop]]
+#   item     = "Pearl4"
+#   chance   = 0.06      # one run's chance of at least one; left out where
+#                        # it depends on the map (the statues)
+#   quantity = 1         # left out where the code draws it
+#   world    = 2         # the first world it drops in; left out for any
+#
+# Evidence: build 1.22 (bundle 49a106e5ea60), the branch above. A change to the
+# branch on a later build needs this file read against it again.
+#
+# WRITTEN BY CODE: no.
+
+[[drop]]
+item = "Pearl4"
+chance = 0.06
+quantity = 1
+
+[[drop]]
+item = "Pearl5"
+chance = 0.06
+quantity = 1
+
+[[drop]]
+item = "ExpBalloon1"
+chance = 0.15
+quantity = 1
+
+[[drop]]
+item = "ExpBalloon2"
+chance = 0.15
+quantity = 1
+
+[[drop]]
+item = "GemP16"
+chance = 0.4
+
+# Two rolls at .4 each: 1 - 0.6 * 0.6.
+[[drop]]
+item = "Gfoodcoupon"
+chance = 0.64
+
+[[drop]]
+item = "DesertA1b"
+chance = 0.5
+world = 2
+
+[[drop]]
+item = "SnowA2a"
+chance = 0.165
+world = 3
+
+# .5 * .67 * .33
+[[drop]]
+item = "SnowB2a"
+chance = 0.11055
+world = 3
+
+# .5 * .67 * .67
+[[drop]]
+item = "SnowC4a"
+chance = 0.22445
+world = 3
+
+# The statues: `randomInt(1, min(18, 6 * ceil(map / 50)))`, so statues 1 to 6
+# from world 1, 7 to 12 from world 2 and 13 to 18 from world 3. The chance of
+# one statue depends on how many the map allows.
+[[family]]
+family = "EquipmentStatues"
+low = 1
+high = 18
+per_world = 6
