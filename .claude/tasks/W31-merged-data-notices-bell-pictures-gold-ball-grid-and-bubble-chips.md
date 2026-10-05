@@ -55,6 +55,16 @@ filed by tomxc (items 2, 5, 6, 8). Quoted as given.
 2. **Published with the maintainer's go**, revision-guarded, purged and
    scanned; W26's scroll-performance rule kept (no translucent layers).
 
+## Coordination (W30, W31 and W32 run together, 2026-10-05)
+
+The dispatch prompt's COORDINATION section is the rule: who owns each shared
+file, that a request to the owner waits for the answer, and that every message
+copies the wiki agent. In short: **W31** owns `Module:GameTable` and the
+notes modules, and W32 publishes no table until W31's GameTable change is
+live; **W32** owns `core/bonuses/`, `StatBonusRepo` and `bonus_fields.toml`,
+and W30 tells it each new field that states a bonus; **W30** owns Minigames'
+Darts table and its new repositories.
+
 ## Acceptance
 
 - Dancing Coral, and every page that drew several, shows one Data notice.

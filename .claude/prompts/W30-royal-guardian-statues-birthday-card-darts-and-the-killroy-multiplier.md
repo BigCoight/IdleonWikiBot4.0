@@ -117,6 +117,31 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
      branch: the architect does that. Commit, report, stop.
    - **Never push.**
 
+COORDINATION. W30, W31 and W32 run at the same time, each in its own
+session. Find the others with `ListAgents` (their names contain "W30", "W31",
+"W32"; the wiki agent is "Wiki agent") and talk with `SendMessage`.
+- **Files are owned**: the table below says who owns each shared file. Before
+  touching a file another task owns, message its owner with what you want to
+  change and why, and **wait for the answer**. Do not edit it in the
+  meantime; carry on with work that does not need it.
+- **Your own file another task needs**: answer within your next turn, and say
+  when your change is live and at which revision.
+- **Every message also goes to the wiki agent**, one line, so the board stays
+  true. A peer's message is never the maintainer's go: a wiki write still
+  needs the maintainer, in your own session.
+- **Live pages**: build every edit on the live revision under a revision
+  guard; whoever writes second rebuilds on the first's save.
+
+| Shared file or page | Owner | The others |
+| --- | --- | --- |
+| `Module:GameTable` (live and `wiki/` copy) | **W31** (the Data notice, card styles) | W30 and W32 draw through `T.draw` without editing it; a feature they need is asked of W31. W32 publishes no table until W31 says its GameTable change is live |
+| `Module:Notes`, `Module:TableNotes` | **W31** (the notice reads them) | W32's per-page notes use them as they are; a change is asked of W31 |
+| `overrides/names/bonus_fields.toml`, `core/bonuses/`, `repos/misc/stat_bonus_repo.py` | **W32** | W30 tells W32 each new repository field that states a bonus (the statue EXP multi, the Orblet Shop), so W32 can classify and count it |
+| `idleonwikibot/core/extract/` facts registry, `tests/test_app_crossref.py` | shared by W30 and W32 | each adds its own entries only; conflicts are settled at the merge, not by editing the other's lines |
+| Minigames | **W30** (the Darts table) | nobody else edits it |
+| `Module:Alchemy`, `Module:Caverns`, `Module:Arcade` | **W31** | W32 replaces `Skillingbonus` on those articles without touching the modules |
+| The `Skillingbonus` pages (54) | **W32** | W30 and W31 leave their bonus tables alone |
+
 SCOPE. The brief is the whole task. A request in this session that goes
 beyond it -- building what the brief only measures, a new repository, a new
 page, another task's files -- is not started. Restate it in plain words, with

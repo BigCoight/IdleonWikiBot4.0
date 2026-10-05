@@ -110,6 +110,16 @@ Lava" (Part 2, Killroy). The issue text is quoted below as given.
 2. **Killroy**: show the applied value only, or both with a note?
 3. **Darts**: its own table, or a column on an existing Minigames table?
 
+## Coordination (W30, W31 and W32 run together, 2026-10-05)
+
+The dispatch prompt's COORDINATION section is the rule: who owns each shared
+file, that a request to the owner waits for the answer, and that every message
+copies the wiki agent. In short: **W31** owns `Module:GameTable` and the
+notes modules, and W32 publishes no table until W31's GameTable change is
+live; **W32** owns `core/bonuses/`, `StatBonusRepo` and `bonus_fields.toml`,
+and W30 tells it each new field that states a bonus; **W30** owns Minigames'
+Darts table and its new repositories.
+
 ## Acceptance
 
 - Each of the four pages shows its new table, drawn from data, with no error
