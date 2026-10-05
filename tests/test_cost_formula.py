@@ -624,9 +624,9 @@ def test_every_tome_points_formula_is_the_games_rule(v122: Version) -> None:
     # TomePTS is ceil(TomePCT × Tome[t][3]); TomePCT reads the player's quantity
     # from DNSM.TomeQTY[t] and the line's key quantity and shape from Tome[t].
     repo = TomeLineRepo.load(v122)
-    rules, logs = game_rules(repo, "tome_rules"), game_rules(repo, "log_rules")
+    rules, logs = game_rules(repo, "tome_points_rules"), game_rules(repo, "log_rules")
     if rules is None:
-        pytest.skip("1.22's facts predate tome_rules: extract --facts-only --version 1.22")
+        pytest.skip("1.22's facts predate tome_points_rules: extract --facts-only --version 1.22")
     assert logs is not None
     lines = list(repo.as_list)
     assert len(lines) > 100

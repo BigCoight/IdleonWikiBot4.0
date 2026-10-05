@@ -229,7 +229,7 @@ GEM_COST = Fact(
     read=read_gem_cost,
 )
 TOME_POINTS = rules_fact(
-    "tome_rules", "Summoning", ("TomePCT", "TomePTS"),
+    "tome_points_rules", "Summoning", ("TomePCT", "TomePTS"),
     "a Tome line's share and points by the player's quantity",
 )
 PALETTE_LEVEL_UP = rules_fact(

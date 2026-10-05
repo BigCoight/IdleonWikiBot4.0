@@ -99,9 +99,8 @@ def gem_shop_rows(source: Source) -> list[dict[str, Any]]:
                 "no": whole(one.purchase_index),
             }
         )
-        step = whole(one.cost_increment)
-        if step:
-            rows[-1]["costFormula"] = cost_formula(float(one.cost), float(step))
+        if one.cost is not None and one.cost_increment:
+            rows[-1]["costFormula"] = cost_formula(float(one.cost), float(one.cost_increment))
     return rows
 
 
