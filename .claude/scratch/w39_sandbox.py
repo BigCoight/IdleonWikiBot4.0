@@ -14,15 +14,15 @@ from __future__ import annotations
 
 import difflib
 import pathlib
-import re
 import sys
 
 sys.argv, go = sys.argv[:1], "--go" in sys.argv
 sys.path.insert(0, ".")
 sys.path.insert(0, ".claude/scratch")
+from w39_render import HAND_PAGES, converted, scan  # noqa: E402
+
 from idleonwikibot.core.wiki import upload  # noqa: E402
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki  # noqa: E402
-from w39_render import HAND_PAGES, converted, scan  # noqa: E402
 
 BOX = "User:BigCoight/sandbox/Trap Data/"
 SUMMARY = "Trap Data drawn from the trap box tiers (sandbox)"
