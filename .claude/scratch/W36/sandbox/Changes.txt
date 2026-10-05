@@ -1,0 +1,290 @@
+Gaming's Fertilizer upgrades and bits as the game writes them: what a later go would write. Nothing here changes a live page.
+
+
+
+== Modules and templates ==
+
+=== [[Module:BitDisplay]] ===
+New. An amount of bits as the game writes it: the colour it is counted in, the figure floored on the game's ladder, gold past 1e18 in e notation, the full amount on hover.
+{| class="wikitable" style="width:100%"
+! Line !! Text
+|-
+| colspan="2" style="opacity:0.6" | …
+|- style="opacity:0.6"
+| 104 || 
+|- style="opacity:0.6"
+| 105 || <code><nowiki>return p</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 106 || 
+|}
+
+=== [[Module:BitDisplay/bits.json]] ===
+New. The one list of bit colours: each one's picture name and the power of ten it is worth.
+{| class="wikitable" style="width:100%"
+! Line !! Text
+|-
+| colspan="2" style="opacity:0.6" | …
+|- style="opacity:0.6"
+| 25 || <code><nowiki>	}</nowiki></code>
+|- style="opacity:0.6"
+| 26 || <code><nowiki>]</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 27 || 
+|}
+
+=== [[Module:Gaming]] ===
+p.fertilizer (new); a box for any rank past the Seashell table; Superbit prices through Module:BitDisplay.
+{| class="wikitable" style="width:100%"
+! Line !! Text
+|-
+| colspan="2" style="opacity:0.6" | …
+|- style="opacity:0.6"
+| 8 || <code><nowiki>-- p.palette    the Palette board, colour by colour as the screen lays it out</nowiki></code>
+|- style="opacity:0.6"
+| 9 || <code><nowiki>-- p.mutations  every mutation's effect, the plant's name from Data:Gaming Notes</nowiki></code>
+|- style="background-color:rgba(220,40,40,0.22)"
+| − 10 || <code><nowiki>-- p.shellRanks the plant evolutions each Elegant Seashell rank needs</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 10 || <code><nowiki>-- p.shellRanks the plant evolutions each Elegant Seashell rank needs, and a</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 11 || <code><nowiki>--              box for any rank past the table</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 12 || <code><nowiki>-- p.fertilizer the three Fertilizer upgrades: effect and cost at any level</nowiki></code>
+|- style="opacity:0.6"
+| 13 || <code><nowiki>-- p.bogLog     each Bog Log guess: the time it wins and the chance it is safe</nowiki></code>
+|- style="opacity:0.6"
+| 14 || <code><nowiki>-- p.snails     every snail rank's title</nowiki></code>
+|- style="opacity:0.6"
+| 15 || <code><nowiki>-- p.paletteTips the Palette screen's instructions</nowiki></code>
+|- style="opacity:0.6"
+| 16 || <code><nowiki>--</nowiki></code>
+|- style="background-color:rgba(220,40,40,0.22)"
+| − 15 || <code><nowiki>-- Both are boards (Module:GameTable's p.cards): the game's shape on every</nowiki></code>
+|- style="background-color:rgba(220,40,40,0.22)"
+| − 16 || <code><nowiki>-- screen, full text on a wide one, numbered tiles and a key on a phone.</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 17 || <code><nowiki>-- Superbits and Palette are boards (Module:GameTable's p.cards): the game's</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 18 || <code><nowiki>-- shape on every screen, full text on a wide one, numbered tiles and a key on a</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 19 || <code><nowiki>-- phone. Every amount of bits is written by Module:BitDisplay, as the game</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 20 || <code><nowiki>-- writes it.</nowiki></code>
+|- style="opacity:0.6"
+| 21 || 
+|- style="opacity:0.6"
+| 22 || <code><nowiki>local data = mw.loadJsonData('Module:Gaming/data.json')</nowiki></code>
+|- style="opacity:0.6"
+| 23 || <code><nowiki>local T = require('Module:GameTable')</nowiki></code>
+|- style="opacity:0.6"
+| 24 || <code><nowiki>local PerLevel = require('Module:PerLevel')</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 25 || <code><nowiki>local BitDisplay = require('Module:BitDisplay')</nowiki></code>
+|- style="opacity:0.6"
+| 26 || 
+|- style="opacity:0.6"
+| 27 || <code><nowiki>local p = {}</nowiki></code>
+|-
+| colspan="2" style="opacity:0.6" | …
+|- style="opacity:0.6"
+| 39 || <code><nowiki>end</nowiki></code>
+|- style="opacity:0.6"
+| 40 || 
+|- style="background-color:rgba(220,40,40,0.22)"
+| − 36 || <code><nowiki>-- A cost in full, as {{Bitsdisplay}} takes it: no exponent notation.</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 41 || <code><nowiki>-- A cost in bits, as the game writes it.</nowiki></code>
+|- style="opacity:0.6"
+| 42 || <code><nowiki>local function cost(value)</nowiki></code>
+|- style="background-color:rgba(220,40,40,0.22)"
+| − 38 || <code><nowiki>    return '{{Bitsdisplay|' .. string.format('%.0f', value) .. '}}'</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 43 || <code><nowiki>    return BitDisplay.amount(value)</nowiki></code>
+|- style="opacity:0.6"
+| 44 || <code><nowiki>end</nowiki></code>
+|- style="opacity:0.6"
+| 45 || 
+|-
+| colspan="2" style="opacity:0.6" | …
+|- style="opacity:0.6"
+| 167 || <code><nowiki>            end</nowiki></code>
+|- style="opacity:0.6"
+| 168 || <code><nowiki>        end</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 169 || <code><nowiki>        local need = (#ranks > 1 and '\n' or '') .. table.concat(lines, '\n')</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 170 || <code><nowiki>        -- The last picture's cell holds a box for any rank past it, from the</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 171 || <code><nowiki>        -- game's rule (the bot's formula on the rank the screen shows, L).</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 172 || <code><nowiki>        if picture == last and data.shellRankFormula then</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 173 || <code><nowiki>            local before = data.shellRankFormula:gsub('%f[%w]L%f[%W]', '(L - 1)')</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 174 || <code><nowiki>            need = need .. '\n' .. T.atLevel({ name = 'shellRank', label = 'Rank', min = final + 1, outputs = {</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 175 || <code><nowiki>                { label = 'Total', formula = data.shellRankFormula, format = 'full' },</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 176 || <code><nowiki>                { label = 'To Rank Up', formula = data.shellRankFormula .. ' - ' .. before, format = 'full' } } })</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 177 || <code><nowiki>        end</nowiki></code>
+|- style="opacity:0.6"
+| 178 || <code><nowiki>        rows[#rows + 1] = { key = string.format('%d', picture), cells = {</nowiki></code>
+|- style="opacity:0.6"
+| 179 || <code><nowiki>            rank = '[[File:Elegant Seashell Tier ' .. string.format('%d', picture + 1) .. ".png|link=]]<br>'''" .. label .. "'''",</nowiki></code>
+|- style="background-color:rgba(220,40,40,0.22)"
+| − 166 || <code><nowiki>            need = (#ranks > 1 and '\n' or '') .. table.concat(lines, '\n'),</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 180 || <code><nowiki>            need = need,</nowiki></code>
+|- style="opacity:0.6"
+| 181 || <code><nowiki>        } }</nowiki></code>
+|- style="opacity:0.6"
+| 182 || <code><nowiki>    end</nowiki></code>
+|-
+| colspan="2" style="opacity:0.6" | …
+|- style="opacity:0.6"
+| 184 || <code><nowiki>        caption = 'Total Plants Evolved Requirement For Rank Up', rows = rows,</nowiki></code>
+|- style="opacity:0.6"
+| 185 || <code><nowiki>        columns = { { id = 'rank', align = 'center' }, { id = 'need' } } })</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 186 || <code><nowiki>end</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 187 || 
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 188 || <code><nowiki>-- The three Fertilizer upgrades as cards. Each has a level box: typed a level,</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 189 || <code><nowiki>-- the effect at it and the cost of the next level, what reaching it spent and,</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 190 || <code><nowiki>-- where the game caps the effect, what is left to the cap, from the bot's</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 191 || <code><nowiki>-- formulas. The game's { is filled with the effect written out. Costs and a</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 192 || <code><nowiki>-- value in bits are written as the game writes bits. A row's Notes are the</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 193 || <code><nowiki>-- editors', from Data:Gaming Notes (table fertilizer, row the upgrade's name).</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 194 || <code><nowiki>function p.fertilizer(frame)</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 195 || <code><nowiki>    local rows = {}</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 196 || <code><nowiki>    local server = data.fertilizerServer</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 197 || <code><nowiki>    for _, one in ipairs(data.fertilizer or {}) do</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 198 || <code><nowiki>        local bits = one.effectUnit == 'bits'</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 199 || <code><nowiki>        local effect = said((one.text:gsub('{', (one.effectFill:gsub('%%', '%%%%'))))) ..</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 200 || <code><nowiki>            T.costs({ formula = one.effectFormula, lines = { { 'At This Level', 'next' } },</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 201 || <code><nowiki>                format = bits and 'bits' or 'full', unit = not bits and (' ' .. one.effectUnit) or nil })</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 202 || <code><nowiki>        local costs = T.costs({ formula = one.costFormula, max = one.maxLevel, format = 'bits',</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 203 || <code><nowiki>            today = "'''Level 0:''' " .. cost(one.firstCost) })</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 204 || <code><nowiki>        -- Sprout Value's price reads a value the game's server holds.</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 205 || <code><nowiki>        if one.index == 0 and server then</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 206 || <code><nowiki>            costs = costs .. "<br><small>Priced with the game server's " .. server.name .. ' of ' ..</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 207 || <code><nowiki>                string.format('%d', server.value) .. ', read ' ..</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 208 || <code><nowiki>                mw.getContentLanguage():formatDate('j F Y', server.taken) ..</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 209 || <code><nowiki>                '; the developer can change it without a patch.</small>'</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 210 || <code><nowiki>        end</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 211 || <code><nowiki>        rows[#rows + 1] = { key = one.name, maxLevel = one.maxLevel, cells = {</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 212 || <code><nowiki>            picture = '[[File:Gaming Fertilizer ' .. string.format('%d', one.index + 1) .. '.png|link=]]',</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 213 || <code><nowiki>            name = one.name, effect = effect, cost = costs, note = '',</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 214 || <code><nowiki>        } }</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 215 || <code><nowiki>    end</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 216 || <code><nowiki>    return T.draw(frame, { name = 'fertilizer', notes = reader(), caption = 'Fertilizer Upgrades', rows = rows,</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 217 || <code><nowiki>        columns = { { id = 'picture', head = 'Image', role = 'image' }, { id = 'name', head = 'Upgrade' },</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 218 || <code><nowiki>            { id = 'effect', head = 'Effect' }, { id = 'cost', head = 'Cost' }, { id = 'note', head = 'Notes' } } })</nowiki></code>
+|- style="opacity:0.6"
+| 219 || <code><nowiki>end</nowiki></code>
+|- style="opacity:0.6"
+| 220 || 
+|-
+| colspan="2" style="opacity:0.6" | …
+|- style="opacity:0.6"
+| 250 || 
+|- style="opacity:0.6"
+| 251 || <code><nowiki>return p</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 252 || 
+|}
+
+=== [[Template:Bitsdisplay]] ===
+One-off edit of an editor's template: its six #ifexpr branches become one #invoke of Module:BitDisplay.
+{| class="wikitable" style="width:100%"
+! Line !! Text
+|-
+| colspan="2" style="opacity:0.6" | …
+|- style="background-color:rgba(220,40,40,0.22)"
+| − 1 || <code><nowiki><includeonly>{{#iferror:{{</nowiki></code>
+|- style="background-color:rgba(220,40,40,0.22)"
+| − 2 || <code><nowiki>#ifexpr:(({{{1}}}) > 1E+90)|{{Numdisplay|{{#expr: floor({{{1}}} / 1E+90)}}}} [[File:Gaming Bits - Gold.png|link=Gaming]]|{{</nowiki></code>
+|- style="background-color:rgba(220,40,40,0.22)"
+| − 3 || <code><nowiki>#ifexpr:(({{{1}}}) > 1E+72)|{{Numdisplay|{{#expr: floor({{{1}}} / 1E+72)}}}} [[File:Gaming Bits - Blue.png|link=Gaming]]|{{</nowiki></code>
+|- style="background-color:rgba(220,40,40,0.22)"
+| − 4 || <code><nowiki>#ifexpr:(({{{1}}}) > 1E+54)|{{Numdisplay|{{#expr: floor({{{1}}} / 1E+54)}}}} [[File:Gaming Bits - Purple.png|link=Gaming]]|{{</nowiki></code>
+|- style="background-color:rgba(220,40,40,0.22)"
+| − 5 || <code><nowiki>#ifexpr:(({{{1}}}) > 1E+36)|{{Numdisplay|{{#expr: floor({{{1}}} / 1E+36)}}}} [[File:Gaming Bits - Red.png|link=Gaming]]|{{</nowiki></code>
+|- style="background-color:rgba(220,40,40,0.22)"
+| − 6 || <code><nowiki>#ifexpr:(({{{1}}}) > 1E+18)|{{Numdisplay|{{#expr: floor({{{1}}} / 1E+18)}}}} [[File:Gaming Bits - Green.png|link=Gaming]]|{{</nowiki></code>
+|- style="background-color:rgba(220,40,40,0.22)"
+| − 7 || <code><nowiki>#ifexpr:(({{{1}}}) > 0)|{{Numdisplay|{{{1}}}}} [[File:Gaming Bits - White.png|32px|link=Gaming]]}}</nowiki></code>
+|- style="background-color:rgba(220,40,40,0.22)"
+| − 8 || <code><nowiki>}} }} }} }} }}</nowiki></code>
+|- style="background-color:rgba(220,40,40,0.22)"
+| − 9 || <code><nowiki>}}</includeonly><noinclude>{{Bitsdisplay|1000000000000000000}}</noinclude></nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 1 || <code><nowiki><includeonly>{{#invoke:BitDisplay|main}}</includeonly><noinclude>{{Bitsdisplay|1000000000000000000}}</noinclude></nowiki></code>
+|}
+
+== Article ==
+
+=== [[Gaming]] ===
+One line: the Fertilizer table under the section's text.
+{| class="wikitable" style="width:100%"
+! Line !! Text
+|-
+| colspan="2" style="opacity:0.6" | …
+|- style="opacity:0.6"
+| 29 || <code><nowiki>===Fertilizer===</nowiki></code>
+|- style="opacity:0.6"
+| 30 || <code><nowiki>Initially unlocked, this provides the first set of 3 upgrades at the cost of Bits: [[File:Gaming Fertilizer 1.png|32px]]Base bit value, [[File:Gaming Fertilizer 2.png|32px]]Growth cycle time, and the [[File:Gaming Fertilizer 3.png|32px]]Maximum amount of Sprouts the garden can have.</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 31 || <code><nowiki>{{#invoke:Gaming|fertilizer}}</nowiki></code>
+|- style="opacity:0.6"
+| 32 || <code><nowiki>===Mutation===</nowiki></code>
+|- style="opacity:0.6"
+| 33 || <code><nowiki>Unlocked at level 10, is where new breeds of Sprouts can be unlocked by using DNA from harvesting sprouts; more DNA equates to higher chance, though the rate slows with each new Sprout. If the unlock fails a new mutation, the next attempt has a higher chance! Bits can be spent to increase the chance for a Sprout to evolve or move to the next growth stage, every growth cycle.<br></nowiki></code>
+|}
+
+== Data page ==
+[[Module:Gaming/data.json]], regenerated by `wiki-data --only gaming` on 1.22. Only these fields are new; every other field is unchanged.
+
+* <code>fertilizer</code> (first of 3): <code><nowiki>{"index": 0, "name": "Sprout Value", "text": "Sprouts give { when collected. This is known as their 'base value'.", "costFormula": "(1 + (3 * L + pow(L, 2))) * pow(min(1.25, max(1.13, 1 + 132 / 1000)) + max(0, min(0.15, 0.18 * (L - 50) / (L + 100))), L)", "effectFormula": "(1 + 4 * L) * pow(1.065, L)", "effectFill": "{(1 + 4 × level) × 1.065^level} bits", "effectUnit": "bits", "firstCost": 1.0, "firstEffect": 1.0, "maxLevel": null}</nowiki></code>
+
+* <code>fertilizerServer</code>: <code><nowiki>{"name": "GamingFertCostExpA", "value": 132, "taken": "2026-09-28T23:20:33Z"}</nowiki></code>
+
+* <code>shellRankFormula</code>: <code><nowiki>"ifless(L - 1, 1, 0, ceil((15 * (L - 1) + pow(5 * (L - 1), 1.2)) * pow(1.25, L - 1) - 17))"</nowiki></code>
+
+== Gadget ==
+`MediaWiki:Gadget-GameCalculator.js`, installed by the maintainer: the current build with a `bits` format reading [[Module:BitDisplay/bits.json]]. Handed over as a build; no test copy is on the wiki.
+
+== Draft ==
+* [[User:BigCoight/sandbox/Gaming Bits]]

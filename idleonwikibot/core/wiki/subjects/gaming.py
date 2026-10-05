@@ -2,7 +2,8 @@
 
 ``mutations`` (`GamingMutationRepo`) holds each mutation's text, ``shellRanks``
 (`GamingSeashellRankRepo`) the plant evolutions each Elegant Seashell rank needs
-and the picture the screen draws it with,
+and the picture the screen draws it with, ``shellRankFormula`` the evolutions
+any rank needs as a formula on the rank the screen shows,
 ``bogLog`` (`BogLogGuessRepo`) each guess's hours won and the chance it is safe
 (the death cards among ``BOG_LOG_CARDS``), ``snails`` (`GamingSnailRankRepo`)
 each snail rank's name and ``paletteTips`` (`GamingPaletteTipRepo`) the
@@ -22,6 +23,14 @@ Palette's instructions.
   ``#`` the value, ``}`` one plus it in hundredths) and ``levelUpFormula`` how
   many tries a level-up takes at level ``L``, in the calculator gadget's
   language.
+- **Fertilizer** (`GamingUpgradeRepo`, `GamingFertilizerRepo`): each of the three
+  upgrades' name and text, its effect and its next level's cost at level ``L``
+  as formulas in the gadget's language (``effectFormula``, ``costFormula``),
+  ``effectFill`` what the game's text writes at its ``{``, for a reader,
+  ``effectUnit`` what the effect counts (bits, seconds, sprouts), and ``maxLevel`` where the
+  game caps the effect. Costs are in bits. ``fertilizerServer`` names the
+  server variable Sprout Value's price reads, its value and when it was read:
+  the developer can change it without a patch.
 """
 
 from __future__ import annotations
@@ -29,6 +38,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from idleonwikibot.core.wiki import cost_formula
 from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import (
@@ -42,7 +52,12 @@ from idleonwikibot.core.wiki.subjects.shared import (
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world5.gaming_palette import GamingPalette
 from idleonwikibot.models.world5.gaming_palette_rule import GamingPaletteRule
+from idleonwikibot.repos.server.server_var_repo import ServerVarRepo
 from idleonwikibot.repos.world5.bog_log_guess_repo import BogLogGuessRepo
+from idleonwikibot.repos.world5.gaming_fertilizer_repo import (
+    SERVER_VAR,
+    GamingFertilizerRepo,
+)
 from idleonwikibot.repos.world5.gaming_mutation_repo import GamingMutationRepo
 from idleonwikibot.repos.world5.gaming_palette_place_repo import GamingPalettePlaceRepo
 from idleonwikibot.repos.world5.gaming_palette_repo import GamingPaletteRepo
@@ -55,6 +70,7 @@ from idleonwikibot.repos.world5.gaming_seashell_rank_repo import GamingSeashellR
 from idleonwikibot.repos.world5.gaming_snail_rank_repo import GamingSnailRankRepo
 from idleonwikibot.repos.world5.gaming_superbit_place_repo import GamingSuperbitPlaceRepo
 from idleonwikibot.repos.world5.gaming_superbit_repo import GamingSuperbitRepo
+from idleonwikibot.repos.world5.gaming_upgrade_repo import GamingUpgradeRepo
 
 #: The power of ten from which a Superbit is a placeholder nobody can buy.
 UNBUYABLE = 150
@@ -136,6 +152,82 @@ def palette(source: Source) -> list[dict[str, Any]]:
     return rows
 
 
+def fertilizer_formulas(server: float) -> list[tuple[str, str, str, str]]:
+    """Each Fertilizer upgrade's ``(costFormula, effectFormula, effectFill, effectUnit)`` on ``L``.
+
+    From ``GamingStatType``'s ``FertilizerUpgCosts`` (by upgrade),
+    ``SproutValueBase``, ``SproutGrowthTime`` and ``SproutCapacity``, with every
+    bonus but the level at none. ``server`` is ``GamingFertCostExpA``, which the
+    game clamps to a base of 1.13 to 1.25, written as the game computes it so
+    the base is the game's to the last bit. ``effectFill`` is what the game's
+    text writes at its ``{``, for a reader, and ``effectUnit`` what the effect
+    counts. :func:`fertilizer` refuses a formula
+    that disagrees with `GamingFertilizerRepo`, which runs the game's own rules.
+    """
+    base = f"min(1.25, max(1.13, 1 + {number(server)} / 1000))"
+    value_cost = (f"(1 + (3 * L + pow(L, 2))) * pow({base} + "
+                  "max(0, min(0.15, 0.18 * (L - 50) / (L + 100))), L)")
+    capacity_cost = ("ifless(L, 11, (25 * (L + 1) + pow(L + 1, 3)) * pow(5 + 3.7 * L, L), "
+                     "9999 * pow(10, 39 + 2 * L))")
+    return [
+        (check(value_cost), check("(1 + 4 * L) * pow(1.065, L)"), "{(1 + 4 × level) × 1.065^level} bits", "bits"),
+        (check("(2 + (5 * L + pow(L, 2))) * pow(1.22, L)"), check("5000 / (1 + 2 * L / 100)"),
+         "{5,000 ÷ (1 + 0.02 × level)} seconds", "seconds"),
+        (check(capacity_cost), check("jsround(min(24, 3 + L))"), "{3 + level, at most 24}", "sprouts"),
+    ]
+
+
+def fertilizer(source: Source) -> tuple[list[dict[str, Any]], dict[str, Any] | None]:
+    """The three Fertilizer upgrades, and the server reading Sprout Value's price uses.
+
+    Raises:
+        ValueError: If a published formula disagrees with the game's rule at a
+            level `GamingFertilizerRepo` holds.
+    """
+    reading = source.repo(ServerVarRepo).get(SERVER_VAR)
+    levels = source.repo(GamingFertilizerRepo)
+    if reading is None or not levels.as_list:
+        return [], None
+    if not isinstance(reading.value, int | float):
+        raise ValueError(f"{SERVER_VAR} is {reading.value!r}, not a number")
+    formulas = fertilizer_formulas(float(reading.value))
+    for one in levels.as_list:
+        cost, effect, _, _ = formulas[one.upgrade]
+        for formula, game in ((cost, one.cost), (effect, one.effect)):
+            if cost_formula.at(formula, one.level) != game:
+                raise ValueError(f"Fertilizer {one.upgrade} at level {one.level}: {formula} is not the game's {game}")
+    rows = []
+    for index, upgrade in enumerate(source.repo(GamingUpgradeRepo).as_list):
+        first = levels.require(f"{index}:0")
+        cost, effect, fill, unit = formulas[index]
+        rows.append({"index": index, "name": said(upgrade.name), "text": said(upgrade.desc),
+                     "costFormula": cost, "effectFormula": effect, "effectFill": fill, "effectUnit": unit,
+                     "firstCost": first.cost, "firstEffect": first.effect, "maxLevel": first.max_level})
+    return rows, {"name": SERVER_VAR, "value": reading.value, "taken": reading.taken}
+
+
+#: The evolutions a rank the screen shows as ``L`` needs: ``ShellRankREQ`` at the
+#: stored rank ``L - 1``, rounded up as the game's ``>=`` accepts it. Both of the
+#: rule's branches: the first rank needs nothing, where the curve alone gives -17
+#: and the second rank's "to rank up" would read 28 rather than 11.
+SHELL_RANK_FORMULA = check(
+    "ifless(L - 1, 1, 0, ceil((15 * (L - 1) + pow(5 * (L - 1), 1.2)) * pow(1.25, L - 1) - 17))"
+)
+
+
+def shell_rank_formula(source: Source) -> str | None:
+    """:data:`SHELL_RANK_FORMULA`, once it agrees with every rank `GamingSeashellRankRepo` holds.
+
+    Raises:
+        ValueError: If it disagrees with the game's rule at a held rank.
+    """
+    ranks = source.repo(GamingSeashellRankRepo).as_list
+    for one in ranks:
+        if cost_formula.at(SHELL_RANK_FORMULA, one.rank + 1) != one.evolutions_required:
+            raise ValueError(f"rank {one.rank + 1}: {SHELL_RANK_FORMULA} is not the game's {one.evolutions_required}")
+    return SHELL_RANK_FORMULA if ranks else None
+
+
 #: The cards a Bog Log guess draws its death cards among: the game picks them
 #: with ``randomInt(0, 9)``.
 BOG_LOG_CARDS = 10
@@ -143,6 +235,7 @@ BOG_LOG_CARDS = 10
 
 def gaming_data(source: Source, version: str) -> DataPage:
     """Gaming's Superbits and Palette."""
+    upgrades, server = fertilizer(source)
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "superbits": superbits(source),
@@ -156,6 +249,9 @@ def gaming_data(source: Source, version: str) -> DataPage:
             {"guess": one.guess, "hours": one.hours_won, "safe": 1 - one.death_cards / BOG_LOG_CARDS}
             for one in source.repo(BogLogGuessRepo).as_list
         ],
+        "shellRankFormula": shell_rank_formula(source),
+        "fertilizer": upgrades,
+        "fertilizerServer": server,
         "snails": [str(one.name) for one in source.repo(GamingSnailRankRepo).as_list],
         "paletteTips": [str(one.text) for one in source.repo(GamingPaletteTipRepo).as_list],
     }
