@@ -141,3 +141,12 @@ The maintainer signed off (2026-10-05):
   a note's Source follows only for what the game does not hold.
 - **Max Level is the highest level a book gives**; a random range is written on
   its source line, and the level box caps at the highest.
+
+## 14. The notes keep their Max and Source until Special Talents turns to cards
+
+All 29 talents the game gives a book for are Special Talents, on the held
+page, whose blocks still read `Data:Talent notes`. The cleanup of the 29 Max
+and 16 Source values the game now supplies is drafted when that page turns to
+cards and sent with its own go (the maintainer, 2026-10-05). Measured: the
+game's highest book level equals the noted Max for 28 of the 29; Toilet Paper
+Postage is noted 0 and its book gives 1.
