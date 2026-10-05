@@ -21,7 +21,7 @@ from idleonwikibot.core.wiki.subjects.shared import (
     DataPage,
     fitted_curve,
 )
-from idleonwikibot.models.common.level_curve import LevelCurve
+from idleonwikibot.models.item.specific.stamp_item import StampItem
 from idleonwikibot.repos.item.item_repo import ItemRepo
 
 #: The stamps' categories, in the order the Stamps screen shows them.
@@ -38,20 +38,19 @@ def _order(internal: str) -> tuple[str, int]:
 def stamp_rows(source: Source) -> dict[str, list[dict[str, Any]]]:
     """Each category's stamps: name, internal name, the game's text and its curve."""
     out: dict[str, list[dict[str, Any]]] = {kind: [] for kind in CATEGORIES}
-    items = [one for one in source.repo(ItemRepo).as_list
-             if str(getattr(one.specific, "type", "") or "") in out]
-    for one in sorted(items, key=lambda item: _order(str(item.internal_name))):
-        data = one.specific.stamp_data
-        curve = data.bonus_curve if data is not None else None
+    stamps = [(str(one.internal_name), str(one.display_name), one.specific) for one in source.repo(ItemRepo).as_list
+              if isinstance(one.specific, StampItem) and str(one.specific.type) in out]
+    for internal, name, stamp in sorted(stamps, key=lambda found: _order(found[0])):
+        curve = stamp.stamp_data.bonus_curve
         row: dict[str, Any] = {
-            "name": str(one.display_name).replace("_", " "),
-            "internal": str(one.internal_name),
-            "text": str(one.specific.bonus or "").replace("_", " "),
+            "name": name.replace("_", " "),
+            "internal": internal,
+            "text": str(stamp.bonus or "").replace("_", " "),
         }
-        drawn = fitted_curve(curve) if isinstance(curve, LevelCurve) else None
+        drawn = fitted_curve(curve) if curve is not None else None
         if drawn is not None:
             row["curve"] = drawn
-        out[str(one.specific.type)].append(row)
+        out[str(stamp.type)].append(row)
     return out
 
 
