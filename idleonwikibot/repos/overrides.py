@@ -67,6 +67,7 @@ FOLDER_OF: dict[str, str] = {
     "port_map": "names",
     "renamed": "names",
     "repo_identity": "names",
+    "royal_statue_names": "names",
     "save_containers": "names",
     "save_indexes": "names",
     "section_indexes": "names",

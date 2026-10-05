@@ -69,3 +69,23 @@ def test_statements_run_before_the_expression_when_asked() -> None:
         statements=statements,
     )
     assert got == 0.5
+
+
+def test_a_keyed_map_lookup_runs_against_the_map_as_bound() -> None:
+    # The game tests a key of its keyed maps with JavaScript's own
+    # hasOwnProperty; the lookup is run, so a caller never restates which
+    # keys a map holds.
+    rule = 's=a.engine.getGameAttribute("CustomMaps").h.RG_KillReq,Object.prototype.hasOwnProperty.call(s.h,""+t)?1:0'
+    bound = {"CustomMaps": {"h": {"RG_KillReq": {"h": {"6": 8000}}}}}
+    assert run_rule(rule, ("t",), (6,), bound) == 1
+    assert run_rule(rule, ("t",), (7,), bound) == 0
+
+
+def test_a_keyed_map_lookup_refuses_what_is_not_a_map() -> None:
+    with pytest.raises(RuleRefused):
+        run_rule("Object.prototype.hasOwnProperty.call(t,1)", ("t",), (5,))
+
+
+def test_trigonometry_takes_radians_as_javascript_does() -> None:
+    assert run_rule("Math.cos(0)+Math.sin(0)") == pytest.approx(1)
+    assert run_rule("Math.sin(.01745329251994278*90)") == pytest.approx(1)
