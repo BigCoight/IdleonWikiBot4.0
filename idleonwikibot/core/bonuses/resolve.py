@@ -82,6 +82,10 @@ class Source:
     #: What the key is multiplied by before the offset is taken off: the Lamp's
     #: ``LampBonuses(t, i)`` is wish ``4 + 2t`` (``key_times`` 2, ``key_offset`` -4).
     key_times: int = 1
+    #: Whether the stat also reads the terms of the function this source names:
+    #: ``NinjaBonus`` is the charms of a kind, and inside it the gemstone and
+    #: talent that multiply gold charms.
+    descends: bool = False
     #: Where the game packs a row and its slot into one number: the row is the
     #: key divided by this, the slot the remainder. ``DNSM.FamBonusQTYs[42]``
     #: is class 21's first family bonus (``2*class + I``).

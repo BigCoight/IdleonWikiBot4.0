@@ -195,6 +195,9 @@ def test_a_row_is_found_at_its_place_in_the_game_s_table(page: dict[str, Any]) -
     assert not {"Looting Ambition", "Cheaper Mastery"} & set(stealth)
     # Companion 158 is the Lucky Slug, +15% Drop Rate.
     assert "Lucky Slug" in page["stats"]["Drop Rate"]["bonuses"]
+    # NinjaBonus(t, k) is the charms numbered k (Silk Veil is NjTr4), and inside
+    # it the gemstone and talent that raise gold charms.
+    assert {"Silk Veil", "Rosaries", "Gold Beads", "Starite", "The Charms got Rizz"} <= set(stealth)
     # LampBonuses(2, 1) is wish 4 + 2 * 2, World 6 Majigers, its `}` 35 per level.
     assert "World 6 Majigers (Bonus 2)" in stealth
     assert page["bonuses"]["World 6 Majigers (Bonus 2)"]["marks"]["}"] == {"kind": "add", "per": 35}

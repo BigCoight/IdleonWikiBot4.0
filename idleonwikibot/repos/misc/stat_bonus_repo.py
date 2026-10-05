@@ -249,13 +249,14 @@ class StatBonusRepo(Repository[StatBonus]):
         for term in formulas.terms(rule):
             source = resolver.source_of(term)
             target = formulas.reference(term)
-            if source is None and target is not None:
+            if target is not None and (source is None or source.descends):
                 if target != rule:
                     against = found.targets.get(term, "")
                     for where in wheres(term):
                         if (target, where, against) not in {(one, at, on) for one, _, at, on in includes}:
                             includes.append((target, term in percent, where, against))
-                continue
+                if source is None:
+                    continue
             if term.kind == "save" or term.name in GUARD_CALLS or resolver.is_working(term):
                 continue
             found_source, rows = resolver.rows(term)

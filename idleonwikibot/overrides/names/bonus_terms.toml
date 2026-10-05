@@ -40,6 +40,8 @@
 #   key_min, key_max, key_offset     # only keys in [min, max), less the offset
 #   key_times  = 2                   # the key times this, less the offset (the
 #                                    #   Lamp's group t is wish 4 + 2t)
+#   descends   = true                # the stat also reads the terms inside the
+#                                    #   function the source names
 #   text       = "description"       # the field with the game's words for this
 #                                    #   effect: "bonus,curse" picks by slot,
 #                                    #   "bonuses[].bonus" takes the slot's entry,
@@ -866,6 +868,30 @@ repository = "JadeEmporiumUpgradeRepo"
 match = "#position"
 text = "bonus"
 evidence = "Ninja(\"EmporiumBonus\", t): Ninja[102][9] holds the letter Number2Letter[t], emporium upgrade t is bought."
+
+[[source]]
+call = "Ninja"
+dispatch = "NinjaBonus"
+key = 2
+key_min = 0
+repository = "SneakingItemRepo"
+descends = true
+match = "charmNumber"
+where = "kind=charm"
+text = "bonus"
+evidence = "Ninja(\"NinjaBonus\", t, k): the charms ninja t has equipped whose NjEQ[item][1] is k (Silk Veil is NjTr4, k = 4), each ItemStat times the gemstone and symbol multipliers."
+
+[[source]]
+call = "Ninja"
+dispatch = "NinjaBonus"
+key = 1
+key_min = 0
+repository = "SneakingItemRepo"
+descends = true
+match = "charmNumber"
+where = "kind=charm"
+text = "bonus"
+evidence = "Ninja(\"NinjaBonus\", k, -1): the best charm k held in the inventory (NJbonusPerms), as Gold Beads (NjTr20) gives every ninja its bonus."
 
 [[source]]
 call = "Ninja"
