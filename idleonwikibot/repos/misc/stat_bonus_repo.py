@@ -12,7 +12,7 @@ from idleonwikibot.core.bonuses.places import (
     cavern_names,
     rule_places,
 )
-from idleonwikibot.core.bonuses.resolve import Resolver, Row, Rows, bonus_terms
+from idleonwikibot.core.bonuses.resolve import POSITION, Resolver, Row, Rows, bonus_terms
 from idleonwikibot.core.bonuses.terms import Formulas, Term, rule_code
 from idleonwikibot.models.misc.stat_bonus import (
     StatBonus,
@@ -288,8 +288,12 @@ class StatBonusRepo(Repository[StatBonus]):
             if name not in names or not repo_cls(self.version).sections_present():
                 continue
             repo: Repository[Any] = loader.get(repo_cls)
+            # A row's place is its index in the ordered view, placeholders counted,
+            # as the game indexes the table.
+            places = {id(row): at for at, row in enumerate(repo.as_list)}
             rows: dict[str, Mapping[str, Any]] = {
-                key: row.model_dump(by_alias=True, mode="json") for key, row in repo.items()
+                key: {**row.model_dump(by_alias=True, mode="json"), POSITION: places[id(row)]}
+                for key, row in repo.items()
             }
             found[name] = rows
         missing = sorted(names - set(found) - {""})

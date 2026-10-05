@@ -276,13 +276,21 @@ def _values(row: Any, path: str) -> list[tuple[Any, int | None]]:
     return _values(row[head], rest)
 
 
+#: The field of a row holding its place in the repository's ordered view, the
+#: game's index. The keyed rows leave out placeholders (``FILLER``, ``Name``),
+#: so counting them would put every later row one place early.
+POSITION = "#position"
+
+
 class Resolver:
     """Finds the rows a term reads, over the repositories of one build.
 
     Args:
         repositories: Each repository's rows by name, as their export writes
-            them. A repository the build lacks is simply absent; a term that
-            needs it resolves to nothing and says why.
+            them, each with its :data:`POSITION` where the caller has it (a
+            row without one is placed by its order among the keyed rows). A
+            repository the build lacks is simply absent; a term that needs it
+            resolves to nothing and says why.
     """
 
     def __init__(
@@ -320,7 +328,7 @@ class Resolver:
                 if where is not None and not where.keeps(row):
                     continue
                 if match == "#position":
-                    pairs: list[tuple[Any, int | None]] = [(position, None)]
+                    pairs: list[tuple[Any, int | None]] = [(row.get(POSITION, position), None)]
                 elif match == "#key":
                     pairs = [(key, None)]
                 else:

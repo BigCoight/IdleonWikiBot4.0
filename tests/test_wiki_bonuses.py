@@ -187,6 +187,16 @@ def test_a_prayer_grows_a_tenth_of_its_base_a_level(page: dict[str, Any]) -> Non
     assert prayers and all(one.get("curve", {}).get("kind") == "add" for one in prayers)
 
 
+def test_a_row_is_found_at_its_place_in_the_game_s_table(page: dict[str, Any]) -> None:
+    # NinjaUpg row 9 is the placeholder "Name"; Ninja("NLbonuses", 13) is row 13,
+    # Way of Stealth, and 23 is Shhhhhhhhhhh, counting the placeholder.
+    stealth = page["stats"]["Stealth"]["bonuses"]
+    assert {"Way of Stealth", "Shhhhhhhhhhh"} <= set(stealth)
+    assert not {"Looting Ambition", "Cheaper Mastery"} & set(stealth)
+    # Companion 158 is the Lucky Slug, +15% Drop Rate.
+    assert "Lucky Slug" in page["stats"]["Drop Rate"]["bonuses"]
+
+
 def test_a_shrine_is_floored_and_its_save_readout_cut(page: dict[str, Any]) -> None:
     # The shrine screen writes floor((level - 1) * increment + base) for `{`,
     # and the hours to its next level, from a save, for `}`.
