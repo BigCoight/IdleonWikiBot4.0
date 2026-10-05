@@ -29,10 +29,40 @@ local function time(minutes)
     return round2(minutes) .. ' Minutes'
 end
 
--- A multiplier the tier gives, its rate an hour (the multiplier over the
--- tier's length) beneath in small type. A 0 the game gives is written as 0.
-local function multiplier(value, minutes)
-    return T.amount(value) .. '&times;<br><small>' .. T.amount(HOUR / minutes * value) .. '&times;/h</small>'
+-- A GameCalculator field (MediaWiki:Gadget-GameCalculator.js): `attrs` its
+-- data-calculator-* attributes, `shown` what it holds before the gadget runs,
+-- `label` its name for a screen reader.
+local function field(id, attrs, shown, label)
+    local out = { '<span class="gtc-field" id="gtc-field-' .. id .. '"' }
+    if label then out[#out + 1] = ' aria-label="' .. label .. '"' end
+    for _, pair in ipairs(attrs) do
+        out[#out + 1] = ' data-calculator-' .. pair[1] .. '="' .. mw.text.encode(pair[2]) .. '"'
+    end
+    return table.concat(out) .. '>' .. shown .. '</span>'
+end
+
+local function number(value)
+    return string.format('%.10g', value)
+end
+
+-- The value at the slider's tier: switch(tier, 1, a, 2, b, ..., last).
+local function atTier(values)
+    local parts = { 'switch(tier' }
+    for at, value in ipairs(values) do
+        if at < #values then parts[#parts + 1] = at end
+        parts[#parts + 1] = number(value)
+    end
+    return table.concat(parts, ',') .. ')'
+end
+
+-- A multiplier at the slider's tier, written as {{Numdisplay}} writes it,
+-- with its rate an hour (the multiplier over the tier's length) beneath. A 0
+-- the game gives is written as 0.
+local function multiplier(id, values, rates)
+    return field(id, { { 'type', 'plain' }, { 'formula', atTier(values) }, { 'format', 'game' },
+            { 'suffix', '×' } }, T.amount(values[1]) .. '&times;') ..
+        '<br><small>' .. field(id .. 'Rate', { { 'type', 'plain' }, { 'formula', atTier(rates) },
+            { 'format', 'game' }, { 'suffix', '×/h' } }, T.amount(rates[1]) .. '&times;/h') .. '</small>'
 end
 
 -- A box multiplies experience or shiny chance, never both (the game's kind
@@ -44,18 +74,32 @@ local function isShiny(box)
     return false
 end
 
--- A box's tiers, inside its card: a table at every width, never cards in a card.
-local function tiers(frame, box, shiny)
-    local rows = {}
+-- A box's tiers, inside its card: a slider over the tiers, and the time and
+-- multipliers of the tier it is on. Its own gtc-container, so each card's
+-- slider moves only its card. Before the gadget runs, the first tier shows.
+local function tiers(box, shiny)
+    local count, times, qty, qtyRate, other, otherRate = 0, {}, {}, {}, {}, {}
     for at, tier in ipairs(box.tiers) do
-        rows[#rows + 1] = { key = at, cells = { time = time(tier.minutes),
-            qty = multiplier(tier.qty, tier.minutes),
-            other = multiplier(shiny and tier.shiny or tier.xp, tier.minutes) } }
+        count = at
+        local multi = shiny and tier.shiny or tier.xp
+        times[at] = time(tier.minutes)
+        qty[at], qtyRate[at] = tier.qty, HOUR / tier.minutes * tier.qty
+        other[at], otherRate[at] = multi, HOUR / tier.minutes * multi
     end
-    return T.draw(frame, { name = 'tiers', form = 'table', title = false, class = 'wikitable',
-        caption = 'Time and multipliers', rows = rows, columns = {
-            { id = 'time', head = 'Time' }, { id = 'qty', head = 'Qty' },
-            { id = 'other', head = shiny and 'Shiny' or 'EXP' } } })
+    local labels = {}
+    for at = 1, count do labels[at] = 'Tier ' .. at .. ' of ' .. count end
+    local index = { { 'type', 'plain' }, { 'formula', 'tier-1' }, { 'format', 'pick' } }
+    local function pick(id, choices)
+        local attrs = { index[1], index[2], index[3], { 'choices', mw.text.jsonEncode(choices) } }
+        return field(id, attrs, choices[1])
+    end
+    return '<div class="gtc-container">' ..
+        field('tier', { { 'type', 'range' }, { 'min', '1' }, { 'max', tostring(count) }, { 'step', '1' } },
+            '1', 'Tier') .. ' ' .. pick('tierName', labels) ..
+        '<table class="wikitable" style="width:100%;text-align:center;margin:0.4em 0 0">' ..
+        '<tr><th>Time</th><th>Qty</th><th>' .. (shiny and 'Shiny' or 'EXP') .. '</th></tr>' ..
+        '<tr><td>' .. pick('time', times) .. '</td><td>' .. multiplier('qty', qty, qtyRate) ..
+        '</td><td>' .. multiplier('other', other, otherRate) .. '</td></tr></table></div>'
 end
 
 -- One card a box: its picture, its name, what it multiplies, and its tiers.
@@ -70,13 +114,15 @@ local function draw(frame, last, caption, own)
                 name = '[[' .. box.name .. ']]',
                 kind = shiny and 'Qty and Shiny' or 'Qty and EXP',
                 added = (box.box == own) and 'Added by this trap' or nil,
-                tiers = tiers(frame, box, shiny) } }
+                tiers = tiers(box, shiny) } }
         end
     end
     return T.draw(frame, { name = 'boxes', form = 'upgrade', caption = caption, rows = rows, columns = {
         { id = 'image', head = 'Image', role = 'image' }, { id = 'name', head = 'Box' },
         { id = 'kind', head = 'Multiplies', chip = 'small' }, { id = 'added', head = 'Trap', chip = 'small' },
-        { id = 'tiers', head = 'Tiers', role = 'long' } } })
+        { id = 'tiers', head = 'Tiers', role = 'long' } } }) ..
+        -- The GameCalculator gadget loads only on pages in its category.
+        '[[Category:Pages using gadget GameCalculator]]'
 end
 
 function p.boxes(frame)
