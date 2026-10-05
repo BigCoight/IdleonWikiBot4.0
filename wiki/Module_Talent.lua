@@ -112,8 +112,10 @@ local MODULES = {
 -- One of the game's scalings as a Module:PerLevel curve: what the text's `{`
 -- (the first scaling) or `}` (the second) is at each level. `bigBase` is x1
 -- plus x2 a level; `add` with no x2 and `addDECAY` are x1 a level (the latter
--- only to level 50,000). Nil for no scaling, and for one Module:PerLevel cannot
--- write (`add` with an x2, `reduce`).
+-- only to level 50,000); `add` with an x2 rises by x2 more each level
+-- (`addRising`: x1 × level + x2 × level × (level + 1) ÷ 2); `reduce` is x1
+-- falling by x2 a level. Nil for no scaling, and for one Module:PerLevel cannot
+-- write.
 local function curve(form, x1, x2)
     if form == 'decay' or form == 'decayMulti' or form == 'intervalAdd' then
         return { kind = form, x1 = x1, x2 = x2 }
@@ -123,6 +125,10 @@ local function curve(form, x1, x2)
         return { kind = 'addDecay', per = x1 }
     elseif form == 'add' and (x2 or 0) == 0 then
         return { kind = 'add', per = x1 }
+    elseif form == 'add' then
+        return { kind = 'addRising', x1 = x1, x2 = x2 }
+    elseif form == 'reduce' then
+        return { kind = 'add', per = -x2, base = x1 }
     end
     return nil
 end
@@ -310,11 +316,16 @@ end
 
 -- The icon grid above a tab: five to a row in the tab's order, a row break
 -- driven by the slot's position, so a part of a tab lays out as the game's.
+-- Each icon is the talent's picture from the data, linking to its card, as
+-- Template:TalentIcon draws one by the talent's name.
 local function icons(talents)
     local cells = {}
+    local page = mw.title.getCurrentTitle().text
     for _, one in ipairs(talents) do
         if one.position % 5 == 1 and one.position > 1 and #cells > 0 then cells[#cells + 1] = '</tr><tr>' end
-        cells[#cells + 1] = '<td>{{TalentIcon|' .. one.talent.name .. '}}</td>'
+        local t = one.talent
+        cells[#cells + 1] = '<td>[[File:' .. (t.picture or (t.name .. '.png')) .. '|link=' .. page .. '#' ..
+            t.name .. '|' .. t.name .. ']]</td>'
     end
     return '<table class="wikitable" style="text-align:center;vertical-align:top;"><tr>' .. table.concat(cells) ..
         '</tr></table>'
