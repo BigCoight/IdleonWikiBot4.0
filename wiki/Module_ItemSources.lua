@@ -152,6 +152,13 @@ local ANCHOR = 'ItemSources'
 local function route(one)
     -- What the source waits on, as ItemSourceData holds it ready to show.
     local waits = (one.WaitsOn or '') ~= '' and (' ' .. one.WaitsOn) or ''
+    -- A monster reaching the item through several shared tables (see `joined`):
+    -- the tables named, each one's own odds in the hover.
+    if one.Tables then
+        local named = mw.text.listToText(one.Tables, ', ', ' and ')
+        return waits .. ' <small title="' .. mw.text.encode(one.TablesTip) .. '" style="cursor:help">' ..
+            "''(via " .. named .. ")''</small>"
+    end
     local table_name = one.SharedTable or ''
     if table_name == '' then return waits end
     local rolls = tonumber(one.Rolls)
@@ -194,6 +201,13 @@ local function cell(one)
         local npc = '[[' .. one.Reference .. ']]'
         return name ~= '' and (npc .. ' &mdash; ' .. name) or npc
     end
+    -- A recipe's reference is its place on the anvil, `<tab>:<position>`.
+    if one.Kind == 'Recipe' then
+        local tab, at = (one.Reference or ''):match('^(%d+):(%d+)$')
+        if tab then
+            return '[[' .. KIND_PAGE.Recipe .. ']] (Tab ' .. tab .. ', Recipe ' .. at .. ')'
+        end
+    end
     if LINKED[one.Kind] and name ~= '' then
         return '[[' .. name .. ']]'
     end
@@ -235,6 +249,58 @@ local function measured(text)
     local value = tonumber(text)
     if value == nil or value == 0 then return '' end
     return text
+end
+
+--- One row for a monster that reaches the item through several shared tables.
+--
+-- A monster's drop list can roll more than one shared table on every kill
+-- (Amarok rolls DropTable1, 2 and 3), so the item comes from it several ways.
+-- The reader's question is how likely it is per kill: the joined row's chance
+-- is that of getting it from at least one table, 1 minus every table missing;
+-- its amount is each table's amount in turn; the tables are named, and each
+-- one's own odds are in the hover. Rows keep the order of the first.
+local function joined(dropped)
+    local out, at = {}, {}
+    for _, one in ipairs(dropped) do
+        local key = (one.Kind == 'Drop' and (one.SharedTable or '') ~= '')
+            and ((one.Reference or '') .. '|' .. (one.SourceName or '') .. '|' .. (one.WaitsOn or ''))
+            or nil
+        if key and at[key] then
+            table.insert(at[key].parts, one)
+        else
+            local row = one
+            if key then
+                row = setmetatable({ parts = { one } }, { __index = one })
+                at[key] = row
+            end
+            out[#out + 1] = row
+        end
+    end
+    for _, row in ipairs(out) do
+        if row.parts and #row.parts > 1 then
+            local miss, amounts, seen, names, tips = 1, {}, {}, {}, {}
+            for _, one in ipairs(row.parts) do
+                local chance = tonumber(one.Chance) or 0
+                miss = miss * (1 - chance)
+                local amount = one.Quantity or ''
+                if amount ~= '' and not seen[amount] then
+                    seen[amount] = true
+                    amounts[#amounts + 1] = amount
+                end
+                names[#names + 1] = one.SharedTable
+                local rolls = tonumber(one.Rolls)
+                tips[#tips + 1] = one.SharedTable ..
+                    ((rolls and rolls ~= 1) and (', ' .. string.format('%.10g', rolls) .. ' rolls') or '') ..
+                    ': ' .. string.format('%.4g', chance * 100) .. '%' ..
+                    (amount ~= '' and (', ' .. amount .. ' each') or '')
+            end
+            row.Chance = string.format('%.10g', 1 - miss)
+            row.Quantity = table.concat(amounts, ' / ')
+            row.Tables = names
+            row.TablesTip = table.concat(tips, '; ')
+        end
+    end
+    return out
 end
 
 --- A drop the game gives odds of zero, which is no source to draw.
@@ -352,22 +418,22 @@ end
 local function sources(dropped, rest, hand, name)
     if #dropped == 0 and #rest == 0 and #hand == 0 then return '' end
     local out = { '{{ItemDropHead|Sources for ' .. name .. '}}' }
+    -- Each cell is passed by name: a cell holding a tag with an `=` in it (the
+    -- hover of a joined row) would otherwise be read as a named argument.
+    local function row(source, kind, chance, amount)
+        return '{{ItemDropRow|1=' .. source .. '|2=' .. kind .. '|3=' .. chance .. '|4=' .. amount .. '}}'
+    end
     for _, one in ipairs(dropped) do
-        out[#out + 1] = '{{ItemDropRow|' .. cell(one) .. route(one) .. timely(one) .. '|' ..
-            kind_cell(one) .. '|' ..
-            measured(one.Chance) .. '|' .. number(one.Quantity) .. '}}'
+        out[#out + 1] = row(cell(one) .. route(one) .. timely(one), kind_cell(one),
+            measured(one.Chance), number(one.Quantity))
     end
     for _, one in ipairs(rest) do
-        out[#out + 1] = '{{ItemDropRow|' .. cell(one) .. route(one) .. timely(one) .. '|' ..
-            kind_cell(one) .. '||' ..
-            number(one.Quantity) .. '}}'
+        out[#out + 1] = row(cell(one) .. route(one) .. timely(one), kind_cell(one), '', number(one.Quantity))
     end
     for _, said in ipairs(hand) do
         -- A written row states its own rate where somebody has measured one.
         -- Left out it draws a dash, which says less than a guess.
-        out[#out + 1] = '{{ItemDropRow|' .. written_cell(said) .. '|' ..
-            written_kind(said) .. '|' .. measured(said.Chance) .. '|' ..
-            number(said.Quantity) .. '}}'
+        out[#out + 1] = row(written_cell(said), written_kind(said), measured(said.Chance), number(said.Quantity))
     end
     out[#out + 1] = '|}'
     return table.concat(out, '\n')
@@ -644,7 +710,7 @@ function p.render(frame)
     -- Wrapped so the infobox's Source row has somewhere to send a reader when
     -- there are more sources than a line can hold.
     return frame:preprocess('<div id="' .. ANCHOR .. '">\n' ..
-                            sources(dropped, rest, hand, name) .. '\n</div>') .. category
+                            sources(joined(dropped), rest, hand, name) .. '\n</div>') .. category
 end
 
 return p
