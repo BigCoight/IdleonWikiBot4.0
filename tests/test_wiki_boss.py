@@ -85,3 +85,8 @@ def test_the_showdowns_cover_two_reward_cycles(data: dict[str, Any]) -> None:
     assert (first["health"], first["reward"]) == (135e12, "1.30x Ninja Stealth")
     assert second["health"] == pytest.approx(135e12 * 1.52)
     assert showdowns["rows"][48]["reward"] == first["reward"]
+    # Each reward once, by times awarded: every showdown of a cycle awards one.
+    bonuses = showdowns["bonuses"]
+    assert sum(one["perCycle"] for one in bonuses) == 48
+    assert bonuses[0] == {"text": "}x Ninja Stealth", "perCycle": 9,
+                          "curve": {"kind": "add", "per": 30, "counter": "award"}}

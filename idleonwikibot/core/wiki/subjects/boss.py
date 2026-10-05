@@ -20,6 +20,8 @@
   reward for each of the first two cycles of rewards, and for any showdown ``L``
   as formulas in the calculator gadget's language: ``healthFormula``, and
   ``rewardFormula``, the position in ``rewards`` (one cycle) of its reward.
+  ``bonuses`` is each reward once: the game's text, its curve by times awarded
+  (`EmperorBonus.bonus_curve`) and how many showdowns of a cycle award it.
 """
 
 from __future__ import annotations
@@ -33,6 +35,7 @@ from idleonwikibot.core.wiki.subjects.shared import (
     JSON_MODEL,
     NOTICE,
     DataPage,
+    fitted_curve,
     multiplier,
 )
 from idleonwikibot.core.wiki.values import number
@@ -185,6 +188,12 @@ def _showdowns(rules: BossRules, source: Source) -> dict[str, Any] | None:
             at[int(position)] = _reward(str(bonus.bonus), float(bonus.value))
     if fight is None or not at:
         return None
+    bonuses = [
+        {"text": str(bonus.bonus).replace("_", " "), "perCycle": len(bonus.awarded_at),
+         **({"curve": {**drawn, "counter": "award"}} if bonus.bonus_curve is not None
+            and (drawn := fitted_curve(bonus.bonus_curve)) is not None else {})}
+        for _, bonus in rewards.items() if bonus.awarded_at
+    ]
     cycle = max(at) + 1
     base, ratio = float(fight.health.base or 0), float(fight.health.ratio or 1)
     return {
@@ -196,6 +205,7 @@ def _showdowns(rules: BossRules, source: Source) -> dict[str, Any] | None:
         ),
         "rewardFormula": cost_formula.check(f"(L - 1) % {cycle}"),
         "rewards": [at.get(won) for won in range(cycle)],
+        "bonuses": bonuses,
         "rows": [
             {"showdown": won + 1, "health": fight.health.after(won), "reward": at.get(won % cycle)}
             for won in range(cycle * CYCLES)

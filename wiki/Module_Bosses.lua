@@ -9,12 +9,13 @@
 --              each saying how many times a kill rolls the list
 -- p.spawns     Template:BossSpawnTable: a world boss's spawns by days waited
 -- p.showdowns  Template:EmperorShowdowns: the Emperor's health and reward for
---              each showdown
+--              each showdown, then each reward by times awarded
 --
 -- IdleonWikiBot writes the data from the game's own files; this module is
 -- presentation and is safe to edit.
 
 local T = require('Module:GameTable')
+local PerLevel = require('Module:PerLevel')
 local p = {}
 
 local WORLD_NUMBER = {
@@ -296,6 +297,25 @@ function p.spawns(frame)
     return failure('No world boss in Module:Bosses/data.json is named "' .. name .. '".')
 end
 
+-- Each reward once, by how many times it has been awarded: the game's text
+-- with `$` and `{` its total, `}` one plus it in hundredths, which the row's
+-- box computes; and how many showdowns of a cycle award it.
+local function rewards(frame, showdowns)
+    if not showdowns.bonuses then return '' end
+    local rows = {}
+    for at, one in ipairs(showdowns.bonuses) do
+        local fill = {}
+        if one.curve then
+            fill['{'], fill['$'] = PerLevel.text(one.curve), PerLevel.text(one.curve)
+            fill['}'] = PerLevel.text(one.curve, 'multi')
+        end
+        rows[#rows + 1] = { key = string.format('reward%d', at), cells = { reward = T.text(one.text, fill),
+            often = string.format('%d of every %d', one.perCycle, showdowns.cycle) } }
+    end
+    return T.draw(frame, { name = 'rewards', caption = 'Each reward by times awarded', rows = rows, columns = {
+        { id = 'reward', head = 'Reward' }, { id = 'often', head = 'Showdowns Awarding It' } } })
+end
+
 function p.showdowns(frame)
     local showdowns = data().showdowns
     if not showdowns then return failure('Module:Bosses/data.json holds no showdowns.') end
@@ -317,6 +337,7 @@ function p.showdowns(frame)
     return box .. T.draw(frame, { name = 'showdowns', class = 'wikitable mw-collapsible mw-collapsed',
         caption = string.format('The first %d showdowns', #rows), rows = rows, columns = {
             { id = 'showdown', head = 'Showdown' }, { id = 'health', head = 'Health' }, { id = 'reward', head = 'Reward' } } })
+        .. rewards(frame, showdowns)
 end
 
 return p
