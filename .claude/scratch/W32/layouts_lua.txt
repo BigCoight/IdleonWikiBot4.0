@@ -1,0 +1,138 @@
+    local title = args.title
+    if not title or title == '' then title = args.stat or '' end
+    local page = args.notes
+    if not page or page == '' then
+        page = 'Data:' .. mw.title.getCurrentTitle().rootText .. ' Notes'
+    end
+    local style = args.style
+    if not style or style == '' then style = 'table' end
+    if style == 'cards' then style = 'upgrade' end
+    local columns = { { id = 'name', head = 'Name' }, { id = 'system', head = 'Category' },
+        { id = 'text', head = 'Description' } }
+    local layout = args.layout or ''
+    -- The formula's terms that read several of these bonuses.
+    local groups, groupOf = {}, {}
+    for _, stat in ipairs(split(args.stat)) do
+        for _, g in ipairs((data.stats[stat] or {}).groups or {}) do
+            local present = {}
+            for _, one in ipairs(g.bonuses) do if seen[one] then present[#present + 1] = one end end
+            if #present >= 2 then
+                groups[#groups + 1] = { label = g.label, bonuses = present }
+                for _, one in ipairs(present) do groupOf[one] = #groups end
+            end
+        end
+    end
+    local function amount(name)
+        local text = (data.bonuses[name] or {}).text or ''
+        return tonumber(text:match('^%s*%+?([%d%.]+)')) or 0
+    end
+    local function sorted(list)
+        local copy = {}
+        for i, one in ipairs(list) do copy[i] = one end
+        table.sort(copy, function(a, b) return amount(a) > amount(b) end)
+        return copy
+    end
+    local function chip(name)
+        local bonus = data.bonuses[name]
+        return '<span style="white-space:nowrap;display:inline-block;margin:1px 6px 1px 0">' ..
+            nameCell(name, bonus) .. ' <small>' .. T.text(T.withoutTotals(bonus.text or ''), {}) .. '</small></span>'
+    end
+    local function bySystemOf()
+        local order, bySystem = {}, {}
+        for _, name in ipairs(names) do
+            local system = (data.bonuses[name] or {}).system or ''
+            if not bySystem[system] then bySystem[system] = {}; order[#order + 1] = system end
+            table.insert(bySystem[system], name)
+        end
+        return order, bySystem
+    end
+    local rows, out = {}, {}
+    if layout == 'terms' then
+        local done = {}
+        for _, name in ipairs(names) do
+            local g = groupOf[name]
+            if g then
+                if not done[g] then
+                    done[g] = true
+                    local members, chips = sorted(groups[g].bonuses), {}
+                    for _, one in ipairs(members) do chips[#chips + 1] = chip(one) end
+                    local first = data.bonuses[members[1]]
+                    rows[#rows + 1] = { key = groups[g].label, cells = {
+                        name = groups[g].label .. ' <small>(' .. #members .. ')</small>',
+                        system = link(first.page, first.system), text = table.concat(chips, ' ') } }
+                end
+            else
+                rows[#rows + 1] = row(name, data)
+            end
+        end
+    elseif layout == 'system' then
+        local order, bySystem = bySystemOf()
+        style = 'table'
+        for _, system in ipairs(order) do
+            rows[#rows + 1] = { raw = '|-\n! colspan="3" style="text-align:left" | ' .. system ..
+                ' <small>(' .. #bySystem[system] .. ')</small>' }
+            for _, name in ipairs(bySystem[system]) do rows[#rows + 1] = row(name, data) end
+        end
+    elseif layout == 'summary' then
+        local order, bySystem = bySystemOf()
+        local summary = {}
+        for _, system in ipairs(order) do
+            local top, members = {}, sorted(bySystem[system])
+            for i = 1, math.min(3, #members) do top[#top + 1] = chip(members[i]) end
+            summary[#summary + 1] = { key = system, cells = { name = system,
+                system = tostring(#members), text = table.concat(top, ' ') } }
+        end
+        out[#out + 1] = T.draw(frame, { name = title, caption = title, form = 'table', class = 'wikitable',
+            columns = { { id = 'name', head = 'Category' }, { id = 'system', head = 'Bonuses' },
+                { id = 'text', head = 'Largest' } }, rows = summary })
+        for _, system in ipairs(order) do
+            local detail = {}
+            for _, name in ipairs(bySystem[system]) do detail[#detail + 1] = row(name, data) end
+            out[#out + 1] = T.draw(frame, { name = title .. ' ' .. system, caption = system ..
+                ' (' .. #detail .. ')', form = 'table', class = 'wikitable mw-collapsible mw-collapsed',
+                columns = columns, rows = detail })
+        end
+    elseif layout == 'grid' then
+        local done = {}
+        for _, name in ipairs(names) do
+            local g = groupOf[name]
+            local allItems = g ~= nil
+            if g then
+                for _, one in ipairs(groups[g].bonuses) do
+                    if (data.bonuses[one] or {}).icon ~= 'item' then allItems = false end
+                end
+            end
+            if allItems and #groups[g].bonuses >= 4 then
+                if not done[g] then
+                    done[g] = true
+                    local cells = {}
+                    for _, one in ipairs(sorted(groups[g].bonuses)) do
+                        local item = data.bonuses[one].item or one
+                        cells[#cells + 1] = '<div style="width:96px;text-align:center;padding:4px;' ..
+                            'border:1px solid var(--accent-1);border-radius:3px">[[File:' .. item ..
+                            '.png|40px|link=' .. item .. ']]<br><small>[[' .. item .. ']]<br>' ..
+                            T.text(data.bonuses[one].text or '', {}) .. '</small></div>'
+                    end
+                    out[#out + 1] = '<div style="font-weight:bold;margin-top:0.5em">' .. groups[g].label ..
+                        ' (' .. #cells .. ')</div><div style="display:flex;flex-wrap:wrap;gap:6px">' ..
+                        table.concat(cells) .. '</div>'
+                end
+            else
+                rows[#rows + 1] = row(name, data)
+            end
+        end
+    else
+        for _, name in ipairs(names) do rows[#rows + 1] = row(name, data) end
+    end
+    if layout ~= 'summary' then
+        for _, one in ipairs(added(page, title, seen)) do rows[#rows + 1] = one end
+        for _, one in ipairs(Notes.read(page, 'TableNote').notes) do
+            if mw.text.trim(one.args[1] or '') == title and (one.args.note or '') ~= '' then
+                columns[#columns + 1] = { id = 'note', head = 'Notes' }
+                break
+            end
+        end
+        local drawn = T.draw(frame, { name = title, caption = title, form = style, notes = T.notes(page),
+            class = 'wikitable mw-collapsible', columns = columns, rows = rows })
+        if layout == 'grid' then out[#out + 1] = drawn else table.insert(out, 1, drawn) end
+    end

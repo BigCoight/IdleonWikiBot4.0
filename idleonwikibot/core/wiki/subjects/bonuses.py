@@ -24,6 +24,7 @@ marks and all; the module fills them.
 from __future__ import annotations
 
 import json
+import re
 from collections import defaultdict
 from dataclasses import dataclass
 from functools import cache
@@ -281,6 +282,55 @@ def picture_candidates(source: Source) -> set[str]:
     return found - {""}
 
 
+def _without_twins(
+    grants: list[StatBonusGrant], bonuses: dict[str, dict[str, Any]], names: dict[_Bonus, str]
+) -> list[StatBonusGrant]:
+    """The grants with one of each pair that shows the same name and text.
+
+    A trophy and its gallery replica are two items the formula both reads,
+    named alike and saying the same; a list draws them once.
+    """
+    seen: set[tuple[str, str]] = set()
+    kept = []
+    for grant in grants:
+        bonus = bonuses[names[_identity(grant)]]
+        shown = (bonus.get("item") or names[_identity(grant)], bonus.get("text", ""))
+        if shown in seen:
+            continue
+        seen.add(shown)
+        kept.append(grant)
+    return kept
+
+
+_LEADING_NUMBER = re.compile(r"^\s*[-+]?[\d.,\[\]/ ]+")
+
+
+def _groups(
+    grants: list[StatBonusGrant], bonuses: dict[str, dict[str, Any]], names: dict[_Bonus, str]
+) -> list[dict[str, Any]]:
+    """The stat's terms that read more than one bonus, each with a label.
+
+    A term is one place in the game's formula (``EtcBonuses("2")``: every item
+    whose misc stat is % Drop Rate). The label is the system and the first
+    bonus's text without its number: "Items: % Drop Rate".
+    """
+    by_term: dict[str, list[str]] = defaultdict(list)
+    for grant in grants:
+        name = names[_identity(grant)]
+        if name not in by_term[grant.term]:
+            by_term[grant.term].append(name)
+    out = []
+    for members in by_term.values():
+        if len(members) < 2:
+            continue
+        first = bonuses[members[0]]
+        text = _LEADING_NUMBER.sub("", first.get("text", "")).strip()
+        systems = {bonuses[one]["system"] for one in members}
+        system = first["system"] if len(systems) == 1 else "Items"
+        out.append({"label": f"{system}: {text}" if text else system, "bonuses": members})
+    return out
+
+
 def bonuses_data(source: Source, version: str) -> DataPage:
     """Every bonus by name, and each named stat's list of them."""
     stats = source.repo(StatBonusRepo).as_list
@@ -290,8 +340,9 @@ def bonuses_data(source: Source, version: str) -> DataPage:
     for stat in stats:
         if not stat.name:
             continue
-        listed = list(dict.fromkeys(names[_identity(one)] for one in stat.grants))
-        percent = list(dict.fromkeys(names[_identity(one)] for one in stat.grants if one.percent))
+        kept = _without_twins(stat.grants, bonuses, names)
+        listed = list(dict.fromkeys(names[_identity(one)] for one in kept))
+        percent = list(dict.fromkeys(names[_identity(one)] for one in kept if one.percent))
         lists[stat.name] = {
             "rule": stat.id,
             "bonuses": listed,
@@ -299,6 +350,9 @@ def bonuses_data(source: Source, version: str) -> DataPage:
         }
         if percent:
             lists[stat.name]["percent"] = percent
+        groups = _groups(kept, bonuses, names)
+        if groups:
+            lists[stat.name]["groups"] = groups
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "bonuses": bonuses,
