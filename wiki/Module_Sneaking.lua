@@ -253,10 +253,18 @@ function p.charms(frame)
     local rows = {}
     for _, one in ipairs(data.charms) do
         local chance, source = drops(one.drops, true)
-        local range = charmRange(one)
+        -- The charm's stat by its level (its curve, which the row's box computes),
+        -- or, without one, from level 0 to its limit.
+        local fill
+        if one.curve then
+            fill = { ['{'] = PerLevel.text(one.curve), ['}'] = PerLevel.text(one.curve, 'multi') }
+        else
+            local range = charmRange(one)
+            fill = { ['{'] = range, ['}'] = range and ('(1 + ' .. range .. ' ÷ 100)') }
+        end
         rows[#rows + 1] = { key = one.name, cells = {
             item = icon(one.name, 'Charm '),
-            description = T.text(one.text, { ['{'] = range, ['}'] = range and ('(1 + ' .. range .. ' ÷ 100)') }),
+            description = T.text(one.text, fill),
             drop = chance, source = source,
         } }
     end
@@ -294,7 +302,7 @@ function p.gems(frame)
     local order = {}
     for rank in pairs(ranks) do order[#order + 1] = rank end
     table.sort(order)
-    rows[1] = { raw = '!Item!!{{Tooltip|Max values before multipliers are applied|Description}}!!Drop Rate!!Source' }
+    rows[1] = { raw = '!Item!!{{Tooltip|Values before multipliers are applied|Description}}!!Drop Rate!!Source' }
     for _, rank in ipairs(order) do
         rows[#rows + 1] = { raw = "!colspan='100%'|Unlock [[#Sneak Mastery|Sneak Mastery]] from [[The Rift]] and reach Rank " ..
             (ROMAN[rank] or whole(rank)) .. ' to unlock these gems' }

@@ -43,6 +43,8 @@ CASES = [
     (curve("decay", x1=20, x2=350, offset=-1), "value", "{20 × (level − 1) ÷ (350 + level − 1)}"),
     (curve("add", per=2, offset=-1), "value", "{2 per (level − 1)}"),
     (curve("add", per=7.5, base=42.5, round="down"), "value", "{⌊42.5 + 7.5 per level⌋}"),
+    (curve("charm", x1=20, x2=1000), "value",
+     "{min(20 + 1000 × level ÷ (50 + level), 1000) + 1000 × level ÷ (900 + level)}"),
 ]
 
 

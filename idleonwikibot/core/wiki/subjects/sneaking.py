@@ -224,6 +224,8 @@ def sneaking_data(source: Source, version: str) -> DataPage:
                 # From level 0 to its limit, by the game's ItemStat.
                 "low": min(one.base_value, one.growth) if rules else None,
                 "high": 2 * one.growth if rules else None,
+                **({"curve": drawn} if one.bonus_curve is not None
+                   and (drawn := fitted_curve(one.bonus_curve)) is not None else {}),
                 "drops": drops.get(key, []),
             }
             for key, one in items

@@ -111,6 +111,11 @@ local function expression(curve, scale, lead)
         return (x1 < 0 and '−' or '') .. decay
     elseif kind == 'power' then
         return figure(curve.per) .. '^' .. counter
+    elseif kind == 'charm' then
+        -- A Sneaking charm's stat: a decay capped at x2, and a slower one past it.
+        local x1, x2 = figure(curve.x1 * scale), figure(curve.x2 * scale)
+        return 'min(' .. x1 .. ' + ' .. x2 .. ' × ' .. counter .. ' ÷ (50 + ' .. term .. '), ' .. x2 .. ') + ' ..
+            x2 .. ' × ' .. counter .. ' ÷ (900 + ' .. term .. ')'
     elseif kind == 'double' then
         return figure(curve.per * scale) .. ' × ' .. counter .. ' × 2^⌊' .. counter .. ' ÷ ' .. figure(curve.every) .. '⌋'
     elseif kind == 'cheaper' then

@@ -253,6 +253,7 @@ CURVES: dict[str, tuple[str, ...]] = {
     "power": ("per",),
     "intervalAdd": ("x1", "x2"),
     "addRising": ("x1", "x2"),
+    "charm": ("x1", "x2"),
 }
 
 #: The game's ``addDECAY`` is ``per`` a level up to this level, and slows after it.
@@ -340,7 +341,7 @@ def fitted_curve(found: Any) -> dict[str, Any] | None:
 
 
 def _fitted(found: Any) -> dict[str, Any]:
-    if found.kind in ("intervalAdd", "decayMulti", "addRising"):
+    if found.kind in ("intervalAdd", "decayMulti", "addRising", "charm"):
         return curve(found.kind, x1=found.x1, x2=found.x2)
     if found.kind == "addDecay":
         return curve("addDecay", per=found.per)
@@ -423,6 +424,10 @@ def _expression(one: dict[str, Any], scale: float = 1, lead: float = 0) -> str:
         return f"−{decay}" if x1 < 0 else decay
     if kind == "power":
         return f"{n(one['per'])}^{counter}"
+    if kind == "charm":
+        x1, x2 = one["x1"] * scale, one["x2"] * scale
+        return (f"min({n(x1)} + {n(x2)} × {counter} ÷ (50 + {term}), {n(x2)}) + "
+                f"{n(x2)} × {counter} ÷ (900 + {term})")
     if kind == "double":
         return f"{n(one['per'] * scale)} × {counter} × 2^⌊{counter} ÷ {n(one['every'])}⌋"
     if kind == "cheaper":

@@ -96,7 +96,7 @@ class System:
     #: ``}``), and what ``{`` reads there instead (its ``+``).
     mark: str = "{"
     brace: str = ""
-    #: Where ``mark`` and ``brace`` hold for some rows only: ``field=value``.
+    #: Where ``mark``, ``brace`` and ``counter`` hold for some rows only: ``field=value``.
     mark_where: str = ""
     #: The row's curve for ``$`` where its screen computes one from the level
     #: (``dollar_curve``, from the system's fill repository).
@@ -239,6 +239,17 @@ def _fill_curves(source: Source, repository: str, row: dict[str, Any], at: int,
     return out
 
 
+def _counter(system: System, row: dict[str, Any], slot: int | None) -> str:
+    """What the row's curve grows with: the system's counter, on the rows
+    ``mark_where`` names where it names some, else the level."""
+    if system.counter == "level":
+        return "level"
+    field, _, value = system.mark_where.partition("=")
+    if system.mark_where and str(_field(row, field, slot)) != value:
+        return "level"
+    return system.counter
+
+
 def _curve(system: System, row: dict[str, Any], slot: int | None,
            source: Source | None = None, text: str = "") -> dict[str, Any] | None:
     """The row's per-level curve: a scaling, or a number a level.
@@ -260,8 +271,8 @@ def _curve(system: System, row: dict[str, Any], slot: int | None,
     # The repository's own curve for the row (``BonusCurved.bonus_curve``).
     if isinstance(found, dict) and "kind" in found:
         held = fitted_curve(LevelCurve.model_validate(found))
-        if held is not None and system.counter != "level":
-            held["counter"] = system.counter
+        if held is not None and _counter(system, row, slot) != "level":
+            held["counter"] = _counter(system, row, slot)
         if held is not None and system.offset:
             held["offset"] = system.offset
         return held
@@ -278,8 +289,8 @@ def _curve(system: System, row: dict[str, Any], slot: int | None,
             made = curve("intervalAdd", x1=x1, x2=x2)
     else:
         return None
-    if made is not None and system.counter != "level":
-        made["counter"] = system.counter
+    if made is not None and _counter(system, row, slot) != "level":
+        made["counter"] = _counter(system, row, slot)
     return made
 
 

@@ -53,9 +53,10 @@ class LevelCurve(Model):
     / every)``), ``decay`` (``base + x1 * level / (x2 + level)``), ``power``
     (``per^level``), or one of the game's own scalings: ``decayMulti`` (``1 +
     x1 * level / (x2 + level)``), ``intervalAdd`` (``x1 + floor(level / x2)``),
-    ``addDecay`` (``per`` a level, slowing past level 50,000) and ``addRising``
+    ``addDecay`` (``per`` a level, slowing past level 50,000), ``addRising``
     (the game's ``add`` with an ``x2``: ``x1 * level + x2 * level * (level + 1)
-    / 2``).
+    / 2``) and ``charm`` (a Sneaking charm's ``ItemStat``: ``min(x1 + x2 *
+    level / (50 + level), x2) + x2 * level / (900 + level)``).
 
     A repository holds a bonus's curve as one of these (``bonus_curve``), built
     from the game's formula columns, so every page reads the same curve.
@@ -86,6 +87,8 @@ class LevelCurve(Model):
             return evaluate("addDECAY", self.per, 0, level)
         if self.kind == "addRising":
             return evaluate("add", self.x1, self.x2, level)
+        if self.kind == "charm":
+            return min(self.x1 + self.x2 * level / (50 + level), self.x2) + self.x2 * level / (900 + level)
         if self.kind == "cheaper":
             return 100 * (1 - 1 / (1 + self.per * level / 100))
         if self.kind == "ceil":
