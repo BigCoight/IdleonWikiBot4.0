@@ -1,0 +1,22 @@
+# W32 residue: what the bonus lists leave open
+
+Items the bonus lists leave open. Each names what reopens it and who acts.
+
+## The repositories should store each bonus's curve
+
+`Module:Bonuses/data.json` draws a row's level calculator from a curve. Where
+the repository holds only the pieces (a per-level number, a base, a rule the
+game applies to them), `core/wiki/subjects/bonuses.py` puts them together. The
+curve is game data and belongs on the repository row, as `Scaling` or a curve
+field, so every subject reads one value. Owner: the Architect (repositories).
+
+| Repository | What the game does with it | Read in the bundle |
+| --- | --- | --- |
+| `WorshipPrayerRepo` | bonus `round(PrayerInfo[i][3] × max(1, 1 + (level − 1)/10))`; the curse the same over `[4]`, which the model calls `curse_quantity_per_level` though it is the curse's base | `prayersReal` |
+| `SpelunkingUpgradeRepo` | `SpelunkUpg[t][4] × level` | `Spelunk("ShopUpgBonus")` |
+| `JarCollectibleRepo` | `level × HolesInfo[67][t]`'s second field `× (1 + LegendPTS_bonus(29)/100)` | `Holes2("JarCollectibleBonus")` |
+| `ZenithMarketUpgradeRepo` | `floor(ZenithMarket[t][4] × level)` | `Spelunk("ZenithMarketBonus")` |
+| `RoyalStatueRepo` | `base + per × (level − 1)`, its `}` one plus that over 100 | `subjects/royal_guardian.py` `_multiplier` |
+| `ExoticMarketUpgradeRepo` | `bonusValue` a level, or `bonusValue × level ÷ (EXOTIC_HALF + level)` where `diminishing` is 1 | `subjects/farming.py` `exotic_curve` |
+| `ArcadeBonusRepo` | its `scaling` read as `add`, `decay` or `intervalAdd`, any other kind none | `subjects/arcade.py` `_arcade_curve` |
+| `FarmingLandRankUpgradeRepo` | the value a level, or `most × value × level ÷ (half + level)` | `curve_most`, `curve_half` |

@@ -178,3 +178,14 @@ def test_a_place_carries_its_kind_and_a_single_worlds_icon(page: dict[str, Any])
     assert "icon" not in worlds["Worlds 1–6"]
     # A view keeps only the places its own rows count in.
     assert all(one["bonuses"] for one in page["stats"]["Boss Damage"].get("places", []))
+
+
+def test_a_prayer_grows_a_tenth_of_its_base_a_level(page: dict[str, Any]) -> None:
+    # prayersReal: round(PrayerInfo[i][3 + slot] * max(1, 1 + (level - 1) / 10)).
+    prayers = [one for one in page["bonuses"].values() if one.get("system") == "Prayers"]
+    assert prayers and all(one.get("curve", {}).get("kind") == "add" for one in prayers)
+
+
+def test_a_family_bonus_and_a_legend_talent_carry_their_curves(page: dict[str, Any]) -> None:
+    assert page["bonuses"]["Thanatos's Teachings"]["curve"] == {"kind": "add", "per": 200}
+    assert "curve" in page["bonuses"]["Death Bringer Family Bonus"]

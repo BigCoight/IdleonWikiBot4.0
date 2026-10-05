@@ -220,6 +220,7 @@ family = "World 2"
 repository = "FountainUpgradeRepo"
 system = "Fountain"
 page = "The Caverns"
+curve = "bonusPerLevel"
 family = "World 5"
 
 [[system]]
@@ -247,6 +248,7 @@ family = "World 7"
 repository = "SpelunkingUpgradeRepo"
 system = "Spelunking Shop"
 page = "Spelunking"
+curve = "bonusPerLevel"
 family = "World 7"
 
 [[system]]
@@ -268,6 +270,7 @@ repository = "JarCollectibleRepo"
 system = "Jar Collectibles"
 page = "The Caverns/Underground Overgrowth"
 case = "title"
+curve = "bonusPerLevel"
 picture = "{name}.png"
 family = "World 5"
 
@@ -311,12 +314,14 @@ family = "World 6"
 repository = "SushiStationUpgradeRepo"
 system = "Sushi Station"
 page = "Sushi Station"
+curve = "bonusPerLevel"
 family = "World 7"
 
 [[system]]
 repository = "LegendTalentRepo"
 system = "Legend Talents"
 page = "Legend Talents"
+curve = "bonusValue"
 picture = "{name}.png"
 family = "Talents"
 
@@ -399,6 +404,7 @@ system = "Family Bonuses"
 page = "Family bonus"
 name = "{name} Family Bonus"
 case = "title"
+curve = "familyScaling"
 family = "Talents"
 
 [[system]]
@@ -433,12 +439,14 @@ family = "Equipment"
 repository = "CosmoUpgradeRepo"
 system = "Cosmo Upgrades"
 page = "The Caverns"
+curve = "bonusPerLevel"
 family = "World 5"
 
 [[system]]
 repository = "CoveUpgradeRepo"
 system = "Cove"
 page = "The Caverns"
+curve = "bonusPerLevel"
 family = "World 5"
 
 [[system]]
@@ -452,6 +460,7 @@ family = "World 5"
 repository = "MineheadUpgradeRepo"
 system = "Minehead"
 page = "Minehead"
+curve = "bonusPerLevel"
 family = "World 7"
 
 [[system]]
@@ -540,6 +549,7 @@ family = "World 6"
 repository = "ZenithMarketUpgradeRepo"
 system = "Zenith Market"
 page = "Zenith Market"
+curve = "bonusPerLevel"
 family = "World 7"
 
 [[system]]
@@ -614,6 +624,7 @@ repository = "DancingCoralUpgradeRepo"
 system = "Dancing Coral"
 page = "Coral Reef"
 name = "Dancing Coral"
+curve = "bonusPerLevel"
 family = "World 7"
 
 [[system]]
@@ -712,4 +723,5 @@ repository = "BreedingPetRepo"
 system = "Shiny Pets"
 page = "Breeding"
 name = "Shiny {displayName}"
+curve = "shinyBonus.perLevel"
 family = "World 4"

@@ -26,11 +26,13 @@ from __future__ import annotations
 import json
 import re
 from collections import defaultdict
+from collections.abc import Callable
 from dataclasses import dataclass
 from functools import cache
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects.farming import exotic_curve
 from idleonwikibot.core.wiki.subjects.shared import (
     JSON_MODEL,
     NOTICE,
@@ -157,11 +159,61 @@ def wiki_pictures() -> frozenset[str]:
     return frozenset(str(one) for one in load("bonus_pictures").get("files", []))
 
 
+def _number(value: Any) -> float | None:
+    return float(value) if isinstance(value, int | float) and not isinstance(value, bool) else None
+
+
+def _prayer_curve(row: dict[str, Any], slot: int | None) -> dict[str, Any] | None:
+    """A prayer's bonus (slot 0) or curse (slot 1): ``round(q × max(1, 1 + (level − 1)/10))``
+    over ``PrayerInfo[i][3 + slot]`` (``prayersReal``): ``0.9q + q/10`` a level."""
+    q = _number(row.get("curseQuantityPerLevel" if slot == 1 else "baseQuantity"))
+    return curve("add", per=round(q / 10, 10), base=round(q * 0.9, 10)) if q else None
+
+
+def _exotic_curve(row: dict[str, Any], slot: int | None) -> dict[str, Any] | None:
+    """An Exotic Market upgrade, as ``Module:Farming`` draws it (``exotic_curve``)."""
+    value = _number(row.get("bonusValue"))
+    return exotic_curve(value, row.get("diminishing") == 1) if value else None
+
+
+def _land_rank_curve(row: dict[str, Any], slot: int | None) -> dict[str, Any] | None:
+    """A land rank upgrade: the value a level, or ``most × value × level ÷ (half + level)``
+    where the game's code gives the curve (``core.extract.farming_rules``)."""
+    value, most, half = (_number(row.get(key)) for key in ("value", "curveMost", "curveHalf"))
+    if not value:
+        return None
+    if most is None or half is None:
+        return curve("add", per=value)
+    return curve("decay", x1=round(most * value, 10), x2=half)
+
+
+def _statue_curve(row: dict[str, Any], slot: int | None) -> dict[str, Any] | None:
+    """A royal statue's ``base + per × (level − 1)``; its ``}`` is one plus that over 100."""
+    base, per = _number(row.get("baseBonus")), _number(row.get("bonusPerLevel"))
+    if base is None or not per:
+        return None
+    return curve("add", per=per, base=round(base - per, 10))
+
+
+#: The systems whose curve is the game's rule over several fields of the row.
+#: Each belongs on the repository as one field; until then it is put together
+#: here, once (`.claude`-side residue lists them).
+CURVE_RULES: dict[str, Callable[[dict[str, Any], int | None], dict[str, Any] | None]] = {
+    "WorshipPrayerRepo": _prayer_curve,
+    "ExoticMarketUpgradeRepo": _exotic_curve,
+    "FarmingLandRankUpgradeRepo": _land_rank_curve,
+    "RoyalStatueRepo": _statue_curve,
+}
+
+
 def _curve(system: System, row: dict[str, Any], slot: int | None) -> dict[str, Any] | None:
     """The row's per-level curve: a scaling, or a number a level.
 
     ``a,b`` picks the path by the slot (a talent's first or second scaling).
     """
+    rule = CURVE_RULES.get(system.repository)
+    if rule is not None:
+        return rule(row, slot)
     paths = [one.strip() for one in system.curve.split(",") if one.strip()]
     if not paths:
         return None

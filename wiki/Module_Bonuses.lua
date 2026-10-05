@@ -74,7 +74,11 @@ end
 local function textCell(bonus)
     if not bonus.text or bonus.text == '' then return '&mdash;' end
     local fill = {}
-    if bonus.curve then fill['{'] = PerLevel.text(bonus.curve) end
+    -- The game fills `{` with the bonus and `}` with one plus it over 100.
+    if bonus.curve then
+        fill['{'] = PerLevel.text(bonus.curve)
+        fill['}'] = PerLevel.text(bonus.curve, 'multi')
+    end
     local text = T.withoutTotals(bonus.text)
     -- `[` is a golden food's amount, which T.text does not take as a mark.
     if bonus.amount then text = text:gsub('%[', function() return T.amount(bonus.amount) end) end
