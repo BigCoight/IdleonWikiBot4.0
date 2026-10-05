@@ -195,5 +195,319 @@
    "curseValue": 20.0,
    "maxLevel": 30
   }
+ ],
+ "totems": [
+  {
+   "area": "Forest Outskirts",
+   "level": 1.0,
+   "charge": 25.0,
+   "soul": "Forest Soul"
+  },
+  {
+   "area": "Up Up Down Down",
+   "level": 10.0,
+   "charge": 40.0,
+   "soul": "Dune Soul"
+  },
+  {
+   "area": "The Roots",
+   "level": 30.0,
+   "charge": 60.0,
+   "soul": "Rooted Soul"
+  },
+  {
+   "area": "Rollin' Tundra",
+   "level": 40.0,
+   "charge": 90.0,
+   "soul": "Frigid Soul"
+  },
+  {
+   "area": "Mountainous Deugh",
+   "level": 50.0,
+   "charge": 120.0,
+   "soul": "Squishy Soul"
+  },
+  {
+   "area": "OJ Bay",
+   "level": 60.0,
+   "charge": 250.0,
+   "soul": "Oozie Soul"
+  },
+  {
+   "area": "Above the Clouds",
+   "level": 80.0,
+   "charge": 500.0,
+   "soul": "Breezy Soul"
+  },
+  {
+   "area": "Puffpuff Overpass",
+   "level": 100.0,
+   "charge": 1000.0,
+   "soul": "Deepsea Soul"
+  }
+ ],
+ "towers": [
+  {
+   "name": "Pulse Mage",
+   "text": "Zaps a single nearby monster. @ Has fast speed, and low damage. ",
+   "materials": [
+    "Redox Salts"
+   ],
+   "traits": [
+    {
+     "text": "+{% chance to multi hit",
+     "value": 25
+    },
+    {
+     "text": "Hits push back Non Gigao enemies by +{ pixels",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "name": "Fireball Lobber",
+   "text": "Lobs exploding fireballs. @ Has medium speed, and medium damage. ",
+   "materials": [
+    "Redox Salts"
+   ],
+   "traits": [
+    {
+     "text": "+{% chance to throw 2 fireballs",
+     "value": 15
+    },
+    {
+     "text": "+{% bigger Explosion radius",
+     "value": 25
+    }
+   ]
+  },
+  {
+   "name": "Boulder Roller",
+   "text": "Rolls a boulder forward. @ Has slow speed, and medium damage, but reliably hits multiple enemies. ",
+   "materials": [
+    "Explosive Salts"
+   ],
+   "traits": [
+    {
+     "text": "Boulders travel +{% farther",
+     "value": 50
+    },
+    {
+     "text": "Boulders can hit +{ more enemies",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "name": "Frozone Malone",
+   "text": "Casts a wave of freezing snow. @ Has slow speed, but can stack it's effect with other Freeze Towers. ",
+   "materials": [
+    "Explosive Salts"
+   ],
+   "traits": [
+    {
+     "text": "Freezing effect slows enemies +{% more",
+     "value": 15
+    },
+    {
+     "text": "Monsters stay frozen +{ seconds longer",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "name": "Stormcaller",
+   "text": "Smites enemies with lightning @ Has super slow speed, but high damage. ",
+   "materials": [
+    "Spontaneity Salts"
+   ],
+   "traits": [
+    {
+     "text": "+{% dmg to monsters below 60% HP",
+     "value": 200
+    },
+    {
+     "text": "All towers in range gain +{% crit chance",
+     "value": 20
+    }
+   ]
+  },
+  {
+   "name": "Party Starter",
+   "text": "Confetti! @ Has no function other than its Trait Boosts. ",
+   "materials": [
+    "Spontaneity Salts"
+   ],
+   "traits": [
+    {
+     "text": "Other towers in range get +{% speed",
+     "value": 25
+    },
+    {
+     "text": "All towers in entire map get +{% dmg",
+     "value": 15
+    }
+   ]
+  },
+  {
+   "name": "Kraken Cosplayer",
+   "text": "Summons eyeball defenders. @ Has slow speed, and just keeps monsters away. ",
+   "materials": [
+    "Dioxide Synthesis"
+   ],
+   "traits": [
+    {
+     "text": "+{ max Underlings from this tower",
+     "value": 1
+    },
+    {
+     "text": "Underlings push mobs back +{% farther",
+     "value": 25
+    }
+   ]
+  },
+  {
+   "name": "Poisonic Elder",
+   "text": "Poisons enemies. @ Has slow speed, but great AoE for hitting large crowds of mobs. ",
+   "materials": [
+    "Purple Salt"
+   ],
+   "traits": [
+    {
+     "text": "Poison clouds last +{ seconds longer",
+     "value": 5
+    },
+    {
+     "text": "Clouds hit monsters +{% more often",
+     "value": 30
+    }
+   ]
+  },
+  {
+   "name": "Voidinator",
+   "text": "Casts a wave of null and void, removing enemy colours. ",
+   "materials": [
+    "Nullo Salt"
+   ],
+   "traits": [
+    {
+     "text": "+{% chance on cast for fast cooldown",
+     "value": 25
+    },
+    {
+     "text": "All towers in entire map get +{% dmg",
+     "value": 20
+    }
+   ]
+  }
+ ],
+ "ranks": [
+  {
+   "number": 0,
+   "name": null,
+   "health": 1.0
+  },
+  {
+   "number": 1,
+   "name": null,
+   "health": 3.3
+  },
+  {
+   "number": 2,
+   "name": null,
+   "health": 12.96
+  },
+  {
+   "number": 3,
+   "name": null,
+   "health": 59.31899999999999
+  },
+  {
+   "number": 4,
+   "name": null,
+   "health": 311.16960000000006
+  },
+  {
+   "number": 5,
+   "name": null,
+   "health": 1845.28125
+  },
+  {
+   "number": 6,
+   "name": null,
+   "health": 12230.590463999997
+  },
+  {
+   "number": 7,
+   "name": null,
+   "health": 89741.06778509995
+  },
+  {
+   "number": 8,
+   "name": null,
+   "health": 723019.6133913604
+  },
+  {
+   "number": 9,
+   "name": null,
+   "health": 6351461.955384049
+  },
+  {
+   "number": 10,
+   "name": null,
+   "health": 60466176.0
+  },
+  {
+   "number": 11,
+   "name": null,
+   "health": 620506083.8855281
+  },
+  {
+   "number": 12,
+   "name": null,
+   "health": 6831675453.247421
+  },
+  {
+   "number": 13,
+   "name": null,
+   "health": 80359676467.1635
+  },
+  {
+   "number": 14,
+   "name": null,
+   "health": 1006131972417.9158
+  },
+  {
+   "number": 15,
+   "name": null,
+   "health": 13363461010158.062
+  },
+  {
+   "number": 16,
+   "name": null,
+   "health": 187721338875244.5
+  }
+ ],
+ "sizes": [
+  {
+   "number": 1,
+   "name": "Zoomo",
+   "health": 0.3333333333333333
+  },
+  {
+   "number": 2,
+   "name": "Normo",
+   "health": 1.0
+  },
+  {
+   "number": 3,
+   "name": "Largo",
+   "health": 3.0
+  },
+  {
+   "number": 4,
+   "name": "Gigao",
+   "health": 9.0
+  }
  ]
 }

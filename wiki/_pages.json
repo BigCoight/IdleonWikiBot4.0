@@ -1338,5 +1338,13 @@
  {
   "file": "Template_BonusModifiers.wiki",
   "title": "Template:BonusModifiers"
+ },
+ {
+  "file": "Module_BirthdayCard.lua",
+  "title": "Module:BirthdayCard"
+ },
+ {
+  "file": "Module_RoyalGuardian.lua",
+  "title": "Module:RoyalGuardian"
  }
 ]

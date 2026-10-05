@@ -221,5 +221,289 @@
    "baseCost": 20,
    "costIncrease": 80
   }
+ ],
+ "tasks": [
+  {
+   "name": "Defeat Monsters",
+   "objective": 300,
+   "gp": 10,
+   "kind": "daily"
+  },
+  {
+   "name": "W1 Daily Task",
+   "objective": 1,
+   "gp": 10,
+   "kind": "daily"
+  },
+  {
+   "name": "W2 Daily Task",
+   "objective": 1,
+   "gp": 10,
+   "kind": "daily"
+  },
+  {
+   "name": "Defeat any Boss",
+   "objective": 20,
+   "gp": 30,
+   "kind": "weekly"
+  },
+  {
+   "name": "Claim 5+ Hour AFK gain",
+   "objective": 35,
+   "gp": 30,
+   "kind": "weekly"
+  },
+  {
+   "name": "Claim Guild Points",
+   "objective": 250,
+   "gp": 30,
+   "kind": "weekly"
+  },
+  {
+   "name": "Choppin Minigame Score",
+   "objective": 20,
+   "gp": 10,
+   "kind": "daily"
+  },
+  {
+   "name": "Pick up Item Drops",
+   "objective": 300,
+   "gp": 10,
+   "kind": "daily"
+  },
+  {
+   "name": "Play W1 Colosseum",
+   "objective": 1,
+   "gp": 10,
+   "kind": "daily"
+  },
+  {
+   "name": "Play W2 Colosseum",
+   "objective": 1,
+   "gp": 10,
+   "kind": "daily"
+  },
+  {
+   "name": "Defeat a World Boss",
+   "objective": 1,
+   "gp": 10,
+   "kind": "daily"
+  },
+  {
+   "name": "Fishing Minigame Score",
+   "objective": 4,
+   "gp": 10,
+   "kind": "daily"
+  },
+  {
+   "name": "Sign Post Office Order",
+   "objective": 1,
+   "gp": 10,
+   "kind": "daily"
+  },
+  {
+   "name": "Catching Minigame Score",
+   "objective": 11,
+   "gp": 10,
+   "kind": "daily"
+  },
+  {
+   "name": "Mining Minigame Score",
+   "objective": 5,
+   "gp": 10,
+   "kind": "daily"
+  },
+  {
+   "name": "Play Party Dungeon",
+   "objective": 1,
+   "gp": 10,
+   "kind": "daily"
+  },
+  {
+   "name": "Collect Cards",
+   "objective": 25,
+   "gp": 30,
+   "kind": "weekly"
+  },
+  {
+   "name": "Defeat Crystal Mobs",
+   "objective": 5,
+   "gp": 30,
+   "kind": "weekly"
+  },
+  {
+   "name": "Defeat a Chaotic Boss",
+   "objective": 1,
+   "gp": 30,
+   "kind": "weekly"
+  },
+  {
+   "name": "Play Party Dungeons",
+   "objective": 4,
+   "gp": 30,
+   "kind": "weekly"
+  }
+ ],
+ "giftbox": [
+  {
+   "item": "Ultra Unboxer",
+   "type": "Trophy",
+   "quantity": 1.0,
+   "low": null,
+   "high": null,
+   "chance": 0.002
+  },
+  {
+   "item": "Decent EXP Potion",
+   "type": "Boost Food",
+   "quantity": 400.0,
+   "low": null,
+   "high": null,
+   "chance": 0.0028
+  },
+  {
+   "item": "Average EXP Potion",
+   "type": "Boost Food",
+   "quantity": 400.0,
+   "low": null,
+   "high": null,
+   "chance": 0.1772
+  },
+  {
+   "item": "Gem",
+   "type": "Gem",
+   "quantity": 25.0,
+   "low": null,
+   "high": null,
+   "chance": 0.128
+  },
+  {
+   "item": "Gem",
+   "type": "Gem",
+   "quantity": 69.0,
+   "low": null,
+   "high": null,
+   "chance": 0.012
+  },
+  {
+   "item": "Armor Upgrade Stone C",
+   "type": "Upgrade",
+   "quantity": 1.0,
+   "low": null,
+   "high": null,
+   "chance": 0.088
+  },
+  {
+   "item": "Weapon Upgrade Stone II",
+   "type": "Upgrade",
+   "quantity": 3.0,
+   "low": null,
+   "high": null,
+   "chance": 0.07
+  },
+  {
+   "item": "Armor Upgrade Stone II",
+   "type": "Upgrade",
+   "quantity": 4.0,
+   "low": null,
+   "high": null,
+   "chance": 0.07
+  },
+  {
+   "item": "Premium LUK Stone",
+   "type": "Upgrade",
+   "quantity": 1.0,
+   "low": null,
+   "high": null,
+   "chance": 0.003
+  },
+  {
+   "item": "Warped Helmet Upgrade Stone",
+   "type": "Upgrade",
+   "quantity": 1.0,
+   "low": null,
+   "high": null,
+   "chance": 0.022
+  },
+  {
+   "item": "Warped Weapon Upgrade Stone",
+   "type": "Upgrade",
+   "quantity": 1.0,
+   "low": null,
+   "high": null,
+   "chance": 0.025
+  },
+  {
+   "item": "Small Experience Balloon",
+   "type": "Exp Balloon",
+   "quantity": null,
+   "low": 1.0,
+   "high": 4.0,
+   "chance": 0.08
+  },
+  {
+   "item": "Medium Experience Balloon",
+   "type": "Exp Balloon",
+   "quantity": null,
+   "low": 1.0,
+   "high": 3.0,
+   "chance": 0.05
+  },
+  {
+   "item": "Large Experience Balloon",
+   "type": "Exp Balloon",
+   "quantity": null,
+   "low": 1.0,
+   "high": 2.0,
+   "chance": 0.02
+  },
+  {
+   "item": "Talent Point Reset Fragment",
+   "type": "Fragment",
+   "quantity": 3.0,
+   "low": null,
+   "high": null,
+   "chance": 0.05
+  },
+  {
+   "item": "12 HR Time Candy",
+   "type": "Time Candy",
+   "quantity": 1.0,
+   "low": null,
+   "high": null,
+   "chance": 0.015
+  },
+  {
+   "item": "4 HR Time Candy",
+   "type": "Time Candy",
+   "quantity": 1.0,
+   "low": null,
+   "high": null,
+   "chance": 0.025
+  },
+  {
+   "item": "2 HR Time Candy",
+   "type": "Time Candy",
+   "quantity": 1.0,
+   "low": null,
+   "high": null,
+   "chance": 0.05
+  },
+  {
+   "item": "1 HR Time Candy",
+   "type": "Time Candy",
+   "quantity": 1.0,
+   "low": null,
+   "high": null,
+   "chance": 0.084
+  },
+  {
+   "item": "Gem",
+   "type": "Gem",
+   "quantity": 25.0,
+   "low": null,
+   "high": null,
+   "chance": 0.026
+  }
  ]
 }

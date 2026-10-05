@@ -365,5 +365,399 @@
    "rank": 90,
    "icon": "Dung_Rank90"
   }
+ ],
+ "party": [
+  {
+   "size": 1,
+   "multiplier": 1.0
+  },
+  {
+   "size": 2,
+   "multiplier": 0.7071067811865476
+  },
+  {
+   "size": 3,
+   "multiplier": 0.5773502691896257
+  },
+  {
+   "size": 4,
+   "multiplier": 0.5
+  },
+  {
+   "size": 5,
+   "multiplier": 0.4472135954999579
+  },
+  {
+   "size": 6,
+   "multiplier": 0.408248290463863
+  },
+  {
+   "size": 7,
+   "multiplier": 0.3779644730092272
+  },
+  {
+   "size": 8,
+   "multiplier": 0.3535533905932738
+  },
+  {
+   "size": 9,
+   "multiplier": 0.3333333333333333
+  },
+  {
+   "size": 10,
+   "multiplier": 0.31622776601683794
+  }
+ ],
+ "traits": [
+  {
+   "set": "Beginner Traits",
+   "rank": 5,
+   "traits": [
+    "+5 Max HP",
+    "+3 Base Damage",
+    "+5 Max MP"
+   ]
+  },
+  {
+   "set": "Kinda Cool Traits",
+   "rank": 10,
+   "traits": [
+    "Start each dungeon run with 2 grey RNG items",
+    "Start each dungeon run with 1 green RNG item",
+    "50% to start each dungeon run with 1 blue RNG item"
+   ]
+  },
+  {
+   "set": "Strategery Traits",
+   "rank": 15,
+   "traits": [
+    "Each grey RNG item also gives +1% drop chance",
+    "Each green RNG items also gives +1 base dmg",
+    "Each Blue RNG item also gives +3 base mana",
+    "Each purple RNG item also gives +5 base dmg"
+   ]
+  },
+  {
+   "set": "Da Cred Traits",
+   "rank": 20,
+   "traits": [
+    "Dungeon Credits drop +30% more often from mobs and bosses",
+    "Dungeon Flurbos, the pink ones, drop +30% more often from mobs and bosses"
+   ]
+  },
+  {
+   "set": "Drop Drip Traits",
+   "rank": 25,
+   "traits": [
+    "Enhancers drop from mobs instead of equipment 25% more often",
+    "Equipment drop from mobs instead of enhancers 25% more often",
+    "Weapons drop instead of armor ~ jewelry 25% more often",
+    "Armor ~ jewelry drop instead of weapons 25% more often"
+   ]
+  },
+  {
+   "set": "Cash Money Traits",
+   "rank": 30,
+   "traits": [
+    "Shop prices of Equipment scales up 30% slower",
+    "Shop prices of enhancers scales up 40% slower",
+    "Shop prices of RNG items scale up 15% slower"
+   ]
+  },
+  {
+   "set": "ChOiIiCe Traits",
+   "rank": 35,
+   "traits": [
+    "RNG items from shops sometimes have +1 choices",
+    "RNG items from anywhere but shops sometimes have +1 choices",
+    "Higher rarity RNG items, aka green or better, are 25% more likely"
+   ]
+  },
+  {
+   "set": "Royale Traits",
+   "rank": 40,
+   "traits": [
+    "100% chance to start each dungeon with 1 purple RNG item of 4 choices.",
+    "Start each dungeon with 2 green, 2 grey, and 2 blue RNG item"
+   ]
+  },
+  {
+   "set": "Endothelium Traits",
+   "rank": 50,
+   "traits": [
+    "Max HP is 2, mobs deal 1 dmg, but you start with 5 Blue RNG items.",
+    "Buying RNG items from shop gives 2 instead of 1, but only 40% of the time.",
+    "Max MP is 1. Also +150% basic attack spd and start with 1 purple RNG item of 4 choices",
+    "Each RNG item gives +1% Dungeon Credits (Other Endothelium Traits give this bonus too!)"
+   ]
+  }
+ ],
+ "shop": [
+  {
+   "id": "Key0",
+   "item": "Key0",
+   "name": "Mini Keychain",
+   "description": "Gives you a random Tier 1 Keychain, equipped in the Specials tab. Click the arrow below your equipment!",
+   "cost": 50,
+   "afterPrevious": false
+  },
+  {
+   "id": "Key1",
+   "item": "Forest Villa Key",
+   "name": "Average Keychain",
+   "description": "Gives you a random Tier 2 Keychain. The balloon animal keychain is my favorite!",
+   "cost": 500,
+   "afterPrevious": false
+  },
+  {
+   "id": "Key2",
+   "item": "Efaunt's Tomb Key",
+   "name": "Deluxe Keychain",
+   "description": "Gives you a random Tier 3 Keychain. Good luck, hope you get the one you want!",
+   "cost": 3000,
+   "afterPrevious": false
+  },
+  {
+   "id": "Key3",
+   "item": "Chizoar's Cavern Key",
+   "name": "No Keychain",
+   "description": "There's nothing here, and won't be for many many months. Don't buy this, you'll get no keychain!",
+   "cost": 1000000,
+   "afterPrevious": false
+  },
+  {
+   "id": "TalentBook1",
+   "item": "Special Talent Book",
+   "name": "Supersource Talent",
+   "description": "Gives you this star talent book with random Max Lv between 1 and 100.",
+   "cost": 15,
+   "afterPrevious": false
+  },
+  {
+   "id": "TalentBook1",
+   "item": "Special Talent Book",
+   "name": "Dungeonic Damage Talent",
+   "description": "Gives you this star talent book with random Max Lv between 1 and 100.",
+   "cost": 50,
+   "afterPrevious": true
+  },
+  {
+   "id": "TalentBook1",
+   "item": "Special Talent Book",
+   "name": "Milkyway Candies Talent",
+   "description": "Gives you this star talent book with random Max Lv between 1 and 100.",
+   "cost": 80,
+   "afterPrevious": true
+  },
+  {
+   "id": "TalentBook1",
+   "item": "Special Talent Book",
+   "name": "Action Frenzy Talent",
+   "description": "Gives you this star talent book with random Max Lv between 1 and 100.",
+   "cost": 200,
+   "afterPrevious": true
+  },
+  {
+   "id": "TalentBook1",
+   "item": "Special Talent Book",
+   "name": "Mega Crit Talent",
+   "description": "Gives you this star talent book with random Max Lv between 1 and 100.",
+   "cost": 400,
+   "afterPrevious": true
+  },
+  {
+   "id": "EquipmentPendant19",
+   "item": "Cedar Pendant",
+   "name": "Cedar Pendant",
+   "description": "This pendant requires Class lv. 20 to equip, and provides good accuracy.",
+   "cost": 30,
+   "afterPrevious": false
+  },
+  {
+   "id": "EquipmentPendant20",
+   "item": "Fishhead Pendant",
+   "name": "Fishhead Pendant",
+   "description": "This pendant requires Class lv. 40 to equip, and draws in fish like no other.",
+   "cost": 125,
+   "afterPrevious": true
+  },
+  {
+   "id": "EquipmentPendant21",
+   "item": "Deathly Cluster Pendant",
+   "name": "Deathly Cluster Pendant",
+   "description": "This pendant requires Class lv. 80 to equip, and it reeks of both life and death.",
+   "cost": 600,
+   "afterPrevious": true
+  },
+  {
+   "id": "EquipmentPendant22",
+   "item": "Hallowed Tail Pendant",
+   "name": "Hallowed Tail Pendant",
+   "description": "This pendant requires Class lv. 110 to equip, and monsters nearby shudder at the sight of it.",
+   "cost": 2500,
+   "afterPrevious": true
+  },
+  {
+   "id": "EquipmentPendant23",
+   "item": "Persephones Bouquet",
+   "name": "Persephone's Bouquet",
+   "description": "This pendant requires Class lv. 140 to equip, and makes you at one with nature and all its splendor.",
+   "cost": 12500,
+   "afterPrevious": true
+  },
+  {
+   "id": "EquipmentRings21",
+   "item": "Elf Twist Ring",
+   "name": "Elf Twist Ring",
+   "description": "This ring requires Class Lv. 15 to equip, and provides good defence.",
+   "cost": 20,
+   "afterPrevious": false
+  },
+  {
+   "id": "EquipmentRings20",
+   "item": "Rex Ring",
+   "name": "Rex Ring",
+   "description": "This ring requires Class Lv. 40 to equip, and boosts skill efficiency.",
+   "cost": 80,
+   "afterPrevious": true
+  },
+  {
+   "id": "EquipmentRings19",
+   "item": "Bejeweled Ring",
+   "name": "Bejeweled Ring",
+   "description": "This ring requires Class Lv. 70 to equip, and gives bonus experience.",
+   "cost": 400,
+   "afterPrevious": true
+  },
+  {
+   "id": "EquipmentRings22",
+   "item": "Tenacity Ring",
+   "name": "Tenacity Ring",
+   "description": "This ring requires Class Lv. 120 to equip, and has great damage stats.",
+   "cost": 2000,
+   "afterPrevious": true
+  },
+  {
+   "id": "EquipmentRings18",
+   "item": "The Emperor's Opal",
+   "name": "The Emperor King's Black Opal",
+   "description": "This ring requires Class Lv. 150 to equip, and has the greatest stats.",
+   "cost": 10000,
+   "afterPrevious": true
+  }
+ ],
+ "enhancers": [
+  {
+   "tier": 0,
+   "effect": "% CRIT CHANCE",
+   "range": [
+    6.0,
+    18.0
+   ]
+  },
+  {
+   "tier": 0,
+   "effect": "% TOTAL DAMAGE",
+   "range": [
+    5.0,
+    30.0
+   ]
+  },
+  {
+   "tier": 0,
+   "effect": "% BOSS DAMAGE",
+   "range": [
+    10.0,
+    40.0
+   ]
+  },
+  {
+   "tier": 0,
+   "effect": "% MASTERY",
+   "range": [
+    10.0,
+    32.0
+   ]
+  },
+  {
+   "tier": 0,
+   "effect": "% CRIT DMG",
+   "range": [
+    30.0,
+    100.0
+   ]
+  },
+  {
+   "tier": 1,
+   "effect": "% MOVE SPEED",
+   "range": [
+    3.0,
+    5.0
+   ]
+  },
+  {
+   "tier": 1,
+   "effect": "% TOTAL HP",
+   "range": [
+    8.0,
+    25.0
+   ]
+  },
+  {
+   "tier": 1,
+   "effect": "% TOTAL MP",
+   "range": [
+    8.0,
+    25.0
+   ]
+  },
+  {
+   "tier": 1,
+   "effect": "% BLOCK CHANCE",
+   "range": [
+    3.0,
+    6.0
+   ]
+  },
+  {
+   "tier": 1,
+   "effect": "% BOSS DAMAGE",
+   "range": [
+    5.0,
+    15.0
+   ]
+  },
+  {
+   "tier": 2,
+   "effect": "% CASH FROM MOBS",
+   "range": [
+    15.0,
+    40.0
+   ]
+  },
+  {
+   "tier": 2,
+   "effect": "% DROP CHANCE",
+   "range": [
+    8.0,
+    20.0
+   ]
+  },
+  {
+   "tier": 2,
+   "effect": "% XTRA DICE CHANCE",
+   "range": [
+    25.0,
+    50.0
+   ]
+  },
+  {
+   "tier": 2,
+   "effect": "% TOTAL DAMAGE",
+   "range": [
+    3.0,
+    15.0
+   ]
+  }
  ]
 }

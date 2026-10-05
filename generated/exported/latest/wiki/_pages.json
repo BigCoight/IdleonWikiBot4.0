@@ -1,7 +1,7 @@
 [
   {
-    "title": "Module:Item/data.json",
-    "file": "Item-data.json",
+    "title": "Module:Quest/data.json",
+    "file": "Quest-data.json",
     "contentModel": "json"
   }
 ]

@@ -16,8 +16,9 @@ to show your own text in. See [[Template:TableNote]] for the parameters.
 The tables and their columns:
 * <code>hoops</code>: row = the upgrade's place on the Swishy Hoops screen (1 to 4); columns <code>name</code>, <code>effect</code>
 * <code>darts</code>: row = the upgrade's place on the Throwy Darts screen (1 to 4); columns <code>name</code>, <code>effect</code>
+* <code>rings</code>: row = the Throwy Darts ring, 1 the outermost to 4 the bullseye; column <code>name</code>
 
-The game names no upgrade: the names below are the wiki's.
+The game names no upgrade and no ring: the names below are the wiki's.
 
 A line that matches no row, or a call missing its closing
 <code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
@@ -32,4 +33,8 @@ A line that matches no row, or a call missing its closing
 {{TableNote|darts|2|name=TALENT}}
 {{TableNote|darts|3|name=VAULT}}
 {{TableNote|darts|4|name=SPEED}}
+{{TableNote|rings|1|name=Gray}}
+{{TableNote|rings|2|name=Tan}}
+{{TableNote|rings|3|name=Green}}
+{{TableNote|rings|4|name=Red (bullseye)}}
 |}

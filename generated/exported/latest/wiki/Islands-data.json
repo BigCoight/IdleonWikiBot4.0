@@ -1,0 +1,231 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.22",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "islands": [
+  {
+   "name": "Trash Island",
+   "costs": [
+    10.0,
+    25.0,
+    55.0,
+    110.0,
+    210.0,
+    510.0
+   ]
+  },
+  {
+   "name": "Rando Island",
+   "costs": [
+    12.0,
+    27.0,
+    57.0,
+    112.0,
+    212.0,
+    512.0
+   ]
+  },
+  {
+   "name": "Crystal Island",
+   "costs": [
+    15.0,
+    30.0,
+    60.0,
+    115.0,
+    215.0,
+    515.0
+   ]
+  },
+  {
+   "name": "Seasalt Island",
+   "costs": [
+    50.0,
+    65.0,
+    95.0,
+    150.0,
+    250.0,
+    550.0
+   ]
+  },
+  {
+   "name": "Shimmer Island",
+   "costs": [
+    25.0,
+    40.0,
+    70.0,
+    125.0,
+    225.0,
+    525.0
+   ]
+  },
+  {
+   "name": "Fractal Island",
+   "costs": [
+    70.0,
+    85.0,
+    115.0,
+    170.0,
+    270.0,
+    570.0
+   ]
+  }
+ ],
+ "shimmer": [
+  {
+   "challenge": "Get as much total stats as possible, STR AGI WIS and LUK combined.",
+   "threshold": 50000.0,
+   "shimmers": 10,
+   "most": 40,
+   "scoreForMost": 760501.0
+  },
+  {
+   "challenge": "Get as much STR stat as you can.",
+   "threshold": 15000.0,
+   "shimmers": 10,
+   "most": 40,
+   "scoreForMost": 228151.0
+  },
+  {
+   "challenge": "Get as much AGI stat as you can.",
+   "threshold": 15000.0,
+   "shimmers": 10,
+   "most": 40,
+   "scoreForMost": 228151.0
+  },
+  {
+   "challenge": "Get as much WIS stat as you can.",
+   "threshold": 15000.0,
+   "shimmers": 10,
+   "most": 40,
+   "scoreForMost": 228151.0
+  },
+  {
+   "challenge": "Get as much LUK stat as you can.",
+   "threshold": 15000.0,
+   "shimmers": 10,
+   "most": 40,
+   "scoreForMost": 228151.0
+  },
+  {
+   "challenge": "Get the highest DPS (number of digits) you can, but on a beginner",
+   "threshold": 14.0,
+   "shimmers": 10,
+   "most": 40,
+   "scoreForMost": 213.0
+  },
+  {
+   "challenge": "Get the highest DPS (number of digits) you can, but on a warrior.",
+   "threshold": 18.0,
+   "shimmers": 10,
+   "most": 40,
+   "scoreForMost": 274.0
+  },
+  {
+   "challenge": "Get the highest DPS (number of digits) you can, but on a archer.",
+   "threshold": 18.0,
+   "shimmers": 10,
+   "most": 40,
+   "scoreForMost": 274.0
+  },
+  {
+   "challenge": "Get the highest DPS (number of digits) you can, but on a mage.",
+   "threshold": 20.0,
+   "shimmers": 10,
+   "most": 40,
+   "scoreForMost": 305.0
+  },
+  {
+   "challenge": "Get the highest Accuracy stat you can.",
+   "threshold": 5000000.0,
+   "shimmers": 10,
+   "most": 40,
+   "scoreForMost": 76050001.0
+  },
+  {
+   "challenge": "Get the highest Defence stat. Tank mains, it's your moment!",
+   "threshold": 20000.0,
+   "shimmers": 10,
+   "most": 40,
+   "scoreForMost": 304201.0
+  },
+  {
+   "challenge": "Get the highest Movement Speed you can.",
+   "threshold": 500.0,
+   "shimmers": 10,
+   "most": 40,
+   "scoreForMost": 7606.0
+  },
+  {
+   "challenge": "Get the highest Critical Chance % you can.",
+   "threshold": 250.0,
+   "shimmers": 10,
+   "most": 40,
+   "scoreForMost": 3803.0
+  },
+  {
+   "challenge": "Spawn as many Giant Mobs this week as you can.",
+   "threshold": 25.0,
+   "shimmers": 10,
+   "most": 40,
+   "scoreForMost": 381.0
+  },
+  {
+   "challenge": "Get the highest Max HP as possible.",
+   "threshold": 1500000.0,
+   "shimmers": 10,
+   "most": 40,
+   "scoreForMost": 22815001.0
+  },
+  {
+   "challenge": "Get the highest Max MP as possible.",
+   "threshold": 1500000.0,
+   "shimmers": 10,
+   "most": 40,
+   "scoreForMost": 22815001.0
+  },
+  {
+   "challenge": "Get as many individual hits on the DPS Dummy as you can within the timer.",
+   "threshold": 240.0,
+   "shimmers": 10,
+   "most": 40,
+   "scoreForMost": 3651.0
+  },
+  {
+   "challenge": "Get as much Mining Efficiency (number of digits) as you can.",
+   "threshold": 12.0,
+   "shimmers": 10,
+   "most": 40,
+   "scoreForMost": 183.0
+  },
+  {
+   "challenge": "Get as much Choppin Efficiency (number of digits) as you can.",
+   "threshold": 11.0,
+   "shimmers": 10,
+   "most": 40,
+   "scoreForMost": 168.0
+  },
+  {
+   "challenge": "Get as much Fishing Efficiency (number of digits) as you can.",
+   "threshold": 9.0,
+   "shimmers": 10,
+   "most": 40,
+   "scoreForMost": 137.0
+  },
+  {
+   "challenge": "Get as much Catching Efficiency (number of digits) as you can.",
+   "threshold": 10.0,
+   "shimmers": 10,
+   "most": 40,
+   "scoreForMost": 153.0
+  },
+  {
+   "challenge": "Claim as much Guild GP this week as you can.",
+   "threshold": 600.0,
+   "shimmers": 10,
+   "most": 40,
+   "scoreForMost": 9127.0
+  }
+ ]
+}

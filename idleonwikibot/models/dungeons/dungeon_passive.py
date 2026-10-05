@@ -21,9 +21,13 @@ class DungeonPassive(Model):
     #: because what a coefficient means depends on the function beside it --
     #: `x2` is a rate under `add` and an interval under `intervalAdd`.
     scaling: Scaling | None = held(x1=1, x2=2, func=3)
-    #: The stat the bonus applies to, or the game's blank `_`.
-    stat: DisplayText = at(4)
-    level_up_text: DisplayText = at(5)
+    #: The amount's unit: `%` for a percentage, the game's blank `_` for a flat
+    #: amount.
+    unit: DisplayText = at(4)
+    #: The key the game totals the bonus under: `DungeonCalc("BonusCalcs")`
+    #: writes `DungeonStatsA[stat_key]`, and `DungeonStat` reads it back
+    #: (`maxHp`, `critChance`, `EXP`).
+    stat_key: DisplayText = at(5)
 
     class Meta:
         width = 6

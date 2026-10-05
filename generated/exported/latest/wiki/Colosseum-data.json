@@ -1,0 +1,1557 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.22",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "colosseums": [
+  {
+   "name": "Dewdrop",
+   "waves": [
+    [
+     {
+      "enemy": "Green Mushroom",
+      "count": 6
+     }
+    ],
+    [
+     {
+      "enemy": "Frog",
+      "count": 10
+     }
+    ],
+    [
+     {
+      "enemy": "Green Mushroom",
+      "count": 6
+     },
+     {
+      "enemy": "Bored Bean",
+      "count": 10
+     }
+    ],
+    [
+     {
+      "enemy": "Frog",
+      "count": 5
+     },
+     {
+      "enemy": "Bored Bean",
+      "count": 6
+     },
+     {
+      "enemy": "Slime",
+      "count": 10
+     }
+    ],
+    [
+     {
+      "enemy": "Slime",
+      "count": 25
+     }
+    ],
+    [
+     {
+      "enemy": "Baby Boa",
+      "count": 12
+     },
+     {
+      "enemy": "Baby Boa",
+      "count": 8
+     }
+    ],
+    [
+     {
+      "enemy": "Carrotman",
+      "count": 14
+     }
+    ],
+    [
+     {
+      "enemy": "Glublin",
+      "count": 16
+     }
+    ],
+    [
+     {
+      "enemy": "Wode Board",
+      "count": 18
+     }
+    ],
+    [
+     {
+      "enemy": "Gigafrog",
+      "count": 12
+     },
+     {
+      "enemy": "Frog",
+      "count": 10
+     },
+     {
+      "enemy": "Frog",
+      "count": 10
+     },
+     {
+      "enemy": "Frog",
+      "count": 8
+     }
+    ],
+    [
+     {
+      "enemy": "Walking Stick",
+      "count": 14
+     },
+     {
+      "enemy": "Baby Boa",
+      "count": 6
+     }
+    ],
+    [
+     {
+      "enemy": "Nutto",
+      "count": 16
+     }
+    ],
+    [
+     {
+      "enemy": "Poop",
+      "count": 20
+     }
+    ],
+    [
+     {
+      "enemy": "Rat",
+      "count": 15
+     },
+     {
+      "enemy": "Poop",
+      "count": 4
+     },
+     {
+      "enemy": "Poop",
+      "count": 7
+     }
+    ],
+    [
+     {
+      "enemy": "Walking Stick",
+      "count": 12
+     },
+     {
+      "enemy": "Wode Board",
+      "count": 10
+     },
+     {
+      "enemy": "Red Mushroom",
+      "count": 6
+     },
+     {
+      "enemy": "Baba Yaga",
+      "count": 1
+     }
+    ]
+   ],
+   "chests": [
+    {
+     "chest": "ChestA",
+     "order": 0,
+     "score": 0.0
+    },
+    {
+     "chest": "ChestA",
+     "order": 1,
+     "score": 10000.0
+    },
+    {
+     "chest": "ChestA",
+     "order": 2,
+     "score": 320000.0
+    },
+    {
+     "chest": "ChestB",
+     "order": 0,
+     "score": 10000.0
+    },
+    {
+     "chest": "ChestB",
+     "order": 1,
+     "score": 160000.0
+    },
+    {
+     "chest": "ChestC",
+     "order": 0,
+     "score": 50000.0
+    },
+    {
+     "chest": "ChestC",
+     "order": 1,
+     "score": 200000.0
+    },
+    {
+     "chest": "ChestC",
+     "order": 2,
+     "score": 450000.0
+    }
+   ]
+  },
+  {
+   "name": "Sandstone",
+   "waves": [
+    [
+     {
+      "enemy": "Sandy Pot",
+      "count": 6
+     }
+    ],
+    [
+     {
+      "enemy": "Mimic",
+      "count": 8
+     }
+    ],
+    [
+     {
+      "enemy": "Sandy Pot",
+      "count": 8
+     },
+     {
+      "enemy": "Mimic",
+      "count": 10
+     }
+    ],
+    [
+     {
+      "enemy": "Sandy Pot",
+      "count": 15
+     },
+     {
+      "enemy": "Sandy Pot",
+      "count": 4
+     }
+    ],
+    [
+     {
+      "enemy": "Crabcake",
+      "count": 18
+     },
+     {
+      "enemy": "Mimic",
+      "count": 8
+     }
+    ],
+    [
+     {
+      "enemy": "Mafioso",
+      "count": 12
+     }
+    ],
+    [
+     {
+      "enemy": "Sand Castle",
+      "count": 16
+     },
+     {
+      "enemy": "Mafioso",
+      "count": 8
+     }
+    ],
+    [
+     {
+      "enemy": "Dig Doug",
+      "count": 17
+     }
+    ],
+    [
+     {
+      "enemy": "Pincermin",
+      "count": 18
+     }
+    ],
+    [
+     {
+      "enemy": "Mashed Potato",
+      "count": 20
+     },
+     {
+      "enemy": "Pincermin",
+      "count": 10
+     },
+     {
+      "enemy": "Sand Castle",
+      "count": 7
+     }
+    ],
+    [
+     {
+      "enemy": "Tyson",
+      "count": 14
+     }
+    ],
+    [
+     {
+      "enemy": "Moonmoon",
+      "count": 16
+     },
+     {
+      "enemy": "Tyson",
+      "count": 7
+     }
+    ],
+    [
+     {
+      "enemy": "Sand Giant",
+      "count": 28
+     }
+    ],
+    [
+     {
+      "enemy": "Snelbie",
+      "count": 18
+     },
+     {
+      "enemy": "Moonmoon",
+      "count": 6
+     }
+    ],
+    [
+     {
+      "enemy": "Snelbie",
+      "count": 12
+     },
+     {
+      "enemy": "Sand Giant",
+      "count": 7
+     },
+     {
+      "enemy": "Moonmoon",
+      "count": 5
+     },
+     {
+      "enemy": "Biggie Hours",
+      "count": 1
+     }
+    ]
+   ],
+   "chests": [
+    {
+     "chest": "ChestA",
+     "order": 0,
+     "score": 0.0
+    },
+    {
+     "chest": "ChestA",
+     "order": 1,
+     "score": 25000.0
+    },
+    {
+     "chest": "ChestA",
+     "order": 2,
+     "score": 800000.0
+    },
+    {
+     "chest": "ChestB",
+     "order": 0,
+     "score": 60000.0
+    },
+    {
+     "chest": "ChestB",
+     "order": 1,
+     "score": 960000.0
+    },
+    {
+     "chest": "ChestC",
+     "order": 0,
+     "score": 125000.0
+    },
+    {
+     "chest": "ChestC",
+     "order": 1,
+     "score": 500000.0
+    },
+    {
+     "chest": "ChestC",
+     "order": 2,
+     "score": 1125000.0
+    }
+   ]
+  },
+  {
+   "name": "Chillsnap",
+   "waves": [
+    [
+     {
+      "enemy": "Sheepie",
+      "count": 8
+     }
+    ],
+    [
+     {
+      "enemy": "Frost Flake",
+      "count": 10
+     }
+    ],
+    [
+     {
+      "enemy": "Sheepie",
+      "count": 8
+     },
+     {
+      "enemy": "Frost Flake",
+      "count": 10
+     },
+     {
+      "enemy": "Skeleton Rune",
+      "count": 1
+     }
+    ],
+    [
+     {
+      "enemy": "Sheepie",
+      "count": 5
+     },
+     {
+      "enemy": "Frost Flake",
+      "count": 4
+     },
+     {
+      "enemy": "Sir Stache",
+      "count": 9
+     }
+    ],
+    [
+     {
+      "enemy": "Bloque",
+      "count": 25
+     },
+     {
+      "enemy": "Skeleton Rune",
+      "count": 1
+     }
+    ],
+    [
+     {
+      "enemy": "Bloque",
+      "count": 8
+     },
+     {
+      "enemy": "Mamooth",
+      "count": 10
+     }
+    ],
+    [
+     {
+      "enemy": "Snowman",
+      "count": 14
+     },
+     {
+      "enemy": "Snowman",
+      "count": 10
+     },
+     {
+      "enemy": "Skeleton Rune",
+      "count": 1
+     }
+    ],
+    [
+     {
+      "enemy": "Penguin",
+      "count": 17
+     },
+     {
+      "enemy": "Mamooth",
+      "count": 10
+     }
+    ],
+    [
+     {
+      "enemy": "Thermister",
+      "count": 20
+     }
+    ],
+    [
+     {
+      "enemy": "Thermister",
+      "count": 14
+     },
+     {
+      "enemy": "Penguin",
+      "count": 8
+     },
+     {
+      "enemy": "Snowman",
+      "count": 6
+     },
+     {
+      "enemy": "Skeleton Rune",
+      "count": 1
+     }
+    ],
+    [
+     {
+      "enemy": "Quenchie",
+      "count": 14
+     },
+     {
+      "enemy": "Skeleton Rune",
+      "count": 1
+     }
+    ],
+    [
+     {
+      "enemy": "Cryosnake",
+      "count": 11
+     },
+     {
+      "enemy": "Cryosnake",
+      "count": 8
+     },
+     {
+      "enemy": "Skeleton Rune",
+      "count": 1
+     }
+    ],
+    [
+     {
+      "enemy": "Bop Box",
+      "count": 10
+     },
+     {
+      "enemy": "Bop Box",
+      "count": 10
+     },
+     {
+      "enemy": "Bop Box",
+      "count": 10
+     }
+    ],
+    [
+     {
+      "enemy": "Neyeptune",
+      "count": 20
+     },
+     {
+      "enemy": "Cryosnake",
+      "count": 5
+     },
+     {
+      "enemy": "Cryosnake",
+      "count": 5
+     },
+     {
+      "enemy": "Skeleton Rune",
+      "count": 1
+     }
+    ],
+    [
+     {
+      "enemy": "Neyeptune",
+      "count": 4
+     },
+     {
+      "enemy": "Neyeptune",
+      "count": 4
+     },
+     {
+      "enemy": "Bop Box",
+      "count": 4
+     },
+     {
+      "enemy": "Bop Box",
+      "count": 4
+     },
+     {
+      "enemy": "Quenchie",
+      "count": 5
+     },
+     {
+      "enemy": "Quenchie",
+      "count": 5
+     },
+     {
+      "enemy": "Dilapidated Slush",
+      "count": 1
+     }
+    ]
+   ],
+   "chests": [
+    {
+     "chest": "ChestA",
+     "order": 0,
+     "score": 0.0
+    },
+    {
+     "chest": "ChestA",
+     "order": 1,
+     "score": 50000.0
+    },
+    {
+     "chest": "ChestA",
+     "order": 2,
+     "score": 1600000.0
+    },
+    {
+     "chest": "ChestB",
+     "order": 0,
+     "score": 125000.0
+    },
+    {
+     "chest": "ChestB",
+     "order": 1,
+     "score": 2000000.0
+    },
+    {
+     "chest": "ChestC",
+     "order": 0,
+     "score": 300000.0
+    },
+    {
+     "chest": "ChestC",
+     "order": 1,
+     "score": 1200000.0
+    },
+    {
+     "chest": "ChestC",
+     "order": 2,
+     "score": 2700000.0
+    }
+   ]
+  },
+  {
+   "name": "Astro",
+   "waves": [
+    [
+     {
+      "enemy": "Purp Mushroom",
+      "count": 8
+     }
+    ],
+    [
+     {
+      "enemy": "TV",
+      "count": 8
+     }
+    ],
+    [
+     {
+      "enemy": "Purp Mushroom",
+      "count": 4
+     },
+     {
+      "enemy": "TV",
+      "count": 8
+     }
+    ],
+    [
+     {
+      "enemy": "Donut",
+      "count": 10
+     }
+    ],
+    [
+     {
+      "enemy": "TV",
+      "count": 10
+     },
+     {
+      "enemy": "Donut",
+      "count": 10
+     },
+     {
+      "enemy": "Demon Genie",
+      "count": 15
+     }
+    ],
+    [
+     {
+      "enemy": "Flying Worm",
+      "count": 12
+     }
+    ],
+    [
+     {
+      "enemy": "Soda Can",
+      "count": 14
+     },
+     {
+      "enemy": "Flying Worm",
+      "count": 8
+     }
+    ],
+    [
+     {
+      "enemy": "Gelatinous Cuboid",
+      "count": 16
+     }
+    ],
+    [
+     {
+      "enemy": "Choccie",
+      "count": 12
+     },
+     {
+      "enemy": "Soda Can",
+      "count": 8
+     },
+     {
+      "enemy": "Flying Worm",
+      "count": 6
+     }
+    ],
+    [
+     {
+      "enemy": "Biggole Wurm",
+      "count": 20
+     }
+    ],
+    [
+     {
+      "enemy": "Clammie",
+      "count": 10
+     }
+    ],
+    [
+     {
+      "enemy": "Octodar",
+      "count": 17
+     }
+    ],
+    [
+     {
+      "enemy": "Flombeige",
+      "count": 13
+     },
+     {
+      "enemy": "Clammie",
+      "count": 6
+     }
+    ],
+    [
+     {
+      "enemy": "Stilted Seeker",
+      "count": 8
+     }
+    ],
+    [
+     {
+      "enemy": "Flombeige",
+      "count": 13
+     },
+     {
+      "enemy": "Octodar",
+      "count": 6
+     },
+     {
+      "enemy": "Stilted Seeker",
+      "count": 20
+     },
+     {
+      "enemy": "Mutated Mush",
+      "count": 1
+     }
+    ]
+   ],
+   "chests": [
+    {
+     "chest": "ChestA",
+     "order": 0,
+     "score": 0.0
+    },
+    {
+     "chest": "ChestA",
+     "order": 1,
+     "score": 125000.0
+    },
+    {
+     "chest": "ChestA",
+     "order": 2,
+     "score": 4000000.0
+    },
+    {
+     "chest": "ChestB",
+     "order": 0,
+     "score": 325000.0
+    },
+    {
+     "chest": "ChestB",
+     "order": 1,
+     "score": 5200000.0
+    },
+    {
+     "chest": "ChestC",
+     "order": 0,
+     "score": 650000.0
+    },
+    {
+     "chest": "ChestC",
+     "order": 1,
+     "score": 2600000.0
+    },
+    {
+     "chest": "ChestC",
+     "order": 2,
+     "score": 5850000.0
+    }
+   ]
+  },
+  {
+   "name": "Molten",
+   "waves": [
+    [
+     {
+      "enemy": "Suggma",
+      "count": 8
+     },
+     {
+      "enemy": "Suggma",
+      "count": 14
+     }
+    ],
+    [
+     {
+      "enemy": "Suggma",
+      "count": 13
+     }
+    ],
+    [
+     {
+      "enemy": "Suggma",
+      "count": 10
+     },
+     {
+      "enemy": "Suggma",
+      "count": 15
+     }
+    ],
+    [
+     {
+      "enemy": "Suggma",
+      "count": 20
+     }
+    ],
+    [
+     {
+      "enemy": "Suggma",
+      "count": 5
+     },
+     {
+      "enemy": "Suggma",
+      "count": 8
+     },
+     {
+      "enemy": "Suggma",
+      "count": 10
+     },
+     {
+      "enemy": "Suggma",
+      "count": 8
+     }
+    ],
+    [
+     {
+      "enemy": "Maccie",
+      "count": 8
+     },
+     {
+      "enemy": "Maccie",
+      "count": 14
+     }
+    ],
+    [
+     {
+      "enemy": "Maccie",
+      "count": 20
+     }
+    ],
+    [
+     {
+      "enemy": "Maccie",
+      "count": 13
+     }
+    ],
+    [
+     {
+      "enemy": "Maccie",
+      "count": 10
+     },
+     {
+      "enemy": "Maccie",
+      "count": 15
+     }
+    ],
+    [
+     {
+      "enemy": "Maccie",
+      "count": 5
+     },
+     {
+      "enemy": "Maccie",
+      "count": 8
+     },
+     {
+      "enemy": "Maccie",
+      "count": 10
+     },
+     {
+      "enemy": "Maccie",
+      "count": 8
+     }
+    ],
+    [
+     {
+      "enemy": "Mister Brightside",
+      "count": 8
+     },
+     {
+      "enemy": "Mister Brightside",
+      "count": 14
+     }
+    ],
+    [
+     {
+      "enemy": "Mister Brightside",
+      "count": 13
+     }
+    ],
+    [
+     {
+      "enemy": "Mister Brightside",
+      "count": 10
+     },
+     {
+      "enemy": "Mister Brightside",
+      "count": 15
+     }
+    ],
+    [
+     {
+      "enemy": "Mister Brightside",
+      "count": 20
+     }
+    ],
+    [
+     {
+      "enemy": "Mister Brightside",
+      "count": 5
+     },
+     {
+      "enemy": "Mister Brightside",
+      "count": 8
+     },
+     {
+      "enemy": "Mister Brightside",
+      "count": 10
+     },
+     {
+      "enemy": "Mister Brightside",
+      "count": 8
+     }
+    ],
+    [
+     {
+      "enemy": "Cheese Nub",
+      "count": 8
+     },
+     {
+      "enemy": "Cheese Nub",
+      "count": 14
+     }
+    ],
+    [
+     {
+      "enemy": "Cheese Nub",
+      "count": 13
+     }
+    ],
+    [
+     {
+      "enemy": "Cheese Nub",
+      "count": 10
+     },
+     {
+      "enemy": "Cheese Nub",
+      "count": 15
+     }
+    ],
+    [
+     {
+      "enemy": "Cheese Nub",
+      "count": 20
+     }
+    ],
+    [
+     {
+      "enemy": "Cheese Nub",
+      "count": 5
+     },
+     {
+      "enemy": "Cheese Nub",
+      "count": 8
+     },
+     {
+      "enemy": "Cheese Nub",
+      "count": 10
+     },
+     {
+      "enemy": "Cheese Nub",
+      "count": 8
+     }
+    ],
+    [
+     {
+      "enemy": "Stiltmole",
+      "count": 13
+     }
+    ],
+    [
+     {
+      "enemy": "Stiltmole",
+      "count": 8
+     },
+     {
+      "enemy": "Stiltmole",
+      "count": 14
+     }
+    ],
+    [
+     {
+      "enemy": "Stiltmole",
+      "count": 10
+     },
+     {
+      "enemy": "Stiltmole",
+      "count": 15
+     }
+    ],
+    [
+     {
+      "enemy": "Stiltmole",
+      "count": 20
+     }
+    ],
+    [
+     {
+      "enemy": "Suggma",
+      "count": 5
+     },
+     {
+      "enemy": "Maccie",
+      "count": 8
+     },
+     {
+      "enemy": "Cheese Nub",
+      "count": 8
+     },
+     {
+      "enemy": "Mister Brightside",
+      "count": 10
+     },
+     {
+      "enemy": "Stiltmole",
+      "count": 10
+     },
+     {
+      "enemy": "Cheese Nub",
+      "count": 8
+     },
+     {
+      "enemy": "Domeo Magmus",
+      "count": 1
+     }
+    ]
+   ],
+   "chests": [
+    {
+     "chest": "ChestA",
+     "order": 0,
+     "score": 0.0
+    },
+    {
+     "chest": "ChestA",
+     "order": 1,
+     "score": 800000.0
+    },
+    {
+     "chest": "ChestA",
+     "order": 2,
+     "score": 25600000.0
+    },
+    {
+     "chest": "ChestB",
+     "order": 0,
+     "score": 3000000.0
+    },
+    {
+     "chest": "ChestB",
+     "order": 1,
+     "score": 48000000.0
+    },
+    {
+     "chest": "ChestC",
+     "order": 0,
+     "score": 7000000.0
+    },
+    {
+     "chest": "ChestC",
+     "order": 1,
+     "score": 28000000.0
+    },
+    {
+     "chest": "ChestC",
+     "order": 2,
+     "score": 63000000.0
+    }
+   ]
+  },
+  {
+   "name": "Whimsical",
+   "waves": [
+    [
+     {
+      "enemy": "Sprout Spirit",
+      "count": 8
+     },
+     {
+      "enemy": "Sprout Spirit",
+      "count": 14
+     }
+    ],
+    [
+     {
+      "enemy": "Sprout Spirit",
+      "count": 13
+     }
+    ],
+    [
+     {
+      "enemy": "Sprout Spirit",
+      "count": 10
+     },
+     {
+      "enemy": "Sprout Spirit",
+      "count": 15
+     }
+    ],
+    [
+     {
+      "enemy": "Sprout Spirit",
+      "count": 20
+     }
+    ],
+    [
+     {
+      "enemy": "Sprout Spirit",
+      "count": 5
+     },
+     {
+      "enemy": "Sprout Spirit",
+      "count": 8
+     },
+     {
+      "enemy": "Sprout Spirit",
+      "count": 10
+     }
+    ],
+    [
+     {
+      "enemy": "Ricecake",
+      "count": 8
+     },
+     {
+      "enemy": "Ricecake",
+      "count": 14
+     }
+    ],
+    [
+     {
+      "enemy": "Ricecake",
+      "count": 13
+     }
+    ],
+    [
+     {
+      "enemy": "Ricecake",
+      "count": 10
+     },
+     {
+      "enemy": "Ricecake",
+      "count": 15
+     }
+    ],
+    [
+     {
+      "enemy": "Ricecake",
+      "count": 20
+     }
+    ],
+    [
+     {
+      "enemy": "Ricecake",
+      "count": 5
+     },
+     {
+      "enemy": "Ricecake",
+      "count": 8
+     },
+     {
+      "enemy": "Ricecake",
+      "count": 10
+     }
+    ],
+    [
+     {
+      "enemy": "River Spirit",
+      "count": 15
+     }
+    ],
+    [
+     {
+      "enemy": "River Spirit",
+      "count": 13
+     }
+    ],
+    [
+     {
+      "enemy": "River Spirit",
+      "count": 10
+     },
+     {
+      "enemy": "River Spirit",
+      "count": 15
+     }
+    ],
+    [
+     {
+      "enemy": "River Spirit",
+      "count": 20
+     }
+    ],
+    [
+     {
+      "enemy": "River Spirit",
+      "count": 15
+     }
+    ],
+    [
+     {
+      "enemy": "Sprout Spirit",
+      "count": 15
+     }
+    ],
+    [
+     {
+      "enemy": "Sprout Spirit",
+      "count": 13
+     }
+    ],
+    [
+     {
+      "enemy": "Sprout Spirit",
+      "count": 10
+     },
+     {
+      "enemy": "Sprout Spirit",
+      "count": 15
+     }
+    ],
+    [
+     {
+      "enemy": "Sprout Spirit",
+      "count": 20
+     }
+    ],
+    [
+     {
+      "enemy": "Sprout Spirit",
+      "count": 15
+     }
+    ],
+    [
+     {
+      "enemy": "Ricecake",
+      "count": 15
+     }
+    ],
+    [
+     {
+      "enemy": "Ricecake",
+      "count": 13
+     }
+    ],
+    [
+     {
+      "enemy": "Ricecake",
+      "count": 10
+     },
+     {
+      "enemy": "Ricecake",
+      "count": 15
+     }
+    ],
+    [
+     {
+      "enemy": "Ricecake",
+      "count": 20
+     }
+    ],
+    [
+     {
+      "enemy": "Ricecake",
+      "count": 20
+     }
+    ],
+    [
+     {
+      "enemy": "River Spirit",
+      "count": 15
+     }
+    ],
+    [
+     {
+      "enemy": "River Spirit",
+      "count": 13
+     }
+    ],
+    [
+     {
+      "enemy": "River Spirit",
+      "count": 10
+     },
+     {
+      "enemy": "River Spirit",
+      "count": 15
+     }
+    ],
+    [
+     {
+      "enemy": "River Spirit",
+      "count": 20
+     }
+    ],
+    [
+     {
+      "enemy": "River Spirit",
+      "count": 20
+     }
+    ],
+    [
+     {
+      "enemy": "Baby Troll",
+      "count": 8
+     },
+     {
+      "enemy": "Baby Troll",
+      "count": 14
+     }
+    ],
+    [
+     {
+      "enemy": "Baby Troll",
+      "count": 13
+     }
+    ],
+    [
+     {
+      "enemy": "Baby Troll",
+      "count": 10
+     },
+     {
+      "enemy": "Baby Troll",
+      "count": 15
+     }
+    ],
+    [
+     {
+      "enemy": "Baby Troll",
+      "count": 20
+     }
+    ],
+    [
+     {
+      "enemy": "Baby Troll",
+      "count": 5
+     },
+     {
+      "enemy": "Baby Troll",
+      "count": 8
+     },
+     {
+      "enemy": "Baby Troll",
+      "count": 10
+     }
+    ],
+    [
+     {
+      "enemy": "Ricecake",
+      "count": 8
+     },
+     {
+      "enemy": "Ricecake",
+      "count": 14
+     }
+    ],
+    [
+     {
+      "enemy": "Ricecake",
+      "count": 13
+     }
+    ],
+    [
+     {
+      "enemy": "Ricecake",
+      "count": 10
+     },
+     {
+      "enemy": "Ricecake",
+      "count": 15
+     }
+    ],
+    [
+     {
+      "enemy": "Ricecake",
+      "count": 20
+     }
+    ],
+    [
+     {
+      "enemy": "Ricecake",
+      "count": 5
+     },
+     {
+      "enemy": "Ricecake",
+      "count": 8
+     },
+     {
+      "enemy": "Ricecake",
+      "count": 10
+     }
+    ],
+    [
+     {
+      "enemy": "River Spirit",
+      "count": 15
+     }
+    ],
+    [
+     {
+      "enemy": "River Spirit",
+      "count": 13
+     }
+    ],
+    [
+     {
+      "enemy": "River Spirit",
+      "count": 10
+     },
+     {
+      "enemy": "River Spirit",
+      "count": 15
+     }
+    ],
+    [
+     {
+      "enemy": "River Spirit",
+      "count": 20
+     }
+    ],
+    [
+     {
+      "enemy": "River Spirit",
+      "count": 20
+     }
+    ],
+    [
+     {
+      "enemy": "Woodlin Spirit",
+      "count": 8
+     },
+     {
+      "enemy": "Baby Troll",
+      "count": 14
+     }
+    ],
+    [
+     {
+      "enemy": "Ricecake",
+      "count": 13
+     }
+    ],
+    [
+     {
+      "enemy": "River Spirit",
+      "count": 10
+     },
+     {
+      "enemy": "Woodlin Spirit",
+      "count": 15
+     }
+    ],
+    [
+     {
+      "enemy": "Baby Troll",
+      "count": 20
+     }
+    ],
+    [
+     {
+      "enemy": "Demented Spiritlord",
+      "count": 1
+     },
+     {
+      "enemy": "Sprout Spirit",
+      "count": 8
+     },
+     {
+      "enemy": "River Spirit",
+      "count": 10
+     },
+     {
+      "enemy": "Woodlin Spirit",
+      "count": 10
+     }
+    ]
+   ],
+   "chests": [
+    {
+     "chest": "ChestA",
+     "order": 0,
+     "score": 0.0
+    },
+    {
+     "chest": "ChestA",
+     "order": 1,
+     "score": 5000000.0
+    },
+    {
+     "chest": "ChestA",
+     "order": 2,
+     "score": 160000000.0
+    },
+    {
+     "chest": "ChestB",
+     "order": 0,
+     "score": 20000000.0
+    },
+    {
+     "chest": "ChestB",
+     "order": 1,
+     "score": 320000000.0
+    },
+    {
+     "chest": "ChestC",
+     "order": 0,
+     "score": 40000000.0
+    },
+    {
+     "chest": "ChestC",
+     "order": 1,
+     "score": 160000000.0
+    },
+    {
+     "chest": "ChestC",
+     "order": 2,
+     "score": 360000000.0
+    }
+   ]
+  }
+ ]
+}

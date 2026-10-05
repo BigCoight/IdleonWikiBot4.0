@@ -42,6 +42,10 @@ whole before a wiki task.** A wiki task is numbered in series **W** on the board
 - **Check a title is free before proposing it.** Count its transclusions
   (`list=embeddedin`). `Template:QuestTable` was taken, so the new one is
   `NPCQuestTable`.
+- **What the game has not opened is left out.** A world the Royal Armory cannot
+  sell is not reached, so its outposts and the marbles that drop there are not
+  drawn. A game picture byte-identical to the game's not-yet slot marks its
+  item as unfinished.
 - The bot publishes **what the game says**; everything else is the wiki's and
   stays on the wiki. A sentinel (`9999`, `DONTFILL`, `Unknown`) is not a value.
   Extractable is not publishable: an embargoed image stays embargoed.

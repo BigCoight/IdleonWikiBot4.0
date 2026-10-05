@@ -3,8 +3,8 @@
   "by": "IdleonWikiBot",
   "from": "1.22",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there.",
-  "lines": 1537,
-  "npcs": 105
+  "lines": 1881,
+  "npcs": 152
  },
  "lines": [
   {
@@ -10764,6 +10764,2414 @@
    "npcKey": "Zenelith",
    "position": 6,
    "text": "We are never beating the Cantread Allegations...<br>I said go drop the chisel on the Statue Man, and don't talk to me until you do!",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 0,
+   "text": "Oh hi again cutie... how you doing?",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 1,
+   "text": "Heyyyyy... so uhm, yea... about that...",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 2,
+   "text": "Oh, it's you... huh....",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 3,
+   "text": "Well well well look who came back! I knew you couldn't resist me!",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 4,
+   "text": "Great timing! I just finished work, I dropped 351 new players off at world 1 #",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 5,
+   "text": "My my... you look just as handsome as the day we first met!",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 6,
+   "text": "Ew, the noob is back<br>Haha just kidding you're still a cutie.",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 7,
+   "text": "Oh how long I've been waiting for you to return...",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 8,
+   "text": "Aha! I knew you wouldn't forget about me!",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 9,
+   "text": "I knew what we had between us was special, I'm glad you felt the same way...",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 10,
+   "text": "Kill all monsters in under 25 seconds! Tick tock, times running out!!",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 11,
+   "text": "Defeat 10 monsters without hurting a green mushroom!",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 12,
+   "text": "Yahtzee!!!! You need a 6, or it's gonna be all over baby!",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 13,
+   "text": "Oh no, the energy orbs are coming! Hehehe don't get zapped!",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 14,
+   "text": "I'm gonna close my eyes and count to 10. You better be climbing when I open them!",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 15,
+   "text": "Defeat 5 monsters within 20 seconds! Yeah yeah move them feet!!",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 16,
+   "text": "Ok uhhmm... how about a classic coin flip? Look right for heads, look left for tails!",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 17,
+   "text": "Hmmm... now kill the monster closest to the middle of the screen!",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 18,
+   "text": "'Yawn'... Uh, do 100 lines of damage before I get bored and self heal!",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 19,
+   "text": "WHAT? Who let all these shrooms in??!? Haha jk jk it was obviously me. Ya got 35 seconds...",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 20,
+   "text": "I sure love my soda, it'd be a real shame if any were to get spilled... anyway, go kill that crab hehe!",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 21,
+   "text": "Aaaaarrrggghhh.... aauuguauauauauauau... I'm ded.... hehehehe",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 22,
+   "text": "OOF OUCHIE! I'm gonna need an ice pack for this one... pfft hahahaha!!",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 23,
+   "text": "Awww ya got me ^ hahaha \\",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 24,
+   "text": "Oh jeez, Lava ain't gonna be happy when I tell him that you made it this Far... erm, I mean dying noises!!! Gahh I'm dead!!",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 25,
+   "text": "Golly! You done killed me! Shucks, guess you get all this loot now since I'm dead and all that lol",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 26,
+   "text": "...<br>I'd congratulate you for killing me, but I think Lava told me that playing dead means not talking, so I won't say anything...",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 27,
+   "text": "Oh no I'm dead etc etc yada yada... ugh when is my shift over...",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 28,
+   "text": "Oof there goes my HP bar, guess you finally vanquished IdleOn's 'FINAL' Boss.... tehehehe",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 29,
+   "text": "Wow what a fight! Here, you deserve these great items, after all I am the final boss and you did kill me once and for all #",
+   "quest": ""
+  },
+  {
+   "npc": "Friendly Bonus",
+   "npcKey": "Friendly Bonus",
+   "position": 0,
+   "text": "Omg hi!! I'm so flattered you want to choose me, but you already have this bonus type active! Delete that one first, then you can select me!",
+   "quest": ""
+  },
+  {
+   "npc": "Friendly Bonus",
+   "npcKey": "Friendly Bonus",
+   "position": 1,
+   "text": "I'd love to join you, but you don't have any open slots for a new bonus!",
+   "quest": ""
+  },
+  {
+   "npc": "Friendly Button",
+   "npcKey": "Friendly Button",
+   "position": 0,
+   "text": "Yooo!! That's dope you wanna send some bonuses, but you gotta click on their name instead! Then, click the envelope button next to the bonus you wanna send!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 0,
+   "text": "Tap to jump, tap again to SLAM down onto rocks for points!",
+   "quest": ""
+  },
+  {
+   "npc": "Mr. Musselini",
+   "npcKey": "Mr. Musselini",
+   "position": 0,
+   "text": "Your AFK Gains Rate here in the Clamworks is reduced to just 1/5th of normal rate... and Clam HP will only increase with your Worker Class.<br>NOW STOP WASTING TIME AND GET BACK TO WORK!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 1,
+   "text": "... you? You think YOU'RE the chosen one? YOU?",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 2,
+   "text": "Yeaahhhh no.",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 3,
+   "text": "I don't care HOW many times you click, you ain't it.",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 4,
+   "text": "Give it up lil bro, you could never click enough to be worthy.",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 5,
+   "text": "Wait, 25 CLICKS? That's... actually the IdleOn record. Maybe you ARE the chosen one...?",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 6,
+   "text": "You're already in world 6, just go get Windwalker yourself! Masterius will help you, they're in the 4th map with the Baby Trolls",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 7,
+   "text": "I just reset your Event progress! Go collect 50 gifts again, and get +1 Event Plays for doing so!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 8,
+   "text": "I just reset your daily Research Observation Attempts! Good luck!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 9,
+   "text": "You've already gotten enough rewards today!",
+   "quest": ""
+  },
+  {
+   "npc": "Inner Voice",
+   "npcKey": "Inner Voice",
+   "position": 0,
+   "text": "BIG TIME W! LETS GO! WE WIPED EM! THEY DONE WITH! LETS GO GET OUR MASTER CLASS!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 10,
+   "text": "Whatcha up to gamer?<br>A quest? Cool.<br>Wait, HOW many kills?? Dude He's obviously pranking you...<br>...there, I edited your Savefile. Go complete the quest, and I'll tell him to stop pranking.",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 11,
+   "text": "Stop.",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 12,
+   "text": "Nice... haha!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 13,
+   "text": "That's all the talent resetting you can do today!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 14,
+   "text": "No resetting while in Arcanist Form!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 15,
+   "text": "No resetting while in Tempest Form!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 16,
+   "text": "No changing talents, it's part of the rules.",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 17,
+   "text": "No no, there's still monsters! Kill them before you save....",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 18,
+   "text": "You already claimed that reward! If you want more free stuff, you're gonna have to come back with a different code!",
+   "quest": ""
+  },
+  {
+   "npc": "Architect Toucan",
+   "npcKey": "Architect Toucan",
+   "position": 0,
+   "text": "Kreee!!!  Brrzzkk!! 'The bird makes all sorts of excited noises after successfully restoring power to the town portal'",
+   "quest": ""
+  },
+  {
+   "npc": "Architect Toucan",
+   "npcKey": "Architect Toucan",
+   "position": 1,
+   "text": "Groomkk! Kreekk! 'The bird patiently waits for the return of the town gem, to allow you travel to World 5'",
+   "quest": ""
+  },
+  {
+   "npc": "Portale Peacock",
+   "npcKey": "Portale Peacock",
+   "position": 0,
+   "text": "eeWAAAH!! eeWAAAH!!<br>'The bird ruffles its feathers confidently after successfully restoring power to the town portal'",
+   "quest": ""
+  },
+  {
+   "npc": "Portale Peacock",
+   "npcKey": "Portale Peacock",
+   "position": 1,
+   "text": "Cooououo coououo...<br>'The bird shakes its head, for unlike the other birds, it does not accept IOUs. Come back with the real thing.'",
+   "quest": ""
+  },
+  {
+   "npc": "Portale Peacock",
+   "npcKey": "Portale Peacock",
+   "position": 2,
+   "text": "eeWAAAH!! eeWAAAH!!<br>'The bird ruffles its feathers confidently after successfully restoring power to the town portal'",
+   "quest": ""
+  },
+  {
+   "npc": "Portale Peacock",
+   "npcKey": "Portale Peacock",
+   "position": 3,
+   "text": "eEEee eEEeee...<br>'The bird patiently waits for the return of the town gem, to allow you travel to World 6'",
+   "quest": ""
+  },
+  {
+   "npc": "Producer Pelican",
+   "npcKey": "Producer Pelican",
+   "position": 0,
+   "text": "GRAWK!! GRAWK!!<br>'The bird wiggles its giant beak with glee after successfully restoring power to the town portal'",
+   "quest": ""
+  },
+  {
+   "npc": "Producer Pelican",
+   "npcKey": "Producer Pelican",
+   "position": 1,
+   "text": "hrrnk hrrnk...<br>'The bird shakes its head, for unlike the other birds, it does not accept IOUs. Come back with the real thing.'",
+   "quest": ""
+  },
+  {
+   "npc": "Producer Pelican",
+   "npcKey": "Producer Pelican",
+   "position": 2,
+   "text": "GRAWK!! GRAWK!!<br>'The bird wiggles its giant beak with glee after successfully restoring power to the town portal'",
+   "quest": ""
+  },
+  {
+   "npc": "Producer Pelican",
+   "npcKey": "Producer Pelican",
+   "position": 3,
+   "text": "gruuhh gruuhh..<br>'The bird patiently waits for the return of the town gem, to allow travel to World 7'",
+   "quest": ""
+  },
+  {
+   "npc": "Deadeye",
+   "npcKey": "Deadeye",
+   "position": 0,
+   "text": "*blink*<br>You can... get boss keys by defeating these monsters...<br>*blink*<br>one in... 15000 chance... or something, check your codex...<br>*blink*",
+   "quest": ""
+  },
+  {
+   "npc": "Anniversary Cake",
+   "npcKey": "Anniversary Cake",
+   "position": 0,
+   "text": "IdleOn turned 4 years old on Steam, being launched on April 2nd 2021! To celebrate, all monsters drop Anniversary Boxes, and collecting all 50 every day gives you a prize ticket! Thank you to everyone for playing IdleOn over the years!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 19,
+   "text": "No resetting until you reach World 6, that's the rules.",
+   "quest": ""
+  },
+  {
+   "npc": "SYSTEM",
+   "npcKey": "SYSTEM",
+   "position": 0,
+   "text": "You've been caught cheating. You are no longer able to gain free gems. If you are found cheating again, your account will be disabled.",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 20,
+   "text": "No resetting, it's part of the rules.",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 21,
+   "text": "No no, not during Happy Hour! Please try using these again outside of the dungeon when Happy Hour is over!",
+   "quest": ""
+  },
+  {
+   "npc": "Wish",
+   "npcKey": "Wish",
+   "position": 0,
+   "text": "I already came true, what more could you wish for?",
+   "quest": ""
+  },
+  {
+   "npc": "Wish",
+   "npcKey": "Wish",
+   "position": 1,
+   "text": "YOU DID IT! YOU REALLY DID IT, I CAME TRUEEEE!!! Go check your inventory, I'm a Top 0.1% Nametag now!",
+   "quest": ""
+  },
+  {
+   "npc": "Cavernous Echoes",
+   "npcKey": "Cavernous Echoes",
+   "position": 0,
+   "text": "OooOOooo!<br>That's enoooOoough lanterns for you today!<br>You can use more tomorooOoow!",
+   "quest": ""
+  },
+  {
+   "npc": "Skeleton Key",
+   "npcKey": "Skeleton Key",
+   "position": 0,
+   "text": "You got a Prisma Bubble fragment! Check it in Alchemy, remember you need 10 for a full Prisma!",
+   "quest": ""
+  },
+  {
+   "npc": "Skeleton Key",
+   "npcKey": "Skeleton Key",
+   "position": 1,
+   "text": "You got a Cosmic Ball! Check it in Arcade Shop, use them to double the bonus of any LV. 100 upgrade!",
+   "quest": ""
+  },
+  {
+   "npc": "Secret Map",
+   "npcKey": "Secret Map",
+   "position": 0,
+   "text": "Wow you're uh... you're on the wrong world entirely. Try a different world.",
+   "quest": ""
+  },
+  {
+   "npc": "Secret Map",
+   "npcKey": "Secret Map",
+   "position": 1,
+   "text": "Move to the left...",
+   "quest": ""
+  },
+  {
+   "npc": "Secret Map",
+   "npcKey": "Secret Map",
+   "position": 2,
+   "text": "Move to the right...",
+   "quest": ""
+  },
+  {
+   "npc": "Secret Map",
+   "npcKey": "Secret Map",
+   "position": 3,
+   "text": "Move up...",
+   "quest": ""
+  },
+  {
+   "npc": "Secret Map",
+   "npcKey": "Secret Map",
+   "position": 4,
+   "text": "Move to the right...",
+   "quest": ""
+  },
+  {
+   "npc": "Secret Map",
+   "npcKey": "Secret Map",
+   "position": 5,
+   "text": "Move to the left...",
+   "quest": ""
+  },
+  {
+   "npc": "Secret Map",
+   "npcKey": "Secret Map",
+   "position": 6,
+   "text": "Where even are you right now...?? I can't help you from 'here', wherever here is.",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 22,
+   "text": "You need to drag the item up here to buy",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 23,
+   "text": "Happy Valenslimes Day! If you open 500 of these, I'll make sure that 500th box has a CHOCO NAMETAG",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 24,
+   "text": "Eyyy thats 500! Here's your nametag, thanks for playing my game, let's do this again next event yea?",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 25,
+   "text": "Happy 5th Anniversary Idleoneer! If you open 500 of these, I'll make sure the 500th box has a 5TH ANNIVERSARY NAME TAG!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 26,
+   "text": "That's 500 boxes opened! Here's your Nametag, happy 5th!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 27,
+   "text": "Summer is here! If you open 500 of these coolers, I'll make sure the 700th box has a TREASURE CHEST NAMETAG!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 28,
+   "text": "Crop harvest time! If you open 400 of these baskets, I'll make sure the 400th basket has a SWEET NAMETAG!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 29,
+   "text": "Yep, that's 400! Here's your nametag, thanks for playing my game, see you again next event yea?",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 30,
+   "text": "Giftmas is here! If you open 500 of these gifts, I'll make sure the 500th gift has a special Nametag! No, not the Gingerbread Nametag from Starry Night Delight, it's a different nametag!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 31,
+   "text": "That's 500 boxes opened! Enjoy the Frostyman Nametag!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 32,
+   "text": "It's Goldrush season! If you open 500 of these, I'll make sure that 500th coin has an EMERALD NAMETAG!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 33,
+   "text": "Yep, that's 500! Here's your nametag, thanks for playing my game, let's run this back again soon!",
+   "quest": ""
+  },
+  {
+   "npc": "Emporium Grandulyte",
+   "npcKey": "Emporium Grandulyte",
+   "position": 0,
+   "text": "Right on! Get them gfood bonuses!",
+   "quest": ""
+  },
+  {
+   "npc": "Coral Kid",
+   "npcKey": "Coral Kid",
+   "position": 0,
+   "text": "No I dont want that right now!! Presents only!!!",
+   "quest": ""
+  },
+  {
+   "npc": "Coral Kid",
+   "npcKey": "Coral Kid",
+   "position": 1,
+   "text": "Woah! My own mobile home! Now I can be with my fellow divinities in World 5 whenever I want!!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 34,
+   "text": "Alright alright, look you've done enough... you can have the achievement, I don't wanna waste any more of your time on this silly task.",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 35,
+   "text": "For something called a Melty Cube, they sure do stay only semi-melted for quite a while... like, they never 'actually' melt... Anyway, go get the combs!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 36,
+   "text": "Nice floof balls, MURDERER ^... well I guess I did kinda force you to kill those sheepies, so maybe it's my fault...? Eh, lets not dwell on it, go get the melty cubes!",
+   "quest": ""
+  },
+  {
+   "npc": "Statue Man",
+   "npcKey": "Statue Man",
+   "position": 0,
+   "text": "... and I was just starting to think I couldn't possibly be more magnificent! Look at that shimmer!",
+   "quest": ""
+  },
+  {
+   "npc": "Statue Man",
+   "npcKey": "Statue Man",
+   "position": 1,
+   "text": "Ahh, my true form... as opulent and magnificent as one could possibly be.",
+   "quest": ""
+  },
+  {
+   "npc": "Statue Man",
+   "npcKey": "Statue Man",
+   "position": 2,
+   "text": "The legends were true... Zenith form, at long last!",
+   "quest": ""
+  },
+  {
+   "npc": "Mr Pigibank",
+   "npcKey": "Mr Pigibank",
+   "position": 13,
+   "text": "Hey lad, what's this ya got for me? Hmm, a flyer for a resort? Look, I'm sure you mean well, but I've gotten this far in life by NOT accepting invitations that look like this. Count me out.",
+   "quest": ""
+  },
+  {
+   "npc": "Unstable Reliquarium",
+   "npcKey": "Unstable Reliquarium",
+   "position": 0,
+   "text": "'Spontaneously evaporates'",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 37,
+   "text": "Here, take this talent book! It unlocks the Star Talent that lets you take resource samples for the 3d printer!!!",
+   "quest": ""
+  },
+  {
+   "npc": "Snakenhotep",
+   "npcKey": "Snakenhotep",
+   "position": 0,
+   "text": "Our final battle issss looming... its only a matter of time.",
+   "quest": ""
+  },
+  {
+   "npc": "Snakenhotep",
+   "npcKey": "Snakenhotep",
+   "position": 1,
+   "text": "The ssssecret pathway... how did you know? No matter, a motly crew like yourssss wont ssstand a chance in there.",
+   "quest": ""
+  },
+  {
+   "npc": "Grandfrogger",
+   "npcKey": "Grandfrogger",
+   "position": 0,
+   "text": "What are you lot doing out here at this time of night??? Eugh, what is that horrendous smell... anyway, it's time for you to go!!",
+   "quest": ""
+  },
+  {
+   "npc": "Grandfrogger",
+   "npcKey": "Grandfrogger",
+   "position": 1,
+   "text": "Again with you lot?? Ugh, what IS this smell, it's making my skin rot... you're gonna get it now!",
+   "quest": ""
+  },
+  {
+   "npc": "Grandfrogger",
+   "npcKey": "Grandfrogger",
+   "position": 2,
+   "text": "THATS IT, I'VE HAD ENOUGH! I'M GON... hey, what's all this in my soup cauldron...? Freddy...? BOBBY? MY POOR BABIES!!! WHAT HAVE YOU DONE???!?!!",
+   "quest": ""
+  },
+  {
+   "npc": "Grandfrogger",
+   "npcKey": "Grandfrogger",
+   "position": 3,
+   "text": "Look at what you've done to us. My children, reduced to lifeless husks... but the cauldron soup, it tastes so good... all it's really missing, is you...",
+   "quest": ""
+  },
+  {
+   "npc": "Snakenhotep",
+   "npcKey": "Snakenhotep",
+   "position": 2,
+   "text": "More travelersssss... I know why you're here. Enter the portal to enter your ssssssubconsious thoughts, and return to me once you've found what you sssseek.",
+   "quest": ""
+  },
+  {
+   "npc": "Snakenhotep",
+   "npcKey": "Snakenhotep",
+   "position": 3,
+   "text": "Did you even TRY to find anything in there??? Begone, before I eat you like the sssscum you are...",
+   "quest": ""
+  },
+  {
+   "npc": "Snakenhotep",
+   "npcKey": "Snakenhotep",
+   "position": 4,
+   "text": "You ssssearched well, but I can tell you didn't truly find what you were looking for... maybe a good fight will whip you into sssshape.",
+   "quest": ""
+  },
+  {
+   "npc": "Snakenhotep",
+   "npcKey": "Snakenhotep",
+   "position": 5,
+   "text": "All my skull rocks have crumbled to dust... how dissssappointing.",
+   "quest": ""
+  },
+  {
+   "npc": "Snakenhotep",
+   "npcKey": "Snakenhotep",
+   "position": 6,
+   "text": "Gah, those are my revival ssssstones you keep desssstroying! I've only got a few left, and YOU'RE not touching them!",
+   "quest": ""
+  },
+  {
+   "npc": "Snakenhotep",
+   "npcKey": "Snakenhotep",
+   "position": 7,
+   "text": "I may be out of revival ssstones, but I've still got one MILLION health, compared to your meager hundredssss... TIME TO DIE!",
+   "quest": ""
+  },
+  {
+   "npc": "Snakenhotep",
+   "npcKey": "Snakenhotep",
+   "position": 8,
+   "text": "You found that life in Idleon is just a ssssimulation? Jeez, talk about over thinking things! An imagination as big as yours would make for a great meal...!",
+   "quest": ""
+  },
+  {
+   "npc": "Worship Totem",
+   "npcKey": "Worship Totem",
+   "position": 0,
+   "text": "Visit World 3 on this character to unlock TOWER DEFENCE mode and interact with this totem...",
+   "quest": ""
+  },
+  {
+   "npc": "Null Nightmare",
+   "npcKey": "Null Nightmare",
+   "position": 0,
+   "text": "If you close your eyes, does it almost feel like nothing changed at all...?",
+   "quest": ""
+  },
+  {
+   "npc": "Null Nightmare",
+   "npcKey": "Null Nightmare",
+   "position": 1,
+   "text": "You are not worthy of our attention...",
+   "quest": ""
+  },
+  {
+   "npc": "Null Nightmare",
+   "npcKey": "Null Nightmare",
+   "position": 2,
+   "text": "Huh...",
+   "quest": ""
+  },
+  {
+   "npc": "Null Nightmare",
+   "npcKey": "Null Nightmare",
+   "position": 3,
+   "text": "We have no issue with you...",
+   "quest": ""
+  },
+  {
+   "npc": "NULL NIGHTMARE",
+   "npcKey": "NULL NIGHTMARE",
+   "position": 0,
+   "text": "SKILL ISSUE DETECTED!!! OOoooOOOoOOO!!!",
+   "quest": ""
+  },
+  {
+   "npc": "NULL NIGHTMARE",
+   "npcKey": "NULL NIGHTMARE",
+   "position": 1,
+   "text": "YOU ARE THE ONE WE HAVE BEEN SEARCHING FOR!",
+   "quest": ""
+  },
+  {
+   "npc": "NULL NIGHTMARE",
+   "npcKey": "NULL NIGHTMARE",
+   "position": 2,
+   "text": "You are surrounded. There is no escape.",
+   "quest": ""
+  },
+  {
+   "npc": "NULL NIGHTMARE",
+   "npcKey": "NULL NIGHTMARE",
+   "position": 3,
+   "text": "OoOOooOOooOO ooOOooOO ooOOOO!!!!!",
+   "quest": ""
+  },
+  {
+   "npc": "Info",
+   "npcKey": "Info",
+   "position": 0,
+   "text": "FREE FAMILIAR!",
+   "quest": ""
+  },
+  {
+   "npc": "Lafu Shi",
+   "npcKey": "Lafu Shi",
+   "position": 21,
+   "text": "Traveler! Come talk to me, I'm over here to the left!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 38,
+   "text": "You can never go wrong with more storage! You'll need to leave town and re enter for those slots to take affect though... go do that now why don't ya?",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 39,
+   "text": "More Item space eh? I thought the cap was 80, when did that get raised? You'll need to re enter town for those to take effect though...",
+   "quest": ""
+  },
+  {
+   "npc": "Meritocracy Meiser",
+   "npcKey": "Meritocracy Meiser",
+   "position": 0,
+   "text": "Vote? You??<br>BAH! You have not EARNED the right to vote!<br>Only those who have climbed to Pinpoint Summit and returned with Demonflesh are considered worthy enough for this ballot!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 40,
+   "text": "Scroll down, there's more!",
+   "quest": ""
+  },
+  {
+   "npc": "Undying Hive",
+   "npcKey": "Undying Hive",
+   "position": 0,
+   "text": "I stand in solidarity with my fellow skilling caverns... no more for today!",
+   "quest": ""
+  },
+  {
+   "npc": "Evertree",
+   "npcKey": "Evertree",
+   "position": 0,
+   "text": "That's enough! Myself, the hive AND the motherlode all agree that you've whittled enough of my trunk today! Try again tomorrow...",
+   "quest": ""
+  },
+  {
+   "npc": "Trench",
+   "npcKey": "Trench",
+   "position": 0,
+   "text": "Keep casting deeper and I won't be so bottomless... give me some time! Please, come back tomorrow!",
+   "quest": ""
+  },
+  {
+   "npc": "Motherlode",
+   "npcKey": "Motherlode",
+   "position": 0,
+   "text": "Please, no more! At least give me a day to recover, just a day... come back tomorrow!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 41,
+   "text": "When the story ends in defeat, you don't keep ANY bonuses! You have to RUN to keep them... I'll give you another try!",
+   "quest": ""
+  },
+  {
+   "npc": "Lil Buildie",
+   "npcKey": "Lil Buildie",
+   "position": 0,
+   "text": "New content goes here soon!<br>I help Lava make faster, we build it good!",
+   "quest": ""
+  },
+  {
+   "npc": "Arcane Entity",
+   "npcKey": "Arcane Entity",
+   "position": 0,
+   "text": "You ran out of time. Your arcane crystal have been reset, and arcane monsters removed.",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 42,
+   "text": "I literally just watched you NOT read the rules. They're REALLY important! Read them, then press Accept.",
+   "quest": ""
+  },
+  {
+   "npc": "Mr. Musselini",
+   "npcKey": "Mr. Musselini",
+   "position": 1,
+   "text": "Ok ok, fine... but I expect TEN TIMES the output from you!",
+   "quest": ""
+  },
+  {
+   "npc": "Coral Kid",
+   "npcKey": "Coral Kid",
+   "position": 2,
+   "text": "Finally! Someone treats me like the Divinity I really am!!!<br>I'M A GOD!!!!!!!",
+   "quest": ""
+  },
+  {
+   "npc": "Coral Kid",
+   "npcKey": "Coral Kid",
+   "position": 3,
+   "text": "*cough cough*<br>Ummmm, anyway can I have more Divinity PTS please?",
+   "quest": ""
+  },
+  {
+   "npc": "Storage Chest",
+   "npcKey": "Storage Chest",
+   "position": 0,
+   "text": "The unstable reliquarium inside of me has shattered.",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 43,
+   "text": "You shouldn't be here lmao<br>I'm sending you back to W1",
+   "quest": ""
+  },
+  {
+   "npc": "Arcane Entity",
+   "npcKey": "Arcane Entity",
+   "position": 1,
+   "text": "Greetings my child. Use your new talents to summon an Arcane Crystal, which will release Arcane Mobs when charged with normal kills.<br>Defeat enough Arcane Mobs before time runs out to unlock new maps.",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 44,
+   "text": "You're looking for a brand new Kaleidoscope? It's all yours, enjoy!",
+   "quest": ""
+  },
+  {
+   "npc": "TP Pete",
+   "npcKey": "TP Pete",
+   "position": 17,
+   "text": "HEY!!! No one calls me that without getting a book to the face!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 45,
+   "text": "Woah hey now... easy there! No need to go threatening me like that! Look, I'll mark the task as complete... just dont gimme no 1 star chief!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 46,
+   "text": "You must be in Pizza 1 to dig. Use the Change Server button in Menu to go to Pizza 1.",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 47,
+   "text": "Don't dig in town, that's rude!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 48,
+   "text": "Wrong world, the treasure is somewhere else.",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 49,
+   "text": "Wrong map, no treasure here...",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 50,
+   "text": "Close, but not quite.",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 51,
+   "text": "You found the Treasure!!! Enjoy it, and come back tomorrow for a new treasure hunt!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 52,
+   "text": "The treasure was Prisma Bubbles for Alchemy! You'll see them on the Left Side of bubbles.",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 53,
+   "text": "Still digging? You already found today's treasure... try again tomorrow!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 54,
+   "text": "Why would you think that? Only a buffoon would use art like that as a crusade boss! Now if they were wearing 2 seatbelts...",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 55,
+   "text": "What the... again? Why does everyone keep saying that about the sand giants?? Is someone paying you gems or something?",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 56,
+   "text": "You have to hold down on the Colosseum Tickets in your inventory for them to count. Didn't they teach you this in Gamer School?",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 57,
+   "text": "You have to hold down on the Boss Keys in your inventory for them to count. Didn't they teach you this in Gamer School?",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 58,
+   "text": "You... think I'm lame? ...Oh, thats um... sorry, I just... I thought we were best bros ^<br>You could've pressed the tiny 'Sure LavaCool2, I'll rate your game!' button in the bottom left corner, but you didn't and no I'm not crying you are ^^^^",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 59,
+   "text": "HAHAHA!! You feel RIGHT into my trap!!! You see, you just said you would NOT never rate the game, which CLEARLY means you... um... which means you are legally obligated to never have to... not rate the game? But without the need tonotrefusemyrequesttoraterequires...<br>'Lava.exe has stopped working'",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 60,
+   "text": "Hey. Playing some IdleOn? Heh nice.",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 61,
+   "text": "New Limited Time gemshop items are HERE! Dont forget, one of them is freeeee!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 62,
+   "text": "Spend your dust using The Compass! It's one of your Windwalker talents...",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 63,
+   "text": "Psst...<br>You can buy that portal now! Just hold down on it...",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 64,
+   "text": "You don't need to do Scripticus' quests on other players. They're just there to help you understand IdleOn!",
+   "quest": ""
+  },
+  {
+   "npc": "Inner Voice",
+   "npcKey": "Inner Voice",
+   "position": 1,
+   "text": "We must defeat 400 Wurms in under 2 minutes... Smoke them out. Leave none standing.",
+   "quest": ""
+  },
+  {
+   "npc": "Inner Voice",
+   "npcKey": "Inner Voice",
+   "position": 2,
+   "text": "Mwahaha... perfection...<br>We have the power.<br>We are ready.<br>Our masterclass awaits.",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 65,
+   "text": "Hit that FREE PET button!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 66,
+   "text": "Wow, your first pet! You can register for that tournament now. Good luck!",
+   "quest": ""
+  },
+  {
+   "npc": "Inner Voice",
+   "npcKey": "Inner Voice",
+   "position": 3,
+   "text": "BOUT TIME YOU LISTEN TO ME! WE MUST CRUSH OUR ENEMIES, AND DEFEAT 25 DIFFERENT MONSTER TYPES! LETS GET IT!!!",
+   "quest": ""
+  },
+  {
+   "npc": "Inner Voice",
+   "npcKey": "Inner Voice",
+   "position": 4,
+   "text": "Ah, I finally caught your attention. We must hunt down the legendary spirit reindeer, without teleporting. To start, lets run back to Town...",
+   "quest": ""
+  },
+  {
+   "npc": "Inner Voice",
+   "npcKey": "Inner Voice",
+   "position": 5,
+   "text": "Greetings, I see my communications are finally seeping in. We must eradicate the infestation of Tremor Wurms in World 5. See you there.",
+   "quest": ""
+  },
+  {
+   "npc": "Inner Voice",
+   "npcKey": "Inner Voice",
+   "position": 6,
+   "text": "Salutations. Thine king has deemed us worthy of promotion of the highest order, if we pass one final test! Go to the Valley of the Bean in World 1, post haste!",
+   "quest": ""
+  },
+  {
+   "npc": "Inner Voice",
+   "npcKey": "Inner Voice",
+   "position": 7,
+   "text": "... ... ...<br>Only Blood Berserkers, Beast Masters, Bubonic Conjurors, and Divine Knights have a Master Class. Our class doesn't have one yet!",
+   "quest": ""
+  },
+  {
+   "npc": "Constellation F-4",
+   "npcKey": "Constellation F-4",
+   "position": 0,
+   "text": "Success!",
+   "quest": ""
+  },
+  {
+   "npc": "Constellation F-4",
+   "npcKey": "Constellation F-4",
+   "position": 1,
+   "text": "Well that's a strange thing to do... you failed, try again.",
+   "quest": ""
+  },
+  {
+   "npc": "Woodlin Elder",
+   "npcKey": "Woodlin Elder",
+   "position": 18,
+   "text": "Good.",
+   "quest": ""
+  },
+  {
+   "npc": "Woodlin Elder",
+   "npcKey": "Woodlin Elder",
+   "position": 19,
+   "text": "Good.",
+   "quest": ""
+  },
+  {
+   "npc": "Woodlin Elder",
+   "npcKey": "Woodlin Elder",
+   "position": 20,
+   "text": "Good.",
+   "quest": ""
+  },
+  {
+   "npc": "Constellation F-5",
+   "npcKey": "Constellation F-5",
+   "position": 0,
+   "text": "Run for it!!",
+   "quest": ""
+  },
+  {
+   "npc": "Constellation F-5",
+   "npcKey": "Constellation F-5",
+   "position": 1,
+   "text": "You did it!",
+   "quest": ""
+  },
+  {
+   "npc": "Constellation F-5",
+   "npcKey": "Constellation F-5",
+   "position": 2,
+   "text": "Hit! Try again once all mobs respawn...",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 67,
+   "text": "That's the party dungeon room, where you fight coop with other people! You can't go in here until you reach LV 15.",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 68,
+   "text": "Go spend your coins at the Upgrade Vault! It's like the BEST thing ever!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 69,
+   "text": "It's this button right here!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 70,
+   "text": "I see you've already bought some upgrades at the Vault! ... good! Keep doing that!",
+   "quest": ""
+  },
+  {
+   "npc": "Emperor",
+   "npcKey": "Emperor",
+   "position": 0,
+   "text": "Spinning Blades!",
+   "quest": ""
+  },
+  {
+   "npc": "Emperor",
+   "npcKey": "Emperor",
+   "position": 1,
+   "text": "Toxic Deluge!",
+   "quest": ""
+  },
+  {
+   "npc": "Emperor",
+   "npcKey": "Emperor",
+   "position": 2,
+   "text": "Guards, sieze him!",
+   "quest": ""
+  },
+  {
+   "npc": "Emperor",
+   "npcKey": "Emperor",
+   "position": 3,
+   "text": "Mudslide!",
+   "quest": ""
+  },
+  {
+   "npc": "Emperor",
+   "npcKey": "Emperor",
+   "position": 4,
+   "text": "Energy Surge!",
+   "quest": ""
+  },
+  {
+   "npc": "Emperor",
+   "npcKey": "Emperor",
+   "position": 5,
+   "text": "Gotcha! Your pain heals me!",
+   "quest": ""
+  },
+  {
+   "npc": "Emperor",
+   "npcKey": "Emperor",
+   "position": 6,
+   "text": "Bwahaha! Take that!",
+   "quest": ""
+  },
+  {
+   "npc": "Public Notice",
+   "npcKey": "Public Notice",
+   "position": 0,
+   "text": "A recent court order have banned the following talents from giving any bonus here in Shimmerfin Deep:<br>'Charred Skulls', 'Stacked Skulls', and 'Memorial Skulls'",
+   "quest": ""
+  },
+  {
+   "npc": "Public Notice",
+   "npcKey": "Public Notice",
+   "position": 1,
+   "text": "Moms for the Preservation of Natural Caves has restricted the impact of All Skill Efficiency Bonuses on Spelunking by 95%, and All Skill EXP additive bonuses on Spelunking by 90%",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 71,
+   "text": "Woah, you're a Warrior now? That's pretty cool...<br>You should craft your class weapon!<br>Click Codex, then Anvil, then craft the Spear!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 72,
+   "text": "Woah, you're an Archer now? That's pretty cool...<br>You should craft your class weapon!<br>Click Codex, then Anvil, then craft the Wooden Bow!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 73,
+   "text": "Woah, you're a Mage now? That's pretty cool...<br>You should craft your class weapon!<br>Click Codex, then Anvil, then craft the Gnarled Wand!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 74,
+   "text": "Uh heyyy, Mr. Warrior, go make a better weapon!<br>Click Codex, then Anvil, then craft the Spear!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 75,
+   "text": "Uhh heyy, Mr. Archer, go make a better weapon!<br>Click Codex, then Anvil, then craft the Wooden Bow!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 76,
+   "text": "Uh heyyy, Mr. Mage, go make a better weapon!<br>Click Codex, then Anvil, then craft the Gnarled Wand!",
+   "quest": ""
+  },
+  {
+   "npc": "Inner Voice",
+   "npcKey": "Inner Voice",
+   "position": 8,
+   "text": "The King's final test is simple.<br>We must achieve a score of 250 or more on thine Orb of Rememberance!",
+   "quest": ""
+  },
+  {
+   "npc": "Inner Voice",
+   "npcKey": "Inner Voice",
+   "position": 9,
+   "text": "Doth thine eyes deceive us, we have exceeded the kings expectation! Our promotion, nay, MASTER CLASS, awaits us! We must return to World 6 at once!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 77,
+   "text": "Ooo this is exciting! Talk to Promotheus, he'll give your a class advancement!",
+   "quest": ""
+  },
+  {
+   "npc": "Coral Kid",
+   "npcKey": "Coral Kid",
+   "position": 4,
+   "text": "HEY! That's MY volcano!!<br>You gotta talk to ME first!!!",
+   "quest": ""
+  },
+  {
+   "npc": "Coral Kid",
+   "npcKey": "Coral Kid",
+   "position": 5,
+   "text": "Hey ummm is that fish bowl for me? Can I uh have it please like give it to me??",
+   "quest": ""
+  },
+  {
+   "npc": "Mr. Musselini",
+   "npcKey": "Mr. Musselini",
+   "position": 2,
+   "text": "GET BACK TO WORK!!!",
+   "quest": ""
+  },
+  {
+   "npc": "Billroy",
+   "npcKey": "Billroy",
+   "position": 0,
+   "text": "Killwho? Nah man, I don't know who you're talking about... I'm Billroy.",
+   "quest": ""
+  },
+  {
+   "npc": "Billroy",
+   "npcKey": "Billroy",
+   "position": 1,
+   "text": "Autograph..? For who? Nah I don't do those anymore.<br>Instead, how 'bout you tell them to work harder, and make ME want THEIR autograph...",
+   "quest": ""
+  },
+  {
+   "npc": "Coralcave Prince",
+   "npcKey": "Coralcave Prince",
+   "position": 2,
+   "text": "MY PREEECIOUS!!! DEEELIVERY COMPLETE!<br>TAKEEE NAMEEETAG, YEEES!!!!<br>GIVE MEEE MORE SHINEEY!!!",
+   "quest": ""
+  },
+  {
+   "npc": "Coralcave Prince",
+   "npcKey": "Coralcave Prince",
+   "position": 3,
+   "text": "IT'S HEREEE, I CAN SENSEEE IT!!?!",
+   "quest": ""
+  },
+  {
+   "npc": "Mr. Minehead",
+   "npcKey": "Mr. Minehead",
+   "position": 0,
+   "text": "Aoiewr aerohaw doifwaef weroigoer!??!! Kjag a eargaet owfohwafgaw eahogearga!!!!!!?!?!??!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 78,
+   "text": "You don't speak Mineheadese..... you need to unlock it in Research!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 79,
+   "text": "Dude you don't speak... I'm not actually sure what language that is, but you need to unlock it in Research!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 80,
+   "text": "You umm... you're a... ok why are you still a beginner? Go talk to Promotheus, hes back the way you just came! And if you're looking for the secret beginner class... stop looking!!!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 81,
+   "text": "Wait, a beginner? Why is there a beginner here? Go talk to Promotheus and get yourself a class! He's in the map you just came from.",
+   "quest": ""
+  },
+  {
+   "npc": "Epic Gamer",
+   "npcKey": "Epic Gamer",
+   "position": 0,
+   "text": "Eat that, monsters!",
+   "quest": ""
+  },
+  {
+   "npc": "Epic Gamer",
+   "npcKey": "Epic Gamer",
+   "position": 1,
+   "text": "Defeating enough monsters opened the portal! Neat!",
+   "quest": ""
+  },
+  {
+   "npc": "Epic Gamer",
+   "npcKey": "Epic Gamer",
+   "position": 2,
+   "text": "Hmm... outer space, I guess that's a cool background for a tutorial.",
+   "quest": ""
+  },
+  {
+   "npc": "Epic Gamer",
+   "npcKey": "Epic Gamer",
+   "position": 3,
+   "text": "Well, I guess thats it, I'm stuck here forever until you tap the screen.<br>...wait a minute, YOURE you!!! Tap the screen so I can go do stuff!",
+   "quest": ""
+  },
+  {
+   "npc": "Epic Gamer",
+   "npcKey": "Epic Gamer",
+   "position": 4,
+   "text": "The portal is open! Let's go!",
+   "quest": ""
+  },
+  {
+   "npc": "Epic Gamer",
+   "npcKey": "Epic Gamer",
+   "position": 5,
+   "text": "That portal still looks closed and gray...",
+   "quest": ""
+  },
+  {
+   "npc": "Epic Gamer",
+   "npcKey": "Epic Gamer",
+   "position": 6,
+   "text": "You uh... don't kill monsters by standing still! Tap on a monster and I'll go fight it.",
+   "quest": ""
+  },
+  {
+   "npc": "Epic Gamer",
+   "npcKey": "Epic Gamer",
+   "position": 7,
+   "text": "This is taking longer than expected... but you'll get there eventually! The entire rest of the game is counting on you!",
+   "quest": ""
+  },
+  {
+   "npc": "Epic Gamer",
+   "npcKey": "Epic Gamer",
+   "position": 8,
+   "text": "They're too tough, we need a better weapon! Let's check out that conveniently placed ANVIL!",
+   "quest": ""
+  },
+  {
+   "npc": "Epic Gamer",
+   "npcKey": "Epic Gamer",
+   "position": 9,
+   "text": "Woah! You did all that without me... saying anything... thats strange.",
+   "quest": ""
+  },
+  {
+   "npc": "Epic Gamer",
+   "npcKey": "Epic Gamer",
+   "position": 10,
+   "text": "I need some Ores and Logs to craft that weapon. Tap on those glowing rocks!",
+   "quest": ""
+  },
+  {
+   "npc": "Epic Gamer",
+   "npcKey": "Epic Gamer",
+   "position": 11,
+   "text": "Drag over the ores to pick them up!",
+   "quest": ""
+  },
+  {
+   "npc": "Epic Gamer",
+   "npcKey": "Epic Gamer",
+   "position": 12,
+   "text": "We still need Logs, tap on that glowing tree on the right!",
+   "quest": ""
+  },
+  {
+   "npc": "Epic Gamer",
+   "npcKey": "Epic Gamer",
+   "position": 13,
+   "text": "Hey thanks for helping me through this tutorial btw #",
+   "quest": ""
+  },
+  {
+   "npc": "Epic Gamer",
+   "npcKey": "Epic Gamer",
+   "position": 14,
+   "text": "That's all the materials we need, time to craft!",
+   "quest": ""
+  },
+  {
+   "npc": "Epic Gamer",
+   "npcKey": "Epic Gamer",
+   "position": 15,
+   "text": "Tap the 'Items' button, and double click that new weapon to equip it!",
+   "quest": ""
+  },
+  {
+   "npc": "Epic Gamer",
+   "npcKey": "Epic Gamer",
+   "position": 16,
+   "text": "LETS SLAY SOME DEMONS \\",
+   "quest": ""
+  },
+  {
+   "npc": "Epic Gamer",
+   "npcKey": "Epic Gamer",
+   "position": 17,
+   "text": "Huh... thats weird, who would put an Anvil all the way out here?",
+   "quest": ""
+  },
+  {
+   "npc": "Orion",
+   "npcKey": "Orion",
+   "position": 0,
+   "text": "Hoot... hoot...",
+   "quest": ""
+  },
+  {
+   "npc": "Orion",
+   "npcKey": "Orion",
+   "position": 1,
+   "text": "Hoot...",
+   "quest": ""
+  },
+  {
+   "npc": "Orion",
+   "npcKey": "Orion",
+   "position": 2,
+   "text": "Hoot...",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 82,
+   "text": "Oh, that? You haven't talked to Orion the Owl yet??<br>Open your Codex and click on him!<br>He'll give you bonuses if you help grow his business, just make sure Auto Mode is on first!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 83,
+   "text": "Talk to the Ghost. Do their quest to get Boss Keys!",
+   "quest": ""
+  },
+  {
+   "npc": "Killroy",
+   "npcKey": "Killroy",
+   "position": 0,
+   "text": "Wait wait, you met THE Billroy?!? I'm like his biggest fan! I wanted to be like him so bad growing up... I copied his whole style haha!<br>Can you ask him for an autograph???",
+   "quest": ""
+  },
+  {
+   "npc": "Killroy",
+   "npcKey": "Killroy",
+   "position": 1,
+   "text": "He... he said what?<br>... wow.<br>Ok. Fine. Get me more skulls, I've added 5 new purchases to my skull shop.<br>I'm gonna lock in and expand my business... I'll show him.",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 84,
+   "text": "You need to defeat the World 2 boss Efaunt in normal mode and complete the Crow's Quest to unlock World 3, it was part of the rules.",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 85,
+   "text": "That's the mining cave... you can't go in here until you create a 2nd character!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 86,
+   "text": "Use this 2nd player to gather resources or money! You need to leave town to do this...",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 87,
+   "text": "Go here to start mining ore, used to make weapons!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 88,
+   "text": "... or go here to fight mushrooms to get coins for the Vault!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 89,
+   "text": "But DONT go down the sewers right here...",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 90,
+   "text": "You need to defeat the World 1 boss Amarok in normal mode and complete the Crow's Quest to unlock World 2, it was part of the rules.",
+   "quest": ""
+  },
+  {
+   "npc": "Snake Jar",
+   "npcKey": "Snake Jar",
+   "position": 20,
+   "text": "Ahh yesssss... thatsss enough teeth! Sssss....",
+   "quest": ""
+  },
+  {
+   "npc": "Snake Jar",
+   "npcKey": "Snake Jar",
+   "position": 21,
+   "text": "Thatssssss not enough teeth... try again! Sssss....",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 91,
+   "text": "Still a beginner? Go talk to Promotheus over in Bored Beans map in World 1, Speccius doesn't talk to Beginners...",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 92,
+   "text": "Mmmm... not quite right. For those of you confused, 'squaring' is a math term for asking a friend for math help! Do that!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 93,
+   "text": "You need to defeat the World 3 boss Chizoar in normal mode and complete the Bird's Quest to unlock World 4, it was part of the rules.",
+   "quest": ""
+  },
+  {
+   "npc": "Agent L150",
+   "npcKey": "Agent L150",
+   "position": 0,
+   "text": "*Cough Cough*<br>...<br>...UMM NO YOU DID NOT HEAR ANYTHING LOW LEVEL NOOBIE..!",
+   "quest": ""
+  },
+  {
+   "npc": "Agent L150",
+   "npcKey": "Agent L150",
+   "position": 1,
+   "text": "...<br>PSST, HAI, OVER HERE!!! I SEE YOUR LEVEL IS GOOD, I WANT TO DISCUSS THINGIES AND SUCH!",
+   "quest": ""
+  },
+  {
+   "npc": "Agent L150",
+   "npcKey": "Agent L150",
+   "position": 2,
+   "text": "...<br>PSST, HAI, OVER HERE!!! I SEE YOUR LEVEL IS GOOD, I WANT TO DISCUSS THINGIES AND SUCH!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 94,
+   "text": "You need to defeat the World 4 boss Troll in normal mode and complete the Bird's Quest to unlock World 5, it was part of the rules.",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 30,
+   "text": "Hehe stop that! It tickles!!! Alright alright fine, we can fight... lets get it on \\",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 31,
+   "text": "Don't look at me like that, I assure you I am very much dead! No, that's not me breathing, it's uhhhhh a graphical glitch... \\",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 32,
+   "text": "Why are you still here? I'm obviously dead and gone... look, I'll even turn slightly invisible! That's proof I'm dead!",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 33,
+   "text": "Look, I'll PROVE I'm still alive by mind controlling you to go into the portal. See?<br>Wait no, I meant dead, that proves I'm...<br>Eh forget it lol \\",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 34,
+   "text": "Technically you weren't facing left nor right... smart move, I'll allow it! Fire away!",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 35,
+   "text": "Wowwowow, you won! Guess it's only fair to give you some attacks after that stylish victory!",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 36,
+   "text": "Oof unlucky!! I win, so that means I get a free heal! Yeehaw \\\\",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 37,
+   "text": "I said CLIMBING, not descending, I ain't countin' that! Sorry not sorry \\ Free heal for me!",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 38,
+   "text": "NOPE! I saw that I saw that!!! You weren't climbing at all! I get healz haha \\",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 39,
+   "text": "That kinda sucked...   eugh, I'm gonna need a heal just to recover from that cringe!",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 40,
+   "text": "Look bud, you know what? I'm just gonna let you hit me a bit, since you've already fake killed me so many times. Go ahead! Hit me!",
+   "quest": ""
+  },
+  {
+   "npc": "Massive Troll",
+   "npcKey": "Massive Troll",
+   "position": 41,
+   "text": "You're too adorable to attack, I would never hurt a lil' thing like u #",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 95,
+   "text": "You need to defeat the World 5 boss Kattlekruk in normal mode and complete the Bird's Quest to unlock World 6, it was part of the rules.",
+   "quest": ""
+  },
+  {
+   "npc": "Kattlekruk",
+   "npcKey": "Kattlekruk",
+   "position": 0,
+   "text": "Aaaaarrggggghhgghgghhg....",
+   "quest": ""
+  },
+  {
+   "npc": "Kattlekruk",
+   "npcKey": "Kattlekruk",
+   "position": 1,
+   "text": "You snuck up on me... in my own dojo...",
+   "quest": ""
+  },
+  {
+   "npc": "Kattlekruk",
+   "npcKey": "Kattlekruk",
+   "position": 2,
+   "text": "Good fight, you have bested me.",
+   "quest": ""
+  },
+  {
+   "npc": "Kattlekruk",
+   "npcKey": "Kattlekruk",
+   "position": 3,
+   "text": "You cannot kill that which has no life...",
+   "quest": ""
+  },
+  {
+   "npc": "Kattlekruk",
+   "npcKey": "Kattlekruk",
+   "position": 4,
+   "text": "I will return, just as strong as before.",
+   "quest": ""
+  },
+  {
+   "npc": "Kattlekruk",
+   "npcKey": "Kattlekruk",
+   "position": 5,
+   "text": "Defeated by a mere mortal...",
+   "quest": ""
+  },
+  {
+   "npc": "Kattlekruk",
+   "npcKey": "Kattlekruk",
+   "position": 6,
+   "text": "The other Divinities don't need to know about this...",
+   "quest": ""
+  },
+  {
+   "npc": "Kattlekruk",
+   "npcKey": "Kattlekruk",
+   "position": 7,
+   "text": "This isn't the last time we will meet...",
+   "quest": ""
+  },
+  {
+   "npc": "Kattlekruk",
+   "npcKey": "Kattlekruk",
+   "position": 8,
+   "text": "The Sixth World awaits, whether now or later it is inevitable...",
+   "quest": ""
+  },
+  {
+   "npc": "Kattlekruk",
+   "npcKey": "Kattlekruk",
+   "position": 9,
+   "text": "You stood up to the Divine and... lived...",
+   "quest": ""
+  },
+  {
+   "npc": "Kattlekruk",
+   "npcKey": "Kattlekruk",
+   "position": 10,
+   "text": "This wretched place is perfect for an unfeeling soul like yours...",
+   "quest": ""
+  },
+  {
+   "npc": "Kattlekruk",
+   "npcKey": "Kattlekruk",
+   "position": 11,
+   "text": "... and yet, time marches on. You too will succumb to a greater power than yourself.",
+   "quest": ""
+  },
+  {
+   "npc": "Kattlekruk",
+   "npcKey": "Kattlekruk",
+   "position": 12,
+   "text": "An outcome most unpredictable, and yet I feel as though you have greater things ahead...",
+   "quest": ""
+  },
+  {
+   "npc": "Kattlekruk",
+   "npcKey": "Kattlekruk",
+   "position": 13,
+   "text": "You too shall meet an end one day...",
+   "quest": ""
+  },
+  {
+   "npc": "Kattlekruk",
+   "npcKey": "Kattlekruk",
+   "position": 14,
+   "text": "I've been dead before, what's a 2nd time to a divinity like myself?",
+   "quest": ""
+  },
+  {
+   "npc": "Kattlekruk",
+   "npcKey": "Kattlekruk",
+   "position": 15,
+   "text": "It's only a matter of time before I add your skull to my pile...",
+   "quest": ""
+  },
+  {
+   "npc": "Emperor",
+   "npcKey": "Emperor",
+   "position": 7,
+   "text": "You win... this time...",
+   "quest": ""
+  },
+  {
+   "npc": "Emperor",
+   "npcKey": "Emperor",
+   "position": 8,
+   "text": "See you tomorrow. And the next day, and the next day...",
+   "quest": ""
+  },
+  {
+   "npc": "Emperor",
+   "npcKey": "Emperor",
+   "position": 9,
+   "text": "Today is yours, tomorrow is mine...",
+   "quest": ""
+  },
+  {
+   "npc": "Emperor",
+   "npcKey": "Emperor",
+   "position": 10,
+   "text": "Down I go...",
+   "quest": ""
+  },
+  {
+   "npc": "Emperor",
+   "npcKey": "Emperor",
+   "position": 11,
+   "text": "I'm down, but never out...",
+   "quest": ""
+  },
+  {
+   "npc": "Emperor",
+   "npcKey": "Emperor",
+   "position": 12,
+   "text": "You won the battle, but not the war...",
+   "quest": ""
+  },
+  {
+   "npc": "Emperor",
+   "npcKey": "Emperor",
+   "position": 13,
+   "text": "I'll only get stronger with each defeat...",
+   "quest": ""
+  },
+  {
+   "npc": "Emperor",
+   "npcKey": "Emperor",
+   "position": 14,
+   "text": "This isn't the last time we will meet...",
+   "quest": ""
+  },
+  {
+   "npc": "Emperor",
+   "npcKey": "Emperor",
+   "position": 15,
+   "text": "Enjoy this victory. One day, I won't go down so easily...",
+   "quest": ""
+  },
+  {
+   "npc": "Emperor",
+   "npcKey": "Emperor",
+   "position": 16,
+   "text": "I knew I recognizd your power before...",
+   "quest": ""
+  },
+  {
+   "npc": "Emperor",
+   "npcKey": "Emperor",
+   "position": 17,
+   "text": "When you win, you learn nothing...",
+   "quest": ""
+  },
+  {
+   "npc": "Emperor",
+   "npcKey": "Emperor",
+   "position": 18,
+   "text": "Hmmf. If I can't stop you, perhaps the depths will drown you out...",
+   "quest": ""
+  },
+  {
+   "npc": "Emperor",
+   "npcKey": "Emperor",
+   "position": 19,
+   "text": "Is this all I am? A barrier between you and your lust for bonuses...",
+   "quest": ""
+  },
+  {
+   "npc": "Emperor",
+   "npcKey": "Emperor",
+   "position": 20,
+   "text": "This showdown is yours. The next one will be mine...",
+   "quest": ""
+  },
+  {
+   "npc": "Emperor",
+   "npcKey": "Emperor",
+   "position": 21,
+   "text": "Well fought, I thought I had you this time...",
+   "quest": ""
+  },
+  {
+   "npc": "Emperor",
+   "npcKey": "Emperor",
+   "position": 22,
+   "text": "You'll quit eventually, but I never will...",
+   "quest": ""
+  },
+  {
+   "npc": "Emperor",
+   "npcKey": "Emperor",
+   "position": 23,
+   "text": "One day you'll fight me for the last time, and we won't even know it...",
+   "quest": ""
+  },
+  {
+   "npc": "Emperor",
+   "npcKey": "Emperor",
+   "position": 24,
+   "text": "Such strength, I'll keep that in mind for next time...",
+   "quest": ""
+  },
+  {
+   "npc": "Emperor",
+   "npcKey": "Emperor",
+   "position": 25,
+   "text": "How could this be? The Emperor... falling to a mere peon...?",
+   "quest": ""
+  },
+  {
+   "npc": "King Doot",
+   "npcKey": "King Doot",
+   "position": 0,
+   "text": "Huh?? Who dares wake me?",
+   "quest": ""
+  },
+  {
+   "npc": "King Doot",
+   "npcKey": "King Doot",
+   "position": 1,
+   "text": "Can't a guy just be dead for 5 minutes anymore??",
+   "quest": ""
+  },
+  {
+   "npc": "King Doot",
+   "npcKey": "King Doot",
+   "position": 2,
+   "text": "Would you mind? I'm tryin' to be dead here!",
+   "quest": ""
+  },
+  {
+   "npc": "King Doot",
+   "npcKey": "King Doot",
+   "position": 3,
+   "text": "Well sheet, here we roll again...",
+   "quest": ""
+  },
+  {
+   "npc": "King Doot",
+   "npcKey": "King Doot",
+   "position": 4,
+   "text": "Unless you're the toilet paper delivery man, you shouldn't be here",
+   "quest": ""
+  },
+  {
+   "npc": "King Doot",
+   "npcKey": "King Doot",
+   "position": 5,
+   "text": "Why did my servants build my tomb to be so obvious to activate...",
+   "quest": ""
+  },
+  {
+   "npc": "King Doot",
+   "npcKey": "King Doot",
+   "position": 6,
+   "text": "Still don't have that one rare drop of mine, huh?",
+   "quest": ""
+  },
+  {
+   "npc": "King Doot",
+   "npcKey": "King Doot",
+   "position": 7,
+   "text": "Better free up the cheaper seats, cause here comes a Greek Tragedy",
+   "quest": ""
+  },
+  {
+   "npc": "King Doot",
+   "npcKey": "King Doot",
+   "position": 8,
+   "text": "You're lucky I wasn't buried with my Dragon Scimi or Gmaul...",
+   "quest": ""
+  },
+  {
+   "npc": "King Doot",
+   "npcKey": "King Doot",
+   "position": 9,
+   "text": "Ah don't worry about my flail, you'll love being dead!",
+   "quest": ""
+  },
+  {
+   "npc": "King Doot",
+   "npcKey": "King Doot",
+   "position": 10,
+   "text": "Better free up the cheaper seats, cause here comes a Greek Tragedy",
+   "quest": ""
+  },
+  {
+   "npc": "King Doot",
+   "npcKey": "King Doot",
+   "position": 11,
+   "text": "Hope you've drunk some embalming fluid lately...",
+   "quest": ""
+  },
+  {
+   "npc": "King Doot",
+   "npcKey": "King Doot",
+   "position": 12,
+   "text": "Stop coming here, it's extremely annoying!",
+   "quest": ""
+  },
+  {
+   "npc": "King Doot",
+   "npcKey": "King Doot",
+   "position": 13,
+   "text": "You should've uninstalled while you still had the chance...",
+   "quest": ""
+  },
+  {
+   "npc": "King Doot",
+   "npcKey": "King Doot",
+   "position": 14,
+   "text": "Hang on, let me equip my drop rate ring before I kill you...",
+   "quest": ""
+  },
+  {
+   "npc": "King Doot",
+   "npcKey": "King Doot",
+   "position": 15,
+   "text": "Ah... time to farm some players!!",
+   "quest": ""
+  },
+  {
+   "npc": "King Doot",
+   "npcKey": "King Doot",
+   "position": 16,
+   "text": "Hope you have your insta respawn so I can kill you twice!",
+   "quest": ""
+  },
+  {
+   "npc": "King Doot",
+   "npcKey": "King Doot",
+   "position": 17,
+   "text": "Ugh... disturbed once again...",
+   "quest": ""
+  },
+  {
+   "npc": "King Doot",
+   "npcKey": "King Doot",
+   "position": 18,
+   "text": "Ugh... disturbed once again...",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 96,
+   "text": "2020 was pretty bad... like, wowwww. I know I'm just some guy in his room you'll probably never see, but lets just have a moment together here.<br>(Name), I really hope you're doing ok, even if 'ok' is simply getting by and working toward something far in the future.<br>Dont lose sight of whatever you're gunnin' for, it's crazy what's possible when you just keep your head up. Have a Great holiday Season, enjoy the gems \\<br>Love, Santaflame2",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 97,
+   "text": "Nice job (Name), I deposited the 750 balls to your arcade!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 98,
+   "text": "Woah there (Name), you gotta claim the rewards in order!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 99,
+   "text": "Yo yo hold up (Name)! Sorry to slow you down, but I'm gonna need you to wait until tomorrow before you claim the next reward!",
+   "quest": ""
+  },
+  {
+   "npc": "Mobile Phone",
+   "npcKey": "Mobile Phone",
+   "position": 0,
+   "text": "Yo (Name), IdleOn is now available on iOS devices! Come visit me from any iPhone or iPad during the event and I'll give you something extra special!",
+   "quest": ""
+  },
+  {
+   "npc": "Null Nightmare",
+   "npcKey": "Null Nightmare",
+   "position": 4,
+   "text": "Your time has come. We promise to make this painless... wait, you're not (Name)2, our apologies.",
+   "quest": ""
+  },
+  {
+   "npc": "Meritocracy Meiser",
+   "npcKey": "Meritocracy Meiser",
+   "position": 1,
+   "text": "Let's take a look...<br>Yes sir, that's real Demonflesh!<br>Congratulations (Name), you're in! Let me register that there vote for ya.<br>Come back every Thursday for a new vote!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 100,
+   "text": "Hey (Name), you're after a new Optical Monocle? You've got it!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 101,
+   "text": "Glad to see you here on Steam (Name)! Hope you're having a fun time, enjoy the hat!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 102,
+   "text": "LOL you tell 'em (Name)! Now if only it would give me the dang grandma hat, been grinding for that for months...",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 103,
+   "text": "Dang (Name), you're really figuring things out fast! You can quickly swap between your players using the PLAYERS button! Have fun specializing all your characters into different classes!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 104,
+   "text": "Yooo (Name) you made it to Steam! Here's your 2000 Gems, have fun dog",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 105,
+   "text": "Wait (Name), go back to town and get your quest from Scripticus!",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 106,
+   "text": "Hey (Name) it's me again, equip those boxing gloves you just made! They'll boost your Damage, just remember to craft a better weapon later.",
+   "quest": ""
+  },
+  {
+   "npc": "Lava Flame2",
+   "npcKey": "Lava Flame2",
+   "position": 107,
+   "text": "Sorry (Name), that wasn't exactly 4 coconut thingies! Leave the map, come back in, and try again!",
    "quest": ""
   }
  ]

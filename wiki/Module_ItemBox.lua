@@ -353,7 +353,10 @@ function p.render(frame)
 
     -- The card depicting this item, which is not the same as this item being a
     -- card: an ore, a log, a fish and a bug each have one. The card's `Monster`
-    -- column holds the internal name of what it depicts.
+    -- column holds the internal name of what it depicts. Only a card in one of
+    -- the game's Resources categories depicts an item: a monster card's
+    -- `Monster` can share an item's internal name (`Crystal6` is both the
+    -- Crystal Cuttlefish and Gem to W7) without depicting it.
     --
     -- Held back until the item's own rows are drawn, so the page is about the
     -- item before it is about the card of it.
@@ -364,7 +367,7 @@ function p.render(frame)
             'CardData.Category=Category,CardData.DropChance=DropChance',
             {
                 join = 'CardData.Item=ItemData.InternalName',
-                where = 'CardData.Monster="' .. internal .. '"',
+                where = 'CardData.Monster="' .. internal .. '" AND CardData.Category LIKE "%Resources"',
                 limit = '1',
             })
         if #depicts > 0 then

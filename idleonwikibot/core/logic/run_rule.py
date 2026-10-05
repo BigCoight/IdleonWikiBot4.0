@@ -74,6 +74,8 @@ MATH: dict[str, Callable[..., float]] = {
     "log": _log,
     "sqrt": lambda value: math.sqrt(value),
     "abs": lambda value: abs(value),
+    "cos": lambda radians: math.cos(radians),
+    "sin": lambda radians: math.sin(radians),
 }
 
 #: Engine calls that convert their one argument and are otherwise transparent.
@@ -97,6 +99,11 @@ BLOCK = "_customBlock_"
 
 #: What follows a block's name where one binding answers every call of it.
 FAMILY = "(...)"
+
+#: JavaScript's own key test, which the game writes for a keyed map:
+#: ``Object.prototype.hasOwnProperty.call(map.h, "" + key)``. Run against the
+#: map as bound, so the rule's own lookup decides, not a caller's restatement.
+HAS_OWN = "Object.prototype.hasOwnProperty.call"
 
 #: The longest name the minifier gives a module: a call on one is named
 #: ``engine.<method>(...)``, whatever the module is called in this build.
@@ -280,6 +287,11 @@ class RuleRunner(Evaluator):
         if method == "replace" and len(arguments) == 3:
             # The engine's `StringTools.replace(text, old, new)`: every occurrence.
             return str(arguments[0]).replace(str(arguments[1]), str(arguments[2]))
+        if _text(callee) == HAS_OWN and len(arguments) == 2:
+            # A lookup in one of the game's keyed maps, bound as a mapping.
+            if not isinstance(arguments[0], Mapping):
+                raise RuleRefused(f"`{_text(node)[:80]}` tests a key of something not bound as a map")
+            return str(arguments[1]) in arguments[0]
         if method.startswith(BLOCK):
             family = self.bindings.get(f"{method[len(BLOCK):]}{FAMILY}")
             if callable(family):

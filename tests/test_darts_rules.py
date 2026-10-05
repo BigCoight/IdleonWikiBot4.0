@@ -1,0 +1,53 @@
+"""Throwy Darts' wind, rings and streaks, on build 1.22.
+
+The wind's expected speeds are ``ceil(30 · f · 0.6)`` to ``ceil(30 · f)`` with
+``f = hits / (hits + 40)``, and its direction runs to ``⌊450 − 80f⌋``: worked by
+hand from the code's constants.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+from collections.abc import Callable
+
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects import minigames
+from idleonwikibot.repos.misc.darts_ring_repo import DartsRingRepo
+from idleonwikibot.repos.misc.darts_streak_repo import DartsStreakRepo
+from idleonwikibot.repos.misc.darts_wind_repo import DartsWindRepo
+from idleonwikibot.repos.version import Version
+
+
+def test_the_wind_strengthens_with_scoring_hits(extracted: Callable[[str], Version]) -> None:
+    wind = DartsWindRepo.load(extracted("1.22"))
+    for hits in (6, 30, 60, 300):
+        f = hits / (hits + 40)
+        row = wind.require(str(hits))
+        assert (row.speed_low, row.speed_high) == (math.ceil(18 * f), math.ceil(30 * f))
+        assert (row.direction_low, row.direction_high) == (300, math.floor(450 - 80 * f))
+    assert wind.require("6").new_wind_chance == 0.6
+    # Only every sixth scoring hit changes the wind.
+    assert "7" not in wind.by_key
+
+
+def test_the_outer_rings_stop_scoring_after_10_and_26_hits(extracted: Callable[[str], Version]) -> None:
+    rings = DartsRingRepo.load(extracted("1.22")).as_list
+    assert [one.points for one in rings] == [1, 2, 3, 5]
+    # The 26th scoring hit raises the lowest scoring ring past Tan: the page's 25 is wrong.
+    assert [one.misses_after_hits for one in rings] == [10, 26, None, None]
+
+
+def test_bullseye_streaks_pay_lives_points_and_the_trophy(extracted: Callable[[str], Version]) -> None:
+    streaks = DartsStreakRepo.load(extracted("1.22")).as_list
+    assert [(one.every, one.lives, one.points, one.items) for one in streaks] == [
+        (3, 1, 5, []), (9, 2, 20, ["Trophy24"]),
+    ]
+
+
+def test_the_minigames_page_shows_the_wind_at_its_named_counts(extracted: Callable[[str], Version]) -> None:
+    page = json.loads(minigames.minigames_data(Source.for_version(extracted("1.22")), "1.22").text)["dartsPlay"]
+    assert [one["hits"] for one in page["wind"]] == [*range(6, 61, 6), 90, 120, 180, 240, 300]
+    assert (page["windEvery"], page["newWindChance"]) == (6, 0.6)
+    assert page["rings"][1] == {"ring": 2, "points": 2, "missesAfterHits": 26}
+    assert page["streaks"][1]["items"] == ["Nine Dart Finish"]

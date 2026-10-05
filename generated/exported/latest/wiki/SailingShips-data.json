@@ -8702,5 +8702,165 @@
     "value": 66910
    }
   ]
- }
+ },
+ "slots": [
+  {
+   "slot": 2,
+   "captain": 69,
+   "ship": 117
+  },
+  {
+   "slot": 3,
+   "captain": 262,
+   "ship": 460
+  },
+  {
+   "slot": 4,
+   "captain": 734,
+   "ship": 1332
+  },
+  {
+   "slot": 5,
+   "captain": 1783,
+   "ship": 3345
+  },
+  {
+   "slot": 6,
+   "captain": 3980,
+   "ship": 7701
+  },
+  {
+   "slot": 7,
+   "captain": 8382,
+   "ship": 16713
+  },
+  {
+   "slot": 8,
+   "captain": 16925,
+   "ship": 34725
+  },
+  {
+   "slot": 9,
+   "captain": 33083,
+   "ship": 69782
+  },
+  {
+   "slot": 10,
+   "captain": 63030,
+   "ship": 136559
+  },
+  {
+   "slot": 11,
+   "captain": 117603,
+   "ship": 261531
+  },
+  {
+   "slot": 12,
+   "captain": 215656,
+   "ship": 491968
+  },
+  {
+   "slot": 13,
+   "captain": 389721,
+   "ship": 911546
+  },
+  {
+   "slot": 14,
+   "captain": 695530,
+   "ship": 1667241
+  },
+  {
+   "slot": 15,
+   "captain": 1227944,
+   "ship": 3015463
+  },
+  {
+   "slot": 16,
+   "captain": 2147511,
+   "ship": 5400824
+  },
+  {
+   "slot": 17,
+   "captain": 3724545,
+   "ship": 9590051
+  },
+  {
+   "slot": 18,
+   "captain": 6412057,
+   "ship": 16898833
+  },
+  {
+   "slot": 19,
+   "captain": 10966007,
+   "ship": 29574708
+  },
+  {
+   "slot": 20,
+   "captain": 18643001,
+   "ship": 51441304
+  }
+ ],
+ "frames": [
+  {
+   "frame": 0,
+   "from": 0,
+   "gridSquare": false
+  },
+  {
+   "frame": 1,
+   "from": 25,
+   "gridSquare": false
+  },
+  {
+   "frame": 2,
+   "from": 50,
+   "gridSquare": false
+  },
+  {
+   "frame": 3,
+   "from": 100,
+   "gridSquare": false
+  },
+  {
+   "frame": 4,
+   "from": 200,
+   "gridSquare": false
+  },
+  {
+   "frame": 5,
+   "from": 300,
+   "gridSquare": false
+  },
+  {
+   "frame": 6,
+   "from": 400,
+   "gridSquare": true
+  }
+ ],
+ "chests": [
+  {
+   "tier": 0,
+   "chance": 0.8
+  },
+  {
+   "tier": 1,
+   "chance": 0.16
+  },
+  {
+   "tier": 2,
+   "chance": 0.034
+  },
+  {
+   "tier": 3,
+   "chance": 0.00577
+  },
+  {
+   "tier": 4,
+   "chance": 0.00022999
+  },
+  {
+   "tier": 5,
+   "chance": 1e-08
+  }
+ ]
 }

@@ -181,6 +181,10 @@ x5 = "path"
 [fields.DungeonJobRepo]
 x1 = "unreadColumn2"
 
+[fields.DungeonPassiveRepo]
+"passives[].stat" = "unit"
+"passives[].levelUpText" = "statKey"
+
 [fields.DungeonRoomRepo]
 x1 = "nodes"
 x2 = "nodeNeighbours"

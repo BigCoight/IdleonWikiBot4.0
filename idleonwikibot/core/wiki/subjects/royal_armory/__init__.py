@@ -20,8 +20,10 @@ from idleonwikibot.core.wiki.subjects.shared import (
 )
 from idleonwikibot.models.misc.tiered_upgrade import ArmoryUpgrade
 from idleonwikibot.models.world7.armory_fills import ArmoryFills
+from idleonwikibot.models.world7.outpost_command_rank import OutpostCommandRank
 from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
 from idleonwikibot.repos.world7.armory_fills_repo import ONLY, ArmoryFillsRepo
+from idleonwikibot.repos.world7.outpost_command_rank_repo import OutpostCommandRankRepo
 
 #: The smallest max level the levelled-upgrade tables write for "no limit". The
 #: developer's notes: `Max LV (99999 = infinite)`; the Armory writes 999999.
@@ -103,10 +105,13 @@ def royal_armory_rows(source: Source) -> list[dict[str, Any]]:
     ``bonus`` is ``description`` with the game's marks filled, ``explain`` the
     lines saying what a filled value follows, and ``units`` Kingdom
     Sovereignty's recruits by level (see :mod:`.fills`). All three are absent
-    on a build extracted before the Armory's fills were read.
+    on a build extracted before the Armory's fills were read. ``commandRanks``,
+    on the Command Rank upgrade only, is the unit each rank adds, over two turns
+    of the order, with the order's length and a glorified outpost's extra unit.
     """
     upgrades = source.repo(ArmoryUpgradeRepo).as_list
     fills = source.repo(ArmoryFillsRepo).by_key.get(ONLY)
+    ranks = source.repo(OutpostCommandRankRepo).as_list
     shelves = Shelves([one for one in upgrades if isinstance(one, ArmoryUpgrade)])
     rows: list[dict[str, Any]] = []
     for at, one in enumerate(upgrades):
@@ -133,6 +138,7 @@ def royal_armory_rows(source: Source) -> list[dict[str, Any]]:
                 "costToMax": total,
                 "costFormula": _armory_cost_formula(one, at),
                 **_filled(fills, shelves, at),
+                **_command_ranks(ranks, at),
             }
         )
     rows.sort(
@@ -152,6 +158,18 @@ def _filled(fills: ArmoryFills | None, shelves: Shelves, row: int) -> dict[str, 
     if got.units:
         out["units"] = got.units
     return out
+
+
+def _command_ranks(ranks: list[OutpostCommandRank], row: int) -> dict[str, Any]:
+    """The unit each Command Rank adds, on the upgrade whose panel names them; nothing elsewhere."""
+    mine = [one for one in ranks if one.upgrade == row]
+    if not mine:
+        return {}
+    return {"commandRanks": {
+        "ranks": [{"rank": one.rank, "adds": one.adds} for one in mine],
+        "cycle": mine[0].cycle,
+        "glorifiedAdds": mine[0].glorified_adds,
+    }}
 
 
 def royal_armory_data(source: Source, version: str) -> DataPage:
