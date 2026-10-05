@@ -517,3 +517,10 @@ verdict = "Source"
 fields = "item"
 sample = 85
 reason = "using the stack draws this obol from its RANDOlist list or family (the inventory's GemP9/GemP10/GemP19/GemP25/GemP35 branch, 1.22)"
+
+[[route]]
+repository = "WorshipTotemRepo"
+verdict = "Source"
+fields = "<index>"
+sample = 8
+reason = "a totem battle rewards Soul (1 + the totem's index): DropSomething(\"Soul\" + (1 + WorshipStuff(\"TrialType\", map))) (1.22)"

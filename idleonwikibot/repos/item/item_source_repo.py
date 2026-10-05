@@ -89,6 +89,7 @@ from idleonwikibot.repos.world2.alchemy_rules_repo import (
 from idleonwikibot.repos.world2.fishing_pool_repo import FishingPoolRepo
 from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo
 from idleonwikibot.repos.world3.refinery_cost_repo import RefineryCostRepo
+from idleonwikibot.repos.world3.worship_totem_repo import WorshipTotemRepo
 
 #: Read from here by the item subject and `DetDropsRepo`; defined with their routes.
 __all__ = ["CUSTOM_ORIGIN", "ITEM_DROPS", "ItemSourceRepo", "rolled_chance"]
@@ -187,6 +188,7 @@ class ItemSourceRepo(Repository[ItemSources]):
     rarities: ObolRarityRepo | None
     keychains: DungeonKeychainBonusRepo | None
     stacks: ObolStackRepo | None
+    totems: WorshipTotemRepo | None
 
     def build(self) -> None:
         found: dict[str, list[ItemSource]] = defaultdict(list)
@@ -195,6 +197,7 @@ class ItemSourceRepo(Repository[ItemSources]):
         self._item_uses(found)
         self._random_events(found)
         self._random_event_loot(found)
+        self._worship(found)
         self._card_packs(found)
         self._obol_stacks(found)
         self._level_up_gift(found)
@@ -367,6 +370,10 @@ class ItemSourceRepo(Repository[ItemSources]):
 
     def _random_event_loot(self, found: dict[str, list[ItemSource]]) -> None:
         rewards.random_event_loot(self._item, found)
+
+    def _worship(self, found: dict[str, list[ItemSource]]) -> None:
+        if self.totems is not None:
+            rewards.worship(self.totems, self._map, found)
 
     def _quests(self, found: dict[str, list[ItemSource]]) -> None:
         rewards.quests(self.quests, found)

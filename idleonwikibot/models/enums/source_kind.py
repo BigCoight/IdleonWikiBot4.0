@@ -80,5 +80,7 @@ class SourceKind(StrEnum):
     ObolCombining = "ObolCombining"
     #: Handed over in a dungeon: a run's rewards and what its monsters drop.
     Dungeon = "Dungeon"
+    #: The Souls a Worship totem battle rewards.
+    Worship = "Worship"
     #: Written down by hand, because nothing in the game says.
     Custom = "Custom"

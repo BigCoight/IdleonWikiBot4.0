@@ -277,6 +277,7 @@ def _repo() -> ItemSourceRepo:
     repo.keychains = _Rows(  # type: ignore[assignment]
         {"EquipmentKeychain0": SimpleNamespace(name="EquipmentKeychain0", tier=1)}
     )
+    repo.totems = _Rows({"0": SimpleNamespace(index=0, map_index=0)})  # type: ignore[assignment]
     repo.stacks = _Rows(  # type: ignore[assignment]
         {"GemP25:ObolHyper0": SimpleNamespace(stack="GemP25", item="ObolHyper0", chance=0.25)}
     )
@@ -345,6 +346,7 @@ ROUTES = (
     ("_liquid_shop", "AlchemyShopRewardRepo"),
     ("_obol_stacks", "ObolStackRepo"),
     ("_random_event_loot", "overrides/tables/random_event_loot.toml"),
+    ("_worship", "WorshipTotemRepo"),
 )
 
 
@@ -950,3 +952,14 @@ def test_an_item_the_shop_always_sells_is_not_a_limited_special() -> None:
     found["Quest90"].append(ItemSource(kind=SourceKind.LimitedSpecial, origin="TimelySourceRepo"))
     repo._shops(found)
     assert [one.kind for one in found["Quest90"]] == [SourceKind.GemShop]
+
+
+def test_a_totem_battle_rewards_the_soul_after_its_index_named_by_its_map() -> None:
+    repo = _repo()
+    repo.totems = _Rows(  # type: ignore[assignment]
+        {"0": SimpleNamespace(index=0, map_index=0)}
+    )
+    found = _DefaultDict()
+    repo._worship(found)
+    [one] = found["Soul1"]
+    assert (one.kind, one.name, one.origin) == (SourceKind.Worship, "Blunder Hills", "WorshipTotemRepo")

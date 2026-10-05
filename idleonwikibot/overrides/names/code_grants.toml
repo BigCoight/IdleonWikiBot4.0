@@ -83,15 +83,13 @@ reason = "the event names it, and the items are the ones that fall from any kill
 [[handler]]
 handler = "scripts.ActorEvents_340._customEvent_TrapStuff"
 actor = "PixelHelper8"
-name = "Trapping"
-publish_as = "Trapping"
-reason = "the event names it, and all eight items are Souls, which is what trapping gives and nothing else does"
+name = "Worship"
+reason = "all eight items are Souls, and the call that grants them is a Worship totem battle's reward: DropSomething(\"Soul\" + (1 + WorshipStuff(\"TrialType\", CurrentMap)), WorshipStuff(\"SoulRewards\")), inside this actor's TrapStuff event (1.22); the Worship route reads the same reward per totem"
 
 [[handler]]
 handler = "scripts.ActorEvents_340._event_4"
 actor = "PixelHelper8"
-name = "Trapping"
-publish_as = "Trapping"
+name = "Worship"
 reason = "the same actor as the entry above, reaching the same eight Souls"
 
 [[handler]]

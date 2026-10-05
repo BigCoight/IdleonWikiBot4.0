@@ -27,6 +27,7 @@ if TYPE_CHECKING:
     from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
     from idleonwikibot.repos.world2.alchemy_rules_repo import AlchemyLevelUpGiftRepo
     from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo
+    from idleonwikibot.repos.world3.worship_totem_repo import WorshipTotemRepo
 
 #: The behaviour each named route reads, by the kinds it gives. A code grant
 #: compiled into the same behaviour is the same hand-out, unnamed, and is
@@ -307,5 +308,30 @@ def random_event_loot(item: Namer, found: Found) -> None:
                 chance=float(chance) if chance is not None else None,
                 quantity=float(quantity) if quantity is not None else None,
                 condition=f"World {world}+" if world and world > 1 else "",
+            )
+        )
+
+
+#: What the game names a totem's Soul: ``"Soul" + (1 + totem)``, the totem
+#: being `WorshipStuff("TrialType", map)` of the map the battle is on.
+SOUL = "Soul"
+
+
+def worship(totems: WorshipTotemRepo, map_name: Namer, found: Found) -> None:
+    """The Soul each Worship totem battle rewards, named by the totem's map.
+
+    The battle's reward is ``DropSomething("Soul" + (1 + totem), ...)``, the
+    totem the map's own; how many is the battle's score and carries no
+    quantity.
+    """
+    for totem in totems.as_list:
+        name, named_by = map_name(str(totem.map_index))
+        found[f"{SOUL}{int(totem.index) + 1}"].append(
+            ItemSource(
+                kind=SourceKind.Worship,
+                reference=str(totem.index),
+                name=name,
+                named_by=named_by,
+                origin="WorshipTotemRepo",
             )
         )

@@ -36,6 +36,7 @@ local KIND = {
     Forge = 'Forge',
     ObolCombining = 'Obol Combining',
     Dungeon = 'Dungeon',
+    Worship = 'Worship',
     Code = 'Game code',
     Custom = 'Other',
 }
@@ -94,6 +95,7 @@ local TYPE_PAGE = {
     Forge = 'Forging',
     ObolCombining = 'Obols#Obol_Combining',
     Dungeon = 'Dungeons',
+    Worship = 'Worship',
 }
 
 -- The kinds named by a Gem Shop offer: the shop's link, then the offer's own
