@@ -1,9 +1,9 @@
 page,item,label,link,covered_by
-Special Talents,1 HR Time Candy,Milkyway Candies Milkyway Candies Talent,Special Talents#Milkyway Candies|Milkyway Candies Talent,
-Special Talents,2 HR Time Candy,Milkyway Candies Milkyway Candies Talent,Special Talents#Milkyway Candies|Milkyway Candies Talent,
-Special Talents,4 HR Time Candy,Milkyway Candies Milkyway Candies Talent,Special Talents#Milkyway Candies|Milkyway Candies Talent,
-Special Talents,12 HR Time Candy,Milkyway Candies Milkyway Candies Talent,Special Talents#Milkyway Candies|Milkyway Candies Talent,
-Special Talents,24 HR Time Candy,Milkyway Candies Milkyway Candies Talent,Special Talents#Milkyway Candies|Milkyway Candies Talent,
+Special Talents,1 HR Time Candy,Milkyway Candies Milkyway Candies Talent,Special Talents#Milkyway Candies|Milkyway Candies Talent,Talent: Its Your Birthday!
+Special Talents,2 HR Time Candy,Milkyway Candies Milkyway Candies Talent,Special Talents#Milkyway Candies|Milkyway Candies Talent,Talent: Its Your Birthday!
+Special Talents,4 HR Time Candy,Milkyway Candies Milkyway Candies Talent,Special Talents#Milkyway Candies|Milkyway Candies Talent,Talent: Its Your Birthday!
+Special Talents,12 HR Time Candy,Milkyway Candies Milkyway Candies Talent,Special Talents#Milkyway Candies|Milkyway Candies Talent,Talent: Its Your Birthday!
+Special Talents,24 HR Time Candy,Milkyway Candies Milkyway Candies Talent,Special Talents#Milkyway Candies|Milkyway Candies Talent,Talent: Milkyway Candies
 Special Talents,72 HR Time Candy,Milkyway Candies Milkyway Candies Talent,Special Talents#Milkyway Candies|Milkyway Candies Talent,
 Secrets,Real Civil Engineer Helmet,Secrets Secrets,Secrets,
 Secrets,Reliquarium Nametag,Secrets Secrets,Secrets,
@@ -387,15 +387,15 @@ Ancient Card Pack,Biggie Hours Card,Ancient Card Pack,,CardPack: Ancient Card Pa
 Ancient Card Pack,King Doot Card,Ancient Card Pack,,CardPack: Ancient Card Pack
 Ancient Card Pack,Efaunt Card,Ancient Card Pack,,CardPack: Ancient Card Pack
 Ancient Card Pack,Chaotic Efaunt Card,Ancient Card Pack,,CardPack: Ancient Card Pack
-Journeyman,1 HR Time Candy,Its Your Birthday! It's Your Birthday Talent,Journeyman#It's Your Birthday Droptable|It's Your Birthday Talent,
-Journeyman,2 HR Time Candy,Its Your Birthday! It's Your Birthday Talent,Journeyman#It's Your Birthday Droptable|It's Your Birthday Talent,
-Journeyman,4 HR Time Candy,Its Your Birthday! It's Your Birthday Talent,Journeyman#It's Your Birthday Droptable|It's Your Birthday Talent,
-Journeyman,12 HR Time Candy,Its Your Birthday! It's Your Birthday Talent,Journeyman#It's Your Birthday Droptable|It's Your Birthday Talent,
-Journeyman,Medium Experience Balloon,Its Your Birthday! It's Your Birthday Talent,Journeyman#It's Your Birthday Droptable|It's Your Birthday Talent,
-Journeyman,Small Experience Balloon,Its Your Birthday! It's Your Birthday Talent,Journeyman#It's Your Birthday Droptable|It's Your Birthday Talent,
-Journeyman,Average EXP Potion,Its Your Birthday! It's Your Birthday Talent,Journeyman#It's Your Birthday Droptable|It's Your Birthday Talent,
-Journeyman,Gem,Its Your Birthday! It's Your Birthday Talent,Journeyman#It's Your Birthday Droptable|It's Your Birthday Talent,
-Journeyman,Talent Point Reset Fragment,Its Your Birthday! It's Your Birthday Talent,Journeyman#It's Your Birthday Droptable|It's Your Birthday Talent,
+Journeyman,1 HR Time Candy,Its Your Birthday! It's Your Birthday Talent,Journeyman#It's Your Birthday Droptable|It's Your Birthday Talent,Talent: Its Your Birthday!
+Journeyman,2 HR Time Candy,Its Your Birthday! It's Your Birthday Talent,Journeyman#It's Your Birthday Droptable|It's Your Birthday Talent,Talent: Its Your Birthday!
+Journeyman,4 HR Time Candy,Its Your Birthday! It's Your Birthday Talent,Journeyman#It's Your Birthday Droptable|It's Your Birthday Talent,Talent: Its Your Birthday!
+Journeyman,12 HR Time Candy,Its Your Birthday! It's Your Birthday Talent,Journeyman#It's Your Birthday Droptable|It's Your Birthday Talent,Talent: Its Your Birthday!
+Journeyman,Medium Experience Balloon,Its Your Birthday! It's Your Birthday Talent,Journeyman#It's Your Birthday Droptable|It's Your Birthday Talent,Talent: Its Your Birthday!
+Journeyman,Small Experience Balloon,Its Your Birthday! It's Your Birthday Talent,Journeyman#It's Your Birthday Droptable|It's Your Birthday Talent,Talent: Its Your Birthday!
+Journeyman,Average EXP Potion,Its Your Birthday! It's Your Birthday Talent,Journeyman#It's Your Birthday Droptable|It's Your Birthday Talent,Talent: Its Your Birthday!
+Journeyman,Gem,Its Your Birthday! It's Your Birthday Talent,Journeyman#It's Your Birthday Droptable|It's Your Birthday Talent,Talent: Its Your Birthday!
+Journeyman,Talent Point Reset Fragment,Its Your Birthday! It's Your Birthday Talent,Journeyman#It's Your Birthday Droptable|It's Your Birthday Talent,Talent: Its Your Birthday!
 Guilds,Guild Giftbox,Guild Gifts Guilds,Guilds#Guild Giftboxes|Guilds,
 Guilds,Ultra Unboxer,Guild Giftbox Guild Giftbox,Guild Giftbox,
 Guilds,Large Experience Balloon,Guild Giftbox Guild Giftbox,Guild Giftbox,ItemUse: Guild Giftbox
@@ -416,14 +416,14 @@ Guilds,1 HR Time Candy,Guild Giftbox Guild Giftbox,Guild Giftbox,ItemUse: Guild 
 Guilds,Weapon Upgrade Stone II,Guild Giftbox Guild Giftbox,Guild Giftbox,ItemUse: Guild Giftbox
 Guilds,Armor Upgrade Stone II,Guild Giftbox Guild Giftbox,Guild Giftbox,ItemUse: Guild Giftbox
 Star Signs,Sanic Ring,Star Signs Star Sign: Chronus-9a,Star Signs|Star Sign: Chronus-9a,
-Worship,Forest Soul,Worship Goblin Gorfest Worship,Worship#Totems|Worship,
-Worship,Dune Soul,Worship Wakawaka War Worship,Worship#Totems|Worship,
-Worship,Rooted Soul,Worship Acorn Assault Worship,Worship#Totems|Worship,
-Worship,Frigid Soul,Worship Frosty Firefight Worship,Worship#Totems|Worship,
-Worship,Squishy Soul,Worship Clash of Cans Worship,Worship#Totems|Worship,
-Worship,Oozie Soul,Worship Citric Conflict Worship,Worship#Totems|Worship,
-Worship,Breezy Soul,Worship Breezy Battle Worship,Worship#Totems|Worship,
-Worship,Deepsea Soul,Worship Pufferblob Brawl Worship,Worship#Totems|Worship,
+Worship,Forest Soul,Worship Goblin Gorfest Worship,Worship#Totems|Worship,Worship: Forest Outskirts
+Worship,Dune Soul,Worship Wakawaka War Worship,Worship#Totems|Worship,Worship: Up Up Down Down
+Worship,Rooted Soul,Worship Acorn Assault Worship,Worship#Totems|Worship,Worship: The Roots
+Worship,Frigid Soul,Worship Frosty Firefight Worship,Worship#Totems|Worship,Worship: Rollin' Tundra
+Worship,Squishy Soul,Worship Clash of Cans Worship,Worship#Totems|Worship,Worship: Mountainous Deugh
+Worship,Oozie Soul,Worship Citric Conflict Worship,Worship#Totems|Worship,Worship: OJ Bay
+Worship,Breezy Soul,Worship Breezy Battle Worship,Worship#Totems|Worship,Worship: Above the Clouds
+Worship,Deepsea Soul,Worship Pufferblob Brawl Worship,Worship#Totems|Worship,Worship: Puffpuff Overpass
 Eternal Card Pack,Sheepie Card,Eternal Card Pack,,CardPack: Eternal Card Pack
 Eternal Card Pack,Frost Flake Card,Eternal Card Pack,,CardPack: Eternal Card Pack
 Eternal Card Pack,Sir Stache Card,Eternal Card Pack,,CardPack: Eternal Card Pack
@@ -844,10 +844,10 @@ Events/Spring Splendor,Bubbulyte Card,Spring Splendor Event Spring Splendor Even
 Events/Spring Splendor,Spring Splendor Card,Spring Splendor Event Spring Splendor Event,Events/Spring Splendor|Spring Splendor Event,
 Pet Crystal,Pet Crystal,Gem Shop Packs Gem Shop,Gem Shop,
 Pet Crystal,Pet Crystal,Recycling Pets Recycling Pets,Pets,
-Island Expeditions,Skelefish Stamp,Island Expeditions Trash Island Island Expeditions,Island Expeditions,
-Island Expeditions,Amplestample Stamp,Island Expeditions Trash Island Island Expeditions,Island Expeditions,
-Island Expeditions,Golden Sixes Stamp,Island Expeditions Trash Island Island Expeditions,Island Expeditions,
-Island Expeditions,Stat Wallstreet Stamp,Island Expeditions Trash Island Island Expeditions,Island Expeditions,
+Island Expeditions,Skelefish Stamp,Island Expeditions Trash Island Island Expeditions,Island Expeditions,IslandExpedition: 
+Island Expeditions,Amplestample Stamp,Island Expeditions Trash Island Island Expeditions,Island Expeditions,IslandExpedition: 
+Island Expeditions,Golden Sixes Stamp,Island Expeditions Trash Island Island Expeditions,Island Expeditions,IslandExpedition: 
+Island Expeditions,Stat Wallstreet Stamp,Island Expeditions Trash Island Island Expeditions,Island Expeditions,IslandExpedition: 
 Island Expeditions,Trash Tuna Nametag,Island Expeditions Trash Island Island Expeditions,Island Expeditions,
 Island Expeditions,Icefish,Island Expeditions Seasalt Island Island Expeditions,Island Expeditions,
 Island Expeditions,Shellfish,Island Expeditions Seasalt Island Island Expeditions,Island Expeditions,
