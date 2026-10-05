@@ -12,6 +12,7 @@
 
 local data = mw.loadJsonData('Module:Trapping/data.json')
 local T = require('Module:GameTable')
+local Numbers = require('Module:NumberFormater')
 
 local p = {}
 
@@ -43,6 +44,14 @@ end
 
 local function number(value)
     return string.format('%.10g', value)
+end
+
+-- A value as the gadget's game format first writes it: the figure on the
+-- game's ladder, with the full figure on hover only from 1,000 up (1.15 K over
+-- 1,150). A rounded small value gets no hover, which the gadget would empty.
+local function shown(value)
+    if math.abs(value) >= 1000 then return T.amount(value) end
+    return Numbers.formatnumber((string.format('%.10f', value):gsub('0+$', ''):gsub('%.$', '')))
 end
 
 -- The value at the slider `tier`'s tier: switch(tier, 1, a, 2, b, ..., last).
@@ -110,9 +119,9 @@ local function text(box)
     local function multiplier(kind)
         local game = { { 'type', 'plain' }, { 'format', 'game' } }
         return field(id .. kind, { game[1], game[2], { 'formula', atTier(tier, values[kind]) } },
-                T.amount(values[kind][1])) .. '&times; (' ..
+                shown(values[kind][1])) .. '&times; (' ..
             field(id .. kind .. 'Rate', { game[1], game[2], { 'formula', atTier(tier, rates[kind]) } },
-                T.amount(rates[kind][1])) .. '&times;/h)'
+                shown(rates[kind][1])) .. '&times;/h)'
     end
     local labels = {}
     for at = 1, count do labels[at] = 'Tier ' .. at .. ' of ' .. count end
