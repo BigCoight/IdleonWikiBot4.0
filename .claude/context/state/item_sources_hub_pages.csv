@@ -451,15 +451,15 @@ Eternal Card Pack,Bunny Card,Eternal Card Pack,,CardPack: Eternal Card Pack
 Eternal Card Pack,Mosquisnow Card,Eternal Card Pack,,CardPack: Eternal Card Pack
 Eternal Card Pack,Flycicle Card,Eternal Card Pack,,CardPack: Eternal Card Pack
 Eternal Card Pack,Frigid Soul Card,Eternal Card Pack,,CardPack: Eternal Card Pack
-Eternal Card Pack,Squishy Soul Card,Eternal Card Pack,,
-Eternal Card Pack,Cubed Logs Card,Eternal Card Pack,,
-Eternal Card Pack,Alien Hive Chunk Card,Eternal Card Pack,,
-Eternal Card Pack,Worker Bee Card,Eternal Card Pack,,
-Eternal Card Pack,Fairy Card,Eternal Card Pack,,
-Eternal Card Pack,Starfire Ore Card,Eternal Card Pack,,
+Eternal Card Pack,Squishy Soul Card,Eternal Card Pack,,WRONG: Eternal Card Pack never gives it
+Eternal Card Pack,Cubed Logs Card,Eternal Card Pack,,WRONG: Eternal Card Pack never gives it
+Eternal Card Pack,Alien Hive Chunk Card,Eternal Card Pack,,WRONG: Eternal Card Pack never gives it
+Eternal Card Pack,Worker Bee Card,Eternal Card Pack,,WRONG: Eternal Card Pack never gives it
+Eternal Card Pack,Fairy Card,Eternal Card Pack,,WRONG: Eternal Card Pack never gives it
+Eternal Card Pack,Starfire Ore Card,Eternal Card Pack,,WRONG: Eternal Card Pack never gives it
 Eternal Card Pack,Dung Beat Card,Eternal Card Pack,,CardPack: Eternal Card Pack
 Eternal Card Pack,Honker Card,Eternal Card Pack,,CardPack: Eternal Card Pack
-Eternal Card Pack,Blobfish Card,Eternal Card Pack,,
+Eternal Card Pack,Blobfish Card,Eternal Card Pack,,WRONG: Eternal Card Pack never gives it
 Eternal Card Pack,Blighted Chizoar Card,Eternal Card Pack,,CardPack: Eternal Card Pack
 Eternal Card Pack,Boop Card,Eternal Card Pack,,CardPack: Eternal Card Pack
 Eternal Card Pack,Baba Yaga Card,Eternal Card Pack,,CardPack: Eternal Card Pack
@@ -570,17 +570,17 @@ Galaxy Card Pack,Stilted Seeker Card,Galaxy Card Pack,,CardPack: Galaxy Card Pac
 Galaxy Card Pack,Crystal Custard Card,Galaxy Card Pack,,CardPack: Galaxy Card Pack
 Galaxy Card Pack,Lustre Ore Card,Galaxy Card Pack,,CardPack: Galaxy Card Pack
 Galaxy Card Pack,Tundra Logs Card,Galaxy Card Pack,,CardPack: Galaxy Card Pack
-Galaxy Card Pack,Mosquisnow Card,Galaxy Card Pack,,
-Galaxy Card Pack,Flycicle Card,Galaxy Card Pack,,
-Galaxy Card Pack,Frigid Soul Card,Galaxy Card Pack,,
+Galaxy Card Pack,Mosquisnow Card,Galaxy Card Pack,,WRONG: Galaxy Card Pack never gives it
+Galaxy Card Pack,Flycicle Card,Galaxy Card Pack,,WRONG: Galaxy Card Pack never gives it
+Galaxy Card Pack,Frigid Soul Card,Galaxy Card Pack,,WRONG: Galaxy Card Pack never gives it
 Galaxy Card Pack,Squishy Soul Card,Galaxy Card Pack,,CardPack: Galaxy Card Pack
 Galaxy Card Pack,Cubed Logs Card,Galaxy Card Pack,,CardPack: Galaxy Card Pack
 Galaxy Card Pack,Alien Hive Chunk Card,Galaxy Card Pack,,CardPack: Galaxy Card Pack
 Galaxy Card Pack,Worker Bee Card,Galaxy Card Pack,,CardPack: Galaxy Card Pack
 Galaxy Card Pack,Fairy Card,Galaxy Card Pack,,CardPack: Galaxy Card Pack
 Galaxy Card Pack,Starfire Ore Card,Galaxy Card Pack,,CardPack: Galaxy Card Pack
-Galaxy Card Pack,Dung Beat Card,Galaxy Card Pack,,
-Galaxy Card Pack,Honker Card,Galaxy Card Pack,,
+Galaxy Card Pack,Dung Beat Card,Galaxy Card Pack,,WRONG: Galaxy Card Pack never gives it
+Galaxy Card Pack,Honker Card,Galaxy Card Pack,,WRONG: Galaxy Card Pack never gives it
 Galaxy Card Pack,Blobfish Card,Galaxy Card Pack,,CardPack: Galaxy Card Pack
 Galaxy Card Pack,Skelefish Card,Galaxy Card Pack,,CardPack: Galaxy Card Pack
 Galaxy Card Pack,Sand Shark Card,Galaxy Card Pack,,CardPack: Galaxy Card Pack
@@ -803,10 +803,10 @@ Random Events,Glass Shard,Random Events World 2,,RandomEvent:
 Random Events,Yellow Snowflake,Random Events World 3,,RandomEvent: 
 Random Events,Ice Age 3,Random Events World 3,,RandomEvent: 
 Random Events,Black Lense,Random Events World 3,,RandomEvent: 
-Hyper Obol Stack,Hyper DMG Obol,Hyper Obol Stack,,
-Hyper Obol Stack,Hyper Pyre Obol,Hyper Obol Stack,,
-Hyper Obol Stack,Hyper Six Obol,Hyper Obol Stack,,
-Hyper Obol Stack,Hyper Skull Obol,Hyper Obol Stack,,
+Hyper Obol Stack,Hyper DMG Obol,Hyper Obol Stack,,WRONG: Hyper Obol Stack never gives it
+Hyper Obol Stack,Hyper Pyre Obol,Hyper Obol Stack,,WRONG: Hyper Obol Stack never gives it
+Hyper Obol Stack,Hyper Six Obol,Hyper Obol Stack,,WRONG: Hyper Obol Stack never gives it
+Hyper Obol Stack,Hyper Skull Obol,Hyper Obol Stack,,WRONG: Hyper Obol Stack never gives it
 Events/Spring Splendor,Spring Baggie,Spring Splendor Event Spring Splendor Event,Events/Spring Splendor|Spring Splendor Event,
 Events/Spring Splendor,Spring Flowers Nametag,Spring Splendor Event Spring Splendor Event,Events/Spring Splendor|Spring Splendor Event,
 Events/Spring Splendor,Gem,Spring Splendor Event Spring Splendor Event,Events/Spring Splendor|Spring Splendor Event,Crossover: 

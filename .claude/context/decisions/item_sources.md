@@ -149,3 +149,11 @@ reproduces is removed from the item pages, so no note shows beside the row
 it repeats.
 - **Rejected:** notes not drawn at all, which hides the sources the game
   cannot show; merging, where one pack's note relabelled another pack's row.
+
+**751. A row the code proves wrong is removed too** (the maintainer,
+2026-10-05: "If you can prove sources are wrong by editors, remove them
+too"). Proof is a route that reads the whole source from the game and does
+not give the item: a card filed under a pack whose tables never give it, an
+obol under a stack whose branch never draws it. An event row whose edition
+the history lacks, or a source no route reads, is not proof and stays live.
+This narrows 749: kept is what the code neither shows nor contradicts.
