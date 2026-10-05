@@ -2464,9 +2464,17 @@
 					elm.removeAttribute( 'title' );
 				}
 			}
-			// idleon.wiki: data-calculator-suffix follows a value, and only a value.
+			// idleon.wiki: data-calculator-suffix follows a value, and only a value. It is
+			// its own element, replaced on every draw: a value drawn with a hover keeps
+			// its tooltip span, so a suffix left as loose text would pile up.
+			Array.prototype.forEach.call( elm.querySelectorAll( ':scope > .gt-calc-suffix' ), function ( old ) {
+				old.remove();
+			} );
 			if ( elm.dataset.calculatorSuffix && typeof res === 'number' && !isNaN( res ) ) {
-				elm.appendChild( document.createTextNode( elm.dataset.calculatorSuffix ) );
+				var suffix = document.createElement( 'span' );
+				suffix.className = 'gt-calc-suffix';
+				suffix.textContent = elm.dataset.calculatorSuffix;
+				elm.appendChild( suffix );
 			}
 		}
 	}
