@@ -1,16 +1,19 @@
-"""Publish Gaming's Fertilizer table and the bit display: one data page, a module, a template, one article line.
+"""Publish Gaming's Fertilizer table and the bit display: a data page, its notes, a module, a template, an article line.
 
 Each edit is built on the live text and saved on the revision read just before:
 
 1. `Module:Gaming/data.json`: `wiki-update --only` on 1.22, which adds
    `fertilizer`, `fertilizerServer` and `shellRankFormula` and changes nothing
    else (refused otherwise);
-2. `Module:Gaming`: `patch_gaming_module.py`'s replacements applied to the live
+2. `Data:Gaming Notes`: the Fertilizer table in its list of tables, and the
+   Sprout Speed note, each placed by a line matched exactly once; the result
+   must equal `wiki/Data_Gaming_Notes.wiki`;
+3. `Module:Gaming`: `patch_gaming_module.py`'s replacements applied to the live
    text, which must then equal `wiki/Module_Gaming.lua`; the saved text is
    written back there;
-3. `Template:Bitsdisplay`: its `<includeonly>` body, matched exactly once,
+4. `Template:Bitsdisplay`: its `<includeonly>` body, matched exactly once,
    becomes one `#invoke` of `Module:BitDisplay`;
-4. `Gaming`: `{{#invoke:Gaming|fertilizer}}` under the Fertilizer section's text,
+5. `Gaming`: `{{#invoke:Gaming|fertilizer}}` under the Fertilizer section's text,
    the line it goes under matched exactly once.
 
 Stops at the first failure. Without --upload it prints each page's change and
@@ -42,6 +45,13 @@ TEMPLATE_OLD_START = "<includeonly>"
 TEMPLATE_OLD_END = "</includeonly>"
 TEMPLATE_BODY = "{{#invoke:BitDisplay|main}}"
 
+NOTES = "Data:Gaming Notes"
+NOTES_LIST_AT = "* <code>paletteTips</code>: row = the tip, from 1; column <code>tip</code>\n"
+NOTES_LIST = ("* <code>fertilizer</code>: row = the upgrade's name as the game spells it (Sprout Value, Sprout Speed, "
+              "Sprout Capacity); column <code>note</code>\n")
+NOTES_ROW_AT = "{{TableNote|paletteTips|1|"
+NOTES_ROW = "{{TableNote|fertilizer|Sprout Speed|note=This value is without any other sources of speed increase.}}\n"
+
 ARTICLE = "Gaming"
 FERTILIZER_AT = "[[File:Gaming Fertilizer 3.png|32px]]Maximum amount of Sprouts the garden can have.\n"
 FERTILIZER_CALL = "{{#invoke:Gaming|fertilizer}}\n"
@@ -52,6 +62,7 @@ SUMMARIES = {
     TEMPLATE: "Bits written as the game writes them: one call of Module:BitDisplay, which reads the bit colours "
               "from Module:BitDisplay/bits.json",
     ARTICLE: "Fertilizer: the three upgrades with a level calculator, costs in bits",
+    NOTES: "Fertilizer table: Sprout Speed's time is without any other source of speed increase",
 }
 
 
@@ -101,6 +112,16 @@ def template_text(live: str) -> str:
     return live[: start + len(TEMPLATE_OLD_START)] + TEMPLATE_BODY + live[end:]
 
 
+def notes_text(live: str) -> str:
+    """The live notes page with the Fertilizer table listed and its note added; it must equal the local copy."""
+    text = once(live, NOTES_LIST_AT, NOTES_LIST_AT + NOTES_LIST, NOTES)
+    text = once(text, NOTES_ROW_AT, NOTES_ROW + NOTES_ROW_AT, NOTES)
+    local = (ROOT / "wiki" / "Data_Gaming_Notes.wiki").read_text(encoding="utf-8").replace("\r\n", "\n")
+    if text.strip() != local.strip():
+        raise SystemExit(f"{NOTES}: the live text patched is not wiki/Data_Gaming_Notes.wiki")
+    return text
+
+
 def show(title: str, old: str, new: str) -> None:
     print(f"== {title}")
     for line in difflib.unified_diff(old.split("\n"), new.split("\n"), lineterm="", n=1):
@@ -130,7 +151,7 @@ def main() -> int:
     go = "--upload" in sys.argv
     w = Wiki(DEFAULT_API)
     pages = {}
-    for title, build in (("Module:Gaming", module_text), (TEMPLATE, template_text),
+    for title, build in ((NOTES, notes_text), ("Module:Gaming", module_text), (TEMPLATE, template_text),
                          (ARTICLE, lambda live: once(live, FERTILIZER_AT, FERTILIZER_AT + FERTILIZER_CALL, ARTICLE))):
         base = revision(w, title)
         live = (w.read(title) or "").replace("\r\n", "\n")
@@ -147,9 +168,10 @@ def main() -> int:
             raise SystemExit(f"{title} moved since it was read")
         w.edit(title, text, SUMMARIES[title])
         print(f"saved {title}: {revision(w, title)}")
-    saved = w.read("Module:Gaming") or ""
-    (ROOT / "wiki" / "Module_Gaming.lua").write_text(saved.replace("\r\n", "\n") + "\n", encoding="utf-8", newline="\n")
-    print("wiki/Module_Gaming.lua: the saved text written back")
+    for title, local in (("Module:Gaming", "Module_Gaming.lua"), (NOTES, "Data_Gaming_Notes.wiki")):
+        saved = w.read(title) or ""
+        (ROOT / "wiki" / local).write_text(saved.replace("\r\n", "\n") + "\n", encoding="utf-8", newline="\n")
+        print(f"wiki/{local}: the saved text written back")
     return 0
 
 

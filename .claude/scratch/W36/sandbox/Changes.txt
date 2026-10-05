@@ -10,216 +10,10 @@ New. An amount of bits as the game writes it: the colour it is counted in, the f
 ! Line !! Text
 |-
 | colspan="2" style="opacity:0.6" | …
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 1 || <code><nowiki>require('strict')</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 2 || 
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 3 || <code><nowiki>-- Writes an amount of Gaming bits as the game writes it: a figure on the game's</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 4 || <code><nowiki>-- ladder and the colour of bit it is counted in.</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 5 || <code><nowiki>--</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 6 || <code><nowiki>-- The colours are Module:BitDisplay/bits.json: the one list every bit price on</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 7 || <code><nowiki>-- the wiki reads, here and in the browser's calculators. Each colour is named</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 8 || <code><nowiki>-- after its picture (File:Gaming Bits - <name>.png) and `power` is the power of</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 9 || <code><nowiki>-- ten one bit of it is worth. A new colour is one line at the end of that page.</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 10 || <code><nowiki>--</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 11 || <code><nowiki>-- The game's rule (NotateNumber with "Bits"): while the amount is above the next</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 12 || <code><nowiki>-- colour's worth, it is divided by the step to that colour and counted in it.</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 13 || <code><nowiki>-- Then the figure is floored, not rounded: under 10,000 it is whole, then K, M,</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 14 || <code><nowiki>-- B, T and Q at three figures (15.5K, 999T). No colour writes QQ; the last</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 15 || <code><nowiki>-- colour writes an amount of 1e18 or more as 4.2e35, its exponent from the</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 16 || <code><nowiki>-- game's own logarithm (natural logarithm ÷ 2.30259), so an amount just above a</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 17 || <code><nowiki>-- power of ten reads 10e17. The full figure is on hover. {{Numdisplay}} rounds</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 18 || <code><nowiki>-- up and is not used for bits.</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 19 || <code><nowiki>--</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 20 || <code><nowiki>-- p.main     {{Bitsdisplay|amount}}: the template's entry point</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 21 || <code><nowiki>-- p.amount   an amount as wikitext, from Lua</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 22 || 
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 23 || <code><nowiki>local NumberFormater = require('Module:NumberFormater')</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 24 || <code><nowiki>local Utility = require('Module:Utility')</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 25 || 
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 26 || <code><nowiki>local p = {}</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 27 || 
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 28 || <code><nowiki>local bits = mw.loadJsonData('Module:BitDisplay/bits.json')</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 29 || 
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 30 || <code><nowiki>-- Tables from mw.loadJsonData answer 0 to the # operator, so they are counted.</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 31 || <code><nowiki>local colours = 0</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 32 || <code><nowiki>for _ in ipairs(bits) do</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 33 || <code><nowiki>	colours = colours + 1</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 34 || <code><nowiki>end</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 35 || 
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 36 || <code><nowiki>-- The game's ladder: below each limit, the amount divided by `by`, floored to</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 37 || <code><nowiki>-- `places` decimals, and the suffix.</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 38 || <code><nowiki>local LADDER = {</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 39 || <code><nowiki>	{ 1e4, 1, 0, '' },</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 40 || <code><nowiki>	{ 1e5, 1e3, 1, 'K' }, { 1e6, 1e3, 0, 'K' },</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 41 || <code><nowiki>	{ 1e7, 1e6, 2, 'M' }, { 1e8, 1e6, 1, 'M' }, { 1e9, 1e6, 0, 'M' },</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 42 || <code><nowiki>	{ 1e10, 1e9, 2, 'B' }, { 1e11, 1e9, 1, 'B' }, { 1e12, 1e9, 0, 'B' },</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 43 || <code><nowiki>	{ 1e13, 1e12, 2, 'T' }, { 1e14, 1e12, 1, 'T' }, { 1e15, 1e12, 0, 'T' },</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 44 || <code><nowiki>	{ 1e16, 1e15, 2, 'Q' }, { 1e17, 1e15, 1, 'Q' }, { 1e18, 1e15, 0, 'Q' },</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 45 || <code><nowiki>}</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 46 || 
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 47 || <code><nowiki>-- A floored figure as JavaScript writes it: no trailing zeros.</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 48 || <code><nowiki>local function written(value)</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 49 || <code><nowiki>	return (string.format('%.15g', value))</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 50 || <code><nowiki>end</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 51 || 
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 52 || <code><nowiki>-- The figure the game writes for an amount already counted in its colour.</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 53 || <code><nowiki>-- Divided in the game's order (by 10^(digits - places), then by 10^places), so</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 54 || <code><nowiki>-- each figure floors exactly where the game's does.</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 55 || <code><nowiki>local function figure(value)</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 56 || <code><nowiki>	for _, step in ipairs(LADDER) do</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 57 || <code><nowiki>		local limit, by, places, suffix = step[1], step[2], step[3], step[4]</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 58 || <code><nowiki>		if value < limit then</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 59 || <code><nowiki>			local scale = 10 ^ places</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 60 || <code><nowiki>			return written(math.floor(value / (by / scale)) / scale) .. suffix</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 61 || <code><nowiki>		end</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 62 || <code><nowiki>	end</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 63 || <code><nowiki>	local power = math.floor(math.log(math.max(value, 1)) / 2.30259)</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 64 || <code><nowiki>	return written(math.floor(value / 10 ^ power * 100) / 100) .. 'e' .. string.format('%d', power)</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 65 || <code><nowiki>end</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 66 || 
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 67 || <code><nowiki>--- The colour an amount is counted in and the amount in it, as the game divides.</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 68 || <code><nowiki>--- @param value The amount in bits of the first colour.</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 69 || <code><nowiki>--- @return The colour's index in `bits`, and the amount counted in it.</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 70 || <code><nowiki>function p.colour(value)</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 71 || <code><nowiki>	local colour = 1</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 72 || <code><nowiki>	while colour < colours do</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 73 || <code><nowiki>		local step = 10 ^ (bits[colour + 1].power - bits[colour].power)</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 74 || <code><nowiki>		if not (value > step) then</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 75 || <code><nowiki>			break</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 76 || <code><nowiki>		end</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 77 || <code><nowiki>		value = value / step</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 78 || <code><nowiki>		colour = colour + 1</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 79 || <code><nowiki>	end</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 80 || <code><nowiki>	return colour, value</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 81 || <code><nowiki>end</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 82 || 
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 83 || <code><nowiki>--- An amount as wikitext: the figure with the full amount on hover, then the</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 84 || <code><nowiki>--- colour's picture.</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 85 || <code><nowiki>--- @param value The amount, a number, in bits of the first colour.</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 86 || <code><nowiki>function p.amount(value)</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 87 || <code><nowiki>	local colour, counted = p.colour(value)</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 88 || <code><nowiki>	local short = figure(counted)</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 89 || <code><nowiki>	-- Fifteen significant figures, what a double holds: zeros below them, not noise.</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 90 || <code><nowiki>	local exact = NumberFormater.formatwithseperator(string.format('%.15g', math.floor(value)))</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 91 || <code><nowiki>	local shown = exact ~= short and string.format(Utility.tooltipstruct, exact, short) or short</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 92 || <code><nowiki>	return shown .. ' [[File:Gaming Bits - ' .. bits[colour].name .. '.png|link=Gaming]]'</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 93 || <code><nowiki>end</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 94 || 
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 95 || <code><nowiki>--- {{Bitsdisplay|amount}}: the amount as a number (2e5, 1E+90, 1500000).</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 96 || <code><nowiki>function p.main(frame)</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 97 || <code><nowiki>	local raw = mw.text.trim(frame:getParent().args[1] or frame.args[1] or '')</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 98 || <code><nowiki>	local value = tonumber(raw)</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 99 || <code><nowiki>	if value == nil or value < 0 or value ~= value or value == math.huge then</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 100 || <code><nowiki>		return '<strong class="error">Bitsdisplay: "' .. mw.text.nowiki(raw) .. '" is not an amount of bits</strong>'</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 101 || <code><nowiki>	end</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 102 || <code><nowiki>	return p.amount(value)</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 103 || <code><nowiki>end</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 104 || 
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 105 || <code><nowiki>return p</nowiki></code>
+|- style="opacity:0.6"
+| 104 || 
+|- style="opacity:0.6"
+| 105 || <code><nowiki>return p</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
 | + 106 || 
 |}
@@ -230,58 +24,10 @@ New. The one list of bit colours: each one's picture name and the power of ten i
 ! Line !! Text
 |-
 | colspan="2" style="opacity:0.6" | …
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 1 || <code><nowiki>[</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 2 || <code><nowiki>	{</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 3 || <code><nowiki>		"name": "White",</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 4 || <code><nowiki>		"power": 0</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 5 || <code><nowiki>	},</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 6 || <code><nowiki>	{</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 7 || <code><nowiki>		"name": "Green",</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 8 || <code><nowiki>		"power": 18</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 9 || <code><nowiki>	},</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 10 || <code><nowiki>	{</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 11 || <code><nowiki>		"name": "Red",</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 12 || <code><nowiki>		"power": 36</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 13 || <code><nowiki>	},</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 14 || <code><nowiki>	{</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 15 || <code><nowiki>		"name": "Purple",</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 16 || <code><nowiki>		"power": 54</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 17 || <code><nowiki>	},</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 18 || <code><nowiki>	{</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 19 || <code><nowiki>		"name": "Blue",</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 20 || <code><nowiki>		"power": 72</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 21 || <code><nowiki>	},</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 22 || <code><nowiki>	{</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 23 || <code><nowiki>		"name": "Gold",</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 24 || <code><nowiki>		"power": 90</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 25 || <code><nowiki>	}</nowiki></code>
-|- style="background-color:rgba(40,170,60,0.22)"
-| + 26 || <code><nowiki>]</nowiki></code>
+|- style="opacity:0.6"
+| 25 || <code><nowiki>	}</nowiki></code>
+|- style="opacity:0.6"
+| 26 || <code><nowiki>]</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
 | + 27 || 
 |}
@@ -413,69 +159,71 @@ p.fertilizer (new); a box for any rank past the Seashell table; Superbit prices 
 |- style="background-color:rgba(40,170,60,0.22)"
 | + 191 || <code><nowiki>-- formulas. The game's { is filled with the effect written out. Costs and a</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
-| + 192 || <code><nowiki>-- value in bits are written as the game writes bits.</nowiki></code>
+| + 192 || <code><nowiki>-- value in bits are written as the game writes bits. A row's Notes are the</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
-| + 193 || <code><nowiki>function p.fertilizer(frame)</nowiki></code>
+| + 193 || <code><nowiki>-- editors', from Data:Gaming Notes (table fertilizer, row the upgrade's name).</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
-| + 194 || <code><nowiki>    local rows = {}</nowiki></code>
+| + 194 || <code><nowiki>function p.fertilizer(frame)</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
-| + 195 || <code><nowiki>    local server = data.fertilizerServer</nowiki></code>
+| + 195 || <code><nowiki>    local rows = {}</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
-| + 196 || <code><nowiki>    for _, one in ipairs(data.fertilizer or {}) do</nowiki></code>
+| + 196 || <code><nowiki>    local server = data.fertilizerServer</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
-| + 197 || <code><nowiki>        local bits = one.effectUnit == 'bits'</nowiki></code>
+| + 197 || <code><nowiki>    for _, one in ipairs(data.fertilizer or {}) do</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
-| + 198 || <code><nowiki>        local effect = said((one.text:gsub('{', (one.effectFill:gsub('%%', '%%%%'))))) ..</nowiki></code>
+| + 198 || <code><nowiki>        local bits = one.effectUnit == 'bits'</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
-| + 199 || <code><nowiki>            T.costs({ formula = one.effectFormula, lines = { { 'At This Level', 'next' } },</nowiki></code>
+| + 199 || <code><nowiki>        local effect = said((one.text:gsub('{', (one.effectFill:gsub('%%', '%%%%'))))) ..</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
-| + 200 || <code><nowiki>                format = bits and 'bits' or 'full', unit = not bits and (' ' .. one.effectUnit) or nil })</nowiki></code>
+| + 200 || <code><nowiki>            T.costs({ formula = one.effectFormula, lines = { { 'At This Level', 'next' } },</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
-| + 201 || <code><nowiki>        local costs = T.costs({ formula = one.costFormula, max = one.maxLevel, format = 'bits',</nowiki></code>
+| + 201 || <code><nowiki>                format = bits and 'bits' or 'full', unit = not bits and (' ' .. one.effectUnit) or nil })</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
-| + 202 || <code><nowiki>            today = "'''Level 0:''' " .. cost(one.firstCost) })</nowiki></code>
+| + 202 || <code><nowiki>        local costs = T.costs({ formula = one.costFormula, max = one.maxLevel, format = 'bits',</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
-| + 203 || <code><nowiki>        -- Sprout Value's price reads a value the game's server holds.</nowiki></code>
+| + 203 || <code><nowiki>            today = "'''Level 0:''' " .. cost(one.firstCost) })</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
-| + 204 || <code><nowiki>        if one.index == 0 and server then</nowiki></code>
+| + 204 || <code><nowiki>        -- Sprout Value's price reads a value the game's server holds.</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
-| + 205 || <code><nowiki>            costs = costs .. "<br><small>Priced with the game server's " .. server.name .. ' of ' ..</nowiki></code>
+| + 205 || <code><nowiki>        if one.index == 0 and server then</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
-| + 206 || <code><nowiki>                string.format('%d', server.value) .. ', read ' ..</nowiki></code>
+| + 206 || <code><nowiki>            costs = costs .. "<br><small>Priced with the game server's " .. server.name .. ' of ' ..</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
-| + 207 || <code><nowiki>                mw.getContentLanguage():formatDate('j F Y', server.taken) ..</nowiki></code>
+| + 207 || <code><nowiki>                string.format('%d', server.value) .. ', read ' ..</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
-| + 208 || <code><nowiki>                '; the developer can change it without a patch.</small>'</nowiki></code>
+| + 208 || <code><nowiki>                mw.getContentLanguage():formatDate('j F Y', server.taken) ..</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
-| + 209 || <code><nowiki>        end</nowiki></code>
+| + 209 || <code><nowiki>                '; the developer can change it without a patch.</small>'</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
-| + 210 || <code><nowiki>        rows[#rows + 1] = { key = one.name, maxLevel = one.maxLevel, cells = {</nowiki></code>
+| + 210 || <code><nowiki>        end</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
-| + 211 || <code><nowiki>            picture = '[[File:Gaming Fertilizer ' .. string.format('%d', one.index + 1) .. '.png|link=]]',</nowiki></code>
+| + 211 || <code><nowiki>        rows[#rows + 1] = { key = one.name, maxLevel = one.maxLevel, cells = {</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
-| + 212 || <code><nowiki>            name = one.name, effect = effect, cost = costs,</nowiki></code>
+| + 212 || <code><nowiki>            picture = '[[File:Gaming Fertilizer ' .. string.format('%d', one.index + 1) .. '.png|link=]]',</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
-| + 213 || <code><nowiki>        } }</nowiki></code>
+| + 213 || <code><nowiki>            name = one.name, effect = effect, cost = costs, note = '',</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
-| + 214 || <code><nowiki>    end</nowiki></code>
+| + 214 || <code><nowiki>        } }</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
-| + 215 || <code><nowiki>    return T.draw(frame, { name = 'fertilizer', caption = 'Fertilizer Upgrades', rows = rows, columns = {</nowiki></code>
+| + 215 || <code><nowiki>    end</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
-| + 216 || <code><nowiki>        { id = 'picture', head = 'Image', role = 'image' }, { id = 'name', head = 'Upgrade' },</nowiki></code>
+| + 216 || <code><nowiki>    return T.draw(frame, { name = 'fertilizer', notes = reader(), caption = 'Fertilizer Upgrades', rows = rows,</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
-| + 217 || <code><nowiki>        { id = 'effect', head = 'Effect' }, { id = 'cost', head = 'Cost' } } })</nowiki></code>
+| + 217 || <code><nowiki>        columns = { { id = 'picture', head = 'Image', role = 'image' }, { id = 'name', head = 'Upgrade' },</nowiki></code>
+|- style="background-color:rgba(40,170,60,0.22)"
+| + 218 || <code><nowiki>            { id = 'effect', head = 'Effect' }, { id = 'cost', head = 'Cost' }, { id = 'note', head = 'Notes' } } })</nowiki></code>
 |- style="opacity:0.6"
-| 218 || <code><nowiki>end</nowiki></code>
+| 219 || <code><nowiki>end</nowiki></code>
 |- style="opacity:0.6"
-| 219 || 
+| 220 || 
 |-
 | colspan="2" style="opacity:0.6" | …
 |- style="opacity:0.6"
-| 249 || 
+| 250 || 
 |- style="opacity:0.6"
-| 250 || <code><nowiki>return p</nowiki></code>
+| 251 || <code><nowiki>return p</nowiki></code>
 |- style="background-color:rgba(40,170,60,0.22)"
-| + 251 || 
+| + 252 || 
 |}
 
 === [[Template:Bitsdisplay]] ===
@@ -533,10 +281,10 @@ One line: the Fertilizer table under the section's text.
 
 * <code>fertilizerServer</code>: <code><nowiki>{"name": "GamingFertCostExpA", "value": 132, "taken": "2026-09-28T23:20:33Z"}</nowiki></code>
 
-* <code>shellRankFormula</code>: <code><nowiki>"ceil((15 * (L - 1) + pow(5 * (L - 1), 1.2)) * pow(1.25, L - 1) - 17)"</nowiki></code>
+* <code>shellRankFormula</code>: <code><nowiki>"ifless(L - 1, 1, 0, ceil((15 * (L - 1) + pow(5 * (L - 1), 1.2)) * pow(1.25, L - 1) - 17))"</nowiki></code>
 
 == Gadget ==
-`MediaWiki:Gadget-GameCalculator.js`, installed by the maintainer: the current build with a `bits` format reading [[Module:BitDisplay/bits.json]]. Test copy: [[User:BigCoight/Calculator.js]].
+`MediaWiki:Gadget-GameCalculator.js`, installed by the maintainer: the current build with a `bits` format reading [[Module:BitDisplay/bits.json]]. Handed over as a build; no test copy is on the wiki.
 
 == Draft ==
 * [[User:BigCoight/sandbox/Gaming Bits]]

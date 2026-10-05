@@ -17,6 +17,7 @@ the game spells it), and each column to show your own text in. See
 The tables and their columns:
 * <code>mutations</code>: row = the plant's picture number, from 1 (Fungi); <code>plant</code> is its name (the game names none); <code>before 1</code> holds the Sprout, the plant before any mutation; columns <code>name</code>, <code>effect</code>
 * <code>paletteTips</code>: row = the tip, from 1; column <code>tip</code>
+* <code>fertilizer</code>: row = the upgrade's name as the game spells it (Sprout Value, Sprout Speed, Sprout Capacity); column <code>note</code>
 * <code>shellRanks</code>, <code>bogLog</code>, <code>snails</code>: drawn from the game alone
 
 A line that matches no row, or a call missing its closing
@@ -35,5 +36,6 @@ A line that matches no row, or a call missing its closing
 {{TableNote|mutations|7|plant=Evergreen}}
 {{TableNote|mutations|8|plant=Chemical}}
 {{TableNote|mutations|9|plant=Royale}}
+{{TableNote|fertilizer|Sprout Speed|note=This value is without any other sources of speed increase.}}
 {{TableNote|paletteTips|1|tip=YOU HAVE NO COLOURS ON YOUR PALETTE!!! Double click a colour to start growing colourful plants! <small>''(Only displayed if no colours are selected.)''</small>}}
 |}

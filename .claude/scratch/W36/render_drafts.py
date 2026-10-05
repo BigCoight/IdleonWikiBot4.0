@@ -1,7 +1,9 @@
 """Render the Gaming article and Divinity's bit prices with the drafts, saving nothing.
 
 Drafts: `Module:Gaming` (with its new `data.json` inline in place of its
-`mw.loadJsonData`, and `Module:BitDisplay` inline in place of its require),
+`mw.loadJsonData`, `Module:BitDisplay` inline in place of its require, and the
+planned `Data:Gaming Notes` lines for the Fertilizer table given to its notes
+reader),
 `Module:BitDisplay` (its `bits.json` inline), and `Template:Bitsdisplay` as one
 `#invoke` of it. TemplateSandbox takes one page, so each `{{#invoke:Gaming|...}}`
 and `{{Bitsdisplay|...}}` call in the article is expanded on its own against its
@@ -48,10 +50,27 @@ def bit_display() -> str:
     return module.replace(old, "mw.text.jsonDecode(" + json.dumps(bits, ensure_ascii=False) + ")")
 
 
+#: The planned notes page's lines for the Fertilizer table: the live page lacks them,
+#: and TemplateSandbox takes one page, so the draft's notes reader is given them.
+NOTE = re.compile(r"\{\{TableNote\|fertilizer\|([^|{}]+)\|note=([^{}]*)\}\}")
+
+
+def planned_notes() -> str:
+    """A Lua wrapper over the draft's notes reader answering the planned Fertilizer notes."""
+    notes = NOTE.findall((WIKI / "Data_Gaming_Notes.wiki").read_text(encoding="utf-8"))
+    table = ", ".join(f"[{json.dumps(row)}] = {json.dumps(text, ensure_ascii=False)}" for row, text in notes)
+    return ("(function() local r = T.notes('Data:Gaming Notes'); local get, planned = r.get, { " + table + " }; "
+            "r.get = function(t, row) if t == 'fertilizer' and planned[tostring(row)] then "
+            "return { 'fertilizer', tostring(row), note = planned[tostring(row)] } end return get(t, row) end; "
+            "return r end)()")
+
+
 def gaming(data_json: str) -> str:
     module = (WIKI / "Module_Gaming.lua").read_text(encoding="utf-8")
-    pairs = [("mw.loadJsonData('Module:Gaming/data.json')", "mw.text.jsonDecode(" + json.dumps(data_json, ensure_ascii=False) + ")"),
-             ("require('Module:BitDisplay')", "(function()\n" + bit_display() + "\nend)()")]
+    pairs = [("mw.loadJsonData('Module:Gaming/data.json')",
+              "mw.text.jsonDecode(" + json.dumps(data_json, ensure_ascii=False) + ")"),
+             ("require('Module:BitDisplay')", "(function()\n" + bit_display() + "\nend)()"),
+             ("T.notes('Data:Gaming Notes')", planned_notes())]
     for old, new in pairs:
         assert module.count(old) == 1, old
         module = module.replace(old, new)

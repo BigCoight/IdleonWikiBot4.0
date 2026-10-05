@@ -44,6 +44,9 @@ def test_gaming_fertilizer_and_rank_formula(extracted: Callable[[str], Version])
     # Screen rank 46, the first past the table, and 101.
     formula = page["shellRankFormula"]
     assert [cost_formula.at(formula, rank) for rank in (40, 46, 101)] == [6_890_065, 30_757_753, 15_870_422_248_024]
+    # The first rank needs nothing. Without the rule's zero branch the curve gives
+    # -17 there, and the box's "to rank up" at rank 2 reads 28 instead of 11.
+    assert [cost_formula.at(formula, rank) for rank in (1, 2)] == [0, 11]
 
 
 def test_the_dungeons_page(extracted: Callable[[str], Version]) -> None:

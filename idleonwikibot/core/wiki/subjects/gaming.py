@@ -207,8 +207,12 @@ def fertilizer(source: Source) -> tuple[list[dict[str, Any]], dict[str, Any] | N
 
 
 #: The evolutions a rank the screen shows as ``L`` needs: ``ShellRankREQ`` at the
-#: stored rank ``L - 1``, rounded up as the game's ``>=`` accepts it.
-SHELL_RANK_FORMULA = check("ceil((15 * (L - 1) + pow(5 * (L - 1), 1.2)) * pow(1.25, L - 1) - 17)")
+#: stored rank ``L - 1``, rounded up as the game's ``>=`` accepts it. Both of the
+#: rule's branches: the first rank needs nothing, where the curve alone gives -17
+#: and the second rank's "to rank up" would read 28 rather than 11.
+SHELL_RANK_FORMULA = check(
+    "ifless(L - 1, 1, 0, ceil((15 * (L - 1) + pow(5 * (L - 1), 1.2)) * pow(1.25, L - 1) - 17))"
+)
 
 
 def shell_rank_formula(source: Source) -> str | None:
@@ -219,7 +223,7 @@ def shell_rank_formula(source: Source) -> str | None:
     """
     ranks = source.repo(GamingSeashellRankRepo).as_list
     for one in ranks:
-        if one.rank > 0 and cost_formula.at(SHELL_RANK_FORMULA, one.rank + 1) != one.evolutions_required:
+        if cost_formula.at(SHELL_RANK_FORMULA, one.rank + 1) != one.evolutions_required:
             raise ValueError(f"rank {one.rank + 1}: {SHELL_RANK_FORMULA} is not the game's {one.evolutions_required}")
     return SHELL_RANK_FORMULA if ranks else None
 
