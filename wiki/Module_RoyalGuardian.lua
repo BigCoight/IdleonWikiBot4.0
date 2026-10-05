@@ -97,11 +97,11 @@ function p.flairs(frame)
     local columns = { { id = 'statue', head = 'Statue' }, { id = 'marble', head = 'Marble' } }
     for tier, multi in ipairs(flairs.multis) do
         columns[#columns + 1] = { id = 'tier' .. tier,
-            head = 'Tier ' .. tier .. ' (' .. T.amount(multi) .. 'x Statue EXP)' }
+            head = 'Tier ' .. tier .. ' (' .. T.amount(multi) .. 'x)' }
     end
     local intro = "Unlocked by the Royal Armory's '''" .. tostring(flairs.unlockedBy) .. "''' upgrade. " ..
         'Each tier is bought with the statue\'s marble, and multiplies the statue EXP of each statue of ' ..
-        'its kind deposited.\n'
+        'its kind deposited by the figure in its heading.\n'
     -- A grid of costs compared down its columns: a table, not cards.
     return intro .. T.draw(frame, { name = 'flairs', form = 'table', class = 'wikitable sortable',
         caption = frame.args.caption or 'Statue Flairs', rows = rows, columns = columns })
