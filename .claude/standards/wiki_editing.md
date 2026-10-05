@@ -173,13 +173,15 @@ cap.
   (`#ifeq`, `#ifexpr`, `#switch`), put in a link or a `[[File:]]`, or read by a
   portable infobox's `source=`. For a count, use
   `{{#invoke:CargoCount|count|table=X|where=...}}`, which returns a number.
-- **Tags in a stored `Wikitext` field (`<math>`, `<ref>`) do not survive a
-  `#cargo_query`** in any format (`list`, `template`, `plain`, `no html`):
-  Cargo renders the value in a parse of its own, and the tag reaches the page
-  as a `UNIQ--math` marker. Read such a field with `mw.ext.cargo.query` and
-  return it through `frame:preprocess`, as `Module:Talent`'s `note` does; text
-  opening with list or table markup gets `<nowiki/>\n` in front, so the line
-  break survives a template's trimmed argument.
+- **A Cargo-stored note cannot hold a tag (`<math>`, `{{#tag:math}}`,
+  `<ref>`).** The template argument is expanded before `#cargo_store` sees
+  it, so the row holds a `UNIQ--math` marker, not the formula, and the save
+  stores the row twice (measured on `Data:Talent notes`, Blood Marrow,
+  101408). Write a formula as text with `<sup>`. A note read from page text
+  by `Module:Notes` (`Data:Caverns Notes`) renders `<math>`. Separately,
+  `#cargo_query` renders a tag in its own pass in every format, so text
+  holding one reaches the page as a marker; `Module:Talent`'s `note` reads
+  through `mw.ext.cargo.query` and `frame:preprocess` instead.
 - Guards on every lookup: `more results text=` (otherwise a **More...** link
   is appended), `default=`, and `AND Field LIKE '_%'` where an empty field is
   not a match.
