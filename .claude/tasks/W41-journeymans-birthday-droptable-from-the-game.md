@@ -1,0 +1,51 @@
+# Task W41 — Journeyman's "It's Your Birthday" droptable from the game
+
+**Model:** Opus · **Size:** S · **Touches:** a new repository and code fact for the talent's drop table, a subject or the existing `Module:BirthdayCard`, the Journeyman article's "It's Your Birthday Droptable" section
+
+**Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first.**
+**This task builds its own repository and code fact** (the maintainer,
+2026-10-06: "W41 can create the repo needed too"); it does not wait for bot
+Task 20.
+
+## Source
+
+GitHub issue #4 on `BigCoight/IdleonWikiBot4.0`, filed by tomxc; the part of
+W39 left over when W39 merged.
+
+> Convert on Journeyman page, the table under `It's Your Birthday Droptable`
+> section from manual to automatically generated from game code (and format as
+> a proper wikitable)
+
+## What there is, measured 2026-10-06
+
+- **Journeyman**: the "It's Your Birthday Droptable" section is a bare table of
+  9 hand-typed rows (Talent Point Reset Fragment 4%, 1/2/4/12 HR Time Candy,
+  Average EXP Potion 15%, Small and Medium Experience Balloon, Gem 54%),
+  followed by a note.
+- **`Module:BirthdayCard`** (W30) draws the Birthday Card item's drops from the
+  game's open-item code. W39 found the talent's table is read by different
+  code and asked the Architect for it as Task 20; this task builds it instead.
+
+## What it builds
+
+1. **The talent's drop table read from the game's code** into a repository,
+   with its code fact, named by Task 8's rule.
+2. **The section drawn from it** through `Module:GameTable`, chances through
+   `{{Chancedisplay}}`, the note kept where it says what the game does not.
+
+## How it runs
+
+1. **Read-only, a stop**: the talent's drop code with its lines, the table it
+   gives against today's 9 rows, drafted on the sandbox at 375 px and desktop.
+2. **The repository and fact**, then the page with the maintainer's go.
+
+## Coordination
+
+Tell the Architect that bot Task 20 is taken over here. W34 converts subjects;
+the Journeyman section is W41's until it merges. Messages copy the wiki agent.
+
+## Acceptance
+
+- The droptable matches the game's roll, drawn from data, with no error at
+  375 px or desktop.
+- **CHECK, DON'T RECALL**: every value re-read from its source.
