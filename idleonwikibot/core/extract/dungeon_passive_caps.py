@@ -29,8 +29,13 @@ def read_dungeon_passive_caps(root: Node, source: bytes) -> Record:
         FactNotFound: If a source's levels are bought under no cap, or under
             more than one.
     """
+    return read_caps_in(text_of(root, source))
+
+
+def read_caps_in(text: str) -> Record:
+    """:func:`read_dungeon_passive_caps` on the code's text."""
     caps: dict[int, set[int]] = {}
-    for cap, row in _GUARD.findall(text_of(root, source)):
+    for cap, row in _GUARD.findall(text):
         caps.setdefault(int(row), set()).add(int(cap))
     out: dict[str, int] = {}
     for name, row in ROWS.items():

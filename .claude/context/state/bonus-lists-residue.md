@@ -54,3 +54,17 @@ that count as its input. 59 rows on 1.22:
 
 Measurements also multiply their base by the measured stat's progress; the
 lists draw the base by level only.
+
+## The systems' own pages: what stays open after the sets
+
+| Page | Open | Why |
+| --- | --- | --- |
+| Primordial Shrine | its article keeps "1% Base / 0.1% per Level" | the shrine is read only by the AFK formula `afkAttackBonses`, which the stat-formula reader refuses, so it is in no list and `{{#invoke:Bonuses\|bonus}}` has no row for it |
+| Spelunking shop | Uncanny Ability to Find Narrow Passages and Rope Subsidy keep `?` for `}` | their readouts are settled as unsayable in `readouts.toml`, though the shop screen fills every `}` with `1 + bonus/100` |
+| Coral Kid #4, Royal Armory's Compounding Outposting | `$` stays X | filled from progress |
+| Fountain | twelve `$` rows (coin base values, Rubber Ducky, Luck fo' REAL) | the fountain fill extractor settled them as off any curve (screen state or a cap) |
+| Divinity | Kattlekruk's major bonus keeps X for `$` and `#` | the bubble levels and the bubbles are the screen's; a TableNote on the Divinity notes page can say them |
+| Gemstones, Emperor rewards, sticker and card counters | the box appears once the new `Module:GameTable` (counter boxes) is published | the fills are drawn already |
+
+The game floors a shrine's value (`floor((L − 1) × inc + base)`); curves now carry
+`round = "down"`, which PerLevel writes `{⌊…⌋}` and the gadget build computes.

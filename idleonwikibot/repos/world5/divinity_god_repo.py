@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.common.level_curve import LevelCurve
 from idleonwikibot.models.world5.divinity_god import DivinityGod
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.code_facts import FACTS, code_fact
 
 
 class DivinityGodRepo(Repository[DivinityGod]):
@@ -16,13 +17,15 @@ class DivinityGodRepo(Repository[DivinityGod]):
     somewhere else with no record of where. What the god grants is set beside
     them instead (``grantedMajor``, ``grantedPassive``, ``grantedPassiveMax``
     and the passive's curve), from row ``bonusIndex``, as the game reads it.
+    The blessing's currency and most level are the ``divinity_blessings`` code
+    fact's.
     """
 
-    sections = ("GodsInfo",)
+    sections = ("GodsInfo", FACTS)
     category = "Worlds/5"
 
     def build(self) -> None:
-        rows = self.section()
+        rows = self.section("GodsInfo")
         for index, row in enumerate(rows):
             try:
                 god = DivinityGod.from_row(row)
@@ -36,7 +39,11 @@ class DivinityGodRepo(Repository[DivinityGod]):
                 )
             self.add(str(god.name), god)
         gods = self.as_list
-        for god in gods:
+        blessings = code_fact(self, "divinity_blessings") or {}
+        for index, god in enumerate(gods):
+            if blessings:
+                god.blessing_currency = blessings["currencies"].get(str(index), blessings["otherwise"])
+                god.blessing_max_level = blessings["maxLevel"]
             if 0 <= god.bonus_index < len(gods):
                 granted = gods[god.bonus_index]
                 god.granted_major = granted.major_bonus

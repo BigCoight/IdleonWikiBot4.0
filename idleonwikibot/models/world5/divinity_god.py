@@ -62,6 +62,16 @@ class DivinityGod(BonusCurved):
     #: The blessing at each blessing level: ``blessingPerLevel`` a level (``BlesssBonus``).
     blessing_curve: LevelCurve | None = None
 
+    #: What the blessing is paid in, and the most level it is bought to before
+    #: the bonuses that raise it (the ``divinity_blessings`` code fact). Set by
+    #: the repository; None on a build read before the fact.
+    blessing_currency: str | None = None
+    blessing_max_level: int | None = None
+
+    def blessing_cost_at(self, level: int) -> float:
+        """The blessing's next level at ``level``: ``baseCost × increment^level``."""
+        return float(self.blessing_base_cost) * float(self.blessing_increment) ** level
+
     def other_curves(self) -> dict[str, LevelCurve | None]:
         """The curves of the row's other marks, by field."""
         return {
