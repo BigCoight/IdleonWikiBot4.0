@@ -21,9 +21,8 @@ def probe(title, file, q, show=1500):
     r = w._call({"action": "scribunto-console", "title": title, "content": content, "question": q, "token": tok}, post=True)
     out = r.get("return") if r.get("return") else r.get("print") or r.get("error") or r
     print(title, "::", str(out)[:show]); print()
-two = ("=(function() local function mk(args,t) return {getParent=function() return {args=args,getTitle=function() return t end} end, preprocess=function(_,s) return s end} end;"
-       " local a=p.notice(mk({'Coral Reef'},'Template:TableNotes')); local b=p.notice(mk({note='NPCNote'},'Template:TableNotes'));"
-       " local c=p.notice(mk({'Coral Reef'},'Template:TableNotes')); return 'A='..a..' B=['..b..'] C=['..c..']' end)()")
+two = ("=(function() local root=mw.getCurrentFrame(); local function call(args) local tf=root:newChild{title='Template:TableNotes',args=args}; return p.notice(tf:newChild{title='Module:TableNotes',args={}}) end;"
+       " local a=call({'Coral Reef'}); local b=call({note='NPCNote'}); local c=call({'Coral Reef'}); return 'A='..#a..' B=['..#b..'] C=['..#c..'] '..a:gsub('<[^>]+>','') end)()")
 probe("Module:TableNotes","Module_TableNotes.lua",two)
 chart = "=(function() local f=mw.getCurrentFrame():newChild{title='t',args={cauldron='Power Cauldron'}}; return p.chart(f) end)()"
 

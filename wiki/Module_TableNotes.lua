@@ -11,6 +11,8 @@
 -- note template the page reads, found in the page's own wikitext and in the
 -- infobox templates listed in INFOBOXES. A later call draws nothing when what
 -- it names is already in a notice; what is not is drawn in a notice of its own.
+-- The article's own call goes first on the page: a call that only names a note
+-- template (an infobox's) draws its own notice and names nothing for later calls.
 --
 -- This module is presentation and safe to edit.
 
@@ -21,10 +23,24 @@ local INFOBOXES = {
     NPCInfobox = { note = 'NPCNote', what = 'note' },
 }
 
--- What each notice on this page named. A module's locals last for one page's
--- parse, so this starts empty on every page.
-local named = {}
-local drawn = false
+-- What each notice on this page named. A #invoke runs the module's chunk anew
+-- each time and keeps nothing between calls, so the names are kept in a page
+-- variable ({{#vardefine}}), which lasts for the page's parse.
+local VARIABLE = 'TableNotesNamed'
+
+local function readNamed(frame)
+    local named = {}
+    local raw = frame:callParserFunction('#var', { VARIABLE })
+    for key in tostring(raw):gmatch('[^;]+') do named[key] = true end
+    return named, raw ~= ''
+end
+
+local function writeNamed(frame, named)
+    local keys = {}
+    for key in pairs(named) do keys[#keys + 1] = key end
+    table.sort(keys)
+    frame:callParserFunction('#vardefine', { VARIABLE, table.concat(keys, ';') })
+end
 
 local function entries(args)
     local out = {}
@@ -104,6 +120,14 @@ function p.notice(frame)
     if #own == 0 then
         return '<span class="error">TableNotes needs the name of a notes page or a note template</span>'
     end
+    local named, drawn = readNamed(frame)
+    -- Only a call naming notes pages keeps what it named: an infobox's own call
+    -- can be expanded twice, the second time into nothing (a Cargo query's
+    -- default= is expanded and dropped), and the first would hide the notice.
+    local keeps = false
+    for _, one in ipairs(own) do
+        if one.kind == 'page' then keeps = true end
+    end
     local list, seen = {}, {}
     local function add(one)
         if not seen[key(one)] then seen[key(one)] = true list[#list + 1] = one end
@@ -113,7 +137,7 @@ function p.notice(frame)
         if not named[key(one)] then fresh = true end
     end
     if not fresh then return '' end
-    if not drawn then
+    if keeps and not drawn then
         for _, one in ipairs(expected(frame)) do add(one) end
     end
     for _, one in ipairs(own) do
@@ -127,7 +151,7 @@ function p.notice(frame)
         end
     end
     for _, one in ipairs(ordered) do named[key(one)] = true end
-    drawn = true
+    if keeps then writeNamed(frame, named) end
     return frame:preprocess('<div style="display:flex;flex-wrap:wrap;gap:.3rem .6rem;align-items:center;' ..
         'margin:.3rem 0;padding:.35rem .6rem;border:1px solid var(--accent-0);border-left-width:6px;' ..
         'border-radius:3px;background:var(--base-2);font-size:.8rem;line-height:1.4;clear:both">' ..
