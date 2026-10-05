@@ -27,6 +27,8 @@
 #                                        #   blessing). A scaling or a number a level
 #                                        #   is still read, for the
 #   dollar     = "dollarCurve"           # the curve `$` stands for (a fill's)
+#   marks      = "markCurves"            # a curve for each mark of the text, each
+#                                        #   filled from its own (a Lamp wish's {}~)
 #   (curve, formerly)                    # the row's per-level scaling, for
 #                                        #   {N per level}; "[]" takes the slot's;
 #                                        #   "a,b" picks by slot; a number is
@@ -576,6 +578,7 @@ family = "World 5"
 repository = "LampWishRepo"
 system = "The Lamp"
 page = "The Caverns"
+marks = "markCurves"
 family = "World 5"
 
 [[system]]

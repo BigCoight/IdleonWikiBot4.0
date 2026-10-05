@@ -38,6 +38,8 @@
 #   where      = "cauldron=Vials"    # only these rows ("!=" for all but these)
 #   key_divisor, key_prefix          # a packed key (row*2+slot); text before the key
 #   key_min, key_max, key_offset     # only keys in [min, max), less the offset
+#   key_times  = 2                   # the key times this, less the offset (the
+#                                    #   Lamp's group t is wish 4 + 2t)
 #   text       = "description"       # the field with the game's words for this
 #                                    #   effect: "bonus,curse" picks by slot,
 #                                    #   "bonuses[].bonus" takes the slot's entry,
@@ -656,11 +658,13 @@ evidence = "Holes(\"GambitBonuses\", t): gambit bonus t."
 call = "Holes"
 dispatch = "LampBonuses"
 key = 1
+key_times = 2
+key_offset = -4
 slot = 2
 repository = "LampWishRepo"
 match = "#position"
 text = "desc"
-evidence = "Holes(\"LampBonuses\", t, i): wish t's i-th value from \"25,10,8;15,40,10;...\" times its level."
+evidence = "Holes(\"LampBonuses\", t, i): group t's i-th value from \"25,10,8;15,40,10;...\" times Holes[21][4 + 2t], the level of wish 4 + 2t."
 
 [[source]]
 call = "Holes2"

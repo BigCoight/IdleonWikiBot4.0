@@ -79,6 +79,9 @@ class Source:
     key_min: int | None = None
     key_max: int | None = None
     key_offset: int = 0
+    #: What the key is multiplied by before the offset is taken off: the Lamp's
+    #: ``LampBonuses(t, i)`` is wish ``4 + 2t`` (``key_times`` 2, ``key_offset`` -4).
+    key_times: int = 1
     #: Where the game packs a row and its slot into one number: the row is the
     #: key divided by this, the slot the remainder. ``DNSM.FamBonusQTYs[42]``
     #: is class 21's first family bonus (``2*class + I``).
@@ -147,8 +150,8 @@ class Source:
 
     def key_of(self, term: Term) -> Argument:
         found = self._key_of(term)
-        if self.key_offset and isinstance(found, int | float):
-            found = found - self.key_offset
+        if (self.key_offset or self.key_times != 1) and isinstance(found, int | float):
+            found = found * self.key_times - self.key_offset
         if found is None or not self.key_prefix:
             return found
         return self.key_prefix + _same(found)

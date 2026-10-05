@@ -101,6 +101,9 @@ class System:
     #: The row's curve for ``$`` where its screen computes one from the level
     #: (``dollar_curve``, from the system's fill repository).
     dollar: str = ""
+    #: The field holding a curve for each mark of the text (a Lamp wish's
+    #: ``{``, ``}`` and ``~``), each filled from its own.
+    marks: str = ""
     #: The effect's words where the row holds them in pieces: ``{field}`` from
     #: the row, ``{#a}`` the amount's mark. "" takes the game's text as it is.
     text: str = ""
@@ -364,6 +367,12 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
             other = _curve(System(system.repository, system.system, curve=system.second), row, bonus.slot)
             if other is not None:
                 entry["secondCurve"] = other
+        held = _field(row, system.marks, bonus.slot) if system.marks else None
+        if isinstance(held, dict):
+            drawn_marks = {mark: one_mark for mark, one in held.items()
+                           if isinstance(one, dict) and (one_mark := fitted_curve(LevelCurve.model_validate(one)))}
+            if drawn_marks:
+                entry["marks"] = drawn_marks
         dollar = _field(row, system.dollar, bonus.slot) if system.dollar else None
         if isinstance(dollar, dict) and "kind" in dollar:
             drawn_dollar = fitted_curve(LevelCurve.model_validate(dollar))
