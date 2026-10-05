@@ -1,6 +1,7 @@
 <noinclude>
-Draws where an item comes from, from '''ItemSourceData''' and the editors'
-'''ExtraSourceData'''.
+Draws where an item comes from: what the bot reads from the game
+('''ItemSourceData'''), then what editors note on the item's own page with
+[[Template:ItemWrittenSourceStore]] ('''WrittenSourceData''').
 
 === Usage ===
 <pre>{{ItemSources}}                  on an item page
@@ -8,19 +9,15 @@ Draws where an item comes from, from '''ItemSourceData''' and the editors'
 
 It resolves the item as [[Template:ItemInfobox]] does.
 
-=== Two tables ===
-A '''drop table''' for sources with a chance, and '''Other Sources''' for those
-without &mdash; a quest reward is given rather than rolled for, and a shop sells
-what it sells.
+=== One table ===
+Every source in one table: the drops first, with their chance, then what is
+given rather than rolled for &mdash; a quest reward, a shop &mdash; with a dash
+where a rate would be.
 
-=== A written source outranks a read one ===
-<code>ExtraSourceData</code> is where an editor writes down what the game's
-tables do not say. Where a written row names a source this already publishes,
-the written one is drawn: it links the section that explains the source and
-names the exact node.
-
-Two labels mean the same source when one says everything the other does, or when
-they share two words.
+=== Notes follow the game's sources ===
+An editor's note is a row of its own, after the sources read from the game, and
+never replaces one. A note with <code>Remove=yes</code> takes a read source out
+instead.
 
 === It links a name only where the name is a page ===
 <code>Page</code> is the only column that promises to be a page title, so it

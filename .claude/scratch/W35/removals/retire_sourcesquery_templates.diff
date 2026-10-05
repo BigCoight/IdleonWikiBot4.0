@@ -1,0 +1,63 @@
+--- Template:InfoItem
++++ Template:InfoItem
+@@ -191,6 +191,2 @@
+       </data>
+-      <data name="Sources">
+-          <label>Source</label>
+-          <default>{{#invoke:SourcesQuery|PullSourcesFromList|item={{PAGENAME}}}}</default>
+-      </data>
+   </group>
+@@ -212,7 +208,2 @@
+         <format>{{#dpl:|uses=Template:InfoCard|includepage={InfoCard}:category|title={{PAGENAME}} Card|count=1|mode=inline|format=,}}</format>
+-      </data>
+-      <data source="hascard">
+-        <label>Dropchance</label>
+-        <format>{{Chancedisplay|{{#invoke:SourcesQuery|DropChance|item={{PAGENAME}} Card}}}}</format>
+-        <!--{{#dpl:|uses=Template:InfoCard|includepage={InfoCard}:dropchance|title={{PAGENAME}} Card|count=1|mode=inline|format=,}}-->
+       </data>
+--- Template:InfoStamp
++++ Template:InfoStamp
+@@ -49,3 +49,2 @@
+ 		<label>Source</label>
+-        <default>{{#invoke:SourcesQuery|PullSourcesFromList|item={{PAGENAME}}}}</default>
+ 	</data>
+--- Template:Fishingaccessory
++++ Template:Fishingaccessory
+@@ -83,3 +83,2 @@
+ 		<label>Source</label>
+-        <default>{{#invoke:SourcesQuery|PullSourcesFromList|item={{PAGENAME}}}}</default>
+ 	</data>
+--- Template:InfoCard
++++ Template:InfoCard
+@@ -21,4 +21,4 @@
+   |TierAquirements={{{reqtier|0}}}
+-  |DropChance={{{dropchance|{{#invoke:SourcesQuery|DropChance|item={{PAGENAME}}}}}}}
+-}}<!-- First takes dropchance parameter. If that is empty then queries the Drop table for the value. 
++  |DropChance={{{dropchance|}}}
++}}<!-- The page's own dropchance parameter. 
+ 
+@@ -105,3 +105,2 @@
+ 		<label>Source</label>
+-        <default>{{#invoke:SourcesQuery|PullSourcesFromList|item={{PAGENAME}}}}</default>
+ 	</data>
+--- Template:ItemInfoboxLayout
++++ Template:ItemInfoboxLayout
+@@ -182,7 +182,2 @@
+         <format>{{#dpl:|uses=Template:InfoCard|includepage={InfoCard}:category|title={{{name|{{PAGENAME}}}}} Card|count=1|mode=inline|format=,}}</format>
+-      </data>
+-      <data source="hascard">
+-        <label>Dropchance</label>
+-        <format>{{Chancedisplay|{{#invoke:SourcesQuery|DropChance|item={{{name|{{PAGENAME}}}}} Card}}}}</format>
+-        <!--{{#dpl:|uses=Template:InfoCard|includepage={InfoCard}:dropchance|title={{{name|{{PAGENAME}}}}} Card|count=1|mode=inline|format=,}}-->
+       </data>
+--- Template:SourceCargoStore
++++ Template:SourceCargoStore
+@@ -1,2 +1,3 @@
+-<noinclude><!--
++<noinclude>Retired: stores nothing. Where an item comes from is drawn by [[Template:ItemSources]].
++<!--
+ ### Cargo Declare ###
+@@ -9,2 +10,2 @@
+ --><includeonly><!--
+--->{{#cargo_store:_table=ItemSources|Item={{#replace:{{{name|{{{1|MISSING ITEM NAME}}}}}}|&#039;|'}}|SourcesList={{#invoke:SourcesQuery|Main|item={{{name|{{{1}}}}}}}}}}</includeonly>
++--></includeonly>

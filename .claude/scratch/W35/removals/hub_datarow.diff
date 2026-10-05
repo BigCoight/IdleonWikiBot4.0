@@ -1,0 +1,1252 @@
+--- Divinity Pearl
++++ Divinity Pearl
+@@ -2,2 +2,3 @@
+ {{ItemWrittenSourceStore|Item=Divinity Pearl|Source=Killroy's Room|Link=Killroy's Slaughterhouse{{!}}Killroy|SpecialText=Room}}
++{{ItemWrittenSourceStore|Item=Divinity Pearl|Source=Divinity|Link=Divinity{{!}}Flutterbis|Category=Divinity}}
+ {{ItemSources}}
+--- Eye Owe Ess Chain
++++ Eye Owe Ess Chain
+@@ -2,2 +2,3 @@
+ {{ItemWrittenSourceStore|Item=Eye Owe Ess Chain|Source=Gem Shop|Link=Gem Shop#Retired Packs{{!}}Gem Shop|SpecialText=Retired Pack/iOS Only}}
++{{ItemWrittenSourceStore|Item=Eye Owe Ess Chain|Source=iOS Release Event|Link=Events/iOS Release{{!}}iOS Release|SpecialText=iOS Only|Category=Event}}
+ {{ItemSources}}
+--- Forest Villas Flyer Thingy
++++ Forest Villas Flyer Thingy
+@@ -1,2 +1,3 @@
+ {{ItemInfobox}}
++{{ItemWrittenSourceStore|Item=Forest Villas Flyer Thingy|Source=Tiki Chief|Link=Tiki Chief{{!}}Three Strikes, you're Out!|Category=NPC}}
+ {{ItemSources}}
+--- Golden Bread
++++ Golden Bread
+@@ -1,2 +1,3 @@
+ {{ItemInfobox}}
++{{ItemWrittenSourceStore|Item=Golden Bread|Source=Gold Food Coupon|Link=Gold Food Coupon|SpecialText=5%|Category=Item use}}
+ {{ItemSources}}
+--- Golden Ham
++++ Golden Ham
+@@ -2,2 +2,3 @@
+ {{ItemWrittenSourceStore|Item=Golden Ham|Source=Giftmas 2024|Link=Events/Giftmas{{!}}Giftmas Present|Category=Event}}
++{{ItemWrittenSourceStore|Item=Golden Ham|Source=Gold Food Coupon|Link=Gold Food Coupon|SpecialText=4%|Category=Item use}}
+ {{ItemSources}}
+--- Golden Jam
++++ Golden Jam
+@@ -1,2 +1,3 @@
+ {{ItemInfobox}}
++{{ItemWrittenSourceStore|Item=Golden Jam|Source=Gold Food Coupon|Link=Gold Food Coupon|SpecialText=25%|Category=Item use}}
+ {{ItemSources}}
+--- Golden Kebabs
++++ Golden Kebabs
+@@ -1,2 +1,3 @@
+ {{ItemInfobox}}
++{{ItemWrittenSourceStore|Item=Golden Kebabs|Source=Gold Food Coupon|Link=Gold Food Coupon|SpecialText=15%|Category=Item use}}
+ {{ItemSources}}
+--- Golden Meat Pie
++++ Golden Meat Pie
+@@ -1,2 +1,3 @@
+ {{ItemInfobox}}
++{{ItemWrittenSourceStore|Item=Golden Meat Pie|Source=Gold Food Coupon|Link=Gold Food Coupon|SpecialText=11%|Category=Item use}}
+ {{ItemSources}}
+--- Golden Nomwich
++++ Golden Nomwich
+@@ -1,2 +1,3 @@
+ {{ItemInfobox}}
++{{ItemWrittenSourceStore|Item=Golden Nomwich|Source=Gold Food Coupon|Link=Gold Food Coupon|SpecialText=40%|Category=Item use}}
+ {{ItemSources}}
+--- Krunk Token
++++ Krunk Token
+@@ -1,2 +1,3 @@
+ {{ItemInfobox}}
++{{ItemWrittenSourceStore|Item=Krunk Token|Source=Krunk|Link=Krunk|Category=NPC}}
+ You must complete all of [[Krunk]]'s quests and talk to him after reaching Mining level 20 in order to receive the token, which falls on the ground. He says 33 at first but it's actually 20.
+--- Lovey Dovey Letter
++++ Lovey Dovey Letter
+@@ -2,2 +2,3 @@
+ {{ItemWrittenSourceStore|Item=Lovey Dovey Letter|Source=Valentslimes Day|Link=Events/Valentslimes Day{{!}}Valentslimes Day Event|Category=Event|EventRules=1}}
++{{ItemWrittenSourceStore|Item=Lovey Dovey Letter|Source=Valentslimes Day|Link=Events/Valenslimes Day{{!}}Valentslimes Day Event|Category=Event|EventRules=1}}
+ {{ItemSources}}
+--- Megalodon
++++ Megalodon
+@@ -1,2 +1,3 @@
+ {{ItemInfobox}}
++{{ItemWrittenSourceStore|Item=Megalodon|Source=Fishing Minigame|Link=Fishing Minigame|SpecialText=Catching the Megalodon|Category=Minigame Reward}}
+ {{ItemSources}}
+--- TP Pete Token
++++ TP Pete Token
+@@ -1,2 +1,3 @@
+ {{ItemInfobox}}
++{{ItemWrittenSourceStore|Item=TP Pete Token|Source=TP Pete|Link=TP Pete|Category=NPC}}
+ You must complete all of [[TP Pete]]'s quests and talk to him after reaching Class Level 70 in order to receive the token, which falls on the ground.
+--- Alchemy
++++ Alchemy
+@@ -89,46 +89,2 @@
+ {{#invoke:Alchemy|shop|shop=2|caption=Liquid Shop 2}}
+-{{Sources/datarow|Item=Bronze AGI Obol|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Bronze LUK Obol|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Bronze STR Obol|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Bronze WIS Obol|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Bronze Obol of Chippin Chops|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Bronze Obol of Small Swings|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Bronze Obol of Puny Damage|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Bronze Obol of Few Flies|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Bronze Obol of Finite Fish|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Bronze Obol of Construction|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Bronze Obol of Multikill|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Bronze Obol of Trapping|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Bronze Obol of Defence|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Bronze Obol of Worship|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Bronze Obol of Cards|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Armor Upgrade Stone I|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Weapon Upgrade Stone I|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Helmet Upgrade Stone I|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Tool Upgrade Stone I|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Distilled Water|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Armor Upgrade Stone G|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Gem|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Small Experience Balloon|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Silver AGI Obol|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Silver LUK Obol|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Silver STR Obol|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Silver WIS Obol|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Silver Obol of Big Bark|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Silver Obol of Construction|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Silver Obol of Big Bugs|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Silver Obol of Puny Pikes|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Silver Obol of Moderate Mining|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Silver Obol of Trapping|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Silver Obol of Worship|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Silver Obol of Little Damage|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Silver Obol of Cards|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Gold AGI Obol|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Gold LUK Obol|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Gold STR Obol|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Gold WIS Obol|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Golden of Obol Cards|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Dense Water|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Talent Point Tab 2|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+-{{Sources/datarow|Item=Talent Point Tab 3|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop||Category=Alchemy}}
+ 
+@@ -223,28 +179,3 @@
+ {{#invoke:Alchemy|gift|caption=Level up Gift drops}}
+-{{Sources/datarow|Item=Birthday Hat|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+-{{Sources/datarow|Item=Gem|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+-{{Sources/datarow|Item=Small Experience Balloon|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+-{{Sources/datarow|Item=Average EXP Potion|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+-{{Sources/datarow|Item=1 HR Time Candy|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+-{{Sources/datarow|Item=2 HR Time Candy|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+-{{Sources/datarow|Item=4 HR Time Candy|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+-{{Sources/datarow|Item=12 HR Time Candy|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+-{{Sources/datarow|Item=24 HR Time Candy|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+ {{Sources/datarow|Item=Fun Flags|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+-{{Sources/datarow|Item=Power Statue|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+-{{Sources/datarow|Item=Speed Statue|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+-{{Sources/datarow|Item=Mining Statue|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+-{{Sources/datarow|Item=Feasty Statue|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+-{{Sources/datarow|Item=Health Statue|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+-{{Sources/datarow|Item=Kachow Statue|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+-{{Sources/datarow|Item=Lumberbob Statue|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+-{{Sources/datarow|Item=Thicc Skin Statue|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+-{{Sources/datarow|Item=Sukka Foo|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+-{{Sources/datarow|Item=Mystery Upgrade Stone I|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+-{{Sources/datarow|Item=Small EXP Potion|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+-{{Sources/datarow|Item=Average EXP Potion|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+-{{Sources/datarow|Item=Decent EXP Potion|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+-{{Sources/datarow|Item=Card Stamp|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+-{{Sources/datarow|Item=Birthday Card|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+-{{Sources/datarow|Item=Pre Crime Box|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|SpecialText=During [[Goldric#Criminal Code of Conduct{{!}}Criminal Code of Conduct]]|Category=Bubble}}
+ 
+--- Ancient Card Pack
++++ Ancient Card Pack
+@@ -1,3 +1,3 @@
+ {{ItemInfobox}}
+-Contains 4 cards from these sets: Yum-Yum Desert, Medium Resources, Bosses n Nightmares (40% Chance).{{#invoke:CardPack|odds|pack=CardPack2|pass=0|notes=yes}}<noinclude>{{Sources/datarow|Item=Sandy Pot Card}}{{Sources/datarow|Item=Mimic Card}}{{Sources/datarow|Item=Crabcake Card}}{{Sources/datarow|Item=Mafioso Card}}{{Sources/datarow|Item=Sand Castle Card}}{{Sources/datarow|Item=Pincermin Card}}{{Sources/datarow|Item=Mashed Potato Card}}{{Sources/datarow|Item=Tyson Card}}{{Sources/datarow|Item=Moonmoon Card}}{{Sources/datarow|Item=Sand Giant Card}}{{Sources/datarow|Item=Snelbie Card}}{{Sources/datarow|Item=Dig Doug Card}}{{Sources/datarow|Item=Crystal Crabal Card}}{{Sources/datarow|Item=Dementia Ore Card}}{{Sources/datarow|Item=Platinum Ore Card}}{{Sources/datarow|Item=Void Ore Card}}{{Sources/datarow|Item=Potty Rolls Card}}{{Sources/datarow|Item=Veiny Logs Card}}{{Sources/datarow|Item=Tropilogs Card}}{{Sources/datarow|Item=Fruitfly Card}}{{Sources/datarow|Item=Sentient Cereal Card}}{{Sources/datarow|Item=Bloach Card}}{{Sources/datarow|Item=Cinder Forge Card}}{{Sources/datarow|Item=Forest Soul Card}}{{Sources/datarow|Item=Dune Soul Card}}{{Sources/datarow|Item=Froge Card}}{{Sources/datarow|Item=Crabbo Card}}{{Sources/datarow|Item=Scorpie Card}}{{Sources/datarow|Item=Gilded Efaunt Card}}{{Sources/datarow|Item=Boop Card}}{{Sources/datarow|Item=Baba Yaga Card}}{{Sources/datarow|Item=Dr Defecaus Card}}{{Sources/datarow|Item=Amarok Card}}{{Sources/datarow|Item=Chaotic Amarok Card}}{{Sources/datarow|Item=Biggie Hours Card}}{{Sources/datarow|Item=King Doot Card}}{{Sources/datarow|Item=Efaunt Card}}{{Sources/datarow|Item=Chaotic Efaunt Card}}</noinclude>
++Contains 4 cards from these sets: Yum-Yum Desert, Medium Resources, Bosses n Nightmares (40% Chance).{{#invoke:CardPack|odds|pack=CardPack2|pass=0|notes=yes}}
+ {{ItemSources}}
+--- Arcade
++++ Arcade
+@@ -42,27 +42,2 @@
+ 
+-{{Sources/datarow|Item=1 HR Time Candy|Source=Arcade|Link=Arcade#Copper-0{{!}}Arcade|SpecialText=Copper}}
+-{{Sources/datarow|Item=2 HR Time Candy|Source=Arcade|Link=Arcade#Silver-0{{!}}Arcade|SpecialText=Silver}}
+-{{Sources/datarow|Item=4 HR Time Candy|Source=Arcade|Link=Arcade#Gold-0{{!}}Arcade|SpecialText=Gold}}
+-{{Sources/datarow|Item=12 HR Time Candy|Source=Arcade|Link=Arcade#Dementia-0{{!}}Arcade|SpecialText=Dementia}}
+-{{Sources/datarow|Item=72 HR Time Candy|Source=Arcade|Link=Arcade#Dreadlo-0{{!}}Arcade|SpecialText=Dreadlo}}
+-{{Sources/datarow|Item=Ancient Card Pack|Source=Arcade|Link=Arcade#Dreadlo-0{{!}}Arcade|SpecialText=Dreadlo}}
+-{{Sources/datarow|Item=Arcade Ball Stamp|Source=Arcade|Link=Arcade#Gold-0{{!}}Arcade|SpecialText=Gold}}
+-{{Sources/datarow|Item=Ball Timer Stamp|Source=Arcade|Link=Arcade#Gold-0{{!}}Arcade|SpecialText=Gold}}
+-{{Sources/datarow|Item=BallJoePickle|Source=Arcade|Link=Arcade#Dementia-0{{!}}Arcade|SpecialText=Dementia}}
+-{{Sources/datarow|Item=Eternal Card Pack|Source=Arcade|Link=Arcade#Dreadlo-0{{!}}Arcade|SpecialText=Dreadlo}}
+-{{Sources/datarow|Item=Gem}}
+-{{Sources/datarow|Item=Gold Ball Stamp|Source=Arcade|Link=Arcade#Gold-0{{!}}Arcade|SpecialText=Gold}}
+-{{Sources/datarow|Item=Gold Food Coupon|Source=Arcade|Link=Arcade#Copper-0{{!}}Arcade|SpecialText=Copper}}
+-{{Sources/datarow|Item=Large Experience Balloon|Source=Arcade|Link=Arcade#Dreadlo-0{{!}}Arcade|SpecialText=Dreadlo}}
+-{{Sources/datarow|Item=Marvelous Obol Stack|Source=Arcade|Link=Arcade#Dreadlo-0{{!}}Arcade|SpecialText=Dreadlo}}
+-{{Sources/datarow|Item=Medium Experience Balloon|Source=Arcade|Link=Arcade#Gold-0{{!}}Arcade|SpecialText=Gold}}
+-{{Sources/datarow|Item=Obol Fragment}}
+-{{Sources/datarow|Item=Premium AGI Stone|Source=Arcade|Link=Arcade#Dementia-0{{!}}Arcade|SpecialText=Dementia}}
+-{{Sources/datarow|Item=Premium LUK Stone|Source=Arcade|Link=Arcade#Dementia-0{{!}}Arcade|SpecialText=Dementia}}
+-{{Sources/datarow|Item=Premium STR Stone|Source=Arcade|Link=Arcade#Dementia-0{{!}}Arcade|SpecialText=Dementia}}
+-{{Sources/datarow|Item=Premium WIS Stone|Source=Arcade|Link=Arcade#Dementia-0{{!}}Arcade|SpecialText=Dementia}}
+-{{Sources/datarow|Item=Quality Obol Stack|Source=Arcade|Link=Arcade#Dementia-0{{!}}Arcade|SpecialText=Dementia}}
+-{{Sources/datarow|Item=Really Really Resource Coupon|Source=Arcade|Link=Arcade#Dementia-0{{!}}Arcade|SpecialText=Dementia}}
+-{{Sources/datarow|Item=Resource Coupon|Source=Arcade|Link=Arcade#Silver-0{{!}}Arcade|SpecialText=Silver}}
+-{{Sources/datarow|Item=The Red Boaty|Source=Arcade|Link=Arcade#Dreadlo-0{{!}}Arcade|SpecialText=Dreadlo}}
+ 
+--- Bandit Bob
++++ Bandit Bob
+@@ -1,5 +1,5 @@
+ {{NPCInfobox}}
+-{{NPCNote|note=[[Bandit Bob]] is found in [[Worlds#D3 - Bandit Bob's Hideout|Bandit Bob's Hideout]]. His quests require the 2nd [[Smithing]] tab to be unlocked, unlocking recipes from [[Tasks]], and open the [[Post Office]].{{Sources/datarow|Item=Bandit Bob Card|SpecialText=Survive first contact.}}}}
++{{NPCNote|note=[[Bandit Bob]] is found in [[Worlds#D3 - Bandit Bob's Hideout|Bandit Bob's Hideout]]. His quests require the 2nd [[Smithing]] tab to be unlocked, unlocking recipes from [[Tasks]], and open the [[Post Office]].}}
+ {{NPCQuestTable}}
+-{{QuestNote|4|note={{Sources/datarow|Item=Sesame Seed|Source=Mimics, Quest|Link=Bandit Bob#The Desert Dungeon Prequest{{!}}Bandit Bob|SpecialText=From Mimics|Category=Quest}}}}
++{{QuestNote|4|note=}}
+ {{NPCDialogueTable}}
+--- Butterfly Bar
++++ Butterfly Bar
+@@ -3,2 +3,2 @@
+ 
+-This node also has a custom source for {{ItemDisplay|Butter Bar}}.{{Sources/datarow|Item=Butter Bar}}
++This node also has a custom source for {{ItemDisplay|Butter Bar}}.
+--- Character Creation
++++ Character Creation
+@@ -46,12 +46,12 @@
+ |-
+-| [[File:Baseball Hat.png|50px]]{{Sources/datarow|Item=Baseball Hat}}
++| [[File:Baseball Hat.png|50px]]
+ | [[Baseball Hat]]
+ |-
+-| [[File:Grey Beret.png|50px]]{{Sources/datarow|Item=Grey Beret}}
++| [[File:Grey Beret.png|50px]]
+ | [[Grey Beret]]
+ |-
+-| [[File:Propeller Cap.png|50px]]{{Sources/datarow|Item=Propeller Cap}}
++| [[File:Propeller Cap.png|50px]]
+ | [[Propeller Cap]]
+ |-
+-| [[File:Traffic Cone.png|50px]]{{Sources/datarow|Item=Traffic Cone}}
++| [[File:Traffic Cone.png|50px]]
+ | [[Traffic Cone]]
+--- Divinity
++++ Divinity
+@@ -65,3 +65,2 @@
+ 
+-{{Sources/datarow|Item=Divinity Pearl|Source=Divinity|Link=Divinity{{!}}Flutterbis}}
+ ===God Ranks===
+--- Dungeon Card Pack
++++ Dungeon Card Pack
+@@ -1,3 +1,3 @@
+ {{ItemInfobox}}
+-Contains 3 cards from this set: Dungeons. 35% chance for Dungeon Boss Card.{{#invoke:CardPack|odds|pack=CardPack4|pass=0|caption=First 2 cards|notes=yes}}{{#invoke:CardPack|odds|pack=CardPack4|pass=2|caption=Last Card (Special Roll)|notes=yes}}<noinclude>{{Sources/datarow|Item=Glaciaxus Card}}{{Sources/datarow|Item=Golden Glaciaxus Card}}{{Sources/datarow|Item=Caustic Glaciaxus Card}}{{Sources/datarow|Item=Grandfrogger Card}}{{Sources/datarow|Item=Rotting Grandfrogger Card}}{{Sources/datarow|Item=Vengeful Grandfrogger Card}}{{Sources/datarow|Item=Forlorn Grandfrogger Card}}{{Sources/datarow|Item=Snakenhotep Card}}{{Sources/datarow|Item=Enraged Snakenhotep Card}}{{Sources/datarow|Item=Inevitable Snakenhotep Card}}{{Sources/datarow|Item=Poisonic Frog Card}}{{Sources/datarow|Item=Ice Guard Card}}{{Sources/datarow|Item=Globohopper Card}}{{Sources/datarow|Item=King Frog Card}}{{Sources/datarow|Item=Lava Slimer Card}}{{Sources/datarow|Item=Eldritch Croaker Card}}{{Sources/datarow|Item=Chromatium Frog Card}}{{Sources/datarow|Item=Target Card}}{{Sources/datarow|Item=Beefie Card}}{{Sources/datarow|Item=Grumblo Card}}{{Sources/datarow|Item=Lazlo Card}}{{Sources/datarow|Item=Cactopunk Card}}{{Sources/datarow|Item=Crescent Spud Card}}</noinclude>
++Contains 3 cards from this set: Dungeons. 35% chance for Dungeon Boss Card.{{#invoke:CardPack|odds|pack=CardPack4|pass=0|caption=First 2 cards|notes=yes}}{{#invoke:CardPack|odds|pack=CardPack4|pass=2|caption=Last Card (Special Roll)|notes=yes}}
+ {{ItemSources}}
+--- Dungeons
++++ Dungeons
+@@ -65,12 +65,2 @@
+ 
+-{{Sources/datarow|Item=Cedar Pendant|Link=Dungeons#Flurbo Shop{{!}}Flurbo Shop|Category=Dungeon Shop}}
+-{{Sources/datarow|Item=Fishhead Pendant|Link=Dungeons#Flurbo Shop{{!}}Flurbo Shop|Category=Dungeon Shop}}
+-{{Sources/datarow|Item=Deathly Cluster Pendant|Link=Dungeons#Flurbo Shop{{!}}Flurbo Shop|Category=Dungeon Shop}}
+-{{Sources/datarow|Item=Hallowed Tail Pendant|Link=Dungeons#Flurbo Shop{{!}}Flurbo Shop|Category=Dungeon Shop}}
+-{{Sources/datarow|Item=Persephones Bouquet|Link=Dungeons#Flurbo Shop{{!}}Flurbo Shop|Category=Dungeon Shop}}
+-{{Sources/datarow|Item=Elf Twist Ring|Link=Dungeons#Flurbo Shop{{!}}Flurbo Shop|Category=Dungeon Shop}}
+-{{Sources/datarow|Item=Rex Ring|Link=Dungeons#Flurbo Shop{{!}}Flurbo Shop|Category=Dungeon Shop}}
+-{{Sources/datarow|Item=Bejeweled Ring|Link=Dungeons#Flurbo Shop{{!}}Flurbo Shop|Category=Dungeon Shop}}
+-{{Sources/datarow|Item=Tenacity Ring|Link=Dungeons#Flurbo Shop{{!}}Flurbo Shop|Category=Dungeon Shop}}
+-{{Sources/datarow|Item=The Emperor's Opal|Link=Dungeons#Flurbo Shop{{!}}Flurbo Shop|Category=Dungeon Shop}}
+ === Non-Dungeon Stats ===
+--- Dungeons/Crypt of Snakenhotep
++++ Dungeons/Crypt of Snakenhotep
+@@ -43,7 +43 @@
+ 
+-{{Sources/datarow|Item=Buried Treasure|Link=Dungeons/Crypt of Snakenhotep{{!}}Crypt of Snakenhotep}}
+-{{Sources/datarow|Item=Coin|Link=Dungeons/Crypt of Snakenhotep{{!}}Crypt of Snakenhotep}}
+-{{Sources/datarow|Item=Meat Cube|Link=Dungeons/Crypt of Snakenhotep{{!}}Crypt of Snakenhotep}}
+-{{Sources/datarow|Item=Palm Tree Log|Link=Dungeons/Crypt of Snakenhotep{{!}}Crypt of Snakenhotep}}
+-{{Sources/datarow|Item=Sand Pile|Link=Dungeons/Crypt of Snakenhotep{{!}}Crypt of Snakenhotep}}
+-{{Sources/datarow|Item=Skull Coin|Link=Dungeons/Crypt of Snakenhotep{{!}}Crypt of Snakenhotep}}
+--- Eternal Card Pack
++++ Eternal Card Pack
+@@ -1,3 +1,3 @@
+ {{ItemInfobox}}
+-Contains 4 cards from these sets: Frostbite Tundra, Hard Resources, Bosses n Nightmares (at least 1 guaranteed).{{#invoke:CardPack|odds|pack=CardPack3|pass=0|caption=First 3 cards|notes=yes}}<noinclude>{{Sources/datarow|Item=Sheepie Card}}{{Sources/datarow|Item=Frost Flake Card}}{{Sources/datarow|Item=Sir Stache Card}}{{Sources/datarow|Item=Bloque Card}}{{Sources/datarow|Item=Mamooth Card}}{{Sources/datarow|Item=Snowman Card}}{{Sources/datarow|Item=Penguin Card}}{{Sources/datarow|Item=Thermister Card}}{{Sources/datarow|Item=Quenchie Card}}{{Sources/datarow|Item=Cryosnake Card}}{{Sources/datarow|Item=Bop Box Card}}{{Sources/datarow|Item=Neyeptune Card}}{{Sources/datarow|Item=Xylobone Card}}{{Sources/datarow|Item=Bloodbone Card}}{{Sources/datarow|Item=Dedotated Ram Card}}{{Sources/datarow|Item=Crystal Cattle Card}}{{Sources/datarow|Item=Lustre Ore Card}}{{Sources/datarow|Item=Tundra Logs Card}}{{Sources/datarow|Item=Wispy Lumber Card}}{{Sources/datarow|Item=Rooted Soul Card}}{{Sources/datarow|Item=Mousey Card}}{{Sources/datarow|Item=Owlio Card}}{{Sources/datarow|Item=Pingy Card}}{{Sources/datarow|Item=Bunny Card}}{{Sources/datarow|Item=Mosquisnow Card}}{{Sources/datarow|Item=Flycicle Card}}{{Sources/datarow|Item=Frigid Soul Card}}{{Sources/datarow|Item=Squishy Soul Card}}{{Sources/datarow|Item=Cubed Logs Card}}{{Sources/datarow|Item=Alien Hive Chunk Card}}{{Sources/datarow|Item=Worker Bee Card}}{{Sources/datarow|Item=Fairy Card}}{{Sources/datarow|Item=Starfire Ore Card}}{{Sources/datarow|Item=Dung Beat Card}}{{Sources/datarow|Item=Honker Card}}{{Sources/datarow|Item=Blobfish Card}}{{Sources/datarow|Item=Blighted Chizoar Card}}{{Sources/datarow|Item=Boop Card}}{{Sources/datarow|Item=Baba Yaga Card}}{{Sources/datarow|Item=Dr Defecaus Card}}{{Sources/datarow|Item=Amarok Card}}{{Sources/datarow|Item=Efaunt Card}}{{Sources/datarow|Item=Chaotic Amarok Card}}{{Sources/datarow|Item=Biggie Hours Card}}{{Sources/datarow|Item=King Doot Card}}{{Sources/datarow|Item=Dilapidated Slush Card}}{{Sources/datarow|Item=Chaotic Efaunt Card}}{{Sources/datarow|Item=Chizoar Card}}{{Sources/datarow|Item=Chaotic Chizoar Card}}</noinclude>{{#invoke:CardPack|odds|pack=CardPack3|pass=3|caption=Last Card (Boss Roll)|notes=yes}}
++Contains 4 cards from these sets: Frostbite Tundra, Hard Resources, Bosses n Nightmares (at least 1 guaranteed).{{#invoke:CardPack|odds|pack=CardPack3|pass=0|caption=First 3 cards|notes=yes}}{{#invoke:CardPack|odds|pack=CardPack3|pass=3|caption=Last Card (Boss Roll)|notes=yes}}
+ {{ItemSources}}
+--- Events
++++ Events
+@@ -22,3 +22 @@
+ 
+-{{Sources/datarow|Item=Steam Cap|Source=Steam Launch Event|Link=Events{{!}}Steam Launch Event}}
+-{{Sources/datarow|Item=Steamy Time Candy|Source=Steam Launch Event|Link=Events{{!}}Steam Launch Event}}
+--- Events/Anniversary/2024
++++ Events/Anniversary/2024
+@@ -10,45 +10 @@
+ 
+-{{Sources/datarow|Item=Anniversary Box|Source=3rd Anniversary Event|Link=Events/Anniversary/2024{{!}}4th Anniversary Event|EventRules=1}}
+-{{Sources/datarow|Item=Anniversary Box|Source=3rd Anniversary Event|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event|EventRules=1}}
+-{{Sources/datarow|Item=Gem|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Golden Cake|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=72 HR Time Candy|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=1 HR Time Candy|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=2 HR Time Candy|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=4 HR Time Candy|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=12 HR Time Candy|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=24 HR Time Candy|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Silver Pocketwatch|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=3rd Anniversary Ice Cream Topper|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Hat Premiumifier|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Star Talent Reset Potion|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Apple Launch Hat|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Hotdog Hero|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Paper Bag|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Parasite|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Big Pretty Bow|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=The Classic|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Strawbiggy|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Gold Food Coupon|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Mistleberries|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Chogg Nog|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Aqua Pearl|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Black Pearl|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Holy Pearl|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Golden Jam|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Golden Kebabs|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Golden Meat Pie|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Golden Nomwich|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Golden Ham|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Golden Bread|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Floofie Card|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Shell Snake Card|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Egggulyte Card|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Egg Capsule Card|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Mr Blueberry Card|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Coastiolyte Card|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Summer Spirit Card|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Plasti Doug Card|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Bubbulyte Card|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=Spring Splendor Card|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}3rd Anniversary Event Boxes}}
+-{{Sources/datarow|Item=3rd Anniversary IdleOn Nametag|Source=Anniversary Box|Link=Events/Anniversary/2024{{!}}500th 3rd Anniversary Event Box}}
+--- Events/Anniversary/2025
++++ Events/Anniversary/2025
+@@ -29,45 +29,2 @@
+ 
+-{{Sources/datarow|Item=Gem|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Golden Cake|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=72 HR Time Candy|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=1 HR Time Candy|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=2 HR Time Candy|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=4 HR Time Candy|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=12 HR Time Candy|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=24 HR Time Candy|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Medium Experience Balloon|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+ {{Sources/datarow|Item=NOTHING|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Hat Premiumifier|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Star Talent Reset Potion|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Celebration Mane|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Farmer Brimest|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Paper Bag|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Parasite|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Pop Cat|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Farmer Brimest|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Orange Beanie|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Goldberry|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Gold Food Coupon|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Mistleberries|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Chogg Nog|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Aqua Pearl|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Black Pearl|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Holy Pearl|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Golden Jam|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Golden Kebabs|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Golden Meat Pie|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Golden Nomwich|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Golden Ham|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Golden Bread|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Floofie Card|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Shell Snake Card|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Egggulyte Card|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Egg Capsule Card|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Mr Blueberry Card|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Coastiolyte Card|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Summer Spirit Card|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Plasti Doug Card|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=IdleOn 4th Anniversary Card|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=4th Anniversary IdleOn Nametag|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=Spectacular 4th Year Nametag|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+-{{Sources/datarow|Item=4th Anniversary Bag|Source=4th Anniversary Event|Link=Events/Anniversary/2025{{!}}4th Anniversary Event}}
+--- Events/Easter
++++ Events/Easter
+@@ -11,14 +11 @@
+ 
+-{{Sources/datarow|Item=Egg Capsule|Source=Easter Event|Link=Events/Easter{{!}}Easter|Category=Event}}
+-{{Sources/datarow|Item=Gummy Bunny|Source=Easter Event|Link=Events/Easter{{!}}Egg Capsule|Category=Event}}
+-{{Sources/datarow|Item=Goldegg Capsule|Source=Easter Event|Link=Events/Easter{{!}}Egg Capsule|Category=Event}}
+-{{Sources/datarow|Item=Black Pearl|Source=Easter Event|Link=Events/Easter{{!}}Egg Capsule 2022+|Category=Event}}
+-{{Sources/datarow|Item=Gem|Source=Easter Event|Link=Events/Easter{{!}}Egg Capsule|Category=Event}}
+-{{Sources/datarow|Item=Egggulyte Card|Source=Easter Event|Link=Events/Easter{{!}}Egg Capsule|Category=Event}}
+-{{Sources/datarow|Item=Egg Capsule Card|Source=Easter Event|Link=Events/Easter{{!}}Egg Capsule|Category=Event}}
+-{{Sources/datarow|Item=1 HR Time Candy|Source=Easter Event|Link=Events/Easter{{!}}Egg Capsule|Category=Event}}
+-{{Sources/datarow|Item=2 HR Time Candy|Source=Easter Event|Link=Events/Easter{{!}}Egg Capsule|Category=Event}}
+-{{Sources/datarow|Item=Easter Weapon Stone|Source=Easter Event|Link=Events/Easter{{!}}Egg Capsule|Category=Event}}
+-{{Sources/datarow|Item=Easter Tool Upgrade Stone|Source=Easter Event|Link=Events/Easter{{!}}Egg Capsule|Category=Event}}
+-{{Sources/datarow|Item=Easter Armor Stone|Source=Easter Event|Link=Events/Easter{{!}}Egg Capsule|Category=Event}}
+-{{Sources/datarow|Item=Bunny Ears|Source=Easter Event|Link=Events/Easter{{!}}Egg Capsule|Category=Event}}
+--- Events/Falloween
++++ Events/Falloween
+@@ -11,29 +11 @@
+ 
+-{{Sources/datarow|Item=Falloween Treat|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Event|EventRules=1|Category=Event}}
+-{{Sources/datarow|Item=Gem|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+-{{Sources/datarow|Item=Falloween Pumpkin Card|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+-{{Sources/datarow|Item=1 HR Time Candy|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+-{{Sources/datarow|Item=2 HR Time Candy|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+-{{Sources/datarow|Item=4 HR Time Candy|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+-{{Sources/datarow|Item=12 HR Time Candy|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+-{{Sources/datarow|Item=24 HR Time Candy|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+-{{Sources/datarow|Item=Black Pearl|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+-{{Sources/datarow|Item=Holy Pearl|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+-{{Sources/datarow|Item=Shiny Pearl|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+-{{Sources/datarow|Item=Stained Pearl|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+-{{Sources/datarow|Item=Aqua Pearl|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+-{{Sources/datarow|Item=Carrotman Mask|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+-{{Sources/datarow|Item=Glublin Mask|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+-{{Sources/datarow|Item=Bloque Mask|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+-{{Sources/datarow|Item=Bedsheet with Holes|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+-{{Sources/datarow|Item=Bandit Bob Mask|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+-{{Sources/datarow|Item=Smitty's Bubble Blowing Hat|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+-{{Sources/datarow|Item=Falloween Nametag|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+-{{Sources/datarow|Item=Talent Point Reset Potion|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+-{{Sources/datarow|Item=Star Talent Reset Potion|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+-{{Sources/datarow|Item=Post Office Box Reseto Magnifico|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+-{{Sources/datarow|Item=Sub Class Swap Token|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+-{{Sources/datarow|Item=Gold Food Coupon|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+-{{Sources/datarow|Item=Small Experience Balloon|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+-{{Sources/datarow|Item=Medium Experience Balloon|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+-{{Sources/datarow|Item=Large Experience Balloon|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+--- Events/Giftmas/2020
++++ Events/Giftmas/2020
+@@ -61,14 +61 @@
+ </div></div>
+-{{Sources/datarow|Item=Giftmas Box|Source=Giftmas 2020|Link=Events/Giftmas/2020{{!}}Giftmas 2020|EventRules=1|Category=Event}}
+-{{Sources/datarow|Item=Candy Canes|Source=Giftmas 2020|Link=Events/Giftmas/2020{{!}}Giftmas Box|Category=Event}}
+-{{Sources/datarow|Item=Mistleberries|Source=Giftmas 2020|Link=Events/Giftmas/2020{{!}}Giftmas Box|Category=Event}}
+-{{Sources/datarow|Item=Giftybread Man|Source=Giftmas 2020|Link=Events/Giftmas/2020{{!}}Giftmas Box|Category=Event}}
+-{{Sources/datarow|Item=Chogg Nog|Source=Giftmas 2020|Link=Events/Giftmas/2020{{!}}Giftmas Box|Category=Event}}
+-{{Sources/datarow|Item=Giftmas Helmet Upgrade Stone|Source=Giftmas 2020|Link=Events/Giftmas/2020{{!}}Giftmas Box|Category=Event}}
+-{{Sources/datarow|Item=Giftmas Tool Upgrade Stone|Source=Giftmas 2020|Link=Events/Giftmas/2020{{!}}Giftmas Box|Category=Event}}
+-{{Sources/datarow|Item=Gem|Source=Giftmas 2020|Link=Events/Giftmas/2020{{!}}Giftmas Box|Category=Event}}
+-{{Sources/datarow|Item=1 HR Time Candy|Source=Giftmas 2020|Link=Events/Giftmas/2020{{!}}Giftmas Box|Category=Event}}
+-{{Sources/datarow|Item=2 HR Time Candy|Source=Giftmas 2020|Link=Events/Giftmas/2020{{!}}Giftmas Box|Category=Event}}
+-{{Sources/datarow|Item=Giftmas Blobulyte Card|Source=Giftmas 2020|Link=Events/Giftmas/2020{{!}}Giftmas Box|Category=Event}}
+-{{Sources/datarow|Item=Meaning of Giftmas Card|Source=Giftmas 2020|Link=Events/Giftmas/2020{{!}}Giftmas Box|Category=Event}}
+-{{Sources/datarow|Item=Santa Hat|Source=Giftmas 2020|Link=Events/Giftmas/2020{{!}}Giftmas Box|Category=Event}}
+--- Events/Giftmas/2021
++++ Events/Giftmas/2021
+@@ -46,18 +46 @@
+ 
+-{{Sources/datarow|Item=2021 Giftmas Box|Source=Giftmas 2021|Link=Events/Giftmas/2021{{!}}Giftmas 2021|EventRules=1|Category=Event}}
+-{{Sources/datarow|Item=Ghost Card|Source=Giftmas 2021|Link=Events/Giftmas/2021{{!}}2021 Giftmas Box|Category=Event}}
+-{{Sources/datarow|Item=Giftmas Blobulyte Card|Source=Giftmas 2021|Link=Events/Giftmas/2021{{!}}2021 Giftmas Box|Category=Event}}
+-{{Sources/datarow|Item=Meaning of Giftmas Card|Source=Giftmas 2021|Link=Events/Giftmas/2021{{!}}2021 Giftmas Box|Category=Event}}
+-{{Sources/datarow|Item=Golden Giftmas Box Card|Source=Giftmas 2021|Link=Events/Giftmas/2021{{!}}2021 Giftmas Box|Category=Event}}
+-{{Sources/datarow|Item=Black Pearl|Source=Giftmas 2021|Link=Events/Giftmas/2021{{!}}2021 Giftmas Box|Category=Event}}
+-{{Sources/datarow|Item=Giftmas Helmet Upgrade Stone|Source=Giftmas 2021|Link=Events/Giftmas/2021{{!}}2021 Giftmas Box|Category=Event}}
+-{{Sources/datarow|Item=Giftmas Tool Upgrade Stone|Source=Giftmas 2021|Link=Events/Giftmas/2021{{!}}2021 Giftmas Box|Category=Event}}
+-{{Sources/datarow|Item=Mistleberries|Source=Giftmas 2021|Link=Events/Giftmas/2021{{!}}2021 Giftmas Box|Category=Event}}
+-{{Sources/datarow|Item=Giftybread Man|Source=Giftmas 2021|Link=Events/Giftmas/2021{{!}}2021 Giftmas Box|Category=Event}}
+-{{Sources/datarow|Item=Chogg Nog|Source=Giftmas 2021|Link=Events/Giftmas/2021{{!}}2021 Giftmas Box|Category=Event}}
+-{{Sources/datarow|Item=Candy Canes|Source=Giftmas 2021|Link=Events/Giftmas/2021{{!}}2021 Giftmas Box|Category=Event}}
+-{{Sources/datarow|Item=Gem|Source=Giftmas 2021|Link=Events/Giftmas/2021{{!}}2021 Giftmas Box|Category=Event}}
+-{{Sources/datarow|Item=2 HR Time Candy|Source=Giftmas 2021|Link=Events/Giftmas/2021{{!}}2021 Giftmas Login Bonus|Category=Event}}
+-{{Sources/datarow|Item=4 HR Time Candy|Source=Giftmas 2021|Link=Events/Giftmas/2021{{!}}2021 Giftmas Login Bonus|Category=Event}}
+-{{Sources/datarow|Item=Cosmic Time Candy|Source=Giftmas 2021|Link=Events/Giftmas/2021{{!}}2021 Giftmas Login Bonus|Category=Event}}
+-{{Sources/datarow|Item=Santa Hat|Source=Giftmas 2021|Link=Events/Giftmas/2021{{!}}2021 Giftmas Login Bonus|Category=Event}}
+--- Events/Giftmas/2024
++++ Events/Giftmas/2024
+@@ -25,55 +25,2 @@
+ 
+-{{Sources/datarow|Item=Giftmas Present|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas 2024|EventRules=1|Category=Event}}
+-{{Sources/datarow|Item=Gem|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=Golden Gift|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=Event Point|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Golden Gift|Category=Event}}
+-{{Sources/datarow|Item=Love Ring|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Golden Gift|Category=Event}}
+-{{Sources/datarow|Item=Leafy Ring|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Golden Gift|Category=Event}}
+-{{Sources/datarow|Item=Wealth Ring|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Golden Gift|Category=Event}}
+-{{Sources/datarow|Item=Bob Ring|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Golden Gift|Category=Event}}
+-{{Sources/datarow|Item=Bubble Ring|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Golden Gift|Category=Event}}
+-{{Sources/datarow|Item=Cthulu's Ring|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Golden Gift|Category=Event}}
+-{{Sources/datarow|Item=Megafeather Nametag|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Golden Gift|Category=Event}}
+-{{Sources/datarow|Item=Nightshade Nametag|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Golden Gift|Category=Event}}
+-{{Sources/datarow|Item=Spring Flowers Nametag|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Golden Gift|Category=Event}}
+-{{Sources/datarow|Item=Apple Launch Hat|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Golden Gift|Category=Event}}
+-{{Sources/datarow|Item=Cosmic Time Candy|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Golden Gift|Category=Event}}
+-{{Sources/datarow|Item=Medium Experience Balloon|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Golden Gift|Category=Event}}
+-{{Sources/datarow|Item=Large Experience Balloon|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Golden Gift|Category=Event}}
+-{{Sources/datarow|Item=12 HR Time Candy|Source=Giftmas 2024|Link=Events/Summer Break{{!}}Golden Gift|Category=Event}}
+-{{Sources/datarow|Item=24 HR Time Candy|Source=Giftmas 2024|Link=Events/Summer Break{{!}}Golden Gift|Category=Event}}
+-{{Sources/datarow|Item=Ghost Card|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=Giftmas Blobulyte Card|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=Meaning of Giftmas Card|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+ {{Sources/datarow|Item=Giftmas Presentmas Box Card|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=Giftmas Helmet Upgrade Stone|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=Giftmas Tool Upgrade Stone|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=Mistleberries|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=Giftybread Man|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=Chogg Nog|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=Candy Canes|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=Critter Numnums|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=Mystery Upgrade Stone IV|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=1 HR Time Candy|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=2 HR Time Candy|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=4 HR Time Candy|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=12 HR Time Candy|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=24 HR Time Candy|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=Gold Food Coupon|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=Snowflake Nametag|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=Bedsheet with Holes|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=Epic Santa Hat|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=Star Talent Reset Potion|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=Hat Premiumifier|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=Husky Hat|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=Small Experience Balloon|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=Golden Cake|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=Golden Ham|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=Golden Nomwich|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=Golden Meat Pie|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=Golden Kebabs|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Present|Category=Event}}
+-{{Sources/datarow|Item=Event Point|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Wheel|Category=Event}}
+-{{Sources/datarow|Item=Frostyman Nametag|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Wheel|Category=Event}}
+-{{Sources/datarow|Item=Holiday Chest|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Wheel|Category=Event}}
+-{{Sources/datarow|Item=Holy Pearl|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Wheel|Category=Event}}
+-{{Sources/datarow|Item=Large Experience Balloon|Source=Giftmas 2024|Link=Events/Giftmas/2024{{!}}Giftmas Gift|Category=Event}}
+--- Events/Giftmas/2025
++++ Events/Giftmas/2025
+@@ -72,28 +72 @@
+ 
+-{{Sources/datarow|Item=Giftmas Gift|Source=Giftmas 2025|Link=Events/Giftmas/2025{{!}}Giftmas 2025|EventRules=1|Category=Event}}
+-{{Sources/datarow|Item=Giftmas Gift|Source=Giftmas 2025|Link=Events/Giftmas/2025#Dig Locations{{!}}Daily Dig|Category=Event}}
+-{{Sources/datarow|Item=Gem|Source=Giftmas 2025|Link=Events/Giftmas/2025{{!}}Giftmas Gift|Category=Event}}
+-{{Sources/datarow|Item=Event Point|Source=Giftmas 2025|Link=Events/Giftmas/2025{{!}}Giftmas Gift|Category=Event}}
+-{{Sources/datarow|Item=Nightshade Nametag|Source=Giftmas 2025|Link=Events/Giftmas/2025{{!}}Giftmas Gift|Category=Event}}
+-{{Sources/datarow|Item=Snowflake Nametag|Source=Giftmas 2025|Link=Events/Giftmas/2025{{!}}Giftmas Gift|Category=Event}}
+-{{Sources/datarow|Item=1 HR Time Candy|Source=Giftmas 2025|Link=Events/Giftmas/2025{{!}}Giftmas Gift|Category=Event}}
+-{{Sources/datarow|Item=2 HR Time Candy|Source=Giftmas 2025|Link=Events/Giftmas/2025{{!}}Giftmas Gift|Category=Event}}
+-{{Sources/datarow|Item=4 HR Time Candy|Source=Giftmas 2025|Link=Events/Giftmas/2025{{!}}Giftmas Gift|Category=Event}}
+-{{Sources/datarow|Item=12 HR Time Candy|Source=Giftmas 2025|Link=Events/Giftmas/2025{{!}}Giftmas Gift|Category=Event}}
+-{{Sources/datarow|Item=24 HR Time Candy|Source=Giftmas 2025|Link=Events/Giftmas/2025{{!}}Giftmas Gift|Category=Event}}
+-{{Sources/datarow|Item=Ghost Card|Source=Giftmas 2025|Link=Events/Giftmas/2025{{!}}Giftmas Gift|Category=Event}}
+-{{Sources/datarow|Item=Giftmas Blobulyte Card|Source=Giftmas 2025|Link=Events/Giftmas/2025{{!}}Giftmas Gift|Category=Event}}
+-{{Sources/datarow|Item=Meaning of Giftmas Card|Source=Giftmas 2025|Link=Events/Giftmas/2025{{!}}Giftmas Gift|Category=Event}}
+-{{Sources/datarow|Item=Big Ol Giftmas Box Card|Source=Giftmas 2025|Link=Events/Giftmas/2025{{!}}Giftmas Gift|Category=Event}}
+-{{Sources/datarow|Item=Gold Food Coupon|Source=Giftmas 2025|Link=Events/Giftmas/2025{{!}}Giftmas Gift|Category=Event}}
+-{{Sources/datarow|Item=Bedsheet with Holes|Source=Giftmas 2025|Link=Events/Giftmas/2025{{!}}Giftmas Gift|Category=Event}}
+-{{Sources/datarow|Item=Bloque Mask|Source=Giftmas 2025|Link=Events/Giftmas/2025{{!}}Giftmas Gift|Category=Event}}
+-{{Sources/datarow|Item=Epic Santa Hat|Source=Giftmas 2025|Link=Events/Giftmas/2025{{!}}Giftmas Gift|Category=Event}}
+-{{Sources/datarow|Item=Santa Hat|Source=Giftmas 2025|Link=Events/Giftmas/2025{{!}}Giftmas Gift|Category=Event}}
+-{{Sources/datarow|Item=Rudolph Antlers|Source=Giftmas 2025|Link=Events/Giftmas/2025{{!}}Giftmas Gift|Category=Event}}
+-{{Sources/datarow|Item=Helper Elf Hat|Source=Giftmas 2025|Link=Events/Giftmas/2025{{!}}Giftmas Gift|Category=Event}}
+-{{Sources/datarow|Item=Event Point|Source=Giftmas 2025|Link=Events/Giftmas/2025{{!}}Giftmas Ticket|Category=Event}}
+-{{Sources/datarow|Item=Gingerbread Nametag|Source=Giftmas 2025|Link=Events/Giftmas/2025{{!}}Giftmas Ticket|Category=Event}}
+-{{Sources/datarow|Item=Alpine Beanie|Source=Giftmas 2025|Link=Events/Giftmas/2025{{!}}Giftmas Ticket|Category=Event}}
+-{{Sources/datarow|Item=Statue Coupon|Source=Giftmas 2025|Link=Events/Giftmas/2025{{!}}Giftmas Ticket|Category=Event}}
+-{{Sources/datarow|Item=Funny 2hr Slice|Source=Giftmas 2025|Link=Events/Giftmas/2025{{!}}Giftmas Ticket|Category=Event}}
+--- Events/Idle Skilling Crossover
++++ Events/Idle Skilling Crossover
+@@ -37,10 +37 @@
+ </div></div>
+-{{Sources/datarow|Item=Gem|Source=Idle Skilling Crossover Event|Link=Events/Idle Skilling Crossover{{!}}Idle Skilling Crossover|Category=Event}}
+-{{Sources/datarow|Item=Eternal Card Pack|Source=Idle Skilling Crossover Event|Link=Events/Idle Skilling Crossover{{!}}Idle Skilling Crossover|Category=Event}}
+-{{Sources/datarow|Item=Funny Hat|Source=Idle Skilling Crossover Event|Link=Events/Idle Skilling Crossover{{!}}Idle Skilling Crossover|Category=Event}}
+-{{Sources/datarow|Item=Marvelous Obol Stack|Source=Idle Skilling Crossover Event|Link=Events/Idle Skilling Crossover{{!}}Idle Skilling Crossover|Category=Event}}
+-{{Sources/datarow|Item=Quality Obol Stack|Source=Idle Skilling Crossover Event|Link=Events/Idle Skilling Crossover{{!}}Idle Skilling Crossover|Category=Event}}
+-{{Sources/datarow|Item=Cosmic Time Candy|Source=Idle Skilling Crossover Event|Link=Events/Idle Skilling Crossover{{!}}Idle Skilling Crossover|Category=Event}}
+-{{Sources/datarow|Item=Dungeon Loot Dice|Source=Idle Skilling Crossover Event|Link=Events/Idle Skilling Crossover{{!}}Idle Skilling Crossover|Category=Event}}
+-{{Sources/datarow|Item=Idle Skiller|Source=Idle Skilling Crossover Event|Link=Events/Idle Skilling Crossover{{!}}Idle Skilling Crossover|Category=Event}}
+-{{Sources/datarow|Item=Black Pearl|Source=Idle Skilling Crossover Event|Link=Events/Idle Skilling Crossover{{!}}Idle Skilling Crossover|Category=Event}}
+--- Events/Spring Splendor
++++ Events/Spring Splendor
+@@ -81,36 +81,2 @@
+ </div></div>
+-{{Sources/datarow|Item=Spring Baggie|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|EventRules=1|Category=Event}}
+-{{Sources/datarow|Item=Spring Flowers Nametag|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=Gem|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=Aqua Pearl|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=Stained Pearl|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=Shiny Pearl|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=1 HR Time Candy|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=2 HR Time Candy|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=4 HR Time Candy|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=12 HR Time Candy|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=24 HR Time Candy|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=Black Pearl|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=Holy Pearl|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=Talent Point Reset Potion|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=Star Talent Reset Potion|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=Post Office Box Reseto Magnifico|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=Sub Class Swap Token|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=Bunny Ears|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=Bandit Bob Mask|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=Invisible Hat|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=Chogg Nog|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=Mistleberries|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=Golden Jam|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=Golden Kebabs|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=Golden Meat Pie|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=Golden Nomwich|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=Golden Ham|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=Ghost (Event) Card|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=Giftmas Blobuylte Card|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=Meaning of Giftmas Card|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=Loveulyte Card|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+ {{Sources/datarow|Item=Valentslime Card|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=Chocco Box Card|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=Bubbulyte Card|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+-{{Sources/datarow|Item=Spring Splendor Card|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+--- Events/Summer Break
++++ Events/Summer Break
+@@ -17,53 +17 @@
+ 
+-{{Sources/datarow|Item=Summer Cooler|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Break Event|EventRules=1|Category=Event}}
+-{{Sources/datarow|Item=Golden Oyster|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Break Event|EventRules=1|Category=Event}}
+-{{Sources/datarow|Item=Beach Oyster|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Gem|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Coastiolyte Card|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Summer Spirit Card|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=1 HR Time Candy|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=2 HR Time Candy|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=4 HR Time Candy|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=12 HR Time Candy|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler/Golden Oyster|Category=Event}}
+-{{Sources/datarow|Item=24 HR Time Candy|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler/Golden Oyster|Category=Event}}
+-{{Sources/datarow|Item=Summer Weapon Stone|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Summer Tool Upgrade Stone|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Summer Armor Stone|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Summer Shell|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Yellow Beanie|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Black Pearl|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Holy Pearl|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Shiny Pearl|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Stained Pearl|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Aqua Pearl|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Pop Cat|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Hotdog Hero|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Dairy Dunk|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Summer Shell|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Summer Shovel Nametag|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Golden Jam|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Golden Kebab|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Golden Meat Pie|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Golden Nomwich|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Golden Ham|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Golden Cake|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Talent Point Reset Potion|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Star Talent Reset Potion|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Post Office Box Reseto Magnifico|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Sub Class Swap Token|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Event Point|Source=Summer Break Event|Link=Events/Summer Break{{!}}Golden Oyster|Category=Event}}
+-{{Sources/datarow|Item=Love Ring|Source=Summer Break Event|Link=Events/Summer Break{{!}}Golden Oyster|Category=Event}}
+-{{Sources/datarow|Item=Leafy Ring|Source=Summer Break Event|Link=Events/Summer Break{{!}}Golden Oyster|Category=Event}}
+-{{Sources/datarow|Item=Wealth Ring|Source=Summer Break Event|Link=Events/Summer Break{{!}}Golden Oyster|Category=Event}}
+-{{Sources/datarow|Item=Bob Ring|Source=Summer Break Event|Link=Events/Summer Break{{!}}Golden Oyster|Category=Event}}
+-{{Sources/datarow|Item=Bubble Ring|Source=Summer Break Event|Link=Events/Summer Break{{!}}Golden Oyster|Category=Event}}
+-{{Sources/datarow|Item=Cthulu's Ring|Source=Summer Break Event|Link=Events/Summer Break{{!}}Golden Oyster|Category=Event}}
+-{{Sources/datarow|Item=Megafeather Nametag|Source=Summer Break Event|Link=Events/Summer Break{{!}}Golden Oyster|Category=Event}}
+-{{Sources/datarow|Item=Nightshade Nametag|Source=Summer Break Event|Link=Events/Summer Break{{!}}Golden Oyster|Category=Event}}
+-{{Sources/datarow|Item=Spring Flowers Nametag|Source=Summer Break Event|Link=Events/Summer Break{{!}}Golden Oyster|Category=Event}}
+-{{Sources/datarow|Item=Apple Launch Hat|Source=Summer Break Event|Link=Events/Summer Break{{!}}Golden Oyster|Category=Event}}
+-{{Sources/datarow|Item=Cosmic Time Candy|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Medium Experience Balloon|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Large Experience Balloon|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+-{{Sources/datarow|Item=Deadbones Nametag|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Event|Category=Event}}
+-{{Sources/datarow|Item=Treasure Nametag|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Event|Category=Event}}
+--- Events/Valenslimes Day
++++ Events/Valenslimes Day
+@@ -15,13 +15 @@
+ 
+-{{Sources/datarow|Item=Lovey Dovey Letter|Source=Valentslimes Day|Link=Events/Valenslimes Day{{!}}Valentslimes Day Event|EventRules=1|Category=Event}}
+-{{Sources/datarow|Item=Choco Box|Source=Valentslimes Day|Link=Events/Valenslimes Day{{!}}Valentslimes Day Event|EventRules=1|Category=Event}}
+-{{Sources/datarow|Item=Cherry Choco|Source=Valentslimes Day|Link=Events/Valenslimes Day{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Lemony Choco|Source=Valentslimes Day|Link=Events/Valenslimes Day{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Minto Choco|Source=Valentslimes Day|Link=Events/Valenslimes Day{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Milk Choco|Source=Valentslimes Day|Link=Events/Valenslimes Day{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Chocco Box Card|Source=Valentslimes Day|Link=Events/Valenslimes Day{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Loveulyte Card|Source=Valentslimes Day|Link=Events/Valenslimes Day{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=1 HR Time Candy|Source=Valentslimes Day|Link=Events/Valenslimes Day{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=2 HR Time Candy|Source=Valentslimes Day|Link=Events/Valenslimes Day{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Gem|Source=Valentslimes Day|Link=Events/Valenslimes Day{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Big Pretty Bow|Source=Valentslimes Day|Link=Events/Valenslimes Day{{!}}Choco Box|Category=Event}}
+--- Events/Valenslimes Day/2023
++++ Events/Valenslimes Day/2023
+@@ -8,13 +8 @@
+ </div></div>
+-{{Sources/datarow|Item=Stained Pearl|Source=Valentslimes Day 2023|Link=Events/Valenslimes Day/2023{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Aqua Pearl|Source=Valentslimes Day 2023|Link=Events/Valenslimes Day/2023{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=4 HR Time Candy|Source=Valentslimes Day 2023|Link=Events/Valenslimes Day/2023{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=12 HR Time Candy|Source=Valentslimes Day 2023|Link=Events/Valenslimes Day/2023{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=24 HR Time Candy|Source=Valentslimes Day 2023|Link=Events/Valenslimes Day/2023{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Black Pearl|Source=Valentslimes Day 2023|Link=Events/Valenslimes Day/2023{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Lovey Dovey Letter|Source=Valentslimes Day 2023|Link=Events/Valenslimes Day/2023{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Gem Envelope|Source=Valentslimes Day 2023|Link=Events/Valenslimes Day/2023{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Giant Rose Card|Source=Valentslimes Day 2023|Link=Events/Valenslimes Day/2023{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Giant Rose|Source=Valentslimes Day 2023|Link=Events/Valenslimes Day/2023{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Giant Violet|Source=Valentslimes Day 2023|Link=Events/Valenslimes Day/2023{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Giant Starflower|Source=Valentslimes Day 2023|Link=Events/Valenslimes Day/2023{{!}}Choco Box|Category=Event}}
+--- Events/Valenslimes Day/2025
++++ Events/Valenslimes Day/2025
+@@ -21,30 +21,2 @@
+ 
+-{{Sources/datarow|Item=Lovely Day Nametag|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Valenslime Chest|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Event Point|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Holy Pearl|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=1 HR Time Candy|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=2 HR Time Candy|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=4 HR Time Candy|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=12 HR Time Candy|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=24 HR Time Candy|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Gem|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Stained Pearl|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Aqua Pearl|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Black Pearl|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Divinity Pearl|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Lovey Dovey Letter|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Gem Envelope|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Big Pretty Bow|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Pink Beanie|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Ice Cream Sundae|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Pop Cat|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Parasite|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Cherry Choco|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Lemony Choco|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Minto Choco|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Milk Choco|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Giant Rose|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Loveulyte Card|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+ {{Sources/datarow|Item=Valentslime Card|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+-{{Sources/datarow|Item=Chocco Box Card|Source=Valentslimes Day 2025|Link=Events/Valenslimes Day/2025{{!}}Choco Box|Category=Event}}
+--- Events/iOS Release
++++ Events/iOS Release
+@@ -13,15 +13 @@
+ </div></div>
+-{{Sources/datarow|Item=Phone Box|Source=iOS Release Event|Link=Events/iOS Release{{!}}iOS Release|EventRules=1|Category=Event}}
+-{{Sources/datarow|Item=Eye Owe Ess Keychain|Source=iOS Release Event|Link=Events/iOS Release{{!}}iOS Release|SpecialText=iOS Only|Category=Event}}
+-{{Sources/datarow|Item=Apple Launch Hat|Source=Phone Box|Link=Events/iOS Release{{!}}Phone Box|Category=Event}}
+-{{Sources/datarow|Item=Gem|Source=Phone Box|Link=Events/iOS Release{{!}}Phone Box|Category=Event}}
+-{{Sources/datarow|Item=Gem Envelope|Source=Phone Box|Link=Events/iOS Release{{!}}Phone Box|Category=Event}}
+-{{Sources/datarow|Item=1 HR Time Candy|Source=Phone Box|Link=Events/iOS Release{{!}}Phone Box|Category=Event}}
+-{{Sources/datarow|Item=4 HR Time Candy|Source=Phone Box|Link=Events/iOS Release{{!}}Phone Box|Category=Event}}
+-{{Sources/datarow|Item=2 HR Time Candy|Source=Phone Box|Link=Events/iOS Release{{!}}Phone Box|Category=Event}}
+-{{Sources/datarow|Item=Black Pearl|Source=Phone Box|Link=Events/iOS Release{{!}}Phone Box|Category=Event}}
+-{{Sources/datarow|Item=Holy Pearl|Source=Phone Box|Link=Events/iOS Release{{!}}Phone Box|Category=Event}}
+-{{Sources/datarow|Item=Summer Weapon Stone|Source=Phone Box|Link=Events/iOS Release{{!}}Phone Box|Category=Event}}
+-{{Sources/datarow|Item=Summer Tool Upgrade Stone|Source=Phone Box|Link=Events/iOS Release{{!}}Phone Box|Category=Event}}
+-{{Sources/datarow|Item=Summer Armor Stone|Source=Phone Box|Link=Events/iOS Release{{!}}Phone Box|Category=Event}}
+-{{Sources/datarow|Item=Gem|Source=Gem Envelope|Link=Events/iOS Release{{!}}Gem Envelope|Category=Event}}
+--- Fishing Minigame
++++ Fishing Minigame
+@@ -23,2 +23 @@
+ In version 1.22, the {{ItemDisplay|The Bobber Challenge Scroll}} was added and it will tell you how to get the last one, the Megalodon . You will have to catch two whales in a row, then miss the third one. Then the "behemoth" will appear. Catching it will give you the {{ItemDisplay|Megalodon}} trophy.
+-{{Sources/datarow|Item=Megalodon|SpecialText=Catching the Megalodon}}
+--- Forging
++++ Forging
+@@ -34,4 +34,2 @@
+ {{#invoke:Forging|cards}}
+-{{Sources/datarow|Item=Fire Forge Card}}
+-{{Sources/datarow|Item=Cinder Forge Card}}
+ 
+--- Galaxy Card Pack
++++ Galaxy Card Pack
+@@ -1,3 +1,3 @@
+ {{ItemInfobox}}
+-Contains 4 cards from these sets: Hyperion Nebula, Hard Resources, Bosses n Nightmares (at least 1 guaranteed).{{#invoke:CardPack|odds|pack=CardPack5|pass=0|caption=First 3 cards}}<noinclude>{{Sources/datarow|Item=Purp Mushroom Card}}{{Sources/datarow|Item=TV Card}}{{Sources/datarow|Item=Donut Card}}{{Sources/datarow|Item=Demon Genie Card}}{{Sources/datarow|Item=Flying Worm Card}}{{Sources/datarow|Item=Soda Can Card}}{{Sources/datarow|Item=Gelatinous Cuboid Card}}{{Sources/datarow|Item=Choccie Card}}{{Sources/datarow|Item=Biggole Wurm Card}}{{Sources/datarow|Item=Clammie Card}}{{Sources/datarow|Item=Octodar Card}}{{Sources/datarow|Item=Flombeige Card}}{{Sources/datarow|Item=Stilted Seeker Card}}{{Sources/datarow|Item=Crystal Custard Card}}{{Sources/datarow|Item=Lustre Ore Card}}{{Sources/datarow|Item=Tundra Logs Card}}{{Sources/datarow|Item=Mosquisnow Card}}{{Sources/datarow|Item=Flycicle Card}}{{Sources/datarow|Item=Frigid Soul Card}}{{Sources/datarow|Item=Squishy Soul Card}}{{Sources/datarow|Item=Cubed Logs Card}}{{Sources/datarow|Item=Alien Hive Chunk Card}}{{Sources/datarow|Item=Worker Bee Card}}{{Sources/datarow|Item=Fairy Card}}{{Sources/datarow|Item=Starfire Ore Card}}{{Sources/datarow|Item=Dung Beat Card}}{{Sources/datarow|Item=Honker Card}}{{Sources/datarow|Item=Blobfish Card}}{{Sources/datarow|Item=Skelefish Card}}{{Sources/datarow|Item=Sand Shark Card}}{{Sources/datarow|Item=Manta Ray Card}}{{Sources/datarow|Item=Kraken Card}}{{Sources/datarow|Item=Dilapidated Slush Card}}{{Sources/datarow|Item=Chaotic Efaunt Card}}{{Sources/datarow|Item=Chizoar Card}}{{Sources/datarow|Item=Chaotic Chizoar Card}}{{Sources/datarow|Item=Massive Troll Card}}{{Sources/datarow|Item=Mutated Mush Card}}{{Sources/datarow|Item=Blitzkrieg Troll Card}}{{Sources/datarow|Item=Chaotic Troll Card}}</noinclude>{{#invoke:CardPack|odds|pack=CardPack5|pass=3|caption=Last Card (Boss Roll)}}
++Contains 4 cards from these sets: Hyperion Nebula, Hard Resources, Bosses n Nightmares (at least 1 guaranteed).{{#invoke:CardPack|odds|pack=CardPack5|pass=0|caption=First 3 cards}}{{#invoke:CardPack|odds|pack=CardPack5|pass=3|caption=Last Card (Boss Roll)}}
+ {{ItemSources}}
+--- Gaming
++++ Gaming
+@@ -114,3 +114,2 @@
+ {{#invoke:Gaming|superbits|page=0}}
+-{{Sources/datarow|Item=Bits}}
+ |-|Duperbits =
+@@ -119,3 +118,2 @@
+ {{#invoke:Gaming|superbits|page=1}}
+-{{Sources/datarow|Item=Bits}}
+ |-|Zuperbits =
+@@ -124,3 +122,2 @@
+ {{#invoke:Gaming|superbits|page=2}}
+-{{Sources/datarow|Item=Bits}}
+ </tabber>
+--- Gem Shop
++++ Gem Shop
+@@ -470,109 +470,6 @@
+ <!-- ""Packs""  Only items that are only gotten from packs here, and aren't from retired packs.  -->
+-{{Sources/datarow|Item=Beach Bro|Source=Gem Shop|Link=Gem Shop#Seasonal/Limited Time Packs{{!}}Gem Shop|SpecialText=Seasonal Pack}}
+-{{Sources/datarow|Item=Big Bunny|Source=Gem Shop|Link=Gem Shop#Seasonal/Limited Time Packs{{!}}Gem Shop|SpecialText=Seasonal Pack}}
+-{{Sources/datarow|Item=Fluffy Ramsy|Source=Gem Shop|Link=Gem Shop#Rotating Packs{{!}}Gem Shop|SpecialText=Rotating Pack}}
+-{{Sources/datarow|Item=Giftmas Snoozy Cap|Source=Gem Shop|Link=Gem Shop#Seasonal/Limited Time Packs{{!}}Gem Shop|SpecialText=Seasonal Pack}}
+-{{Sources/datarow|Item=Giftmas Tree|Source=Gem Shop|Link=Gem Shop#Rotating Packs{{!}}Gem Shop|SpecialText=Rotating Pack}}
+-{{Sources/datarow|Item=Trailblazer|Source=Gem Shop|Link=Gem Shop#Rotating Packs{{!}}Gem Shop|SpecialText=Rotating Pack}}
+-{{Sources/datarow|Item=Molten Cloak|Source=Gem Shop|Link=Gem Shop#Rotating Packs{{!}}Gem Shop|SpecialText=Rotating Pack}}
+-{{Sources/datarow|Item=Riftwalker Wings|Source=Gem Shop|Link=Gem Shop#Rotating Packs{{!}}Gem Shop|SpecialText=Rotating Pack}}
+-{{Sources/datarow|Item=Timeless Nametag|Source=Gem Shop|Link=Gem Shop#Rotating Packs{{!}}Gem Shop|SpecialText=Rotating Pack}}
+-{{Sources/datarow|Item=Timeless Watch|Source=Gem Shop|Link=Gem Shop#Rotating Packs{{!}}Gem Shop|SpecialText=Rotating Pack}}
+-{{Sources/datarow|Item=Easter Egg Backpack|Source=Gem Shop|Link=Gem Shop#Rotating Packs{{!}}Gem Shop|SpecialText=Rotating Pack}}
+-{{Sources/datarow|Item=Riftwalker Nametag|Source=Gem Shop|Link=Gem Shop#Rotating Packs{{!}}Gem Shop|SpecialText=Rotating Pack}}
+-{{Sources/datarow|Item=Blooming Vine|Source=Gem Shop|Link=Gem Shop#Rotating Packs{{!}}Gem Shop|SpecialText=Rotating Pack}}
+-{{Sources/datarow|Item=Dungeon Card Pack|Source=Gem Shop|Link=Gem Shop#Rotating Packs{{!}}Gem Shop|SpecialText=Rotating Pack}}
+-{{Sources/datarow|Item=Island Adventurer Nametag|Source=Gem Shop|Link=Gem Shop#Rotating Packs{{!}}Gem Shop|SpecialText=Rotating Pack}}
+-{{Sources/datarow|Item=Phoenix Wings|Source=Gem Shop|Link=Gem Shop#Rotating Packs{{!}}Gem Shop|SpecialText=Rotating Pack}}
+-{{Sources/datarow|Item=Cobalt Robe|Source=Gem Shop|Link=Gem Shop#Rotating Packs{{!}}Gem Shop|SpecialText=Rotating Pack}}
+-{{Sources/datarow|Item=Abyssal Robe|Source=Gem Shop|Link=Gem Shop#Rotating Packs{{!}}Gem Shop|SpecialText=Rotating Pack}}
+-{{Sources/datarow|Item=Evergreen Robe|Source=Gem Shop|Link=Gem Shop#Rotating Packs{{!}}Gem Shop|SpecialText=Rotating Pack}}
+-{{Sources/datarow|Item=Silkshard Robe|Source=Gem Shop|Link=Gem Shop#Rotating Packs{{!}}Gem Shop|SpecialText=Rotating Pack}}
+-{{Sources/datarow|Item=True Crown|Source=Gem Shop|Link=Gem Shop#Rotating Packs{{!}}Gem Shop|SpecialText=Rotating Pack}}
+-{{Sources/datarow|Item=Chains of the Gilded Vaultguard|Source=Gem Shop|Link=Gem Shop#Rotating Packs{{!}}Gem Shop|SpecialText=Rotating Pack}}
+-{{Sources/datarow|Item=Corsair Uniform|Source=Gem Shop|Link=Gem Shop#Rotating Packs{{!}}Gem Shop|SpecialText=Rotating Pack}}
+-{{Sources/datarow|Item=Seal Team Skipper Hat|Source=Gem Shop|Link=Gem Shop#Rotating Packs{{!}}Gem Shop|SpecialText=Rotating Pack}}
+ <!-- "Gem Shop" or the more standard array of purchases that are more permanently fixed. -->
+-{{Sources/datarow|Item=1 HR Time Candy|Source=Gem Shop|Link=Gem Shop#Time Candy{{!}}Gem Shop}}
+-{{Sources/datarow|Item=2 HR Time Candy|Source=Gem Shop|Link=Gem Shop#Time Candy{{!}}Gem Shop}}
+-{{Sources/datarow|Item=4 HR Time Candy|Source=Gem Shop|Link=Gem Shop#Time Candy{{!}}Gem Shop}}
+-{{Sources/datarow|Item=12 HR Time Candy|Source=Gem Shop|Link=Gem Shop#Time Candy{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Ancient Card pack|Source=Gem Shop|Link=Gem Shop#Cards{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Bottled Wind|Source=Gem Shop|Link=Gem Shop#World 5{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Cosmic Storage Chest|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Eternal Card Pack|Source=Gem Shop|Link=Gem Shop#Cards{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Galaxy Card Pack|Source=Gem Shop|Link=Gem Shop#Cards{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Gaming Fertilizer|Source=Gem Shop|Link=Gem Shop#World 5{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Inventory Bag U|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Inventory Bag V|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Inventory Bag W|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Inventory Bag X|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Inventory Bag Y|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Inventory Bag Z|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Keychain Fragment|Source=Gem Shop|Link=Gem Shop#Goods & Services{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Marvelous Obol Stack|Source=Gem Shop|Link=Gem Shop#World 1 & 2{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Newbie Card Pack|Source=Gem Shop|Link=Gem Shop#Cards{{!}}Gem Shop}}
+ {{Sources/datarow|Item=Pet Egg|Source=Gem Shop|Link=Gem Shop#World 4{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Post Office Box Reseto Magnifico|Source=Gem Shop|Link=Gem Shop#Dailies N' Resets{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Hat Premiumifier|Source=Gem Shop|Link=Gem Shop#Premium Stones{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Premium AGI Stone|Source=Gem Shop|Link=Gem Shop#Premium Stones{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Premium Bonus Swapper|Source=Gem Shop|Link=Gem Shop#Premium Stones{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Premium LUK Stone|Source=Gem Shop|Link=Gem Shop#Premium Stones{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Premium Stone Refunder|Source=Gem Shop|Link=Gem Shop#Premium Stones{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Premium STR Stone|Source=Gem Shop|Link=Gem Shop#Premium Stones{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Premium WIS Stone|Source=Gem Shop|Link=Gem Shop#Premium Stones{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Quality Obol Stack|Source=Gem Shop|Link=Gem Shop#World 1 & 2{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Smolderin Card Pack|Source=Gem Shop|Link=Gem Shop#Cards{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Star Talent Reset Potion|Source=Gem Shop|Link=Gem Shop#Dailies N' Resets{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Storage Chest 31|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Storage Chest 32|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Storage Chest 33|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Storage Chest 34|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Storage Chest 35|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Storage Chest 36|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Storage Chest 37|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Storage Chest 38|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Storage Chest 39|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Storage Chest 40|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Storage Chest 41|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Storage Chest 42|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Sub Class Swap Token|Source=Gem Shop|Link=Gem Shop#Dailies N' Resets{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Talent Point Reset Potion|Source=Gem Shop|Link=Gem Shop#Dailies N' Resets{{!}}Gem Shop}}
+-{{Sources/datarow|Item=Blinding Lantern|Source=Gem Shop|Link=Gem Shop#Oddities{{!}}Gem Shop}}
+ <!--   "Limited Specials"  For things for the Limited Specials section. These will stick around in this section even after removal unless Lava states they will be retired permanently. Alphabetical order!!!  -->
+-{{Sources/datarow|Item=Aethermoon Nametag|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Aethermoon|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Apple Launch Hat|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Arcanist Crown|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Baller Nametag|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Balling Nametag|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Blueberry Icecream|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Bob Ring|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Borzoi Topper|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Bossius Obol Stack|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Bottled Wind|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Bubble Ring|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Choco Box|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Corgi Topper|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Cosmic Time Candy|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Crescent Moon Pendant|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Cthulu's Ring|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Deathbloom Flower Pendant|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Deathbringer Hood of Death|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Demon Horns|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Divinity Pearl|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Dune Killer Ring|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Dungeon Card Pack|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Dungeon Loot Dice|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Ele Sorcerer Pointed Hat|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Elemental Sorcerer Hat|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Elite Class Swap Token|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Emerald Bling Pendant|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Equinox Ring|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Gold Pocketwatch|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Green Beanie|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=HONK Ring|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Holy Pearl|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+ {{Sources/datarow|Item=Hyper DMG Obol|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Hyper Obol Stack|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+ {{Sources/datarow|Item=Hyper Pyre Obol|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+@@ -580,32 +477,5 @@
+ {{Sources/datarow|Item=Hyper Skull Obol|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Key to Desert Chain|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Key to Mountains Chain|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Key to Purgatory Chain|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Leafy Ring|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Love Ring|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Magma Killer Ring|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Megafeather Nametag|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Nebula Killer Ring|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Paper Bag|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Parasite|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Pardoned Turkey Hat|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Siege Captain Cap|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Spirit Killer Ring|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Star Blobulyte Galaxy Chain|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Steam Cap|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=The Classic|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Tundra Killer Ring|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Wealth Ring|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{Sources/datarow|Item=Windwalker Hood|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+ <!-- Query to fill out all Random Wing possibilities) -->{{#invoke:ItemRows|rows|template=Sources/datarow|itemarg=Item|arg_Link=Gem Shop#Limited Specials{{!}}Gem Shop - Random Wing|arg_SpecialText=Limited|type=Cape|exclude=Lava Wings|order=name}}
+ <!--  "Retired Items"    Items that Lava has confirmed will not be coming back.   -->
+-{{Sources/datarow|Item=Halloween Pumpkin|Source=Gem Shop|Link=Gem Shop#Retired Shop Items{{!}}Gem Shop|SpecialText=Retired}}
+-{{Sources/datarow|Item=Paper Bag|Source=Gem Shop|Link=Gem Shop#Retired Shop Items{{!}}Gem Shop|SpecialText=Retired}}
+-{{Sources/datarow|Item=Pardoned Turkey|Source=Gem Shop|Link=Gem Shop#Retired Shop Items{{!}}Gem Shop|SpecialText=Retired}}
+-{{Sources/datarow|Item=Smitty's Bubble Blowing Hat|Source=Gem Shop|Link=Gem Shop#Retired Shop Items{{!}}Gem Shop|SpecialText=Retired}}
+ {{Sources/datarow|Item=Snowman (Premium Helmet)|Source=Gem Shop|Link=Gem Shop#Retired Shop Items{{!}}Gem Shop|SpecialText=Retired}}
+-{{Sources/datarow|Item=Diamon Horns|Source=Gem Shop|Link=Gem Shop#Retired Shop Items{{!}}Gem Shop|SpecialText=Retired}}
+-{{Sources/datarow|Item=Strawbiggy|Source=Gem Shop|Link=Gem Shop#Retired Shop Items{{!}}Gem Shop|SpecialText=Retired}}
+-{{Sources/datarow|Item=Dairy Dunk|Source=Gem Shop|Link=Gem Shop#Retired Shop Items{{!}}Gem Shop|SpecialText=Retired}}
+ <!--   "Retired Packs"   Items from packs confirmed to not be returning. By packs we mean the Banners that you pay with Real money.  -->
+-{{Sources/datarow|Item=Eye Owe Ess Chain|Source=Gem Shop|Link=Gem Shop#Retired Packs{{!}}Gem Shop|SpecialText=Retired Pack/iOS Only}}
+--- Giant Monsters
++++ Giant Monsters
+@@ -61,9 +61 @@
+ 
+-{{Sources/datarow|Item=Gem|Source=Giant Monsters|Link=Giant Monsters}}
+-{{Sources/datarow|Item=1 HR Time Candy|Source=Giant Monsters|Link=Giant Monsters}}
+-{{Sources/datarow|Item=2 HR Time Candy|Source=Giant Monsters|Link=Giant Monsters}}
+-{{Sources/datarow|Item=4 HR Time Candy|Source=Giant Monsters|Link=Giant Monsters}}
+-{{Sources/datarow|Item=12 HR Time Candy|Source=Giant Monsters|Link=Giant Monsters}}
+-{{Sources/datarow|Item=24 HR Time Candy|Source=Giant Monsters|Link=Giant Monsters}}
+-{{Sources/datarow|Item=72 HR Time Candy|Source=Giant Monsters|Link=Giant Monsters}}
+-{{Sources/datarow|Item=Small Experience Balloon|Source=Giant Monsters|Link=Giant Monsters}}
+--- Gold Food Coupon
++++ Gold Food Coupon
+@@ -1,3 +1,3 @@
+ {{ItemInfobox}}
+-<table class='wikitable'><tr><th>Item</th><th>Chance</th></tr><tr><td>{{ItemDisplay|Golden Nomwich}}</td><td>40%</td></tr><tr><td>{{ItemDisplay|Golden Jam}}</td><td>25%</td></tr><tr><td>{{ItemDisplay|Golden Kebabs}}</td><td>15%</td></tr><tr><td>{{ItemDisplay|Golden Meat Pie}}</td><td>11%</td></tr><tr><td>{{ItemDisplay|Golden Bread}}</td><td>5%</td></tr><tr><td>{{ItemDisplay|Golden Ham}}</td><td>4%</td></tr></table>{{Sources/datarow|item=Golden Jam|SpecialText=25%}}{{Sources/datarow|item=Golden Kebabs|SpecialText=15%}}{{Sources/datarow|item=Golden Meat Pie|SpecialText=11%}}{{Sources/datarow|item=Golden Nomwhich|SpecialText=40%}}{{Sources/datarow|item=Golden Ham|SpecialText=4%}}{{Sources/datarow|item=Golden Bread|SpecialText=5%}}
++<table class='wikitable'><tr><th>Item</th><th>Chance</th></tr><tr><td>{{ItemDisplay|Golden Nomwich}}</td><td>40%</td></tr><tr><td>{{ItemDisplay|Golden Jam}}</td><td>25%</td></tr><tr><td>{{ItemDisplay|Golden Kebabs}}</td><td>15%</td></tr><tr><td>{{ItemDisplay|Golden Meat Pie}}</td><td>11%</td></tr><tr><td>{{ItemDisplay|Golden Bread}}</td><td>5%</td></tr><tr><td>{{ItemDisplay|Golden Ham}}</td><td>4%</td></tr></table>
+ {{ItemSources}}
+--- Guilds
++++ Guilds
+@@ -11,3 +11,2 @@
+ {{#invoke:Guilds|summary|caption=Guild Bonuses}}
+-{{Sources/datarow|Item=Guild Giftbox|Source=Guild Gifts|Link=Guilds#Guild Giftboxes{{!}}Guilds|Category=Guild Talent}}
+ 
+@@ -22,20 +21,2 @@
+ {{#invoke:Guilds|giftbox}}
+-{{Sources/datarow|Item=Ultra Unboxer|Source=Guild Giftbox|Link=Guild Giftbox}}
+-{{Sources/datarow|Item=Large Experience Balloon|Source=Guild Giftbox|Link=Guild Giftbox}}
+-{{Sources/datarow|Item=Medium Experience Balloon|Source=Guild Giftbox|Link=Guild Giftbox}}
+-{{Sources/datarow|Item=Premium LUK Stone|Source=Guild Giftbox|Link=Guild Giftbox}}
+-{{Sources/datarow|Item=Warped Helmet Upgrade Stone|Source=Guild Giftbox|Link=Guild Giftbox}}
+-{{Sources/datarow|Item=Warped Weapon Upgrade Stone|Source=Guild Giftbox|Link=Guild Giftbox}}
+-{{Sources/datarow|Item=Small Experience Balloon|Source=Guild Giftbox|Link=Guild Giftbox}}
+-{{Sources/datarow|Item=Armor Upgrade Stone C|Source=Guild Giftbox|Link=Guild Giftbox}}
+-{{Sources/datarow|Item=Decent EXP Potion|Source=Guild Giftbox|Link=Guild Giftbox}}
+-{{Sources/datarow|Item=12 HR Time Candy|Source=Guild Giftbox|Link=Guild Giftbox}}
+-{{Sources/datarow|Item=Average EXP Potion|Source=Guild Giftbox|Link=Guild Giftbox}}
+-{{Sources/datarow|Item=4 HR Time Candy|Source=Guild Giftbox|Link=Guild Giftbox}}
+-{{Sources/datarow|Item=Talent Point Reset Fragment|Source=Guild Giftbox|Link=Guild Giftbox}}
+-{{Sources/datarow|Item=Gem|Source=Guild Giftbox|Link=Guild Giftbox}}
+-{{Sources/datarow|Item=2 HR Time Candy|Source=Guild Giftbox|Link=Guild Giftbox}}
+-{{Sources/datarow|Item=1 HR Time Candy|Source=Guild Giftbox|Link=Guild Giftbox}}
+-{{Sources/datarow|Item=Weapon Upgrade Stone II|Source=Guild Giftbox|Link=Guild Giftbox}}
+-{{Sources/datarow|Item=Armor Upgrade Stone II|Source=Guild Giftbox|Link=Guild Giftbox}}
+ 
+--- Island Expeditions
++++ Island Expeditions
+@@ -60,11 +60 @@
+ 
+-{{Sources/datarow|Item=Skelefish Stamp|Source=Island Expeditions|Link=Island Expeditions|SpecialText=Trash Island}}
+-{{Sources/datarow|Item=Amplestample Stamp|Source=Island Expeditions|Link=Island Expeditions|SpecialText=Trash Island}}
+-{{Sources/datarow|Item=Golden Sixes Stamp|Source=Island Expeditions|Link=Island Expeditions|SpecialText=Trash Island}}
+-{{Sources/datarow|Item=Stat Wallstreet Stamp|Source=Island Expeditions|Link=Island Expeditions|SpecialText=Trash Island}}
+-{{Sources/datarow|Item=Trash Tuna Nametag|Source=Island Expeditions|Link=Island Expeditions|SpecialText=Trash Island}}
+-{{Sources/datarow|Item=Icefish|Source=Island Expeditions|Link=Island Expeditions|SpecialText=Seasalt Island}}
+-{{Sources/datarow|Item=Shellfish|Source=Island Expeditions|Link=Island Expeditions|SpecialText=Seasalt Island}}
+-{{Sources/datarow|Item=Jumbo Shrimp|Source=Island Expeditions|Link=Island Expeditions|SpecialText=Seasalt Island}}
+-{{Sources/datarow|Item=Caulifish|Source=Island Expeditions|Link=Island Expeditions|SpecialText=Seasalt Island}}
+-{{Sources/datarow|Item=Master of Nothing|Source=Island Expeditions|Link=Island Expeditions|SpecialText=Fractal Island}}
+--- Journeyman
++++ Journeyman
+@@ -55,11 +55,2 @@
+ |}
+-{{Sources/datarow|Item=1 HR Time Candy|Source=Its Your Birthday!|Link=Journeyman#It's Your Birthday Droptable{{!}}It's Your Birthday Talent|Category=Talents}}
+-{{Sources/datarow|Item=2 HR Time Candy|Source=Its Your Birthday!|Link=Journeyman#It's Your Birthday Droptable{{!}}It's Your Birthday Talent|Category=Talents}}
+-{{Sources/datarow|Item=4 HR Time Candy|Source=Its Your Birthday!|Link=Journeyman#It's Your Birthday Droptable{{!}}It's Your Birthday Talent|Category=Talents}}
+-{{Sources/datarow|Item=12 HR Time Candy|Source=Its Your Birthday!|Link=Journeyman#It's Your Birthday Droptable{{!}}It's Your Birthday Talent|Category=Talents}}
+-{{Sources/datarow|Item=Medium Experience Balloon|Source=Its Your Birthday!|Link=Journeyman#It's Your Birthday Droptable{{!}}It's Your Birthday Talent|Category=Talents}}
+-{{Sources/datarow|Item=Small Experience Balloon|Source=Its Your Birthday!|Link=Journeyman#It's Your Birthday Droptable{{!}}It's Your Birthday Talent|Category=Talents}}
+-{{Sources/datarow|Item=Average EXP Potion|Source=Its Your Birthday!|Link=Journeyman#It's Your Birthday Droptable{{!}}It's Your Birthday Talent|Category=Talents}}
+-{{Sources/datarow|Item=Gem|Source=Its Your Birthday!|Link=Journeyman#It's Your Birthday Droptable{{!}}It's Your Birthday Talent|Category=Talents}}
+-{{Sources/datarow|Item=Talent Point Reset Fragment|Source=Its Your Birthday!|Link=Journeyman#It's Your Birthday Droptable{{!}}It's Your Birthday Talent|Category=Talents}}
+ 
+--- Killroy's Slaughterhouse
++++ Killroy's Slaughterhouse
+@@ -12,7 +12,2 @@
+ 
+-{{Sources/datarow|Item=Talent Point Special Tab}}
+-{{Sources/datarow|Item=Talent Point Tab 1}}
+-{{Sources/datarow|Item=Talent Point Tab 2}}
+-{{Sources/datarow|Item=Talent Point Tab 3}}
+-{{Sources/datarow|Item=Talent Point Tab 4}}
+ 
+@@ -50,12 +45,2 @@
+ 
+-{{Sources/datarow|Item=1 HR Time Candy|Source=Killroy's Skull Shop|Link=Killroy's Slaughterhouse#Skull Shop{{!}}Killroy|SpecialText=Skull Shop}}
+-{{Sources/datarow|Item=2 HR Time Candy|Source=Killroy's Skull Shop|Link=Killroy's Slaughterhouse#Skull Shop{{!}}Killroy|SpecialText=Skull Shop}}
+-{{Sources/datarow|Item=4 HR Time Candy|Source=Killroy's Skull Shop|Link=Killroy's Slaughterhouse#Skull Shop{{!}}Killroy|SpecialText=Skull Shop}}
+-{{Sources/datarow|Item=Black Pearl|Source=Killroy|Link=Killroy's Slaughterhouse#Skull Shop{{!}}Killroy|SpecialText=Skull Shop}}
+-{{Sources/datarow|Item=Holy Pearl|Source=Killroy's Skull Shop|Link=Killroy's Slaughterhouse#Skull Shop{{!}}Killroy|SpecialText=Skull Shop}}
+-{{Sources/datarow|Item=Dungeon Loot Dice|Source=Killroy's Skull Shop|Link=Killroy's Slaughterhouse#Skull Shop{{!}}Killroy|SpecialText=Skull Shop}}
+ {{Sources/datarow|Item=Pet Egg|Source=Killroy's Skull Shop|Link=Killroy's Slaughterhouse#Skull Shop{{!}}Killroy|SpecialText=Skull Shop}}
+-{{Sources/datarow|Item=Cooking Ladle|Source=Killroy's Skull Shop|Link=Killroy's Slaughterhouse#Skull Shop{{!}}Killroy|SpecialText=Skull Shop}}
+-{{Sources/datarow|Item=Black Pearl|Source=Killroy|Link=Killroy's Slaughterhouse{{!}}Killroy|SpecialText=Room}}
+-{{Sources/datarow|Item=Divinity Pearl|Source=Killroy's Room|Link=Killroy's Slaughterhouse{{!}}Killroy|SpecialText=Room}}
+-{{Sources/datarow|Item=Holy Pearl|Source=Killroy's Room|Link=Killroy's Slaughterhouse{{!}}Killroy|SpecialText=Room}}
+--- Krunk
++++ Krunk
+@@ -5,3 +5,3 @@
+ 
+-All three of his quests must be completed and the character must have reached [[Mining]] Level 20 in order to receive the {{ItemDisplay|Krunk Token}}, which falls on the ground. He does say Level 33 at first but then changes his mind and gives it early.{{Sources/datarow|Item=Krunk Token}}}}
++All three of his quests must be completed and the character must have reached [[Mining]] Level 20 in order to receive the {{ItemDisplay|Krunk Token}}, which falls on the ground. He does say Level 33 at first but then changes his mind and gives it early.}}
+ {{NPCQuestTable}}
+--- Minigames
++++ Minigames
+@@ -27,3 +27 @@
+ 
+-{{Sources/datarow|Item=Baller|Source=Swishy Hoops|Link=Minigames#Swishy Hoops{{!}}Swishy Hoops|SpecialText=40+ Points}}
+-{{Sources/datarow|Item=Nine Dart Finish|Source=Throwy Darts|Link=Minigames#Throwy Darts{{!}}Throwy Darts|SpecialText=9 Bullseye in a row}}
+--- Mr Pigibank
++++ Mr Pigibank
+@@ -4,3 +4,3 @@
+ 
+-Upon completing his quest the player is awarded with the ability to deposit and upgrade [[File:Longsword_Stamp.png|36px]] [[Stamps]], as well as purchase  [[File:Bribes_Icon.png|36px]] [[Stamps#Bribes|Bribes]] for account-wide bonuses.{{Sources/datarow|Item=Sword Stamp}}{{Sources/datarow|Item=Heart Stamp}}{{Sources/datarow|Item=Pickaxe Stamp}}{{Sources/datarow|Item=Hatchet Stamp}}}}
++Upon completing his quest the player is awarded with the ability to deposit and upgrade [[File:Longsword_Stamp.png|36px]] [[Stamps]], as well as purchase  [[File:Bribes_Icon.png|36px]] [[Stamps#Bribes|Bribes]] for account-wide bonuses.}}
+ {{NPCQuestTable}}
+--- Newbie Card Pack
++++ Newbie Card Pack
+@@ -1,3 +1,3 @@
+ {{ItemInfobox}}
+-Contains 3 cards from these sets: Blunder Hills, Easy Resources, Bosses n Nightmares (15% Chance).{{#invoke:CardPack|odds|pack=CardPack1|pass=0|notes=yes}}<noinclude>{{Sources/datarow|Item=Green Mushroom Card}}{{Sources/datarow|Item=Red Mushroom Card}}{{Sources/datarow|Item=Frog Card}}{{Sources/datarow|Item=Bored Bean Card}}{{Sources/datarow|Item=Slime Card}}{{Sources/datarow|Item=Baby Boa Card}}{{Sources/datarow|Item=Carrotman Card}}{{Sources/datarow|Item=Glublin Card}}{{Sources/datarow|Item=Wode Board Card}}{{Sources/datarow|Item=Gigafrog Card}}{{Sources/datarow|Item=Poop Card}}{{Sources/datarow|Item=Rat Card}}{{Sources/datarow|Item=Walking Stick Card}}{{Sources/datarow|Item=Nutto Card}}{{Sources/datarow|Item=Crystal Carrot Card}}{{Sources/datarow|Item=Wood Mushroom Card}}{{Sources/datarow|Item=Copper Ore Card}}{{Sources/datarow|Item=Iron Ore Card}}{{Sources/datarow|Item=Gold Ore Card}}{{Sources/datarow|Item=Oak Logs Card}}{{Sources/datarow|Item=Bleach Logs Card}}{{Sources/datarow|Item=Jungle Logs Card}}{{Sources/datarow|Item=Forest Fibres Card}}{{Sources/datarow|Item=Goldfish Card}}{{Sources/datarow|Item=Hermit Can Card}}{{Sources/datarow|Item=Jellyfish Card}}{{Sources/datarow|Item=Fly Card}}{{Sources/datarow|Item=Butterfly Card}}{{Sources/datarow|Item=Fire Forge Card}}{{Sources/datarow|Item=Radiant Amarok Card}}{{Sources/datarow|Item=Baba Yaga Card}}{{Sources/datarow|Item=Dr Defecaus Card}}{{Sources/datarow|Item=Amarok Card}}</noinclude>
++Contains 3 cards from these sets: Blunder Hills, Easy Resources, Bosses n Nightmares (15% Chance).{{#invoke:CardPack|odds|pack=CardPack1|pass=0|notes=yes}}
+ {{ItemSources}}
+--- Obols
++++ Obols
+@@ -134,73 +134 @@
+ 
+-{{Sources/datarow|Item=Silver STR Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Gold STR Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Platinum STR Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Dementia STR Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Silver AGI Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Gold AGI Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Platinum AGI Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Dementia AGI Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Silver WIS Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Gold WIS Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Platinum WIS Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Dementia WIS Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Silver LUK Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Gold LUK Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Platinum LUK Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Dementia LUK Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Golden Obol of Triple Sixes|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Platinum Obol of Yahtzee Sixes|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Dementia Obol of Infinisixes|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Silver Obol of Pop Pop|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Golden Obol of Poppity Pop|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Platinum Obol of Poppity Poppy|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Dementia Obol of Pop Pop Pop Pop|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Golden Obol of Plentiful Riches|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Silver Obol of Cards|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Golden Obol of Cards|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Platinum Obol of Cards|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Dementia Obol of Cards|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Silver Obol of Little Damage|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Golden Obol of Big Boy Damage|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Platinum Obol of Lethal Damage|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Dementia Obol of Infinite Damage|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Silver Obol of Defence|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Golden Obol of Defence|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Platinum Obol of Defense with an S|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Dementia Obol of Defence|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Silver Obol of Experience|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Golden Obol of Experience|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Platinum Obol of Experience|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Dementia Obol of Experience|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Silver Obol of Megakill|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Golden Obol of Ultrakill|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Platinum Obol of Killimanjaro|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Dementia Obol of Killionaire|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Silver Obol of Big Bark|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Golden Obol of Huge Hackin|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Platinum Obol of Lumby Loggo|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Dementia Obol of WOWOWOWWO|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Silver Obol of Moderate Mining|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Golden Obol of Diligent Digging|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Platinum Obol of Dwarven Delving|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Dementia Obol of Magisterial Metals|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Silver Obol of Big Bugs|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Golden Obol of Insane Insects|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Platinum Obol of Ample Anthropods|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Dementia Obol of Colossal Crawlies|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Silver Obol of Puny Pikes|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Golden Obol of Crazy Carp|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Platinum Obol of Tremendous Trout|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Dementia Obol of Monument Marlins|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Silver Obol of Construction|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Golden Obol of Construction|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Platinum Obol of Construction|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Dementia Obol of Construction|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Silver Obol of Trapping|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Golden Obol of Trapping|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Platinum Obol of Trapping|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Dementia Obol of Trapping|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Silver Obol of Worship|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Golden Obol of Worship|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Platinum Obol of Worship|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+-{{Sources/datarow|Item=Dementia Obol of Worship|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+--- Random Events
++++ Random Events
+@@ -51,29 +51 @@
+ |}
+-{{Sources/datarow|Item=Black Pearl|SpecialText=Any}}
+-{{Sources/datarow|Item=Holy Pearl|SpecialText=Any}}
+-{{Sources/datarow|Item=Small Experience Balloon|SpecialText=Any}}
+-{{Sources/datarow|Item=Medium Experience Balloon|SpecialText=Any}}
+-{{Sources/datarow|Item=Dungeon Loot Dice|SpecialText=Any}}
+-{{Sources/datarow|Item=Gold Food Coupon|SpecialText=Any}}
+-{{Sources/datarow|Item=Power Statue|SpecialText=World 1+}}
+-{{Sources/datarow|Item=Speed Statue|SpecialText=World 1+}}
+-{{Sources/datarow|Item=Mining Statue|SpecialText=World 1+}}
+-{{Sources/datarow|Item=Feasty Statue|SpecialText=World 1+}}
+-{{Sources/datarow|Item=Health Statue|SpecialText=World 1+}}
+-{{Sources/datarow|Item=Kachow Statue|SpecialText=World 1+}}
+-{{Sources/datarow|Item=Lumberbob Statue|SpecialText=World 2+}}
+-{{Sources/datarow|Item=Thicc Skin Statue|SpecialText=World 2+}}
+-{{Sources/datarow|Item=Oceanman Statue|SpecialText=World 2+}}
+-{{Sources/datarow|Item=Ol Reliable Statue|SpecialText=World 2+}}
+-{{Sources/datarow|Item=Exp Book Statue|SpecialText=World 2+}}
+-{{Sources/datarow|Item=Anvil Statue|SpecialText=World 2+}}
+-{{Sources/datarow|Item=Cauldron Statue|SpecialText=World 3+}}
+-{{Sources/datarow|Item=Beholder Statue|SpecialText=World 3+}}
+-{{Sources/datarow|Item=Bullseye Statue|SpecialText=World 3+}}
+-{{Sources/datarow|Item=Box Statue|SpecialText=World 3+}}
+-{{Sources/datarow|Item=Twosoul Statue|SpecialText=World 3+}}
+-{{Sources/datarow|Item=EhExPee Statue|SpecialText=World 3+}}
+-{{Sources/datarow|Item=Glass Shard|SpecialText=World 2}}
+-{{Sources/datarow|Item=Yellow Snowflake|SpecialText=World 3}}
+-{{Sources/datarow|Item=Ice Age 3|SpecialText=World 3}}
+-{{Sources/datarow|Item=Black Lense|SpecialText=World 3}}
+--- Secrets
++++ Secrets
+@@ -77,3 +77,2 @@
+ This was originally intended as a limited time promotion event for the [https://www.youtube.com/@RealCivilEngineerGaming Real Civil Engineer YouTube channel], but for whatever reason the event has yet to be removed.
+-{{Sources/datarow|Item=Real Civil Engineer Helmet|Source=Secrets|Link=Secrets}}
+ </div></div>
+@@ -199,3 +198,3 @@
+ {{Toggle|title=Unstable Reliquarium|collapsed=y|image=Unstable Reliquarium}}
+-The [[Unstable Reliquarium]] is a item found in the [[Shimmerfin Deep]] town shop. While held, damage is reduced, and attempting to teleport will instantly kill you. A few portals will be closed aswell. To reopen the portals, you will need to kill 60 mobs within 60 seconds. Transport the [[Unstable Reliquarium]] to the Coralcave map to receive a [[Reliquarium Nametag]]. This can be done multiple times with increasing difficulty. {{Sources/datarow|Item=Reliquarium Nametag|Source=Secrets|Link=Secrets}}
++The [[Unstable Reliquarium]] is a item found in the [[Shimmerfin Deep]] town shop. While held, damage is reduced, and attempting to teleport will instantly kill you. A few portals will be closed aswell. To reopen the portals, you will need to kill 60 mobs within 60 seconds. Transport the [[Unstable Reliquarium]] to the Coralcave map to receive a [[Reliquarium Nametag]]. This can be done multiple times with increasing difficulty. 
+ </div></div>
+--- Smithing
++++ Smithing
+@@ -83,13 +83,2 @@
+ |}
+-{{Sources/datarow|Item=Thread|Source=Smithing|Link=Smithing#Anvil Production{{!}}Anvil Production|Category=Smithing}}
+-{{Sources/datarow|Item=Trusty Nails|Source=Smithing|Link=Smithing#Anvil Production{{!}}Anvil Production|SpecialText={{Skillicon|Smithing}} 5+|Category=Smithing}}
+-{{Sources/datarow|Item=Boring Brick|Source=Smithing|Link=Smithing#Anvil Production{{!}}Anvil Production|SpecialText={{Skillicon|Smithing}} 12+|Category=Smithing}}
+-{{Sources/datarow|Item=Chain Link|Source=Smithing|Link=Smithing#Anvil Production{{!}}Anvil Production|SpecialText={{Skillicon|Smithing}} 17+|Category=Smithing}}
+-{{Sources/datarow|Item=Leather Hide|Source=Smithing|Link=Smithing#Anvil Production{{!}}Anvil Production|SpecialText={{Skillicon|Smithing}} 25+|Category=Smithing}}
+-{{Sources/datarow|Item=Pinion Spur|Source=Smithing|Link=Smithing#Anvil Production{{!}}Anvil Production|SpecialText={{Skillicon|Smithing}} 30+|Category=Smithing}}
+-{{Sources/datarow|Item=Lugi Bracket|Source=Smithing|Link=Smithing#Anvil Production{{!}}Anvil Production|SpecialText={{Skillicon|Smithing}} 35+|Category=Smithing}}
+-{{Sources/datarow|Item=Purple Screw|Source=Smithing|Link=Smithing#Anvil Production{{!}}Anvil Production|SpecialText={{Skillicon|Smithing}} 43+|Category=Smithing}}
+-{{Sources/datarow|Item=Thingymabob|Source=Smithing|Link=Smithing#Anvil Production{{!}}Anvil Production|SpecialText={{Skillicon|Smithing}} 50+|Category=Smithing}}
+-{{Sources/datarow|Item=Tangled Cords|Source=Smithing|Link=Smithing#Anvil Production{{!}}Anvil Production|SpecialText={{Skillicon|Smithing}} 60+|Category=Smithing}}
+-{{Sources/datarow|Item=PVC Pipe|Source=Smithing|Link=Smithing#Anvil Production{{!}}Anvil Production|SpecialText={{Skillicon|Smithing}} 70+|Category=Smithing}}
+ ===Anvil Points===
+--- Smolderin Card Pack
++++ Smolderin Card Pack
+@@ -1,3 +1,3 @@
+ {{ItemInfobox}}
+-Contains 4 cards from these sets: Smoulderin' Plateau, Hard Resources, Bosses n Nightmares (at least 1 guaranteed).{{#invoke:CardPack|odds|pack=CardPack6|pass=0|caption=First 3 cards}}<noinclude>{{Sources/datarow|Item=Suggma Card}}{{Sources/datarow|Item=Maccie Card}}{{Sources/datarow|Item=Mister Brightside Card}}{{Sources/datarow|Item=Cheese Nub Card}}{{Sources/datarow|Item=Stiltmole Card}}{{Sources/datarow|Item=Molti Card}}{{Sources/datarow|Item=Purgatory Stalker Card}}{{Sources/datarow|Item=Citringe Card}}{{Sources/datarow|Item=Lampar Card}}{{Sources/datarow|Item=Fire Spirit Card}}{{Sources/datarow|Item=Biggole Mole Card}}{{Sources/datarow|Item=Crawler Card}}{{Sources/datarow|Item=Gloomie Mushroom Card}}{{Sources/datarow|Item=Tremor Wurm Card}}{{Sources/datarow|Item=Crystal Capybara Card}}{{Sources/datarow|Item=Maple Logs Card}}{{Sources/datarow|Item=Dandielogs Card}}{{Sources/datarow|Item=Scarab Card}}{{Sources/datarow|Item=Dust Mote Card}}{{Sources/datarow|Item=Oozie Soul Card}}{{Sources/datarow|Item=Dreadlo Ore Card}}{{Sources/datarow|Item=Boop Card}}{{Sources/datarow|Item=Gilded Efaunt Card}}{{Sources/datarow|Item=Chaotic Chizoar Card}}{{Sources/datarow|Item=Blighted Chizoar Card}}{{Sources/datarow|Item=Massive Troll Card}}{{Sources/datarow|Item=Mutated Mush Card}}{{Sources/datarow|Item=Blitzkrieg Troll Card}}{{Sources/datarow|Item=Chaotic Troll Card}}{{Sources/datarow|Item=Kattlekruk Card}}{{Sources/datarow|Item=Chaotic Kattlekruk Card}}{{Sources/datarow|Item=Sacrilegious Kattlekruk Card}}</noinclude>{{#invoke:CardPack|odds|pack=CardPack6|pass=3|caption=Last Card (Boss Roll)}}
++Contains 4 cards from these sets: Smoulderin' Plateau, Hard Resources, Bosses n Nightmares (at least 1 guaranteed).{{#invoke:CardPack|odds|pack=CardPack6|pass=0|caption=First 3 cards}}{{#invoke:CardPack|odds|pack=CardPack6|pass=3|caption=Last Card (Boss Roll)}}
+ {{ItemSources}}
+--- Special Talents
++++ Special Talents
+@@ -16,7 +16 @@
+ 
+-{{Sources/datarow|Item=1 HR Time Candy|Source=Milkyway Candies|Link=Special Talents#Milkyway Candies{{!}}Milkyway Candies Talent|Category=Talents}}
+-{{Sources/datarow|Item=2 HR Time Candy|Source=Milkyway Candies|Link=Special Talents#Milkyway Candies{{!}}Milkyway Candies Talent|Category=Talents}}
+-{{Sources/datarow|Item=4 HR Time Candy|Source=Milkyway Candies|Link=Special Talents#Milkyway Candies{{!}}Milkyway Candies Talent|Category=Talents}}
+-{{Sources/datarow|Item=12 HR Time Candy|Source=Milkyway Candies|Link=Special Talents#Milkyway Candies{{!}}Milkyway Candies Talent|Category=Talents}}
+-{{Sources/datarow|Item=24 HR Time Candy|Source=Milkyway Candies|Link=Special Talents#Milkyway Candies{{!}}Milkyway Candies Talent|Category=Talents}}
+-{{Sources/datarow|Item=72 HR Time Candy|Source=Milkyway Candies|Link=Special Talents#Milkyway Candies{{!}}Milkyway Candies Talent|Category=Talents}}
+--- Star Signs
++++ Star Signs
+@@ -15,3 +15,2 @@
+ {{#invoke:StarSigns|signs|chart=Chronus}}
+-{{Sources/datarow|Item=Sanic Ring|Link=Star Signs{{!}}Star Sign: Chronus-9a}} 
+ |-
+--- TP Pete
++++ TP Pete
+@@ -3,3 +3,3 @@
+ 
+-All three of his quests must be completed and talk to him after reaching Class Level 60 in order to receive the {{ItemDisplay|TP Pete Token}}, which falls on the ground.{{Sources/datarow|Item=TP Pete Token}}
++All three of his quests must be completed and talk to him after reaching Class Level 60 in order to receive the {{ItemDisplay|TP Pete Token}}, which falls on the ground.
+ 
+--- Tiki Chief
++++ Tiki Chief
+@@ -5,3 +5,3 @@
+ {{NPCQuestTable}}
+-{{QuestNote|2|note=Drop the quest item in front of [[Krunk]], [[Funguy]] and [[Mr Pigibank]]{{Sources/datarow|Item=Forest Villas Flyer Thingy|Link=Tiki Chief{{!}}Three Strikes, you're Out!}}}}
++{{QuestNote|2|note=Drop the quest item in front of [[Krunk]], [[Funguy]] and [[Mr Pigibank]]}}
+ {{NPCDialogueTable}}
+--- Twitch Prizes
++++ Twitch Prizes
+@@ -25,7 +25,2 @@
+ * '' Last verified: 29 March, 2024. ''
+-{{Sources/datarow|Item=Gem}}
+-{{Sources/datarow|Item=Trailblazer}}
+ {{Sources/datarow|Item=Snowman (Premium Helmet)}}
+-{{Sources/datarow|Item=Pardoned Turkey}}
+-{{Sources/datarow|Item=Halloween Pumpkin}}
+-{{Sources/datarow|Item=Pink Headband}}
+--- Weekly Battles
++++ Weekly Battles
+@@ -39,5 +39 @@
+ 
+-{{Sources/datarow|Item=Pink Headband|SpecialText=On Rotation}}
+-{{Sources/datarow|Item=The Crow Perch|SpecialText=On Rotation}}
+-{{Sources/datarow|Item=Silver Pocketwatch|SpecialText=On Rotation}}
+-{{Sources/datarow|Item=Gold Pocketwatch|SpecialText=On Rotation}}
+--- Worship
++++ Worship
+@@ -27,8 +27,2 @@
+ {{#invoke:Worship|totems}}
+-{{Sources/datarow|Item=Forest Soul|Source=Worship|Link=Worship#Totems{{!}}Worship|SpecialText=Goblin Gorfest}}
+-{{Sources/datarow|Item=Dune Soul|Source=Worship|Link=Worship#Totems{{!}}Worship|SpecialText=Wakawaka War}}{{Sources/datarow|Item=Rooted Soul|Source=Worship|Link=Worship#Totems{{!}}Worship|SpecialText=Acorn Assault}}{{Sources/datarow|Item=Frigid Soul|Source=Worship|Link=Worship#Totems{{!}}Worship|SpecialText=Frosty Firefight}}
+-{{Sources/datarow|Item=Squishy Soul|Source=Worship|Link=Worship#Totems{{!}}Worship|SpecialText=Clash of Cans}}
+-{{Sources/datarow|Item=Oozie Soul|Source=Worship|Link=Worship#Totems{{!}}Worship|SpecialText=Citric Conflict}}
+-{{Sources/datarow|Item=Breezy Soul|Source=Worship|Link=Worship#Totems{{!}}Worship|SpecialText=Breezy Battle}}
+-{{Sources/datarow|Item=Deepsea Soul|Source=Worship|Link=Worship#Totems{{!}}Worship|SpecialText=Pufferblob Brawl}}
+ 
+--- Yondergreen
++++ Yondergreen
+@@ -3,3 +3,3 @@
+ {{NPCQuestTable}}
+-{{QuestNote|4|note={{Sources/datarow|Item=Signed Contract|Source=Penguin|Link=Yondergreen#Legislative Action{{!}}Penguin|SpecialText=Quest Only|Category=Quest Spawned}} Drop rate of Signed Contract is 1:120}}
++{{QuestNote|4|note= Drop rate of Signed Contract is 1:120}}
+ {{QuestNote|5|note=You can only be off by +/- 3 minutes, so you cannot use candy. Set a timer.}}

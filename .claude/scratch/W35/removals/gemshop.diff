@@ -1,0 +1,346 @@
+--- 1 HR Time Candy
++++ 1 HR Time Candy
+@@ -3,3 +3,2 @@
+ {{ItemWrittenSourceStore|Item=1 HR Time Candy|Source=Arcade|Link=Arcade#Copper-0{{!}}Arcade|SpecialText=Copper}}
+-{{ItemWrittenSourceStore|Item=1 HR Time Candy|Source=Gem Shop|Link=Gem Shop#Time Candy{{!}}Gem Shop}}
+ {{ItemWrittenSourceStore|Item=1 HR Time Candy|Source=Giant Monsters|Link=Giant Monsters}}
+--- 12 HR Time Candy
++++ 12 HR Time Candy
+@@ -3,3 +3,2 @@
+ {{ItemWrittenSourceStore|Item=12 HR Time Candy|Source=Arcade|Link=Arcade#Dementia-0{{!}}Arcade|SpecialText=Dementia}}
+-{{ItemWrittenSourceStore|Item=12 HR Time Candy|Source=Gem Shop|Link=Gem Shop#Time Candy{{!}}Gem Shop}}
+ {{ItemWrittenSourceStore|Item=12 HR Time Candy|Source=Giant Monsters|Link=Giant Monsters}}
+--- 2 HR Time Candy
++++ 2 HR Time Candy
+@@ -3,3 +3,2 @@
+ {{ItemWrittenSourceStore|Item=2 HR Time Candy|Source=Arcade|Link=Arcade#Silver-0{{!}}Arcade|SpecialText=Silver}}
+-{{ItemWrittenSourceStore|Item=2 HR Time Candy|Source=Gem Shop|Link=Gem Shop#Time Candy{{!}}Gem Shop}}
+ {{ItemWrittenSourceStore|Item=2 HR Time Candy|Source=Giant Monsters|Link=Giant Monsters}}
+--- 4 HR Time Candy
++++ 4 HR Time Candy
+@@ -3,3 +3,2 @@
+ {{ItemWrittenSourceStore|Item=4 HR Time Candy|Source=Arcade|Link=Arcade#Gold-0{{!}}Arcade|SpecialText=Gold}}
+-{{ItemWrittenSourceStore|Item=4 HR Time Candy|Source=Gem Shop|Link=Gem Shop#Time Candy{{!}}Gem Shop}}
+ {{ItemWrittenSourceStore|Item=4 HR Time Candy|Source=Giant Monsters|Link=Giant Monsters}}
+--- Bandit Bob Mask
++++ Bandit Bob Mask
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Bandit Bob Mask|Source=Gem Shop|Link=Gem Shop}}
+ {{ItemSources}}
+--- Big Bunny
++++ Big Bunny
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Big Bunny|Source=Gem Shop|Link=Gem Shop}}
+ {{ItemWrittenSourceStore|Item=Big Bunny|Source=Gem Shop|Link=Gem Shop#Seasonal/Limited Time Packs{{!}}Gem Shop|SpecialText=Seasonal Pack}}
+--- Blinding Lantern
++++ Blinding Lantern
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Blinding Lantern|Source=Gem Shop|Link=Gem Shop#Oddities{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Bottled Wind
++++ Bottled Wind
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Bottled Wind|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+-{{ItemWrittenSourceStore|Item=Bottled Wind|Source=Gem Shop|Link=Gem Shop#World 5{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Cosmic Storage Chest
++++ Cosmic Storage Chest
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Cosmic Storage Chest|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Eternal Card Pack
++++ Eternal Card Pack
+@@ -3,3 +3,2 @@
+ {{ItemWrittenSourceStore|Item=Eternal Card Pack|Source=Arcade|Link=Arcade#Dreadlo-0{{!}}Arcade|SpecialText=Dreadlo}}
+-{{ItemWrittenSourceStore|Item=Eternal Card Pack|Source=Gem Shop|Link=Gem Shop#Cards{{!}}Gem Shop}}
+ {{ItemWrittenSourceStore|Item=Eternal Card Pack|Source=Idle Skilling Crossover Event|Link=Events/Idle Skilling Crossover{{!}}Idle Skilling Crossover|Category=Event}}
+--- Fluffy Ramsy
++++ Fluffy Ramsy
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Fluffy Ramsy|Source=Gem Shop|Link=Gem Shop}}
+ {{ItemWrittenSourceStore|Item=Fluffy Ramsy|Source=Gem Shop|Link=Gem Shop#Rotating Packs{{!}}Gem Shop|SpecialText=Rotating Pack}}
+--- Galaxy Card Pack
++++ Galaxy Card Pack
+@@ -2,3 +2,2 @@
+ Contains 4 cards from these sets: Hyperion Nebula, Hard Resources, Bosses n Nightmares (at least 1 guaranteed).{{#invoke:CardPack|odds|pack=CardPack5|pass=0|caption=First 3 cards}}<noinclude>{{Sources/datarow|Item=Purp Mushroom Card}}{{Sources/datarow|Item=TV Card}}{{Sources/datarow|Item=Donut Card}}{{Sources/datarow|Item=Demon Genie Card}}{{Sources/datarow|Item=Flying Worm Card}}{{Sources/datarow|Item=Soda Can Card}}{{Sources/datarow|Item=Gelatinous Cuboid Card}}{{Sources/datarow|Item=Choccie Card}}{{Sources/datarow|Item=Biggole Wurm Card}}{{Sources/datarow|Item=Clammie Card}}{{Sources/datarow|Item=Octodar Card}}{{Sources/datarow|Item=Flombeige Card}}{{Sources/datarow|Item=Stilted Seeker Card}}{{Sources/datarow|Item=Crystal Custard Card}}{{Sources/datarow|Item=Lustre Ore Card}}{{Sources/datarow|Item=Tundra Logs Card}}{{Sources/datarow|Item=Mosquisnow Card}}{{Sources/datarow|Item=Flycicle Card}}{{Sources/datarow|Item=Frigid Soul Card}}{{Sources/datarow|Item=Squishy Soul Card}}{{Sources/datarow|Item=Cubed Logs Card}}{{Sources/datarow|Item=Alien Hive Chunk Card}}{{Sources/datarow|Item=Worker Bee Card}}{{Sources/datarow|Item=Fairy Card}}{{Sources/datarow|Item=Starfire Ore Card}}{{Sources/datarow|Item=Dung Beat Card}}{{Sources/datarow|Item=Honker Card}}{{Sources/datarow|Item=Blobfish Card}}{{Sources/datarow|Item=Skelefish Card}}{{Sources/datarow|Item=Sand Shark Card}}{{Sources/datarow|Item=Manta Ray Card}}{{Sources/datarow|Item=Kraken Card}}{{Sources/datarow|Item=Dilapidated Slush Card}}{{Sources/datarow|Item=Chaotic Efaunt Card}}{{Sources/datarow|Item=Chizoar Card}}{{Sources/datarow|Item=Chaotic Chizoar Card}}{{Sources/datarow|Item=Massive Troll Card}}{{Sources/datarow|Item=Mutated Mush Card}}{{Sources/datarow|Item=Blitzkrieg Troll Card}}{{Sources/datarow|Item=Chaotic Troll Card}}</noinclude>{{#invoke:CardPack|odds|pack=CardPack5|pass=3|caption=Last Card (Boss Roll)}}
+-{{ItemWrittenSourceStore|Item=Galaxy Card Pack|Source=Gem Shop|Link=Gem Shop#Cards{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Gaming Fertilizer
++++ Gaming Fertilizer
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Gaming Fertilizer|Source=Gem Shop|Link=Gem Shop#World 5{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Giftmas Snoozy Cap
++++ Giftmas Snoozy Cap
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Giftmas Snoozy Cap|Source=Gem Shop|Link=Gem Shop#Seasonal/Limited Time Packs{{!}}Gem Shop|SpecialText=Seasonal Pack}}
+-{{ItemWrittenSourceStore|Item=Giftmas Snoozy Cap|Source=Gem Shop: Limited time bundle|Link=Gem Shop}}
+ {{ItemSources}}
+--- Giftmas Tree
++++ Giftmas Tree
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Giftmas Tree|Source=Gem Shop|Link=Gem Shop}}
+ {{ItemWrittenSourceStore|Item=Giftmas Tree|Source=Gem Shop|Link=Gem Shop#Rotating Packs{{!}}Gem Shop|SpecialText=Rotating Pack}}
+--- Halloween Pumpkin
++++ Halloween Pumpkin
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Halloween Pumpkin|Source=Gem Shop|Link=Gem Shop}}
+ {{ItemWrittenSourceStore|Item=Halloween Pumpkin|Source=Gem Shop|Link=Gem Shop#Retired Shop Items{{!}}Gem Shop|SpecialText=Retired}}
+--- Hat Premiumifier
++++ Hat Premiumifier
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Hat Premiumifier|Source=Gem Shop|Link=Gem Shop#Premium Stones{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Hotdog Hero
++++ Hotdog Hero
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Hotdog Hero|Source=Gem Shop|Link=Gem Shop}}
+ {{ItemSources}}
+--- Inventory Bag U
++++ Inventory Bag U
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Inventory Bag U|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Inventory Bag V
++++ Inventory Bag V
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Inventory Bag V|Source=Gem Shop|Link=Gem Shop}}
+-{{ItemWrittenSourceStore|Item=Inventory Bag V|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Inventory Bag W
++++ Inventory Bag W
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Inventory Bag W|Source=Gem Shop|Link=Gem Shop}}
+-{{ItemWrittenSourceStore|Item=Inventory Bag W|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Inventory Bag X
++++ Inventory Bag X
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Inventory Bag X|Source=Gem Shop|Link=Gem Shop}}
+-{{ItemWrittenSourceStore|Item=Inventory Bag X|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Inventory Bag Y
++++ Inventory Bag Y
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Inventory Bag Y|Source=Gem Shop|Link=Gem Shop}}
+-{{ItemWrittenSourceStore|Item=Inventory Bag Y|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Inventory Bag Z
++++ Inventory Bag Z
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Inventory Bag Z|Source=Gem Shop|Link=Gem Shop}}
+-{{ItemWrittenSourceStore|Item=Inventory Bag Z|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Lava Sez Buy More Gems
++++ Lava Sez Buy More Gems
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Lava Sez Buy More Gems|Source=Gem Shop|Link=Gem Shop}}
+ {{ItemSources}}
+--- Marvelous Obol Stack
++++ Marvelous Obol Stack
+@@ -50,3 +50,2 @@
+ {{ItemWrittenSourceStore|Item=Marvelous Obol Stack|Source=Arcade|Link=Arcade#Dreadlo-0{{!}}Arcade|SpecialText=Dreadlo}}
+-{{ItemWrittenSourceStore|Item=Marvelous Obol Stack|Source=Gem Shop|Link=Gem Shop#World 1 & 2{{!}}Gem Shop}}
+ {{ItemWrittenSourceStore|Item=Marvelous Obol Stack|Source=Idle Skilling Crossover Event|Link=Events/Idle Skilling Crossover{{!}}Idle Skilling Crossover|Category=Event}}
+--- Newbie Card Pack
++++ Newbie Card Pack
+@@ -2,3 +2,2 @@
+ Contains 3 cards from these sets: Blunder Hills, Easy Resources, Bosses n Nightmares (15% Chance).{{#invoke:CardPack|odds|pack=CardPack1|pass=0|notes=yes}}<noinclude>{{Sources/datarow|Item=Green Mushroom Card}}{{Sources/datarow|Item=Red Mushroom Card}}{{Sources/datarow|Item=Frog Card}}{{Sources/datarow|Item=Bored Bean Card}}{{Sources/datarow|Item=Slime Card}}{{Sources/datarow|Item=Baby Boa Card}}{{Sources/datarow|Item=Carrotman Card}}{{Sources/datarow|Item=Glublin Card}}{{Sources/datarow|Item=Wode Board Card}}{{Sources/datarow|Item=Gigafrog Card}}{{Sources/datarow|Item=Poop Card}}{{Sources/datarow|Item=Rat Card}}{{Sources/datarow|Item=Walking Stick Card}}{{Sources/datarow|Item=Nutto Card}}{{Sources/datarow|Item=Crystal Carrot Card}}{{Sources/datarow|Item=Wood Mushroom Card}}{{Sources/datarow|Item=Copper Ore Card}}{{Sources/datarow|Item=Iron Ore Card}}{{Sources/datarow|Item=Gold Ore Card}}{{Sources/datarow|Item=Oak Logs Card}}{{Sources/datarow|Item=Bleach Logs Card}}{{Sources/datarow|Item=Jungle Logs Card}}{{Sources/datarow|Item=Forest Fibres Card}}{{Sources/datarow|Item=Goldfish Card}}{{Sources/datarow|Item=Hermit Can Card}}{{Sources/datarow|Item=Jellyfish Card}}{{Sources/datarow|Item=Fly Card}}{{Sources/datarow|Item=Butterfly Card}}{{Sources/datarow|Item=Fire Forge Card}}{{Sources/datarow|Item=Radiant Amarok Card}}{{Sources/datarow|Item=Baba Yaga Card}}{{Sources/datarow|Item=Dr Defecaus Card}}{{Sources/datarow|Item=Amarok Card}}</noinclude>
+-{{ItemWrittenSourceStore|Item=Newbie Card Pack|Source=Gem Shop|Link=Gem Shop#Cards{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Paper Bag
++++ Paper Bag
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Paper Bag|Source=Gem Shop|Link=Gem Shop}}
+ {{ItemWrittenSourceStore|Item=Paper Bag|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+--- Parasite
++++ Parasite
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Parasite|Source=Gem Shop|Link=Gem Shop}}
+ {{ItemWrittenSourceStore|Item=Parasite|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
+--- Pardoned Turkey
++++ Pardoned Turkey
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Pardoned Turkey|Source=Gem Shop|Link=Gem Shop}}
+ {{ItemWrittenSourceStore|Item=Pardoned Turkey|Source=Gem Shop|Link=Gem Shop#Retired Shop Items{{!}}Gem Shop|SpecialText=Retired}}
+--- Post Office Box Reseto Magnifico
++++ Post Office Box Reseto Magnifico
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Post Office Box Reseto Magnifico|Source=Gem Shop|Link=Gem Shop#Dailies N' Resets{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Premium AGI Stone
++++ Premium AGI Stone
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Premium AGI Stone|Source=Arcade|Link=Arcade#Dementia-0{{!}}Arcade|SpecialText=Dementia}}
+-{{ItemWrittenSourceStore|Item=Premium AGI Stone|Source=Gem Shop|Link=Gem Shop#Premium Stones{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Premium Bonus Swapper
++++ Premium Bonus Swapper
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Premium Bonus Swapper|Source=Gem Shop|Link=Gem Shop#Premium Stones{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Premium LUK Stone
++++ Premium LUK Stone
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Premium LUK Stone|Source=Arcade|Link=Arcade#Dementia-0{{!}}Arcade|SpecialText=Dementia}}
+-{{ItemWrittenSourceStore|Item=Premium LUK Stone|Source=Gem Shop|Link=Gem Shop#Premium Stones{{!}}Gem Shop}}
+ {{ItemWrittenSourceStore|Item=Premium LUK Stone|Source=Guild Giftbox|Link=Guild Giftbox}}
+--- Premium STR Stone
++++ Premium STR Stone
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Premium STR Stone|Source=Arcade|Link=Arcade#Dementia-0{{!}}Arcade|SpecialText=Dementia}}
+-{{ItemWrittenSourceStore|Item=Premium STR Stone|Source=Gem Shop|Link=Gem Shop#Premium Stones{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Premium Stone Refunder
++++ Premium Stone Refunder
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Premium Stone Refunder|Source=Gem Shop|Link=Gem Shop#Premium Stones{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Premium WIS Stone
++++ Premium WIS Stone
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Premium WIS Stone|Source=Arcade|Link=Arcade#Dementia-0{{!}}Arcade|SpecialText=Dementia}}
+-{{ItemWrittenSourceStore|Item=Premium WIS Stone|Source=Gem Shop|Link=Gem Shop#Premium Stones{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Quality Obol Stack
++++ Quality Obol Stack
+@@ -37,3 +37,2 @@
+ {{ItemWrittenSourceStore|Item=Quality Obol Stack|Source=Arcade|Link=Arcade#Dementia-0{{!}}Arcade|SpecialText=Dementia}}
+-{{ItemWrittenSourceStore|Item=Quality Obol Stack|Source=Gem Shop|Link=Gem Shop#World 1 & 2{{!}}Gem Shop}}
+ {{ItemWrittenSourceStore|Item=Quality Obol Stack|Source=Idle Skilling Crossover Event|Link=Events/Idle Skilling Crossover{{!}}Idle Skilling Crossover|Category=Event}}
+--- Smitty&#039;s Bubble Blowing Hat
++++ Smitty&#039;s Bubble Blowing Hat
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Smitty's Bubble Blowing Hat|Source=Gem Shop|Link=Gem Shop}}
+ {{ItemWrittenSourceStore|Item=Smitty's Bubble Blowing Hat|Source=Gem Shop|Link=Gem Shop#Retired Shop Items{{!}}Gem Shop|SpecialText=Retired}}
+--- Smolderin Card Pack
++++ Smolderin Card Pack
+@@ -2,3 +2,2 @@
+ Contains 4 cards from these sets: Smoulderin' Plateau, Hard Resources, Bosses n Nightmares (at least 1 guaranteed).{{#invoke:CardPack|odds|pack=CardPack6|pass=0|caption=First 3 cards}}<noinclude>{{Sources/datarow|Item=Suggma Card}}{{Sources/datarow|Item=Maccie Card}}{{Sources/datarow|Item=Mister Brightside Card}}{{Sources/datarow|Item=Cheese Nub Card}}{{Sources/datarow|Item=Stiltmole Card}}{{Sources/datarow|Item=Molti Card}}{{Sources/datarow|Item=Purgatory Stalker Card}}{{Sources/datarow|Item=Citringe Card}}{{Sources/datarow|Item=Lampar Card}}{{Sources/datarow|Item=Fire Spirit Card}}{{Sources/datarow|Item=Biggole Mole Card}}{{Sources/datarow|Item=Crawler Card}}{{Sources/datarow|Item=Gloomie Mushroom Card}}{{Sources/datarow|Item=Tremor Wurm Card}}{{Sources/datarow|Item=Crystal Capybara Card}}{{Sources/datarow|Item=Maple Logs Card}}{{Sources/datarow|Item=Dandielogs Card}}{{Sources/datarow|Item=Scarab Card}}{{Sources/datarow|Item=Dust Mote Card}}{{Sources/datarow|Item=Oozie Soul Card}}{{Sources/datarow|Item=Dreadlo Ore Card}}{{Sources/datarow|Item=Boop Card}}{{Sources/datarow|Item=Gilded Efaunt Card}}{{Sources/datarow|Item=Chaotic Chizoar Card}}{{Sources/datarow|Item=Blighted Chizoar Card}}{{Sources/datarow|Item=Massive Troll Card}}{{Sources/datarow|Item=Mutated Mush Card}}{{Sources/datarow|Item=Blitzkrieg Troll Card}}{{Sources/datarow|Item=Chaotic Troll Card}}{{Sources/datarow|Item=Kattlekruk Card}}{{Sources/datarow|Item=Chaotic Kattlekruk Card}}{{Sources/datarow|Item=Sacrilegious Kattlekruk Card}}</noinclude>{{#invoke:CardPack|odds|pack=CardPack6|pass=3|caption=Last Card (Boss Roll)}}
+-{{ItemWrittenSourceStore|Item=Smolderin Card Pack|Source=Gem Shop|Link=Gem Shop#Cards{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Star Talent Reset Potion
++++ Star Talent Reset Potion
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Star Talent Reset Potion|Source=Gem Shop|Link=Gem Shop#Dailies N' Resets{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Storage Chest 31
++++ Storage Chest 31
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Storage Chest 31|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Storage Chest 32
++++ Storage Chest 32
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Storage Chest 32|Source=Gem Shop|Link=Gem Shop}}
+-{{ItemWrittenSourceStore|Item=Storage Chest 32|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Storage Chest 33
++++ Storage Chest 33
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Storage Chest 33|Source=Gem Shop|Link=Gem Shop}}
+-{{ItemWrittenSourceStore|Item=Storage Chest 33|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Storage Chest 34
++++ Storage Chest 34
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Storage Chest 34|Source=Gem Shop|Link=Gem Shop}}
+-{{ItemWrittenSourceStore|Item=Storage Chest 34|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Storage Chest 35
++++ Storage Chest 35
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Storage Chest 35|Source=Gem Shop|Link=Gem Shop}}
+-{{ItemWrittenSourceStore|Item=Storage Chest 35|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Storage Chest 36
++++ Storage Chest 36
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Storage Chest 36|Source=Gem Shop|Link=Gem Shop}}
+-{{ItemWrittenSourceStore|Item=Storage Chest 36|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Storage Chest 37
++++ Storage Chest 37
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Storage Chest 37|Source=Gem Shop|Link=Gem Shop}}
+-{{ItemWrittenSourceStore|Item=Storage Chest 37|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Storage Chest 38
++++ Storage Chest 38
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Storage Chest 38|Source=Gem Shop|Link=Gem Shop}}
+-{{ItemWrittenSourceStore|Item=Storage Chest 38|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Storage Chest 39
++++ Storage Chest 39
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Storage Chest 39|Source=Gem Shop|Link=Gem Shop}}
+-{{ItemWrittenSourceStore|Item=Storage Chest 39|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Storage Chest 40
++++ Storage Chest 40
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Storage Chest 40|Source=Gem Shop|Link=Gem Shop}}
+-{{ItemWrittenSourceStore|Item=Storage Chest 40|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Storage Chest 41
++++ Storage Chest 41
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Storage Chest 41|Source=Gem Shop|Link=Gem Shop}}
+-{{ItemWrittenSourceStore|Item=Storage Chest 41|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Storage Chest 42
++++ Storage Chest 42
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Storage Chest 42|Source=Gem Shop|Link=Gem Shop}}
+-{{ItemWrittenSourceStore|Item=Storage Chest 42|Source=Gem Shop|Link=Gem Shop#Inventory & Storage{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Sub Class Swap Token
++++ Sub Class Swap Token
+@@ -2,3 +2,2 @@
+ Refunds spent Tab 3 Talent Points. The description is just a joke, reaching world 3 will NOT allow you to change classes.
+-{{ItemWrittenSourceStore|Item=Sub Class Swap Token|Source=Gem Shop|Link=Gem Shop#Dailies N' Resets{{!}}Gem Shop}}
+ {{ItemSources}}
+--- Talent Point Reset Potion
++++ Talent Point Reset Potion
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Talent Point Reset Potion|Source=Gem Shop|Link=Gem Shop#Dailies N' Resets{{!}}Gem Shop}}
+ {{ItemSources}}

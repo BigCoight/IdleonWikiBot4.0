@@ -1,0 +1,432 @@
+--- Dementia AGI Obol
++++ Dementia AGI Obol
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Dementia AGI Obol|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Dementia AGI Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Dementia LUK Obol
++++ Dementia LUK Obol
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Dementia LUK Obol|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Dementia LUK Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Dementia Obol of Cards
++++ Dementia Obol of Cards
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Dementia Obol of Cards|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Dementia Obol of Cards|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Dementia Obol of Colossal Crawlies
++++ Dementia Obol of Colossal Crawlies
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Dementia Obol of Colossal Crawlies|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Dementia Obol of Colossal Crawlies|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Dementia Obol of Construction
++++ Dementia Obol of Construction
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Dementia Obol of Construction|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Dementia Obol of Defence
++++ Dementia Obol of Defence
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Dementia Obol of Defence|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Dementia Obol of Defence|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Dementia Obol of Experience
++++ Dementia Obol of Experience
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Dementia Obol of Experience|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Dementia Obol of Experience|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Dementia Obol of Infinisixes
++++ Dementia Obol of Infinisixes
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Dementia Obol of Infinisixes|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Dementia Obol of Infinisixes|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Dementia Obol of Infinite Damage
++++ Dementia Obol of Infinite Damage
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Dementia Obol of Infinite Damage|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Dementia Obol of Infinite Damage|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Dementia Obol of Killionaire
++++ Dementia Obol of Killionaire
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Dementia Obol of Killionaire|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Dementia Obol of Killionaire|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Dementia Obol of Magisterial Metals
++++ Dementia Obol of Magisterial Metals
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Dementia Obol of Magisterial Metals|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Dementia Obol of Magisterial Metals|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Dementia Obol of Monument Marlins
++++ Dementia Obol of Monument Marlins
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Dementia Obol of Monument Marlins|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Dementia Obol of Monument Marlins|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Dementia Obol of Pop Pop Pop Pop
++++ Dementia Obol of Pop Pop Pop Pop
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Dementia Obol of Pop Pop Pop Pop|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Dementia Obol of Pop Pop Pop Pop|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Dementia Obol of Trapping
++++ Dementia Obol of Trapping
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Dementia Obol of Trapping|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Dementia Obol of WOWOWOWWO
++++ Dementia Obol of WOWOWOWWO
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Dementia Obol of WOWOWOWWO|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Dementia Obol of Worship
++++ Dementia Obol of Worship
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Dementia Obol of Worship|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Dementia STR Obol
++++ Dementia STR Obol
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Dementia STR Obol|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Dementia STR Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Dementia WIS Obol
++++ Dementia WIS Obol
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Dementia WIS Obol|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Dementia WIS Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Gold AGI Obol
++++ Gold AGI Obol
+@@ -3,3 +3,2 @@
+ {{ItemWrittenSourceStore|Item=Gold AGI Obol|Source=Gem Shop: Quality Obol Stack|Link=Gem Shop#Quality Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Gold AGI Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Gold LUK Obol
++++ Gold LUK Obol
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Gold LUK Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Gold STR Obol
++++ Gold STR Obol
+@@ -3,3 +3,2 @@
+ {{ItemWrittenSourceStore|Item=Gold STR Obol|Source=Gem Shop: Quality Obol Stack|Link=Gem Shop#Quality Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Gold STR Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Gold WIS Obol
++++ Gold WIS Obol
+@@ -3,3 +3,2 @@
+ {{ItemWrittenSourceStore|Item=Gold WIS Obol|Source=Gem Shop: Quality Obol Stack|Link=Gem Shop#Quality Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Gold WIS Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Golden Obol of Big Boy Damage
++++ Golden Obol of Big Boy Damage
+@@ -3,3 +3,2 @@
+ {{ItemWrittenSourceStore|Item=Golden Obol of Big Boy Damage|Source=Gem Shop: Quality Obol Stack|Link=Gem Shop#Quality Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Golden Obol of Big Boy Damage|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Golden Obol of Cards
++++ Golden Obol of Cards
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Golden Obol of Cards|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Golden Obol of Construction
++++ Golden Obol of Construction
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Golden Obol of Construction|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Golden Obol of Construction|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Golden Obol of Crazy Carp
++++ Golden Obol of Crazy Carp
+@@ -3,3 +3,2 @@
+ {{ItemWrittenSourceStore|Item=Golden Obol of Crazy Carp|Source=Gem Shop: Quality Obol Stack|Link=Gem Shop#Quality Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Golden Obol of Crazy Carp|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Golden Obol of Defence
++++ Golden Obol of Defence
+@@ -3,3 +3,2 @@
+ {{ItemWrittenSourceStore|Item=Golden Obol of Defence|Source=Gem Shop: Quality Obol Stack|Link=Gem Shop#Quality Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Golden Obol of Defence|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Golden Obol of Diligent Digging
++++ Golden Obol of Diligent Digging
+@@ -3,3 +3,2 @@
+ {{ItemWrittenSourceStore|Item=Golden Obol of Diligent Digging|Source=Gem Shop: Quality Obol Stack|Link=Gem Shop#Quality Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Golden Obol of Diligent Digging|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Golden Obol of Experience
++++ Golden Obol of Experience
+@@ -3,3 +3,2 @@
+ {{ItemWrittenSourceStore|Item=Golden Obol of Experience|Source=Gem Shop: Quality Obol Stack|Link=Gem Shop#Quality Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Golden Obol of Experience|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Golden Obol of Huge Hackin
++++ Golden Obol of Huge Hackin
+@@ -3,3 +3,2 @@
+ {{ItemWrittenSourceStore|Item=Golden Obol of Huge Hackin|Source=Gem Shop: Quality Obol Stack|Link=Gem Shop#Quality Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Golden Obol of Huge Hackin|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Golden Obol of Insane Insects
++++ Golden Obol of Insane Insects
+@@ -3,3 +3,2 @@
+ {{ItemWrittenSourceStore|Item=Golden Obol of Insane Insects|Source=Gem Shop: Quality Obol Stack|Link=Gem Shop#Quality Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Golden Obol of Insane Insects|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Golden Obol of Plentiful Riches
++++ Golden Obol of Plentiful Riches
+@@ -3,3 +3,2 @@
+ {{ItemWrittenSourceStore|Item=Golden Obol of Plentiful Riches|Source=Gem Shop: Quality Obol Stack|Link=Gem Shop#Quality Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Golden Obol of Plentiful Riches|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Golden Obol of Poppity Pop
++++ Golden Obol of Poppity Pop
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Golden Obol of Poppity Pop|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Golden Obol of Trapping
++++ Golden Obol of Trapping
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Golden Obol of Trapping|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Golden Obol of Trapping|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Golden Obol of Triple Sixes
++++ Golden Obol of Triple Sixes
+@@ -3,3 +3,2 @@
+ {{ItemWrittenSourceStore|Item=Golden Obol of Triple Sixes|Source=Gem Shop: Quality Obol Stack|Link=Gem Shop#Quality Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Golden Obol of Triple Sixes|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Golden Obol of Ultrakill
++++ Golden Obol of Ultrakill
+@@ -3,3 +3,2 @@
+ {{ItemWrittenSourceStore|Item=Golden Obol of Ultrakill|Source=Gem Shop: Quality Obol Stack|Link=Gem Shop#Quality Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Golden Obol of Ultrakill|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Golden Obol of Worship
++++ Golden Obol of Worship
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Golden Obol of Worship|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Golden Obol of Worship|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Platinum AGI Obol
++++ Platinum AGI Obol
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Platinum AGI Obol|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Platinum AGI Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Platinum LUK Obol
++++ Platinum LUK Obol
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Platinum LUK Obol|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Platinum LUK Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Platinum Obol of Ample Anthropods
++++ Platinum Obol of Ample Anthropods
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Platinum Obol of Ample Anthropods|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Platinum Obol of Ample Anthropods|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Platinum Obol of Cards
++++ Platinum Obol of Cards
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Platinum Obol of Cards|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Platinum Obol of Cards|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Platinum Obol of Construction
++++ Platinum Obol of Construction
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Platinum Obol of Construction|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Platinum Obol of Defense with an S
++++ Platinum Obol of Defense with an S
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Platinum Obol of Defense with an S|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Platinum Obol of Defense with an S|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Platinum Obol of Dwarven Delving
++++ Platinum Obol of Dwarven Delving
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Platinum Obol of Dwarven Delving|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Platinum Obol of Dwarven Delving|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Platinum Obol of Experience
++++ Platinum Obol of Experience
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Platinum Obol of Experience|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Platinum Obol of Experience|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Platinum Obol of Killimanjaro
++++ Platinum Obol of Killimanjaro
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Platinum Obol of Killimanjaro|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Platinum Obol of Killimanjaro|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Platinum Obol of Lethal Damage
++++ Platinum Obol of Lethal Damage
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Platinum Obol of Lethal Damage|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Platinum Obol of Lethal Damage|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Platinum Obol of Lumby Loggo
++++ Platinum Obol of Lumby Loggo
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Platinum Obol of Lumby Loggo|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Platinum Obol of Lumby Loggo|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Platinum Obol of Poppity Poppy
++++ Platinum Obol of Poppity Poppy
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Platinum Obol of Poppity Poppy|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Platinum Obol of Poppity Poppy|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Platinum Obol of Trapping
++++ Platinum Obol of Trapping
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Platinum Obol of Trapping|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Platinum Obol of Tremendous Trout
++++ Platinum Obol of Tremendous Trout
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Platinum Obol of Tremendous Trout|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Platinum Obol of Tremendous Trout|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Platinum Obol of Worship
++++ Platinum Obol of Worship
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Platinum Obol of Worship|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Platinum Obol of Yahtzee Sixes
++++ Platinum Obol of Yahtzee Sixes
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Platinum Obol of Yahtzee Sixes|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Platinum Obol of Yahtzee Sixes|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Platinum STR Obol
++++ Platinum STR Obol
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Platinum STR Obol|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Platinum STR Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Platinum WIS Obol
++++ Platinum WIS Obol
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Platinum WIS Obol|Source=Gem Shop: Marvelous Obol Stack|Link=Gem Shop#Marvelous Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Platinum WIS Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Silver AGI Obol
++++ Silver AGI Obol
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver AGI Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Silver LUK Obol
++++ Silver LUK Obol
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver LUK Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Silver Obol of Big Bark
++++ Silver Obol of Big Bark
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Big Bark|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Silver Obol of Big Bugs
++++ Silver Obol of Big Bugs
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Big Bugs|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Silver Obol of Cards
++++ Silver Obol of Cards
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Silver Obol of Cards|Source=Gem Shop: Quality Obol Stack|Link=Gem Shop#Quality Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Cards|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Silver Obol of Construction
++++ Silver Obol of Construction
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Construction|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Silver Obol of Defence
++++ Silver Obol of Defence
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Silver Obol of Defence|Source=Gem Shop: Quality Obol Stack|Link=Gem Shop#Quality Obol Stack}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Defence|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Silver Obol of Experience
++++ Silver Obol of Experience
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Experience|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Silver Obol of Little Damage
++++ Silver Obol of Little Damage
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Little Damage|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Silver Obol of Megakill
++++ Silver Obol of Megakill
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Megakill|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Silver Obol of Moderate Mining
++++ Silver Obol of Moderate Mining
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Moderate Mining|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Silver Obol of Pop Pop
++++ Silver Obol of Pop Pop
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Pop Pop|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Silver Obol of Puny Pikes
++++ Silver Obol of Puny Pikes
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Puny Pikes|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Silver Obol of Trapping
++++ Silver Obol of Trapping
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Trapping|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Silver Obol of Worship
++++ Silver Obol of Worship
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver Obol of Worship|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Silver STR Obol
++++ Silver STR Obol
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver STR Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}
+--- Silver WIS Obol
++++ Silver WIS Obol
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Silver WIS Obol|Source=Obols|Link=Obols#Obol_Combining{{!}}Obol Altar|SpecialText=Combining}}
+ {{ItemSources}}

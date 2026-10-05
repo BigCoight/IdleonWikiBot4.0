@@ -7,8 +7,7 @@
 -- names its picture, and its task line.
 --
 -- p.events  every random event: its picture, its unique drops and their
---           chances, its task. Each drop also stores its source for the item's
---           page ({{Sources/datarow}}), with the event's name.
+--           chances, its task.
 
 local data = mw.loadJsonData('Module:RandomEvents/data.json')
 local T = require('Module:GameTable')
@@ -20,14 +19,13 @@ function p.events(frame)
     local rows = {}
     for _, one in ipairs(data.events) do
         local named = (notes.get('events', one.event) or {}).event or one.boss
-        local drops, stored = {}, {}
+        local drops = {}
         for _, reward in ipairs(one.rewards) do
             drops[#drops + 1] = '{{ItemDisplay|' .. reward.item .. '}} (' .. T.chance(reward.chance) .. ')'
-            stored[#stored + 1] = '{{Sources/datarow|Item=' .. reward.item .. '|SpecialText=' .. named .. '}}'
         end
         rows[#rows + 1] = { key = one.event, cells = {
             picture = '[[File:RE - ' .. named .. '.png|link=|' .. named .. ']]',
-            rewards = table.concat(drops, ', ') .. table.concat(stored),
+            rewards = table.concat(drops, ', '),
             task = '',
         } }
     end
