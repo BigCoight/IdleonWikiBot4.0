@@ -41,3 +41,24 @@ tier = 3
 [[entry]]
 index = 3
 tier = 1
+
+# ## Dungeon Loot Dice
+#
+# A Loot Dice roll in a dungeon (the dice animation's thresholds on its draw,
+# 79.9 and 94.9 and up) runs a branch of the dungeon screen's
+# `_customEvent_DungStuffGeneral`, `a0` up. The upper branches draw keychains:
+#
+#   a2: 10 > rank ? keychainn(0) : .2 > R ? keychainn(1) : keychainn(0)
+#   a3: 10 > rank ? keychainn(0) : 20 > rank || .75 > R ? keychainn(1) : keychainn(2)
+#   a4: 15 > rank ? keychainn(1) : keychainn(2)
+#
+# so every keychain of tiers 1 to 3 can come from a die, the tier set by the
+# run's progress (`_GenINFO[12]`) and the roll. No chance is stated.
+#
+#   [[dice]]
+#   item  = "LootDice"   # the item the source is named by
+#   tiers = [1, 2, 3]
+
+[[dice]]
+item = "LootDice"
+tiers = [1, 2, 3]

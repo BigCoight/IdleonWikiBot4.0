@@ -349,6 +349,7 @@ ROUTES = (
     ("_random_event_loot", "overrides/tables/random_event_loot.toml"),
     ("_worship", "WorshipTotemRepo"),
     ("_ability_drops", "overrides/tables/ability_drops.toml"),
+    ("_loot_dice", "DungeonKeychainBonusRepo"),
 )
 
 

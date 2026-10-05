@@ -231,3 +231,27 @@ def liquid_shop(
                     quantity=quantity,
                 )
             )
+
+
+def loot_dice(keychains: DungeonKeychainBonusRepo, item: Namer, found: Found) -> None:
+    """Every keychain a dungeon's Loot Dice can give, named by the die.
+
+    `overrides/tables/flurbo_keychains.toml`'s ``[[dice]]`` gives the tiers the
+    dungeon screen's dice branches draw from; the tier depends on the run's
+    progress and the roll, so no chance is stated.
+    """
+    for dice in load("flurbo_keychains").get("dice", []):
+        name, named_by = item(str(dice["item"]))
+        tiers = {int(tier) for tier in dice["tiers"]}
+        for keychain in keychains.as_list:
+            if keychain.tier is None or int(keychain.tier) not in tiers:
+                continue
+            found[str(keychain.name)].append(
+                ItemSource(
+                    kind=SourceKind.Dungeon,
+                    reference=str(dice["item"]),
+                    name=name,
+                    named_by=named_by,
+                    origin="DungeonKeychainBonusRepo",
+                )
+            )

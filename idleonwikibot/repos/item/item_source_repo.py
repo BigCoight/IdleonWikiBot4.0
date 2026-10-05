@@ -217,6 +217,7 @@ class ItemSourceRepo(Repository[ItemSources]):
         self._obol_combining(found)
         self._shops(found)
         self._liquid_shop(found)
+        self._loot_dice(found)
         self._weekly_shop(found)
         self._task_shop(found)
         self._quests(found)
@@ -430,6 +431,10 @@ class ItemSourceRepo(Repository[ItemSources]):
     def _liquid_shop(self, found: dict[str, list[ItemSource]]) -> None:
         if self.liquid_rewards is not None and self.liquid_purchases is not None:
             shops.liquid_shop(self.liquid_rewards, self.liquid_purchases, found)
+
+    def _loot_dice(self, found: dict[str, list[ItemSource]]) -> None:
+        if self.keychains is not None:
+            shops.loot_dice(self.keychains, self._item, found)
 
     def _card_packs(self, found: dict[str, list[ItemSource]]) -> None:
         if self.cards is not None:

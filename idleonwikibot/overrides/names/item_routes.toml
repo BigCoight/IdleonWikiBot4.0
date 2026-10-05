@@ -142,10 +142,10 @@ reason = "which line/lure the item is"
 
 [[route]]
 repository = "DungeonKeychainBonusRepo"
-verdict = "Mention"
+verdict = "Source"
 fields = "<key>"
 sample = 25
-reason = "the keychain's bonuses; nothing here says where a keychain comes from"
+reason = "the keychain's tier, which the Flurbo Shop's keychain rows and a dungeon's Loot Dice draw from (flurbo_keychains.toml)"
 
 [[route]]
 repository = "TrappingCritterRepo"
