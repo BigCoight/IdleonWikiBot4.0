@@ -105,6 +105,21 @@ class StatBonusPlace(Model):
         return f"{self.id}{' (replaces)' if self.replaces else ''}"
 
 
+class StatBonusTarget(Model):
+    """The monsters some of the stat's terms count against, and the named stats
+    the formula reads only for them (WIS, in the damage dealt to a boss)."""
+
+    #: ``boss``, ``worship`` or ``bug nest``; a grant's ``target`` names one.
+    id: str
+    includes: list[str] = []
+
+    class Meta:
+        match_on = "id"
+
+    def render(self) -> str:
+        return self.id
+
+
 class StatBonus(Model):
     """One stat and every game row its formula reads.
 
@@ -127,6 +142,8 @@ class StatBonus(Model):
     #: Where the formula counts other terms than everywhere else; a grant's
     #: ``where`` names one.
     places: list[StatBonusPlace] = []
+    #: The monsters some terms count against; a grant's ``target`` names one.
+    targets: list[StatBonusTarget] = []
 
     class Meta:
         match_on = "id"

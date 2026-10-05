@@ -136,3 +136,19 @@ def test_a_place_only_bonus_is_not_on_the_main_list(page: dict[str, Any]) -> Non
     cove = next(one for one in drop["places"] if one["id"] == "cavern 17")
     assert cove["replaces"] and cove["label"] == "The Cove (Cavern 18)"
     assert cove["bonuses"] and not set(cove["bonuses"]) & set(drop["bonuses"])
+
+
+def test_boss_damage_is_the_damage_codes_terms_for_a_hit_on_a_boss(page: dict[str, Any]) -> None:
+    boss = page["stats"]["Boss Damage"]
+    assert boss["only"] == "bosses"
+    assert {"Gor Bowzor", "Sukka Foo", "Boss Decimation"} <= set(boss["bonuses"])
+    # DamageMultipliers("Boss") is read only for a boss: its items and WIS are the boss's.
+    assert "WIS" in boss["includes"] and "Death Wish" in boss["bonuses"]
+    assert all("includes" not in place for place in boss.get("places", []))
+
+
+def test_a_list_row_with_a_per_level_amount_keeps_its_level_box() -> None:
+    # The family rows are rows of the table, not raw lines: the table gives a
+    # row with a per-level amount its level box only then.
+    lua = MODULE.read_text(encoding="utf-8")
+    assert "{ raw = line }" not in lua and "one.line = " in lua

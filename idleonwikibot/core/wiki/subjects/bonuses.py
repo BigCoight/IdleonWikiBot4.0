@@ -40,7 +40,7 @@ from idleonwikibot.core.wiki.subjects.shared import (
 )
 from idleonwikibot.models.misc.stat_bonus import StatBonus, StatBonusGrant, StatBonusPlace
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo, stat_views
 from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.registry import all_repositories
 
@@ -359,17 +359,26 @@ def place_label(place: StatBonusPlace) -> str:
     return f"maps {start}\u2013{end - 1}" if end is not None else f"maps from {start}"
 
 
+#: What a list says of a target: "only against bosses".
+TARGET_WORDS = {"boss": "bosses", "worship": "worship mobs", "bug nest": "bug nests"}
+
+
 def _place_entries(
     stat: StatBonus,
+    grants: list[StatBonusGrant],
     bonuses: dict[str, dict[str, Any]],
     names: dict[_Bonus, str],
     by_rule: dict[str, str | None],
 ) -> list[dict[str, Any]]:
-    """Each place of the stat: its label, whether it replaces the stat there,
-    the number it sets, and the bonuses and stats that count there."""
+    """Each place of the stat with something said there: its label, whether it
+    replaces the stat there, the number it sets, and the bonuses and stats that
+    count there. ``grants`` are those of the list (a view's only)."""
     out = []
+    listed = {one.where for one in grants}
     for place in stat.places:
-        here = _without_twins([one for one in stat.grants if one.where == place.id], bonuses, names)
+        if place.id not in listed and not place.replaces:
+            continue
+        here = _without_twins([one for one in grants if one.where == place.id], bonuses, names)
         entry: dict[str, Any] = {"id": place.id, "label": place_label(place),
                                  "replaces": place.replaces,
                                  "bonuses": list(dict.fromkeys(names[_identity(one)] for one in here))}
@@ -384,31 +393,60 @@ def _place_entries(
     return out
 
 
+def _stat_list(
+    stat: StatBonus,
+    grants: list[StatBonusGrant],
+    includes: list[str],
+    bonuses: dict[str, dict[str, Any]],
+    names: dict[_Bonus, str],
+    by_rule: dict[str, str | None],
+) -> dict[str, Any]:
+    """One list: the bonuses that count wherever the stat does, the named stats
+    it reads, the places, and the bonuses that count against some monsters only."""
+    kept = _without_twins([one for one in grants if not one.where], bonuses, names)
+    out: dict[str, Any] = {
+        "rule": stat.id,
+        "bonuses": list(dict.fromkeys(names[_identity(one)] for one in kept)),
+        "includes": [by_rule.get(one) or one for one in includes],
+    }
+    percent = list(dict.fromkeys(names[_identity(one)] for one in kept if one.percent))
+    if percent:
+        out["percent"] = percent
+    groups = _groups(kept, bonuses, names)
+    if groups:
+        out["groups"] = groups
+    places = _place_entries(stat, grants, bonuses, names, by_rule)
+    if places:
+        out["places"] = places
+    aimed = {names[_identity(one)]: TARGET_WORDS.get(one.target, one.target) for one in grants if one.target}
+    if aimed:
+        out["targets"] = aimed
+    return out
+
+
 def bonuses_data(source: Source, version: str) -> DataPage:
-    """Every bonus by name, and each named stat's list of them."""
+    """Every bonus by name, each named stat's list of them, and each view's."""
     stats = source.repo(StatBonusRepo).as_list
     bonuses, names = bonus_entries(source, stats)
     by_rule = {one.id: one.name for one in stats}
+    by_id = {one.id: one for one in stats}
     lists: dict[str, dict[str, Any]] = {}
     for stat in stats:
-        if not stat.name:
+        if stat.name:
+            lists[stat.name] = _stat_list(stat, stat.grants, stat.includes, bonuses, names, by_rule)
+    for view in stat_views():
+        viewed = by_id.get(view.rule)
+        if viewed is None:
             continue
-        kept = _without_twins([one for one in stat.grants if not one.where], bonuses, names)
-        listed = list(dict.fromkeys(names[_identity(one)] for one in kept))
-        percent = list(dict.fromkeys(names[_identity(one)] for one in kept if one.percent))
-        lists[stat.name] = {
-            "rule": stat.id,
-            "bonuses": listed,
-            "includes": [by_rule.get(one) or one for one in stat.includes],
-        }
-        if percent:
-            lists[stat.name]["percent"] = percent
-        groups = _groups(kept, bonuses, names)
-        if groups:
-            lists[stat.name]["groups"] = groups
-        places = _place_entries(stat, bonuses, names, by_rule)
-        if places:
-            lists[stat.name]["places"] = places
+        grants = [one for one in viewed.grants if one.target == view.target]
+        held = next((one.includes for one in viewed.targets if one.id == view.target), [])
+        listed = _stat_list(viewed, grants, held, bonuses, names, by_rule)
+        listed["only"] = TARGET_WORDS.get(view.target, view.target)
+        listed.pop("targets", None)
+        # A place's named stats are read for every hit, not for this target's.
+        for place in listed.get("places", []):
+            place.pop("includes", None)
+        lists[view.name] = listed
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "bonuses": bonuses,

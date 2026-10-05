@@ -144,18 +144,30 @@ local function fixedWidths(columns)
     return out
 end
 
+--- A bonus's row, saying which monsters it counts against where the formula
+--- reads it for some only.
+local function aimedRow(name, data, aimed)
+    local one = row(name, data)
+    if aimed and aimed[name] then
+        one.cells.text = (one.cells.text or '') .. " ''(only against " .. aimed[name] .. ")''"
+    end
+    return one
+end
+
 --- The rows in families, each family closed under a heading row that opens it.
 --- A row is `mw-collapsible mw-collapsed` with an id of its own, and the heading
 --- carries an `mw-customtoggle-` class for each of its rows, so one click opens
 --- or closes that family alone. Rows the notes add come last, as their own family.
-local function familyRows(names, data, extra, reader, title, columns)
+--- The rows stay rows of the table (their attributes on `line`), so the table
+--- applies the notes and gives a row with a per-level amount its level box.
+local function familyRows(names, data, extra, title, width, aimed)
     local rank = {}
     for i, one in ipairs(FAMILIES) do rank[one] = i end
     local order, byFamily = {}, {}
     for _, name in ipairs(names) do
         local family = (data.bonuses[name] or {}).family or 'Other'
         if not byFamily[family] then byFamily[family] = {}; order[#order + 1] = family end
-        table.insert(byFamily[family], row(name, data))
+        table.insert(byFamily[family], aimedRow(name, data, aimed))
     end
     table.sort(order, function(a, b) return (rank[a] or 99) < (rank[b] or 99) end)
     if #extra > 0 then
@@ -165,26 +177,19 @@ local function familyRows(names, data, extra, reader, title, columns)
     local slug = mw.uri.anchorEncode(title):gsub('[^%w_%-]', '')
     local rows = {}
     for at, family in ipairs(order) do
-        local toggles, lines = {}, {}
+        local toggles, members = {}, {}
         for n, one in ipairs(byFamily[family]) do
             local id = slug .. '-' .. at .. '-' .. n
             toggles[#toggles + 1] = 'mw-customtoggle-' .. id
-            local note = reader.get(title, one.key) or {}
-            local cells = {}
-            for _, column in ipairs(columns) do
-                local cell = one.cells[column.id]
-                if note[column.id] and note[column.id] ~= '' then cell = note[column.id] end
-                cells[#cells + 1] = cell or ''
-            end
-            lines[#lines + 1] = '|- class="mw-collapsible mw-collapsed" id="mw-customcollapsible-' .. id ..
-                '"\n| ' .. table.concat(cells, ' || ')
+            one.line = ' class="mw-collapsible mw-collapsed" id="mw-customcollapsible-' .. id .. '"'
+            members[#members + 1] = one
         end
         local icon = ICONS[family] and ('[[File:' .. ICONS[family] .. '.png|24px|link=]] ') or ''
         rows[#rows + 1] = { raw = '|- class="' .. table.concat(toggles, ' ') .. '" style="cursor:pointer"\n' ..
-            '| colspan="' .. #columns .. '" style="background-color:var(--base-1);font-weight:bold;' ..
+            '| colspan="' .. width .. '" style="background-color:var(--base-1);font-weight:bold;' ..
             'text-align:left;padding:4px 10px" | ' .. icon .. family ..
-            ' <small style="font-weight:normal">(' .. #lines .. ') &#9662;</small>' }
-        for _, line in ipairs(lines) do rows[#rows + 1] = { raw = line } end
+            ' <small style="font-weight:normal">(' .. #members .. ') &#9662;</small>' }
+        for _, one in ipairs(members) do rows[#rows + 1] = one end
     end
     return rows
 end
@@ -253,6 +258,13 @@ function p.list(frame)
     local reader = T.notes(page)
     -- One list: cards where `style=cards`, otherwise a table in families. A
     -- Notes column only where a note on that list says something there.
+    -- The bonuses some of these stats read for a hit on some monsters only, and
+    -- the monsters a whole list (a view) counts against.
+    local aimed, only = {}, nil
+    for _, stat in ipairs(split(args.stat)) do
+        for name, words in pairs((data.stats[stat] or {}).targets or {}) do aimed[name] = words end
+        only = only or (data.stats[stat] or {}).only
+    end
     local function draw(name, listed, shown)
         local columns = { { id = 'name', head = 'Name' }, { id = 'system', head = 'Category' },
             { id = 'text', head = 'Description' } }
@@ -264,14 +276,14 @@ function p.list(frame)
         end
         if args.style == 'cards' then
             local rows = {}
-            for _, one in ipairs(listed) do rows[#rows + 1] = row(one, data) end
+            for _, one in ipairs(listed) do rows[#rows + 1] = aimedRow(one, data, aimed) end
             for _, one in ipairs(added(page, name, shown)) do rows[#rows + 1] = one end
             return T.draw(frame, { name = name, caption = name, form = 'upgrade', notes = reader,
                 class = 'wikitable mw-collapsible', columns = columns, rows = rows })
         end
         return T.draw(frame, { name = name, caption = name, form = 'table', class = 'wikitable mw-collapsible',
-            style = 'width:100%;table-layout:fixed', columns = fixedWidths(columns),
-            rows = familyRows(listed, data, added(page, name, shown), reader, name, columns) })
+            style = 'width:100%;table-layout:fixed', columns = fixedWidths(columns), notes = reader,
+            rows = familyRows(listed, data, added(page, name, shown), name, #columns, aimed) })
     end
     -- The places the formula counts other bonuses in (a dungeon, a cavern, a
     -- world), each drawn as its own list below the main one.
@@ -298,11 +310,12 @@ function p.list(frame)
     for _, id in ipairs(placeOrder) do
         if places[id].replaces then outside[#outside + 1] = places[id].label end
     end
-    local out = {}
+    local out, heads = {}, {}
+    if only then heads[#heads + 1] = 'These count only against ' .. only .. '.' end
     if #outside > 0 then
-        out[#out + 1] = "<small>''These count everywhere except " .. spoken(outside) ..
-            "; what counts there is below.''</small>"
+        heads[#heads + 1] = 'These count everywhere except ' .. spoken(outside) .. '; what counts there is below.'
     end
+    if #heads > 0 then out[#out + 1] = "<small>''" .. table.concat(heads, ' ') .. "''</small>" end
     out[#out + 1] = draw(title, names, seen)
     if #also > 0 then
         out[#out + 1] = '<small>Also raised by everything that raises: ' ..
@@ -313,7 +326,7 @@ function p.list(frame)
         local name = title .. ' in ' .. place.label
         local said
         if not place.replaces then
-            said = 'Only in ' .. place.label .. ', on top of the bonuses above.'
+            said = nil
         elseif place.fixed then
             said = 'In ' .. place.label .. ', ' .. place.stat .. ' is ' .. T.amount(place.fixed) ..
                 '; the bonuses above do not apply there.'
@@ -324,7 +337,7 @@ function p.list(frame)
             said = 'In ' .. place.label .. ', ' .. place.stat ..
                 ' is set by the game alone; the bonuses above do not apply there.'
         end
-        out[#out + 1] = "\n<p>''" .. said .. "''</p>"
+        if said then out[#out + 1] = "\n<p>''" .. said .. "''</p>" end
         if #place.names > 0 or #added(page, name, place.seen) > 0 then
             out[#out + 1] = draw(name, place.names, place.seen)
         end

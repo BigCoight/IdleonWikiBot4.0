@@ -38,12 +38,13 @@ from idleonwikibot.core.logic.dispatch import Branch, scan
 #: The ``_customBlock_`` functions that compute stats, by their name without the
 #: prefix. Measured on 1.22 as the blocks holding a rule with two or more terms
 #: that index game rows, plus ``GoldFoodBonuses``, whose loop multiplies every
-#: golden food.
+#: golden food, and ``DamageMultipliers``, whose ``Boss`` branch the damage
+#: code multiplies a hit on a boss by.
 STAT_BLOCKS: tuple[str, ...] = (
     "AFKgainrates", "AFKgains", "ActionWaitTime", "AnvilProduceStats",
     "ArbitraryCode", "ArcaneType", "AtomCollider", "AutoRespawnTime", "Breeding",
     "Bubbastuff", "CastAttackofID1", "CauldronStats", "CookingR", "CreateDmgPixel",
-    "CritChance", "CritDamage", "DamageDealed", "DealDmgToPlayer", "Divinity",
+    "CritChance", "CritDamage", "DamageDealed", "DamageMultipliers", "DealDmgToPlayer", "Divinity",
     "Dreamstuff", "DungeonCalc", "DungeonStat", "EXPconverter", "ExpMulti",
     "FarmingStuffs", "FoodBonuses", "ForgeStats", "Gallery", "GamingStatType",
     "GetBuffBonuses", "GetSetBonus", "GoldFoodBonuses", "Holes", "Holes2",

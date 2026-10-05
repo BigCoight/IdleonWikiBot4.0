@@ -12,6 +12,19 @@
 #   rule = "SkillStats.MiningEfficiency"   # <block>.<branch>, as StatBonusRepo keys it
 #   name = "Mining Efficiency"             # unique; the words the wiki's lists use
 #
+# ## A view
+#
+#   [[view]]
+#   rule     = "CreateDmgPixel.CreateDmgPixel"
+#   target   = "boss"             # the grants of the rule that count against these
+#   name     = "Boss Damage"
+#   evidence = "..."
+#
+# A list of the terms a rule reads only for a hit on some monsters
+# (`core/bonuses/places.py` reads which). The damage dealt to a boss is not a
+# stat of its own: the damage code multiplies a hit by these when the monster
+# is a boss.
+#
 # **The name is the wiki's word for the stat, not a translation of the rule's.**
 # `TotalStats.Mining_Power` is "Mining Power"; `Divinity.DivPerHr` is
 # "Divinity Gain", the heading the wiki's list has always had. Where the wiki's
@@ -601,3 +614,12 @@ name = "Death Bringer Damage"
 [[stat]]
 rule = "DungeonStat.DMG"
 name = "Dungeon Damage"
+
+
+# --- Views ---------------------------------------------------------------------
+
+[[view]]
+rule = "CreateDmgPixel.CreateDmgPixel"
+target = "boss"
+name = "Boss Damage"
+evidence = "CreateDmgPixel multiplies dummyDamageDealt by DamageMultipliers(\"Boss\")[0] and 1+(StarSigns.BossDamage+StampBonusOfTypeX(\"BossDmg\")+Summoning(\"VaultUpgBonus\",22))/100 where the monster hit has SpecialType holding \"a\" and the player is outside a dungeon; the game's texts call these Boss Damage (star signs, vault upgrade 22)."

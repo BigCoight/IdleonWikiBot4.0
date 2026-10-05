@@ -18,6 +18,7 @@ from idleonwikibot.models.misc.stat_bonus import (
     StatBonus,
     StatBonusGrant,
     StatBonusPlace,
+    StatBonusTarget,
     StatBonusTerm,
 )
 from idleonwikibot.repos.base import Loader, Repository
@@ -50,13 +51,41 @@ def stat_names() -> dict[str, str]:
 
 
 @dataclass(frozen=True, slots=True)
+class StatView:
+    """A list of one stat's grants that count against some monsters only:
+    "Boss Damage" is the damage code's terms read for a hit on a boss."""
+
+    rule: str
+    target: str
+    name: str
+
+
+def stat_views() -> list[StatView]:
+    """The ``[[view]]`` entries of ``overrides/names/stat_names.toml``.
+
+    Raises:
+        ValueError: If an entry has no evidence or its name is a stat's.
+    """
+    names = set(stat_names().values())
+    views: list[StatView] = []
+    for entry in load("stat_names").get("view", []):
+        if not entry.get("evidence"):
+            raise ValueError(f"stat_names view {entry}: needs evidence")
+        if entry["name"] in names:
+            raise ValueError(f"stat_names view {entry['name']!r} is also a stat's name")
+        views.append(StatView(str(entry["rule"]), str(entry["target"]), str(entry["name"])))
+    return views
+
+
+@dataclass(frozen=True, slots=True)
 class _Direct:
     """What one rule's own formula reads, before other rules are followed."""
 
     grants: list[StatBonusGrant]
-    #: The rules it reads, each with whether it reads it inside a percentage
-    #: and the place it reads it in ("" wherever the stat counts).
-    includes: list[tuple[str, bool, str]]
+    #: The rules it reads, each with whether it reads it inside a percentage,
+    #: the place it reads it in ("" wherever the stat counts), and the monsters
+    #: it counts against ("" any).
+    includes: list[tuple[str, bool, str, str]]
     unresolved: list[StatBonusTerm]
     places: RulePlaces
 
@@ -105,10 +134,13 @@ class StatBonusRepo(Repository[StatBonus]):
             mine = own(rule)
             if len({one.term for one in mine.grants}) < LEAST_SOURCES:
                 continue
-            grants, includes, unresolved, held = self._expanded(rule, own, names)
+            grants, includes, unresolved, held, aimed = self._expanded(rule, own, names)
+            targets = sorted({one.target for one in grants if one.target} | set(aimed))
             self.add(rule, StatBonus(id=rule, name=names.get(rule), grants=grants,
                                      includes=includes, unresolved=unresolved,
-                                     places=self._places(mine.places, grants, held, place_names)))
+                                     places=self._places(mine.places, grants, held, place_names),
+                                     targets=[StatBonusTarget(id=one, includes=aimed.get(one, []))
+                                              for one in targets]))
         unnamed = sorted(set(names) - set(self.by_key))
         if unnamed:
             self.version.problem(
@@ -119,7 +151,8 @@ class StatBonusRepo(Repository[StatBonus]):
     @staticmethod
     def _expanded(
         rule: str, own: Callable[[str], _Direct], names: Mapping[str, str]
-    ) -> tuple[list[StatBonusGrant], list[str], list[StatBonusTerm], dict[str, list[str]]]:
+    ) -> tuple[list[StatBonusGrant], list[str], list[StatBonusTerm], dict[str, list[str]],
+               dict[str, list[str]]]:
         """The stat's grants with those of every unnamed rule it reads.
 
         A rule with a name is a stat of its own (LUK in Drop Rate) and stays an
@@ -131,33 +164,41 @@ class StatBonusRepo(Repository[StatBonus]):
 
         Returns:
             The grants, the named stats read wherever the stat counts, the
-            unresolved terms, and the named stats read in each place.
+            unresolved terms, the named stats read in each place, and those
+            read only against some monsters.
         """
         mine = own(rule)
         grants = list(mine.grants)
         unresolved = list(mine.unresolved)
         includes: list[str] = []
         held: dict[str, list[str]] = {}
-        seen = {(rule, "")}
+        aimed: dict[str, list[str]] = {}
+        seen = {(rule, "", "")}
         queue = list(mine.includes)
         while queue:
-            target, inside, where = queue.pop(0)
-            if (target, where) in seen:
+            target, inside, where, against = queue.pop(0)
+            if (target, where, against) in seen:
                 continue
-            seen.add((target, where))
+            seen.add((target, where, against))
             if target in names:
-                kept = held.setdefault(where, []) if where else includes
+                if against:
+                    kept = aimed.setdefault(against, [])
+                elif where:
+                    kept = held.setdefault(where, [])
+                else:
+                    kept = includes
                 if target not in kept:
                     kept.append(target)
                 continue
             theirs = own(target)
             grants.extend(one.model_copy(update={"via": target, "percent": one.percent or inside,
-                                                 "where": where or one.where})
+                                                 "where": where or one.where,
+                                                 "target": against or one.target})
                           for one in theirs.grants)
             unresolved.extend(theirs.unresolved)
-            queue.extend((deeper, inside or deeper_inside, where or deeper_where)
-                         for deeper, deeper_inside, deeper_where in theirs.includes)
-        return grants, includes, unresolved, held
+            queue.extend((deeper, inside or deeper_inside, where or deeper_where, against or deeper_against)
+                         for deeper, deeper_inside, deeper_where, deeper_against in theirs.includes)
+        return grants, includes, unresolved, held, aimed
 
     @staticmethod
     def _places(
@@ -197,7 +238,7 @@ class StatBonusRepo(Repository[StatBonus]):
         A term read in two places is a grant in each (:mod:`core.bonuses.places`).
         """
         grants: list[StatBonusGrant] = []
-        includes: list[tuple[str, bool, str]] = []
+        includes: list[tuple[str, bool, str, str]] = []
         unresolved: list[StatBonusTerm] = []
         percent = formulas.percent(rule)
         found = rule_places(rule_code(formulas.rules[rule]))
@@ -210,9 +251,10 @@ class StatBonusRepo(Repository[StatBonus]):
             target = formulas.reference(term)
             if source is None and target is not None:
                 if target != rule:
+                    against = found.targets.get(term, "")
                     for where in wheres(term):
-                        if (target, where) not in {(one, at) for one, _, at in includes}:
-                            includes.append((target, term in percent, where))
+                        if (target, where, against) not in {(one, at, on) for one, _, at, on in includes}:
+                            includes.append((target, term in percent, where, against))
                 continue
             if term.kind == "save" or term.name in GUARD_CALLS or resolver.is_working(term):
                 continue
