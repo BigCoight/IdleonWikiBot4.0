@@ -28,6 +28,10 @@ table.
   the text has a `}`) in the repository, which the cards read instead of the
   `form1`/`x1`/`x2` columns.
 
+**Repositories (the maintainer, 2026-10-05: "Yes")**: this task may build
+`TalentBookRepo` and the talent-book fields of the grants code (`grants.py`,
+`packed_codes.py`), which W35 also reads.
+
 ## What it builds
 
 1. Every class page's talents drawn as GameTable cards (`p.cards` board), as
