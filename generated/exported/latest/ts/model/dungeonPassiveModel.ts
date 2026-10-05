@@ -4,6 +4,6 @@ import { ScalingModel } from './scalingModel';
 export interface DungeonPassiveModel {
     effect: GameText,
     scaling?: ScalingModel,
-    stat: GameText,
-    levelUpText: GameText
+    unit: GameText,
+    statKey: GameText
 }

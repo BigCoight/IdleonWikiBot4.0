@@ -1226,5 +1226,212 @@
    "scaling": "linearToMax",
    "scalingId": 2
   }
- ]
+ ],
+ "bonuses": {
+  "pages": [
+   {
+    "bonus": 0,
+    "text": "+{% DMG",
+    "beside": null,
+    "coefficient": 10.0,
+    "from": 0.0,
+    "step": 100.0,
+    "power": 0.7,
+    "slot": null,
+    "upgrade": null
+   },
+   {
+    "bonus": 1,
+    "text": "+{% Skill Eff",
+    "beside": null,
+    "coefficient": 4.0,
+    "from": 4000.0,
+    "step": 100.0,
+    "power": 0.7,
+    "slot": 196,
+    "upgrade": null
+   },
+   {
+    "bonus": 2,
+    "text": "+{% Drop Rate",
+    "beside": null,
+    "coefficient": 2.0,
+    "from": 8000.0,
+    "step": 100.0,
+    "power": 0.7,
+    "slot": 197,
+    "upgrade": null
+   },
+   {
+    "bonus": 6,
+    "text": "+{% DMG",
+    "beside": 0,
+    "coefficient": 4.0,
+    "from": 0.0,
+    "step": 1000.0,
+    "power": 0.4,
+    "slot": null,
+    "upgrade": "Golden Tome"
+   },
+   {
+    "bonus": 7,
+    "text": "+{% Drop Rate",
+    "beside": 2,
+    "coefficient": 3.0,
+    "from": 0.0,
+    "step": 1000.0,
+    "power": 0.3,
+    "slot": null,
+    "upgrade": "Singed Tome"
+   }
+  ],
+  "bubbles": [
+   {
+    "name": "TOME STRENGTH",
+    "cauldron": "Power Cauldron",
+    "number": 28,
+    "text": "+{% STR for every 2000 Tome Completion Points over 5000. So you'd get one stack of this at 7000 pts, two at 9000, etc",
+    "curve": "decay",
+    "x1": 2.5,
+    "x2": 60.0
+   },
+   {
+    "name": "TOME AGILITY",
+    "cauldron": "Quicc Cauldron",
+    "number": 29,
+    "text": "+{% AGI for every 2000 Tome Completion Points over 5000. So you'd get one stack of this at 7000 pts, two at 9000, etc",
+    "curve": "decay",
+    "x1": 2.5,
+    "x2": 60.0
+   },
+   {
+    "name": "TOME WISDOM",
+    "cauldron": "High-IQ Cauldron",
+    "number": 29,
+    "text": "+{% WIS for every 2000 Tome Completion Points over 5000. So you'd get one stack of this at 7000 pts, two at 9000, etc",
+    "curve": "decay",
+    "x1": 2.5,
+    "x2": 60.0
+   },
+   {
+    "name": "CROP CHAPTER",
+    "cauldron": "Power Cauldron",
+    "number": 30,
+    "text": "+{% Crop Evolution chance for every 2000 Tome Completion Points above 5000.",
+    "curve": "decay",
+    "x1": 12.0,
+    "x2": 50.0
+   },
+   {
+    "name": "STEALTH CHAPTER",
+    "cauldron": "Quicc Cauldron",
+    "number": 30,
+    "text": "+{% Stealth (the stat that lowers detection rate in Sneaking) for every 2000 Tome Completion Points above 5000.",
+    "curve": "decay",
+    "x1": 10.0,
+    "x2": 50.0
+   },
+   {
+    "name": "ESSENCE CHAPTER",
+    "cauldron": "High-IQ Cauldron",
+    "number": 30,
+    "text": "+{% All Essence Gain for every 2000 Tome Completion Points above 5000.",
+    "curve": "decay",
+    "x1": 15.0,
+    "x2": 50.0
+   }
+  ],
+  "epilogue": [
+   {
+    "index": 0,
+    "text": "}x Bones",
+    "most": 420.0,
+    "from": 7000.0,
+    "step": 100.0,
+    "power": 0.7,
+    "half": 25.0
+   },
+   {
+    "index": 1,
+    "text": "}x Villager EXP",
+    "most": 150.0,
+    "from": 1000.0,
+    "step": 100.0,
+    "power": 0.7,
+    "half": 25.0
+   },
+   {
+    "index": 2,
+    "text": "}x Dust",
+    "most": 750.0,
+    "from": 6000.0,
+    "step": 100.0,
+    "power": 0.7,
+    "half": 25.0
+   },
+   {
+    "index": 3,
+    "text": "}x Artifact Find",
+    "most": 100.0,
+    "from": 3000.0,
+    "step": 100.0,
+    "power": 0.7,
+    "half": 25.0
+   },
+   {
+    "index": 4,
+    "text": "}x Amber",
+    "most": 400.0,
+    "from": 15000.0,
+    "step": 100.0,
+    "power": 0.7,
+    "half": 25.0
+   },
+   {
+    "index": 5,
+    "text": "+{% Palette Luck",
+    "most": 200.0,
+    "from": 12000.0,
+    "step": 100.0,
+    "power": 0.7,
+    "half": 25.0
+   },
+   {
+    "index": 6,
+    "text": "}x Tachyon",
+    "most": 600.0,
+    "from": 5000.0,
+    "step": 100.0,
+    "power": 0.7,
+    "half": 25.0
+   },
+   {
+    "index": 7,
+    "text": "+{% Research XP",
+    "most": 20.0,
+    "from": 16000.0,
+    "step": 100.0,
+    "power": 0.7,
+    "half": 25.0
+   },
+   {
+    "index": 8,
+    "text": "}x Equinox",
+    "most": 220.0,
+    "from": 5000.0,
+    "step": 100.0,
+    "power": 0.7,
+    "half": 25.0
+   },
+   {
+    "index": 9,
+    "text": "+{% W7 Skill 3",
+    "most": 100.0,
+    "from": 17000.0,
+    "step": 100.0,
+    "power": 0.7,
+    "half": 25.0
+   }
+  ]
+ }
 }

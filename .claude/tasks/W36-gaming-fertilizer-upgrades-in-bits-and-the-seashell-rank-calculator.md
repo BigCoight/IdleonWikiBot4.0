@@ -38,6 +38,9 @@ filed by tomxc on 2026-10-05. Quoted as given.
   module, the gadget and `Common.js`. Bits get the same shape: one list of bit
   colours with their base values, read everywhere a bit price is drawn.
 
+**Repositories (the maintainer, 2026-10-05: "yes")**: this task may build
+`GamingFertilizerRepo` and the Fertilizer branches of the `gaming_rules` fact.
+
 ## What it builds
 
 1. **The Fertilizer table**: the three upgrades from the game's data, their

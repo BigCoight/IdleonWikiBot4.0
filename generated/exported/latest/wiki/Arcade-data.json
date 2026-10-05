@@ -882,5 +882,811 @@
    "x1": 5,
    "x2": 100
   }
+ ],
+ "buckets": [
+  {
+   "tier": 0,
+   "rewards": [
+    {
+     "id": "a0",
+     "picture": 1,
+     "amount": "1",
+     "chance": 0.25,
+     "portal": "d0"
+    },
+    {
+     "id": "a7",
+     "picture": 8,
+     "amount": "3",
+     "chance": 0.33299999999999996,
+     "slots": [
+      75
+     ]
+    },
+    {
+     "id": "a8",
+     "picture": 9,
+     "amount": "50xLV",
+     "chance": 0.41700000000000004,
+     "money": true
+    }
+   ]
+  },
+  {
+   "tier": 1,
+   "rewards": [
+    {
+     "id": "a1",
+     "picture": 2,
+     "amount": "1",
+     "chance": 0.3,
+     "portal": "d1"
+    },
+    {
+     "id": "a7",
+     "picture": 8,
+     "amount": "6",
+     "chance": 0.4,
+     "slots": [
+      75
+     ]
+    },
+    {
+     "id": "a9",
+     "picture": 10,
+     "amount": "1",
+     "chance": 0.122,
+     "currencies": [
+      "ObolFragments"
+     ]
+    },
+    {
+     "id": "a10",
+     "picture": 11,
+     "amount": "1",
+     "chance": 0.013999999999999999,
+     "items": [
+      {
+       "item": "1 HR Time Candy",
+       "count": 1,
+       "share": 1.0
+      }
+     ]
+    },
+    {
+     "id": "a15",
+     "picture": 16,
+     "amount": "1",
+     "chance": 0.044000000000000004,
+     "items": [
+      {
+       "item": "Gold Food Coupon",
+       "count": 1,
+       "share": 1.0
+      }
+     ]
+    },
+    {
+     "id": "a16",
+     "picture": 17,
+     "amount": "1",
+     "chance": 0.12,
+     "gems": true
+    }
+   ]
+  },
+  {
+   "tier": 2,
+   "rewards": [
+    {
+     "id": "a2",
+     "picture": 3,
+     "amount": "1",
+     "chance": 0.31,
+     "portal": "d2"
+    },
+    {
+     "id": "a7",
+     "picture": 8,
+     "amount": "12",
+     "chance": 0.2,
+     "slots": [
+      75
+     ]
+    },
+    {
+     "id": "a9",
+     "picture": 10,
+     "amount": "3",
+     "chance": 0.04,
+     "currencies": [
+      "ObolFragments"
+     ]
+    },
+    {
+     "id": "a11",
+     "picture": 12,
+     "amount": "1",
+     "chance": 0.01,
+     "items": [
+      {
+       "item": "2 HR Time Candy",
+       "count": 1,
+       "share": 1.0
+      }
+     ]
+    },
+    {
+     "id": "a17",
+     "picture": 18,
+     "amount": "1",
+     "chance": 0.04,
+     "items": [
+      {
+       "item": "Resource Coupon",
+       "count": 1,
+       "share": 1.0
+      }
+     ]
+    },
+    {
+     "id": "a16",
+     "picture": 17,
+     "amount": "4",
+     "chance": 0.165,
+     "gems": true
+    },
+    {
+     "id": "a4",
+     "picture": 5,
+     "amount": "1",
+     "chance": 0.08,
+     "placed": "PachiDice"
+    },
+    {
+     "id": "a5",
+     "picture": 6,
+     "amount": "8",
+     "chance": 0.155,
+     "slots": [
+      74
+     ]
+    }
+   ]
+  },
+  {
+   "tier": 3,
+   "rewards": [
+    {
+     "id": "a3",
+     "picture": 4,
+     "amount": "1",
+     "chance": 0.33,
+     "portal": "d3"
+    },
+    {
+     "id": "a7",
+     "picture": 8,
+     "amount": "75",
+     "chance": 0.18,
+     "slots": [
+      75
+     ]
+    },
+    {
+     "id": "a12",
+     "picture": 13,
+     "amount": "1",
+     "chance": 0.01,
+     "items": [
+      {
+       "item": "4 HR Time Candy",
+       "count": 1,
+       "share": 1.0
+      }
+     ]
+    },
+    {
+     "id": "a20",
+     "picture": 21,
+     "amount": "1",
+     "chance": 0.033,
+     "items": [
+      {
+       "item": "Medium Experience Balloon",
+       "count": 2,
+       "share": 1.0
+      }
+     ]
+    },
+    {
+     "id": "a19",
+     "picture": 20,
+     "amount": "1",
+     "chance": 0.001,
+     "items": [
+      {
+       "item": "Arcade Ball Stamp",
+       "count": 1,
+       "share": 0.08
+      },
+      {
+       "item": "Gold Ball Stamp",
+       "count": 1,
+       "share": 0.18400000000000002
+      },
+      {
+       "item": "Ball Timer Stamp",
+       "count": 1,
+       "share": 0.736
+      }
+     ]
+    },
+    {
+     "id": "a16",
+     "picture": 17,
+     "amount": "16",
+     "chance": 0.166,
+     "gems": true
+    },
+    {
+     "id": "a4",
+     "picture": 5,
+     "amount": "1",
+     "chance": 0.12,
+     "placed": "PachiDice"
+    },
+    {
+     "id": "a5",
+     "picture": 6,
+     "amount": "20",
+     "chance": 0.16,
+     "slots": [
+      74
+     ]
+    }
+   ]
+  },
+  {
+   "tier": 4,
+   "rewards": [
+    {
+     "id": "a7",
+     "picture": 8,
+     "amount": "200",
+     "chance": 0.25,
+     "slots": [
+      75
+     ]
+    },
+    {
+     "id": "a18",
+     "picture": 19,
+     "amount": "1",
+     "chance": 0.06,
+     "items": [
+      {
+       "item": "Really Really Resource Coupon",
+       "count": 1,
+       "share": 1.0
+      }
+     ]
+    },
+    {
+     "id": "a13",
+     "picture": 14,
+     "amount": "1",
+     "chance": 0.02,
+     "items": [
+      {
+       "item": "12 HR Time Candy",
+       "count": 1,
+       "share": 1.0
+      }
+     ]
+    },
+    {
+     "id": "a21",
+     "picture": 22,
+     "amount": "1",
+     "chance": 0.08,
+     "items": [
+      {
+       "item": "Premium STR Stone",
+       "count": 1,
+       "share": 0.2500000000000002
+      },
+      {
+       "item": "Premium WIS Stone",
+       "count": 1,
+       "share": 0.2500000000000002
+      },
+      {
+       "item": "Premium AGI Stone",
+       "count": 1,
+       "share": 0.2500000000000002
+      },
+      {
+       "item": "Premium LUK Stone",
+       "count": 1,
+       "share": 0.24999999999999953
+      }
+     ]
+    },
+    {
+     "id": "a23",
+     "picture": 24,
+     "amount": "1",
+     "chance": 0.05,
+     "items": [
+      {
+       "item": "Quality Obol Stack",
+       "count": 1,
+       "share": 1.0
+      }
+     ]
+    },
+    {
+     "id": "a16",
+     "picture": 17,
+     "amount": "50",
+     "chance": 0.18,
+     "gems": true
+    },
+    {
+     "id": "a4",
+     "picture": 5,
+     "amount": "1",
+     "chance": 0.18,
+     "placed": "PachiDice"
+    },
+    {
+     "id": "a5",
+     "picture": 6,
+     "amount": "40",
+     "chance": 0.18,
+     "slots": [
+      74
+     ]
+    }
+   ]
+  },
+  {
+   "tier": 5,
+   "rewards": [
+    {
+     "id": "a7",
+     "picture": 8,
+     "amount": "500",
+     "chance": 0.2,
+     "slots": [
+      75
+     ]
+    },
+    {
+     "id": "a14",
+     "picture": 15,
+     "amount": "1",
+     "chance": 0.07,
+     "items": [
+      {
+       "item": "72 HR Time Candy",
+       "count": 1,
+       "share": 1.0
+      }
+     ]
+    },
+    {
+     "id": "a16",
+     "picture": 17,
+     "amount": "250",
+     "chance": 0.17,
+     "gems": true
+    },
+    {
+     "id": "a5",
+     "picture": 6,
+     "amount": "100",
+     "chance": 0.35,
+     "slots": [
+      74
+     ]
+    },
+    {
+     "id": "a24",
+     "picture": 25,
+     "amount": "1",
+     "chance": 0.08,
+     "items": [
+      {
+       "item": "Marvelous Obol Stack",
+       "count": 1,
+       "share": 1.0
+      }
+     ]
+    },
+    {
+     "id": "a22",
+     "picture": 23,
+     "amount": "1",
+     "chance": 0.02,
+     "items": [
+      {
+       "item": "The Red Boaty",
+       "count": 1,
+       "share": 1.0
+      }
+     ]
+    },
+    {
+     "id": "a25",
+     "picture": 26,
+     "amount": "3",
+     "chance": 0.08,
+     "items": [
+      {
+       "item": "Large Experience Balloon",
+       "count": 3,
+       "share": 1.0
+      }
+     ]
+    },
+    {
+     "id": "a26",
+     "picture": 27,
+     "amount": "1",
+     "chance": 0.03,
+     "items": [
+      {
+       "item": "Ancient Card Pack",
+       "count": 1,
+       "share": 0.6666666666666673
+      },
+      {
+       "item": "Eternal Card Pack",
+       "count": 1,
+       "share": 0.33333333333333365
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tier": 6,
+   "rewards": [
+    {
+     "id": "a16",
+     "picture": 17,
+     "amount": "2000",
+     "chance": 1.0,
+     "gems": true
+    },
+    {
+     "id": "a7",
+     "picture": 8,
+     "amount": "3000",
+     "chance": 1.0,
+     "slots": [
+      75
+     ]
+    },
+    {
+     "id": "a5",
+     "picture": 6,
+     "amount": "250",
+     "chance": 1.0,
+     "slots": [
+      74
+     ]
+    }
+   ]
+  }
+ ],
+ "odds": [
+  {
+   "id": "a7",
+   "picture": 8,
+   "perLaunch": 0.4694025591358014
+  },
+  {
+   "id": "a8",
+   "picture": 9,
+   "perLaunch": 0.3657126601809778
+  },
+  {
+   "id": "a16",
+   "picture": 17,
+   "perLaunch": 0.06429669360111981
+  },
+  {
+   "id": "a9",
+   "picture": 10,
+   "perLaunch": 0.05102168155289063
+  },
+  {
+   "id": "a15",
+   "picture": 16,
+   "perLaunch": 0.01723899227030221,
+   "items": [
+    {
+     "item": "Gold Food Coupon",
+     "perLaunch": 0.01723899227030221
+    }
+   ]
+  },
+  {
+   "id": "a5",
+   "picture": 6,
+   "perLaunch": 0.016490473394504292
+  },
+  {
+   "id": "a4",
+   "picture": 5,
+   "perLaunch": 0.009400650306026244
+  },
+  {
+   "id": "a10",
+   "picture": 11,
+   "perLaunch": 0.005485133904187065,
+   "items": [
+    {
+     "item": "1 HR Time Candy",
+     "perLaunch": 0.005485133904187065
+    }
+   ]
+  },
+  {
+   "id": "a17",
+   "picture": 18,
+   "perLaunch": 0.0032226575306890577,
+   "items": [
+    {
+     "item": "Resource Coupon",
+     "perLaunch": 0.0032226575306890577
+    }
+   ]
+  },
+  {
+   "id": "a11",
+   "picture": 12,
+   "perLaunch": 0.0008056643826722644,
+   "items": [
+    {
+     "item": "2 HR Time Candy",
+     "perLaunch": 0.0008056643826722644
+    }
+   ]
+  },
+  {
+   "id": "a20",
+   "picture": 21,
+   "perLaunch": 0.0006381200410049906,
+   "items": [
+    {
+     "item": "Medium Experience Balloon",
+     "perLaunch": 0.0006381200410049906
+    }
+   ]
+  },
+  {
+   "id": "a21",
+   "picture": 22,
+   "perLaunch": 0.0002821772141789817,
+   "items": [
+    {
+     "item": "Premium STR Stone",
+     "perLaunch": 7.054430354474547e-05
+    },
+    {
+     "item": "Premium WIS Stone",
+     "perLaunch": 7.054430354474547e-05
+    },
+    {
+     "item": "Premium AGI Stone",
+     "perLaunch": 7.054430354474547e-05
+    },
+    {
+     "item": "Premium LUK Stone",
+     "perLaunch": 7.054430354474527e-05
+    }
+   ]
+  },
+  {
+   "id": "a18",
+   "picture": 19,
+   "perLaunch": 0.0002116329106342362,
+   "items": [
+    {
+     "item": "Really Really Resource Coupon",
+     "perLaunch": 0.0002116329106342362
+    }
+   ]
+  },
+  {
+   "id": "a12",
+   "picture": 13,
+   "perLaunch": 0.0001933697093954517,
+   "items": [
+    {
+     "item": "4 HR Time Candy",
+     "perLaunch": 0.0001933697093954517
+    }
+   ]
+  },
+  {
+   "id": "a23",
+   "picture": 24,
+   "perLaunch": 0.0001763607588618635,
+   "items": [
+    {
+     "item": "Quality Obol Stack",
+     "perLaunch": 0.0001763607588618635
+    }
+   ]
+  },
+  {
+   "id": "a13",
+   "picture": 14,
+   "perLaunch": 7.05443035447454e-05,
+   "items": [
+    {
+     "item": "12 HR Time Candy",
+     "perLaunch": 7.05443035447454e-05
+    }
+   ]
+  },
+  {
+   "id": "a24",
+   "picture": 25,
+   "perLaunch": 5.817754051315086e-05,
+   "items": [
+    {
+     "item": "Marvelous Obol Stack",
+     "perLaunch": 5.817754051315086e-05
+    }
+   ]
+  },
+  {
+   "id": "a25",
+   "picture": 26,
+   "perLaunch": 5.817754051315086e-05,
+   "items": [
+    {
+     "item": "Large Experience Balloon",
+     "perLaunch": 5.817754051315086e-05
+    }
+   ]
+  },
+  {
+   "id": "a14",
+   "picture": 15,
+   "perLaunch": 5.090534794900701e-05,
+   "items": [
+    {
+     "item": "72 HR Time Candy",
+     "perLaunch": 5.090534794900701e-05
+    }
+   ]
+  },
+  {
+   "id": "a26",
+   "picture": 27,
+   "perLaunch": 2.1816577692431593e-05,
+   "items": [
+    {
+     "item": "Ancient Card Pack",
+     "perLaunch": 1.4544385128287729e-05
+    },
+    {
+     "item": "Eternal Card Pack",
+     "perLaunch": 7.2721925641438645e-06
+    }
+   ]
+  },
+  {
+   "id": "a19",
+   "picture": 20,
+   "perLaunch": 1.933697093954517e-05,
+   "items": [
+    {
+     "item": "Arcade Ball Stamp",
+     "perLaunch": 1.5469576751636136e-06
+    },
+    {
+     "item": "Gold Ball Stamp",
+     "perLaunch": 3.558002652876312e-06
+    },
+    {
+     "item": "Ball Timer Stamp",
+     "perLaunch": 1.4232010611505246e-05
+    }
+   ]
+  },
+  {
+   "id": "a22",
+   "picture": 23,
+   "perLaunch": 1.4544385128287715e-05,
+   "items": [
+    {
+     "item": "The Red Boaty",
+     "perLaunch": 1.4544385128287715e-05
+    }
+   ]
+  }
+ ],
+ "reducedCosts": [
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  9210.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  19472.0,
+  33121.0,
+  19472.0,
+  19472.0,
+  33121.0,
+  126443.0,
+  126443.0,
+  126443.0,
+  126443.0,
+  126443.0,
+  19472.0,
+  19472.0,
+  83683.0,
+  83683.0,
+  83683.0,
+  83683.0,
+  83683.0,
+  83683.0,
+  83683.0,
+  83683.0,
+  170991.0,
+  170991.0,
+  170991.0
  ]
 }

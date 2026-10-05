@@ -399,5 +399,47 @@
    "text": "Get at least 100 Killroy kills on ALL monsters in World 1 through 6, as shown in Killroy Prime in Rift",
    "reward": "All Research Grid bonuses are +1% bigger"
   }
+ ],
+ "bar": [
+  {
+   "upgrades": 1,
+   "fill": 163.2
+  },
+  {
+   "upgrades": 2,
+   "fill": 208.07999999999998
+  },
+  {
+   "upgrades": 3,
+   "fill": 254.68992000000003
+  },
+  {
+   "upgrades": 4,
+   "fill": 303.0810048
+  },
+  {
+   "upgrades": 5,
+   "fill": 353.30585702400003
+  },
+  {
+   "upgrades": 6,
+   "fill": 405.41847093504003
+  },
+  {
+   "upgrades": 7,
+   "fill": 459.474267059712
+  },
+  {
+   "upgrades": 8,
+   "fill": 515.530127640997
+  },
+  {
+   "upgrades": 9,
+   "fill": 573.6444329387093
+  },
+  {
+   "upgrades": 10,
+   "fill": 633.8770983972738
+  }
  ]
 }

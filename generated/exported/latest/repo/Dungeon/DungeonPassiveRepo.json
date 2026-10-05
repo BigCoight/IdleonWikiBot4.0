@@ -5,50 +5,50 @@
       {
         "effect": "Max HP",
         "scaling": {"func": "add", "x1": 1, "x2": 0},
-        "stat": "",
-        "levelUpText": "maxHp"
+        "unit": "",
+        "statKey": "maxHp"
       },
       {
         "effect": "Max MP",
         "scaling": {"func": "add", "x1": 1, "x2": 0},
-        "stat": "",
-        "levelUpText": "maxMp"
+        "unit": "",
+        "statKey": "maxMp"
       },
       {
         "effect": "Base Damage",
         "scaling": {"func": "decay", "x1": 100, "x2": 100},
-        "stat": "",
-        "levelUpText": "baseDmg"
+        "unit": "",
+        "statKey": "baseDmg"
       },
       {
         "effect": "Total Dmg",
         "scaling": {"func": "decay", "x1": 250, "x2": 100},
-        "stat": "%",
-        "levelUpText": "pctDmg"
+        "unit": "%",
+        "statKey": "pctDmg"
       },
       {
         "effect": "Crit Chance",
         "scaling": {"func": "decay", "x1": 50, "x2": 100},
-        "stat": "%",
-        "levelUpText": "critChance"
+        "unit": "%",
+        "statKey": "critChance"
       },
       {
         "effect": "Move Speed",
         "scaling": {"func": "decay", "x1": 70, "x2": 100},
-        "stat": "%",
-        "levelUpText": "MoveSpeed"
+        "unit": "%",
+        "statKey": "MoveSpeed"
       },
       {
         "effect": "Block Chance",
         "scaling": {"func": "decay", "x1": 50, "x2": 100},
-        "stat": "%",
-        "levelUpText": "BlockChance"
+        "unit": "%",
+        "statKey": "BlockChance"
       },
       {
         "effect": "Drop Rarity",
         "scaling": {"func": "decay", "x1": 150, "x2": 100},
-        "stat": "%",
-        "levelUpText": "DropRarity"
+        "unit": "%",
+        "statKey": "DropRarity"
       }
     ]
   },
@@ -58,50 +58,50 @@
       {
         "effect": "Weapon Power",
         "scaling": {"func": "decay", "x1": 50, "x2": 80},
-        "stat": "",
-        "levelUpText": "WepPow"
+        "unit": "",
+        "statKey": "WepPow"
       },
       {
         "effect": "Talent Pts",
         "scaling": {"func": "add", "x1": 1, "x2": 0},
-        "stat": "",
-        "levelUpText": "TalPtAll"
+        "unit": "",
+        "statKey": "TalPtAll"
       },
       {
         "effect": "Class Exp",
         "scaling": {"func": "decay", "x1": 45, "x2": 100},
-        "stat": "%",
-        "levelUpText": "EXP"
+        "unit": "%",
+        "statKey": "EXP"
       },
       {
         "effect": "Skilling Exp",
         "scaling": {"func": "decay", "x1": 90, "x2": 100},
-        "stat": "%",
-        "levelUpText": "skillEXP"
+        "unit": "%",
+        "statKey": "skillEXP"
       },
       {
         "effect": "Monster Cash",
         "scaling": {"func": "decay", "x1": 75, "x2": 100},
-        "stat": "%",
-        "levelUpText": "MonsterCash"
+        "unit": "%",
+        "statKey": "MonsterCash"
       },
       {
         "effect": "Accuracy",
         "scaling": {"func": "add", "x1": 1, "x2": 0},
-        "stat": "%",
-        "levelUpText": "Acc"
+        "unit": "%",
+        "statKey": "Acc"
       },
       {
         "effect": "Defence",
         "scaling": {"func": "add", "x1": 1, "x2": 0},
-        "stat": "%",
-        "levelUpText": "Def"
+        "unit": "%",
+        "statKey": "Def"
       },
       {
         "effect": "AFK Gains",
         "scaling": {"func": "decay", "x1": 10, "x2": 50},
-        "stat": "%",
-        "levelUpText": "AFKgains"
+        "unit": "%",
+        "statKey": "AFKgains"
       }
     ]
   }

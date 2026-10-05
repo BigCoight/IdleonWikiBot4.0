@@ -1,0 +1,6503 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.22",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "sets": [
+  "Blunder Hills",
+  "Yum Yum Desert",
+  "Easy Resources",
+  "Medium Resources",
+  "Frostbite Tundra",
+  "Hard Resources",
+  "Hyperion Nebula",
+  "Smolderin' Plateau",
+  "Spirited Valley",
+  "Shimmerfin Deep",
+  "Dungeons",
+  "Bosses",
+  "Event"
+ ],
+ "packs": [
+  {
+   "pack": "CardPack1",
+   "name": "Newbie Card Pack",
+   "passes": 3,
+   "rolls": [
+    {
+     "passes": [
+      0,
+      1,
+      2
+     ],
+     "cards": [
+      {
+       "card": "Wood Mushroom Card",
+       "item": "CardsA16",
+       "chance": 0.03503125,
+       "set": "Blunder Hills",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.5
+        },
+        {
+         "cards": 11.0,
+         "share": 0.35
+        },
+        {
+         "cards": 41.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Green Mushroom Card",
+       "item": "CardsA0",
+       "chance": 0.03503125,
+       "set": "Blunder Hills",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.5
+        },
+        {
+         "cards": 6.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 21.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Red Mushroom Card",
+       "item": "CardsA1",
+       "chance": 0.03503125,
+       "set": "Blunder Hills",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.5
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 41.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Frog Card",
+       "item": "CardsA2",
+       "chance": 0.03503125,
+       "set": "Blunder Hills",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.5
+        },
+        {
+         "cards": 7.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 25.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Bored Bean Card",
+       "item": "CardsA3",
+       "chance": 0.03503125,
+       "set": "Blunder Hills",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.5
+        },
+        {
+         "cards": 8.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 29.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Slime Card",
+       "item": "CardsA4",
+       "chance": 0.03503125,
+       "set": "Blunder Hills",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.5
+        },
+        {
+         "cards": 9.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 33.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Baby Boa Card",
+       "item": "CardsA5",
+       "chance": 0.03503125,
+       "set": "Blunder Hills",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.5
+        },
+        {
+         "cards": 10.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 37.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Carrotman Card",
+       "item": "CardsA6",
+       "chance": 0.03503125,
+       "set": "Blunder Hills",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.5
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 41.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Glublin Card",
+       "item": "CardsA7",
+       "chance": 0.03503125,
+       "set": "Blunder Hills",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.5
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 41.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Wode Board Card",
+       "item": "CardsA8",
+       "chance": 0.03503125,
+       "set": "Blunder Hills",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.5
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 41.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Gigafrog Card",
+       "item": "CardsA9",
+       "chance": 0.03503125,
+       "set": "Blunder Hills",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.5
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 41.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Poop Card",
+       "item": "CardsA10",
+       "chance": 0.03503125,
+       "set": "Blunder Hills",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.5
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 41.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Rat Card",
+       "item": "CardsA11",
+       "chance": 0.03503125,
+       "set": "Blunder Hills",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.5
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 41.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Walking Stick Card",
+       "item": "CardsA12",
+       "chance": 0.03503125,
+       "set": "Blunder Hills",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.5
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 41.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Nutto Card",
+       "item": "CardsA13",
+       "chance": 0.03503125,
+       "set": "Blunder Hills",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.5
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 41.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Crystal Carrot Card",
+       "item": "CardsA14",
+       "chance": 0.03503125,
+       "set": "Blunder Hills",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.5
+        },
+        {
+         "cards": 4.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 13.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Copper Ore Card",
+       "item": "CardsC1",
+       "chance": 0.029291666666666667,
+       "set": "Easy Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.49999999999999994
+        },
+        {
+         "cards": 11.0,
+         "share": 0.35
+        },
+        {
+         "cards": 41.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Iron Ore Card",
+       "item": "CardsC2",
+       "chance": 0.029291666666666667,
+       "set": "Easy Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.49999999999999994
+        },
+        {
+         "cards": 11.0,
+         "share": 0.35
+        },
+        {
+         "cards": 41.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Gold Ore Card",
+       "item": "CardsC3",
+       "chance": 0.029291666666666667,
+       "set": "Easy Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.49999999999999994
+        },
+        {
+         "cards": 11.0,
+         "share": 0.35
+        },
+        {
+         "cards": 41.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Oak Logs Card",
+       "item": "CardsC4",
+       "chance": 0.029291666666666667,
+       "set": "Easy Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.49999999999999994
+        },
+        {
+         "cards": 11.0,
+         "share": 0.35
+        },
+        {
+         "cards": 41.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Bleach Logs Card",
+       "item": "CardsC5",
+       "chance": 0.029291666666666667,
+       "set": "Easy Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.49999999999999994
+        },
+        {
+         "cards": 11.0,
+         "share": 0.35
+        },
+        {
+         "cards": 41.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Jungle Logs Card",
+       "item": "CardsC6",
+       "chance": 0.029291666666666667,
+       "set": "Easy Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.49999999999999994
+        },
+        {
+         "cards": 11.0,
+         "share": 0.35
+        },
+        {
+         "cards": 41.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Forest Fibres Card",
+       "item": "CardsC7",
+       "chance": 0.029291666666666667,
+       "set": "Easy Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.49999999999999994
+        },
+        {
+         "cards": 11.0,
+         "share": 0.35
+        },
+        {
+         "cards": 41.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Goldfish Card",
+       "item": "CardsC8",
+       "chance": 0.029291666666666667,
+       "set": "Easy Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.49999999999999994
+        },
+        {
+         "cards": 11.0,
+         "share": 0.35
+        },
+        {
+         "cards": 41.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Hermit Can Card",
+       "item": "CardsC9",
+       "chance": 0.029291666666666667,
+       "set": "Easy Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.49999999999999994
+        },
+        {
+         "cards": 11.0,
+         "share": 0.35
+        },
+        {
+         "cards": 41.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Jellyfish Card",
+       "item": "CardsC10",
+       "chance": 0.029291666666666667,
+       "set": "Easy Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.49999999999999994
+        },
+        {
+         "cards": 11.0,
+         "share": 0.35
+        },
+        {
+         "cards": 41.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Fly Card",
+       "item": "CardsC11",
+       "chance": 0.029291666666666667,
+       "set": "Easy Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.49999999999999994
+        },
+        {
+         "cards": 11.0,
+         "share": 0.35
+        },
+        {
+         "cards": 41.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Butterfly Card",
+       "item": "CardsC12",
+       "chance": 0.029291666666666667,
+       "set": "Easy Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.49999999999999994
+        },
+        {
+         "cards": 11.0,
+         "share": 0.35
+        },
+        {
+         "cards": 41.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Fire Forge Card",
+       "item": "CardsC16",
+       "chance": 0.03799999999999999,
+       "set": "Easy Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.5000000000000001
+        },
+        {
+         "cards": 11.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 41.0,
+         "share": 0.15000000000000005
+        }
+       ]
+      },
+      {
+       "card": "Radiant Amarok Card",
+       "item": "CardsZ14",
+       "chance": 0.004500000000000004,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.5
+        },
+        {
+         "cards": 11.0,
+         "share": 0.35
+        },
+        {
+         "cards": 41.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Baba Yaga Card",
+       "item": "CardsZ0",
+       "chance": 0.015000000000000013,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.5
+        },
+        {
+         "cards": 2.5,
+         "share": 0.35
+        },
+        {
+         "cards": 7.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Dr Defecaus Card",
+       "item": "CardsZ1",
+       "chance": 0.017500000000000016,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.5
+        },
+        {
+         "cards": 2.5,
+         "share": 0.35
+        },
+        {
+         "cards": 7.0,
+         "share": 0.15
+        }
+       ]
+      },
+      {
+       "card": "Amarok Card",
+       "item": "CardsZ2",
+       "chance": 0.013000000000000012,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.5
+        },
+        {
+         "cards": 2.5,
+         "share": 0.35
+        },
+        {
+         "cards": 7.0,
+         "share": 0.15
+        }
+       ]
+      }
+     ],
+     "dependsOn": [
+      "the Amarok Card's level",
+      "the Chaotic Amarok Card's level",
+      "the Radiant Amarok Card's level"
+     ]
+    }
+   ]
+  },
+  {
+   "pack": "CardPack2",
+   "name": "Ancient Card Pack",
+   "passes": 4,
+   "rolls": [
+    {
+     "passes": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "cards": [
+      {
+       "card": "Sandy Pot Card",
+       "item": "CardsB1",
+       "chance": 0.027438461538461537,
+       "set": "Yum Yum Desert",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26000000000000006
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3
+        },
+        {
+         "cards": 41.0,
+         "share": 0.2700000000000001
+        },
+        {
+         "cards": 91.0,
+         "share": 0.17
+        }
+       ]
+      },
+      {
+       "card": "Mimic Card",
+       "item": "CardsB2",
+       "chance": 0.027438461538461537,
+       "set": "Yum Yum Desert",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26000000000000006
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3
+        },
+        {
+         "cards": 41.0,
+         "share": 0.2700000000000001
+        },
+        {
+         "cards": 91.0,
+         "share": 0.17
+        }
+       ]
+      },
+      {
+       "card": "Crabcake Card",
+       "item": "CardsB3",
+       "chance": 0.027438461538461537,
+       "set": "Yum Yum Desert",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26000000000000006
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3
+        },
+        {
+         "cards": 41.0,
+         "share": 0.2700000000000001
+        },
+        {
+         "cards": 91.0,
+         "share": 0.17
+        }
+       ]
+      },
+      {
+       "card": "Mafioso Card",
+       "item": "CardsB4",
+       "chance": 0.027438461538461537,
+       "set": "Yum Yum Desert",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26000000000000006
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3
+        },
+        {
+         "cards": 41.0,
+         "share": 0.2700000000000001
+        },
+        {
+         "cards": 91.0,
+         "share": 0.17
+        }
+       ]
+      },
+      {
+       "card": "Sand Castle Card",
+       "item": "CardsB5",
+       "chance": 0.027438461538461537,
+       "set": "Yum Yum Desert",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26000000000000006
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3
+        },
+        {
+         "cards": 41.0,
+         "share": 0.2700000000000001
+        },
+        {
+         "cards": 91.0,
+         "share": 0.17
+        }
+       ]
+      },
+      {
+       "card": "Pincermin Card",
+       "item": "CardsB6",
+       "chance": 0.027438461538461537,
+       "set": "Yum Yum Desert",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26000000000000006
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3
+        },
+        {
+         "cards": 41.0,
+         "share": 0.2700000000000001
+        },
+        {
+         "cards": 91.0,
+         "share": 0.17
+        }
+       ]
+      },
+      {
+       "card": "Mashed Potato Card",
+       "item": "CardsB7",
+       "chance": 0.027438461538461537,
+       "set": "Yum Yum Desert",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26000000000000006
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3
+        },
+        {
+         "cards": 41.0,
+         "share": 0.2700000000000001
+        },
+        {
+         "cards": 91.0,
+         "share": 0.17
+        }
+       ]
+      },
+      {
+       "card": "Tyson Card",
+       "item": "CardsB8",
+       "chance": 0.027438461538461537,
+       "set": "Yum Yum Desert",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26000000000000006
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3
+        },
+        {
+         "cards": 41.0,
+         "share": 0.2700000000000001
+        },
+        {
+         "cards": 91.0,
+         "share": 0.17
+        }
+       ]
+      },
+      {
+       "card": "Moonmoon Card",
+       "item": "CardsB9",
+       "chance": 0.027438461538461537,
+       "set": "Yum Yum Desert",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26000000000000006
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3
+        },
+        {
+         "cards": 41.0,
+         "share": 0.2700000000000001
+        },
+        {
+         "cards": 91.0,
+         "share": 0.17
+        }
+       ]
+      },
+      {
+       "card": "Sand Giant Card",
+       "item": "CardsB10",
+       "chance": 0.027438461538461537,
+       "set": "Yum Yum Desert",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26000000000000006
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3
+        },
+        {
+         "cards": 41.0,
+         "share": 0.2700000000000001
+        },
+        {
+         "cards": 91.0,
+         "share": 0.17
+        }
+       ]
+      },
+      {
+       "card": "Snelbie Card",
+       "item": "CardsB11",
+       "chance": 0.027438461538461537,
+       "set": "Yum Yum Desert",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26000000000000006
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3
+        },
+        {
+         "cards": 41.0,
+         "share": 0.2700000000000001
+        },
+        {
+         "cards": 91.0,
+         "share": 0.17
+        }
+       ]
+      },
+      {
+       "card": "Dig Doug Card",
+       "item": "CardsB12",
+       "chance": 0.027438461538461537,
+       "set": "Yum Yum Desert",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26000000000000006
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3
+        },
+        {
+         "cards": 41.0,
+         "share": 0.2700000000000001
+        },
+        {
+         "cards": 91.0,
+         "share": 0.17
+        }
+       ]
+      },
+      {
+       "card": "Crystal Crabal Card",
+       "item": "CardsB13",
+       "chance": 0.027438461538461537,
+       "set": "Yum Yum Desert",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26000000000000006
+        },
+        {
+         "cards": 4.0,
+         "share": 0.3
+        },
+        {
+         "cards": 13.0,
+         "share": 0.2700000000000001
+        },
+        {
+         "cards": 28.0,
+         "share": 0.17
+        }
+       ]
+      },
+      {
+       "card": "Dementia Ore Card",
+       "item": "CardsD1",
+       "chance": 0.045797402597402594,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26000000000000006
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3
+        },
+        {
+         "cards": 41.0,
+         "share": 0.2700000000000001
+        },
+        {
+         "cards": 91.0,
+         "share": 0.17000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Platinum Ore Card",
+       "item": "CardsD2",
+       "chance": 0.045797402597402594,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26000000000000006
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3
+        },
+        {
+         "cards": 41.0,
+         "share": 0.2700000000000001
+        },
+        {
+         "cards": 91.0,
+         "share": 0.17000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Void Ore Card",
+       "item": "CardsD3",
+       "chance": 0.045797402597402594,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26000000000000006
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3
+        },
+        {
+         "cards": 41.0,
+         "share": 0.2700000000000001
+        },
+        {
+         "cards": 91.0,
+         "share": 0.17000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Potty Rolls Card",
+       "item": "CardsD5",
+       "chance": 0.03434805194805195,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26000000000000006
+        },
+        {
+         "cards": 11.0,
+         "share": 0.29999999999999993
+        },
+        {
+         "cards": 41.0,
+         "share": 0.2700000000000001
+        },
+        {
+         "cards": 91.0,
+         "share": 0.17000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Veiny Logs Card",
+       "item": "CardsD6",
+       "chance": 0.03434805194805195,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26000000000000006
+        },
+        {
+         "cards": 11.0,
+         "share": 0.29999999999999993
+        },
+        {
+         "cards": 41.0,
+         "share": 0.2700000000000001
+        },
+        {
+         "cards": 91.0,
+         "share": 0.17000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Tropilogs Card",
+       "item": "CardsD7",
+       "chance": 0.03434805194805195,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26000000000000006
+        },
+        {
+         "cards": 11.0,
+         "share": 0.29999999999999993
+        },
+        {
+         "cards": 41.0,
+         "share": 0.2700000000000001
+        },
+        {
+         "cards": 91.0,
+         "share": 0.17000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Fruitfly Card",
+       "item": "CardsD9",
+       "chance": 0.030054545454545452,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26000000000000006
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3
+        },
+        {
+         "cards": 41.0,
+         "share": 0.2700000000000001
+        },
+        {
+         "cards": 91.0,
+         "share": 0.17000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Sentient Cereal Card",
+       "item": "CardsD10",
+       "chance": 0.030054545454545452,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26000000000000006
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3
+        },
+        {
+         "cards": 41.0,
+         "share": 0.2700000000000001
+        },
+        {
+         "cards": 91.0,
+         "share": 0.17000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Bloach Card",
+       "item": "CardsD11",
+       "chance": 0.030054545454545452,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26000000000000006
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3
+        },
+        {
+         "cards": 41.0,
+         "share": 0.2700000000000001
+        },
+        {
+         "cards": 91.0,
+         "share": 0.17000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Cinder Forge Card",
+       "item": "CardsD16",
+       "chance": 0.030449999999999998,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26
+        },
+        {
+         "cards": 11.0,
+         "share": 0.3
+        },
+        {
+         "cards": 41.0,
+         "share": 0.27
+        },
+        {
+         "cards": 91.0,
+         "share": 0.17000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Forest Soul Card",
+       "item": "CardsD17",
+       "chance": 0.030449999999999998,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26
+        },
+        {
+         "cards": 4.0,
+         "share": 0.3
+        },
+        {
+         "cards": 13.0,
+         "share": 0.27
+        },
+        {
+         "cards": 28.0,
+         "share": 0.17000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Dune Soul Card",
+       "item": "CardsD18",
+       "chance": 0.030449999999999998,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26
+        },
+        {
+         "cards": 4.0,
+         "share": 0.3
+        },
+        {
+         "cards": 13.0,
+         "share": 0.27
+        },
+        {
+         "cards": 28.0,
+         "share": 0.17000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Froge Card",
+       "item": "CardsD19",
+       "chance": 0.030449999999999998,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26
+        },
+        {
+         "cards": 5.0,
+         "share": 0.3
+        },
+        {
+         "cards": 17.0,
+         "share": 0.27
+        },
+        {
+         "cards": 37.0,
+         "share": 0.17000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Crabbo Card",
+       "item": "CardsD20",
+       "chance": 0.030449999999999998,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26
+        },
+        {
+         "cards": 5.0,
+         "share": 0.3
+        },
+        {
+         "cards": 17.0,
+         "share": 0.27
+        },
+        {
+         "cards": 37.0,
+         "share": 0.17000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Scorpie Card",
+       "item": "CardsD21",
+       "chance": 0.030449999999999998,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26
+        },
+        {
+         "cards": 5.0,
+         "share": 0.3
+        },
+        {
+         "cards": 17.0,
+         "share": 0.27
+        },
+        {
+         "cards": 37.0,
+         "share": 0.17000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Gilded Efaunt Card",
+       "item": "CardsZ15",
+       "chance": 0.005200000000000001,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26
+        },
+        {
+         "cards": 12.0,
+         "share": 0.3
+        },
+        {
+         "cards": 45.0,
+         "share": 0.26999999999999996
+        },
+        {
+         "cards": 100.0,
+         "share": 0.17
+        }
+       ]
+      },
+      {
+       "card": "Boop Card",
+       "item": "CardsA15",
+       "chance": 0.006500000000000001,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26
+        },
+        {
+         "cards": 2.0,
+         "share": 0.29999999999999993
+        },
+        {
+         "cards": 5.0,
+         "share": 0.27
+        },
+        {
+         "cards": 10.0,
+         "share": 0.16999999999999998
+        }
+       ]
+      },
+      {
+       "card": "Baba Yaga Card",
+       "item": "CardsZ0",
+       "chance": 0.019499999999999997,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26000000000000006
+        },
+        {
+         "cards": 2.5,
+         "share": 0.30000000000000004
+        },
+        {
+         "cards": 7.0,
+         "share": 0.2700000000000001
+        },
+        {
+         "cards": 14.5,
+         "share": 0.17000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Dr Defecaus Card",
+       "item": "CardsZ1",
+       "chance": 0.028600000000000004,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26
+        },
+        {
+         "cards": 2.5,
+         "share": 0.3
+        },
+        {
+         "cards": 7.0,
+         "share": 0.26999999999999996
+        },
+        {
+         "cards": 14.5,
+         "share": 0.17
+        }
+       ]
+      },
+      {
+       "card": "Amarok Card",
+       "item": "CardsZ2",
+       "chance": 0.024700000000000003,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.25999999999999995
+        },
+        {
+         "cards": 2.5,
+         "share": 0.29999999999999993
+        },
+        {
+         "cards": 7.0,
+         "share": 0.27
+        },
+        {
+         "cards": 14.5,
+         "share": 0.16999999999999998
+        }
+       ]
+      },
+      {
+       "card": "Chaotic Amarok Card",
+       "item": "CardsZ4",
+       "chance": 0.0091,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.26
+        },
+        {
+         "cards": 2.5,
+         "share": 0.3
+        },
+        {
+         "cards": 7.0,
+         "share": 0.27
+        },
+        {
+         "cards": 14.5,
+         "share": 0.17000000000000004
+        }
+       ]
+      },
+      {
+       "card": "King Doot Card",
+       "item": "CardsZ6",
+       "chance": 0.006066666666666667,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.25999999999999995
+        },
+        {
+         "cards": 2.5,
+         "share": 0.3
+        },
+        {
+         "cards": 7.0,
+         "share": 0.27
+        },
+        {
+         "cards": 14.5,
+         "share": 0.17
+        }
+       ]
+      },
+      {
+       "card": "Biggie Hours Card",
+       "item": "CardsZ5",
+       "chance": 0.012133333333333336,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.25999999999999995
+        },
+        {
+         "cards": 2.5,
+         "share": 0.3
+        },
+        {
+         "cards": 7.0,
+         "share": 0.27
+        },
+        {
+         "cards": 14.5,
+         "share": 0.17000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Chaotic Efaunt Card",
+       "item": "CardsZ7",
+       "chance": 0.006066666666666667,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.25999999999999995
+        },
+        {
+         "cards": 2.5,
+         "share": 0.3
+        },
+        {
+         "cards": 7.0,
+         "share": 0.27
+        },
+        {
+         "cards": 14.5,
+         "share": 0.17
+        }
+       ]
+      },
+      {
+       "card": "Efaunt Card",
+       "item": "CardsZ3",
+       "chance": 0.012133333333333336,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.25999999999999995
+        },
+        {
+         "cards": 2.5,
+         "share": 0.3
+        },
+        {
+         "cards": 7.0,
+         "share": 0.27
+        },
+        {
+         "cards": 14.5,
+         "share": 0.17000000000000004
+        }
+       ]
+      }
+     ],
+     "dependsOn": [
+      "the Chaotic Efaunt Card's level",
+      "the Efaunt Card's level",
+      "the Gilded Efaunt Card's level"
+     ]
+    }
+   ]
+  },
+  {
+   "pack": "CardPack3",
+   "name": "Eternal Card Pack",
+   "passes": 4,
+   "rolls": [
+    {
+     "passes": [
+      0,
+      1,
+      2
+     ],
+     "cards": [
+      {
+       "card": "Sheepie Card",
+       "item": "CardsE0",
+       "chance": 0.034312499999999996,
+       "set": "Frostbite Tundra",
+       "given": [
+        {
+         "cards": 12.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 45.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 100.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Frost Flake Card",
+       "item": "CardsE1",
+       "chance": 0.034312499999999996,
+       "set": "Frostbite Tundra",
+       "given": [
+        {
+         "cards": 13.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 49.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 109.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Sir Stache Card",
+       "item": "CardsE2",
+       "chance": 0.034312499999999996,
+       "set": "Frostbite Tundra",
+       "given": [
+        {
+         "cards": 14.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 53.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 118.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Bloque Card",
+       "item": "CardsE3",
+       "chance": 0.034312499999999996,
+       "set": "Frostbite Tundra",
+       "given": [
+        {
+         "cards": 15.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 57.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 127.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Mamooth Card",
+       "item": "CardsE4",
+       "chance": 0.034312499999999996,
+       "set": "Frostbite Tundra",
+       "given": [
+        {
+         "cards": 16.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 61.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 136.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Snowman Card",
+       "item": "CardsE5",
+       "chance": 0.034312499999999996,
+       "set": "Frostbite Tundra",
+       "given": [
+        {
+         "cards": 16.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 61.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 136.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Penguin Card",
+       "item": "CardsE6",
+       "chance": 0.034312499999999996,
+       "set": "Frostbite Tundra",
+       "given": [
+        {
+         "cards": 16.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 61.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 136.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Thermister Card",
+       "item": "CardsE7",
+       "chance": 0.034312499999999996,
+       "set": "Frostbite Tundra",
+       "given": [
+        {
+         "cards": 16.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 61.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 136.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Quenchie Card",
+       "item": "CardsE8",
+       "chance": 0.034312499999999996,
+       "set": "Frostbite Tundra",
+       "given": [
+        {
+         "cards": 18.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 69.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 154.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Cryosnake Card",
+       "item": "CardsE9",
+       "chance": 0.034312499999999996,
+       "set": "Frostbite Tundra",
+       "given": [
+        {
+         "cards": 18.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 69.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 154.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Bop Box Card",
+       "item": "CardsE10",
+       "chance": 0.034312499999999996,
+       "set": "Frostbite Tundra",
+       "given": [
+        {
+         "cards": 18.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 69.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 154.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Neyeptune Card",
+       "item": "CardsE11",
+       "chance": 0.034312499999999996,
+       "set": "Frostbite Tundra",
+       "given": [
+        {
+         "cards": 18.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 69.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 154.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Xylobone Card",
+       "item": "CardsE12",
+       "chance": 0.034312499999999996,
+       "set": "Frostbite Tundra",
+       "given": [
+        {
+         "cards": 16.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 61.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 136.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Bloodbone Card",
+       "item": "CardsE13",
+       "chance": 0.034312499999999996,
+       "set": "Frostbite Tundra",
+       "given": [
+        {
+         "cards": 16.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 61.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 136.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Dedotated Ram Card",
+       "item": "CardsE14",
+       "chance": 0.034312499999999996,
+       "set": "Frostbite Tundra",
+       "given": [
+        {
+         "cards": 21.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 81.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 181.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Crystal Cattle Card",
+       "item": "CardsE15",
+       "chance": 0.034312499999999996,
+       "set": "Frostbite Tundra",
+       "given": [
+        {
+         "cards": 11.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 41.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 91.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Lustre Ore Card",
+       "item": "CardsD4",
+       "chance": 0.027,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 11.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 41.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 91.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Tundra Logs Card",
+       "item": "CardsD8",
+       "chance": 0.027,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 11.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 41.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 91.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Wispy Lumber Card",
+       "item": "CardsF2",
+       "chance": 0.02772,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 11.0,
+         "share": 0.29
+        },
+        {
+         "cards": 41.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 91.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Rooted Soul Card",
+       "item": "CardsF3",
+       "chance": 0.02772,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 4.0,
+         "share": 0.29
+        },
+        {
+         "cards": 13.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 28.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Mousey Card",
+       "item": "CardsF4",
+       "chance": 0.02772,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 5.0,
+         "share": 0.29
+        },
+        {
+         "cards": 17.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 37.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Owlio Card",
+       "item": "CardsF5",
+       "chance": 0.02772,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 5.0,
+         "share": 0.29
+        },
+        {
+         "cards": 17.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 37.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Pingy Card",
+       "item": "CardsF6",
+       "chance": 0.02772,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 6.0,
+         "share": 0.29
+        },
+        {
+         "cards": 21.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 46.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Bunny Card",
+       "item": "CardsF7",
+       "chance": 0.02772,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 7.0,
+         "share": 0.29
+        },
+        {
+         "cards": 25.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 55.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Mosquisnow Card",
+       "item": "CardsF8",
+       "chance": 0.02772,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 11.0,
+         "share": 0.29
+        },
+        {
+         "cards": 41.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 91.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Flycicle Card",
+       "item": "CardsF9",
+       "chance": 0.02772,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 11.0,
+         "share": 0.29
+        },
+        {
+         "cards": 41.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 91.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Frigid Soul Card",
+       "item": "CardsF10",
+       "chance": 0.02772,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 5.0,
+         "share": 0.29
+        },
+        {
+         "cards": 17.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 37.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Dung Beat Card",
+       "item": "CardsF17",
+       "chance": 0.023760000000000003,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 8.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 29.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 64.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Honker Card",
+       "item": "CardsF18",
+       "chance": 0.023760000000000003,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 10.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 37.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 82.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Blighted Chizoar Card",
+       "item": "CardsZ16",
+       "chance": 0.0019801980198019794,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 13.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 49.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 109.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Boop Card",
+       "item": "CardsA15",
+       "chance": 0.0019801980198019794,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 5.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 10.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Baba Yaga Card",
+       "item": "CardsZ0",
+       "chance": 0.0019801980198019794,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 7.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 14.5,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Dr Defecaus Card",
+       "item": "CardsZ1",
+       "chance": 0.0029702970297029695,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.35
+        },
+        {
+         "cards": 14.5,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Amarok Card",
+       "item": "CardsZ2",
+       "chance": 0.004950495049504949,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.35
+        },
+        {
+         "cards": 14.5,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Efaunt Card",
+       "item": "CardsZ3",
+       "chance": 0.003960396039603959,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 7.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 14.5,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Chaotic Amarok Card",
+       "item": "CardsZ4",
+       "chance": 0.008910891089108908,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.35
+        },
+        {
+         "cards": 14.5,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Biggie Hours Card",
+       "item": "CardsZ5",
+       "chance": 0.017821782178217817,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.35
+        },
+        {
+         "cards": 14.5,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "King Doot Card",
+       "item": "CardsZ6",
+       "chance": 0.018811881188118804,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.35
+        },
+        {
+         "cards": 14.5,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Dilapidated Slush Card",
+       "item": "CardsZ12",
+       "chance": 0.006930693069306929,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 6.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 21.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 46.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Chaotic Efaunt Card",
+       "item": "CardsZ7",
+       "chance": 0.011881188118811878,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.35
+        },
+        {
+         "cards": 14.5,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Chizoar Card",
+       "item": "CardsZ8",
+       "chance": 0.010891089108910889,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.35
+        },
+        {
+         "cards": 14.5,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Chaotic Chizoar Card",
+       "item": "CardsZ9",
+       "chance": 0.006930693069306929,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 7.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 14.5,
+         "share": 0.36000000000000004
+        }
+       ]
+      }
+     ],
+     "dependsOn": [
+      "the Blighted Chizoar Card's level",
+      "the Chaotic Chizoar Card's level",
+      "the Chizoar Card's level"
+     ]
+    },
+    {
+     "passes": [
+      3
+     ],
+     "cards": [
+      {
+       "card": "Blighted Chizoar Card",
+       "item": "CardsZ16",
+       "chance": 0.019801980198019802,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 13.0,
+         "share": 0.29
+        },
+        {
+         "cards": 49.0,
+         "share": 0.35
+        },
+        {
+         "cards": 109.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Boop Card",
+       "item": "CardsA15",
+       "chance": 0.019801980198019802,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.0,
+         "share": 0.29
+        },
+        {
+         "cards": 5.0,
+         "share": 0.35
+        },
+        {
+         "cards": 10.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Baba Yaga Card",
+       "item": "CardsZ0",
+       "chance": 0.019801980198019802,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.35
+        },
+        {
+         "cards": 14.5,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Dr Defecaus Card",
+       "item": "CardsZ1",
+       "chance": 0.0297029702970297,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.35
+        },
+        {
+         "cards": 14.5,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Amarok Card",
+       "item": "CardsZ2",
+       "chance": 0.04950495049504951,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 14.5,
+         "share": 0.35999999999999993
+        }
+       ]
+      },
+      {
+       "card": "Efaunt Card",
+       "item": "CardsZ3",
+       "chance": 0.039603960396039604,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.35
+        },
+        {
+         "cards": 14.5,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Chaotic Amarok Card",
+       "item": "CardsZ4",
+       "chance": 0.08910891089108912,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 14.5,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Biggie Hours Card",
+       "item": "CardsZ5",
+       "chance": 0.17821782178217824,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 14.5,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "King Doot Card",
+       "item": "CardsZ6",
+       "chance": 0.18811881188118812,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 14.5,
+         "share": 0.35999999999999993
+        }
+       ]
+      },
+      {
+       "card": "Dilapidated Slush Card",
+       "item": "CardsZ12",
+       "chance": 0.06930693069306933,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 6.0,
+         "share": 0.2899999999999999
+        },
+        {
+         "cards": 21.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 46.0,
+         "share": 0.35999999999999993
+        }
+       ]
+      },
+      {
+       "card": "Chaotic Efaunt Card",
+       "item": "CardsZ7",
+       "chance": 0.1188118811881188,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.35
+        },
+        {
+         "cards": 14.5,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Chizoar Card",
+       "item": "CardsZ8",
+       "chance": 0.10891089108910892,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 14.5,
+         "share": 0.35999999999999993
+        }
+       ]
+      },
+      {
+       "card": "Chaotic Chizoar Card",
+       "item": "CardsZ9",
+       "chance": 0.06930693069306933,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.2899999999999999
+        },
+        {
+         "cards": 7.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 14.5,
+         "share": 0.35999999999999993
+        }
+       ]
+      }
+     ],
+     "dependsOn": [
+      "the Blighted Chizoar Card's level",
+      "the Chaotic Chizoar Card's level",
+      "the Chizoar Card's level"
+     ]
+    }
+   ]
+  },
+  {
+   "pack": "CardPack4",
+   "name": "Dungeon Card Pack",
+   "passes": 3,
+   "rolls": [
+    {
+     "passes": [
+      0,
+      1
+     ],
+     "cards": [
+      {
+       "card": "Poisonic Frog Card",
+       "item": "CardsX0",
+       "chance": 0.15,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.2
+        },
+        {
+         "cards": 14.5,
+         "share": 0.16
+        }
+       ]
+      },
+      {
+       "card": "Ice Guard Card",
+       "item": "CardsX17",
+       "chance": 0.04,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35
+        },
+        {
+         "cards": 9.0,
+         "share": 0.29
+        },
+        {
+         "cards": 33.0,
+         "share": 0.2
+        },
+        {
+         "cards": 73.0,
+         "share": 0.16000000000000003
+        }
+       ]
+      },
+      {
+       "card": "Globohopper Card",
+       "item": "CardsX1",
+       "chance": 0.1,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 3.0,
+         "share": 0.29
+        },
+        {
+         "cards": 9.0,
+         "share": 0.20000000000000004
+        },
+        {
+         "cards": 19.0,
+         "share": 0.16
+        }
+       ]
+      },
+      {
+       "card": "King Frog Card",
+       "item": "CardsX2",
+       "chance": 0.11999999999999998,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 3.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 9.0,
+         "share": 0.20000000000000004
+        },
+        {
+         "cards": 19.0,
+         "share": 0.16000000000000003
+        }
+       ]
+      },
+      {
+       "card": "Lava Slimer Card",
+       "item": "CardsX14",
+       "chance": 0.1,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 3.0,
+         "share": 0.29
+        },
+        {
+         "cards": 9.0,
+         "share": 0.20000000000000004
+        },
+        {
+         "cards": 19.0,
+         "share": 0.16
+        }
+       ]
+      },
+      {
+       "card": "Eldritch Croaker Card",
+       "item": "CardsX22",
+       "chance": 0.029999999999999995,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 6.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 21.0,
+         "share": 0.20000000000000004
+        },
+        {
+         "cards": 46.0,
+         "share": 0.16000000000000003
+        }
+       ]
+      },
+      {
+       "card": "Chromatium Frog Card",
+       "item": "CardsX15",
+       "chance": 0.07,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35
+        },
+        {
+         "cards": 4.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 13.0,
+         "share": 0.20000000000000004
+        },
+        {
+         "cards": 28.0,
+         "share": 0.16
+        }
+       ]
+      },
+      {
+       "card": "Target Card",
+       "item": "CardsX6",
+       "chance": 0.08,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35
+        },
+        {
+         "cards": 3.0,
+         "share": 0.29
+        },
+        {
+         "cards": 9.0,
+         "share": 0.2
+        },
+        {
+         "cards": 19.0,
+         "share": 0.16000000000000003
+        }
+       ]
+      },
+      {
+       "card": "Beefie Card",
+       "item": "CardsX9",
+       "chance": 0.08,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35
+        },
+        {
+         "cards": 3.0,
+         "share": 0.29
+        },
+        {
+         "cards": 9.0,
+         "share": 0.2
+        },
+        {
+         "cards": 19.0,
+         "share": 0.16000000000000003
+        }
+       ]
+      },
+      {
+       "card": "Grumblo Card",
+       "item": "CardsX7",
+       "chance": 0.08,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35
+        },
+        {
+         "cards": 3.0,
+         "share": 0.29
+        },
+        {
+         "cards": 9.0,
+         "share": 0.2
+        },
+        {
+         "cards": 19.0,
+         "share": 0.16000000000000003
+        }
+       ]
+      },
+      {
+       "card": "Lazlo Card",
+       "item": "CardsX16",
+       "chance": 0.06,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35
+        },
+        {
+         "cards": 3.0,
+         "share": 0.29
+        },
+        {
+         "cards": 9.0,
+         "share": 0.2
+        },
+        {
+         "cards": 19.0,
+         "share": 0.16000000000000003
+        }
+       ]
+      },
+      {
+       "card": "Cactopunk Card",
+       "item": "CardsX8",
+       "chance": 0.049999999999999996,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35
+        },
+        {
+         "cards": 3.0,
+         "share": 0.29
+        },
+        {
+         "cards": 9.0,
+         "share": 0.20000000000000007
+        },
+        {
+         "cards": 19.0,
+         "share": 0.16
+        }
+       ]
+      },
+      {
+       "card": "Crescent Spud Card",
+       "item": "CardsX10",
+       "chance": 0.04,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35
+        },
+        {
+         "cards": 6.0,
+         "share": 0.29
+        },
+        {
+         "cards": 21.0,
+         "share": 0.2
+        },
+        {
+         "cards": 46.0,
+         "share": 0.16000000000000003
+        }
+       ]
+      }
+     ],
+     "dependsOn": [
+      "account slot 71",
+      "the Eldritch Croaker Card's level",
+      "the Vengeful Grandfrogger Card's level"
+     ]
+    },
+    {
+     "passes": [
+      2
+     ],
+     "cards": [
+      {
+       "card": "Glaciaxus Card",
+       "item": "CardsX18",
+       "chance": 0.054868,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35
+        },
+        {
+         "cards": 3.0,
+         "share": 0.2899999999999999
+        },
+        {
+         "cards": 9.0,
+         "share": 0.2
+        },
+        {
+         "cards": 19.0,
+         "share": 0.15999999999999998
+        }
+       ]
+      },
+      {
+       "card": "Golden Glaciaxus Card",
+       "item": "CardsX19",
+       "chance": 0.039903999999999995,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35
+        },
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.2
+        },
+        {
+         "cards": 14.5,
+         "share": 0.16
+        }
+       ]
+      },
+      {
+       "card": "Caustic Glaciaxus Card",
+       "item": "CardsX20",
+       "chance": 0.029927999999999996,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35
+        },
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.19999999999999998
+        },
+        {
+         "cards": 14.5,
+         "share": 0.16
+        }
+       ]
+      },
+      {
+       "card": "Grandfrogger Card",
+       "item": "CardsX3",
+       "chance": 0.07327199999999999,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35
+        },
+        {
+         "cards": 2.5,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 7.0,
+         "share": 0.2
+        },
+        {
+         "cards": 14.5,
+         "share": 0.16
+        }
+       ]
+      },
+      {
+       "card": "Rotting Grandfrogger Card",
+       "item": "CardsX4",
+       "chance": 0.051901,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35
+        },
+        {
+         "cards": 2.5,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 7.0,
+         "share": 0.2
+        },
+        {
+         "cards": 14.5,
+         "share": 0.15999999999999998
+        }
+       ]
+      },
+      {
+       "card": "Vengeful Grandfrogger Card",
+       "item": "CardsX21",
+       "chance": 0.027476999999999998,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35
+        },
+        {
+         "cards": 2.0,
+         "share": 0.29
+        },
+        {
+         "cards": 5.0,
+         "share": 0.19999999999999998
+        },
+        {
+         "cards": 10.0,
+         "share": 0.16
+        }
+       ]
+      },
+      {
+       "card": "Forlorn Grandfrogger Card",
+       "item": "CardsX5",
+       "chance": 0.03663599999999999,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 2.5,
+         "share": 0.2900000000000001
+        },
+        {
+         "cards": 7.0,
+         "share": 0.20000000000000004
+        },
+        {
+         "cards": 14.5,
+         "share": 0.16000000000000003
+        }
+       ]
+      },
+      {
+       "card": "Snakenhotep Card",
+       "item": "CardsX11",
+       "chance": 0.051901,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35
+        },
+        {
+         "cards": 2.5,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 7.0,
+         "share": 0.2
+        },
+        {
+         "cards": 14.5,
+         "share": 0.15999999999999998
+        }
+       ]
+      },
+      {
+       "card": "Enraged Snakenhotep Card",
+       "item": "CardsX12",
+       "chance": 0.03968899999999999,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 2.5,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 7.0,
+         "share": 0.20000000000000007
+        },
+        {
+         "cards": 14.5,
+         "share": 0.16000000000000006
+        }
+       ]
+      },
+      {
+       "card": "Inevitable Snakenhotep Card",
+       "item": "CardsX13",
+       "chance": 0.024424,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35
+        },
+        {
+         "cards": 2.5,
+         "share": 0.2899999999999999
+        },
+        {
+         "cards": 7.0,
+         "share": 0.19999999999999998
+        },
+        {
+         "cards": 14.5,
+         "share": 0.16
+        }
+       ]
+      },
+      {
+       "card": "Poisonic Frog Card",
+       "item": "CardsX0",
+       "chance": 0.0855,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.19999999999999998
+        },
+        {
+         "cards": 14.5,
+         "share": 0.16
+        }
+       ]
+      },
+      {
+       "card": "Ice Guard Card",
+       "item": "CardsX17",
+       "chance": 0.022800000000000004,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 9.0,
+         "share": 0.29
+        },
+        {
+         "cards": 33.0,
+         "share": 0.19999999999999998
+        },
+        {
+         "cards": 73.0,
+         "share": 0.16
+        }
+       ]
+      },
+      {
+       "card": "Globohopper Card",
+       "item": "CardsX1",
+       "chance": 0.05700000000000001,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 3.0,
+         "share": 0.2899999999999999
+        },
+        {
+         "cards": 9.0,
+         "share": 0.20000000000000004
+        },
+        {
+         "cards": 19.0,
+         "share": 0.16
+        }
+       ]
+      },
+      {
+       "card": "King Frog Card",
+       "item": "CardsX2",
+       "chance": 0.06839999999999999,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 3.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 9.0,
+         "share": 0.20000000000000004
+        },
+        {
+         "cards": 19.0,
+         "share": 0.16000000000000003
+        }
+       ]
+      },
+      {
+       "card": "Lava Slimer Card",
+       "item": "CardsX14",
+       "chance": 0.05700000000000001,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 3.0,
+         "share": 0.2899999999999999
+        },
+        {
+         "cards": 9.0,
+         "share": 0.20000000000000004
+        },
+        {
+         "cards": 19.0,
+         "share": 0.16
+        }
+       ]
+      },
+      {
+       "card": "Eldritch Croaker Card",
+       "item": "CardsX22",
+       "chance": 0.017099999999999997,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 6.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 21.0,
+         "share": 0.20000000000000004
+        },
+        {
+         "cards": 46.0,
+         "share": 0.16000000000000003
+        }
+       ]
+      },
+      {
+       "card": "Chromatium Frog Card",
+       "item": "CardsX15",
+       "chance": 0.039900000000000005,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35
+        },
+        {
+         "cards": 4.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 13.0,
+         "share": 0.20000000000000004
+        },
+        {
+         "cards": 28.0,
+         "share": 0.16000000000000003
+        }
+       ]
+      },
+      {
+       "card": "Target Card",
+       "item": "CardsX6",
+       "chance": 0.0456,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35
+        },
+        {
+         "cards": 3.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 9.0,
+         "share": 0.2
+        },
+        {
+         "cards": 19.0,
+         "share": 0.16000000000000003
+        }
+       ]
+      },
+      {
+       "card": "Beefie Card",
+       "item": "CardsX9",
+       "chance": 0.0456,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35
+        },
+        {
+         "cards": 3.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 9.0,
+         "share": 0.2
+        },
+        {
+         "cards": 19.0,
+         "share": 0.16000000000000003
+        }
+       ]
+      },
+      {
+       "card": "Grumblo Card",
+       "item": "CardsX7",
+       "chance": 0.0456,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35
+        },
+        {
+         "cards": 3.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 9.0,
+         "share": 0.2
+        },
+        {
+         "cards": 19.0,
+         "share": 0.16000000000000003
+        }
+       ]
+      },
+      {
+       "card": "Lazlo Card",
+       "item": "CardsX16",
+       "chance": 0.034199999999999994,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 3.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 9.0,
+         "share": 0.20000000000000004
+        },
+        {
+         "cards": 19.0,
+         "share": 0.16000000000000003
+        }
+       ]
+      },
+      {
+       "card": "Cactopunk Card",
+       "item": "CardsX8",
+       "chance": 0.0285,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35
+        },
+        {
+         "cards": 3.0,
+         "share": 0.29
+        },
+        {
+         "cards": 9.0,
+         "share": 0.20000000000000007
+        },
+        {
+         "cards": 19.0,
+         "share": 0.16000000000000003
+        }
+       ]
+      },
+      {
+       "card": "Crescent Spud Card",
+       "item": "CardsX10",
+       "chance": 0.0228,
+       "set": "Dungeons",
+       "given": [
+        {
+         "cards": 1.0,
+         "share": 0.35
+        },
+        {
+         "cards": 6.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 21.0,
+         "share": 0.2
+        },
+        {
+         "cards": 46.0,
+         "share": 0.16000000000000003
+        }
+       ]
+      }
+     ],
+     "dependsOn": [
+      "account slot 71",
+      "the Eldritch Croaker Card's level",
+      "the Vengeful Grandfrogger Card's level"
+     ]
+    }
+   ]
+  },
+  {
+   "pack": "CardPack5",
+   "name": "Galaxy Card Pack",
+   "passes": 4,
+   "rolls": [
+    {
+     "passes": [
+      0,
+      1,
+      2
+     ],
+     "cards": [
+      {
+       "card": "Purp Mushroom Card",
+       "item": "CardsG1",
+       "chance": 0.04821428571428571,
+       "set": "Hyperion Nebula",
+       "given": [
+        {
+         "cards": 16.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 61.0,
+         "share": 0.35
+        },
+        {
+         "cards": 136.0,
+         "share": 0.3600000000000001
+        }
+       ]
+      },
+      {
+       "card": "TV Card",
+       "item": "CardsG2",
+       "chance": 0.04821428571428571,
+       "set": "Hyperion Nebula",
+       "given": [
+        {
+         "cards": 18.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 69.0,
+         "share": 0.35
+        },
+        {
+         "cards": 154.0,
+         "share": 0.3600000000000001
+        }
+       ]
+      },
+      {
+       "card": "Donut Card",
+       "item": "CardsG3",
+       "chance": 0.04821428571428571,
+       "set": "Hyperion Nebula",
+       "given": [
+        {
+         "cards": 19.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 73.0,
+         "share": 0.35
+        },
+        {
+         "cards": 163.0,
+         "share": 0.3600000000000001
+        }
+       ]
+      },
+      {
+       "card": "Demon Genie Card",
+       "item": "CardsG4",
+       "chance": 0.04821428571428571,
+       "set": "Hyperion Nebula",
+       "given": [
+        {
+         "cards": 20.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 77.0,
+         "share": 0.35
+        },
+        {
+         "cards": 172.0,
+         "share": 0.3600000000000001
+        }
+       ]
+      },
+      {
+       "card": "Flying Worm Card",
+       "item": "CardsG5",
+       "chance": 0.04821428571428571,
+       "set": "Hyperion Nebula",
+       "given": [
+        {
+         "cards": 22.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 85.0,
+         "share": 0.35
+        },
+        {
+         "cards": 190.0,
+         "share": 0.3600000000000001
+        }
+       ]
+      },
+      {
+       "card": "Soda Can Card",
+       "item": "CardsG6",
+       "chance": 0.04821428571428571,
+       "set": "Hyperion Nebula",
+       "given": [
+        {
+         "cards": 21.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 81.0,
+         "share": 0.35
+        },
+        {
+         "cards": 181.0,
+         "share": 0.3600000000000001
+        }
+       ]
+      },
+      {
+       "card": "Gelatinous Cuboid Card",
+       "item": "CardsG7",
+       "chance": 0.04821428571428571,
+       "set": "Hyperion Nebula",
+       "given": [
+        {
+         "cards": 23.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 89.0,
+         "share": 0.35
+        },
+        {
+         "cards": 199.0,
+         "share": 0.3600000000000001
+        }
+       ]
+      },
+      {
+       "card": "Choccie Card",
+       "item": "CardsG8",
+       "chance": 0.04821428571428571,
+       "set": "Hyperion Nebula",
+       "given": [
+        {
+         "cards": 24.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 93.0,
+         "share": 0.35
+        },
+        {
+         "cards": 208.0,
+         "share": 0.3600000000000001
+        }
+       ]
+      },
+      {
+       "card": "Biggole Wurm Card",
+       "item": "CardsG9",
+       "chance": 0.04821428571428571,
+       "set": "Hyperion Nebula",
+       "given": [
+        {
+         "cards": 25.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 97.0,
+         "share": 0.35
+        },
+        {
+         "cards": 217.0,
+         "share": 0.3600000000000001
+        }
+       ]
+      },
+      {
+       "card": "Clammie Card",
+       "item": "CardsG10",
+       "chance": 0.04821428571428571,
+       "set": "Hyperion Nebula",
+       "given": [
+        {
+         "cards": 27.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 105.0,
+         "share": 0.35
+        },
+        {
+         "cards": 235.0,
+         "share": 0.3600000000000001
+        }
+       ]
+      },
+      {
+       "card": "Octodar Card",
+       "item": "CardsG11",
+       "chance": 0.04821428571428571,
+       "set": "Hyperion Nebula",
+       "given": [
+        {
+         "cards": 28.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 109.0,
+         "share": 0.35
+        },
+        {
+         "cards": 244.0,
+         "share": 0.3600000000000001
+        }
+       ]
+      },
+      {
+       "card": "Flombeige Card",
+       "item": "CardsG12",
+       "chance": 0.04821428571428571,
+       "set": "Hyperion Nebula",
+       "given": [
+        {
+         "cards": 29.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 113.0,
+         "share": 0.35
+        },
+        {
+         "cards": 253.0,
+         "share": 0.3600000000000001
+        }
+       ]
+      },
+      {
+       "card": "Stilted Seeker Card",
+       "item": "CardsG13",
+       "chance": 0.04821428571428571,
+       "set": "Hyperion Nebula",
+       "given": [
+        {
+         "cards": 31.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 121.0,
+         "share": 0.35
+        },
+        {
+         "cards": 271.0,
+         "share": 0.3600000000000001
+        }
+       ]
+      },
+      {
+       "card": "Crystal Custard Card",
+       "item": "CardsG14",
+       "chance": 0.04821428571428571,
+       "set": "Hyperion Nebula",
+       "given": [
+        {
+         "cards": 11.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 41.0,
+         "share": 0.35
+        },
+        {
+         "cards": 91.0,
+         "share": 0.3600000000000001
+        }
+       ]
+      },
+      {
+       "card": "Lustre Ore Card",
+       "item": "CardsD4",
+       "chance": 0.009,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 11.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 41.0,
+         "share": 0.35
+        },
+        {
+         "cards": 91.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Tundra Logs Card",
+       "item": "CardsD8",
+       "chance": 0.018,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 11.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 41.0,
+         "share": 0.35
+        },
+        {
+         "cards": 91.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Squishy Soul Card",
+       "item": "CardsF11",
+       "chance": 0.0176088,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 6.0,
+         "share": 0.29
+        },
+        {
+         "cards": 21.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 46.0,
+         "share": 0.35999999999999993
+        }
+       ]
+      },
+      {
+       "card": "Cubed Logs Card",
+       "item": "CardsF12",
+       "chance": 0.0176088,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 11.0,
+         "share": 0.29
+        },
+        {
+         "cards": 41.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 91.0,
+         "share": 0.35999999999999993
+        }
+       ]
+      },
+      {
+       "card": "Alien Hive Chunk Card",
+       "item": "CardsF13",
+       "chance": 0.0176088,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 11.0,
+         "share": 0.29
+        },
+        {
+         "cards": 41.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 91.0,
+         "share": 0.35999999999999993
+        }
+       ]
+      },
+      {
+       "card": "Worker Bee Card",
+       "item": "CardsF14",
+       "chance": 0.0176088,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 11.0,
+         "share": 0.29
+        },
+        {
+         "cards": 41.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 91.0,
+         "share": 0.35999999999999993
+        }
+       ]
+      },
+      {
+       "card": "Fairy Card",
+       "item": "CardsF15",
+       "chance": 0.0176088,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 11.0,
+         "share": 0.29
+        },
+        {
+         "cards": 41.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 91.0,
+         "share": 0.35999999999999993
+        }
+       ]
+      },
+      {
+       "card": "Starfire Ore Card",
+       "item": "CardsF16",
+       "chance": 0.0176088,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 13.0,
+         "share": 0.29
+        },
+        {
+         "cards": 49.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 109.0,
+         "share": 0.35999999999999993
+        }
+       ]
+      },
+      {
+       "card": "Blobfish Card",
+       "item": "CardsF19",
+       "chance": 0.015301440000000003,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 13.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 49.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 109.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Skelefish Card",
+       "item": "CardsF20",
+       "chance": 0.015301440000000003,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 9.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 33.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 73.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Sand Shark Card",
+       "item": "CardsF21",
+       "chance": 0.015301440000000003,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 11.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 41.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 91.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Manta Ray Card",
+       "item": "CardsF22",
+       "chance": 0.015301440000000003,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 11.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 41.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 91.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Kraken Card",
+       "item": "CardsF23",
+       "chance": 0.015301440000000003,
+       "set": "Medium Resources",
+       "given": [
+        {
+         "cards": 11.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 41.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 91.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Dilapidated Slush Card",
+       "item": "CardsZ12",
+       "chance": 0.009999999999999997,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 6.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 21.0,
+         "share": 0.35
+        },
+        {
+         "cards": 46.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Chaotic Efaunt Card",
+       "item": "CardsZ7",
+       "chance": 0.01714285714285714,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.35
+        },
+        {
+         "cards": 14.5,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Chizoar Card",
+       "item": "CardsZ8",
+       "chance": 0.015714285714285712,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 14.5,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Chaotic Chizoar Card",
+       "item": "CardsZ9",
+       "chance": 0.01428571428571428,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 7.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 14.5,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Massive Troll Card",
+       "item": "CardsZ10",
+       "chance": 0.02285714285714285,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 3.0,
+         "share": 0.29
+        },
+        {
+         "cards": 9.0,
+         "share": 0.35
+        },
+        {
+         "cards": 19.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Mutated Mush Card",
+       "item": "CardsZ13",
+       "chance": 0.00714285714285714,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 6.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 21.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 46.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Blitzkrieg Troll Card",
+       "item": "CardsZ17",
+       "chance": 0.0057142857142857125,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 5.0,
+         "share": 0.29
+        },
+        {
+         "cards": 17.0,
+         "share": 0.35
+        },
+        {
+         "cards": 37.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Chaotic Troll Card",
+       "item": "CardsZ11",
+       "chance": 0.00714285714285714,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 3.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 9.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 19.0,
+         "share": 0.36
+        }
+       ]
+      }
+     ],
+     "dependsOn": []
+    },
+    {
+     "passes": [
+      3
+     ],
+     "cards": [
+      {
+       "card": "Dilapidated Slush Card",
+       "item": "CardsZ12",
+       "chance": 0.1,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 6.0,
+         "share": 0.29
+        },
+        {
+         "cards": 21.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 46.0,
+         "share": 0.35999999999999993
+        }
+       ]
+      },
+      {
+       "card": "Chaotic Efaunt Card",
+       "item": "CardsZ7",
+       "chance": 0.17142857142857143,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.35
+        },
+        {
+         "cards": 14.5,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Chizoar Card",
+       "item": "CardsZ8",
+       "chance": 0.15714285714285714,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.35
+        },
+        {
+         "cards": 14.5,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Chaotic Chizoar Card",
+       "item": "CardsZ9",
+       "chance": 0.14285714285714285,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.35
+        },
+        {
+         "cards": 14.5,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Massive Troll Card",
+       "item": "CardsZ10",
+       "chance": 0.22857142857142856,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 3.0,
+         "share": 0.29
+        },
+        {
+         "cards": 9.0,
+         "share": 0.35
+        },
+        {
+         "cards": 19.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Mutated Mush Card",
+       "item": "CardsZ13",
+       "chance": 0.07142857142857142,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 6.0,
+         "share": 0.29
+        },
+        {
+         "cards": 21.0,
+         "share": 0.35
+        },
+        {
+         "cards": 46.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Blitzkrieg Troll Card",
+       "item": "CardsZ17",
+       "chance": 0.05714285714285714,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 5.0,
+         "share": 0.29
+        },
+        {
+         "cards": 17.0,
+         "share": 0.35
+        },
+        {
+         "cards": 37.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Chaotic Troll Card",
+       "item": "CardsZ11",
+       "chance": 0.07142857142857142,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 3.0,
+         "share": 0.29
+        },
+        {
+         "cards": 9.0,
+         "share": 0.35
+        },
+        {
+         "cards": 19.0,
+         "share": 0.36
+        }
+       ]
+      }
+     ],
+     "dependsOn": []
+    }
+   ]
+  },
+  {
+   "pack": "CardPack6",
+   "name": "Smolderin Card Pack",
+   "passes": null,
+   "rolls": [
+    {
+     "passes": [
+      0,
+      1,
+      2
+     ],
+     "cards": [
+      {
+       "card": "Suggma Card",
+       "item": "CardsH1",
+       "chance": 0.03924375,
+       "set": "Smolderin' Plateau",
+       "given": [
+        {
+         "cards": 26.0,
+         "share": 0.29
+        },
+        {
+         "cards": 101.0,
+         "share": 0.35
+        },
+        {
+         "cards": 226.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Maccie Card",
+       "item": "CardsH2",
+       "chance": 0.03924375,
+       "set": "Smolderin' Plateau",
+       "given": [
+        {
+         "cards": 29.0,
+         "share": 0.29
+        },
+        {
+         "cards": 113.0,
+         "share": 0.35
+        },
+        {
+         "cards": 253.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Mister Brightside Card",
+       "item": "CardsH3",
+       "chance": 0.03924375,
+       "set": "Smolderin' Plateau",
+       "given": [
+        {
+         "cards": 33.0,
+         "share": 0.29
+        },
+        {
+         "cards": 129.0,
+         "share": 0.35
+        },
+        {
+         "cards": 289.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Cheese Nub Card",
+       "item": "CardsH4",
+       "chance": 0.03924375,
+       "set": "Smolderin' Plateau",
+       "given": [
+        {
+         "cards": 36.0,
+         "share": 0.29
+        },
+        {
+         "cards": 141.0,
+         "share": 0.35
+        },
+        {
+         "cards": 316.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Stiltmole Card",
+       "item": "CardsH5",
+       "chance": 0.03924375,
+       "set": "Smolderin' Plateau",
+       "given": [
+        {
+         "cards": 46.0,
+         "share": 0.29
+        },
+        {
+         "cards": 181.0,
+         "share": 0.35
+        },
+        {
+         "cards": 406.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Molti Card",
+       "item": "CardsH6",
+       "chance": 0.03924375,
+       "set": "Smolderin' Plateau",
+       "given": [
+        {
+         "cards": 49.0,
+         "share": 0.29
+        },
+        {
+         "cards": 193.0,
+         "share": 0.35
+        },
+        {
+         "cards": 433.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Purgatory Stalker Card",
+       "item": "CardsH7",
+       "chance": 0.03924375,
+       "set": "Smolderin' Plateau",
+       "given": [
+        {
+         "cards": 53.0,
+         "share": 0.29
+        },
+        {
+         "cards": 209.0,
+         "share": 0.35
+        },
+        {
+         "cards": 469.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Citringe Card",
+       "item": "CardsH8",
+       "chance": 0.03924375,
+       "set": "Smolderin' Plateau",
+       "given": [
+        {
+         "cards": 61.0,
+         "share": 0.29
+        },
+        {
+         "cards": 241.0,
+         "share": 0.35
+        },
+        {
+         "cards": 541.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Lampar Card",
+       "item": "CardsH9",
+       "chance": 0.03924375,
+       "set": "Smolderin' Plateau",
+       "given": [
+        {
+         "cards": 66.0,
+         "share": 0.29
+        },
+        {
+         "cards": 261.0,
+         "share": 0.35
+        },
+        {
+         "cards": 586.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Fire Spirit Card",
+       "item": "CardsH10",
+       "chance": 0.03924375,
+       "set": "Smolderin' Plateau",
+       "given": [
+        {
+         "cards": 71.0,
+         "share": 0.29
+        },
+        {
+         "cards": 281.0,
+         "share": 0.35
+        },
+        {
+         "cards": 631.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Biggole Mole Card",
+       "item": "CardsH11",
+       "chance": 0.03924375,
+       "set": "Smolderin' Plateau",
+       "given": [
+        {
+         "cards": 76.0,
+         "share": 0.29
+        },
+        {
+         "cards": 301.0,
+         "share": 0.35
+        },
+        {
+         "cards": 676.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Crawler Card",
+       "item": "CardsH12",
+       "chance": 0.03924375,
+       "set": "Smolderin' Plateau",
+       "given": [
+        {
+         "cards": 81.0,
+         "share": 0.29
+        },
+        {
+         "cards": 321.0,
+         "share": 0.35
+        },
+        {
+         "cards": 721.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Tremor Wurm Card",
+       "item": "CardsH13",
+       "chance": 0.03924375,
+       "set": "Smolderin' Plateau",
+       "given": [
+        {
+         "cards": 101.0,
+         "share": 0.29
+        },
+        {
+         "cards": 401.0,
+         "share": 0.35
+        },
+        {
+         "cards": 901.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Crystal Capybara Card",
+       "item": "CardsH14",
+       "chance": 0.03924375,
+       "set": "Smolderin' Plateau",
+       "given": [
+        {
+         "cards": 16.0,
+         "share": 0.29
+        },
+        {
+         "cards": 61.0,
+         "share": 0.35
+        },
+        {
+         "cards": 136.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Gloomie Mushroom Card",
+       "item": "CardsH15",
+       "chance": 0.03924375,
+       "set": "Smolderin' Plateau",
+       "given": [
+        {
+         "cards": 5001.0,
+         "share": 0.29
+        },
+        {
+         "cards": 20001.0,
+         "share": 0.35
+        },
+        {
+         "cards": 45001.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Ancient Golem Card",
+       "item": "CardsH16",
+       "chance": 0.03924375,
+       "set": "Smolderin' Plateau",
+       "given": [
+        {
+         "cards": 10001.0,
+         "share": 0.29
+        },
+        {
+         "cards": 40001.0,
+         "share": 0.35
+        },
+        {
+         "cards": 90001.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Maple Logs Card",
+       "item": "CardsF24",
+       "chance": 0.02821,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 13.0,
+         "share": 0.29
+        },
+        {
+         "cards": 49.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 109.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Dandielogs Card",
+       "item": "CardsF25",
+       "chance": 0.02821,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 16.0,
+         "share": 0.29
+        },
+        {
+         "cards": 61.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 136.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Scarab Card",
+       "item": "CardsF26",
+       "chance": 0.02821,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 13.0,
+         "share": 0.29
+        },
+        {
+         "cards": 49.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 109.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Dust Mote Card",
+       "item": "CardsF27",
+       "chance": 0.02821,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 16.0,
+         "share": 0.29
+        },
+        {
+         "cards": 61.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 136.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Oozie Soul Card",
+       "item": "CardsF28",
+       "chance": 0.02821,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 8.0,
+         "share": 0.29
+        },
+        {
+         "cards": 29.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 64.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Dreadlo Ore Card",
+       "item": "CardsF29",
+       "chance": 0.02821,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 16.0,
+         "share": 0.29
+        },
+        {
+         "cards": 61.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 136.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Icefish Card",
+       "item": "CardsF30",
+       "chance": 0.02821,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 16.0,
+         "share": 0.29
+        },
+        {
+         "cards": 61.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 136.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Shellfish Card",
+       "item": "CardsF31",
+       "chance": 0.02821,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 19.0,
+         "share": 0.29
+        },
+        {
+         "cards": 73.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 163.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Jumbo Shrimp Card",
+       "item": "CardsF32",
+       "chance": 0.02821,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 25.0,
+         "share": 0.29
+        },
+        {
+         "cards": 97.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 217.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Caulifish Card",
+       "item": "CardsF33",
+       "chance": 0.02821,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 31.0,
+         "share": 0.29
+        },
+        {
+         "cards": 121.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 271.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Boop Card",
+       "item": "CardsA15",
+       "chance": 0.0008910891089108908,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.0,
+         "share": 0.29
+        },
+        {
+         "cards": 5.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 10.0,
+         "share": 0.35999999999999993
+        }
+       ]
+      },
+      {
+       "card": "Gilded Efaunt Card",
+       "item": "CardsZ15",
+       "chance": 0.004455445544554453,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 12.0,
+         "share": 0.29
+        },
+        {
+         "cards": 45.0,
+         "share": 0.35
+        },
+        {
+         "cards": 100.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Chaotic Chizoar Card",
+       "item": "CardsZ9",
+       "chance": 0.004455445544554453,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.35
+        },
+        {
+         "cards": 14.5,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Blighted Chizoar Card",
+       "item": "CardsZ16",
+       "chance": 0.004455445544554453,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 13.0,
+         "share": 0.29
+        },
+        {
+         "cards": 49.0,
+         "share": 0.35
+        },
+        {
+         "cards": 109.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Massive Troll Card",
+       "item": "CardsZ10",
+       "chance": 0.006237623762376236,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 3.0,
+         "share": 0.29
+        },
+        {
+         "cards": 9.0,
+         "share": 0.35
+        },
+        {
+         "cards": 19.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Mutated Mush Card",
+       "item": "CardsZ13",
+       "chance": 0.006237623762376236,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 6.0,
+         "share": 0.29
+        },
+        {
+         "cards": 21.0,
+         "share": 0.35
+        },
+        {
+         "cards": 46.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Blitzkrieg Troll Card",
+       "item": "CardsZ17",
+       "chance": 0.008910891089108907,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 5.0,
+         "share": 0.29
+        },
+        {
+         "cards": 17.0,
+         "share": 0.35
+        },
+        {
+         "cards": 37.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Chaotic Troll Card",
+       "item": "CardsZ11",
+       "chance": 0.01158415841584158,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 3.0,
+         "share": 0.29
+        },
+        {
+         "cards": 9.0,
+         "share": 0.35
+        },
+        {
+         "cards": 19.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Kattlekruk Card",
+       "item": "CardsZ18",
+       "chance": 0.02049504950495049,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 4.0,
+         "share": 0.29
+        },
+        {
+         "cards": 13.0,
+         "share": 0.35
+        },
+        {
+         "cards": 28.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Chaotic Kattlekruk Card",
+       "item": "CardsZ19",
+       "chance": 0.014257425742574253,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 5.0,
+         "share": 0.29
+        },
+        {
+         "cards": 17.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 37.0,
+         "share": 0.35999999999999993
+        }
+       ]
+      },
+      {
+       "card": "Sacrilegious Kattlekruk Card",
+       "item": "CardsZ20",
+       "chance": 0.008019801980198017,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 6.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 21.0,
+         "share": 0.35
+        },
+        {
+         "cards": 46.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      }
+     ],
+     "dependsOn": []
+    },
+    {
+     "passes": [
+      3
+     ],
+     "cards": [
+      {
+       "card": "Boop Card",
+       "item": "CardsA15",
+       "chance": 0.0099009900990099,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 5.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 10.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Gilded Efaunt Card",
+       "item": "CardsZ15",
+       "chance": 0.04950495049504951,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 12.0,
+         "share": 0.29
+        },
+        {
+         "cards": 45.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 100.0,
+         "share": 0.35999999999999993
+        }
+       ]
+      },
+      {
+       "card": "Chaotic Chizoar Card",
+       "item": "CardsZ9",
+       "chance": 0.04950495049504951,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 14.5,
+         "share": 0.35999999999999993
+        }
+       ]
+      },
+      {
+       "card": "Blighted Chizoar Card",
+       "item": "CardsZ16",
+       "chance": 0.04950495049504951,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 13.0,
+         "share": 0.29
+        },
+        {
+         "cards": 49.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 109.0,
+         "share": 0.35999999999999993
+        }
+       ]
+      },
+      {
+       "card": "Massive Troll Card",
+       "item": "CardsZ10",
+       "chance": 0.0693069306930693,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 3.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 9.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 19.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Mutated Mush Card",
+       "item": "CardsZ13",
+       "chance": 0.0693069306930693,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 6.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 21.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 46.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Blitzkrieg Troll Card",
+       "item": "CardsZ17",
+       "chance": 0.09900990099009901,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 5.0,
+         "share": 0.29
+        },
+        {
+         "cards": 17.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 37.0,
+         "share": 0.35999999999999993
+        }
+       ]
+      },
+      {
+       "card": "Chaotic Troll Card",
+       "item": "CardsZ11",
+       "chance": 0.12871287128712872,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 3.0,
+         "share": 0.29
+        },
+        {
+         "cards": 9.0,
+         "share": 0.35
+        },
+        {
+         "cards": 19.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Kattlekruk Card",
+       "item": "CardsZ18",
+       "chance": 0.22772277227722773,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 4.0,
+         "share": 0.29
+        },
+        {
+         "cards": 13.0,
+         "share": 0.35
+        },
+        {
+         "cards": 28.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Chaotic Kattlekruk Card",
+       "item": "CardsZ19",
+       "chance": 0.1584158415841584,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 5.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 17.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 37.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Sacrilegious Kattlekruk Card",
+       "item": "CardsZ20",
+       "chance": 0.0891089108910891,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 6.0,
+         "share": 0.29
+        },
+        {
+         "cards": 21.0,
+         "share": 0.35
+        },
+        {
+         "cards": 46.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      }
+     ],
+     "dependsOn": []
+    }
+   ]
+  },
+  {
+   "pack": "CardPack7",
+   "name": "Spirit Card Pack",
+   "passes": null,
+   "rolls": [
+    {
+     "passes": [
+      0,
+      1,
+      2
+     ],
+     "cards": [
+      {
+       "card": "Sprout Spirit Card",
+       "item": "CardsI1",
+       "chance": 0.041859999999999994,
+       "set": "Spirited Valley",
+       "given": [
+        {
+         "cards": 51.0,
+         "share": 0.29
+        },
+        {
+         "cards": 201.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 451.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Ricecake Card",
+       "item": "CardsI2",
+       "chance": 0.041859999999999994,
+       "set": "Spirited Valley",
+       "given": [
+        {
+         "cards": 61.0,
+         "share": 0.29
+        },
+        {
+         "cards": 241.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 541.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "River Spirit Card",
+       "item": "CardsI3",
+       "chance": 0.041859999999999994,
+       "set": "Spirited Valley",
+       "given": [
+        {
+         "cards": 76.0,
+         "share": 0.29
+        },
+        {
+         "cards": 301.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 676.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Baby Troll Card",
+       "item": "CardsI4",
+       "chance": 0.041859999999999994,
+       "set": "Spirited Valley",
+       "given": [
+        {
+         "cards": 86.0,
+         "share": 0.29
+        },
+        {
+         "cards": 341.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 766.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Woodlin Spirit Card",
+       "item": "CardsI5",
+       "chance": 0.041859999999999994,
+       "set": "Spirited Valley",
+       "given": [
+        {
+         "cards": 101.0,
+         "share": 0.29
+        },
+        {
+         "cards": 401.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 901.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Bamboo Spirit Card",
+       "item": "CardsI6",
+       "chance": 0.041859999999999994,
+       "set": "Spirited Valley",
+       "given": [
+        {
+         "cards": 151.0,
+         "share": 0.29
+        },
+        {
+         "cards": 601.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 1351.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Lantern Spirit Card",
+       "item": "CardsI7",
+       "chance": 0.041859999999999994,
+       "set": "Spirited Valley",
+       "given": [
+        {
+         "cards": 171.0,
+         "share": 0.29
+        },
+        {
+         "cards": 681.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 1531.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Mama Troll Card",
+       "item": "CardsI8",
+       "chance": 0.041859999999999994,
+       "set": "Spirited Valley",
+       "given": [
+        {
+         "cards": 201.0,
+         "share": 0.29
+        },
+        {
+         "cards": 801.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 1801.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Leek Spirit Card",
+       "item": "CardsI9",
+       "chance": 0.041859999999999994,
+       "set": "Spirited Valley",
+       "given": [
+        {
+         "cards": 251.0,
+         "share": 0.29
+        },
+        {
+         "cards": 1001.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 2251.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Ceramic Spirit Card",
+       "item": "CardsI10",
+       "chance": 0.041859999999999994,
+       "set": "Spirited Valley",
+       "given": [
+        {
+         "cards": 401.0,
+         "share": 0.29
+        },
+        {
+         "cards": 1601.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 3601.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Skydoggie Spirit Card",
+       "item": "CardsI11",
+       "chance": 0.041859999999999994,
+       "set": "Spirited Valley",
+       "given": [
+        {
+         "cards": 501.0,
+         "share": 0.29
+        },
+        {
+         "cards": 2001.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 4501.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Royal Egg Card",
+       "item": "CardsI12",
+       "chance": 0.041859999999999994,
+       "set": "Spirited Valley",
+       "given": [
+        {
+         "cards": 901.0,
+         "share": 0.29
+        },
+        {
+         "cards": 3601.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 8101.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Minichief Spirit Card",
+       "item": "CardsI13",
+       "chance": 0.041859999999999994,
+       "set": "Spirited Valley",
+       "given": [
+        {
+         "cards": 1301.0,
+         "share": 0.29
+        },
+        {
+         "cards": 5201.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 11701.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Samurai Guardian Card",
+       "item": "CardsI14",
+       "chance": 0.041859999999999994,
+       "set": "Spirited Valley",
+       "given": [
+        {
+         "cards": 2501.0,
+         "share": 0.29
+        },
+        {
+         "cards": 10001.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 22501.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Crystal Candalight Card",
+       "item": "CardsI15",
+       "chance": 0.041859999999999994,
+       "set": "Spirited Valley",
+       "given": [
+        {
+         "cards": 5001.0,
+         "share": 0.29
+        },
+        {
+         "cards": 20001.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 45001.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Icefish Card",
+       "item": "CardsF30",
+       "chance": 0.02821,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 16.0,
+         "share": 0.29
+        },
+        {
+         "cards": 61.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 136.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Shellfish Card",
+       "item": "CardsF31",
+       "chance": 0.02821,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 19.0,
+         "share": 0.29
+        },
+        {
+         "cards": 73.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 163.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Jumbo Shrimp Card",
+       "item": "CardsF32",
+       "chance": 0.02821,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 25.0,
+         "share": 0.29
+        },
+        {
+         "cards": 97.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 217.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Caulifish Card",
+       "item": "CardsF33",
+       "chance": 0.02821,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 31.0,
+         "share": 0.29
+        },
+        {
+         "cards": 121.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 271.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Bamboo Logs Card",
+       "item": "CardsF34",
+       "chance": 0.02821,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 16.0,
+         "share": 0.29
+        },
+        {
+         "cards": 61.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 136.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Effervescent Logs Card",
+       "item": "CardsF35",
+       "chance": 0.02821,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 16.0,
+         "share": 0.29
+        },
+        {
+         "cards": 61.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 136.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Breezy Soul Card",
+       "item": "CardsF36",
+       "chance": 0.02821,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 8.0,
+         "share": 0.29
+        },
+        {
+         "cards": 29.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 64.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Ladybug Card",
+       "item": "CardsF37",
+       "chance": 0.02821,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 16.0,
+         "share": 0.29
+        },
+        {
+         "cards": 61.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 136.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Firefly Card",
+       "item": "CardsF38",
+       "chance": 0.02821,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 16.0,
+         "share": 0.29
+        },
+        {
+         "cards": 61.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 136.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Godshard Ore Card",
+       "item": "CardsF39",
+       "chance": 0.02821,
+       "set": "Hard Resources",
+       "given": [
+        {
+         "cards": 401.0,
+         "share": 0.29
+        },
+        {
+         "cards": 1601.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 3601.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Boop Card",
+       "item": "CardsA15",
+       "chance": 0.0008910891089108908,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.0,
+         "share": 0.29
+        },
+        {
+         "cards": 5.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 10.0,
+         "share": 0.35999999999999993
+        }
+       ]
+      },
+      {
+       "card": "King Doot Card",
+       "item": "CardsZ6",
+       "chance": 0.004455445544554453,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.35
+        },
+        {
+         "cards": 14.5,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Dilapidated Slush Card",
+       "item": "CardsZ12",
+       "chance": 0.004455445544554453,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 6.0,
+         "share": 0.29
+        },
+        {
+         "cards": 21.0,
+         "share": 0.35
+        },
+        {
+         "cards": 46.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Blighted Chizoar Card",
+       "item": "CardsZ16",
+       "chance": 0.004455445544554453,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 13.0,
+         "share": 0.29
+        },
+        {
+         "cards": 49.0,
+         "share": 0.35
+        },
+        {
+         "cards": 109.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Mutated Mush Card",
+       "item": "CardsZ13",
+       "chance": 0.006237623762376236,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 6.0,
+         "share": 0.29
+        },
+        {
+         "cards": 21.0,
+         "share": 0.35
+        },
+        {
+         "cards": 46.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Chaotic Kattlekruk Card",
+       "item": "CardsZ19",
+       "chance": 0.006237623762376236,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 5.0,
+         "share": 0.29
+        },
+        {
+         "cards": 17.0,
+         "share": 0.35
+        },
+        {
+         "cards": 37.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Kattlekruk Card",
+       "item": "CardsZ18",
+       "chance": 0.008910891089108907,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 4.0,
+         "share": 0.29
+        },
+        {
+         "cards": 13.0,
+         "share": 0.35
+        },
+        {
+         "cards": 28.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Blitzkrieg Troll Card",
+       "item": "CardsZ17",
+       "chance": 0.01158415841584158,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 5.0,
+         "share": 0.29
+        },
+        {
+         "cards": 17.0,
+         "share": 0.35
+        },
+        {
+         "cards": 37.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Emperor Card",
+       "item": "CardsZ21",
+       "chance": 0.02049504950495049,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 7.0,
+         "share": 0.29
+        },
+        {
+         "cards": 25.0,
+         "share": 0.35
+        },
+        {
+         "cards": 55.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Chaotic Emperor Card",
+       "item": "CardsZ22",
+       "chance": 0.014257425742574253,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 10.0,
+         "share": 0.29
+        },
+        {
+         "cards": 37.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 82.0,
+         "share": 0.35999999999999993
+        }
+       ]
+      },
+      {
+       "card": "Sovereign Emperor Card",
+       "item": "CardsZ23",
+       "chance": 0.008019801980198017,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 14.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 53.0,
+         "share": 0.35
+        },
+        {
+         "cards": 118.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      }
+     ],
+     "dependsOn": []
+    },
+    {
+     "passes": [
+      3
+     ],
+     "cards": [
+      {
+       "card": "Boop Card",
+       "item": "CardsA15",
+       "chance": 0.0099009900990099,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 5.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 10.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "King Doot Card",
+       "item": "CardsZ6",
+       "chance": 0.04950495049504951,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 2.5,
+         "share": 0.29
+        },
+        {
+         "cards": 7.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 14.5,
+         "share": 0.35999999999999993
+        }
+       ]
+      },
+      {
+       "card": "Dilapidated Slush Card",
+       "item": "CardsZ12",
+       "chance": 0.04950495049504951,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 6.0,
+         "share": 0.29
+        },
+        {
+         "cards": 21.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 46.0,
+         "share": 0.35999999999999993
+        }
+       ]
+      },
+      {
+       "card": "Blighted Chizoar Card",
+       "item": "CardsZ16",
+       "chance": 0.04950495049504951,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 13.0,
+         "share": 0.29
+        },
+        {
+         "cards": 49.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 109.0,
+         "share": 0.35999999999999993
+        }
+       ]
+      },
+      {
+       "card": "Mutated Mush Card",
+       "item": "CardsZ13",
+       "chance": 0.0693069306930693,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 6.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 21.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 46.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Chaotic Kattlekruk Card",
+       "item": "CardsZ19",
+       "chance": 0.0693069306930693,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 5.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 17.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 37.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Kattlekruk Card",
+       "item": "CardsZ18",
+       "chance": 0.09900990099009901,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 4.0,
+         "share": 0.29
+        },
+        {
+         "cards": 13.0,
+         "share": 0.3499999999999999
+        },
+        {
+         "cards": 28.0,
+         "share": 0.35999999999999993
+        }
+       ]
+      },
+      {
+       "card": "Blitzkrieg Troll Card",
+       "item": "CardsZ17",
+       "chance": 0.12871287128712872,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 5.0,
+         "share": 0.29
+        },
+        {
+         "cards": 17.0,
+         "share": 0.35
+        },
+        {
+         "cards": 37.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Emperor Card",
+       "item": "CardsZ21",
+       "chance": 0.22772277227722773,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 7.0,
+         "share": 0.29
+        },
+        {
+         "cards": 25.0,
+         "share": 0.35
+        },
+        {
+         "cards": 55.0,
+         "share": 0.36
+        }
+       ]
+      },
+      {
+       "card": "Chaotic Emperor Card",
+       "item": "CardsZ22",
+       "chance": 0.1584158415841584,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 10.0,
+         "share": 0.29000000000000004
+        },
+        {
+         "cards": 37.0,
+         "share": 0.35000000000000003
+        },
+        {
+         "cards": 82.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      },
+      {
+       "card": "Sovereign Emperor Card",
+       "item": "CardsZ23",
+       "chance": 0.0891089108910891,
+       "set": "Bosses",
+       "given": [
+        {
+         "cards": 14.0,
+         "share": 0.29
+        },
+        {
+         "cards": 53.0,
+         "share": 0.35
+        },
+        {
+         "cards": 118.0,
+         "share": 0.36000000000000004
+        }
+       ]
+      }
+     ],
+     "dependsOn": []
+    }
+   ]
+  }
+ ]
+}
