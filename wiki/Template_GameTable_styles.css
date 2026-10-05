@@ -238,6 +238,23 @@
 	font-weight: bold;
 }
 
+/* A head with a level box: the picture floated top left, the box floated top
+   right, and the name flowing between them, so a name too long to fit beside
+   the box wraps below it and neither the picture nor the box moves. */
+.gt-head.gt-head-level {
+	display: flow-root;
+}
+
+.gt-head-level .gt-pic {
+	float: left;
+	margin-right: 8px;
+}
+
+.gt-head-level .gt-name {
+	display: block;
+	overflow-wrap: break-word;
+}
+
 /* A picture in a box of the table's size (gt-pic-32 ... gt-pic-80), centred,
    so the names beside the pictures line up; a taller picture (a walking
    sprite) makes its box taller rather than spilling out of it. */
@@ -303,20 +320,21 @@
 	height: auto;
 }
 
-/* Three or five cards to a row where the game shows that many across
-   (spec.across = 3 or 5: a talent tab is five); a narrow screen keeps the
-   usual grid. */
+/* At most three or five cards to a row where the game shows that many across
+   (spec.across = 3 or 5: a talent tab is five), each at least 240px wide: a
+   narrower page wraps to fewer, and a narrow screen keeps the usual grid. */
 @media screen and (min-width: 851px) {
 	.gt-across-3 .gt-list {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(max(240px, calc((100% - 16px) / 3)), 1fr));
 	}
 
 	.gt-across-5 .gt-list {
-		grid-template-columns: repeat(5, minmax(0, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(max(240px, calc((100% - 32px) / 5)), 1fr));
 	}
 
 	/* A card a fifth of the page wide is too narrow for its picture, name and
-	   level box on one line below about 1900 px: the box wraps under the name. */
+	   level box on one line below about 1900 px: a head without a level box
+	   wraps its name under the picture. */
 	.gt-across-5 .gt-head {
 		flex-wrap: wrap;
 		row-gap: 4px;

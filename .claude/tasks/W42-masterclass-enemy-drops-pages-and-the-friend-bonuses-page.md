@@ -33,6 +33,9 @@ two items added 2026-10-06 by tomxc. Quoted as given.
 - **Older builds** are in the archive (W20 read event-shop history across them);
   the friend bonuses' date ranges come from comparing builds the same way.
 
+**Repositories (the maintainer, 2026-10-06: "Go")**: this task builds its own
+repositories and code facts.
+
 ## What it builds
 
 1. **Masterclass drops**: for the Death Bringer (bones) and the Arcane Cultist

@@ -81,8 +81,8 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    - **The survey is read-only and a stop**: the trap tiers against
      today's table on every trap page, the talent's drop table with its
      code lines, and both drafted on the sandbox, before any code.
-   - **Repositories**: this task builds its own, if the maintainer allows it at
-     the survey stop.
+   - **Repositories**: this task builds its own (the maintainer allowed it,
+     2026-10-06).
    - **Publish only your own data pages** (`wiki-update --only` the NPC and
      item pages you changed): three other workers publish from their own
      branches, and a full run from yours would send their pages as your

@@ -534,10 +534,11 @@ end
 -- colour and font size, the placeholder Lv while empty. It holds as many digits
 -- as the row's max level has (3 without a max), plus the room Chrome keeps for
 -- the number arrows; the gadget copies the field's style onto the input. On a
--- card it is pinned to the head's top right corner, and a long name wraps beside it;
+-- card it is floated to the head's top right corner, before the name, so a name
+-- too long to fit beside it wraps below it while the picture stays top left;
 -- in a table it sits on the title's line at the cell's right (see titled).
 local PLACES = {
-    card = ';margin-left:auto;align-self:flex-start',
+    card = ';float:right;margin:0 0 4px 8px',
     float = ';float:right;margin:0 0 2px 6px',
 }
 
@@ -780,9 +781,12 @@ local function drawUpgrades(frame, spec, role, title, filled)
                         '</span><span class="gt-value">' .. cell .. '</span></span>'
                 end
             end
+            -- With a level box the head is floats: the picture top left, the
+            -- box top right, and the name between them, wrapping below the box
+            -- when it does not fit beside it (gt-head-level).
             local head = (image ~= '' and ('<span class="gt-pic">' .. image .. '</span>') or '') ..
-                (title and ('<span class="gt-name">' .. (cells[title] or '') .. '</span>') or '') ..
-                (levels[row] and levelBox(levels[row], row, 'card') or '')
+                (levels[row] and levelBox(levels[row], row, 'card') or '') ..
+                (title and ('<span class="gt-name">' .. (cells[title] or '') .. '</span>') or '')
             -- The text and any further text lines in one block: on a wide screen
             -- the block fills one grid cell, and two blocks there overlap.
             local text = ''
@@ -792,7 +796,8 @@ local function drawUpgrades(frame, spec, role, title, filled)
             end
             -- A card with no text (gt-bare) is its fields alone, laid out as a grid.
             out[#out + 1] = '<div class="gt-item' .. (text == '' and ' gt-bare' or '') .. '"' .. line .. '>' ..
-                (head ~= '' and ('<div class="gt-head">' .. head .. '</div>') or '') ..
+                (head ~= '' and ('<div class="gt-head' .. (levels[row] and ' gt-head-level' or '') .. '">' ..
+                    head .. '</div>') or '') ..
                 '<div class="gt-chips">' .. table.concat(chips, '') .. '</div>' .. text ..
                 (#costs > 0 and ('<div class="gt-costs">' .. table.concat(costs, '') .. '</div>') or '') .. '</div>'
         end
