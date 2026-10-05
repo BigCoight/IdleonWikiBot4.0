@@ -15,6 +15,7 @@ from idleonwikibot.core.wiki import template
 from idleonwikibot.core.wiki.compare import Kind, classify, compare_page
 from idleonwikibot.core.wiki.npc import (
     FILLER,
+    _requirements,
     _said,
     _summary,
     dialogue_row,
@@ -132,6 +133,48 @@ def test_every_parameter_of_a_quest_row_is_written_even_when_empty() -> None:
         "|notes= \n"
         "}}\n"
     )
+
+
+class _Problems:
+    """A version that records the problems reported to it."""
+
+    def __init__(self) -> None:
+        self.seen: list[str] = []
+
+    def problem(self, message: str) -> None:
+        self.seen.append(message)
+
+
+def _conditions(*rows: list[str]) -> tuple[str, list[str]]:
+    """A custom quest's requirement text, and the problems it reported."""
+    version = _Problems()
+    looked = SimpleNamespace(version=version)
+    conditions = [
+        {"description": one[0], "target": one[1], "comparison": one[2], "start": one[3]}
+        for one in rows
+    ]
+    text = _requirements(_quest(customRequirements=conditions), looked)  # type: ignore[arg-type]
+    return text, version.seen
+
+
+def test_a_condition_the_game_checks_as_at_least_is_written_with_its_sign() -> None:
+    # The game passes `GreaterEqual` when the count equals the target.
+    text, seen = _conditions(
+        ["Poops_Defeated:", "40", "GreaterEqual", "0"],
+        ["Time_Left:", "1", "GreaterEqual", "200"],
+    )
+    assert (text, seen) == ("Poops Defeated: ≥ 40, Time Left: ≥ 1", [])
+
+
+def test_a_condition_the_game_checks_as_at_most_is_written_with_its_sign() -> None:
+    assert _conditions(["Hits_Taken:", "3", "LesserEqual", "0"]) == (
+        "Hits Taken: ≤ 3", [])
+
+
+def test_a_comparison_the_game_does_not_check_is_reported_and_shown() -> None:
+    text, seen = _conditions(["Kills:", "5", "Greater", "0"])
+    assert text == "Kills: Greater 5"
+    assert len(seen) == 1 and "'Greater'" in seen[0]
 
 
 def test_a_quest_nobody_wrote_a_note_for_is_not_a_quest_with_an_empty_note() -> None:

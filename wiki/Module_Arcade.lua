@@ -150,7 +150,7 @@ function p.shop(frame)
         end
     end
     -- A card per bonus, the bonus naming it.
-    return T.draw(frame, { name = 'shop', form = 'upgrade', title = 'bonus', class = classes, caption = caption,
+    return T.draw(frame, { name = 'shop', form = 'upgrade', title = 'bonus', across = ACROSS, class = classes, caption = caption,
         rows = rows, columns = { { id = 'icon', head = 'Icon' }, { id = 'bonus', head = 'Bonus' },
             { id = 'most', head = 'Max Bonus' }, { id = 'cost', head = 'Cost to Max' } } })
 end

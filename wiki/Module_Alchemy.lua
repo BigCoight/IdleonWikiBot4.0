@@ -9,9 +9,9 @@
 --               as {{Bubble}} cards, which calculate a bubble's bonus and cost;
 --               raw=1 returns the calls unexpanded
 -- p.quickLook   one cauldron's bubbles at a glance: picture, name, materials, bonus
--- p.chart       one cauldron's bubbles with their bonus every `step` levels (step=25,
---               to=250), then at the levels in `also` (also=1000,10000): what each
---               bubble gives as it is levelled
+-- p.chart       one cauldron's bubbles with their bonus at the levels of `levels`
+--               (a comma list; 25 to 100,000 by default): what each bubble gives
+--               as it is levelled
 -- p.charge      what a cauldron's next bubble needs, by bubbles unlocked
 -- p.shop        one Liquid Shop's purchases (shop=1 or 2)
 -- p.shopCosts   one purchase's price as it is bought again (item=<name>,
@@ -469,11 +469,15 @@ function p.quickLook(frame)
 end
 
 -- A bubble's bonus at a level, from its curve as the game computes it: `add`
--- (and addDecay, linear to level 50,000) base + per × level, `decay`
+-- base + per × level, `addDecay` the same to level 50,000 and per × 50,000 plus
+-- per × 50,000 × (level − 50,000) ÷ (level + 100,000) past it, `decay`
 -- base + x1 × level ÷ (x2 + level), `decayMulti` one plus that.
 local function valueAt(curve, level)
     local kind = curve.kind
-    if kind == 'add' or kind == 'addDecay' then
+    if kind == 'addDecay' and level > 50000 then
+        local over = level - 50000
+        return (curve.base or 0) + curve.per * 50000 * (1 + over / (over + 150000))
+    elseif kind == 'add' or kind == 'addDecay' then
         return (curve.base or 0) + curve.per * level
     elseif kind == 'decay' then
         return (curve.base or 0) + curve.x1 * level / (curve.x2 + level)
@@ -483,20 +487,20 @@ local function valueAt(curve, level)
     return nil
 end
 
+-- The levels a bubble's bonus is shown at, as the game's own thresholds.
+local CHART_LEVELS = '25,50,100,200,500,1000,2000,5000,10000,20000,50000,100000'
+
 -- One row a bubble: its picture, name and bonus (the game's text with its fill),
--- then the bonus every `step` levels up to `to` and at each level in `also`. A
+-- then the bonus at each of `levels` (a comma list; CHART_LEVELS by default). A
 -- multiplier's value carries its x. The game's placeholder bubbles (named
 -- Bubble) are left out.
 function p.chart(frame)
     local wanted = frame.args.cauldron
     local colour = COLOURS[wanted] or 'Orange'
-    local step = tonumber(frame.args.step) or 25
-    local to = tonumber(frame.args.to) or 250
     local levels = {}
-    for level = step, to, step do levels[#levels + 1] = level end
-    for one in mw.text.gsplit(frame.args.also or '1000,10000', ',', true) do
+    for one in mw.text.gsplit(frame.args.levels or CHART_LEVELS, ',', true) do
         local level = tonumber(mw.text.trim(one))
-        if level and level > to then levels[#levels + 1] = level end
+        if level then levels[#levels + 1] = level end
     end
     local columns = { { id = 'icon', head = ' ' }, { id = 'name', head = 'Name' }, { id = 'effect', head = 'Bonus' } }
     for _, level in ipairs(levels) do
