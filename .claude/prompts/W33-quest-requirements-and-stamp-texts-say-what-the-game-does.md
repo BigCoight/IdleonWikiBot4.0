@@ -83,6 +83,13 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
      wording only and different stat, before any code.
    - **Repositories**: this task builds none; which stat a stamp's effect
      feeds is asked of W32.
+   - **Order**: the quest half starts at once. The stamp half's survey can
+     sort the 128 texts now, but which stat each effect feeds waits for
+     W32's rebuilt `StatBonusRepo`; ask W32 when it is built.
+   - **Publish only your own data pages** (`wiki-update --only` the NPC and
+     item pages you changed): three other workers publish from their own
+     branches, and a full run from yours would send their pages as your
+     branch builds them.
    - **Tables through `Module:GameTable`** (`T.draw`).
    - A behaviour the guide does not cover: state it in the report as a rule,
      and the architect adds it to the guide on `main`.
