@@ -1330,5 +1330,13 @@
  {
   "file": "Module_Bestiary.lua",
   "title": "Module:Bestiary"
+ },
+ {
+  "file": "Module_BirthdayCard.lua",
+  "title": "Module:BirthdayCard"
+ },
+ {
+  "file": "Module_RoyalGuardian.lua",
+  "title": "Module:RoyalGuardian"
  }
 ]

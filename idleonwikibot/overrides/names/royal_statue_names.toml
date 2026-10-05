@@ -1,0 +1,56 @@
+# The Royal Statues' names, read off the picture the game draws each as.
+#
+# WHAT THIS IS FOR. The Royal Castle's statue screen draws a statue's name as
+# one character of font 734, picked by the statue shown (the `royal_statues`
+# code fact holds the font and the eight characters, in statue order). Each
+# character is a 562 x 41 picture of the name on `font-734.png`. No string in the
+# bundle spells a name, so a person reads each picture and writes it here.
+#
+# AN ENTRY.
+#
+#   glyph   the character, exactly as the code fact lists it. `RoyalStatueRepo`
+#           names a statue by its glyph, so an entry whose glyph the code no
+#           longer draws names nothing, and a drawn glyph with no entry leaves
+#           its statue unnamed and is listed as a problem.
+#   name    the name as the picture spells it; "" for a blank picture.
+#
+# EVIDENCE for a new entry: the build, the font, and the glyph's rectangle on
+# the font's sheet (`_fonts.json`), cut out and read.
+#
+# 1.22 (`N.js` 49a106e5ea60), font 734, read 2026-10-05: eight glyphs in one
+# column at x 392, y 345 + 45 n, each 562 x 41. The eighth is blank.
+#
+# WRITTEN BY CODE: no.
+
+[[statue]]
+glyph = "毒"
+name = "Heracles the Mighty"
+
+[[statue]]
+glyph = "毎"
+name = "Plutus the Prosperous"
+
+[[statue]]
+glyph = "殻"
+name = "Ymir the Frostborne"
+
+[[statue]]
+glyph = "殺"
+name = "Minerva the Resolute"
+
+[[statue]]
+glyph = "段"
+name = "Hephaestus the Unbroken"
+
+[[statue]]
+glyph = "殖"
+name = "Odin the Shrouded"
+
+[[statue]]
+glyph = "残"
+name = "Neptune the Unforgiving"
+
+# The eighth picture is blank: the statue has no name drawn yet.
+[[statue]]
+glyph = "歳"
+name = ""

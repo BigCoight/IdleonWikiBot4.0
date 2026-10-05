@@ -50,6 +50,7 @@
 "Royal Armory" = 109
 "Bubba Gifts" = 109
 "Spelunking Shop" = 360
+"Royal Statues" = 652
 
 [[glyph]]
 font = 109
@@ -140,3 +141,9 @@ text = "由[申由?-由申~[申"
 file = "Spelunking Glitched Upgrade Name.png"
 alt = "由[申由?-由申~[申"
 seen = "Spelunking shop upgrade index 30's name -- glitched letters, every character a glyph"
+
+[[glyph]]
+font = 652
+character = "千"
+text = "x"
+seen = "Royal Statues: '}千 TOTAL DAMAGE', the multiplier then this -- a multiplication x (cut 2026-10-05)"

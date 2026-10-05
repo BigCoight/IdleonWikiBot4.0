@@ -46,8 +46,13 @@ class StatueData(Model):
     effect: MarkedEffect = column(1)
     dk: Count = column(2)
     bonus: Numeric = column(3)
+    #: Which marble a Statue Flair on it costs: the flair is bought with
+    #: ``RGshard<n>``, ``n`` this column (``RoyalG("SF_weOwn")`` and the flair's
+    #: purchase both read it). Builds before 1.20 have no such column.
+    flair_marble: Count | None = column(4, late=True, default=None)
 
     class Meta:
-        width = 4
+        # Not declared: the width is the four columns every build has, which
+        # `expected_width` reads off the columns that are not `late`.
         # Keyed by the statue's number, and the game gives it a name.
         title = "name"

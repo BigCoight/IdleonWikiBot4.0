@@ -107,6 +107,26 @@ local function units(frame, list)
             { id = 'level', head = 'Level' }, { id = 'unit', head = 'Unit' }, { id = 'world', head = 'World' } } })
 end
 
+-- The Command Rank's units: the unit each rank adds over two turns of the
+-- game's order, then a row saying the order repeats, and a glorified outpost's
+-- extra unit under the table.
+local function commandRanks(frame, ranks)
+    local rows = {}
+    for _, one in ipairs(ranks.ranks) do
+        rows[#rows + 1] = { key = tostring(one.rank), cells = { rank = amount(one.rank), unit = one.adds } }
+    end
+    local order = {}
+    for at = 1, ranks.cycle do order[#order + 1] = ranks.ranks[at].adds end
+    local after = #ranks.ranks + 1
+    rows[#rows + 1] = { key = tostring(after), cells = { rank = amount(after) .. '+',
+        unit = 'The order repeats: ' .. table.concat(order, ', ') .. ', one per rank' } }
+    -- A short list inside a card's text: it stays a table.
+    return T.draw(frame, { name = 'commandRanks', form = 'table', class = 'wikitable mw-collapsible',
+        caption = 'Unit added at each Command Rank', rows = rows, columns = {
+            { id = 'rank', head = 'Rank' }, { id = 'unit', head = 'Unit Added' } } }) ..
+        '\n<small>A glorified outpost has one ' .. ranks.glorifiedAdds .. ' more.</small>'
+end
+
 -- A fill the bot wrote as per-level notation ({4 per level}, {1 + 0.04 per level})
 -- becomes Module:PerLevel's span, so the row's level box computes it. Only these
 -- two forms are the bot's; any other text is left as it is.
@@ -136,6 +156,7 @@ local function bonus(frame, row)
             '<small>' .. table.concat(small, '<br>') .. '</small>'
     end
     if row.units then out = out .. '\n' .. units(frame, row.units) end
+    if row.commandRanks then out = out .. '\n' .. commandRanks(frame, row.commandRanks) end
     return out
 end
 

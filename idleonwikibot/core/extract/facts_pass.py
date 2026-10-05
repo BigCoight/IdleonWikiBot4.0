@@ -25,6 +25,7 @@ from idleonwikibot.core.extract.armory_fills import ARMORY_FILLS
 from idleonwikibot.core.extract.atom_rules import ATOM_RULES
 from idleonwikibot.core.extract.basic_cog_roll import BASIC_COG_ROLL
 from idleonwikibot.core.extract.beanstalk_bonus import BEANSTALK_BONUS
+from idleonwikibot.core.extract.birthday_card import BIRTHDAY_CARD
 from idleonwikibot.core.extract.boost_cog_roll import BOOST_COG_ROLL
 from idleonwikibot.core.extract.boss_rules import BOSS_RULES
 from idleonwikibot.core.extract.bravery_overflow_name import BRAVERY_OVERFLOW_NAME
@@ -48,6 +49,7 @@ from idleonwikibot.core.extract.coral_unlocks import CORAL_UNLOCKS
 from idleonwikibot.core.extract.crop_rules import CROP_RULES
 from idleonwikibot.core.extract.crossover_rewards import CROSSOVER_REWARDS
 from idleonwikibot.core.extract.daily_dig import DAILY_DIG
+from idleonwikibot.core.extract.darts_rules import DARTS_RULES
 from idleonwikibot.core.extract.dialogue import DIALOGUE_LINES
 from idleonwikibot.core.extract.dungeon_ranks import DUNGEON_RANKS
 from idleonwikibot.core.extract.early_output import is_early, normalise
@@ -107,6 +109,15 @@ from idleonwikibot.core.extract.report import SectionResult
 from idleonwikibot.core.extract.research_grid_fills import RESEARCH_GRID_FILLS
 from idleonwikibot.core.extract.ribbon_rules import RIBBON_RULES
 from idleonwikibot.core.extract.rift_screen import RIFT_SCREEN
+from idleonwikibot.core.extract.royal_guardian_rules import (
+    ORBLET_MARKET_RULES,
+    ROYAL_GUARDIAN_RULES,
+)
+from idleonwikibot.core.extract.royal_guardian_screens import (
+    COMMAND_RANK_ORDER,
+    ORBLET_GLORIFICATION,
+    ROYAL_STATUES,
+)
 from idleonwikibot.core.extract.scene_monsters import SCENE_MONSTERS, SCENE_PICTURES
 from idleonwikibot.core.extract.scene_portals import SCENE_PORTALS
 from idleonwikibot.core.extract.skill_mastery import SKILL_MASTERY
@@ -224,6 +235,13 @@ FACTS: tuple[Fact, ...] = (
     ARCADE_GRANTS,
     ARCADE_BALL,
     GUILD_GIFTBOX,
+    BIRTHDAY_CARD,
+    ROYAL_GUARDIAN_RULES,
+    ORBLET_MARKET_RULES,
+    ROYAL_STATUES,
+    ORBLET_GLORIFICATION,
+    COMMAND_RANK_ORDER,
+    DARTS_RULES,
     WEEKLY_SHOP_PICKS,
     WEEKLY_TROPHIES,
     ATOM_RULES,
