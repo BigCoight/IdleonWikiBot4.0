@@ -375,6 +375,7 @@ sends nothing.
 | `Module:UpgradeVault/data.json` | none: drawn from the JSON |
 | `Module:WeeklyBattles/data.json` | none: drawn from the JSON |
 | `Module:WindWalker/data.json` | none: drawn from the JSON |
+| `Module:Worlds/data.json` | none: drawn from the JSON |
 | `Module:Worship/data.json` | none: drawn from the JSON |
 | `Module:ZenithMarket/data.json` | none: drawn from the JSON |
 
