@@ -47,6 +47,9 @@
 #   mark_where = "kind=gemstone"         # mark and brace for these rows only
 #   strip      = "*{&"                   # marks in the text that are display marks
 #                                        #   and not fills (an achievement's reward)
+#   offset     = -1                      # added to the level the box reads, where the
+#                                        #   item shows a level one past its upgrades
+#                                        #   (an RNG item: Module:DungeonItems counts so)
 #   counter    = "tier"                  # what the curve grows with, where not a level
 #   amount     = "..."                   # a fixed amount the game writes as "["
 #   text       = "+{#a}{x} {y}"          # the effect's words where the row holds
@@ -654,6 +657,7 @@ system = "RNG Items"
 page = "Dungeons"
 case = "title"
 curve = "bonusCurve"
+offset = -1
 picture = "{name}.png"
 family = "World 1"
 
@@ -776,7 +780,7 @@ family = "World 4"
 repository = "RoyalStatueRepo"
 system = "Royal Statues"
 page = "Royal Guardian"
-name = "Royal Statue"
+name = "{name}"
 curve = "bonusCurve"
 family = "World 7"
 

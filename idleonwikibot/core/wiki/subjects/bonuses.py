@@ -63,6 +63,9 @@ class System:
     icon: str = ""
     curve: str = ""
     counter: str = "level"
+    #: Added to the level the box reads before the curve is run, where the row
+    #: shows a level one past what the game counts (an RNG item's upgrades).
+    offset: int = 0
     #: A fixed amount the game writes as ``[`` (a golden food's bonus).
     amount: str = ""
     #: The heading a grouped list puts the system under (Equipment, World 2).
@@ -253,6 +256,8 @@ def _curve(system: System, row: dict[str, Any], slot: int | None,
         held = fitted_curve(LevelCurve.model_validate(found))
         if held is not None and system.counter != "level":
             held["counter"] = system.counter
+        if held is not None and system.offset:
+            held["offset"] = system.offset
         return held
     if isinstance(found, int | float) and not isinstance(found, bool) and found:
         start = _field(row, system.base, slot) if system.base else None

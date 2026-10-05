@@ -162,7 +162,8 @@ def test_a_dungeon_table_holds_the_dungeons_own_passives_and_rng_items(page: dic
     systems = {page["bonuses"][name]["system"] for name in crit["bonuses"]}
     assert {"Passive Stats", "RNG Items"} <= systems
     paw = page["bonuses"]["Rabbit Paw"]
-    assert paw["curve"] == {"kind": "add", "per": 0.2, "base": 5}
+    # The level the item shows, one past its upgrades, as Module:DungeonItems counts it.
+    assert paw["curve"] == {"kind": "add", "per": 0.2, "base": 5, "offset": -1}
 
 
 def test_a_text_pattern_takes_the_slots_entry_and_writes_the_games_blank_as_nothing() -> None:
