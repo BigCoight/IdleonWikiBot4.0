@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass
 from typing import Any
 
 from idleonwikibot.core.bonuses.resolve import Resolver, Row, Rows, bonus_terms
@@ -34,6 +35,16 @@ def stat_names() -> dict[str, str]:
         seen[name] = rule
         names[rule] = name
     return names
+
+
+@dataclass(frozen=True, slots=True)
+class _Direct:
+    """What one rule's own formula reads, before other rules are followed."""
+
+    grants: list[StatBonusGrant]
+    #: The rules it reads, each with whether it reads it inside a percentage.
+    includes: list[tuple[str, bool]]
+    unresolved: list[StatBonusTerm]
 
 
 class StatBonusRepo(Repository[StatBonus]):
@@ -68,10 +79,20 @@ class StatBonusRepo(Repository[StatBonus]):
         for rule, reason in sorted(formulas.refused.items()):
             self.version.problem(f"stat_formulas: {rule} was not read: {reason}")
         names = stat_names()
+        direct: dict[str, _Direct] = {}
+
+        def own(rule: str) -> _Direct:
+            if rule not in direct:
+                direct[rule] = self._direct(rule, formulas, resolver)
+            return direct[rule]
+
         for rule in formulas.rules:
-            stat = self._stat(rule, formulas, resolver, names.get(rule))
-            if stat is not None:
-                self.add(rule, stat)
+            mine = own(rule)
+            if len({one.term for one in mine.grants}) < LEAST_SOURCES:
+                continue
+            grants, includes, unresolved = self._expanded(rule, own, names)
+            self.add(rule, StatBonus(id=rule, name=names.get(rule), grants=grants,
+                                     includes=includes, unresolved=unresolved))
         unnamed = sorted(set(names) - set(self.by_key))
         if unnamed:
             self.version.problem(
@@ -79,19 +100,52 @@ class StatBonusRepo(Repository[StatBonus]):
                 + ", ".join(unnamed)
             )
 
-    def _stat(
-        self, rule: str, formulas: Formulas, resolver: Resolver, name: str | None
-    ) -> StatBonus | None:
-        grants: list[StatBonusGrant] = []
+    @staticmethod
+    def _expanded(
+        rule: str, own: Callable[[str], _Direct], names: Mapping[str, str]
+    ) -> tuple[list[StatBonusGrant], list[str], list[StatBonusTerm]]:
+        """The stat's grants with those of every unnamed rule it reads.
+
+        A rule with a name is a stat of its own (LUK in Drop Rate) and stays an
+        include. A rule without one is a piece of this stat's formula (Drop
+        Rate's Glunko multiplier) and its rows are this stat's, each saying the
+        rule it came through. A row read inside a percentage factor of this
+        formula is a percentage here, whatever it is inside its own rule.
+        """
+        mine = own(rule)
+        grants = list(mine.grants)
+        unresolved = list(mine.unresolved)
         includes: list[str] = []
+        seen = {rule}
+        queue = [(target, inside) for target, inside in mine.includes]
+        while queue:
+            target, inside = queue.pop(0)
+            if target in seen:
+                continue
+            seen.add(target)
+            if target in names:
+                if target not in includes:
+                    includes.append(target)
+                continue
+            theirs = own(target)
+            grants.extend(one.model_copy(update={"via": target, "percent": one.percent or inside})
+                          for one in theirs.grants)
+            unresolved.extend(theirs.unresolved)
+            queue.extend((deeper, inside or deeper_inside) for deeper, deeper_inside in theirs.includes)
+        return grants, includes, unresolved
+
+    def _direct(self, rule: str, formulas: Formulas, resolver: Resolver) -> _Direct:
+        """The rule's own grants, the rules it reads, and its unresolved terms."""
+        grants: list[StatBonusGrant] = []
+        includes: list[tuple[str, bool]] = []
         unresolved: list[StatBonusTerm] = []
         percent = formulas.percent(rule)
         for term in formulas.terms(rule):
             source = resolver.source_of(term)
             target = formulas.reference(term)
             if source is None and target is not None:
-                if target != rule and target not in includes:
-                    includes.append(target)
+                if target != rule and target not in {one for one, _ in includes}:
+                    includes.append((target, term in percent))
                 continue
             if term.kind == "save" or resolver.is_working(term):
                 continue
@@ -103,10 +157,7 @@ class StatBonusRepo(Repository[StatBonus]):
                 unresolved.append(StatBonusTerm(term=str(term), reason=reason))
             else:
                 grants.extend(self._grant(term, row, resolver, term in percent) for row in rows)
-        if len({one.term for one in grants}) < LEAST_SOURCES:
-            return None
-        return StatBonus(id=rule, name=name, grants=grants, includes=includes,
-                         unresolved=unresolved)
+        return _Direct(grants, includes, unresolved)
 
     @staticmethod
     def _grant(term: Term, row: Row, resolver: Resolver, percent: bool) -> StatBonusGrant:

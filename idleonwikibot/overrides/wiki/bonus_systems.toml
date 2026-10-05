@@ -39,6 +39,9 @@
 # **A page must exist on the wiki**; a system with no page of its own has
 # `page = ""` and its name is not linked.
 #
+# `family` gathers systems under one heading where a list is grouped: the
+# equipment slots under Equipment, each world's systems under its world.
+#
 # ItemRepo's rows are sorted by their item type, under `[item_types]`: a stamp
 # is Stamps, a golden food Golden Food. A type with no entry is Items.
 
@@ -77,6 +80,7 @@ name = "{displayName}"
 icon = "item"
 curve = "specific.stampData.scaling"
 amount = "specific.goldenFoodData.amount"
+family = "Equipment"
 
 [[system]]
 repository = "CardRepo"
@@ -86,6 +90,7 @@ name = "{displayName}"
 icon = "item"
 curve = "bonus"
 counter = "tier"
+family = "Cards"
 
 [[system]]
 repository = "TalentRepo"
@@ -94,6 +99,7 @@ page = "Talents"
 case = "title"
 curve = "detail.first,detail.second"
 picture = "{name}.png"
+family = "Talents"
 
 [[system]]
 repository = "AlchemyBubbleRepo"
@@ -102,30 +108,35 @@ page = "Alchemy"
 case = "title"
 curve = "scaling"
 picture = "{name}.png"
+family = "World 2"
 
 [[system]]
 repository = "CompassUpgradeRepo"
 system = "Compass"
 page = "Compass"
 picture = "Compass {name}.png"
+family = "World 7"
 
 [[system]]
 repository = "AchievementRepo"
 system = "Achievements"
 page = "Achievements"
 picture = "{name} Achievement.png"
+family = "Account"
 
 [[system]]
 repository = "StarSignRepo"
 system = "Star Signs"
 page = "Star Signs"
 picture = "{name}.png"
+family = "World 2"
 
 [[system]]
 repository = "HoleBuildingRepo"
 system = "The Caverns"
 page = "The Caverns"
 picture = "{name}.png"
+family = "World 5"
 
 [[system]]
 repository = "CompanionRepo"
@@ -133,6 +144,7 @@ system = "Companions"
 page = "Companions"
 name = "{displayName}"
 picture = "{displayName}.png"
+family = "Account"
 
 [[system]]
 repository = "VaultUpgradeRepo"
@@ -140,6 +152,7 @@ system = "Upgrade Vault"
 page = "Upgrade Vault"
 curve = "value"
 picture = "Upgrade Vault {name}.png"
+family = "Account"
 
 [[system]]
 repository = "ArcadeBonusRepo"
@@ -147,12 +160,14 @@ system = "Arcade"
 page = "Arcade"
 name = "Arcade Bonus"
 curve = "scaling"
+family = "World 2"
 
 [[system]]
 repository = "CookingMealRepo"
 system = "Meals"
 page = "Cooking"
 picture = "{name}.png"
+family = "World 4"
 
 [[system]]
 repository = "ResearchGridBonusRepo"
@@ -160,45 +175,53 @@ system = "Research"
 page = "Research"
 curve = "bonusPerLevel"
 picture = "{name}.png"
+family = "World 7"
 
 [[system]]
 repository = "SummoningUpgradeRepo"
 system = "Summoning"
 page = "Summoning"
+family = "World 6"
 
 [[system]]
 repository = "SushiRepo"
 system = "Sushi Station"
 page = "Sushi Station"
 picture = "{name}.png"
+family = "World 7"
 
 [[system]]
 repository = "ExoticMarketUpgradeRepo"
 system = "Exotic Market"
 page = "Farming"
 case = "title"
+family = "World 6"
 
 [[system]]
 repository = "GamingSuperbitRepo"
 system = "Gaming Superbits"
 page = "Gaming"
+family = "World 5"
 
 [[system]]
 repository = "PostOfficeBoxUpgradeRepo"
 system = "Post Office"
 page = "Post Office"
 curve = "bonuses[].scaling"
+family = "World 2"
 
 [[system]]
 repository = "FountainUpgradeRepo"
 system = "Fountain"
 page = "The Caverns"
+family = "World 5"
 
 [[system]]
 repository = "GrimoireUpgradeRepo"
 system = "Grimoire"
 page = "Grimoire"
 picture = "GrimoireUpg{#i}.png"
+family = "World 6"
 
 [[system]]
 repository = "RiftSkillMasteryRepo"
@@ -206,28 +229,33 @@ system = "Skill Mastery"
 page = "Skill Mastery"
 name = "Skill Mastery: {skillWord} {levelRequired}"
 case = "title"
+family = "Talents"
 
 [[system]]
 repository = "TesseractUpgradeRepo"
 system = "Tesseract"
 page = "Tesseract"
+family = "World 7"
 
 [[system]]
 repository = "SpelunkingUpgradeRepo"
 system = "Spelunking Shop"
 page = "Spelunking"
+family = "World 7"
 
 [[system]]
 repository = "ArmoryUpgradeRepo"
 system = "Royal Armory"
 page = "Royal Armory"
 picture = "Royal Armory Upgrade {#n}.png"
+family = "World 7"
 
 [[system]]
 repository = "EventShopUpgradeRepo"
 system = "Event Shop"
 page = "Event Shop"
 picture = "{name}.png"
+family = "Account"
 
 [[system]]
 repository = "JarCollectibleRepo"
@@ -235,18 +263,21 @@ system = "Jar Collectibles"
 page = "The Caverns/Underground Overgrowth"
 case = "title"
 picture = "{name}.png"
+family = "World 5"
 
 [[system]]
 repository = "WorshipPrayerRepo"
 system = "Prayers"
 page = "Prayers"
 picture = "{name}.png"
+family = "World 3"
 
 [[system]]
 repository = "SneakingItemRepo"
 system = "Sneaking"
 page = "Sneaking"
 picture = "{name}.png"
+family = "World 6"
 
 [[system]]
 repository = "StatueRepo"
@@ -254,45 +285,53 @@ system = "Statues"
 page = "Statues"
 name = "{name} Statue"
 picture = "{name} Statue.png"
+family = "World 1"
 
 [[system]]
 repository = "BallotBonusRepo"
 system = "Bonus Ballot"
 page = "Bonus Ballot"
 name = "Bonus Ballot"
+family = "World 6"
 
 [[system]]
 repository = "SummoningWinBonusRepo"
 system = "Summoning"
 page = "Summoning"
 name = "Winner Bonus"
+family = "World 6"
 
 [[system]]
 repository = "SushiStationUpgradeRepo"
 system = "Sushi Station"
 page = "Sushi Station"
+family = "World 7"
 
 [[system]]
 repository = "LegendTalentRepo"
 system = "Legend Talents"
 page = "Legend Talents"
 picture = "{name}.png"
+family = "Talents"
 
 [[system]]
 repository = "GamingPaletteRepo"
 system = "Gaming Palette"
 page = "Gaming"
+family = "World 5"
 
 [[system]]
 repository = "JellyUpgradeRepo"
 system = "Jelly Operation"
 page = "Jelly Operation"
+family = "World 7"
 
 [[system]]
 repository = "SailingArtifactRepo"
 system = "Artifacts"
 page = "Sailing"
 picture = "{name}.png"
+family = "World 5"
 
 [[system]]
 repository = "MonumentRewardRepo"
@@ -300,45 +339,53 @@ system = "Monuments"
 page = "The Caverns"
 name = "{monumentName} Monument"
 picture = "{monumentName} Monument Icon.png"
+family = "World 5"
 
 [[system]]
 repository = "JadeEmporiumUpgradeRepo"
 system = "Jade Emporium"
 page = "Sneaking"
+family = "World 6"
 
 [[system]]
 repository = "SneakingUpgradeRepo"
 system = "Sneaking"
 page = "Sneaking"
 picture = "{name}.png"
+family = "World 6"
 
 [[system]]
 repository = "MeritocracyBonusRepo"
 system = "Meritocracy"
 page = "Meritocracy"
 name = "Meritocracy"
+family = "World 6"
 
 [[system]]
 repository = "FarmingLandRankUpgradeRepo"
 system = "Land Ranks"
 page = "Farming"
+family = "World 6"
 
 [[system]]
 repository = "MineheadOpponentRepo"
 system = "Minehead"
 page = "Minehead"
 picture = "Minehead {name}.png"
+family = "World 7"
 
 [[system]]
 repository = "BubbaUpgradeRepo"
 system = "Bubba"
 page = "Bubba"
+family = "World 7"
 
 [[system]]
 repository = "SpelunkingChapterRepo"
 system = "Spelunking Lore"
 page = "Spelunking"
 case = "title"
+family = "World 7"
 
 [[system]]
 repository = "GameClassRepo"
@@ -346,51 +393,60 @@ system = "Family Bonuses"
 page = "Family bonus"
 name = "{name} Family Bonus"
 case = "title"
+family = "Talents"
 
 [[system]]
 repository = "BribeRepo"
 system = "Bribes"
 page = "Bribes"
 picture = "{name}.png"
+family = "World 1"
 
 [[system]]
 repository = "LabChipRepo"
 system = "Lab Chips"
 page = "Laboratory"
 picture = "{name}.png"
+family = "World 4"
 
 [[system]]
 repository = "HoleMeasurementRepo"
 system = "Measurements"
 page = "The Caverns"
 name = "Measurement"
+family = "World 5"
 
 [[system]]
 repository = "EquipmentSetRepo"
 system = "Equipment Sets"
 page = "Equipment Sets"
 case = "title"
+family = "Equipment"
 
 [[system]]
 repository = "CosmoUpgradeRepo"
 system = "Cosmo Upgrades"
 page = "The Caverns"
+family = "World 5"
 
 [[system]]
 repository = "CoveUpgradeRepo"
 system = "Cove"
 page = "The Caverns"
+family = "World 5"
 
 [[system]]
 repository = "BolaiaStudyRepo"
 system = "Bolaia Studies"
 page = "The Caverns"
 name = "Bolaia Study"
+family = "World 5"
 
 [[system]]
 repository = "MineheadUpgradeRepo"
 system = "Minehead"
 page = "Minehead"
+family = "World 7"
 
 [[system]]
 repository = "GuildBonusRepo"
@@ -398,163 +454,191 @@ system = "Guild Bonuses"
 page = "Guild Bonuses"
 curve = "scaling"
 picture = "{name}.png"
+family = "Account"
 
 [[system]]
 repository = "GambitBonusRepo"
 system = "Gambit"
 page = "The Caverns"
 name = "Gambit Bonus"
+family = "World 5"
 
 [[system]]
 repository = "CardSetBonusRepo"
 system = "Card Sets"
 page = "Cards"
 name = "Card Set Bonus"
+family = "Cards"
 
 [[system]]
 repository = "AtomColliderRepo"
 system = "Atom Collider"
 page = "Atom Collider"
 picture = "{name}.png"
+family = "World 3"
 
 [[system]]
 repository = "MsaBonusRepo"
 system = "Gaming"
 page = "Gaming"
 name = "MSA Bonus"
+family = "World 5"
 
 [[system]]
 repository = "DivinityGodRepo"
 system = "Divinity"
 page = "Divinity"
 picture = "{name}.png"
+family = "World 5"
 
 [[system]]
 repository = "LampWishRepo"
 system = "The Lamp"
 page = "The Caverns"
+family = "World 5"
 
 [[system]]
 repository = "FarmingCropScientistRepo"
 system = "Crop Scientist"
 page = "Farming"
 name = "Crop Scientist"
+family = "World 6"
 
 [[system]]
 repository = "EmperorBonusRepo"
 system = "Emperor"
 page = "Emperor"
 name = "Emperor Bonus"
+family = "World 6"
 
 [[system]]
 repository = "ConstructionShrineRepo"
 system = "Shrines"
 page = "Construction"
 picture = "{name}.png"
+family = "World 3"
 
 [[system]]
 repository = "BigFishBonusRepo"
 system = "Big Fish"
 page = ""
+family = "World 7"
 
 [[system]]
 repository = "FarmingStickerRepo"
 system = "Stickers"
 page = "Farming"
+family = "World 6"
 
 [[system]]
 repository = "ZenithMarketUpgradeRepo"
 system = "Zenith Market"
 page = "Zenith Market"
+family = "World 7"
 
 [[system]]
 repository = "FarmingMarketUpgradeRepo"
 system = "Farming Market"
 page = "Farming"
 case = "title"
+family = "World 6"
 
 [[system]]
 repository = "BellBonusRepo"
 system = "The Bell"
 page = "The Caverns"
 name = "Bell Bonus"
+family = "World 5"
 
 [[system]]
 repository = "OrbletMarketUpgradeRepo"
 system = "Orblet Market"
 page = "Orblet"
+family = "World 7"
 
 [[system]]
 repository = "PoppyBonusRepo"
 system = "Poppy"
 page = "Poppy"
 name = "Poppy Bonus"
+family = "World 7"
 
 [[system]]
 repository = "DungeonFlurboShopRepo"
 system = "Flurbo Shop"
 page = "Dungeons"
 name = "{displayName}"
+family = "World 1"
 
 [[system]]
 repository = "OrionBonusRepo"
 system = "Orion"
 page = "Orion"
 name = "Orion Bonus"
+family = "World 7"
 
 [[system]]
 repository = "CoralKidUpgradeRepo"
 system = "Coral Kid"
 page = "Coral Reef"
 name = "Coral Kid"
+family = "World 7"
 
 [[system]]
 repository = "DancingCoralUpgradeRepo"
 system = "Dancing Coral"
 page = "Coral Reef"
 name = "Dancing Coral"
+family = "World 7"
 
 [[system]]
 repository = "BellMethodRepo"
 system = "The Bell"
 page = "The Caverns"
 name = "Bell Method"
+family = "World 5"
 
 [[system]]
 repository = "SaltLickRepo"
 system = "Salt Lick"
 page = "Salt Lick"
 name = "{displayName}"
+family = "World 3"
 
 [[system]]
 repository = "HarpStringRepo"
 system = "The Harp"
 page = "The Caverns"
 name = "Harp String"
+family = "World 5"
 
 [[system]]
 repository = "TomeBonusRepo"
 system = "Tome"
 page = "Tome"
 name = "Tome Bonus"
+family = "Account"
 
 [[system]]
 repository = "SpelunkingElixirRepo"
 system = "Elixirs"
 page = "Spelunking"
 name = "Elixir"
+family = "World 7"
 
 [[system]]
 repository = "LabBonusRepo"
 system = "Laboratory"
 page = "Laboratory"
 picture = "{name} Lab Bonus.png"
+family = "World 4"
 
 [[system]]
 repository = "LabJewelRepo"
 system = "Lab Jewels"
 page = "Laboratory"
 picture = "Console Jewel {name}.png"
+family = "World 4"
 
 [[system]]
 repository = "AlchemySigilRepo"
@@ -562,15 +646,45 @@ system = "Sigils"
 page = "Alchemy"
 case = "title"
 picture = "{name} Sigil.png"
+family = "World 2"
 
 [[system]]
 repository = "BreedingUpgradeRepo"
 system = "Breeding Upgrades"
 page = "Breeding"
 name = "{upgradeName}"
+family = "World 4"
 
 [[system]]
 repository = "BreedingArenaBonusRepo"
 system = "Pet Arena"
 page = "Breeding"
 name = "Arena Bonus"
+family = "World 4"
+
+[[system]]
+repository = "RoyalStatueRepo"
+system = "Royal Statues"
+page = "Royal Guardian"
+name = "Royal Statue"
+family = "World 7"
+
+[[system]]
+repository = "EquinoxChallengeRepo"
+system = "Equinox Clouds"
+page = "Equinox"
+name = "Equinox Cloud"
+family = "World 3"
+
+[[system]]
+repository = "JellyObstructionRepo"
+system = "Jelly Operation"
+page = "Jelly Operation"
+family = "World 7"
+
+[[system]]
+repository = "BreedingPetRepo"
+system = "Shiny Pets"
+page = "Breeding"
+name = "Shiny {displayName}"
+family = "World 4"

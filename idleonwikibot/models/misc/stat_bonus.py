@@ -34,6 +34,9 @@ class StatBonusGrant(Model):
     #: the stat by a percentage instead of adding to it (``% AGI`` against
     #: ``Base AGI``). Read from the formula's arithmetic, never from the text.
     percent: bool = False
+    #: The unnamed rule of the stat's formula the row was read in
+    #: (``Holes2.Cglunko_DR`` inside Drop Rate); "" where the stat reads it itself.
+    via: str = ""
 
     class Meta:
         match_on = "term"
@@ -65,9 +68,10 @@ class StatBonus(Model):
     """One stat and every game row its formula reads.
 
     A stat is a rule of the game's code (``SkillStats.MiningEfficiency``) in
-    which two or more terms read game rows. ``grants`` are its own terms;
-    ``includes`` are the other stats its formula reads (Mining Efficiency reads
-    All Efficiencies), whose grants are theirs and are not repeated here.
+    which two or more terms read game rows. ``grants`` are the rows its formula
+    reads, those of the unnamed rules it reads included (``via``); ``includes``
+    are the named stats it reads (Mining Efficiency reads All Skill Efficiency),
+    whose grants are theirs and are not repeated here.
     """
 
     #: The rule, ``<block>.<branch>``.

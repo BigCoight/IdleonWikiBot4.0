@@ -25,6 +25,9 @@ BASE = "User:BigCoight/sandbox/Bonus Layouts"
 LAYOUTS = {
     "One row per formula term": "terms",
     "Grouped by system": "system",
+    "Grouped by family, light headings": "family",
+    "Grouped by family, collapsible": "familycollapsed",
+    "Grouped by system, light headings": "systemlight",
     "Summary then detail": "summary",
     "Icon grid for items": "grid",
     "As published today": "",

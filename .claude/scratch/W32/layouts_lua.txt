@@ -73,6 +73,73 @@
                 ' <small>(' .. #bySystem[system] .. ')</small>' }
             for _, name in ipairs(bySystem[system]) do rows[#rows + 1] = row(name, data) end
         end
+    elseif layout == 'family' or layout == 'systemlight' then
+        local FAMILIES = { 'Equipment', 'Cards', 'Talents', 'World 1', 'World 2', 'World 3', 'World 4',
+            'World 5', 'World 6', 'World 7', 'Account' }
+        local order, byGroup = {}, {}
+        for _, name in ipairs(names) do
+            local bonus = data.bonuses[name] or {}
+            local group = (layout == 'family' and bonus.family or bonus.system) or 'Other'
+            if not byGroup[group] then byGroup[group] = {}; order[#order + 1] = group end
+            table.insert(byGroup[group], name)
+        end
+        if layout == 'family' then
+            local rank = {}
+            for i, one in ipairs(FAMILIES) do rank[one] = i end
+            table.sort(order, function(a, b) return (rank[a] or 99) < (rank[b] or 99) end)
+        end
+        style = 'table'
+        for _, group in ipairs(order) do
+            rows[#rows + 1] = { raw = '|-\n| colspan="3" style="background-color:var(--base-1);' ..
+                'font-weight:bold;text-align:left;padding:4px 10px" | ' .. group ..
+                ' <small style="font-weight:normal">(' .. #byGroup[group] .. ')</small>' }
+            for _, name in ipairs(byGroup[group]) do rows[#rows + 1] = row(name, data) end
+        end
+    elseif layout == 'familycollapsed' then
+        -- One table; each family's rows fold under its heading row, closed at
+        -- first. A row is `mw-collapsible mw-collapsed` with an id of its own,
+        -- and the heading carries an `mw-customtoggle-` class for each of its
+        -- rows, so one click opens or closes that family alone.
+        local FAMILIES = { 'Equipment', 'Cards', 'Talents', 'World 1', 'World 2', 'World 3', 'World 4',
+            'World 5', 'World 6', 'World 7', 'Account' }
+        local rank = {}
+        for i, one in ipairs(FAMILIES) do rank[one] = i end
+        local order, byGroup = {}, {}
+        for _, name in ipairs(names) do
+            local group = (data.bonuses[name] or {}).family or 'Other'
+            if not byGroup[group] then byGroup[group] = {}; order[#order + 1] = group end
+            table.insert(byGroup[group], row(name, data))
+        end
+        table.sort(order, function(a, b) return (rank[a] or 99) < (rank[b] or 99) end)
+        local extra = added(page, title, seen)
+        if #extra > 0 then
+            order[#order + 1] = 'From the notes'
+            byGroup['From the notes'] = extra
+        end
+        local reader = T.notes(page)
+        local slug = mw.uri.anchorEncode(title):gsub('[^%w_%-]', '')
+        style = 'table'
+        for at, group in ipairs(order) do
+            local ids, lines = {}, {}
+            for n, one in ipairs(byGroup[group]) do
+                local id = slug .. '-' .. at .. '-' .. n
+                ids[#ids + 1] = 'mw-customtoggle-' .. id
+                local cells = one.cells
+                local note = reader.get(title, one.key)
+                if note then
+                    for _, column in ipairs({ 'name', 'system', 'text' }) do
+                        if note[column] and note[column] ~= '' then cells[column] = note[column] end
+                    end
+                end
+                lines[#lines + 1] = '|- class="mw-collapsible mw-collapsed" id="mw-customcollapsible-' .. id ..
+                    '"\n| ' .. (cells.name or '') .. ' || ' .. (cells.system or '') .. ' || ' .. (cells.text or '')
+            end
+            rows[#rows + 1] = { raw = '|- class="' .. table.concat(ids, ' ') .. '" style="cursor:pointer"\n' ..
+                '| colspan="3" style="background-color:var(--base-1);font-weight:bold;text-align:left;' ..
+                'padding:4px 10px" | ' .. group .. ' <small style="font-weight:normal">(' .. #lines ..
+                ') &#9662;</small>' }
+            for _, line in ipairs(lines) do rows[#rows + 1] = { raw = line } end
+        end
     elseif layout == 'summary' then
         local order, bySystem = bySystemOf()
         local summary = {}

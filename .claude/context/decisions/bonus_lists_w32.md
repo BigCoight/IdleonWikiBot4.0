@@ -301,3 +301,23 @@ editors' remarks on a game row ("From Gem Shop Pack") are carried as notes.
 **28. Drafts, 2026-10-05, with the go:** `User:BigCoight/sandbox/Bonus Lists/`
 Agility (101445), Mining (101446), Drop Rate (101447), their notes (101444)
 and the red/green Changes page (101448). 0 errors, 0 red links on each.
+
+**29. Rows the stat reads through an unnamed rule are its rows.** "Also raised
+by" named rule ids (`Breeding.ShinyBonusS`, `Holes2.Cglunko_DR`). A rule with a
+name in `stat_names.toml` is a stat of its own and stays on that line by name
+(LUK, Glimbo Drop Rate); a rule without one is a piece of the formula, and its
+rows join the stat with `via` naming it. Four lookups gained sources (royal
+statues, Equinox clouds, jelly obstructions, shiny pets). Drop Rate: 191 grants.
+
+**30. Twins merge.** Rows showing the same name and text (a trophy and its
+gallery replica, both read by the formula) are drawn once.
+
+**31. Layouts tried on Drop Rate** (sandbox, `User:BigCoight/sandbox/Bonus
+Layouts/`): one row per formula term, by system, by family with light
+headings, by family collapsible, summary then detail, icon grid, today's form.
+The maintainer: the system headings were too many pink rows; families (11
+instead of 49) with light `var(--base-1)` headings answer it. Collapsing is
+wanted in one table, each family's rows folding under its heading, all
+closed at first: rows are `mw-collapsible mw-collapsed` with their own ids,
+the heading carries an `mw-customtoggle-` class per row. Starting collapsed is
+the maintainer's call for these lists.

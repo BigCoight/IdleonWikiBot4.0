@@ -59,6 +59,8 @@ class System:
     counter: str = "level"
     #: A fixed amount the game writes as ``[`` (a golden food's bonus).
     amount: str = ""
+    #: The heading a grouped list puts the system under (Equipment, World 2).
+    family: str = ""
     #: The wiki's file for a row, by the wiki's naming: ``{field}`` from the
     #: row, ``{#i}`` its place from 0, ``{#n}`` from 1.
     picture: str = ""
@@ -192,6 +194,8 @@ def _identity(grant: StatBonusGrant) -> _Bonus:
 def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dict[str, Any]], dict[_Bonus, str]]:
     """Every bonus once, by the name it is called by, and each bonus's name."""
     systems, types = bonus_systems()
+    families = {one.system: one.family for one in systems.values() if one.family}
+    families.update({label: "Equipment" for label, _ in types.values()})
     feeds: dict[_Bonus, list[str]] = defaultdict(list)
     for stat in stats:
         for grant in stat.grants:
@@ -209,6 +213,9 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
             kind = str(_field(row, "specific.Type", None) or "")
             label, page = types.get(kind, (label, page))
         entry: dict[str, Any] = {"base": _named(system, row, bonus.key), "system": label}
+        family = families.get(label, system.family)
+        if family:
+            entry["family"] = family
         if page:
             entry["page"] = page
         if system.icon:

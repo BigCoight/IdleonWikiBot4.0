@@ -354,3 +354,17 @@ def test_a_term_in_a_percent_factor_is_told_from_an_added_one() -> None:
     code = ("function _(){return (1+(k._customBlock_GetTalentNumber(1,368)+w._customBlock_EtcBonuses(\"25\"))/100)"
             "*(m._customBlock_StampBonusOfTypeX(\"BaseAGI\")+2*p._customBlock_AchieveStatus(3))}")
     assert {str(one) for one in code_percent(code)} == {"GetTalentNumber(1, 368)", "EtcBonuses('25')"}
+
+
+def test_an_unnamed_rule_a_stat_reads_gives_its_rows_to_the_stat(
+    extracted: Callable[..., Version],
+) -> None:
+    # Drop Rate reads Holes2("Cglunko_DR"), a piece of its own formula with no
+    # name of its own: its Cove upgrades are Drop Rate's rows. LUK is a stat of
+    # its own and stays an include.
+    from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+
+    drop = StatBonusRepo.load(extracted("1.22")).require("TotalStats.Drop_Rarity")
+    assert any(one.via == "Holes2.Cglunko_DR" for one in drop.grants)
+    assert "TotalStats.LUK" in drop.includes
+    assert not any(one.startswith(("Holes2.", "Breeding.")) for one in drop.includes)
