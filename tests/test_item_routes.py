@@ -151,8 +151,17 @@ def test_no_source_is_mined_from_a_repository_that_only_mentions_an_item() -> No
     # each has a picture and `SlabItemOrderRepo` 1,927 because each has a slab
     # position; a route added from either would multiply the coverage figure and
     # tell a reader a card drops from its own artwork.
+    # The routes live in `repos/item/sources/`; every module there is read, so a
+    # route added in a new module is guarded without this test being told.
     routes = item_routes()
-    for origin in _origins("repos/item/item_source_repo.py", "origin"):
+    root = pathlib.Path(idleonwikibot.__file__).parent
+    modules = ["repos/item/item_source_repo.py"] + [
+        str(one.relative_to(root).as_posix())
+        for one in sorted((root / "repos/item/sources").glob("*.py"))
+    ]
+    origins = set().union(*(_origins(module, "origin") for module in modules))
+    assert "MonsterDropRepo" in origins, "the route package was not read"
+    for origin in origins:
         if origin.startswith("overrides/"):
             continue
         assert origin in routes, f"{origin} is a source route with no verdict"

@@ -1,0 +1,146 @@
+"""Sources that are bought: the map vendors, the Gem Shop, the Flurbo and Skull
+shops, the weekly boss's shop and the task shops.
+
+A vendor is named by the map it stands on and the Gem Shop names its own
+entries. The token shops are one shop each, so the kind is the whole answer and
+there is no second thing to reference.
+"""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from idleonwikibot.models.enums.source_kind import SourceKind
+from idleonwikibot.models.enums.source_named_by import SourceNamedBy
+from idleonwikibot.models.item.item_source import ItemSource
+from idleonwikibot.repos.overrides import placeholder_names
+
+if TYPE_CHECKING:
+    from idleonwikibot.repos.dungeons.dungeon_flurbo_shop_repo import (
+        DungeonFlurboShopRepo,
+    )
+    from idleonwikibot.repos.item.sources import Found, Namer
+    from idleonwikibot.repos.item.vendor_repo import VendorRepo
+    from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
+    from idleonwikibot.repos.misc.killroy_skull_shop_repo import KillroySkullShopRepo
+    from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
+    from idleonwikibot.repos.weeklyboss.weekly_boss_shop_repo import WeeklyBossShopRepo
+
+#: The weekly boss shop's two halves. Only the second sells items -- the first is
+#: interface skins whose `internal_name` is `UImain_a` and not an item at all --
+#: and two of the second half's rows name a *family* (`FoodG`, `EquipmentStatues`)
+#: rather than one item, which the item join drops for the same reason a computed
+#: drop argument is refused.
+WEEKLY_ITEMS = "Items"
+
+
+def vendors(shops: VendorRepo, map_name: Namer, found: Found) -> None:
+    """Everything a map's vendor stocks, named by the map it stands on."""
+    for shop in shops.as_list:
+        name, named_by = map_name(str(shop.map_index))
+        for stocked in shop.stock:
+            found[str(stocked.item)].append(
+                ItemSource(
+                    kind=SourceKind.Vendor,
+                    reference=str(shop.map_index),
+                    name=name,
+                    named_by=named_by,
+                    origin="VendorRepo",
+                    quantity=stocked.quantity,
+                )
+            )
+
+
+def gem_shop(gems: GemShopItemRepo, found: Found) -> None:
+    """Everything the Gem Shop sells, named by the shop's own title for it.
+
+    A purchase whose item is a placeholder is a slot the game has not filled and
+    sources nothing.
+    """
+    for purchase in gems.as_list:
+        if str(purchase.item).strip().lower() in placeholder_names():
+            continue
+        found[str(purchase.item)].append(
+            ItemSource(
+                kind=SourceKind.GemShop,
+                origin="GemShopItemRepo",
+                name=str(purchase.shop_name),
+                named_by=SourceNamedBy.Row,
+                quantity=purchase.quantity,
+            )
+        )
+
+
+def flurbo_shop(flurbo: DungeonFlurboShopRepo | None, found: Found) -> None:
+    """Everything the dungeons' Flurbo Shop sells. None on a build without it."""
+    for row in flurbo.as_list if flurbo else []:
+        item = str(row.int_id or "")
+        if item:
+            found[item].append(
+                ItemSource(
+                    kind=SourceKind.FlurboShop,
+                    named_by=SourceNamedBy.Kind,
+                    origin="DungeonFlurboShopRepo",
+                )
+            )
+
+
+def skull_shop(skulls: KillroySkullShopRepo | None, found: Found) -> None:
+    """Every item a Skull Shop offer can drop.
+
+    An offer's `reward_id` is a pattern where it holds `#`; its rewards are the
+    items the purchase can drop, the pattern rolled out.
+    """
+    for offer in skulls.as_list if skulls else []:
+        for reward in offer.rewards:
+            found[reward.item].append(
+                ItemSource(
+                    kind=SourceKind.SkullShop,
+                    named_by=SourceNamedBy.Kind,
+                    origin="KillroySkullShopRepo",
+                    quantity=offer.quantity,
+                )
+            )
+
+
+def weekly_shop(weekly: WeeklyBossShopRepo | None, found: Found) -> None:
+    """Everything the weekly boss's shop sells.
+
+    Only the ``Items`` half. The other half is interface skins, whose
+    ``internal_name`` is not an item id at all, and taking the whole table
+    would source twelve items that do not exist.
+    """
+    for row in weekly.as_list if weekly else []:
+        if str(row.section) != WEEKLY_ITEMS or not str(row.internal_name):
+            continue
+        found[str(row.internal_name)].append(
+            ItemSource(
+                kind=SourceKind.WeeklyShop,
+                reference=str(row.name),
+                name=str(row.name),
+                named_by=SourceNamedBy.Row,
+                origin="WeeklyBossShopRepo",
+            )
+        )
+
+
+def task_shop(shop_rows: TaskShopUpgradeRepo, world: Namer, found: Found) -> None:
+    """Everything a world's task shop hands over for its tokens.
+
+    Referenced by the shop's position and named by the world it stands in.
+    The description line is not an identifier: it is a sentence of the game's
+    own bonus text, markers and all, and two shops can write the same one.
+    """
+    for row in shop_rows.as_list:
+        if not str(row.reward):
+            continue
+        name, named_by = world(str(row.shop))
+        found[str(row.reward)].append(
+            ItemSource(
+                kind=SourceKind.TaskUnlock,
+                reference=str(row.shop),
+                name=name,
+                named_by=named_by,
+                origin="TaskShopUpgradeRepo",
+            )
+        )

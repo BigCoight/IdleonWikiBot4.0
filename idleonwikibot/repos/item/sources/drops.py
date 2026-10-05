@@ -1,0 +1,159 @@
+"""Sources that fall: a monster's own drops, the shared tables it rolls onto, and
+the fishing pools.
+
+**A reference to a monster is named, or the gap is admitted.** Five references
+in the drop tables are tables rather than monsters -- a boss's shared list, the
+giant-mob mechanic, two extra tree nodes -- and nothing in the game names them
+as monsters. Their drops are real and are kept, unnamed, rather than named after
+the monster whose list they most resemble.
+"""
+
+from __future__ import annotations
+
+import math
+from typing import TYPE_CHECKING
+
+from idleonwikibot.models.enums.drop_kind import DropKind
+from idleonwikibot.models.enums.source_kind import SourceKind
+from idleonwikibot.models.item.item_source import ItemSource
+
+if TYPE_CHECKING:
+    from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
+    from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo
+    from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
+    from idleonwikibot.repos.item.sources import Found, Namer
+    from idleonwikibot.repos.world2.fishing_pool_repo import FishingPoolRepo
+
+#: The drop kinds that name an item. A card is an item -- `CardsA0` is in the
+#: item tables -- but a coin, a link to another table and the packed codes for a
+#: recipe or a talent book are not.
+ITEM_DROPS = frozenset({str(DropKind.Item), str(DropKind.Card)})
+
+
+def rolled_chance(per_roll: float, rolls: float) -> float:
+    """The odds of an item falling from one visit to a shared table.
+
+    `GenerateMonsterDrops` passes `round(rolls * successes)` as the number of
+    attempts on a table, so each roll is an independent try at the item.
+
+    The chance of at least one is `1 - (1 - p)^rolls`: about `rolls * p` at the
+    rates drops run at, exactly `p` at one roll, and never above 1. A plain
+    product is an expected count, not a chance, and exceeds 1 on 7 rows.
+
+    Fractional rolls interpolate: half a roll is about half the odds.
+    """
+    if per_roll <= 0 or rolls <= 0:
+        return 0.0
+    if rolls == 1:
+        # Exact, where `1 - (1 - p)` loses bits at small `p`.
+        return per_roll
+    if per_roll >= 1:
+        # Certain from one roll: more rolls add nothing, half a roll halves it.
+        return min(1.0, rolls)
+    return 1.0 - math.pow(1.0 - per_roll, rolls)
+
+
+def monster_drops(enemies: MonsterDropRepo, monster: Namer, found: Found) -> None:
+    """Every *item* a monster drops.
+
+    A drop table also yields coins, a link to another table, and the codes
+    for a recipe or a talent book -- 740 of the 1,782 drops on 1.20a. None of
+    those is an item id, so keying on them would file a source under
+    `DropTable14` and leave it looking like an item nobody has named. The
+    drop's own `kind` says which is which.
+    """
+    for table in enemies.as_list:
+        name, named_by = monster(str(table.monster))
+        for drop in table.drops:
+            if str(drop.kind) not in ITEM_DROPS:
+                continue
+            found[str(drop.item)].append(
+                ItemSource(
+                    kind=SourceKind.Drop,
+                    reference=str(table.monster),
+                    name=name,
+                    named_by=named_by,
+                    origin="MonsterDropRepo",
+                    quantity=drop.quantity,
+                    chance=drop.chance,
+                    condition=drop.quest_link or "",
+                )
+            )
+
+
+def shared_drops(
+    tables: DropTableRepo, sub_tables: DropTableSourceRepo, monster: Namer, found: Found
+) -> None:
+    """Every item a *shared* drop table gives, and the monsters that reach it.
+
+    `monster_drops` reads a monster's own list, which is not all of them: a
+    monster can roll onto a shared table and the table decides what falls.
+    Both chances are multiplied through the chain, so the number reads as the
+    odds of that monster dropping that item -- not the odds of the table
+    dropping it once the monster has already rolled onto the table.
+
+    **A table with no sources contributes nothing.** `DropTable14` is an item
+    id to nobody, and keying on the table's own name would file a source
+    under a monster that does not exist.
+
+    One monster reaches one item through several tables at several rates.
+    Every rate is kept: the reference cannot tell them apart, and dropping
+    any of them loses a roll the game really makes.
+    """
+    for name, table in tables.items():
+        reaching = sub_tables.get(name)
+        if reaching is None:
+            continue
+        for drop in table.drops:
+            if str(drop.kind) not in ITEM_DROPS:
+                continue
+            for source in reaching.sources:
+                shown, named_by = monster(str(source.name))
+                found[str(drop.item)].append(
+                    ItemSource(
+                        kind=SourceKind.Drop,
+                        reference=str(source.name),
+                        name=shown,
+                        named_by=named_by,
+                        origin="DropTableRepo",
+                        # The item's own quantity; `rolls` is not a
+                        # multiplier on it.
+                        quantity=float(drop.quantity),
+                        chance=float(source.chance)
+                        * rolled_chance(float(drop.chance), float(source.rolls)),
+                        table=str(source.through) or name,
+                        rolls=float(source.rolls),
+                        condition=drop.quest_link or "",
+                    )
+                )
+
+
+def fishing(pools: FishingPoolRepo, found: Found) -> None:
+    """Every fish a pool holds, and the card fishing it can turn up.
+
+    Two items per row and they are not the same kind of claim: the fish is
+    what the pool is, and the card falls at ``card_chance``. Recording the
+    card without its chance would read as a guarantee.
+
+    The pool's id is kept as the reference and left unnamed. Nothing in the
+    shipped data spells `MotherlodeFISH` out, and the pools are different
+    places, so collapsing them would lose which spot a fish is in.
+    """
+    for entry in pools.as_list:
+        if str(entry.fish):
+            found[str(entry.fish)].append(
+                ItemSource(
+                    kind=SourceKind.Drop,
+                    reference=str(entry.pool),
+                    origin="FishingPoolRepo",
+                )
+            )
+        if str(entry.card_drop):
+            found[str(entry.card_drop)].append(
+                ItemSource(
+                    kind=SourceKind.Drop,
+                    reference=str(entry.pool),
+                    origin="FishingPoolRepo",
+                    chance=entry.card_chance,
+                )
+            )

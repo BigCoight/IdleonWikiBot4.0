@@ -96,3 +96,13 @@ Anchors are case-sensitive; the written rows' `Alchemy#Level Up Gift Rewards`
 misses the live `Level_up_Gift_Rewards`.
 - **Rejected:** the reward table on the Alchemy page: it fits one bubble
   only.
+
+**745. The routes are a package of modules; `ItemSourceRepo` stays the
+aggregator.** `repos/item/item_source_repo.py` keeps the dependencies, the
+order `build()` runs the routes in and the naming helpers. Each route family
+is a module under `repos/item/sources/` of plain functions taking the
+repositories they read and the mapping they fill: `shops`, `drops`, `opened`,
+`rewards`, `crafted`, `custom`. Every route is testable with stubs, and every
+file stays under the 400-line cap.
+- **Rejected:** mixin classes, which keep each route's dependencies implicit;
+  one file over the cap.
