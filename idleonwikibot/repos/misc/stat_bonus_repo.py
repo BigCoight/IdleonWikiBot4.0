@@ -1,70 +1,136 @@
-"""What improves this stat, keyed by the bonus a player would search for."""
+"""Every stat the game computes, and the game rows its formula reads."""
 
 from __future__ import annotations
 
-from idleonwikibot.core.bonuses.match import grants
-from idleonwikibot.core.bonuses.statements import gather
-from idleonwikibot.models.misc.stat_bonus import StatBonus, StatBonusGrant
-from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import bonus_topics
+from collections.abc import Mapping
+from typing import Any
+
+from idleonwikibot.core.bonuses.resolve import Resolver, Row, Rows, bonus_terms
+from idleonwikibot.core.bonuses.terms import Formulas, Term
+from idleonwikibot.models.misc.stat_bonus import StatBonus, StatBonusGrant, StatBonusTerm
+from idleonwikibot.repos.base import Loader, Repository
+from idleonwikibot.repos.code_facts import FACTS, code_fact
+from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.registry import all_repositories
+
+#: A rule is a stat when this many of its own terms read game rows: the place
+#: where bonuses meet. One such term is a lookup of one row, not a total.
+LEAST_SOURCES = 2
+
+
+def stat_names() -> dict[str, str]:
+    """``rule -> what a player calls it``, from ``overrides/names/stat_names.toml``.
+
+    Raises:
+        ValueError: If two rules share a name. A list called by name must find
+            one stat.
+    """
+    names: dict[str, str] = {}
+    seen: dict[str, str] = {}
+    for entry in load("stat_names").get("stat", []):
+        rule, name = str(entry["rule"]), str(entry["name"])
+        if name in seen:
+            raise ValueError(f"stat_names: {name!r} names both {seen[name]} and {rule}")
+        seen[name] = rule
+        names[rule] = name
+    return names
 
 
 class StatBonusRepo(Repository[StatBonus]):
-    """Every row of every repository that grants a named bonus.
+    """Each stat's formula, followed to the rows that feed it.
 
-    **This declares no dependencies and sweeps the loader instead**, which is
-    the one place in `repos/` that does. The reason is the archive: a hundred
-    and three repositories state an effect, and a build from before half of them
-    existed has no section for them. A declared dependency is built
-    unconditionally and would raise on the first old capture; the sweep asks
-    `sections_present` and skips, which is what every other whole-export reader
-    in this project does.
+    The formulas are the game's code, stored by the ``stat_formulas`` fact;
+    :mod:`core.bonuses.terms` reads their terms and :mod:`core.bonuses.resolve`
+    finds the rows each term's key reads, by ``overrides/names/bonus_terms.toml``.
+    **Nothing is matched by the words of a description.**
 
-    **Only pairings the routes reached strongly are published.** A word match is
-    a proposal, and so is a phrase found inside a field that holds more than
-    bonuses; a proposal in the export is a proposal that binds. They are printed
-    in `reports/bonuses.md` and go no further.
+    **This declares no repository dependencies and sweeps the loader for the
+    ones ``bonus_terms.toml`` names.** A build from before a system existed has
+    no section for it; a declared dependency would raise on it, and the sweep
+    asks ``sections_present`` and skips, so that system's terms report ``no row``.
 
-    A bonus with no grants is still published. An empty page says the vocabulary
-    claims something the export does not have, which is a finding about this
-    project rather than about the game, and dropping it would hide it.
+    A term that reaches no row is kept on its stat under ``unresolved`` with
+    the reason, never dropped: an empty list reads as "nothing feeds this".
     """
 
+    sections = (FACTS,)
     category = "Misc"
 
     def build(self) -> None:
-        topics = bonus_topics()
-        found: dict[str, list[StatBonusGrant]] = {topic.id: [] for topic in topics}
-        sweep = gather(self.version)
-        if sweep.unclassified:
+        record = code_fact(self, "stat_formulas")
+        if record is None:
+            return
+        formulas = Formulas.from_record(record)
+        sources, working = bonus_terms()
+        resolver = Resolver(self._repositories({one.repository for one in sources}
+                                               | {one.via_repository for one in sources}),
+                            sources, working)
+        for rule, reason in sorted(formulas.refused.items()):
+            self.version.problem(f"stat_formulas: {rule} was not read: {reason}")
+        names = stat_names()
+        for rule in formulas.rules:
+            stat = self._stat(rule, formulas, resolver, names.get(rule))
+            if stat is not None:
+                self.add(rule, stat)
+        unnamed = sorted(set(names) - set(self.by_key))
+        if unnamed:
             self.version.problem(
-                f"{len(sweep.unclassified)} repository field(s) carry text that "
-                f"`overrides/names/bonus_fields.toml` does not classify, so they "
-                f"were not read: "
-                + ", ".join(f"{repo}.{path}" for repo, path in sorted(sweep.unclassified))
+                f"stat_names.toml names {len(unnamed)} rule(s) that are not stats: "
+                + ", ".join(unnamed)
             )
-        for grant in grants(sweep.statements, topics):
-            if not grant.binds:
+
+    def _stat(
+        self, rule: str, formulas: Formulas, resolver: Resolver, name: str | None
+    ) -> StatBonus | None:
+        grants: list[StatBonusGrant] = []
+        includes: list[str] = []
+        unresolved: list[StatBonusTerm] = []
+        for term in formulas.terms(rule):
+            source = resolver.source_of(term)
+            target = formulas.reference(term)
+            if source is None and target is not None:
+                if target != rule and target not in includes:
+                    includes.append(target)
                 continue
-            found[grant.topic].append(
-                StatBonusGrant(
-                    repository=grant.repository,
-                    key=grant.key,
-                    name=grant.name,
-                    path=grant.path,
-                    text=grant.text,
-                    route=grant.route,
-                    confidence=grant.confidence,
-                )
+            if term.kind == "save" or resolver.is_working(term):
+                continue
+            found, rows = resolver.rows(term)
+            if found is None:
+                unresolved.append(StatBonusTerm(term=str(term), reason="no source"))
+            elif not rows:
+                reason = "computed key" if found.key_of(term) is None else "no row"
+                unresolved.append(StatBonusTerm(term=str(term), reason=reason))
+            else:
+                grants.extend(self._grant(term, row, resolver) for row in rows)
+        if len({one.term for one in grants}) < LEAST_SOURCES:
+            return None
+        return StatBonus(id=rule, name=name, grants=grants, includes=includes,
+                         unresolved=unresolved)
+
+    @staticmethod
+    def _grant(term: Term, row: Row, resolver: Resolver) -> StatBonusGrant:
+        held = resolver.repositories[row.repository][row.key]
+        shown = held.get("displayName") or held.get("name") or row.key
+        return StatBonusGrant(repository=row.repository, key=row.key, name=str(shown),
+                              slot=row.slot, term=str(term))
+
+    def _repositories(self, names: set[str]) -> dict[str, Rows]:
+        """The rows of each named repository this build can build, as exported."""
+        loader = Loader.for_version(self.version)
+        found: dict[str, Rows] = {}
+        for repo_cls in all_repositories():
+            name = repo_cls.__name__
+            if name not in names or not repo_cls(self.version).sections_present():
+                continue
+            repo: Repository[Any] = loader.get(repo_cls)
+            rows: dict[str, Mapping[str, Any]] = {
+                key: row.model_dump(by_alias=True, mode="json") for key, row in repo.items()
+            }
+            found[name] = rows
+        missing = sorted(names - set(found) - {""})
+        if missing:
+            self.version.problem(
+                "StatBonusRepo: bonus_terms.toml names repositories this build "
+                "cannot build, whose terms resolve to no row: " + ", ".join(missing)
             )
-        for topic in topics:
-            self.add(
-                topic.id,
-                StatBonus(
-                    id=topic.id,
-                    name=topic.name,
-                    group=topic.group,
-                    keys=list(topic.keys),
-                    grants=found[topic.id],
-                ),
-            )
+        return found

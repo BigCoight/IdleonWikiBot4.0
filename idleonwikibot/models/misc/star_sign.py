@@ -23,6 +23,11 @@ class StarSign(Model):
     name: DisplayText
     #: One entry per bonus the sign gives. The game's blank `_` is left out.
     bonuses: list[DisplayText] = []
+    #: The key each bonus is totalled under, in the bonuses' order
+    #: (`MiningEff`, `MultiOre`): what the game's formulas read the sign by,
+    #: `DNSM.StarSigns["MiningEff"]`. Written in code, not in `StarSigns`
+    #: (the `star_sign_keys` fact). Empty for a sign the code keys by number.
+    keys: list[str] = []
 
     x: Count = 0
     y: Count = 0

@@ -618,9 +618,6 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
     # `TalentRepo` and `TalentDetailRepo` are both here and both need it: they
     # are keyed by the same bare number and each carries its own `name`.
     #
-    # `StatBonusRepo` is keyed by the stable id its page is addressed under --
-    # `total-damage` -- and named by what a player calls it.
-    #
     # `AlchemyBubbleRepo` is keyed by its cauldron and its name together, because a
     # name is not unique across cauldrons: `ESSENCE BOOST` is four bubbles, one
     # each in Power, Quicc, High-IQ and Kazam, out of 229 distinct names over
@@ -656,7 +653,6 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
         "ResearchGridBonusRepo",
         "ResearchMagnifierRepo",
         "SpelunkingToolRepo",
-        "StatBonusRepo",
         "StatueRepo",
         "TalentDetailRepo",
         "TalentRepo",

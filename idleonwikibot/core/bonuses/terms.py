@@ -1,0 +1,331 @@
+"""The terms of the game's stat formulas, read from the bundle's own code.
+
+A stat is a formula, and a formula is built from terms. Three kinds reach a
+row of the game's data or a value the player holds:
+
+===== ========================================================================
+call  ``_customBlock_StampBonusOfTypeX("BaseMinEff")``: a block called with its
+      arguments. Where the arguments are literals they are the key of a row --
+      a stamp's effect key, a talent's number, a ballot's index.
+table ``getGameAttribute("DNSM").h.AlchBubbles.h.MinEff``: a value the game
+      totals elsewhere into its ``DNSM`` table, read by key or by index.
+save  ``getGameAttribute("Lv0")[1]``: the player's own save or state.
+===== ========================================================================
+
+**A term is read from the parse tree, never from the text.** The bundle is
+minified and the same call is ``m._customBlock_X(...)`` in one rule and
+``w._customBlock_X(...)`` in the next; the receiver is not part of the term.
+
+**A call to another stat is a reference, not a term.** ``SkillStats("AllEfficiencies")``
+inside Mining Efficiency is followed into that stat's own terms
+(:meth:`Formulas.leaves`), and the chain it came through is kept, so a bonus
+found that way says it was found through All Efficiencies.
+
+**A value the rule writes and then reads is its own working, not a term.** Mining
+Efficiency sets ``DNSM.SkillStatsDN`` and reads it back; such reads are dropped.
+A local the rule binds to the ``DNSM`` table (``var t=...getGameAttribute("DNSM")``)
+is followed, so ``t.h.GfoodBonusMULTI`` is read as the table it is.
+
+What a term's key indexes -- which repository, which field -- is not known here.
+That is :mod:`core.bonuses.resolve`'s, from ``overrides/names/bonus_terms.toml``.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Iterator, Mapping
+from dataclasses import dataclass, field
+from typing import Any
+
+from tree_sitter import Node
+
+from idleonwikibot.core.extract.code_literals import text_of
+from idleonwikibot.core.extract.locate import parse
+
+#: The two names the game reads its totals table by. They are one object.
+DNSM_NAMES = frozenset({"DNSM", "DummyNumbersStatManager"})
+
+#: A literal argument: a string, a number, or None where the argument is computed.
+Argument = str | int | float | None
+
+
+@dataclass(frozen=True, slots=True)
+class Term:
+    """One term of one formula."""
+
+    #: ``call``, ``table`` or ``save``.
+    kind: str
+    #: The block without its prefix, the ``DNSM`` table's field, or the save's name.
+    name: str
+    #: The call's arguments, the table's key, or the save's literal indexes.
+    args: tuple[Argument, ...] = ()
+
+    def __str__(self) -> str:
+        shown = ", ".join("·" if one is None else repr(one) for one in self.args)
+        if self.kind == "call":
+            return f"{self.name}({shown})"
+        if self.kind == "table":
+            return f"DNSM.{self.name}[{shown}]" if self.args else f"DNSM.{self.name}"
+        return f"save.{self.name}[{shown}]" if self.args else f"save.{self.name}"
+
+
+def _literal(node: Node, source: bytes) -> Argument:
+    """A literal's value, or None for anything computed."""
+    while node.type == "parenthesized_expression" and node.named_children:
+        node = node.named_children[0]
+    if node.type == "string":
+        return text_of(node, source)[1:-1]
+    if node.type == "number":
+        value = float(text_of(node, source))
+        return int(value) if value.is_integer() else value
+    if node.type == "unary_expression" and text_of(node, source).startswith("-"):
+        inner = _literal(node.named_children[0], source)
+        return -inner if isinstance(inner, int | float) else None
+    return None
+
+
+def _attribute(node: Node, source: bytes) -> str | None:
+    """``X`` for ``<anything>.getGameAttribute("X")``, else None."""
+    if node.type != "call_expression":
+        return None
+    function = node.child_by_field_name("function")
+    arguments = node.child_by_field_name("arguments")
+    if function is None or arguments is None or function.type != "member_expression":
+        return None
+    name = function.child_by_field_name("property")
+    if name is None or text_of(name, source) != "getGameAttribute":
+        return None
+    values = [_literal(one, source) for one in arguments.named_children]
+    return values[0] if len(values) == 1 and isinstance(values[0], str) else None
+
+
+def _table_field(node: Node, source: bytes, aliases: frozenset[str]) -> tuple[str, Node] | None:
+    """``(field, node)`` where ``node`` reads ``DNSM.h.<field>``, else None."""
+    if node.type != "member_expression":
+        return None
+    name = node.child_by_field_name("property")
+    holder = node.child_by_field_name("object")
+    if name is None or holder is None or text_of(name, source) == "h":
+        return None
+    if holder.type != "member_expression":
+        return None
+    h = holder.child_by_field_name("property")
+    table = holder.child_by_field_name("object")
+    if h is None or table is None or text_of(h, source) != "h":
+        return None
+    is_table = _attribute(table, source) in DNSM_NAMES or (
+        table.type == "identifier" and text_of(table, source) in aliases
+    )
+    return (text_of(name, source), node) if is_table else None
+
+
+def _key_after(node: Node, source: bytes) -> tuple[Argument, ...]:
+    """The key read off a table field, as a one-part tuple: ``.h.Key``,
+    ``.h[3]`` (None where the index is computed), or no part at all."""
+    parent = node.parent
+    if parent is None:
+        return ()
+    if parent.type == "member_expression" and parent.child_by_field_name("object") == node:
+        h = parent.child_by_field_name("property")
+        grand = parent.parent
+        if h is None or text_of(h, source) != "h" or grand is None:
+            return ()
+        if grand.type == "member_expression" and grand.child_by_field_name("object") == parent:
+            key = grand.child_by_field_name("property")
+            return (text_of(key, source) if key is not None else None,)
+        if grand.type == "subscript_expression" and grand.child_by_field_name("object") == parent:
+            index = grand.child_by_field_name("index")
+            return (_literal(index, source) if index is not None else None,)
+        return ()
+    if parent.type == "subscript_expression" and parent.child_by_field_name("object") == node:
+        index = parent.child_by_field_name("index")
+        return (_literal(index, source) if index is not None else None,)
+    return ()
+
+
+def _save_indexes(node: Node, source: bytes) -> tuple[Argument, ...]:
+    """The literal indexes after a save read, as far as they are literal."""
+    found: list[Argument] = []
+    while node.parent is not None and node.parent.type == "subscript_expression":
+        index = node.parent.child_by_field_name("index")
+        if node.parent.child_by_field_name("object") != node or index is None:
+            break
+        value = _literal(index, source)
+        if value is None:
+            break
+        found.append(value)
+        node = node.parent
+    return tuple(found)
+
+
+def _walk(node: Node) -> Iterator[Node]:
+    stack = [node]
+    while stack:
+        one = stack.pop()
+        yield one
+        stack.extend(reversed(one.children))
+
+
+def _is_written(node: Node) -> bool:
+    """Whether ``node`` is the target of an assignment."""
+    parent = node.parent
+    while parent is not None and parent.type in ("member_expression", "subscript_expression"):
+        if parent.child_by_field_name("object") != node:
+            break
+        node, parent = parent, parent.parent
+    if parent is None:
+        return False
+    if parent.type in ("assignment_expression", "augmented_assignment_expression"):
+        return parent.child_by_field_name("left") == node
+    return False
+
+
+def _aliases(root: Node, source: bytes) -> frozenset[str]:
+    """The locals the code binds to the ``DNSM`` table."""
+    names: set[str] = set()
+    for node in _walk(root):
+        if node.type == "variable_declarator":
+            target, value = node.child_by_field_name("name"), node.child_by_field_name("value")
+        elif node.type == "assignment_expression":
+            target, value = node.child_by_field_name("left"), node.child_by_field_name("right")
+        else:
+            continue
+        if (
+            target is not None
+            and value is not None
+            and target.type == "identifier"
+            and _attribute(value, source) in DNSM_NAMES
+        ):
+            names.add(text_of(target, source))
+    return frozenset(names)
+
+
+def code_terms(code: str) -> list[Term]:
+    """Every term of one rule's code, in source order, each once.
+
+    ``code`` is the rule's statements and expression joined as the bundle runs
+    them. A table field the code writes is its working, and reads of it are not
+    terms.
+    """
+    source = code.encode()
+    root = parse(source).root_node
+    aliases = _aliases(root, source)
+    written: set[str] = set()
+    for node in _walk(root):
+        found = _table_field(node, source, aliases)
+        if found is not None and _is_written(node):
+            written.add(found[0])
+    terms: list[Term] = []
+    seen: set[Term] = set()
+
+    def add(term: Term) -> None:
+        if term not in seen:
+            seen.add(term)
+            terms.append(term)
+
+    for node in _walk(root):
+        if node.type == "call_expression":
+            function = node.child_by_field_name("function")
+            arguments = node.child_by_field_name("arguments")
+            name = function.child_by_field_name("property") if function is not None and function.type == "member_expression" else function
+            if name is not None and arguments is not None:
+                called = text_of(name, source)
+                if called.startswith("_customBlock_"):
+                    add(Term("call", called.removeprefix("_customBlock_"),
+                             tuple(_literal(one, source) for one in arguments.named_children)))
+                    continue
+            attribute = _attribute(node, source)
+            if attribute is not None and attribute not in DNSM_NAMES and not _is_written(node):
+                add(Term("save", attribute, _save_indexes(node, source)))
+            continue
+        found = _table_field(node, source, aliases)
+        if found is None or found[0] in written or _is_written(node):
+            continue
+        add(Term("table", found[0], _key_after(found[1], source)))
+    return terms
+
+
+def rule_code(rule: Mapping[str, Any]) -> str:
+    """A stored rule's statements and expression, joined as the bundle runs them."""
+    parts = [*rule.get("statements", [])]
+    if rule.get("expression") is not None:
+        parts.append(f"return {rule['expression']}")
+    return "function _(){" + ";".join(parts) + "}"
+
+
+@dataclass(frozen=True, slots=True)
+class Leaf:
+    """A term reached from a stat, through the stats it was found in."""
+
+    term: Term
+    #: The stats between the one asked about and the term, nearest first.
+    via: tuple[str, ...] = ()
+
+
+@dataclass
+class Formulas:
+    """The stored stat formulas, by ``<block>.<key>``, with their terms.
+
+    Built from the ``stat_formulas`` fact's record.
+    """
+
+    rules: dict[str, Mapping[str, Any]]
+    refused: dict[str, str] = field(default_factory=dict)
+    _terms: dict[str, list[Term]] = field(default_factory=dict, repr=False)
+
+    @classmethod
+    def from_record(cls, record: Mapping[str, Any]) -> Formulas:
+        rules: dict[str, Mapping[str, Any]] = {}
+        for block, branches in record["blocks"].items():
+            for key, rule in branches.items():
+                rules[f"{block}.{key}"] = rule
+        return cls(rules=rules, refused=dict(record.get("refused", {})))
+
+    def terms(self, stat: str) -> list[Term]:
+        """The stat's own terms, other stats included as calls."""
+        if stat not in self._terms:
+            self._terms[stat] = code_terms(rule_code(self.rules[stat]))
+        return self._terms[stat]
+
+    def reference(self, term: Term) -> str | None:
+        """The stat a call term asks for, or None if it is not a stat.
+
+        ``SkillStats("AllEfficiencies")`` is the rule ``SkillStats.AllEfficiencies``;
+        a block with no dispatch is its own rule, ``CritChance()`` is
+        ``CritChance.CritChance``. A call whose first argument names no stored
+        rule is a term (``Summoning("VotingBonusz", 7, 0)``, where Summoning has
+        no ``VotingBonusz`` stat, is a row lookup).
+        """
+        if term.kind != "call":
+            return None
+        if term.args and isinstance(term.args[0], str):
+            key = f"{term.name}.{term.args[0]}"
+            if key in self.rules:
+                return key
+        whole = f"{term.name}.{term.name}"
+        return whole if whole in self.rules else None
+
+    def leaves(self, stat: str, stop: Callable[[Term], bool] | None = None) -> list[Leaf]:
+        """Every term the stat reaches, following other stats; each term once,
+        through the shortest chain. A stat that reaches itself is not followed
+        again.
+
+        Args:
+            stop: Says a call is a row lookup and not a stat, whatever rule
+                its first argument names (``Holes("B_UPG", 49)`` is building
+                49). Such a call is a leaf.
+        """
+        found: dict[Term, Leaf] = {}
+        queue: list[tuple[str, tuple[str, ...]]] = [(stat, ())]
+        visited = {stat}
+        while queue:
+            current, via = queue.pop(0)
+            for term in self.terms(current):
+                target = None if stop is not None and stop(term) else self.reference(term)
+                if target is not None:
+                    if target not in visited:
+                        visited.add(target)
+                        queue.append((target, (*via, target)))
+                    continue
+                if term not in found:
+                    found[term] = Leaf(term, via)
+        return list(found.values())

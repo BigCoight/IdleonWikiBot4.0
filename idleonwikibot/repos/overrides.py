@@ -56,7 +56,7 @@ FOLDER_OF: dict[str, str] = {
     # names/ -- this thing is identified as X, and the identification needs evidence.
     "asset_families": "names",
     "bonus_fields": "names",
-    "bonus_topics": "names",
+    "bonus_terms": "names",
     "code_grants": "names",
     "export_differences": "names",
     "item_routes": "names",
@@ -70,6 +70,7 @@ FOLDER_OF: dict[str, str] = {
     "save_containers": "names",
     "save_indexes": "names",
     "section_indexes": "names",
+    "stat_names": "names",
     # tables/ -- the game ships no data for this, so a person wrote it down.
     "cauldrons": "tables",
     "colosseums": "tables",
@@ -111,7 +112,6 @@ FOLDER_OF: dict[str, str] = {
     "event_editions": "wiki",
     "glyphs": "wiki",
     "number_templates": "wiki",
-    "wiki_bonus_tabs": "wiki",
     "wiki_pages": "wiki",
     "wiki_prose": "wiki",
 }
@@ -1451,101 +1451,6 @@ def code_grant_names() -> dict[str, CodeGrantName]:
             raise ValueError(f"{one.handler} is named twice")
         named[one.handler] = one
     return named
-
-@dataclass(frozen=True, slots=True)
-class BonusTopic:
-    """One bonus as a player names it, and the words the game uses for it."""
-
-    id: str
-    name: str
-    #: Which of the game's systems the topic belongs to, for ordering a report.
-    group: str
-    #: The game's own machine names for this effect, lower-cased on load so a
-    #: field writing ``basedmg`` and one writing ``BaseDmg`` reach the same
-    #: topic.
-    keys: tuple[str, ...]
-    #: Lower-case substrings, matched against the text with its substitution
-    #: markers removed. Written narrowly: ``shiny`` would put Trapping's Shiny
-    #: Critters on Breeding's Shiny Mob page.
-    phrases: tuple[str, ...]
-    reason: str
-
-
-@lru_cache(maxsize=1)
-def bonus_topics() -> tuple[BonusTopic, ...]:
-    """Every bonus a person has grouped, in the order the file writes them.
-
-    Raises:
-        ValueError: If an entry is missing a field, repeats an id, or carries
-            neither a key nor a phrase. A topic nothing can reach is a page with
-            no rows on it, which reads as a finding about the game and is a
-            finding about this file.
-    """
-    topics: list[BonusTopic] = []
-    seen: set[str] = set()
-    for entry in load("bonus_topics").get("topic", []):
-        try:
-            topic = BonusTopic(
-                id=str(entry["id"]),
-                name=str(entry["name"]),
-                group=str(entry["group"]),
-                keys=tuple(str(key).lower() for key in entry["keys"]),
-                phrases=tuple(str(phrase).lower() for phrase in entry["phrases"]),
-                reason=str(entry["reason"]),
-            )
-        except KeyError as missing:
-            raise ValueError(f"A bonus topic has no {missing} field: {entry}") from None
-        if not topic.keys and not topic.phrases:
-            raise ValueError(f"The topic {topic.id!r} has neither a key nor a phrase")
-        if topic.id in seen:
-            raise ValueError(f"Two topics are called {topic.id!r}")
-        seen.add(topic.id)
-        topics.append(topic)
-    return tuple(topics)
-
-
-@dataclass(frozen=True, slots=True)
-class WikiBonusTab:
-    """One tab of the wiki's own bonus tables, as somebody transcribed it."""
-
-    topic: str
-    page: str
-    tab: str
-    #: When the page was read. The wiki moves and this does not, so a comparison
-    #: is against a stated reading rather than against "the wiki".
-    read: str
-    #: The tab's *Name* column, in the wiki's own wording. Punctuation and the
-    #: word *Shiny* in front of a pet's name are the wiki's, and are left alone;
-    #: the comparison normalises rather than the transcription tidying.
-    entries: tuple[str, ...]
-
-
-@lru_cache(maxsize=1)
-def wiki_bonus_tabs() -> tuple[WikiBonusTab, ...]:
-    """The wiki's bonus tabs, for checking this project's own index against.
-
-    Raises:
-        ValueError: If an entry is missing a field or lists nothing. An empty
-            tab would read as the wiki having nothing to say, when what it means
-            is that nobody transcribed it.
-    """
-    tabs: list[WikiBonusTab] = []
-    for entry in load("wiki_bonus_tabs").get("tab", []):
-        try:
-            tab = WikiBonusTab(
-                topic=str(entry["topic"]),
-                page=str(entry["page"]),
-                tab=str(entry["tab"]),
-                read=str(entry["read"]),
-                entries=tuple(str(one) for one in entry["entries"]),
-            )
-        except KeyError as missing:
-            raise ValueError(f"A wiki tab has no {missing} field: {entry}") from None
-        if not tab.entries:
-            raise ValueError(f"The wiki tab {tab.tab!r} lists nothing")
-        tabs.append(tab)
-    return tuple(tabs)
-
 
 def forget_everything_read() -> None:
     """Drop every cached read of the override files.

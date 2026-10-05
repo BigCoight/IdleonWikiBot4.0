@@ -44,7 +44,17 @@ def branch_rule(body: Node, source: bytes, key: str) -> dict[str, Any]:
     Raises:
         FactNotFound: If no branch has that key, or it ends in no ``return``.
     """
-    branch = _branch(body, source, key)
+    return rule_of_branch(_branch(body, source, key), source)
+
+
+def rule_of_branch(branch: Branch, source: bytes) -> dict[str, Any]:
+    """:func:`branch_rule` for a branch already found, so a reader taking every
+    branch of a block scans it once rather than once per key.
+
+    Raises:
+        FactNotFound: If the branch ends in no ``return``.
+    """
+    key = branch.key
     statements = [text_of(one, source) for one in branch.prelude]
     node = branch.body
     if branch.returns_expression:

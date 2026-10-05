@@ -1,0 +1,318 @@
+"""Which game rows a formula's term reads, by the key the game reads them by.
+
+A term carries the game's own key: ``StampBonusOfTypeX("BaseMinEff")`` reads the
+stamps whose effect key is ``BaseMinEff``; ``Windwalker("CompassBonus", 10, 0)``
+reads row 10 of the compass upgrades. What field of which repository a key
+indexes is written down, with the code that shows it, in
+``overrides/names/bonus_terms.toml``; this applies it.
+
+**A key is matched, never a description.** A source matches a repository field
+equal to the key, the row's position in the repository (the game's row
+number), or the repository's own row key. Where the game itself looks a row up
+by its text -- an item's misc stat is totalled under its text and read back
+through ``IDforETCbonus`` -- the source says so with ``via``: the key finds a
+row of one repository, that row's value is the text, and the text finds the
+rows that carry it. That is the game's lookup, not a guess at what a sentence
+means.
+
+**A term this file does not know is reported, not dropped.** It is either a
+source nobody has written down yet or something that is not a bonus at all --
+a logarithm, the player's level -- and ``bonus_terms.toml`` lists the second
+kind under ``[[working]]`` so the two can be told apart.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Callable, Iterable, Mapping
+from dataclasses import dataclass
+from typing import Any
+
+from idleonwikibot.core.bonuses.terms import Argument, Term
+from idleonwikibot.repos.overrides import load
+
+#: How a key is compared with the field it indexes. Numbers are compared as the
+#: game writes them, so 10 and "10" are one key.
+_NUMBER = re.compile(r"^-?\d+(\.0+)?$")
+
+
+def _same(value: Any) -> str:
+    text = str(value)
+    return str(int(float(text))) if _NUMBER.match(text) else text
+
+
+def _misc_text(value: Any) -> str:
+    """An item's misc stat as the game keys it: the text without its number.
+
+    ``"10% Mining Efficincy"`` is ``"% MINING EFFICINCY"``, the key
+    ``IDforETCbonus`` holds for bonus 10.
+    """
+    text = re.sub(r"^\s*[-+]?\d+(\.\d+)?", "", str(value))
+    return " ".join(text.replace("_", " ").upper().split())
+
+
+#: The comparisons a source may ask for, by name.
+NORMALISE: dict[str, Callable[[Any], str]] = {"same": _same, "misc": _misc_text}
+
+
+@dataclass(frozen=True, slots=True)
+class Source:
+    """One kind of term, and the rows its key reads."""
+
+    #: The block the term calls, or the ``DNSM`` field it reads.
+    call: str = ""
+    table: str = ""
+    #: A dispatch key the call's first argument must equal.
+    dispatch: str = ""
+    #: A dispatch key the first argument starts with, the rest of it being the
+    #: row's key: ``ArbitraryCode("StatueBonusGiven2")`` reads statue 2.
+    prefix: str = ""
+    #: The argument holding the row's key, counted from 0; a list where the key
+    #: is several arguments joined with ``:`` (``Holes("MonumentROGbonuses", 0, 1)``
+    #: reads monument 0's reward 1, the repository's key ``0:1``). With
+    #: ``prefix``, -1 in the list stands for the rest of the first argument:
+    #: ``RiftStuff("RiftSkillBonus,0", 1)`` with ``key = [-1, 1]`` is ``0:1``.
+    key: int | list[int] = 0
+    #: Where the game packs a row and its slot into one number: the row is the
+    #: key divided by this, the slot the remainder. ``DNSM.FamBonusQTYs[42]``
+    #: is class 21's first family bonus (``2*class + I``).
+    key_divisor: int = 0
+    #: Text the key is written after in the matched field: ``NjEQ["NjTrP" + t]``
+    #: is the pristine charm whose internal name is ``NjTrP`` and the number.
+    key_prefix: str = ""
+    #: The argument holding which of the row's effects is read, if any.
+    slot: int | None = None
+    repository: str = ""
+    #: The field the key is compared with: a path (``bonuses[].bonusKey``),
+    #: ``#position`` for the row's place, or ``#key`` for the repository's key.
+    #: Paths joined with ``|`` are each compared (an item's ``misc1`` or ``misc2``).
+    match: str = "#position"
+    #: Where the key first finds another repository's row whose ``via_value``
+    #: is then matched against ``match``.
+    via_repository: str = ""
+    via_match: str = ""
+    via_value: str = ""
+    normalise: str = "same"
+    #: Only the rows whose field equals a value (``cauldron=Vials``), or with
+    #: ``!=`` every row but those: one repository may hold two of the game's
+    #: tables, and a key is only ever read in its own.
+    where: str = ""
+    evidence: str = ""
+
+    def keeps(self, row: Mapping[str, Any]) -> bool:
+        """Whether ``row`` is in the table this source reads."""
+        if not self.where:
+            return True
+        negate = "!=" in self.where
+        path, _, value = self.where.partition("!=" if negate else "=")
+        held = {_same(one) for one, _ in _values(row, path.strip())}
+        return (value.strip() in held) != negate
+
+    def reads(self, term: Term) -> bool:
+        """Whether this source describes ``term``."""
+        if self.table:
+            return term.kind == "table" and term.name == self.table
+        if term.kind != "call" or term.name != self.call:
+            return False
+        if self.dispatch:
+            return bool(term.args) and term.args[0] == self.dispatch
+        if self.prefix:
+            first = term.args[0] if term.args else None
+            return isinstance(first, str) and first.startswith(self.prefix)
+        return True
+
+    def key_of(self, term: Term) -> Argument:
+        found = self._key_of(term)
+        if found is None or not self.key_prefix:
+            return found
+        return self.key_prefix + _same(found)
+
+    def _key_of(self, term: Term) -> Argument:
+        rest: Argument = None
+        if self.prefix:
+            first = term.args[0] if term.args else None
+            rest = (first[len(self.prefix):] if isinstance(first, str) else "") or None
+            if not isinstance(self.key, list):
+                return rest
+        positions = self.key if isinstance(self.key, list) else [self.key]
+        parts = [rest if one == -1 else (term.args[one] if one < len(term.args) else None)
+                 for one in positions]
+        if any(one is None for one in parts):
+            return None
+        if len(parts) == 1:
+            return parts[0]
+        return ":".join(_same(one) for one in parts)
+
+    def slot_of(self, term: Term) -> Argument:
+        if self.slot is None:
+            return None
+        return term.args[self.slot] if self.slot < len(term.args) else None
+
+
+@dataclass(frozen=True, slots=True)
+class Working:
+    """A kind of term that is not a bonus: arithmetic, a state, a progress count."""
+
+    call: str = ""
+    table: str = ""
+    save: str = ""
+    dispatch: str = ""
+    reason: str = ""
+
+    def reads(self, term: Term) -> bool:
+        name = {"call": self.call, "table": self.table, "save": self.save}[term.kind]
+        if not name or term.name != name:
+            return False
+        return not self.dispatch or (bool(term.args) and term.args[0] == self.dispatch)
+
+
+_SOURCE_FIELDS = frozenset(Source.__dataclass_fields__)
+_WORKING_FIELDS = frozenset(Working.__dataclass_fields__)
+
+
+def bonus_terms() -> tuple[tuple[Source, ...], tuple[Working, ...]]:
+    """The sources and the working terms in ``overrides/names/bonus_terms.toml``.
+
+    Raises:
+        ValueError: If an entry names a field the file does not define, has no
+            evidence or reason, or names neither a call nor a table. A source
+            nobody has shown in the code is a guess, and a guess here binds
+            every stat that reads the term.
+    """
+    raw = load("bonus_terms")
+    sources: list[Source] = []
+    for entry in raw.get("source", []):
+        unknown = set(entry) - _SOURCE_FIELDS
+        if unknown:
+            raise ValueError(f"bonus_terms source {entry}: unknown field(s) {sorted(unknown)}")
+        source = Source(**entry)
+        if not (source.call or source.table) or not source.repository or not source.evidence:
+            raise ValueError(f"bonus_terms source {entry}: needs call or table, repository, evidence")
+        if source.normalise not in NORMALISE:
+            raise ValueError(f"bonus_terms source {entry}: normalise must be one of {sorted(NORMALISE)}")
+        sources.append(source)
+    working: list[Working] = []
+    for entry in raw.get("working", []):
+        unknown = set(entry) - _WORKING_FIELDS
+        if unknown:
+            raise ValueError(f"bonus_terms working {entry}: unknown field(s) {sorted(unknown)}")
+        one = Working(**entry)
+        if not (one.call or one.table or one.save) or not one.reason:
+            raise ValueError(f"bonus_terms working {entry}: needs call, table or save, and a reason")
+        working.append(one)
+    return tuple(sources), tuple(working)
+
+
+@dataclass(frozen=True, slots=True)
+class Row:
+    """One game row a term reads."""
+
+    repository: str
+    #: The row's key in its repository.
+    key: str
+    #: Which of the row's effects, where it holds several; None where one.
+    slot: int | None = None
+
+
+#: A repository's rows, ``key -> the row as its export writes it``.
+Rows = Mapping[str, Mapping[str, Any]]
+
+
+def _values(row: Any, path: str) -> list[tuple[Any, int | None]]:
+    """The values at ``path`` in a row, each with its list index if it is in one."""
+    if path == "":
+        return [(row, None)]
+    head, _, rest = path.partition(".")
+    if head.endswith("[]"):
+        items = row.get(head[:-2]) if isinstance(row, Mapping) else None
+        found: list[tuple[Any, int | None]] = []
+        for index, item in enumerate(items or []):
+            found.extend((value, index) for value, _ in _values(item, rest))
+        return found
+    if not isinstance(row, Mapping) or head not in row:
+        return []
+    return _values(row[head], rest)
+
+
+class Resolver:
+    """Finds the rows a term reads, over the repositories of one build.
+
+    Args:
+        repositories: Each repository's rows by name, as their export writes
+            them. A repository the build lacks is simply absent; a term that
+            needs it resolves to nothing and says why.
+    """
+
+    def __init__(
+        self,
+        repositories: Mapping[str, Rows],
+        sources: Iterable[Source],
+        working: Iterable[Working],
+    ) -> None:
+        self.repositories = repositories
+        self.sources = tuple(sources)
+        self.working = tuple(working)
+        self._indexes: dict[tuple[str, str, str, str], dict[str, list[tuple[str, int | None]]]] = {}
+
+    def source_of(self, term: Term) -> Source | None:
+        return next((one for one in self.sources if one.reads(term)), None)
+
+    def is_working(self, term: Term) -> bool:
+        return any(one.reads(term) for one in self.working)
+
+    def _index(
+        self, repository: str, match: str, normalise: str, where: Source | None = None
+    ) -> dict[str, list[tuple[str, int | None]]]:
+        wanted = (repository, match, normalise, where.where if where else "")
+        if wanted not in self._indexes:
+            rows = self.repositories.get(repository, {})
+            compare = NORMALISE[normalise]
+            index: dict[str, list[tuple[str, int | None]]] = {}
+            for position, (key, row) in enumerate(rows.items()):
+                if where is not None and not where.keeps(row):
+                    continue
+                if match == "#position":
+                    pairs: list[tuple[Any, int | None]] = [(position, None)]
+                elif match == "#key":
+                    pairs = [(key, None)]
+                else:
+                    pairs = [pair for path in match.split("|") for pair in _values(row, path)]
+                for value, slot in pairs:
+                    if value is None or value == "":
+                        continue
+                    index.setdefault(compare(value), []).append((key, slot))
+            self._indexes[wanted] = index
+        return self._indexes[wanted]
+
+    def rows(self, term: Term) -> tuple[Source | None, list[Row]]:
+        """The source that describes ``term`` and the rows it reads.
+
+        A source whose key argument is computed rather than literal reads no
+        row that can be named, and gives an empty list.
+        """
+        source = self.source_of(term)
+        if source is None:
+            return None, []
+        key = source.key_of(term)
+        if key is None:
+            return source, []
+        slot = source.slot_of(term)
+        if source.key_divisor and isinstance(key, int | float):
+            key, slot = int(key) // source.key_divisor, int(key) % source.key_divisor
+        keys: list[str] = [_same(key)]
+        if source.via_repository:
+            via = self._index(source.via_repository, source.via_match or "#position", "same")
+            via_rows = self.repositories.get(source.via_repository, {})
+            keys = []
+            for found, _ in via.get(_same(key), []):
+                values = _values(via_rows[found], source.via_value)
+                keys.extend(NORMALISE[source.normalise](value) for value, _ in values)
+        index = self._index(source.repository, source.match, source.normalise, source)
+        found_rows: list[Row] = []
+        for one in keys:
+            for row_key, row_slot in index.get(one, []):
+                chosen = row_slot if row_slot is not None else (
+                    int(slot) if isinstance(slot, int | float) else None
+                )
+                found_rows.append(Row(source.repository, row_key, chosen))
+        return source, list(dict.fromkeys(found_rows))

@@ -1,227 +1,315 @@
-"""The grouping, and the two ways it can be wrong.
+"""What feeds a stat: the game's formula, its terms, and the rows their keys read.
 
-A bonus index can fail in one of two directions and only one of them is visible
-from the inside. It can miss a row -- the wiki's *Pet Damage* tab lists a talent
-whose own text says `Mob Power` and nothing about damage -- or it can swallow
-one that does not belong, which is what happens the moment `shiny` is a phrase
-of the breeding bonus: Trapping's Shiny Critters land on Breeding's page and the
-page looks more complete for it.
+The formulas are checked on snippets written the way the minified bundle writes
+them; the repository on build 1.22, against the rows the wiki's Mining list
+names.
 """
 
 from __future__ import annotations
 
+from collections.abc import Callable
+from typing import Any
+
 import pytest
 
-from idleonwikibot.core.bonuses.match import (
-    KEY_ROUTE,
-    PHRASE_ROUTE,
-    WORD_ROUTE,
-    grants,
+from idleonwikibot.core.bonuses.resolve import Resolver, Source, Working, bonus_terms
+from idleonwikibot.core.bonuses.terms import Formulas, Term, code_terms, rule_code
+from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.core.extract.star_sign_keys import read_star_sign_keys
+from idleonwikibot.core.extract.stat_formulas import (
+    STAT_FORMULAS,
+    block_rules,
+    function_bodies,
 )
-from idleonwikibot.core.bonuses.statements import Statement
-from idleonwikibot.core.naming.verdicts import NOT_INDEPENDENT, STRONG, WEAK
-from idleonwikibot.models.enums.bonus_route import BonusRoute
-from idleonwikibot.repos.overrides import (
-    BonusShape,
-    BonusTopic,
-    BonusVerdict,
-    bonus_topics,
+from idleonwikibot.repos.version import Version
+
+DNSM = 'a.engine.getGameAttribute("DNSM")'
+
+
+def _terms(code: str) -> list[str]:
+    return [str(one) for one in code_terms(f"function _(){{return {code}}}")]
+
+
+# ----------------------------------------------------------------------
+# Terms
+# ----------------------------------------------------------------------
+
+
+def test_a_call_is_one_term_whatever_object_it_is_called_on() -> None:
+    # The minifier calls the same block through `m.` in one rule and `w.` in the
+    # next. A term keyed by its receiver would be two terms for one bonus.
+    found = _terms('m._customBlock_StampBonusOfTypeX("BaseMinEff")+'
+                   'w._customBlock_StampBonusOfTypeX("BaseMinEff")')
+    assert found == ["StampBonusOfTypeX('BaseMinEff')"]
+
+
+def test_a_table_is_read_by_key_and_by_index() -> None:
+    found = _terms(f"{DNSM}.h.AlchBubbles.h.MinEff+{DNSM}.h.StarSigns.h[69]")
+    assert found == ["DNSM.AlchBubbles['MinEff']", "DNSM.StarSigns[69]"]
+
+
+def test_a_computed_argument_is_not_a_key() -> None:
+    assert _terms("m._customBlock_Holes(\"B_UPG\",t,1)") == ["Holes('B_UPG', ·, 1)"]
+
+
+def test_a_value_the_rule_writes_and_reads_back_is_its_own_working() -> None:
+    # Mining Efficiency sets `SkillStatsDN` and reads it back two lines later.
+    # Reporting it as a term would send somebody looking for a bonus that is the
+    # formula's own scratch total.
+    code = (f"function _(){{{DNSM}.h.SkillStatsDN=0;"
+            f"{DNSM}.h.SkillStatsDN+=4;return {DNSM}.h.SkillStatsDN*{DNSM}.h.BoxRewards.h.x}}")
+    assert [str(one) for one in code_terms(code)] == ["DNSM.BoxRewards['x']"]
+
+
+def test_a_local_bound_to_the_table_is_followed() -> None:
+    code = f"function _(){{var t={DNSM};return t.h.GfoodBonusMULTI}}"
+    assert [str(one) for one in code_terms(code)] == ["DNSM.GfoodBonusMULTI"]
+
+
+def test_a_save_read_keeps_its_literal_indexes() -> None:
+    assert _terms('a.engine.getGameAttribute("Lv0")[1]') == ["save.Lv0[1]"]
+
+
+def _formulas() -> Formulas:
+    return Formulas.from_record({"blocks": {
+        "SkillStats": {
+            "MiningEfficiency": {"inputs": [], "statements": [], "expression":
+                'x._customBlock_SkillStats("AllEfficiencies")*k._customBlock_GetTalentNumber(1,85)'},
+            "AllEfficiencies": {"inputs": [], "statements": [], "expression":
+                'w._customBlock_EtcBonuses("48")'},
+        },
+        "Holes": {"B_UPG": {"inputs": ["t", "i"], "statements": [], "expression": "t"}},
+    }, "refused": {}})
+
+
+def test_a_stat_reads_another_stat_as_a_reference_and_the_chain_is_kept() -> None:
+    formulas = _formulas()
+    leaves = {str(one.term): one.via for one in formulas.leaves("SkillStats.MiningEfficiency")}
+    assert leaves == {"GetTalentNumber(1, 85)": (),
+                      "EtcBonuses('48')": ("SkillStats.AllEfficiencies",)}
+
+
+def test_a_dispatch_the_resolver_knows_is_not_followed_as_a_stat() -> None:
+    # `Holes("B_UPG", 49, 15)` names a stored rule, but it is a building's row,
+    # not a total. Followed, it would put the whole cavern into every stat that
+    # reads one building.
+    formulas = _formulas()
+    term = Term("call", "Holes", ("B_UPG", 49, 15))
+    assert formulas.reference(term) == "Holes.B_UPG"
+    source = Source(call="Holes", dispatch="B_UPG", key=1, repository="R", evidence="e")
+    leaves = formulas.leaves("Holes.B_UPG", stop=lambda one: source.reads(one))
+    assert leaves == []
+    resolver = Resolver({}, [source], [])
+    assert resolver.source_of(term) is source
+
+
+def test_a_stored_rule_reads_back_as_the_code_it_was_stored_from() -> None:
+    rule = {"inputs": [], "statements": ["a=1"], "expression": "a"}
+    assert rule_code(rule) == "function _(){a=1;return a}"
+    assert rule_code({"statements": ["a=1"], "expression": None}) == "function _(){a=1}"
+
+
+# ----------------------------------------------------------------------
+# Resolving
+# ----------------------------------------------------------------------
+
+ROWS: dict[str, dict[str, Any]] = {
+    "ItemRepo": {
+        "TestObj13": {"displayName": "Viking Cap", "specific": {"misc1": "10% Mining Efficincy"}},
+        "EquipmentHats1": {"displayName": "Plain Hat", "specific": {"misc1": "3% Drop Rate"}},
+    },
+    "EtcBonusRepo": {"10": {"id": 10, "bonus": "% MINING EFFICINCY"}},
+    "PostOfficeBoxUpgradeRepo": {"Dwarven Supplies": {"name": "Dwarven Supplies", "bonuses": [
+        {"bonusKey": "MinEffPct"}, {"bonusKey": "a"}, {"bonusKey": "MiningAFK"}]}},
+    "AlchemyBubbleRepo": {
+        "Power Cauldron: HEARTY DIGGY": {"cauldron": "Power Cauldron", "bonusKey": "MinEff"},
+        "Vials: VOID VIAL": {"cauldron": "Vials", "bonusKey": "MinEff"},
+    },
+    "GameClassRepo": {"HUNTER": {"index": 21, "name": "HUNTER"}},
+    "MonumentRewardRepo": {"0:0": {"monument": 0}, "0:1": {"monument": 0}},
+}
+
+
+def _resolver(*sources: Source) -> Resolver:
+    return Resolver(ROWS, sources, [Working(call="getLOG", reason="arithmetic")])
+
+
+def test_a_misc_stat_is_found_by_the_text_the_game_keys_it_under() -> None:
+    # `EtcBonuses("10")` reads IDforETCbonus[10], "% MINING EFFICINCY", and the
+    # items whose misc stat is that text. A "Mining" word match would also take
+    # the Mining Statue, which this does not.
+    source = Source(call="EtcBonuses", repository="ItemRepo", match="specific.misc1",
+                    via_repository="EtcBonusRepo", via_match="id", via_value="bonus",
+                    normalise="misc", evidence="e")
+    _, rows = _resolver(source).rows(Term("call", "EtcBonuses", ("10",)))
+    assert [one.key for one in rows] == ["TestObj13"]
+
+
+def test_a_key_in_a_list_gives_the_rows_slot() -> None:
+    source = Source(table="BoxRewards", repository="PostOfficeBoxUpgradeRepo",
+                    match="bonuses[].bonusKey", evidence="e")
+    _, rows = _resolver(source).rows(Term("table", "BoxRewards", ("MiningAFK",)))
+    assert [(one.key, one.slot) for one in rows] == [("Dwarven Supplies", 2)]
+
+
+def test_one_repository_holding_two_tables_is_read_one_table_at_a_time() -> None:
+    # The bubbles and the vials share a repository and a key vocabulary: both
+    # have `MinEff`. Unfiltered, Mining Efficiency's bubble term would list the
+    # Void Vial twice, once as a bubble.
+    bubbles = Source(table="AlchBubbles", repository="AlchemyBubbleRepo", match="bonusKey",
+                     where="cauldron!=Vials", evidence="e")
+    vials = Source(table="AlchVials", repository="AlchemyBubbleRepo", match="bonusKey",
+                   where="cauldron=Vials", evidence="e")
+    resolver = _resolver(bubbles, vials)
+    assert [r.key for r in resolver.rows(Term("table", "AlchBubbles", ("MinEff",)))[1]] == [
+        "Power Cauldron: HEARTY DIGGY"]
+    assert [r.key for r in resolver.rows(Term("table", "AlchVials", ("MinEff",)))[1]] == [
+        "Vials: VOID VIAL"]
+
+
+def test_a_packed_key_is_unpacked_into_row_and_slot() -> None:
+    source = Source(table="FamBonusQTYs", key_divisor=2, repository="GameClassRepo",
+                    match="index", evidence="e")
+    _, rows = _resolver(source).rows(Term("table", "FamBonusQTYs", (42,)))
+    assert [(one.key, one.slot) for one in rows] == [("HUNTER", 0)]
+
+
+def test_a_key_of_two_arguments_is_joined() -> None:
+    source = Source(call="Holes", dispatch="MonumentROGbonuses", key=[1, 2],
+                    repository="MonumentRewardRepo", match="#key", evidence="e")
+    _, rows = _resolver(source).rows(Term("call", "Holes", ("MonumentROGbonuses", 0, 1)))
+    assert [one.key for one in rows] == ["0:1"]
+
+
+def test_a_computed_key_reads_no_row() -> None:
+    source = Source(call="Holes", dispatch="MonumentROGbonuses", key=[1, 2],
+                    repository="MonumentRewardRepo", match="#key", evidence="e")
+    found, rows = _resolver(source).rows(Term("call", "Holes", ("MonumentROGbonuses", None, 1)))
+    assert found is source and rows == []
+
+
+def test_a_working_term_is_known_not_to_be_a_source() -> None:
+    resolver = _resolver()
+    assert resolver.is_working(Term("call", "getLOG", (None,)))
+    assert resolver.source_of(Term("call", "getLOG", (None,))) is None
+
+
+def test_every_source_in_the_file_has_evidence_and_a_repository() -> None:
+    sources, working = bonus_terms()
+    assert sources and working
+    for one in sources:
+        assert one.evidence.strip() and one.repository
+    described = [(one.call, one.table, one.dispatch, one.prefix) for one in sources]
+    assert len(described) == len(set(described)), "a term is described twice"
+
+
+def test_an_entry_with_no_evidence_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
+    import idleonwikibot.core.bonuses.resolve as resolve
+
+    monkeypatch.setattr(resolve, "load", lambda name: {"source": [{"call": "X", "repository": "R"}]})
+    with pytest.raises(ValueError):
+        resolve.bonus_terms()
+
+
+# ----------------------------------------------------------------------
+# The facts
+# ----------------------------------------------------------------------
+
+BUNDLE = (
+    'q._customBlock_SkillStats=function(e,t){'
+    'if("MiningEfficiency"==e)return k._customBlock_GetTalentNumber(1,85);'
+    'if("AFKmine"==e){a.engine.getGameAttribute("DNSM").h.AFK=1;}'
+    'return 0};'
+    'q._customBlock_CritChance=function(e){return w._customBlock_EtcBonuses("23")};'
+    'q._customBlock_StarThing=function(){'
+    f'if(D.contains({DNSM}.h.StarSignsDL,"4")){{var B={DNSM}.h.StarSigns,'
+    f'x=5+c.asNumber({DNSM}.h.StarSigns.h.MiningEff);B.h.MiningEff=x;'
+    f'C=20+c.asNumber({DNSM}.h.StarSigns.h.MultiOre)}}'
+    'return 0};'
 )
 
-PET = BonusTopic(
-    id="pet-damage",
-    name="Pet Damage",
-    group="Breeding",
-    keys=("petdmg",),
-    phrases=("mob fighting damage", "mob dmg", "mob damage"),
-    reason="the game keys it PetDmg and writes Mob",
-)
 
-SHINY = BonusTopic(
-    id="shiny-pets",
-    name="Shiny Pet Chance and Speed",
-    group="Breeding",
-    keys=(),
-    phrases=("shiny mob", "shiny pet", "shiny breed"),
-    reason="the breeding shinies",
-)
+def test_every_branch_of_a_stat_block_is_stored() -> None:
+    source = BUNDLE.encode()
+    bodies = function_bodies(parse(source).root_node, source)
+    rules, refused = block_rules(bodies["SkillStats"], source, "SkillStats")
+    assert set(rules) == {"MiningEfficiency", "AFKmine"} and refused == {}
+    assert "GetTalentNumber(1,85)" in str(rules["MiningEfficiency"])
 
 
-def _statement(
-    text: str,
-    *,
-    repository: str = "CookingMealRepo",
-    key: str = "Croissant",
-    shape: BonusShape = BonusShape.Prose,
-    verdict: BonusVerdict = BonusVerdict.Effect,
-    path: str = "bonusText",
-) -> Statement:
-    return Statement(
-        repository=repository,
-        key=key,
-        name=key,
-        path=path,
-        shape=shape,
-        verdict=verdict,
-        text=text,
-    )
+def test_a_branch_that_sets_values_is_kept_without_an_expression() -> None:
+    # The away gains write into DNSM and return nothing. Refusing them would
+    # lose every AFK stat; reading a returned value from them would invent one.
+    source = BUNDLE.encode()
+    bodies = function_bodies(parse(source).root_node, source)
+    rules, _ = block_rules(bodies["SkillStats"], source, "SkillStats")
+    assert rules["AFKmine"]["expression"] is None  # type: ignore[index]
 
 
-def test_the_games_word_and_the_players_word_reach_the_same_bonus() -> None:
-    # The whole reconciliation. The game writes Mob, the player types Pet, and
-    # a text search for "Pet Damage" across the entire export returns nothing.
-    found = grants([_statement("+{% Mob Fighting Damage")], (PET,))
-    assert [one.topic for one in found] == ["pet-damage"]
-    assert found[0].text == "+{% Mob Fighting Damage"
+def test_a_block_without_a_dispatch_is_one_rule_under_its_own_name() -> None:
+    source = BUNDLE.encode()
+    bodies = function_bodies(parse(source).root_node, source)
+    rules, _ = block_rules(bodies["CritChance"], source, "CritChance")
+    assert list(rules) == ["CritChance"]
 
 
-def test_the_record_keeps_the_games_wording_and_never_the_topics() -> None:
-    found = grants([_statement("+30% Mob DMG for")], (PET,))
-    assert found[0].text == "+30% Mob DMG for"
+def test_the_fact_names_a_missing_block_and_keeps_the_rest() -> None:
+    source = BUNDLE.encode()
+    record = STAT_FORMULAS.read(parse(source).root_node, source)
+    assert set(record["blocks"]) == {"SkillStats", "CritChance"}
+    assert "AFKgains" in record["refused"]
 
 
-def test_a_machine_key_finds_the_row_and_the_page_still_prints_prose() -> None:
-    # The vial keyed `PetDmg` says `Mob Team Damage` in its own description and
-    # never says pet. Printing `PetDmg` at a reader would tell them nothing.
-    statements = [
-        _statement(
-            "PetDmg",
-            repository="AlchemyBubbleRepo",
-            key="Vials: ELECTROLYTE",
-            shape=BonusShape.Key,
-            path="bonusKey",
-        ),
-        _statement(
-            "+{% Mob Team Damage",
-            repository="AlchemyBubbleRepo",
-            key="Vials: ELECTROLYTE",
-            path="description",
-        ),
-    ]
-    found = grants(statements, (PET,))
-    assert len(found) == 1
-    assert found[0].route is BonusRoute.Key
-    assert found[0].text == "+{% Mob Team Damage"
+def test_a_star_signs_keys_are_read_in_its_bonuses_order() -> None:
+    source = BUNDLE.encode()
+    record = read_star_sign_keys(parse(source).root_node, source)
+    assert record["signs"] == {"4": ["MiningEff", "MultiOre"]}
 
 
-def test_a_key_and_a_phrase_on_one_row_are_one_grant_and_not_corroboration() -> None:
-    # They are not independent: the phrases were written by somebody reading the
-    # rows the keys already reached. Scoring them as agreement would promote
-    # every keyed row to the top band on one fact counted twice.
-    statements = [
-        _statement("PetDmg", shape=BonusShape.Key, path="bonusKey"),
-        _statement("+{% Mob Fighting Damage"),
-    ]
-    found = grants(statements, (PET,))
-    assert len(found) == 1
-    assert found[0].confidence == STRONG
-    assert frozenset({KEY_ROUTE, PHRASE_ROUTE}) in NOT_INDEPENDENT
+def test_no_star_sign_block_refuses_the_fact() -> None:
+    source = b"function f(){return 1}"
+    with pytest.raises(FactNotFound):
+        read_star_sign_keys(parse(source).root_node, source)
 
 
-def test_shiny_critters_do_not_land_on_the_breeding_shiny_page() -> None:
-    # `shiny` is not a phrase of the breeding bonus, deliberately. Trapping has
-    # Shiny Critters and Breeding has Shiny Mobs; twenty-odd rows of the first
-    # would land on the second and the page would look more complete for it.
-    critter = _statement(
-        "+{% Shiny Critter Chance", repository="CardRepo", key="Froge Card"
-    )
-    assert grants([critter], (SHINY,)) == []
-    mob = _statement(
-        "+{% Faster Shiny Mob Lv Up Rate", repository="BreedingPetRepo", key="mushG"
-    )
-    assert [one.topic for one in grants([mob], (SHINY,))] == ["shiny-pets"]
+# ----------------------------------------------------------------------
+# The repository, on 1.22
+# ----------------------------------------------------------------------
 
 
-def test_a_phrase_inside_a_mixed_field_is_a_proposal_and_is_not_exported() -> None:
-    # The lamp's wishes come after a paragraph of the genie refusing them, so a
-    # phrase found in one may be sitting in the half that grants nothing.
-    one = _statement(
-        "Uhh, sure, how about these bonuses: @ +}% Shiny Mob LV Up Rate",
-        repository="LampWishRepo",
-        key="World 4 Stuff",
-        verdict=BonusVerdict.Mixed,
-        path="desc",
-    )
-    found = grants([one], (SHINY,))
-    assert found[0].confidence == WEAK
-    assert not found[0].binds
+@pytest.fixture(scope="module")
+def mining(extracted: Callable[..., Version]) -> Any:
+    from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+
+    return StatBonusRepo.load(extracted("1.22")).require("SkillStats.MiningEfficiency")
 
 
-def test_a_word_match_is_proposed_and_never_binds() -> None:
-    one = _statement(
-        "Increases your base damage by +{",
-        repository="DungeonItemRepo",
-        key="maxHp",
-        path="description",
-    )
-    base = BonusTopic(
-        id="base-damage",
-        name="Base Damage",
-        group="Combat",
-        keys=(),
-        phrases=("nothing that matches",),
-        reason="a phrase that reaches nothing, so only the word route can fire",
-    )
-    found = grants([one], (base,))
-    assert found[0].route is BonusRoute.Word
-    assert found[0].confidence == WEAK
-    assert not found[0].binds
-    assert WORD_ROUTE
+def test_mining_efficiency_reaches_the_rows_the_wikis_list_names(mining: Any) -> None:
+    # The wiki's "Mining Power & Efficiency" list, read 2026-10-05: each of
+    # these is a term of the game's formula. Big Pick is not (an active skill),
+    # and the Mining Statue feeds Mining Power, which the formula includes.
+    names = {one.name for one in mining.grants}
+    assert {"Brute Efficiency", "Copper Collector", "Tool Proficiency", "Iron Ore Card",
+            "Void Ore Card", "Viking Cap", "Mining Overalls", "Cavern Trekkers",
+            "Rough Rockers", "Golden Peanut", "Dwarfo Beardus", "Pickaxe Stamp",
+            "Cool Diggy Tool Stamp", "Dwarven Supplies"} <= names
+    assert "TotalStats.Mining_Power" in mining.includes
 
 
-def test_a_one_word_name_never_fires_the_word_route() -> None:
-    # "Total Damage" filtered to one word would ask only for `damage`, which
-    # every damage line in the game has, and the page would be the export.
-    single = BonusTopic(
-        id="damage",
-        name="Damage",
-        group="Combat",
-        keys=(),
-        phrases=("nothing that matches",),
-        reason="a name of one word",
-    )
-    one = _statement("+{% Total Damage")
-    assert grants([one], (single,)) == []
+def test_mining_efficiency_reaches_what_the_wikis_list_leaves_out(mining: Any) -> None:
+    # The other direction: sources the formula reads and the list does not
+    # name. A list built by hand misses these; a list built by matching words
+    # misses the ballot, whose text says "Mining EXP gain and Mining Efficiency"
+    # only on a row the word route never reached.
+    terms = {one.term for one in mining.grants}
+    assert {"GetTalentNumber(1, 142)", "GetSetBonus('COPPER_SET', 'Bonus', 0, 0)",
+            "Summoning('VotingBonusz', 7, 0)", "RiftStuff('RiftSkillBonus,0', 1)",
+            "Holes('MonumentROGbonuses', 0, 0)"} <= terms
 
 
-def test_one_row_may_grant_two_bonuses() -> None:
-    # `+{% Accuracy and Defence` is two bonuses and belongs on two pages. Judged
-    # per row rather than per pairing, the two topics would read as two routes
-    # contradicting each other about what the row is called.
-    accuracy = BonusTopic(
-        id="accuracy", name="Accuracy", group="Combat", keys=(), phrases=("accuracy",),
-        reason="says accuracy",
-    )
-    defence = BonusTopic(
-        id="defence", name="Defence", group="Combat", keys=(), phrases=("defence",),
-        reason="says defence",
-    )
-    one = _statement("+{% Accuracy and Defence")
-    found = grants([one], (accuracy, defence))
-    assert sorted(grant.topic for grant in found) == ["accuracy", "defence"]
-    assert all(grant.binds for grant in found)
-
-
-def test_no_topic_is_written_that_nothing_can_reach() -> None:
-    for topic in bonus_topics():
-        assert topic.keys or topic.phrases, f"{topic.id} can be reached by nothing"
-        assert topic.reason.strip(), f"{topic.id} states no reason"
-
-
-def test_two_topics_may_not_share_an_id() -> None:
-    ids = [topic.id for topic in bonus_topics()]
-    assert len(ids) == len(set(ids))
-
-
-def test_a_topic_phrase_is_written_in_lower_case_or_it_matches_nothing() -> None:
-    # The haystack is lower-cased before the test, so an upper-case phrase can
-    # never fire -- and would fail silently, as a bonus with no rows.
-    for topic in bonus_topics():
-        for phrase in topic.phrases:
-            assert phrase == phrase.lower(), f"{topic.id}: {phrase!r}"
-
-
-@pytest.mark.parametrize("route", list(BonusRoute))
-def test_every_route_has_a_value_typescript_can_read(route: BonusRoute) -> None:
-    assert isinstance(route.value, str)
-    assert route.value.islower()
+def test_a_bubble_and_a_vial_with_one_key_are_each_read_once(mining: Any) -> None:
+    by_term = {(one.term, one.name) for one in mining.grants}
+    assert ("DNSM.AlchBubbles['MinEff']", "HEARTY DIGGY") in by_term
+    assert ("DNSM.AlchVials['MinEff']", "VOID VIAL") in by_term
+    assert ("DNSM.AlchBubbles['MinEff']", "VOID VIAL") not in by_term

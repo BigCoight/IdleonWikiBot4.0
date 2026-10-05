@@ -1,0 +1,63 @@
+# What a player calls each stat the game computes.
+#
+# A stat is a rule of the game's code -- `SkillStats.MiningEfficiency` -- in
+# which two or more terms read game rows (`StatBonusRepo`). The wiki calls a
+# stat's list by the name written here: `{{BonusModifiers|stat=Mining Efficiency}}`.
+# A stat with no line here has no name and cannot be called by one; it is
+# still in the repository.
+#
+# ## What an entry needs
+#
+#   [[stat]]
+#   rule = "SkillStats.MiningEfficiency"   # <block>.<branch>, as StatBonusRepo keys it
+#   name = "Mining Efficiency"             # unique; the words the wiki's lists use
+#
+# **The name is the wiki's word for the stat, not a translation of the rule's.**
+# `TotalStats.Mining_Power` is "Mining Power"; `Divinity.DivPerHr` is
+# "Divinity Gain", the heading the wiki's list has always had. Where the wiki's
+# list heading names two stats at once ("Mining Power & Efficiency"), each stat
+# gets its own name and the list calls both.
+
+[[stat]]
+rule = "SkillStats.MiningEfficiency"
+name = "Mining Efficiency"
+
+[[stat]]
+rule = "SkillStats.ChoppinEfficiency"
+name = "Choppin Efficiency"
+
+[[stat]]
+rule = "SkillStats.FishingEfficiency"
+name = "Fishing Efficiency"
+
+[[stat]]
+rule = "SkillStats.CatchingEfficiency"
+name = "Catching Efficiency"
+
+[[stat]]
+rule = "SkillStats.AllEfficiencies"
+name = "All Skill Efficiency"
+
+[[stat]]
+rule = "SkillStats.AllBaseSkillEff"
+name = "Base Skill Efficiency"
+
+[[stat]]
+rule = "TotalStats.Mining_Power"
+name = "Mining Power"
+
+[[stat]]
+rule = "TotalStats.STR"
+name = "STR"
+
+[[stat]]
+rule = "TotalStats.AGI"
+name = "AGI"
+
+[[stat]]
+rule = "TotalStats.WIS"
+name = "WIS"
+
+[[stat]]
+rule = "TotalStats.LUK"
+name = "LUK"

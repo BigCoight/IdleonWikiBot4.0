@@ -115,6 +115,8 @@ from idleonwikibot.core.extract.sneaking_charm_rule import SNEAKING_CHARM_RULE
 from idleonwikibot.core.extract.sneaking_mastery_loot import SNEAKING_MASTERY_LOOT
 from idleonwikibot.core.extract.sneaking_mastery_scaling import SNEAKING_MASTERY_SCALING
 from idleonwikibot.core.extract.spelunking_auto_mode import SPELUNKING_AUTO_MODE
+from idleonwikibot.core.extract.star_sign_keys import STAR_SIGN_KEYS
+from idleonwikibot.core.extract.stat_formulas import STAT_FORMULAS
 from idleonwikibot.core.extract.sticker_depot import STICKER_DEPOT
 from idleonwikibot.core.extract.summoning_discounts import SUMMONING_DISCOUNTS
 from idleonwikibot.core.extract.summoning_stones import SUMMONING_STONES
@@ -257,6 +259,8 @@ FACTS: tuple[Fact, ...] = (
     GAMING_LAYOUT,
     DUNGEON_RANKS,
     PALETTE_RULES,
+    STAT_FORMULAS,
+    STAR_SIGN_KEYS,
 )
 
 

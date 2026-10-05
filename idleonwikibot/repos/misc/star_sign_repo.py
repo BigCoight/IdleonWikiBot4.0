@@ -6,6 +6,7 @@ from typing import Any
 
 from idleonwikibot.models.misc.star_sign import StarSign
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.code_facts import code_fact
 
 #: `SSignInfoUI` columns: the sign's index, then where the interface draws it.
 UI_INDEX, UI_X, UI_Y, UI_PREVIOUS, UI_COST = range(5)
@@ -15,7 +16,8 @@ class StarSignRepo(Repository[StarSign]):
     """`StarSigns` and `SSignInfoUI`, keyed by the sign's name.
 
     The two sections are joined on the index `SSignInfoUI` writes in its first
-    column. A linear search for each sign raises `StopIteration` on a sign with
+    column. Each sign's keys come from the `star_sign_keys` fact where the
+    build has it; a build without it keeps empty keys. A linear search for each sign raises `StopIteration` on a sign with
     no interface row; here a missing row is reported and the sign keeps its
     bonuses.
     """
@@ -26,6 +28,7 @@ class StarSignRepo(Repository[StarSign]):
     def build(self) -> None:
         placement = self._placement()
         rows = self._rows()
+        keys = (code_fact(self, "star_sign_keys") or {}).get("signs", {})
         for index, row in enumerate(self.section("StarSigns")):
             ui = placement.get(str(index))
             if ui is None:
@@ -41,6 +44,7 @@ class StarSignRepo(Repository[StarSign]):
                     # `_` is the game's blank, and a sign with one bonus pads the
                     # other two slots with it.
                     bonuses=[str(v) for v in row[1:] if str(v) != "_"],
+                    keys=list(keys.get(str(index), [])),
                     x=ui[UI_X] if ui else 0,
                     y=ui[UI_Y] if ui else 0,
                     interface_row=rows.get(str(index)),

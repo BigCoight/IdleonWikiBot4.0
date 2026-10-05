@@ -1,95 +1,78 @@
-"""What improves one number, and everything in the game that improves it."""
+"""A stat the game computes, and the game rows its formula reads."""
 
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model
-from idleonwikibot.models.enums.bonus_route import BonusRoute
+from idleonwikibot.models.types import Count
 
 
 class StatBonusGrant(Model):
-    """One row of one repository that grants this bonus.
+    """One game row a stat's formula reads, by the key the formula reads it by.
 
-    ``text`` is the game's own words with its substitution markers still in it.
-    **It is never rewritten**: the bonus is a layer over the row and a reader
-    has to be able to check the claim against the table it came from, which they
-    cannot do against a paraphrase. Filling the markers in is the consumer's
-    job, and needs the row's own columns and the player's level.
-
-    ``repository`` is the system the row belongs to, and is what a reader sees
-    as the row's category -- Cooking for a meal, Alchemy for a bubble. It is the
-    repository's class name rather than a friendly label because that is the
-    thing a reader can go and look in.
+    ``term`` is the formula's own term (``StampBonusOfTypeX('BaseMinEff')``), so a
+    reader can find it in the stat's rule; ``repository`` and ``key`` are the
+    row it reads. **The row's text is not copied here**: it is the row's
+    repository's, and a second copy would drift from it.
     """
 
-    #: Which repository the row is in, and so which of the game's systems it is.
+    #: The repository the row is in, which is the game's system it belongs to.
     repository: str
     #: The row's key within that repository.
     key: str
     #: What a player sees the row called.
     name: str
-    #: The field path the text was read from, so the claim can be checked.
-    path: str
-    text: str
-    route: BonusRoute
-    #: How sure the pairing is, in `core.naming.verdicts`' own bands. 0.7 is one
-    #: strong route; 0.2 is a match inside a field that holds more than bonuses.
-    confidence: float = 0.0
+    #: Which of the row's effects the formula reads, where the row has several:
+    #: a post office box's bonus 0-2, a prayer's bonus (0) or curse (1).
+    slot: Count | None = None
+    #: The term of the formula, as :mod:`core.bonuses.terms` writes it.
+    term: str
 
     class Meta:
-        match_on = "key"
-        #: Keyed by the row's key within its own repository, which is what makes
-        #: a grant addressable, and named by what a player calls the row. A
-        #: changelog headed `Grants [33]` put `Chippy` underneath it as a field;
-        #: headed `Chippy` it says what the grant is before anything else.
+        match_on = "term"
         title = "name"
-        #: How this project decided a row states this bonus: which field it
-        #: was read out of, the game's own key for it, whether a machine key or
-        #: a written phrase reached it, and how far that is trusted. Every one
-        #: of them is a claim about this matching rather than about the game.
-        hide = ("repository", "key", "path", "route", "confidence")
-        #: **A name alone does not say which `Green Mushroom` this is** -- the
-        #: monster, the card, or a companion named after one. Where the row
-        #: lives is the answer, so it is written beside the name rather than as
-        #: a line of its own: `Chippy (Companion)`, `Fire Hardhat (Upgrade)`.
+        hide = ("repository", "key", "slot", "term")
         qualify = "repository"
 
     def render(self) -> str:
-        return f"{self.name} ({self.repository}): {self.text}"
+        return f"{self.name} ({self.repository})"
+
+
+class StatBonusTerm(Model):
+    """A term of a stat's formula that reaches no row, and why."""
+
+    term: str
+    #: ``no source``: no entry in ``bonus_terms.toml`` describes the term.
+    #: ``no row``: one does, and no row of its repository has the key.
+    #: ``computed key``: the key is computed while the game runs.
+    reason: str
+
+    class Meta:
+        match_on = "term"
+
+    def render(self) -> str:
+        return f"{self.term}: {self.reason}"
 
 
 class StatBonus(Model):
-    """One thing a player wants more of, and every row that gives it.
+    """One stat and every game row its formula reads.
 
-    The grouping is a person's, written in
-    ``overrides/names/bonus_topics.toml``. Nothing in the game says a meal's
-    `+{% Mob Fighting Damage` and a star sign's `+30% Mob DMG` are the same
-    bonus, and this model is where somebody has said so.
-
-    ``keys`` is the game's own machine name for the effect, where it has one.
-    Three repositories carry such a name and they do not share a vocabulary, so
-    a key is evidence about its own rows and about nobody else's.
+    A stat is a rule of the game's code (``SkillStats.MiningEfficiency``) in
+    which two or more terms read game rows. ``grants`` are its own terms;
+    ``includes`` are the other stats its formula reads (Mining Efficiency reads
+    All Efficiencies), whose grants are theirs and are not repeated here.
     """
 
+    #: The rule, ``<block>.<branch>``.
     id: str
-    name: str
-    #: Which of the game's systems the bonus belongs to, for ordering a page.
-    group: str
-    keys: list[str] = []
+    #: What a player calls it, from ``overrides/names/stat_names.toml``. None
+    #: for a stat nobody has named yet.
+    name: str | None = None
     grants: list[StatBonusGrant] = []
+    includes: list[str] = []
+    unresolved: list[StatBonusTerm] = []
 
     class Meta:
         match_on = "id"
-        #: Keyed by the stable id a page is addressed under and named by what a
-        #: player calls it: `total-damage` is the address, `Total Damage` is the
-        #: bonus.
-        title = "name"
-        #: **The bonus is the section.** A row here is one bonus and everything
-        #: that grants it, so a page listing `Total Damage` and `Base Damage`
-        #: under one heading saying `StatBonus` has grouped nothing. Grouping by
-        #: `group` -- Combat, Alchemy -- was the other candidate and says less: a
-        #: reader looking at a patch note wants the bonus that moved, not the
-        #: system it belongs to.
-        kind = "name"
 
     def render(self) -> str:
-        return f"{self.name}: {len(self.grants)} grants"
+        return f"{self.name or self.id}: {len(self.grants)} grants"
