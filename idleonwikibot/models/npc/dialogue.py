@@ -11,7 +11,7 @@ from idleonwikibot.models.types import Count, DisplayText, Flag
 class NpcCustomRequirement(Model):
     """One condition a `Custom` quest checks.
 
-    All 302 on 1.20a compare with `GreaterEqual`; the comparison is carried
+    All 302 on 1.22 compare with `GreaterEqual`; the comparison is carried
     anyway, so a second kind appearing in a patch is visible rather than assumed
     away.
     """
