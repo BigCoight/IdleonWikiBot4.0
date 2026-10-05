@@ -1,12 +1,15 @@
-"""Deleting pages, confined to the logged-in account's own sandbox.
+"""Deleting pages, confined to the bot's own unused sandboxes.
 
 Part of :class:`~idleonwikibot.core.wiki.client.Wiki`, kept in its own module.
-**The bot deletes only subpages of** ``User:<account>/sandbox/``, the account
-being the one the wiki says is logged in. The limit is checked here, in the
-client, against the wiki's own normalisation of the title, so no caller and no
-argument can move it. A page another account edited, or one linked or
-transcluded from outside the sandbox, is refused as well, checked live at the
-moment of deletion.
+**The bot deletes only a sandbox it made**: a subpage of
+``User:<account>/sandbox/``, or a ``Module:`` or ``Template:`` page named
+``*/sandbox`` or ``*/test``, the account being the one the wiki says is logged
+in. The page must be **bot-only** (:mod:`~idleonwikibot.core.wiki.ledger`) and
+**unused**: nothing links to it or transcludes it, whatever the linking page
+is. The limit is checked here, in the client, against the wiki's own
+normalisation of the title, so no caller and no argument can move it. It is
+checked live at the moment of deletion. The maintainer's own pages are refused
+by name as well, so an error in the ledger cannot expose them.
 """
 
 from __future__ import annotations
@@ -14,13 +17,30 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.wiki.errors import Refused, WikiError
+from idleonwikibot.core.wiki.ledger import Entry, Ledger, unaccounted
 
-#: The namespace user pages live in, a MediaWiki default.
+#: The namespaces a sandbox may be in, as MediaWiki numbers them.
 USER_NAMESPACE = 2
+TEMPLATE_NAMESPACE = 10
+MODULE_NAMESPACE = 828
 
 #: What an imported revision's author is prefixed with. A page imported from
-#: another wiki credits ``imported>Name``; the same name is the same person.
+#: another wiki credits ``imported>Name``, and is not the bot's work.
 IMPORTED = "imported>"
+
+#: The last part of a ``Module:`` or ``Template:`` sandbox's title.
+SANDBOX_SUFFIXES = ("/sandbox", "/test")
+
+#: The maintainer's own pages under the account, whatever the ledger says.
+PROTECTED = (
+    "",
+    "/Sandbox",
+    "/common.js",
+    "/common.css",
+    "/Calculator.js",
+    "/sandbox",
+    "/sandbox/quests",
+)
 
 
 class SandboxCalls:
@@ -30,6 +50,7 @@ class SandboxCalls:
     _token: str | None
     account: str
     rights: frozenset[str]
+    ledger: Ledger | None
 
     def _call(
         self,
@@ -39,8 +60,9 @@ class SandboxCalls:
     ) -> dict[str, Any]:
         raise NotImplementedError
 
+
     def sandbox(self) -> str:
-        """``User:<account>/sandbox/``, the only place :meth:`delete` reaches.
+        """``User:<account>/sandbox/``, the user sandbox :meth:`delete` reaches.
 
         Built from the account the wiki says is logged in, never from a name a
         caller supplies, so no argument can move the limit.
@@ -52,8 +74,14 @@ class SandboxCalls:
             raise WikiError("not logged in")
         return f"User:{self.account}/sandbox/"
 
+    def ledger_of_pages(self) -> Ledger:
+        """The ledger of the pages the bot made, loaded once from its file."""
+        if self.ledger is None:
+            self.ledger = Ledger.load()
+        return self.ledger
+
     def delete(self, title: str, reason: str) -> None:
-        """Delete one subpage of the logged-in account's sandbox.
+        """Delete one unused sandbox page the bot made.
 
         **The limit is enforced here, and no argument widens it.** The title is
         normalised by the wiki first, so a lower-case or underscore spelling is
@@ -61,10 +89,11 @@ class SandboxCalls:
         ``Special:Undelete`` restores the page and its history.
 
         Raises:
-            Refused: If the page is not a subpage of :meth:`sandbox` (the root
-                included), if another account has edited it, if a page outside
-                the sandbox links to or transcludes it, or if the session holds
-                no ``delete`` right. Checked live, at the moment of deletion.
+            Refused: If the page is not a sandbox (:func:`is_sandbox`), is one
+                of the maintainer's own pages, is not in the ledger, has a
+                revision the bot did not make, is linked to or transcluded by
+                any page, or if the session holds no ``delete`` right. Checked
+                live, at the moment of deletion.
             WikiError: If the page does not exist or the wiki refuses.
         """
         if self._token is None:
@@ -72,7 +101,8 @@ class SandboxCalls:
         page = self.sandbox_page(title)
         if "missing" in page:
             raise WikiError(f"{page['title']} does not exist")
-        refusals = sandbox_refusals(page, self.account)
+        entry = self.ledger_of_pages().get(page["title"])
+        refusals = sandbox_refusals(page, self.account, entry)
         if refusals:
             raise Refused(f"{page['title']}: {'; '.join(refusals)}")
         if "delete" not in self.rights:
@@ -93,48 +123,40 @@ class SandboxCalls:
             raise WikiError(f"delete refused for {page['title']}: {answer}")
 
     def sandbox_page(self, title: str) -> dict[str, Any]:
-        """The wiki's record of one page, refused unless it is in the sandbox.
+        """The wiki's record of one page, refused unless it is a sandbox.
 
         Returns:
-            The page as ``prop=info|contributors|linkshere|transcludedin``
-            answers it, under its normalised title.
+            The page as ``prop=info|linkshere|transcludedin`` answers it, under
+            its normalised title, with ``revisions`` added from its history.
 
         Raises:
-            Refused: If the normalised title is not a subpage of
-                :meth:`sandbox`.
+            Refused: If the normalised title is not a sandbox
+                (:func:`is_sandbox`).
+            WikiError: If nobody has logged in.
         """
-        prefix = self.sandbox()
+        account = self.account
+        if not account:
+            raise WikiError("not logged in")
         body = self._call(
             {
                 "action": "query",
                 "titles": title,
-                "prop": "info|contributors|linkshere|transcludedin",
-                "pclimit": "max",
+                "prop": "info|linkshere|transcludedin",
                 "lhlimit": "max",
                 "tilimit": "max",
             }
         )
         page: dict[str, Any] = next(iter(body["query"]["pages"].values()))
         named = str(page.get("title", title))
-        if (
-            "invalid" in page
-            or page.get("ns") != USER_NAMESPACE
-            or not named.startswith(prefix)
-            or len(named) == len(prefix)
-        ):
-            raise Refused(f"{title}: not a subpage of {prefix}; the bot deletes nothing else")
-        if page.get("anoncontributors"):
-            page["editors"] = self.revision_authors(named)
+        if "invalid" in page or not is_sandbox(named, page.get("ns"), account):
+            raise Refused(f"{title}: not a sandbox of {account}; the bot deletes nothing else")
+        if "missing" not in page:
+            page["revisions"] = self.revision_history(named)
         return page
 
-    def revision_authors(self, title: str) -> list[str]:
-        """Everyone credited with a revision of the page, in the page's history.
-
-        ``prop=contributors`` counts an unregistered author -- an IP, or an
-        imported revision's ``imported>Name`` -- without naming it, so where it
-        counts one the history is read to say who.
-        """
-        found: set[str] = set()
+    def revision_history(self, title: str) -> list[dict[str, Any]]:
+        """Every revision of the page, with its id, author and summary."""
+        found: list[dict[str, Any]] = []
         cont: dict[str, str] = {}
         while True:
             body = self._call(
@@ -142,52 +164,58 @@ class SandboxCalls:
                     "action": "query",
                     "titles": title,
                     "prop": "revisions",
-                    "rvprop": "user",
+                    "rvprop": "ids|user|comment|timestamp",
                     "rvlimit": "max",
                     **cont,
                 }
             )
             for page in body["query"]["pages"].values():
-                for revision in page.get("revisions", []):
-                    found.add(str(revision.get("user", "a hidden user")))
+                found += page.get("revisions", [])
             if "continue" not in body:
-                return sorted(found)
+                return found
             cont = body["continue"]
 
 
-def sandbox_refusals(page: dict[str, Any], account: str) -> list[str]:
+def is_sandbox(title: str, namespace: Any, account: str) -> bool:
+    """Whether a normalised title is a sandbox the bot may ever delete.
+
+    A subpage of ``User:<account>/sandbox/`` (the root itself excluded), or a
+    ``Module:`` or ``Template:`` page ending ``/sandbox`` or ``/test``. The
+    maintainer's own pages are not sandboxes, whatever they are called.
+    """
+    if title in {f"User:{account}{one}" for one in PROTECTED}:
+        return False
+    if namespace == USER_NAMESPACE:
+        prefix = f"User:{account}/sandbox/"
+        return title.startswith(prefix) and len(title) > len(prefix)
+    if namespace in (MODULE_NAMESPACE, TEMPLATE_NAMESPACE):
+        return title.endswith(SANDBOX_SUFFIXES) and "/" in title
+    return False
+
+
+def sandbox_refusals(page: dict[str, Any], account: str, entry: Entry | None) -> list[str]:
     """Why a sandbox page may not be deleted, from the wiki's record of it.
 
     Args:
-        page: One page as ``prop=info|contributors|linkshere|transcludedin``
-            answers it, with ``editors`` added from its history where it has
-            unregistered authors (:meth:`SandboxCalls.revision_authors`).
-        account: The logged-in account. Revisions credited to
-            ``imported>`` + this name are the account's own.
+        page: One page as :meth:`SandboxCalls.sandbox_page` returns it.
+        account: The logged-in account.
+        entry: The page's ledger entry, ``None`` where it has none.
 
     Returns:
-        Each reason, empty where the page may go: another account or an IP
-        edited it, or a page outside the account's sandbox links to or
-        transcludes it.
+        Each reason, empty where the page may go: it is not in the ledger,
+        a revision is not the bot's, or a page links to it or transcludes it.
+        **Every linking page counts**, another sandbox included: a page used
+        only by drafts is deleted after them.
     """
-    root = f"User:{account}/sandbox"
-    own = {account, IMPORTED + account}
     reasons = []
-    editors = {str(one["name"]) for one in page.get("contributors", [])}
-    editors |= set(page.get("editors", []))
-    others = sorted(editors - own)
-    if page.get("anoncontributors") and "editors" not in page:
-        others.append(f"{page['anoncontributors']} unnamed author(s)")
-    if others:
-        reasons.append(f"edited by {', '.join(others)}")
+    if entry is None:
+        reasons.append("not in the ledger of pages the bot made")
+    reasons += unaccounted(page.get("revisions", []), entry, account)
     for key, verb in (("linkshere", "linked"), ("transcludedin", "transcluded")):
-        outside = sorted(
-            {
-                str(one["title"])
-                for one in page.get(key, [])
-                if one["title"] != root and not str(one["title"]).startswith(root + "/")
-            }
+        users = sorted(
+            {str(one["title"]) for one in page.get(key, []) if one["title"] != page["title"]}
         )
-        if outside:
-            reasons.append(f"{verb} from {', '.join(outside)}")
+        if users:
+            more = f" and {len(users) - 3} more" if len(users) > 3 else ""
+            reasons.append(f"{verb} from {', '.join(users[:3])}{more}")
     return reasons

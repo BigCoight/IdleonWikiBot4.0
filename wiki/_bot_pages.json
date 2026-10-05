@@ -1,0 +1,1214 @@
+[
+ {
+  "title": "Module:Alchemy/sandbox",
+  "revid": 100317,
+  "summary": "W26: review sheet sandbox",
+  "how": "named in .claude/scratch/W26/update_sandbox.py"
+ },
+ {
+  "title": "Module:Anvil/sandbox",
+  "revid": 100270,
+  "summary": "W26: review sheet sandbox",
+  "how": "named in .claude/context/decisions/cards_w26.md"
+ },
+ {
+  "title": "Module:Area/sandbox",
+  "revid": 98576,
+  "summary": "W11 stage 1: area data, notes and sandboxes, drawn from the game's data (not yet used by any article)",
+  "how": "named in .claude/changes/W11-areas.md"
+ },
+ {
+  "title": "Module:AreaMapDisplay/sandbox",
+  "revid": 98577,
+  "summary": "W11 stage 1: area data, notes and sandboxes, drawn from the game's data (not yet used by any article)",
+  "how": "named in .claude/changes/W11-areas.md"
+ },
+ {
+  "title": "Module:Breeding/sandbox",
+  "revid": 100289,
+  "summary": "W26: review sheet sandbox",
+  "how": "named in .claude/scratch/W26/update_sandbox.py"
+ },
+ {
+  "title": "Module:Caverns/sandbox",
+  "revid": 100321,
+  "summary": "W26: review sheet sandbox",
+  "how": "named in .claude/scratch/W26/update_sandbox.py"
+ },
+ {
+  "title": "Module:Chancedisplay/sandbox",
+  "revid": 94212,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "edit summaries"
+ },
+ {
+  "title": "Module:Colosseum/sandbox",
+  "revid": 100284,
+  "summary": "W26: review sheet sandbox",
+  "how": "named in .claude/scratch/W26/update_sandbox.py"
+ },
+ {
+  "title": "Module:Construction/sandbox",
+  "revid": 100318,
+  "summary": "W26: review sheet sandbox",
+  "how": "named in .claude/scratch/W26/update_sandbox.py"
+ },
+ {
+  "title": "Module:Dungeon/sandbox",
+  "revid": 100272,
+  "summary": "W26: review sheet sandbox",
+  "how": "named in .claude/scratch/W26/update_sandbox.py"
+ },
+ {
+  "title": "Module:Dungeons/sandbox",
+  "revid": 100319,
+  "summary": "W26: review sheet sandbox",
+  "how": "named in .claude/scratch/W26/update_sandbox.py"
+ },
+ {
+  "title": "Module:Events/sandbox",
+  "revid": 100271,
+  "summary": "W26: review sheet sandbox",
+  "how": "named in .claude/scratch/W26/update_sandbox.py"
+ },
+ {
+  "title": "Module:GameTable/sandbox",
+  "revid": 99571,
+  "summary": "W19: candidate looks for Module:GameTable, sandbox",
+  "how": "named in .claude/changes/W26-cards.md"
+ },
+ {
+  "title": "Module:ItemSources/sandbox",
+  "revid": 99662,
+  "summary": "IdleonWikiBot: draft of Module:ItemSources (new source kinds, RanIn and Gone)",
+  "how": "named in .claude/context/decisions/item_sources.md"
+ },
+ {
+  "title": "Module:Laboratory/sandbox",
+  "revid": 100285,
+  "summary": "W26: review sheet sandbox",
+  "how": "named in .claude/scratch/W26/update_sandbox.py"
+ },
+ {
+  "title": "Module:NumberFormater/sandbox",
+  "revid": 94206,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "named in .claude/scratch/w11_stage1.py"
+ },
+ {
+  "title": "Module:Obols/sandbox",
+  "revid": 100320,
+  "summary": "W26: review sheet sandbox",
+  "how": "named in .claude/scratch/W26/update_sandbox.py"
+ },
+ {
+  "title": "Module:Skilling/sandbox",
+  "revid": 100286,
+  "summary": "W26: review sheet sandbox",
+  "how": "named in .claude/scratch/W26/update_sandbox.py"
+ },
+ {
+  "title": "Module:StarSigns/sandbox",
+  "revid": 98580,
+  "summary": "W11 stage 1: area data, notes and sandboxes, drawn from the game's data (not yet used by any article)",
+  "how": "named in .claude/changes/W11-areas.md"
+ },
+ {
+  "title": "Module:Talent/sandbox",
+  "revid": 101587,
+  "summary": "Sandbox: talent tabs as cards, five to a row (drafts; nothing live changes)",
+  "how": "named in .claude/scratch/W37/sandbox_article.py"
+ },
+ {
+  "title": "Template:AreaSection/sandbox",
+  "revid": 98578,
+  "summary": "W11 stage 1: area data, notes and sandboxes, drawn from the game's data (not yet used by any article)",
+  "how": "named in .claude/changes/W11-areas.md"
+ },
+ {
+  "title": "Template:Chancedisplay/sandbox",
+  "revid": 94213,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "edit summaries"
+ },
+ {
+  "title": "Template:Worldtable/row/sandbox",
+  "revid": 98579,
+  "summary": "W11 stage 1: area data, notes and sandboxes, drawn from the game's data (not yet used by any article)",
+  "how": "named in .claude/changes/W11-areas.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bestiary/Bestiary",
+  "revid": 101317,
+  "summary": "Bestiary: tiles and table drawn from the enemy data (sandbox)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bestiary/Bestiary Table",
+  "revid": 101318,
+  "summary": "Bestiary: tiles and table drawn from the enemy data (sandbox)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bestiary/Bestiary Table numbers",
+  "revid": 101319,
+  "summary": "Bestiary: tiles and table drawn from the enemy data (sandbox)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bestiary/Bestiary entry",
+  "revid": 101316,
+  "summary": "Bestiary: tiles and table drawn from the enemy data (sandbox)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bestiary/Changes",
+  "revid": 101320,
+  "summary": "Bestiary: tiles and table drawn from the enemy data (sandbox)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Layouts/As published today",
+  "revid": 101474,
+  "summary": "Bonus list layouts for comparison",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Layouts/Grouped by family, collapsible",
+  "revid": 101485,
+  "summary": "Bonus list layouts for comparison",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Layouts/Grouped by family, light headings",
+  "revid": 101477,
+  "summary": "Bonus list layouts for comparison",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Layouts/Grouped by system",
+  "revid": 101471,
+  "summary": "Bonus list layouts for comparison",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Layouts/Grouped by system, light headings",
+  "revid": 101478,
+  "summary": "Bonus list layouts for comparison",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Layouts/Icon grid for items",
+  "revid": 101473,
+  "summary": "Bonus list layouts for comparison",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Layouts/One row per formula term",
+  "revid": 101470,
+  "summary": "Bonus list layouts for comparison",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Layouts/Summary then detail",
+  "revid": 101472,
+  "summary": "Bonus list layouts for comparison",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Lists/Agility",
+  "revid": 101445,
+  "summary": "Bonus list drafts for review",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Lists/Changes",
+  "revid": 101448,
+  "summary": "Bonus list drafts for review",
+  "how": "named in .claude/scratch/W32/full_changes.py"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Lists/Drop Rate",
+  "revid": 101447,
+  "summary": "Bonus list drafts for review",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Lists/Mining",
+  "revid": 101446,
+  "summary": "Bonus list drafts for review",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Lists/Notes",
+  "revid": 101444,
+  "summary": "Bonus list drafts for review",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Places/Boss Damage",
+  "revid": 101506,
+  "summary": "Bonus lists by place, for review",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Places/Critical Chance",
+  "revid": 101499,
+  "summary": "Bonus lists by place, for review",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Places/Drop Rate",
+  "revid": 101498,
+  "summary": "Bonus lists by place, for review",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Places/Kill Per Kill",
+  "revid": 101500,
+  "summary": "Bonus lists by place, for review",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Places/STR",
+  "revid": 101501,
+  "summary": "Bonus lists by place, for review",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonuses",
+  "revid": 101424,
+  "summary": "Bonus lists drawn from the game's stat formulas: drafts for review",
+  "how": "named in .claude/archive/finished-tasks.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Boss/Amarok",
+  "revid": 99136,
+  "summary": "W18: the boss pages drawn from Module:Bosses/data.json",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Boss/Chizoar",
+  "revid": 99138,
+  "summary": "W18: the boss pages drawn from Module:Bosses/data.json",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Boss/Demented Spiritlord",
+  "revid": 99145,
+  "summary": "W18: the boss pages drawn from Module:Bosses/data.json",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Boss/Dilapidated Slush",
+  "revid": 99142,
+  "summary": "W18: the boss pages drawn from Module:Bosses/data.json",
+  "how": "named in .claude/context/state/wiki-tables.json"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Boss/Domeo Magmus",
+  "revid": 99144,
+  "summary": "W18: the boss pages drawn from Module:Bosses/data.json",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Boss/Efaunt",
+  "revid": 99137,
+  "summary": "W18: the boss pages drawn from Module:Bosses/data.json",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Boss/Emperor",
+  "revid": 99141,
+  "summary": "W18: the boss pages drawn from Module:Bosses/data.json",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Boss/Kattlekruk",
+  "revid": 99140,
+  "summary": "W18: the boss pages drawn from Module:Bosses/data.json",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Boss/Massive Troll",
+  "revid": 99139,
+  "summary": "W18: the boss pages drawn from Module:Bosses/data.json",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Boss/Mutated Mush",
+  "revid": 99143,
+  "summary": "W18: the boss pages drawn from Module:Bosses/data.json",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Breeding",
+  "revid": 99226,
+  "summary": "W13 sandbox: Breeding's mobs and upgrades beside their drafts",
+  "how": "named in .claude/archive/finished-tasks.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators/Arcane Cultist",
+  "revid": 101329,
+  "summary": "Calculator drafts for costs and bonuses (nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators/Breeding",
+  "revid": 101328,
+  "summary": "Calculator drafts for costs and bonuses (nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators/Changes 5",
+  "revid": 101332,
+  "summary": "Calculator drafts for costs and bonuses (nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators/Changes 6",
+  "revid": 101335,
+  "summary": "Calculator drafts for costs and bonuses (nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators/Changes 7",
+  "revid": 101364,
+  "summary": "Calculator drafts for costs and bonuses (nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators/Changes 8",
+  "revid": 101366,
+  "summary": "Calculator drafts for costs and bonuses (nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators/Changes 9",
+  "revid": 101386,
+  "summary": "Calculator drafts for costs and bonuses (nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators/Cooking",
+  "revid": 101385,
+  "summary": "Calculator drafts for costs and bonuses (nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators/Coral Kid",
+  "revid": 101377,
+  "summary": "Calculator drafts for costs and bonuses (nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators/Coral Reef",
+  "revid": 101376,
+  "summary": "Calculator drafts for costs and bonuses (nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators/Farming",
+  "revid": 101380,
+  "summary": "Calculator drafts for costs and bonuses (nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators/Gaming",
+  "revid": 101334,
+  "summary": "Calculator drafts for costs and bonuses (nothing live changes)",
+  "how": "named in .claude/tasks/W38-delete-unused-bot-only-pages-sandboxes-first.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators/Gem Shop",
+  "revid": 101363,
+  "summary": "Calculator drafts for costs and bonuses (nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators/Gem Shop/Limited Specials",
+  "revid": 101362,
+  "summary": "Calculator drafts for costs and bonuses (nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators/Jelly",
+  "revid": 101383,
+  "summary": "Calculator drafts for costs and bonuses (nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators/Killroy's Slaughterhouse",
+  "revid": 101330,
+  "summary": "Calculator drafts for costs and bonuses (nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators/Minigames",
+  "revid": 101333,
+  "summary": "Calculator drafts for costs and bonuses (nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators/Mr Minehead's Depth Charge",
+  "revid": 101384,
+  "summary": "Calculator drafts for costs and bonuses (nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators/Post Office",
+  "revid": 101331,
+  "summary": "Calculator drafts for costs and bonuses (nothing live changes)",
+  "how": "named in .claude/scratch/W25/sandbox/_titles.json"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators/Sneaking",
+  "revid": 101327,
+  "summary": "Calculator drafts for costs and bonuses (nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators/Sushi Station",
+  "revid": 101382,
+  "summary": "Calculator drafts for costs and bonuses (nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators/The Caverns/Minau",
+  "revid": 101378,
+  "summary": "Calculator drafts for costs and bonuses (nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators/The Caverns/Sentinel Passages",
+  "revid": 101379,
+  "summary": "Calculator drafts for costs and bonuses (nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators/The Tome",
+  "revid": 101365,
+  "summary": "Calculator drafts for costs and bonuses (nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators/Wind Walker",
+  "revid": 101381,
+  "summary": "Calculator drafts for costs and bonuses (nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Card Review",
+  "revid": 100274,
+  "summary": "W26: review sheet sandbox",
+  "how": "named in .claude/changes/W26-cards.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Card Review/styles.css",
+  "revid": 100268,
+  "summary": "W26: review sheet sandbox",
+  "how": "named in .claude/context/decisions/cards_w26.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Cooking",
+  "revid": 99225,
+  "summary": "W13 sandbox: Cooking's recipes and ribbons beside their drafts",
+  "how": "named in .claude/archive/finished-tasks.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Dungeon Ranks",
+  "revid": 99228,
+  "summary": "W13 sandbox: the Dungeon ranks beside their draft",
+  "how": "named in .claude/scratch/w13_gaming_dungeons.py"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Enemy/Ancientfish",
+  "revid": 98844,
+  "summary": "W15: the enemy templates, drawn from Module:Enemy/data.json",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Enemy/Baba Yaga",
+  "revid": 98837,
+  "summary": "W15: the enemy templates, drawn from Module:Enemy/data.json",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Enemy/Baby Troll",
+  "revid": 98848,
+  "summary": "W15: the enemy templates, drawn from Module:Enemy/data.json",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Enemy/Crystal Carrot",
+  "revid": 98845,
+  "summary": "W15: the enemy templates, drawn from Module:Enemy/data.json",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Enemy/Crystal Glunko",
+  "revid": 98846,
+  "summary": "W15: the enemy templates, drawn from Module:Enemy/data.json",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Enemy/Fallen Meteor",
+  "revid": 98839,
+  "summary": "W15: the enemy templates, drawn from Module:Enemy/data.json",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Enemy/Frog",
+  "revid": 98836,
+  "summary": "W15: the enemy templates, drawn from Module:Enemy/data.json",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Enemy/Ghost (Event)",
+  "revid": 98841,
+  "summary": "W15: the enemy templates, drawn from Module:Enemy/data.json",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Enemy/King Doot",
+  "revid": 98838,
+  "summary": "W15: the enemy templates, drawn from Module:Enemy/data.json",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Enemy/Pincermin",
+  "revid": 98847,
+  "summary": "W15: the enemy templates, drawn from Module:Enemy/data.json",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Enemy/Purple Mushroom",
+  "revid": 98842,
+  "summary": "W15: the enemy templates, drawn from Module:Enemy/data.json",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Enemy/Rift Slug",
+  "revid": 98843,
+  "summary": "W15: the enemy templates, drawn from Module:Enemy/data.json",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Enemy/Shell Snake",
+  "revid": 98840,
+  "summary": "W15: the enemy templates, drawn from Module:Enemy/data.json",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Enemy/Snowman",
+  "revid": 98850,
+  "summary": "W15: the enemy templates, drawn from Module:Enemy/data.json",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Enemy/Trench Fish",
+  "revid": 98849,
+  "summary": "W15: the enemy templates, drawn from Module:Enemy/data.json",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Enemy/Verminous",
+  "revid": 98851,
+  "summary": "W15: the enemy templates, drawn from Module:Enemy/data.json",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Farming",
+  "revid": 99126,
+  "summary": "W13 sandbox: Farming's crops and stickers beside their drafts",
+  "how": "named in .claude/archive/finished-tasks.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Gaming",
+  "revid": 99227,
+  "summary": "W13 sandbox: Gaming's Superbits and Palette beside drafts",
+  "how": "named in .claude/archive/finished-tasks.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Gaming Bits",
+  "revid": 101523,
+  "summary": "Sandbox: Gaming's Fertilizer upgrades and bits as the game writes them (drafts; nothing live changes)",
+  "how": "named in .claude/context/state/wiki-table-sources.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Gaming Bits/Changes",
+  "revid": 101524,
+  "summary": "Sandbox: Gaming's Fertilizer upgrades and bits as the game writes them (drafts; nothing live changes)",
+  "how": "named in .claude/scratch/W36/sandbox_pass.py"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Gaming Cards",
+  "revid": 99300,
+  "summary": "W13 sandbox: the Superbits and Palette as cards",
+  "how": "named in .claude/scratch/w13_cards.py"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Gem Shop/Limited Specials",
+  "revid": 99420,
+  "summary": "IdleonWikiBot: Gem Shop Limited Specials drawn from every archived build",
+  "how": "named in .claude/changes/W20-history.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Item Sources/1 HR Time Candy",
+  "revid": 101532,
+  "summary": "Item sources: draft for review",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Item Sources/8 Ball Chain",
+  "revid": 101536,
+  "summary": "Item sources: draft for review",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Item Sources/Alien Hive Chunk Card",
+  "revid": 101535,
+  "summary": "Item sources: draft for review",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Item Sources/Angel Wings",
+  "revid": 101531,
+  "summary": "Item sources: draft for review",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Item Sources/Blubbery Icecream",
+  "revid": 101530,
+  "summary": "Item sources: draft for review",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Item Sources/Changes",
+  "revid": 101529,
+  "summary": "Item sources: draft for review",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Item Sources/Copper Ore",
+  "revid": 101533,
+  "summary": "Item sources: draft for review",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Item Sources/Dementia AGI Obol",
+  "revid": 101534,
+  "summary": "Item sources: draft for review",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Item Sources/Forest Villa Key",
+  "revid": 101539,
+  "summary": "Item sources: draft for review",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Item Sources/Froge",
+  "revid": 101537,
+  "summary": "Item sources: draft for review",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Item Sources/Small Experience Balloon",
+  "revid": 101538,
+  "summary": "Item sources: draft for review",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Killroy",
+  "revid": 99472,
+  "summary": "W22: Killroy tables drawn from game data",
+  "how": "named in .claude/archive/finished-tasks.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Phone Rule",
+  "revid": 99570,
+  "summary": "W19: test page for the phone rule",
+  "how": "named in .claude/context/state/look-mobile-css.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Phone Rule/styles.css",
+  "revid": 99569,
+  "summary": "W19: phone rule for tables, TemplateStyles copy for testing",
+  "how": "named in .claude/context/state/look-mobile-css.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Research Grid",
+  "revid": 99224,
+  "summary": "W13 sandbox: the Research Grid beside its draft",
+  "how": "named in .claude/archive/finished-tasks.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Royal Armory",
+  "revid": 99125,
+  "summary": "W13 sandbox: the Royal Armory beside its draft",
+  "how": "named in .claude/archive/finished-tasks.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Royal Guardian Tables/Birthday Card",
+  "revid": 101427,
+  "summary": "Sandbox drafts: Royal Guardian, Statues, Birthday Card and Minigames tables drawn from the game's data",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Royal Guardian Tables/Changes",
+  "revid": 101429,
+  "summary": "Sandbox drafts: Royal Guardian, Statues, Birthday Card and Minigames tables drawn from the game's data",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Royal Guardian Tables/Minigames",
+  "revid": 101428,
+  "summary": "Sandbox drafts: Royal Guardian, Statues, Birthday Card and Minigames tables drawn from the game's data",
+  "how": "named in .claude/tasks/W38-delete-unused-bot-only-pages-sandboxes-first.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Royal Guardian Tables/Royal Guardian",
+  "revid": 101425,
+  "summary": "Sandbox drafts: Royal Guardian, Statues, Birthday Card and Minigames tables drawn from the game's data",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Royal Guardian Tables/Statues",
+  "revid": 101426,
+  "summary": "Sandbox drafts: Royal Guardian, Statues, Birthday Card and Minigames tables drawn from the game's data",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Table Looks/Board",
+  "revid": 99575,
+  "summary": "W19: board looks",
+  "how": "named in .claude/scratch/W19/write_hide_empty_850.py"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Table Looks/Numbers Table",
+  "revid": 99574,
+  "summary": "W19: numbers table looks",
+  "how": "named in .claude/scratch/W19/write_hide_empty_850.py"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Table Looks/Upgrade List",
+  "revid": 99573,
+  "summary": "W19: upgrade list looks",
+  "how": "named in .claude/context/state/calculator-task-proposal.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Table Looks/styles.css",
+  "revid": 99572,
+  "summary": "W19: CSS for the candidate table looks",
+  "how": "named in .claude/scratch/W19/write_caption_fix.py"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W23/Bosses",
+  "revid": 99410,
+  "summary": "W23: the data notice, drafted in the sandbox",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W23/Farming",
+  "revid": 99441,
+  "summary": "W23: a page with three notes pages, drawn with the one notice",
+  "how": "named in .claude/context/state/W25-calculator-inventory.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W23/NPCInfobox",
+  "revid": 99408,
+  "summary": "W23: the data notice, drafted in the sandbox",
+  "how": "named in .claude/context/state/wiki-tables.json"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W23/NPCInfobox/Box",
+  "revid": 99409,
+  "summary": "W23: the data notice, drafted in the sandbox",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W23/Scripticus",
+  "revid": 99411,
+  "summary": "W23: the data notice, drafted in the sandbox",
+  "how": "named in .claude/context/state/wiki-tables.json"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W23/TableNotes",
+  "revid": 99407,
+  "summary": "W23: the data notice, drafted in the sandbox",
+  "how": "named in .claude/scratch/w23_modules.py"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Alchemy High-IQ Cauldron Chart",
+  "revid": 101229,
+  "summary": "W24 draft for review (sandbox; no live page changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Alchemy Kazam Cauldron Chart",
+  "revid": 101230,
+  "summary": "W24 draft for review (sandbox; no live page changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Alchemy Power Cauldron Chart",
+  "revid": 101227,
+  "summary": "W24 draft for review (sandbox; no live page changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Alchemy Quicc Cauldron Chart",
+  "revid": 101228,
+  "summary": "W24 draft for review (sandbox; no live page changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Caverns Notes",
+  "revid": 101074,
+  "summary": "W24 draft for review (sandbox; no live page changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Changes",
+  "revid": 101080,
+  "summary": "W24 draft for review (sandbox; no live page changes)",
+  "how": "named in .claude/context/decisions/bonus_per_level_w24.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Construction",
+  "revid": 101016,
+  "summary": "W24 draft for review (sandbox; no live page changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Cooking",
+  "revid": 100455,
+  "summary": "W24 draft for review (sandbox; no live page changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Coral Reef Notes",
+  "revid": 101282,
+  "summary": "W24 draft for review (sandbox; no live page changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Divinity",
+  "revid": 100404,
+  "summary": "W24 draft for review: per-level fills (sandbox; no live page changes)",
+  "how": "named in .claude/tasks/W38-delete-unused-bot-only-pages-sandboxes-first.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Empty Notes",
+  "revid": 101256,
+  "summary": "W24 sandbox: empty notes page",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Event Shop Notes",
+  "revid": 101284,
+  "summary": "W24 draft for review (sandbox; no live page changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Glowshroom Tunnels",
+  "revid": 101078,
+  "summary": "W24 draft for review (sandbox; no live page changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Grimoire Notes",
+  "revid": 101285,
+  "summary": "W24 draft for review (sandbox; no live page changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Laboratory Notes",
+  "revid": 101283,
+  "summary": "W24 draft for review (sandbox; no live page changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Minehead Notes",
+  "revid": 101281,
+  "summary": "W24 draft for review (sandbox; no live page changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Multi Meritocracy Notes",
+  "revid": 101286,
+  "summary": "W24 draft for review (sandbox; no live page changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Notes 670",
+  "revid": 101268,
+  "summary": "W24 review page (sandbox)",
+  "how": "named in .claude/context/decisions/bonus_per_level_w24.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Poppy Notes",
+  "revid": 101287,
+  "summary": "W24 draft for review (sandbox; no live page changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Salt Lick Notes",
+  "revid": 101307,
+  "summary": "W24 draft for review (sandbox; no live page changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Shallow Caverns",
+  "revid": 101077,
+  "summary": "W24 draft for review (sandbox; no live page changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Sneaking Notes",
+  "revid": 101288,
+  "summary": "W24 draft for review (sandbox; no live page changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Underground Overgrowth",
+  "revid": 101079,
+  "summary": "W24 draft for review (sandbox; no live page changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W27/Bestiary",
+  "revid": 100947,
+  "summary": "W27: the Bestiary and Bestiary/Table drawn from the enemy data (sandbox)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W27/Bestiary Table",
+  "revid": 100948,
+  "summary": "W27: the Bestiary and Bestiary/Table drawn from the enemy data (sandbox)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W27/Bestiary Table numbers",
+  "revid": 100949,
+  "summary": "W27: the Bestiary and Bestiary/Table drawn from the enemy data (sandbox)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W27/Bestiary entry",
+  "revid": 100946,
+  "summary": "W27: the Bestiary and Bestiary/Table drawn from the enemy data (sandbox)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W27/Changes",
+  "revid": 100950,
+  "summary": "W27: the Bestiary and Bestiary/Table drawn from the enemy data (sandbox)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W28/Arcade",
+  "revid": 101029,
+  "summary": "W28 sandbox pass: calculators for costs (drafts, nothing live changes)",
+  "how": "named in .claude/scratch/W28/sandbox_pass.py"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W28/Arcane Cultist",
+  "revid": 101143,
+  "summary": "W28 sandbox pass: calculators for costs (drafts, nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W28/Atom Collider",
+  "revid": 101157,
+  "summary": "W28 sandbox pass: calculators for costs (drafts, nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W28/Bubba the Chonky Seal's Arctic Market of Meats",
+  "revid": 101155,
+  "summary": "W28 sandbox pass: calculators for costs (drafts, nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W28/Changes",
+  "revid": 101031,
+  "summary": "W28 sandbox pass: calculators for costs (drafts, nothing live changes)",
+  "how": "named in .claude/scratch/W28/sandbox_pass.py"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W28/Changes 2",
+  "revid": 101161,
+  "summary": "W28 sandbox pass: calculators for costs (drafts, nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W28/Changes 3",
+  "revid": 101241,
+  "summary": "W28 sandbox pass: calculators for costs (drafts, nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W28/Changes 4",
+  "revid": 101272,
+  "summary": "W28 sandbox pass: calculators for costs (drafts, nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W28/Classes",
+  "revid": 101238,
+  "summary": "W28 sandbox pass: calculators for costs (drafts, nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W28/Death Bringer",
+  "revid": 101140,
+  "summary": "W28 sandbox pass: calculators for costs (drafts, nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W28/Emperor",
+  "revid": 101030,
+  "summary": "W28 sandbox pass: calculators for costs (drafts, nothing live changes)",
+  "how": "named in .claude/scratch/W28/sandbox_pass.py"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W28/Orion the Great Horned Owl's Feather Enterprise",
+  "revid": 101151,
+  "summary": "W28 sandbox pass: calculators for costs (drafts, nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W28/Poppy the Kangaroo Mouse's Fish Pond",
+  "revid": 101153,
+  "summary": "W28 sandbox pass: calculators for costs (drafts, nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W28/RNG Items (Purple)",
+  "revid": 101271,
+  "summary": "W28 sandbox pass: calculators for costs (drafts, nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W28/Royal Guardian",
+  "revid": 101234,
+  "summary": "W28 sandbox pass: calculators for costs (drafts, nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W28/Salt Lick",
+  "revid": 101159,
+  "summary": "W28 sandbox pass: calculators for costs (drafts, nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W28/Spelunking",
+  "revid": 101235,
+  "summary": "W28 sandbox pass: calculators for costs (drafts, nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W28/Summoning",
+  "revid": 101148,
+  "summary": "W28 sandbox pass: calculators for costs (drafts, nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W28/Tasks/Blunder Hills",
+  "revid": 101239,
+  "summary": "W28 sandbox pass: calculators for costs (drafts, nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W28/The Clamworks",
+  "revid": 101237,
+  "summary": "W28 sandbox pass: calculators for costs (drafts, nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W28/Upgrade Vault",
+  "revid": 101028,
+  "summary": "W28 sandbox pass: calculators for costs (drafts, nothing live changes)",
+  "how": "named in .claude/context/state/W28-calculator-inventory.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W28/Worship",
+  "revid": 101240,
+  "summary": "W28 sandbox pass: calculators for costs (drafts, nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W28/Zenith Market",
+  "revid": 101236,
+  "summary": "W28 sandbox pass: calculators for costs (drafts, nothing live changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W29/Caverns Kaipu",
+  "revid": 100974,
+  "summary": "W29 sandbox pass: the game's font glyphs drawn as the game draws them (drafts, not live)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W29/Caverns Minau",
+  "revid": 100975,
+  "summary": "W29 sandbox pass: the game's font glyphs drawn as the game draws them (drafts, not live)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W29/Caverns Sentinel Passages",
+  "revid": 100977,
+  "summary": "W29 sandbox pass: the game's font glyphs drawn as the game draws them (drafts, not live)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W29/Caverns Underground Overgrowth",
+  "revid": 100976,
+  "summary": "W29 sandbox pass: the game's font glyphs drawn as the game draws them (drafts, not live)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W29/Changes",
+  "revid": 100978,
+  "summary": "W29 sandbox pass: the game's font glyphs drawn as the game draws them (drafts, not live)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W29/Classes",
+  "revid": 100973,
+  "summary": "W29 sandbox pass: the game's font glyphs drawn as the game draws them (drafts, not live)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W29/Dancing Coral",
+  "revid": 100971,
+  "summary": "W29 sandbox pass: the game's font glyphs drawn as the game draws them (drafts, not live)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W29/Jelly",
+  "revid": 100972,
+  "summary": "W29 sandbox pass: the game's font glyphs drawn as the game draws them (drafts, not live)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W29/Royal Guardian",
+  "revid": 100969,
+  "summary": "W29 sandbox pass: the game's font glyphs drawn as the game draws them (drafts, not live)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W29/Spelunking",
+  "revid": 100970,
+  "summary": "W29 sandbox pass: the game's font glyphs drawn as the game draws them (drafts, not live)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W29/Sushi Station",
+  "revid": 100968,
+  "summary": "W29 sandbox pass: the game's font glyphs drawn as the game draws them (drafts, not live)",
+  "how": "edit summaries"
+ }
+]
