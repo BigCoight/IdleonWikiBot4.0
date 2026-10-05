@@ -161,8 +161,9 @@ Checked against the game's own rule: Arcade, all 73 rows at levels 0, 50, 99
 |---|---|---|
 | 5 | Sneaking, Breeding (costs and each bonus at the level), Arcane Crystal, Killroy Prime, Post Office streaks | live: 101348–101357; 11 articles, 0 errors, 294 boxes, 269 cost lines |
 | 6 | Gaming Palette (bonus and level-up chance per colour), Minigames (both bonus tables drawn from data) | live: 101339–101344, 101358; GameTable render check 2,768 pages, 0 errors |
-| 7 | Gem Shop (42 purchases whose price climbs), Limited Specials (offers whose price climbs) | drafted; Gem Shop 42 boxes / 126 cost lines, Limited Specials 8 / 24, 0 errors |
-| 8 | The Tome (a quantity box and the points at it, all 122 lines) | drafted; 122 boxes, 0 errors |
+| 7 | Gem Shop, Limited Specials | live: 101367–101371; 42 + 8 boxes, 0 errors |
+| 8 | The Tome | live: 101372–101375; 122 boxes, 0 errors; GameTable render check 2,769 pages, 0 errors |
+| 9 | Coral Reef and Coral Kid, Caverns measurements / Fountain / Cove, Day and Night Markets, Compass, Sushi Station, Jelly (and a Cell LV box), Minehead, a Meal LV box | live: 101392–101407; 20 articles, 0 errors, 613 boxes, 772 cost lines |
 
 - Tasks › merit shops: a fixed price per purchase (`TaskShopEntry.cost`); what
   climbs is the task completions each level needs. Named: one price.
@@ -170,3 +171,8 @@ Checked against the game's own rule: Arcade, all 73 rows at levels 0, 50, 99
   `gem_cost_rule` (`GemCost`, 42 purchases), `tome_rules` (`TomePCT`,
   `TomePTS`, every line), `palette_level_up_rule` (`LVupChance`, 37 colours),
   Breeding's `PetUpgBONUS` (13 upgrades).
+- Legend Talents: one Legend point a level (`LegendPTS_spent` sums the
+  talents' levels). Research grid squares: no cost per level. Dancing Coral: a
+  fixed price per row. Named: one price.
+- A one-level purchase (max 1) keeps its listed price, with no cost lines; a
+  max past 998 is no limit a player reaches, so it draws no To Max line.

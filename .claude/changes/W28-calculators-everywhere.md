@@ -14,14 +14,21 @@ renderer: false
   Summoning, Orion, Poppy, Bubba, Atom Collider, Salt Lick, the Royal Armory,
   Spelunking's shop, the Zenith Market, Clamworks, Dungeon items, Sneaking,
   Breeding, Arcane Crystal, Killroy Prime, Post Office streaks, the Gaming
-  Palette, the Gem Shop, Limited Specials, the Tome and the minigames.
+  Palette, the Gem Shop, Limited Specials, the Tome, the minigames, Coral Reef
+  and Coral Kid, the Caverns' measurements, Fountain and Cove, the Day and Night
+  Markets, the Compass (at the least dust price), Sushi Station, Jelly
+  Operator (and its cell levels), Mr Minehead's upgrades (at the server's mine
+  cost, published as `mineCost`) and the meal levels (`mealLevelFormula`).
   `core/wiki/cost_formula.py` evaluates a formula exactly as the gadget does.
 - **Each formula is held to the game's own rule.** New rules facts read the
   game's cost branches: `summoning_cost_rules`, `bubba_cost_rule`,
   `atom_cost_rule`, `armory_cost_rule`, `spelunking_cost_rule`,
   `clamworks_cost_rules`, `dungeon_item_cost_rule`, `sneaking_cost_rule`,
   `breeding_cost_rule`, `minigame_cost_rules`, `arcane_cost_rule`,
-  `palette_level_up_rule`, `gem_cost_rule` and `tome_points_rules`.
+  `palette_level_up_rule`, `gem_cost_rule`, `tome_points_rules`,
+  `coral_cost_rules`, `measurement_cost_rule`, `caverns_shop_cost_rules`,
+  `market_cost_rule`, `compass_cost_rule`, `sushi_cost_rule`,
+  `jelly_cost_rule` and `minehead_cost_rule`.
   `tests/test_cost_formula.py` runs each rule against its formula at three
   inputs, for every row.
 - **New data page `Module:Minigames/data.json`**: the Hoops and Darts upgrades,
@@ -40,6 +47,10 @@ renderer: false
   - The Tome's lines give their points at a quantity.
   - The Gem Shop's and Limited Specials' purchases whose price climbs give their
     next price, gems spent and gems to max.
+  - Boxes over the meal levels (cost and total at any level) and the Jelly cell
+    levels (EXP to next, EXP from level 0 and damage bonus at any level).
+  - A one-level purchase keeps its listed price, and a max past 998 draws no
+    To Max line.
   - Clamworks reads one Promotion box per page.
 - **Module:GameTable**: `costs`, `atLevel`, `pageInput`, `levelGroup` (with
   `digits` and `placeholder`), and a row's `minLevel`. A row holding a cost line
@@ -50,11 +61,14 @@ renderer: false
 
 The suite ran in the branch's worktree against the main checkout's extracted
 1.22 sections (a pytest plugin points `paths.SECTIONS_ROOT` there): the test
-files this change touches and every test importing a changed module, 326
-passed, 18 skipped. The 18 skips are the rules tests whose facts main has not
-extracted yet; they pass when the facts are read from the archived 1.22
-bundle. After merging, `extract --facts-only --version 1.22` on main makes them
-run in the suite. `format: true` was measured by building the 24 touched data
-pages with main's code and with this branch's and comparing their keys: every
-page gains keys, none loses one, and `Module:Minigames/data.json` is new.
-`renderer: false`: nothing reaches the deciphered rules' text.
+files this change touches and every test importing a changed module (48
+files): 391 passed, 23 skipped, 1 failed. The failure is
+`test_the_documented_pages_are_every_page_the_bot_builds`: main builds
+`Module:Worlds/data.json` and its docs do not list it, so it fails on main too.
+The 23 skips are the rules tests whose facts main has not extracted yet; they
+pass when the facts are read from the archived 1.22 bundle. After merging,
+`extract --facts-only --version 1.22` on main makes them run in the suite.
+`format: true` was measured by building the 32 touched data pages with main's
+code and with this branch's and comparing their keys: every page gains keys,
+none loses one, and `Module:Minigames/data.json` is new. `renderer: false`:
+nothing reaches the deciphered rules' text.
