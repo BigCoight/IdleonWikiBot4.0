@@ -13,6 +13,9 @@ from idleonwikibot.core.wiki.subjects.shared import (
     name_key,
     scaling,
 )
+from idleonwikibot.models.talent.talent_book import TalentBook, TalentBooks
+from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.talent.talent_book_repo import TalentBookRepo
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 
 
@@ -30,14 +33,55 @@ def _talent_said(text: object) -> str:
     return str(text).replace("_", " ").replace("|", "<br/>")
 
 
+def pictures() -> dict[str, str]:
+    """The wiki file of each talent whose picture is not ``<name>.png``, by talent name."""
+    return {
+        str(entry["talent"]): str(entry["file"])
+        for entry in load("talent_pictures").get("picture", [])
+    }
+
+
+def _book(one: TalentBook) -> dict[str, Any]:
+    """One book as the card's Source line reads it: what it is and what it gives.
+
+    Fields with no value are left out, so a quest row carries no chance and a
+    drop no giver.
+    """
+    row: dict[str, Any] = {
+        "kind": str(one.kind),
+        "name": one.name,
+        "giver": one.giver,
+        "low": one.low,
+        "high": one.high,
+        "chance": one.chance,
+        "cost": one.cost,
+    }
+    return {key: value for key, value in row.items() if value not in (None, "")}
+
+
+def _books(found: TalentBooks | None) -> dict[str, Any]:
+    """A talent's books and the highest level they give, or nothing for no book."""
+    if found is None:
+        return {}
+    return {"maxLevel": found.max_level, "books": [_book(one) for one in found.books]}
+
+
 def talent_rows(source: Source) -> list[dict[str, Any]]:
     """Every talent the game defines, by the id it indexes them with.
 
     **Keyed by id and not by name.** 680 rows carry 390 distinct names, and the
     same talent appears on as many as four class tabs; a table keyed by name
     would lose rows and join the wrong ones together.
+
+    Each row names its picture -- the wiki's file, `<name>.png` unless
+    `overrides/wiki/talent_pictures.toml` says the wiki holds it under another
+    name -- and a talent the game hands a book out for carries its books and
+    ``maxLevel``, the highest level any of them gives (`TalentBookRepo`). A
+    talent with no book has neither field: its maximum is not the game's to say.
     """
     rows: list[dict[str, Any]] = []
+    shelf = source.repo(TalentBookRepo)
+    files = pictures()
     for _key, one in source.repo(TalentRepo).items():
         first = scaling(one.detail.first)
         second = scaling(one.detail.second)
@@ -59,6 +103,8 @@ def talent_rows(source: Source) -> list[dict[str, Any]]:
                 "actionTime": active.cast_time if active else None,
                 "manaCost": active.mana_cost if active else None,
                 "enhancement": _talent_said(one.enhancement),
+                "picture": files.get(str(one.name), f"{one.name}.png"),
+                **_books(shelf.get(str(one.id))),
             }
         )
     rows.sort(key=lambda row: row["id"])

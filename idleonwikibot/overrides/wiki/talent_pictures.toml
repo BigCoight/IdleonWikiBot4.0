@@ -1,0 +1,51 @@
+# The wiki file that pictures a talent, where it is not `<talent name>.png`.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file; a
+# regeneration cannot touch what you type here.
+#
+# A talent's card shows `File:<name>.png`, the name the wiki's talent pictures
+# use. A few were uploaded under another spelling -- the wiki capitalises after
+# an apostrophe (`Teleki'Net'Ic_Logs.png`) and writes a stat in capitals
+# (`AGI_Again.png`) -- and the card would show a broken file. Each entry here
+# points the card at the file the wiki already holds, so nothing is uploaded
+# twice under two names.
+#
+# WHAT AN ENTRY NEEDS
+#
+#   talent    the talent's name exactly as the game spells it (the talent
+#             data's `name`).
+#   file      the wiki's file name, without `File:`.
+#   evidence  how the file was found. **The wiki's talent pictures are not the
+#             game's bytes** (352 of 389 measured on 2026-10-05 hold other
+#             bytes than the game's icon), so a SHA-1 lookup finds few of them;
+#             the accepted evidence is the file listed by `list=allimages`
+#             under the talent's name spelled another way, or the game's own
+#             bytes where a SHA-1 lookup does find them.
+#
+# A talent with no file on the wiki at all has no entry: its picture is
+# uploaded under `<talent name>.png`, the default, and then needs none.
+
+[[picture]]
+talent = "Agi Again"
+file = "AGI_Again.png"
+evidence = "list=allimages prefix AGI, 2026-10-05; File:Agi_Again.png is missing"
+
+[[picture]]
+talent = "Teleki'net'ic Logs"
+file = "Teleki'Net'Ic_Logs.png"
+evidence = "list=allimages prefix Teleki, 2026-10-05; File:Teleki'net'ic_Logs.png is missing"
+
+[[picture]]
+talent = "Unt'wis'ted Robes"
+file = "Unt'Wis'Ted_Robes.png"
+evidence = "list=allimages prefix Unt, 2026-10-05; File:Unt'wis'ted_Robes.png is missing"
+
+[[picture]]
+talent = "Wis Wumbo"
+file = "WIS_Wumbo.png"
+evidence = "list=allimages prefix WIS, 2026-10-05; File:Wis_Wumbo.png is missing"
+
+[[picture]]
+talent = "Experience Booster"
+file = "Just_EXP.png"
+evidence = "list=allimages&aisha1 of the game's UISkillIcon for Experience Booster, 2026-10-05: the wiki holds the same bytes as Just_EXP.png"
