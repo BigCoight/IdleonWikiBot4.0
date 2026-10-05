@@ -228,6 +228,18 @@ GEM_COST = Fact(
     about="a gem shop purchase's price by how many were bought",
     read=read_gem_cost,
 )
+CORAL_COSTS = rules_fact(
+    "coral_cost_rules", "Thingies", ("ReefCost", "CoralKidUpgCost"),
+    "a coral's and a Coral Kid upgrade's cost by its level",
+)
+MEASUREMENT_COST = rules_fact(
+    "measurement_cost_rule", "Holes", ("MeasurementCost",),
+    "a Caverns measurement's cost by its level and position",
+)
+CAVERNS_SHOP_COSTS = rules_fact(
+    "caverns_shop_cost_rules", "Holes2", ("Cost_FountainUPG", "Cglunko_upgCost"),
+    "a Fountain or Cove upgrade's cost by its level",
+)
 TOME_POINTS = rules_fact(
     "tome_points_rules", "Summoning", ("TomePCT", "TomePTS"),
     "a Tome line's share and points by the player's quantity",
@@ -551,6 +563,9 @@ TABLE_RULES: tuple[Fact, ...] = (
     PALETTE_LEVEL_UP,
     GEM_COST,
     TOME_POINTS,
+    CORAL_COSTS,
+    MEASUREMENT_COST,
+    CAVERNS_SHOP_COSTS,
     ARCANE_COST,
     FLAG_RULES,
     WORSHIP_MOB_RULES,

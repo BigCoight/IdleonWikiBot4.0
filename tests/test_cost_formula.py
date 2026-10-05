@@ -24,6 +24,7 @@ from idleonwikibot.core.wiki.subjects import (
     bubba,
     clamworks,
     classes,
+    coral_reef,
     dungeon_items,
     gaming,
     gemshop,
@@ -40,6 +41,8 @@ from idleonwikibot.core.wiki.subjects import (
     upgrade_vault,
     zenith_market,
 )
+from idleonwikibot.core.wiki.subjects.caverns import camp as caverns_camp
+from idleonwikibot.core.wiki.subjects.caverns import workshop as caverns_workshop
 from idleonwikibot.core.wiki.subjects.spelunking import shop as spelunking_shop
 from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import (
     FACT,
@@ -70,10 +73,12 @@ from idleonwikibot.repos.world4.breeding_upgrade_repo import BreedingUpgradeRepo
 from idleonwikibot.repos.world5.gaming_palette_repo import GamingPaletteRepo
 from idleonwikibot.repos.world5.gaming_palette_rule_repo import ONLY as PALETTE_RULE
 from idleonwikibot.repos.world5.gaming_palette_rule_repo import GamingPaletteRuleRepo
+from idleonwikibot.repos.world5.hole.hole_measurement_repo import HoleMeasurementRepo
 from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
 from idleonwikibot.repos.world6.summoning_upgrade_repo import SummoningUpgradeRepo
 from idleonwikibot.repos.world7.bubba_upgrade_repo import BubbaUpgradeRepo
 from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
+from idleonwikibot.repos.world7.coral_reef_upgrade_repo import CoralReefUpgradeRepo
 from idleonwikibot.repos.world7.orion_upgrade_repo import OrionUpgradeRepo
 from idleonwikibot.repos.world7.poppy_upgrade_repo import PoppyUpgradeRepo
 from idleonwikibot.repos.world7.spelunking.spelunking_upgrade_repo import (
@@ -643,3 +648,65 @@ def test_every_tome_points_formula_is_the_games_rule(v122: Version) -> None:
             share = rules["TomePCT"].run(at, 0, bindings=bindings)
             game = rules["TomePTS"].run(at, 0, bindings={**bindings, 'Summoning("TomePCT",t,0)': share})
             assert cost_formula.at(formula, quantity) == game, (one.name, quantity)
+
+
+def test_every_coral_cost_formula_is_the_games_rule(v122: Version) -> None:
+    # ReefCost reads a coral's base and growth from CoralReef[t] and its level
+    # from Spelunk[13][t]; CoralKidUpgCost reads an upgrade's level from
+    # OptionsListAccount[427 + t].
+    repo = CoralReefUpgradeRepo.load(v122)
+    rules = game_rules(repo, "coral_cost_rules")
+    if rules is None:
+        pytest.skip("1.22's facts predate coral_cost_rules: extract --facts-only --version 1.22")
+    data = json.loads(coral_reef.coral_reef_data(Source.for_version(v122), "1.22").text)
+    assert data["corals"] and data["kid"]
+    for one in data["corals"]:
+        at = one["index"]
+        for level in (0, 3, 9):
+            game = rules["ReefCost"].run(at, 0, bindings={
+                "CustomLists": {"h": {"CoralReef": {at: {2: one["costBase"], 3: one["costGrowth"]}}}},
+                "Spelunk": {13: {at: level}}})
+            assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (at, level)
+    for one in data["kid"]:
+        if "costFormula" not in one:
+            continue
+        at = one["index"]
+        for level in (0, 4, 30):
+            game = rules["CoralKidUpgCost"].run(at, 0, bindings={"OptionsListAccount": {427 + at: level}})
+            assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (at, level)
+
+
+def test_every_caverns_cost_formula_is_the_games_rule(v122: Version) -> None:
+    # MeasurementCost reads a measurement's level from Holes[22][t] (the
+    # Fountain's cut bound to none); Cost_FountainUPG reads water t's upgrade i
+    # from HoleFountUPG[t][i] and its level from Holes[31][t][i]; Cglunko_upgCost
+    # reads a Cove upgrade's base from RandoListo2[14][t] and its level from
+    # OptionsListAccount[630 + t] (its own discount and Bolaia's study cut bound
+    # to none; it keeps its running price in DNSM).
+    repo = HoleMeasurementRepo.load(v122)
+    measured, shops = game_rules(repo, "measurement_cost_rule"), game_rules(repo, "caverns_shop_cost_rules")
+    if measured is None or shops is None:
+        pytest.skip("1.22's facts predate the Caverns cost rules: extract --facts-only --version 1.22")
+    source = Source.for_version(v122)
+    for one in caverns_camp.measurement_rows(source):
+        at = int(one["position"])
+        for level in (0, 6, 40):
+            game = measured["MeasurementCost"].run(at, 0, bindings={
+                'Holes2("Fountain_BonTOT",2,14)': 0, "Holes": {22: {at: level}}})
+            assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (at, level)
+    for water, upgrades in enumerate(caverns_workshop.fountain_rows(source)):
+        for one in upgrades:
+            at = int(one["index"])
+            for level in (0, 5, 30):
+                game = shops["Cost_FountainUPG"].run(water, at, bindings={
+                    "CustomLists": {"h": {"HoleFountUPG": {water: {at: {4: one["baseCost"], 5: one["costScaling"]}}}}},
+                    "Holes": {31: {water: {at: level}}}})
+                assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (water, at, level)
+    for one in caverns_workshop.cove_rows(source):
+        at = int(one["upgrade"])
+        for level in (0, 3, 12):
+            game = shops["Cglunko_upgCost"].run(at, 0, bindings={
+                'Holes2("Cglunko_upgBon",7,0)': 0, 'Holes("StudyBolaiaBonuses",17,0)': 0, "DNSM": {"h": {}},
+                "CustomLists": {"h": {"RandoListo2": {14: {at: one["costBase"]}}}},
+                "OptionsListAccount": {630 + at: level, 604: 0}})
+            assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (at, level)
