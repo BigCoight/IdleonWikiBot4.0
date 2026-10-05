@@ -20,7 +20,8 @@ than drawn as <code>0x</code>.
 
 === Two stamps the game and the wiki disagree about ===
 [[Cool Diggy Tool Stamp]] &mdash; the page passes <code>i10=-1</code> where the
-game says <code>1</code>. [[Gold Ball Stamp]] &mdash; the page's upgrade line is
-about golden ball cost, and the game's <code>UpgradeText</code> for that slot
-still reads ''HP Food Effect''. This draws the game's columns.
+game says <code>1</code>. [[Gold Ball Stamp]] &mdash; the bonus line is the stamp's main text, about
+golden ball cost. The game's shorter over-level line for that slot,
+<code>UpgradeText</code>, reads ''HP Food Effect'', and Hermes Stamp's reads
+''STR'' for an AGI bonus, so the calculator draws the main text.
 </noinclude><includeonly>{{#invoke:ItemSections|render|{{{1|}}}}}</includeonly>

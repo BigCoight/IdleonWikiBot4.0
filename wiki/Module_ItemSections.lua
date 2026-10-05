@@ -15,7 +15,6 @@ local STAMP = {
     { 'materialGrowth', 'MaterialCostGrowth' },
     { 'coinBase', 'CoinCostBase' },
     { 'coinGrowth', 'CoinCostGrowth' },
-    { 'text', 'UpgradeText' },
 }
 
 local function one_row(table_name, fields, internal)
@@ -39,7 +38,7 @@ local function golden_food(internal)
 end
 
 local function stamp(internal)
-    local wanted = { 'MaterialItem' }
+    local wanted = { 'MaterialItem', 'EffectText' }
     for _, pair in ipairs(STAMP) do wanted[#wanted + 1] = pair[2] end
     local row = one_row('StampData', table.concat(wanted, ','), internal)
     if row == nil then return nil end
@@ -47,6 +46,14 @@ local function stamp(internal)
     for _, pair in ipairs(STAMP) do
         out[#out + 1] = '|' .. pair[1] .. '=' .. (row[pair[2]] or '')
     end
+    -- The bonus line the stamp window leads with, as the template takes
+    -- it: `+{% Card Drop Rate` is `{}% Card Drop Rate`, the template
+    -- writing the `+`. The game's other line, `UpgradeText`, is drawn
+    -- only beside the over-level, and names a different stat on Gold
+    -- Ball Stamp and Hermes Stamp.
+    local text = (row.EffectText or ''):gsub('^%+', '', 1)
+    text = text:gsub('{', '{}', 1)
+    out[#out + 1] = '|text=' .. text
     -- The material by the name a reader knows it under.
     local material = row.MaterialItem or ''
     if material ~= '' then

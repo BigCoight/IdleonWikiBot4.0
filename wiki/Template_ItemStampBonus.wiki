@@ -28,7 +28,7 @@ parameters below are the columns of [[Template:StampDataStore|StampData]].
 |-
 | <code>material</code> || <code>MaterialItem</code> || By the name a reader knows it under, not the internal one.
 |-
-| <code>text</code> || <code>UpgradeText</code> || The bonus sentence. Its <code>{}</code> is where the figure goes.
+| <code>text</code> || <code>EffectText</code> || The bonus sentence the stamp window leads with, its leading <code>+</code> dropped and its <code>{</code> written <code>{}</code>, which is where the figure goes.
 |}
 
 === Usage ===
