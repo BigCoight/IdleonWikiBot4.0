@@ -106,6 +106,7 @@ local MODULES = {
     tabs = 'Module:TalentTab/data.json',
     table = 'Module:GameTable',
     perLevel = 'Module:PerLevel',
+    autolink = 'Module:Autolink',
 }
 
 -- One of the game's scalings as a Module:PerLevel curve: what the text's `{`
@@ -240,6 +241,73 @@ local function duration(seconds)
     return table.concat(parts, ' ')
 end
 
+-- The level a book gives, or its range; nil where the game does not say.
+local function levels(book)
+    if book.high == nil then return nil end
+    if book.low == nil or book.low == book.high then return amount(book.high) end
+    return amount(book.low) .. '&ndash;' .. amount(book.high)
+end
+
+-- How many monsters a Source line names before it counts the rest.
+local DROPS_SHOWN = 5
+
+-- The monsters that drop a book, the likeliest first, each once at its best
+-- odds; a chance of 0 is no drop and is left out.
+local function dropLine(T, drops)
+    local best, order = {}, {}
+    for _, book in ipairs(drops) do
+        if not best[book.name] then order[#order + 1] = book.name end
+        if not best[book.name] or book.chance > best[book.name].chance then best[book.name] = book end
+    end
+    table.sort(order, function(a, b) return best[a].chance > best[b].chance end)
+    local named = {}
+    for at = 1, math.min(#order, DROPS_SHOWN) do
+        named[#named + 1] = order[at] .. ' ' .. T.chance(best[order[at]].chance)
+    end
+    local more = #order > DROPS_SHOWN and (' and ' .. (#order - DROPS_SHOWN) .. ' more') or ''
+    local level = levels(drops[1])
+    return 'Dropped by ' .. table.concat(named, ', ') .. more .. (level and (' (Max Level ' .. level .. ')') or '')
+end
+
+-- A talent's books as its card's Source lines, in what the game says of each:
+-- a quest and who gives it, the monsters that drop it, the Flurbo Shop with its
+-- price, and the route the game's own code hands it over in. A book whose
+-- route the game does not name is left to the notes.
+local function bookLines(T, books)
+    local lines, drops, flurbo = {}, {}, nil
+    for _, book in ipairs(books or {}) do
+        local level = levels(book)
+        local tail = level and (' (Max Level ' .. level .. ')') or ''
+        if book.kind == 'Quest' then
+            lines[#lines + 1] = 'Quest: ' .. book.name .. (book.giver and (', from ' .. book.giver) or '') .. tail
+        elseif book.kind == 'Drop' then
+            if book.name and (book.chance or 0) > 0 then drops[#drops + 1] = book end
+        elseif book.kind == 'FlurboShop' then
+            flurbo = flurbo or { cost = book.cost, levels = {} }
+            if level then flurbo.levels[#flurbo.levels + 1] = level end
+        elseif book.name then
+            lines[#lines + 1] = book.name .. tail
+        end
+    end
+    if #drops > 0 then lines[#lines + 1] = dropLine(T, drops) end
+    if flurbo then
+        lines[#lines + 1] = 'Flurbo Shop: ' .. amount(flurbo.cost) .. ' Flurbos' ..
+            (#flurbo.levels > 0 and (' (Max Level ' .. table.concat(flurbo.levels, ' or ') .. ')') or '')
+    end
+    return lines
+end
+
+-- A card's Source: the game's books, then the note's Source for what the game
+-- does not hold (a typed phrase, a library). Names go through Module:Autolink.
+local function sourceCell(frame, T, t, note)
+    local lines = bookLines(T, t.books)
+    local Autolink = require(MODULES.autolink)
+    for at, line in ipairs(lines) do lines[at] = Autolink.text({ args = { line } }) end
+    local written = rendered(frame, note.Source)
+    if written ~= '' then lines[#lines + 1] = written end
+    return table.concat(lines, '<br>')
+end
+
 -- The icon grid above a tab: five to a row in the tab's order, a row break
 -- driven by the slot's position, so a part of a tab lays out as the game's.
 local function icons(talents)
@@ -283,13 +351,14 @@ local function cards(frame, talents, notes, caption)
             local found = curve(t[fields[1]], t[fields[2]], t[fields[3]])
             fill[mark] = found and PerLevel.text(found) or '0'
         end
-        local max = tonumber(note.Max)
+        -- The highest level a book gives; a note's cap only where no book says.
+        local max = t.maxLevel or tonumber(note.Max)
         rows[#rows + 1] = {
             key = t.name,
             maxLevel = max,
             attrs = { name = 'id="' .. mw.uri.anchorEncode(t.name) .. '"' },
             cells = {
-                image = '[[File:' .. t.name .. '.png|link=]]',
+                image = '[[File:' .. (t.picture or (t.name .. '.png')) .. '|link=]]',
                 name = t.name,
                 description = T.text(t.description, fill),
                 -- The game ships one without words (`>`), which is not text.
@@ -298,7 +367,7 @@ local function cards(frame, talents, notes, caption)
                 mana = t.manaCost and amount(t.manaCost) or '',
                 action = t.actionTime and (amount(t.actionTime) .. ' Seconds') or '',
                 cooldown = t.cooldown and duration(t.cooldown) or '',
-                source = rendered(frame, note.Source),
+                source = sourceCell(frame, T, t, note),
                 note = rendered(frame, note.Note),
             },
         }
