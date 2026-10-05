@@ -20,7 +20,7 @@ from idleonwikibot.core.wiki.cost_formula import check, floored_below, geometric
 from idleonwikibot.core.wiki.cost_formula import number as formula_number
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.caverns.values import game, number, said
-from idleonwikibot.core.wiki.subjects.shared import curve, fitted_curve
+from idleonwikibot.core.wiki.subjects.shared import fitted_curve
 from idleonwikibot.models.world5.hole.building import HoleBuilding
 from idleonwikibot.models.world5.hole.cosmo_upgrade import CosmoUpgrade
 from idleonwikibot.models.world5.hole.fountain_upgrade import FountainUpgrade
@@ -42,9 +42,8 @@ FOUNTAIN_CURRENCIES = 30
 #: rest are "Confused Bonus" rows that do nothing.
 MAJIKS_MADE = (5, 7, 7)
 
-#: The majik whose bonus compounds rather than adds: ``CosmoBonusQTY(2, 1)`` is
-#: ``3 ** level``, where every other is its column 0 times the level.
-COMPOUNDING = {(2, 1): 3}
+#: The majik whose bonus compounds rather than adds, as its repository row holds it.
+COMPOUNDING = CosmoUpgrade.COMPOUNDING
 
 #: The name the game gives a majik it has not made.
 UNMADE_MAJIK = "Confused_Bonus"
@@ -225,7 +224,7 @@ def cove_rows(source: Source) -> list[dict[str, Any]]:
             "name": said(game(one.name)),
             "description": said(game(one.description)),
             "perLevel": number(one.bonus_per_level),
-            "dollarCurve": curve("cheaper", per=float(one.bonus_per_level)),
+            "dollarCurve": fitted_curve(one.dollar_curve),
             "costBase": number(one.cost_base),
             "costTimes": 5 if at % 2 == 1 else 1,
             "costFormula": cove_cost_formula(float(one.cost_base), 5 if at % 2 == 1 else 1),

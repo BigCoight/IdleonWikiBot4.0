@@ -506,6 +506,7 @@ repository = "CoveUpgradeRepo"
 system = "Cove"
 page = "The Caverns"
 curve = "bonusCurve"
+dollar = "dollarCurve"
 family = "World 5"
 
 [[system]]

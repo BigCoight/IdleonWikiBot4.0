@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import ClassVar
+
 from idleonwikibot.models.base import column
 from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
@@ -41,6 +43,15 @@ class CosmoUpgrade(BonusCurved):
     def render(self) -> str:
         return f"{self.group}.{self.index} {self.name}"
 
+    #: The majik whose bonus compounds rather than adds: ``CosmoBonusQTY(2, 1)``
+    #: is ``floor(max(1, 3 ** level))``, where every other is its column 0
+    #: times the level.
+    COMPOUNDING: ClassVar[dict[tuple[int, int], int]] = {(2, 1): 3}
+
     def own_curve(self) -> LevelCurve | None:
-        """The bonus is the level times this."""
+        """The level times this, or a power of the level for the one that compounds
+        (``Holes("CosmoBonusQTY")``)."""
+        compounds = self.COMPOUNDING.get((int(self.group), int(self.index)))
+        if compounds is not None:
+            return LevelCurve(kind="power", per=float(compounds))
         return LevelCurve.per_level(self.bonus_per_level)
