@@ -27,3 +27,9 @@ renderer: false
 - Tests: refusals for a non-sandbox, a protected name, a page outside the
   ledger, another author, an imported revision, a browser edit, a link from
   any page, and the back-fill.
+- The first sweep deleted 181 unused bot-only sandbox pages in two batches (21
+  `Module:`/`Template:` sandboxes and 160 drafts under the user sandbox), each
+  named by the maintainer and re-checked live. Their ledger entries and the
+  local copy of `Module:ItemSources/sandbox` are removed. Pages that another
+  editor's sandbox uses, pages another editor edited, and pages held by running
+  work were refused or left out.

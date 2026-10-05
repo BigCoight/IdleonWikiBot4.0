@@ -600,10 +600,6 @@
   "title": "Module:ItemSources"
  },
  {
-  "file": "Module_ItemSources_sandbox.lua",
-  "title": "Module:ItemSources/sandbox"
- },
- {
   "file": "Module_ItemTable.lua",
   "title": "Module:ItemTable"
  },
