@@ -193,3 +193,30 @@ row naming the nearest game names. Rejected: repository keys.
 **15. A stat list draws every bonus the repository reaches**, the game's text
 for each; there is no "no wiki text yet" marker (answer 10), since the game's
 text is the text. Unlabelled terms still go to the developer list.
+
+## The repository design, signed off 2026-10-05
+
+**16. Terms come from the bundle through a code fact** (`stat_formulas`),
+parsed with tree-sitter, as every rules fact is. Rejected: reading the
+rewritten `_rules.json` export, which no repository reads.
+
+**17. The build, in order:**
+
+1. Code fact `stat_formulas`: every branch of the stat blocks.
+2. `core/bonuses/terms.py`: an expression's terms (a `_customBlock_` call with
+   literal arguments, a `DNSM` table read, a save read), and recursion from
+   one stat into another.
+3. `overrides/names/bonus_terms.toml`: per call or table, the repository and
+   field its key indexes, with evidence. Keys the game sets in code (star
+   signs, vials, golden food) get code facts of their own.
+4. `StatBonusRepo`: one row per stat (the 379 rules), its readable name from
+   `overrides/names/stat_names.toml`, its grants (repository, key, effect
+   slot, term, the chain of stats it came through) and its unresolved terms
+   with why.
+5. `core/bonuses/match.py`, `statements.py`, `text.py` and
+   `bonus_topics.toml` go; `marks.py` and `bonus_fields.toml` stay
+   (`bonus_fields` picks a row's effect-text field).
+6. `reports/bonuses.md`: coverage both ways against the 1,129 wiki rows.
+7. `core/wiki/subjects/bonuses.py` writes `Module:Bonuses/data.json`; then
+   `Module:Bonuses`, `Template:BonusModifiers` and `Data:Bonuses`, each with
+   its go.
