@@ -248,6 +248,18 @@ COMPASS_COST = rules_fact(
     "compass_cost_rule", "Windwalker", ("CompassUpgCost",),
     "a Compass upgrade's cost by its level",
 )
+SUSHI_COST = rules_fact(
+    "sushi_cost_rule", "SushiStuff", ("UpgCost",),
+    "a Sushi Station upgrade's cost by its level and place",
+)
+JELLY_COST = rules_fact(
+    "jelly_cost_rule", "JellyOperation", ("UpgCost",),
+    "a Jelly Operator upgrade's cost by its level and place",
+)
+MINEHEAD_COST = rules_fact(
+    "minehead_cost_rule", "Minehead", ("UpgCost",),
+    "a Minehead upgrade's cost by its level and place",
+)
 TOME_POINTS = rules_fact(
     "tome_points_rules", "Summoning", ("TomePCT", "TomePTS"),
     "a Tome line's share and points by the player's quantity",
@@ -576,6 +588,9 @@ TABLE_RULES: tuple[Fact, ...] = (
     CAVERNS_SHOP_COSTS,
     MARKET_COST,
     COMPASS_COST,
+    SUSHI_COST,
+    JELLY_COST,
+    MINEHEAD_COST,
     ARCANE_COST,
     FLAG_RULES,
     WORSHIP_MOB_RULES,

@@ -30,13 +30,16 @@ from idleonwikibot.core.wiki.subjects import (
     gaming,
     gemshop,
     grimoire,
+    jelly_operator,
     killroy,
+    minehead,
     minigames,
     orion,
     poppy,
     post_office,
     royal_armory,
     sneaking,
+    sushi_station,
     tesseract,
     tome,
     upgrade_vault,
@@ -86,11 +89,15 @@ from idleonwikibot.repos.world6.summoning_upgrade_repo import SummoningUpgradeRe
 from idleonwikibot.repos.world7.bubba_upgrade_repo import BubbaUpgradeRepo
 from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
 from idleonwikibot.repos.world7.coral_reef_upgrade_repo import CoralReefUpgradeRepo
+from idleonwikibot.repos.world7.jelly_rules_repo import ONLY as JELLY_RULES
+from idleonwikibot.repos.world7.jelly_rules_repo import JellyRulesRepo
+from idleonwikibot.repos.world7.jelly_upgrade_repo import JellyUpgradeRepo
 from idleonwikibot.repos.world7.orion_upgrade_repo import OrionUpgradeRepo
 from idleonwikibot.repos.world7.poppy_upgrade_repo import PoppyUpgradeRepo
 from idleonwikibot.repos.world7.spelunking.spelunking_upgrade_repo import (
     SpelunkingUpgradeRepo,
 )
+from idleonwikibot.repos.world7.sushi_station_upgrade_repo import SushiStationUpgradeRepo
 from idleonwikibot.repos.world7.zenith_market_cost_repo import ZenithMarketCostRepo
 from idleonwikibot.repos.world7.zenith_market_upgrade_repo import ZenithMarketUpgradeRepo
 
@@ -771,4 +778,49 @@ def test_every_compass_cost_formula_is_the_games_rule(v122: Version) -> None:
                 "DNSM": {"h": {}}, "Windwalker(...)": lambda *_: 0, "Summoning(...)": lambda *_: 1,
                 "server.DustCost": 0, "Compass": {0: {at: level}},
                 "CustomLists": {"h": {"CompassUpg": {at: row}, "RANDOlist": lists}}})
+            assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (one["name"], level)
+
+
+def test_every_station_cost_formula_is_the_games_rule(v122: Version) -> None:
+    # Sushi, Jelly and Minehead each price an upgrade by its place t with
+    # UpgCost: Sushi reads its row from Research[32][t], its multiplier and
+    # growth from SushiUPG[row] and its level from Sushi[2][row]; Jelly reads
+    # Research[44][t], JellyUPG[row] and Research[17][row]; Minehead reads
+    # MineheadUPG[t], Research[8][t] and the server's A_MineCost. Every discount
+    # a save gives is bound to none; the running price sits in DNSM.
+    repo = SushiStationUpgradeRepo.load(v122)
+    sushi, jelly, mine = (game_rules(repo, name) for name in ("sushi_cost_rule", "jelly_cost_rule", "minehead_cost_rule"))
+    if sushi is None or jelly is None or mine is None:
+        pytest.skip("1.22's facts predate the station cost rules: extract --facts-only --version 1.22")
+    none = {"DNSM": {"h": {}}, "SushiStuff(...)": lambda *_: 0, "JellyOperation(...)": lambda *_: 0,
+            "Minehead(...)": lambda *_: 0}
+    source = Source.for_version(v122)
+    upgrades = repo.as_list
+    for one in sushi_station.sushi_upgrade_rows(source):
+        if one["costFormula"] is None:
+            continue
+        t, row = one["order"] - 1, one["row"]
+        columns = {4: float(upgrades[row].cost_multiplier), 2: float(upgrades[row].cost_exponent)}
+        for level in (0, 4, 15):
+            # The rule's one statement sets DNSM's multiplier: the column, or 1 where it is 0.
+            game = sushi["UpgCost"].run(t, 0, bindings={**none, "Sushi": {2: {row: level}},
+                "DNSM": {"h": {"Sushi7zUpgCostDN": columns[4] or 1}},
+                "CustomLists": {"h": {"Research": {32: {t: row}}, "SushiUPG": {row: columns}}}})
+            assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (one["name"], level)
+    jelly_rules = JellyRulesRepo.load(v122).by_key[JELLY_RULES]
+    jelly_upgrades = JellyUpgradeRepo.load(v122).as_list
+    for one in jelly_operator.upgrade_rows(source, jelly_rules):
+        if one["costFormula"] is None:
+            continue
+        t, row = one["order"] - 1, one["row"]
+        columns = {4: float(jelly_upgrades[row].cost_multiplier), 2: float(jelly_upgrades[row].cost_exponent)}
+        for level in (0, 4, 15):
+            game = jelly["UpgCost"].run(t, 0, bindings={**none, "Research": {17: {row: level}},
+                "CustomLists": {"h": {"Research": {44: {t: row}}, "JellyUPG": {row: columns}}}})
+            assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (one["name"], level)
+    data = json.loads(minehead.minehead_data(source, "1.22").text)
+    for t, one in enumerate(data["upgrades"]):
+        for level in (0, 4, 15):
+            game = mine["UpgCost"].run(t, 0, bindings={**none, "server.A_MineCost": data["mineCost"],
+                "Research": {8: {t: level}}, "CustomLists": {"h": {"MineheadUPG": {t: {2: one["costExponent"]}}}}})
             assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (one["name"], level)

@@ -34,6 +34,7 @@ import json
 from fractions import Fraction
 from typing import Any
 
+from idleonwikibot.core.wiki.cost_formula import geometric as cost_geometric
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import (
     JSON_MODEL,
@@ -175,6 +176,9 @@ def _upgrade(
         "firstCost": price(first) if first is not None else None,
         "costMultiplier": whole(growth),
         "costToMax": price(total) if total is not None else None,
+        # The next level at level L, before discounts: the first level's price x
+        # growth^L, as the game's jelly UpgCost.
+        "costFormula": cost_geometric(float(first), growth) if first is not None else None,
     }
     if cell:
         upgrade["cell"] = cell
