@@ -144,7 +144,8 @@ idleonwikibot/
 W30 and W32 are running and add or change subjects (Royal Guardian, Birthday
 Card, Minigames, Bonuses). **Steps 1 and 2 start now; step 3 converts their
 subjects after they merge**. W35 (item sources) owns the item subject and
-`Module:ItemSources`; they are converted after W35 merges, and messages them before touching any file they
+`Module:ItemSources`; they are converted after W35 merges; the Gaming subject and `Module:Gaming`
+are W36's and wait for it the same way, and messages them before touching any file they
 own. `Module:GameTable` is free (W31 merged); W32 draws through it and is told
 before the generic entry point is published.
 

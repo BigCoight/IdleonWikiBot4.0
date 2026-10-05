@@ -68,6 +68,20 @@ bot read** (the parked W4, folded in here).
 4. **The redundant rows removed** from the item pages, page set by page set
    with the maintainer's go; the proposed categories written the same way.
 
+## Added from issue #4, 2026-10-05
+
+> For item sources of the (Alchemy) Bubble type, the automated linking
+> currently goes to just the main Alchemy page with the Bubble's name as page
+> section anchor such as `/wiki/Alchemy#Level_Up_Gift_Rewards`, except this
+> link format doesn't actually link to something that exists. It should
+> instead link to the correct cauldron page such as
+> `/wiki/Alchemy/Kazam_Cauldron#Level_Up_Gift`. Please fix the bubble source
+> links for all bubbles.
+
+5. **Bubble sources link to their cauldron page**: each bubble's cauldron
+   from the game's data, the anchor the cauldron page really carries, checked
+   against the live pages' headings for every bubble.
+
 ## How it runs
 
 1. **Read-only, a stop**: each route's source in the game, how many written
