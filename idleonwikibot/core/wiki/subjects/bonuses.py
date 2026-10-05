@@ -86,6 +86,9 @@ class System:
     #: Characters of the text that are display marks, not fills (an
     #: achievement's reward writes ``*``, ``{`` and ``&`` around a fixed amount).
     strip: str = ""
+    #: A phrase the screen fills from a save, cut with everything after it (a
+    #: shrine's "AFK Time to next Lv", whose ``}`` is the hours left).
+    cut_from: str = ""
     #: The amount at each tier, where it grows by tier and not by level (a
     #: sigil's five): ``{`` reads them all, as ``Module:Alchemy`` writes them.
     tiers: str = ""
@@ -332,6 +335,8 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
         if system.icon:
             entry["icon"] = system.icon
         text = _filled(system.text, row, 0, bonus.slot).strip() if system.text else bonus.text
+        if system.cut_from and system.cut_from in text:
+            text = text[:text.find(system.cut_from)].rstrip(" @")
         if system.strip:
             # `&` is the game's line break; the other marks are dropped.
             kept = "".join(" " if one == "&" else "" if one in system.strip else one for one in text)

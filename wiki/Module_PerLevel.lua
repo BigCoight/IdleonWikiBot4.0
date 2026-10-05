@@ -24,7 +24,8 @@
 -- Which of the game's marks a fill stands for is chosen where it is written,
 -- not in the curve: one curve can fill `{` (form 'value'), `}` (form 'multi',
 -- 1 + value/100, written {1 + 0.01 per level}) and a value rounded up
--- (form 'up', {⌈...⌉}).
+-- (form 'up', {⌈...⌉}). A curve whose `round` is 'down' is one the game
+-- floors: its value is written {⌊...⌋} and computes rounded down.
 --
 -- A multiplier is written without its x: the game's own text carries it after
 -- the mark (}x higher Fuel Capacity, {x Worship Charge), so a fill reads
@@ -131,6 +132,8 @@ function p.plain(curve, form)
         return '{1 + ' .. expression(curve, curve.kind == 'decayMulti' and 1 or 0.01) .. '}'
     elseif form == 'up' then
         return '{⌈' .. expression(curve, 1) .. '⌉}'
+    elseif form == 'value' and curve.round == 'down' then
+        return '{⌊' .. expression(curve, 1) .. '⌋}'
     elseif form == 'value' then
         return '{' .. expression(curve, 1) .. '}'
     end
@@ -152,6 +155,8 @@ function p.text(curve, form)
         end
     end
     if form and form ~= 'value' then attrs[#attrs + 1] = 'data-form="' .. form .. '"' end
+    -- A curve the game floors computes rounded down.
+    if (form or 'value') == 'value' and curve.round == 'down' then attrs[#attrs + 1] = 'data-form="down"' end
     return '<span class="gt-per" ' .. table.concat(attrs, ' ') .. '>' .. notation .. '</span>'
         -- The GameCalculator gadget loads only on pages in its category.
         .. '[[Category:Pages using gadget GameCalculator]]'

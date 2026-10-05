@@ -59,6 +59,9 @@ class LevelCurve(Model):
 
     A repository holds a bonus's curve as one of these (``bonus_curve``), built
     from the game's formula columns, so every page reads the same curve.
+
+    ``round`` is ``down`` where the game floors the value (a shrine's
+    ``floor((level - 1) * increment + base)``).
     """
 
     kind: str
@@ -67,9 +70,14 @@ class LevelCurve(Model):
     every: float = 0
     x1: float = 0
     x2: float = 0
+    round: str = ""
 
     def at(self, level: float) -> float:
-        """The curve's value at ``level``."""
+        """The curve's value at ``level``, floored where the game floors it."""
+        value = self._unrounded(level)
+        return float(math.floor(value)) if self.round == "down" else value
+
+    def _unrounded(self, level: float) -> float:
         if self.kind == "intervalAdd":
             return evaluate("intervalAdd", self.x1, self.x2, level)
         if self.kind == "decayMulti":

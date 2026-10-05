@@ -24,5 +24,7 @@ class ConstructionShrine(BonusCurved):
         return str(self.name)
 
     def own_curve(self) -> LevelCurve | None:
-        """``(level − 1) × ShrineInfo[t][3] + ShrineInfo[t][2]`` (``Shrine``)."""
-        return LevelCurve.per_level(self.increment, self.base_bonus - self.increment)
+        """``floor((level − 1) × ShrineInfo[t][3] + ShrineInfo[t][2])`` (the
+        shrine screen's ``{``)."""
+        found = LevelCurve.per_level(self.increment, self.base_bonus - self.increment)
+        return found.model_copy(update={"round": "down"}) if found is not None else None

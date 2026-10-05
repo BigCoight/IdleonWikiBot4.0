@@ -187,6 +187,14 @@ def test_a_prayer_grows_a_tenth_of_its_base_a_level(page: dict[str, Any]) -> Non
     assert prayers and all(one.get("curve", {}).get("kind") == "add" for one in prayers)
 
 
+def test_a_shrine_is_floored_and_its_save_readout_cut(page: dict[str, Any]) -> None:
+    # The shrine screen writes floor((level - 1) * increment + base) for `{`,
+    # and the hours to its next level, from a save, for `}`.
+    crescent = page["bonuses"]["Crescent Shrine"]
+    assert crescent["text"] == "Boosts Crystal and Giant Spawn chance on this map by +{%."
+    assert crescent["curve"] == {"kind": "add", "per": 7.5, "base": 42.5, "round": "down"}
+
+
 def test_a_family_bonus_and_a_legend_talent_carry_their_curves(page: dict[str, Any]) -> None:
     assert page["bonuses"]["Thanatos's Teachings"]["curve"] == {"kind": "add", "per": 200}
     assert "curve" in page["bonuses"]["Death Bringer Family Bonus"]

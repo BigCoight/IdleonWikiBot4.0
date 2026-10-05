@@ -47,6 +47,8 @@
 #   mark_where = "kind=gemstone"         # mark and brace for these rows only
 #   strip      = "*{&"                   # marks in the text that are display marks
 #                                        #   and not fills (an achievement's reward)
+#   cut_from   = "AFK Time to next Lv"   # a phrase the screen fills from a save:
+#                                        #   the text is cut from it to the end
 #   offset     = -1                      # added to the level the box reads, where the
 #                                        #   item shows a level one past its upgrades
 #                                        #   (an RNG item: Module:DungeonItems counts so)
@@ -597,6 +599,7 @@ repository = "ConstructionShrineRepo"
 system = "Shrines"
 page = "Construction"
 curve = "bonusCurve"
+cut_from = "AFK Time to next Lv"
 picture = "{name}.png"
 family = "World 3"
 

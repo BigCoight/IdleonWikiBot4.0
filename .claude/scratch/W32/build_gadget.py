@@ -35,7 +35,8 @@ HEADER_NEW = """ *  - a fill of kind intervalAdd computes as intervaladd(level, 
  *    addRising (the game's add with an x2) as x1 * level + x2 * level * (level + 1) / 2,
  *    and every kind counts from the level plus data-offset; a fill counting something
  *    other than the level computes from its row's box where the row's data-gt-counter
- *    names the same thing (a card's tier).
+ *    names the same thing (a card's tier); a fill with data-form="down" computes
+ *    rounded down (a value the game floors).
 """
 
 CASE_OLD = """\t\t\tcase 'intervalAdd':
@@ -47,6 +48,19 @@ CASE_NEW = CASE_OLD + """\t\t\tcase 'addRising':
 \t\t\t\t// idleon.wiki: the game's add with an x2: x1 a level, and x2 more each level after.
 \t\t\t\tvalue = number( 'x1', 0 ) + ' * ' + level + ' + ' + number( 'x2', 0 ) + ' * ' + level + ' * (' + level + ' + 1) / 2';
 \t\t\t\tbreak;
+"""
+
+
+#: A curve the game floors (a shrine's) computes rounded down: Module:PerLevel
+#: writes its span with data-form="down".
+FORM_OLD = """		if ( data.form === 'up' ) {
+			return 'ceil(' + value + ')';
+		}
+"""
+FORM_NEW = FORM_OLD + """		if ( data.form === 'down' ) {
+			// idleon.wiki: a value the game floors.
+			return 'floor(' + value + ')';
+		}
 """
 
 
@@ -62,7 +76,7 @@ COUNTER_NEW = """				( this.dataset.counter && this.dataset.counter !== 'level' 
 
 def patches() -> list[tuple[str, str]]:
     """Each addition as (text in W36's build, its replacement)."""
-    return [(HEADER_OLD, HEADER_NEW), (CASE_OLD, CASE_NEW), (COUNTER_OLD, COUNTER_NEW)]
+    return [(HEADER_OLD, HEADER_NEW), (CASE_OLD, CASE_NEW), (COUNTER_OLD, COUNTER_NEW), (FORM_OLD, FORM_NEW)]
 
 
 def w36():

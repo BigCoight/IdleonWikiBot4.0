@@ -5,6 +5,10 @@
 --   {{BonusModifiers|title=Laboratory|stat=Drop Rate|system=Laboratory, Lab Chips, Lab Jewels}}
 --   {{BonusModifiers|title=Glimbo Bonuses|bonuses=Glimbo Insider Trading Secrets, Glimbo Coupon}}
 --
+-- p.bonus draws one bonus's text with a level box, for the bonus's own page
+-- (a shrine's infobox):
+--   {{#invoke:Bonuses|bonus|name=Woodular Shrine}}
+--
 -- THE ROWS ARE THE GAME'S. Module:Bonuses/data.json holds every bonus the
 -- game's stat formulas read, under the name a list calls it by: the system it
 -- belongs to, the page that system is on, the game's own text and, where the
@@ -406,6 +410,19 @@ function p.list(frame)
     end
     for _, line in ipairs(errors) do out[#out + 1] = line end
     return table.concat(out, '\n')
+end
+
+--- One bonus's text, filled as a list fills it, with a level box that computes
+--- it: name= the bonus as the data names it, max= the box's most level.
+function p.bonus(frame)
+    local name = mw.text.trim(frame.args.name or '')
+    local bonus = mw.loadJsonData(DATA).bonuses[name]
+    if not bonus then
+        return '<span class="error">No bonus called ' .. mw.text.nowiki(name) .. ' in ' .. DATA .. '</span>'
+    end
+    local text = textCell(bonus):gsub('<br>', ' ')
+    if not bonus.curve then return text end
+    return T.levelGroup({ name = name, maxLevel = tonumber(frame.args.max), body = text })
 end
 
 return p
