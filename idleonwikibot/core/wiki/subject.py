@@ -31,12 +31,13 @@ import importlib
 import json
 import pkgutil
 import re
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import fields
 from types import ModuleType
 from typing import Any, ClassVar
 
 from idleonwikibot.core.wiki.columns import Picture
+from idleonwikibot.core.wiki.notes import audit, note_calls
 from idleonwikibot.core.wiki.part import Part, Reader, UnknownField, said
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
@@ -192,6 +193,28 @@ class Subject:
             for row in self.declare(name, table)["rows"]:
                 _collect(row, fields, found)
         return list(found)
+
+    def notes_problems(self, read_page: Callable[[str], str | None]) -> list[str]:
+        """The notes on this subject's ``TableNote`` pages that break the notes rule (``notes.audit``).
+
+        Args:
+            read_page: A page's text by its title, None where it does not exist.
+        """
+        by_page: dict[str, dict[str, Any]] = {}
+        for name, table in self.tables().items():
+            if isinstance(table, Table):
+                notes = self.notes_of(table)
+                if notes is not None and notes.template == "TableNote":
+                    by_page.setdefault(notes.page, {})[name] = self.declare(name, table)
+        found: list[str] = []
+        for page, tables in by_page.items():
+            text = read_page(page)
+            if text is None:
+                continue
+            calls, unreadable = note_calls(text)
+            found += [f"{page}: {one}" for one in unreadable]
+            found += audit(tables, calls, page)
+        return found
 
     def empty_columns(self) -> list[str]:
         """``<table>.<column>`` for each declared column no row has a value in.

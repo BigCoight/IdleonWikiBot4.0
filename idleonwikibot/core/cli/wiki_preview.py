@@ -15,7 +15,9 @@ data.
 
 **A missing picture stops the run before anything is written**, each file
 named, so it can be uploaded first: a table drawn with a red link is not a
-preview of anything.
+preview of anything. **So does a note filling a column the data leaves
+empty** (``notes.audit``): a table stands with its notes page emptied of game
+facts.
 
 **The sandbox page holds the calls, never their output**: what is reviewed is
 what an article would hold. ``--module GameTable/sandbox`` draws through a
@@ -108,6 +110,12 @@ def run_wiki_preview(args: argparse.Namespace) -> int:
             print(f"STOPPED: {len(missing)} picture(s) the tables name are not on the wiki; upload them first:")
             for name in missing:
                 print(f"  File:{name}")
+            return 1
+        broken = built.notes_problems(wiki.read)
+        if broken:
+            print(f"STOPPED: {len(broken)} note(s) break the notes rule; move each value into the data:")
+            for line in broken:
+                print(f"  {line}")
             return 1
         problem = log_in(wiki, args, required=args.upload)
         if problem:
