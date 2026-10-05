@@ -78,6 +78,66 @@ def test_a_packed_code_is_not_recorded_as_a_quantity() -> None:
     assert found[0].quantity is None
 
 
+def _book(source: str) -> tuple[str, str, int | None, int | None, bool]:
+    found = _grants(source)[0]
+    return found.code, found.code_tail, found.code_low, found.code_high, found.code_chosen
+
+
+def test_a_literal_packed_code_is_kept_whole() -> None:
+    # 3649200 is talent 649 to level 200; splitting it here would decide the
+    # talent number's width, which the code's own first digit says.
+    assert _book('p._customBlock_DropSomething("TalentBook1", 3649200, 0);') == (
+        "3649200", "", None, None, False,
+    )
+
+
+def test_a_computed_level_keeps_the_head_and_the_range_it_states() -> None:
+    # Four times a roll of 5 to 25 is 20 to 100. Reading the roll's own bounds
+    # would publish a book of level 5 the game never gives.
+    assert _book(
+        'q._customBlock_DropSomething("TalentBook1", c.asNumber("3628" + 4 * c.randomInt(5, 25)), 1);'
+    ) == ("3628", "", 20, 100, False)
+
+
+def test_a_level_set_one_step_earlier_is_read_from_its_assignment() -> None:
+    # The Liquid Shop rolls the level into a scratch slot, then concatenates the
+    # slot. Without following it the book would have a talent and no level.
+    assert _book(
+        'this._GenINFO[98] = c.randomInt(151, 204), '
+        'this._DTreward = "" + k._customBlock_GiveItem("TalentBook1", '
+        'Math.round(c.asNumber("3621" + h.string(this._GenINFO[98]))));'
+    ) == ("3621", "", 151, 204, False)
+
+
+def test_a_whole_code_held_in_a_variable_is_read_from_its_assignment() -> None:
+    assert _book(
+        'i = c.asNumber("3635100"), t = 0, q._customBlock_DropSomething("TalentBook1", i, 1, t);'
+    ) == ("3635100", "", None, None, False)
+
+
+def test_a_talent_chosen_at_run_time_keeps_its_level_and_says_it_is_chosen() -> None:
+    # The Flurbo Shop picks the talent from a list by the row bought. The head
+    # is only the number's width; naming a talent from it would invent one.
+    assert _book(
+        'k._customBlock_GiveItem("TalentBook1", Math.round(c.asNumber('
+        '"3" + h.string(lists.RANDOlist[44][n - 4 | 0]) + "101")));'
+    ) == ("3", "101", None, None, True)
+    assert _book(
+        'k._customBlock_GiveItem("TalentBook1", Math.round(c.asNumber('
+        '"3" + h.string(lists.RANDOlist[44][n - 4 | 0]) + 4 * c.randomInt(1, 25))));'
+    ) == ("3", "", 4, 100, True)
+
+
+def test_a_packed_code_with_no_literal_head_records_nothing() -> None:
+    assert _book('q._customBlock_DropSomething("TalentBook1", e, 1);') == (
+        "", "", None, None, False,
+    )
+
+
+def test_an_ordinary_item_carries_no_packed_code() -> None:
+    assert _book('v._customBlock_GiveItem("Trophy8", 1);') == ("", "", None, None, False)
+
+
 def test_a_computed_quantity_is_left_absent() -> None:
     found = _grants('v._customBlock_GiveItem("Quest38", c.asNumber(x));')
     assert found[0].quantity is None

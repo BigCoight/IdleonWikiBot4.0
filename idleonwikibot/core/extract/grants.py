@@ -29,7 +29,9 @@ to say which members exist. Expanding here would guess.
 **The second argument is a quantity except where it is not.** For `TalentBook1`
 the game packs a book code into it -- ``DropSomething("TalentBook1", 3635100)``
 is one book, not three and a half million -- so that item's quantity is refused
-rather than recorded.
+rather than recorded. The code itself is kept apart, as what the argument says
+(:mod:`core.extract.packed_codes`): which talent the book is for and the level
+it raises the talent's maximum to.
 """
 
 from __future__ import annotations
@@ -38,6 +40,8 @@ import bisect
 from dataclasses import dataclass
 
 from tree_sitter import Node, Tree
+
+from idleonwikibot.core.extract.packed_codes import packed_code
 
 #: The two calls that hand an item to a player. ``addNewItem`` is deliberately
 #: absent: it registers an item's existence, not a way of getting one.
@@ -123,6 +127,16 @@ class Grant:
     route: str = ""
     #: The purchasable bundle whose guard encloses the call, e.g. ``bun_a``.
     bundle: str = ""
+    #: For an item whose second argument is a packed code (``TalentBook1``),
+    #: what :class:`~core.extract.packed_codes.PackedCode` reads from it: the
+    #: literal head, the literal tail after a chosen talent, the computed
+    #: level's range, and whether the talent is chosen when the game runs.
+    #: Empty, ``None`` and False for every other item.
+    code: str = ""
+    code_tail: str = ""
+    code_low: int | None = None
+    code_high: int | None = None
+    code_chosen: bool = False
 
     @property
     def reference(self) -> str:
@@ -383,6 +397,7 @@ def _as_grant(node: Node, call: str, offsets: list[int], names: list[str]) -> Gr
         return None
     low, high = _bounds(first) if prefix else (None, None)
     index = bisect.bisect_right(offsets, node.start_byte) - 1
+    packed = packed_code(arguments[1], node) if item in PACKED_QUANTITY and len(arguments) > 1 else None
     return Grant(
         item=item,
         prefix=prefix,
@@ -393,4 +408,9 @@ def _as_grant(node: Node, call: str, offsets: list[int], names: list[str]) -> Gr
         module=names[index] if index >= 0 else "",
         route=_route(node),
         bundle=_bundle(node),
+        code=packed.head if packed else "",
+        code_tail=packed.tail if packed else "",
+        code_low=packed.low if packed else None,
+        code_high=packed.high if packed else None,
+        code_chosen=packed.chosen if packed else False,
     )
