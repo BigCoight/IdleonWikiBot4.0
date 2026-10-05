@@ -140,3 +140,12 @@ removed only where a route reads the same source from the game. A row the
 code contradicts (a card filed under a pack whose tables never give it) and
 an event row whose edition is not matched stay live; the audit's groups say
 which rows go.
+
+**750. Editors' notes are never merged into a read source.** The game's
+rows are drawn as the bot gives them; each note is a row of its own after
+them, its Type from its Category. The live `Module:ItemSources` is swapped to
+the test module (`Module:ItemSources/sandbox`) only once every note the game
+reproduces is removed from the item pages, so no note shows beside the row
+it repeats.
+- **Rejected:** notes not drawn at all, which hides the sources the game
+  cannot show; merging, where one pack's note relabelled another pack's row.
