@@ -155,40 +155,43 @@ def _scaled(node: Node) -> tuple[int, int] | None:
     return None
 
 
-def _assignment(target: Node, call: Node) -> Node | None:
-    """The value the last assignment of ``target`` before ``call`` gives it.
+def _assignments(target: Node, call: Node) -> list[Node]:
+    """The values every assignment of ``target`` before ``call`` gives it, in order.
 
-    Searched in the expression around the call, :data:`ASSIGNMENT_DEPTH` levels
-    out: the game sets the level or the whole code one step before handing the
-    book over, in the same comma expression.
+    Searched in the comma expression the call sits in, the nearest one at most
+    :data:`ASSIGNMENT_DEPTH` levels out: the game sets the level or the whole
+    code a step or three before handing the book over, inside that expression
+    (``a = x, cond && (a = y), GiveItem(..., a)``). Nothing outside it is read:
+    a sibling branch of the same dispatch assigns the same scratch slot for
+    another purchase.
     """
     wanted = _text(target)
-    scope: Node = call
+    scope: Node | None = call.parent
     for _ in range(ASSIGNMENT_DEPTH):
-        if scope.parent is None:
+        if scope is None or scope.type == "sequence_expression":
             break
         scope = scope.parent
-    found: Node | None = None
-    found_at = -1
+    if scope is None or scope.type != "sequence_expression":
+        return []
+    found: list[tuple[int, Node]] = []
     stack = [scope]
     while stack:
         node = stack.pop()
         if node.start_byte >= call.start_byte:
             continue
         if node.type == "assignment_expression":
-            left, right = (
-                node.child_by_field_name("left"),
-                node.child_by_field_name("right"),
-            )
-            if (
-                left is not None
-                and right is not None
-                and _text(left) == wanted
-                and node.start_byte > found_at
-            ):
-                found, found_at = right, node.start_byte
+            left = node.child_by_field_name("left")
+            right = node.child_by_field_name("right")
+            if left is not None and right is not None and _text(left) == wanted:
+                found.append((node.start_byte, right))
         stack.extend(node.children)
-    return found
+    return [value for _, value in sorted(found, key=lambda one: one[0])]
+
+
+def _assignment(target: Node, call: Node) -> Node | None:
+    """The value the last assignment of ``target`` before ``call`` gives it."""
+    values = _assignments(target, call)
+    return values[-1] if values else None
 
 
 #: The nodes a value assigned before the call is looked up for: a variable, a
@@ -225,8 +228,13 @@ def _level(node: Node, call: Node) -> tuple[str, int | None, int | None]:
         return _text(node).strip("\"'"), None, None
     bounds = _scaled(node)
     if bounds is None and node.type in NAMED:
-        value = _assignment(node, call)
-        bounds = _scaled(_unwrapped(value)) if value is not None else None
+        # Every assignment is a level the book can have: a base roll, then a
+        # chance at a higher one where an unlock allows it. The range is all of
+        # them, or nothing where one is a value nothing bounds.
+        ranges = [_scaled(_unwrapped(value)) for value in _assignments(node, call)]
+        if ranges and all(one is not None for one in ranges):
+            known = [one for one in ranges if one is not None]
+            bounds = min(one[0] for one in known), max(one[1] for one in known)
     return ("", bounds[0], bounds[1]) if bounds else ("", None, None)
 
 

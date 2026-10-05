@@ -119,6 +119,27 @@ def test_a_level_set_one_step_earlier_is_read_from_its_assignment() -> None:
     ) == ("3621", "", 151, 204, False)
 
 
+def test_a_level_rolled_again_on_an_unlock_spans_every_roll() -> None:
+    # The Liquid Shop rolls 4 to 104, then on an unlock may roll 101 to 150.
+    # The last roll alone would hide the base book most players get.
+    assert _book(
+        "(this._GenINFO[98] = 4 * c.randomInt(1, 26), "
+        "u && (this._GenINFO[98] = c.randomInt(101, 150)), "
+        'this._DTreward = "" + k._customBlock_GiveItem("TalentBook1", '
+        'Math.round(c.asNumber("3621" + h.string(this._GenINFO[98])))));'
+    ) == ("3621", "", 4, 150, False)
+
+
+def test_a_sibling_branch_assigning_the_same_slot_is_not_read() -> None:
+    # One dispatch serves every purchase and reuses the scratch slot; the other
+    # purchase's roll is not this book's level.
+    assert _book(
+        '"3" == x ? (this._GenINFO[98] = c.randomInt(500, 600), q()) : '
+        "(this._GenINFO[98] = c.randomInt(1, 2), "
+        'k._customBlock_GiveItem("TalentBook1", c.asNumber("3621" + h.string(this._GenINFO[98]))));'
+    ) == ("3621", "", 1, 2, False)
+
+
 def test_a_whole_code_held_in_a_variable_is_read_from_its_assignment() -> None:
     assert _book(
         'i = c.asNumber("3635100"), t = 0, q._customBlock_DropSomething("TalentBook1", i, 1, t);'
