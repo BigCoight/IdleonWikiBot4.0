@@ -150,3 +150,14 @@ and 16 Source values the game now supplies is drafted when that page turns to
 cards and sent with its own go (the maintainer, 2026-10-05). Measured: the
 game's highest book level equals the noted Max for 28 of the 29; Toilet Paper
 Postage is noted 0 and its book gives 1.
+
+## 15. The held pages turned to cards once the calculator computed the new kinds
+
+With `Module:PerLevel` writing `addRising` and a falling `add`, and the
+calculator gadget computing them (MediaWiki:Gadget-GameCalculator.js 102655),
+the game's `add` with an x2 maps to `addRising` and `reduce` to `add` with a
+negative step, and every class page draws cards (`Module:Talent` 102812, the
+maintainer's go, 2026-10-06). Measured on Warrior: 60 of 60 values agree with
+the old blocks at levels 1, 50 and 250. The icon grid draws each talent's
+picture from the data, so Bowman, Hunter and Wizard no longer link a missing
+file. A form Module:PerLevel cannot write still draws `Template:Talent` blocks.

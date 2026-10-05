@@ -20,8 +20,10 @@ renderer: false
   book talent's books and highest level.
 - Class pages draw their talents as cards, five to a row on a wide screen and
   as many as fit on a phone, each with its values per level, a level box, and
-  its source and max level from the game. A tab whose text holds a value the
-  per-level notation cannot yet write keeps its current blocks.
+  its source and max level from the game, and an icon grid of each talent's
+  picture. A talent whose value rises by more each level (`addRising`) or falls
+  each level is drawn per level too; a tab holding a form the per-level
+  notation cannot write keeps its current blocks.
 - Format: the export gains `TalentBookRepo`; every other exported file is
   unchanged (1.22 exported with the old code and the new: 836 and 838 files,
   identical keys and values in the 836 both write). Measured in a worktree
