@@ -85,6 +85,8 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    - **Same output**: a converted page renders as it did, compared as
      HTML through TemplateSandbox; every difference is listed and
      approved by the maintainer before it is published.
+   - **The subjects move to `idleonwikibot/subjects/`** after W32 merges,
+     in step 3, as one rename (the brief's "Subjects leave `core/`").
    - **Repositories**: this task builds none; `new-subject` runs
      `new-repo` for a section, as that command already does.
    - **Publish only your own data pages** (`wiki-update --only` the NPC and

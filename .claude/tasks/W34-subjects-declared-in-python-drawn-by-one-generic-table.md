@@ -1,6 +1,6 @@
 # Task W34 — Subjects declared in Python, drawn by one generic table, started by one command
 
-**Model:** Opus · **Size:** XL · **Touches:** a new `core/wiki/subject.py` (the `Subject` base, `Table`, the column kinds), `core/wiki/data_pages.py` (discovery in place of `BUILDERS`), every subject under `core/wiki/subjects/`, `Module:GameTable` (one generic entry point), the 74 bot modules that draw through `T.draw`, the articles that call them, `core/cli/` (`new-subject`, `wiki-preview`), `docs/`
+**Model:** Opus · **Size:** XL · **Touches:** a new `core/wiki/subject.py` (the `Subject` base, `Table`, the column kinds), `core/wiki/data_pages.py` (discovery in place of `BUILDERS`), every subject under `core/wiki/subjects/`, moved to `idleonwikibot/subjects/`, `Module:GameTable` (one generic entry point), the 74 bot modules that draw through `T.draw`, the articles that call them, `core/cli/` (`new-subject`, `wiki-preview`), `docs/`
 
 **Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first**, its
 "Every bot table", "Calculators" and "Cards read well" sections, and
@@ -81,6 +81,31 @@ class Divinity(Subject):
 - **`#invoke` options**: a filter on any declared field (`world=3`), a column
   subset, caption, cards or table, collapsed. New options added in code the
   same way.
+
+## Subjects leave `core/` (the maintainer, 2026-10-05: "After w32 merges yes")
+
+A subject is what a contributor writes, and `core/` is the machinery nobody
+needs to open, so the subjects move to **`idleonwikibot/subjects/`**, a
+sibling of `models/` and `repos/`:
+
+```
+idleonwikibot/
+  models/      a row of game data
+  repos/       a table of game data
+  subjects/    a wiki page made from repositories
+  overrides/   what a person worked out
+  core/        machinery, including core/wiki/subject.py
+```
+
+- **Not under `repos/`**: the repository layer holds game data only; a
+  subject is the step after it.
+- **Not named `wiki/`**: the top-level `wiki/` folder holds the copies of the
+  live pages.
+- `subjects/shared.py` splits: `DataPage`, `JSON_MODEL` and the notice move to
+  `core/wiki/`; helpers a contributor reuses stay beside the subjects.
+- **The move waits for W32's merge**, and is one rename in step 3 with the
+  conversion. `docs/architecture.md` and `docs/adding-a-data-type.md` gain the
+  folder, and the Architect is told: the folder map is the Architect's.
 
 ## What it builds
 
