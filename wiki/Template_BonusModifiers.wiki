@@ -1,0 +1,30 @@
+<includeonly>{{#invoke:Bonuses|list}}</includeonly><noinclude>
+A list of bonuses, drawn from the game's own data by [[Module:Bonuses]].
+
+=== Usage ===
+<pre>{{BonusModifiers|title=Glimbo Bonuses|bonuses=Glimbo Insider Trading Secrets, Glimbo BOGO Offer, Glimbo Coupon}}
+{{BonusModifiers|stat=Mining Efficiency}}
+{{BonusModifiers|title=Mining Power & Efficiency|stat=Mining Efficiency, Mining Power|bonuses=Big Pick}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>bonuses</code> || Bonus names, separated by commas, as [[Module:Bonuses/data.json]] or [[Data:Bonuses]] writes them. Where one name covers several bonuses, the name carries which one in brackets: <code>Dwarven Supplies (Bonus 1)</code>, <code>Bonus Ballot (Mining Efficiency)</code>.
+|-
+| <code>stat</code> || Stat names, separated by commas: every bonus the game's formula for that stat reads. The stat names are the keys of <code>stats</code> in [[Module:Bonuses/data.json]].
+|-
+| <code>title</code> || The list's title. Also the first argument of a [[Template:TableNote|TableNote]] for one of its rows.
+|-
+| <code>style</code> || <code>table</code> draws a table instead of cards.
+|-
+| <code>notes</code> || A notes page other than the page's own <code>Data:&lt;page&gt; Notes</code>.
+|}
+
+=== What to edit ===
+* A bonus the game's formulas do not reach (an active skill, a row standing for a group): add it to [[Data:Bonuses]].
+* A remark or a different text for one row on one page: a [[Template:TableNote|TableNote]] on the page's notes page, <code><nowiki>{{TableNote|<list title>|<bonus name>|note=...}}</nowiki></code>.
+* Everything else is the game's and is rewritten every update.
+
+[[Category:Table templates]]
+</noinclude>

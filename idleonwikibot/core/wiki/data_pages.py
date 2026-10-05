@@ -42,6 +42,7 @@ from idleonwikibot.core.wiki.subjects import (
     beanstalk,
     big_fish,
     bonus_ballot,
+    bonuses,
     boss,
     breeding,
     bubba,
@@ -244,6 +245,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     killroy.killroy_data,
     dungeons.dungeons_data,
     glyphs.glyphs_data,
+    bonuses.bonuses_data,
 )
 
 

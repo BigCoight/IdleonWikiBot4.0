@@ -1,0 +1,147 @@
+-- Draws a list of bonuses: by name, by stat, or both.
+--
+--   {{BonusModifiers|title=Glimbo Bonuses|bonuses=Glimbo Insider Trading Secrets, Glimbo Coupon}}
+--   {{BonusModifiers|stat=Mining Efficiency}}
+--
+-- THE ROWS ARE THE GAME'S. Module:Bonuses/data.json holds every bonus the
+-- game's stat formulas read, under the name a list calls it by: the system it
+-- belongs to, the page that system is on, the game's own text and, where the
+-- game has one, the curve its number grows by. IdleonWikiBot rewrites it every
+-- update; nothing typed there survives.
+--
+-- WHAT THE GAME DOES NOT SAY goes on two editors' pages:
+--   * Data:Bonuses holds a bonus the formulas do not reach (an active skill, a
+--     group the wiki lists as one row), one call per bonus:
+--       {{Bonus|Big Pick|system=Warrior Talent|page=Warrior#Big Pick|text=A single hit with multiplied Mining Efficiency (Active)}}
+--     A bonus written there with a name the data also holds is drawn from
+--     Data:Bonuses instead.
+--   * A change to one row on one page is a TableNote on that page's notes page
+--     (Data:<page> Notes), keyed by the list's title and the bonus's name:
+--       {{TableNote|Mining Power & Efficiency|Viking Cap|note=Warriors only}}
+--
+-- A name neither page holds is drawn as an error row naming it, never dropped:
+-- a list that quietly lost a row reads as complete.
+
+local T = require('Module:GameTable')
+local Notes = require('Module:Notes')
+local PerLevel = require('Module:PerLevel')
+
+local p = {}
+
+local DATA = 'Module:Bonuses/data.json'
+local EXTRA = 'Data:Bonuses'
+
+local function split(list)
+    local out = {}
+    for one in mw.text.gsplit(list or '', ',', true) do
+        one = mw.text.trim(one)
+        if one ~= '' then out[#out + 1] = one end
+    end
+    return out
+end
+
+-- The bonuses Data:Bonuses holds, by name.
+local extras
+local function extra()
+    if extras then return extras end
+    extras = {}
+    for _, one in ipairs(Notes.read(EXTRA, 'Bonus').notes) do
+        local name = mw.text.trim(one.args[1] or '')
+        if name ~= '' then extras[name] = one.args end
+    end
+    return extras
+end
+
+local function link(page, words)
+    if not page or page == '' then return words end
+    return '[[' .. page .. '|' .. words .. ']]'
+end
+
+-- The name cell: the wiki's own picture template where the system has one.
+local function nameCell(name, bonus)
+    local shown = bonus.item or name
+    if bonus.icon == 'item' then return '{{ItemDisplay|' .. shown .. '}}' end
+    return shown
+end
+
+local function textCell(bonus)
+    if not bonus.text or bonus.text == '' then return '&mdash;' end
+    local fill = {}
+    if bonus.curve then fill['{'] = PerLevel.text(bonus.curve) end
+    local text = T.withoutTotals(bonus.text)
+    -- `[` is a golden food's amount, which T.text does not take as a mark.
+    if bonus.amount then text = text:gsub('%[', function() return T.amount(bonus.amount) end) end
+    return T.text(text, fill)
+end
+
+local function row(name, data)
+    local written = extra()[name]
+    if written then
+        return { key = name, cells = {
+            name = written.icon or name,
+            system = link(written.page, written.system or ''),
+            text = written.text or '&mdash;',
+        } }
+    end
+    local bonus = data.bonuses[name]
+    if not bonus then
+        return { key = name, cells = { name = name, system = '',
+            text = '<span class="error">No bonus called ' .. mw.text.nowiki(name) ..
+                ' in ' .. DATA .. ' or on ' .. EXTRA .. '</span>' } }
+    end
+    return { key = name, cells = {
+        name = nameCell(name, bonus),
+        system = link(bonus.page, bonus.system),
+        text = textCell(bonus),
+    } }
+end
+
+--- The list. Arguments: `bonuses` (names, comma-separated), `stat` (stat names,
+--- comma-separated), `title`, `style` (`table` keeps a table), `notes` (a notes
+--- page other than the article's own).
+function p.list(frame)
+    local args = frame:getParent().args
+    if not args.bonuses and not args.stat then args = frame.args end
+    local data = mw.loadJsonData(DATA)
+    local names, seen, also = {}, {}, {}
+    local function add(name)
+        if not seen[name] then
+            seen[name] = true
+            names[#names + 1] = name
+        end
+    end
+    local errors = {}
+    for _, stat in ipairs(split(args.stat)) do
+        local listed = data.stats[stat]
+        if listed then
+            for _, name in ipairs(listed.bonuses) do add(name) end
+            for _, other in ipairs(listed.includes) do also[#also + 1] = other end
+        else
+            errors[#errors + 1] = '<span class="error">No stat called ' .. mw.text.nowiki(stat) ..
+                ' in ' .. DATA .. '</span>'
+        end
+    end
+    for _, name in ipairs(split(args.bonuses)) do add(name) end
+    local rows = {}
+    for _, name in ipairs(names) do rows[#rows + 1] = row(name, data) end
+    local title = args.title
+    if not title or title == '' then title = args.stat or '' end
+    local page = args.notes
+    if not page or page == '' then
+        page = 'Data:' .. mw.title.getCurrentTitle().rootText .. ' Notes'
+    end
+    local style = args.style
+    if style == '' then style = nil end
+    local out = { T.draw(frame, { name = title, caption = title, form = style, notes = T.notes(page),
+        class = 'wikitable mw-collapsible',
+        columns = { { id = 'name', head = 'Name' }, { id = 'system', head = 'Category' },
+            { id = 'text', head = 'Description' } }, rows = rows }) }
+    if #also > 0 then
+        out[#out + 1] = '<small>Also raised by everything that raises: ' ..
+            table.concat(also, ', ') .. '.</small>'
+    end
+    for _, line in ipairs(errors) do out[#out + 1] = line end
+    return table.concat(out, '\n')
+end
+
+return p

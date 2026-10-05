@@ -1,0 +1,22 @@
+<includeonly>
+|-
+| {{{1|}}} || {{#if:{{{page|}}}|[[{{{page}}}|{{{system|}}}]]|{{{system|}}}}} || {{{text|}}}</includeonly><noinclude>
+One bonus on [[Data:Bonuses]]: a bonus the game's stat formulas do not reach, written by editors and drawn by [[Template:BonusModifiers]].
+
+=== Usage ===
+<pre>{{Bonus|Big Pick|system=Warrior Talent|page=Warrior#Big Pick|text=A single hit with multiplied Mining Efficiency (Active)}}</pre>
+
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>1</code> || The name lists call it by. Required.
+|-
+| <code>system</code> || The category cell's words.
+|-
+| <code>page</code> || The page they link to.
+|-
+| <code>icon</code> || What the name cell shows instead of the name, such as <code><nowiki>{{TalentIcon|Big Pick|Warrior|y}}</nowiki></code>.
+|-
+| <code>text</code> || The description.
+|}
+</noinclude>

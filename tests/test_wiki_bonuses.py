@@ -1,0 +1,86 @@
+"""``Module:Bonuses/data.json``: every bonus by the name a list calls it by."""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable
+from typing import Any
+
+import pytest
+
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects.bonuses import (
+    System,
+    _Bonus,
+    _cased,
+    _curve,
+    _distinct,
+    _named,
+    bonus_systems,
+    bonuses_data,
+)
+from idleonwikibot.repos.version import Version
+
+
+def test_the_games_capitals_read_as_the_wiki_writes_a_name() -> None:
+    assert _cased("HEARTY_DIGGY") == "Hearty Diggy"
+    assert _cased("COPPER_SET") == "Copper Set"
+    assert _cased("Skill Mastery: MINING 200") == "Skill Mastery: Mining 200"
+
+
+def test_a_name_is_written_from_the_rows_fields() -> None:
+    system = System("RiftSkillMasteryRepo", "Skill Mastery",
+                    name="Skill Mastery: {skillWord} {levelRequired}", case="title")
+    assert _named(system, {"skillWord": "MINING", "levelRequired": 200}, "0:1") == (
+        "Skill Mastery: Mining 200")
+
+
+def test_a_shared_name_is_told_apart_by_slot_then_by_stat() -> None:
+    # A post office box is three bonuses, one per slot; two ballots are told
+    # apart by the stat each feeds, which is how a list names the one it means.
+    box = [_Bonus("PostOfficeBoxUpgradeRepo", "Dwarven Supplies", slot, "") for slot in (0, 2)]
+    ballots = [_Bonus("BallotBonusRepo", "7", None, "a"), _Bonus("BallotBonusRepo", "8", None, "b")]
+    drawn = {one: {"base": "Dwarven Supplies"} for one in box}
+    drawn.update({one: {"base": "Bonus Ballot"} for one in ballots})
+    feeds = {box[0]: [], box[1]: [], ballots[0]: ["Mining Efficiency"], ballots[1]: []}
+    names = _distinct(drawn, feeds)
+    assert [names[one] for one in box] == ["Dwarven Supplies (Bonus 1)", "Dwarven Supplies (Bonus 3)"]
+    assert [names[one] for one in ballots] == ["Bonus Ballot (Mining Efficiency)", "Bonus Ballot (8)"]
+
+
+def test_a_curve_is_a_scaling_or_a_number_a_level() -> None:
+    bubble = System("AlchemyBubbleRepo", "Alchemy Bubbles", curve="scaling")
+    card = System("CardRepo", "Cards", curve="bonus", counter="tier")
+    assert _curve(bubble, {"scaling": {"func": "decay", "x1": 50, "x2": 100}}, None) == {
+        "kind": "decay", "x1": 50, "x2": 100}
+    assert _curve(card, {"bonus": 5}, None) == {"kind": "add", "per": 5, "counter": "tier"}
+
+
+def test_every_system_names_a_repository_once() -> None:
+    systems, types = bonus_systems()
+    assert systems and types
+    assert all(one.system for one in systems.values())
+
+
+@pytest.fixture(scope="module")
+def page(extracted: Callable[..., Version]) -> dict[str, Any]:
+    built = bonuses_data(Source.for_version(extracted("1.22")), "1.22")
+    loaded: dict[str, Any] = json.loads(built.text)
+    return loaded
+
+
+def test_the_maintainers_example_list_is_three_game_rows(page: dict[str, Any]) -> None:
+    for name in ("Glimbo Insider Trading Secrets", "Glimbo BOGO Offer", "Glimbo Coupon"):
+        assert name in page["bonuses"]
+
+
+def test_a_stat_list_names_bonuses_the_page_holds(page: dict[str, Any]) -> None:
+    mining = page["stats"]["Mining Efficiency"]
+    assert {"Iron Ore Card", "Golden Peanut", "Bonus Ballot (Mining Efficiency)"} <= set(
+        mining["bonuses"])
+    assert all(name in page["bonuses"] for one in page["stats"].values() for name in one["bonuses"])
+    assert "Mining Power" in mining["includes"]
+
+
+def test_the_page_stays_under_the_wikis_page_size(page: dict[str, Any]) -> None:
+    assert len(json.dumps(page, ensure_ascii=False, indent=1).encode()) < 2_097_152

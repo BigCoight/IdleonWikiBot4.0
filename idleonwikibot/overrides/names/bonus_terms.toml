@@ -23,6 +23,7 @@
 #                                    #   [1, 2] joins two arguments as "1:2"
 #   slot       = 2                   # the argument saying which of the row's
 #                                    #   effects is read, where it has several
+#   slot_from  = 1                   # what the game numbers the first effect
 #   repository = "CompassUpgradeRepo"
 #   match      = "#position"         # the row's place (the game's row number);
 #                                    #   "#key" the repository's key; or a field
@@ -62,6 +63,7 @@
 call = "GetTalentNumber"
 key = 1
 slot = 0
+slot_from = 1
 repository = "TalentRepo"
 match = "id"
 text = "detail.description"
@@ -79,6 +81,7 @@ evidence = "TalentCalc(146): the argument indexes TalentIconNames (logic_ids)."
 call = "getbonus2"
 key = 1
 slot = 0
+slot_from = 1
 repository = "TalentRepo"
 match = "id"
 text = "detail.description"
@@ -88,6 +91,7 @@ evidence = "getbonus2(1,209,-1)*DNSM.CalcTalentMAP.h[209] in GoldFoodBonuses: th
 call = "GetBuffBonuses"
 key = 0
 slot = 1
+slot_from = 1
 repository = "TalentRepo"
 match = "id"
 text = "detail.description"
@@ -396,11 +400,10 @@ evidence = "RoyalG(\"ArmoryUpgBonus\", t) reads CustomLists.ArmoryUpg[t]."
 call = "ResearchStuff"
 dispatch = "Grid_Bonus"
 key = 1
-slot = 2
 repository = "ResearchGridBonusRepo"
 match = "square"
 text = "bonus"
-evidence = "ResearchStuff(\"Grid_Bonus\", t, i) reads Research[0][t] and CustomLists.ResGridSquares[t]: square t."
+evidence = "ResearchStuff(\"Grid_Bonus\", t, i) reads Research[0][t] and CustomLists.ResGridSquares[t]: square t. i chooses what is returned (1 the level, 2 the bonus), not one of the square's effects."
 
 [[source]]
 call = "ArcaneType"

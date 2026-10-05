@@ -1330,5 +1330,21 @@
  {
   "file": "Module_Bestiary.lua",
   "title": "Module:Bestiary"
+ },
+ {
+  "file": "Module_Bonuses.lua",
+  "title": "Module:Bonuses"
+ },
+ {
+  "file": "Template_BonusModifiers.wiki",
+  "title": "Template:BonusModifiers"
+ },
+ {
+  "file": "Template_Bonus.wiki",
+  "title": "Template:Bonus"
+ },
+ {
+  "file": "Data_Bonuses.wiki",
+  "title": "Data:Bonuses"
  }
 ]

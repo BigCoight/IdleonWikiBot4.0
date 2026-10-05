@@ -1,0 +1,508 @@
+# How the wiki shows a bonus from each of the game's systems.
+#
+# `StatBonusRepo` says which game rows feed each stat; `Module:Bonuses` draws
+# them. This file says how a row of each repository reads on the wiki: what the
+# row is called, the system it belongs to and the page that system lives on,
+# and where its per-level curve is. It holds no game fact: every value comes
+# from the row, and this only says which field.
+#
+# ## An entry
+#
+#   [[system]]
+#   repository = "CardRepo"
+#   system     = "Cards"                 # the category cell's words
+#   page       = "Cards"                 # the page they link to; "" for none
+#   name       = "{displayName}"         # the row's name: {field} from the row
+#                                        #   as the export writes it ("{name}" if
+#                                        #   left out)
+#   case       = "title"                 # "title": the game's capitals and
+#                                        #   underscores read as the wiki writes
+#                                        #   names (HEARTY_DIGGY -> Hearty Diggy)
+#   icon       = "item"                  # "item": {{ItemDisplay|<name>}}, the
+#                                        #   wiki's own picture and link
+#   curve      = "scaling"               # the row's per-level scaling, for
+#                                        #   {N per level}; "[]" takes the slot's;
+#                                        #   "a,b" picks by slot; a number is
+#                                        #   that much a level
+#   counter    = "tier"                  # what the curve grows with, where not a level
+#   amount     = "..."                   # a fixed amount the game writes as "["
+#
+# **A name two rows share is told apart where it is drawn**, not here: the
+# subject adds the box's bonus number, or the stat the row feeds, in brackets
+# ("Bonus Ballot (Mining Efficiency)").
+#
+# ItemRepo's rows are sorted by their item type, under `[item_types]`: a stamp
+# is Stamps, a golden food Golden Food. A type with no entry is Items.
+
+[item_types]
+"Skills Stamp" = ["Stamps", "Stamps"]
+"Combat Stamp" = ["Stamps", "Stamps"]
+"Misc Stamp" = ["Stamps", "Stamps"]
+"Golden Food" = ["Golden Food", "Food#Golden Food"]
+"Helmet" = ["Helmets", "Helmets"]
+"Shirt" = ["Shirts", "Shirts"]
+"Pants" = ["Pants", "Pants"]
+"Shoes" = ["Shoes", "Shoes"]
+"Pendant" = ["Pendants", "Pendants"]
+"Ring" = ["Rings", "Rings"]
+"Cape" = ["Capes", "Capes"]
+"Nametag" = ["Nametags", "Nametags"]
+"Trophy" = ["Trophies", "Trophies"]
+"Premium Helmet" = ["Premium Hats", "Premium Hats"]
+"Keychain" = ["Keychains", "Keychains"]
+"Circle Obol" = ["Obols", "Obols"]
+"Square Obol" = ["Obols", "Obols"]
+"Hexagon Obol" = ["Obols", "Obols"]
+"Sparkle Obol" = ["Obols", "Obols"]
+"Pickaxe" = ["Tools", "Tools"]
+"Hatchet" = ["Tools", "Tools"]
+"Fishing Rod" = ["Tools", "Tools"]
+"Bug Catching Net" = ["Tools", "Tools"]
+"Trap" = ["Tools", "Tools"]
+"Worship Skull" = ["Tools", "Tools"]
+
+[[system]]
+repository = "ItemRepo"
+system = "Items"
+page = ""
+name = "{displayName}"
+icon = "item"
+curve = "specific.stampData.scaling"
+amount = "specific.goldenFoodData.amount"
+
+[[system]]
+repository = "CardRepo"
+system = "Cards"
+page = "Cards"
+name = "{displayName}"
+icon = "item"
+curve = "bonus"
+counter = "tier"
+
+[[system]]
+repository = "TalentRepo"
+system = "Talents"
+page = "Talents"
+case = "title"
+curve = "detail.first,detail.second"
+
+[[system]]
+repository = "AlchemyBubbleRepo"
+system = "Alchemy Bubbles"
+page = "Alchemy"
+case = "title"
+curve = "scaling"
+
+[[system]]
+repository = "CompassUpgradeRepo"
+system = "Compass"
+page = "Compass"
+
+[[system]]
+repository = "AchievementRepo"
+system = "Achievements"
+page = "Achievements"
+
+[[system]]
+repository = "StarSignRepo"
+system = "Star Signs"
+page = "Star Signs"
+
+[[system]]
+repository = "HoleBuildingRepo"
+system = "The Caverns"
+page = "The Caverns"
+
+[[system]]
+repository = "CompanionRepo"
+system = "Companions"
+page = "Companions"
+name = "{displayName}"
+
+[[system]]
+repository = "VaultUpgradeRepo"
+system = "Upgrade Vault"
+page = "Upgrade Vault"
+curve = "value"
+
+[[system]]
+repository = "ArcadeBonusRepo"
+system = "Arcade"
+page = "Arcade"
+name = "Arcade Bonus"
+curve = "scaling"
+
+[[system]]
+repository = "CookingMealRepo"
+system = "Meals"
+page = "Cooking"
+
+[[system]]
+repository = "ResearchGridBonusRepo"
+system = "Research"
+page = "Research"
+curve = "bonusPerLevel"
+
+[[system]]
+repository = "SummoningUpgradeRepo"
+system = "Summoning"
+page = "Summoning"
+
+[[system]]
+repository = "SushiRepo"
+system = "Sushi Station"
+page = "Sushi Station"
+
+[[system]]
+repository = "ExoticMarketUpgradeRepo"
+system = "Exotic Market"
+page = "Farming"
+case = "title"
+
+[[system]]
+repository = "GamingSuperbitRepo"
+system = "Gaming Superbits"
+page = "Gaming"
+
+[[system]]
+repository = "PostOfficeBoxUpgradeRepo"
+system = "Post Office"
+page = "Post Office"
+curve = "bonuses[].scaling"
+
+[[system]]
+repository = "FountainUpgradeRepo"
+system = "Fountain"
+page = "The Caverns"
+
+[[system]]
+repository = "GrimoireUpgradeRepo"
+system = "Grimoire"
+page = "Grimoire"
+
+[[system]]
+repository = "RiftSkillMasteryRepo"
+system = "Skill Mastery"
+page = "Skill Mastery"
+name = "Skill Mastery: {skillWord} {levelRequired}"
+case = "title"
+
+[[system]]
+repository = "TesseractUpgradeRepo"
+system = "Tesseract"
+page = "Tesseract"
+
+[[system]]
+repository = "SpelunkingUpgradeRepo"
+system = "Spelunking Shop"
+page = "Spelunking"
+
+[[system]]
+repository = "ArmoryUpgradeRepo"
+system = "Royal Armory"
+page = "Royal Armory"
+
+[[system]]
+repository = "EventShopUpgradeRepo"
+system = "Event Shop"
+page = "Event Shop"
+
+[[system]]
+repository = "JarCollectibleRepo"
+system = "Jar Collectibles"
+page = "The Caverns/Underground Overgrowth"
+case = "title"
+
+[[system]]
+repository = "WorshipPrayerRepo"
+system = "Prayers"
+page = "Prayers"
+
+[[system]]
+repository = "SneakingItemRepo"
+system = "Sneaking"
+page = "Sneaking"
+
+[[system]]
+repository = "StatueRepo"
+system = "Statues"
+page = "Statues"
+name = "{name} Statue"
+
+[[system]]
+repository = "BallotBonusRepo"
+system = "Bonus Ballot"
+page = "Bonus Ballot"
+name = "Bonus Ballot"
+
+[[system]]
+repository = "SummoningWinBonusRepo"
+system = "Summoning"
+page = "Summoning"
+name = "Winner Bonus"
+
+[[system]]
+repository = "SushiStationUpgradeRepo"
+system = "Sushi Station"
+page = "Sushi Station"
+
+[[system]]
+repository = "LegendTalentRepo"
+system = "Legend Talents"
+page = "Legend Talents"
+
+[[system]]
+repository = "GamingPaletteRepo"
+system = "Gaming Palette"
+page = "Gaming"
+
+[[system]]
+repository = "JellyUpgradeRepo"
+system = "Jelly Operation"
+page = "Jelly Operation"
+
+[[system]]
+repository = "SailingArtifactRepo"
+system = "Artifacts"
+page = "Sailing"
+
+[[system]]
+repository = "MonumentRewardRepo"
+system = "Monuments"
+page = "The Caverns"
+name = "{monumentName} Monument"
+
+[[system]]
+repository = "JadeEmporiumUpgradeRepo"
+system = "Jade Emporium"
+page = "Sneaking"
+
+[[system]]
+repository = "SneakingUpgradeRepo"
+system = "Sneaking"
+page = "Sneaking"
+
+[[system]]
+repository = "MeritocracyBonusRepo"
+system = "Meritocracy"
+page = "Meritocracy"
+name = "Meritocracy"
+
+[[system]]
+repository = "FarmingLandRankUpgradeRepo"
+system = "Land Ranks"
+page = "Farming"
+
+[[system]]
+repository = "MineheadOpponentRepo"
+system = "Minehead"
+page = "Minehead"
+
+[[system]]
+repository = "BubbaUpgradeRepo"
+system = "Bubba"
+page = "Bubba"
+
+[[system]]
+repository = "SpelunkingChapterRepo"
+system = "Spelunking Lore"
+page = "Spelunking"
+case = "title"
+
+[[system]]
+repository = "GameClassRepo"
+system = "Family Bonuses"
+page = "Family Bonuses"
+name = "{name} Family Bonus"
+case = "title"
+
+[[system]]
+repository = "BribeRepo"
+system = "Bribes"
+page = "Bribes"
+
+[[system]]
+repository = "LabChipRepo"
+system = "Lab Chips"
+page = "Laboratory"
+
+[[system]]
+repository = "HoleMeasurementRepo"
+system = "Measurements"
+page = "The Caverns"
+name = "Measurement"
+
+[[system]]
+repository = "EquipmentSetRepo"
+system = "Equipment Sets"
+page = "Equipment Sets"
+case = "title"
+
+[[system]]
+repository = "CosmoUpgradeRepo"
+system = "Cosmo Upgrades"
+page = "The Caverns"
+
+[[system]]
+repository = "CoveUpgradeRepo"
+system = "Cove"
+page = "The Caverns"
+
+[[system]]
+repository = "BolaiaStudyRepo"
+system = "Bolaia Studies"
+page = "The Caverns"
+name = "Bolaia Study"
+
+[[system]]
+repository = "MineheadUpgradeRepo"
+system = "Minehead"
+page = "Minehead"
+
+[[system]]
+repository = "GuildBonusRepo"
+system = "Guild Bonuses"
+page = "Guild Bonuses"
+curve = "scaling"
+
+[[system]]
+repository = "GambitBonusRepo"
+system = "Gambit"
+page = "The Caverns"
+name = "Gambit Bonus"
+
+[[system]]
+repository = "CardSetBonusRepo"
+system = "Card Sets"
+page = "Cards"
+name = "Card Set Bonus"
+
+[[system]]
+repository = "AtomColliderRepo"
+system = "Atom Collider"
+page = "Atom Collider"
+
+[[system]]
+repository = "MsaBonusRepo"
+system = "Gaming"
+page = "Gaming"
+name = "MSA Bonus"
+
+[[system]]
+repository = "DivinityGodRepo"
+system = "Divinity"
+page = "Divinity"
+
+[[system]]
+repository = "LampWishRepo"
+system = "The Lamp"
+page = "The Caverns"
+
+[[system]]
+repository = "FarmingCropScientistRepo"
+system = "Crop Scientist"
+page = "Farming"
+name = "Crop Scientist"
+
+[[system]]
+repository = "EmperorBonusRepo"
+system = "Emperor"
+page = "Emperor"
+name = "Emperor Bonus"
+
+[[system]]
+repository = "ConstructionShrineRepo"
+system = "Shrines"
+page = "Construction"
+
+[[system]]
+repository = "BigFishBonusRepo"
+system = "Big Fish"
+page = "Big Fish"
+
+[[system]]
+repository = "FarmingStickerRepo"
+system = "Stickers"
+page = "Farming"
+
+[[system]]
+repository = "ZenithMarketUpgradeRepo"
+system = "Zenith Market"
+page = "Zenith Market"
+
+[[system]]
+repository = "FarmingMarketUpgradeRepo"
+system = "Farming Market"
+page = "Farming"
+case = "title"
+
+[[system]]
+repository = "BellBonusRepo"
+system = "The Bell"
+page = "The Caverns"
+name = "Bell Bonus"
+
+[[system]]
+repository = "OrbletMarketUpgradeRepo"
+system = "Orblet Market"
+page = "Orblet Market"
+
+[[system]]
+repository = "PoppyBonusRepo"
+system = "Poppy"
+page = "Poppy"
+name = "Poppy Bonus"
+
+[[system]]
+repository = "DungeonFlurboShopRepo"
+system = "Flurbo Shop"
+page = "Dungeons"
+name = "{displayName}"
+
+[[system]]
+repository = "OrionBonusRepo"
+system = "Orion"
+page = "Orion"
+name = "Orion Bonus"
+
+[[system]]
+repository = "CoralKidUpgradeRepo"
+system = "Coral Kid"
+page = "Coral Reef"
+name = "Coral Kid"
+
+[[system]]
+repository = "DancingCoralUpgradeRepo"
+system = "Dancing Coral"
+page = "Coral Reef"
+name = "Dancing Coral"
+
+[[system]]
+repository = "BellMethodRepo"
+system = "The Bell"
+page = "The Caverns"
+name = "Bell Method"
+
+[[system]]
+repository = "SaltLickRepo"
+system = "Salt Lick"
+page = "Salt Lick"
+name = "{displayName}"
+
+[[system]]
+repository = "HarpStringRepo"
+system = "The Harp"
+page = "The Caverns"
+name = "Harp String"
+
+[[system]]
+repository = "TomeBonusRepo"
+system = "Tome"
+page = "Tome"
+name = "Tome Bonus"
+
+[[system]]
+repository = "SpelunkingElixirRepo"
+system = "Elixirs"
+page = "Spelunking"
+name = "Elixir"

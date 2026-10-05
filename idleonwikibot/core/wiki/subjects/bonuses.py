@@ -1,0 +1,255 @@
+"""``Module:Bonuses/data.json``: every bonus the game's stat formulas read, by name.
+
+`StatBonusRepo` lists, for each stat, the game rows its formula reads and the
+game's words for each. This page holds each of those rows once, under the name
+a list calls it by, and each named stat's list of them, so
+``{{BonusModifiers|bonuses=Iron Ore Card, Golden Peanut}}`` and
+``{{BonusModifiers|stat=Mining Efficiency}}`` draw from the same rows.
+
+**A bonus is a row and the effect read from it**: a post office box is three
+bonuses, one per slot; an item read for two misc stats is two. Where two
+bonuses would share a name, the name is told apart by the box's bonus number,
+then by the first named stat the bonus feeds ("Bonus Ballot (Mining
+Efficiency)"), then by the row's key.
+
+How each system's row reads on the wiki -- its name, system, page, picture and
+curve -- is ``overrides/wiki/bonus_systems.toml``. The text is the game's,
+marks and all; the module fills them.
+"""
+
+from __future__ import annotations
+
+import json
+from collections import defaultdict
+from dataclasses import dataclass
+from functools import cache
+from typing import Any
+
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects.shared import (
+    JSON_MODEL,
+    NOTICE,
+    DataPage,
+    curve,
+    scaling_curve,
+)
+from idleonwikibot.models.misc.stat_bonus import StatBonus, StatBonusGrant
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.registry import all_repositories
+
+
+@dataclass(frozen=True, slots=True)
+class System:
+    """How one repository's rows read on the wiki."""
+
+    repository: str
+    system: str
+    page: str = ""
+    name: str = "{name}"
+    case: str = ""
+    icon: str = ""
+    curve: str = ""
+    counter: str = "level"
+    #: A fixed amount the game writes as ``[`` (a golden food's bonus).
+    amount: str = ""
+
+
+@cache
+def bonus_systems() -> tuple[dict[str, System], dict[str, tuple[str, str]]]:
+    """``overrides/wiki/bonus_systems.toml``: each repository's entry, and item types.
+
+    Raises:
+        ValueError: If a repository has two entries, or an entry names a field
+            the file does not define.
+    """
+    raw = load("bonus_systems")
+    systems: dict[str, System] = {}
+    for entry in raw.get("system", []):
+        one = System(**entry)
+        if one.repository in systems:
+            raise ValueError(f"bonus_systems: {one.repository} has two entries")
+        systems[one.repository] = one
+    types = {str(k): (str(v[0]), str(v[1])) for k, v in raw.get("item_types", {}).items()}
+    return systems, types
+
+
+def _field(row: Any, path: str, slot: int | None) -> Any:
+    """The value at ``path`` in an exported row; ``[]`` takes the slot's entry."""
+    value = row
+    for part in path.split("."):
+        listed = part.endswith("[]")
+        name = part[:-2] if listed else part
+        if not isinstance(value, dict) or name not in value:
+            return None
+        value = value[name]
+        if listed:
+            if not isinstance(value, list) or slot is None or slot >= len(value):
+                return None
+            value = value[slot]
+    return value
+
+
+def _cased(text: str) -> str:
+    """The game's capitals and underscores as the wiki writes a name."""
+    words = text.replace("_", " ").split()
+    return " ".join(word.capitalize() if word.isupper() and len(word) > 1 else word
+                     for word in words)
+
+
+def _named(system: System, row: dict[str, Any], key: str) -> str:
+    def fill(part: str) -> str:
+        field, _, rest = part.partition("}")
+        value = _field(row, field, None)
+        return ("" if value is None else str(value)) + rest
+
+    pieces = system.name.split("{")
+    name = pieces[0] + "".join(fill(one) for one in pieces[1:])
+    name = name.strip() or key
+    return _cased(name) if system.case == "title" else name
+
+
+def _curve(system: System, row: dict[str, Any], slot: int | None) -> dict[str, Any] | None:
+    """The row's per-level curve: a scaling, or a number a level.
+
+    ``a,b`` picks the path by the slot (a talent's first or second scaling).
+    """
+    paths = [one.strip() for one in system.curve.split(",") if one.strip()]
+    if not paths:
+        return None
+    path = paths[slot] if len(paths) > 1 and slot is not None and slot < len(paths) else paths[0]
+    found = _field(row, path, slot)
+    if isinstance(found, int | float) and not isinstance(found, bool) and found:
+        made: dict[str, Any] | None = curve("add", per=float(found))
+    elif isinstance(found, dict) and found.get("x1") is not None:
+        made = scaling_curve(str(found.get("func", "")), float(found["x1"]),
+                             float(found.get("x2") or 0))
+    else:
+        return None
+    if made is not None and system.counter != "level":
+        made["counter"] = system.counter
+    return made
+
+
+@dataclass(frozen=True, slots=True)
+class _Bonus:
+    repository: str
+    key: str
+    slot: int | None
+    text: str
+
+
+def _rows(source: Source, names: set[str]) -> dict[str, dict[str, dict[str, Any]]]:
+    """Each named repository's rows, as their export writes them."""
+    found: dict[str, dict[str, dict[str, Any]]] = {}
+    for repo_cls in all_repositories():
+        if repo_cls.__name__ in names:
+            repo: Repository[Any] = source.repo(repo_cls)
+            found[repo_cls.__name__] = {
+                key: row.model_dump(by_alias=True, mode="json") for key, row in repo.items()
+            }
+    return found
+
+
+def _identity(grant: StatBonusGrant) -> _Bonus:
+    return _Bonus(grant.repository, grant.key, grant.slot, grant.text)
+
+
+def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dict[str, Any]], dict[_Bonus, str]]:
+    """Every bonus once, by the name it is called by, and each bonus's name."""
+    systems, types = bonus_systems()
+    feeds: dict[_Bonus, list[str]] = defaultdict(list)
+    for stat in stats:
+        for grant in stat.grants:
+            if stat.name and stat.name not in feeds[_identity(grant)]:
+                feeds[_identity(grant)].append(stat.name)
+            feeds.setdefault(_identity(grant), [])
+    rows = _rows(source, {one.repository for one in feeds})
+    drawn: dict[_Bonus, dict[str, Any]] = {}
+    for bonus in feeds:
+        row = rows.get(bonus.repository, {}).get(bonus.key, {})
+        system = systems.get(bonus.repository, System(bonus.repository, bonus.repository))
+        label, page = system.system, system.page
+        if bonus.repository == "ItemRepo":
+            kind = str(_field(row, "specific.Type", None) or "")
+            label, page = types.get(kind, (label, page))
+        entry: dict[str, Any] = {"base": _named(system, row, bonus.key), "system": label}
+        if page:
+            entry["page"] = page
+        if system.icon:
+            entry["icon"] = system.icon
+        if bonus.text:
+            entry["text"] = bonus.text
+        made = _curve(system, row, bonus.slot)
+        if made is not None:
+            entry["curve"] = made
+        amount = _field(row, system.amount, bonus.slot) if system.amount else None
+        if isinstance(amount, int | float) and not isinstance(amount, bool):
+            entry["amount"] = amount
+        drawn[bonus] = entry
+    names = _distinct(drawn, feeds)
+    out = {}
+    for bonus, entry in sorted(drawn.items(), key=lambda pair: names[pair[0]].lower()):
+        base = entry.pop("base")
+        if names[bonus] != base:
+            entry["item"] = base
+        out[names[bonus]] = entry
+    return out, names
+
+
+def _distinct(drawn: dict[_Bonus, dict[str, Any]], feeds: dict[_Bonus, list[str]]) -> dict[_Bonus, str]:
+    """Each bonus's name, told apart where a base name is shared."""
+    by_base: dict[str, list[_Bonus]] = defaultdict(list)
+    for bonus, entry in drawn.items():
+        by_base[entry["base"]].append(bonus)
+    names: dict[_Bonus, str] = {}
+    for base, group in by_base.items():
+        if len(group) == 1:
+            names[group[0]] = base
+            continue
+        chosen: dict[_Bonus, str] = {}
+        for bonus in group:
+            if bonus.slot is not None and len({one.key for one in group}) < len(group):
+                chosen[bonus] = f"Bonus {bonus.slot + 1}"
+            elif feeds[bonus]:
+                chosen[bonus] = feeds[bonus][0]
+            else:
+                chosen[bonus] = bonus.key
+        counted: dict[str, int] = defaultdict(int)
+        for qualifier in chosen.values():
+            counted[qualifier] += 1
+        for bonus in group:
+            qualifier = chosen[bonus]
+            if counted[qualifier] > 1:
+                qualifier = f"{qualifier}, {bonus.key}" if qualifier != bonus.key else qualifier
+            names[bonus] = f"{base} ({qualifier})"
+    return names
+
+
+def bonuses_data(source: Source, version: str) -> DataPage:
+    """Every bonus by name, and each named stat's list of them."""
+    stats = source.repo(StatBonusRepo).as_list
+    bonuses, names = bonus_entries(source, stats)
+    by_rule = {one.id: one.name for one in stats}
+    lists: dict[str, dict[str, Any]] = {}
+    for stat in stats:
+        if not stat.name:
+            continue
+        listed = list(dict.fromkeys(names[_identity(one)] for one in stat.grants))
+        lists[stat.name] = {
+            "rule": stat.id,
+            "bonuses": listed,
+            "includes": [by_rule.get(one) or one for one in stat.includes],
+        }
+    payload = {
+        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
+        "bonuses": bonuses,
+        "stats": dict(sorted(lists.items())),
+    }
+    return DataPage(
+        title="Module:Bonuses/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="Bonuses-data.json",
+    )

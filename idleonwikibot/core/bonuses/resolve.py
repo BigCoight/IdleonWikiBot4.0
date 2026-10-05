@@ -82,6 +82,10 @@ class Source:
     key_prefix: str = ""
     #: The argument holding which of the row's effects is read, if any.
     slot: int | None = None
+    #: What the game numbers its first effect: 1 for a talent
+    #: (``GetTalentNumber(1, 85)`` is talent 85's first bonus). Slots are
+    #: counted from 0 everywhere else, so this is taken off.
+    slot_from: int = 0
     repository: str = ""
     #: The field the key is compared with: a path (``bonuses[].bonusKey``),
     #: ``#position`` for the row's place, or ``#key`` for the repository's key.
@@ -149,9 +153,10 @@ class Source:
         return ":".join(_same(one) for one in parts)
 
     def slot_of(self, term: Term) -> Argument:
-        if self.slot is None:
+        if self.slot is None or self.slot >= len(term.args):
             return None
-        return term.args[self.slot] if self.slot < len(term.args) else None
+        found = term.args[self.slot]
+        return found - self.slot_from if isinstance(found, int | float) else found
 
 
 @dataclass(frozen=True, slots=True)
