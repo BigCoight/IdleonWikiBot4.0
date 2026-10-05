@@ -537,7 +537,8 @@ local function levelBox(name, row, place)
     return '<span class="gt-level" style="flex-shrink:0;font-size:0.85em' ..
         (PLACES[place] or '') .. '">' ..
         '<span class="gtc-field" id="gtc-field-' .. name ..
-        '" data-calculator-type="number" data-calculator-placeholder="Lv" data-calculator-min="' ..
+        '" data-calculator-type="number" data-calculator-placeholder="' .. (row.placeholder or 'Lv') ..
+        '" data-calculator-min="' ..
         string.format('%d', row.minLevel or 0) .. '"' ..
         (max and (' data-calculator-max="' .. max .. '"') or '') ..
         ' style="width:calc(' .. digits .. 'ch + 30px);box-sizing:border-box;font:inherit;font-weight:bold;' ..
@@ -935,6 +936,7 @@ end
 ---   name      the box's name, lvl<name>
 ---   maxLevel, minLevel  its limits
 ---   digits    how many digits the box shows (default: the max level's, else 3)
+---   placeholder  what the empty box reads (default 'Lv'): 'Qty' for a quantity
 ---   body      the text the box drives
 function p.levelGroup(spec)
     local name = 'lvl' .. tostring(spec.name):gsub('[^%w_]', '_')

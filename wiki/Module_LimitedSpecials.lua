@@ -114,12 +114,15 @@ end
 local function row(period, offer)
     local link = offer.item and ('|link=' .. offer.item) or '|link='
     local note = (NOTES[period.first] or {})[offer.slot] or ''
-    return { key = offer.slot, cells = {
+    return { key = offer.slot, maxLevel = offer.max, cells = {
         image = '[[File:' .. (PICTURES[offer.name] or offer.picture) .. '.png|50px' .. link .. ']]',
         name = offer.name .. note,
         description = lines(offer.description),
         max = offer.max and exact(offer.max) or '&infin;',
-        costs = costs(offer),
+        -- Typed how many are bought, the next price and the gems spent and to go:
+        -- the bot's formula.
+        costs = offer.costFormula and T.costs({ formula = offer.costFormula, max = offer.max, format = 'full',
+            unit = ' gems', today = costs(offer) }) or costs(offer),
     } }
 end
 
