@@ -1,0 +1,105 @@
+"""The talent books the game hands out: which talent each is for, and to what level."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.base import Model
+from idleonwikibot.models.enums.source_kind import SourceKind
+from idleonwikibot.models.enums.source_named_by import SourceNamedBy
+from idleonwikibot.models.types import Numeric
+
+
+def book_slot(code: str) -> int | None:
+    """The tab slot a packed book code names, or ``None`` where the code cannot say.
+
+    The game packs a book into one number: a digit saying how many digits the
+    slot's number takes, the number, then the level. ``3615100`` is slot 615;
+    ``3`` alone, the head of a code whose talent is chosen when the game runs,
+    names none.
+
+    **The number is a slot, not a talent id.** The game reads the talent as
+    ``TalentOrder[slot]`` -- the flat run of every tab's slots -- and the two
+    agree for 590 of the 680 slots, which is what makes reading it as an id
+    tempting. Slot 615 is Cash Money, talent 657; talent 615, Bored To Death,
+    sits in slot 657.
+    """
+    if not code[:1].isdigit():
+        return None
+    width = int(code[0])
+    number = code[1 : 1 + width]
+    return int(number) if width and len(number) == width and number.isdigit() else None
+
+
+def book_level(code: str) -> int | None:
+    """The level a packed book code raises its talent's maximum to, where the code holds it.
+
+    The digits after the talent's number: ``3617150`` is level 150. ``None`` for
+    a code that ends at the talent (its level is computed) or names no talent.
+    """
+    if book_slot(code) is None:
+        return None
+    rest = code[1 + int(code[0]) :]
+    return int(rest) if rest.isdigit() else None
+
+
+class TalentBook(Model):
+    """One place a talent's book comes from, and the level it gives.
+
+    **A book sets a talent's maximum level; the talent has none of its own.**
+    The levels here are what the book raises the maximum to. A random book has
+    two: ``4 * randomInt(1, 25)`` is ``low`` 4 and ``high`` 100. A fixed book has
+    both equal, and a book whose level the code computes in a way nothing
+    bounds has neither -- an admitted gap, never a guess.
+
+    ``reference``, ``name`` and ``named_by`` mean what they mean on an
+    `ItemSource`: the reference identifies the source within its kind (a
+    monster's key, a quest's internal name, a shop row, a code handler), the
+    name is what a reader is shown, and ``named_by`` says which table gave it
+    or why there is none.
+    """
+
+    kind: SourceKind
+    reference: str = ""
+    name: str = ""
+    named_by: SourceNamedBy = SourceNamedBy.Unnamed
+    #: The level the book gives, or its range.
+    low: int | None = None
+    high: int | None = None
+    #: The odds of the book dropping, for a drop; through a shared table, the
+    #: odds of that monster dropping it.
+    chance: Numeric | None = None
+    #: The shared drop table a drop reaches the book through, where it does.
+    table: str = ""
+    #: The price, for a shop row, in that shop's own currency.
+    cost: Numeric | None = None
+    #: Who gives a quest's reward: the NPC's name.
+    giver: str = ""
+    #: The repository this was read out of, so a wrong book is traced to its route.
+    origin: str = ""
+
+    class Meta:
+        match_on = "reference"
+        hide = ("origin", "named_by")
+
+    def render(self) -> str:
+        level = f"{self.low}" if self.low == self.high else f"{self.low}-{self.high}"
+        return f"{self.kind}: {self.name or self.reference} (level {level})"
+
+
+class TalentBooks(Model):
+    """Every book one talent comes from, and the highest level any gives."""
+
+    talent: int
+    name: str
+    books: list[TalentBook] = []
+
+    class Meta:
+        match_on = "talent"
+
+    @property
+    def max_level(self) -> int | None:
+        """The highest level a book gives; ``None`` where no book's level is known."""
+        levels = [one.high for one in self.books if one.high is not None]
+        return max(levels) if levels else None
+
+    def render(self) -> str:
+        return f"{self.name}: {len(self.books)} books, up to level {self.max_level}"
