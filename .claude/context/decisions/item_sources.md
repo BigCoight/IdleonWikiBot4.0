@@ -118,3 +118,25 @@ relabels the read "Dungeons" row, and stays until the bot tells the
 dungeons apart.
 - **Rejected:** keeping every code grant unpublished, which leaves 83 rows
   (45 dungeon, 38 Gem Shop) as editors' notes.
+
+**747. The hub pages' old source layer is retired within this work.**
+`{{Sources/datarow}}` sits on 69 pages (1,119 calls) and fills
+`ExtraSourceData` (1,264 rows from 72 pages), which `Module:SourcesQuery`
+still queries on 67 item pages. Each hub page's rows are matched against the
+routes; the covered blocks are removed set by set with the maintainer's go,
+`Module:SourcesQuery`'s pages move onto `Module:ItemSources` first, and the
+template and the table are then proposed for retirement.
+- **Rejected:** a separate task; leaving the layer, which keeps a second
+  hand-kept copy of the sources the routes now read.
+
+**748. The bot runs Recreate data for a table it owns** (the maintainer,
+2026-10-05: "You can recreated data"), after the declaring template is saved,
+and refills it at once.
+
+**749. Only what the code shows is retired** (the maintainer, 2026-10-05:
+"only retire things you can find in code. if you cannot find it. keep it
+live."). A written row, a hub page's `Sources/datarow` call or a table is
+removed only where a route reads the same source from the game. A row the
+code contradicts (a card filed under a pack whose tables never give it) and
+an event row whose edition is not matched stay live; the audit's groups say
+which rows go.
