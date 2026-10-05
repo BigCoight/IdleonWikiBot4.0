@@ -38,6 +38,23 @@ The maintainer's answers, 2026-10-06, given on rows measured from build 1.22.
    written with `&times;`. A multiplier the box does not have is blank, never
    an implied 1; a 0 the game gives is written `0&times;`.
    Rejected: a multiplier and its rate in one cell.
+   **Superseded by 5** after the sandbox: the table read worse than cards.
+5. **One card a box, a slider over its tiers** (the maintainer, on the
+   sandbox). The card holds the box's picture and name, a chip naming the
+   multipliers it touches and one on the box the page's trap adds; its text
+   is a GameCalculator range field over the tiers with "Tier n of N", and
+   below it foot lines for Time and each touched multiplier at that tier,
+   the rate an hour in brackets beside it (`100× (0.833×/h)`). A multiplier
+   0 on every tier of the box is not drawn at all, not dashed (shiny on an
+   EXP box, Natural Traps' quantity); a 0 on some tiers is written `0×`.
+   Each field's id names its box (`trap3tier`), so a slider moves only its
+   card. Units are text after the field. Rejected: a tier table inside each
+   card; Time and the multipliers as GameTable foot columns, which dash a
+   field a card lacks.
+6. **Every tier the game offers is drawn.** Wooden Traps has five: the
+   Place Trap screen draws all of `TrapBoxInfo[box]` (up to six), including
+   the two 5-day tiers of 200× quantity with 0 EXP and 0 quantity with 200×
+   EXP.
 4. **The Birthday droptable waits for a code fact.** The `Gift` roll is read
    from the code into a repository (bands in the code's order and the
    double-drop chance) by a new task the architect files; the Journeyman
