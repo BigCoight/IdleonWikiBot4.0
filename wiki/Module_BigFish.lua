@@ -5,10 +5,11 @@
 -- is safe to edit -- it is presentation.
 --
 -- p.advice  every piece of advice the Big Fish sells: its name and the game's
---           text, its bonus written as its curve in the per-level braces
+--           text, its bonus filled from its curve, with a level box
 
 local data = mw.loadJsonData('Module:BigFish/data.json')
 local T = require('Module:GameTable')
+local PerLevel = require('Module:PerLevel')
 
 local p = {}
 
@@ -22,8 +23,13 @@ end
 
 -- The curve in place of the game's marks. A piece of advice gives
 -- max × level ÷ (half + level): `{` is that bonus, `}` a multiplier the game
--- applies as 1 + bonus ÷ 100.
+-- applies as 1 + bonus ÷ 100. The data's curve fills them per level; without
+-- it, the curve is written out.
 local function curve(one)
+    if one.curve then
+        return { ['{'] = "'''" .. PerLevel.text(one.curve) .. "'''",
+            ['}'] = "'''" .. PerLevel.text(one.curve, 'multi') .. "'''" }
+    end
     local half = plain(data.half)
     return {
         ['{'] = "'''{" .. plain(one.max) .. ' × level ÷ (' .. half .. " + level)}'''",
