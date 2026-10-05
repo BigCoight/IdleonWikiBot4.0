@@ -189,6 +189,20 @@ def test_a_computed_key_reads_no_row() -> None:
     assert found is source and rows == []
 
 
+def test_a_term_two_tables_hold_is_read_in_each_by_its_own_keys() -> None:
+    # MainframeBonus below 100 is the lab board; from 100 it is the jewels.
+    rows: dict[str, dict[str, dict[str, Any]]] = {
+        "LabBonusRepo": {"Animal Farm": {"number": 0}},
+        "LabJewelRepo": {"Amethyst Rhinestone": {"name": "A"}, "Second": {"name": "B"}}}
+    board = Source(call="MainframeBonus", key_max=100, repository="LabBonusRepo",
+                   match="number", evidence="e")
+    jewel = Source(call="MainframeBonus", key_min=100, key_offset=100,
+                   repository="LabJewelRepo", match="#position", evidence="e")
+    resolver = Resolver(rows, [board, jewel], [])
+    assert [r.key for r in resolver.rows(Term("call", "MainframeBonus", (0,)))[1]] == ["Animal Farm"]
+    assert [r.key for r in resolver.rows(Term("call", "MainframeBonus", (101,)))[1]] == ["Second"]
+
+
 def test_a_working_term_is_known_not_to_be_a_source() -> None:
     resolver = _resolver()
     assert resolver.is_working(Term("call", "getLOG", (None,)))
@@ -200,7 +214,8 @@ def test_every_source_in_the_file_has_evidence_and_a_repository() -> None:
     assert sources and working
     for one in sources:
         assert one.evidence.strip() and one.repository
-    described = [(one.call, one.table, one.dispatch, one.prefix) for one in sources]
+    described = [(one.call, one.table, one.dispatch, one.prefix, one.key_min, one.key_max)
+                 for one in sources]
     assert len(described) == len(set(described)), "a term is described twice"
 
 

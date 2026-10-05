@@ -73,6 +73,12 @@ class Source:
     #: ``prefix``, -1 in the list stands for the rest of the first argument:
     #: ``RiftStuff("RiftSkillBonus,0", 1)`` with ``key = [-1, 1]`` is ``0:1``.
     key: int | list[int] = 0
+    #: Only keys from ``key_min`` up to, not including, ``key_max``, less
+    #: ``key_offset``: ``MainframeBonus(e)`` is lab bonus ``e`` below 100 and
+    #: jewel ``e - 100`` from 100. Unset bounds are open.
+    key_min: int | None = None
+    key_max: int | None = None
+    key_offset: int = 0
     #: Where the game packs a row and its slot into one number: the row is the
     #: key divided by this, the slot the remainder. ``DNSM.FamBonusQTYs[42]``
     #: is class 21's first family bonus (``2*class + I``).
@@ -123,15 +129,26 @@ class Source:
             return term.kind == "table" and term.name == self.table
         if term.kind != "call" or term.name != self.call:
             return False
-        if self.dispatch:
-            return bool(term.args) and term.args[0] == self.dispatch
+        if self.dispatch and not (term.args and term.args[0] == self.dispatch):
+            return False
         if self.prefix:
             first = term.args[0] if term.args else None
-            return isinstance(first, str) and first.startswith(self.prefix)
+            if not (isinstance(first, str) and first.startswith(self.prefix)):
+                return False
+        if self.key_min is not None or self.key_max is not None:
+            key = self._key_of(term)
+            if not isinstance(key, int | float):
+                return self.key_min is None
+            if self.key_min is not None and key < self.key_min:
+                return False
+            if self.key_max is not None and key >= self.key_max:
+                return False
         return True
 
     def key_of(self, term: Term) -> Argument:
         found = self._key_of(term)
+        if self.key_offset and isinstance(found, int | float):
+            found = found - self.key_offset
         if found is None or not self.key_prefix:
             return found
         return self.key_prefix + _same(found)
@@ -280,7 +297,13 @@ class Resolver:
         self._indexes: dict[tuple[str, str, str, str], dict[str, list[tuple[str, int | None, Any]]]] = {}
 
     def source_of(self, term: Term) -> Source | None:
+        """The first source that describes ``term``, or None."""
         return next((one for one in self.sources if one.reads(term)), None)
+
+    def sources_of(self, term: Term) -> list[Source]:
+        """Every source that describes ``term``: one table may be read in two
+        repositories, each for its own keys."""
+        return [one for one in self.sources if one.reads(term)]
 
     def is_working(self, term: Term) -> bool:
         return any(one.reads(term) for one in self.working)
@@ -310,17 +333,22 @@ class Resolver:
         return self._indexes[wanted]
 
     def rows(self, term: Term) -> tuple[Source | None, list[Row]]:
-        """The source that describes ``term`` and the rows it reads.
+        """The first source that describes ``term`` and the rows every
+        describing source reads.
 
         A source whose key argument is computed rather than literal reads no
-        row that can be named, and gives an empty list.
+        row that can be named, and adds none.
         """
-        source = self.source_of(term)
-        if source is None:
-            return None, []
+        sources = self.sources_of(term)
+        found: list[Row] = []
+        for source in sources:
+            found.extend(self._rows_of(source, term))
+        return (sources[0] if sources else None), list(dict.fromkeys(found))
+
+    def _rows_of(self, source: Source, term: Term) -> list[Row]:
         key = source.key_of(term)
         if key is None:
-            return source, []
+            return []
         slot = source.slot_of(term)
         if source.key_divisor and isinstance(key, int | float):
             key, slot = int(key) // source.key_divisor, int(key) % source.key_divisor
@@ -342,4 +370,4 @@ class Resolver:
                 )
                 text = _text(source, rows[row_key], chosen, matched)
                 found_rows.append(Row(source.repository, row_key, chosen, text))
-        return source, list(dict.fromkeys(found_rows))
+        return found_rows

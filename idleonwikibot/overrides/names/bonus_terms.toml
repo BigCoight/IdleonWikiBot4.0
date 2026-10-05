@@ -37,6 +37,7 @@
 #   normalise  = "same"              # "misc": an item misc stat without its number
 #   where      = "cauldron=Vials"    # only these rows ("!=" for all but these)
 #   key_divisor, key_prefix          # a packed key (row*2+slot); text before the key
+#   key_min, key_max, key_offset     # only keys in [min, max), less the offset
 #   text       = "description"       # the field with the game's words for this
 #                                    #   effect: "bonus,curse" picks by slot,
 #                                    #   "bonuses[].bonus" takes the slot's entry,
@@ -880,6 +881,73 @@ repository = "CompanionRepo"
 match = "#position"
 text = "desc"
 evidence = "CompLV2(e): 1 when DNSM.CompanionLVz[e] is at least 1, companion e is owned; Companions(e) indexes the same CompanionDB rows."
+
+
+# --- Lab, sigils, breeding, foods, talents read without the tome ------------------
+
+[[source]]
+call = "MainframeBonus"
+key = 0
+key_max = 100
+repository = "LabBonusRepo"
+match = "number"
+text = "description"
+evidence = "MainframeBonus(e) below 100 reads CustomLists.LabMainBonus[e]: the lab board's bonus e."
+
+[[source]]
+call = "MainframeBonus"
+key = 0
+key_min = 100
+key_offset = 100
+repository = "LabJewelRepo"
+match = "#position"
+text = "effect"
+evidence = "MainframeBonus(e) from 100 is DNSM.LabMFbonuses[e], the jewels, jewel e-100 (MainframeBonus(112) in Base Skill Efficiency is the 13th jewel)."
+
+[[source]]
+call = "GetTalentNumberNoTalentTome"
+key = 1
+slot = 0
+slot_from = 1
+repository = "TalentRepo"
+match = "id"
+text = "detail.description"
+evidence = "GetTalentNumberNoTalentTome(1, n) reads talent n as GetTalentNumber does, without the Tome's bonus (logic_ids: TalentIconNames)."
+
+[[source]]
+call = "TotalFoodBonuses"
+key = 0
+repository = "ItemRepo"
+match = "specific.key"
+text = "specific.description"
+evidence = "TotalFoodBonuses(e) totals Amount times its effect bonus for each equipped food whose ItemDefinitions Effect is e."
+
+[[source]]
+call = "Labb"
+dispatch = "SigilBonus"
+key = 2
+repository = "AlchemySigilRepo"
+match = "#position"
+text = "desc"
+evidence = "Labb(\"SigilBonus\", \"Blank\", i): CustomLists.SigilDesc[i][3], by the sigil's level CauldronP2W[4][1+2i]."
+
+[[source]]
+call = "Breeding"
+dispatch = "PetUpgBONUS"
+key = 2
+repository = "BreedingUpgradeRepo"
+match = "#position"
+text = "description"
+evidence = "Breeding(\"PetUpgBONUS\", \"0\", i): breeding upgrade i by its level Breeding[2][i]."
+
+[[source]]
+call = "Breeding"
+dispatch = "PetArenaBonus"
+key = 2
+repository = "BreedingArenaBonusRepo"
+match = "rank"
+text = "description"
+evidence = "Breeding(\"PetArenaBonus\", \"0\", i): 1 once the arena's best wave (CalcTalentMAP.arena) passes i, the arena bonus i."
 
 # --- Working terms --------------------------------------------------------------
 
