@@ -34,8 +34,9 @@ renderer: false
   the Spelunking shop, Sneaking's gemstones and charms, the Big Fish's advice,
   the Emperor's rewards by times awarded, Divinity's gods (link bonuses by
   Divinity level, blessings by level with their price), the Dungeon and Flurbo
-  passives, and the eight shrine articles. An audit of the systems' own pages
-  against the lists went from 1131 values agreeing to 1737.
+  passives, and the nine shrine articles. An audit of the systems' own pages
+  against the lists went from 1131 values agreeing to 1823, and from 756 drawn
+  without a per-level value to 61.
 - **Code facts.** `dungeon_passive_caps` (Dungeon passives to 100, Flurbo to 50)
   and `divinity_blessings` (what each god's blessing is paid in, and its most
   level). The `stat_formulas` fact now gives a branch the statements its
@@ -48,7 +49,9 @@ renderer: false
   is wish `4 + 2t`; Sneaking charms are read by their number through
   `NinjaBonus`, which the stat still descends into; a god's link bonuses are the
   row its bonus index names, so each list row names the god that grants it; a
-  shrine's save readout is cut and its value floored.
+  shrine's save readout is cut and its value floored; `FlurboShop(k)` is the
+  Flurbo shop's passive `k`, not a shop item. The skills' AFK lists went from
+  about 11 bonuses to about 88 each.
 
 Tests: the touched test files only, in the worktree with 1.22's sections and
 regenerated code facts. The whole suite was not run.

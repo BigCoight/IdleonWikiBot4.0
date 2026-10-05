@@ -77,3 +77,21 @@ so a total computed only under such a guard is still missing from its lists.
 Three branches stay refused for a guard of their own: `afkAttackBonses.D`
 (`null != AttackLoadout`), `TotalStats.calcEtcBonuses` and
 `RunCodeOfTypeXforThingY.AllTalentLVz`.
+
+## Terms the lists still resolve to no row
+
+281 terms on 1.22 (the stat-bonus export's `unresolved`). Every one is
+derivable from the code; none is a question for the developer. The largest:
+
+| Term | Count | What it needs |
+| --- | ---: | --- |
+| `EtcBonuses("35")` | 29 | a row for misc stat 35 |
+| `RandomEvent("KillroyBonuses", k)` | 18 | a source for Killroy's bonuses |
+| `SkillStats("WorshipSpeed")` | 16 | the stat's own rule (not in the stat blocks) |
+| `cauldronp2wbonuses("CauldronBonus", …)` | 14 | a source for the cauldrons' purchased bonuses |
+| `DNSM.ArcMultBon`, `DNSM.LoreEpiBon`, `DNSM.NjaDN1` | 10 each | caches the game fills elsewhere; their sum, followed to where it is written |
+| `RiftStuff("eclipseSkulls")` | 10 | a source for the eclipse skulls |
+| `Summoning("SummRockUnlocked", …)` | 9 | a source for the summoning rocks |
+| `DNSM.DungeonStats["hpMpBloU"]`, `["QTYofItemRAR…"]` | 13 | the RNG items' and the bloodlust stats' keys |
+| `SaltLick(5)` | 6 | the sixth salt lick row |
+| `Holes("LampBonuses", 99, …)` | 4 | the Infinite Resources wish (`LampBonuses(99)`), outside `4 + 2t` |
