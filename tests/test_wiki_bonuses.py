@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -20,6 +22,8 @@ from idleonwikibot.core.wiki.subjects.bonuses import (
     bonuses_data,
 )
 from idleonwikibot.repos.version import Version
+
+MODULE = Path(__file__).parents[1] / "wiki" / "Module_Bonuses.lua"
 
 
 def test_the_games_capitals_read_as_the_wiki_writes_a_name() -> None:
@@ -60,6 +64,15 @@ def test_every_system_names_a_repository_once() -> None:
     systems, types = bonus_systems()
     assert systems and types
     assert all(one.system for one in systems.values())
+
+
+def test_every_family_is_one_the_module_groups_by() -> None:
+    lua = MODULE.read_text(encoding="utf-8")
+    listed = re.search(r"local FAMILIES = \{([^}]*)\}", lua)
+    assert listed
+    families = set(re.findall(r"'([^']+)'", listed.group(1)))
+    systems, _ = bonus_systems()
+    assert {one.family for one in systems.values() if one.family} <= families
 
 
 @pytest.fixture(scope="module")

@@ -116,10 +116,77 @@ local function added(page, title, seen)
     return out
 end
 
+-- The families a list is grouped in, in this order, with the picture on each
+-- family's heading row.
+local FAMILIES = { 'Equipment', 'Cards', 'Talents', 'World 1', 'World 2', 'World 3', 'World 4', 'World 5',
+    'World 6', 'World 7', 'Account' }
+local NOTED = 'From the notes'
+local ICONS = { Equipment = 'Copper Helmet', Cards = 'Newbie Card Pack', Talents = 'Beginner Talent Book',
+    Account = 'Account Wide icon', [NOTED] = 'WikiIcon' }
+for n = 1, 7 do ICONS['World ' .. n] = 'Quest Icon World' .. n end
+
+--- The columns with fixed widths: a family opening or closing leaves the table
+--- as wide as it was.
+local function fixedWidths(columns)
+    local widths = { name = '28%', system = '16%', note = '20%' }
+    local out = {}
+    for i, column in ipairs(columns) do
+        local width = widths[column.id]
+        out[i] = { id = column.id, head = width and ('style="width:' .. width .. '" | ' .. column.head)
+            or column.head }
+    end
+    return out
+end
+
+--- The rows in families, each family closed under a heading row that opens it.
+--- A row is `mw-collapsible mw-collapsed` with an id of its own, and the heading
+--- carries an `mw-customtoggle-` class for each of its rows, so one click opens
+--- or closes that family alone. Rows the notes add come last, as their own family.
+local function familyRows(names, data, extra, reader, title, columns)
+    local rank = {}
+    for i, one in ipairs(FAMILIES) do rank[one] = i end
+    local order, byFamily = {}, {}
+    for _, name in ipairs(names) do
+        local family = (data.bonuses[name] or {}).family or 'Other'
+        if not byFamily[family] then byFamily[family] = {}; order[#order + 1] = family end
+        table.insert(byFamily[family], row(name, data))
+    end
+    table.sort(order, function(a, b) return (rank[a] or 99) < (rank[b] or 99) end)
+    if #extra > 0 then
+        order[#order + 1] = NOTED
+        byFamily[NOTED] = extra
+    end
+    local slug = mw.uri.anchorEncode(title):gsub('[^%w_%-]', '')
+    local rows = {}
+    for at, family in ipairs(order) do
+        local toggles, lines = {}, {}
+        for n, one in ipairs(byFamily[family]) do
+            local id = slug .. '-' .. at .. '-' .. n
+            toggles[#toggles + 1] = 'mw-customtoggle-' .. id
+            local note = reader.get(title, one.key) or {}
+            local cells = {}
+            for _, column in ipairs(columns) do
+                local cell = one.cells[column.id]
+                if note[column.id] and note[column.id] ~= '' then cell = note[column.id] end
+                cells[#cells + 1] = cell or ''
+            end
+            lines[#lines + 1] = '|- class="mw-collapsible mw-collapsed" id="mw-customcollapsible-' .. id ..
+                '"\n| ' .. table.concat(cells, ' || ')
+        end
+        local icon = ICONS[family] and ('[[File:' .. ICONS[family] .. '.png|24px|link=]] ') or ''
+        rows[#rows + 1] = { raw = '|- class="' .. table.concat(toggles, ' ') .. '" style="cursor:pointer"\n' ..
+            '| colspan="' .. #columns .. '" style="background-color:var(--base-1);font-weight:bold;' ..
+            'text-align:left;padding:4px 10px" | ' .. icon .. family ..
+            ' <small style="font-weight:normal">(' .. #lines .. ') &#9662;</small>' }
+        for _, line in ipairs(lines) do rows[#rows + 1] = { raw = line } end
+    end
+    return rows
+end
+
 --- The list. Arguments: `bonuses` (names, comma-separated), `stat` (stat names,
 --- comma-separated), `part` (`flat` or `percent`), `system` and `except` (systems
---- to keep, or to leave out; comma-separated), `title`, `style` (`cards` draws cards), `notes` (a notes
---- page other than the article's own).
+--- to keep, or to leave out; comma-separated), `title`, `style` (`cards` draws cards; a table in closed
+--- families otherwise), `notes` (a notes page other than the article's own).
 function p.list(frame)
     local args = frame:getParent().args
     if not args.bonuses and not args.stat then args = frame.args end
@@ -170,20 +237,13 @@ function p.list(frame)
         end
     end
     for _, name in ipairs(split(args.bonuses)) do add(name) end
-    local rows = {}
-    for _, name in ipairs(names) do rows[#rows + 1] = row(name, data) end
     local title = args.title
     if not title or title == '' then title = args.stat or '' end
     local page = args.notes
     if not page or page == '' then
         page = 'Data:' .. mw.title.getCurrentTitle().rootText .. ' Notes'
     end
-    for _, one in ipairs(added(page, title, seen)) do rows[#rows + 1] = one end
-    -- A table by default: these lists read better as rows, and a long text
-    -- with a per-level formula takes less room in a cell than on a card.
-    local style = args.style
-    if not style or style == '' then style = 'table' end
-    if style == 'cards' then style = 'upgrade' end
+    local reader = T.notes(page)
     -- A Notes column only where a note on this list says something there.
     local columns = { { id = 'name', head = 'Name' }, { id = 'system', head = 'Category' },
         { id = 'text', head = 'Description' } }
@@ -193,9 +253,18 @@ function p.list(frame)
             break
         end
     end
-    local out = { T.draw(frame, { name = title, caption = title, form = style, notes = T.notes(page),
-        class = 'wikitable mw-collapsible',
-        columns = columns, rows = rows }) }
+    local out
+    if args.style == 'cards' then
+        local rows = {}
+        for _, name in ipairs(names) do rows[#rows + 1] = row(name, data) end
+        for _, one in ipairs(added(page, title, seen)) do rows[#rows + 1] = one end
+        out = { T.draw(frame, { name = title, caption = title, form = 'upgrade', notes = reader,
+            class = 'wikitable mw-collapsible', columns = columns, rows = rows }) }
+    else
+        out = { T.draw(frame, { name = title, caption = title, form = 'table', class = 'wikitable mw-collapsible',
+            style = 'width:100%;table-layout:fixed', columns = fixedWidths(columns),
+            rows = familyRows(names, data, added(page, title, seen), reader, title, columns) }) }
+    end
     if #also > 0 then
         out[#out + 1] = '<small>Also raised by everything that raises: ' ..
             table.concat(also, ', ') .. '.</small>'
