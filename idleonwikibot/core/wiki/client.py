@@ -31,6 +31,7 @@ from typing import Any
 from idleonwikibot.core.wiki.errors import Refused as Refused
 from idleonwikibot.core.wiki.errors import WikiError as WikiError
 from idleonwikibot.core.wiki.files_client import FileCalls, multipart
+from idleonwikibot.core.wiki.ledger import Entry, Ledger
 from idleonwikibot.core.wiki.sandbox_client import SandboxCalls
 
 #: How long a read may take. A wiki that is not answering is a reason to stop,
@@ -107,6 +108,8 @@ class Wiki(FileCalls, SandboxCalls):
     #: The rights the logged-in session holds. A bot password grants a subset
     #: of the account's rights, so a sysop's bot session may lack ``delete``.
     rights: frozenset[str] = field(default=frozenset(), repr=False)
+    #: The pages the bot made; loaded from its file when first needed.
+    ledger: Ledger | None = field(default=None, repr=False)
 
     def __post_init__(self) -> None:
         if self._opener is None:
@@ -453,8 +456,18 @@ class Wiki(FileCalls, SandboxCalls):
         if content_model:
             payload["contentmodel"] = content_model
         answer = self._call(payload, post=True)
-        if answer.get("edit", {}).get("result") != "Success":
-            raise WikiError(f"edit refused for {title}: {answer.get('edit')}")
+        result = answer.get("edit", {})
+        if result.get("result") != "Success":
+            raise WikiError(f"edit refused for {title}: {result}")
+        if "new" in result:
+            self.ledger_of_pages().record(
+                Entry(
+                    str(result.get("title", title)),
+                    int(result.get("newrevid", 0)),
+                    summary,
+                    "created by the bot",
+                )
+            )
 
 
 def _by_asked_title(
