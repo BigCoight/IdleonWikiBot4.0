@@ -94,12 +94,20 @@ def patched(live: dict[str, Any], new: dict[str, Any], lists: tuple[str, ...], a
     wrong: list[str] = []
     changed = 0
     for key in lists:
-        # `outer.inner`: the rows of each outer row's inner list, outer rows paired in order.
-        outer, _, inner = key.partition(".")
+        # `outer.inner`: the rows of each outer row's inner list, outer rows paired in
+        # order; `outer[]`: a list of lists, its lists' rows in order.
+        nested = key.endswith("[]")
+        outer, _, inner = key.removesuffix("[]").partition(".")
         old_rows, new_rows = out.get(outer) or [], new.get(outer) or []
         if len(old_rows) != len(new_rows):
             wrong.append(f"{outer}: {len(old_rows)} rows live, {len(new_rows)} new")
             continue
+        if nested:
+            if any(len(a) != len(b) for a, b in zip(old_rows, new_rows, strict=True)):
+                wrong.append(f"{key}: inner row counts differ")
+                continue
+            old_rows = [row for group in old_rows for row in group]
+            new_rows = [row for group in new_rows for row in group]
         if inner:
             pairs = [(a.get(inner) or [], b.get(inner) or []) for a, b in zip(old_rows, new_rows, strict=True)]
             if any(len(a) != len(b) for a, b in pairs):

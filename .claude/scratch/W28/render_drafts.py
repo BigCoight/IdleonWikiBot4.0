@@ -119,6 +119,16 @@ def main() -> None:
             if live.count(call) != 1:
                 raise SystemExit(f"{article} does not call {call} once")
             expanded = live.replace(call, calls)
+        # A call inside an extension tag (<tabber>) is left as written by
+        # expandtemplates: each is expanded on its own with the draft, so the
+        # sandbox page shows the draft and not the live module.
+        short = module.split(":", 1)[1]
+        for call in sorted(set(re.findall(r"\{\{#invoke:" + re.escape(short) + r"\|[^{}]*\}\}", expanded))):
+            drawn = wiki._call({"action": "expandtemplates", "formatversion": "2", "title": article, "text": call,
+                                "prop": "wikitext", "templatesandboxtitle": module,
+                                "templatesandboxtext": module_text, "templatesandboxcontentmodel": "Scribunto"},
+                               post=True)["expandtemplates"]["wikitext"]
+            expanded = expanded.replace(call, drawn)
         kept = re.sub(r"\[\[\s*Category\s*:(?!\s*" + re.escape(GADGET_CATEGORY) + r")[^\]]*\]\]", "", expanded)
         (OUT / f"{article.replace('/', ' - ')}.wiki").write_text(kept, encoding="utf-8", newline="\n")
         parsed = wiki._call({"action": "parse", "formatversion": "2", "title": article, "text": live,
