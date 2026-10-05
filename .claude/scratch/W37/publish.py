@@ -21,11 +21,14 @@ from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+#: Where the live text a draft is built on was read, for a page another change
+#: saved after `main`'s copy: the draft is rebuilt on that revision.
+REBASED = {"Module:GameTable": HERE / "Module_GameTable_102614.lua"}
 #: Title, local draft, the revision the draft is built on, edit summary.
 PAGES = [
     ("Template:GameTable/styles.css", "Template_GameTable_styles.css", 101412,
      "Five cards to a row where a table asks for five (talent tabs); a narrow five-across card wraps its head"),
-    ("Module:GameTable", "Module_GameTable.lua", 101413,
+    ("Module:GameTable", "Module_GameTable.lua", 102614,
      "across takes any count of cards per row; three draws as before"),
     ("Module:Talent", "Module_Talent.lua", 101359,
      "tab: a talent tab as cards, with values per level, max level and sources from the game, and pictures"),
@@ -49,8 +52,9 @@ def check(w: Wiki) -> list[tuple[str, str, str]]:
     for title, name, base, summary in PAGES:
         revid, user = revision(w, title)
         live = norm(w.read(title) or "")
-        main = norm(subprocess.run(["git", "show", f"main:wiki/{name}"], capture_output=True, text=True,
-                                   encoding="utf-8", cwd=ROOT, check=True).stdout)
+        main = norm(REBASED[title].read_text(encoding="utf-8")) if title in REBASED else norm(
+            subprocess.run(["git", "show", f"main:wiki/{name}"], capture_output=True, text=True,
+                           encoding="utf-8", cwd=ROOT, check=True).stdout)
         draft = (ROOT / "wiki" / name).read_text(encoding="utf-8")
         if revid != base or live != main:
             raise SystemExit(f"{title} moved: revid {revid} by {user}, built on {base}")
