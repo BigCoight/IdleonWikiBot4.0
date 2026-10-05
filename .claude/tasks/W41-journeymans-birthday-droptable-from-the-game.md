@@ -25,6 +25,10 @@ W39 left over when W39 merged.
 - **`Module:BirthdayCard`** (W30) draws the Birthday Card item's drops from the
   game's open-item code. W39 found the talent's table is read by different
   code and asked the Architect for it as Task 20; this task builds it instead.
+- **Bot Task 20's brief has the groundwork**:
+  [`tasks/done/20-read-the-birthday-talents-gift-roll-from-the-code.md`](done/20-read-the-birthday-talents-gift-roll-from-the-code.md)
+  holds the 1.22 code quote, the nine bands and the double-drop rule. Read it
+  first, and check each against the code again.
 
 ## What it builds
 
