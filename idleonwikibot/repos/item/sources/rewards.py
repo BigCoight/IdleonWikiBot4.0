@@ -318,16 +318,38 @@ def random_event_loot(item: Namer, found: Found) -> None:
 SOUL = "Soul"
 
 
-def worship(totems: WorshipTotemRepo, map_name: Namer, found: Found) -> None:
+def worship(totems: WorshipTotemRepo, map_name: Namer, item: Namer, found: Found) -> None:
     """The Soul each Worship totem battle rewards, named by the totem's map.
 
     The battle's reward is ``DropSomething("Soul" + (1 + totem), ...)``, the
     totem the map's own; how many is the battle's score and carries no
     quantity.
+
+    **A Soul is a monster too, and its drop list is the battle's.** The game
+    defines each Soul as a monster of the Soul's name whose drops are the Soul
+    at 100% (and its card); the monster routes read that list as a drop.
+    Those rows are the battle's, so they are taken over here: they become
+    `SourceKind.Worship`, named by the totem's map, chance and quantity kept,
+    and no second row is added. Runs after `drops.monster_drops`.
     """
     for totem in totems.as_list:
+        soul = f"{SOUL}{int(totem.index) + 1}"
         name, named_by = map_name(str(totem.map_index))
-        found[f"{SOUL}{int(totem.index) + 1}"].append(
+        shown = item(soul)[0]
+        monsters = {
+            one.reference
+            for one in found.get(soul, [])
+            if one.kind is SourceKind.Drop and one.origin == "MonsterDropRepo" and shown and one.name == shown
+        }
+        if monsters:
+            for sources in found.values():
+                for at, one in enumerate(sources):
+                    if one.kind is SourceKind.Drop and one.reference in monsters:
+                        sources[at] = one.model_copy(
+                            update={"kind": SourceKind.Worship, "name": name, "named_by": named_by}
+                        )
+            continue
+        found[soul].append(
             ItemSource(
                 kind=SourceKind.Worship,
                 reference=str(totem.index),

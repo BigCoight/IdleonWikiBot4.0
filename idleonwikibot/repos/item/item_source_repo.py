@@ -197,7 +197,6 @@ class ItemSourceRepo(Repository[ItemSources]):
         self._item_uses(found)
         self._random_events(found)
         self._random_event_loot(found)
-        self._worship(found)
         self._ability_drops(found)
         self._card_packs(found)
         self._obol_stacks(found)
@@ -213,6 +212,7 @@ class ItemSourceRepo(Repository[ItemSources]):
         self._fishing(found)
         self._harvests(found)
         self._trapping(found)
+        self._worship(found)
         self._forge(found)
         self._obol_combining(found)
         self._shops(found)
@@ -374,7 +374,7 @@ class ItemSourceRepo(Repository[ItemSources]):
 
     def _worship(self, found: dict[str, list[ItemSource]]) -> None:
         if self.totems is not None:
-            rewards.worship(self.totems, self._map, found)
+            rewards.worship(self.totems, self._map, self._item, found)
 
     def _ability_drops(self, found: dict[str, list[ItemSource]]) -> None:
         rewards.ability_drops(self.version.problem, self._item, found)

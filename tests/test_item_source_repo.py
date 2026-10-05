@@ -965,3 +965,22 @@ def test_a_totem_battle_rewards_the_soul_after_its_index_named_by_its_map() -> N
     repo._worship(found)
     [one] = found["Soul1"]
     assert (one.kind, one.name, one.origin) == (SourceKind.Worship, "Blunder Hills", "WorshipTotemRepo")
+
+
+def test_a_souls_own_drop_list_becomes_the_battles_named_by_the_totems_map() -> None:
+    repo = _repo()
+    repo.totems = _Rows({"0": SimpleNamespace(index=0, map_index=0)})  # type: ignore[assignment]
+    repo.names = SimpleNamespace(  # type: ignore[assignment]
+        resolved=lambda _source, key: {"Soul1": "Forest Soul"}.get(key)
+    )
+    found = _DefaultDict()
+    found["Soul1"].append(
+        ItemSource(
+            kind=SourceKind.Drop, reference="SoulCard1", name="Forest Soul",
+            named_by=SourceNamedBy.Monster, origin="MonsterDropRepo", chance=1.0,
+        )
+    )
+    repo._worship(found)
+    assert [(one.kind, one.name, one.chance) for one in found["Soul1"]] == [
+        (SourceKind.Worship, "Blunder Hills", 1.0)
+    ]
