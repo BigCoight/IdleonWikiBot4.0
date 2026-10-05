@@ -52,6 +52,9 @@ class DungeonPassiveSet(Model):
 
     source: str
     passives: list[DungeonPassive] = []
+    #: The most level the source's passives can be bought to (the
+    #: ``dungeon_passive_caps`` code fact); None on a build read before it.
+    max_level: int | None = None
 
     class Meta:
         match_on = "source"

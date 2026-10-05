@@ -51,6 +51,7 @@ from idleonwikibot.core.extract.crossover_rewards import CROSSOVER_REWARDS
 from idleonwikibot.core.extract.daily_dig import DAILY_DIG
 from idleonwikibot.core.extract.darts_rules import DARTS_RULES
 from idleonwikibot.core.extract.dialogue import DIALOGUE_LINES
+from idleonwikibot.core.extract.dungeon_passive_caps import DUNGEON_PASSIVE_CAPS
 from idleonwikibot.core.extract.dungeon_ranks import DUNGEON_RANKS
 from idleonwikibot.core.extract.early_output import is_early, normalise
 from idleonwikibot.core.extract.enemy_rules import ENEMY_RULES
@@ -276,6 +277,7 @@ FACTS: tuple[Fact, ...] = (
     BREEDING_UPGRADES,
     GAMING_LAYOUT,
     DUNGEON_RANKS,
+    DUNGEON_PASSIVE_CAPS,
     PALETTE_RULES,
     STAT_FORMULAS,
     STAR_SIGN_KEYS,
