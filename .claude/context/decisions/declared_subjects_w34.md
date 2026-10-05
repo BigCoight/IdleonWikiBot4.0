@@ -1,0 +1,97 @@
+# W34: subjects declared in Python, drawn by one generic table
+
+The read-only survey before any code is `.claude/scratch/W34/survey.md`
+(measured 2026-10-06, 1.22 and the live wiki). Answers below, given by the
+maintainer on 2026-10-06 in a question round; each shows the reasoning it was
+chosen on.
+
+## Measured
+
+- 81 live modules require `Module:GameTable` (78 call `T.draw`); 256 `T.draw`
+  calls; 5 `T.cards` boards; 585 article `#invoke`s of those modules.
+- 95 calls need only the agreed column kinds. The other 161 need one or more
+  of: a value worked out in Python (50), group heading rows (34), a list in a
+  cell (29), a text filled from other fields (29), a quantity with its item
+  (26), another template in a cell (18), Lua only (14), entries side by side
+  (12), a note used as data (12), a picture with its name (10), a text with
+  its cost lines (8), rows from the article's arguments (4).
+- 68 `Data:` notes pages, 1,891 `TableNote` calls, none setting a heading or
+  an order; 8 note templates store to Cargo.
+- Divinity's styles and offerings, declared and drawn by a draft `p.table`
+  through TemplateSandbox, render byte-identical to the live module.
+
+## Decisions
+
+1. **A value the Lua works out today is said in the declaration**: fixed words
+   and decimals as options on the kinds (`col.amount(..., decimals=3,
+   after="x")`), anything else as `value=`, a Python function of the row whose
+   result is published in the row. The rule then lives in Python, where it is
+   tested.
+2. **A cell holding two things is an option on its kind**: `quantity=` on
+   an item, `fill=` and `costs=` on a text, `name=` and `link=` on a picture.
+   Every case the survey found is one of those four shapes. No general
+   `parts` column.
+3. **A list in a cell is a kind**: `col.list(head, field, <kind>, sep=)`
+   draws any kind over a list field.
+4. **Another wiki template in a cell is one kind**: `col.template(head,
+   "ClassIcon", "{class}", size=38)`, its arguments filled from fields. No
+   kind per template.
+5. **Group heading rows and entries side by side are table options**:
+   `group=` (the field a heading follows, with the heading's text and heads)
+   and `per_row=`.
+6. **Declared rows sit beside their declaration**, in `_tables.<table>.rows`.
+   They never clash with a key an unconverted module reads, so no live page
+   draws wrong during a conversion; a subject's old keys are removed once
+   nothing reads them.
+7. **Editors do not change headings or column order from a notes page.** An
+   article picks columns and their order with `columns=`; a heading changes in
+   the subject file, the one place that says what a column is called. This
+   settles the brief's open item 6.
+8. **The 8 Cargo-stored note templates are declared as notes sources as they
+   stand**: template, Cargo table and key. Editors' syntax and the Cargo
+   readers stay; moving them onto `TableNote` would be a migration of its own
+   (NPCNote is on 73 pages, QuestNote on 48).
+9. **16 modules keep the Lua no declaration can say**, each named in its
+   module with why: Cargo and page machinery (Arcade, Bestiary, Bonuses,
+   Bosses, CardTable, Enemy, ItemTable, ItemUsedIn, QuestItems, SetTable,
+   Skilling, Spelunking), rows from the article's arguments (Alchemy
+   shopCosts, Caverns grid and drawn), editors' row templates (Farming
+   marketCalc, Summoning battles). Their other tables are declared.
+10. **The step-2 examples are Divinity, Research and Zenith Market**:
+    Divinity as agreed; Research for the board (four tables in the agreed
+    kinds and the grid); Zenith Market for a per-level table.
+11. **`wiki-preview` publishes the subject's real data page first**, then
+    writes a sandbox page holding the bare calls. With decision 6 the real
+    data page keeps every key the live module reads, so publishing it first
+    changes no live render. (Overrules the recommendation of draft data in
+    user space.)
+12. **A subject with no generic table is still a `Subject`**, discovered like
+    the rest and publishing through its own `publish()`: Area, Companion,
+    Glyphs, Item, ItemExtras, ItemRecipe, ItemSource, ItemUses, NPC,
+    NPCDialogue, Quest, Talent, TalentTab, Trapping, Worlds.
+13. **The subjects move to `idleonwikibot/subjects/` in step 3**, as one
+    rename with the conversion, after the three examples are agreed.
+14. **The picture check runs in the commands, not in pytest**: `new-subject`,
+    `wiki-preview` and `wiki-data` ask `api.php` for every declared picture
+    and stop listing the missing ones for upload. The generated test stays
+    offline and checks every declared column has a value on the current build.
+15. **The column kinds' Lua lives in `Module:GameTable`** beside `T.draw` and
+    `p.table`: a contributor adding a kind edits one module.
+16. **Picture file names are worked out in Python** and published in each row,
+    so the bot can check each file exists before publishing, and a rule may be
+    any Python function.
+17. **Game text is split as today**: Python replaces the underscores; Lua's
+    `T.text` draws `@` breaks, marks and glyphs.
+18. **`Module:Autolink` is opt-in per column** (`autolink=True`), so a
+    converted page renders as it did; turning it on is a listed render change.
+19. **A notes page defaults to `Data:<Subject> Notes`**; an existing page
+    with another spelling keeps its title, named in the declaration. No page
+    moves.
+20. **A declared table states its caption in Python**; its
+    `Module:GameTable/titles.json` entry is removed when it converts. An
+    article's `caption=` still stands over it.
+21. **`col.number` writes plain digits**; `commas=True` writes an exact price
+    in full with separators, as the guide's Numbers section asks.
+22. **Captions and column ids of a converted table are the live ones**
+    ("Styles", "Sacrifice Costs"; `id="level"`), so the render and every
+    notes line naming a column keep working.
