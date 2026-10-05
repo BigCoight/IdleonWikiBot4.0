@@ -1,0 +1,173 @@
+"""``Module:RoyalGuardian/data.json``: the Royal Statues, the Orblet Shop, Statue Flairs and outposts.
+
+Four tables from the Royal Guardian's repositories:
+
+- **statues**: `RoyalStatueRepo`, the game's placeholders left out (a statue
+  whose text is a bare number is one the game has not written). The game's
+  text keeps its marks: ``}`` is the statue's multiplier, ``1 + bonus/100``
+  with the bonus growing from level 1, published as its curve in the level.
+- **orblets**: `OrbletMarketUpgradeRepo` with its prices (`OrbletMarketPriceRepo`)
+  and, on Glorification's row, what a purchase takes and the texts the shop
+  shows in its place (`OrbletGlorificationRepo`). ``costFormula`` is the
+  price at level ``L`` in the calculator gadget's language, checked against
+  every price the game's rule gives before it is published.
+- **flairs**: `StatueFlairRepo`, named by the statue's item.
+- **outposts**: `RoyalOutpostRepo`, with each map's name and world from
+  `MapRepo`.
+"""
+
+from __future__ import annotations
+
+import json
+from typing import Any
+
+from idleonwikibot.core.wiki.cost_formula import at, floored_below, number
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage, curve
+from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.item.statue_flair_repo import StatueFlairRepo
+from idleonwikibot.repos.item.statue_repo import StatueRepo
+from idleonwikibot.repos.misc.map_repo import MapRepo
+from idleonwikibot.repos.world7.orblet_glorification_repo import OrbletGlorificationRepo
+from idleonwikibot.repos.world7.orblet_market_price_repo import OrbletMarketPriceRepo
+from idleonwikibot.repos.world7.orblet_market_upgrade_repo import OrbletMarketUpgradeRepo
+from idleonwikibot.repos.world7.royal_outpost_repo import RoyalOutpostRepo
+from idleonwikibot.repos.world7.royal_statue_repo import RoyalStatueRepo
+
+#: Where the Orblet Shop's rule stops flooring its price.
+FLOORED_BELOW = 1e6
+
+
+def said(text: object) -> str:
+    """The game's text with its underscores made spaces."""
+    raw = text.raw if isinstance(text, GameText) else str(text)
+    return raw.replace("_", " ")
+
+
+def _statues(source: Source) -> list[dict[str, Any]]:
+    return [
+        {
+            "index": one.index,
+            "name": one.name,
+            "text": said(one.description),
+            "curve": _multiplier(float(one.base_bonus), float(one.bonus_per_level)),
+            "restoreItem": source.item_name(one.restore_item),
+            "restoreChance": one.restore_chance,
+            "enchantItem": source.item_name(one.enchant_item),
+            "enchantChance": one.enchant_chance,
+            "enchantRule": one.enchant_rule,
+            "itemsPerTry": one.items_per_try,
+        }
+        for one in source.repo(RoyalStatueRepo).as_list
+        if not one.placeholder
+    ]
+
+
+def _multiplier(base: float, per: float) -> dict[str, Any]:
+    """The statue's ``}``, ``1 + (base + per · (level − 1)) / 100``, as a curve in the level."""
+    return curve("add", per=round(per / 100, 10), base=round(1 + (base - per) / 100, 10))
+
+
+def _cost_formula(base: float, scale: float, prices: list[float]) -> str:
+    """``L + base × scale^L``, floored below a million, checked against the game's prices.
+
+    Raises:
+        ValueError: If the formula misses a price the game's rule gives.
+    """
+    formula = floored_below(f"L + {number(base)} * pow({number(scale)}, L)", FLOORED_BELOW)
+    for level, price in enumerate(prices):
+        if abs(at(formula, level) - float(price)) > 1e-6 * max(1.0, abs(float(price))):
+            raise ValueError(f"the price formula gives {at(formula, level)} at level {level}; the game {price}")
+    return formula
+
+
+def _orblets(source: Source) -> list[dict[str, Any]]:
+    prices = source.repo(OrbletMarketPriceRepo).by_key
+    glory = {one.position: one for one in source.repo(OrbletGlorificationRepo).as_list}
+    out = []
+    for position, one in enumerate(source.repo(OrbletMarketUpgradeRepo).as_list):
+        priced = prices.get(str(one.name))
+        levels = [float(price) for price in priced.prices] if priced else []
+        row: dict[str, Any] = {
+            "name": said(one.name),
+            "text": said(one.description),
+            "perLevel": one.bonus_per_level,
+            "maxLevel": one.max_level,
+            "firstCost": levels[0] if levels else None,
+            "costToMax": sum(levels) if levels else None,
+            "costFormula": _cost_formula(float(one.base_cost), float(one.cost_scaling), levels) if levels else None,
+        }
+        glorified = glory.get(position)
+        if glorified is not None:
+            row.update({
+                "glorification": {
+                    "price": glorified.price,
+                    "shownPrice": glorified.shown_price,
+                    "chance": glorified.chance,
+                    "offer": said(glorified.offer),
+                    "glorified": said(glorified.glorified),
+                    "noOutpost": said(glorified.no_outpost),
+                },
+                "firstCost": None, "costToMax": None, "costFormula": None,
+            })
+        out.append(row)
+    return out
+
+
+def _flairs(source: Source) -> dict[str, Any]:
+    flairs = source.repo(StatueFlairRepo).as_list
+    statues = _statue_items(source)
+    return {
+        "unlockedBy": flairs[0].unlocked_by if flairs else None,
+        "multis": [tier.exp_multi for tier in flairs[0].tiers] if flairs else [],
+        "rows": [
+            {
+                "statue": statues.get(one.statue, f"Statue {one.statue + 1}"),
+                "marble": source.item_name(one.marble),
+                "costs": [tier.cost for tier in one.tiers],
+            }
+            for one in flairs
+        ],
+    }
+
+
+def _statue_items(source: Source) -> dict[int, str]:
+    """Each statue's item name, by the statue's number: the item that carries that statue's row."""
+    numbers = {one.model_dump_json(): at for at, one in enumerate(source.repo(StatueRepo).as_list)}
+    found: dict[int, str] = {}
+    for key, one in source.repo(ItemRepo).items():
+        statue = getattr(one.specific, "statue_data", None)
+        if statue is not None and statue.model_dump_json() in numbers:
+            found.setdefault(numbers[statue.model_dump_json()], source.item_name(key))
+    return found
+
+
+def _outposts(source: Source) -> list[dict[str, Any]]:
+    maps = {int(one.id): one for one in source.repo(MapRepo).as_list}
+    out = []
+    for one in source.repo(RoyalOutpostRepo).as_list:
+        place = maps.get(one.map_id)
+        out.append({
+            "map": said(place.name) if place and str(place.name) else one.map,
+            "world": place.world if place else None,
+            "kills": one.kills,
+        })
+    return out
+
+
+def royal_guardian_data(source: Source, version: str) -> DataPage:
+    """The Royal Guardian's statues, shop, flairs and outposts."""
+    payload = {
+        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
+        "statues": _statues(source),
+        "orblets": _orblets(source),
+        "flairs": _flairs(source),
+        "outposts": _outposts(source),
+    }
+    return DataPage(
+        title="Module:RoyalGuardian/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="RoyalGuardian-data.json",
+    )

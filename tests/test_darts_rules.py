@@ -7,9 +7,12 @@ hand from the code's constants.
 
 from __future__ import annotations
 
+import json
 import math
 from collections.abc import Callable
 
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects import minigames
 from idleonwikibot.repos.misc.darts_ring_repo import DartsRingRepo
 from idleonwikibot.repos.misc.darts_streak_repo import DartsStreakRepo
 from idleonwikibot.repos.misc.darts_wind_repo import DartsWindRepo
@@ -40,3 +43,11 @@ def test_bullseye_streaks_pay_lives_points_and_the_trophy(extracted: Callable[[s
     assert [(one.every, one.lives, one.points, one.items) for one in streaks] == [
         (3, 1, 5, []), (9, 2, 20, ["Trophy24"]),
     ]
+
+
+def test_the_minigames_page_shows_the_wind_at_its_named_counts(extracted: Callable[[str], Version]) -> None:
+    page = json.loads(minigames.minigames_data(Source.for_version(extracted("1.22")), "1.22").text)["dartsPlay"]
+    assert [one["hits"] for one in page["wind"]] == [*range(6, 61, 6), 90, 120, 180, 240, 300]
+    assert (page["windEvery"], page["newWindChance"]) == (6, 0.6)
+    assert page["rings"][1] == {"ring": 2, "points": 2, "missesAfterHits": 26}
+    assert page["streaks"][1]["items"] == ["Nine Dart Finish"]

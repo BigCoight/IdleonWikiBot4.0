@@ -12,7 +12,7 @@
 #           names a statue by its glyph, so an entry whose glyph the code no
 #           longer draws names nothing, and a drawn glyph with no entry leaves
 #           its statue unnamed and is listed as a problem.
-#   name    the name as the picture spells it.
+#   name    the name as the picture spells it; "" for a blank picture.
 #
 # EVIDENCE for a new entry: the build, the font, and the glyph's rectangle on
 # the font's sheet (`_fonts.json`), cut out and read.
@@ -49,3 +49,8 @@ name = "Odin the Shrouded"
 [[statue]]
 glyph = "残"
 name = "Neptune the Unforgiving"
+
+# The eighth picture is blank: the statue has no name drawn yet.
+[[statue]]
+glyph = "歳"
+name = ""

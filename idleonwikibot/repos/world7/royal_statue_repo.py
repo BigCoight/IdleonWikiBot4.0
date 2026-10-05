@@ -34,7 +34,7 @@ class RoyalStatueRepo(Repository[RoyalStatue]):
     The odds are `RoyalG("StatueUpgOdds", t)` run at level 0 (a restore) and
     level 1 (an enchant). A statue's name is the picture the screen draws it as,
     read by a person into ``overrides/names/royal_statue_names.toml``; a glyph
-    the file does not name is a problem, and the statue keeps no name.
+    the file does not list is a problem, and one it lists as blank names no one.
     """
 
     sections = ("Research", FACTS)
@@ -65,7 +65,7 @@ class RoyalStatueRepo(Repository[RoyalStatue]):
                     base_bonus=base_bonus,
                     bonus_per_level=bonus_per_level,
                     placeholder=str(description).strip().isdigit(),
-                    name=names.get(glyph) if glyph else None,
+                    name=(names.get(glyph) or None) if glyph else None,
                     restore_item=f"{screen['restore_prefix']}{index}",
                     restore_chance=_odds(rules["StatueUpgOdds"], index, 0),
                     enchant_item=str(screen["enchant_item"]),

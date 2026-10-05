@@ -8,10 +8,15 @@ statue EXP; an Orblet price ``L + base · scale^L``, floored.
 
 from __future__ import annotations
 
+import json
 from collections.abc import Callable
+from typing import Any
 
 import pytest
 
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects import birthday_card, royal_guardian
+from idleonwikibot.core.wiki.subjects.royal_armory import royal_armory_rows
 from idleonwikibot.repos.item.birthday_card_repo import BirthdayCardRepo
 from idleonwikibot.repos.item.statue_flair_repo import StatueFlairRepo
 from idleonwikibot.repos.version import Version
@@ -92,3 +97,47 @@ def test_the_birthday_card_drops_a_hat_recipe_or_a_spore_cap(extracted: Callable
         ("EquipmentHats21", "SmithingRecipes1", None), (None, "Grasslands1", 1),
     ]
     assert [one.chance for one in drops] == pytest.approx([1 / 75, 74 / 75])
+
+
+def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
+    result: dict[str, Any] = json.loads(builder(Source.for_version(version), "1.22").text)
+    return result
+
+
+def test_the_royal_guardian_page_leaves_out_unwritten_statues(extracted: Callable[[str], Version]) -> None:
+    page = _page(royal_guardian.royal_guardian_data, extracted("1.22"))
+    assert [one["name"] for one in page["statues"]] == [
+        "Heracles the Mighty", "Plutus the Prosperous", "Ymir the Frostborne", "Minerva the Resolute",
+    ]
+    # `}` at level 1 is 1 + 200/100: a curve of 2.85 + 0.15 a level.
+    assert page["statues"][0]["curve"] == {"kind": "add", "per": 0.15, "base": 2.85}
+    assert page["statues"][0]["restoreItem"] == "Leafy Marble"
+
+
+def test_glorification_is_priced_as_a_purchase_takes_it(extracted: Callable[[str], Version]) -> None:
+    orblets = _page(royal_guardian.royal_guardian_data, extracted("1.22"))["orblets"]
+    glory = next(one for one in orblets if one.get("glorification"))
+    assert (glory["glorification"]["price"], glory["glorification"]["shownPrice"]) == (32, 25)
+    # No level price: the level never rises past the one the purchase sets.
+    assert glory["costFormula"] is None
+    assert all(one["costFormula"] for one in orblets if not one.get("glorification"))
+
+
+def test_flairs_and_outposts_are_named_for_the_reader(extracted: Callable[[str], Version]) -> None:
+    page = _page(royal_guardian.royal_guardian_data, extracted("1.22"))
+    assert page["flairs"]["multis"] == [7, 15, 25]
+    assert page["flairs"]["rows"][0] == {"statue": "Power Statue", "marble": "Leafy Marble", "costs": [10, 50, 250]}
+    assert page["outposts"][0] == {"map": "Spore Meadows", "world": "Blunder Hills", "kills": pytest.approx(156.394, abs=1e-3)}
+
+
+def test_the_command_rank_card_carries_its_units(extracted: Callable[[str], Version]) -> None:
+    rows = royal_armory_rows(Source.for_version(extracted("1.22")))
+    command = [one for one in rows if one.get("commandRanks")]
+    assert [one["row"] for one in command] == [73]
+    ranks = command[0]["commandRanks"]
+    assert (ranks["cycle"], ranks["glorifiedAdds"], len(ranks["ranks"])) == (4, "Worker", 8)
+
+
+def test_the_birthday_card_page_names_the_recipe_by_its_item(extracted: Callable[[str], Version]) -> None:
+    drops = _page(birthday_card.birthday_card_data, extracted("1.22"))["drops"]
+    assert [(one["item"], one["recipe"]) for one in drops] == [("Birthday Hat", True), ("Spore Cap", False)]
