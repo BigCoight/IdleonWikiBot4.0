@@ -620,3 +620,12 @@ known = """The text is drawn in font 472, where character 29401 (狙) is a 14x14
 sparkle. It is the sixth of the eight cell-special texts the cell panel splits on `,`. No
 other text in the bundle uses the character, and nothing on the panel names the sparkle."""
 underived = "the glyph is a picture with no name, and no text says what it counts"
+
+[[question]]
+about = "OrbletMarket[4] (GLORIFICATION), Thingies(\"OrbletMarketCost\", 4), RoyalG[23][4]"
+ask = "Is Glorification meant to cost 25 Orblets the first time, as the shop shows, or 32 every time, as the purchase takes?"
+known = """The shop prints `OrbletMarketCost(4)`, which is `L + 25*1.25^L`: 25 at level 0. The purchase
+checks the Orblets against that 25, then sets `RoyalG[23][4] = 1` and only then removes
+`OrbletMarketCost(4)`, which at level 1 is 32. The level is set to 1 rather than raised, so every
+later purchase also costs 32, and the first takes 32 from a player the check allowed with 25."""
+underived = "the code is unambiguous; which price is the intended one is a question of intent"
