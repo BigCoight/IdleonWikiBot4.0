@@ -31,7 +31,11 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.common.component import Component
 from idleonwikibot.models.enums.component_kind import ComponentKind
 from idleonwikibot.models.enums.exp_type import ExpType
-from idleonwikibot.models.npc.dialogue import DialogueLine, Quest
+from idleonwikibot.models.npc.dialogue import (
+    DialogueLine,
+    NpcCustomRequirement,
+    Quest,
+)
 from idleonwikibot.models.npc.npc import Npc
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 
@@ -118,13 +122,33 @@ def _talent_index(part: Component) -> int:
     return int(packed[1 : width + 1] or 0)
 
 
+#: The sign for each comparison word a `Custom` quest's condition carries. The
+#: game checks `GreaterEqual` as `QuestStatus >= target` and `LesserEqual` as
+#: `<=`; any other word fails the check.
+COMPARISONS = {"GreaterEqual": "≥", "LesserEqual": "≤"}
+
+
+def _condition(one: NpcCustomRequirement, source: Source) -> str:
+    """One condition, with the comparison the game makes.
+
+    A word the game does not check is reported and written as it stands, so it
+    shows on the page rather than passing as a sign.
+    """
+    sign = COMPARISONS.get(one.comparison)
+    if sign is None:
+        source.version.problem(
+            f"Quest condition {one.description!r} compares with "
+            f"{one.comparison!r}, which is not one the game checks"
+        )
+        sign = one.comparison
+    return f"{one.description} {sign} {one.target}"
+
+
 def _requirements(quest: Quest, source: Source) -> str:
     """What the quest asks for: items, or conditions, never both."""
     if quest.item_requirements:
         return ", ".join(component(one, source) for one in quest.item_requirements)
-    return ", ".join(
-        f"{one.description} > {one.target}" for one in quest.custom_requirements
-    )
+    return ", ".join(_condition(one, source) for one in quest.custom_requirements)
 
 
 def quest_row(quest: Quest, prose: Prose, source: Source) -> str:
