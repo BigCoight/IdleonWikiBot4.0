@@ -16,6 +16,9 @@ class GoldenFoodData(Model):
 
     effect: str
     amount: Numeric
+    #: The game's key for the bonus (`MiningEff`), the consumable's `Effect`:
+    #: `GoldFoodBonuses("MiningEff")` totals the golden foods that carry it.
+    key: str = ""
 
     def render(self) -> str:
         return f"{self.amount:g}x {self.effect}"
@@ -39,7 +42,7 @@ class GoldenFoodItem(DescItem):
             **BaseItem.from_definition(definition).model_dump(),
             description=cls.describe(definition),
             golden_food_data=GoldenFoodData(
-                effect=cls.effect_of(definition), amount=block.amount
+                effect=cls.effect_of(definition), amount=block.amount, key=block.effect
             ),
         )
 

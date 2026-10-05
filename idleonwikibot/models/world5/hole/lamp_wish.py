@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+from typing import ClassVar
+
 from idleonwikibot.models.base import Model, column
+from idleonwikibot.models.common.level_curve import LevelCurve
 from idleonwikibot.models.types import DisplayText, Numeric
 
 
@@ -18,6 +21,20 @@ class LampWish(Model):
     #: Unread: nothing in the game reads column 3, which is `0` or `1`.
     unread_column_3: Numeric = column(3, asked=True)
     desc: DisplayText = column(4)
+
+    #: ``LampBonuses(t, i)``: group ``t``'s ``i``-th value, so much per level of
+    #: wish ``min(11, 4 + 2t)`` (``Holes[21][min(11, 4 + 2t)]``).
+    BONUSES: ClassVar[str] = "25,10,8;15,40,10;20,35,12;5,1,1;2,2,2"
+    #: The Infinite Resources wish (``LampBonuses(99)``) gives ``25 * level``
+    #: hundredths; its second mark is a quarter of the first.
+    INFINITE_WISH: ClassVar[int] = 7
+    INFINITE_PER_LEVEL: ClassVar[float] = 0.25
+    #: The marks a wish's text writes its bonuses with, in the order of its values.
+    MARKS: ClassVar[tuple[str, ...]] = ("{}~", "#$")
+
+    #: Each mark of the text as a curve of the wish's level, from the values
+    #: above; set by the repository, empty for a wish that grants none.
+    mark_curves: dict[str, LevelCurve] = {}
 
     class Meta:
         width = 5

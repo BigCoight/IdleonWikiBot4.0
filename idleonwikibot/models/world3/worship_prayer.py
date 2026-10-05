@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model, column
+from idleonwikibot.models.base import column
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
-class WorshipPrayer(Model):
+class WorshipPrayer(BonusCurved):
     """One prayer: a bonus paid for with a matching curse.
 
     Two fields are *looked up* from column 8 rather than taken from it -- the
@@ -45,3 +46,16 @@ class WorshipPrayer(Model):
 
     def render(self) -> str:
         return self.name
+
+    #: The curse at each level, grown the same way over its own base.
+    curse_curve: LevelCurve | None = None
+
+    def own_curve(self) -> LevelCurve | None:
+        """``round(PrayerInfo[i][3] × max(1, 1 + (level − 1)/10))`` (``prayersReal``)."""
+        return LevelCurve.per_level(self.base_quantity / 10, self.base_quantity * 0.9)
+
+    def other_curves(self) -> dict[str, LevelCurve | None]:
+        """The curves of the row's other marks, by field."""
+        return {
+            "curse_curve": LevelCurve.per_level(self.curse_quantity_per_level / 10, self.curse_quantity_per_level * 0.9),
+        }

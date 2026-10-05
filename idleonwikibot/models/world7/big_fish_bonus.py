@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model, column
+from typing import ClassVar
+
+from idleonwikibot.models.base import column
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import DisplayText, Numeric
 
 
-class BigFishBonus(Model):
+class BigFishBonus(BonusCurved):
     """One Big Fish bonus.
 
     These do not live in a section of their own. They are entry 18 of the ragged
@@ -29,3 +32,10 @@ class BigFishBonus(Model):
 
     def render(self) -> str:
         return self.name
+
+    #: The level a piece of advice gives half its max at (``100 + level``).
+    HALF: ClassVar[int] = 100
+
+    def own_curve(self) -> LevelCurve | None:
+        """``max × level ÷ (100 + level)`` (``Spelunk("BigFishBonuses")``)."""
+        return LevelCurve.decayed(self.max_bonus, self.HALF)

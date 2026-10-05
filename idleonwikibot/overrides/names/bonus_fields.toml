@@ -1038,6 +1038,24 @@ reason = "what the god grants to the character linked to it"
 
 [[field]]
 repository = "DivinityGodRepo"
+path = "grantedMajor"
+verdict = "Effect"
+shape = "prose"
+rows = 10
+marked = 1
+reason = "what the god grants to the character linked to it: the major bonus of the row its bonus index names"
+
+[[field]]
+repository = "DivinityGodRepo"
+path = "grantedPassive"
+verdict = "Effect"
+shape = "prose"
+rows = 10
+marked = 9
+reason = "what the god grants passively: the passive bonus of the row its bonus index names"
+
+[[field]]
+repository = "DivinityGodRepo"
 path = "passiveBonus"
 verdict = "Effect"
 shape = "prose"

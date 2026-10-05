@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
-class PoppyBonus(Model):
+class PoppyBonus(BonusCurved):
     """A bonus of Poppy's, as the side panel of her screen labels it.
 
     ``Owlz`` rows 10 to 16, column 4. **That column is not the upgrade's own in
@@ -28,3 +28,7 @@ class PoppyBonus(Model):
 
     def render(self) -> str:
         return str(self.bonus)
+
+    def own_curve(self) -> LevelCurve | None:
+        """The bonus is the level times this."""
+        return LevelCurve.per_level(self.amount)

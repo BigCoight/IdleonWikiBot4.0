@@ -61,3 +61,17 @@ def test_divinity_offerings_and_styles(extracted: Callable[[str], Version]) -> N
 def test_divinity_styles_open_at_the_games_levels(extracted: Callable[[str], Version]) -> None:
     styles = _page(divinity.divinity_data, extracted("1.22"))["styles"]
     assert [one["level"] for one in styles] == [0, 5, 10, 15, 25, 40, 60, 80]
+
+
+def test_divinity_gods_grant_what_their_bonus_index_names(extracted: Callable[[str], Version]) -> None:
+    gods = {one["name"]: one for one in _page(divinity.divinity_data, extracted("1.22"))["gods"]}
+    # Arctis grants the Lab link written on Nobisect's row, and Flutterbis the
+    # skill EXP written on Arctis's (GodsInfo[g][13]).
+    assert gods["Arctis"]["major"].startswith("This character is always active within the Lab Mainframe")
+    assert gods["Flutterbis"]["passive"] == "+{% skill exp"
+    assert gods["Flutterbis"]["passiveCurve"] == {"kind": "decay", "x1": 150, "x2": 60}
+    # A blessing is priced base × increment^level in its god's currency, up to level 100:
+    # Arctis's every level to 100 is 10 × (1.15^100 − 1) ÷ 0.15 Treasure.
+    arctis = gods["Arctis"]
+    assert (arctis["currency"], arctis["blessingMax"], round(arctis["totalCost"])) == ("Treasure", 100, 78287497)
+    assert [gods[name]["currency"] for name in ("Snehebatu", "Harriep", "Omniphau")] == ["Bits", "Coins", "Atoms"]

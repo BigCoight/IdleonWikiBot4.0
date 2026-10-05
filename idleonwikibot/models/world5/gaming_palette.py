@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model, column
+from idleonwikibot.models.base import column
+from idleonwikibot.models.common.level_curve import BonusCurved
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
-class GamingPalette(Model):
+class GamingPalette(BonusCurved):
     """One row of the game's GamingPalette data."""
 
     red: Count = column(0)

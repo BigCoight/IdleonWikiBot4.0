@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model, column
+from idleonwikibot.models.base import column
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, MaybeNumeric, Numeric
 
 
-class SneakingUpgrade(Model):
+class SneakingUpgrade(BonusCurved):
     """One ninja knowledge upgrade.
 
     Source row, twelve columns. The first four are its box on screen::
@@ -40,3 +41,7 @@ class SneakingUpgrade(Model):
 
     def render(self) -> str:
         return self.name
+
+    def own_curve(self) -> LevelCurve | None:
+        """``level × NinjaUpg[t][5]``."""
+        return LevelCurve.per_level(self.bonus_per_level)

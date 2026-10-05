@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model, column
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.enums.ninja_item_kind import NinjaItemKind
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
@@ -97,7 +98,7 @@ class SneakingHandItem(SneakingItem):
     equipped_value: str = column(4, asked=True)
 
 
-class SneakingCharm(SneakingItem):
+class SneakingCharm(SneakingItem, BonusCurved):
     """A charm: a base value, and a per-level term the stat rule adds to it."""
 
     #: The charm's own number, the one in its key (`NjTr{n}`); bonuses are gathered by
@@ -108,6 +109,11 @@ class SneakingCharm(SneakingItem):
     bonus: DisplayText = column(4)
     #: Multiplied by the charm's level and added to :attr:`base_value`.
     growth: Numeric = column(5)
+
+    def own_curve(self) -> LevelCurve | None:
+        """``min(base + growth × level ÷ (50 + level), growth) + growth × level ÷
+        (900 + level)`` (``Ninja("ItemStat")`` for a charm)."""
+        return LevelCurve(kind="charm", x1=float(self.base_value), x2=float(self.growth))
 
 
 class SneakingPristineCharm(SneakingItem):
@@ -127,7 +133,7 @@ class SneakingPristineCharm(SneakingItem):
     bonus: DisplayText = column(5)
 
 
-class SneakingGemstone(SneakingItem):
+class SneakingGemstone(SneakingItem, BonusCurved):
     """A gemstone, whose bonus rises towards a ceiling with the count owned."""
 
     #: The hue of the sparkles drawn when the gemstone is used.

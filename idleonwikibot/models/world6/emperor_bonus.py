@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
-class EmperorBonus(Model):
+class EmperorBonus(BonusCurved):
     """A bonus the Emperor grants, and every position that grants it.
 
     The section is three parallel lists rather than a table of rows: the first
@@ -38,3 +38,7 @@ class EmperorBonus(Model):
 
     def render(self) -> str:
         return f"{self.id}: {self.bonus} ({self.value})"
+
+    def own_curve(self) -> LevelCurve | None:
+        """This much each time the bonus is awarded (``Thingies("EmperorBon")``)."""
+        return LevelCurve.per_level(self.value)

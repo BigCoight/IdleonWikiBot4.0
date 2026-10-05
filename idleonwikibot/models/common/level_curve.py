@@ -28,8 +28,10 @@ from __future__ import annotations
 
 import math
 from collections.abc import Callable
+from typing import Any
 
 from idleonwikibot.models.base import Model
+from idleonwikibot.models.formula import evaluate
 
 #: The levels a fill is run at. Level 0 gives the base; 1 to 3 show a step.
 LEVELS = (0, 1, 2, 3, 100, 200, 700)
@@ -45,10 +47,22 @@ class LevelCurve(Model):
     """A number the game computes from a level, as the curve it lies on.
 
     ``kind`` is ``constant`` (``base`` at every level), ``add`` (``base`` plus
-    ``per`` a level), ``cheaper`` (``100 * (1 - 1 / (1 + per * level / 100))``)
-    ``ceil`` (``per * ceil(level / every)``), ``double``
-    (``per * level * 2^floor(level / every)``), ``decay``
-    (``base + x1 * level / (x2 + level)``) or ``power`` (``per^level``).
+    ``per`` a level; the game's ``reduce`` is ``add`` with a negative ``per``),
+    ``cheaper`` (``100 * (1 - 1 / (1 + per * level / 100))``), ``ceil``
+    (``per * ceil(level / every)``), ``double`` (``per * level * 2^floor(level
+    / every)``), ``decay`` (``base + x1 * level / (x2 + level)``), ``power``
+    (``per^level``), or one of the game's own scalings: ``decayMulti`` (``1 +
+    x1 * level / (x2 + level)``), ``intervalAdd`` (``x1 + floor(level / x2)``),
+    ``addDecay`` (``per`` a level, slowing past level 50,000), ``addRising``
+    (the game's ``add`` with an ``x2``: ``x1 * level + x2 * level * (level + 1)
+    / 2``) and ``charm`` (a Sneaking charm's ``ItemStat``: ``min(x1 + x2 *
+    level / (50 + level), x2) + x2 * level / (900 + level)``).
+
+    A repository holds a bonus's curve as one of these (``bonus_curve``), built
+    from the game's formula columns, so every page reads the same curve.
+
+    ``round`` is ``down`` where the game floors the value (a shrine's
+    ``floor((level - 1) * increment + base)``).
     """
 
     kind: str
@@ -57,9 +71,24 @@ class LevelCurve(Model):
     every: float = 0
     x1: float = 0
     x2: float = 0
+    round: str = ""
 
     def at(self, level: float) -> float:
-        """The curve's value at ``level``."""
+        """The curve's value at ``level``, floored where the game floors it."""
+        value = self._unrounded(level)
+        return float(math.floor(value)) if self.round == "down" else value
+
+    def _unrounded(self, level: float) -> float:
+        if self.kind == "intervalAdd":
+            return evaluate("intervalAdd", self.x1, self.x2, level)
+        if self.kind == "decayMulti":
+            return evaluate("decayMulti", self.x1, self.x2, level)
+        if self.kind == "addDecay":
+            return evaluate("addDECAY", self.per, 0, level)
+        if self.kind == "addRising":
+            return evaluate("add", self.x1, self.x2, level)
+        if self.kind == "charm":
+            return min(self.x1 + self.x2 * level / (50 + level), self.x2) + self.x2 * level / (900 + level)
         if self.kind == "cheaper":
             return 100 * (1 - 1 / (1 + self.per * level / 100))
         if self.kind == "ceil":
@@ -74,6 +103,81 @@ class LevelCurve(Model):
 
     def render(self) -> str:
         return f"{self.kind}: base {self.base:g}, {self.per:g} per level"
+
+    @classmethod
+    def per_level(cls, per: float | None, base: float = 0) -> LevelCurve | None:
+        """``base`` plus ``per`` a level; None where nothing is gained a level."""
+        if per is None or float(per) == 0:
+            return None
+        return cls(kind="add", per=float(per), base=float(base))
+
+    @classmethod
+    def decayed(cls, x1: float | None, x2: float, base: float = 0) -> LevelCurve | None:
+        """``base + x1 * level / (x2 + level)``; None where there is no ``x1``."""
+        if x1 is None or float(x1) == 0:
+            return None
+        return cls(kind="decay", x1=float(x1), x2=float(x2), base=float(base))
+
+    @classmethod
+    def of(cls, scaling: Any) -> LevelCurve | None:
+        """A :class:`~idleonwikibot.models.common.scaling.Scaling` as a curve, or None."""
+        if scaling is None:
+            return None
+        return cls.of_scaling(str(scaling.func), scaling.x1, scaling.x2)
+
+    @classmethod
+    def of_scaling(cls, func: str, x1: float | None, x2: float | None) -> LevelCurve | None:
+        """One of the game's scalings (``ArbitraryCode5Inputs``) as a curve, or
+        None for a function that is not a curve of the level (``txt``, ``_``)."""
+        if x1 is None:
+            return None
+        a, b = float(x1), float(x2 or 0)
+        if func == "add":
+            return cls(kind="addRising", x1=a, x2=b) if b else cls.per_level(a)
+        if func == "addDECAY":
+            return cls(kind="addDecay", per=a)
+        if func == "decay":
+            return cls.decayed(a, b)
+        if func == "decayMulti":
+            return cls(kind="decayMulti", x1=a, x2=b)
+        if func == "bigBase":
+            return cls(kind="add", base=a, per=b)
+        if func == "intervalAdd" and b:
+            return cls(kind="intervalAdd", x1=a, x2=b)
+        if func == "reduce":
+            return cls(kind="add", base=a, per=-b)
+        return None
+
+
+class BonusCurved(Model):
+    """A row whose bonus grows with a level, and the curve it grows along.
+
+    ``bonus_curve`` is built from the row's own columns once it is made
+    (:meth:`own_curve`, which each model says), or set by the repository where
+    the curve needs another table (a rule's constant, a fill repository). Every
+    page that draws the bonus reads this one field.
+    """
+
+    #: What the bonus is at each level, as the game computes it; None where it
+    #: does not grow with a level.
+    bonus_curve: LevelCurve | None = None
+
+    def model_post_init(self, context: Any, /) -> None:
+        super().model_post_init(context)
+        if self.bonus_curve is None:
+            self.bonus_curve = self.own_curve()
+        for key, made in self.other_curves().items():
+            if getattr(self, key) is None:
+                setattr(self, key, made)
+
+    def own_curve(self) -> LevelCurve | None:
+        """The curve the row's own columns give; None where they give none."""
+        return None
+
+    def other_curves(self) -> dict[str, LevelCurve | None]:
+        """The curves of the row's other marks (a talent's ``}``, a prayer's
+        curse), by the field each is held in."""
+        return {}
 
 
 def _snap(value: float, figures: int = 10) -> float:

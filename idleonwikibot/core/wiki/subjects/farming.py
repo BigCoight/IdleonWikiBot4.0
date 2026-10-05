@@ -31,7 +31,12 @@ from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import floored_below, geometric
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.subjects.shared import (
+    JSON_MODEL,
+    NOTICE,
+    DataPage,
+    fitted_curve,
+)
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.world6.exotic_market_upgrade_repo import ExoticMarketUpgradeRepo
 from idleonwikibot.repos.world6.farming_crop_repo import FarmingCropRepo
@@ -115,6 +120,7 @@ def farming_data(source: Source, version: str) -> DataPage:
                 "text": said(one.description),
                 "curveMost": one.curve_most,
                 "curveHalf": one.curve_half,
+                **({"curve": drawn} if (drawn := fitted_curve(one.bonus_curve)) is not None else {}),
             }
             for _key, one in source.repo(FarmingLandRankUpgradeRepo).items()
         ],
@@ -126,6 +132,7 @@ def farming_data(source: Source, version: str) -> DataPage:
                 "perSticker": one.value_per_sticker,
                 "text": said(one.description),
                 "image": picture(said(one.name)),
+                **({"curve": drawn} if (drawn := fitted_curve(one.bonus_curve)) is not None else {}),
             }
             for _key, one in source.repo(FarmingStickerRepo).items()
         ],

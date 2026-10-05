@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from typing import ClassVar
+
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
-class HoleMeasurement(Model):
+class HoleMeasurement(BonusCurved):
     """A measurement: its bonus, the stat that multiplies it, and its price.
 
     Five `HolesInfo` entries line up by position: the bonus text (`[54]`), the
@@ -39,3 +41,10 @@ class HoleMeasurement(Model):
 
     def render(self) -> str:
         return str(self.description)
+
+    #: The level a capped measurement is half grown at (``100 + level``).
+    CAP_HALF: ClassVar[int] = 100
+
+    def own_curve(self) -> LevelCurve | None:
+        """``base × level ÷ (100 + level)`` where it approaches its cap, else ``base`` a level (``Holes("MeasurementBaseBonus")``)."""
+        return LevelCurve.decayed(self.base_bonus, self.CAP_HALF) if self.approaches_cap else LevelCurve.per_level(self.base_bonus)

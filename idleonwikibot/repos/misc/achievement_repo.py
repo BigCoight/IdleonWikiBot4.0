@@ -46,6 +46,7 @@ class AchievementRepo(Repository[Achievement]):
                 continue
             try:
                 achievement = Achievement(
+                    index=index,
                     name=row[0],
                     quantity=row[1],
                     description=row[2],

@@ -21,6 +21,7 @@
 
 local data = mw.loadJsonData('Module:Sneaking/data.json')
 local T = require('Module:GameTable')
+local PerLevel = require('Module:PerLevel')
 
 local p = {}
 local notes
@@ -252,10 +253,18 @@ function p.charms(frame)
     local rows = {}
     for _, one in ipairs(data.charms) do
         local chance, source = drops(one.drops, true)
-        local range = charmRange(one)
+        -- The charm's stat by its level (its curve, which the row's box computes),
+        -- or, without one, from level 0 to its limit.
+        local fill
+        if one.curve then
+            fill = { ['{'] = PerLevel.text(one.curve), ['}'] = PerLevel.text(one.curve, 'multi') }
+        else
+            local range = charmRange(one)
+            fill = { ['{'] = range, ['}'] = range and ('(1 + ' .. range .. ' ÷ 100)') }
+        end
         rows[#rows + 1] = { key = one.name, cells = {
             item = icon(one.name, 'Charm '),
-            description = T.text(one.text, { ['{'] = range, ['}'] = range and ('(1 + ' .. range .. ' ÷ 100)') }),
+            description = T.text(one.text, fill),
             drop = chance, source = source,
         } }
     end
@@ -264,16 +273,23 @@ function p.charms(frame)
             { id = 'drop', head = 'Drop Rate' }, { id = 'source', head = 'Source' } }, rows = rows })
 end
 
--- A gemstone's label as its collection draws it: { is +, } the bonus from
--- the first gem to its limit, $ that bonus as a discount.
+-- A gemstone's label as its collection draws it: { is +, } the bonus by gems
+-- collected (its curve, which the row's box computes), $ that bonus as a
+-- discount. Without a curve, } is the bonus from the first gem to its limit.
 local function gem(one)
     if not one.text then return '' end
-    local low, high = string.format('%.10g', one.base), string.format('%.10g', one.base + one.scale)
-    local range = '{' .. low .. ' to ' .. high .. ' by gems collected}'
+    local bonus, multi
+    if one.curve then
+        bonus, multi = PerLevel.text(one.curve), PerLevel.text(one.curve, 'multi')
+    else
+        local low, high = string.format('%.10g', one.base), string.format('%.10g', one.base + one.scale)
+        bonus = '{' .. low .. ' to ' .. high .. ' by gems collected}'
+        multi = '(1 + ' .. bonus .. ' ÷ 100)'
+    end
     -- The game breaks the line (@) to fit its tooltip; the table's cell wraps
     -- on its own, so a break is a space here.
-    return T.text((one.text:gsub('%s*@%s*', ' ')), { ['{'] = '+', ['}'] = range,
-        ['$'] = '100 × (1 − 1 ÷ (1 + ' .. range .. ' ÷ 100))' })
+    return T.text((one.text:gsub('%s*@%s*', ' ')), { ['{'] = '+', ['}'] = bonus,
+        ['$'] = '100 × (1 − 1 ÷ ' .. multi .. ')' })
 end
 
 function p.gems(frame)
@@ -286,7 +302,7 @@ function p.gems(frame)
     local order = {}
     for rank in pairs(ranks) do order[#order + 1] = rank end
     table.sort(order)
-    rows[1] = { raw = '!Item!!{{Tooltip|Max values before multipliers are applied|Description}}!!Drop Rate!!Source' }
+    rows[1] = { raw = '!Item!!{{Tooltip|Values before multipliers are applied|Description}}!!Drop Rate!!Source' }
     for _, rank in ipairs(order) do
         rows[#rows + 1] = { raw = "!colspan='100%'|Unlock [[#Sneak Mastery|Sneak Mastery]] from [[The Rift]] and reach Rank " ..
             (ROMAN[rank] or whole(rank)) .. ' to unlock these gems' }

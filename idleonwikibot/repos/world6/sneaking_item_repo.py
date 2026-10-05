@@ -4,10 +4,18 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.models.common.level_curve import LevelCurve
 from idleonwikibot.models.enums.ninja_item_kind import NinjaItemKind
-from idleonwikibot.models.world6.sneaking_item import FOR_KIND, SHORT_ROW, SneakingItem
+from idleonwikibot.models.world6.sneaking_item import (
+    FOR_KIND,
+    SHORT_ROW,
+    SneakingGemstone,
+    SneakingItem,
+)
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_list_repo import listed
+from idleonwikibot.repos.world6.sneaking_rules_repo import ONLY as SNEAKING_RULES
+from idleonwikibot.repos.world6.sneaking_rules_repo import SneakingRulesRepo
 
 #: The `RANDOlist` entry holding each gemstone's bonus text, in gemstone order.
 GEMSTONE_BONUSES = "ninja_upgrade_bonus_desc"
@@ -34,6 +42,8 @@ class SneakingItemRepo(Repository[SneakingItem]):
     sections = ("NjEQ",)
     category = "Worlds/6"
 
+    rules: SneakingRulesRepo
+
     def build(self) -> None:
         rows: Any = self.section()
         if not isinstance(rows, dict):
@@ -59,6 +69,17 @@ class SneakingItemRepo(Repository[SneakingItem]):
                 self.version.problem(f"NjEQ[{key}]: {error}")
                 continue
             self.add(str(key), item)
+        self._gem_curves()
+
+    def _gem_curves(self) -> None:
+        """Each gemstone's ``base + scale × n ÷ (half + n)`` for ``n`` collected
+        (``Ninja("GemstoneBonus")``), its half from the sneaking rules."""
+        rules = self.rules.by_key.get(SNEAKING_RULES)
+        if rules is None:
+            return
+        for one in self.as_list:
+            if isinstance(one, SneakingGemstone):
+                one.bonus_curve = LevelCurve.decayed(one.scale, float(rules.gem_half), one.base_value)
 
     def _gemstone_bonuses(self) -> dict[str, str]:
         """Gemstone `NjGem<n>` to its bonus text, entry `n` of the list."""

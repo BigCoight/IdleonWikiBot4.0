@@ -1336,6 +1336,14 @@
   "title": "Module:Bestiary"
  },
  {
+  "file": "Module_Bonuses.lua",
+  "title": "Module:Bonuses"
+ },
+ {
+  "file": "Template_BonusModifiers.wiki",
+  "title": "Template:BonusModifiers"
+ },
+ {
   "file": "Module_BirthdayCard.lua",
   "title": "Module:BirthdayCard"
  },
@@ -1350,5 +1358,9 @@
  {
   "file": "Module_BitDisplay_bits.json",
   "title": "Module:BitDisplay/bits.json"
+ },
+ {
+  "file": "Module_Stamps.lua",
+  "title": "Module:Stamps"
  }
 ]

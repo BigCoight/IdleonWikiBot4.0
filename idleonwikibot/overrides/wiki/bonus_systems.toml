@@ -1,0 +1,815 @@
+# How the wiki shows a bonus from each of the game's systems.
+#
+# `StatBonusRepo` says which game rows feed each stat; `Module:Bonuses` draws
+# them. This file says how a row of each repository reads on the wiki: what the
+# row is called, the system it belongs to and the page that system lives on,
+# and where its per-level curve is. It holds no game fact: every value comes
+# from the row, and this only says which field.
+#
+# ## An entry
+#
+#   [[system]]
+#   repository = "CardRepo"
+#   system     = "Cards"                 # the category cell's words
+#   page       = "Cards"                 # the page they link to; "" for none
+#   name       = "{displayName}"         # the row's name: {field} from the row
+#                                        #   as the export writes it ("{name}" if
+#                                        #   left out)
+#   case       = "title"                 # "title": the game's capitals and
+#                                        #   underscores read as the wiki writes
+#                                        #   names (HEARTY_DIGGY -> Hearty Diggy)
+#   icon       = "item"                  # "item": {{ItemDisplay|<name>}}, the
+#                                        #   wiki's own picture and link
+#   curve      = "bonusCurve"            # the row's curve as its repository holds
+#                                        #   it (`BonusCurved.bonus_curve`); "a,b"
+#                                        #   picks by slot, "a@field,b@field" by the
+#                                        #   text the term reads (a god's passive or
+#                                        #   blessing). A scaling or a number a level
+#                                        #   is still read, for the
+#   dollar     = "dollarCurve"           # the curve `$` stands for (a fill's)
+#   marks      = "markCurves"            # a curve for each mark of the text, each
+#                                        #   filled from its own (a Lamp wish's {}~)
+#   (curve, formerly)                    # the row's per-level scaling, for
+#                                        #   {N per level}; "[]" takes the slot's;
+#                                        #   "a,b" picks by slot; a number is
+#                                        #   that much a level
+#   base       = "baseValue"             # where the curve is a number a level,
+#                                        #   the field it starts from
+#   second     = "detail.second"         # the curve `}` stands for where the row
+#                                        #   has its own (a talent's second scaling);
+#                                        #   otherwise `}` is one plus `{` over 100
+#   fixed      = "bonusValue"            # a fixed amount (no level): `{` is the
+#                                        #   number, `}` one plus it over 100
+#   fixed_raw  = true                    #   ...or both marks the number as it is
+#   tiers      = "a,b,c"                 # the amount at each tier, where it grows by
+#                                        #   tier and not by level: `{` reads (a/b/c)
+#   mark       = "}"                     # the mark the curve fills as its value,
+#                                        #   where it is not `{`
+#   brace      = "+"                     # what `{` reads where it is not a fill
+#   mark_where = "kind=gemstone"         # mark, brace and counter for these rows only
+#   strip      = "*{&"                   # marks in the text that are display marks
+#                                        #   and not fills (an achievement's reward)
+#   cut_from   = "AFK Time to next Lv"   # a phrase the screen fills from a save:
+#                                        #   the text is cut from it to the end
+#   offset     = -1                      # added to the level the box reads, where the
+#                                        #   item shows a level one past its upgrades
+#                                        #   (an RNG item: Module:DungeonItems counts so)
+#   counter    = "tier"                  # what the curve grows with, where not a level
+#   amount     = "..."                   # a fixed amount the game writes as "["
+#   text       = "+{#a}{x} {y}"          # the effect's words where the row holds
+#                                        #   them in pieces: {field} from the row,
+#                                        #   {#a} the amount's mark, the game's
+#                                        #   blank "_" written as nothing
+#   picture    = "Compass {name}.png"    # the wiki's file for the row, by the
+#                                        #   wiki's own naming: {field} from the
+#                                        #   row, {#i} its place from 0, {#n} from 1.
+#                                        #   Drawn only where the wiki holds the
+#                                        #   file (overrides/wiki/bonus_pictures.toml)
+#
+# **A name two rows share is told apart where it is drawn**, not here: the
+# subject adds the box's bonus number, or the stat the row feeds, in brackets
+# ("Bonus Ballot (Mining Efficiency)").
+#
+# **A page must exist on the wiki**; a system with no page of its own has
+# `page = ""` and its name is not linked.
+#
+# `family` gathers systems under one heading where a list is grouped: the
+# equipment slots under Equipment, each world's systems under its world.
+#
+# ItemRepo's rows are sorted by their item type, under `[item_types]`: a stamp
+# is Stamps, a golden food Golden Food. A type with no entry is Items.
+
+[item_types]
+"Skills Stamp" = ["Stamps", "Stamps"]
+"Combat Stamp" = ["Stamps", "Stamps"]
+"Misc Stamp" = ["Stamps", "Stamps"]
+"Golden Food" = ["Golden Food", "Food#Golden Food"]
+"Helmet" = ["Helmets", "Helmets"]
+"Shirt" = ["Shirts", "Shirts"]
+"Pants" = ["Pants", "Pants"]
+"Shoes" = ["Shoes", "Shoes"]
+"Pendant" = ["Pendants", "Pendants"]
+"Ring" = ["Rings", "Rings"]
+"Cape" = ["Capes", "Capes"]
+"Nametag" = ["Nametags", "Nametags"]
+"Trophy" = ["Trophies", "Trophies"]
+"Premium Helmet" = ["Premium Hats", "Premium Armor"]
+"Keychain" = ["Keychains", "Keychains"]
+"Circle Obol" = ["Obols", "Obols"]
+"Square Obol" = ["Obols", "Obols"]
+"Hexagon Obol" = ["Obols", "Obols"]
+"Sparkle Obol" = ["Obols", "Obols"]
+"Pickaxe" = ["Tools", "Tools"]
+"Hatchet" = ["Tools", "Tools"]
+"Fishing Rod" = ["Tools", "Tools"]
+"Bug Catching Net" = ["Tools", "Tools"]
+"Trap" = ["Tools", "Tools"]
+"Worship Skull" = ["Tools", "Tools"]
+
+[[system]]
+repository = "ItemRepo"
+system = "Items"
+page = ""
+name = "{displayName}"
+icon = "item"
+curve = "specific.stampData.bonusCurve"
+amount = "specific.goldenFoodData.amount"
+family = "Equipment"
+
+[[system]]
+repository = "CardRepo"
+system = "Cards"
+page = "Cards"
+name = "{displayName}"
+icon = "item"
+curve = "bonusCurve"
+counter = "tier"
+family = "Cards"
+
+[[system]]
+repository = "TalentRepo"
+system = "Talents"
+page = "Talents"
+case = "title"
+curve = "detail.bonusCurve"
+second = "detail.secondCurve"
+picture = "{name}.png"
+family = "Talents"
+
+[[system]]
+repository = "AlchemyBubbleRepo"
+system = "Alchemy Bubbles"
+page = "Alchemy"
+case = "title"
+curve = "bonusCurve"
+picture = "{name}.png"
+family = "World 2"
+
+[[system]]
+repository = "CompassUpgradeRepo"
+system = "Compass"
+page = "Compass"
+curve = "bonusCurve"
+dollar = "dollarCurve"
+picture = "Compass {name}.png"
+family = "World 7"
+
+[[system]]
+repository = "AchievementRepo"
+system = "Achievements"
+page = "Achievements"
+strip = "*{&"
+picture = "{name} Achievement.png"
+family = "Account"
+
+[[system]]
+repository = "StarSignRepo"
+system = "Star Signs"
+page = "Star Signs"
+picture = "{name}.png"
+family = "World 2"
+
+[[system]]
+repository = "HoleBuildingRepo"
+system = "The Caverns"
+page = "The Caverns"
+picture = "{name}.png"
+family = "World 5"
+
+[[system]]
+repository = "CompanionRepo"
+system = "Companions"
+page = "Companions"
+name = "{displayName}"
+strip = "{"
+picture = "{displayName}.png"
+family = "Account"
+
+[[system]]
+repository = "VaultUpgradeRepo"
+system = "Upgrade Vault"
+page = "Upgrade Vault"
+curve = "bonusCurve"
+picture = "Upgrade Vault {name}.png"
+family = "Account"
+
+[[system]]
+repository = "ArcadeBonusRepo"
+system = "Arcade"
+page = "Arcade"
+name = "Arcade Bonus"
+curve = "bonusCurve"
+family = "World 2"
+
+[[system]]
+repository = "CookingMealRepo"
+system = "Meals"
+page = "Cooking"
+curve = "bonusCurve"
+picture = "{name}.png"
+family = "World 4"
+
+[[system]]
+repository = "ResearchGridBonusRepo"
+system = "Research"
+page = "Research"
+curve = "bonusCurve"
+picture = "{name}.png"
+family = "World 7"
+
+[[system]]
+repository = "SummoningUpgradeRepo"
+system = "Summoning"
+page = "Summoning"
+curve = "bonusCurve"
+family = "World 6"
+
+[[system]]
+repository = "SushiRepo"
+system = "Sushi Station"
+page = "Sushi Station"
+fixed = "unlockBonus"
+picture = "{name}.png"
+family = "World 7"
+
+[[system]]
+repository = "ExoticMarketUpgradeRepo"
+system = "Exotic Market"
+page = "Farming"
+case = "title"
+curve = "bonusCurve"
+family = "World 6"
+
+[[system]]
+repository = "GamingSuperbitRepo"
+system = "Gaming Superbits"
+page = "Gaming"
+family = "World 5"
+
+[[system]]
+repository = "PostOfficeBoxUpgradeRepo"
+system = "Post Office"
+page = "Post Office"
+curve = "bonuses[].bonusCurve"
+family = "World 2"
+
+[[system]]
+repository = "FountainUpgradeRepo"
+system = "Fountain"
+page = "The Caverns"
+curve = "bonusCurve"
+family = "World 5"
+
+[[system]]
+repository = "GrimoireUpgradeRepo"
+system = "Grimoire"
+page = "Grimoire"
+curve = "bonusCurve"
+picture = "GrimoireUpg{#i}.png"
+family = "World 6"
+
+[[system]]
+repository = "RiftSkillMasteryRepo"
+system = "Skill Mastery"
+page = "Skill Mastery"
+name = "Skill Mastery: {skillWord} {levelRequired}"
+case = "title"
+family = "Talents"
+
+[[system]]
+repository = "TesseractUpgradeRepo"
+system = "Tesseract"
+page = "Tesseract"
+curve = "bonusCurve"
+family = "World 7"
+
+[[system]]
+repository = "SpelunkingUpgradeRepo"
+system = "Spelunking Shop"
+page = "Spelunking"
+curve = "bonusCurve"
+family = "World 7"
+
+[[system]]
+repository = "ArmoryUpgradeRepo"
+system = "Royal Armory"
+page = "Royal Armory"
+curve = "bonusCurve"
+dollar = "dollarCurve"
+picture = "Royal Armory Upgrade {#n}.png"
+family = "World 7"
+
+[[system]]
+repository = "EventShopUpgradeRepo"
+system = "Event Shop"
+page = "Event Shop"
+picture = "{name}.png"
+family = "Account"
+
+[[system]]
+repository = "JarCollectibleRepo"
+system = "Jar Collectibles"
+page = "The Caverns/Underground Overgrowth"
+case = "title"
+curve = "bonusCurve"
+picture = "{name}.png"
+family = "World 5"
+
+[[system]]
+repository = "WorshipPrayerRepo"
+system = "Prayers"
+page = "Prayers"
+curve = "bonusCurve,curseCurve"
+picture = "{name}.png"
+family = "World 3"
+
+[[system]]
+repository = "SneakingItemRepo"
+system = "Sneaking"
+page = "Sneaking"
+brace = "+"
+mark = "}"
+mark_where = "kind=gemstone"
+counter = "gem"
+fixed = "bonusValue"
+curve = "bonusCurve"
+picture = "{name}.png"
+family = "World 6"
+
+[[system]]
+repository = "StatueRepo"
+system = "Statues"
+page = "Statues"
+name = "{name} Statue"
+picture = "{name} Statue.png"
+family = "World 1"
+
+[[system]]
+repository = "BallotBonusRepo"
+system = "Bonus Ballot"
+page = "Bonus Ballot"
+name = "Bonus Ballot"
+fixed = "bonus"
+family = "World 6"
+
+[[system]]
+repository = "SummoningWinBonusRepo"
+system = "Summoning"
+page = "Summoning"
+name = "Winner Bonus"
+family = "World 6"
+
+[[system]]
+repository = "SushiStationUpgradeRepo"
+system = "Sushi Station"
+page = "Sushi Station"
+curve = "bonusCurve"
+dollar = "dollarCurve"
+family = "World 7"
+
+[[system]]
+repository = "LegendTalentRepo"
+system = "Legend Talents"
+page = "Legend Talents"
+curve = "bonusCurve"
+dollar = "dollarCurve"
+picture = "{name}.png"
+family = "Talents"
+
+[[system]]
+repository = "GamingPaletteRepo"
+system = "Gaming Palette"
+page = "Gaming"
+curve = "bonusCurve"
+family = "World 5"
+
+[[system]]
+repository = "JellyUpgradeRepo"
+system = "Jelly Operation"
+page = "Jelly Operation"
+family = "World 7"
+
+[[system]]
+repository = "SailingArtifactRepo"
+system = "Artifacts"
+page = "Sailing"
+fixed = "qtyBonus"
+fixed_raw = true
+picture = "{name}.png"
+family = "World 5"
+
+[[system]]
+repository = "MonumentRewardRepo"
+system = "Monuments"
+page = "The Caverns"
+name = "{monumentName} Monument"
+curve = "bonusCurve"
+picture = "{monumentName} Monument Icon.png"
+family = "World 5"
+
+[[system]]
+repository = "JadeEmporiumUpgradeRepo"
+system = "Jade Emporium"
+page = "Sneaking"
+family = "World 6"
+
+[[system]]
+repository = "SneakingUpgradeRepo"
+system = "Sneaking"
+page = "Sneaking"
+curve = "bonusCurve"
+picture = "{name}.png"
+family = "World 6"
+
+[[system]]
+repository = "MeritocracyBonusRepo"
+system = "Meritocracy"
+page = "Meritocracy"
+name = "Meritocracy"
+fixed = "bonus"
+family = "World 6"
+
+[[system]]
+repository = "FarmingLandRankUpgradeRepo"
+system = "Land Ranks"
+page = "Farming"
+curve = "bonusCurve"
+family = "World 6"
+
+[[system]]
+repository = "MineheadOpponentRepo"
+system = "Minehead"
+page = "Minehead"
+fixed = "bonusAmount"
+picture = "Minehead {name}.png"
+family = "World 7"
+
+[[system]]
+repository = "BubbaUpgradeRepo"
+system = "Bubba"
+page = "Bubba"
+family = "World 7"
+
+[[system]]
+repository = "SpelunkingChapterRepo"
+system = "Spelunking Lore"
+page = "Spelunking"
+case = "title"
+curve = "bonuses[].bonusCurve"
+family = "World 7"
+
+[[system]]
+repository = "GameClassRepo"
+system = "Family Bonuses"
+page = "Family bonus"
+name = "{name} Family Bonus"
+case = "title"
+curve = "bonusCurve"
+second = "secondCurve"
+family = "Talents"
+
+[[system]]
+repository = "BribeRepo"
+system = "Bribes"
+page = "Bribes"
+picture = "{name}.png"
+family = "World 1"
+
+[[system]]
+repository = "LabChipRepo"
+system = "Lab Chips"
+page = "Laboratory"
+fixed = "baseValue"
+picture = "{name}.png"
+family = "World 4"
+
+[[system]]
+repository = "HoleMeasurementRepo"
+system = "Measurements"
+page = "The Caverns"
+name = "Measurement"
+curve = "bonusCurve"
+family = "World 5"
+
+[[system]]
+repository = "EquipmentSetRepo"
+system = "Equipment Sets"
+page = "Equipment Sets"
+case = "title"
+fixed = "bonusValue"
+family = "Equipment"
+
+[[system]]
+repository = "CosmoUpgradeRepo"
+system = "Cosmo Upgrades"
+page = "The Caverns"
+curve = "bonusCurve"
+family = "World 5"
+
+[[system]]
+repository = "CoveUpgradeRepo"
+system = "Cove"
+page = "The Caverns"
+curve = "bonusCurve"
+dollar = "dollarCurve"
+family = "World 5"
+
+[[system]]
+repository = "BolaiaStudyRepo"
+system = "Bolaia Studies"
+page = "The Caverns"
+name = "Bolaia Study"
+family = "World 5"
+
+[[system]]
+repository = "MineheadUpgradeRepo"
+system = "Minehead"
+page = "Minehead"
+curve = "bonusCurve"
+dollar = "dollarCurve"
+family = "World 7"
+
+[[system]]
+repository = "GuildBonusRepo"
+system = "Guild Bonuses"
+page = "Guild Bonuses"
+curve = "bonusCurve"
+picture = "{name}.png"
+family = "Account"
+
+[[system]]
+repository = "GambitBonusRepo"
+system = "Gambit"
+page = "The Caverns"
+name = "Gambit Bonus"
+family = "World 5"
+
+[[system]]
+repository = "CardSetBonusRepo"
+system = "Card Sets"
+page = "Cards"
+name = "Card Set Bonus"
+family = "Cards"
+
+[[system]]
+repository = "AtomColliderRepo"
+system = "Atom Collider"
+page = "Atom Collider"
+curve = "bonusCurve"
+picture = "{name}.png"
+family = "World 3"
+
+[[system]]
+repository = "MsaBonusRepo"
+system = "Gaming"
+page = "Gaming"
+name = "MSA Bonus"
+family = "World 5"
+
+[[system]]
+repository = "DivinityGodRepo"
+system = "Divinity"
+page = "Divinity"
+curve = "passiveCurve@grantedPassive,blessingCurve@blessingBonus"
+picture = "{name}.png"
+family = "World 5"
+
+[[system]]
+repository = "LampWishRepo"
+system = "The Lamp"
+page = "The Caverns"
+marks = "markCurves"
+family = "World 5"
+
+[[system]]
+repository = "FarmingCropScientistRepo"
+system = "Crop Scientist"
+page = "Farming"
+name = "Crop Scientist"
+family = "World 6"
+
+[[system]]
+repository = "EmperorBonusRepo"
+system = "Emperor"
+page = "Emperor"
+name = "Emperor Bonus"
+curve = "bonusCurve"
+counter = "award"
+family = "World 6"
+
+[[system]]
+repository = "ConstructionShrineRepo"
+system = "Shrines"
+page = "Construction"
+curve = "bonusCurve"
+cut_from = "AFK Time to next Lv"
+picture = "{name}.png"
+family = "World 3"
+
+[[system]]
+repository = "BigFishBonusRepo"
+system = "Big Fish"
+page = ""
+curve = "bonusCurve"
+family = "World 7"
+
+[[system]]
+repository = "FarmingStickerRepo"
+system = "Stickers"
+page = "Farming"
+curve = "bonusCurve"
+counter = "sticker"
+family = "World 6"
+
+[[system]]
+repository = "ZenithMarketUpgradeRepo"
+system = "Zenith Market"
+page = "Zenith Market"
+curve = "bonusCurve"
+family = "World 7"
+
+[[system]]
+repository = "FarmingMarketUpgradeRepo"
+system = "Farming Market"
+page = "Farming"
+case = "title"
+curve = "bonusCurve"
+family = "World 6"
+
+[[system]]
+repository = "BellBonusRepo"
+system = "The Bell"
+page = "The Caverns"
+name = "Bell Bonus"
+curve = "bonusCurve"
+family = "World 5"
+
+[[system]]
+repository = "OrbletMarketUpgradeRepo"
+system = "Orblet Market"
+page = "Orblet"
+curve = "bonusCurve"
+family = "World 7"
+
+[[system]]
+repository = "PoppyBonusRepo"
+system = "Poppy"
+page = "Poppy"
+name = "Poppy Bonus"
+curve = "bonusCurve"
+family = "World 7"
+
+[[system]]
+repository = "DungeonItemRepo"
+system = "RNG Items"
+page = "Dungeons"
+case = "title"
+curve = "bonusCurve"
+offset = -1
+picture = "{name}.png"
+family = "World 1"
+
+[[system]]
+repository = "DungeonPassiveRepo"
+system = "Passive Stats"
+page = "Dungeons"
+name = "{passives[].effect}"
+text = "+{#a}{passives[].unit} {passives[].effect}"
+curve = "passives[].bonusCurve"
+family = "World 1"
+
+[[system]]
+repository = "DungeonFlurboShopRepo"
+system = "Flurbo Shop"
+page = "Dungeons"
+name = "{displayName}"
+family = "World 1"
+
+[[system]]
+repository = "OrionBonusRepo"
+system = "Orion"
+page = "Orion"
+name = "Orion Bonus"
+curve = "bonusCurve"
+family = "World 7"
+
+[[system]]
+repository = "CoralKidUpgradeRepo"
+system = "Coral Kid"
+page = "Coral Reef"
+name = "Coral Kid"
+curve = "bonus.bonusCurve"
+family = "World 7"
+
+[[system]]
+repository = "DancingCoralUpgradeRepo"
+system = "Dancing Coral"
+page = "Coral Reef"
+name = "Dancing Coral"
+curve = "bonusCurve"
+family = "World 7"
+
+[[system]]
+repository = "BellMethodRepo"
+system = "The Bell"
+page = "The Caverns"
+name = "Bell Method"
+family = "World 5"
+
+[[system]]
+repository = "SaltLickRepo"
+system = "Salt Lick"
+page = "Salt Lick"
+name = "{displayName}"
+curve = "bonusCurve"
+family = "World 3"
+
+[[system]]
+repository = "HarpStringRepo"
+system = "The Harp"
+page = "The Caverns"
+name = "Harp String"
+family = "World 5"
+
+[[system]]
+repository = "TomeBonusRepo"
+system = "Tome"
+page = "Tome"
+name = "Tome Bonus"
+family = "Account"
+
+[[system]]
+repository = "SpelunkingElixirRepo"
+system = "Elixirs"
+page = "Spelunking"
+name = "Elixir"
+family = "World 7"
+
+[[system]]
+repository = "LabBonusRepo"
+system = "Laboratory"
+page = "Laboratory"
+picture = "{name} Lab Bonus.png"
+family = "World 4"
+
+[[system]]
+repository = "LabJewelRepo"
+system = "Lab Jewels"
+page = "Laboratory"
+fixed = "bonusGiven"
+fixed_raw = true
+picture = "Console Jewel {name}.png"
+family = "World 4"
+
+[[system]]
+repository = "AlchemySigilRepo"
+system = "Sigils"
+page = "Alchemy"
+case = "title"
+tiers = "unlockBonus,boostBonus,level2Bonus,level3Bonus,level4Bonus"
+picture = "{name} Sigil.png"
+family = "World 2"
+
+[[system]]
+repository = "BreedingUpgradeRepo"
+system = "Breeding Upgrades"
+page = "Breeding"
+name = "{upgradeName}"
+family = "World 4"
+
+[[system]]
+repository = "BreedingArenaBonusRepo"
+system = "Pet Arena"
+page = "Breeding"
+name = "Arena Bonus"
+family = "World 4"
+
+[[system]]
+repository = "RoyalStatueRepo"
+system = "Royal Statues"
+page = "Royal Guardian"
+name = "{name}"
+curve = "bonusCurve"
+family = "World 7"
+
+[[system]]
+repository = "EquinoxChallengeRepo"
+system = "Equinox Clouds"
+page = "Equinox"
+name = "Equinox Cloud"
+family = "World 3"
+
+[[system]]
+repository = "JellyObstructionRepo"
+system = "Jelly Operation"
+page = "Jelly Operation"
+fixed = "bonusAmount"
+family = "World 7"
+
+[[system]]
+repository = "BreedingPetRepo"
+system = "Shiny Pets"
+page = "Breeding"
+name = "Shiny {displayName}"
+curve = "shinyBonus.bonusCurve"
+family = "World 4"

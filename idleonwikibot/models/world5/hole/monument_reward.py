@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from typing import ClassVar
+
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
-class MonumentReward(Model):
+class MonumentReward(BonusCurved):
     """One reward a monument's run can roll, and the number its bonus uses.
 
     `HolesInfo[32]` holds ten rewards per monument, monument ``m``'s at
@@ -31,3 +33,13 @@ class MonumentReward(Model):
 
     def render(self) -> str:
         return str(self.description)
+
+    #: A value at or above this decays toward it rather than adding per level.
+    DECAYS_FROM: ClassVar[int] = 30
+
+    #: The level a decaying reward is half grown at (``250 + level``).
+    DECAY_HALF: ClassVar[int] = 250
+
+    def own_curve(self) -> LevelCurve | None:
+        """Its value a level below 30, else ``0.1 × ceil(level ÷ (250 + level) × 10 × value)`` (``MonumentROGbonuses``), drawn without the tenth's rounding."""
+        return LevelCurve.decayed(self.value, self.DECAY_HALF) if self.value >= self.DECAYS_FROM else LevelCurve.per_level(self.value)

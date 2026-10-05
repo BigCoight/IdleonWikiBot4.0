@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.misc.compass_upgrade import CompassUpgrade
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.misc.compass_upgrade_fill_repo import CompassUpgradeFillRepo
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 
 #: The five `RANDOlist` entries grouping the upgrades, and what each group is
@@ -29,6 +30,8 @@ class CompassUpgradeRepo(Repository[CompassUpgrade]):
     sections = ("CompassUpg",)
     category = "Misc"
 
+    fills: CompassUpgradeFillRepo
+
     rando: RandoListRepo
 
     def build(self) -> None:
@@ -40,6 +43,7 @@ class CompassUpgradeRepo(Repository[CompassUpgrade]):
                 self.version.problem(f"CompassUpg row {index}: {error}")
                 continue
             self.add(str(upgrade.name), upgrade)
+        self._fills()
 
     def _groups(self) -> dict[int, str]:
         """Upgrade index to its group's name."""
@@ -63,3 +67,13 @@ class CompassUpgradeRepo(Repository[CompassUpgrade]):
                     continue
                 found[index] = label
         return found
+
+    def _fills(self) -> None:
+        """Each row's curves from the compass screen's fills, joined by its place among the keyed rows."""
+        held = {int(one.index): one for one in self.fills.as_list}
+        for at, one in enumerate(self.by_key.values()):
+            found = held.get(at)
+            if found is None:
+                continue
+            one.bonus_curve = found.bonus or one.bonus_curve
+            one.dollar_curve = found.dollar

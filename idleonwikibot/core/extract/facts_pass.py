@@ -51,7 +51,9 @@ from idleonwikibot.core.extract.crossover_rewards import CROSSOVER_REWARDS
 from idleonwikibot.core.extract.daily_dig import DAILY_DIG
 from idleonwikibot.core.extract.darts_rules import DARTS_RULES
 from idleonwikibot.core.extract.dialogue import DIALOGUE_LINES
+from idleonwikibot.core.extract.divinity_blessings import DIVINITY_BLESSINGS
 from idleonwikibot.core.extract.dungeon_kills import DUNGEON_KILLS
+from idleonwikibot.core.extract.dungeon_passive_caps import DUNGEON_PASSIVE_CAPS
 from idleonwikibot.core.extract.dungeon_ranks import DUNGEON_RANKS
 from idleonwikibot.core.extract.early_output import is_early, normalise
 from idleonwikibot.core.extract.enemy_rules import ENEMY_RULES
@@ -127,6 +129,8 @@ from idleonwikibot.core.extract.sneaking_charm_rule import SNEAKING_CHARM_RULE
 from idleonwikibot.core.extract.sneaking_mastery_loot import SNEAKING_MASTERY_LOOT
 from idleonwikibot.core.extract.sneaking_mastery_scaling import SNEAKING_MASTERY_SCALING
 from idleonwikibot.core.extract.spelunking_auto_mode import SPELUNKING_AUTO_MODE
+from idleonwikibot.core.extract.star_sign_keys import STAR_SIGN_KEYS
+from idleonwikibot.core.extract.stat_formulas import STAT_FORMULAS
 from idleonwikibot.core.extract.sticker_depot import STICKER_DEPOT
 from idleonwikibot.core.extract.summoning_discounts import SUMMONING_DISCOUNTS
 from idleonwikibot.core.extract.summoning_stones import SUMMONING_STONES
@@ -276,7 +280,11 @@ FACTS: tuple[Fact, ...] = (
     BREEDING_UPGRADES,
     GAMING_LAYOUT,
     DUNGEON_RANKS,
+    DUNGEON_PASSIVE_CAPS,
+    DIVINITY_BLESSINGS,
     PALETTE_RULES,
+    STAT_FORMULAS,
+    STAR_SIGN_KEYS,
 )
 
 

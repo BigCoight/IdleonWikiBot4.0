@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
 from idleonwikibot.models.base import column as at
 from idleonwikibot.models.common.component import Component
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
-class AlchemyBubble(Model):
+class AlchemyBubble(BonusCurved):
     """A bubble: what it gives, how it scales, and what it is brewed from.
 
     Rows are 12, 16 or 17 columns wide across the six cauldrons, so the
@@ -75,3 +75,7 @@ class AlchemyBubble(Model):
 
     def render(self) -> str:
         return str(self.name)
+
+    def own_curve(self) -> LevelCurve | None:
+        """The bubble's scaling."""
+        return LevelCurve.of(self.scaling)

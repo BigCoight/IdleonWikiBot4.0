@@ -81,12 +81,19 @@ def without_saved(text: str) -> str:
 Rule = Callable[[ArmoryFills, Shelves, ArmoryUpgrade, int], Filled | str]
 
 
+def _own(one: ArmoryUpgrade) -> str:
+    """The row's ``$`` as its repository row holds it (`ArmoryUpgrade.dollar_curve`)."""
+    if one.dollar_curve is None:
+        raise ValueError(f"Armory upgrade {one.name}: no `$` curve on its row")
+    return per(one.dollar_curve.per, one.dollar_curve.base)
+
+
 def _rank_rate(fills: ArmoryFills, shelves: Shelves, one: ArmoryUpgrade, row: int) -> str:
     """A rank-EXP unit's rate: `BarExpRate_Base`, one plus the unit's bonus in hundredths."""
     unit = fills.rate_units[fills.rank_exp_rows.rate[row - fills.rank_exp_rows.first]]
     if fills.unit_rows.get(str(unit)) != row:
         raise ValueError(f"Armory row {row}: its rate reads unit {unit}, not its own bonus")
-    return per(shelves.value(row) / 100, 1)
+    return _own(one)
 
 
 def _peacetime(fills: ArmoryFills, shelves: Shelves, one: ArmoryUpgrade, row: int) -> Filled:
@@ -113,7 +120,7 @@ def _parchments(fills: ArmoryFills, shelves: Shelves, one: ArmoryUpgrade, row: i
 def _recycling(fills: ArmoryFills, shelves: Shelves, one: ArmoryUpgrade, row: int) -> Filled:
     cap = float(fills.recycle_cap) * 100
     reach = shelves.value(row) * int(one.max_level)
-    return Filled(per(shelves.value(row)), [f"At most {figure(cap)}%."] if reach > cap else [])
+    return Filled(_own(one), [f"At most {figure(cap)}%."] if reach > cap else [])
 
 
 def _support(fills: ArmoryFills, shelves: Shelves, one: ArmoryUpgrade, row: int) -> Filled:
@@ -173,13 +180,13 @@ def _outposting(fills: ArmoryFills, shelves: Shelves, one: ArmoryUpgrade, row: i
 #: phrase (the Global Decrees, Experiential Triumph, Tip-Top) need none.
 RULES: Mapping[int, Rule] = {
     0: lambda f, s, o, r: amount(float(f.grade_bonus)),
-    1: lambda f, s, o, r: per(s.value(r) / 100, 1 + float(f.purify_base) / 100),
+    1: lambda f, s, o, r: _own(o),
     17: _peacetime,
-    19: lambda f, s, o, r: per(s.value(r), float(f.worker_base)),
-    21: lambda f, s, o, r: per(s.value(r), float(f.guard_base)),
-    23: lambda f, s, o, r: per(float(f.militia_base) * s.value(r) / 100, float(f.militia_base)),
+    19: lambda f, s, o, r: _own(o),
+    21: lambda f, s, o, r: _own(o),
+    23: lambda f, s, o, r: _own(o),
     37: _parchments,
-    39: lambda f, s, o, r: per(s.value(r)),
+    39: lambda f, s, o, r: _own(o),
     40: _recycling,
     41: _marbles,
     42: _support,

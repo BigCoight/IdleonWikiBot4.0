@@ -30,3 +30,5 @@ def test_the_big_fish_sells_seven_pieces_of_advice(extracted: Callable[[str], Ve
     page = json.loads(big_fish.big_fish_data(Source.for_version(extracted("1.22")), "1.22").text)
     assert [one["name"] for one in page["advice"]][:2] == ["Advice on Life and Death", "Advice on Being Tired"]
     assert page["advice"][4]["text"] == "Use 100% of your brain. @ }x Class EXP Gain"
+    # Each one's bonus by level, the repository's curve: max × level ÷ (100 + level).
+    assert all(one["curve"] == {"kind": "decay", "x1": one["max"], "x2": 100} for one in page["advice"])

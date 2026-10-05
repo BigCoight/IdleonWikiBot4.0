@@ -1,0 +1,38 @@
+
+# --- Statues, clouds, jelly, shiny pets --------------------------------------------
+
+[[source]]
+call = "RoyalG"
+dispatch = "StatueBon"
+key = 1
+repository = "RoyalStatueRepo"
+match = "index"
+text = "description"
+evidence = "RoyalG(\"StatueBon\", t): CustomLists.Research[41][t] plus Research[42][t] a level past the first, by RoyalG[0][t]; RoyalStatueRepo row 0's base bonus is Research[41][0], 200."
+
+[[source]]
+call = "Dreamstuff"
+dispatch = "CloudBonus"
+key = 1
+repository = "EquinoxChallengeRepo"
+match = "#key"
+text = "reward"
+evidence = "Dreamstuff(\"CloudBonus\", t): 1 once WeeklyBoss[\"d_\"+t] is -1, cloud t is done; Drop Rate reads cloud 69, \"1.05x Drop Rate multi\"."
+
+[[source]]
+call = "JellyOperation"
+dispatch = "RoG_BonusQTY"
+key = 1
+repository = "JellyObstructionRepo"
+match = "#position"
+text = "bonus"
+evidence = "JellyOperation(\"RoG_BonusQTY\", t): CustomLists.Research[47][t] once Research[7][9] passes t; JellyObstructionRepo row 0's bonus amount is Research[47][0], 50."
+
+[[source]]
+call = "Breeding"
+dispatch = "ShinyBonusS"
+key = 2
+repository = "BreedingPetRepo"
+match = "shinyBonus.index"
+text = "shinyBonus.description"
+evidence = "Breeding(\"ShinyBonusS\", \"Nah\", n): DNSM.ShinyBonusS[n], the total over every pet whose PetStats shiny bonus is type n."

@@ -13,6 +13,9 @@ class Achievement(Model):
     fixed-size blocks and the position implies it, so the repository works it out.
     """
 
+    #: The row's place in `RegAchieves`, the number the game's formulas read it
+    #: by (`AchieveStatus(37)`). Not the key: filler rows repeat a name.
+    index: Count
     name: DisplayText
     quantity: Numeric
     description: DisplayText

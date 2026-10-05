@@ -1,0 +1,1195 @@
+# What a term of the game's stat formulas reads, by the key the game reads it by.
+#
+# A stat is a formula (stored by the `stat_formulas` fact), and its terms carry
+# the game's own keys: `StampBonusOfTypeX("BaseMinEff")` totals the stamps
+# whose effect key is BaseMinEff; `Windwalker("CompassBonus", 10, 0)` reads
+# row 10 of the compass upgrades. This file says, for each kind of term, which
+# repository's rows the key indexes and how. `core/bonuses/resolve.py` applies
+# it; `StatBonusRepo` lists every row each stat reads.
+#
+# **A key is matched, never a description.** The evidence is the code that
+# reads the row: the branch's `CustomLists.<Section>[t]`, or the section
+# `overrides/names/logic_ids.toml` already names for the call.
+#
+# ## A source
+#
+#   [[source]]
+#   call       = "Windwalker"        # the block called, without _customBlock_
+#   table      = "AlchBubbles"       # or: the DNSM field read (one of the two)
+#   dispatch   = "CompassBonus"      # the first argument, where the block dispatches
+#   prefix     = "StatueBonusGiven"  # or: the first argument starts with this and
+#                                    #     the rest of it is the key
+#   key        = 1                   # the argument holding the key (0 for a table);
+#                                    #   [1, 2] joins two arguments as "1:2"
+#   slot       = 2                   # the argument saying which of the row's
+#                                    #   effects is read, where it has several
+#   slot_from  = 1                   # what the game numbers the first effect
+#   repository = "CompassUpgradeRepo"
+#   match      = "#position"         # the row's place (the game's row number);
+#                                    #   "#key" the repository's key; or a field
+#                                    #   path as the export writes it
+#                                    #   ("bonuses[].bonusKey"; "a|b" for either)
+#   via_repository, via_match, via_value
+#                                    # where the game looks the row up by text:
+#                                    #   the key finds via_repository's row by
+#                                    #   via_match, its via_value is the text,
+#                                    #   and the text is matched against `match`
+#   normalise  = "same"              # "misc": an item misc stat without its number
+#   where      = "cauldron=Vials"    # only these rows ("!=" for all but these)
+#   key_divisor, key_prefix          # a packed key (row*2+slot); text before the key
+#   key_min, key_max, key_offset     # only keys in [min, max), less the offset
+#   key_times  = 2                   # the key times this, less the offset (the
+#                                    #   Lamp's group t is wish 4 + 2t)
+#   descends   = true                # the stat also reads the terms inside the
+#                                    #   function the source names
+#   text       = "description"       # the field with the game's words for this
+#                                    #   effect: "bonus,curse" picks by slot,
+#                                    #   "bonuses[].bonus" takes the slot's entry,
+#                                    #   "#match" is the value the key matched
+#   evidence   = "..."               # the read in the game's code that shows it
+#
+# **"#position" needs the repository in the game's row order with no row
+# dropped.** Every repository named with it here is built one row per section
+# row; a repository that filters rows is matched by a field instead.
+#
+# ## A cavern's name
+#
+#   [[cavern]]
+#   index    = 17                      # the cavern, as `Holes[0][player]` holds it
+#   name     = "The Cove"
+#   evidence = "..."                   # the game's own text that names it
+#
+# A formula can count other terms inside one cavern
+# (`core/bonuses/places.py`). The game holds no list of cavern names, so each
+# name rests on the text that shows it.
+#
+# ## Working terms
+#
+#   [[working]]
+#   call / table / save, dispatch, reason
+#
+# A term that is not a bonus: arithmetic (`getLOG`), the player's progress, a
+# value the formula computes for itself. Listed so the report can tell "nobody
+# has written this source down" from "this is not a source". Every save read
+# is the player's own state and is never a source; it needs no entry.
+
+# --- Calls with no dispatch -------------------------------------------------
+
+[[source]]
+call = "GetTalentNumber"
+key = 1
+slot = 0
+slot_from = 1
+repository = "TalentRepo"
+match = "id"
+text = "detail.description"
+evidence = "GetTalentNumber(1, 142): the second argument indexes TalentIconNames (logic_ids); the first is which of the talent's two bonuses, 1 or 2."
+
+[[source]]
+call = "TalentCalc"
+key = 0
+repository = "TalentRepo"
+match = "id"
+text = "detail.description"
+evidence = "TalentCalc(146): the argument indexes TalentIconNames (logic_ids)."
+
+[[source]]
+call = "getbonus2"
+key = 1
+slot = 0
+slot_from = 1
+repository = "TalentRepo"
+match = "id"
+text = "detail.description"
+evidence = "getbonus2(1,209,-1)*DNSM.CalcTalentMAP.h[209] in GoldFoodBonuses: the second argument is the talent whose computed value it scales."
+
+[[source]]
+call = "GetBuffBonuses"
+key = 0
+slot = 1
+slot_from = 1
+repository = "TalentRepo"
+match = "id"
+text = "detail.description"
+evidence = "GetBuffBonuses(40, 2) beside AddBuffType(40, ...): the first argument is the active talent's number, the second which of its bonuses."
+
+[[source]]
+call = "StampBonusOfTypeX"
+key = 0
+repository = "ItemRepo"
+match = "specific.stampData.effect"
+text = "specific.bonus"
+evidence = "StampBonusOfTypeX(\"BaseMinEff\") totals the stamps whose StampDetails effect key is the argument; Pickaxe Stamp and Cool Diggy Tool Stamp carry BaseMinEff."
+
+[[source]]
+call = "EtcBonuses"
+key = 0
+repository = "ItemRepo"
+match = "specific.misc1|specific.misc2"
+text = "#match"
+via_repository = "EtcBonusRepo"
+via_match = "id"
+via_value = "bonus"
+normalise = "misc"
+evidence = "EtcBonuses(e) returns DNSM.TotalStatsETCmap[IDforETCbonus[e]]; TotalStats(\"calcEtcBonuses\") fills that map from each equipped item's misc text (TotalStatsDT2) and its UQ value."
+
+[[source]]
+call = "CardBonusREAL"
+key = 0
+repository = "CardRepo"
+match = "effect"
+text = "effect"
+via_repository = "CardBonusRepo"
+via_match = "id"
+via_value = "bonus"
+evidence = "CardBonusREAL(e) returns DNSM.CardBonusS[IDforCardBonus[e]]: the card bonus keyed by the card's effect text."
+
+[[source]]
+call = "MealBonus"
+key = 0
+repository = "CookingMealRepo"
+match = "bonusKey"
+text = "bonusText"
+evidence = "MealBonus(\"Seff\") totals the meals whose bonus key (Meals column 3) is the argument."
+
+[[source]]
+call = "chipBonuses"
+key = 0
+repository = "LabChipRepo"
+match = "stat"
+text = "bonus"
+evidence = "chipBonuses(\"eff\") totals the equipped chips whose ChipDesc stat key is the argument."
+
+[[source]]
+call = "GetSetBonus"
+key = 0
+repository = "EquipmentSetRepo"
+match = "#key"
+text = "description"
+evidence = "GetSetBonus(\"COPPER_SET\", \"Bonus\", 0, 0) reads EquipmentSets by the set's name."
+
+[[source]]
+call = "prayersReal"
+key = 0
+slot = 1
+repository = "WorshipPrayerRepo"
+match = "#position"
+text = "bonus,curse"
+evidence = "prayersReal(e, t) reads CustomLists.PrayerInfo[e][3+t]: prayer e, its bonus (t=0) or curse (t=1)."
+
+[[source]]
+call = "GuildBonuses"
+key = 0
+repository = "GuildBonusRepo"
+match = "#position"
+text = "bonus"
+evidence = "GuildBonuses(6) indexes the GuildBonuses section's rows (logic_ids)."
+
+[[source]]
+call = "Companions"
+key = 0
+repository = "CompanionRepo"
+match = "#position"
+text = "desc"
+evidence = "Companions(5) indexes CompanionDB's rows (logic_ids)."
+
+[[source]]
+call = "AchieveStatus"
+key = 0
+repository = "AchievementRepo"
+match = "index"
+text = "rewards"
+evidence = "AchieveStatus(37) indexes RegAchieves' rows (logic_ids); filler rows repeat a name, so the row is matched by its index."
+
+[[source]]
+call = "ArcadeBonus"
+key = 0
+repository = "ArcadeBonusRepo"
+match = "#position"
+text = "effect"
+evidence = "ArcadeBonus(19) indexes ArcadeShopInfo's rows (logic_ids)."
+
+[[source]]
+call = "GetBribeBonus"
+key = 0
+repository = "BribeRepo"
+match = "#position"
+text = "desc"
+evidence = "GetBribeBonus(\"36\") indexes BribeDescriptions' rows (logic_ids)."
+
+[[source]]
+call = "Shrine"
+key = 0
+repository = "ConstructionShrineRepo"
+match = "#position"
+text = "desc"
+evidence = "Shrine(6) indexes ShrineInfo's rows (logic_ids)."
+
+[[source]]
+call = "SaltLick"
+key = 0
+repository = "SaltLickRepo"
+match = "#position"
+text = "desc"
+evidence = "SaltLick(2) indexes SaltLicks' rows (logic_ids)."
+
+[[source]]
+call = "FlurboShop"
+key = 0
+repository = "DungeonPassiveRepo"
+match = "passives[].position"
+where = "source=Flurbo"
+text = "passives[].effect"
+evidence = "FlurboShop(k) returns DNSM.FlurboStats[k], filled with DungPassiveStats2[k]'s scaling at level DungUpg[5][k]: the Flurbo shop's passive k (7 is AFK Gains)."
+
+[[source]]
+call = "CardSetBonuses"
+key = 1
+repository = "CardSetBonusRepo"
+match = "#position"
+text = "bonus"
+evidence = "CardSetBonuses(0, \"1\") indexes IDforCardSETbonus by the second argument (logic_ids)."
+
+[[source]]
+call = "RunCodeOfTypeXforThingY"
+dispatch = "CardLv"
+key = 1
+repository = "CardRepo"
+match = "monster"
+text = "effect"
+evidence = "RunCodeOfTypeXforThingY(\"CardLv\", \"Crystal4\") is the level of the card of the monster named by the second argument."
+
+[[source]]
+call = "ArbitraryCode"
+prefix = "StatueBonusGiven"
+repository = "StatueRepo"
+match = "#position"
+text = "effect"
+evidence = "ArbitraryCode(\"StatueBonusGiven2\") is statue 2's bonus; Mining Power reads it, and statue 2 is the Mining Statue."
+
+# --- DNSM tables --------------------------------------------------------------
+
+[[source]]
+table = "AlchBubbles"
+repository = "AlchemyBubbleRepo"
+match = "bonusKey"
+text = "description"
+where = "cauldron!=Vials"
+evidence = "DNSM.AlchBubbles[\"MinEff\"] is the total of the bubbles whose key (AlchemyDescription column 9) is the field; the vials are AlchemyDescription's fifth list and their own table."
+
+[[source]]
+table = "AlchVials"
+repository = "AlchemyBubbleRepo"
+match = "bonusKey"
+text = "description"
+where = "cauldron=Vials"
+evidence = "DNSM.AlchVials[\"MinEff\"] is the vial whose key (AlchemyDescription's vial list, column 9) is the field: Void Vial carries MinEff."
+
+[[source]]
+table = "BoxRewards"
+repository = "PostOfficeBoxUpgradeRepo"
+match = "bonuses[].bonusKey"
+text = "bonuses[].bonus"
+evidence = "DNSM.BoxRewards[\"MinEffPct\"] is the post office bonus whose key is the field; a box holds three, and the list index is the bonus."
+
+[[source]]
+table = "MealBonusesS"
+repository = "CookingMealRepo"
+match = "bonusKey"
+text = "bonusText"
+evidence = "DNSM.MealBonusesS[\"ResearchXP\"] holds MealBonus(key)'s totals by the meal's bonus key."
+
+[[source]]
+table = "CalcTalentMAP"
+repository = "TalentRepo"
+match = "id"
+text = "detail.description"
+evidence = "getbonus2(1,209,-1)*DNSM.CalcTalentMAP.h[209]: the map holds each talent's computed value by its number."
+
+[[source]]
+table = "StarSigns"
+repository = "StarSignRepo"
+match = "keys[]|index"
+text = "bonuses[]"
+evidence = "DNSM.StarSigns[\"MiningEff\"]: each sign's block (if StarSignsDL contains \"4\") adds to its keys, read by the star_sign_keys fact; a numeric field (StarSigns.h[69] in GoldFoodBonuses) is the sign's index."
+
+[[source]]
+call = "GoldFoodBonuses"
+key = 0
+repository = "ItemRepo"
+match = "specific.goldenFoodData.key"
+text = "specific.goldenFoodData.effect"
+evidence = "GoldFoodBonuses(\"MiningEff\") totals the equipped golden foods whose consumable Effect is the argument; Golden Peanut (PeanutG) has Effect=\"MiningEff\"."
+
+# --- Dispatches, row by the second argument -----------------------------------
+
+[[source]]
+call = "Windwalker"
+dispatch = "CompassBonus"
+key = 1
+repository = "CompassUpgradeRepo"
+match = "#position"
+text = "description"
+evidence = "Windwalker(\"CompassBonus\", t): Compass[0][t]*CustomLists.CompassUpg[t][5]."
+
+[[source]]
+call = "Summoning"
+dispatch = "VaultUpgBonus"
+key = 1
+repository = "VaultUpgradeRepo"
+match = "#position"
+text = "description"
+evidence = "Summoning(\"VaultUpgBonus\", t): UpgVault[t]*CustomLists.UpgradeVault[t][5]."
+
+[[source]]
+call = "Summoning"
+dispatch = "SummUpgBonus"
+key = 1
+repository = "SummoningUpgradeRepo"
+match = "#position"
+text = "bonus"
+evidence = "Summoning(\"SummUpgBonus\", t) reads CustomLists.SummonUPG[t]."
+
+[[source]]
+call = "Summoning"
+dispatch = "GrimoireUpgBonus"
+key = 1
+repository = "GrimoireUpgradeRepo"
+match = "#position"
+text = "description"
+evidence = "Summoning(\"GrimoireUpgBonus\", t) reads Grimoire[t] and CustomLists.GrimoireUpg[t]."
+
+[[source]]
+call = "Summoning"
+dispatch = "VotingBonusz"
+key = 1
+repository = "BallotBonusRepo"
+match = "index"
+text = "description"
+evidence = "Summoning(\"VotingBonusz\", 7, 0) in Mining Efficiency; ballot 7 is \"Boosts all Mining EXP gain and Mining Efficiency\"."
+
+[[source]]
+call = "Summoning"
+dispatch = "WinBonus"
+key = 1
+repository = "SummoningWinBonusRepo"
+match = "index"
+text = "description"
+evidence = "Summoning(\"WinBonus\", 14, 0) in All Efficiencies; the argument is the winner's bonus row."
+
+[[source]]
+call = "Summoning"
+dispatch = "EventShopOwned"
+key = 1
+repository = "EventShopUpgradeRepo"
+match = "index"
+text = "description"
+evidence = "Summoning(\"EventShopOwned\", t) reads the event shop purchase t (Number2Letter)."
+
+[[source]]
+call = "Spelunk"
+dispatch = "ShopUpgBonus"
+key = 1
+repository = "SpelunkingUpgradeRepo"
+match = "#position"
+text = "description"
+evidence = "Spelunk(\"ShopUpgBonus\", t): CustomLists.SpelunkUpg[t][4]*Spelunk[5][t]."
+
+[[source]]
+call = "Spelunk"
+dispatch = "ChapterBonus"
+key = 1
+slot = 2
+repository = "SpelunkingChapterRepo"
+match = "index"
+text = "bonuses[].name"
+evidence = "Spelunk(\"ChapterBonus\", t, i) reads CustomLists.SpelunkChapters[t]: chapter t, line i."
+
+[[source]]
+call = "RoyalG"
+dispatch = "ArmoryUpgBonus"
+key = 1
+repository = "ArmoryUpgradeRepo"
+match = "#position"
+text = "description"
+evidence = "RoyalG(\"ArmoryUpgBonus\", t) reads CustomLists.ArmoryUpg[t]."
+
+[[source]]
+call = "ResearchStuff"
+dispatch = "Grid_Bonus"
+key = 1
+repository = "ResearchGridBonusRepo"
+match = "square"
+text = "bonus"
+evidence = "ResearchStuff(\"Grid_Bonus\", t, i) reads Research[0][t] and CustomLists.ResGridSquares[t]: square t. i chooses what is returned (1 the level, 2 the bonus), not one of the square's effects."
+
+[[source]]
+call = "ArcaneType"
+dispatch = "ArcaneUpgBonus"
+key = 1
+repository = "TesseractUpgradeRepo"
+match = "#position"
+text = "description"
+evidence = "ArcaneType(\"ArcaneUpgBonus\", t) reads Arcane[t] and CustomLists.ArcaneUpg[t]."
+
+[[source]]
+call = "JellyOperation"
+dispatch = "UpgradeQTY"
+key = 1
+repository = "JellyUpgradeRepo"
+match = "#position"
+text = "description"
+evidence = "JellyOperation(\"UpgradeQTY\", t) reads CustomLists.JellyUPG[t]."
+
+[[source]]
+call = "SushiStuff"
+dispatch = "UpgradeQTY"
+key = 1
+repository = "SushiStationUpgradeRepo"
+match = "#position"
+text = "description"
+evidence = "SushiStuff(\"UpgradeQTY\", t) reads CustomLists.SushiUPG[t]."
+
+[[source]]
+call = "Thingies"
+dispatch = "LegendPTS_bonus"
+key = 1
+repository = "LegendTalentRepo"
+match = "#position"
+text = "description"
+evidence = "Thingies(\"LegendPTS_bonus\", t) reads CustomLists.LegendTalents[t]."
+
+[[source]]
+call = "Thingies"
+dispatch = "OrbletMarketBonus"
+key = 1
+repository = "OrbletMarketUpgradeRepo"
+match = "#position"
+text = "description"
+evidence = "Thingies(\"OrbletMarketBonus\", t) reads CustomLists.OrbletMarket[t]."
+
+[[source]]
+call = "Thingies"
+dispatch = "ZenithMarketBonus"
+key = 1
+repository = "ZenithMarketUpgradeRepo"
+match = "#position"
+text = "description"
+evidence = "Thingies(\"ZenithMarketBonus\", t) reads CustomLists.ZenithMarket[t]."
+
+[[source]]
+call = "Sailing"
+dispatch = "ArtifactBonus"
+key = 1
+repository = "SailingArtifactRepo"
+match = "#position"
+text = "bonus"
+evidence = "Sailing(\"ArtifactBonus\", t) reads CustomLists.ArtifactInfo[t]."
+
+[[source]]
+call = "Bubbastuff"
+dispatch = "TotUpgBonus"
+key = 1
+repository = "BubbaUpgradeRepo"
+match = "#position"
+text = "description"
+evidence = "Bubbastuff(\"TotUpgBonus\", t) reads CustomLists.BubbaUpg[t]."
+
+[[source]]
+call = "Ninja"
+dispatch = "NLbonuses"
+key = 1
+repository = "SneakingUpgradeRepo"
+match = "#position"
+text = "bonus"
+evidence = "Ninja(\"NLbonuses\", t) reads CustomLists.NinjaUpg[t]."
+
+[[source]]
+call = "Minehead"
+dispatch = "UpgradeQTY"
+key = 1
+repository = "MineheadUpgradeRepo"
+match = "#position"
+text = "description"
+evidence = "Minehead(\"UpgradeQTY\", t) reads CustomLists.MineheadUPG[t]."
+
+[[source]]
+call = "AtomCollider"
+dispatch = "AtomBonuses"
+key = 1
+repository = "AtomColliderRepo"
+match = "#position"
+text = "desc"
+evidence = "AtomCollider(\"AtomBonuses\", t) reads Atoms[t] and CustomLists.AtomInfo[t]."
+
+[[source]]
+call = "Divinity"
+dispatch = "BlesssBonus"
+key = 1
+repository = "DivinityGodRepo"
+match = "#position"
+text = "blessingBonus"
+evidence = "Divinity(\"BlesssBonus\", t) reads CustomLists.GodsInfo[t]."
+
+[[source]]
+call = "Divinity"
+dispatch = "Bonus_Minor"
+key = 2
+repository = "DivinityGodRepo"
+match = "bonusIndex"
+text = "grantedPassive"
+evidence = "Divinity(\"Bonus_Minor\", t, i): the god whose GodsInfo[...][13] minor-bonus kind is i."
+
+[[source]]
+call = "Divinity"
+dispatch = "Bonus_MAJOR"
+key = 2
+repository = "DivinityGodRepo"
+match = "bonusIndex"
+text = "grantedMajor"
+evidence = "Divinity(\"Bonus_MAJOR\", t, i): 1 where the linked god's GodsInfo[g][13] is i; the major bonus of row i."
+
+[[source]]
+call = "Holes"
+dispatch = "MonumentROGbonuses"
+key = [1, 2]
+repository = "MonumentRewardRepo"
+match = "#key"
+text = "description"
+evidence = "Holes(\"MonumentROGbonuses\", 0, 0) in Mining Efficiency: monument 0 (Bravery), reward 0, \"+{% Mining Efficiency\"."
+
+# --- Dungeons --------------------------------------------------------------------
+
+[[source]]
+table = "DungeonStats"
+repository = "DungeonPassiveRepo"
+match = "passives[].statKey"
+text = "passives[].effect"
+where = "source=Dungeon"
+evidence = "DungeonCalc(\"BonusCalcs\",0) writes DungeonStatsA[DungPassiveStats[e][5]] for the 8 passives at level DungUpg[1][e], and BonusCalcs sets DungeonStats[k] = DungeonStatsA[k]+DungeonStatsB[k]+DungeonStatsC[k]. Column 5 is the key the formula reads (maxHp, critChance, DropRarity); the export names it statKey."
+
+[[source]]
+table = "DungeonStats"
+repository = "DungeonItemRepo"
+match = "bonus"
+text = "description"
+evidence = "DungeonCalc(\"BonusCalcs\",1) adds to DungeonStatsB[CustomMaps.DungItems[i][1]] (DungItems[6]+DungItems[2]*DungUpg[0][i]) times the count owned, for every RNG item i; DungeonStats[k] sums A, B and C."
+
+# --- Caverns ------------------------------------------------------------------
+
+[[source]]
+call = "Holes"
+dispatch = "B_UPG"
+key = 1
+repository = "HoleBuildingRepo"
+match = "#position"
+text = "description"
+evidence = "Holes(\"B_UPG\", t): 0 unless Holes[13][t], the building t is built; HoleBuildingRepo adds HolesBuildings' rows in section order."
+
+[[source]]
+call = "Holes"
+dispatch = "CosmoBonusQTY"
+key = [1, 2]
+repository = "CosmoUpgradeRepo"
+match = "#key"
+text = "description"
+evidence = "Holes(\"CosmoBonusQTY\", t, i): CustomLists.CosmoUpgrades[t][i][0]*Holes[4+t][i], upgrade i of group t."
+
+[[source]]
+call = "Holes"
+dispatch = "MeasurementBonusTOTAL"
+key = 1
+repository = "HoleMeasurementRepo"
+match = "index"
+text = "description"
+evidence = "Holes(\"MeasurementBonusTOTAL\", t): MeasurementBaseBonus(t) times the multiplier of CustomLists.HolesInfo[52][t]."
+
+[[source]]
+call = "Holes"
+dispatch = "BellBonuss"
+key = 1
+repository = "BellBonusRepo"
+match = "index"
+text = "description"
+evidence = "Holes(\"BellBonuss\", t): Holes[17][t]*CustomLists.HolesInfo[59][2t+1]."
+
+[[source]]
+call = "Holes"
+dispatch = "HarpStringLVbonus"
+key = 1
+repository = "HarpStringRepo"
+match = "index"
+text = "levelBonus"
+evidence = "Holes(\"HarpStringLVbonus\", t): CustomLists.HolesInfo[47][t]*Holes[19][2t]."
+
+[[source]]
+call = "Holes"
+dispatch = "BellMethodsQTY"
+key = 1
+repository = "BellMethodRepo"
+match = "index"
+text = "description"
+evidence = "Holes(\"BellMethodsQTY\", t): 2*Holes[16][t] times CustomLists.HolesInfo[61][t]."
+
+[[source]]
+call = "Holes"
+dispatch = "JarCollectibleBonus"
+key = 1
+repository = "JarCollectibleRepo"
+match = "index"
+text = "description"
+evidence = "Holes(\"JarCollectibleBonus\", t): collectible t's bonus."
+
+[[source]]
+call = "Holes"
+dispatch = "StudyBolaiaBonuses"
+key = 1
+repository = "BolaiaStudyRepo"
+match = "index"
+text = "description"
+evidence = "Holes(\"StudyBolaiaBonuses\", t): Bolaia study t's bonus."
+
+[[source]]
+call = "Holes"
+dispatch = "GambitBonuses"
+key = 1
+repository = "GambitBonusRepo"
+match = "index"
+text = "description"
+evidence = "Holes(\"GambitBonuses\", t): gambit bonus t."
+
+[[source]]
+call = "Holes"
+dispatch = "LampBonuses"
+key = 1
+key_times = 2
+key_offset = -4
+slot = 2
+repository = "LampWishRepo"
+match = "#position"
+text = "desc"
+evidence = "Holes(\"LampBonuses\", t, i): group t's i-th value from \"25,10,8;15,40,10;...\" times Holes[21][4 + 2t], the level of wish 4 + 2t."
+
+[[source]]
+call = "Holes2"
+dispatch = "Fountain_BonTOT"
+key = [1, 2]
+repository = "FountainUpgradeRepo"
+match = "#key"
+text = "description"
+evidence = "Holes2(\"Fountain_BonTOT\", t, i) totals CustomLists.HoleFountUPG: water t, upgrade i."
+
+[[source]]
+call = "Holes2"
+dispatch = "Cglunko_upgBon"
+key = 1
+repository = "CoveUpgradeRepo"
+match = "index"
+text = "description"
+evidence = "Holes2(\"Cglunko_upgBon\", t): OptionsListAccount[630+t]*CustomLists.RandoListo2[13][t], the Cove upgrade t."
+
+# --- World 7 and the research screen's systems ---------------------------------
+
+[[source]]
+call = "SushiStuff"
+dispatch = "RoG_BonusQTY"
+key = 1
+repository = "SushiRepo"
+match = "index"
+text = "unlockDescription"
+evidence = "SushiStuff(\"RoG_BonusQTY\", t): CustomLists.Research[37][t] once UniqueSushi exceeds t, sushi t's unlock bonus."
+
+[[source]]
+call = "Minehead"
+dispatch = "BonusQTY"
+key = 1
+repository = "MineheadOpponentRepo"
+match = "position"
+text = "bonus"
+evidence = "Minehead(\"BonusQTY\", t): CustomLists.Research[20][t] once Research[7][4], opponents beaten, exceeds t."
+
+[[source]]
+call = "Spelunk"
+dispatch = "BigFishBonuses"
+key = 1
+repository = "BigFishBonusRepo"
+match = "#position"
+text = "description"
+evidence = "Spelunk(\"BigFishBonuses\", t): DNSM.BigFishBon[t], filled for each row of CustomLists.Spelunky[18]."
+
+[[source]]
+call = "Spelunk"
+dispatch = "ElixirEffectQTY"
+key = 1
+repository = "SpelunkingElixirRepo"
+match = "position"
+text = "description"
+evidence = "Spelunk(\"ElixirEffectQTY\", t): CustomLists.Spelunky[17][t]."
+
+[[source]]
+call = "Thingies"
+dispatch = "EmperorBon"
+key = 1
+repository = "EmperorBonusRepo"
+match = "id"
+text = "bonus"
+evidence = "Thingies(\"EmperorBon\", t): DNSM.EmperorBon[t], filled from CustomLists.EmperorBon by bonus."
+
+[[source]]
+call = "Thingies"
+dispatch = "DancingCoralBonus"
+key = 1
+repository = "DancingCoralUpgradeRepo"
+match = "index"
+text = "bonus"
+evidence = "Thingies(\"DancingCoralBonus\", t): CustomLists.Spelunky[24][t] times TowerInfo[18+t] past 200."
+
+[[source]]
+call = "Thingies"
+dispatch = "CoralKidUpgBonus"
+key = 1
+repository = "CoralKidUpgradeRepo"
+match = "index"
+text = "description"
+evidence = "Thingies(\"CoralKidUpgBonus\", t) by OptionsListAccount[427+t], the Coral Kid upgrade t."
+
+# --- Gaming, Farming, Sneaking, Summoning -----------------------------------------
+
+[[source]]
+call = "GamingStatType"
+dispatch = "SuperBitType"
+key = 1
+repository = "GamingSuperbitRepo"
+match = "#position"
+text = "description"
+evidence = "GamingStatType(\"SuperBitType\", t): Gaming[12] holds the letter Number2Letter[t], superbit t is owned."
+
+[[source]]
+call = "GamingStatType"
+dispatch = "PaletteBonus"
+key = 1
+repository = "GamingPaletteRepo"
+match = "#position"
+text = "bonus"
+evidence = "GamingStatType(\"PaletteBonus\", t) totals CustomLists.GamingPalette[t] by Spelunk[9][t]."
+
+[[source]]
+call = "GamingStatType"
+dispatch = "MSA_Bonus"
+key = 1
+repository = "MsaBonusRepo"
+match = "index"
+evidence = "GamingStatType(\"MSA_Bonus\", t): bonus t, gated on its superbit (bonus 0 on superbit 7)."
+
+[[source]]
+call = "FarmingStuffs"
+dispatch = "ExoticBonusQTY"
+key = 1
+repository = "ExoticMarketUpgradeRepo"
+match = "#position"
+text = "bonus"
+evidence = "FarmingStuffs(\"ExoticBonusQTY\", t) totals FarmUpg[20+t] by CustomLists.MarketExoticInfo[t]."
+
+[[source]]
+call = "FarmingStuffs"
+dispatch = "LankRankUpgBonus"
+key = 1
+repository = "FarmingLandRankUpgradeRepo"
+match = "index"
+text = "description"
+evidence = "FarmingStuffs(\"LankRankUpgBonus\", t): CustomLists.NinjaInfo[36][t]*FarmRank[2][t]."
+
+[[source]]
+call = "FarmingStuffs"
+dispatch = "BasketUpgQTY"
+key = 2
+repository = "FarmingMarketUpgradeRepo"
+match = "#position"
+text = "bonus"
+evidence = "FarmingStuffs(\"BasketUpgQTY\", 0, i): FarmUpg[2+i]*CustomLists.MarketInfo[i][8], the market upgrade i."
+
+[[source]]
+call = "FarmingStuffs"
+dispatch = "CropSCbonus"
+key = 1
+repository = "FarmingCropScientistRepo"
+match = "index"
+text = "description"
+evidence = "FarmingStuffs(\"CropSCbonus\", t): the crop scientist's bonus t, by crops found."
+
+[[source]]
+call = "FarmingStuffs"
+dispatch = "StickerBonus"
+key = 1
+repository = "FarmingStickerRepo"
+match = "index"
+text = "description"
+evidence = "FarmingStuffs(\"StickerBonus\", t): Research[9][t]*CustomLists.Research[25][t], sticker t."
+
+[[source]]
+call = "Summoning2"
+dispatch = "MeritocBonusz"
+key = 1
+repository = "MeritocracyBonusRepo"
+match = "index"
+text = "description"
+evidence = "Summoning2(\"MeritocBonusz\", t): CustomLists.NinjaInfo[41][1+3t] when t is the voted bonus."
+
+[[source]]
+call = "Summoning"
+dispatch = "RooBonuses"
+key = 1
+repository = "PoppyBonusRepo"
+match = "index"
+text = "bonus"
+evidence = "Summoning(\"RooBonuses\", t): Poppy's bonus t, DNSM.RooBonus[t]."
+
+[[source]]
+call = "Summoning"
+dispatch = "OwlBonuses"
+key = 1
+repository = "OrionBonusRepo"
+match = "index"
+text = "bonus"
+evidence = "Summoning(\"OwlBonuses\", t): Orion's bonus t."
+
+[[source]]
+call = "Summoning"
+dispatch = "TomeBonus"
+key = 1
+repository = "TomeBonusRepo"
+match = "index"
+text = "bonus"
+evidence = "Summoning(\"TomeBonus\", t): the Tome's bonus t by Tome score; 0 is \"+{% DMG\"."
+
+[[source]]
+call = "Ninja"
+dispatch = "EmporiumBonus"
+key = 1
+repository = "JadeEmporiumUpgradeRepo"
+match = "#position"
+text = "bonus"
+evidence = "Ninja(\"EmporiumBonus\", t): Ninja[102][9] holds the letter Number2Letter[t], emporium upgrade t is bought."
+
+[[source]]
+call = "Ninja"
+dispatch = "NinjaBonus"
+key = 2
+key_min = 0
+repository = "SneakingItemRepo"
+descends = true
+match = "charmNumber"
+where = "kind=charm"
+text = "bonus"
+evidence = "Ninja(\"NinjaBonus\", t, k): the charms ninja t has equipped whose NjEQ[item][1] is k (Silk Veil is NjTr4, k = 4), each ItemStat times the gemstone and symbol multipliers."
+
+[[source]]
+call = "Ninja"
+dispatch = "NinjaBonus"
+key = 1
+key_min = 0
+repository = "SneakingItemRepo"
+descends = true
+match = "charmNumber"
+where = "kind=charm"
+text = "bonus"
+evidence = "Ninja(\"NinjaBonus\", k, -1): the best charm k held in the inventory (NJbonusPerms), as Gold Beads (NjTr20) gives every ninja its bonus."
+
+[[source]]
+call = "Ninja"
+dispatch = "PristineBon"
+key = 1
+key_prefix = "NjTrP"
+repository = "SneakingItemRepo"
+match = "#key"
+text = "bonus"
+evidence = "Ninja(\"PristineBon\", t): CustomMaps.NjEQ[\"NjTrP\"+t][3] once Ninja[107][t], pristine charm t is found."
+
+[[source]]
+call = "Ninja"
+dispatch = "GemstoneBonus"
+key = 1
+key_prefix = "NjGem"
+repository = "SneakingItemRepo"
+match = "#key"
+text = "bonus"
+evidence = "Ninja(\"GemstoneBonus\", t): CustomMaps.NjEQ[\"NjGem\"+t][3] by OptionsListAccount[233+t]."
+
+[[source]]
+call = "RiftStuff"
+prefix = "RiftSkillBonus,"
+key = [-1, 1]
+repository = "RiftSkillMasteryRepo"
+match = "#key"
+text = "bonus"
+evidence = "RiftStuff(\"RiftSkillBonus,0\", 1) in Mining Efficiency: skill 0 (Mining), line 1, \"+10% MINING EFFICIENCY\"."
+
+# --- Packed and indirect keys ----------------------------------------------------
+
+[[source]]
+table = "FamBonusQTYs"
+key_divisor = 2
+repository = "GameClassRepo"
+match = "index"
+text = "familyBonus"
+evidence = "CalcTalent fills DNSM.FamBonusQTYs[2*class+I], I the family bonus's first or second scaling: [14] is Warrior's +{ TOTAL STR (in STR), [42] Hunter's efficiency (in All Efficiencies)."
+
+[[source]]
+call = "CompLV2"
+key = 0
+repository = "CompanionRepo"
+match = "#position"
+text = "desc"
+evidence = "CompLV2(e): 1 when DNSM.CompanionLVz[e] is at least 1, companion e is owned; Companions(e) indexes the same CompanionDB rows."
+
+
+# --- Lab, sigils, breeding, foods, talents read without the tome ------------------
+
+[[source]]
+call = "MainframeBonus"
+key = 0
+key_max = 100
+repository = "LabBonusRepo"
+match = "number"
+text = "description"
+evidence = "MainframeBonus(e) below 100 reads CustomLists.LabMainBonus[e]: the lab board's bonus e."
+
+[[source]]
+call = "MainframeBonus"
+key = 0
+key_min = 100
+key_offset = 100
+repository = "LabJewelRepo"
+match = "#position"
+text = "effect"
+evidence = "MainframeBonus(e) from 100 is DNSM.LabMFbonuses[e], the jewels, jewel e-100 (MainframeBonus(112) in Base Skill Efficiency is the 13th jewel)."
+
+[[source]]
+call = "GetTalentNumberNoTalentTome"
+key = 1
+slot = 0
+slot_from = 1
+repository = "TalentRepo"
+match = "id"
+text = "detail.description"
+evidence = "GetTalentNumberNoTalentTome(1, n) reads talent n as GetTalentNumber does, without the Tome's bonus (logic_ids: TalentIconNames)."
+
+[[source]]
+call = "TotalFoodBonuses"
+key = 0
+repository = "ItemRepo"
+match = "specific.key"
+text = "specific.description"
+evidence = "TotalFoodBonuses(e) totals Amount times its effect bonus for each equipped food whose ItemDefinitions Effect is e."
+
+[[source]]
+call = "Labb"
+dispatch = "SigilBonus"
+key = 2
+repository = "AlchemySigilRepo"
+match = "#position"
+text = "desc"
+evidence = "Labb(\"SigilBonus\", \"Blank\", i): CustomLists.SigilDesc[i][3], by the sigil's level CauldronP2W[4][1+2i]."
+
+[[source]]
+call = "Breeding"
+dispatch = "PetUpgBONUS"
+key = 2
+repository = "BreedingUpgradeRepo"
+match = "#position"
+text = "description"
+evidence = "Breeding(\"PetUpgBONUS\", \"0\", i): breeding upgrade i by its level Breeding[2][i]."
+
+[[source]]
+call = "Breeding"
+dispatch = "PetArenaBonus"
+key = 2
+repository = "BreedingArenaBonusRepo"
+match = "rank"
+text = "description"
+evidence = "Breeding(\"PetArenaBonus\", \"0\", i): 1 once the arena's best wave (CalcTalentMAP.arena) passes i, the arena bonus i."
+
+
+# --- Statues, clouds, jelly, shiny pets --------------------------------------------
+
+[[source]]
+call = "RoyalG"
+dispatch = "StatueBon"
+key = 1
+repository = "RoyalStatueRepo"
+match = "index"
+text = "description"
+evidence = "RoyalG(\"StatueBon\", t): CustomLists.Research[41][t] plus Research[42][t] a level past the first, by RoyalG[0][t]; RoyalStatueRepo row 0's base bonus is Research[41][0], 200."
+
+[[source]]
+call = "Dreamstuff"
+dispatch = "CloudBonus"
+key = 1
+repository = "EquinoxChallengeRepo"
+match = "#key"
+text = "reward"
+evidence = "Dreamstuff(\"CloudBonus\", t): 1 once WeeklyBoss[\"d_\"+t] is -1, cloud t is done; Drop Rate reads cloud 69, \"1.05x Drop Rate multi\"."
+
+[[source]]
+call = "JellyOperation"
+dispatch = "RoG_BonusQTY"
+key = 1
+repository = "JellyObstructionRepo"
+match = "#position"
+text = "bonus"
+evidence = "JellyOperation(\"RoG_BonusQTY\", t): CustomLists.Research[47][t] once Research[7][9] passes t; JellyObstructionRepo row 0's bonus amount is Research[47][0], 50."
+
+[[source]]
+call = "Breeding"
+dispatch = "ShinyBonusS"
+key = 2
+repository = "BreedingPetRepo"
+match = "shinyBonus.index"
+text = "shinyBonus.description"
+evidence = "Breeding(\"ShinyBonusS\", \"Nah\", n): DNSM.ShinyBonusS[n], the total over every pet whose PetStats shiny bonus is type n."
+
+# --- Working terms --------------------------------------------------------------
+
+[[working]]
+call = "getLOG"
+reason = "the base-10 logarithm of a value the formula computes"
+
+[[working]]
+call = "Log2"
+reason = "the base-2 logarithm of a value the formula computes"
+
+[[working]]
+call = "Dungon"
+reason = "which dungeon the player is in, -1 outside one"
+
+[[working]]
+call = "ArbitraryCode5Inputs"
+reason = "an arithmetic helper over its inputs (decay curves)"
+
+[[working]]
+call = "DistanceEqn"
+reason = "the distance between two points"
+
+[[working]]
+call = "ReturnClasses"
+reason = "the class chain of a character's class"
+
+[[working]]
+call = "Language"
+reason = "a translated string"
+
+[[working]]
+call = "AddBuffType"
+reason = "applies an active talent's buff; its bonus is read by GetBuffBonuses"
+
+[[working]]
+call = "Teleport"
+reason = "moves the player"
+
+[[working]]
+call = "CreateMonster"
+reason = "spawns a monster"
+
+[[working]]
+call = "AddStatusToMonster"
+reason = "applies a status to a monster"
+
+[[working]]
+call = "CastAttack2"
+reason = "performs an attack"
+
+[[working]]
+call = "Hitscanning"
+reason = "finds what an attack hits"
+
+[[working]]
+call = "Player"
+reason = "the player's actor"
+
+[[working]]
+call = "ProgressStarsign"
+reason = "advances a star sign's unlock"
+
+[[working]]
+call = "UnlockHint"
+reason = "shows a hint"
+
+[[working]]
+call = "ActionBlock"
+reason = "performs an action"
+
+[[working]]
+call = "TaskProgress"
+reason = "advances a task"
+
+[[working]]
+call = "Reg_ach_add_status"
+reason = "advances an achievement"
+
+[[working]]
+call = "GenerateMonsterDrops"
+reason = "rolls a monster's drops"
+
+[[working]]
+call = "StampDetails"
+reason = "a stamp's cost and level details, not its bonus"
+
+[[working]]
+call = "AFKcode"
+reason = "runs an away-time computation; its rate is a stat of its own"
+
+[[working]]
+call = "AFKfoodsTimeRedux"
+reason = "the away-time food reduction, a stat of its own"
+
+[[working]]
+table = "TotStatSkMAP"
+reason = "the game's cache of the skill stat being computed"
+
+[[working]]
+table = "TotStatMAP"
+reason = "the game's cache of the total stat being computed"
+
+[[working]]
+table = "TotalStatsDN"
+reason = "a running total TotalStats builds from equipment and the gallery"
+
+[[working]]
+table = "SkillStatsDN"
+reason = "a running total SkillStats builds before applying it"
+
+[[working]]
+table = "AFKgainzzALL"
+reason = "the all-skills away gain, computed by AFKgainrates"
+
+[[working]]
+table = "AFKgainzzALLmulti"
+reason = "the all-skills away multiplier, computed by AFKgainrates"
+
+[[working]]
+table = "WaitTimeSPD"
+reason = "a running total of action speed"
+
+[[working]]
+table = "DungDMGlist"
+reason = "the dungeon damage list being built"
+
+[[working]]
+table = "ItemzzSellPricesz"
+reason = "item sell prices"
+
+[[working]]
+table = "BminorDivQdl"
+reason = "the gods' minor-bonus kinds, a lookup list"
+
+[[working]]
+table = "blokcritretDUNG"
+reason = "a dungeon combat roll"
+
+
+# --- Caverns -------------------------------------------------------------------
+
+[[cavern]]
+index = 17
+name = "The Cove"
+evidence = "HolesInfo[69] holds one villager line per cavern; entry 17 reads \"The first {} upgrades each day in The Cove are 15% cheaper\". The upgrades Holes2(\"Cglunko_upgBon\") reads (RandoListo2[12]) say \"Boost Drop Rate here in The Cove\", and Drop Rate reads them only where Holes[0][player] is 17 on map 216."

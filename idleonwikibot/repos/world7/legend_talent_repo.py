@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.world7.legend_talent import LegendTalent
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.world7.legend_talent_fill_repo import LegendTalentFillRepo
 
 #: The `Spelunky` entry listing the talents in the screen's order, by index.
 ORDER = 26
@@ -17,6 +18,8 @@ class LegendTalentRepo(Repository[LegendTalent]):
     columns_from = "LegendTalents"
     category = "Worlds/7"
 
+    fills: LegendTalentFillRepo
+
     def build(self) -> None:
         spelunky = self.section("Spelunky")
         order = [str(one) for one in spelunky[ORDER]] if len(spelunky) > ORDER else []
@@ -29,3 +32,13 @@ class LegendTalentRepo(Repository[LegendTalent]):
                 self.version.problem(f"LegendTalents row {index}: {error}")
                 continue
             self.add(str(row.name), row)
+        self._fills()
+
+    def _fills(self) -> None:
+        """Each row's curves from the Legend Talents screen's fills, joined by its place among the keyed rows."""
+        held = {int(one.index): one for one in self.fills.as_list}
+        for at, one in enumerate(self.by_key.values()):
+            found = held.get(at)
+            if found is None:
+                continue
+            one.dollar_curve = found.curve

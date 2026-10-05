@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from typing import ClassVar
+
 from idleonwikibot.models.base import column as at
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
-class ExoticMarketUpgrade(Model):
+class ExoticMarketUpgrade(BonusCurved):
     """An exotic seed upgrade.
 
     Six columns beside the Night Market's nine, so a model of its own rather
@@ -35,8 +37,15 @@ class ExoticMarketUpgrade(Model):
     def render(self) -> str:
         return f"{self.name}: {self.bonus}"
 
+    #: The level a diminishing bonus is half grown at: the game's ``value * level / (1000 + level)``.
+    DIMINISHING_HALF: ClassVar[int] = 1000
 
-class OrbletMarketUpgrade(Model):
+    def own_curve(self) -> LevelCurve | None:
+        """``bonusValue`` a level, or ``value × level ÷ (1000 + level)`` where it diminishes."""
+        return LevelCurve.decayed(self.bonus_value, self.DIMINISHING_HALF) if self.diminishing == 1 else LevelCurve.per_level(self.bonus_value)
+
+
+class OrbletMarketUpgrade(BonusCurved):
     """One Orblet Market upgrade.
 
 Seven columns, all of them named by the developer's own notes -- whose
@@ -64,3 +73,7 @@ Seven columns, all of them named by the developer's own notes -- whose
 
     def render(self) -> str:
         return str(self.name)
+
+    def own_curve(self) -> LevelCurve | None:
+        """The bonus is the level times this."""
+        return LevelCurve.per_level(self.bonus_per_level)

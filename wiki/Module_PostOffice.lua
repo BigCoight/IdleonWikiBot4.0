@@ -17,6 +17,7 @@
 
 local data = mw.loadJsonData('Module:PostOffice/data.json')
 local T = require('Module:GameTable')
+local PerLevel = require('Module:PerLevel')
 
 local p = {}
 
@@ -73,9 +74,20 @@ function p.boxes(frame)
             local shown = picture(notes, box)
             cells.image = shown and ('[[File:' .. shown .. '.png|50px]]') or ''
             for which, bonus in ipairs(box.bonuses) do
-                cells['bonus' .. which] = '+' .. T.amount(bonus.atMost) .. ' ' .. bonus.text
+                -- The bonus by boxes spent in this box, counted from the boxes past
+                -- its threshold (none below it), and its value at the box's cap.
+                if bonus.fill then
+                    local after = -(bonus.fill.offset or 0)
+                    -- A unit the text opens with (`% Fight AFK Gains`) follows the number unspaced.
+                    local gap = bonus.text:sub(1, 1) == '%' and '' or ' '
+                    cells['bonus' .. which] = '+' .. PerLevel.text(bonus.fill) .. gap .. bonus.text ..
+                        '<br><small>' .. (after > 0 and ('From ' .. T.amount(after) .. ' boxes; ') or '') ..
+                        'at most +' .. T.amount(bonus.atMost) .. '</small>'
+                else
+                    cells['bonus' .. which] = '+' .. T.amount(bonus.atMost) .. ' ' .. bonus.text
+                end
             end
-            rows[#rows + 1] = { key = box.name, cells = cells }
+            rows[#rows + 1] = { key = box.name, cells = cells, placeholder = 'Boxes', maxLevel = box.most }
         end
     end
     local caption = frame.args.caption or ''

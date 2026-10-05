@@ -252,6 +252,8 @@ CURVES: dict[str, tuple[str, ...]] = {
     "cheaper": ("per",),
     "power": ("per",),
     "intervalAdd": ("x1", "x2"),
+    "addRising": ("x1", "x2"),
+    "charm": ("x1", "x2"),
 }
 
 #: The game's ``addDECAY`` is ``per`` a level up to this level, and slows after it.
@@ -268,6 +270,7 @@ def curve(
     every: float | None = None,
     offset: float = 0,
     counter: str = "level",
+    round: str = "",
 ) -> dict[str, Any]:
     """A per-level fill as data: the curve a table publishes in place of its text.
 
@@ -275,7 +278,8 @@ def curve(
     it and the gadget that computes a level's value read the same fields.
     ``counter`` names what the value grows with where it is not the level
     (``tier``, ``rarity``); ``offset`` is added to the counter before it is
-    used, for every kind. Fields left at their defaults are left out.
+    used, for every kind; ``round`` is ``down`` where the game floors the
+    value. Fields left at their defaults are left out.
 
     **Which mark a fill stands for is not part of the curve.** The game fills
     ``{``, ``}`` and ``$`` of one row from one curve (an Exotic Market bonus
@@ -301,6 +305,8 @@ def curve(
         out["offset"] = whole(float(offset))
     if counter != "level":
         out["counter"] = counter
+    if round:
+        out["round"] = round
     return out
 
 
@@ -328,6 +334,17 @@ def fitted_curve(found: Any) -> dict[str, Any] | None:
     """
     if found is None or found.kind == "constant":
         return None
+    drawn = _fitted(found)
+    if getattr(found, "round", ""):
+        drawn["round"] = found.round
+    return drawn
+
+
+def _fitted(found: Any) -> dict[str, Any]:
+    if found.kind in ("intervalAdd", "decayMulti", "addRising", "charm"):
+        return curve(found.kind, x1=found.x1, x2=found.x2)
+    if found.kind == "addDecay":
+        return curve("addDecay", per=found.per)
     if found.kind == "ceil":
         return curve("ceil", per=found.per, every=found.every)
     if found.kind == "double":
@@ -360,7 +377,8 @@ def scaling_curve(func: str, x1: float, x2: float) -> dict[str, Any] | None:
 
 
 #: The forms a fill takes from its curve: the value (the game's ``{``), the
-#: multiplier ``1 + value / 100`` (its ``}``), and the value rounded up.
+#: multiplier ``1 + value / 100`` (its ``}``), and the value rounded up. A
+#: curve the game floors writes its value rounded down.
 FORMS = ("value", "multi", "up")
 
 
@@ -406,6 +424,10 @@ def _expression(one: dict[str, Any], scale: float = 1, lead: float = 0) -> str:
         return f"−{decay}" if x1 < 0 else decay
     if kind == "power":
         return f"{n(one['per'])}^{counter}"
+    if kind == "charm":
+        x1, x2 = one["x1"] * scale, one["x2"] * scale
+        return (f"min({n(x1)} + {n(x2)} × {counter} ÷ (50 + {term}), {n(x2)}) + "
+                f"{n(x2)} × {counter} ÷ (900 + {term})")
     if kind == "double":
         return f"{n(one['per'] * scale)} × {counter} × 2^⌊{counter} ÷ {n(one['every'])}⌋"
     if kind == "cheaper":
@@ -430,6 +452,9 @@ def curve_text(one: dict[str, Any], form: str = "value") -> str:
     - ``multi``: ``{1 + 0.1633 per level}``, the value in hundredths over 1.
     - ``up``: ``{⌈5 × level ÷ (1000 + level)⌉}``, the value rounded up.
 
+    A curve the game floors (``round`` ``down``) writes its value as
+    ``{⌊42.5 + 7.5 per level⌋}``.
+
     **A multiplier is written without its ``x``.** The game's own text carries
     it after the mark (``}x higher Fuel Capacity``, ``{x Worship Charge``), so
     the fill reads ``{1 + 0.1633 per level}x higher Fuel Capacity``; a fill
@@ -449,6 +474,8 @@ def curve_text(one: dict[str, Any], form: str = "value") -> str:
         return "{1 + " + _expression(one, scale) + "}"
     if form == "up":
         return "{⌈" + _expression(one) + "⌉}"
+    if one.get("round") == "down":
+        return "{⌊" + _expression(one) + "⌋}"
     return "{" + _expression(one) + "}"
 
 

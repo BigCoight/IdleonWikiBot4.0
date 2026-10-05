@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
-class DancingCoralUpgrade(Model):
+class DancingCoralUpgrade(BonusCurved):
     """A Dancing Coral upgrade: its cost, and the shrine bonus it adds.
 
     Three entries of the composite ``Spelunky`` list hold the cost, the bonus
@@ -34,3 +34,7 @@ class DancingCoralUpgrade(Model):
 
     def render(self) -> str:
         return f"{self.shrine}: {self.bonus}"
+
+    def own_curve(self) -> LevelCurve | None:
+        """The bonus is the level times this."""
+        return LevelCurve.per_level(self.bonus_per_level)

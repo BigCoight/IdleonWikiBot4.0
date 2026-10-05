@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
@@ -25,7 +26,7 @@ class BellAction(Model):
         return str(self.name)
 
 
-class BellBonus(Model):
+class BellBonus(BonusCurved):
     """One bonus the bell can roll, and how much of it a level gives.
 
     `HolesInfo[59]` is a flat list read two at a time: a description then its
@@ -42,3 +43,7 @@ class BellBonus(Model):
 
     def render(self) -> str:
         return f"{self.description} ({self.value})"
+
+    def own_curve(self) -> LevelCurve | None:
+        """``level × HolesInfo[59][2t+1]`` (``Holes("BellBonuss")``)."""
+        return LevelCurve.per_level(self.value)

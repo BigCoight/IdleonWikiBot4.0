@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model, column
+from idleonwikibot.models.base import column
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
-class SummoningUpgrade(Model):
+class SummoningUpgrade(BonusCurved):
     """One node of the summoning upgrade board.
 
     Source row, twelve columns. The first three place the node on screen::
@@ -37,3 +38,7 @@ class SummoningUpgrade(Model):
 
     def render(self) -> str:
         return self.name
+
+    def own_curve(self) -> LevelCurve | None:
+        """``level × SummonUPG[t][6]`` (``Summoning("SummUpgBonus")``)."""
+        return LevelCurve.per_level(self.bonus_quantity)

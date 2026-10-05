@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
 from idleonwikibot.models.base import column as at
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 #: The game appends this to a name whose tile shows a tooltip. It is a marker,
@@ -11,7 +11,7 @@ from idleonwikibot.models.types import Count, DisplayText, Numeric
 TOOLTIP_MARKER = "製"
 
 
-class TieredUpgrade(Model):
+class TieredUpgrade(BonusCurved):
     """One upgrade: what it costs, how far it goes, and what it gives.
 
     `GrimoireUpg`, `ArcaneUpg`, `ArmoryUpg` and `UpgradeVault` are the same ten
@@ -50,6 +50,10 @@ class TieredUpgrade(Model):
     def render(self) -> str:
         return str(self.name)
 
+    def own_curve(self) -> LevelCurve | None:
+        """``level × <list>[t][5]`` (``GrimoireUpgBonus``, ``ArcaneUpgBonus``, ``ArmoryUpgBonus``)."""
+        return LevelCurve.per_level(self.value)
+
 
 class TesseractUpgrade(TieredUpgrade):
     """`ArcaneUpg`'s rows, whose column 3 says which currency the cost is in."""
@@ -86,6 +90,10 @@ class ArmoryUpgrade(TieredUpgrade):
     filler_1: Numeric = at(7)
     #: The developer's notes: `filler`. `0` on all 83 rows.
     filler_2: Numeric = at(8)
+    #: What the screen fills the text's ``$`` with at each level, where it
+    #: follows the upgrade's own level (``ArmoryUpgradeRepo`` sets it from the
+    #: Armory's constants); None where it is a constant or follows another row.
+    dollar_curve: LevelCurve | None = None
 
     #: The shelf holding this upgrade, counting from 0: its position in
     #: `Research[43]`. None for the 14 upgrades the list leaves out, which the

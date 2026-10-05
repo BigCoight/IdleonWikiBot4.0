@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model, column
+from idleonwikibot.models.base import column
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
-class FarmingMarketUpgrade(Model):
+class FarmingMarketUpgrade(BonusCurved):
     """One Night Market upgrade.
 
     Source row, nine columns::
@@ -30,3 +31,7 @@ class FarmingMarketUpgrade(Model):
 
     def render(self) -> str:
         return self.name
+
+    def own_curve(self) -> LevelCurve | None:
+        """The bonus is the level times this."""
+        return LevelCurve.per_level(self.bonus_per_level)

@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
-class FarmingLandRankUpgrade(Model):
+class FarmingLandRankUpgrade(BonusCurved):
     """A farming land rank upgrade, from four `NinjaInfo` entries by position.
 
     ``{`` in the description is where the game writes the bonus.
@@ -37,3 +37,7 @@ class FarmingLandRankUpgrade(Model):
 
     def render(self) -> str:
         return str(self.name)
+
+    def own_curve(self) -> LevelCurve | None:
+        """The value a level, or ``most × value × level ÷ (half + level)``."""
+        return LevelCurve.per_level(self.value) if self.curve_most is None or self.curve_half is None else LevelCurve.decayed(self.curve_most * self.value, self.curve_half)

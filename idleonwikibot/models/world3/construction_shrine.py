@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model, column
+from idleonwikibot.models.base import column
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
-class ConstructionShrine(Model):
+class ConstructionShrine(BonusCurved):
     """One row of the game's ShrineInfo data."""
 
     name: DisplayText = column(0)
@@ -21,3 +22,9 @@ class ConstructionShrine(Model):
 
     def render(self) -> str:
         return str(self.name)
+
+    def own_curve(self) -> LevelCurve | None:
+        """``floor((level − 1) × ShrineInfo[t][3] + ShrineInfo[t][2])`` (the
+        shrine screen's ``{``)."""
+        found = LevelCurve.per_level(self.increment, self.base_bonus - self.increment)
+        return found.model_copy(update={"round": "down"}) if found is not None else None

@@ -9,9 +9,12 @@
 -- p.traits each trait set, its rank and its traits
 -- p.shop   one group of the Flurbo shop: group=keychains, talents or gear
 -- p.enhancers every enhancer stat and its range, by tier
+-- p.passives  one source's passive stats (source=Dungeon or Flurbo): each
+--             bonus by level with a level box, and its value at the most level
 
 local data = mw.loadJsonData('Module:Dungeons/data.json')
 local T = require('Module:GameTable')
+local PerLevel = require('Module:PerLevel')
 
 local p = {}
 
@@ -133,6 +136,31 @@ function p.enhancers(frame)
     end
     return T.draw(frame, { name = 'enhancers', form = 'table', rows = rows, columns = {
         { id = 'icon', head = 'Icon' }, { id = 'type', head = 'Type' }, { id = 'bonus', head = 'Bonus' } } })
+end
+
+-- One source's passive stats, as the dungeon screen writes them ("Max HP: +100"):
+-- the bonus by level, which the row's box computes, and its value at the most
+-- level the game sells, rounded to a tenth as the screen rounds it.
+function p.passives(frame)
+    local wanted = mw.text.trim(frame.args.source or 'Dungeon')
+    local set
+    for _, one in ipairs(data.passives or {}) do
+        if one.source == wanted then set = one end
+    end
+    if not set then
+        return '<span class="error">Module:Dungeons: no passives from ' .. mw.text.nowiki(wanted) .. '</span>'
+    end
+    local rows = {}
+    for _, one in ipairs(set.passives) do
+        rows[#rows + 1] = { key = one.name, maxLevel = set.maxLevel, cells = {
+            stat = one.name,
+            bonus = one.curve and ('+' .. PerLevel.text(one.curve) .. one.unit) or '',
+            most = one.most and ('+' .. T.amount(one.most) .. one.unit) or '',
+        } }
+    end
+    local most = set.maxLevel and ('At Level ' .. string.format('%d', set.maxLevel)) or 'Max Value'
+    return T.draw(frame, { name = 'passives' .. wanted, caption = frame.args.caption, rows = rows, columns = {
+        { id = 'stat', head = 'Stat' }, { id = 'bonus', head = 'Bonus' }, { id = 'most', head = most } } })
 end
 
 return p

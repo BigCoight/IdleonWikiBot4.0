@@ -18,7 +18,6 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.bonuses import marks
-from idleonwikibot.core.bonuses.text import MARKERS
 from idleonwikibot.core.wiki.subjects.shared import says
 from idleonwikibot.repos import overrides
 from idleonwikibot.repos.misc.text_mark_readout_repo import TextMarkReadoutRepo
@@ -135,14 +134,6 @@ def test_the_per_level_bonus_is_left_for_the_page() -> None:
     # not. Filling it here would decide that for every consumer at once.
     assert "{" not in marks.READOUTS
     assert marks.fill("+{% Damage", {}) == "+{% Damage"
-
-
-def test_one_list_of_marks_and_not_two() -> None:
-    # `text.py` kept its own string of markers for stripping a line before
-    # matching it, and it fell one character out of step -- `#`, which the game
-    # writes 52 times in the fields that state an effect. A mark left in is a
-    # mark that goes on to match as if it were a word.
-    assert set(MARKERS) == set(marks.VOCABULARY)
 
 
 # ----------------------------------------------------------------------

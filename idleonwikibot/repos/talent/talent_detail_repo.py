@@ -54,6 +54,7 @@ class TalentDetailRepo(Repository[TalentDetail]):
             )
         for index, name in enumerate(names):
             detail = details[index] if index < len(details) else []
+            scalings = _scalings(detail)
             self.add(
                 str(index),
                 TalentDetail(
@@ -61,7 +62,8 @@ class TalentDetailRepo(Repository[TalentDetail]):
                     name=_spelled(str(name), spelled),
                     description=_line(detail, 0),
                     bonus=_line(detail, 2),
-                    **_scalings(detail),
+                    first=scalings["first"],
+                    second=scalings["second"],
                 ),
             )
 

@@ -1,0 +1,625 @@
+# What a player calls each stat the game computes.
+#
+# A stat is a rule of the game's code -- `SkillStats.MiningEfficiency` -- in
+# which two or more terms read game rows (`StatBonusRepo`). The wiki calls a
+# stat's list by the name written here: `{{BonusModifiers|stat=Mining Efficiency}}`.
+# A stat with no line here has no name and cannot be called by one; it is
+# still in the repository.
+#
+# ## What an entry needs
+#
+#   [[stat]]
+#   rule = "SkillStats.MiningEfficiency"   # <block>.<branch>, as StatBonusRepo keys it
+#   name = "Mining Efficiency"             # unique; the words the wiki's lists use
+#
+# ## A view
+#
+#   [[view]]
+#   rule     = "CreateDmgPixel.CreateDmgPixel"
+#   target   = "boss"             # the grants of the rule that count against these
+#   name     = "Boss Damage"
+#   evidence = "..."
+#
+# A list of the terms a rule reads only for a hit on some monsters
+# (`core/bonuses/places.py` reads which). The damage dealt to a boss is not a
+# stat of its own: the damage code multiplies a hit by these when the monster
+# is a boss.
+#
+# **The name is the wiki's word for the stat, not a translation of the rule's.**
+# `TotalStats.Mining_Power` is "Mining Power"; `Divinity.DivPerHr` is
+# "Divinity Gain", the heading the wiki's list has always had. Where the wiki's
+# list heading names two stats at once ("Mining Power & Efficiency"), each stat
+# gets its own name and the list calls both.
+
+[[stat]]
+rule = "SkillStats.MiningEfficiency"
+name = "Mining Efficiency"
+
+[[stat]]
+rule = "SkillStats.ChoppinEfficiency"
+name = "Choppin Efficiency"
+
+[[stat]]
+rule = "SkillStats.FishingEfficiency"
+name = "Fishing Efficiency"
+
+[[stat]]
+rule = "SkillStats.CatchingEfficiency"
+name = "Catching Efficiency"
+
+[[stat]]
+rule = "SkillStats.AllEfficiencies"
+name = "All Skill Efficiency"
+
+[[stat]]
+rule = "SkillStats.AllBaseSkillEff"
+name = "Base Skill Efficiency"
+
+[[stat]]
+rule = "TotalStats.Mining_Power"
+name = "Mining Power"
+
+[[stat]]
+rule = "TotalStats.STR"
+name = "STR"
+
+[[stat]]
+rule = "TotalStats.AGI"
+name = "AGI"
+
+[[stat]]
+rule = "TotalStats.WIS"
+name = "WIS"
+
+[[stat]]
+rule = "TotalStats.LUK"
+name = "LUK"
+
+[[stat]]
+rule = "SkillStats.ChoppinMultiOre"
+name = "Multi-Log Chance"
+
+[[stat]]
+rule = "SkillStats.MiningMultiOre"
+name = "Multi-Ore Chance"
+
+[[stat]]
+rule = "SkillStats.FishingMultiOre"
+name = "Multi-Fish Chance"
+
+[[stat]]
+rule = "SkillStats.CatchingMultiOre"
+name = "Multi-Bug Chance"
+
+[[stat]]
+rule = "SkillStats.MiningSpeed"
+name = "Mining Speed"
+
+[[stat]]
+rule = "SkillStats.ChoppinSpeed"
+name = "Choppin Speed"
+
+[[stat]]
+rule = "SkillStats.FishingSpeed"
+name = "Fishing Speed"
+
+[[stat]]
+rule = "SkillStats.CatchingSpeed"
+name = "Catching Speed"
+
+[[stat]]
+rule = "SkillStats.MiningEXPmulti"
+name = "Mining EXP"
+
+[[stat]]
+rule = "SkillStats.ChoppinEXPmulti"
+name = "Choppin EXP"
+
+[[stat]]
+rule = "SkillStats.FishingEXPmulti"
+name = "Fishing EXP"
+
+[[stat]]
+rule = "SkillStats.CatchingEXPmulti"
+name = "Catching EXP"
+
+[[stat]]
+rule = "SkillStats.SmithingEXPmulti"
+name = "Smithing EXP"
+
+[[stat]]
+rule = "SkillStats.AllSkillxpz"
+name = "Skill EXP"
+
+[[stat]]
+rule = "SkillStats.AllSkillxpMULTI"
+name = "Skill EXP Multiplier"
+
+[[stat]]
+rule = "SkillStats.TownProdSpeedPCT"
+name = "Town Skill Production"
+
+[[stat]]
+rule = "SkillStats.MiningMinigame"
+name = "Mining Minigame"
+
+[[stat]]
+rule = "SkillStats.FishingMinigame"
+name = "Fishing Minigame"
+
+[[stat]]
+rule = "skillstats2.TrappingEfficiency"
+name = "Trapping Efficiency"
+
+[[stat]]
+rule = "skillstats2.TrappingEXPmulti"
+name = "Trapping EXP"
+
+[[stat]]
+rule = "skillstats2.WorshipEfficiency"
+name = "Worship Efficiency"
+
+[[stat]]
+rule = "skillstats2.WorshipSpeed"
+name = "Worship Charge Rate"
+
+[[stat]]
+rule = "skillstats2.WorshipEXPmulti"
+name = "Worship EXP"
+
+[[stat]]
+rule = "skillstats2.WorshipChargeMax"
+name = "Worship Charge Capacity"
+
+[[stat]]
+rule = "skillstats2.CookingEfficiency"
+name = "Cooking Efficiency"
+
+[[stat]]
+rule = "skillstats2.CookingEXPmulti"
+name = "Cooking EXP"
+
+[[stat]]
+rule = "skillstats2.BreedingEXPmulti"
+name = "Breeding EXP"
+
+[[stat]]
+rule = "skillstats2.LaboratoryEfficiency"
+name = "Laboratory Efficiency"
+
+[[stat]]
+rule = "skillstats2.LaboratoryEXPmulti"
+name = "Laboratory EXP"
+
+[[stat]]
+rule = "TotalStats.Choppin_Power"
+name = "Choppin Power"
+
+[[stat]]
+rule = "TotalStats.Fishing_Power"
+name = "Fishing Power"
+
+[[stat]]
+rule = "TotalStats.Catching_Power"
+name = "Catching Power"
+
+[[stat]]
+rule = "TotalStats.Trapping_Power"
+name = "Trapping Power"
+
+[[stat]]
+rule = "TotalStats.Worship_Power"
+name = "Worship Power"
+
+[[stat]]
+rule = "TotalStats.Defence"
+name = "Defence"
+
+[[stat]]
+rule = "TotalStats.Accuracy"
+name = "Accuracy"
+
+[[stat]]
+rule = "TotalStats.Weapon_Power"
+name = "Weapon Power"
+
+[[stat]]
+rule = "TotalStats.Drop_Rarity"
+name = "Drop Rate"
+
+[[stat]]
+rule = "AFKgainrates.Fighting"
+name = "Fighting AFK Gains"
+
+[[stat]]
+rule = "AFKgainrates.Mining"
+name = "Mining AFK Gains"
+
+[[stat]]
+rule = "AFKgainrates.Choppin"
+name = "Choppin AFK Gains"
+
+[[stat]]
+rule = "AFKgainrates.Fishing"
+name = "Fishing AFK Gains"
+
+[[stat]]
+rule = "AFKgainrates.Catching"
+name = "Catching AFK Gains"
+
+[[stat]]
+rule = "AFKgainrates.Cooking"
+name = "Cooking AFK Gains"
+
+[[stat]]
+rule = "AFKgainrates.Laboratory"
+name = "Laboratory AFK Gains"
+
+[[stat]]
+rule = "AFKgainrates.Spelunking"
+name = "Spelunking AFK Gains"
+
+[[stat]]
+rule = "AFKgainrates.Research"
+name = "Research AFK Gains"
+
+[[stat]]
+rule = "ArbitraryCode.MonsterCash"
+name = "Coins"
+
+[[stat]]
+rule = "ArbitraryCode.KillPerKill"
+name = "Kill Per Kill"
+
+[[stat]]
+rule = "ArbitraryCode.CrystalSpawn"
+name = "Crystal Spawn Chance"
+
+[[stat]]
+rule = "ArbitraryCode.CardChanceMulti"
+name = "Card Drop Chance"
+
+[[stat]]
+rule = "ArbitraryCode.AllStatPCT"
+name = "Percentage All Stats"
+
+[[stat]]
+rule = "ArbitraryCode.AllStat"
+name = "All Stats"
+
+[[stat]]
+rule = "ArbitraryCode.FoodNOTconsume"
+name = "Food Not Consumed"
+
+[[stat]]
+rule = "ArbitraryCode.GiantMob"
+name = "Giant Monster Chance"
+
+[[stat]]
+rule = "ExpMulti.ExpMulti"
+name = "Class EXP"
+
+[[stat]]
+rule = "DamageDealed.Max"
+name = "Damage"
+
+[[stat]]
+rule = "CritChance.CritChance"
+name = "Critical Chance"
+
+[[stat]]
+rule = "CritDamage.CritDamage"
+name = "Critical Damage"
+
+[[stat]]
+rule = "PlayerHPmax.PlayerHPmax"
+name = "Max HP"
+
+[[stat]]
+rule = "PlayerMPmax.PlayerMPmax"
+name = "Max MP"
+
+[[stat]]
+rule = "PlayerSpeedBonus.PlayerSpeedBonus"
+name = "Movement Speed"
+
+[[stat]]
+rule = "PlayerAccTot.PlayerAccTot"
+name = "Total Accuracy"
+
+[[stat]]
+rule = "TotalTalentPoints.TotalTalentPoints"
+name = "Talent Points"
+
+[[stat]]
+rule = "CauldronStats.LiquidCap"
+name = "Liquid Capacity"
+
+[[stat]]
+rule = "CauldronStats.LiquidHRrate"
+name = "Liquid Rate"
+
+[[stat]]
+rule = "CauldronStats.ResearchSpeed"
+name = "Alchemy Research Speed"
+
+[[stat]]
+rule = "CauldronStats.SpecificSpdBonuses"
+name = "Bubble Cauldron Speed"
+
+[[stat]]
+rule = "CauldronStats.CauldronCosts"
+name = "Bubble Cost"
+
+[[stat]]
+rule = "Labb.SigilBonusSpeed"
+name = "Sigil Speed"
+
+[[stat]]
+rule = "Labb.Dist"
+name = "Laboratory Connection Range"
+
+[[stat]]
+rule = "CookingR.CookingSPEED"
+name = "Cooking Speed"
+
+[[stat]]
+rule = "CookingR.CookingFIRE"
+name = "Cooking Fire Speed"
+
+[[stat]]
+rule = "CookingR.CookingMealMaxLVlol"
+name = "Meal Max Level"
+
+[[stat]]
+rule = "Breeding.TotalBreedChance"
+name = "New Pet Odds"
+
+[[stat]]
+rule = "Breeding.BreedabilitySpdMulti"
+name = "Breedability Speed"
+
+[[stat]]
+rule = "Breeding.ShinySpdMulti"
+name = "Shiny Speed"
+
+[[stat]]
+rule = "Breeding.TotalTimeForEgg"
+name = "Egg Incubation Time"
+
+[[stat]]
+rule = "PetStuff.PetBonusDMG"
+name = "Pet Damage"
+
+[[stat]]
+rule = "Divinity.DivPerHr_EXP"
+name = "Divinity EXP"
+
+[[stat]]
+rule = "Divinity.DivPTSPerHr"
+name = "Divinity Gain"
+
+[[stat]]
+rule = "Sailing.BoatSpeed"
+name = "Sailing Speed"
+
+[[stat]]
+rule = "Sailing.BoatArtiMulti"
+name = "Artifact Chance"
+
+[[stat]]
+rule = "Sailing.SailingExpMulti"
+name = "Sailing EXP"
+
+[[stat]]
+rule = "Sailing.Minimumtraveltime"
+name = "Minimum Sailing Time"
+
+[[stat]]
+rule = "Sailing.CaptainEXPgain"
+name = "Captain EXP"
+
+[[stat]]
+rule = "GamingStatType.SproutValueNonPlantMulti"
+name = "Gaming Bits"
+
+[[stat]]
+rule = "GamingStatType.GamingExpPCT"
+name = "Gaming EXP"
+
+[[stat]]
+rule = "Summoning.SummEXPgain"
+name = "Summoning EXP"
+
+[[stat]]
+rule = "Summoning2.SummRockEssGen"
+name = "Summoning Essence"
+
+[[stat]]
+rule = "Summoning2.VotingBonuszMulti"
+name = "Bonus Ballot Multiplier"
+
+[[stat]]
+rule = "Summoning2.MeritocBonuszMulti"
+name = "Meritocracy Multiplier"
+
+[[stat]]
+rule = "FarmingStuffs.NextCropChance"
+name = "Crop Evolution"
+
+[[stat]]
+rule = "FarmingStuffs.CropsBonusValue"
+name = "Crop Value"
+
+[[stat]]
+rule = "FarmingStuffs.GrowthRate"
+name = "Farming Speed"
+
+[[stat]]
+rule = "FarmingStuffs.NextOGchance"
+name = "Overgrowth Chance"
+
+[[stat]]
+rule = "FarmingStuffs.FarmingEXP"
+name = "Farming EXP"
+
+[[stat]]
+rule = "FarmingStuffs.BeanTradeQTY"
+name = "Magic Bean Trade"
+
+[[stat]]
+rule = "Ninja.Stealth"
+name = "Stealth"
+
+[[stat]]
+rule = "Ninja.xp"
+name = "Sneaking EXP"
+
+[[stat]]
+rule = "Ninja.coin"
+name = "Jade Coins"
+
+[[stat]]
+rule = "WorkbenchStuff.SampleSizeBONUS"
+name = "Printer Sample Size"
+
+[[stat]]
+rule = "WorkbenchStuff.PlayerBuildSpd"
+name = "Build Speed"
+
+[[stat]]
+rule = "WorkbenchStuff.PlayerConExp"
+name = "Construction EXP"
+
+[[stat]]
+rule = "WorkbenchStuff.ShrineExpBonus"
+name = "Shrine EXP"
+
+[[stat]]
+rule = "WorkbenchStuff.BookReqTime"
+name = "Library Checkout Speed"
+
+[[stat]]
+rule = "WorkbenchStuff.maxBookLv"
+name = "Max Book Level"
+
+[[stat]]
+rule = "WorkbenchStuff.CogBuildSpdBonus"
+name = "Cog Build Speed"
+
+[[stat]]
+rule = "WorkbenchStuff.MultiKill_perTier"
+name = "Multikill"
+
+[[stat]]
+rule = "WorkbenchStuff.AdditionExtraPrinting"
+name = "Printer Output"
+
+[[stat]]
+rule = "Refinery.CycleInitialTime"
+name = "Refinery Cycle Time"
+
+[[stat]]
+rule = "Holes.BucketFillRate"
+name = "Bucket Fill Rate"
+
+[[stat]]
+rule = "Holes.VillagerExpPerHour"
+name = "Villager EXP"
+
+[[stat]]
+rule = "Holes.JarRupieValue"
+name = "Rupie Value"
+
+[[stat]]
+rule = "Gallery.GalleryBonusMulti"
+name = "Gallery Bonus Multi"
+
+[[stat]]
+rule = "Thingies.ReefDayGains"
+name = "Daily Coral"
+
+[[stat]]
+rule = "Thingies.GuaranteedCrystalMobs"
+name = "Guaranteed Crystal Spawns"
+
+[[stat]]
+rule = "Minehead.GlimboDRmulti"
+name = "Glimbo Drop Rate"
+
+[[stat]]
+rule = "Minehead.CurrencyGain"
+name = "Minehead Currency"
+
+[[stat]]
+rule = "ResearchStuff.ResearchEXPmulti"
+name = "Research EXP"
+
+[[stat]]
+rule = "Spelunk.SpelunkingExpMulti"
+name = "Spelunking EXP"
+
+[[stat]]
+rule = "Spelunk.SpelunkingEfficiency"
+name = "Spelunking Efficiency"
+
+[[stat]]
+rule = "Spelunk.AmberGain"
+name = "Amber Gain"
+
+[[stat]]
+rule = "Spelunk.POW_multi"
+name = "Spelunking POW"
+
+[[stat]]
+rule = "TrappingStuffs.TotalQTY"
+name = "Critter Quantity"
+
+[[stat]]
+rule = "TrappingStuffs.TotalRareChance"
+name = "Shiny Critter Chance"
+
+[[stat]]
+rule = "MaxCapacity.AllCapBonuses"
+name = "Carry Capacity"
+
+[[stat]]
+rule = "AnvilProduceStats.ProdSpdBonus"
+name = "Anvil Production Speed"
+
+[[stat]]
+rule = "ForgeStats.ForgeStats"
+name = "Forge Capacity"
+
+[[stat]]
+rule = "Windwalker.ExtraDust"
+name = "Compass Dust"
+
+[[stat]]
+rule = "Windwalker.Compass_DMG"
+name = "Wind Walker Damage"
+
+[[stat]]
+rule = "ArcaneType.ExtraTachyon"
+name = "Tachyon Gain"
+
+[[stat]]
+rule = "ArcaneType.Arcane_DMG"
+name = "Arcane Cultist Damage"
+
+[[stat]]
+rule = "Summoning.Grimoire_DMG"
+name = "Death Bringer Damage"
+
+[[stat]]
+rule = "DungeonStat.DMG"
+name = "Dungeon Damage"
+
+
+# --- Views ---------------------------------------------------------------------
+
+[[view]]
+rule = "CreateDmgPixel.CreateDmgPixel"
+target = "boss"
+name = "Boss Damage"
+evidence = "CreateDmgPixel multiplies dummyDamageDealt by DamageMultipliers(\"Boss\")[0] and 1+(StarSigns.BossDamage+StampBonusOfTypeX(\"BossDmg\")+Summoning(\"VaultUpgBonus\",22))/100 where the monster hit has SpecialType holding \"a\" and the player is outside a dungeon; the game's texts call these Boss Damage (star signs, vault upgrade 22)."

@@ -4,8 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.models.common.level_curve import LevelCurve
 from idleonwikibot.models.misc.tiered_upgrade import ArmoryUpgrade, TieredUpgrade
 from idleonwikibot.repos.misc.upgrades.base import TieredUpgradeRepo
+from idleonwikibot.repos.world7.armory_fills_repo import ONLY as FILLS
+from idleonwikibot.repos.world7.armory_fills_repo import ArmoryFillsRepo
 
 #: The entry of `Research` holding the order the Armory's shelves draw
 #: upgrades in. The developer's notes: `/43 - Royal Armory order of upgrades/`.
@@ -26,9 +29,41 @@ class ArmoryUpgradeRepo(TieredUpgradeRepo):
     category = "Worlds/7"
     row_model: type[TieredUpgrade] = ArmoryUpgrade
 
+    fills: ArmoryFillsRepo
+
     def build(self) -> None:
         self._shelves = self._read_shelves()
         super().build()
+        self._dollar_curves()
+
+    def _dollar_curves(self) -> None:
+        """Each row's ``$`` where the Armory screen fills it from the row's own
+        level, from the constants the screen's code holds (`ArmoryFills`)."""
+        fills = self.fills.by_key.get(FILLS)
+        if fills is None:
+            return
+        rows = self.as_list
+        per = {at: float(one.value) for at, one in enumerate(rows)}
+        made: dict[int, LevelCurve | None] = {}
+        # A rank-EXP unit's rate: `BarExpRate_Base`, one plus its bonus in hundredths.
+        for low, high in fills.ranges:
+            if low == fills.rank_exp_rows.first:
+                for at in range(low, high + 1):
+                    made[at] = LevelCurve.per_level(per[at] / 100, 1)
+        # The rows the screen fills by a rule of their own, which comes before a range.
+        made.update({
+            # Purified maps: one plus the purify base and the level's bonus, in hundredths.
+            1: LevelCurve.per_level(per[1] / 100, 1 + float(fills.purify_base) / 100),
+            19: LevelCurve.per_level(per[19], float(fills.worker_base)),
+            21: LevelCurve.per_level(per[21], float(fills.guard_base)),
+            23: LevelCurve.per_level(float(fills.militia_base) * per[23] / 100, float(fills.militia_base)),
+            39: LevelCurve.per_level(per[39]),
+            40: LevelCurve.per_level(per[40]),
+        })
+        for at, curve in made.items():
+            one = rows[at] if at < len(rows) else None
+            if isinstance(one, ArmoryUpgrade):
+                one.dollar_curve = curve
 
     def _read_shelves(self) -> dict[int, int]:
         """Each shelved upgrade's row, mapped to its shelf."""

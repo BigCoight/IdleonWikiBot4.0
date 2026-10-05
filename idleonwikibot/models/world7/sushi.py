@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.base import column as at
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
@@ -44,7 +45,7 @@ class Sushi(Model):
         return str(self.name)
 
 
-class SushiStationUpgrade(Model):
+class SushiStationUpgrade(BonusCurved):
     """One upgrade to the station itself.
 
     **Every column here is named by a rule the game runs, and none of them by
@@ -85,9 +86,18 @@ class SushiStationUpgrade(Model):
     #: no place, and 0 for a table that has no order at all.
     display_order: Count = 0
 
+    #: What the screen fills the text's ``$`` with at each level, where it
+    #: computes it from the level (its fill repository); None where it reads
+    #: the player's state or writes no ``$``.
+    dollar_curve: LevelCurve | None = None
+
     class Meta:
         width = 6
         match_on = "name"
 
     def render(self) -> str:
         return str(self.name)
+
+    def own_curve(self) -> LevelCurve | None:
+        """The bonus is the level times this."""
+        return LevelCurve.per_level(self.bonus_per_level)

@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
-class CoveUpgrade(Model):
+class CoveUpgrade(BonusCurved):
     """One upgrade of the Cove, from four `RandoListo2` entries by position.
 
     Entries 11 to 14 are 24 wide and line up: name, description, the bonus a
@@ -35,3 +35,17 @@ class CoveUpgrade(Model):
 
     def render(self) -> str:
         return str(self.name)
+
+    #: The ``$`` of the upgrade's text: the bonus as a discount, ``100 × (1 − 1 ÷
+    #: (1 + bonus / 100))``, as the game divides a cost by ``1 + bonus / 100``
+    #: (``Cglunko_upgCost``).
+    dollar_curve: LevelCurve | None = None
+
+    def own_curve(self) -> LevelCurve | None:
+        """The bonus is the level times this (``Holes2("Cglunko_upgBon")``)."""
+        return LevelCurve.per_level(self.bonus_per_level)
+
+    def other_curves(self) -> dict[str, LevelCurve | None]:
+        """The text's ``$``: the bonus as a discount."""
+        per = float(self.bonus_per_level or 0)
+        return {"dollar_curve": LevelCurve(kind="cheaper", per=per) if per else None}

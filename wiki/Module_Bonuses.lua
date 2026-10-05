@@ -1,0 +1,430 @@
+-- Draws a list of bonuses: by stat, by name, or both.
+--
+--   {{BonusModifiers|stat=Mining Efficiency, Mining Power}}
+--   {{BonusModifiers|title=Percentage AGI|stat=AGI|part=percent}}
+--   {{BonusModifiers|title=Laboratory|stat=Drop Rate|system=Laboratory, Lab Chips, Lab Jewels}}
+--   {{BonusModifiers|title=Glimbo Bonuses|bonuses=Glimbo Insider Trading Secrets, Glimbo Coupon}}
+--
+-- p.bonus draws one bonus's text with a level box, for the bonus's own page
+-- (a shrine's infobox):
+--   {{#invoke:Bonuses|bonus|name=Woodular Shrine}}
+--
+-- THE ROWS ARE THE GAME'S. Module:Bonuses/data.json holds every bonus the
+-- game's stat formulas read, under the name a list calls it by: the system it
+-- belongs to, the page that system is on, the game's own text and, where the
+-- game has one, the curve its number grows by. A stat's list is every bonus its
+-- formula reads. IdleonWikiBot rewrites the data every update; nothing typed
+-- there survives.
+--
+-- WHAT THE GAME DOES NOT SAY is a TableNote. On Data:Bonus Notes, under the
+-- table `all`, it applies to the bonus in every list:
+--       {{TableNote|all|Big Pick|name={{TalentIcon|Big Pick|Warrior|y}}}}
+-- On the page's notes page (Data:<page> Notes, or the page `notes=` names),
+-- keyed by the list's title, it applies to that list and stands over `all`:
+--   * a note on a row the list has changes that row's cells:
+--       {{TableNote|Mining Power & Efficiency|Viking Cap|text=10% Mining Efficiency (Warriors only)}}
+--   * a note naming a bonus the list does not have adds it, at the end:
+--       {{TableNote|Mining Power & Efficiency|Big Pick|name={{TalentIcon|Big Pick|Warrior|y}}|system=[[Warrior#Big Pick|Warrior Talent]]|text=A single hit with multiplied Mining Efficiency (Active)}}
+--   The cells are name, system and text, and note: a remark in a Notes column,
+--   which the list draws only where one of its rows has one.
+--
+-- A name `bonuses=` gives that the data does not hold is drawn as an error row
+-- naming it, never dropped: a list that quietly lost a row reads as complete.
+
+local T = require('Module:GameTable')
+local Notes = require('Module:Notes')
+local PerLevel = require('Module:PerLevel')
+
+local p = {}
+
+local DATA = 'Module:Bonuses/data.json'
+local SHARED = 'Data:Bonus Notes'
+
+local function split(list)
+    local out = {}
+    for one in mw.text.gsplit(list or '', ',', true) do
+        one = mw.text.trim(one)
+        if one ~= '' then out[#out + 1] = one end
+    end
+    return out
+end
+
+-- The notes Data:Bonus Notes writes for every list (table `all`), by bonus.
+local shared
+local function sharedNotes()
+    if shared then return shared end
+    shared = {}
+    for _, one in ipairs(Notes.read(SHARED, 'TableNote').notes) do
+        if mw.text.trim(one.args[1] or '') == 'all' then
+            shared[mw.text.trim(one.args[2] or '')] = one.args
+        end
+    end
+    return shared
+end
+
+local function link(page, words)
+    if not page or page == '' then return words end
+    return '[[' .. page .. '|' .. words .. ']]'
+end
+
+-- The name cell: the wiki's own picture template where the system has one.
+local function nameCell(name, bonus)
+    local shown = bonus.item or name
+    if bonus.icon == 'item' then return '{{ItemDisplay|' .. shown .. '}}' end
+    if bonus.picture then return '[[File:' .. bonus.picture .. '|32px|link=]] ' .. shown end
+    return shown
+end
+
+local function textCell(bonus)
+    if not bonus.text or bonus.text == '' then return '&mdash;' end
+    local fill = {}
+    -- The game fills `{` with the bonus and `}` with one plus it over 100.
+    if bonus.curve then
+        fill['{'] = PerLevel.text(bonus.curve)
+        fill['}'] = PerLevel.text(bonus.curve, 'multi')
+    end
+    -- A row that grows by tier reads every tier's amount, as Module:Alchemy writes a sigil's.
+    if bonus.tiers then
+        local each = {}
+        for at, one in ipairs(bonus.tiers) do each[at] = string.format('%.10g', one) end
+        fill['{'] = '(' .. table.concat(each, '/') .. ')'
+    end
+    -- What `{` reads where it is not a fill (a gemstone's `+`).
+    if bonus.brace then fill['{'] = bonus.brace end
+    -- A row with a second curve of its own fills `}` from it (a talent's second scaling).
+    if bonus.secondCurve then fill['}'] = PerLevel.text(bonus.secondCurve) end
+    -- A fixed amount: `{` is the number, `}` one plus it over 100 (or the number
+    -- as it is, where the system writes it so).
+    if bonus.fixed and not bonus.curve then
+        fill['{'] = T.amount(bonus.fixed)
+        fill['}'] = T.amount(bonus.fixedRaw and bonus.fixed or (1 + bonus.fixed / 100))
+    end
+    -- `$` is what the system's screen computes from the level, where it does.
+    if bonus.dollarCurve then fill['$'] = PerLevel.text(bonus.dollarCurve) end
+    -- A curve for each mark, where the row has one of its own for each (a Lamp wish).
+    for mark, curve in pairs(bonus.marks or {}) do fill[mark] = PerLevel.text(curve) end
+    local text = T.withoutTotals(bonus.text)
+    -- `[` is a golden food's amount, which T.text does not take as a mark.
+    if bonus.amount then text = text:gsub('%[', function() return T.amount(bonus.amount) end) end
+    return T.text(text, fill)
+end
+
+local function row(name, data)
+    local bonus = data.bonuses[name]
+    if not bonus then
+        return { key = name, cells = { name = name, system = '',
+            text = '<span class="error">No bonus called ' .. mw.text.nowiki(name) ..
+                ' in ' .. DATA .. '</span>' } }
+    end
+    local cells = {
+        name = nameCell(name, bonus),
+        system = link(bonus.page, bonus.system),
+        text = textCell(bonus),
+    }
+    local note = sharedNotes()[name]
+    if note then
+        for _, column in ipairs({ 'name', 'system', 'text' }) do
+            if note[column] and note[column] ~= '' then cells[column] = note[column] end
+        end
+    end
+    return { key = name, cells = cells }
+end
+
+-- The rows the notes page adds: a TableNote for this list naming a bonus the
+-- list does not have. Its cells come from the note itself.
+local function added(page, title, seen)
+    local out = {}
+    for _, one in ipairs(Notes.read(page, 'TableNote').notes) do
+        local key = mw.text.trim(one.args[2] or '')
+        if mw.text.trim(one.args[1] or '') == title and key ~= '' and not seen[key] then
+            seen[key] = true
+            out[#out + 1] = { key = key, cells = { name = key, system = '', text = '' } }
+        end
+    end
+    return out
+end
+
+--- Names joined as a sentence says them: "a", "a and b", "a, b and c".
+local function spoken(list)
+    if #list <= 1 then return list[1] or '' end
+    return table.concat(list, ', ', 1, #list - 1) .. ' and ' .. list[#list]
+end
+
+-- The families a list is grouped in, in this order, with the picture on each
+-- family's heading row.
+local FAMILIES = { 'Equipment', 'Cards', 'Talents', 'World 1', 'World 2', 'World 3', 'World 4', 'World 5',
+    'World 6', 'World 7', 'Account' }
+local NOTED = 'From the notes'
+local ICONS = { Equipment = 'Copper Helmet', Cards = 'Newbie Card Pack', Talents = 'Beginner Talent Book',
+    Account = 'Account Wide icon', [NOTED] = 'WikiIcon' }
+for n = 1, 7 do ICONS['World ' .. n] = 'Quest Icon World' .. n end
+
+--- The columns with fixed widths: a family opening or closing leaves the table
+--- as wide as it was.
+local function fixedWidths(columns)
+    local widths = { name = '28%', system = '16%', note = '20%' }
+    local out = {}
+    for i, column in ipairs(columns) do
+        local width = widths[column.id]
+        out[i] = { id = column.id, head = width and ('style="width:' .. width .. '" | ' .. column.head)
+            or column.head }
+    end
+    return out
+end
+
+--- A bonus's row, saying which monsters it counts against where the formula
+--- reads it for some only.
+local function aimedRow(name, data, aimed)
+    local one = row(name, data)
+    if aimed and aimed[name] then
+        one.cells.text = (one.cells.text or '') .. " ''(only against " .. aimed[name] .. ")''"
+    end
+    return one
+end
+
+--- Rows in sections, each section closed under a heading row that opens it. A
+--- row is `mw-collapsible mw-collapsed` with an id of its own, and the heading
+--- carries an `mw-customtoggle-` class for each of its rows, so one click opens
+--- or closes that section alone. The rows stay rows of the table (their
+--- attributes on `line`), so the table applies the notes and gives a row with a
+--- per-level amount its level box. `sections` are { label, icon, rows }.
+local function sectionRows(sections, title, width)
+    local slug = mw.uri.anchorEncode(title):gsub('[^%w_%-]', '')
+    local out = {}
+    for at, section in ipairs(sections) do
+        local toggles = {}
+        for n, one in ipairs(section.rows) do
+            local id = slug .. '-' .. at .. '-' .. n
+            toggles[#toggles + 1] = 'mw-customtoggle-' .. id
+            one.line = ' class="mw-collapsible mw-collapsed" id="mw-customcollapsible-' .. id .. '"'
+        end
+        local icon = section.icon and ('[[File:' .. section.icon .. '.png|24px|link=]] ') or ''
+        out[#out + 1] = { raw = '|- class="' .. table.concat(toggles, ' ') .. '" style="cursor:pointer"\n' ..
+            '| colspan="' .. width .. '" style="background-color:var(--base-1);font-weight:bold;' ..
+            'text-align:left;padding:4px 10px" | ' .. icon .. section.label ..
+            ' <small style="font-weight:normal">(' .. #section.rows .. ') &#9662;</small>' }
+        for _, one in ipairs(section.rows) do out[#out + 1] = one end
+    end
+    return out
+end
+
+--- The rows in families, in the families' order; rows the notes add come last,
+--- as their own family.
+local function familyRows(names, data, extra, title, width, aimed)
+    local rank = {}
+    for i, one in ipairs(FAMILIES) do rank[one] = i end
+    local order, byFamily = {}, {}
+    for _, name in ipairs(names) do
+        local family = (data.bonuses[name] or {}).family or 'Other'
+        if not byFamily[family] then byFamily[family] = {}; order[#order + 1] = family end
+        table.insert(byFamily[family], aimedRow(name, data, aimed))
+    end
+    table.sort(order, function(a, b) return (rank[a] or 99) < (rank[b] or 99) end)
+    if #extra > 0 then
+        order[#order + 1] = NOTED
+        byFamily[NOTED] = extra
+    end
+    local sections = {}
+    for _, family in ipairs(order) do
+        sections[#sections + 1] = { label = family, icon = ICONS[family], rows = byFamily[family] }
+    end
+    return sectionRows(sections, title, width)
+end
+
+--- The list. Arguments: `bonuses` (names, comma-separated), `stat` (stat names,
+--- comma-separated), `part` (`flat` or `percent`), `system` and `except` (systems
+--- to keep, or to leave out; comma-separated), `title`, `style` (`cards` draws cards; a table in closed
+--- families otherwise), `notes` (a notes page other than the article's own). A place where the
+--- formula counts other bonuses (a dungeon, a cavern, a world) is a list of its own below.
+function p.list(frame)
+    local args = frame:getParent().args
+    if not args.bonuses and not args.stat then args = frame.args end
+    local data = mw.loadJsonData(DATA)
+    local names, seen, also = {}, {}, {}
+    local function add(name)
+        if not seen[name] then
+            seen[name] = true
+            names[#names + 1] = name
+        end
+    end
+    local errors = {}
+    -- `part`: `flat` or `percent`, the half of a stat its formula adds or
+    -- multiplies by a percentage. `system`: only the bonuses of these systems
+    -- (comma-separated, as the Category cell writes them).
+    local part = args.part
+    if part == '' then part = nil end
+    local systems, except
+    if args.system and args.system ~= '' then
+        systems = {}
+        for _, one in ipairs(split(args.system)) do systems[one] = true end
+    end
+    if args.except and args.except ~= '' then
+        except = {}
+        for _, one in ipairs(split(args.except)) do except[one] = true end
+    end
+    local function wanted(name, listed)
+        local bonus = data.bonuses[name]
+        if systems and (not bonus or not systems[bonus.system]) then return false end
+        if except and bonus and except[bonus.system] then return false end
+        if not part then return true end
+        local isPercent = false
+        for _, one in ipairs(listed.percent or {}) do
+            if one == name then isPercent = true break end
+        end
+        return (part == 'percent') == isPercent
+    end
+    for _, stat in ipairs(split(args.stat)) do
+        local listed = data.stats[stat]
+        if listed then
+            for _, name in ipairs(listed.bonuses) do
+                if wanted(name, listed) then add(name) end
+            end
+            for _, other in ipairs(listed.includes) do also[#also + 1] = other end
+        else
+            errors[#errors + 1] = '<span class="error">No stat called ' .. mw.text.nowiki(stat) ..
+                ' in ' .. DATA .. '</span>'
+        end
+    end
+    for _, name in ipairs(split(args.bonuses)) do add(name) end
+    local title = args.title
+    if not title or title == '' then title = args.stat or '' end
+    local page = args.notes
+    if not page or page == '' then
+        page = 'Data:' .. mw.title.getCurrentTitle().rootText .. ' Notes'
+    end
+    local reader = T.notes(page)
+    -- One list: cards where `style=cards`, otherwise a table in families. A
+    -- Notes column only where a note on that list says something there.
+    -- The bonuses some of these stats read for a hit on some monsters only, and
+    -- the monsters a whole list (a view) counts against.
+    local aimed, only = {}, nil
+    for _, stat in ipairs(split(args.stat)) do
+        for name, words in pairs((data.stats[stat] or {}).targets or {}) do aimed[name] = words end
+        only = only or (data.stats[stat] or {}).only
+    end
+    local function draw(name, listed, shown, sections)
+        local columns = { { id = 'name', head = 'Name' }, { id = 'system', head = 'Category' },
+            { id = 'text', head = 'Description' } }
+        for _, one in ipairs(Notes.read(page, 'TableNote').notes) do
+            if mw.text.trim(one.args[1] or '') == name and (one.args.note or '') ~= '' then
+                columns[#columns + 1] = { id = 'note', head = 'Notes' }
+                break
+            end
+        end
+        if args.style == 'cards' then
+            local rows = {}
+            for _, one in ipairs(listed) do rows[#rows + 1] = aimedRow(one, data, aimed) end
+            for _, one in ipairs(added(page, name, shown)) do rows[#rows + 1] = one end
+            return T.draw(frame, { name = name, caption = name, form = 'upgrade', notes = reader,
+                class = 'wikitable mw-collapsible', columns = columns, rows = rows })
+        end
+        local rows
+        if sections then
+            rows = sectionRows(sections, name, #columns)
+        else
+            rows = familyRows(listed, data, added(page, name, shown), name, #columns, aimed)
+        end
+        return T.draw(frame, { name = name, caption = name, form = 'table', class = 'wikitable mw-collapsible',
+            style = 'width:100%;table-layout:fixed', columns = fixedWidths(columns), notes = reader,
+            rows = rows })
+    end
+    -- The places the formula counts other bonuses in (a dungeon, a cavern, a
+    -- world), each drawn as its own list below the main one.
+    local places, placeOrder = {}, {}
+    for _, stat in ipairs(split(args.stat)) do
+        for _, place in ipairs((data.stats[stat] or {}).places or {}) do
+            local held = places[place.id]
+            if not held then
+                held = { label = place.label, stat = stat, replaces = place.replaces, fixed = place.fixed,
+                    kind = place.kind, icon = place.icon, names = {}, seen = {}, includes = {} }
+                places[place.id] = held
+                placeOrder[#placeOrder + 1] = place.id
+            end
+            for _, name in ipairs(place.bonuses) do
+                if wanted(name, place) and not held.seen[name] then
+                    held.seen[name] = true
+                    held.names[#held.names + 1] = name
+                end
+            end
+            for _, other in ipairs(place.includes or {}) do held.includes[#held.includes + 1] = other end
+        end
+    end
+    local outside = {}
+    for _, id in ipairs(placeOrder) do
+        if places[id].replaces then outside[#outside + 1] = places[id].label end
+    end
+    local out, heads = {}, {}
+    if only then heads[#heads + 1] = 'These count only against ' .. only .. '.' end
+    if #outside > 0 then
+        heads[#heads + 1] = 'These count everywhere except ' .. spoken(outside) .. '; what counts there is below.'
+    end
+    if #heads > 0 then out[#out + 1] = "<small>''" .. table.concat(heads, ' ') .. "''</small>" end
+    out[#out + 1] = draw(title, names, seen)
+    if #also > 0 then
+        out[#out + 1] = '<small>Also raised by everything that raises: ' ..
+            table.concat(also, ', ') .. '.</small>'
+    end
+    -- A place that replaces the stat is a list of its own, opened by what it
+    -- says; the places that add share one list, a section each.
+    local adding, worlds = {}, true
+    for _, id in ipairs(placeOrder) do
+        local place = places[id]
+        if not place.replaces then
+            if #place.names > 0 then adding[#adding + 1] = place end
+            if place.kind ~= 'maps' then worlds = false end
+        else
+            local name = title .. ' in ' .. place.label
+            local said
+            if place.fixed then
+                said = 'In ' .. place.label .. ', ' .. place.stat .. ' is ' .. T.amount(place.fixed) ..
+                    '; the bonuses above do not apply there.'
+            elseif #place.names > 0 or #place.includes > 0 then
+                said = 'In ' .. place.label .. ', ' .. place.stat ..
+                    ' comes only from these; the bonuses above do not apply there.'
+            else
+                said = 'In ' .. place.label .. ', ' .. place.stat ..
+                    ' is set by the game alone; the bonuses above do not apply there.'
+            end
+            out[#out + 1] = "\n<p>''" .. said .. "''</p>"
+            if #place.names > 0 or #added(page, name, place.seen) > 0 then
+                out[#out + 1] = draw(name, place.names, place.seen)
+            end
+            if #place.includes > 0 then
+                out[#out + 1] = '<small>Also raised by everything that raises: ' ..
+                    table.concat(place.includes, ', ') .. '.</small>'
+            end
+        end
+    end
+    if #adding > 0 then
+        local name = title .. (worlds and ' by world' or ' only in some places')
+        local sections, lines = {}, {}
+        for _, place in ipairs(adding) do
+            local rows = {}
+            for _, one in ipairs(place.names) do rows[#rows + 1] = aimedRow(one, data, aimed) end
+            sections[#sections + 1] = { label = place.label, icon = place.icon, rows = rows }
+            if #place.includes > 0 then
+                lines[#lines + 1] = 'In ' .. place.label .. ', also raised by everything that raises: ' ..
+                    table.concat(place.includes, ', ') .. '.'
+            end
+        end
+        out[#out + 1] = draw(name, {}, {}, sections)
+        for _, line in ipairs(lines) do out[#out + 1] = '<small>' .. line .. '</small>' end
+    end
+    for _, line in ipairs(errors) do out[#out + 1] = line end
+    return table.concat(out, '\n')
+end
+
+--- One bonus's text, filled as a list fills it, with a level box that computes
+--- it: name= the bonus as the data names it, max= the box's most level.
+function p.bonus(frame)
+    local name = mw.text.trim(frame.args.name or '')
+    local bonus = mw.loadJsonData(DATA).bonuses[name]
+    if not bonus then
+        return '<span class="error">No bonus called ' .. mw.text.nowiki(name) .. ' in ' .. DATA .. '</span>'
+    end
+    local text = textCell(bonus):gsub('<br>', ' ')
+    if not bonus.curve then return text end
+    return T.levelGroup({ name = name, maxLevel = tonumber(frame.args.max), body = text })
+end
+
+return p

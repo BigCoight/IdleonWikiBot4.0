@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Numeric
 
 
-class KidBonus(Model):
+class KidBonus(BonusCurved):
     """A Coral Kid upgrade's bonus: ``per * level`` (``linear``) or
     ``most * level / (half + level)`` (``curve``)."""
 
@@ -14,6 +15,10 @@ class KidBonus(Model):
     per: float | None = None
     most: float | None = None
     half: float | None = None
+
+    def own_curve(self) -> LevelCurve | None:
+        """``per`` a level, or ``most × level ÷ (half + level)``."""
+        return LevelCurve.per_level(self.per) if self.kind == "linear" else LevelCurve.decayed(self.most, self.half or 0)
 
 
 class CoralRules(Model):

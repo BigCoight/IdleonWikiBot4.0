@@ -12,6 +12,8 @@
 --   { kind = 'cheaper', per = 1 }                    {100 × (1 − 1 ÷ (1 + 1 × level ÷ 100))}
 --   { kind = 'power', per = 3 }                      {3^level}
 --   { kind = 'intervalAdd', x1 = 1, x2 = 10 }        {1 + 1 per 10 levels}
+--   { kind = 'add', per = -2, base = 600 }           {600 − 2 per level}
+--   { kind = 'addRising', x1 = 1, x2 = 0.02 }        {1 × level + 0.02 × level × (level + 1) ÷ 2}
 -- A decay with a base writes it first: {10 + 50 × level ÷ (10 + level)}; one
 -- that falls from its base has a negative x1: {100 − 200 × level ÷ (50 + level)}.
 -- `addDecay` writes as `add` (the game's addDECAY is linear to level 50,000).
@@ -22,7 +24,8 @@
 -- Which of the game's marks a fill stands for is chosen where it is written,
 -- not in the curve: one curve can fill `{` (form 'value'), `}` (form 'multi',
 -- 1 + value/100, written {1 + 0.01 per level}) and a value rounded up
--- (form 'up', {⌈...⌉}).
+-- (form 'up', {⌈...⌉}). A curve whose `round` is 'down' is one the game
+-- floors: its value is written {⌊...⌋} and computes rounded down.
 --
 -- A multiplier is written without its x: the game's own text carries it after
 -- the mark (}x higher Fuel Capacity, {x Worship Charge), so a fill reads
@@ -92,8 +95,15 @@ local function expression(curve, scale, lead)
         return head .. figure(scale) .. ' per ' .. figure(curve.x2) .. ' ' .. plural(curve.counter or 'level')
     elseif kind == 'add' or kind == 'addDecay' then
         local per, base = curve.per * scale, (curve.base or 0) * scale
-        if base ~= 0 then return figure(base) .. ' + ' .. figure(per) .. ' per ' .. counter end
-        return figure(per) .. ' per ' .. counter
+        -- A falling value (the game's reduce) reads 600 − 2 per level.
+        if base ~= 0 then
+            return figure(base) .. (per < 0 and ' − ' or ' + ') .. figure(math.abs(per)) .. ' per ' .. counter
+        end
+        return (per < 0 and '−' or '') .. figure(math.abs(per)) .. ' per ' .. counter
+    elseif kind == 'addRising' then
+        -- The game's add with an x2: x1 a level, and x2 more each level after.
+        return figure(curve.x1 * scale) .. ' × ' .. counter .. ' + ' .. figure(curve.x2 * scale) .. ' × ' ..
+            counter .. ' × (' .. term .. ' + 1) ÷ 2'
     elseif kind == 'decay' or kind == 'decayMulti' then
         local x1, base = curve.x1 * scale, (curve.base or 0) * scale
         local decay = figure(math.abs(x1)) .. ' × ' .. counter .. ' ÷ (' .. figure(curve.x2) .. ' + ' .. term .. ')'
@@ -101,6 +111,11 @@ local function expression(curve, scale, lead)
         return (x1 < 0 and '−' or '') .. decay
     elseif kind == 'power' then
         return figure(curve.per) .. '^' .. counter
+    elseif kind == 'charm' then
+        -- A Sneaking charm's stat: a decay capped at x2, and a slower one past it.
+        local x1, x2 = figure(curve.x1 * scale), figure(curve.x2 * scale)
+        return 'min(' .. x1 .. ' + ' .. x2 .. ' × ' .. counter .. ' ÷ (50 + ' .. term .. '), ' .. x2 .. ') + ' ..
+            x2 .. ' × ' .. counter .. ' ÷ (900 + ' .. term .. ')'
     elseif kind == 'double' then
         return figure(curve.per * scale) .. ' × ' .. counter .. ' × 2^⌊' .. counter .. ' ÷ ' .. figure(curve.every) .. '⌋'
     elseif kind == 'cheaper' then
@@ -122,6 +137,8 @@ function p.plain(curve, form)
         return '{1 + ' .. expression(curve, curve.kind == 'decayMulti' and 1 or 0.01) .. '}'
     elseif form == 'up' then
         return '{⌈' .. expression(curve, 1) .. '⌉}'
+    elseif form == 'value' and curve.round == 'down' then
+        return '{⌊' .. expression(curve, 1) .. '⌋}'
     elseif form == 'value' then
         return '{' .. expression(curve, 1) .. '}'
     end
@@ -143,6 +160,8 @@ function p.text(curve, form)
         end
     end
     if form and form ~= 'value' then attrs[#attrs + 1] = 'data-form="' .. form .. '"' end
+    -- A curve the game floors computes rounded down.
+    if (form or 'value') == 'value' and curve.round == 'down' then attrs[#attrs + 1] = 'data-form="down"' end
     return '<span class="gt-per" ' .. table.concat(attrs, ' ') .. '>' .. notation .. '</span>'
         -- The GameCalculator gadget loads only on pages in its category.
         .. '[[Category:Pages using gadget GameCalculator]]'

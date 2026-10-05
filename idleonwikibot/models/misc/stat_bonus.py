@@ -1,95 +1,152 @@
-"""What improves one number, and everything in the game that improves it."""
+"""A stat the game computes, and the game rows its formula reads."""
 
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model
-from idleonwikibot.models.enums.bonus_route import BonusRoute
+from idleonwikibot.models.types import Count
 
 
 class StatBonusGrant(Model):
-    """One row of one repository that grants this bonus.
+    """One game row a stat's formula reads, by the key the formula reads it by.
 
-    ``text`` is the game's own words with its substitution markers still in it.
-    **It is never rewritten**: the bonus is a layer over the row and a reader
-    has to be able to check the claim against the table it came from, which they
-    cannot do against a paraphrase. Filling the markers in is the consumer's
-    job, and needs the row's own columns and the player's level.
-
-    ``repository`` is the system the row belongs to, and is what a reader sees
-    as the row's category -- Cooking for a meal, Alchemy for a bubble. It is the
-    repository's class name rather than a friendly label because that is the
-    thing a reader can go and look in.
+    ``term`` is the formula's own term (``StampBonusOfTypeX('BaseMinEff')``), so a
+    reader can find it in the stat's rule; ``repository`` and ``key`` are the
+    row it reads. ``text`` is the game's words for the effect this term reads,
+    from the field ``bonus_terms.toml`` names: an item read for its misc stat
+    says "10% Mining Efficincy", not its description. **It is never rewritten**;
+    filling its marks is the page's work.
     """
 
-    #: Which repository the row is in, and so which of the game's systems it is.
+    #: The repository the row is in, which is the game's system it belongs to.
     repository: str
     #: The row's key within that repository.
     key: str
     #: What a player sees the row called.
     name: str
-    #: The field path the text was read from, so the claim can be checked.
-    path: str
-    text: str
-    route: BonusRoute
-    #: How sure the pairing is, in `core.naming.verdicts`' own bands. 0.7 is one
-    #: strong route; 0.2 is a match inside a field that holds more than bonuses.
-    confidence: float = 0.0
+    #: Which of the row's effects the formula reads, where the row has several:
+    #: a post office box's bonus 0-2, a prayer's bonus (0) or curse (1).
+    slot: Count | None = None
+    #: The term of the formula, as :mod:`core.bonuses.terms` writes it.
+    term: str
+    #: The game's words for the effect, marks and all; "" where the row has none.
+    text: str = ""
+    #: The term sits inside a ``1 + (…)/100`` factor of the formula: it scales
+    #: the stat by a percentage instead of adding to it (``% AGI`` against
+    #: ``Base AGI``). Read from the formula's arithmetic, never from the text.
+    percent: bool = False
+    #: The unnamed rule of the stat's formula the row was read in
+    #: (``Holes2.Cglunko_DR`` inside Drop Rate); "" where the stat reads it itself.
+    via: str = ""
+    #: Where the term counts, a :class:`StatBonusPlace` id of its stat; ""
+    #: wherever the stat does. A term the formula reads in two places is two
+    #: grants.
+    where: str = ""
+    #: The monsters it counts against, where the formula says: ``boss``,
+    #: ``worship``, ``bug nest``; "" for any.
+    target: str = ""
 
     class Meta:
-        match_on = "key"
-        #: Keyed by the row's key within its own repository, which is what makes
-        #: a grant addressable, and named by what a player calls the row. A
-        #: changelog headed `Grants [33]` put `Chippy` underneath it as a field;
-        #: headed `Chippy` it says what the grant is before anything else.
+        match_on = "term"
         title = "name"
-        #: How this project decided a row states this bonus: which field it
-        #: was read out of, the game's own key for it, whether a machine key or
-        #: a written phrase reached it, and how far that is trusted. Every one
-        #: of them is a claim about this matching rather than about the game.
-        hide = ("repository", "key", "path", "route", "confidence")
-        #: **A name alone does not say which `Green Mushroom` this is** -- the
-        #: monster, the card, or a companion named after one. Where the row
-        #: lives is the answer, so it is written beside the name rather than as
-        #: a line of its own: `Chippy (Companion)`, `Fire Hardhat (Upgrade)`.
+        hide = ("repository", "key", "slot", "term")
         qualify = "repository"
 
     def render(self) -> str:
-        return f"{self.name} ({self.repository}): {self.text}"
+        return f"{self.name} ({self.repository})"
 
 
-class StatBonus(Model):
-    """One thing a player wants more of, and every row that gives it.
+class StatBonusTerm(Model):
+    """A term of a stat's formula that reaches no row, and why."""
 
-    The grouping is a person's, written in
-    ``overrides/names/bonus_topics.toml``. Nothing in the game says a meal's
-    `+{% Mob Fighting Damage` and a star sign's `+30% Mob DMG` are the same
-    bonus, and this model is where somebody has said so.
+    term: str
+    #: ``no source``: no entry in ``bonus_terms.toml`` describes the term.
+    #: ``no row``: one does, and no row of its repository has the key.
+    #: ``computed key``: the key is computed while the game runs.
+    reason: str
 
-    ``keys`` is the game's own machine name for the effect, where it has one.
-    Three repositories carry such a name and they do not share a vocabulary, so
-    a key is evidence about its own rows and about nobody else's.
+    class Meta:
+        match_on = "term"
+
+    def render(self) -> str:
+        return f"{self.term}: {self.reason}"
+
+
+class StatBonusPlace(Model):
+    """A place where the stat's formula counts other terms, or none.
+
+    Read from the guards of the formula's code (:mod:`core.bonuses.places`).
     """
 
+    #: ``dungeon``, ``dungeon 2``, ``cavern 17``, ``map 306``, ``maps 100-150``.
     id: str
-    name: str
-    #: Which of the game's systems the bonus belongs to, for ordering a page.
-    group: str
-    keys: list[str] = []
-    grants: list[StatBonusGrant] = []
+    #: ``dungeon``, ``cavern``, ``map`` or ``maps``.
+    kind: str
+    #: The dungeon's number, the cavern's index, the map's number, or the first
+    #: map of a range.
+    start: int | None = None
+    #: One past the last map of a range.
+    end: int | None = None
+    #: The game's name for it: a map's display name, a cavern's; "" for a
+    #: dungeon or a range of maps.
+    name: str = ""
+    #: The formula sets the stat here without the terms that count elsewhere:
+    #: in The Cove Drop Rate is the Cove's upgrades alone. False: these terms
+    #: count here on top of the rest.
+    replaces: bool = False
+    #: The number the formula sets the stat to here, where it sets a number.
+    fixed: float | None = None
+    #: The named stats the formula reads here (LUK, for Drop Rate in a dungeon).
+    includes: list[str] = []
 
     class Meta:
         match_on = "id"
-        #: Keyed by the stable id a page is addressed under and named by what a
-        #: player calls it: `total-damage` is the address, `Total Damage` is the
-        #: bonus.
-        title = "name"
-        #: **The bonus is the section.** A row here is one bonus and everything
-        #: that grants it, so a page listing `Total Damage` and `Base Damage`
-        #: under one heading saying `StatBonus` has grouped nothing. Grouping by
-        #: `group` -- Combat, Alchemy -- was the other candidate and says less: a
-        #: reader looking at a patch note wants the bonus that moved, not the
-        #: system it belongs to.
-        kind = "name"
 
     def render(self) -> str:
-        return f"{self.name}: {len(self.grants)} grants"
+        return f"{self.id}{' (replaces)' if self.replaces else ''}"
+
+
+class StatBonusTarget(Model):
+    """The monsters some of the stat's terms count against, and the named stats
+    the formula reads only for them (WIS, in the damage dealt to a boss)."""
+
+    #: ``boss``, ``worship`` or ``bug nest``; a grant's ``target`` names one.
+    id: str
+    includes: list[str] = []
+
+    class Meta:
+        match_on = "id"
+
+    def render(self) -> str:
+        return self.id
+
+
+class StatBonus(Model):
+    """One stat and every game row its formula reads.
+
+    A stat is a rule of the game's code (``SkillStats.MiningEfficiency``) in
+    which two or more terms read game rows. ``grants`` are the rows its formula
+    reads, those of the unnamed rules it reads included (``via``); ``includes``
+    are the named stats it reads (Mining Efficiency reads All Skill Efficiency),
+    whose grants are theirs and are not repeated here. ``includes`` are those
+    read wherever the stat counts; a place's own are on the place.
+    """
+
+    #: The rule, ``<block>.<branch>``.
+    id: str
+    #: What a player calls it, from ``overrides/names/stat_names.toml``. None
+    #: for a stat nobody has named yet.
+    name: str | None = None
+    grants: list[StatBonusGrant] = []
+    includes: list[str] = []
+    unresolved: list[StatBonusTerm] = []
+    #: Where the formula counts other terms than everywhere else; a grant's
+    #: ``where`` names one.
+    places: list[StatBonusPlace] = []
+    #: The monsters some terms count against; a grant's ``target`` names one.
+    targets: list[StatBonusTarget] = []
+
+    class Meta:
+        match_on = "id"
+
+    def render(self) -> str:
+        return f"{self.name or self.id}: {len(self.grants)} grants"

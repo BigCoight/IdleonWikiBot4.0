@@ -356,6 +356,13 @@ end
 -- plus it in hundredths (the game's x follows), a bonus that compounds
 -- (`compounds` times a level) is that number to the level's power, and `$`
 -- is `dollar`, a curve of the level, where the data gives one.
+--- The text with `{` filled by its curve and `}` one plus it in hundredths,
+--- where the data gives the bonus's curve (a measurement's, a monument reward's).
+local function curved(text, curve)
+    if curve == nil then return said(text, nil, true) end
+    return said(text, nil, nil, { ['{'] = PerLevel.text(curve), ['}'] = PerLevel.text(curve, 'multi') })
+end
+
 local function perLevel(text, value, compounds, dollar)
     if value == nil then return said(text, nil, true) end
     local curve = compounds and { kind = 'power', per = compounds } or { kind = 'add', per = value }
@@ -536,7 +543,7 @@ function p.measurements(frame)
             or (one.position < MEASURE_PICTURES and picture('Measure ' .. one.position .. ' Icon') or '')
         rows[#rows + 1] = {
             tostring(one.position + 1), image,
-            T.glyphs(titled(said(one.bonus, nil, true)), 'Caverns Measurements'),
+            T.glyphs(curved(titled(one.bonus), one.curve), 'Caverns Measurements'),
             STATS[one.statIndex] or titled(one.stat),
             -- Typed a level, its costs from the bot's formula, before the Fountain's cut.
             resource(one.currency) .. (one.costFormula and T.costs({ formula = one.costFormula,
@@ -612,7 +619,7 @@ function p.monumentRewards(frame)
             cap = tostring(reward.bonus):find('}', 1, true) and (written(1 + reward.value / 100) .. 'x')
                 or (written(reward.value) .. '%')
         end
-        rows[#rows + 1] = { key = at, cells = { bonus = ' ' .. said(reward.bonus, nil, true), type = '',
+        rows[#rows + 1] = { key = at, cells = { bonus = ' ' .. curved(reward.bonus, reward.curve), type = '',
             wave = reward.wave and ('Wave ' .. reward.wave .. '+') or '', scale = reward.decays and 'Decay' or 'Linear', cap = cap } }
     end
     return T.draw(frame, { name = one.name:lower() .. 'Rewards', class = classOf(frame), notes = T.notes('Data:Caverns Notes'),
@@ -778,7 +785,7 @@ function p.collectibles(frame)
     for _, one in ipairs(data.jars.collectibles) do
         local name = titled(one.name)
         local file = COLLECTIBLE_FILES[name] or (name:gsub(' ', '_'))
-        rows[#rows + 1] = { key = name, cells = { name = picture(file) .. ' ' .. name, bonus = said(one.bonus, one.value),
+        rows[#rows + 1] = { key = name, cells = { name = picture(file) .. ' ' .. name, bonus = perLevel(one.bonus, one.value),
             page = one.page and figure(one.page) or '' } }
     end
     return T.draw(frame, { name = 'collectibles', title = 'name', class = classOf(frame, 'wikitable mw-collapsible'),

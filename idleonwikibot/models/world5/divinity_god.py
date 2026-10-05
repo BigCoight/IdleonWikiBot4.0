@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from typing import ClassVar
+
 from idleonwikibot.models.base import column as at
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
-class DivinityGod(Model):
+class DivinityGod(BonusCurved):
     """A god: its two bonuses, its blessing, and where it sits on the map.
 
     ``bonus_index`` points at another row of the same section, which is where
@@ -40,3 +42,38 @@ class DivinityGod(Model):
 
     def render(self) -> str:
         return str(self.name)
+
+    #: The divinity level a passive is half grown at (``60 + level``).
+    PASSIVE_HALF: ClassVar[int] = 60
+
+    #: What linking to this god grants: the major bonus, the passive bonus and
+    #: its maximum of row ``bonus_index``, which the game reads for this god
+    #: (``Bonus_MAJOR`` and ``Bonus_Minor`` sum the gods whose ``GodsInfo[g][13]``
+    #: is the bonus asked for; ``DivMinorBonus`` takes ``GodsInfo[GodsInfo[g][13]][3]``).
+    #: Set by the repository, beside the row's own columns.
+    granted_major: DisplayText | None = None
+    granted_passive: DisplayText | None = None
+    granted_passive_max: Count | None = None
+
+    #: The passive this god grants at each divinity level: ``grantedPassiveMax ×
+    #: level ÷ (60 + level)`` (``DivMinorBonus``). Set by the repository.
+    passive_curve: LevelCurve | None = None
+
+    #: The blessing at each blessing level: ``blessingPerLevel`` a level (``BlesssBonus``).
+    blessing_curve: LevelCurve | None = None
+
+    #: What the blessing is paid in, and the most level it is bought to before
+    #: the bonuses that raise it (the ``divinity_blessings`` code fact). Set by
+    #: the repository; None on a build read before the fact.
+    blessing_currency: str | None = None
+    blessing_max_level: int | None = None
+
+    def blessing_cost_at(self, level: int) -> float:
+        """The blessing's next level at ``level``: ``baseCost × increment^level``."""
+        return float(self.blessing_base_cost) * float(self.blessing_increment) ** level
+
+    def other_curves(self) -> dict[str, LevelCurve | None]:
+        """The curves of the row's other marks, by field."""
+        return {
+            "blessing_curve": LevelCurve.per_level(self.blessing_per_level),
+        }

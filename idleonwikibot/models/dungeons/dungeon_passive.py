@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models.base import Model, held
 from idleonwikibot.models.base import column as at
+from idleonwikibot.models.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.types import DisplayText
 
 
-class DungeonPassive(Model):
+class DungeonPassive(BonusCurved):
     """One passive: what it does, and how it grows.
 
     The effect's text uses `@` where a line breaks, which is the game's own
@@ -28,6 +29,9 @@ class DungeonPassive(Model):
     #: writes `DungeonStatsA[stat_key]`, and `DungeonStat` reads it back
     #: (`maxHp`, `critChance`, `EXP`).
     stat_key: DisplayText = at(5)
+    #: The passive's place in its source's list, the index the game reads it by
+    #: (``FlurboShop(k)`` is the Flurbo shop's passive ``k``); set by the repository.
+    position: int = 0
 
     class Meta:
         width = 6
@@ -35,6 +39,10 @@ class DungeonPassive(Model):
 
     def render(self) -> str:
         return str(self.effect)
+
+    def own_curve(self) -> LevelCurve | None:
+        """The passive's scaling."""
+        return LevelCurve.of(self.scaling)
 
 
 class DungeonPassiveSet(Model):
@@ -47,6 +55,9 @@ class DungeonPassiveSet(Model):
 
     source: str
     passives: list[DungeonPassive] = []
+    #: The most level the source's passives can be bought to (the
+    #: ``dungeon_passive_caps`` code fact); None on a build read before it.
+    max_level: int | None = None
 
     class Meta:
         match_on = "source"

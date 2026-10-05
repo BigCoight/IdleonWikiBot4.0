@@ -82,3 +82,15 @@ def test_dungeon_ranks_run_to_the_last_icon(source: Source) -> None:
     ranks = json.loads(dungeons_data(source, "1.22").text)["ranks"]
     assert (len(ranks), ranks[0], ranks[-1]) == (90, {"rank": 1, "icon": "Dung_Rank1"},
                                                  {"rank": 90, "icon": "Dung_Rank90"})
+
+
+def test_dungeon_passives_reach_their_most_level(source: Source) -> None:
+    # The game buys a Dungeon passive level under 100 and a Flurbo one under 50
+    # (`dungeon_passive_caps`); at the most level the values are the screen's.
+    found = {one["source"]: one for one in json.loads(dungeons_data(source, "1.22").text)["passives"]}
+    dungeon, flurbo = found["Dungeon"], found["Flurbo"]
+    assert (dungeon["maxLevel"], flurbo["maxLevel"]) == (100, 50)
+    assert dungeon["passives"][3] == {"name": "Total Dmg", "unit": "%",
+                                      "curve": {"kind": "decay", "x1": 250, "x2": 100}, "most": 125}
+    assert [one["most"] for one in dungeon["passives"]] == [100, 100, 50, 125, 25, 35, 25, 75]
+    assert flurbo["passives"][0]["most"] == 19.2

@@ -43,6 +43,7 @@ from idleonwikibot.core.wiki.subjects import (
     big_fish,
     birthday_card,
     bonus_ballot,
+    bonuses,
     boss,
     breeding,
     bubba,
@@ -103,6 +104,7 @@ from idleonwikibot.core.wiki.subjects import (
     skill_mastery,
     skilling,
     sneaking,
+    stamps,
     star_signs,
     summoning,
     sushi_station,
@@ -173,6 +175,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     the_rift.the_rift_data,
     random_events.random_events_data,
     big_fish.big_fish_data,
+    stamps.stamps_data,
     obols.obols_data,
     portal_requirements.portal_requirements_data,
     anvil.anvil_data,
@@ -248,6 +251,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     killroy.killroy_data,
     dungeons.dungeons_data,
     glyphs.glyphs_data,
+    bonuses.bonuses_data,
 )
 
 
