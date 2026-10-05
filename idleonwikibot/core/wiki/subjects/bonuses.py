@@ -29,9 +29,13 @@ from collections import defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass
 from functools import cache
+from types import SimpleNamespace
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects.big_fish import HALF as BIG_FISH_HALF
+from idleonwikibot.core.wiki.subjects.caverns.monuments import DECAYS_FROM
+from idleonwikibot.core.wiki.subjects.coral_reef import _kid_curve as kid_curve
 from idleonwikibot.core.wiki.subjects.farming import exotic_curve
 from idleonwikibot.core.wiki.subjects.shared import (
     JSON_MODEL,
@@ -236,11 +240,54 @@ def _palette_curve(row: dict[str, Any], slot: int | None, source: Source) -> dic
     return curve("add", per=value)
 
 
+def _big_fish_curve(row: dict[str, Any], slot: int | None, source: Source) -> dict[str, Any] | None:
+    """A piece of the Big Fish's advice: ``max × level ÷ (HALF + level)``
+    (``Spelunk("BigFishBonuses")``, as ``Module:BigFish`` draws it)."""
+    most = _number(row.get("maxBonus"))
+    return curve("decay", x1=most, x2=BIG_FISH_HALF) if most else None
+
+
+def _monument_curve(row: dict[str, Any], slot: int | None, source: Source) -> dict[str, Any] | None:
+    """A monument reward (``MonumentROGbonuses``): its value a level below
+    ``DECAYS_FROM``, else ``0.1 × ceil(level ÷ (250 + level) × 10 × value)``,
+    drawn without the tenth's rounding."""
+    value = _number(row.get("value"))
+    if not value:
+        return None
+    if value >= DECAYS_FROM:
+        return curve("decay", x1=value, x2=MONUMENT_HALF)
+    return curve("add", per=value)
+
+
+def _measurement_curve(row: dict[str, Any], slot: int | None, source: Source) -> dict[str, Any] | None:
+    """A measurement's base bonus (``Holes("MeasurementBaseBonus")``):
+    ``base × level ÷ (100 + level)`` where it approaches its cap, else ``base`` a
+    level. The measured stat's multiplier is the player's progress, not a level."""
+    base = _number(row.get("baseBonus"))
+    if not base:
+        return None
+    if row.get("approachesCap"):
+        return curve("decay", x1=base, x2=MEASUREMENT_HALF)
+    return curve("add", per=base)
+
+
+def _coral_kid_curve(row: dict[str, Any], slot: int | None, source: Source) -> dict[str, Any] | None:
+    """A Coral Kid upgrade, as ``Module:CoralReef`` draws it (``_kid_curve``)."""
+    bonus = row.get("bonus")
+    if not isinstance(bonus, dict):
+        return None
+    return kid_curve(SimpleNamespace(**bonus))
+
+
 #: The systems whose curve is the game's rule over several fields of the row.
 #: Each belongs on the repository as one field; until then it is put together
 #: here, once (`.claude`-side residue lists them).
 CURVE_RULES: dict[str, Callable[[dict[str, Any], int | None, Source], dict[str, Any] | None]] = {
+    "BigFishBonusRepo": _big_fish_curve,
     "ConstructionShrineRepo": _shrine_curve,
+    "CoralKidUpgradeRepo": _coral_kid_curve,
+    "HoleMeasurementRepo": _measurement_curve,
+    "MonumentRewardRepo": _monument_curve,
     "GamingPaletteRepo": _palette_curve,
     "WorshipPrayerRepo": _prayer_curve,
     "ExoticMarketUpgradeRepo": _exotic_curve,
@@ -516,6 +563,12 @@ def _groups(
         out.append({"label": f"{system}: {text}" if text else system, "bonuses": members})
     return out
 
+
+#: A monument reward's half level and a measurement's, from the game's
+#: ``250 + level`` (``MonumentROGbonuses``) and ``100 + level``
+#: (``MeasurementBaseBonus``).
+MONUMENT_HALF = 250
+MEASUREMENT_HALF = 100
 
 #: The game draws its worlds in blocks of 50 map numbers
 #: (``floor(CurrentMap/50)`` in the shrine rule).

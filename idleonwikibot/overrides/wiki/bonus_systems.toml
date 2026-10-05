@@ -389,6 +389,7 @@ repository = "MeritocracyBonusRepo"
 system = "Meritocracy"
 page = "Meritocracy"
 name = "Meritocracy"
+fixed = "bonus"
 family = "World 6"
 
 [[system]]
@@ -416,6 +417,7 @@ repository = "SpelunkingChapterRepo"
 system = "Spelunking Lore"
 page = "Spelunking"
 case = "title"
+curve = "bonuses[].scaling"
 family = "World 7"
 
 [[system]]
@@ -590,6 +592,7 @@ repository = "BellBonusRepo"
 system = "The Bell"
 page = "The Caverns"
 name = "Bell Bonus"
+curve = "value"
 family = "World 5"
 
 [[system]]
@@ -604,6 +607,7 @@ repository = "PoppyBonusRepo"
 system = "Poppy"
 page = "Poppy"
 name = "Poppy Bonus"
+curve = "amount"
 family = "World 7"
 
 [[system]]
@@ -637,6 +641,7 @@ repository = "OrionBonusRepo"
 system = "Orion"
 page = "Orion"
 name = "Orion Bonus"
+curve = "amount"
 family = "World 7"
 
 [[system]]
