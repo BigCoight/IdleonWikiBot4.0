@@ -869,7 +869,7 @@ function p.bellActions(frame)
         if given(note, 'note') then text = text .. given(note, 'note') end
         rows[#rows + 1] = { key = one.action, cells = { action = picture('HoleBellAction' .. one.action), text = text } }
     end
-    local out = { T.draw(frame, { name = 'bellActions', class = classOf(frame), caption = frame.args.caption,
+    local out = { T.draw(frame, { name = 'bellActions', wide = true, class = classOf(frame), caption = frame.args.caption,
         rows = rows, columns = { { id = 'action', head = 'Action' }, { id = 'text', head = 'Description' } } }) }
     notes_problems(out, { bell = keys })
     return frame:preprocess(table.concat(out, '\n'))

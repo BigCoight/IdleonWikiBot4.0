@@ -698,6 +698,7 @@ local function drawUpgrades(frame, spec, role, title, filled)
         (' mw-collapsible' .. (class:find(' mw-collapsed ', 1, true) and ' mw-collapsed' or '')) or ''
     local levels = spec.levels or {}
     local out = { '<div class="gt-up gt-pic-' .. box .. (title and '' or ' gt-up-untitled') .. folds ..
+        (spec.wide and ' gt-wide' or '') .. (spec.across == 3 and ' gt-across-3' or '') ..
         (spec.anyLevel and ' gtc-container' or '') .. '">' }
     if spec.caption and spec.caption ~= '' then
         out[#out + 1] = '<div class="gt-caption">' .. spec.caption .. '</div>'
@@ -809,6 +810,11 @@ end
 ---                       (`id="Quick_Ref_Access"`), and a row with `raw` is written
 ---                       as it stands (a group's heading rows)
 ---   head                false leaves out the heading row (the rows' own `raw` heads)
+---   across              3 draws upgrade cards three to a row on a wide screen (a board the
+---                       game shows three across); a narrow screen keeps the usual grid
+---   wide                true draws each card's picture at its own proportions above the
+---                       text, capped to the card's width (a banner with a label), not in
+---                       the square box
 ---   perRow              entries drawn side by side in one row (default 1); the
 ---                       columns (and their heads, repeated) are one entry's
 ---   level               false draws no level boxes (a row with a per-level fill
