@@ -86,5 +86,7 @@ class SourceKind(StrEnum):
     Talent = "Talent"
     #: Dropped by a star sign's roll.
     StarSign = "StarSign"
+    #: Traded for on one of World 2's islands.
+    IslandExpedition = "IslandExpedition"
     #: Written down by hand, because nothing in the game says.
     Custom = "Custom"

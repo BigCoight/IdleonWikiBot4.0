@@ -65,8 +65,10 @@ reason = "the handler's body calls `_customEvent_weeklyStuffs` and moves `_UIinv
 [[handler]]
 handler = "scripts.ActorEvents_623._event_Released"
 actor = "PixelHelperz14"
-name = "The weekly boss's shop"
-reason = "the same actor and the same panel as the entry above; the eight items are stamps and a nametag, which is the other half of what that shop sells"
+name = "Island Expeditions"
+publish_as = "IslandExpedition"
+reason = "the island screen's purchase branch (1.22): spending the Trash Island currency (OptionsListAccount[161]) drops StampB47, StampB32, StampA38 or StampA39 by slot, and another island's currency a Star Talent book; the stamps and the nametag this handler grants are the islands' trades, not the weekly shop's"
+
 
 [[handler]]
 handler = "scripts.ActorEvents_1._event_KILL"

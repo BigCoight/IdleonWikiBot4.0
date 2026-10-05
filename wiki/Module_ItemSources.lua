@@ -39,6 +39,7 @@ local KIND = {
     Worship = 'Worship',
     Talent = 'Talent',
     StarSign = 'Star Sign',
+    IslandExpedition = 'Island Expedition',
     Code = 'Game code',
     Custom = 'Other',
 }
@@ -100,6 +101,7 @@ local TYPE_PAGE = {
     Worship = 'Worship',
     Talent = 'Talents',
     StarSign = 'Star Signs',
+    IslandExpedition = 'Island Expeditions',
 }
 
 -- The kinds named by a Gem Shop offer: the shop's link, then the offer's own
