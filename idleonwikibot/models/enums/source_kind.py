@@ -82,5 +82,9 @@ class SourceKind(StrEnum):
     Dungeon = "Dungeon"
     #: The Souls a Worship totem battle rewards.
     Worship = "Worship"
+    #: Dropped by casting a talent, or by a talent's own roll.
+    Talent = "Talent"
+    #: Dropped by a star sign's roll.
+    StarSign = "StarSign"
     #: Written down by hand, because nothing in the game says.
     Custom = "Custom"

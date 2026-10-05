@@ -297,6 +297,7 @@ NAMES = {
     "ObolSilver0": "Silver STR Obol",
     "GemP25": "Hyper Obol Stack",
     "Pearl4": "Black Pearl",
+    "PremiumGem": "Gem",
     "EquipmentStatues13": "Beholder Statue",
 }
 
@@ -347,6 +348,7 @@ ROUTES = (
     ("_obol_stacks", "ObolStackRepo"),
     ("_random_event_loot", "overrides/tables/random_event_loot.toml"),
     ("_worship", "WorshipTotemRepo"),
+    ("_ability_drops", "overrides/tables/ability_drops.toml"),
 )
 
 

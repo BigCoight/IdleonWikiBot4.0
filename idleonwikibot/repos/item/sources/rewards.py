@@ -6,6 +6,7 @@ describes it.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
 from idleonwikibot.core.extract.event_boxes import INVENTORY
@@ -333,5 +334,37 @@ def worship(totems: WorshipTotemRepo, map_name: Namer, found: Found) -> None:
                 name=name,
                 named_by=named_by,
                 origin="WorshipTotemRepo",
+            )
+        )
+
+
+#: Where what a talent or a star sign drops is written down.
+ABILITY_DROPS = "overrides/tables/ability_drops.toml"
+
+
+def ability_drops(problem: Callable[[str], None], item: Namer, found: Found) -> None:
+    """What a talent or a star sign drops, named by the talent or sign.
+
+    Read from `ABILITY_DROPS`, the code's rolls written down with their
+    chances; a chance that moves with a level or the hours away is left out.
+    An entry naming no `SourceKind` is reported and left out.
+    """
+    for entry in load("ability_drops").get("drop", []):
+        given = str(entry["item"])
+        try:
+            kind = SourceKind(str(entry["kind"]))
+        except ValueError:
+            problem(f"{ABILITY_DROPS}: {entry['by']!r} names no source kind {entry['kind']!r}")
+            continue
+        if not item(given)[0]:
+            continue
+        chance = entry.get("chance")
+        found[given].append(
+            ItemSource(
+                kind=kind,
+                name=str(entry["by"]),
+                named_by=SourceNamedBy.Written,
+                origin=ABILITY_DROPS,
+                chance=float(chance) if chance is not None else None,
             )
         )

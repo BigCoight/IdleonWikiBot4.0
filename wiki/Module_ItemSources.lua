@@ -37,6 +37,8 @@ local KIND = {
     ObolCombining = 'Obol Combining',
     Dungeon = 'Dungeon',
     Worship = 'Worship',
+    Talent = 'Talent',
+    StarSign = 'Star Sign',
     Code = 'Game code',
     Custom = 'Other',
 }
@@ -96,6 +98,8 @@ local TYPE_PAGE = {
     ObolCombining = 'Obols#Obol_Combining',
     Dungeon = 'Dungeons',
     Worship = 'Worship',
+    Talent = 'Talents',
+    StarSign = 'Star Signs',
 }
 
 -- The kinds named by a Gem Shop offer: the shop's link, then the offer's own
