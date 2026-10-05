@@ -36,6 +36,9 @@
 # subject adds the box's bonus number, or the stat the row feeds, in brackets
 # ("Bonus Ballot (Mining Efficiency)").
 #
+# **A page must exist on the wiki**; a system with no page of its own has
+# `page = ""` and its name is not linked.
+#
 # ItemRepo's rows are sorted by their item type, under `[item_types]`: a stamp
 # is Stamps, a golden food Golden Food. A type with no entry is Items.
 
@@ -53,7 +56,7 @@
 "Cape" = ["Capes", "Capes"]
 "Nametag" = ["Nametags", "Nametags"]
 "Trophy" = ["Trophies", "Trophies"]
-"Premium Helmet" = ["Premium Hats", "Premium Hats"]
+"Premium Helmet" = ["Premium Hats", "Premium Armor"]
 "Keychain" = ["Keychains", "Keychains"]
 "Circle Obol" = ["Obols", "Obols"]
 "Square Obol" = ["Obols", "Obols"]
@@ -340,7 +343,7 @@ case = "title"
 [[system]]
 repository = "GameClassRepo"
 system = "Family Bonuses"
-page = "Family Bonuses"
+page = "Family bonus"
 name = "{name} Family Bonus"
 case = "title"
 
@@ -452,7 +455,7 @@ picture = "{name}.png"
 [[system]]
 repository = "BigFishBonusRepo"
 system = "Big Fish"
-page = "Big Fish"
+page = ""
 
 [[system]]
 repository = "FarmingStickerRepo"
@@ -479,7 +482,7 @@ name = "Bell Bonus"
 [[system]]
 repository = "OrbletMarketUpgradeRepo"
 system = "Orblet Market"
-page = "Orblet Market"
+page = "Orblet"
 
 [[system]]
 repository = "PoppyBonusRepo"
