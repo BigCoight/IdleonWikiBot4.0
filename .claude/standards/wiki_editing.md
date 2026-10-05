@@ -339,6 +339,30 @@ Decisions 17–28 in `context/decisions/look_w19.md`.
 - `index.php?action=raw` answers 403; read pages through `api.php`.
 - **The site's `.tooltip > span` rules hide and move a tooltip's `span`
   children**: put no `span` inside a tooltip's text.
+- **A Cargo-drawn table gets its calculator from a module function** its row
+  template calls with the row's key (`{{#invoke:Gemshop|costs|NameKey|Cost}}`);
+  the Cargo table and its declaration stay as they are.
+- **A card board draws each body twice** (the board and the phone key); the
+  key's copy of a level group is renamed `keylvl…`, so no field id repeats.
+- **A level box** is widened in a narrow card with `levelGroup`'s `digits`
+  (the Palette uses 5) and says what it counts with its `placeholder`
+  (`Qty` for a quantity, `Lv` by default).
+- **A calculator scope holds up to 2,000 fields** (mediawiki.org's script
+  allows 200). The gadget's classes are `gt-calc-*`; `gt-cost` and
+  `gt-costs` belong to the card foot.
+- **A one-level purchase keeps its listed price** and gets no cost lines; a max
+  past 998 gets no To Max line, because its sum overflows.
+- **A template argument holding a span with `=`** is passed as `1=`.
+- **A portable infobox drops a category placed inside it**: the module adds
+  the gadget's category outside the infobox.
+- **Sandbox copies**: an expanded `<infobox>` reads no parameters, so a
+  sandbox page keeps the infobox template's calls; `expandtemplates` leaves a
+  module call inside `<tabber>` unexpanded, so each such call is expanded on
+  its own.
+- **A rules fact needs a unique name** (`tome_rules` was taken by the Tome
+  bonuses; the points rule is `tome_points_rules`).
+- **In the browser pane, ResourceLoader stalls while the pane is hidden**: set
+  a viewport before measuring there.
 
 ## Cards read well (W26)
 
