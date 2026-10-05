@@ -19,7 +19,8 @@ something, and everything here reads the syntax tree:
 
 A talent the game chooses when it runs (``"3" + h.string(list[i]) + "101"``)
 keeps the head, which then holds only the talent number's width, and is marked
-``chosen``; its level is still read, ``101`` here. Anything else keeps the head
+``chosen`` with the list it is read from (``RANDOlist[44]``); its level is still
+read, ``101`` here. Anything else keeps the head
 with no range, an admitted gap for its level. An argument with no literal head
 records nothing.
 """
@@ -60,6 +61,10 @@ class PackedCode:
     #: (``"3" + list[i] + ...``): the head holds only the talent number's width,
     #: and which talent it is comes from the route that reads the grant.
     chosen: bool = False
+    #: The game's list a chosen talent is read from, as ``<list>[<index>]``
+    #: (``RANDOlist[44]``), where the expression indexes one of the game's
+    #: numbered lists by a literal. Empty otherwise.
+    chosen_from: str = ""
 
 
 def _text(node: Node) -> str:
@@ -95,7 +100,11 @@ def _unwrapped(node: Node) -> Node:
     while True:
         if node.type == "parenthesized_expression" and node.named_children:
             node = node.named_children[0]
-        elif node.type == "call_expression" and _callee(node) in PASS_THROUGH and len(_arguments(node)) == 1:
+        elif (
+            node.type == "call_expression"
+            and _callee(node) in PASS_THROUGH
+            and len(_arguments(node)) == 1
+        ):
             node = _arguments(node)[0]
         else:
             return node
@@ -106,7 +115,12 @@ def _summands(node: Node) -> list[Node]:
     if node.type == "binary_expression":
         operator = node.child_by_field_name("operator")
         left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
-        if operator is not None and _text(operator) == "+" and left is not None and right is not None:
+        if (
+            operator is not None
+            and _text(operator) == "+"
+            and left is not None
+            and right is not None
+        ):
             return _summands(_unwrapped(left)) + [_unwrapped(right)]
     return [node]
 
@@ -130,7 +144,10 @@ def _scaled(node: Node) -> tuple[int, int] | None:
     left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
     if operator is None or _text(operator) != "*" or left is None or right is None:
         return None
-    for factor, other in ((_unwrapped(left), _unwrapped(right)), (_unwrapped(right), _unwrapped(left))):
+    for factor, other in (
+        (_unwrapped(left), _unwrapped(right)),
+        (_unwrapped(right), _unwrapped(left)),
+    ):
         bounds = _random(other)
         if _whole(factor) and bounds is not None:
             k = int(_text(factor))
@@ -159,8 +176,16 @@ def _assignment(target: Node, call: Node) -> Node | None:
         if node.start_byte >= call.start_byte:
             continue
         if node.type == "assignment_expression":
-            left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
-            if left is not None and right is not None and _text(left) == wanted and node.start_byte > found_at:
+            left, right = (
+                node.child_by_field_name("left"),
+                node.child_by_field_name("right"),
+            )
+            if (
+                left is not None
+                and right is not None
+                and _text(left) == wanted
+                and node.start_byte > found_at
+            ):
                 found, found_at = right, node.start_byte
         stack.extend(node.children)
     return found
@@ -169,6 +194,29 @@ def _assignment(target: Node, call: Node) -> Node | None:
 #: The nodes a value assigned before the call is looked up for: a variable, a
 #: member, an index into one.
 NAMED = ("identifier", "member_expression", "subscript_expression")
+
+
+def _list_of(node: Node) -> str:
+    """``RANDOlist[44]`` for ``lists.h.RANDOlist[44][i]``, or empty for anything else."""
+    node = _unwrapped(node)
+    if node.type != "subscript_expression":
+        return ""
+    inner = node.child_by_field_name("object")
+    if inner is None or inner.type != "subscript_expression":
+        return ""
+    holder, index = (
+        inner.child_by_field_name("object"),
+        inner.child_by_field_name("index"),
+    )
+    if (
+        holder is None
+        or index is None
+        or not _whole(index)
+        or holder.type != "member_expression"
+    ):
+        return ""
+    prop = holder.child_by_field_name("property")
+    return f"{_text(prop)}[{_text(index)}]" if prop is not None else ""
 
 
 def _level(node: Node, call: Node) -> tuple[str, int | None, int | None]:
@@ -200,7 +248,9 @@ def packed_code(argument: Node, call: Node) -> PackedCode:
         return PackedCode(head=_text(node))
     parts = _summands(node)
     literal = 0
-    while literal < len(parts) and (parts[literal].type == "string" or _whole(parts[literal])):
+    while literal < len(parts) and (
+        parts[literal].type == "string" or _whole(parts[literal])
+    ):
         literal += 1
     head = "".join(_text(part).strip("\"'") for part in parts[:literal])
     rest = parts[literal:]
@@ -209,4 +259,12 @@ def packed_code(argument: Node, call: Node) -> PackedCode:
     if len(rest) > 2:
         return PackedCode(head=head, chosen=True)
     tail, low, high = _level(rest[-1], call)
-    return PackedCode(head=head, tail=tail, low=low, high=high, chosen=len(rest) == 2)
+    chosen = len(rest) == 2
+    return PackedCode(
+        head=head,
+        tail=tail,
+        low=low,
+        high=high,
+        chosen=chosen,
+        chosen_from=_list_of(rest[0]) if chosen else "",
+    )

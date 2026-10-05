@@ -130,13 +130,15 @@ class Grant:
     #: For an item whose second argument is a packed code (``TalentBook1``),
     #: what :class:`~core.extract.packed_codes.PackedCode` reads from it: the
     #: literal head, the literal tail after a chosen talent, the computed
-    #: level's range, and whether the talent is chosen when the game runs.
-    #: Empty, ``None`` and False for every other item.
+    #: level's range, and whether the talent is chosen when the game runs and
+    #: from which of the game's lists. Empty, ``None`` and False for every other
+    #: item.
     code: str = ""
     code_tail: str = ""
     code_low: int | None = None
     code_high: int | None = None
     code_chosen: bool = False
+    code_chosen_from: str = ""
 
     @property
     def reference(self) -> str:
@@ -413,4 +415,5 @@ def _as_grant(node: Node, call: str, offsets: list[int], names: list[str]) -> Gr
         code_low=packed.low if packed else None,
         code_high=packed.high if packed else None,
         code_chosen=packed.chosen if packed else False,
+        code_chosen_from=packed.chosen_from if packed else "",
     )

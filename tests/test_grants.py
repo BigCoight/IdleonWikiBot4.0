@@ -83,6 +83,16 @@ def _book(source: str) -> tuple[str, str, int | None, int | None, bool]:
     return found.code, found.code_tail, found.code_low, found.code_high, found.code_chosen
 
 
+def test_a_chosen_talent_names_the_list_it_is_read_from() -> None:
+    # The list is what ties the call to the shop whose rows it serves; without
+    # it a reader can only guess which route a chosen talent belongs to.
+    found = _grants(
+        'k._customBlock_GiveItem("TalentBook1", Math.round(c.asNumber("3" + h.string('
+        'a.engine.getGameAttribute("CustomLists").h.RANDOlist[44][n - 4 | 0]) + "101")));'
+    )
+    assert found[0].code_chosen_from == "RANDOlist[44]"
+
+
 def test_a_literal_packed_code_is_kept_whole() -> None:
     # 3649200 is talent 649 to level 200; splitting it here would decide the
     # talent number's width, which the code's own first digit says.
