@@ -57,12 +57,15 @@ end
 
 -- A multiplier at the slider's tier, written as {{Numdisplay}} writes it,
 -- with its rate an hour (the multiplier over the tier's length) beneath. A 0
--- the game gives is written as 0.
+-- the game gives is written as 0. The unit is text after the field, not the
+-- gadget's suffix: a suffix is appended again on every refresh of a value
+-- with a hover.
 local function multiplier(id, values, rates)
-    return field(id, { { 'type', 'plain' }, { 'formula', atTier(values) }, { 'format', 'game' },
-            { 'suffix', '×' } }, T.amount(values[1]) .. '&times;') ..
-        '<br><small>' .. field(id .. 'Rate', { { 'type', 'plain' }, { 'formula', atTier(rates) },
-            { 'format', 'game' }, { 'suffix', '×/h' } }, T.amount(rates[1]) .. '&times;/h') .. '</small>'
+    local game = { { 'type', 'plain' }, { 'format', 'game' } }
+    return field(id, { game[1], game[2], { 'formula', atTier(values) } }, T.amount(values[1])) ..
+        '&times;<br><small>' ..
+        field(id .. 'Rate', { game[1], game[2], { 'formula', atTier(rates) } }, T.amount(rates[1])) ..
+        '&times;/h</small>'
 end
 
 -- A box multiplies experience or shiny chance, never both (the game's kind
