@@ -26,6 +26,7 @@ from idleonwikibot.core.wiki.subjects import (
     classes,
     coral_reef,
     dungeon_items,
+    farming,
     gaming,
     gemshop,
     grimoire,
@@ -74,6 +75,9 @@ from idleonwikibot.repos.world5.gaming_palette_repo import GamingPaletteRepo
 from idleonwikibot.repos.world5.gaming_palette_rule_repo import ONLY as PALETTE_RULE
 from idleonwikibot.repos.world5.gaming_palette_rule_repo import GamingPaletteRuleRepo
 from idleonwikibot.repos.world5.hole.hole_measurement_repo import HoleMeasurementRepo
+from idleonwikibot.repos.world6.farming_market_upgrade_repo import (
+    FarmingMarketUpgradeRepo,
+)
 from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
 from idleonwikibot.repos.world6.summoning_upgrade_repo import SummoningUpgradeRepo
 from idleonwikibot.repos.world7.bubba_upgrade_repo import BubbaUpgradeRepo
@@ -710,3 +714,23 @@ def test_every_caverns_cost_formula_is_the_games_rule(v122: Version) -> None:
                 "CustomLists": {"h": {"RandoListo2": {14: {at: one["costBase"]}}}},
                 "OptionsListAccount": {630 + at: level, 604: 0}})
             assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (at, level)
+
+
+def test_every_market_cost_formula_is_the_games_rule(v122: Version) -> None:
+    # MarketCostQTY(t, i): market t's upgrade i reads MarketInfo[i + 8t] and its
+    # level from FarmUpg[2 + i + 8t]; the Emperor's and the Exotic Market's cuts
+    # are bound to none. It keeps its running cost in DNSM.
+    repo = FarmingMarketUpgradeRepo.load(v122)
+    rules = game_rules(repo, "market_cost_rule")
+    if rules is None:
+        pytest.skip("1.22's facts predate market_cost_rule: extract --facts-only --version 1.22")
+    rows = json.loads(farming.farming_data(Source.for_version(v122), "1.22").text)["markets"]
+    assert len(rows) == 16
+    for at, one in enumerate(rows):
+        market, i = divmod(at, 8)
+        for level in (0, 5, 20):
+            game = rules["MarketCostQTY"].run(market, i, bindings={
+                "Thingies(...)": lambda *_: 0, "FarmingStuffs(...)": lambda *_: 0, "DNSM": {"h": {}},
+                "CustomLists": {"h": {"MarketInfo": {at: {4: one["cost"], 5: one["costExponent"]}}}},
+                "FarmUpg": {2 + at: level}})
+            assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (one["name"], level)

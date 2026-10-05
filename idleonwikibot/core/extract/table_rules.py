@@ -240,6 +240,10 @@ CAVERNS_SHOP_COSTS = rules_fact(
     "caverns_shop_cost_rules", "Holes2", ("Cost_FountainUPG", "Cglunko_upgCost"),
     "a Fountain or Cove upgrade's cost by its level",
 )
+MARKET_COST = rules_fact(
+    "market_cost_rule", "FarmingStuffs", ("MarketCostQTY",),
+    "a Day or Night Market upgrade's cost by its level",
+)
 TOME_POINTS = rules_fact(
     "tome_points_rules", "Summoning", ("TomePCT", "TomePTS"),
     "a Tome line's share and points by the player's quantity",
@@ -566,6 +570,7 @@ TABLE_RULES: tuple[Fact, ...] = (
     CORAL_COSTS,
     MEASUREMENT_COST,
     CAVERNS_SHOP_COSTS,
+    MARKET_COST,
     ARCANE_COST,
     FLAG_RULES,
     WORSHIP_MOB_RULES,

@@ -22,7 +22,7 @@ from idleonwikibot.repos.version import Version
 BUNDLE = Path("C:/Users/AJZul/Desktop/IdleonWork/IdleonWikiBot4.0/archive/bundles/49a106e5ea60.js.gz")
 SECTIONS = Path("C:/Users/AJZul/Desktop/IdleonWork/IdleonWikiBot4.0/generated/sections")
 #: The rules facts this branch adds, which no extracted facts section holds yet.
-FACTS = (table_rules.SUMMONING_COSTS, table_rules.BUBBA_COST, table_rules.ATOM_COST, table_rules.ARMORY_COST, table_rules.SPELUNKING_COST, table_rules.CLAMWORKS_COST, table_rules.DUNGEON_ITEM_COST, table_rules.SNEAKING_COST, table_rules.BREEDING_COST, table_rules.MINIGAME_COSTS, table_rules.PALETTE_LEVEL_UP, table_rules.GEM_COST, table_rules.TOME_POINTS, table_rules.CORAL_COSTS, table_rules.MEASUREMENT_COST, table_rules.CAVERNS_SHOP_COSTS,
+FACTS = (table_rules.SUMMONING_COSTS, table_rules.BUBBA_COST, table_rules.ATOM_COST, table_rules.ARMORY_COST, table_rules.SPELUNKING_COST, table_rules.CLAMWORKS_COST, table_rules.DUNGEON_ITEM_COST, table_rules.SNEAKING_COST, table_rules.BREEDING_COST, table_rules.MINIGAME_COSTS, table_rules.PALETTE_LEVEL_UP, table_rules.GEM_COST, table_rules.TOME_POINTS, table_rules.CORAL_COSTS, table_rules.MEASUREMENT_COST, table_rules.CAVERNS_SHOP_COSTS, table_rules.MARKET_COST,
          table_rules.ARCANE_COST)
 
 
@@ -69,7 +69,8 @@ def main() -> None:
                  "test_every_gem_shop_cost_formula_is_the_games_rule",
                  "test_every_tome_points_formula_is_the_games_rule",
                  "test_every_coral_cost_formula_is_the_games_rule",
-                 "test_every_caverns_cost_formula_is_the_games_rule"):
+                 "test_every_caverns_cost_formula_is_the_games_rule",
+                 "test_every_market_cost_formula_is_the_games_rule"):
         getattr(module, name)(version)
         print("passed", name)
     for case in MASTERCLASS:

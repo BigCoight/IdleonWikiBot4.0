@@ -29,6 +29,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from idleonwikibot.core.wiki.cost_formula import floored_below, geometric
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
@@ -69,6 +70,13 @@ def exotic_curve(value: float, diminishing: bool) -> dict[str, Any]:
 def picture(name: str) -> str:
     """A sticker's picture on the wiki: its name, as the files are uploaded."""
     return f"{name}.png"
+
+
+def market_cost_formula(cost: float, growth: float) -> str:
+    """A market upgrade's next level at level ``L``, before the Emperor's and the
+    Exotic Market's cuts: the game's ``MarketCostQTY``, ``cost × growth^L``,
+    floored below 100 million."""
+    return floored_below(geometric(cost, growth), 1e8)
 
 
 def farming_data(source: Source, version: str) -> DataPage:
@@ -132,7 +140,8 @@ def farming_data(source: Source, version: str) -> DataPage:
         "markets": [
             {"name": str(one.name), "text": str(one.bonus).replace("_", " "), "perLevel": one.bonus_per_level,
              "maxLevel": one.max_level, "cost": one.cost, "costExponent": one.cost_exponent, "cropId": one.crop_id,
-             "cropIdIncrement": one.crop_id_increment, "cropsFound": one.crop_req}
+             "cropIdIncrement": one.crop_id_increment, "cropsFound": one.crop_req,
+             "costFormula": market_cost_formula(float(one.cost), float(one.cost_exponent))}
             for one in source.repo(FarmingMarketUpgradeRepo).as_list
         ],
         "exotic": [
