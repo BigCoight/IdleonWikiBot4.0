@@ -9,10 +9,10 @@
 - **The Grid** (`ResearchGridBonusRepo`, `ResearchGridFillsRepo`): the grid's
   width and rows, and every named square by its number (column
   ``square % width``, row ``square // width``), its max
-  level, its value per level, and its text with the game's marks filled per
-  level (see :func:`grid_text`), with lines saying what the text leaves out:
-  the Legend Talents a Fever square raises, and the sentence a companion
-  changes.
+  level, its value per level, its text with the game's marks (see
+  :func:`grid_text`) and the curves ``Module:Research`` fills them with, and
+  lines saying what the text leaves out: the Legend Talents a Fever square
+  raises, and the sentence a companion changes.
 - **Lenses** (`ResearchMagnifierRepo`, `ResearchLensFillRepo`): each lens's name
   and text, and ``fill``, the figure the screen writes for its ``{`` where it
   has one (the Kaleidoscope's, with other systems' shares held at none).
@@ -28,7 +28,8 @@ from idleonwikibot.core.wiki.subjects.shared import (
     JSON_MODEL,
     NOTICE,
     DataPage,
-    per_level,
+    curve,
+    fitted_curve,
     without_phrases,
 )
 from idleonwikibot.models.types import GameText
@@ -63,30 +64,23 @@ UNUSED_SQUARE = "Name"
 
 
 def grid_text(square: ResearchGridBonus, fills: ResearchGridFills) -> str:
-    """A square's text with its marks filled per level, as the grid screen fills them.
+    """A square's text with the marks the grid screen fills per level kept.
 
-    ``{`` is the value per level, ``}`` one plus it in hundredths, ``|`` the
-    level, ``$`` the square's own number per level where the game has one, and
-    ``<`` the sentence drawn without the companion. A phrase reporting a save's
-    total is cut.
+    ``{`` is the square's curve, ``}`` one plus it in hundredths, ``|`` the
+    level, and ``$`` the square's own number per level where the game has one
+    (:func:`grid` gives the curves). ``<`` is the sentence drawn without the
+    companion, filled here. A phrase reporting a save's total is cut.
 
     Raises:
         ValueError: If a ``$`` is left that the game fills from no level.
     """
     number = int(square.square)
-    value = float(square.bonus_per_level)
-    # The game's braces are set aside first, so a fill's own braces are never
-    # read as marks.
-    text = without_phrases(said(square.bonus), GRID_SAVED).replace("{", "\0").replace("}", "\1")
-    if "$" in text:
-        scale = fills.dollar_scales.get(str(number))
-        if scale is None:
-            raise ValueError(f"grid square {number} fills $ from no level")
-        text = text.replace("$", per_level(scale))
+    text = without_phrases(said(square.bonus), GRID_SAVED)
+    if "$" in text and str(number) not in fills.dollar_scales:
+        raise ValueError(f"grid square {number} fills $ from no level")
     if number == fills.arctis.square:
         text = text.replace("<", fills.arctis.other)
-    return (text.replace("|", per_level(1)).replace("\0", per_level(value))
-            .replace("\1", per_level(value / 100, 1)))
+    return text
 
 
 def grid(source: Source) -> dict[str, Any]:
@@ -109,9 +103,14 @@ def grid(source: Source) -> dict[str, Any]:
         if number == found.arctis.square:
             companion = companions[found.arctis.companion].display_name
             explain.append(f"With {companion} owned: {found.arctis.owned}")
+        text = grid_text(one, found)
+        drawn = fitted_curve(one.bonus_curve) if one.bonus_curve is not None else None
+        scale = found.dollar_scales.get(str(number)) if "$" in text else None
         rows.append({
             "square": number, "name": said(one.name), "maxLevel": int(float(one.max_level)),
-            "perLevel": one.bonus_per_level, "text": grid_text(one, found),
+            "perLevel": one.bonus_per_level, "text": text,
+            **({"curve": drawn} if drawn is not None else {}),
+            **({"dollar": curve("add", per=scale)} if scale is not None else {}),
             **({"explain": explain} if explain else {}),
         })
     return {"width": found.width, "rows": found.size // found.width, "squares": rows}

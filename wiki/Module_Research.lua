@@ -14,6 +14,7 @@
 
 local data = mw.loadJsonData('Module:Research/data.json')
 local T = require('Module:GameTable')
+local PerLevel = require('Module:PerLevel')
 
 local p = {}
 local notes
@@ -65,16 +66,28 @@ function p.shapes(frame)
             { id = 'effect', head = ' Effect' } }, rows = rows })
 end
 
--- One grid square as the page draws it: its name, the game's text with each
--- per-level fill in bold, what the text leaves out in small type, its max level.
+-- A square's marks as the grid screen fills them: `{` its curve, `}` one plus
+-- it in hundredths, `|` the level, `$` its own number per level.
+local function filled(one)
+    local fill = { ['|'] = PerLevel.text({ kind = 'add', per = 1 }) }
+    if one.curve then
+        fill['{'], fill['}'] = PerLevel.text(one.curve), PerLevel.text(one.curve, 'multi')
+    end
+    if one.dollar then fill['$'] = PerLevel.text(one.dollar) end
+    return (one.text:gsub('[{}|%$]', function(mark) return "'''" .. (fill[mark] or 'X') .. "'''" end))
+end
+
+-- One grid square as the page draws it: its name and a level box, the game's
+-- text with each per-level fill in bold, what the text leaves out in small
+-- type, its max level.
 local function square(one)
     local lines = {}
-    for line in mw.text.gsplit(one.text, '@', true) do
+    for line in mw.text.gsplit(filled(one), '@', true) do
         line = mw.text.trim(line)
         if line ~= '' then lines[#lines + 1] = line end
     end
-    local text = table.concat(lines, '<br>'):gsub('(%b{})', "'''%1'''")
-    local out = "'''" .. one.name .. "''' <br/>''" .. text .. "''"
+    local out = T.levelGroup({ name = 'grid' .. one.square, maxLevel = one.maxLevel,
+        body = "'''" .. one.name .. "''' <br/>''" .. table.concat(lines, '<br>') .. "''" })
     for _, line in ipairs(one.explain or {}) do
         out = out .. '<br/><small>' .. line .. '</small>'
     end

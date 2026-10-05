@@ -27,18 +27,22 @@ def test_every_named_square_is_published(squares: dict[int, dict[str, Any]]) -> 
     assert squares[125]["name"] == "Better Button"
 
 
-def test_marks_are_filled_per_level(squares: dict[int, dict[str, Any]]) -> None:
-    smart = squares[31]["text"]
-    assert "up to +{25 per level}." in smart
-    assert "+{5 per level}% Research EXP Gain" in smart
-    assert "gives {1 + 2 per level}x Gaming Bit Multi" in squares[87]["text"]
-    assert squares[50]["text"].startswith("Get +{1 per level} extra Research PTS")
+def test_marks_keep_the_curves_they_are_filled_with(squares: dict[int, dict[str, Any]]) -> None:
+    # Module:Research fills `{` with the curve, `}` one plus it in hundredths,
+    # `|` the level and `$` the square's own number per level.
+    smart = squares[31]
+    assert "up to +$." in smart["text"] and "+{% Research EXP Gain" in smart["text"]
+    assert (smart["curve"], smart["dollar"]) == ({"kind": "add", "per": 5}, {"kind": "add", "per": 25})
+    assert "gives }x Gaming Bit Multi" in squares[87]["text"]
+    assert squares[87]["curve"] == {"kind": "add", "per": 200}
+    assert squares[50]["text"].startswith("Get +| extra Research PTS")
+    assert all("curve" in one for one in squares.values())
+    assert [number for number, one in squares.items() if "$" in one["text"]] ==         [number for number, one in squares.items() if "dollar" in one]
 
 
 def test_a_total_from_a_save_is_cut(squares: dict[int, dict[str, Any]]) -> None:
     assert "Total" not in squares[112]["text"]
     assert "Total" not in squares[150]["text"]
-    assert "$" not in "".join(one["text"] for one in squares.values())
 
 
 def test_what_the_notes_said_is_drawn_from_the_code(squares: dict[int, dict[str, Any]]) -> None:
