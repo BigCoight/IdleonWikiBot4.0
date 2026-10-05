@@ -161,3 +161,16 @@ maintainer's go, 2026-10-06). Measured on Warrior: 60 of 60 values agree with
 the old blocks at levels 1, 50 and 250. The icon grid draws each talent's
 picture from the data, so Bowman, Hunter and Wizard no longer link a missing
 file. A form Module:PerLevel cannot write still draws `Template:Talent` blocks.
+
+## 16. The notes cleaned; the sandboxes deleted
+
+`Data:Talent notes` 102813 (the maintainer's go, 2026-10-06): 28 Max values
+and 16 Source values the game supplies removed, 12 calls left empty removed
+whole; 121 TalentNotes rows, 18 with a Max. Kept: every note text, the Sources
+that add what the game does not say (the minibosses that drop a book, the
+Journeyman unlock, the Mining level, the Dream Cloud, the typed phrase, the
+Island Expedition shops, Blunder Hills' mobs and ores), and Toilet Paper
+Postage whole, whose cap a bubble raises past its book's level 1. The four
+`User:BigCoight/sandbox/Talent Cards` pages are deleted; the module and
+stylesheet sandbox copies sit outside the bot's sandbox and are the
+maintainer's to delete.
