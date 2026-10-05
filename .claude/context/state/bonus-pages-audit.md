@@ -12,7 +12,7 @@ lists it. Audit: `.claude/scratch/W32/pages_audit.py`; rows in
 | System | Pages | Same | Differs | No per-level | No row | Note |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | Compass | Compass, Wind Walker | 140 |  | 2 |  |  |
-| Alchemy Bubbles | Alchemy, Contact Lense, Alchemy/Vials (+6) | 120 | 3 | 8 | 63 | To check: Three bubbles of one name in two cauldrons (Essence Boost): x2 60 against the page's 100. |
+| Alchemy Bubbles | Alchemy, Contact Lense, Alchemy/Vials (+6) | 120 | 3 | 8 | 63 | Each cauldron page draws its own Essence bubble (60, or 100 in High-IQ); the 'differs' crossed cauldrons. |
 | Upgrade Vault | Upgrade Vault, Research, Sailing (+6) | 73 |  | 2 | 1 |  |
 | Meals | Cooking, Breeding, Laboratory (+1) | 70 |  |  | 1 |  |
 | Arcade | Arcade, Coins, Forging (+2) | 60 |  | 9 |  |  |
@@ -23,22 +23,22 @@ lists it. Audit: `.claude/scratch/W32/pages_audit.py`; rows in
 | Tesseract | Tesseract, Arcane Cultist | 46 |  | 1 |  |  |
 | Fountain | The Caverns, The Caverns/Sentinel Passages | 39 |  | 12 |  |  |
 | Spelunking Shop | Spelunking | 38 |  | 6 |  |  |
+| Royal Armory | Royal Armory, Royal Guardian | 30 |  | 15 | 1 | The `$` rows that follow their own level now come from the repository row, as the Armory page reads them. |
 | Prayers | Prayers, Worship, Rooted Soul (+8) | 29 | 1 | 2 |  | The one 'differs' compares the page's bonus with the list's curse; both agree with the game. |
-| RNG Items | Dungeons, Frostbite Tundra Achievements, Achievements (+6) | 29 |  |  |  | Same once the list counts the item's own level (offset −1), as Module:DungeonItems does. |
+| RNG Items | Dungeons, Frostbite Tundra Achievements, Achievements (+7) | 29 |  |  |  | Same once the list counts the item's own level (offset −1), as Module:DungeonItems does. |
 | Legend Talents | Legend Talents, Research | 28 |  |  |  |  |
 | Gaming Palette | Gaming | 27 |  |  |  |  |
-| Royal Armory | Royal Armory, Royal Guardian | 26 | 4 | 15 | 1 | To check: Great Guards and Mighty Militia: the page adds a base (25, 4000) the list does not. |
 | Sneaking | Sneaking, Coral Reef, Alchemy/Vials | 22 |  | 8 |  |  |
 | Sushi Station | Sushi Station | 21 |  | 7 |  |  |
-| Cove | The Caverns, The Caverns/Sentinel Passages | 18 | 1 |  |  | To check: Active Drops: the page draws a discount (cheaper, 3); the list has no `$` curve for it. |
+| Cove | The Caverns, The Caverns/Sentinel Passages | 19 |  |  |  | Each upgrade's `$` is its bonus as a discount (`Cglunko_upgCost`): the list now draws it. |
 | Spelunking Lore | Spelunking, Chapter Two 'Decay Surrounds', Amber Stamp (+9) | 18 |  |  |  |  |
+| Cosmo Upgrades | The Caverns, Forging, Smithing (+1) | 14 |  | 2 |  | Beeg Beeg Forge compounds, `floor(3^level)` (`CosmoBonusQTY`): the list now draws it so. |
 | Minehead | Minehead, Mr Minehead's Depth Charge | 14 |  |  |  |  |
-| Cosmo Upgrades | The Caverns, Forging, Smithing (+1) | 13 | 1 | 2 |  | To check: Beeg Beeg Forge: the page draws `3^level`, the list `2 per level`. |
 | Cards | Cards, Alien Hive Chunk Card, Alien Hive Chunk (+9) | 12 |  | 240 |  |  |
 | Guild Bonuses | Guild Bonuses, Guilds, Tips and Tricks (+1) | 12 |  |  |  |  |
 | Atom Collider | Atom Collider, Cooking, Tips and Tricks | 11 |  |  |  |  |
 | Farming Market | Farming, Farming/Market | 7 |  |  |  |  |
-| Monuments | The Caverns, The Caverns/Shallow Caverns, The Tome (+6) | 7 | 17 | 1 |  | To check: The page draws `1 + 1%` a level, the list the reward's value a level. |
+| Monuments | The Caverns, The Caverns/Shallow Caverns, The Tome (+6) | 7 | 17 | 1 |  | The rewards table gives scale and cap, no per-level value; the 'differs' are other rows. |
 | Zenith Market | Zenith Market | 7 |  |  |  |  |
 | Salt Lick | Salt Lick, Dioxide Synthesis, Meaty Traps (+9) | 5 |  |  |  |  |
 | Land Ranks | Farming | 4 |  | 15 |  |  |
@@ -49,18 +49,18 @@ lists it. Audit: `.claude/scratch/W32/pages_audit.py`; rows in
 | Emperor | Emperor |  |  | 9 |  |  |
 | Family Bonuses | Family bonus, Arcane Cultist, Archer (+5) |  | 1 | 9 | 7 | Drawn on the class pages; the matches there are other rows. |
 | Jar Collectibles | The Caverns/Underground Overgrowth |  |  | 35 |  |  |
-| Measurements | The Caverns, The Caverns/Minau, The Caverns/Cosmo (+2) |  | 15 | 2 |  | To check: The page draws a `}` of 25 a level (the measured stat's multiplier, maybe), the list the base. |
+| Measurements | The Caverns, The Caverns/Minau, The Caverns/Cosmo (+2) |  | 15 | 2 |  | The measurements table gives text and stat, no per-level value; the 'differs' are other rows. |
 | Orblet Market | Orblet, Alchemy/Kazam Cauldron, Alchemy/Power Cauldron (+9) |  | 1 | 1 | 6 | Found by name on the cauldron pages (a bubble is also called BARGAIN); the upgrades are on Royal Guardian. |
 | Orion | Orion |  |  |  | 6 |  |
 | Passive Stats | Dungeons, Death Bringer, Arcane Cultist (+9) |  | 7 | 1 |  | The Dungeons page lists the passives as a hand-written table of maximums; the 'differs' rows are RNG items the stat's name matched. Not drawn per level. |
 | Poppy | Poppy |  |  |  | 6 |  |
 | Post Office | Post Office, Smithing, Post Office/calculator (+1) |  |  | 56 |  |  |
 | Research | Research |  |  | 48 |  |  |
-| Shrines | Construction, Spontaneity Salts, Rooted Soul (+9) |  | 7 | 1 |  | To check: The page draws the increment alone (`3 per level`), the list `base − increment + increment per level`. |
+| Shrines | Construction, Spontaneity Salts, Rooted Soul (+9) |  | 7 | 1 |  | The shrine articles say "15% Base / 3% per Level" by hand: right, not drawn per level. |
 | Stamps | Stamps, Agile Stamp, Copper Chopper (+9) |  |  | 119 |  |  |
 | Stickers | Farming |  |  | 7 |  |  |
-| Talents | Talents, Divine Knight, Gaming (+8) |  | 3 | 115 | 218 | Drawn on the class pages (Module:Talent) without a per-level value; the 'differs' are other rows. |
+| Talents | Talents, Divine Knight, Gaming (+8) |  | 3 | 115 | 218 | Drawn on the class pages (Module:Talent) without a per-level value; W37 redraws them as cards. |
 | The Bell | The Caverns |  |  | 1 | 6 |  |
 
-Totals: 1125 same, 61 differ, 756 drawn without a per-level value, 321 on no page found.
+Totals: 1131 same, 55 differ, 756 drawn without a per-level value, 321 on no page found.
 

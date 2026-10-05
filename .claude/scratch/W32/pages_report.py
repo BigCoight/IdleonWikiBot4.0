@@ -14,16 +14,17 @@ NOTES = {
     "Orblet Market": "Found by name on the cauldron pages (a bubble is also called BARGAIN); the upgrades are on "
                      "Royal Guardian.",
     "Family Bonuses": "Drawn on the class pages; the matches there are other rows.",
-    "Talents": "Drawn on the class pages (Module:Talent) without a per-level value; the 'differs' are other rows.",
+    "Talents": "Drawn on the class pages (Module:Talent) without a per-level value; W37 redraws them as cards.",
 }
-TO_CHECK = {
-    "Cosmo Upgrades": "Beeg Beeg Forge: the page draws `3^level`, the list `2 per level`.",
-    "Cove": "Active Drops: the page draws a discount (cheaper, 3); the list has no `$` curve for it.",
-    "Royal Armory": "Great Guards and Mighty Militia: the page adds a base (25, 4000) the list does not.",
-    "Shrines": "The page draws the increment alone (`3 per level`), the list `base − increment + increment per level`.",
-    "Monuments": "The page draws `1 + 1%` a level, the list the reward's value a level.",
-    "Measurements": "The page draws a `}` of 25 a level (the measured stat's multiplier, maybe), the list the base.",
-    "Alchemy Bubbles": "Three bubbles of one name in two cauldrons (Essence Boost): x2 60 against the page's 100.",
+TO_CHECK: dict[str, str] = {}
+SETTLED = {
+    "Cosmo Upgrades": "Beeg Beeg Forge compounds, `floor(3^level)` (`CosmoBonusQTY`): the list now draws it so.",
+    "Cove": "Each upgrade's `$` is its bonus as a discount (`Cglunko_upgCost`): the list now draws it.",
+    "Royal Armory": "The `$` rows that follow their own level now come from the repository row, as the Armory page reads them.",
+    "Shrines": "The shrine articles say \"15% Base / 3% per Level\" by hand: right, not drawn per level.",
+    "Monuments": "The rewards table gives scale and cap, no per-level value; the 'differs' are other rows.",
+    "Measurements": "The measurements table gives text and stat, no per-level value; the 'differs' are other rows.",
+    "Alchemy Bubbles": "Each cauldron page draws its own Essence bubble (60, or 100 in High-IQ); the 'differs' crossed cauldrons.",
 }
 
 lines = [
@@ -47,7 +48,8 @@ for one in sorted(audit["pages"], key=lambda p: (-(p.get("same") or 0), p["syste
         totals[key] += one.get(key) or 0
     pages = one["page"].split(", ")
     shown = ", ".join(pages[:3]) + (f" (+{len(pages) - 3})" if len(pages) > 3 else "")
-    note = NOTES.get(one["system"]) or (("To check: " + TO_CHECK[one["system"]]) if one["system"] in TO_CHECK else "")
+    note = NOTES.get(one["system"]) or SETTLED.get(one["system"]) or (
+        ("To check: " + TO_CHECK[one["system"]]) if one["system"] in TO_CHECK else "")
     cells = [str(one.get(key) or "") for key in totals]
     lines.append(f"| {one['system']} | {shown} | " + " | ".join(cells) + f" | {note} |")
 lines += ["", f"Totals: {totals['same']} same, {totals['differs']} differ, {totals['no per-level']} drawn "
