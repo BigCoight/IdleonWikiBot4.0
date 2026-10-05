@@ -24,8 +24,14 @@
 #                                        #   {N per level}; "[]" takes the slot's;
 #                                        #   "a,b" picks by slot; a number is
 #                                        #   that much a level
+#   base       = "baseValue"             # where the curve is a number a level,
+#                                        #   the field it starts from
 #   counter    = "tier"                  # what the curve grows with, where not a level
 #   amount     = "..."                   # a fixed amount the game writes as "["
+#   text       = "+{#a}{x} {y}"          # the effect's words where the row holds
+#                                        #   them in pieces: {field} from the row,
+#                                        #   {#a} the amount's mark, the game's
+#                                        #   blank "_" written as nothing
 #   picture    = "Compass {name}.png"    # the wiki's file for the row, by the
 #                                        #   wiki's own naming: {field} from the
 #                                        #   row, {#i} its place from 0, {#n} from 1.
@@ -562,6 +568,25 @@ system = "Poppy"
 page = "Poppy"
 name = "Poppy Bonus"
 family = "World 7"
+
+[[system]]
+repository = "DungeonItemRepo"
+system = "RNG Items"
+page = "Dungeons"
+case = "title"
+curve = "increment"
+base = "baseValue"
+picture = "{name}.png"
+family = "World 1"
+
+[[system]]
+repository = "DungeonPassiveRepo"
+system = "Passive Stats"
+page = "Dungeons"
+name = "{passives[].effect}"
+text = "+{#a}{passives[].stat} {passives[].effect}"
+curve = "passives[].scaling"
+family = "World 1"
 
 [[system]]
 repository = "DungeonFlurboShopRepo"

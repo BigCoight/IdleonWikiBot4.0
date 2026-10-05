@@ -552,6 +552,23 @@ match = "#key"
 text = "description"
 evidence = "Holes(\"MonumentROGbonuses\", 0, 0) in Mining Efficiency: monument 0 (Bravery), reward 0, \"+{% Mining Efficiency\"."
 
+# --- Dungeons --------------------------------------------------------------------
+
+[[source]]
+table = "DungeonStats"
+repository = "DungeonPassiveRepo"
+match = "passives[].levelUpText"
+text = "passives[].effect"
+where = "source=Dungeon"
+evidence = "DungeonCalc(\"BonusCalcs\",0) writes DungeonStatsA[DungPassiveStats[e][5]] for the 8 passives at level DungUpg[1][e], and BonusCalcs sets DungeonStats[k] = DungeonStatsA[k]+DungeonStatsB[k]+DungeonStatsC[k]. Column 5 is the key the formula reads (maxHp, critChance, DropRarity); the export names it levelUpText."
+
+[[source]]
+table = "DungeonStats"
+repository = "DungeonItemRepo"
+match = "bonus"
+text = "description"
+evidence = "DungeonCalc(\"BonusCalcs\",1) adds to DungeonStatsB[CustomMaps.DungItems[i][1]] (DungItems[6]+DungItems[2]*DungUpg[0][i]) times the count owned, for every RNG item i; DungeonStats[k] sums A, B and C."
+
 # --- Caverns ------------------------------------------------------------------
 
 [[source]]

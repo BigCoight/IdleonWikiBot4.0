@@ -17,6 +17,7 @@ from idleonwikibot.core.wiki.subjects.bonuses import (
     _cased,
     _curve,
     _distinct,
+    _filled,
     _named,
     bonus_systems,
     bonuses_data,
@@ -152,3 +153,20 @@ def test_a_list_row_with_a_per_level_amount_keeps_its_level_box() -> None:
     # row with a per-level amount its level box only then.
     lua = MODULE.read_text(encoding="utf-8")
     assert "{ raw = line }" not in lua and "one.line = " in lua
+
+
+def test_a_dungeon_table_holds_the_dungeons_own_passives_and_rng_items(page: dict[str, Any]) -> None:
+    # DungeonStats[key] sums the passive whose column 5 is the key and the RNG
+    # items whose bonus is the key (DungeonCalc "BonusCalcs").
+    crit = next(one for one in page["stats"]["Critical Chance"]["places"] if one["id"] == "dungeon")
+    systems = {page["bonuses"][name]["system"] for name in crit["bonuses"]}
+    assert {"Passive Stats", "RNG Items"} <= systems
+    paw = page["bonuses"]["Rabbit Paw"]
+    assert paw["curve"] == {"kind": "add", "per": 0.2, "base": 5}
+
+
+def test_a_text_pattern_takes_the_slots_entry_and_writes_the_games_blank_as_nothing() -> None:
+    row = {"passives": [{"effect": "Max HP", "stat": "_"}, {"effect": "Crit Chance", "stat": "%"}]}
+    pattern = "+{#a}{passives[].stat} {passives[].effect}"
+    assert _filled(pattern, row, 0, 0) == "+{ Max HP"
+    assert _filled(pattern, row, 0, 1) == "+{% Crit Chance"

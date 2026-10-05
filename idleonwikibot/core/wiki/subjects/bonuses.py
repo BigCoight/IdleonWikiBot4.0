@@ -64,6 +64,11 @@ class System:
     #: The wiki's file for a row, by the wiki's naming: ``{field}`` from the
     #: row, ``{#i}`` its place from 0, ``{#n}`` from 1.
     picture: str = ""
+    #: Where a curve is a number a level, the field holding what it starts from.
+    base: str = ""
+    #: The effect's words where the row holds them in pieces: ``{field}`` from
+    #: the row, ``{#a}`` the amount's mark. "" takes the game's text as it is.
+    text: str = ""
 
 
 @cache
@@ -108,23 +113,30 @@ def _cased(text: str) -> str:
                      for word in words)
 
 
-def _filled(pattern: str, row: dict[str, Any], place: int) -> str:
-    """``pattern`` with ``{field}`` from the row and ``{#i}``/``{#n}`` its place."""
+#: The game's blank in a text column: nothing is written there.
+BLANK = "_"
+
+
+def _filled(pattern: str, row: dict[str, Any], place: int, slot: int | None = None) -> str:
+    """``pattern`` with ``{field}`` from the row (``[]`` the slot's entry),
+    ``{#i}``/``{#n}`` its place, and ``{#a}`` the amount's mark."""
     def fill(part: str) -> str:
         field, _, rest = part.partition("}")
         if field == "#i":
             return str(place) + rest
         if field == "#n":
             return str(place + 1) + rest
-        value = _field(row, field, None)
-        return ("" if value is None else str(value)) + rest
+        if field == "#a":
+            return "{" + rest
+        value = _field(row, field, slot)
+        return ("" if value is None or value == BLANK else str(value)) + rest
 
     pieces = pattern.split("{")
     return pieces[0] + "".join(fill(one) for one in pieces[1:])
 
 
-def _named(system: System, row: dict[str, Any], key: str) -> str:
-    name = _filled(system.name, row, 0).strip() or key
+def _named(system: System, row: dict[str, Any], key: str, slot: int | None = None) -> str:
+    name = _filled(system.name, row, 0, slot).strip() or key
     return _cased(name) if system.case == "title" else name
 
 
@@ -156,7 +168,9 @@ def _curve(system: System, row: dict[str, Any], slot: int | None) -> dict[str, A
     path = paths[slot] if len(paths) > 1 and slot is not None and slot < len(paths) else paths[0]
     found = _field(row, path, slot)
     if isinstance(found, int | float) and not isinstance(found, bool) and found:
-        made: dict[str, Any] | None = curve("add", per=float(found))
+        start = _field(row, system.base, slot) if system.base else None
+        base = float(start) if isinstance(start, int | float) and not isinstance(start, bool) else 0
+        made: dict[str, Any] | None = curve("add", per=float(found), base=base)
     elif isinstance(found, dict) and found.get("x1") is not None:
         made = scaling_curve(str(found.get("func", "")), float(found["x1"]),
                              float(found.get("x2") or 0))
@@ -212,7 +226,7 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
         if bonus.repository == "ItemRepo":
             kind = str(_field(row, "specific.Type", None) or "")
             label, page = types.get(kind, (label, page))
-        entry: dict[str, Any] = {"base": _named(system, row, bonus.key), "system": label}
+        entry: dict[str, Any] = {"base": _named(system, row, bonus.key, bonus.slot), "system": label}
         family = families.get(label, system.family)
         if family:
             entry["family"] = family
@@ -220,8 +234,9 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
             entry["page"] = page
         if system.icon:
             entry["icon"] = system.icon
-        if bonus.text:
-            entry["text"] = bonus.text
+        text = _filled(system.text, row, 0, bonus.slot).strip() if system.text else bonus.text
+        if text:
+            entry["text"] = text
         made = _curve(system, row, bonus.slot)
         if made is not None:
             entry["curve"] = made

@@ -215,7 +215,9 @@ def test_every_source_in_the_file_has_evidence_and_a_repository() -> None:
     assert sources and working
     for one in sources:
         assert one.evidence.strip() and one.repository
-    described = [(one.call, one.table, one.dispatch, one.prefix, one.key_min, one.key_max)
+    # A term may read several tables (DungeonStats sums the passives and the
+    # RNG items); one table described twice for it is a duplicate.
+    described = [(one.call, one.table, one.dispatch, one.prefix, one.key_min, one.key_max, one.repository)
                  for one in sources]
     assert len(described) == len(set(described)), "a term is described twice"
 
