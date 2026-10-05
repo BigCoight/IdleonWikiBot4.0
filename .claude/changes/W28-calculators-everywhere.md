@@ -62,9 +62,7 @@ renderer: false
 The suite ran in the branch's worktree against the main checkout's extracted
 1.22 sections (a pytest plugin points `paths.SECTIONS_ROOT` there): the test
 files this change touches and every test importing a changed module (48
-files): 391 passed, 23 skipped, 1 failed. The failure is
-`test_the_documented_pages_are_every_page_the_bot_builds`: main builds
-`Module:Worlds/data.json` and its docs do not list it, so it fails on main too.
+files): 392 passed, 23 skipped.
 The 23 skips are the rules tests whose facts main has not extracted yet; they
 pass when the facts are read from the archived 1.22 bundle. After merging,
 `extract --facts-only --version 1.22` on main makes them run in the suite.
