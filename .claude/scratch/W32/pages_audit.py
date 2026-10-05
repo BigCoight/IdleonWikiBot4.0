@@ -35,6 +35,8 @@ def value(curve: dict, level: float, form: str = "value") -> float | None:
         out = (per or 1) * -(-level // every)
     elif kind == "double":
         out = per * level * 2 ** (level // every)
+    elif kind == "charm":
+        out = min(x1 + x2 * level / (50 + level), x2) + x2 * level / (900 + level)
     else:
         return None
     if form == "multi":

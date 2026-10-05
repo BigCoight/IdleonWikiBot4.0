@@ -51,9 +51,9 @@ class DungeonPassiveRepo(Repository[DungeonPassiveSet]):
                     # one bonus shown on two lines, not two words joined by a
                     # symbol. Done here rather than in `DisplayText`, which every
                     # model shares and where `@` is a real character in several.
-                    passives.append(
-                        DungeonPassive.from_row([str(row[0]).replace("@", " "), *row[1:]])
-                    )
+                    passive = DungeonPassive.from_row([str(row[0]).replace("@", " "), *row[1:]])
+                    passive.position = position
+                    passives.append(passive)
                 except ValueError as error:
                     self.version.problem(
                         f"{PASSIVE_SECTIONS[index]} row {position}: {error}"

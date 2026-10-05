@@ -211,6 +211,8 @@ def test_a_skill_s_afk_gains_read_the_total_every_skill_shares(page: dict[str, A
     mining = set(page["stats"]["Mining AFK Gains"]["bonuses"])
     assert "Primordial Shrine" in mining and len(mining) > 50
     assert "Primordial Shrine" in page["stats"]["Fighting AFK Gains"]["bonuses"]
+    # FlurboShop(7) is the Flurbo shop's passive 7, AFK Gains, not a shop item.
+    assert "AFK Gains" in mining and page["bonuses"]["AFK Gains"]["system"] == "Passive Stats"
 
 
 def test_a_shrine_is_floored_and_its_save_readout_cut(page: dict[str, Any]) -> None:

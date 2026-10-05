@@ -14,7 +14,8 @@ NOTES = {
     "Orblet Market": "Found by name on the cauldron pages (a bubble is also called BARGAIN); the upgrades are on "
                      "Royal Guardian.",
     "Family Bonuses": "Drawn on the class pages; the matches there are other rows.",
-    "Talents": "Drawn on the class pages (Module:Talent) without a per-level value; W37 redraws them as cards.",
+    "Talents": "Drawn on the class pages as talent cards from the game's own scalings; the 'differs' are other rows a name matched.",
+    "Post Office": "Each box bonus is drawn per box spent, the same curve counted from the box's threshold (its offset); the list counts the bonus level.",
 }
 TO_CHECK: dict[str, str] = {}
 SETTLED = {

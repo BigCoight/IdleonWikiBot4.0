@@ -236,9 +236,11 @@ evidence = "SaltLick(2) indexes SaltLicks' rows (logic_ids)."
 [[source]]
 call = "FlurboShop"
 key = 0
-repository = "DungeonFlurboShopRepo"
-match = "#position"
-evidence = "FlurboShop(2) indexes DungFlurboShop's rows (logic_ids)."
+repository = "DungeonPassiveRepo"
+match = "passives[].position"
+where = "source=Flurbo"
+text = "passives[].effect"
+evidence = "FlurboShop(k) returns DNSM.FlurboStats[k], filled with DungPassiveStats2[k]'s scaling at level DungUpg[5][k]: the Flurbo shop's passive k (7 is AFK Gains)."
 
 [[source]]
 call = "CardSetBonuses"

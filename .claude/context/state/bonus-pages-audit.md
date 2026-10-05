@@ -11,56 +11,56 @@ lists it. Audit: `.claude/scratch/W32/pages_audit.py`; rows in
 
 | System | Pages | Same | Differs | No per-level | No row | Note |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| Compass | Compass, Wind Walker | 140 |  | 2 |  |  |
-| Alchemy Bubbles | Alchemy, Contact Lense, Alchemy/Vials (+6) | 120 | 3 | 8 | 63 | Each cauldron page draws its own Essence bubble (60, or 100 in High-IQ); the 'differs' crossed cauldrons. |
-| Upgrade Vault | Upgrade Vault, Research, Sailing (+6) | 73 |  | 2 | 1 |  |
-| Meals | Cooking, Breeding, Laboratory (+1) | 70 |  |  | 1 |  |
-| Arcade | Arcade, Coins, Forging (+2) | 60 |  | 9 |  |  |
-| Summoning | Summoning | 59 |  |  |  |  |
-| Exotic Market | Farming | 58 |  |  |  |  |
+| Cards | Cards, Alien Hive Chunk Card, Alien Hive Chunk (+9) | 256 |  |  |  |  |
+| Compass | Compass, Wind Walker | 141 |  | 2 |  |  |
+| Alchemy Bubbles | Alchemy, Contact Lense, Alchemy/Vials (+6) | 121 | 3 | 8 | 64 | Each cauldron page draws its own Essence bubble (60, or 100 in High-IQ); the 'differs' crossed cauldrons. |
+| Stamps | Stamps, Agile Stamp, Copper Chopper (+9) | 119 |  |  |  |  |
+| Upgrade Vault | Upgrade Vault, Sailing, Research (+6) | 74 |  | 2 | 1 |  |
+| Meals | Cooking, Breeding, Farming (+3) | 72 |  |  |  |  |
+| Arcade | Arcade, Smithing, Trapping (+6) | 69 | 1 |  |  |  |
+| Talents | Talents, Divine Knight, Gaming (+5) | 61 | 12 | 4 | 260 | Drawn on the class pages as talent cards from the game's own scalings; the 'differs' are other rows a name matched. |
+| Summoning | Summoning | 60 |  |  |  |  |
+| Exotic Market | Farming, Sailing | 58 |  |  |  |  |
 | Shiny Pets | Breeding | 56 |  |  | 6 |  |
+| Sneaking | Sneaking, Coral Reef, Alchemy/Vials | 56 | 1 |  |  |  |
+| Research | Research, Farming, Cooking (+1) | 48 |  |  |  |  |
 | Grimoire | Grimoire, Death Bringer | 47 |  |  |  |  |
 | Tesseract | Tesseract, Arcane Cultist | 46 |  | 1 |  |  |
+| Spelunking Shop | Spelunking | 41 |  | 3 |  |  |
 | Fountain | The Caverns, The Caverns/Sentinel Passages | 39 |  | 12 |  |  |
-| Spelunking Shop | Spelunking | 38 |  | 6 |  |  |
+| Jar Collectibles | The Caverns/Underground Overgrowth | 35 |  |  |  |  |
 | Royal Armory | Royal Armory, Royal Guardian | 30 |  | 15 | 1 | The `$` rows that follow their own level now come from the repository row, as the Armory page reads them. |
-| Prayers | Prayers, Worship, Rooted Soul (+8) | 29 | 1 | 2 |  | The one 'differs' compares the page's bonus with the list's curse; both agree with the game. |
-| RNG Items | Dungeons, Frostbite Tundra Achievements, Achievements (+7) | 29 |  |  |  | Same once the list counts the item's own level (offset −1), as Module:DungeonItems does. |
-| Legend Talents | Legend Talents, Research | 28 |  |  |  |  |
-| Gaming Palette | Gaming | 27 |  |  |  |  |
-| Sneaking | Sneaking, Coral Reef, Alchemy/Vials | 22 |  | 8 |  |  |
+| Prayers | Prayers, Worship, Rooted Soul (+5) | 29 | 1 | 2 |  | The one 'differs' compares the page's bonus with the list's curse; both agree with the game. |
+| RNG Items | Dungeons, Frostbite Tundra Achievements, Achievements (+9) | 29 |  |  |  | Same once the list counts the item's own level (offset −1), as Module:DungeonItems does. |
+| Legend Talents | Legend Talents, Crystal Monster, Research | 28 |  |  |  |  |
+| Gaming Palette | Gaming, Sailing | 27 |  |  |  |  |
+| Monuments | The Caverns, The Caverns/Shallow Caverns, The Tome (+7) | 23 | 2 |  |  | The rewards table gives scale and cap, no per-level value; the 'differs' are other rows. |
 | Sushi Station | Sushi Station | 21 |  | 7 |  |  |
-| Cove | The Caverns, The Caverns/Sentinel Passages | 19 |  |  |  | Each upgrade's `$` is its bonus as a discount (`Cglunko_upgCost`): the list now draws it. |
+| Post Office | Post Office, Smithing, Post Office/calculator (+4) | 20 | 40 |  |  | Each box bonus is drawn per box spent, the same curve counted from the box's threshold (its offset); the list counts the bonus level. |
+| Cove | The Caverns, The Caverns/Sentinel Passages, Drop Rate | 19 |  |  |  | Each upgrade's `$` is its bonus as a discount (`Cglunko_upgCost`): the list now draws it. |
+| Land Ranks | Farming | 19 |  |  |  |  |
 | Spelunking Lore | Spelunking, Chapter Two 'Decay Surrounds', Amber Stamp (+9) | 18 |  |  |  |  |
+| Divinity | Divinity, Elemental Sorcerer, Research (+9) | 17 |  |  |  |  |
+| Measurements | The Caverns, The Caverns/Minau, The Caverns/Cosmo (+2) | 16 | 1 |  |  | The measurements table gives text and stat, no per-level value; the 'differs' are other rows. |
 | Cosmo Upgrades | The Caverns, Forging, Smithing (+1) | 14 |  | 2 |  | Beeg Beeg Forge compounds, `floor(3^level)` (`CosmoBonusQTY`): the list now draws it so. |
 | Minehead | Minehead, Mr Minehead's Depth Charge | 14 |  |  |  |  |
-| Cards | Cards, Alien Hive Chunk Card, Alien Hive Chunk (+9) | 12 |  | 240 |  |  |
-| Guild Bonuses | Guild Bonuses, Guilds, Tips and Tricks (+1) | 12 |  |  |  |  |
-| Atom Collider | Atom Collider, Cooking, Tips and Tricks | 11 |  |  |  |  |
+| Guild Bonuses | Guild Bonuses, Guilds, Tips and Tricks (+1) | 13 |  |  |  |  |
+| Atom Collider | Atom Collider, Cooking, Tips and Tricks (+3) | 11 |  |  |  |  |
+| Emperor | Emperor, Sneaking, Drop Rate (+1) | 9 |  |  |  |  |
+| Shrines | Construction, Spontaneity Salts, Clover Shrine (+9) | 9 |  |  |  | The shrine articles say "15% Base / 3% per Level" by hand: right, not drawn per level. |
+| Passive Stats | Dungeons, Death Bringer, Arcane Cultist (+9) | 8 |  |  |  | The Dungeons page lists the passives as a hand-written table of maximums; the 'differs' rows are RNG items the stat's name matched. Not drawn per level. |
 | Farming Market | Farming, Farming/Market | 7 |  |  |  |  |
-| Monuments | The Caverns, The Caverns/Shallow Caverns, The Tome (+6) | 7 | 17 | 1 |  | The rewards table gives scale and cap, no per-level value; the 'differs' are other rows. |
+| Stickers | Farming, Sailing | 7 |  |  |  |  |
 | Zenith Market | Zenith Market | 7 |  |  |  |  |
-| Salt Lick | Salt Lick, Dioxide Synthesis, Meaty Traps (+9) | 5 |  |  |  |  |
-| Land Ranks | Farming | 4 |  | 15 |  |  |
-| Royal Statues | Royal Guardian | 4 |  |  |  | Same: `1 + (base + per × (level − 1)) / 100`. |
-| Dancing Coral | Coral Reef, Dancing Coral, Neon Coral (+5) | 3 |  | 3 |  |  |
-| Coral Kid | Coral Reef, Divinity, Coral Kid (+2) | 2 |  | 4 |  |  |
-| Divinity | Divinity, Elemental Sorcerer, Research (+9) |  |  | 15 |  |  |
-| Emperor | Emperor |  |  | 9 |  |  |
-| Family Bonuses | Family bonus, Arcane Cultist, Archer (+5) |  | 1 | 9 | 7 | Drawn on the class pages; the matches there are other rows. |
-| Jar Collectibles | The Caverns/Underground Overgrowth |  |  | 35 |  |  |
-| Measurements | The Caverns, The Caverns/Minau, The Caverns/Cosmo (+2) |  | 15 | 2 |  | The measurements table gives text and stat, no per-level value; the 'differs' are other rows. |
-| Orblet Market | Orblet, Alchemy/Kazam Cauldron, Alchemy/Power Cauldron (+9) |  | 1 | 1 | 6 | Found by name on the cauldron pages (a bubble is also called BARGAIN); the upgrades are on Royal Guardian. |
-| Orion | Orion |  |  |  | 6 |  |
-| Passive Stats | Dungeons, Death Bringer, Arcane Cultist (+9) |  | 7 | 1 |  | The Dungeons page lists the passives as a hand-written table of maximums; the 'differs' rows are RNG items the stat's name matched. Not drawn per level. |
-| Poppy | Poppy |  |  |  | 6 |  |
-| Post Office | Post Office, Smithing, Post Office/calculator (+1) |  |  | 56 |  |  |
-| Research | Research |  |  | 48 |  |  |
-| Shrines | Construction, Spontaneity Salts, Rooted Soul (+9) |  | 7 | 1 |  | The shrine articles say "15% Base / 3% per Level" by hand: right, not drawn per level. |
-| Stamps | Stamps, Agile Stamp, Copper Chopper (+9) |  |  | 119 |  |  |
-| Stickers | Farming |  |  | 7 |  |  |
-| Talents | Talents, Divine Knight, Gaming (+8) |  | 3 | 115 | 218 | Drawn on the class pages (Module:Talent) without a per-level value; W37 redraws them as cards. |
-| The Bell | The Caverns |  |  | 1 | 6 |  |
+| Salt Lick | Salt Lick, Explosive Salts, Redox Salts (+9) | 5 |  |  |  |  |
+| Coral Kid | Coral Reef, Divinity, Coral Kid (+2) | 4 | 2 |  |  |  |
+| Dancing Coral | Coral Reef, Dancing Coral, Neon Coral (+5) | 4 | 2 |  |  |  |
+| Orion | Orion, Smithing, Worship (+5) | 4 | 2 |  |  |  |
+| Royal Statues | Royal Guardian, Drop Rate | 4 |  |  |  | Same: `1 + (base + per × (level − 1)) / 100`. |
+| Family Bonuses | Family bonus, Arcane Cultist, Archer (+3) | 3 | 2 | 2 | 11 | Drawn on the class pages; the matches there are other rows. |
+| Poppy | Poppy, Coins | 3 | 4 |  |  |  |
+| The Bell | The Caverns | 2 | 5 |  |  |  |
+| Orblet Market | Orblet, Alchemy/Kazam Cauldron, Alchemy/Quicc Cauldron (+9) |  | 1 | 1 | 6 | Found by name on the cauldron pages (a bubble is also called BARGAIN); the upgrades are on Royal Guardian. |
 
-Totals: 1131 same, 55 differ, 756 drawn without a per-level value, 321 on no page found.
+Totals: 1823 same, 79 differ, 61 drawn without a per-level value, 349 on no page found.
 

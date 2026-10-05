@@ -29,6 +29,9 @@ class DungeonPassive(BonusCurved):
     #: writes `DungeonStatsA[stat_key]`, and `DungeonStat` reads it back
     #: (`maxHp`, `critChance`, `EXP`).
     stat_key: DisplayText = at(5)
+    #: The passive's place in its source's list, the index the game reads it by
+    #: (``FlurboShop(k)`` is the Flurbo shop's passive ``k``); set by the repository.
+    position: int = 0
 
     class Meta:
         width = 6
