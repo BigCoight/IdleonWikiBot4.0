@@ -41,7 +41,7 @@ def render(title: str, text: str) -> str:
     got = w._call({"action": "parse", "format": "json", "title": title, "text": text,
                    "contentmodel": "wikitext", "prop": "text", "disablelimitreport": 1,
                    "templatesandboxtitle": "Module:Trapping", "templatesandboxtext": LUA,
-                   "templatesandboxcontentmodel": "Scribunto"})
+                   "templatesandboxcontentmodel": "Scribunto"}, post=True)
     return got["parse"]["text"]["*"]
 
 

@@ -29,56 +29,54 @@ local function time(minutes)
     return round2(minutes) .. ' Minutes'
 end
 
-local function sortValue(value)
-    return 'data-sort-value="' .. string.format('%.10g', value) .. '"'
+-- A multiplier the tier gives, its rate an hour (the multiplier over the
+-- tier's length) beneath in small type. A 0 the game gives is written as 0.
+local function multiplier(value, minutes)
+    return T.amount(value) .. '&times;<br><small>' .. T.amount(HOUR / minutes * value) .. '&times;/h</small>'
 end
 
-local COLUMNS = {
-    { id = 'box', head = 'Box' },
-    { id = 'time', head = 'Time', align = 'center' },
-    { id = 'qty', head = 'Qty', align = 'center' },
-    { id = 'xp', head = 'EXP', align = 'center' },
-    { id = 'shiny', head = 'Shiny', align = 'center' },
-    { id = 'qtyRate', head = 'Qty/h', align = 'center' },
-    { id = 'xpRate', head = 'EXP/h', align = 'center' },
-    { id = 'shinyRate', head = 'Shiny/h', align = 'center' },
-}
-
--- A multiplier and its rate an hour (the multiplier over the tier's length),
--- each with its sort value. A box multiplies experience or shiny chance, never
--- both (the game's kind column): the one it does not have is left empty, and a
--- 0 the game gives is written as 0.
-local function multiplier(row, id, value, minutes)
-    if value == nil then return end
-    local rate = HOUR / minutes * value
-    row.cells[id] = T.amount(value) .. '&times;'
-    row.cells[id .. 'Rate'] = T.amount(rate) .. '&times;/h'
-    row.attrs[id] = sortValue(value)
-    row.attrs[id .. 'Rate'] = sortValue(rate)
+-- A box multiplies experience or shiny chance, never both (the game's kind
+-- column): a shiny box is one with a shiny multiplier on any tier.
+local function isShiny(box)
+    for _, tier in ipairs(box.tiers) do
+        if tier.shiny > 0 then return true end
+    end
+    return false
 end
 
--- One box's rows: its picture and name on each tier, so a sorted table keeps
--- every row's box.
-local function rows(box, out)
-    local name = '[[File:' .. box.name .. '.png|36px|link=' .. box.name .. ']] [[' .. box.name .. ']]'
+-- A box's tiers, inside its card: a table at every width, never cards in a card.
+local function tiers(frame, box, shiny)
+    local rows = {}
     for at, tier in ipairs(box.tiers) do
-        local shiny = tier.shiny > 0 and tier.shiny or nil
-        local row = { key = box.box .. '-' .. at, cells = { box = name, time = time(tier.minutes) },
-            attrs = { box = sortValue(box.box), time = sortValue(tier.minutes) } }
-        multiplier(row, 'qty', tier.qty, tier.minutes)
-        multiplier(row, 'xp', (not shiny) and tier.xp or nil, tier.minutes)
-        multiplier(row, 'shiny', shiny, tier.minutes)
-        out[#out + 1] = row
+        rows[#rows + 1] = { key = at, cells = { time = time(tier.minutes),
+            qty = multiplier(tier.qty, tier.minutes),
+            other = multiplier(shiny and tier.shiny or tier.xp, tier.minutes) } }
     end
+    return T.draw(frame, { name = 'tiers', form = 'table', title = false, class = 'wikitable',
+        caption = 'Time and multipliers', rows = rows, columns = {
+            { id = 'time', head = 'Time' }, { id = 'qty', head = 'Qty' },
+            { id = 'other', head = shiny and 'Shiny' or 'EXP' } } })
 end
 
-local function draw(frame, last, caption)
-    local out = {}
+-- One card a box: its picture, its name, what it multiplies, and its tiers.
+-- `own` marks the box the page's trap adds.
+local function draw(frame, last, caption, own)
+    local rows = {}
     for _, box in ipairs(data.boxes) do
-        if box.box <= last then rows(box, out) end
+        if box.box <= last then
+            local shiny = isShiny(box)
+            rows[#rows + 1] = { key = box.name, cells = {
+                image = '[[File:' .. box.name .. '.png|link=' .. box.name .. ']]',
+                name = '[[' .. box.name .. ']]',
+                kind = shiny and 'Qty and Shiny' or 'Qty and EXP',
+                added = (box.box == own) and 'Added by this trap' or nil,
+                tiers = tiers(frame, box, shiny) } }
+        end
     end
-    return T.draw(frame, { name = 'boxes', form = 'table', class = 'wikitable sortable',
-        caption = caption, rows = out, columns = COLUMNS })
+    return T.draw(frame, { name = 'boxes', form = 'upgrade', caption = caption, rows = rows, columns = {
+        { id = 'image', head = 'Image', role = 'image' }, { id = 'name', head = 'Box' },
+        { id = 'kind', head = 'Multiplies', chip = 'small' }, { id = 'added', head = 'Trap', chip = 'small' },
+        { id = 'tiers', head = 'Tiers', role = 'long' } } })
 end
 
 function p.boxes(frame)
@@ -99,7 +97,7 @@ function p.forItem(item, frame)
     else
         line = "This trap chooses the same boxes as '''[[" .. box.name .. "]]'''."
     end
-    return draw(frame or mw.getCurrentFrame(), own, 'Trap Data') .. '\n' .. line
+    return draw(frame or mw.getCurrentFrame(), own, 'Trap Data', box.owner == item and own or nil) .. '\n' .. line
 end
 
 --- {{#invoke:Trapping|item|item=<internal name>}}: p.forItem, for a page.
