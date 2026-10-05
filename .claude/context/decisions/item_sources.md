@@ -1,0 +1,98 @@
+# Item sources: routes from the game, and removals by editors
+
+Read for task W35. Numbers are global across this directory; W35 takes 740
+onward, clear of the 700s the open branches use. Measured on build 1.22
+(`N.js` sha `49a106e5ea60`) and the live wiki, 2026-10-05. Answered by the
+maintainer 2026-10-05.
+
+**Acceptance (the maintainer, 2026-10-05): the number of source rows written
+on item pages is minimised.** Every rule below is weighed by how many written
+rows it retires.
+
+## Survey
+
+`WrittenSourceData` holds 1,473 rows on 809 pages; 978 carry no `Category`,
+1 a `Chance`, 1 a `Quantity`. `Module:ItemSource/data.json` is on 1.22 with
+6,367 sources, EventBox (377), LimitedSpecial (85), EventMinigame (29),
+ItemUse (25) and RandomEvent (7) among them. 271 written rows are the bot's
+own `overrides/tables/custom_sources.toml` (42 entries), copied onto item
+pages when the item pages were migrated.
+
+| Group | Rows |
+| --- | ---: |
+| Read now: the row duplicates a live source | 469 |
+| An event row naming a box or edition a read row may not cover; checked per item | 83 |
+| Read once a route is added | 663 |
+| No game source located yet | 258 |
+
+Routes, the rows each covers, and where the game holds them:
+
+| Route | Rows | Game source |
+| --- | ---: | --- |
+| Card packs | 215 | `CardPackRepo`; Smolderin and Spirit in `EventBoxRepo` |
+| Liquid Shop | 87 | `AlchemyShopRewardRepo` |
+| Obol combining | 72 | `ObolRuleRepo` |
+| Gem Shop obol stacks | 60 | inventory handler, `GemP9`/`GemP10`/`GemP19`/`GemP25`/`GemP35` branch; no extract yet |
+| Level Up Gift bubble | 50 | `AlchemyLevelUpGiftRepo` |
+| Skilling nodes | 43 | `SkillingNodeRepo` |
+| Arcade | 33 | `ArcadeGrantRepo` |
+| Random events | 28 | `DNSM.RandomEventqDL` pushes, 15 sites; no extract yet |
+| Trapping, normal and shiny | 22 | `TrappingCritterRepo` |
+| Flurbo Shop keychains | 22 | `DungeonKeychainBonusRepo` tiers, `DungeonFlurboShopRepo` |
+| Forge bars | 14 | the forge's ores, bar = ore id + `Bar` |
+| Idle Skilling Crossover | 9 | `CrossoverRewardRepo` |
+| Giant Monsters | 8 | read already: drop table `GiantMobzz69`, published unnamed |
+
+Not yet located: dungeon rewards (45) and Loot Dice (19), Gem Shop retired
+and seasonal items (70), talent drops (16), Island Expeditions (10), Worship
+souls (8), and about 90 single rows.
+
+---
+
+**740. A Gem Shop or Limited Special source is named "Gem Shop", linked, with
+the offer's title after it only where the title differs from the item's
+name.** The title is title-cased: the game writes every offer in capitals.
+The Limited Specials link `Gem Shop/Limited Specials`, the shop `Gem Shop`.
+
+| Item | Before | After |
+| --- | --- | --- |
+| Blubbery Icecream | BLUBBERY ICECREAM (2025-11-23; no longer available) | Gem Shop (2025-11-23; no longer available) |
+| Angel Wings | RANDOM CAPE (2022-07-12, …) | Gem Shop – Random Cape (2022-07-12, …) |
+| 1 HR Time Candy | JUST ONE, PLEASE | Gem Shop – Just One, Please |
+
+- **Rejected:** "Gem Shop" alone, which loses that a cape was a random roll;
+  the title alone re-cased, which repeats the item's name on 29 of 85 rows.
+
+**741. `Remove=yes` drops a read source silently, and the article joins a
+hidden tracking category.** The row leaves the table, the infobox's Source
+line and every list (`p.render`, `p.summary`, `p.bulk`); an item whose last
+source is removed counts as not obtainable. The category lists every page
+that removes a game source, so each removal can be audited and taken out
+once the bot is fixed. Matching is `same_source()`, as an overwrite's is.
+- **Rejected:** a line under the table, and a struck-through row: both put
+  an editor's note back on the page.
+
+**742. The bot's own hand-written sources move off the item pages.** Routes
+from the game replace every `custom_sources.toml` entry they cover. What
+remains is published in `Module:ItemSource/data.json` as kind `Custom`, its
+`origin` naming the file and its Type taken from the entry, and the copied
+`{{ItemWrittenSourceStore}}` calls are removed from the item pages. An item
+page then holds only what editors wrote.
+- **Rejected:** keeping the copies as written rows: they are the bot's data,
+  not the wiki's.
+
+**743. Every route has its own Type, linked to the wiki page about it.** The
+Type cell reads `[[<page>|<label>]]`: a card pack `Card Pack`, the Arcade
+`Minigame Reward`, a skilling node its skill, and so on, each page checked to
+exist on the live wiki.
+- **Rejected:** a few broad groups (Shop, Drop, Event), which send the reader
+  to the Source cell to learn where to go.
+
+**744. A bubble source links its own cauldron page at its own heading.** The
+cauldron comes from `AlchemyBubbleRepo` (LEVEL UP GIFT is in the Kazam
+Cauldron), and the anchor is checked against the live page's headings for
+every bubble: `[[Alchemy/Kazam Cauldron#Level_Up_Gift|Level Up Gift]]`.
+Anchors are case-sensitive; the written rows' `Alchemy#Level Up Gift Rewards`
+misses the live `Level_up_Gift_Rewards`.
+- **Rejected:** the reward table on the Alchemy page: it fits one bubble
+  only.
