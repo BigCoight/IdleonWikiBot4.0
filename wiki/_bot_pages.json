@@ -1,0 +1,128 @@
+[
+ {
+  "title": "Module:GameTable/sandbox",
+  "revid": 99571,
+  "summary": "W19: candidate looks for Module:GameTable, sandbox",
+  "how": "named in .claude/changes/W26-cards.md"
+ },
+ {
+  "title": "Module:Skilling/sandbox",
+  "revid": 100286,
+  "summary": "W26: review sheet sandbox",
+  "how": "named in .claude/scratch/W26/update_sandbox.py"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Layouts/As published today",
+  "revid": 101474,
+  "summary": "Bonus list layouts for comparison",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Layouts/Grouped by family, collapsible",
+  "revid": 101485,
+  "summary": "Bonus list layouts for comparison",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Layouts/Grouped by family, light headings",
+  "revid": 101477,
+  "summary": "Bonus list layouts for comparison",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Layouts/Grouped by system",
+  "revid": 101471,
+  "summary": "Bonus list layouts for comparison",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Layouts/Grouped by system, light headings",
+  "revid": 101478,
+  "summary": "Bonus list layouts for comparison",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Layouts/Icon grid for items",
+  "revid": 101473,
+  "summary": "Bonus list layouts for comparison",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Layouts/One row per formula term",
+  "revid": 101470,
+  "summary": "Bonus list layouts for comparison",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Layouts/Summary then detail",
+  "revid": 101472,
+  "summary": "Bonus list layouts for comparison",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Breeding",
+  "revid": 99226,
+  "summary": "W13 sandbox: Breeding's mobs and upgrades beside their drafts",
+  "how": "named in .claude/archive/finished-tasks.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Cooking",
+  "revid": 99225,
+  "summary": "W13 sandbox: Cooking's recipes and ribbons beside their drafts",
+  "how": "named in .claude/archive/finished-tasks.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Farming",
+  "revid": 99126,
+  "summary": "W13 sandbox: Farming's crops and stickers beside their drafts",
+  "how": "named in .claude/archive/finished-tasks.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Gaming",
+  "revid": 99227,
+  "summary": "W13 sandbox: Gaming's Superbits and Palette beside drafts",
+  "how": "named in .claude/archive/finished-tasks.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Gaming Bits",
+  "revid": 101523,
+  "summary": "Sandbox: Gaming's Fertilizer upgrades and bits as the game writes them (drafts; nothing live changes)",
+  "how": "named in .claude/context/state/wiki-table-sources.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Phone Rule/styles.css",
+  "revid": 99569,
+  "summary": "W19: phone rule for tables, TemplateStyles copy for testing",
+  "how": "named in .claude/context/state/look-mobile-css.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W23/Farming",
+  "revid": 99441,
+  "summary": "W23: a page with three notes pages, drawn with the one notice",
+  "how": "named in .claude/context/state/W25-calculator-inventory.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W23/TableNotes",
+  "revid": 99407,
+  "summary": "W23: the data notice, drafted in the sandbox",
+  "how": "named in .claude/scratch/w23_modules.py"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Construction",
+  "revid": 101016,
+  "summary": "W24 draft for review (sandbox; no live page changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Cooking",
+  "revid": 100455,
+  "summary": "W24 draft for review (sandbox; no live page changes)",
+  "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W24/Divinity",
+  "revid": 100404,
+  "summary": "W24 draft for review: per-level fills (sandbox; no live page changes)",
+  "how": "named in .claude/tasks/W38-delete-unused-bot-only-pages-sandboxes-first.md"
+ }
+]

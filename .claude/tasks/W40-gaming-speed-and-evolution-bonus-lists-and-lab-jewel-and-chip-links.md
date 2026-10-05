@@ -1,0 +1,61 @@
+# Task W40 — Gaming speed and evolution bonus lists, and Lab jewel and chip links
+
+**Model:** Opus · **Size:** S · **Touches:** `StatBonusRepo` and `core/bonuses/` (two new stats), `Module:Bonuses/data.json`, the Gaming article's bonus tabs, `wiki/Module_ItemUsedIn.lua`
+
+**Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first.**
+
+## Source
+
+GitHub issue #4 on `BigCoight/IdleonWikiBot4.0`, "Claude To-Do List (Part 3)",
+two items added 2026-10-06 by tomxc. Quoted as given.
+
+> Under Gaming Bonuses, add two more bonus tables: Gaming Speed (how often a
+> sprout grows), Gaming Evolution Chance (for Gaming sprouts to evolve to the
+> next tier/stage)
+>
+> For all "what item is used in" sources that are Lab jewels or chips, include
+> a link to the correct page and the image of the jewel or chip
+
+## What there is, measured 2026-10-06
+
+- **`Module:Bonuses/data.json`** (W32, merged) holds 147 stat lists drawn from
+  the game's stat formulas; for Gaming it has "Gaming Bits" and "Gaming EXP",
+  and nothing for sprout growth speed or evolution chance. The Gaming article's
+  bonus tabs are `{{BonusModifiers}}` lists since W32's rollout.
+- **`Module:ItemUsedIn`** labels a jewel row `Jewel Spinner Purchase` and a
+  chip row `Chip Repository Purchase` (`KINDS`, lines 17–18), with no link to
+  the jewel or chip and no picture.
+
+## What it builds
+
+1. **Two new stats in `StatBonusRepo`**, read from the game's formulas the way
+   W32 reads the others: how often a sprout grows (Gaming Speed) and the chance
+   a sprout evolves (Gaming Evolution Chance), each with every bonus that feeds
+   it and its curve.
+2. **Two new tabs under Gaming Bonuses** on the Gaming article, as
+   `{{BonusModifiers}}` lists of those stats.
+3. **Jewel and chip rows in "Used in"** name the jewel or chip with its picture
+   and link to its place on the Laboratory pages (the anchor checked against
+   the live headings), the way other kinds link their source.
+
+## How it runs
+
+1. **Read-only, a stop**: the two formulas with their code lines and what feeds
+   them; the jewel and chip anchors on the live pages; both drafted on the
+   sandbox at 375 px and desktop.
+2. **Published with the maintainer's go**.
+
+## Coordination
+
+W34 (subjects declared) is converting every subject and owns
+`Module:GameTable`; W39 owns the trap tables and Journeyman. **`StatBonusRepo`,
+the Gaming bonus tabs and `Module:ItemUsedIn`'s jewel and chip rows are
+W40's** until it merges; W34 converts them after. Messages copy the wiki
+agent.
+
+## Acceptance
+
+- Gaming Bonuses has the two tabs, each matching the game's formula.
+- Every jewel and chip in "Used in" shows its picture and links to the right
+  place.
+- **CHECK, DON'T RECALL**: every value re-read from its source.

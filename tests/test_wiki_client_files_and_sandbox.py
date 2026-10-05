@@ -14,6 +14,7 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki.client import Refused, Wiki, WikiError
+from idleonwikibot.core.wiki.ledger import Entry, Ledger
 
 ACCOUNT = "Maintainer"
 SANDBOX = f"User:{ACCOUNT}/sandbox"
@@ -26,7 +27,7 @@ class FakeWiki(Wiki):
     pages: dict[str, dict[str, Any]] = field(default_factory=dict)
     files: dict[str, dict[str, Any]] = field(default_factory=dict)
     sent: list[dict[str, str]] = field(default_factory=list)
-    history: dict[str, list[str]] = field(default_factory=dict)
+    history: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
 
     def _call(
         self,
@@ -48,7 +49,7 @@ class FakeWiki(Wiki):
             return {"query": {"allimages": held}}
         title = data["titles"]
         if data.get("prop") == "revisions":
-            revisions = [{"user": one} for one in self.history.get(title, [])]
+            revisions = self.history.get(title) or [_rev(100, ACCOUNT)]
             return {"query": {"pages": {"1": {"title": title, "revisions": revisions}}}}
         if data.get("prop") == "imageinfo":
             name = title.removeprefix("File:")
@@ -71,7 +72,6 @@ def _page(title: str, pageid: int = 7, **extra: Any) -> dict[str, Any]:
         "title": title,
         "ns": 2,
         "pageid": pageid,
-        "contributors": [{"name": ACCOUNT}],
         **extra,
     }
 
@@ -81,35 +81,67 @@ def _wiki(**fields: Any) -> FakeWiki:
     wiki._token = "token"
     wiki.account = ACCOUNT
     wiki.rights = frozenset({"delete", "upload", "reupload"})
+    # Every page given is one the bot made, created by revision 100.
+    wiki.ledger = Ledger(None, {t: Entry(t, 100, "draft", "test") for t in wiki.pages})
     return wiki
 
 
-class TestDeletionIsConfinedToTheSandbox:
+def _rev(revid: int, user: str, comment: str = "Draft for review") -> dict[str, Any]:
+    return {"revid": revid, "user": user, "comment": comment, "timestamp": "2026-01-02T03:04:05Z"}
+
+
+def _ns(title: str) -> int:
+    for name, number in (("User talk:", 3), ("User:", 2), ("Module:", 828), ("Template:", 10)):
+        if title.startswith(name):
+            return number
+    return 0
+
+
+class TestDeletionIsConfinedToUnusedSandboxesTheBotMade:
     @pytest.mark.parametrize(
         "title",
         [
             "Main Page",
             "Sailing",
             f"{SANDBOX}",
+            f"User:{ACCOUNT}",
+            f"User:{ACCOUNT}/Sandbox",
+            f"User:{ACCOUNT}/common.js",
+            f"User:{ACCOUNT}/common.css",
+            f"User:{ACCOUNT}/Calculator.js",
+            f"User:{ACCOUNT}/sandbox/quests",
             f"User:{ACCOUNT}/sandboxes/Old",
             "User:Someone Else/sandbox/Old",
             f"User talk:{ACCOUNT}/sandbox/Old",
-            f"Module:{ACCOUNT}/sandbox/Old",
+            "Module:Sandbox",
+            "Module:Arcade",
+            "Template:InfoLangTest",
+            "Template:Test",
+            "Data:Arcade/sandbox",
         ],
     )
-    def test_a_title_outside_the_sandbox_is_refused(self, title: str) -> None:
-        # Refused before any write: a deletion outside the maintainer's sandbox
-        # is the one thing the bot must never do, whatever a caller asks.
-        ns = 2 if title.startswith("User:") else 3 if title.startswith("User talk:") else 0
-        wiki = _wiki(pages={title: _page(title, ns=ns)})
+    def test_a_title_that_is_not_a_sandbox_is_refused(self, title: str) -> None:
+        # Refused before any write, even where the ledger names the page: the
+        # maintainer's own pages and every non-sandbox are not the bot's to delete.
+        wiki = _wiki(pages={title: _page(title, ns=_ns(title))})
+        wiki.ledger = Ledger(None, {title: Entry(title, 100, "draft", "test")})
         with pytest.raises(Refused):
             wiki.delete(title, "test")
         assert wiki.sent == []
+
+    @pytest.mark.parametrize(
+        "title", ["Module:Arcade/sandbox", "Template:Gem Shop/test", f"{SANDBOX}/Old"]
+    )
+    def test_each_kind_of_sandbox_may_go(self, title: str) -> None:
+        wiki = _wiki(pages={title: _page(title, ns=_ns(title))})
+        wiki.delete(title, "test")
+        assert len(wiki.sent) == 1
 
     def test_the_title_is_judged_as_the_wiki_normalises_it(self) -> None:
         # The wiki answers under its own spelling; the check reads that, so an
         # underscore or lower-case spelling of a sandbox page still reaches it.
         wiki = _wiki(pages={f"user:{ACCOUNT}/sandbox/Old_page": _page(f"{SANDBOX}/Old page")})
+        wiki.ledger = Ledger(None, {f"{SANDBOX}/Old page": Entry("x", 100, "draft", "test")})
         wiki.delete(f"user:{ACCOUNT}/sandbox/Old_page", "test")
         assert wiki.sent == [
             {"action": "delete", "pageid": "7", "reason": "test", "token": "token"}
@@ -131,46 +163,71 @@ class TestDeletionIsConfinedToTheSandbox:
             wiki.delete(f"{SANDBOX}/Old", "test")
         assert wiki.sent == []
 
+    def test_a_page_not_in_the_ledger_is_refused(self) -> None:
+        title = f"{SANDBOX}/Old"
+        wiki = _wiki(pages={title: _page(title)})
+        wiki.ledger = Ledger(None)
+        with pytest.raises(Refused, match="not in the ledger"):
+            wiki.delete(title, "test")
+        assert wiki.sent == []
+
     def test_a_page_another_account_edited_is_refused(self) -> None:
-        title = f"{SANDBOX}/quests"
-        page = _page(title, contributors=[{"name": ACCOUNT}, {"name": "Kiokurashi"}])
-        wiki = _wiki(pages={title: page})
+        title = f"{SANDBOX}/Shared"
+        history = [_rev(100, ACCOUNT), _rev(101, "Kiokurashi")]
+        wiki = _wiki(pages={title: _page(title)}, history={title: history})
         with pytest.raises(Refused, match="Kiokurashi"):
             wiki.delete(title, "test")
         assert wiki.sent == []
 
-    def test_an_imported_revision_under_the_accounts_name_is_its_own(self) -> None:
-        # The wiki counts `imported>Name` as an unnamed author; the history
-        # names it, and the same name is the same person.
+    def test_an_imported_revision_is_not_the_bots(self) -> None:
+        # The account is the maintainer's: a revision imported under its name
+        # was made by hand on another wiki.
         title = f"{SANDBOX}/items"
-        page = _page(title, anoncontributors=1)
-        wiki = _wiki(pages={title: page}, history={title: [f"imported>{ACCOUNT}", ACCOUNT]})
-        wiki.delete(title, "test")
-        assert len(wiki.sent) == 1
-
-    def test_an_ip_edit_is_refused_by_name(self) -> None:
-        title = f"{SANDBOX}/items"
-        page = _page(title, anoncontributors=1)
-        wiki = _wiki(pages={title: page}, history={title: ["203.0.113.9", ACCOUNT]})
-        with pytest.raises(Refused, match="203.0.113.9"):
+        history = [_rev(100, f"imported>{ACCOUNT}"), _rev(101, ACCOUNT)]
+        wiki = _wiki(pages={title: _page(title)}, history={title: history})
+        with pytest.raises(Refused, match="imported>"):
             wiki.delete(title, "test")
         assert wiki.sent == []
 
+    @pytest.mark.parametrize("comment", ["", "Created page with 'x'", "Blanked the page"])
+    def test_a_browser_edit_is_not_the_bots(self, comment: str) -> None:
+        # The bot writes a summary on every edit; the interface's own wording
+        # or none marks a hand edit by the same account.
+        title = f"{SANDBOX}/hand"
+        history = [_rev(100, ACCOUNT, "Bot draft"), _rev(101, ACCOUNT, comment)]
+        wiki = _wiki(pages={title: _page(title)}, history={title: history})
+        with pytest.raises(Refused, match="no bot summary"):
+            wiki.delete(title, "test")
+        assert wiki.sent == []
+
+    def test_the_creating_revision_is_accounted_for_by_the_ledger(self) -> None:
+        title = f"{SANDBOX}/made"
+        wiki = _wiki(
+            pages={title: _page(title)},
+            history={title: [_rev(100, ACCOUNT, "Created page with 'x'")]},
+        )
+        wiki.delete(title, "test")
+        assert len(wiki.sent) == 1
+
     def test_a_page_linked_from_outside_the_sandbox_is_refused(self) -> None:
         title = f"{SANDBOX}/Fishing"
-        page = _page(
-            title,
-            linkshere=[{"title": f"{SANDBOX}/Index"}, {"title": "User:Wekhter/sandbox"}],
-        )
+        page = _page(title, linkshere=[{"title": "User:Wekhter/sandbox"}])
         wiki = _wiki(pages={title: page})
         with pytest.raises(Refused, match="Wekhter"):
             wiki.delete(title, "test")
         assert wiki.sent == []
 
-    def test_a_page_transcluded_only_inside_the_sandbox_may_go(self) -> None:
+    def test_a_page_used_by_another_sandbox_is_refused_too(self) -> None:
         title = f"{SANDBOX}/Part"
-        page = _page(title, transcludedin=[{"title": SANDBOX}])
+        page = _page(title, transcludedin=[{"title": f"{SANDBOX}/Whole"}])
         wiki = _wiki(pages={title: page})
+        with pytest.raises(Refused, match="transcluded from .*Whole"):
+            wiki.delete(title, "test")
+        assert wiki.sent == []
+
+    def test_a_page_that_links_to_itself_is_unused(self) -> None:
+        title = f"{SANDBOX}/Loop"
+        wiki = _wiki(pages={title: _page(title, linkshere=[{"title": title}])})
         wiki.delete(title, "test")
         assert len(wiki.sent) == 1
 
