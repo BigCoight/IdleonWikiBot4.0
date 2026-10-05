@@ -11,8 +11,10 @@ class StatBonusGrant(Model):
 
     ``term`` is the formula's own term (``StampBonusOfTypeX('BaseMinEff')``), so a
     reader can find it in the stat's rule; ``repository`` and ``key`` are the
-    row it reads. **The row's text is not copied here**: it is the row's
-    repository's, and a second copy would drift from it.
+    row it reads. ``text`` is the game's words for the effect this term reads,
+    from the field ``bonus_terms.toml`` names: an item read for its misc stat
+    says "10% Mining Efficincy", not its description. **It is never rewritten**;
+    filling its marks is the page's work.
     """
 
     #: The repository the row is in, which is the game's system it belongs to.
@@ -26,6 +28,8 @@ class StatBonusGrant(Model):
     slot: Count | None = None
     #: The term of the formula, as :mod:`core.bonuses.terms` writes it.
     term: str
+    #: The game's words for the effect, marks and all; "" where the row has none.
+    text: str = ""
 
     class Meta:
         match_on = "term"

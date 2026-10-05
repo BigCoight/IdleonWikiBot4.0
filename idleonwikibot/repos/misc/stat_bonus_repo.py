@@ -112,7 +112,7 @@ class StatBonusRepo(Repository[StatBonus]):
         held = resolver.repositories[row.repository][row.key]
         shown = held.get("displayName") or held.get("name") or row.key
         return StatBonusGrant(repository=row.repository, key=row.key, name=str(shown),
-                              slot=row.slot, term=str(term))
+                              slot=row.slot, term=str(term), text=row.text)
 
     def _repositories(self, names: set[str]) -> dict[str, Rows]:
         """The rows of each named repository this build can build, as exported."""

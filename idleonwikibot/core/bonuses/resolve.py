@@ -97,6 +97,11 @@ class Source:
     #: ``!=`` every row but those: one repository may hold two of the game's
     #: tables, and a key is only ever read in its own.
     where: str = ""
+    #: The field holding the game's words for this effect, as the export
+    #: writes it. ``a,b`` picks by the slot (a prayer's ``bonus,curse``); a
+    #: ``[]`` takes the slot's entry (``bonuses[].bonus``); ``#match`` is the
+    #: value the key matched (an item's misc stat).
+    text: str = ""
     evidence: str = ""
 
     def keeps(self, row: Mapping[str, Any]) -> bool:
@@ -205,13 +210,28 @@ def bonus_terms() -> tuple[tuple[Source, ...], tuple[Working, ...]]:
 
 @dataclass(frozen=True, slots=True)
 class Row:
-    """One game row a term reads."""
+    """One game row a term reads, and the game's words for what it gives."""
 
     repository: str
     #: The row's key in its repository.
     key: str
     #: Which of the row's effects, where it holds several; None where one.
     slot: int | None = None
+    text: str = ""
+
+
+def _text(source: Source, row: Mapping[str, Any], slot: int | None, matched: Any) -> str:
+    """The row's words for the effect ``source`` reads, or "" where none is named."""
+    paths = [one.strip() for one in source.text.split(",") if one.strip()]
+    if not paths:
+        return ""
+    path = paths[slot] if len(paths) > 1 and slot is not None and slot < len(paths) else paths[0]
+    if path == "#match":
+        return "" if matched is None else str(matched)
+    values = _values(row, path)
+    if "[]" in path and slot is not None:
+        values = [pair for pair in values if pair[1] == slot] or values
+    return str(values[0][0]) if values and values[0][0] is not None else ""
 
 
 #: A repository's rows, ``key -> the row as its export writes it``.
@@ -252,7 +272,7 @@ class Resolver:
         self.repositories = repositories
         self.sources = tuple(sources)
         self.working = tuple(working)
-        self._indexes: dict[tuple[str, str, str, str], dict[str, list[tuple[str, int | None]]]] = {}
+        self._indexes: dict[tuple[str, str, str, str], dict[str, list[tuple[str, int | None, Any]]]] = {}
 
     def source_of(self, term: Term) -> Source | None:
         return next((one for one in self.sources if one.reads(term)), None)
@@ -262,12 +282,12 @@ class Resolver:
 
     def _index(
         self, repository: str, match: str, normalise: str, where: Source | None = None
-    ) -> dict[str, list[tuple[str, int | None]]]:
+    ) -> dict[str, list[tuple[str, int | None, Any]]]:
         wanted = (repository, match, normalise, where.where if where else "")
         if wanted not in self._indexes:
             rows = self.repositories.get(repository, {})
             compare = NORMALISE[normalise]
-            index: dict[str, list[tuple[str, int | None]]] = {}
+            index: dict[str, list[tuple[str, int | None, Any]]] = {}
             for position, (key, row) in enumerate(rows.items()):
                 if where is not None and not where.keeps(row):
                     continue
@@ -280,7 +300,7 @@ class Resolver:
                 for value, slot in pairs:
                     if value is None or value == "":
                         continue
-                    index.setdefault(compare(value), []).append((key, slot))
+                    index.setdefault(compare(value), []).append((key, slot, value))
             self._indexes[wanted] = index
         return self._indexes[wanted]
 
@@ -304,15 +324,17 @@ class Resolver:
             via = self._index(source.via_repository, source.via_match or "#position", "same")
             via_rows = self.repositories.get(source.via_repository, {})
             keys = []
-            for found, _ in via.get(_same(key), []):
+            for found, _, _ in via.get(_same(key), []):
                 values = _values(via_rows[found], source.via_value)
                 keys.extend(NORMALISE[source.normalise](value) for value, _ in values)
         index = self._index(source.repository, source.match, source.normalise, source)
+        rows = self.repositories.get(source.repository, {})
         found_rows: list[Row] = []
         for one in keys:
-            for row_key, row_slot in index.get(one, []):
+            for row_key, row_slot, matched in index.get(one, []):
                 chosen = row_slot if row_slot is not None else (
                     int(slot) if isinstance(slot, int | float) else None
                 )
-                found_rows.append(Row(source.repository, row_key, chosen))
+                text = _text(source, rows[row_key], chosen, matched)
+                found_rows.append(Row(source.repository, row_key, chosen, text))
         return source, list(dict.fromkeys(found_rows))

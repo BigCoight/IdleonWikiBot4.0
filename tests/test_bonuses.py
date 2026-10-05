@@ -313,3 +313,18 @@ def test_a_bubble_and_a_vial_with_one_key_are_each_read_once(mining: Any) -> Non
     assert ("DNSM.AlchBubbles['MinEff']", "HEARTY DIGGY") in by_term
     assert ("DNSM.AlchVials['MinEff']", "VOID VIAL") in by_term
     assert ("DNSM.AlchBubbles['MinEff']", "VOID VIAL") not in by_term
+
+
+def test_a_rows_text_is_the_field_that_states_the_effect_this_term_reads() -> None:
+    # An item read for its misc stat says the misc stat, not its description;
+    # a post office box's bonus is the slot's own line.
+    etc = Source(call="EtcBonuses", repository="ItemRepo", match="specific.misc1",
+                 via_repository="EtcBonusRepo", via_match="id", via_value="bonus",
+                 normalise="misc", text="#match", evidence="e")
+    box = Source(table="BoxRewards", repository="PostOfficeBoxUpgradeRepo",
+                 match="bonuses[].bonusKey", text="bonuses[].bonusKey", evidence="e")
+    resolver = _resolver(etc, box)
+    assert [r.text for r in resolver.rows(Term("call", "EtcBonuses", ("10",)))[1]] == [
+        "10% Mining Efficincy"]
+    assert [r.text for r in resolver.rows(Term("table", "BoxRewards", ("MiningAFK",)))[1]] == [
+        "MiningAFK"]
