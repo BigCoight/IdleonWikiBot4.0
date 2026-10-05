@@ -303,11 +303,23 @@
 	height: auto;
 }
 
-/* Three cards to a row where the game shows three across (spec.across = 3);
-   a narrow screen keeps the usual grid. */
+/* Three or five cards to a row where the game shows that many across
+   (spec.across = 3 or 5: a talent tab is five); a narrow screen keeps the
+   usual grid. */
 @media screen and (min-width: 851px) {
 	.gt-across-3 .gt-list {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.gt-across-5 .gt-list {
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+	}
+
+	/* A card a fifth of the page wide is too narrow for its picture, name and
+	   level box on one line below about 1900 px: the box wraps under the name. */
+	.gt-across-5 .gt-head {
+		flex-wrap: wrap;
+		row-gap: 4px;
 	}
 }
 

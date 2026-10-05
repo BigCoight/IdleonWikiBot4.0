@@ -52,6 +52,7 @@ from idleonwikibot.core.extract.daily_dig import DAILY_DIG
 from idleonwikibot.core.extract.darts_rules import DARTS_RULES
 from idleonwikibot.core.extract.dialogue import DIALOGUE_LINES
 from idleonwikibot.core.extract.divinity_blessings import DIVINITY_BLESSINGS
+from idleonwikibot.core.extract.dungeon_kills import DUNGEON_KILLS
 from idleonwikibot.core.extract.dungeon_passive_caps import DUNGEON_PASSIVE_CAPS
 from idleonwikibot.core.extract.dungeon_ranks import DUNGEON_RANKS
 from idleonwikibot.core.extract.early_output import is_early, normalise
@@ -162,6 +163,7 @@ FACTS: tuple[Fact, ...] = (
     SKILL_MASTERY,
     DIALOGUE_LINES,
     CARD_PACKS,
+    DUNGEON_KILLS,
     EVENT_BOXES,
     EVENT_SCREEN,
     EVENT_STATUS,

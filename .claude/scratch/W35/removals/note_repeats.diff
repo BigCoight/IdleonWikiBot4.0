@@ -1,0 +1,25 @@
+--- Giftmas Helmet Upgrade Stone
++++ Giftmas Helmet Upgrade Stone
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Giftmas Helmet Upgrade Stone|Source=Giftmas 2020|Link=Events/Giftmas{{!}}Giftmas Box|Category=Event}}
+-{{ItemWrittenSourceStore|Item=Giftmas Helmet Upgrade Stone|Source=Giftmas Box|Link=Giftmas Box|Category=Event}}
+ {{ItemSources}}
+--- Giftmas Tool Upgrade Stone
++++ Giftmas Tool Upgrade Stone
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Giftmas Tool Upgrade Stone|Source=Giftmas 2020|Link=Events/Giftmas{{!}}Giftmas Box|Category=Event}}
+-{{ItemWrittenSourceStore|Item=Giftmas Tool Upgrade Stone|Source=Giftmas Box|Link=Giftmas Box|Category=Event}}
+ {{ItemSources}}
+--- Lovey Dovey Letter
++++ Lovey Dovey Letter
+@@ -2,3 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Lovey Dovey Letter|Source=Valentslimes Day|Link=Events/Valentslimes Day{{!}}Valentslimes Day Event|Category=Event|EventRules=1}}
+-{{ItemWrittenSourceStore|Item=Lovey Dovey Letter|Source=Valentslimes Day|Link=Events/Valenslimes Day{{!}}Valentslimes Day Event|Category=Event|EventRules=1}}
+ {{ItemSources}}
+--- Palm Tree Log
++++ Palm Tree Log
+@@ -2,4 +2,2 @@
+ {{ItemWrittenSourceStore|Item=Palm Tree Log|Source=Dungeons|Link=Dungeons/Crypt of Snakenhotep{{!}}Crypt of Snakenhotep|Category=Dungeon}}
+-{{ItemWrittenSourceStore|Item=Palm Tree Log|Source=Dungeons/Crypt of Snakenhotep|Link=Dungeons/Crypt of Snakenhotep{{!}}Crypt of Snakenhotep|Category=Dungeon}}
+-{{ItemWrittenSourceStore|Item=Palm Tree Log|Source=Dungeons: Crypt of Snakenhotep|Link=Dungeons#Crypt of Snakenhotep|Category=Dungeon}}
+ {{ItemSources}}

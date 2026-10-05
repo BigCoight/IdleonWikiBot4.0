@@ -77,6 +77,9 @@ FOLDER_OF: dict[str, str] = {
     "colosseums": "tables",
     "companion_groups": "tables",
     "custom_sources": "tables",
+    "flurbo_keychains": "tables",
+    "random_event_loot": "tables",
+    "ability_drops": "tables",
     "drop_inserts": "tables",
     "dungeon_traits": "tables",
     "enemy_tables": "tables",
@@ -113,8 +116,11 @@ FOLDER_OF: dict[str, str] = {
     "bonus_systems": "wiki",
     "embargoes": "wiki",
     "event_editions": "wiki",
+    "talent_pictures": "wiki",
     "glyphs": "wiki",
     "number_templates": "wiki",
+    "wiki_bonus_tabs": "wiki",
+    "source_names": "wiki",
     "wiki_pages": "wiki",
     "wiki_prose": "wiki",
 }
@@ -1425,6 +1431,11 @@ class CodeGrantName:
     #: is left out of the file rather than given a blank name in it.
     name: str
     reason: str
+    #: The `SourceKind` a grant from this handler is published as, where the
+    #: handler is a place a reader can go (a shop, a skill, the dungeons).
+    #: Empty for a handler that names no such place: its grants stay
+    #: unpublished.
+    publish_as: str = ""
 
 
 @lru_cache(maxsize=1)
@@ -1445,6 +1456,7 @@ def code_grant_names() -> dict[str, CodeGrantName]:
                 actor=str(entry["actor"]),
                 name=str(entry["name"]),
                 reason=str(entry["reason"]),
+                publish_as=str(entry.get("publish_as", "")),
             )
         except KeyError as missing:
             raise ValueError(f"A code grant entry has no {missing} field: {entry}") from None

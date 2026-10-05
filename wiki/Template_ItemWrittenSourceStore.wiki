@@ -18,36 +18,47 @@ in the tables it draws, beside the sources the bot reads from the game.
 |-
 | <code>SpecialText</code> || no || A few words telling this source from another on the same page &mdash; ''World 3'', ''Any Difficulty''.
 |-
-| <code>Chance</code> || no || How often it drops, 0 to 1. <code>0.05</code> is drawn as ''1 in 20''. Replaces the rate on a source the bot already read. Left out where nobody has measured it, which shows a dash rather than a rate. Zero is not a rate and draws a dash.
+| <code>Chance</code> || no || How often it drops, 0 to 1. <code>0.05</code> is drawn as ''1 in 20''. Left out where nobody has measured it, which shows a dash rather than a rate. Zero is not a rate and draws a dash.
 |-
-| <code>Quantity</code> || no || How many at a time. Replaces the count on a source the bot already read.
+| <code>Quantity</code> || no || How many at a time.
 |-
 | <code>Category</code> || no || What kind of source it is, e.g. ''Skilling''. Shown in the Type column. Two values also decide which table a list puts the item in: <code>Limited</code> for a source that is not always available, and <code>Dungeon</code> for one inside a dungeon.
 |-
 | <code>EventRules</code> || no || Anything non-empty marks a source that only drops during an event.
+|-
+| <code>Remove</code> || no || Anything non-empty removes the source the bot read that this call's <code>Source</code> matches. See below.
 |}
 
-=== It can correct a source the bot already read ===
-A call whose <code>Source</code> names something [[Template:ItemSourceStore|ItemSourceData]]
-already holds does not add a second row: it replaces that one's label, and its
-<code>Chance</code> and <code>Quantity</code> where they are given. The table
-keeps one row per source.
+=== A call is a row of its own ===
+Each call is drawn as its own row, after the sources the bot reads from the
+game, with its <code>Category</code> in the Type column (''Noted by an editor''
+where it has none). It never replaces a source the bot read: where that source
+is wrong, remove it (below) and write the right one here. A call for a source
+the bot already reads says it twice, and is taken off the page.
 
 A drop whose rate the game's tables do not carry stores a chance of zero and is
-not drawn. A written <code>Chance</code> gives it a rate, and it is drawn:
+not drawn. A call with a <code>Chance</code> draws the drop with the measured rate:
 <pre>{{ItemWrittenSourceStore|Item=Poopy Card|Source=Poop|Link=Poop|Chance=0.00025}}</pre>
 
-The <code>Source</code> is matched on its words, not letter for letter, so
-<code>Mining-Copper Vein</code> meets <code>Mining Copper</code>. Two labels
-sharing one short word are not a match. A call matching nothing draws its own
-row at the end of the table, as an editor's note.
+=== It can remove a source the bot read ===
+A call with <code>Remove=yes</code> takes the source it matches out of the
+item's page: the table of sources, the infobox's Source line and every list
+that names the item. It is matched on the words of <code>Source</code> and
+<code>SpecialText</code>, not letter for letter, so <code>Mining-Copper Vein</code>
+meets <code>Mining Copper</code>; two labels sharing one short word are not a
+match. It draws nothing itself.
+An item whose last source is removed is listed as not obtainable.
+<pre>{{ItemWrittenSourceStore|Item=Copper Ore|Source=Dewdrop Bronze Chest|Link=Colosseum|Remove=yes}}</pre>
+
+Every page holding a removal is listed in
+[[:Category:Pages removing a game source]], so each can be checked and taken
+out once the bot no longer reads the wrong source. A source that is wrong on
+many pages is a mistake in the bot and is fixed there.
 
 === Source and Link are required, and not taken from the page ===
-[[Template:Sources/datarow]] defaults both to <code><nowiki>{{PAGENAME}}</nowiki></code>,
-which suits a call written on the hub page that ''is'' the source. These calls
-sit on the item's own page, where the page name is the item &mdash; never its
-source &mdash; so a call leaving them out would say the item comes from itself.
-They are written out instead.
+These calls sit on the item's own page, where the page name is the item
+&mdash; never its source &mdash; so a call leaving them out would say the item
+comes from itself. They are written out instead.
 
 === It decides which table an item list puts the item in ===
 [[Template:ItemTable]] reads these rows and splits a list four ways. An item
@@ -114,6 +125,7 @@ Run '''Create data''' after changing the declaration:
  |EventRules=Boolean
  |Chance=Float
  |Quantity=Float
+ |Remove=Boolean
 }}</noinclude><includeonly><span style="display:none">{{#cargo_store:_table=WrittenSourceData
  |Item={{{Item|}}}
  |Source={{{Source|}}}
@@ -123,4 +135,5 @@ Run '''Create data''' after changing the declaration:
  |EventRules={{#if:{{{EventRules|}}}|1|0}}
  |Chance={{{Chance|}}}
  |Quantity={{{Quantity|}}}
+ |Remove={{#if:{{{Remove|}}}|1|0}}
 }}</span></includeonly>

@@ -1,0 +1,396 @@
+--- Anniversary Box
++++ Anniversary Box
+@@ -3,2 +3,2 @@
+-{{ItemWrittenSourceStore|Item=Anniversary Box|Source=3rd Anniversary Event|Link=Events/Anniversary{{!}}3rd Anniversary Event|EventRules=1}}
+-{{ItemWrittenSourceStore|Item=Anniversary Box|Source=3rd Anniversary Event|Link=Events/Anniversary{{!}}4th Anniversary Event|EventRules=1}}
++{{ItemWrittenSourceStore|Item=Anniversary Box|Source=3rd Anniversary Event|Link=Events/Anniversary{{!}}3rd Anniversary Event|EventRules=1|Category=Event}}
++{{ItemWrittenSourceStore|Item=Anniversary Box|Source=3rd Anniversary Event|Link=Events/Anniversary{{!}}4th Anniversary Event|EventRules=1|Category=Event}}
+--- Bandit Bob Card
++++ Bandit Bob Card
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Bandit Bob Card|Source=Bandit Bob|Link=Bandit Bob|SpecialText=Survive first contact.}}
++{{ItemWrittenSourceStore|Item=Bandit Bob Card|Source=Bandit Bob|Link=Bandit Bob|SpecialText=Survive first contact.|Category=NPC}}
+--- Baseball Hat
++++ Baseball Hat
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Baseball Hat|Source=Character Creation|Link=Character Creation}}
++{{ItemWrittenSourceStore|Item=Baseball Hat|Source=Character Creation|Link=Character Creation|Category=Character Creation}}
+--- Big Pretty Bow
++++ Big Pretty Bow
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Big Pretty Bow|Source=Valenslimes Day Event|Link=Valenslimes Day Event}}
++{{ItemWrittenSourceStore|Item=Big Pretty Bow|Source=Valenslimes Day Event|Link=Valenslimes Day Event|Category=Event}}
+--- Bits
++++ Bits
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Bits|Source=Gaming|Link=Gaming}}
++{{ItemWrittenSourceStore|Item=Bits|Source=Gaming|Link=Gaming|Category=Gaming}}
+--- Black Pearl
++++ Black Pearl
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Black Pearl|Source=Killroy|Link=Killroy's Slaughterhouse{{!}}Killroy|SpecialText=Room}}
++{{ItemWrittenSourceStore|Item=Black Pearl|Source=Killroy|Link=Killroy's Slaughterhouse{{!}}Killroy|SpecialText=Room|Category=Killroy}}
+--- Blighted Chizoar Shard Cape
++++ Blighted Chizoar Shard Cape
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Blighted Chizoar Shard Cape|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop - Random Wing|SpecialText=Limited}}
++{{ItemWrittenSourceStore|Item=Blighted Chizoar Shard Cape|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop - Random Wing|SpecialText=Limited|Category=Limited}}
+--- Bunny Ears
++++ Bunny Ears
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Bunny Ears|Source=Easter Event|Link=Easter Event}}
++{{ItemWrittenSourceStore|Item=Bunny Ears|Source=Easter Event|Link=Easter Event|Category=Event}}
+--- Butter Bar
++++ Butter Bar
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Butter Bar|Source=Butterfly Bar|Link=Butterfly Bar}}
++{{ItemWrittenSourceStore|Item=Butter Bar|Source=Butterfly Bar|Link=Butterfly Bar|Category=Butterfly Bar}}
+--- Candy Canes
++++ Candy Canes
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Candy Canes|Source=Choco Box|Link=Choco Box}}
++{{ItemWrittenSourceStore|Item=Candy Canes|Source=Choco Box|Link=Choco Box|Category=Event}}
+--- Cascading Scaled Cape of Krieg
++++ Cascading Scaled Cape of Krieg
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Cascading Scaled Cape of Krieg|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop - Random Wing|SpecialText=Limited}}
++{{ItemWrittenSourceStore|Item=Cascading Scaled Cape of Krieg|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop - Random Wing|SpecialText=Limited|Category=Limited}}
+--- Caulifish
++++ Caulifish
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Caulifish|Source=Island Expeditions|Link=Island Expeditions|SpecialText=Seasalt Island}}
++{{ItemWrittenSourceStore|Item=Caulifish|Source=Island Expeditions|Link=Island Expeditions|SpecialText=Seasalt Island|Category=Island Expedition}}
+--- Chogg Nog
++++ Chogg Nog
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Chogg Nog|Source=Choco Box|Link=Choco Box}}
++{{ItemWrittenSourceStore|Item=Chogg Nog|Source=Choco Box|Link=Choco Box|Category=Event}}
+--- Cinder Forge Card
++++ Cinder Forge Card
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Cinder Forge Card|Source=Forging|Link=Forging}}
++{{ItemWrittenSourceStore|Item=Cinder Forge Card|Source=Forging|Link=Forging|Category=Forge}}
+--- Dairy Dunk
++++ Dairy Dunk
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Dairy Dunk|Source=Gem Shop|Link=Gem Shop#Retired Shop Items{{!}}Gem Shop|SpecialText=Retired}}
++{{ItemWrittenSourceStore|Item=Dairy Dunk|Source=Gem Shop|Link=Gem Shop#Retired Shop Items{{!}}Gem Shop|SpecialText=Retired|Category=Retired}}
+--- Demon Horns
++++ Demon Horns
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Demon Horns|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
++{{ItemWrittenSourceStore|Item=Demon Horns|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited|Category=Limited}}
+--- Divinity Pearl
++++ Divinity Pearl
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Divinity Pearl|Source=Killroy's Room|Link=Killroy's Slaughterhouse{{!}}Killroy|SpecialText=Room}}
++{{ItemWrittenSourceStore|Item=Divinity Pearl|Source=Killroy's Room|Link=Killroy's Slaughterhouse{{!}}Killroy|SpecialText=Room|Category=Killroy}}
+--- Dungeon Loot Dice
++++ Dungeon Loot Dice
+@@ -3 +3 @@
+-{{ItemWrittenSourceStore|Item=Dungeon Loot Dice|Source=Killroy's Skull Shop|Link=Killroy's Slaughterhouse#Skull Shop{{!}}Killroy|SpecialText=Skull Shop}}
++{{ItemWrittenSourceStore|Item=Dungeon Loot Dice|Source=Killroy's Skull Shop|Link=Killroy's Slaughterhouse#Skull Shop{{!}}Killroy|SpecialText=Skull Shop|Category=Skull Shop}}
+--- Eternal Flames of The Divine
++++ Eternal Flames of The Divine
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Eternal Flames of The Divine|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop - Random Wing|SpecialText=Limited}}
++{{ItemWrittenSourceStore|Item=Eternal Flames of The Divine|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop - Random Wing|SpecialText=Limited|Category=Limited}}
+--- Eye Owe Ess Chain
++++ Eye Owe Ess Chain
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Eye Owe Ess Chain|Source=Gem Shop|Link=Gem Shop#Retired Packs{{!}}Gem Shop|SpecialText=Retired Pack/iOS Only}}
++{{ItemWrittenSourceStore|Item=Eye Owe Ess Chain|Source=Gem Shop|Link=Gem Shop#Retired Packs{{!}}Gem Shop|SpecialText=Retired Pack/iOS Only|Category=Retired}}
+--- Fire Forge Card
++++ Fire Forge Card
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Fire Forge Card|Source=Forging|Link=Forging}}
++{{ItemWrittenSourceStore|Item=Fire Forge Card|Source=Forging|Link=Forging|Category=Forge}}
+--- Gem
++++ Gem
+@@ -3 +3 @@
+-{{ItemWrittenSourceStore|Item=Gem|Source=Arcade|Link=Arcade}}
++{{ItemWrittenSourceStore|Item=Gem|Source=Arcade|Link=Arcade|Category=Minigame Reward}}
+@@ -7 +7 @@
+-{{ItemWrittenSourceStore|Item=Gem|Source=Twitch Prizes|Link=Twitch Prizes}}
++{{ItemWrittenSourceStore|Item=Gem|Source=Twitch Prizes|Link=Twitch Prizes|Category=Twitch Prize}}
+--- Ghost (Event) Card
++++ Ghost (Event) Card
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Ghost (Event) Card|Source=Choco Box|Link=Choco Box}}
++{{ItemWrittenSourceStore|Item=Ghost (Event) Card|Source=Choco Box|Link=Choco Box|Category=Event}}
+--- Giant Nightshade
++++ Giant Nightshade
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Giant Nightshade|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop - Random Wing|SpecialText=Limited}}
++{{ItemWrittenSourceStore|Item=Giant Nightshade|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop - Random Wing|SpecialText=Limited|Category=Limited}}
+--- Giftmas Blobulyte Card
++++ Giftmas Blobulyte Card
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Giftmas Blobulyte Card|Source=Choco Box|Link=Choco Box}}
++{{ItemWrittenSourceStore|Item=Giftmas Blobulyte Card|Source=Choco Box|Link=Choco Box|Category=Event}}
+--- Giftmas Helmet Upgrade Stone
++++ Giftmas Helmet Upgrade Stone
+@@ -3 +3 @@
+-{{ItemWrittenSourceStore|Item=Giftmas Helmet Upgrade Stone|Source=Giftmas Box|Link=Giftmas Box}}
++{{ItemWrittenSourceStore|Item=Giftmas Helmet Upgrade Stone|Source=Giftmas Box|Link=Giftmas Box|Category=Event}}
+--- Giftmas Tool Upgrade Stone
++++ Giftmas Tool Upgrade Stone
+@@ -3 +3 @@
+-{{ItemWrittenSourceStore|Item=Giftmas Tool Upgrade Stone|Source=Giftmas Box|Link=Giftmas Box}}
++{{ItemWrittenSourceStore|Item=Giftmas Tool Upgrade Stone|Source=Giftmas Box|Link=Giftmas Box|Category=Event}}
+--- Giftybread Man
++++ Giftybread Man
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Giftybread Man|Source=Choco Box|Link=Choco Box}}
++{{ItemWrittenSourceStore|Item=Giftybread Man|Source=Choco Box|Link=Choco Box|Category=Event}}
+--- Gilded Efaunt Dislodged Tusks
++++ Gilded Efaunt Dislodged Tusks
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Gilded Efaunt Dislodged Tusks|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop - Random Wing|SpecialText=Limited}}
++{{ItemWrittenSourceStore|Item=Gilded Efaunt Dislodged Tusks|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop - Random Wing|SpecialText=Limited|Category=Limited}}
+--- Gilded Emperor Wings
++++ Gilded Emperor Wings
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Gilded Emperor Wings|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop - Random Wing|SpecialText=Limited}}
++{{ItemWrittenSourceStore|Item=Gilded Emperor Wings|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop - Random Wing|SpecialText=Limited|Category=Limited}}
+--- Gold Pocketwatch
++++ Gold Pocketwatch
+@@ -3 +3 @@
+-{{ItemWrittenSourceStore|Item=Gold Pocketwatch|Source=Weekly Battles|Link=Weekly Battles|SpecialText=On Rotation}}
++{{ItemWrittenSourceStore|Item=Gold Pocketwatch|Source=Weekly Battles|Link=Weekly Battles|SpecialText=On Rotation|Category=Weekly Battle}}
+--- Green Beanie
++++ Green Beanie
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Green Beanie|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
++{{ItemWrittenSourceStore|Item=Green Beanie|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited|Category=Limited}}
+--- Grey Beret
++++ Grey Beret
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Grey Beret|Source=Character Creation|Link=Character Creation}}
++{{ItemWrittenSourceStore|Item=Grey Beret|Source=Character Creation|Link=Character Creation|Category=Character Creation}}
+--- Halloween Pumpkin
++++ Halloween Pumpkin
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Halloween Pumpkin|Source=Twitch Prizes|Link=Twitch Prizes}}
++{{ItemWrittenSourceStore|Item=Halloween Pumpkin|Source=Twitch Prizes|Link=Twitch Prizes|Category=Twitch Prize}}
+--- Hatchet Stamp
++++ Hatchet Stamp
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Hatchet Stamp|Source=Mr Pigibank|Link=Mr Pigibank}}
++{{ItemWrittenSourceStore|Item=Hatchet Stamp|Source=Mr Pigibank|Link=Mr Pigibank|Category=NPC}}
+--- Heart Stamp
++++ Heart Stamp
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Heart Stamp|Source=Mr Pigibank|Link=Mr Pigibank}}
++{{ItemWrittenSourceStore|Item=Heart Stamp|Source=Mr Pigibank|Link=Mr Pigibank|Category=NPC}}
+--- Holy Pearl
++++ Holy Pearl
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Holy Pearl|Source=Killroy's Room|Link=Killroy's Slaughterhouse{{!}}Killroy|SpecialText=Room}}
++{{ItemWrittenSourceStore|Item=Holy Pearl|Source=Killroy's Room|Link=Killroy's Slaughterhouse{{!}}Killroy|SpecialText=Room|Category=Killroy}}
+--- Ice Dollar
++++ Ice Dollar
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Ice Dollar|Source=Dungeons: Igloo's Basement|Link=Dungeons#Igloo's Basement}}
++{{ItemWrittenSourceStore|Item=Ice Dollar|Source=Dungeons: Igloo's Basement|Link=Dungeons#Igloo's Basement|Category=Dungeon}}
+--- Icefish
++++ Icefish
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Icefish|Source=Island Expeditions|Link=Island Expeditions|SpecialText=Seasalt Island}}
++{{ItemWrittenSourceStore|Item=Icefish|Source=Island Expeditions|Link=Island Expeditions|SpecialText=Seasalt Island|Category=Island Expedition}}
+--- Jumbo Shrimp
++++ Jumbo Shrimp
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Jumbo Shrimp|Source=Island Expeditions|Link=Island Expeditions|SpecialText=Seasalt Island}}
++{{ItemWrittenSourceStore|Item=Jumbo Shrimp|Source=Island Expeditions|Link=Island Expeditions|SpecialText=Seasalt Island|Category=Island Expedition}}
+--- Key to Mountains Chain
++++ Key to Mountains Chain
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Key to Mountains Chain|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
++{{ItemWrittenSourceStore|Item=Key to Mountains Chain|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited|Category=Limited}}
+--- Key to Purgatory Chain
++++ Key to Purgatory Chain
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Key to Purgatory Chain|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited}}
++{{ItemWrittenSourceStore|Item=Key to Purgatory Chain|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop|SpecialText=Limited|Category=Limited}}
+--- Keychain Fragment
++++ Keychain Fragment
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Keychain Fragment|Source=Gem Shop|Link=Gem Shop#Goods & Services{{!}}Gem Shop}}
++{{ItemWrittenSourceStore|Item=Keychain Fragment|Source=Gem Shop|Link=Gem Shop#Goods & Services{{!}}Gem Shop|Category=Gem Shop}}
+--- Lemony Choco
++++ Lemony Choco
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Lemony Choco|Source=2021 Giftmas Box|Link=2021 Giftmas Box}}
++{{ItemWrittenSourceStore|Item=Lemony Choco|Source=2021 Giftmas Box|Link=2021 Giftmas Box|Category=Event}}
+--- Master of Nothing
++++ Master of Nothing
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Master of Nothing|Source=Island Expeditions|Link=Island Expeditions|SpecialText=Fractal Island}}
++{{ItemWrittenSourceStore|Item=Master of Nothing|Source=Island Expeditions|Link=Island Expeditions|SpecialText=Fractal Island|Category=Island Expedition}}
+--- Meaning of Giftmas Card
++++ Meaning of Giftmas Card
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Meaning of Giftmas Card|Source=Choco Box|Link=Choco Box}}
++{{ItemWrittenSourceStore|Item=Meaning of Giftmas Card|Source=Choco Box|Link=Choco Box|Category=Event}}
+--- Milk Choco
++++ Milk Choco
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Milk Choco|Source=2021 Giftmas Box|Link=2021 Giftmas Box}}
++{{ItemWrittenSourceStore|Item=Milk Choco|Source=2021 Giftmas Box|Link=2021 Giftmas Box|Category=Event}}
+--- Minto Choco
++++ Minto Choco
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Minto Choco|Source=2021 Giftmas Box|Link=2021 Giftmas Box}}
++{{ItemWrittenSourceStore|Item=Minto Choco|Source=2021 Giftmas Box|Link=2021 Giftmas Box|Category=Event}}
+--- Mistleberries
++++ Mistleberries
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Mistleberries|Source=Choco Box|Link=Choco Box}}
++{{ItemWrittenSourceStore|Item=Mistleberries|Source=Choco Box|Link=Choco Box|Category=Event}}
+--- Obol Fragment
++++ Obol Fragment
+@@ -3 +3 @@
+-{{ItemWrittenSourceStore|Item=Obol Fragment|Source=Arcade|Link=Arcade}}
++{{ItemWrittenSourceStore|Item=Obol Fragment|Source=Arcade|Link=Arcade|Category=Minigame Reward}}
+--- Palm Tree Log
++++ Palm Tree Log
+@@ -2,3 +2,3 @@
+-{{ItemWrittenSourceStore|Item=Palm Tree Log|Source=Dungeons|Link=Dungeons/Crypt of Snakenhotep{{!}}Crypt of Snakenhotep}}
+-{{ItemWrittenSourceStore|Item=Palm Tree Log|Source=Dungeons/Crypt of Snakenhotep|Link=Dungeons/Crypt of Snakenhotep{{!}}Crypt of Snakenhotep}}
+-{{ItemWrittenSourceStore|Item=Palm Tree Log|Source=Dungeons: Crypt of Snakenhotep|Link=Dungeons#Crypt of Snakenhotep}}
++{{ItemWrittenSourceStore|Item=Palm Tree Log|Source=Dungeons|Link=Dungeons/Crypt of Snakenhotep{{!}}Crypt of Snakenhotep|Category=Dungeon}}
++{{ItemWrittenSourceStore|Item=Palm Tree Log|Source=Dungeons/Crypt of Snakenhotep|Link=Dungeons/Crypt of Snakenhotep{{!}}Crypt of Snakenhotep|Category=Dungeon}}
++{{ItemWrittenSourceStore|Item=Palm Tree Log|Source=Dungeons: Crypt of Snakenhotep|Link=Dungeons#Crypt of Snakenhotep|Category=Dungeon}}
+--- Pardoned Turkey
++++ Pardoned Turkey
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Pardoned Turkey|Source=Twitch Prizes|Link=Twitch Prizes}}
++{{ItemWrittenSourceStore|Item=Pardoned Turkey|Source=Twitch Prizes|Link=Twitch Prizes|Category=Twitch Prize}}
+--- Pickaxe Stamp
++++ Pickaxe Stamp
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Pickaxe Stamp|Source=Mr Pigibank|Link=Mr Pigibank}}
++{{ItemWrittenSourceStore|Item=Pickaxe Stamp|Source=Mr Pigibank|Link=Mr Pigibank|Category=NPC}}
+--- Pink Headband
++++ Pink Headband
+@@ -2,2 +2,2 @@
+-{{ItemWrittenSourceStore|Item=Pink Headband|Source=Twitch Prizes|Link=Twitch Prizes}}
+-{{ItemWrittenSourceStore|Item=Pink Headband|Source=Weekly Battles|Link=Weekly Battles|SpecialText=On Rotation}}
++{{ItemWrittenSourceStore|Item=Pink Headband|Source=Twitch Prizes|Link=Twitch Prizes|Category=Twitch Prize}}
++{{ItemWrittenSourceStore|Item=Pink Headband|Source=Weekly Battles|Link=Weekly Battles|SpecialText=On Rotation|Category=Weekly Battle}}
+--- Platinum Ore (Dungeon)
++++ Platinum Ore (Dungeon)
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Platinum Ore (Dungeon)|Source=Dungeons: Igloo's Basement|Link=Dungeons#Igloo's Basement}}
++{{ItemWrittenSourceStore|Item=Platinum Ore (Dungeon)|Source=Dungeons: Igloo's Basement|Link=Dungeons#Igloo's Basement|Category=Dungeon}}
+--- Propeller Cap
++++ Propeller Cap
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Propeller Cap|Source=Character Creation|Link=Character Creation}}
++{{ItemWrittenSourceStore|Item=Propeller Cap|Source=Character Creation|Link=Character Creation|Category=Character Creation}}
+--- Radiant Amarok Backstabber
++++ Radiant Amarok Backstabber
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Radiant Amarok Backstabber|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop - Random Wing|SpecialText=Limited}}
++{{ItemWrittenSourceStore|Item=Radiant Amarok Backstabber|Source=Gem Shop|Link=Gem Shop#Limited Specials{{!}}Gem Shop - Random Wing|SpecialText=Limited|Category=Limited}}
+--- Real Civil Engineer Helmet
++++ Real Civil Engineer Helmet
+@@ -3 +3 @@
+-{{ItemWrittenSourceStore|Item=Real Civil Engineer Helmet|Source=Secrets|Link=Secrets}}
++{{ItemWrittenSourceStore|Item=Real Civil Engineer Helmet|Source=Secrets|Link=Secrets|Category=Secret}}
+--- Reliquarium Nametag
++++ Reliquarium Nametag
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Reliquarium Nametag|Source=Secrets|Link=Secrets}}
++{{ItemWrittenSourceStore|Item=Reliquarium Nametag|Source=Secrets|Link=Secrets|Category=Secret}}
+--- Sanic Ring
++++ Sanic Ring
+@@ -3 +3 @@
+-{{ItemWrittenSourceStore|Item=Sanic Ring|Source=Star Signs|Link=Star Signs{{!}}Star Sign: Chronus-9a}}
++{{ItemWrittenSourceStore|Item=Sanic Ring|Source=Star Signs|Link=Star Signs{{!}}Star Sign: Chronus-9a|Category=Star Sign}}
+--- Santa Hat
++++ Santa Hat
+@@ -4 +4 @@
+-{{ItemWrittenSourceStore|Item=Santa Hat|Source=Giftmas Event|Link=Giftmas Event}}
++{{ItemWrittenSourceStore|Item=Santa Hat|Source=Giftmas Event|Link=Giftmas Event|Category=Event}}
+--- Shellfish
++++ Shellfish
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Shellfish|Source=Island Expeditions|Link=Island Expeditions|SpecialText=Seasalt Island}}
++{{ItemWrittenSourceStore|Item=Shellfish|Source=Island Expeditions|Link=Island Expeditions|SpecialText=Seasalt Island|Category=Island Expedition}}
+--- Silver Pocketwatch
++++ Silver Pocketwatch
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Silver Pocketwatch|Source=Weekly Battles|Link=Weekly Battles|SpecialText=On Rotation}}
++{{ItemWrittenSourceStore|Item=Silver Pocketwatch|Source=Weekly Battles|Link=Weekly Battles|SpecialText=On Rotation|Category=Weekly Battle}}
+--- Spiritlord Horn Chain
++++ Spiritlord Horn Chain
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Spiritlord Horn Chain|Source=Dungeon Loot Dice|Link=Dungeon Loot Dice|SpecialText=Random}}
++{{ItemWrittenSourceStore|Item=Spiritlord Horn Chain|Source=Dungeon Loot Dice|Link=Dungeon Loot Dice|SpecialText=Random|Category=Dungeon}}
+--- Steam Cap
++++ Steam Cap
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Steam Cap|Source=Steam Launch Event|Link=Events{{!}}Steam Launch Event}}
++{{ItemWrittenSourceStore|Item=Steam Cap|Source=Steam Launch Event|Link=Events{{!}}Steam Launch Event|Category=Event}}
+--- Steamy Time Candy
++++ Steamy Time Candy
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Steamy Time Candy|Source=Steam Launch Event|Link=Events{{!}}Steam Launch Event}}
++{{ItemWrittenSourceStore|Item=Steamy Time Candy|Source=Steam Launch Event|Link=Events{{!}}Steam Launch Event|Category=Event}}
+--- Summer Shell
++++ Summer Shell
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Summer Shell|Source=Summer Break Event|Link=Summer Break Event}}
++{{ItemWrittenSourceStore|Item=Summer Shell|Source=Summer Break Event|Link=Summer Break Event|Category=Event}}
+--- Sword Stamp
++++ Sword Stamp
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Sword Stamp|Source=Mr Pigibank|Link=Mr Pigibank}}
++{{ItemWrittenSourceStore|Item=Sword Stamp|Source=Mr Pigibank|Link=Mr Pigibank|Category=NPC}}
+--- Talent Point Special Tab
++++ Talent Point Special Tab
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Talent Point Special Tab|Source=Killroy&#39;s Slaughterhouse|Link=Killroy&#39;s Slaughterhouse}}
++{{ItemWrittenSourceStore|Item=Talent Point Special Tab|Source=Killroy's Slaughterhouse|Link=Killroy's Slaughterhouse|Category=Killroy}}
+--- Talent Point Tab 1
++++ Talent Point Tab 1
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Talent Point Tab 1|Source=Killroy&#39;s Slaughterhouse|Link=Killroy&#39;s Slaughterhouse}}
++{{ItemWrittenSourceStore|Item=Talent Point Tab 1|Source=Killroy's Slaughterhouse|Link=Killroy's Slaughterhouse|Category=Killroy}}
+--- Talent Point Tab 2
++++ Talent Point Tab 2
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Talent Point Tab 2|Source=Killroy&#39;s Slaughterhouse|Link=Killroy&#39;s Slaughterhouse}}
++{{ItemWrittenSourceStore|Item=Talent Point Tab 2|Source=Killroy's Slaughterhouse|Link=Killroy's Slaughterhouse|Category=Killroy}}
+--- Talent Point Tab 3
++++ Talent Point Tab 3
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Talent Point Tab 3|Source=Killroy&#39;s Slaughterhouse|Link=Killroy&#39;s Slaughterhouse}}
++{{ItemWrittenSourceStore|Item=Talent Point Tab 3|Source=Killroy's Slaughterhouse|Link=Killroy's Slaughterhouse|Category=Killroy}}
+--- Talent Point Tab 4
++++ Talent Point Tab 4
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Talent Point Tab 4|Source=Killroy&#39;s Slaughterhouse|Link=Killroy&#39;s Slaughterhouse}}
++{{ItemWrittenSourceStore|Item=Talent Point Tab 4|Source=Killroy's Slaughterhouse|Link=Killroy's Slaughterhouse|Category=Killroy}}
+--- The Crow Perch
++++ The Crow Perch
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=The Crow Perch|Source=Weekly Battles|Link=Weekly Battles|SpecialText=On Rotation}}
++{{ItemWrittenSourceStore|Item=The Crow Perch|Source=Weekly Battles|Link=Weekly Battles|SpecialText=On Rotation|Category=Weekly Battle}}
+--- Traffic Cone
++++ Traffic Cone
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Traffic Cone|Source=Character Creation|Link=Character Creation}}
++{{ItemWrittenSourceStore|Item=Traffic Cone|Source=Character Creation|Link=Character Creation|Category=Character Creation}}
+--- Trailblazer
++++ Trailblazer
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Trailblazer|Source=Twitch Prizes|Link=Twitch Prizes}}
++{{ItemWrittenSourceStore|Item=Trailblazer|Source=Twitch Prizes|Link=Twitch Prizes|Category=Twitch Prize}}
+--- Wispy Tree Log
++++ Wispy Tree Log
+@@ -2 +2 @@
+-{{ItemWrittenSourceStore|Item=Wispy Tree Log|Source=Dungeons: Igloo's Basement|Link=Dungeons#Igloo's Basement}}
++{{ItemWrittenSourceStore|Item=Wispy Tree Log|Source=Dungeons: Igloo's Basement|Link=Dungeons#Igloo's Basement|Category=Dungeon}}

@@ -1,0 +1,392 @@
+"""Sources the game hands over for doing something: quests, post office orders,
+a random event's boss, an Arcade ball, a tier of the Idle Skilling Crossover,
+the Level Up Gift bubble, and what the game's own code grants where no table
+describes it.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import TYPE_CHECKING, Any
+
+from idleonwikibot.core.extract.event_boxes import INVENTORY
+from idleonwikibot.core.extract.event_minigames import SCREEN
+from idleonwikibot.models.enums.component_kind import ComponentKind
+from idleonwikibot.models.enums.source_kind import SourceKind
+from idleonwikibot.models.enums.source_named_by import SourceNamedBy
+from idleonwikibot.models.item.item_source import ItemSource
+from idleonwikibot.repos.overrides import load
+
+if TYPE_CHECKING:
+    from idleonwikibot.repos.arcade.arcade_grant_repo import ArcadeGrantRepo
+    from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
+    from idleonwikibot.repos.item.item_code_grant_repo import ItemCodeGrantRepo
+    from idleonwikibot.repos.item.sources import Found, Namer
+    from idleonwikibot.repos.misc.crossover_reward_repo import CrossoverRewardRepo
+    from idleonwikibot.repos.misc.random_event_reward_repo import RandomEventRewardRepo
+    from idleonwikibot.repos.npc.npc_repo import NpcRepo
+    from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
+    from idleonwikibot.repos.world2.alchemy_rules_repo import AlchemyLevelUpGiftRepo
+    from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo
+    from idleonwikibot.repos.world3.worship_totem_repo import WorshipTotemRepo
+
+#: The behaviour each named route reads, by the kinds it gives. A code grant
+#: compiled into the same behaviour is the same hand-out, unnamed, and is
+#: replaced where the named route gives the item.
+REPLACES = {
+    SourceKind.EventBox: f"{INVENTORY}.",
+    SourceKind.ItemUse: f"{INVENTORY}.",
+    SourceKind.EventMinigame: f"{SCREEN}.",
+}
+
+
+def quests(npcs: NpcRepo | None, found: Found) -> None:
+    """Every *item* an NPC hands over for finishing a quest.
+
+    A quest also pays experience, coins, a recipe and a talent book. Those
+    carry their kind (`reward_kind`) and are not items, so they are left out
+    for the same reason the drop tables' links are.
+
+    One NPC gives the same item for two different quests often enough to
+    matter. The quest's own name is what tells those apart, so both rows stay.
+    """
+    for npc in npcs.as_list if npcs else []:
+        for quest in npc.quests:
+            for reward in quest.rewards:
+                if reward.kind is not ComponentKind.Item or not str(reward.item):
+                    continue
+                found[str(reward.item)].append(
+                    ItemSource(
+                        kind=SourceKind.Quest,
+                        reference=str(npc.name),
+                        origin="NpcRepo",
+                        name=str(quest.name or quest.internal_name),
+                        named_by=SourceNamedBy.Row,
+                        quantity=reward.quantity,
+                    )
+                )
+
+
+def post_office(orders: PostOfficeOrderRepo, found: Found) -> None:
+    """Everything a post office box pays out.
+
+    The box's own name is both the reference and the name: the game writes
+    `Alpine Suppliers` where every other table writes an id.
+    """
+    for box in orders.as_list:
+        for reward in box.rewards:
+            found[str(reward.item)].append(
+                ItemSource(
+                    kind=SourceKind.PostOffice,
+                    reference=str(box.name),
+                    name=str(box.name),
+                    named_by=SourceNamedBy.Row,
+                    origin="PostOfficeOrderRepo",
+                    quantity=reward.base,
+                )
+            )
+
+
+def random_event_bosses(
+    rewards: RandomEventRewardRepo | None, monster: Namer, found: Found
+) -> None:
+    """Every unique drop of a random event's boss, at 1 in its odds."""
+    for reward in rewards.as_list if rewards else []:
+        name, named_by = monster(reward.boss)
+        found[reward.item].append(
+            ItemSource(
+                kind=SourceKind.RandomEvent,
+                reference=reward.boss,
+                name=name,
+                named_by=named_by,
+                origin="RandomEventRewardRepo",
+                chance=1 / float(reward.one_in) if float(reward.one_in) else None,
+            )
+        )
+
+
+def code_grants(
+    grants: ItemCodeGrantRepo,
+    names: dict[str, tuple[str, SourceNamedBy]],
+    places: dict[str, SourceKind],
+    found: Found,
+) -> None:
+    """Everything the game's code hands over where no table describes it.
+
+    Two kinds come out of one route. A grant inside a ``bun_*`` guard is part
+    of a purchasable bundle and takes the bundle's id as its reference;
+    everything else is `Code`.
+
+    **A `Code` source never carries the handler.** The symbol it was compiled
+    into -- ``scripts.ActorEvents_1._event_KILL`` -- tells a reader nothing
+    they can act on, so what is shown is what somebody worked the handler out
+    to be: "Dungeons", "Trapping", "Killing a monster". `ItemCodeGrantRepo` keeps
+    the symbol against the same item, so the claim is still followed back in
+    one hop, and ``origin`` says which repository to open.
+
+    A handler nobody has established stays nameless and is counted. A
+    bundle's id is not the same thing as a handler: ``bun_r`` is the game's
+    own name for something it sells, so it is kept, unnamed, because nothing
+    in the shipped data says what it holds -- its own artwork included.
+
+    Runs after the named routes: a grant compiled into a behaviour one of them
+    reads (`REPLACES`) is that route's hand-out and is left out where the
+    route gives the item.
+
+    **A handler that is a place a reader can go publishes as that place.** A
+    grant from a handler in ``places`` takes the place's kind (the gem shop's
+    scene as `SourceKind.GemShop`, the dungeons' handlers as
+    `SourceKind.Dungeon`) and is named by the kind; it is left out where that
+    kind's own route already gives the item.
+
+    Args:
+        grants: The code grants.
+        names: Every handler this build can name (`ItemSourceRepo` works them
+            out), to the name and how it was arrived at.
+        places: The named handlers that are places, to the kind they publish as.
+        found: What the earlier routes found, filled further here.
+    """
+    for entry in grants.as_list:
+        replaced = tuple(
+            REPLACES[one.kind] for one in found.get(str(entry.item), []) if one.kind in REPLACES
+        )
+        for grant in entry.grants:
+            if replaced and str(grant.reference).startswith(replaced):
+                continue
+            bundle = str(grant.bundle) if grant.bundle else ""
+            name, named_by = names.get(str(grant.reference), ("", SourceNamedBy.Unnamed))
+            place = None if bundle else places.get(str(grant.reference))
+            if place is not None and any(
+                one.kind is place and one.origin != "ItemCodeGrantRepo"
+                for one in found.get(str(entry.item), [])
+            ):
+                continue
+            if bundle:
+                kind, name, named_by = SourceKind.Bundle, "", SourceNamedBy.Unnamed
+            elif place is not None:
+                kind, name, named_by = place, "", SourceNamedBy.Kind
+            else:
+                kind = SourceKind.Code
+            found[str(entry.item)].append(
+                ItemSource(
+                    kind=kind,
+                    reference=bundle,
+                    name=name,
+                    named_by=named_by,
+                    origin="ItemCodeGrantRepo",
+                    quantity=grant.quantity,
+                    runtime=grant.runtime,
+                )
+            )
+
+
+def arcade(odds: ArcadeOddsRepo, grants: ArcadeGrantRepo, found: Found) -> None:
+    """Every item an Arcade ball can win, at its odds per ball launched.
+
+    `ArcadeOddsRepo` holds a row per reward, split per item where the reward
+    is one of several; a reward of one item is that item. A reward that gives
+    no item (balls, currencies, a portal) has no source.
+    """
+    for row in odds.as_list:
+        grant = grants.get(str(row.reward))
+        held = list(grant.items) if grant is not None else []
+        if row.item:
+            given = [one for one in held if str(one.item) == str(row.item)]
+        else:
+            given = held if len(held) == 1 else []
+        for one in given:
+            found[str(one.item)].append(
+                ItemSource(
+                    kind=SourceKind.Arcade,
+                    reference=str(row.reward),
+                    named_by=SourceNamedBy.Kind,
+                    origin="ArcadeOddsRepo",
+                    chance=float(row.per_launch),
+                    quantity=float(one.qty),
+                )
+            )
+
+
+def crossover(tiers: CrossoverRewardRepo | None, found: Found) -> None:
+    """Every item a tier of the Idle Skilling Crossover drops.
+
+    Referenced by the tier. A drop repeated in a loop gives the loop's count
+    times its quantity; a count or quantity the code computes gives none.
+    """
+    for tier in tiers.as_list if tiers else []:
+        for drop in tier.drops:
+            times = drop.times if drop.times_computed is None else None
+            quantity = (
+                float(drop.quantity) * float(times)
+                if drop.quantity is not None and times is not None
+                else None
+            )
+            found[str(drop.item)].append(
+                ItemSource(
+                    kind=SourceKind.Crossover,
+                    reference=str(tier.tier),
+                    named_by=SourceNamedBy.Kind,
+                    origin="CrossoverRewardRepo",
+                    quantity=quantity,
+                )
+            )
+
+
+#: The bonus key of the bubble the Level Up Gift rolls for: the level-up
+#: handler rolls a gift while ``R < AlchBubbles.LevelUpACTIVE / 100``.
+GIFT_BUBBLE = "LevelUpACTIVE"
+
+
+def level_up_gift(
+    gift: AlchemyLevelUpGiftRepo, bubbles: AlchemyBubbleRepo, found: Found
+) -> None:
+    """Every item the Level Up Gift bubble can drop, named by the bubble.
+
+    The reference is the bubble's cauldron, which is where a reader finds it.
+
+    **No chance is stated.** A band's range starts where the band below it
+    ends, but a band behind a condition (a class level, a skill, a stamp not
+    yet found, the gifts given today) hands its range to the next band when the
+    condition fails, so every band's odds move with the player's state.
+    """
+    bubble = next(
+        (one for one in bubbles.as_list if str(one.bonus_key) == GIFT_BUBBLE), None
+    )
+    held = gift.get("alchemy")
+    if bubble is None or held is None:
+        return
+    items: list[str] = []
+
+    def walk(bands: list[Any]) -> None:
+        for band in bands:
+            items.extend(str(one) for one in band.items)
+            items.extend(str(one) for one in band.otherwise or [])
+            walk(band.bands or [])
+
+    walk(held.bands)
+    items.append(str(held.also))
+    for item in dict.fromkeys(items):
+        found[item].append(
+            ItemSource(
+                kind=SourceKind.Bubble,
+                reference=str(bubble.cauldron),
+                name=str(bubble.name),
+                named_by=SourceNamedBy.Row,
+                origin="AlchemyLevelUpGiftRepo",
+            )
+        )
+
+
+#: Where a random event boss's loot besides its unique drops is written down.
+RANDOM_EVENT_LOOT = "overrides/tables/random_event_loot.toml"
+
+
+def random_event_loot(item: Namer, found: Found) -> None:
+    """What a random event's boss drops besides its unique items, per kill.
+
+    Read from `RANDOM_EVENT_LOOT`, the boss-kill branch's pushes written down
+    with their chances. A drop that starts in a later world says so in its
+    ``condition``; a statue's chance depends on how many statues the map allows
+    and is left out. An id that names no item is left out.
+    """
+    held = load("random_event_loot")
+    rows = [
+        (str(one["item"]), one.get("chance"), one.get("quantity"), one.get("world"))
+        for one in held.get("drop", [])
+    ]
+    for family in held.get("family", []):
+        for at in range(int(family["low"]), int(family["high"]) + 1):
+            world = (at - 1) // int(family["per_world"]) + 1
+            rows.append((f"{family['family']}{at}", None, None, world))
+    for given, chance, quantity, world in rows:
+        if not item(given)[0]:
+            continue
+        found[given].append(
+            ItemSource(
+                kind=SourceKind.RandomEvent,
+                named_by=SourceNamedBy.Kind,
+                origin=RANDOM_EVENT_LOOT,
+                chance=float(chance) if chance is not None else None,
+                quantity=float(quantity) if quantity is not None else None,
+                condition=f"World {world}+" if world and world > 1 else "",
+            )
+        )
+
+
+#: What the game names a totem's Soul: ``"Soul" + (1 + totem)``, the totem
+#: being `WorshipStuff("TrialType", map)` of the map the battle is on.
+SOUL = "Soul"
+
+
+def worship(totems: WorshipTotemRepo, map_name: Namer, item: Namer, found: Found) -> None:
+    """The Soul each Worship totem battle rewards, named by the totem's map.
+
+    The battle's reward is ``DropSomething("Soul" + (1 + totem), ...)``, the
+    totem the map's own; how many is the battle's score and carries no
+    quantity.
+
+    **A Soul is a monster too, and its drop list is the battle's.** The game
+    defines each Soul as a monster of the Soul's name whose drops are the Soul
+    at 100% (and its card); the monster routes read that list as a drop.
+    Those rows are the battle's, so they are taken over here: they become
+    `SourceKind.Worship`, named by the totem's map, chance and quantity kept,
+    and no second row is added. Runs after `drops.monster_drops`.
+    """
+    for totem in totems.as_list:
+        soul = f"{SOUL}{int(totem.index) + 1}"
+        name, named_by = map_name(str(totem.map_index))
+        shown = item(soul)[0]
+        monsters = {
+            one.reference
+            for one in found.get(soul, [])
+            if one.kind is SourceKind.Drop and one.origin == "MonsterDropRepo" and shown and one.name == shown
+        }
+        if monsters:
+            for sources in found.values():
+                for at, one in enumerate(sources):
+                    if one.kind is SourceKind.Drop and one.reference in monsters:
+                        sources[at] = one.model_copy(
+                            update={"kind": SourceKind.Worship, "name": name, "named_by": named_by}
+                        )
+            continue
+        found[soul].append(
+            ItemSource(
+                kind=SourceKind.Worship,
+                reference=str(totem.index),
+                name=name,
+                named_by=named_by,
+                origin="WorshipTotemRepo",
+            )
+        )
+
+
+#: Where what a talent or a star sign drops is written down.
+ABILITY_DROPS = "overrides/tables/ability_drops.toml"
+
+
+def ability_drops(problem: Callable[[str], None], item: Namer, found: Found) -> None:
+    """What a talent or a star sign drops, named by the talent or sign.
+
+    Read from `ABILITY_DROPS`, the code's rolls written down with their
+    chances; a chance that moves with a level or the hours away is left out.
+    An entry naming no `SourceKind` is reported and left out.
+    """
+    for entry in load("ability_drops").get("drop", []):
+        given = str(entry["item"])
+        try:
+            kind = SourceKind(str(entry["kind"]))
+        except ValueError:
+            problem(f"{ABILITY_DROPS}: {entry['by']!r} names no source kind {entry['kind']!r}")
+            continue
+        if not item(given)[0]:
+            continue
+        chance = entry.get("chance")
+        found[given].append(
+            ItemSource(
+                kind=kind,
+                name=str(entry["by"]),
+                named_by=SourceNamedBy.Written,
+                origin=ABILITY_DROPS,
+                chance=float(chance) if chance is not None else None,
+            )
+        )

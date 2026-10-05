@@ -63,6 +63,12 @@ def grant_pass(tree: Tree, destination: Path, indent: int) -> list[SectionResult
             "module": grant.module,
             "route": grant.route,
             "bundle": grant.bundle,
+            "code": grant.code,
+            "code_tail": grant.code_tail,
+            "code_low": grant.code_low,
+            "code_high": grant.code_high,
+            "code_chosen": grant.code_chosen,
+            "code_chosen_from": grant.code_chosen_from,
         }
         for grant in grants
     ]

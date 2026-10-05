@@ -14,8 +14,6 @@ row. See [[Template:TalentNote]] for the parameters.
 {{TalentNote|Acme Anvil|note='''If you invest in this talent, spend the anvil points, then reset your talents, your available anvil points will go into the negative. You can re-invest in this talent to no longer be in the negative.'''}}
 {{TalentNote|Action Frenzy
 |note='''Tool swing speed, therefore only applies to skills that use tools'''
-|max=101
-|source=Purchased from the [[Dungeons#Star Talents|Flurbo Shop]].
 }}
 {{TalentNote|Active Afk'Er|note='''Increases AFK Gains for Mage Specialized Skills: [[Choppin]] and [[Laboratory]]. Does not work on [[Divinity]]'''}}
 {{TalentNote|American Tipper
@@ -28,40 +26,29 @@ row. See [[Template:TalentNote]] for the parameters.
 }}
 {{TalentNote|Arcane Crystals|note=Leveling Up Arcane Crystal's Bonus Calculations are found [[#Leveling Up Arcane Crystal's Bonus|'''HERE''']].}}
 {{TalentNote|Attacks On Simmer
-|max=50
 |source=A drop from any [[Bestiary|mob]], [[Mining|ore]] or [[Choppin|tree]] in Blunder Hills, as well as [[Amarok|the Boss]].
 }}
 {{TalentNote|Auspicious Aura|note='''The Aura increases in width by 1 initial aura space for every 35 points invested'''}}
 {{TalentNote|Beginner Best Class
-|max=50
 |source=Obtained when unlocking the [[Journeyman]] class
 }}
 {{TalentNote|Big Pick|note='''This is an active, it must be equipped to your attack bar.'''}}
 {{TalentNote|Blocky Bottles|note='''Investing talent points in one preset will affect 'Meat Shank' for ''both'' presets.'''}}
-{{TalentNote|Blood Marrow|note='''The talent's effect has a hidden cap at talent level 294, making further invested points unnecessary.'''<br>'''Exponential, The formula is'''<br><math>Multiplier% = (1 + Bonus%)^{TotalLevel}</math>}}
+{{TalentNote|Blood Marrow|note='''The talent's effect has a hidden cap at talent level 294, making further invested points unnecessary.'''<br>'''Exponential, the formula is'''<br>''Multiplier% = (1 + Bonus%)<sup>TotalLevel</sup>''}}
 {{TalentNote|Book of the Wise
 |note=*'''Level cap boosted by {{TalentIcon|WIS Wumbo||y}} ([[Wizard#WIS Wumbo|Wizard]]/[[Shaman#WIS Wumbo|Shaman]]), <br> {{TalentIcon|Utmost Intellect||y}} ([[Elemental Sorcerer#Utmost Intellect|Elemental Sorcerer]]/[[Bubonic Conjuror#Utmost Intellect|Bubonic Conjuror]]) and {{TalentIcon|Eternal Wis||y}} ([[Voidwalker#Eternal Wis|Voidwalker]]).<br/>
 |max=200
 }}
 {{TalentNote|Bored To Death
 |note='''Respawn Timer means the time left to respawn when a character dies. Not Mob Respawn.'''
-|max=100
-|source=[[Weekly Battles|Weekly Battles Shop]]
 }}
 {{TalentNote|Boss Battle Spillover
 |note='''Five difficulties exists, doesn't stack. Resets every weekly rotation.'''
-|max=100
-|source=[[Weekly Battles|Weekly Battles Shop]]
 }}
 {{TalentNote|Brute Efficiency|note='''Boosts Efficiency for Warrior Specialized Skills: [[Mining]], [[Fishing]] and [[Cooking]].}}
 {{TalentNote|Bubble Breakthrough|note='''Brewing on this player means playing as this character when attempting to unlock new bubbles. It does not matter which cauldron the Shaman is in.'''}}
 {{TalentNote|Cardiovascular!
-|max=100
 |source=Requires a point in the 7th [[Tasks/Yum_Yum_Desert#Merit_Shop|Yum Yum Desert Merit Shop]] Merit. Drops from [[Biggie Hours]] or [[King Doot]]. Gives a random max lvl (up to 100)
-}}
-{{TalentNote|Cash Money
-|max=100
-|source=Dropped by killing [[Green Mushroom]], [[Frog]], [[Bored Bean]], [[Slime]] or [[Baby Boa]] with some chance.
 }}
 {{TalentNote|Chaotic Force|note='''Must have the talent leveled for it to cast. 45% chance for Fireball, 40% chance for Tornado, and 15% chance for Volcano.'''}}
 {{TalentNote|Coin Toss|note='''Manual-only skill. Click/tap to activate throwing mode, then click and drag to aim a visible flight path. Launches up to 3 coins per use.'''}}
@@ -85,10 +72,6 @@ row. See [[Template:TalentNote]] for the parameters.
 *'''Black Potion''': Drop on yourself for temporary invincibility}}
 {{TalentNote|Critikill|note='''Level cap boosted by {{TalentIcon|Beefy Bottles|Barbarian#Beefy Bottles|y}}'''}}
 {{TalentNote|Crystal Countdown|note='''Counts [[Mining]], [[Smithing]], [[Choppin]], [[Fishing]], [[Alchemy]], [[Catching]], [[Trapping]], [[Construction]], and [[Worship]]. Does not affect W4 or later skills. If the level up threshold drops below the current Exp, that skill levels up immediately. The reduction resets to 0% and can begin accumulating again.'''}}
-{{TalentNote|Crystals 4 Dayys
-|max=100
-|source=Complete [[Picnic Stowaway]] quest "The Last Supper, at Least for Today"
-}}
 {{TalentNote|Daggerang|note='''Hits +1 additional target every 30 levels. Launches a projectile that flies in a loop, hitting mobs below and above the player's level. Intercepting the projectile by standing in its path when it returns will reduce its remaining cooldown to 2 seconds.'''}}
 {{TalentNote|Dimensional Wormhole|note='''Wormhole monsters have progressively larger size, HP, experience and drop rate for the primary loot table only as weaker mobs are killed, but do not trigger crystal/giant monster spawns and do not count toward death note/portal kills.''' <br>
 '''For every wormhole mob killed, one regular monster immediately respawns on the map. The respawn mechanic remains in effect even after the wormhole duration ends - regular monsters will continue to respawn at once until an equal number has been killed.'''}}
@@ -98,13 +81,10 @@ row. See [[Template:TalentNote]] for the parameters.
 |source=Complete Dream Cloud #5 from [[Equinox]]
 }}
 {{TalentNote|Dummy Thicc Stats
-|max=200
 |source=[[Island Expeditions]] Shimmer Island Shop
 }}
 {{TalentNote|Dungeonic Damage
 |note='''Damage outside of dungeons'''
-|max=101
-|source=Purchased from the [[Dungeons#Star Talents|Flurbo Shop]].
 }}
 {{TalentNote|Elusive Efficiency|note='''Boosts Efficiency for Archer Specialized Skills: [[Catching]] and [[Trapping]].'''}}
 {{TalentNote|Energy Bolt|note='''This attack requires a wand in active play.'''}}
@@ -123,13 +103,11 @@ row. See [[Template:TalentNote]] for the parameters.
 <tr><td>250<td>{{TalentIcon|Lucky Charms|Maestro|y}}</td><td>Lucky Charms also gives you Skill EXP equal to the Class EXP that LUK gives you.</td></tr>
 </table>}}
 {{TalentNote|Exp Converter
-|max=40
 |source=Talk to [[Glumlee]] when you have LV 11 [[Mining]].
 }}
 {{TalentNote|Farsight|note='''Level cap boosted by {{TalentIcon|Fantasia Flasks|Shaman|y}}}}
 {{TalentNote|Featherweight|note='''Level cap boosted by {{TalentIcon|Velocity Vessels|Bowman|y}}'''}}
 {{TalentNote|Filthy Damage
-|max=200
 |source=[[Island Expeditions]] Trash Island Shop
 }}
 {{TalentNote|Firebomb|note='''Bombs are launched in random upward directions and will explode on higher ledges when they begin to fall.'''}}
@@ -142,7 +120,6 @@ row. See [[Template:TalentNote]] for the parameters.
 {{TalentNote|Floor Is Lava|note='''Gain 1 additional volcano every 40 points.'''}}
 {{TalentNote|Focused Soul|note='''Boosts EXP for Archer Specialized Skills: [[Smithing]], [[Catching]], [[Trapping]]. Does not work on [[Breeding]], [[Sailing]], and [[Sneaking]].'''}}
 {{TalentNote|Frothy Malk
-|max=100
 |source=Requires a point in the 7th [[Tasks/Blunder_Hills#Merit_Shop|Blunder Hills Merit Shop]] Merit. Drops from [[Baba Yaga]] or [[Dr Defecaus]]. Gives a random max lvl (up to 100)
 }}
 {{TalentNote|Goblet Of Hemoglobin
@@ -163,7 +140,6 @@ row. See [[Template:TalentNote]] for the parameters.
 {{TalentNote|Inner Peace|note='''Boosts EXP for Mage Specialized Skills: [[Choppin]], [[Worship]], [[Laboratory]] and [[Divinity]]. Does not work on [[Alchemy]].'''}}
 {{TalentNote|Its Your Birthday!|note=*'''See [[#It's_Your_Birthday_Droptable|Droptable]]'''}}
 {{TalentNote|Just Exp
-|max=100
 |source=Requires a point in the 7th [[Tasks/Blunder_Hills#Merit_Shop|Blunder Hills Merit Shop]] Merit. Drops from [[Baba Yaga]] or [[Dr Defecaus]]. Gives a random max lvl (up to 100)
 }}
 {{TalentNote|King Of The Remembered|note='''Not breakpointed. Bonus is multiplied by log10(kill count), so intermediate values of 500 and 999 for example will contribute differently to the final effect. Orb kills from separate Divine Knight characters are tracked and added to a cumulative total.'''}}
@@ -176,21 +152,9 @@ row. See [[Template:TalentNote]] for the parameters.
 {{TalentNote|Maestro Transfusion|note='''Affects [[Mining]], [[Smithing]], [[Choppin]], [[Fishing]], [[Alchemy]], [[Catching]], [[Trapping]], [[Worship]], and [[Cooking]]. Reduces [[Laboratory]] Efficiency while not raising EXP. Has no effect on [[Construction]], [[Breeding]], [[Sailing]], [[Divinity]], and [[Gaming]]. Skill effect can be deactivated immediately by entering and exiting a party dungeon, such as the Glacial Basement dungeon in the W3 town.'''}}
 {{TalentNote|Magic Shortbow|note=*'''Cannot be fired "cold" from a neutral stance at nearby enemies. You need to be actively attacking or approaching to attack an enemy on the same floor as you for this to fire.'''}}
 {{TalentNote|Meat Shank|note='''Level cap boosted by {{TalentIcon|Blocky Bottles|Squire#Blocky Bottles|y}}<br>This is a log10 scaling bonus, which means you get increased damage for all of your HP, not just when you hit a power of 10 breakpoint.'''}}
-{{TalentNote|Mega Crit
-|max=101
-|source=Purchased from the [[Dungeons#Star Talents|Flurbo Shop]].
-}}
 {{TalentNote|Mega Mongorang|note='''This only affects the dagger's damaging hitbox. The center of the dagger's flight path, and the hitbox for catching the dagger, remain the same as before.'''}}
 {{TalentNote|Meteor Shower|note='''+1 additional meteor every 10 levels. Meteor targeting is completely random and is not guaranteed to hit a monster.'''}}
-{{TalentNote|Milkyway Candies
-|max=101
-|source=Purchased from the [[Dungeons#Star Talents|Flurbo Shop]].
-}}
 {{TalentNote|Mini Fireball|note=Can be upgraded with buying {{Icons|Upgrade Vault Dual Fireballs|text='''Dual Fireballs Upgrade'''}} from [[Upgrade Vault]]}}
-{{TalentNote|Monolithialism
-|max=150
-|source=Complete [[Monolith]] quest "A Lack of Modesty"
-}}
 {{TalentNote|Monster Decimator|note='''Additional kills are both Active/AFK and count for opening portals, codex/Apocalypse Zow, and Death Note. Decimator kills do not give any additional exp, drops or money.'''}}
 {{TalentNote|One Step Ahead|note=Bonus Void Talent points for the Voidwalker talent tab.}}
 {{TalentNote|Orb Of Remembrance|note='''Always works while buff active, even if it visually doesn't appear on the map. Though score resets when you switch maps. That way, you can, for example, complete Colloseums without waiting for the Talent's cooldown to reset.'''}}
@@ -218,17 +182,8 @@ row. See [[Template:TalentNote]] for the parameters.
 </table>}}
 {{TalentNote|Precision Power|note='''Clicking this talent in the menu will open a tooltip that indicates whether the squire presently has enough accuracy to trigger this bonus when attacking monsters on the map.'''}}
 {{TalentNote|Printer Go Brrr|note='''Produces all active samples across every character in the account. +1 hour every 40 levels. Capped at 70% chance for no cooldown, even if Talent says more than that.'''}}
-{{TalentNote|Printer Sampling
-|max=100
-|source=Complete [[Hoggindaz]] quest "Constructing a Tower"
-}}
 {{TalentNote|Pulsation
-|max=100
 |source=Requires a point in the 7th [[Tasks/Yum_Yum_Desert#Merit_Shop|Yum Yum Desert Merit Shop]] Merit. Drops from [[Biggie Hours]] or [[King Doot]]. Gives a random max lvl (up to 100)
-}}
-{{TalentNote|Quest Chungus
-|max=100
-|source=Drop From [[Crystal Carrot]], [[Crystal Crabal]], [[Crystal Cattle]] or [[Crystal Custard]].
 }}
 {{TalentNote|Quest KAPOW!
 |max=200
@@ -241,21 +196,15 @@ row. See [[Template:TalentNote]] for the parameters.
 {{TalentNote|Radiant Chainbolt|note='''+1 additional bounce every 10 levels.'''}}
 {{TalentNote|Raise Dead|note='''When auto-attacking, this skill is cast immediately once its cooldown ends ''unless'' the talent bar contains enemy-targeting skills (eg tampered injection, energy bolt) and there are no monsters on the map. If the auto-attack feature has a targeting skill selected, the player locks into that skill and will not cast Raise Dead until new monsters spawn. (Last checked 10 August 2024)'''}}
 {{TalentNote|Rando Event Looty
-|max=200
 |source=[[Island Expeditions]] Rando Island Shop
 }}
 {{TalentNote|Refinery Throttle|note='''+1 additional cycle every 8 levels. Doesn't affect Polymerization cycles.'''}}
 {{TalentNote|Right Hand of Action|note='''Affects [[Mining]], [[Choppin]], [[Fishing]], [[Catching]], [[Trapping]], and [[Worship]]. Does not affect [[Cooking]] or [[Laboratory]]'''.}}
 {{TalentNote|Robbinghood|note='''Directly increases your Drop Rarity stat. This means it applies to all drops, not just monsters.'''}}
 {{TalentNote|Roll Da Dice
-|max=100
 |source=A drop from any [[Bestiary|mob]], [[Mining|ore]] or [[Choppin|tree]] in Blunder Hills, as well as [[Amarok|the Boss]].
 }}
 {{TalentNote|Shockwave Slash|note='''Hits +1 additional target every 30 levels.'''}}
-{{TalentNote|Shrine Architect
-|max=100
-|source=Complete [[Hoggindaz]] quest "Taking Samples"
-}}
 {{TalentNote|Skillage Damage|note='''Counts [[Mining]], [[Smithing]], [[Choppin]], [[Fishing]], [[Alchemy]], [[Catching]], [[Trapping]], [[Construction]], and [[Worship]]'''.}}
 {{TalentNote|Sleepin' On The Job|note='''Level cap boosted by {{TalentIcon|Colloquial Containers|Maestro|y}}'''}}
 {{TalentNote|Smart Efficiency|note='''Increases efficiency for Mage Specialized Skills: [[Choppin]], [[Worship]] and [[Laboratory]].'''}}
@@ -274,18 +223,6 @@ row. See [[Template:TalentNote]] for the parameters.
 |max=396
 |source=VIP [[Talent Book Library|Talent Library]] for 5 Library Books.
 }}
-{{TalentNote|Stonks!
-|max=100
-|source=Complete [[Wellington]] quest "Puzzles and Math, a Winning Combination!"
-}}
-{{TalentNote|Studious Quester
-|max=150
-|source=Complete [[Royal Worm]] quest "Let the Tails Hit the Floor"
-}}
-{{TalentNote|Supersource
-|max=101
-|source=Purchased from the [[Dungeons#Star Talents|Flurbo Shop]].
-}}
 {{TalentNote|Telekinetic Storage
 |max=50
 |source=Frostbite Tundra [[Tasks/Frostbite_Tundra#Merit_Shop|Merit Shop]]
@@ -294,7 +231,6 @@ row. See [[Template:TalentNote]] for the parameters.
 {{TalentNote|Tempestuous Emotions|note='''Boosts EXP for Warrior Specialized Skills: [[Mining]], [[Fishing]], [[Cooking]] and [[Gaming]]. Does not work on [[Construction]].'''}}
 {{TalentNote|Tenteyecle|note='''The cooldown reduction increases by 1 second every 200 levels. This has a hidden cap of 4 seconds, despite the in-game text. See [[Talent Book Library]] for different sources of increasing maximum talent book levels. At class level 500 or above, this can also be boosted to a Super Talent by [[Legend Talents]] to increase the level of this talent.'''}}
 {{TalentNote|Tick Tock
-|max=204
 |source=[[Alchemy|Liquid Shop]], costs 50 water droplets. Gives a random max lvl (up to 104(204 With Dream Cloud #9 at [[Equinox]])
 }}
 {{TalentNote|Tiptoe Quickness
@@ -317,10 +253,6 @@ row. See [[Template:TalentNote]] for the parameters.
 <tr><th style='width:90%;'>Warning</th></tr>
 <tr><td>Using this skill will set all kills on your VoidWalker to 2 million, but only for mob portals you opened on your '''other''' characters, this means you will gain access to all maps your other characters can access.</br>Kills on portals whose requirement are above 2 million kills will be set to that number instead of 2 million.<tr><td>'''For example:''' The kills on the Green Mushrooms portal will be set to 2 million, but the kills on the Crawlers portal(whose kill requirement is 3M) will be set to 3M.</table>}}
 {{TalentNote|Whirl|note=Can be upgraded with buying {{Icons|Upgrade Vault Massive Whirl|text='''Massive Whirl Upgrade'''}} from [[Upgrade Vault]]}}
-{{TalentNote|Will Of The Eldest
-|max=50
-|source=Complete the [[Scripticus]] quest "The Bigger They Are, The Bigger They Fall"
-}}
 {{TalentNote|Wired In Power|note='''Breakpointed. Talent bonus is multiplied by (total lab level / 10) rounded down to the lower integer.'''}}
 {{TalentNote|Worming Undercover|note='''This is an active, it must be equipped to your attack bar.'''}}
 {{TalentNote|Yea I Already Know|note='''Archer Specialized Skills: [[Smithing]], [[Catching]], and [[Trapping]].'''}}

@@ -1,0 +1,199 @@
+--- 1 HR Time Candy
++++ 1 HR Time Candy
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=1 HR Time Candy|Source=Alchemy: Level up Gift|Link=Alchemy#Level up Gift}}
+ {{ItemWrittenSourceStore|Item=1 HR Time Candy|Source=Arcade|Link=Arcade#Copper-0{{!}}Arcade|SpecialText=Copper}}
+@@ -8,3 +7,2 @@
+ {{ItemWrittenSourceStore|Item=1 HR Time Candy|Source=Killroy's Skull Shop|Link=Killroy's Slaughterhouse#Skull Shop{{!}}Killroy|SpecialText=Skull Shop}}
+-{{ItemWrittenSourceStore|Item=1 HR Time Candy|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+ {{ItemWrittenSourceStore|Item=1 HR Time Candy|Source=Milkyway Candies|Link=Special Talents#Milkyway Candies{{!}}Milkyway Candies Talent|Category=Talents}}
+--- 12 HR Time Candy
++++ 12 HR Time Candy
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=12 HR Time Candy|Source=Alchemy: Level up Gift|Link=Alchemy#Level up Gift}}
+ {{ItemWrittenSourceStore|Item=12 HR Time Candy|Source=Arcade|Link=Arcade#Dementia-0{{!}}Arcade|SpecialText=Dementia}}
+@@ -6,3 +5,2 @@
+ {{ItemWrittenSourceStore|Item=12 HR Time Candy|Source=Its Your Birthday!|Link=Journeyman#It's Your Birthday Droptable{{!}}It's Your Birthday Talent|Category=Talents}}
+-{{ItemWrittenSourceStore|Item=12 HR Time Candy|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+ {{ItemWrittenSourceStore|Item=12 HR Time Candy|Source=Milkyway Candies|Link=Special Talents#Milkyway Candies{{!}}Milkyway Candies Talent|Category=Talents}}
+--- 2 HR Time Candy
++++ 2 HR Time Candy
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=2 HR Time Candy|Source=Alchemy: Level up Gift|Link=Alchemy#Level up Gift}}
+ {{ItemWrittenSourceStore|Item=2 HR Time Candy|Source=Arcade|Link=Arcade#Silver-0{{!}}Arcade|SpecialText=Silver}}
+@@ -9,3 +8,2 @@
+ {{ItemWrittenSourceStore|Item=2 HR Time Candy|Source=Killroy's Skull Shop|Link=Killroy's Slaughterhouse#Skull Shop{{!}}Killroy|SpecialText=Skull Shop}}
+-{{ItemWrittenSourceStore|Item=2 HR Time Candy|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+ {{ItemWrittenSourceStore|Item=2 HR Time Candy|Source=Milkyway Candies|Link=Special Talents#Milkyway Candies{{!}}Milkyway Candies Talent|Category=Talents}}
+--- 24 HR Time Candy
++++ 24 HR Time Candy
+@@ -1,5 +1,3 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=24 HR Time Candy|Source=Alchemy: Level up Gift|Link=Alchemy#Level up Gift}}
+ {{ItemWrittenSourceStore|Item=24 HR Time Candy|Source=Giant Monsters|Link=Giant Monsters}}
+-{{ItemWrittenSourceStore|Item=24 HR Time Candy|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+ {{ItemWrittenSourceStore|Item=24 HR Time Candy|Source=Milkyway Candies|Link=Special Talents#Milkyway Candies{{!}}Milkyway Candies Talent|Category=Talents}}
+--- 4 HR Time Candy
++++ 4 HR Time Candy
+@@ -1,3 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=4 HR Time Candy|Source=Alchemy: Level up Gift|Link=Alchemy#Level up Gift}}
+ {{ItemWrittenSourceStore|Item=4 HR Time Candy|Source=Arcade|Link=Arcade#Gold-0{{!}}Arcade|SpecialText=Gold}}
+@@ -8,3 +7,2 @@
+ {{ItemWrittenSourceStore|Item=4 HR Time Candy|Source=Killroy's Skull Shop|Link=Killroy's Slaughterhouse#Skull Shop{{!}}Killroy|SpecialText=Skull Shop}}
+-{{ItemWrittenSourceStore|Item=4 HR Time Candy|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+ {{ItemWrittenSourceStore|Item=4 HR Time Candy|Source=Milkyway Candies|Link=Special Talents#Milkyway Candies{{!}}Milkyway Candies Talent|Category=Talents}}
+--- Average EXP Potion
++++ Average EXP Potion
+@@ -2,6 +2,4 @@
+ Only works for combat, not skills
+-{{ItemWrittenSourceStore|Item=Average EXP Potion|Source=Alchemy: Level up Gift|Link=Alchemy#Level up Gift}}
+ {{ItemWrittenSourceStore|Item=Average EXP Potion|Source=Guild Giftbox|Link=Guild Giftbox}}
+ {{ItemWrittenSourceStore|Item=Average EXP Potion|Source=Its Your Birthday!|Link=Journeyman#It's Your Birthday Droptable{{!}}It's Your Birthday Talent|Category=Talents}}
+-{{ItemWrittenSourceStore|Item=Average EXP Potion|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+ {{ItemSources}}
+--- Birthday Card
++++ Birthday Card
+@@ -2,4 +2,2 @@
+ {{#invoke:BirthdayCard|drops}}
+-{{ItemWrittenSourceStore|Item=Birthday Card|Source=Alchemy: Level up Gift|Link=Alchemy#Level up Gift}}
+-{{ItemWrittenSourceStore|Item=Birthday Card|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+ {{ItemSources}}
+--- Birthday Hat
++++ Birthday Hat
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Birthday Hat|Source=Alchemy: Level up Gift|Link=Alchemy#Level up Gift}}
+-{{ItemWrittenSourceStore|Item=Birthday Hat|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+ {{ItemSources}}
+--- Card Stamp
++++ Card Stamp
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Card Stamp|Source=Alchemy: Level up Gift|Link=Alchemy#Level up Gift}}
+-{{ItemWrittenSourceStore|Item=Card Stamp|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+ {{ItemSources}}
+--- Decent EXP Potion
++++ Decent EXP Potion
+@@ -1,5 +1,3 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Decent EXP Potion|Source=Alchemy: Level up Gift|Link=Alchemy#Level up Gift}}
+ {{ItemWrittenSourceStore|Item=Decent EXP Potion|Source=Guild Giftbox|Link=Guild Giftbox}}
+-{{ItemWrittenSourceStore|Item=Decent EXP Potion|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+ {{ItemSources}}
+--- Feasty Statue
++++ Feasty Statue
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Feasty Statue|Source=Alchemy: Level up Gift|Link=Alchemy#Level up Gift}}
+-{{ItemWrittenSourceStore|Item=Feasty Statue|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+ {{ItemWrittenSourceStore|Item=Feasty Statue|Source=Random Events|Link=Random Events|SpecialText=World 1+}}
+--- Gem
++++ Gem
+@@ -2,3 +2,2 @@
+ {{Otheruses|the gem shop currency}}
+-{{ItemWrittenSourceStore|Item=Gem|Source=Alchemy: Level up Gift|Link=Alchemy#Level up Gift}}
+ {{ItemWrittenSourceStore|Item=Gem|Source=Arcade|Link=Arcade}}
+@@ -10,3 +9,2 @@
+ {{ItemWrittenSourceStore|Item=Gem|Source=Its Your Birthday!|Link=Journeyman#It's Your Birthday Droptable{{!}}It's Your Birthday Talent|Category=Talents}}
+-{{ItemWrittenSourceStore|Item=Gem|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+ {{ItemWrittenSourceStore|Item=Gem|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+--- Guild Giftbox
++++ Guild Giftbox
+@@ -2,3 +2,2 @@
+ {{#invoke:Guilds|giftbox}}
+-{{ItemWrittenSourceStore|Item=Guild Giftbox|Source=Alchemy: Level up Gift|Link=Alchemy#Level up Gift}}
+ {{ItemWrittenSourceStore|Item=Guild Giftbox|Source=Guild Gifts|Link=Guilds#Guild Giftboxes{{!}}Guilds|Category=Guild Talent}}
+--- Health Statue
++++ Health Statue
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Health Statue|Source=Alchemy: Level up Gift|Link=Alchemy#Level up Gift}}
+-{{ItemWrittenSourceStore|Item=Health Statue|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+ {{ItemWrittenSourceStore|Item=Health Statue|Source=Random Events|Link=Random Events|SpecialText=World 1+}}
+--- Kachow Statue
++++ Kachow Statue
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Kachow Statue|Source=Alchemy: Level up Gift|Link=Alchemy#Level up Gift}}
+-{{ItemWrittenSourceStore|Item=Kachow Statue|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+ {{ItemWrittenSourceStore|Item=Kachow Statue|Source=Random Events|Link=Random Events|SpecialText=World 1+}}
+--- Lumberbob Statue
++++ Lumberbob Statue
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Lumberbob Statue|Source=Alchemy: Level up Gift|Link=Alchemy#Level up Gift}}
+-{{ItemWrittenSourceStore|Item=Lumberbob Statue|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+ {{ItemWrittenSourceStore|Item=Lumberbob Statue|Source=Random Events|Link=Random Events|SpecialText=World 2+}}
+--- Mining Statue
++++ Mining Statue
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Mining Statue|Source=Alchemy: Level up Gift|Link=Alchemy#Level up Gift}}
+-{{ItemWrittenSourceStore|Item=Mining Statue|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+ {{ItemWrittenSourceStore|Item=Mining Statue|Source=Random Events|Link=Random Events|SpecialText=World 1+}}
+--- Mystery Upgrade Stone I
++++ Mystery Upgrade Stone I
+@@ -2,4 +2,2 @@
+ Mystery Upgrade Stone I can increase or decrease an item's stats by up to +3 or as low as -3 per roll. If an item has a Misc effect and the item is not crafted, Mystery Stones can increase or decrease it by +/-1 per roll. Mystery stones can not affect the Misc of crafted items.
+-{{ItemWrittenSourceStore|Item=Mystery Upgrade Stone I|Source=Alchemy: Level up Gift|Link=Alchemy#Level up Gift}}
+-{{ItemWrittenSourceStore|Item=Mystery Upgrade Stone I|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+ {{ItemSources}}
+--- Power Statue
++++ Power Statue
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Power Statue|Source=Alchemy: Level up Gift|Link=Alchemy#Level up Gift}}
+-{{ItemWrittenSourceStore|Item=Power Statue|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+ {{ItemWrittenSourceStore|Item=Power Statue|Source=Random Events|Link=Random Events|SpecialText=World 1+}}
+--- Pre Crime Box
++++ Pre Crime Box
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Pre Crime Box|Source=Alchemy: Level up Gift|Link=Alchemy#Level up Gift}}
+-{{ItemWrittenSourceStore|Item=Pre Crime Box|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|SpecialText=During [[Goldric#Criminal Code of Conduct{{!}}Criminal Code of Conduct]]|Category=Bubble}}
+ {{ItemSources}}
+--- Small EXP Potion
++++ Small EXP Potion
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Small EXP Potion|Source=Alchemy: Level up Gift|Link=Alchemy#Level up Gift}}
+-{{ItemWrittenSourceStore|Item=Small EXP Potion|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+ {{ItemSources}}
+--- Small Experience Balloon
++++ Small Experience Balloon
+@@ -4,3 +4,2 @@
+ {{ItemWrittenSourceStore|Item=Small Experience Balloon|Source=Its Your Birthday!|Link=Journeyman#It's Your Birthday Droptable{{!}}It's Your Birthday Talent|Category=Talents}}
+-{{ItemWrittenSourceStore|Item=Small Experience Balloon|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+ {{ItemWrittenSourceStore|Item=Small Experience Balloon|Source=Random Events|Link=Random Events|SpecialText=Any}}
+--- Speed Statue
++++ Speed Statue
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Speed Statue|Source=Alchemy: Level up Gift|Link=Alchemy#Level up Gift}}
+-{{ItemWrittenSourceStore|Item=Speed Statue|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+ {{ItemWrittenSourceStore|Item=Speed Statue|Source=Random Events|Link=Random Events|SpecialText=World 1+}}
+--- Sukka Foo
++++ Sukka Foo
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Sukka Foo|Source=Alchemy: Level up Gift|Link=Alchemy#Level up Gift}}
+-{{ItemWrittenSourceStore|Item=Sukka Foo|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+ {{ItemSources}}
+--- Thicc Skin Statue
++++ Thicc Skin Statue
+@@ -1,4 +1,2 @@
+ {{ItemInfobox}}
+-{{ItemWrittenSourceStore|Item=Thicc Skin Statue|Source=Alchemy: Level up Gift|Link=Alchemy#Level up Gift}}
+-{{ItemWrittenSourceStore|Item=Thicc Skin Statue|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+ {{ItemWrittenSourceStore|Item=Thicc Skin Statue|Source=Random Events|Link=Random Events|SpecialText=World 2+}}
+--- User:BigCoight/sandbox/Royal Guardian Tables/Birthday Card
++++ User:BigCoight/sandbox/Royal Guardian Tables/Birthday Card
+@@ -14,4 +14,2 @@
+ </div>
+-{{ItemWrittenSourceStore|Item=Birthday Card|Source=Alchemy: Level up Gift|Link=Alchemy#Level up Gift}}
+-{{ItemWrittenSourceStore|Item=Birthday Card|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+ {{ItemSources}}
