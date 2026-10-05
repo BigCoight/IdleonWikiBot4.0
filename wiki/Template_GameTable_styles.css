@@ -285,6 +285,32 @@
 	min-height: 80px;
 }
 
+/* Wide pictures (spec.wide): the picture keeps its own proportions above the
+   text, at most the card's width, instead of sitting in the square box. */
+.gt-wide .gt-head {
+	display: block;
+}
+
+.gt-wide .gt-pic {
+	display: block;
+	width: auto;
+	min-height: 0;
+	max-width: 100%;
+}
+
+.gt-wide .gt-pic img {
+	max-width: 100%;
+	height: auto;
+}
+
+/* Three cards to a row where the game shows three across (spec.across = 3);
+   a narrow screen keeps the usual grid. */
+@media screen and (min-width: 851px) {
+	.gt-across-3 .gt-list {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
 .gt-body {
 	line-height: 1.45;
 }

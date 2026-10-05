@@ -622,6 +622,19 @@ other text in the bundle uses the character, and nothing on the panel names the 
 underived = "the glyph is a picture with no name, and no text says what it counts"
 
 [[question]]
+about = "StampDescriptions, ItemDefinitions StampA/StampB/StampC desc_line1 column 11"
+ask = "Gold Ball Stamp's and Hermes Stamp's two bonus texts name different stats. Which one is meant?"
+known = """Each stamp has two texts: its `StampDescriptions` line, drawn as the stamp window's main line,
+and column 11 of its `desc_line1`, drawn once on the window's over-level line. Gold Ball Stamp's main
+line is `+{% reduced golden ball cost for upgrades` and column 11 is `{}% HP Food Effect`; its key
+`GoldBallz` is read only by the arcade upgrade cost (`ArcadeCost`). Hermes Stamp's main line is `+{ AGI`
+and column 11 is `{} STR`; its key `BaseAGI` is read only in the AGI total. Feather Stamp, Lil' Mining
+Baggy Stamp, Choppin' Bag Stamp and Matty Bag Stamp drop the `%` in column 11 (`{} Base Move Speed`,
+`{} Mining Carry Cap`, `{} Choppin Carry Cap`, `{} Material Carry Cap`) although their keys are read as
+percents (`1 + v/100`). On 1.22, 83 of the 128 stamps word the two texts differently."""
+underived = "both texts are the game's and the code reads only the key; which wording is intended is a question of intent"
+
+[[question]]
 about = "OrbletMarket[4] (GLORIFICATION), Thingies(\"OrbletMarketCost\", 4), RoyalG[23][4]"
 ask = "Is Glorification meant to cost 25 Orblets the first time, as the shop shows, or 32 every time, as the purchase takes?"
 known = """The shop prints `OrbletMarketCost(4)`, which is `L + 25*1.25^L`: 25 at level 0. The purchase
