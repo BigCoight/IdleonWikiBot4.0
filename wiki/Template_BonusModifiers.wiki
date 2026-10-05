@@ -21,7 +21,7 @@ A list of bonuses, drawn from the game's own data by [[Module:Bonuses]].
 |-
 | <code>title</code> || The list's title. Also the first argument of a [[Template:TableNote|TableNote]] for one of its rows.
 |-
-| <code>style</code> || <code>cards</code> draws cards instead of the table.
+| <code>style</code> || <code>cards</code> draws cards instead of the table. The table groups the bonuses by family (equipment, cards, talents, each world, account, then rows the notes add), each family closed until its heading is clicked.
 |-
 | <code>notes</code> || A notes page other than the page's own <code>Data:&lt;page&gt; Notes</code>.
 |}
