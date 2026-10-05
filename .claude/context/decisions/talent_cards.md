@@ -125,3 +125,19 @@ allowed to wrap, the box sits under the name: 0 past their card from 1920 px to
   `Module:GameTable`, `Template:GameTable/styles.css` and then
   `Template:TalentTable` are published once the cards carry the game's max
   levels and sources, in one switch.
+
+## 13. The talent-book repository
+
+The maintainer signed off (2026-10-05):
+
+- **One repository, every source**: `TalentBookRepo` under `repos/talent/`,
+  built from the quest, drop, shop and code-grant repositories. The grant
+  extractor records a `TalentBook1` grant's packed code (a literal, or the
+  talent's id and the level's bounds) instead of refusing it, and the facts
+  are regenerated on 1.22 after that change.
+- **The game's sources on the card, the notes adding**: a Special Talent's
+  Source line lists what the game says ("Quest: Let the Tails Hit the Floor
+  (Royal Worm)", a drop with its chance, a shop with its price and level range);
+  a note's Source follows only for what the game does not hold.
+- **Max Level is the highest level a book gives**; a random range is written on
+  its source line, and the level box caps at the highest.
