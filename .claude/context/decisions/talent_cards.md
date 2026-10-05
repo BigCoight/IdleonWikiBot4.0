@@ -1,0 +1,80 @@
+# Talents as GameTable cards
+
+Decisions on drawing the class pages' talents as `Module:GameTable` cards. The
+maintainer answered on 2026-10-05.
+
+Measured on the live wiki, 2026-10-05: `Template:TalentTable` on 25 pages
+(23 class pages, Special Talents, one sandbox), 403 talents drawn on the 24
+articles, only `from=11` used among `from`/`to`/`bare`/`iconsonly`, and at least
+136 links into a talent's heading (`[[Squire#Super Samples]]`) on 28 pages.
+`Module:Talent/data.json` and `Module:TalentTab/data.json` are built from 1.20d.
+
+## 1. A board of five across on a wide screen, a reflowing grid on a phone
+
+A tab's talents are drawn in the game's order, five to a row on a wide screen,
+so a 15-talent tab reads as the game's 5 × 3 tab. On a narrow screen the cards
+take the usual grid (`repeat(auto-fill, minmax(280px, 1fr))`), as many to a row
+as fit.
+
+**Why:** the maintainer chose the board's shape on desktop and a variable count
+on a phone. `p.cards` gives tiles and a key on a phone, which the maintainer did
+not want. `T.draw`'s `across` already draws exactly this for three across
+(`gt-across-3`). Talents take it at five, which is a change to `Module:GameTable`
+and its styles, asked of the wiki agent first.
+
+**How to apply:** `T.draw` with `across = 5`. The icon grid stays above the
+cards, as `Template:TalentTable` draws it today.
+
+## 2. Values from the talent data's own scalings until W32 merges
+
+`Module:Talent` turns each talent's `form1`/`x1`/`x2` (the text's `{`) and
+`form2`/`y1`/`y2` (its `}`) into a `Module:PerLevel` curve, as
+`shared.scaling_curve` does in the bot. After W32 merges, the talent subject
+publishes the repository's `bonusCurve` and `secondCurve`, and the module
+reads them; the two are checked equal at three levels before the switch.
+
+**Why:** no data publish is needed now. A republish moves the talent data from
+1.20d to 1.22, which is its own decision.
+
+## 3. A call holding a mark `Module:PerLevel` cannot fill keeps today's blocks
+
+The game's `add` with an x2 and `reduce` have no notation on the live
+`Module:PerLevel` (13 marks: Health Booster, Mana Booster, Brute, Elusive and
+Smart Efficiency, Health, Hema and Mana Overdrive, Sneaky Skilling, Bubble
+Breakthrough, Ubercharged Health, Roll Da Dice, Bored To Death). The pages they
+sit on (Beginner, Warrior, Archer, Mage, Wind Walker, Shaman, Special Talents)
+are held until W32's kinds are live on the wiki and in the gadget.
+
+**Why:** the maintainer chose to hold the pages, not carry the old formula.
+
+**How to apply:** with the template switched once (decision 4), the hold is a
+rule in the module: a call whose talents hold an unfillable mark draws today's
+`Template:Talent` blocks. When `Module:PerLevel` gains the kinds, the module maps
+them and those calls turn into cards with no further page edit.
+
+## 4. Articles untouched; one template switch
+
+`Module:Talent` gains the drawing function (one go), then `Template:TalentTable`
+becomes one `#invoke` with the same parameters (a second go), switching all 24
+articles in one write. `Template:Talent` and `Template:TalentTable/row` stay as
+they are.
+
+## 5. Max Level a chip; Source and Note at the foot
+
+A numeric Max Level caps the card's level box.
+
+## 6. Active talents' timings in today's wording
+
+Mana Cost, Action Time and Cooldown as chips; the cooldown in hours, minutes and
+seconds as today, each number through `{{Numdisplay}}`.
+
+## 7. Built in this task, not filed
+
+The maintainer asked for these in this task:
+
+- **Enhancements**: the enhancement text the game ships for 11 talents is drawn
+  on their cards.
+- **Max levels from the game**: a talent's maximum level read from the game, so
+  the Max values on `Data:Talent notes` leave the notes page.
+- **Every tab drawn**: Infinilyte, Spiritual Monk and Special Talent 5 have tabs
+  and no `TalentTable` call.
