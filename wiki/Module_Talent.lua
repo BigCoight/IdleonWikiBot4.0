@@ -163,6 +163,30 @@ local function tabSlots(class, from, to)
     return out
 end
 
+-- Whether a tab is drawn as Template:Talent blocks: a talent on it has a mark
+-- Module:PerLevel cannot fill. The special tabs share one page and turn into
+-- cards together, so one of them is held while any is.
+local function held(class, talents)
+    local wanted = mw.ustring.upper(class)
+    local special, names = false, {}
+    for _, slot in ipairs(mw.loadJsonData(MODULES.tabs).tabs) do
+        if slot.special then
+            names[slot.tabName] = true
+            if mw.ustring.upper(slot.tab) == wanted or mw.ustring.upper(slot.tabName) == wanted then special = true end
+        end
+    end
+    if special then
+        talents = {}
+        for name in pairs(names) do
+            for _, one in ipairs(tabSlots(name, 1, math.huge)) do talents[#talents + 1] = one end
+        end
+    end
+    for _, one in ipairs(talents) do
+        if not fillable(one.talent) then return true end
+    end
+    return false
+end
+
 -- Every note, cap and source of the tab's talents from Data:Talent notes (the
 -- TalentNotes table), by NameKey and field: a row naming this page over the
 -- `*` row, field by field, as p.note reads them. One query for the tab.
@@ -286,12 +310,13 @@ local function cards(frame, talents, notes, caption)
             { id = 'name', head = 'Name' },
             { id = 'description', head = 'Description', role = 'long' },
             { id = 'enhancement', head = 'Enhancement', role = 'long' },
+            -- A note is a further text line, shown only on a card that has one.
+            { id = 'note', head = 'Note', role = 'long' },
             { id = 'max', head = 'Max Level', chip = 'small' },
             { id = 'mana', head = 'Mana Cost', chip = 'small' },
             { id = 'action', head = 'Action Time', chip = 'small' },
             { id = 'cooldown', head = 'Cooldown', chip = 'small' },
             { id = 'source', head = 'Source', role = 'plain', chip = 'big' },
-            { id = 'note', head = 'Note', role = 'plain', chip = 'big' },
         },
         rows = rows,
     })
@@ -322,11 +347,7 @@ function p.tab(frame)
         if not set('noicons') then out[#out + 1] = icons(talents) end
     end
     local notes = notesFor(talents)
-    local held = false
-    for _, one in ipairs(talents) do
-        if not fillable(one.talent) then held = true end
-    end
-    if held then
+    if held(class, talents) then
         out[#out + 1] = blocks(frame, talents, notes)
         return frame:preprocess(table.concat(out, '\n'))
     end

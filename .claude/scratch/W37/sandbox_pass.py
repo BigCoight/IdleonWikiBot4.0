@@ -77,6 +77,8 @@ def talent_sandbox() -> str:
     text = text[: store.start()] + "\n" + text[store.end():]
     return replaced(text, [
         ("    table = 'Module:GameTable',", f"    table = '{TABLE_SANDBOX}',"),
+        # The special tabs turn into cards together; the sandbox draws Special Talent 2 as cards to show one.
+        ("    if special then\n        talents = {}", "    if false then\n        talents = {}"),
         ("-- Stores the Talents Cargo table from Module:Talent/data.json.\n",
          "-- Sandbox copy of Module:Talent's tab, drawing with Module:GameTable/sandbox/Across.\n"
          "-- It stores nothing. Safe to edit or delete.\n"),
@@ -94,7 +96,8 @@ def table_sandbox() -> str:
 def draft_page() -> str:
     out = ["Talent tabs drawn as cards by the draft [[Module:Talent/sandbox]], each above the same tab as the "
            "live [[Template:TalentTable]] draws it today. A note naming one article is not shown here, "
-           "since this page is not that article.", "__NOTOC__"]
+           "since this page is not that article. Special Talent 2 is drawn as cards here to show one; on "
+           "[[Special Talents]] the four tabs turn into cards together, once every one of them can.", "__NOTOC__"]
     for page, params in TABS:
         name = params.split("=", 1)[1]
         out.append(f"== {name} (on [[{page}]]) ==")
