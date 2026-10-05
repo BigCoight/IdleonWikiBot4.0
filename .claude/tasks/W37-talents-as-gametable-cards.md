@@ -2,9 +2,11 @@
 
 **Model:** Opus · **Size:** M · **Touches:** `Template:Talent`, `Template:TalentTable` and `/row`, `Module:Talent`, the talent subject (declared, after W34), the 25 class pages that draw talents
 
-**Parked** by the maintainer, 2026-10-05: "When we have more usage, we should
-convert the talents to our standard game table cards." Starts after W34
-merges, so the talents are declared like every other table.
+Asked for by the maintainer, 2026-10-05: "When we have more usage, we should
+convert the talents to our standard game table cards", then "If it can run in
+parallel give it to me now". **It runs now**: the cards are drawn in Lua as
+`Module:LegendTalents` draws its own; W34 later declares them with every other
+table.
 
 **Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first**, its
 "Boards", "Every bot table" and "Cards read well" sections.
@@ -34,8 +36,9 @@ merges, so the talents are declared like every other table.
    level, source and notes in the card foot.
 2. The tab order and the icon grid kept (`Template:TalentTable`'s `iconsonly`,
    `bare` and `from`/`to` behaviour), at 375 px and desktop.
-3. The talent subject declared through W34's framework, so the cards are a
-   declared table, not a module of their own.
+3. Values from the talent data's own curves (`form1`/`x1`/`x2`, `form2`/`y1`/`y2`)
+   through `Module:PerLevel`, switched to W32's `bonus_curve` and
+   `second_curve` once W32 merges, checked equal at three levels.
 
 ## How it runs
 
@@ -43,6 +46,15 @@ merges, so the talents are declared like every other table.
    classes on the sandbox beside today's blocks, at 375 px and desktop.
 2. **Published with the maintainer's go**, page set by page set; every page
    checked for the same talents, values at three levels and notes.
+
+## Coordination
+
+Runs beside W32 (bonus lists, its part 3 draws per-level values on each
+system's own page) and W35 (item sources). **The talent pages are W37's**:
+`Template:Talent`, `Template:TalentTable` and `/row`, `Module:Talent` and the
+class pages' talent sections. W32 leaves talents out of its part 3 and tells
+W37 the names of the curve fields it adds. W34 converts the talents after W37
+merges. Messages copy the wiki agent.
 
 ## Acceptance
 
