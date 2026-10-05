@@ -57,6 +57,17 @@
    and deleted with the maintainer's go per batch. The `wiki/` copies and
    `_pages.json` entries of deleted pages are removed in the same commit.
 
+## Added 2026-10-06, from W35
+
+The old source layer is retired: ExtraSourceData now holds rows only from six
+bot sandbox drafts (`User:BigCoight/sandbox/Gaming`, `Gaming Bits`,
+`Calculators/Gaming`, `W24/Divinity`, `Royal Guardian Tables/Minigames`,
+`Card Review`), and `Module:SourcesQuery`'s last caller is `User:Jasaj/test`
+(another editor's page: never a candidate). Those six drafts are early
+candidates; once they go, `Template:Sources/datarow`, `Module:SourcesQuery`
+and the ExtraSourceData table are proposed for deletion, with the maintainer's
+go.
+
 ## How it runs
 
 1. **Read-only, a stop**: the ledger's back-fill with how each page was
