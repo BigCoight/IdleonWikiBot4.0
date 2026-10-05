@@ -110,6 +110,24 @@ Lava" (Part 2, Killroy). The issue text is quoted below as given.
 2. **Killroy**: show the applied value only, or both with a note?
 3. **Darts**: its own table, or a column on an existing Minigames table?
 
+## Added from issue #3, 2026-10-05 (the maintainer: "file them into the current or future tasks")
+
+7. **Royal Guardian, Outposts**: a new section listing every outpost map by
+   name and the kills needed to clear it, which unlocks the outpost on the
+   Royal Guardian masterclass.
+   > On Royal Guardian page, create new section Outposts, that lists the map
+   > name of every outpost map and the amount of kills needed to clear the map
+   > to unlock the outpost on Royal Guardian masterclass
+8. **The Royal Armory's Command Rank card (Shelf 29)**: a small table inside
+   the card giving the unit type at each command rank from 1 to 8, and, if
+   the game repeats a pattern, the pattern marked from rank 9's row.
+   > add a small table inside of this card that displays what unit type is
+   > given at each command rank from 1 to 8, and if there's a repeating
+   > pattern, indicate that starting on command rank 9's row in the table
+
+Both from the game's code, through `Module:RoyalArmory` and the Royal
+Guardian page this task already owns.
+
 ## Coordination (W30, W31 and W32 run together, 2026-10-05)
 
 The dispatch prompt's COORDINATION section is the rule: who owns each shared
