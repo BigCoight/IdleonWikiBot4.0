@@ -1,0 +1,23 @@
+# What the wiki calls a drop source the game leaves unnamed, and its page.
+#
+# A drop table the game reaches from its own code rather than from a monster
+# has no name in the game: `GiantMobzz69` is the table a giant monster rolls
+# when it dies (`GenerateMonsterDrops(1, "GiantMobzz69")` in the kill branch).
+# The item subject publishes such a source unnamed unless it is listed here;
+# the name and page are the wiki's, used only on the wiki.
+#
+# ## An entry
+#
+#   [[source]]
+#   reference = "GiantMobzz69"   # the drop's reference, as the bot reads it
+#   name      = "Giant Monsters" # what the Source cell says
+#   page      = "Giant Monsters" # the page it links; must exist on the wiki
+#
+# Evidence: the reference's call site in the build, and the wiki page.
+#
+# WRITTEN BY CODE: no.
+
+[[source]]
+reference = "GiantMobzz69"
+name = "Giant Monsters"
+page = "Giant Monsters"

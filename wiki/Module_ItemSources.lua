@@ -24,6 +24,17 @@ local KIND = {
     LimitedSpecial = 'Limited Special',
     ItemUse = 'Item use',
     RandomEvent = 'Random event',
+    CardPack = 'Card Pack',
+    LiquidShop = 'Liquid Shop',
+    Bubble = 'Bubble',
+    Arcade = 'Minigame Reward',
+    Crossover = 'Event',
+    Mining = 'Mining',
+    Choppin = 'Choppin',
+    Catching = 'Catching',
+    Trapping = 'Trapping',
+    Forge = 'Forge',
+    ObolCombining = 'Obol Combining',
     Code = 'Game code',
     Custom = 'Other',
 }
@@ -42,7 +53,47 @@ local KIND_PAGE = {
     Keychain = 'Keychains',
     EventMinigame = 'Events',
     LimitedSpecial = 'Gem Shop/Limited Specials',
+    Arcade = 'Arcade',
+    Crossover = 'Events/Idle Skilling Crossover',
+    Forge = 'Forging',
+    RandomEvent = 'Random Events',
 }
+
+-- The page each kind's Type cell links: the page about that way of getting
+-- an item. A kind with no such page is drawn as words. A bubble links its
+-- own cauldron's page, which its row carries (see `kind_cell`).
+local TYPE_PAGE = {
+    Recipe = 'Smithing',
+    AnvilProduce = 'Smithing#Anvil_Production',
+    GemShop = 'Gem Shop',
+    FlurboShop = 'Dungeons#Flurbo_Shop',
+    SkullShop = "Killroy's Slaughterhouse#Skull_Shop",
+    WeeklyShop = 'Weekly Battles',
+    Bundle = 'Gem Shop',
+    Refinery = 'Construction#Refinery',
+    Quest = 'Quests',
+    PostOffice = 'Post Office',
+    TaskUnlock = 'Tasks',
+    Keychain = 'Keychains',
+    EventBox = 'Events',
+    EventMinigame = 'Events',
+    LimitedSpecial = 'Gem Shop/Limited Specials',
+    RandomEvent = 'Random Events',
+    CardPack = 'Card Packs',
+    LiquidShop = 'Alchemy#Liquid_Shop',
+    Arcade = 'Arcade',
+    Crossover = 'Events/Idle Skilling Crossover',
+    Mining = 'Mining',
+    Choppin = 'Choppin',
+    Catching = 'Catching',
+    Trapping = 'Trapping',
+    Forge = 'Forging',
+    ObolCombining = 'Obols#Obol_Combining',
+}
+
+-- The kinds named by a Gem Shop offer: the shop's link, then the offer's own
+-- title where the bot kept one (it drops a title that only repeats the item).
+local SHOP_TITLED = { GemShop = true, LimitedSpecial = true }
 
 -- Kinds whose `SourceName` is reliably a page title, so the name may be linked
 -- without being told which page it is.
@@ -53,7 +104,11 @@ local KIND_PAGE = {
 -- An event box and an item used are items, and a random event's boss is a
 -- monster: each has a page under its name.
 local LINKED = { Drop = true, TaskUnlock = true, EventBox = true, ItemUse = true,
-    RandomEvent = true }
+    RandomEvent = true, CardPack = true, ObolCombining = true }
+
+-- The category an article joins when an editor removes a source the bot read,
+-- so every removal can be found and dropped once the bot is fixed.
+local REMOVED_CATEGORY = 'Pages removing a game source'
 
 -- The kinds that are here for a while and then not, for a list's event flag.
 local TIMELY = { EventBox = true, EventMinigame = true, LimitedSpecial = true }
@@ -111,6 +166,10 @@ local function cell(one)
     local name = one.SourceName or ''
     -- A row an editor wrote carries its own link already.
     if one.Written then return name end
+    if SHOP_TITLED[one.Kind] then
+        local shop = '[[' .. KIND_PAGE[one.Kind] .. '|Gem Shop]]'
+        return name ~= '' and (shop .. ' &ndash; ' .. name) or shop
+    end
     local page = one.Page or ''
     if page ~= '' then
         return '[[' .. page .. '|' .. (name ~= '' and name or page) .. ']]'
@@ -131,6 +190,19 @@ local function cell(one)
     if page ~= nil then return '[[' .. page .. ']]' end
     local said = KIND[one.Kind]
     return said ~= nil and said or '&mdash;'
+end
+
+--- The Type cell: the kind's label, linked to the page about it where one is
+-- known. A bubble's page is its cauldron's, the row's own page less its
+-- heading.
+local function kind_cell(one)
+    local label = KIND[one.Kind] or one.Kind or ''
+    local page = TYPE_PAGE[one.Kind]
+    if one.Kind == 'Bubble' and (one.TypePage or '') ~= '' then
+        page = one.TypePage
+    end
+    if page == nil or label == '' then return label end
+    return '[[' .. page .. '|' .. label .. ']]'
 end
 
 local function number(text)
@@ -203,17 +275,33 @@ end
 -- record them, so reading both would draw every one of them twice.
 local function written(name)
     local rows = mw.ext.cargo.query('WrittenSourceData',
-        'Source,Link,SpecialText,Category,Chance,Quantity',
+        'Source,Link,SpecialText,Category,Chance,Quantity,Remove',
         { where = 'Item LIKE "' .. likeness(name) .. '"', limit = '200' })
-    local out = {}
+    local out, removed = {}, {}
     for _, row in ipairs(rows) do
         -- An unsubstituted parameter belongs to no item.
         if (row.Source or '') ~= ''
                 and not mw.ustring.find(row.Source, '{{{', 1, true) then
-            out[#out + 1] = row
+            if (row.Remove or '0') == '1' then
+                removed[#removed + 1] = row
+            else
+                out[#out + 1] = row
+            end
         end
     end
-    return out
+    return out, removed
+end
+
+--- Whether an editor removed this read source: a `Remove=yes` row whose
+-- words match it, as an overwrite's do.
+local function removed_by(row, removed)
+    for _, said in ipairs(removed) do
+        if same_source(row.SourceName or '',
+                       (said.Source or '') .. ' ' .. (said.SpecialText or '')) then
+            return true
+        end
+    end
+    return false
 end
 
 -- One written row as a cell: the link, and the blurb after it where there is
@@ -248,12 +336,12 @@ local function sources(dropped, rest, hand, name)
     local out = { '{{ItemDropHead|Sources for ' .. name .. '}}' }
     for _, one in ipairs(dropped) do
         out[#out + 1] = '{{ItemDropRow|' .. cell(one) .. route(one) .. timely(one) .. '|' ..
-            (KIND[one.Kind] or one.Kind or '') .. '|' ..
+            kind_cell(one) .. '|' ..
             measured(one.Chance) .. '|' .. number(one.Quantity) .. '}}'
     end
     for _, one in ipairs(rest) do
         out[#out + 1] = '{{ItemDropRow|' .. cell(one) .. route(one) .. timely(one) .. '|' ..
-            (KIND[one.Kind] or one.Kind or '') .. '||' ..
+            kind_cell(one) .. '||' ..
             number(one.Quantity) .. '}}'
     end
     for _, said in ipairs(hand) do
@@ -281,7 +369,7 @@ function p.summary(internal, name)
     local rows = mw.ext.cargo.query('ItemSourceData',
         'Kind,Reference,SourceName,Page,Chance',
         { where = 'Item="' .. internal .. '"', orderBy = 'Ordering', limit = '500' })
-    local hand = written(name or '')
+    local hand, removed = written(name or '')
     local out, seen = {}, {}
     local function put(text)
         if text ~= '' and text ~= '&mdash;' and not seen[text] then
@@ -300,7 +388,8 @@ function p.summary(internal, name)
         end
         -- A written rate turns an impossible row back into a source; without
         -- one there is nothing to name here either.
-        if impossible(row) and not (mine ~= nil and measured(mine.Chance) ~= '') then
+        if removed_by(row, removed) then -- an editor removed it
+        elseif impossible(row) and not (mine ~= nil and measured(mine.Chance) ~= '') then
             mine = nil -- and the written row, if any, is drawn on its own below
         elseif mine ~= nil then
             seen[mine] = true
@@ -361,18 +450,24 @@ function p.bulk(wanted)
         read[row.Item] = read[row.Item] or {}
         table.insert(read[row.Item], row)
     end
+    local cut = {}
     for _, row in ipairs(mw.ext.cargo.query('WrittenSourceData',
-        'Item,Source,Link,SpecialText,Category,EventRules,Chance,Quantity',
+        'Item,Source,Link,SpecialText,Category,EventRules,Chance,Quantity,Remove',
         { where = 'Item IN (' .. table.concat(names, ',') .. ')', limit = '5000' })) do
         if (row.Source or '') ~= '' and not mw.ustring.find(row.Source, '{{{', 1, true) then
-            hand[row.Item] = hand[row.Item] or {}
-            table.insert(hand[row.Item], row)
+            local into = (row.Remove or '0') == '1' and cut or hand
+            into[row.Item] = into[row.Item] or {}
+            table.insert(into[row.Item], row)
         end
     end
 
     local said, known, seasonal, dungeon, rate = {}, {}, {}, {}, {}
     for _, one in ipairs(wanted) do
-        local mine, theirs = read[one.internal] or {}, hand[one.name] or {}
+        local theirs, removed = hand[one.name] or {}, cut[one.name] or {}
+        local mine = {}
+        for _, row in ipairs(read[one.internal] or {}) do
+            if not removed_by(row, removed) then mine[#mine + 1] = row end
+        end
         -- An event source says so three ways, and any of them counts: the
         -- category an editor picked, the page it links, and the flag for a
         -- drop that only happens while an event runs.
@@ -510,15 +605,25 @@ function p.render(frame)
     -- rate. A chanceless drop goes in the other table, where the Type column
     -- says Drop and no rate is claimed.
     local name = one.Name or mw.title.getCurrentTitle().subpageText
-    local hand = written(name)
+    local hand, removed = written(name)
     local seen = {}
+    local cut = 0
 
     local dropped, rest = {}, {}
     for _, row in ipairs(rows) do
+        -- A bubble's Type links its cauldron: the row's page less its heading.
+        if row.Kind == 'Bubble' and (row.Page or '') ~= '' then
+            row.TypePage = mw.ustring.match(row.Page, '^[^#]+')
+        end
+        -- A source an editor removed is not drawn at all.
+        if removed_by(row, removed) then
+            cut = cut + 1
+            row = nil
+        end
         -- A written source replaces the read one describing the same thing: it
         -- links the section that explains it and names the exact node.
         local mine = nil
-        for _, said in ipairs(hand) do
+        for _, said in ipairs(row ~= nil and hand or {}) do
             if same_source(row.SourceName or '',
                            (said.Source or '') .. ' ' .. (said.SpecialText or '')) then
                 mine = said
@@ -535,6 +640,7 @@ function p.render(frame)
                 WaitsOn = row.WaitsOn,
                 RanIn = row.RanIn,
                 Gone = row.Gone,
+                TypePage = row.TypePage,
                 Chance = measured(mine.Chance) ~= '' and mine.Chance or row.Chance,
                 Quantity = (mine.Quantity or '') ~= '' and mine.Quantity
                     or row.Quantity,
@@ -544,18 +650,21 @@ function p.render(frame)
         end
         -- Tested after the written row is applied, so a written rate keeps
         -- the row.
-        if impossible(row) then -- nothing to draw
+        if row == nil or impossible(row) then -- nothing to draw
         elseif measured(row.Chance) ~= '' then
             dropped[#dropped + 1] = row
         else
             rest[#rest + 1] = row
         end
     end
+    -- Categories are added to articles only.
+    local category = (cut > 0 and mw.title.getCurrentTitle().namespace == 0)
+        and ('[[Category:' .. REMOVED_CATEGORY .. ']]') or ''
     if #dropped == 0 and #rest == 0 and #hand == 0 then
         -- Not `Unobtainable`. Nothing the bot reads gives this item out and no
         -- editor has written a source down either, which is a narrower claim
         -- than the wiki's.
-        return "''No source recorded.''"
+        return "''No source recorded.''" .. category
     end
     local spare = {}
     for _, said in ipairs(hand) do
@@ -564,7 +673,7 @@ function p.render(frame)
     -- Wrapped so the infobox's Source row has somewhere to send a reader when
     -- there are more sources than a line can hold.
     return frame:preprocess('<div id="' .. ANCHOR .. '">\n' ..
-                            sources(dropped, rest, spare, name) .. '\n</div>')
+                            sources(dropped, rest, spare, name) .. '\n</div>') .. category
 end
 
 return p

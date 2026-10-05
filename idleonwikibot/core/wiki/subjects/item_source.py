@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import string
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
@@ -132,6 +133,61 @@ def _condition(source: Source, condition: str) -> str:
     return f"([[{npc}#{title}|{npc}]])"
 
 
+#: The kinds named by an offer title the game writes in capitals.
+SHOP_TITLED = frozenset({SourceKind.GemShop, SourceKind.LimitedSpecial})
+
+#: Where a bubble's cauldron page lives: ``Alchemy/<cauldron>``.
+CAULDRON_PAGE = "Alchemy/{cauldron}"
+
+
+def _words(text: str) -> set[str]:
+    """A label's words, lowercased, punctuation dropped."""
+    return {"".join(c for c in word if c.isalnum()) for word in text.lower().split()} - {""}
+
+
+def _capitalised(text: str) -> str:
+    """The game's capitals as a title: ``JUST ONE, PLEASE`` is ``Just One, Please``."""
+    return string.capwords(text)
+
+
+def _presented(source: Source, item: str, one: Any, said: dict[str, Any]) -> None:
+    """Apply the wiki's naming to one row, in place.
+
+    - **A Gem Shop or Limited Special row keeps its offer title only where the
+      title says more than the item's name.** The game writes every offer in
+      capitals, and many Limited Specials are titled with the item's own name;
+      such a title is dropped, and a kept one is capitalised as a title.
+      The module draws the shop's link before it.
+    - **A Liquid Shop purchase's title** is capitalised the same way.
+    - **A bubble links its cauldron's page at its own heading**:
+      ``Alchemy/Kazam Cauldron#Level_Up_Gift``, the heading being the bubble's
+      name capitalised. The bubble's reference is its cauldron.
+    - **A drop the game leaves unnamed** takes the name and page
+      `overrides/wiki/source_names.toml` gives its reference.
+    """
+    name = str(one.name or "")
+    if one.kind in SHOP_TITLED:
+        title = _capitalised(name)
+        mine, theirs = _words(title), _words(source.item_name(item))
+        said["name"] = "" if not mine or mine <= theirs or theirs <= mine else title
+    elif one.kind == SourceKind.LiquidShop:
+        said["name"] = _capitalised(name)
+    elif one.kind == SourceKind.Bubble and one.reference:
+        heading = _capitalised(name)
+        said["name"] = heading
+        said["page"] = CAULDRON_PAGE.format(cauldron=one.reference) + "#" + heading.replace(" ", "_")
+    elif one.kind == SourceKind.Drop and one.reference in _unnamed_sources():
+        said["name"], said["page"] = _unnamed_sources()[one.reference]
+
+
+def _unnamed_sources() -> dict[str, tuple[str, str]]:
+    """`overrides/wiki/source_names.toml`: a drop reference to its name and page."""
+    return {
+        str(one["reference"]): (str(one["name"]), str(one["page"]))
+        for one in load("source_names").get("source", [])
+    }
+
+
 #: Kinds the bot works out but does not publish. A `Code` source names the
 #: handler that granted the item, which reads as `Killing a monster` at best and
 #: as nothing at all on a third of them.
@@ -187,6 +243,7 @@ def item_source_data(source: Source, version: str) -> DataPage:
             if skill and not said.get("page"):
                 said["page"] = skill[0]
             said["condition"] = _condition(source, one.condition)
+            _presented(source, item, one, said)
             # The editions or periods a time-limited source ran in, and whether
             # the current build no longer gives the item that way.
             said["when"] = ", ".join(one.when)
