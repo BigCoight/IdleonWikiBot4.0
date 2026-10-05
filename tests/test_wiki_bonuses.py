@@ -166,7 +166,7 @@ def test_a_dungeon_table_holds_the_dungeons_own_passives_and_rng_items(page: dic
 
 
 def test_a_text_pattern_takes_the_slots_entry_and_writes_the_games_blank_as_nothing() -> None:
-    row = {"passives": [{"effect": "Max HP", "stat": "_"}, {"effect": "Crit Chance", "stat": "%"}]}
-    pattern = "+{#a}{passives[].stat} {passives[].effect}"
+    row = {"passives": [{"effect": "Max HP", "unit": "_"}, {"effect": "Crit Chance", "unit": "%"}]}
+    pattern = "+{#a}{passives[].unit} {passives[].effect}"
     assert _filled(pattern, row, 0, 0) == "+{ Max HP"
     assert _filled(pattern, row, 0, 1) == "+{% Crit Chance"

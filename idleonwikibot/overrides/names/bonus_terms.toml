@@ -557,10 +557,10 @@ evidence = "Holes(\"MonumentROGbonuses\", 0, 0) in Mining Efficiency: monument 0
 [[source]]
 table = "DungeonStats"
 repository = "DungeonPassiveRepo"
-match = "passives[].levelUpText"
+match = "passives[].statKey"
 text = "passives[].effect"
 where = "source=Dungeon"
-evidence = "DungeonCalc(\"BonusCalcs\",0) writes DungeonStatsA[DungPassiveStats[e][5]] for the 8 passives at level DungUpg[1][e], and BonusCalcs sets DungeonStats[k] = DungeonStatsA[k]+DungeonStatsB[k]+DungeonStatsC[k]. Column 5 is the key the formula reads (maxHp, critChance, DropRarity); the export names it levelUpText."
+evidence = "DungeonCalc(\"BonusCalcs\",0) writes DungeonStatsA[DungPassiveStats[e][5]] for the 8 passives at level DungUpg[1][e], and BonusCalcs sets DungeonStats[k] = DungeonStatsA[k]+DungeonStatsB[k]+DungeonStatsC[k]. Column 5 is the key the formula reads (maxHp, critChance, DropRarity); the export names it statKey."
 
 [[source]]
 table = "DungeonStats"

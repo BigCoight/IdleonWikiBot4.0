@@ -584,7 +584,7 @@ repository = "DungeonPassiveRepo"
 system = "Passive Stats"
 page = "Dungeons"
 name = "{passives[].effect}"
-text = "+{#a}{passives[].stat} {passives[].effect}"
+text = "+{#a}{passives[].unit} {passives[].effect}"
 curve = "passives[].scaling"
 family = "World 1"
 
