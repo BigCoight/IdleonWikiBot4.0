@@ -133,6 +133,14 @@ def page_context(roots: Roots, label: str, section: str | None, repo: str | None
         section = opened.labels.section
     if not section:
         raise KeyError("Name a section or a repository")
+    read_by = sorted(one.__name__ for one in all_repositories() if section in one.sections)
+    if opened is None and len(read_by) == 1:
+        # One repository reads the section: open it, so a save edits it rather
+        # than writing a second repository over the same table.
+        try:
+            opened = open_repository(by_name(read_by[0]))
+        except ValueError:
+            pass
     rows = section_data(roots, label, section)
     found = section_evidence(roots, label, section)
     if opened is not None:
@@ -156,6 +164,7 @@ def page_context(roots: Roots, label: str, section: str | None, repo: str | None
         "label": label,
         "section": section,
         "mode": "existing" if opened else "new",
+        "read_by": read_by,
         "labels": labels.as_json(),
         "evidence": asdict(found),
         "rows": [[evidence.text(cell) for cell in row] for row in rows[:ROWS_SHOWN]],

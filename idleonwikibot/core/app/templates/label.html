@@ -77,8 +77,10 @@ function exportedNames() {
 
 function renderNotice() {
   if (!EXISTING) {
-    document.getElementById("notice").innerHTML =
-      `<div class="note"><p>No repository reads <code>${esc(CTX.section)}</code>. Saving writes a model, a repository and a test.</p></div>`;
+    const readers = CTX.read_by || [];
+    document.getElementById("notice").innerHTML = readers.length
+      ? `<div class="note"><p><code>${esc(CTX.section)}</code> is already read by ${readers.map(r => `<a href="/label?version=${encodeURIComponent(CTX.label)}&repo=${encodeURIComponent(r)}">${esc(r)}</a>`).join(", ")}. Open one to edit it; saving here writes another repository beside them.</p></div>`
+      : `<div class="note"><p>No repository reads <code>${esc(CTX.section)}</code>. Saving writes a model, a repository and a test.</p></div>`;
     return;
   }
   const build = CTX.generated_build
