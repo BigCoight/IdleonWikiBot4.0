@@ -64,10 +64,13 @@ class Subject:
     Attributes a subclass may set:
         name: The wiki's name for it, the module's (``ZenithMarket``); the class name by default.
         notes: Its notes page; ``Data:<Name, spaced> Notes`` by default.
+        on_request: Built only when a run names its page (``--only``): a page
+            read from builds a checkout may not hold.
     """
 
     name: ClassVar[str] = ""
     notes: ClassVar[str] = ""
+    on_request: ClassVar[bool] = False
 
     def __init__(self, source: Source, version: str) -> None:
         self.source = source

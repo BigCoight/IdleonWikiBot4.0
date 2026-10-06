@@ -1439,7 +1439,7 @@ end
 
 -- The #invoke's options that are not a filter on a field.
 local RESERVED = { caption = true, style = true, collapsed = true, columns = true, level = true, id = true,
-    class = true, from = true, to = true }
+    class = true, from = true, to = true, also = true }
 
 -- Whether a row passes the #invoke's filters: <field>=<value>, by the value as
 -- text; and, where the table names a range field, from= and to= by number. A
@@ -1588,6 +1588,28 @@ local function drawDeclared(frame, args, name, declared, only)
     -- one that draws nothing is left out, and a note's argument of the same name
     -- replaces it. A level box inside a template's box loses its category, so
     -- the gadget's is added once.
+    -- A table that asks to be left out where the call keeps no row draws nothing.
+    if declared.skip_empty then
+        local any = false
+        for _, row in ipairs(source) do
+            if keep(row, filters) then any = true break end
+        end
+        if not any then return '' end
+    end
+    -- The text form: each row its columns' text, a paragraph each.
+    if declared.form == 'text' then
+        local lines = {}
+        for _, row in ipairs(source) do
+            if keep(row, filters) then
+                current = { notes = notes, name = name, key = noteKey(row) }
+                local text = {}
+                for _, column in ipairs(declared.columns) do text[#text + 1] = drawPart(column, row, nil, true) or '' end
+                lines[#lines + 1] = table.concat(text)
+            end
+        end
+        current = {}
+        return frame:preprocess(table.concat(lines, '\n\n'))
+    end
     if declared.template then
         local lines = {}
         for _, row in ipairs(source) do
@@ -1729,10 +1751,10 @@ local function drawDeclared(frame, args, name, declared, only)
         local form = declared.footer_form or 'italic'
         footer = form == 'small' and ('<small>' .. footer .. '</small>') or
             (form == 'lines' and footer or ("''" .. footer .. "''"))
-        drawn = drawn .. '\n' .. frame:preprocess(footer)
+        drawn = drawn .. (declared.around_sep or '\n') .. frame:preprocess(footer)
     end
     local intro = around(declared.intro)
-    if intro then drawn = frame:preprocess(intro) .. '\n' .. drawn end
+    if intro then drawn = frame:preprocess(intro) .. (declared.around_sep or '\n') .. drawn end
     if declared.atLevel then
         local box = declared.atLevel
         local outputs = {}
@@ -1766,7 +1788,7 @@ end
 --- is one table per value, in the rows' order: tabs in a tabber, titled;
 --- sections each under a heading, with an intro line left out where its
 --- fields are empty.
-function p.table(frame)
+local function drawCalled(frame)
     local args = frame.args
     local subject, name = mw.text.trim(args[1] or ''), mw.text.trim(args[2] or '')
     local data = mw.loadJsonData('Module:' .. subject .. '/data.json')
@@ -1817,6 +1839,34 @@ function p.table(frame)
     end
     if declared.tabs then return frame:extensionTag('tabber', table.concat(out, '\n|-|\n')) end
     return table.concat(out, split.sep or '\n\n')
+end
+
+function p.table(frame)
+    local drawn = drawCalled(frame)
+    local args = frame.args
+    local subject, name = mw.text.trim(args[1] or ''), mw.text.trim(args[2] or '')
+    local data = mw.loadJsonData('Module:' .. subject .. '/data.json')
+    local declared = data._tables and data._tables[name]
+    if not (declared and declared.after_tables) then return drawn end
+    -- Related tables, drawn after this one with the call's own arguments, each
+    -- only where it draws something: also= names which (no for none).
+    local wanted
+    if args.also and args.also ~= '' then
+        wanted = {}
+        for one in mw.text.gsplit(args.also, ',', true) do wanted[mw.text.trim(one)] = true end
+    end
+    local out = {}
+    if drawn ~= '' then out[1] = drawn end
+    for _, related in ipairs(declared.after_tables) do
+        if not wanted or wanted[related] then
+            local copied = {}
+            for key, value in pairs(args) do copied[key] = value end
+            copied[2], copied.also = related, nil
+            local more = drawCalled(frame:newChild { title = frame:getTitle(), args = copied })
+            if more ~= '' then out[#out + 1] = more end
+        end
+    end
+    return table.concat(out, '\n\n')
 end
 
 return p

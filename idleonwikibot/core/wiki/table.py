@@ -133,7 +133,8 @@ class Table:
         filters: Fields an article may keep rows by (``tab=family``), published
             beside the columns' own.
         notes: Its notes; the subject's notes page by default, False for none.
-        form: ``table``, ``upgrade`` or ``numbers`` where the content chooses wrongly.
+        form: ``table``, ``upgrade`` or ``numbers`` where the content chooses wrongly;
+            ``text`` for paragraphs, each row its columns' text.
         collapsible, collapsed, sortable: The table folds, starts folded, sorts.
         max_level, min_level: Fields bounding a row's level box.
         level: False draws no level boxes.
@@ -151,6 +152,12 @@ class Table:
             headings (``Tabs``, ``Sections``): one call, several tables.
         template: Each row drawn as a call of this template (an infobox), its
             columns the named arguments by id, in place of a table.
+        after_tables: The subject's tables drawn after this one with the same
+            call's arguments, each where it draws something (a box's spawns);
+            the call's ``also=`` names which, ``no`` for none.
+        skip_empty: Draw nothing where the call keeps no row.
+        around_sep: What stands between the table and its intro or footer
+            (a line break; a blank line for paragraphs of their own).
         at_level: A box over the table computing each output at a typed N.
         page_input: A number box over the table its cost formulas read (``promotion``).
         intro, footer: Wikitext drawn before or after the table: text, the
@@ -192,6 +199,9 @@ class Table:
     tabs: Tabs | None = None
     sections: Sections | None = None
     template: str | None = None
+    after_tables: Sequence[str] = ()
+    skip_empty: bool = False
+    around_sep: str | None = None
     at_level: AtLevel | None = None
     page_input: PageInput | None = None
     intro: str | Callable[[Sequence[Any]], str] | None = None
@@ -210,7 +220,7 @@ class Table:
     PASSED: ClassVar[tuple[str, ...]] = (
         "form", "collapsible", "collapsed", "sortable", "max_level", "min_level", "level", "digits", "footer_form",
         "range",
-        "classes", "class_name", "filters", "caption_anchor", "template",
+        "classes", "class_name", "filters", "caption_anchor", "template", "after_tables", "skip_empty", "around_sep",
         "placeholder", "title", "per_row", "head", "across", "wide", "style", "attrs",
     )
 

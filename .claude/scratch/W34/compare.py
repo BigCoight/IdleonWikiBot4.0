@@ -32,12 +32,19 @@ def main() -> None:
     name = sys.argv[1]
     subject = next(one for one in discover(package) if one.__name__ == name)
     module_name = sys.argv[2] if len(sys.argv) > 2 and not sys.argv[2].startswith("--") else subject.wiki_name()
+    # --payload=<method>:<file>: the subject's <method> returns that JSON (a page
+    # built from builds this checkout does not hold, compared on its live data).
+    for one in sys.argv[2:]:
+        if one.startswith("--payload="):
+            method, _, file = one[len("--payload="):].partition(":")
+            live = json.loads(Path(file).read_text(encoding="utf-8"))
+            setattr(subject, method, lambda self, live=live: live)
     built = subject(Source.for_version(Version("1.22", SECTIONS)), "1.22")
     payload = built.payload()
     w = Wiki(DEFAULT_API)
     module = Path("wiki/Module_GameTable.lua").read_text(encoding="utf-8")
     load = "local data = mw.loadJsonData('Module:' .. subject .. '/data.json')"
-    assert module.count(load) == 1
+    assert module.count(load) >= 1
     demo = json.dumps(payload, ensure_ascii=False)
     assert "]====]" not in demo
     wiki_name = subject.wiki_name()

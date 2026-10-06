@@ -11,3 +11,9 @@ GameTable, data as the bot builds it now). Calls not listed are byte-identical.
     "Nautilus Shoes / Pants / Torso / Helmet"); the live module drew none,
     since a list read through mw.loadJsonData cannot be joined with
     table.concat (7 shops).
+- Wind Walker, Worship, Breeding, Dungeon, Dungeon Items, Portal Requirements,
+  Card Pack, Limited Specials, Anvil (tab), Trapping: none.
+- Events (54 of 55 the same, compared on the live data page; not published in
+  this batch): Summer Break 2023's Beach Oyster says where it cannot be opened
+  in full ("in the Colosseum or in The Rift"); the live module dropped the
+  second place, its list being read through mw.loadJsonData.

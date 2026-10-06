@@ -73,7 +73,6 @@ from idleonwikibot.subjects import (
     worlds,
 )
 from idleonwikibot.subjects.caverns import page as caverns_page
-from idleonwikibot.subjects.events import page as events_page
 from idleonwikibot.subjects.spelunking import page as spelunking_page
 
 #: What a page this project may send has to be called. The wiki's own
@@ -143,7 +142,6 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     alchemy.alchemy_data,
     area.area_data,
     worlds.worlds_data,
-    events_page.events_data,
     enemy.enemy_data,
     boss.boss_data,
     gaming.gaming_data,
@@ -153,13 +151,9 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
 )
 
 
-#: Builders run only when a run asks for their page by name (``--only``).
-#: `Module:Events/data.json` reads each edition from its own build, and the
-#: pre-1.00 builds are extracted in W20's worktree, not in `main`'s
-#: `generated/sections` (the maintainer, 2026-10-03: skip it unless requested).
-ON_REQUEST: dict[Callable[[Source, str], DataPage], str] = {
-    events_page.events_data: "Module:Events/data.json",
-}
+#: Builders run only when a run asks for their page by name (``--only``); a
+#: declared subject says so itself (``on_request``).
+ON_REQUEST: dict[Callable[[Source, str], DataPage], str] = {}
 
 
 def declared() -> list[type[Subject]]:
@@ -176,8 +170,8 @@ def pages(source: Source, version: str, only: str | None = None) -> list[DataPag
     anything new about should not appear in a diff.
 
     Args:
-        only: The text ``--only`` names, or None. A builder in `ON_REQUEST` runs
-            only when this text is in its page's title.
+        only: The text ``--only`` names, or None. A builder in `ON_REQUEST`, or a
+            subject built on request, runs only when this text is in its page's title.
     """
     wanted = (only or "").lower()
     built = [
@@ -185,4 +179,5 @@ def pages(source: Source, version: str, only: str | None = None) -> list[DataPag
         for build in BUILDERS
         if build not in ON_REQUEST or (wanted and wanted in ON_REQUEST[build].lower())
     ]
-    return built + [subject(source, version).page() for subject in declared()]
+    return built + [subject(source, version).page() for subject in declared()
+                    if not subject.on_request or (wanted and wanted in subject.title().lower())]
