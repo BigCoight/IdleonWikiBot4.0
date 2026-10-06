@@ -10,32 +10,16 @@ map leaves these fonts out.
 
 from __future__ import annotations
 
-from tree_sitter import Node
+from typing import Any
 
-from idleonwikibot.core.extract.code_literals import literal, matches
-from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import Block, Fact, Record
+from idleonwikibot.facts.shapes.holes import Int
+from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.models.base import Model
 
 
-def read_language_fonts(root: Node, source: bytes) -> Record:
-    """``{"fonts": [...]}``, every number the block asks ``getFont`` for, sorted.
-
-    Raises:
-        FactNotFound: If the block asks for no font by a number literal.
-    """
-    fonts: set[int] = set()
-    for one in matches(
-        root,
-        "(call_expression function: (member_expression property: (property_identifier) @get)"
-        ' arguments: (arguments . (number) @font .) (#eq? @get "getFont"))',
-    ):
-        value = literal(one["font"], source)
-        if isinstance(value, bool) or not isinstance(value, (int, float)):
-            raise FactNotFound("LANGUAGEfont asks getFont for something other than a number")
-        fonts.add(int(value))
-    if not fonts:
-        raise FactNotFound("LANGUAGEfont asks getFont for no font by number")
-    return {"fonts": sorted(fonts)}
+def _record(holes: dict[str, Any]) -> Record:
+    return {"fonts": sorted(set(holes["font"]))}
 
 
 class LanguageFontsRecord(Model):
@@ -48,6 +32,6 @@ LANGUAGE_FONTS = Fact(
     name="language_fonts",
     at=Block("LANGUAGEfont"),
     about="the fonts the game writes a translated text in",
-    read=read_language_fonts,
+    read=Pieces(pieces=(Each("$_.getFont($font)"),), holes={"font": Int(0, 100_000)}, record=_record),
     gives=LanguageFontsRecord,
 )
