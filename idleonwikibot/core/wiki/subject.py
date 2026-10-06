@@ -211,11 +211,16 @@ class Subject:
             part.publish(read, row, out)
         return out
 
-    def pictures(self) -> list[str]:
-        """Every file a declared picture names, on every row, in order and once each."""
+    def pictures(self, optional: bool = False) -> list[str]:
+        """Every file a declared picture names, on every row, in order and once each.
+
+        ``optional`` lists instead the files of pictures drawn only where they
+        exist (``if_exists``), which a missing file does not stop.
+        """
         found: dict[str, None] = {}
         for name, table in self.tables().items():
-            fields = {part.field for part in _every_part(table.parts()) if isinstance(part, Picture) and part.field}
+            fields = {part.field for part in _every_part(table.parts()) if isinstance(part, Picture) and part.field
+                      and bool(part.settings.get("if_exists")) == optional}
             for row in self.declare(name, table)["rows"]:
                 _collect(row, fields, found)
         return list(found)

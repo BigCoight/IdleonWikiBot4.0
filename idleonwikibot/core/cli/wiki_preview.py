@@ -111,6 +111,8 @@ def run_wiki_preview(args: argparse.Namespace) -> int:
             for name in missing:
                 print(f"  File:{name}")
             return 1
+        for name in wiki.missing_files(built.pictures(optional=True)):
+            print(f"  not on the wiki, drawn only once uploaded: File:{name}")
         broken = built.notes_problems(wiki.read)
         if broken:
             print(f"STOPPED: {len(broken)} note(s) break the notes rule; move each value into the data:")

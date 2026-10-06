@@ -1117,6 +1117,11 @@ end
 
 function KINDS.picture(value, part, row)
     if not value or value == '' then return '' end
+    -- A picture the wiki may not have yet is drawn only where its file exists.
+    if part.if_exists then
+        local file = mw.title.makeTitle('File', value)
+        if not (file and file.file and file.file.exists) then return '' end
+    end
     local link = option(part.link, row)
     local params = option(part.params, row)
     local out = '[[File:' .. value .. (params and ('|' .. params) or '') ..

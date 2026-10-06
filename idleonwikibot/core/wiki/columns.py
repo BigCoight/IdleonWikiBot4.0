@@ -114,10 +114,13 @@ class Picture(Part):
         name: A field drawn after the picture, as text.
         sep: What sits between the picture and the name (a space).
         name_link: Link the name to its page.
+        if_exists: Draw it only where its file is on the wiki, checked as the
+            page renders: for a picture the wiki has not got and the game's
+            files cannot supply. The commands report such a file without stopping.
     """
 
     kind = "picture"
-    options = ("size", "link", "name", "sep", "name_link", "params")
+    options = ("size", "link", "name", "sep", "name_link", "params", "if_exists")
 
     def __init__(self, head: str | None = None, file: str | Callable[[Any], str] = "", **kw: Any) -> None:
         if not file:

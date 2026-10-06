@@ -117,3 +117,16 @@ chosen on.
 26. **Prose around a table is an intro or footer line**: table options
     `intro=` and `footer=` (text, or a subject method of the rows) drawn as
     wikitext and preprocessed; the words and numbers are written in Python.
+27. **Batch 2's second part goes straight to live** (Minigames, Weekly
+    Battles, Button, Guilds, Coral Reef, The Rift), with Minehead's finish.
+    Modules with kept Lua are cut to their kept functions, each saying why;
+    the others become pointers.
+28. **A picture may be drawn only where its file exists** (`if_exists=True`,
+    checked at render as The Rift's bonuses did), for a picture the wiki has
+    not got and the game's files cannot supply; the commands report such a
+    file without stopping.
+29. **Of the notes read as data, only Coral Kid's King Doot line is in the
+    game's code**; it stays a note argument for the wiki-wide notes task to
+    move. The others (Button's bonus names and corrected task text, the coral
+    names, The Rift's link targets and line, Weekly Battles' "also" lines) are
+    the wiki's and stay note arguments.

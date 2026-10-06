@@ -80,7 +80,8 @@ class TheRift(Subject):
         "bonus_rows", key="name", caption="List of Bonuses", class_name="mw-collapsible wikitable",
         columns=[
             col.number("Unlock Level", "opens_at", id="level", format="%d"),
-            col.picture("Icon", file="Rift Bonus {bonus}.png", id="icon", link=False),
+            # The wiki's icons are its own crops, one of them not drawn yet.
+            col.picture("Icon", file="Rift Bonus {bonus}.png", id="icon", link=False, if_exists=True),
             col.link("Bonus", "name", id="bonus", to=Noted("link")),
             col.text("Description", "description", empty="", under=[col.plain(noted=Noted("after"))]),
         ],
