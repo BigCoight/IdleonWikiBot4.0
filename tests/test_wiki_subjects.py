@@ -4,8 +4,8 @@
    modules, no module builds two pages, and every page builder is listed in
    `data_pages.BUILDERS` or is a `Subject` class, found by discovery.
 2. Wiki code reads game data through repositories: no module under
-   ``core/wiki/`` calls ``.section(...)``, whether on a `Version` or a
-   repository.
+   ``core/wiki/`` or ``subjects/`` calls ``.section(...)``, whether on a
+   `Version` or a repository.
 
 Both are read from the source, so they hold without a build extracted.
 """
@@ -17,8 +17,9 @@ from pathlib import Path
 
 from idleonwikibot.core.wiki import data_pages
 
-WIKI = Path(__file__).resolve().parents[1] / "idleonwikibot" / "core" / "wiki"
-PACKAGE = "idleonwikibot.core.wiki"
+PACKAGE_ROOT = Path(__file__).resolve().parents[1] / "idleonwikibot"
+WIKI = PACKAGE_ROOT / "core" / "wiki"
+SUBJECTS = PACKAGE_ROOT / "subjects"
 
 #: The one generic page builder: `Subject.page`, which titles a declared
 #: subject's page by its class. The declared subjects are checked by name below.
@@ -28,16 +29,17 @@ GENERIC = WIKI / "subject.py"
 def _module(path: Path) -> str:
     # A package's own builder (`subjects/royal_armory/__init__.py`) is named for
     # the package, as its function's `__module__` is.
-    parts = path.relative_to(WIKI).with_suffix("").parts
+    parts = path.relative_to(PACKAGE_ROOT.parent).with_suffix("").parts
     if parts[-1] == "__init__":
         parts = parts[:-1]
-    return ".".join((PACKAGE, *parts))
+    return ".".join(parts)
 
 
 def _sources() -> list[tuple[Path, ast.Module]]:
     return [
         (path, ast.parse(path.read_text(encoding="utf-8")))
-        for path in sorted(WIKI.rglob("*.py"))
+        for root in (WIKI, SUBJECTS)
+        for path in sorted(root.rglob("*.py"))
     ]
 
 
@@ -99,14 +101,14 @@ def test_every_page_builder_is_listed() -> None:
 def test_page_builders_live_under_subjects() -> None:
     outside = [
         module for module, _title in _all_pages()
-        if not module.startswith(f"{PACKAGE}.subjects.")
+        if not module.startswith("idleonwikibot.subjects.")
     ]
-    assert outside == [], f"pages built outside core/wiki/subjects/: {outside}"
+    assert outside == [], f"pages built outside subjects/: {outside}"
 
 
 def test_no_wiki_module_reads_a_raw_section() -> None:
     raw = [
-        f"{path.relative_to(WIKI)}:{call.lineno}"
+        f"{path.relative_to(PACKAGE_ROOT)}:{call.lineno}"
         for path, tree in _sources()
         for call in ast.walk(tree)
         if isinstance(call, ast.Call)

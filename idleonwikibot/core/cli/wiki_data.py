@@ -32,8 +32,8 @@ from idleonwikibot.core.cli.common import add_archive_root, add_common, fail
 from idleonwikibot.core.cli.resolve import NotExtracted, sections_for
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.core.wiki import data_pages, glyphs
+from idleonwikibot.core.wiki.data_page import DataPage
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.shared import DataPage
 from idleonwikibot.repos.version import Version
 
 #: Where the owned pages are written, beside the rendered ones.

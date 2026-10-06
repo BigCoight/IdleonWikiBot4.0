@@ -15,6 +15,7 @@ from __future__ import annotations
 from collections.abc import Callable, Mapping, Sequence
 from typing import Any
 
+from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.part import (
     Field,
     Part,
@@ -25,7 +26,6 @@ from idleonwikibot.core.wiki.part import (
     named_in,
     said,
 )
-from idleonwikibot.core.wiki.subjects.shared import fitted_curve
 
 
 class Plain(Part):

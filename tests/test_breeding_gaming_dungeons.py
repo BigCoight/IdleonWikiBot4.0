@@ -13,10 +13,10 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.breeding_tables import mobs, upgrades
-from idleonwikibot.core.wiki.subjects.dungeons import dungeons_data
-from idleonwikibot.core.wiki.subjects.gaming import palette, superbit_text, superbits
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects.breeding_tables import mobs, upgrades
+from idleonwikibot.subjects.dungeons import dungeons_data
+from idleonwikibot.subjects.gaming import palette, superbit_text, superbits
 
 
 @pytest.fixture(scope="module")

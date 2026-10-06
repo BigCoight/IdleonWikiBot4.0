@@ -32,10 +32,11 @@ from __future__ import annotations
 
 from collections.abc import Callable, Sequence
 
-from idleonwikibot.core.wiki import subjects as subjects_package
+from idleonwikibot import subjects as subjects_package
+from idleonwikibot.core.wiki.data_page import JSON_MODEL, DataPage
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, discover
-from idleonwikibot.core.wiki.subjects import (
+from idleonwikibot.subjects import (
     alchemy,
     anvil,
     arcade,
@@ -121,10 +122,9 @@ from idleonwikibot.core.wiki.subjects import (
     worlds,
     worship,
 )
-from idleonwikibot.core.wiki.subjects.caverns import page as caverns_page
-from idleonwikibot.core.wiki.subjects.events import page as events_page
-from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, DataPage
-from idleonwikibot.core.wiki.subjects.spelunking import page as spelunking_page
+from idleonwikibot.subjects.caverns import page as caverns_page
+from idleonwikibot.subjects.events import page as events_page
+from idleonwikibot.subjects.spelunking import page as spelunking_page
 
 #: What a page this project may send has to be called. The wiki's own
 #: convention for a Lua module's data, and the check below leans on it.

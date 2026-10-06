@@ -12,8 +12,8 @@ import re
 from collections.abc import Callable
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.item import item_data
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects.item import item_data
 
 #: A number followed directly by a letter: a value glued to its words.
 GLUED = re.compile(r"^-?[\d.]+[A-Za-z]")

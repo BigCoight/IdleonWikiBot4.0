@@ -19,10 +19,10 @@ from idleonwikibot.core.extract.jelly_rules import read_jelly_rules
 from idleonwikibot.core.extract.jelly_screen import read_jelly_screen
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import jelly_operator
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world7.jelly_cell_repo import SHAPES, JellyCellRepo
 from idleonwikibot.repos.world7.jelly_obstruction_repo import NAMES, JellyObstructionRepo
+from idleonwikibot.subjects import jelly_operator
 
 JO = "q._customBlock_JellyOperation"
 DNSM = 'a.engine.getGameAttribute("DNSM")'

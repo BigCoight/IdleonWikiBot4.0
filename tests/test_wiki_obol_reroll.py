@@ -7,8 +7,8 @@ import math
 from collections.abc import Callable
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import obols
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects import obols
 
 
 def test_reroll_chances_by_shape(extracted: Callable[[str], Version]) -> None:

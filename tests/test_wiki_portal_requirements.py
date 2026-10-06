@@ -7,8 +7,8 @@ from collections.abc import Callable
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import portal_requirements
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects import portal_requirements
 
 
 def test_the_portal_requirements_page_is_listed_once() -> None:

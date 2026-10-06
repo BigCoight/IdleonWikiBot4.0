@@ -11,9 +11,9 @@ import pytest
 from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.caverns import layers, villagers
-from idleonwikibot.core.wiki.subjects.caverns.page import caverns_data
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects.caverns import layers, villagers
+from idleonwikibot.subjects.caverns.page import caverns_data
 
 
 def _exp(villager: int, reaching: int) -> int:

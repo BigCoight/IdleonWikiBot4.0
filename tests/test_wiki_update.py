@@ -7,7 +7,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki import update_checks
 from idleonwikibot.core.wiki.client import Revision
-from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, DataPage
+from idleonwikibot.core.wiki.data_page import JSON_MODEL, DataPage
 from idleonwikibot.core.wiki.update_plan import State, classify
 
 TITLE = "Module:Thing/data.json"

@@ -15,9 +15,9 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.upgrade_vault_rules import read_vault_rules
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import upgrade_vault
 from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects import upgrade_vault
 
 LV = 'c.asNumber(a.engine.getGameAttribute("UpgVault")[Math.round(t)])'
 UV = 'c.asNumber(a.engine.getGameAttribute("CustomLists").h.UpgradeVault[0|t][5])'

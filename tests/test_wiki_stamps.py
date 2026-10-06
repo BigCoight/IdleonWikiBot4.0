@@ -9,8 +9,8 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.stamps import CATEGORIES, stamps_data
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects.stamps import CATEGORIES, stamps_data
 
 
 @pytest.fixture(scope="module")

@@ -20,7 +20,7 @@ sys.path.insert(0, ".")
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki  # noqa: E402
 from idleonwikibot.core.wiki.source import Source  # noqa: E402
 from idleonwikibot.core.wiki.subject import discover  # noqa: E402
-from idleonwikibot.core.wiki import subjects as package  # noqa: E402
+from idleonwikibot import subjects as package  # noqa: E402
 from idleonwikibot.repos.version import Version  # noqa: E402
 
 HERE = Path(__file__).parent

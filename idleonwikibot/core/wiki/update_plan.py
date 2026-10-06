@@ -19,7 +19,7 @@ from enum import Enum
 from typing import Any
 
 from idleonwikibot.core.wiki.client import Revision
-from idleonwikibot.core.wiki.subjects.shared import DataPage
+from idleonwikibot.core.wiki.data_page import DataPage
 
 
 class State(Enum):

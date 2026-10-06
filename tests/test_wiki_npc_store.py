@@ -16,7 +16,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 WIKI = ROOT / "wiki"
-SUBJECTS = ROOT / "idleonwikibot" / "core" / "wiki" / "subjects"
+SUBJECTS = ROOT / "idleonwikibot" / "subjects"
 
 #: Builder, the subject file holding it, the module that stores its rows, and
 #: the template it calls.

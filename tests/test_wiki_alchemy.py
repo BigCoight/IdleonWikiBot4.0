@@ -7,8 +7,8 @@ from collections.abc import Callable
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import alchemy
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects import alchemy
 
 
 def test_the_page_is_listed_once() -> None:
@@ -65,7 +65,7 @@ def test_build_122_gives_each_bubble_its_curve_and_settles_its_dollar(
 
 
 def test_a_scaling_with_no_notation_has_no_curve() -> None:
-    from idleonwikibot.core.wiki.subjects.shared import scaling_curve
+    from idleonwikibot.core.wiki.curves import scaling_curve
 
     assert scaling_curve("addDECAY", 4, 0) == {"kind": "addDecay", "per": 4}
     # `add` with an x2 grows by a rising amount each level, which the notation

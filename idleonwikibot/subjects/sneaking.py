@@ -1,0 +1,266 @@
+"""``Module:Sneaking/data.json``: Sneaking's floors, twins, upgrades, Jade Emporium and items.
+
+- **Floors** (`SneakingFloorRepo`, `SneakingMasteryLootRepo`,
+  `SneakingMasteryScalingRepo`): each floor's door, detection constant, coin and
+  experience gain, its loot, the loot a Sneak Mastery rank adds to it, and the
+  rule a rank rescales each figure by (``scaling``).
+- **Twins** (`SneakingTwinRepo`): the floor each character's twin starts on and
+  the untie count it needs.
+- **Upgrades** (`SneakingUpgradeRepo`): the Ninja Knowledge upgrades, their text,
+  amount per level and cost, and the cost of a level as a formula on ``L`` in the
+  calculator gadget's language (``costFormula``): the game's ``JadeUpgCost``
+  before the player's discounts, ``K × base × growth^L``, where ``K`` is
+  ``10^⌊2 × (t − 15)⌋`` past position 16, ``10^45`` at position 0 and 1 elsewhere.
+- **Emporium** (`JadeEmporiumOrderRepo`, `JadeEmporiumUpgradeRepo`): the Jade Emporium's
+  upgrades in the order the Emporium shows them, placeholders left out.
+- **Items** (`SneakingItemRepo`): helmets, weapons and gloves, charms, gemstones,
+  symbols (with the multiplier each puts on a slot's chance) and pristine charms, each with the floors that drop it and the chance on each; a
+  drop a mastery rank adds carries the rank, and the class it needs on the
+  account where it needs one.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+from typing import Any
+
+from idleonwikibot.core.wiki.cost_formula import geometric
+from idleonwikibot.core.wiki.curves import fitted_curve
+from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.models.types import GameText
+from idleonwikibot.models.world6.sneaking_item import (
+    SneakingCharm,
+    SneakingGemstone,
+    SneakingHandItem,
+    SneakingHat,
+    SneakingItem,
+    SneakingPristineCharm,
+    SneakingSymbol,
+)
+from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.world6.jade_emporium_order_repo import JadeEmporiumOrderRepo
+from idleonwikibot.repos.world6.jade_emporium_upgrade_repo import JadeEmporiumUpgradeRepo
+from idleonwikibot.repos.world6.sneaking_floor_repo import SneakingFloorRepo
+from idleonwikibot.repos.world6.sneaking_item_repo import SneakingItemRepo
+from idleonwikibot.repos.world6.sneaking_mastery_loot_repo import SneakingMasteryLootRepo
+from idleonwikibot.repos.world6.sneaking_mastery_scaling_repo import (
+    SneakingMasteryScalingRepo,
+)
+from idleonwikibot.repos.world6.sneaking_rules_repo import SneakingRulesRepo
+from idleonwikibot.repos.world6.sneaking_twin_repo import SneakingTwinRepo
+from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
+
+#: The data page's key for each floor figure.
+FIGURE_KEYS = {
+    "door_hp": "doorHp",
+    "detection": "detection",
+    "coins": "coins",
+    "exp": "exp",
+}
+
+
+def said(text: object) -> str:
+    """The game's text with its underscores made spaces."""
+    raw = text.raw if isinstance(text, GameText) else str(text)
+    return raw.replace("_", " ")
+
+
+def _kind(item: SneakingItem | None) -> str:
+    """The item's kind, as the tables group items."""
+    return item.kind.value if item is not None else ""
+
+
+def _drops(source: Source) -> dict[str, list[dict[str, Any]]]:
+    """Each item id's floors (numbered from 1, as the game shows them) and chances."""
+    out: dict[str, list[dict[str, Any]]] = {}
+    for _key, floor in source.repo(SneakingFloorRepo).items():
+        for loot in floor.loot:
+            out.setdefault(loot.item, []).append(
+                {"floor": floor.floor + 1, "chance": loot.chance}
+            )
+    for key, one in source.repo(SneakingMasteryLootRepo).items():
+        drop: dict[str, Any] = {
+            "floor": one.floor + 1,
+            "chance": one.chance,
+            "rank": one.rank,
+        }
+        if one.class_name is not None:
+            drop["className"] = said(one.class_name).title()
+        out.setdefault(key, []).append(drop)
+    return out
+
+
+def _floors(source: Source, gear: dict[str, SneakingItem]) -> list[dict[str, Any]]:
+    """Each floor's figures, its loot, and the loot a mastery rank adds, in the game's order."""
+    added: dict[int, list[dict[str, Any]]] = {}
+    for key, one in source.repo(SneakingMasteryLootRepo).items():
+        entry: dict[str, Any] = {
+            "id": key,
+            "name": said(one.item_name or key),
+            "kind": _kind(gear.get(key)),
+            "rank": one.rank,
+        }
+        if one.class_name is not None:
+            entry["className"] = said(one.class_name).title()
+        added.setdefault(one.floor, []).append(entry)
+    return [
+        {
+            "floor": floor.floor + 1,
+            "doorHp": floor.door_hp,
+            "detection": floor.detection,
+            "coins": floor.coins,
+            "exp": floor.exp,
+            "loot": [
+                {
+                    "id": loot.item,
+                    "name": said(loot.item_name or loot.item),
+                    "kind": _kind(gear.get(loot.item)),
+                }
+                for loot in floor.loot
+            ],
+            "mastery": added.get(floor.floor, []),
+        }
+        for _key, floor in source.repo(SneakingFloorRepo).items()
+    ]
+
+
+#: The `RANDOlist` entry holding the gemstones' labels.
+GEM_LABELS = "ninja_upgrade_bonus_desc"
+
+#: ``JadeUpgCost``'s price step for the positions it prices higher.
+FIRST_STEP, LATE_FROM = 1e45, 16
+
+
+def cost_formula(position: int, base: float, growth: float) -> str:
+    """The cost of the upgrade at ``position``'s next level at level ``L``: ``JadeUpgCost``."""
+    if position > LATE_FROM:
+        step = 10.0 ** math.floor(2 * (position - 15))
+    elif position == 0:
+        step = FIRST_STEP
+    else:
+        step = 1.0
+    return geometric(step * base, growth)
+
+def sneaking_data(source: Source, version: str) -> DataPage:
+    """Sneaking's floors, twins, upgrades, Jade Emporium and items."""
+    drops = _drops(source)
+    jade = {
+        said(one.name): said(one.bonus)
+        for _key, one in source.repo(JadeEmporiumUpgradeRepo).items()
+    }
+    items = source.repo(SneakingItemRepo).items()
+    gear = dict(items)
+    rules = source.repo(SneakingRulesRepo).by_key.get("sneaking")
+    # The gemstones' labels, in the gemstones' order, as the collection draws them.
+    rando = source.repo(RandoListRepo).by_key.get(GEM_LABELS)
+    labels = list(rando.elements) if rando is not None else []
+    payload = {
+        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
+        "floors": _floors(source, gear),
+        # Floor i's figure at rank r: factor * value * list[base] ** r, in floor
+        # order and in place; then the first floor is set to `first`.
+        "scaling": {
+            FIGURE_KEYS[str(one.figure)]: {
+                "factor": one.factor,
+                "base": one.base,
+                "first": one.first_floor,
+            }
+            for one in source.repo(SneakingMasteryScalingRepo).as_list
+            if one.figure in FIGURE_KEYS
+        },
+        "twins": [
+            {"slot": one.slot, "startFloor": one.start_floor, "untie": one.untie_required}
+            for _key, one in source.repo(SneakingTwinRepo).items()
+        ],
+        "upgrades": [
+            {
+                "name": said(one.name),
+                "text": said(one.bonus),
+                "perLevel": one.bonus_per_level,
+                "costBase": one.cost_base,
+                "costExponent": one.cost_exponent,
+                "costFormula": cost_formula(position, float(one.cost_base), float(one.cost_exponent)),
+            }
+            for position, (_key, one) in enumerate(source.repo(SneakingUpgradeRepo).items())
+        ],
+        "emporium": [
+            {
+                "name": said(slot.upgrade),
+                "text": jade.get(said(slot.upgrade), ""),
+                "price": slot.price,
+            }
+            for slot in source.repo(JadeEmporiumOrderRepo).as_list
+            if slot.upgrade is not None
+        ],
+        "hats": [
+            {"id": key, "name": said(one.name), "drops": drops.get(key, [])}
+            for key, one in items
+            if isinstance(one, SneakingHat)
+        ],
+        "hands": [
+            {
+                "id": key,
+                "name": said(one.name),
+                "hand": one.hand_kind,
+                "base": one.base_value,
+                "drops": drops.get(key, []),
+            }
+            for key, one in items
+            if isinstance(one, SneakingHandItem)
+        ],
+        "charms": [
+            {
+                "id": key,
+                "name": said(one.name),
+                "text": said(one.bonus),
+                "base": one.base_value,
+                "growth": one.growth,
+                # From level 0 to its limit, by the game's ItemStat.
+                "low": min(one.base_value, one.growth) if rules else None,
+                "high": 2 * one.growth if rules else None,
+                **({"curve": drawn} if one.bonus_curve is not None
+                   and (drawn := fitted_curve(one.bonus_curve)) is not None else {}),
+                "drops": drops.get(key, []),
+            }
+            for key, one in items
+            if isinstance(one, SneakingCharm)
+        ],
+        "gems": [
+            {
+                "id": key,
+                "name": said(one.name),
+                "base": one.base_value,
+                "scale": one.scale,
+                "half": rules.gem_half if rules else None,
+                **({"curve": {**drawn, "counter": "gem"}}
+                   if one.bonus_curve is not None and (drawn := fitted_curve(one.bonus_curve)) is not None else {}),
+                "text": said(labels[at]) if at < len(labels) else None,
+                "drops": drops.get(key, []),
+            }
+            for at, (key, one) in enumerate((k, o) for k, o in items if isinstance(o, SneakingGemstone))
+        ],
+        "symbols": [
+            # The model keeps the column as the game writes it (a string); the chance is a number.
+            {"id": key, "name": said(one.name), "chance": float(one.chance_multiplier)}
+            for key, one in items
+            if isinstance(one, SneakingSymbol)
+        ],
+        "pristine": [
+            {
+                "id": key,
+                "name": said(one.name),
+                "text": said(one.bonus),
+                "value": one.bonus_value,
+            }
+            for key, one in items
+            if isinstance(one, SneakingPristineCharm)
+        ],
+    }
+    return DataPage(
+        title="Module:Sneaking/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="Sneaking-data.json",
+    )

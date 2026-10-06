@@ -8,8 +8,8 @@ from typing import Any
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import event_shop
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects import event_shop
 
 
 def _page(extracted: Callable[[str], Version]) -> str:

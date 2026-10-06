@@ -8,8 +8,8 @@ from typing import Any
 
 from idleonwikibot.core.wiki import cost_formula
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import dungeon, dungeons, farming, gaming
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects import dungeon, dungeons, farming, gaming
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:

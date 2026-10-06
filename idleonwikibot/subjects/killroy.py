@@ -1,0 +1,152 @@
+"""``Module:Killroy/data.json``: Killroy's Skull Shop, room upgrades and Killroy Prime.
+
+- **Shop** (`KillroySkullShopRepo`): each offer's tier and what opens it, its
+  price, the game's text, the items it drops with their shares, and its bonus:
+  the range the shop prints it over, the curve of the printed figure, and each
+  function that uses it with what it takes. **A reader that applies another
+  figure than the shop prints is published as the game has it**, with the
+  figure it does apply; the page states both.
+- **Rooms** (`KillroyRoomUpgradeRepo`): each upgrade's name, picture, the runs
+  that unlock it, its formula with a key to its symbols, and its numbers.
+- **Prime** (`KillroyPrimeRepo`): the kills that reach each percent of Killroy
+  Prime's damage bonus, and the percent damage takes of it.
+"""
+
+from __future__ import annotations
+
+import json
+from typing import Any
+
+from idleonwikibot.core.wiki.cost_formula import check
+from idleonwikibot.core.wiki.curves import figure, whole
+from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.models.misc.killroy_skull_shop_offer import (
+    KillroyShopBonus,
+    KillroySkullShopOffer,
+)
+from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.misc.killroy_prime_repo import KillroyPrimeRepo
+from idleonwikibot.repos.misc.killroy_room_upgrade_repo import KillroyRoomUpgradeRepo
+from idleonwikibot.repos.misc.killroy_skull_shop_repo import KillroySkullShopRepo
+
+#: Decimal places a worked figure is kept to: ``100 * 0.29`` is ``28.999999999999996``.
+PLACES = 9
+
+
+def said(text: object) -> str:
+    """The game's text as it reads: underscores as spaces, its two lines as one."""
+    raw = text.raw if isinstance(text, GameText) else str(text)
+    return " ".join(raw.replace("_", " ").replace("|", " ").split())
+
+
+def curve(bonus: KillroyShopBonus) -> str:
+    """The printed figure's curve in ``L``, the purchases: ``1 + 1.3 · L / (200 + L)``."""
+    base, gain = bonus.base / bonus.divisor, bonus.gain / bonus.divisor
+    lead = f"{figure(base)} + " if base else ""
+    scale = "" if gain == 1 else f"{figure(gain)} · "
+    return f"{lead}{scale}L / ({figure(bonus.half)} + L)"
+
+
+def shop_bonus(bonus: KillroyShopBonus) -> dict[str, Any]:
+    return {
+        "mark": bonus.mark,
+        "unit": bonus.unit,
+        "from": bonus.base / bonus.divisor,
+        "to": bonus.cap / bonus.divisor,
+        "curve": curve(bonus),
+        "rounding": bonus.rounding,
+        "text": said(bonus.text) if bonus.text else None,
+        "firstLine": said(bonus.first_line) if bonus.first_line else None,
+        "textFrom": bonus.text_from,
+        "purchaseChance": bonus.purchase_chance,
+        "rollWhileBelow": bonus.roll_while_below,
+        "examplePurchases": bonus.example_purchases,
+        "exampleShown": bonus.example_shown,
+        "disagrees": bonus.disagrees,
+        "readers": [
+            {
+                "place": one.place,
+                "term": one.term,
+                "sum": one.sum,
+                "reading": str(one.reading),
+                "applied": one.example_applied,
+                "capApplied": one.cap_applied,
+            }
+            for one in bonus.readers
+        ],
+    }
+
+
+def offer_row(source: Source, offer: KillroySkullShopOffer) -> dict[str, Any]:
+    return {
+        "offer": offer.offer,
+        "tier": offer.tier,
+        "unlockedBy": offer.unlocked_by,
+        "unlockedAt": offer.unlocked_at,
+        "price": offer.price,
+        "text": said(offer.description),
+        "quantity": offer.quantity,
+        "rewards": [{"item": source.item_name(one.item), "share": one.share} for one in offer.rewards],
+        "bonus": shop_bonus(offer.bonus) if offer.bonus else None,
+    }
+
+
+def shop(source: Source) -> list[dict[str, Any]]:
+    return [offer_row(source, one) for one in source.repo(KillroySkullShopRepo).as_list]
+
+
+def rooms(source: Source) -> list[dict[str, Any]]:
+    return [
+        {
+            "position": one.position,
+            "slot": one.slot,
+            "name": one.name,
+            "picture": one.picture,
+            "runs": one.runs_to_unlock,
+            "kind": one.kind,
+            "formula": one.formula,
+            "terms": [
+                {"symbol": term.symbol, "means": term.means, "runAt": term.run_at} for term in one.terms
+            ],
+            "needsLevel": one.needs_level,
+            "atLevelOne": one.at_level_one,
+            "perLevel": one.per_level,
+            "capLevel": one.cap_level,
+            "drops": [{"item": source.item_name(drop.item), "share": drop.share} for drop in one.drops],
+            "cycle": [source.item_name(item) for item in one.item_cycle],
+            "offered": one.offered,
+        }
+        for one in source.repo(KillroyRoomUpgradeRepo).as_list
+    ]
+
+
+def prime(source: Source) -> list[dict[str, Any]]:
+    return [
+        {"percent": one.percent, "kills": one.kills_required, "damage": whole(round(one.damage_percent, PLACES))}
+        for one in source.repo(KillroyPrimeRepo).as_list
+    ]
+
+
+#: Killroy Prime's percent at ``L`` total kills (the game's ``KillroyDMG``), and the
+#: damage it adds, which counts the percent up to 200.
+PRIME_FORMULA = check("floor(pow(L, 0.4))")
+PRIME_DAMAGE_FORMULA = check("min(2, floor(pow(L, 0.4)) / 100)")
+
+
+def killroy_data(source: Source, version: str) -> DataPage:
+    """Killroy's Skull Shop, room upgrades and Killroy Prime."""
+    payload = {
+        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
+        "shop": shop(source),
+        "rooms": rooms(source),
+        "prime": prime(source),
+        "primeFormula": PRIME_FORMULA,
+        "primeDamageFormula": PRIME_DAMAGE_FORMULA,
+    }
+    return DataPage(
+        title="Module:Killroy/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="Killroy-data.json",
+    )

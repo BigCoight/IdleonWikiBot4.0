@@ -8,9 +8,9 @@ from typing import Any
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import classes, mechanics, set_bonuses
-from idleonwikibot.core.wiki.subjects.divinity import Divinity
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects import classes, mechanics, set_bonuses
+from idleonwikibot.subjects.divinity import Divinity
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:

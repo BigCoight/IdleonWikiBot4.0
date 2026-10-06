@@ -16,40 +16,6 @@ import pytest
 
 from idleonwikibot.core.wiki import cost_formula
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import (
-    arcade,
-    atom_collider,
-    boss,
-    breeding_tables,
-    bubba,
-    clamworks,
-    classes,
-    cooking,
-    coral_reef,
-    dungeon_items,
-    farming,
-    gaming,
-    gemshop,
-    grimoire,
-    jelly_operator,
-    killroy,
-    minehead,
-    minigames,
-    orion,
-    poppy,
-    post_office,
-    royal_armory,
-    sneaking,
-    sushi_station,
-    tesseract,
-    tome,
-    upgrade_vault,
-    windwalker,
-    zenith_market,
-)
-from idleonwikibot.core.wiki.subjects.caverns import camp as caverns_camp
-from idleonwikibot.core.wiki.subjects.caverns import workshop as caverns_workshop
-from idleonwikibot.core.wiki.subjects.spelunking import shop as spelunking_shop
 from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import (
     FACT,
     RULE,
@@ -104,6 +70,40 @@ from idleonwikibot.repos.world7.spelunking.spelunking_upgrade_repo import (
 from idleonwikibot.repos.world7.sushi_station_upgrade_repo import SushiStationUpgradeRepo
 from idleonwikibot.repos.world7.zenith_market_cost_repo import ZenithMarketCostRepo
 from idleonwikibot.repos.world7.zenith_market_upgrade_repo import ZenithMarketUpgradeRepo
+from idleonwikibot.subjects import (
+    arcade,
+    atom_collider,
+    boss,
+    breeding_tables,
+    bubba,
+    clamworks,
+    classes,
+    cooking,
+    coral_reef,
+    dungeon_items,
+    farming,
+    gaming,
+    gemshop,
+    grimoire,
+    jelly_operator,
+    killroy,
+    minehead,
+    minigames,
+    orion,
+    poppy,
+    post_office,
+    royal_armory,
+    sneaking,
+    sushi_station,
+    tesseract,
+    tome,
+    upgrade_vault,
+    windwalker,
+    zenith_market,
+)
+from idleonwikibot.subjects.caverns import camp as caverns_camp
+from idleonwikibot.subjects.caverns import workshop as caverns_workshop
+from idleonwikibot.subjects.spelunking import shop as spelunking_shop
 
 SUMMONING_FACT = "summoning_cost_rules"
 VAULT_RULE = "VaultUpgCost"

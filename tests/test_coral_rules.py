@@ -15,8 +15,8 @@ from idleonwikibot.core.extract.coral_rules import read_coral_rules
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import coral_reef
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects import coral_reef
 
 LV = 'c.asNumber(a.engine.getGameAttribute("OptionsListAccount")[Math.round(427+t)])'
 SPEND = 'a.engine.getGameAttribute("Divinity")[24]'

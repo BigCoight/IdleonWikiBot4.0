@@ -11,7 +11,9 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.bonuses import (
+from idleonwikibot.models.misc.stat_bonus import StatBonusPlace
+from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects.bonuses import (
     System,
     _Bonus,
     _cased,
@@ -23,8 +25,6 @@ from idleonwikibot.core.wiki.subjects.bonuses import (
     bonuses_data,
     place_label,
 )
-from idleonwikibot.models.misc.stat_bonus import StatBonusPlace
-from idleonwikibot.repos.version import Version
 
 MODULE = Path(__file__).parents[1] / "wiki" / "Module_Bonuses.lua"
 
@@ -103,7 +103,7 @@ def test_the_page_stays_under_the_wikis_page_size(page: dict[str, Any]) -> None:
 
 
 def test_a_picture_is_named_the_way_the_wiki_names_its_files() -> None:
-    from idleonwikibot.core.wiki.subjects.bonuses import picture_name
+    from idleonwikibot.subjects.bonuses import picture_name
 
     vault = System("VaultUpgradeRepo", "Upgrade Vault", picture="Upgrade Vault {name}.png")
     armory = System("ArmoryUpgradeRepo", "Royal Armory", picture="Royal Armory Upgrade {#n}.png")
@@ -116,7 +116,7 @@ def test_a_picture_is_named_the_way_the_wiki_names_its_files() -> None:
 
 def test_a_picture_the_wiki_does_not_hold_is_not_named(page: dict[str, Any]) -> None:
     # A file the wiki lacks would draw a red file link on every list holding it.
-    from idleonwikibot.core.wiki.subjects.bonuses import wiki_pictures
+    from idleonwikibot.subjects.bonuses import wiki_pictures
 
     held = wiki_pictures()
     assert all(one["picture"] in held for one in page["bonuses"].values() if "picture" in one)

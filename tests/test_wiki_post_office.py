@@ -8,8 +8,8 @@ from typing import Any
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import post_office
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects import post_office
 
 
 def test_the_page_is_listed_once() -> None:

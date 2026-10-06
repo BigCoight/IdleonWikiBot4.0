@@ -7,14 +7,14 @@ from collections.abc import Callable
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import (
+from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects import (
     clamworks,
     mechanics,
     skilling,
     star_signs,
 )
-from idleonwikibot.core.wiki.subjects.research import Research
-from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects.research import Research
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:

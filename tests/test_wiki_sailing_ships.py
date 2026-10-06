@@ -11,10 +11,10 @@ import pytest
 
 from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.wiki import data_pages
-from idleonwikibot.core.wiki.subjects import sailing
 from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
 from idleonwikibot.repos.world5.sailing_captain_bonus_repo import SailingCaptainBonusRepo
 from idleonwikibot.repos.world5.sailing_island_repo import SailingIslandRepo
+from idleonwikibot.subjects import sailing
 
 #: The treasure each ship slot pays in, as the article's table headers show them.
 LOOT_TYPES = [0, 0, 0, 0, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 30]

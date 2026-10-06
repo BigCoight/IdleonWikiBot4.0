@@ -14,10 +14,10 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import royal_armory
-from idleonwikibot.core.wiki.subjects.royal_armory.fills import without_saved
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world7.armory_fills_repo import ONLY, ArmoryFillsRepo
+from idleonwikibot.subjects import royal_armory
+from idleonwikibot.subjects.royal_armory.fills import without_saved
 
 
 @pytest.fixture(scope="module")

@@ -15,9 +15,9 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.zenith_market_cost import read_zenith_market_cost
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.zenith_market import ZenithMarket
 from idleonwikibot.models.world7.zenith_market_cost import ZenithMarketCost
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects.zenith_market import ZenithMarket
 
 LV = 'c.asNumber(a.engine.getGameAttribute("Spelunk")[45][0|t])'
 ROW = 'c.asNumber(a.engine.getGameAttribute("CustomLists").h.ZenithMarket[0|t][{}])'

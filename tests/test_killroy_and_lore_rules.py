@@ -20,8 +20,6 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.lore_page_read import read_lore_page_read
 from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import killroy
-from idleonwikibot.core.wiki.subjects.spelunking.tables import spelunking_chapter_rows
 from idleonwikibot.models.enums.bonus_reading import BonusReading
 from idleonwikibot.repos.misc.killroy_room_upgrade_repo import KillroyRoomUpgradeRepo
 from idleonwikibot.repos.misc.killroy_skull_shop_repo import KillroySkullShopRepo
@@ -30,6 +28,8 @@ from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world7.spelunking.spelunking_chapter_repo import (
     SpelunkingChapterRepo,
 )
+from idleonwikibot.subjects import killroy
+from idleonwikibot.subjects.spelunking.tables import spelunking_chapter_rows
 
 GA = "a.engine.getGameAttribute"
 OLA = f'{GA}("OptionsListAccount")'

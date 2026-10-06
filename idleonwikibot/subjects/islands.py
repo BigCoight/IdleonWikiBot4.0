@@ -1,0 +1,38 @@
+"""``Module:Islands/data.json``: Island Expeditions' unlock costs and Shimmer Island's challenges.
+
+- **Islands** (`IslandExpeditionRepo`): each island's name and its cost, by the
+  islands unlocked before it.
+- **Shimmer challenges** (`ShimmerChallengeRepo`): each challenge, the score
+  that earns the shimmers it starts at, and the score that earns the most.
+"""
+
+from __future__ import annotations
+
+import json
+
+from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.repos.world2.island_expedition_repo import IslandExpeditionRepo
+from idleonwikibot.repos.world2.shimmer_challenge_repo import ShimmerChallengeRepo
+
+
+def islands_data(source: Source, version: str) -> DataPage:
+    """Each island's unlock costs, and the Shimmer challenges."""
+    payload = {
+        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
+        "islands": [
+            {"name": str(one.name).replace("_", " ").title() + " Island", "costs": list(one.costs)}
+            for one in source.repo(IslandExpeditionRepo).as_list
+        ],
+        "shimmer": [
+            {"challenge": str(one.challenge).replace("_", " "), "threshold": one.threshold,
+             "shimmers": one.shimmers_at_threshold, "most": one.most_shimmers, "scoreForMost": one.score_for_most}
+            for one in source.repo(ShimmerChallengeRepo).as_list
+        ],
+    }
+    return DataPage(
+        title="Module:Islands/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="Islands-data.json",
+    )

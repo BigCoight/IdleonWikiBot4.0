@@ -37,10 +37,10 @@ from types import ModuleType
 from typing import Any, ClassVar
 
 from idleonwikibot.core.wiki.columns import Picture
+from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.notes import audit, note_calls
 from idleonwikibot.core.wiki.part import Part, Reader, UnknownField, said
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.table import AtLevel, Board, Group, LevelBox, Notes, Table
 
 

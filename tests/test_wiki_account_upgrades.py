@@ -9,18 +9,18 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import (
+from idleonwikibot.repos.arcade.arcade_grant_repo import ArcadeGrantRepo
+from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
+from idleonwikibot.repos.version import Version
+from idleonwikibot.repos.weeklyboss.weekly_shop_pick_repo import WeeklyShopPickRepo
+from idleonwikibot.repos.world3.guild_giftbox_repo import GuildGiftboxRepo
+from idleonwikibot.subjects import (
     arcade,
     guilds,
     tome,
     upgrade_vault,
     weekly_battles,
 )
-from idleonwikibot.repos.arcade.arcade_grant_repo import ArcadeGrantRepo
-from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
-from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.weeklyboss.weekly_shop_pick_repo import WeeklyShopPickRepo
-from idleonwikibot.repos.world3.guild_giftbox_repo import GuildGiftboxRepo
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:

@@ -11,14 +11,14 @@ import pytest
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import (
+from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects import (
     atom_collider,
     construction,
     salt_lick,
     trapping,
     worship,
 )
-from idleonwikibot.repos.version import Version
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:

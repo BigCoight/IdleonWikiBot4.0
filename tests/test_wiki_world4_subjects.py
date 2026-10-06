@@ -10,8 +10,8 @@ import pytest
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import breeding, cooking, laboratory, the_rift
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects import breeding, cooking, laboratory, the_rift
 
 BUILDERS = [
     cooking.cooking_data,

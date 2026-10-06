@@ -20,7 +20,7 @@ from idleonwikibot.core.cli.resolve import add_version, resolve
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.core.wiki import world_maps
 from idleonwikibot.core.wiki.files import ImageIndex
-from idleonwikibot.core.wiki.subjects.area import PICTURE
+from idleonwikibot.subjects.area import PICTURE
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:

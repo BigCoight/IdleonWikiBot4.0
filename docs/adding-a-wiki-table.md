@@ -59,7 +59,7 @@ class Divinity(Subject):
 - The class name is the wiki module's: `Divinity` publishes
   `Module:Divinity/data.json`. `name = "..."` sets it otherwise.
 - **A subject is found, not listed**: a `Subject` class in a module under
-  `idleonwikibot/core/wiki/subjects/` is published.
+  `idleonwikibot/subjects/` is published.
 - `Table(<repository>, key=...)` draws the repository's rows, one per key, in
   its order. `rows="<method>"` names a method of the subject returning the rows
   instead, for rows filtered, joined or ordered.

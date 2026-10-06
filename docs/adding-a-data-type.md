@@ -9,6 +9,7 @@ already turned the game bundle into JSON, so you never touch JavaScript.
 idleonwikibot/
   models/       <- one model per file: a row, validated
   repos/        <- one repository per file: a table
+  subjects/     <- one wiki page per file, made from repositories
   overrides/    <- anything a human worked out, as TOML
   core/         <- the machinery. You do not need to open this.
   reports/      what the tools write for you to read

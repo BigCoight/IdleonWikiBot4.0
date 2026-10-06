@@ -14,10 +14,10 @@ import pytest
 
 from idleonwikibot.core.cli import new_subject, wiki_preview
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.divinity import Divinity
 from idleonwikibot.models.types import Count, DisplayText
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world5.divinity_style_repo import DivinityStyleRepo
+from idleonwikibot.subjects.divinity import Divinity
 
 
 def test_a_draft_has_a_column_per_field_with_row_0_beside_it(extracted: Callable[[str], Version]) -> None:

@@ -15,8 +15,6 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import birthday_card, royal_guardian
-from idleonwikibot.core.wiki.subjects.royal_armory import royal_armory_rows
 from idleonwikibot.repos.item.birthday_card_repo import BirthdayCardRepo
 from idleonwikibot.repos.item.statue_flair_repo import StatueFlairRepo
 from idleonwikibot.repos.version import Version
@@ -25,6 +23,8 @@ from idleonwikibot.repos.world7.orblet_market_price_repo import OrbletMarketPric
 from idleonwikibot.repos.world7.outpost_command_rank_repo import OutpostCommandRankRepo
 from idleonwikibot.repos.world7.royal_outpost_repo import RoyalOutpostRepo
 from idleonwikibot.repos.world7.royal_statue_repo import RoyalStatueRepo
+from idleonwikibot.subjects import birthday_card, royal_guardian
+from idleonwikibot.subjects.royal_armory import royal_armory_rows
 
 
 def test_royal_statues_are_named_from_their_pictures_and_priced_by_their_rule(

@@ -10,8 +10,8 @@ import pytest
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import card_pack, gemshop
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects import card_pack, gemshop
 
 
 def test_the_page_is_listed_once() -> None:

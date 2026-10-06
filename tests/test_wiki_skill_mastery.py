@@ -9,13 +9,13 @@ from typing import Any
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import skill_mastery
 from idleonwikibot.repos.misc.sneaking_mastery_repo import SneakingMasteryRepo
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world4.rift_construct_mastery_repo import (
     RiftConstructMasteryRepo,
 )
 from idleonwikibot.repos.world4.rift_skill_mastery_repo import RiftSkillMasteryRepo
+from idleonwikibot.subjects import skill_mastery
 
 
 class _Repo:

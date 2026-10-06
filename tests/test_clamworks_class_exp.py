@@ -15,8 +15,8 @@ from idleonwikibot.core.extract.clamworks_class_exp import read_clamworks_class_
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import clamworks
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects import clamworks
 
 WON = 'c.asNumber(a.engine.getGameAttribute("OptionsListAccount")[464])'
 

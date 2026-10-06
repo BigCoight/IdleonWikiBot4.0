@@ -7,8 +7,8 @@ from collections.abc import Callable
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import random_events
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects import random_events
 
 
 def test_the_random_events_page_is_listed_once() -> None:
@@ -24,7 +24,7 @@ def test_each_event_carries_its_unique_drops(extracted: Callable[[str], Version]
 
 
 def test_the_big_fish_sells_seven_pieces_of_advice(extracted: Callable[[str], Version]) -> None:
-    from idleonwikibot.core.wiki.subjects import big_fish
+    from idleonwikibot.subjects import big_fish
 
     assert data_pages.BUILDERS.count(big_fish.big_fish_data) == 1
     page = json.loads(big_fish.big_fish_data(Source.for_version(extracted("1.22")), "1.22").text)

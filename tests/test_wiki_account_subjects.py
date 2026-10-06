@@ -10,7 +10,8 @@ import pytest
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import (
+from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects import (
     bonus_ballot,
     equinox,
     grimoire,
@@ -20,7 +21,6 @@ from idleonwikibot.core.wiki.subjects import (
     upgrade_vault,
     weekly_battles,
 )
-from idleonwikibot.repos.version import Version
 
 BUILDERS = [
     bonus_ballot.bonus_ballot_data,

@@ -1,0 +1,109 @@
+"""``Module:Item/data.json``: every item, the spine the other item tables join to."""
+
+from __future__ import annotations
+
+import json
+from typing import Any
+
+from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.item import misc_2_shown
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.subjects.shared import item_field, name_key
+
+#: The scalar fields an item's kind-specific block can hold, in the order the
+#: declaration lists them. **Only scalars**: Cargo has no nesting, so the seven
+#: blocks that are objects -- `cardData`, `stampData`, `statueData`,
+#: `fishingToolkit`, `goldenFoodData`, `trapBox`, and the set on the item itself
+#: -- become tables of their own rather than forty more mostly-empty columns.
+#:
+#: `dropChance`, `itemId` and `bonus` are absent for the same reason one level
+#: down: each is carried by kinds that have a table, so each belongs to that
+#: table. `bonus` is the one that shows why -- it is on stamps and statues and
+#: nothing else, so a column here would hold two different quantities under one
+#: name.
+ITEM_FIELDS: tuple[str, ...] = (
+    "Type",
+    "typeGen",
+    "kind",
+    "craftCategory",
+    "description",
+    "sellPrice",
+    "itemClass",
+    "level",
+    "levelReqToCraft",
+    "levelReqToEquip",
+    "weaponPower",
+    "defence",
+    "strength",
+    "agility",
+    "wisdom",
+    "luck",
+    "speed",
+    "reach",
+    "upgradeSlotsLeft",
+    "maxCharge",
+    "skill",
+    "skillPower",
+    "family",
+    "rarity",
+    "tier",
+    "order",
+    "misc1",
+    "misc2",
+)
+
+
+def item_data(source: Source, version: str) -> DataPage:
+    """Every item the game defines, as the spine the other item tables join to.
+
+    **`name` is asked of the renderer, not read off the row.** What the wiki
+    calls a thing is the renderer's answer -- `Goldfish (Dungeon)` for the
+    dungeon copy where the game says `Goldfish` for both -- and a page taking
+    the repository's instead would print the game's name beside another page
+    printing the wiki's.
+
+    **`nameKey` is the title with apostrophes removed**, and it is what a query
+    matches on. 24 item names carry one, and an apostrophe in a Cargo query is
+    not a mismatch but a failure: Cargo strips backslashes before building SQL,
+    so it cannot be escaped and it ends the string. Checked across all 2,461
+    items, no two names share a key.
+
+    **Empty fields are left out of the row.** Every item carries the seven
+    fields its kind shares with every other, and beyond that the blocks differ
+    -- a helmet has fourteen more, a description item one. Writing all of them
+    on every row costs about 290 KB of a 2 MB page limit for nothing, since a
+    missing field and an empty one say the same thing to the module.
+    """
+    items = source.repo(ItemRepo)
+    rows: list[dict[str, Any]] = []
+    for key, one in items.items():
+        name = source.item_name(key)
+        row: dict[str, Any] = {
+            "internalName": key,
+            "name": name,
+            "nameKey": name_key(name),
+        }
+        if one.slab_order is not None:
+            row["slabOrder"] = int(one.slab_order)
+        held = one.specific.model_dump(by_alias=True) if one.specific else {}
+        if "misc2" in held:
+            held["misc2"] = misc_2_shown(held["misc2"], held.get("secondBonusRolled"))
+        for field in ITEM_FIELDS:
+            row.update(item_field(field, held.get(field)))
+        rows.append(row)
+    payload = {
+        "_generated": {
+            "by": "IdleonWikiBot",
+            "from": version,
+            "notice": NOTICE,
+            "items": len(rows),
+        },
+        "items": rows,
+    }
+    return DataPage(
+        title="Module:Item/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="Item-data.json",
+    )

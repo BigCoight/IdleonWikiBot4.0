@@ -12,11 +12,11 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.farming import farming_data
 from idleonwikibot.models.world6.farming_crop import FarmingCrop
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world6.farming_crop_repo import FarmingCropRepo
 from idleonwikibot.repos.world6.farming_event_sticker_repo import FarmingEventStickerRepo
+from idleonwikibot.subjects.farming import farming_data
 
 
 @pytest.fixture(scope="module")

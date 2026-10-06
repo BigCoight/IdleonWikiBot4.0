@@ -1,0 +1,175 @@
+"""``Module:Worlds/data.json``: what the game places in each area.
+
+Each named area (as ``Module:Area`` names it, `MapRepo`) with its features, in
+this order:
+
+- **enemy** (`MapRepo.enemy`, `MonsterRepo`): the monster a character left on
+  the map fights, by its display name; none where that monster is the map's
+  skilling node (a mining map's ore).
+- **npc** (`NpcRepo`): every NPC the game places on the map, in the order the
+  map's layout places them (`MapLayoutRepo`), the rest after by name.
+- **node** (`SkillingNodeRepo`): every skilling node the map's characters work:
+  its name, its skill, and the item it yields.
+- **boss** (`BossRulesRepo`, `BossDetailRepo`, `MonsterRepo`): the world boss
+  fought on the map, by its display name.
+- **critter** (`TrappingCritterRepo`): every trapping critter of the map.
+- **miniboss** and **enemy** (`SceneMonsterRepo`, `MonsterRepo`): every monster
+  the map's own code spawns that fights: a miniboss where the game marks it one
+  (``SpecialType`` ``a``), an enemy where it moves. Left out: the map's own enemy,
+  a monster that is some map's enemy, skilling nodes, critters, a boss's part, a
+  monster that stands still (a nest, a rune), and one named ``Error``.
+- **vendor** (`VendorRepo`): the map has a vendor.
+- **portal** (`MapRepo`): an exit into another world, by the world it leads to.
+- **sprite** (`MapLayoutRepo`, `ScenePictureRepo`): every other actor's picture
+  -- the first animation of each actor the layout places, then each picture the
+  map's own code gives an actor (``Doggy``, ``Raft``) -- once each. The game has
+  no display name for these; ``Module:Worlds`` draws one only where
+  ``Data:Worlds Notes`` names it.
+
+Worship totems are ``Module:Worship``'s, which ``Module:Worlds`` reads by area.
+"""
+
+from __future__ import annotations
+
+import json
+from typing import Any
+
+from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
+from idleonwikibot.repos.enemy.boss_rules_repo import BossRulesRepo
+from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.item.trapping_critter_repo import TrappingCritterRepo
+from idleonwikibot.repos.item.vendor_repo import VendorRepo
+from idleonwikibot.repos.misc.map_layout_repo import MapLayoutRepo
+from idleonwikibot.repos.misc.map_repo import MapRepo
+from idleonwikibot.repos.misc.scene_monster_repo import SceneMonsterRepo
+from idleonwikibot.repos.misc.scene_picture_repo import ScenePictureRepo
+from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.repos.world1.skilling_node_repo import SkillingNodeRepo
+from idleonwikibot.subjects.area import PLACEHOLDERS, said
+
+#: Layout actors that are the map itself, not something placed on it.
+SCENERY_ONLY = frozenset({"Backgrounds", "StaticBG"})
+#: The actor type the layout places NPCs as.
+NPC_TYPE = "NPCs"
+
+
+def _bosses(source: Source, monsters: Any) -> dict[int, list[str]]:
+    """Each map's world bosses by display name: a fight's map and its boss's monster.
+
+    ``BossDetails`` holds a boss once per difficulty, the fights in order, so a
+    fight's first entry follows every earlier fight's difficulties.
+    """
+    details = source.repo(BossDetailRepo).as_list
+    out: dict[int, list[str]] = {}
+    for rules in source.repo(BossRulesRepo).as_list:
+        first = 0
+        for fight in sorted(rules.fights, key=lambda one: one.boss):
+            at, first = first, first + fight.difficulties
+            if fight.map is None or at >= len(details):
+                continue
+            monster = monsters.get(details[at].internal_name)
+            if monster is not None:
+                out.setdefault(int(fight.map), []).append(said(monster.name))
+    return out
+
+
+#: A monster id the code spawns that is a boss fight's part, not a monster of its own.
+BOSS_PART = "BossPart"
+#: The name the game gives a monster that is a placeholder.
+PLACEHOLDER = "Error"
+#: The game's mark for a miniboss, `MonsterDefinitions`' ``SpecialType``.
+MINIBOSS = "a"
+#: The AFK type of a monster that fights.
+FIGHTING = "FIGHTING"
+
+
+def _spawned(source: Source, monsters: Any, nodes: list[Any], critters: list[Any]) -> dict[int, list[dict[str, Any]]]:
+    """Each map's fighting monsters spawned by its code, as features."""
+    regular = {one.enemy for one in source.repo(MapRepo).as_list if one.enemy}
+    skip = regular | {str(node.id) for node in nodes} | {str(one.internal_name) for one in critters} | {BOSS_PART}
+    out: dict[int, list[dict[str, Any]]] = {}
+    for one in source.repo(SceneMonsterRepo).as_list:
+        monster = monsters.get(one.monster)
+        if one.monster in skip or monster is None or said(monster.name) == PLACEHOLDER or monster.afk_type != FIGHTING:
+            continue
+        miniboss = monster.special_type == MINIBOSS
+        if not miniboss and not monster.move_speed:
+            continue
+        features = out.setdefault(int(one.map), [])
+        if all(feature["name"] != said(monster.name) for feature in features):
+            features.append({"kind": "miniboss" if miniboss else "enemy", "name": said(monster.name)})
+    return out
+
+
+def _features(source: Source, one: Any, name: str, layout: Any, npcs: list[Any],
+              nodes: list[Any], vendors: set[int], monsters: Any, bosses: dict[int, list[str]],
+              critters: list[Any], spawned: list[dict[str, Any]], pictures: list[str],
+              worlds_by_scene: dict[str, str]) -> list[dict[str, Any]]:
+    """One area's features, in the order the module draws them."""
+    out: list[dict[str, Any]] = []
+    here = [node for node in nodes if name in (said(area) for area in node.areas)]
+    if one.enemy and one.enemy not in {str(node.id) for node in here}:
+        monster = monsters.get(one.enemy)
+        if monster is not None:
+            out.append({"kind": "enemy", "name": said(monster.name)})
+    actors = sorted(layout.actors.values(), key=lambda actor: actor.instance) if layout is not None else []
+    order = {anim: at for at, actor in enumerate(actors) for anim in actor.animations[:1]}
+    placed = [npc for npc in npcs if any(place.internal_name == one.internal_name for place in npc.derived_maps)]
+    placed.sort(key=lambda npc: (order.get(npc.internal_name, len(order)), npc.name))
+    out += [{"kind": "npc", "name": said(npc.name)} for npc in placed]
+    out += [{"kind": "node", "name": said(node.name), "skill": node.skill, "drop": source.item_name(str(node.id))}
+            for node in here]
+    out += [{"kind": "boss", "name": boss} for boss in bosses.get(int(one.id), [])]
+    out += spawned
+    out += [{"kind": "critter", "name": said(critter.display_name or critter.internal_name), "item": str(critter.internal_name)}
+            for critter in critters if int(critter.map_index) == int(one.id)]
+    if int(one.id) in vendors:
+        out.append({"kind": "vendor"})
+    for transition in one.transitions:
+        world = worlds_by_scene.get(transition.scene)
+        if world and world != str(one.world) and all(f.get("world") != world for f in out):
+            out.append({"kind": "portal", "name": world, "world": world})
+    npc_names = {npc.internal_name for npc in npcs}
+    seen: set[str] = set()
+    placed = [anim for actor in actors if actor.type_name not in SCENERY_ONLY and actor.type_name != NPC_TYPE
+              for anim in actor.animations[:1]]
+    for anim in placed + pictures:
+        if anim and not anim.isdigit() and anim not in npc_names and anim not in seen:
+            seen.add(anim)
+            out.append({"kind": "sprite", "sprite": anim})
+    return out
+
+
+def worlds_data(source: Source, version: str) -> DataPage:
+    """Every named area's features."""
+    monsters = source.repo(MonsterRepo)
+    npcs = source.repo(NpcRepo).as_list
+    nodes = source.repo(SkillingNodeRepo).as_list
+    vendors = {int(one.map_index) for one in source.repo(VendorRepo).as_list}
+    layouts = source.repo(MapLayoutRepo)
+    bosses = _bosses(source, monsters)
+    critters = source.repo(TrappingCritterRepo).as_list
+    spawned = _spawned(source, monsters, nodes, critters)
+    pictures: dict[int, list[str]] = {}
+    for picture in source.repo(ScenePictureRepo).as_list:
+        pictures.setdefault(int(picture.map), []).append(picture.picture)
+    worlds_by_scene = {map_.internal_name: str(map_.world) for map_ in source.repo(MapRepo).as_list}
+    areas: list[dict[str, Any]] = []
+    for one in source.repo(MapRepo).as_list:
+        name = said(one.name)
+        if not name or name == one.internal_name or name in PLACEHOLDERS or one.internal_name == "Z":
+            continue
+        features = _features(source, one, name, layouts.by_key.get(one.internal_name), npcs, nodes, vendors, monsters,
+                             bosses, critters, spawned.get(int(one.id), []), pictures.get(int(one.id), []),
+                             worlds_by_scene)
+        if features:
+            areas.append({"map": int(one.id), "name": name, "features": features})
+    payload = {"_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE}, "areas": areas}
+    return DataPage(
+        title="Module:Worlds/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="Worlds-data.json",
+    )

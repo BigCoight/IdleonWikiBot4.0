@@ -28,9 +28,9 @@ from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.core.wiki import lab_board, world_maps
 from idleonwikibot.core.wiki.files import ImageIndex
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import laboratory
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world4.lab_board_repo import ONLY, LabBoardRepo
+from idleonwikibot.subjects import laboratory
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:

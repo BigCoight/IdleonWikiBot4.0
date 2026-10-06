@@ -14,8 +14,8 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.farming import farming_data
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects.farming import farming_data
 
 
 @pytest.fixture(scope="module")

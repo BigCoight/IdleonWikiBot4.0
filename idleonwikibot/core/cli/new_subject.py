@@ -41,7 +41,7 @@ from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.version import Version
 
 #: Where a subject's module goes.
-SUBJECTS = PACKAGE_ROOT / "core" / "wiki" / "subjects"
+SUBJECTS = PACKAGE_ROOT / "subjects"
 #: The table of data pages a patch day republishes, which a new page joins.
 PUBLISHING = DOCS_ROOT / "publishing-to-the-wiki.md"
 #: The local copies of wiki pages, and the map from title to file.
@@ -259,7 +259,7 @@ import json
 from collections.abc import Callable
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.{module} import {name}
+from idleonwikibot.subjects.{module} import {name}
 from idleonwikibot.repos.version import Version
 
 

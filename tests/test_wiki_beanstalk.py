@@ -7,8 +7,8 @@ import math
 from collections.abc import Callable
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import beanstalk
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects import beanstalk
 
 
 def test_beanstalk_foods_and_stacks(extracted: Callable[[str], Version]) -> None:

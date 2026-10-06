@@ -13,12 +13,12 @@ import pytest
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.events import page as events
-from idleonwikibot.core.wiki.subjects.events.boxes import box_table
 from idleonwikibot.models.enums.slot_comparison import SlotComparison
 from idleonwikibot.models.misc.roll_outcome import AccountTest
 from idleonwikibot.repos.misc import event_box_counts as counts
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects.events import page as events
+from idleonwikibot.subjects.events.boxes import box_table
 
 
 def test_the_page_is_listed_once() -> None:

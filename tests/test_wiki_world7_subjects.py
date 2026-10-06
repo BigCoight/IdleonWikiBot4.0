@@ -11,7 +11,8 @@ import pytest
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject
-from idleonwikibot.core.wiki.subjects import (
+from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects import (
     bubba,
     button,
     clamworks,
@@ -21,9 +22,8 @@ from idleonwikibot.core.wiki.subjects import (
     orion,
     poppy,
 )
-from idleonwikibot.core.wiki.subjects.research import Research
-from idleonwikibot.core.wiki.subjects.zenith_market import ZenithMarket
-from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects.research import Research
+from idleonwikibot.subjects.zenith_market import ZenithMarket
 
 BUILDERS = [
     bubba.bubba_data,

@@ -15,10 +15,10 @@ from PIL import Image
 
 from idleonwikibot.core.wiki import glyphs
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.glyphs import glyphs_data
 from idleonwikibot.models.misc.font_glyph import FontGlyph
 from idleonwikibot.repos.misc.font_glyph_repo import FontGlyphRepo
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects.glyphs import glyphs_data
 
 
 def test_every_rule_is_text_or_a_file_with_alt_text() -> None:

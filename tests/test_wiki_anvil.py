@@ -7,8 +7,8 @@ from collections.abc import Callable
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import anvil
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects import anvil
 
 
 def _recipe(tabs: list[dict[str, Any]], item: str) -> dict[str, Any]:

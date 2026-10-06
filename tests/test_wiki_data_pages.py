@@ -21,7 +21,7 @@ from idleonwikibot.core.wiki import data_pages, data_tables, handover
 DOC = paths.DOCS_ROOT / "publishing-to-the-wiki.md"
 
 #: The subject modules, and the literal each builder names its page with.
-SUBJECTS = paths.REPO_ROOT / "idleonwikibot" / "core" / "wiki" / "subjects"
+SUBJECTS = paths.REPO_ROOT / "idleonwikibot" / "subjects"
 TITLE = re.compile(r'title="(Module:[^"]+/data\.json)"')
 
 #: A row of the documented table: `| \`Module:X/data.json\` | \`A\`, \`B\` |`

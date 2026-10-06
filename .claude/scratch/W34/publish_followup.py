@@ -14,9 +14,9 @@ from idleonwikibot.core.cli.wiki_update import send_pages  # noqa: E402
 from idleonwikibot.core.wiki import update_plan, upload  # noqa: E402
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki  # noqa: E402
 from idleonwikibot.core.wiki.source import Source  # noqa: E402
-from idleonwikibot.core.wiki.subjects.divinity import Divinity  # noqa: E402
-from idleonwikibot.core.wiki.subjects.research import Research  # noqa: E402
-from idleonwikibot.core.wiki.subjects.zenith_market import ZenithMarket  # noqa: E402
+from idleonwikibot.subjects.divinity import Divinity  # noqa: E402
+from idleonwikibot.subjects.research import Research  # noqa: E402
+from idleonwikibot.subjects.zenith_market import ZenithMarket  # noqa: E402
 from idleonwikibot.core.wiki.update_plan import SENDS  # noqa: E402
 from idleonwikibot.repos.version import Version  # noqa: E402
 
