@@ -10,12 +10,12 @@
   width and rows, and every named square by its number (column
   ``square % width``, row ``square // width``), its max
   level, its value per level, its text with the game's marks (see
-  :func:`grid_text`) and the curves ``Module:Research`` fills them with, and
+  :func:`grid_text`) and the curves the board fills them with, and
   lines saying what the text leaves out: the Legend Talents a Fever square
   raises, and the sentence a companion changes.
 - **Lenses** (`ResearchMagnifierRepo`, `ResearchLensFillRepo`): each lens's name
-  and text, and ``fill``, the figure the screen writes for its ``{`` where it
-  has one (the Kaleidoscope's, with other systems' shares held at none).
+  and text, and ``lens_fill``, the figure the screen writes for its ``{`` where
+  it has one (the Kaleidoscope's, with other systems' shares held at none).
 """
 
 from __future__ import annotations
@@ -112,40 +112,6 @@ def grid(source: Source) -> dict[str, Any]:
             **({"explain": explain} if explain else {}),
         })
     return {"width": found.width, "rows": found.size // found.width, "squares": rows}
-
-
-def _lenses(source: Source) -> list[dict[str, Any]]:
-    """Every lens's name and text, with the figure for its ``{`` where the screen fills one."""
-    fills = source.repo(ResearchLensFillRepo)
-    out = []
-    for one in source.repo(ResearchMagnifierRepo).as_list:
-        fill = fills.get(str(one.index))
-        out.append({"name": said(one.name), "text": said(one.description),
-                    **({"fill": fill.value} if fill is not None else {})})
-    return out
-
-
-def legacy(source: Source) -> dict[str, Any]:
-    """The keys ``Module:Research`` reads until its tables are drawn from ``_tables``."""
-    maps = source.repo(MapNameRepo).as_list
-    return {
-        "observations": [
-            {"name": said(one.name), "level": one.study_level_requirement,
-             "roll": one.roll_requirement, "hint": said(one.description),
-             "found": said(maps[int(one.found_on_map)].name) if int(one.found_on_map) < len(maps) else None}
-            for _key, one in source.repo(OccurrenceRepo).items()
-        ],
-        "postyNotes": [
-            {"index": one.index, "text": said(one.description), "level": one.research_level}
-            for _key, one in source.repo(ResearchPostyNoteRepo).items()
-        ],
-        "shapes": [
-            {"name": said(one.name), "text": said(one.description), "bonus": one.bonus}
-            for _key, one in source.repo(ResearchShapeRepo).items()
-        ],
-        "grid": grid(source),
-        "lenses": _lenses(source),
-    }
 
 
 #: Column letters of the grid's coordinates (A is the leftmost column).
@@ -246,5 +212,3 @@ class Research(Subject):
                               "grid_box": f"grid{one['square']}", "one_per_level": 1})
         return out
 
-    def legacy(self) -> dict[str, Any]:
-        return legacy(self.source)

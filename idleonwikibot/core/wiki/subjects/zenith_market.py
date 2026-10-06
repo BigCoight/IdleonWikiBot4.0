@@ -7,14 +7,9 @@ in hundredths, per level. `ZenithMarketCostRepo` prices every level from the
 game's rule: ``cost_to_max`` is each level's cost, from none to the most,
 summed, and ``cost_formula`` a level's cost at level ``L`` in the calculator
 gadget's language, written from the same rule.
-
-The keys the unconverted ``Module:ZenithMarket`` reads (``purchases``) are
-published beside the declared table until nothing reads them.
 """
 
 from __future__ import annotations
-
-from typing import Any
 
 from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.cost_formula import floored_below, number
@@ -71,14 +66,3 @@ class ZenithMarket(Subject):
     def cost_to_max(self, one: ZenithMarketUpgrade) -> float | None:
         found = self.rule()
         return None if found is None else found.to_max(one.unlock_cost, one.cost_exponent, one.max_level)
-
-    def legacy(self) -> dict[str, Any]:
-        """The keys ``Module:ZenithMarket`` reads until its table is drawn from ``_tables``."""
-        rule = self.rule()
-        return {"purchases": [
-            {"name": said(one.name), "unlockCost": one.unlock_cost, "maxLevel": one.max_level,
-             "perLevel": one.bonus_per_level, "costExponent": one.cost_exponent, "text": said(one.description),
-             "costToMax": rule.to_max(one.unlock_cost, one.cost_exponent, one.max_level) if rule else None,
-             "costFormula": cost_formula(rule, float(one.unlock_cost), float(one.cost_exponent)) if rule else None}
-            for _key, one in self.source.repo(ZenithMarketUpgradeRepo).items()
-        ]}

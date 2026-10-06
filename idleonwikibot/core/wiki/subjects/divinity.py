@@ -12,20 +12,14 @@
   currency it is paid in: the next level's at ``L`` (``costFormula``) and
   every level's to the most.
 
-The keys the unconverted ``Module:Divinity`` reads (``odds``, ``offerings``,
-``styles``, ``gods``) are published beside the declared tables until nothing
-reads them.
 """
 
 from __future__ import annotations
-
-from typing import Any
 
 from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.cost_formula import geometric
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.core.wiki.subjects.shared import fitted_curve
 from idleonwikibot.models.world5.divinity_god import DivinityGod
 from idleonwikibot.repos.world5.divinity_god_repo import DivinityGodRepo
 from idleonwikibot.repos.world5.divinity_offering_cost_repo import (
@@ -120,39 +114,3 @@ class Divinity(Subject):
 
     def cost_unit(self, one: DivinityGod) -> str | None:
         return COST_UNITS.get(one.blessing_currency or "")
-
-    def legacy(self) -> dict[str, Any]:
-        """The keys ``Module:Divinity`` reads until its tables are drawn from ``_tables``."""
-        offerings = self.source.repo(DivinityOfferingCostRepo).as_list
-        return {
-            "odds": list(offerings[0].odds) if offerings else [],
-            "offerings": [{"pleased": one.divines_pleased, "costs": list(one.costs)} for one in offerings],
-            "styles": [
-                {"name": str(one.name), "text": str(one.desc).replace("_", " "), "level": one.level_required}
-                for one in self.source.repo(DivinityStyleRepo).as_list
-            ],
-            "gods": [_god(one) for one in self.gods()],
-        }
-
-
-def _god(one: DivinityGod) -> dict[str, Any]:
-    """One god as ``Module:Divinity`` reads it: what linking to it grants, and its blessing."""
-    most = one.blessing_max_level
-    out: dict[str, Any] = {
-        "name": said(one.name),
-        "major": said(one.granted_major),
-        "passive": said(one.granted_passive),
-        "passiveMax": one.granted_passive_max,
-        "blessing": said(one.blessing_bonus),
-        "costFormula": geometric(float(one.blessing_base_cost), float(one.blessing_increment)),
-    }
-    for key, found in (("passiveCurve", one.passive_curve), ("blessingCurve", one.blessing_curve)):
-        drawn = fitted_curve(found) if found is not None else None
-        if drawn is not None:
-            out[key] = drawn
-    if most is not None:
-        out["blessingMax"] = most
-        out["totalCost"] = sum(one.blessing_cost_at(level) for level in range(most))
-    if one.blessing_currency is not None:
-        out["currency"] = one.blessing_currency
-    return out

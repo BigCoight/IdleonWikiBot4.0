@@ -98,10 +98,10 @@ def test_build_122_holds_the_rows_the_wiki_tables_draw(extracted: Callable[[str]
     assert raised["Superb Gallerium"] == {"square": "L6", "name": "Legendary Red Fever", "perLevel": 1,
                                           "maxLevel": 3, "extra": 3, "anchor": "research-grid-37"}
     assert raised["Whats in your Jar?"]["anchor"] == "research-grid-45"
-    assert len(_declared(ZenithMarket, version)["purchases"]) == 11
+    assert len(_declared(ZenithMarket, version)["_tables"]["purchases"]["rows"]) == 11
     assert len(_page(clamworks.clamworks_data, version)["promotions"]) == 9
-    lab = _declared(Research, version)
-    assert [len(lab[k]) for k in ("observations", "postyNotes", "shapes")] == [43, 14, 10]
+    lab = _declared(Research, version)["_tables"]
+    assert [len(lab[k]["rows"]) for k in ("observations", "postyNotes", "shapes")] == [43, 14, 10]
 
 
 
