@@ -172,8 +172,7 @@ class Dungeons(Subject):
         ],
     )
 
-    @classmethod
-    def call_for(cls, function: str, args: str) -> tuple[str, str]:
+    def call_for(self, function: str, args: str) -> tuple[str, str]:
         """``shop|group=<group>`` draws that group's own table."""
         if function == "shop":
             found = re.match(r"^\|group=(\w+)$", args)

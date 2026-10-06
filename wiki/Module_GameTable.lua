@@ -1402,7 +1402,10 @@ function p.table(frame)
     -- A note on a row this call leaves out (a filter, a range) names a row of the
     -- table all the same, and is not reported as matching none.
     if notes then
-        for _, row in ipairs(declared.rows) do notes.get(name, row[declared.key]) end
+        for _, row in ipairs(declared.rows) do
+            notes.get(name, row[declared.key])
+            notes.get(name, 'before ' .. tostring(row[declared.key]))
+        end
     end
     -- Each column's own cell attributes (cell=), on every row, read per row where
     -- the declaration gives a field.
@@ -1468,6 +1471,10 @@ function p.table(frame)
         end
     end
     local caption = (args.caption and args.caption ~= '') and args.caption or declared.caption
+    -- An article's caption is also an anchor where the table says so.
+    if declared.caption_anchor and args.caption and args.caption ~= '' then
+        caption = '<span id="' .. args.caption .. '">' .. args.caption .. '</span>'
+    end
     -- {{PAGENAME}} in a declared caption is the article's title.
     if caption then
         caption = caption:gsub('{{PAGENAME}}', function() return mw.title.getCurrentTitle().text end)

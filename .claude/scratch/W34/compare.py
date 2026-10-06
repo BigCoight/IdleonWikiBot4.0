@@ -32,7 +32,8 @@ def main() -> None:
     name = sys.argv[1]
     subject = next(one for one in discover(package) if one.__name__ == name)
     module_name = sys.argv[2] if len(sys.argv) > 2 and not sys.argv[2].startswith("--") else subject.wiki_name()
-    payload = subject(Source.for_version(Version("1.22", SECTIONS)), "1.22").payload()
+    built = subject(Source.for_version(Version("1.22", SECTIONS)), "1.22")
+    payload = built.payload()
     w = Wiki(DEFAULT_API)
     module = Path("wiki/Module_GameTable.lua").read_text(encoding="utf-8")
     load = "local data = mw.loadJsonData('Module:' .. subject .. '/data.json')"
@@ -71,7 +72,7 @@ def main() -> None:
             continue
         for args, page in sorted({args: page for page, args in found}.items()):
             total += 1
-            table, declared_args = subject.call_for(renamed.get(function, function), args)
+            table, declared_args = built.call_for(renamed.get(function, function), args)
             old = parse("{{#invoke:" + live_module + "|" + function + args + "}}", page, False)
             new = parse("{{#invoke:GameTable|table|" + wiki_name + "|" + table + declared_args + "}}", page, True)
             tag = re.sub(r"[^\w]+", "_", function + args)[:60]

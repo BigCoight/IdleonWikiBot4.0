@@ -9,18 +9,25 @@ game's own odds and the shipments that put them on offer.
 **A reward's chance is one pick's with every reward on offer**, the figure
 the page's table has always shown, now counted from the game's loop rather
 than simulated.
+
+The streaks, boxes, orders and rewards are declared tables; the calculator's
+{{Boxdata}} boxes stay drawn by ``Module:PostOffice``, which reads ``boxes``.
+The keys the unconverted module reads are published beside the declared tables
+until nothing reads them.
 """
 
 from __future__ import annotations
 
-import json
 import math
+import re
 from typing import Any
 
+from idleonwikibot.core.wiki import columns as col
+from idleonwikibot.core.wiki.columns import Field, Noted
 from idleonwikibot.core.wiki.cost_formula import check
 from idleonwikibot.core.wiki.curves import fitted_curve
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import AtLevel, Subject, Table
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.world2.post_office_box_cap_repo import PostOfficeBoxCapRepo
 from idleonwikibot.repos.world2.post_office_box_upgrade_repo import (
@@ -107,21 +114,107 @@ STREAK_FORMULA = check(
 )
 
 
-def post_office_data(source: Source, version: str) -> DataPage:
-    """The Post Office's streaks, shipments and companies."""
-    payload = {
-        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
-        "streaks": [
-            {"streak": one.streak, "boxes": one.bonus_boxes}
-            for one in source.repo(PostOfficeStreakRepo).as_list
+def _streaks(source: Source) -> list[dict[str, Any]]:
+    return [{"streak": one.streak, "boxes": one.bonus_boxes} for one in source.repo(PostOfficeStreakRepo).as_list]
+
+
+def _streak_table(**options: Any) -> Table:
+    """The streaks, one column each as the Post Office lists them across."""
+    return Table(
+        "streak_rows", key="key", caption="Order Streaks", form="table", style="text-align: center; min-width:50%",
+        notes=False,
+        columns=[
+            col.plain("Streak", "what", bold=True),
+            col.spread("streaks", heads=lambda rows: [str(one["streak"]) for one in rows[0]["streaks"]] if rows else [],
+                       id="streak", align="center", each=col.amount(field="boxes", before="+")),
         ],
-        "streakFormula": STREAK_FORMULA,
-        "boxes": _boxes(source),
-        "companies": _companies(source),
-    }
-    return DataPage(
-        title="Module:PostOffice/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="PostOffice-data.json",
+        **options,
     )
+
+
+class PostOffice(Subject):
+    """The Post Office's streaks, shipments and companies; the calculator's boxes stay drawn by the module."""
+
+    # Any streak, from the formula: one box, over the call that starts at the first
+    # listed streak (an article splits the streaks over several calls).
+    streaks = _streak_table(at_level=AtLevel("streaks", "Streak", (("Extra Boxes", STREAK_FORMULA),), least=0))
+    laterStreaks = _streak_table()
+    # The bonus by boxes spent in a box, counted from the boxes past its threshold
+    # (none below it), and its value at the box's cap. A shipment's picture is the
+    # wiki's: a note's picture=.
+    boxes = Table(
+        "box_rows", key="name", range="number", caption_anchor=True, sortable=True, collapsible=True,
+        style="width:100%;", placeholder="Boxes", max_level="most",
+        columns=[
+            col.picture("Image", file=lambda row: "", id="image", size=50, link=False,
+                        noted=Noted("picture", format="{}.png")),
+            col.link("Name", "name", to=Field("calculator")),
+            col.spread("bonuses", heads=["Bonus 1", "Bonus 2", "Bonus 3"], id="bonus", each=col.choose(
+                by=Field("kind"), kinds={
+                    "fill": col.per_level(field="fill", before="+", after=Field("tail"), under=[
+                        col.amount(field="at_most", before=Field("most_before"), small=True)]),
+                    "plain": col.amount(field="at_most", before="+", after=Field("tail")),
+                })),
+            col.amount("Maximum Boxes", "most"),
+        ],
+    )
+    orders = Table(
+        "order_rows", key="item", caption="Orders", filters=["company"], collapsed=True, sortable=True, notes=False,
+        columns=[col.item("Item", "item"),
+                 col.amount("Base Amount", "base", cell='style="text-align:center;"')],
+    )
+    rewards = Table(
+        "reward_rows", key="item", caption="Rewards", filters=["company"], collapsed=True, sortable=True, notes=False,
+        columns=[
+            col.item("Item", "item"),
+            col.amount("Base Amount", "quantity", cell='style="text-align:center;"'),
+            col.chance("{{Tooltip|The chance one pick lands on this reward once every reward is on offer, counted "
+                       "from the game's own pick.|Chance|symbol=?|nocolor=y}}", "chance"),
+            col.amount("{{Tooltip|Some items cannot be rolled until a minimum number of shipments have been "
+                       "completed.|Min Ship #|symbol=?|nocolor=y}}", "least"),
+        ],
+    )
+
+    def call_for(self, function: str, args: str) -> tuple[str, str]:
+        """``streaks|from=<a>|to=<b>`` draws those streaks' columns, the first call
+        (from the first streak) with the box computing any streak."""
+        found = re.match(r"^\|from=(\d+)\|to=(\d+)$", args) if function == "streaks" else None
+        if not found:
+            return function, args
+        first, last = int(found.group(1)), int(found.group(2))
+        streaks = [int(one["streak"]) for one in _streaks(self.source)]
+        kept = [f"streak{at}" for at, streak in enumerate(streaks, 1) if first <= streak <= last]
+        table = "streaks" if streaks and first <= streaks[0] else "laterStreaks"
+        return table, "|columns=what," + ",".join(kept)
+
+    def streak_rows(self) -> list[dict[str, Any]]:
+        return [{"key": "boxes", "what": "Extra Boxes", "streaks": _streaks(self.source)}]
+
+    def box_rows(self) -> list[dict[str, Any]]:
+        out = []
+        for number, box in enumerate(_boxes(self.source), 1):
+            bonuses = []
+            for one in box["bonuses"]:
+                # A unit the text opens with (% Fight AFK Gains) follows the number unspaced.
+                gap = "" if one["text"].startswith("%") else " "
+                after = -(one["fill"].get("offset") or 0) if one.get("fill") else 0
+                bonuses.append({
+                    "kind": "fill" if one.get("fill") else "plain", "fill": one.get("fill"),
+                    "at_most": one["atMost"], "tail": gap + one["text"] if one.get("fill") else " " + one["text"],
+                    "most_before": (f"From {after:g} boxes; " if after > 0 else "") + "at most +",
+                })
+            out.append({"number": number, "name": box["name"], "most": box["most"], "bonuses": bonuses,
+                        "calculator": f"Post Office/calculator#{box['name']}"})
+        return out
+
+    def order_rows(self) -> list[dict[str, Any]]:
+        return [one | {"company": company["name"]} for company in _companies(self.source) for one in company["orders"]]
+
+    def reward_rows(self) -> list[dict[str, Any]]:
+        return [one | {"company": company["name"], "least": one["leastShipments"]}
+                for company in _companies(self.source) for one in company["rewards"]]
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys ``Module:PostOffice`` reads until its tables are drawn from ``_tables``."""
+        return {"streaks": _streaks(self.source), "streakFormula": STREAK_FORMULA, "boxes": _boxes(self.source),
+                "companies": _companies(self.source)}

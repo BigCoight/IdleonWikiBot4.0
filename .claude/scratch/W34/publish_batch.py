@@ -70,7 +70,7 @@ def articles() -> dict[str, list[tuple[str, str, str]]]:
         if subject is None:
             continue
         for page, args in found:
-            if subject.call_for(function, args)[0] in subject.tables():
+            if subject(source, "1.22").call_for(function, args)[0] in subject.tables():
                 out.setdefault(page, []).append((module, function, args))
     return out
 
@@ -150,7 +150,7 @@ if phase == "switch":
         for module_name, function, args in found:
             old = "{{#invoke:" + module_name + "|" + function + args + "}}"
             subject = next(one for one in subjects if one.wiki_name() == module_name.replace(" ", ""))
-            table, declared_args = subject.call_for(function, args)
+            table, declared_args = subject(source, "1.22").call_for(function, args)
             new = "{{#invoke:GameTable|table|" + subject.wiki_name() + "|" + table + declared_args + "}}"
             # A page a stopped run already switched is left as it is.
             if text.count(old) == 0 and text.count(new) == 1:

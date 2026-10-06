@@ -99,7 +99,8 @@ class Table:
         columns: The parts drawn, in order.
         caption: Its title; ``{field}`` in it is filled from the first row drawn
             (a tab's own title, where the article keeps one tab), and the
-            field is published.
+            field is published. ``{{PAGENAME}}`` is the article's title.
+        caption_anchor: An article's caption= is also an anchor on the page.
         filters: Fields an article may keep rows by (``tab=family``), published
             beside the columns' own.
         notes: Its notes; the subject's notes page by default, False for none.
@@ -135,6 +136,7 @@ class Table:
     key: str
     columns: Sequence[Part]
     caption: str = ""
+    caption_anchor: bool = False
     filters: Sequence[str] = ()
     notes: Notes | str | bool = True
     form: str | None = None
@@ -169,7 +171,7 @@ class Table:
     PASSED: ClassVar[tuple[str, ...]] = (
         "form", "collapsible", "collapsed", "sortable", "max_level", "min_level", "level", "digits", "footer_form",
         "range",
-        "classes", "class_name", "filters",
+        "classes", "class_name", "filters", "caption_anchor",
         "placeholder", "title", "per_row", "head", "across", "wide", "style", "attrs",
     )
 
