@@ -192,7 +192,8 @@ elif phase == "finish":
         if go:
             local = Path("wiki") / f"Module_{subject.wiki_name()}.lua"
             local.write_text(w.read(title) or "", encoding="utf-8")
-    if go:
+    # --no-compare: the articles are compared afterwards by recompare.py.
+    if go and "--no-compare" not in sys.argv:
         compare(saved)
 if not go:
     print("dry run; nothing written")

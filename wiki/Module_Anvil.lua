@@ -1,16 +1,20 @@
--- Draws the anvil's recipes from the data IdleonWikiBot publishes.
+-- Draws the anvil's tab picker and recipe templates, and answers other modules'
+-- questions about recipes, from the data IdleonWikiBot publishes.
 --
 -- The data lives at Module:Anvil/data.json and is written by the bot from the
 -- game's own lists and code. Do not edit that page: the next run replaces it.
 -- This module is safe to edit -- it is presentation.
 --
+-- A tab's recipes are declared on the data page and drawn by Module:GameTable
+-- (#invoke:GameTable|table|Anvil|tab|tab=<n>). These stay here, being no
+-- table rows:
 -- p.picker      the row of tab pictures, each linking to its tab's page
--- p.tab         one tab's recipes (tab=, or the number in the page's title):
---               item, EXP, Smithing level, costs and where the recipe is unlocked
 -- p.itemDisplay an item's recipe for its page, through {{ForgeSlot/itemdisplay}} (item=)
--- p.forgeRows  {{ForgeSlot/row}} for each recipe whose item contains match=,
+-- p.forgeRows   {{ForgeSlot/row}} for each recipe whose item contains match=,
 --               in tab order (the Smithing page's anvil tab recipes)
--- p.eachItem   a template once per recipe item, its name as Item= (Data:RecipeDetails)
+-- p.eachItem    a template once per recipe item, its name as Item= (Data:RecipeDetails)
+-- and these are read by other modules (Module:SourcesQuery, Module:Usedin,
+-- Module:QuestItems, Module:RecipeDetails/data):
 -- p.smithed     (Lua) whether an item has an anvil recipe
 -- p.recipeFrom  (Lua) an item's recipe sources as plain links, '' where none is known
 -- p.usedIn      (Lua) the recipes that cost an item: { {item=, quantity=}, ... }, by item
@@ -205,37 +209,6 @@ function p.picker(frame)
     -- A row of links, not a table: the tab pictures, centred under their label.
     return frame:preprocess("<div style='margin:auto; text-align:center;'><sub><b>Select a Smithing Tab</b></sub><br>" ..
         table.concat(links, ' ') .. '</div>')
-end
-
-function p.tab(frame)
-    local n = tonumber(frame.args.tab) or tonumber(mw.ustring.match(mw.title.getCurrentTitle().text, '(%d+)$'))
-    local tab
-    for _, one in ipairs(data.tabs) do
-        if one.tab == n then tab = one end
-    end
-    if not tab then
-        return '<strong class="error">Module:Anvil: no anvil tab ' .. mw.text.nowiki(tostring(frame.args.tab or '')) .. '</strong>'
-    end
-    local rows = {}
-    for _, recipe in ipairs(tab.recipes) do
-        local costs = {}
-        for _, cost in ipairs(recipe.costs) do
-            costs[#costs + 1] = T.amount(cost.quantity) .. 'x {{ItemDisplay|' .. cost.item .. '}}'
-        end
-        rows[#rows + 1] = { key = recipe.item, cells = {
-            craft = string.format('%d', recipe.craft), item = '{{ItemDisplay|' .. recipe.item .. '}}',
-            exp = T.amount(recipe.exp), level = string.format('%d', recipe.level),
-            recipe = table.concat(costs, '<br>'), from = sources(recipe),
-        } }
-    end
-    -- Cards: the item, its number, EXP and level as fields; the recipe is the
-    -- card's text, and where it is unlocked a labelled line under it.
-    return T.draw(frame, { name = 'tab' .. string.format('%d', n), form = 'upgrade',
-        class = 'wikitable sortable mw-collapsible',
-        caption = '[[File:' .. tab.tier .. ' Tier.png|300px]]', rows = rows, columns = {
-            { id = 'item', head = 'Item', role = 'plain' }, { id = 'craft', head = '#', align = 'center' },
-            { id = 'exp', head = 'Exp' }, { id = 'level', head = '[[File:Smithing.png|25px|link=Smithing]]LV', align = 'center' },
-            { id = 'recipe', head = 'Recipe', role = 'long' }, { id = 'from', head = 'Recipe From', role = 'long' } } })
 end
 
 return p
