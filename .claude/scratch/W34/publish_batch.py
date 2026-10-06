@@ -61,18 +61,21 @@ def html(title: str) -> str:
 def articles() -> dict[str, list[tuple[str, str, str]]]:
     """Each article and the calls on it: (module, function, arguments)."""
     out: dict[str, list[tuple[str, str, str]]] = {}
-    wiki_names = {one.wiki_name() for one in subjects}
+    # Only a declared table's calls move; a function the module keeps stays called there.
+    declared = {one.wiki_name(): set(one.tables()) for one in subjects}
     for key, found in calls.items():
         module, function = key.split("|", 1)
-        if module.replace(" ", "") in wiki_names:
+        if function in declared.get(module.replace(" ", ""), ()):
             for page, args in found:
                 out.setdefault(page, []).append((module, function, args))
     return out
 
 
-def guarded(title: str, base: int, text: str, summary: str) -> None:
+def guarded(title: str, base: int, text: str, summary: str, built_on_live: bool = False) -> None:
+    """Save `text` over `title` at revision `base`; another editor's last edit is
+    refused unless the text was built on that live revision."""
     now = w.revisions([title])[title]
-    if now.revid != base or now.user != ACCOUNT:
+    if now.revid != base or (now.user != ACCOUNT and not built_on_live):
         raise SystemExit(f"STOPPED: {title} is rev {now.revid} by {now.user}, planned on {base}")
     if not go:
         print(f"  would save {title} ({len(now.text)} -> {len(text)} bytes): {summary}")
@@ -125,9 +128,7 @@ if phase == "switch":
         # draft, but this run's subjects, whose data pages it has just sent.
         changed = differing(w, draft, allowed={one.wiki_name() for one in subjects} | set(ALSO))
         if changed:
-            raise SystemExit("STOPPED: the draft draws these live tables differently:
-  " + "
-  ".join(changed))
+            raise SystemExit("STOPPED: the draft draws these live tables differently:\n  " + "\n  ".join(changed))
         guarded("Module:GameTable", module.revid, draft,
                 SUMMARY)
     for article, found in plan.items():
@@ -154,6 +155,17 @@ elif phase == "finish":
     for subject in subjects:
         title = f"Module:{subject.wiki_name()}"
         now = w.revisions([title])[title]
+        # A module keeping functions of its own is cut to them (kept_modules.py),
+        # from the revision it was cut from; the others become pointers.
+        kept = HERE / f"kept_{subject.wiki_name()}.lua"
+        if kept.exists():
+            base = int((HERE / f"kept_{subject.wiki_name()}.rev").read_text(encoding="utf-8"))
+            guarded(title, base, kept.read_text(encoding="utf-8"),
+                    f"Its declared tables drawn by Module:GameTable from Module:{subject.wiki_name()}/data.json; "
+                    "the functions that draw no table rows kept", built_on_live=True)
+            if go:
+                (Path("wiki") / f"Module_{subject.wiki_name()}.lua").write_text(w.read(title) or "", encoding="utf-8")
+            continue
         tables = ", ".join(subject.tables())
         text = (f"-- {subject.wiki_name()}'s tables are declared on Module:{subject.wiki_name()}/data.json, which "
                 f"IdleonWikiBot\n-- writes from the game's own files, and drawn by Module:GameTable: an article calls\n"
