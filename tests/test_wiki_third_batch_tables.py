@@ -9,11 +9,11 @@ from typing import Any
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects import (
-    mechanics,
     skilling,
     star_signs,
 )
 from idleonwikibot.subjects.clamworks import Clamworks
+from idleonwikibot.subjects.mechanics import Mechanics
 from idleonwikibot.subjects.research import Research
 
 
@@ -36,8 +36,8 @@ def test_lenses_and_slots(extracted: Callable[[str], Version]) -> None:
     assert [one["name"] for one in lenses] == ["Magnifying Glass", "Optical Monocle", "Kaleidoscope"]
     # The Kaleidoscope's { is the rule's base, 30%, with other systems' shares at none.
     assert [one["lens_fill"] for one in lenses] == [None, None, 30]
-    slots = _page(mechanics.mechanics_data, extracted("1.22"))["slots"]
-    assert slots[:11] == [0, 8, 30, 70, 150, 300, 500, 750, 1100, 1500, 5000]
+    rows = json.loads(Mechanics(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]["slots"]["rows"]
+    assert [one["value"] for one in rows[0]["levels"]][:11] == [0, 8, 30, 70, 150, 300, 500, 750, 1100, 1500, 5000]
 
 
 def test_clamworks_upgrades_carry_their_amount_per_level(extracted: Callable[[str], Version]) -> None:

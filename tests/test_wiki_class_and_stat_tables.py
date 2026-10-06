@@ -9,9 +9,10 @@ from typing import Any
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import mechanics, set_bonuses
+from idleonwikibot.subjects import set_bonuses
 from idleonwikibot.subjects.classes import Classes
 from idleonwikibot.subjects.divinity import Divinity
+from idleonwikibot.subjects.mechanics import Mechanics
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
@@ -20,8 +21,8 @@ def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
 
 
 def test_the_pages_are_listed_once() -> None:
-    for builder in (mechanics.mechanics_data, set_bonuses.set_bonuses_data):
-        assert data_pages.BUILDERS.count(builder) == 1
+    assert data_pages.BUILDERS.count(set_bonuses.set_bonuses_data) == 1
+    assert data_pages.declared().count(Mechanics) == 1
     assert data_pages.declared().count(Divinity) == 1
     assert data_pages.declared().count(Classes) == 1
 
@@ -55,12 +56,15 @@ def test_sets_keep_the_games_order(extracted: Callable[[str], Version]) -> None:
 
 
 def test_general_rules(extracted: Callable[[str], Version]) -> None:
-    page = _page(mechanics.mechanics_data, extracted("1.22"))
-    assert page["giants"][0] == {"spawned": 0, "chance": 1 / 150}
-    assert page["library"][0] == {"talent": "Tiptoe Quickness", "membership": 1}
+    tables = json.loads(Mechanics(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+    assert tables["giants"]["rows"][0] == {"spawned": 0, "chance": 1 / 150}
+    assert tables["library"]["rows"][0] == {"talent": "Tiptoe Quickness", "membership": 1}
     # A 50% drop gives one a kill at most until the drop rate reaches 5.
-    four = next(one for one in page["drops"] if one["dropRate"] == 4)
-    assert four["byChance"]["0.5"] == 1
+    four = next(one for one in tables["drops"]["rows"] if one["drop_rate"] == 4)
+    assert (four["rate"], four["half"]) == ("4.00", 1)
+    # A character slot's average level is its family level shared by the characters before it.
+    total, average = tables["slots"]["rows"]
+    assert (total["levels"][1]["value"], average["levels"][0]["value"]) == (8, None)
 
 
 def test_divinity_offerings_and_styles(extracted: Callable[[str], Version]) -> None:
