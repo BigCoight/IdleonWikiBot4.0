@@ -78,6 +78,18 @@
   "how": "named in .claude/archive/finished-tasks.md"
  },
  {
+  "title": "User:BigCoight/sandbox/Declared Tables/Changes",
+  "revid": 102987,
+  "summary": "Changes made by declared tables, page by page",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Divinity",
+  "revid": 102982,
+  "summary": "Preview of Divinity's declared tables",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Farming",
   "revid": 99126,
   "summary": "W13 sandbox: Farming's crops and stickers beside their drafts",
@@ -100,6 +112,12 @@
   "revid": 99569,
   "summary": "W19: phone rule for tables, TemplateStyles copy for testing",
   "how": "named in .claude/context/state/look-mobile-css.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Research",
+  "revid": 102984,
+  "summary": "Preview of Research's declared tables",
+  "how": "created by the bot"
  },
  {
   "title": "User:BigCoight/sandbox/Trap Data/Cardboard Traps",
@@ -160,5 +178,11 @@
   "revid": 100404,
   "summary": "W24 draft for review: per-level fills (sandbox; no live page changes)",
   "how": "named in .claude/tasks/W38-delete-unused-bot-only-pages-sandboxes-first.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/ZenithMarket",
+  "revid": 102986,
+  "summary": "Preview of ZenithMarket's declared tables",
+  "how": "created by the bot"
  }
 ]
