@@ -23,7 +23,8 @@ if cache.DNSM.SetBonusTOTz is not set or n == -1:
     t = cache.DNSM
     t.SetBonusTOTz = new StringMap()
     t = CustomMaps.EquipmentSets
-    s = len(i = keys(t))
+    i = keys(t)
+    s = len(i)
     r = 0
     while r < s:
         temp = i[r++]

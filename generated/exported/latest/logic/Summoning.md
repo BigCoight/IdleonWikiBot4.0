@@ -1523,7 +1523,8 @@ if cache.DNSM.VaultKillzTOT is not set:
         temp = CustomLists.MapDetails[floor(cache.DNSM.VaultKillzDN3)][0][0]
           - save.KillsLeft2Advance[floor(cache.DNSM.VaultKillzDN3)][0]
         i.VaultKillzDN4 = temp
-        r = len(s = keys(save.PlayerDATABASE))
+        s = keys(save.PlayerDATABASE)
+        r = len(s)
         u = 0
         while u < r:
             temp = s[u++]
@@ -1565,7 +1566,8 @@ if cache.DNSM.VaultKillzTOT is not set:
       - save.KillsLeft2Advance[101][0]
     i.VaultKillzDN4 = temp
     i = save.PlayerDATABASE
-    r = len(s = keys(i))
+    s = keys(i)
+    r = len(s)
     u = 0
     while u < r:
         temp = s[u++]

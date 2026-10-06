@@ -66,8 +66,7 @@ floor(i / 1000000000 * (t + 1) * pow(1.04, t) * 100)
 **Inputs:** `t`
 
 ```python
-(
-    s = 1
+cache.DNSM.AtomCostDN = 1
     / (
         1
         + (
@@ -93,12 +92,10 @@ floor(i / 1000000000 * (t + 1) * pow(1.04, t) * 100)
     * pow(
         CustomLists.AtomInfo[floor(t)][2],
         save.Atoms[floor(t)]
-    ),
-    cache.DNSM.AtomCostDN = s,
-    if cache.DNSM.AtomCostDN < 1000000
+    )
+return if cache.DNSM.AtomCostDN < 1000000
     then floor(cache.DNSM.AtomCostDN)
     else cache.DNSM.AtomCostDN
-)
 ```
 
 **Uses:** `AtomCollider`, `Bubbastuff`, `GamingStatType`, `StampBonus`, `Summoning`, `Windwalker`  

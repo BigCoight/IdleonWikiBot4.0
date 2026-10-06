@@ -253,13 +253,21 @@ return 1
 
 ```python
 GalleryDL_entry = cache.DNSM.GalleryDL[round(cache.DNSM.GalleryDN1)]
-return cache.DNSM.GalleryDL.splice(0, 0, 0), round(1940
-  + 16 * floor(max(0, Gallery("PodiumsOwned", 0, 0)
-  - 10) / 2) + (cache.DNSM.GalleryDN2
-  * (t - GalleryDL_entry) - cache.DNSM.GalleryDN2
-  / 2 * min(cache.DNSM.GalleryNametagsOwned
-  - GalleryDL_entry, cache.DNSM.GalleryDL[round(cache.DNSM.GalleryDN1 + 1)]
-  - GalleryDL_entry)))
+cache.DNSM.GalleryDL.splice(
+    0, 0, 0
+)
+return round(
+    1940
+    + 16 * floor(max(0, Gallery("PodiumsOwned", 0, 0) - 10) / 2)
+    + (
+        cache.DNSM.GalleryDN2 * (t - GalleryDL_entry)
+        - cache.DNSM.GalleryDN2 / 2
+        * min(
+            cache.DNSM.GalleryNametagsOwned - GalleryDL_entry,
+            cache.DNSM.GalleryDL[round(cache.DNSM.GalleryDN1 + 1)] - GalleryDL_entry
+        )
+    )
+)
 ```
 
 **Uses:** `Gallery`, `splice`  

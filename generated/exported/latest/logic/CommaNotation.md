@@ -35,7 +35,9 @@ i = len(str(cache.DNSM.CommaDT2)) - 3
 cache.DNSM.CommaDN2 = i
 e = 0
 while e < floor(cache.DNSM.CommaDN1):
-    if i = e++ == 0:
+    i = e
+    e += 1
+    if i == 0:
         cache.DNSM.CommaDT1 = str(cache.DNSM.CommaDT2).substring(0, floor(cache.DNSM.CommaDN2))
     else:
         cache.DNSM.CommaDT1 += "," + str(cache.DNSM.CommaDT2).substring(floor(cache.DNSM.CommaDN2
@@ -49,4 +51,4 @@ return cache.DNSM.CommaDT1
 **Uses:** `substring`  
 **Reads:** `DNSM`  
 
-**Engine residue:** `post-increment`, `uncounted-loop`
+**Engine residue:** `uncounted-loop`

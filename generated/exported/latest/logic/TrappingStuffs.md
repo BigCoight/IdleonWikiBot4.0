@@ -165,10 +165,18 @@ return floor(cache.DNSM.TrappingDNcm)
 **Inputs:** `t` (read, then reused as a counter)
 
 ```python
-if t == -33 then if save.CauldronInfo[1][11] > 0.5 then min(1, ceil(save.CauldronInfo[1][11]
-  / 1000)) else 0 else if save.CauldronInfo[1][11] > 0.5 then (t = save.ItemDefinitionsGET, e = str(save.EquipmentOrder[1][4]), 1
-  + t[e].ID) else t = str(save.EquipmentOrder[1][4]), t[e].ID
-save.ItemDefinitionsGET, e = str(save.EquipmentOrder[1][4]), t[e].ID
+if t == -33
+    then if save.CauldronInfo[1][11] > 0.5
+    then min(1, ceil(save.CauldronInfo[1][11] / 1000)) else 0
+    else if save.CauldronInfo[1][11] > 0.5
+    then (
+        t = save.ItemDefinitionsGET,
+        e = str(save.EquipmentOrder[1][4]), 1 + t[e].ID
+    )
+    else (
+        t = save.ItemDefinitionsGET,
+        e = str(save.EquipmentOrder[1][4]), t[e].ID
+    )
 ```
 
 **Reads:** `CauldronInfo`, `EquipmentOrder`, `ItemDefinitionsGET`  

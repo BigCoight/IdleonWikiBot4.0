@@ -17,7 +17,6 @@
 **Inputs:** `e` (read, then reused as a counter), `t`
 
 ```python
-HourlyKillRate_value = HourlyKillRate("SurvivabilityPCT") / 100
 i = cache.DNSM
 i.AFKfoodTimes = []
 cache.DNSM.AFKfoodTimesFINAL = []
@@ -40,22 +39,23 @@ cache.DNSM.AFKfoodConsumeWARNING = s
 cache.DNSM.AFKfooddmgperHrLeftDN = 0
 for o in range(floor(save.FoodSlotsOwned)):
     cache.DNSM.AFKfoodTimesDum2 = []
-    m = Engine.engine
     i = save.ItemDefinitionsGET
     s = str(save.EquipmentOrder[2][o])
-    Cooldown_value = 1
-        / max(
-            save.DummyMap.Cooldown / 100
-            * ((100 - ArbitraryCode("FoodNOTconsume")) / 100) * Effect_value, 0.001
-        )
-    Effect_value = FoodBonuses(
-        save.DummyMap.Effect + "CooldownBonus"
-    )
-    m.gameAttributes.DummyMap = i[s]
+    save.DummyMap = i[s]
     if save.DummyMap.Trigger == -1 and "Fighting" == e:
         cache.DNSM.AFKfoodTimesDum2.push(
             3600
-            / max(HourlyKillRate("Fighting"), 1) * Cooldown_value
+            / max(HourlyKillRate("Fighting"), 1)
+            * (
+                1
+                / max(
+                    save.DummyMap.Cooldown / 100
+                    * ((100 - ArbitraryCode("FoodNOTconsume")) / 100)
+                    * FoodBonuses(
+                        save.DummyMap.Effect + "CooldownBonus"
+                    ), 0.001
+                )
+            )
             * save.EquipmentQuantity[2][o]
         )
         cache.DNSM.AFKfoodTimesDum2.push(o)
@@ -69,7 +69,17 @@ for o in range(floor(save.FoodSlotsOwned)):
         and "FillerZ" != e:
         cache.DNSM.AFKfoodTimesDum2.push(
             3600
-            / max(HourlyKillRate(e), 1) * Cooldown_value
+            / max(HourlyKillRate(e), 1)
+            * (
+                1
+                / max(
+                    save.DummyMap.Cooldown / 100
+                    * ((100 - ArbitraryCode("FoodNOTconsume")) / 100)
+                    * FoodBonuses(
+                        save.DummyMap.Effect + "CooldownBonus"
+                    ), 0.001
+                )
+            )
             * save.EquipmentQuantity[2][o]
         )
         cache.DNSM.AFKfoodTimesDum2.push(o)
@@ -83,22 +93,62 @@ for o in range(floor(save.FoodSlotsOwned)):
     elif save.DummyMap.Trigger >= -23 and save.DummyMap.Trigger <= -4:
         if save.DummyMap.Trigger == -4 and "Mining" == e:
             cache.DNSM.AFKfoodTimesDum2.push(
-                (SkillStats("MiningSpeed") + 0.4) * Cooldown_value
+                (SkillStats("MiningSpeed") + 0.4)
+                * (
+                    1
+                    / max(
+                        save.DummyMap.Cooldown / 100
+                        * ((100 - ArbitraryCode("FoodNOTconsume")) / 100)
+                        * FoodBonuses(
+                            save.DummyMap.Effect + "CooldownBonus"
+                        ), 0.001
+                    )
+                )
                 * save.EquipmentQuantity[2][o]
             )
         elif save.DummyMap.Trigger == -6 and "Choppin" == e:
             cache.DNSM.AFKfoodTimesDum2.push(
-                (SkillStats("ChoppinSpeed") + 0.4) * Cooldown_value
+                (SkillStats("ChoppinSpeed") + 0.4)
+                * (
+                    1
+                    / max(
+                        save.DummyMap.Cooldown / 100
+                        * ((100 - ArbitraryCode("FoodNOTconsume")) / 100)
+                        * FoodBonuses(
+                            save.DummyMap.Effect + "CooldownBonus"
+                        ), 0.001
+                    )
+                )
                 * save.EquipmentQuantity[2][o]
             )
         elif save.DummyMap.Trigger == -7 and "Fishing" == e:
             cache.DNSM.AFKfoodTimesDum2.push(
-                (SkillStats("FishingSpeed") + 0.4) * Cooldown_value
+                (SkillStats("FishingSpeed") + 0.4)
+                * (
+                    1
+                    / max(
+                        save.DummyMap.Cooldown / 100
+                        * ((100 - ArbitraryCode("FoodNOTconsume")) / 100)
+                        * FoodBonuses(
+                            save.DummyMap.Effect + "CooldownBonus"
+                        ), 0.001
+                    )
+                )
                 * save.EquipmentQuantity[2][o]
             )
         elif save.DummyMap.Trigger == -8 and "Catching" == e:
             cache.DNSM.AFKfoodTimesDum2.push(
-                (SkillStats("CatchingSpeed") + 0.4) * Cooldown_value
+                (SkillStats("CatchingSpeed") + 0.4)
+                * (
+                    1
+                    / max(
+                        save.DummyMap.Cooldown / 100
+                        * ((100 - ArbitraryCode("FoodNOTconsume")) / 100)
+                        * FoodBonuses(
+                            save.DummyMap.Effect + "CooldownBonus"
+                        ), 0.001
+                    )
+                )
                 * save.EquipmentQuantity[2][o]
             )
         else:
@@ -127,18 +177,26 @@ for o in range(floor(save.FoodSlotsOwned)):
             i.AFKfooddmgperHrLeftDN = s
         if cache.DNSM.AFKfooddmgperHrLeftDN > 0:
             cache.DNSM.AFKfoodTimesDum2.push(
-                save.DummyMap.Cooldown * Effect_value
+                save.DummyMap.Cooldown
+                * FoodBonuses(
+                    save.DummyMap.Effect + "CooldownBonus"
+                )
                 * save.EquipmentQuantity[2][o]
             )
             cache.DNSM.AFKfoodTimesDum2.push(o)
             cache.DNSM.AFKfoodTimesDum2.push(min(round(cache.DNSM.AFKfooddmgperHrLeftDN
               / min(save.DummyMap.Amount * FoodBonuses(save.DummyMap.Effect + "EffectBonus"), PlayerHPmax())), min(t
-              / max(save.DummyMap.Cooldown * Effect_value, 1), save.EquipmentQuantity[2][o])))
+              / max(save.DummyMap.Cooldown * FoodBonuses(save.DummyMap.Effect + "CooldownBonus"), 1), save.EquipmentQuantity[2][o])))
             cache.DNSM.AFKfoodTimes.push(cache.DNSM.AFKfoodTimesDum2)
             s = cache.DNSM
             s.AFKfooddmgperHrLeftDN = cache.DNSM.AFKfooddmgperHrLeftDN - min(
                 t
-                / max(save.DummyMap.Cooldown * Effect_value, 1),
+                / max(
+                    save.DummyMap.Cooldown
+                    * FoodBonuses(
+                        save.DummyMap.Effect + "CooldownBonus"
+                    ), 1
+                ),
                 save.EquipmentQuantity[2][o]
             )
                 * save.DummyMap.Amount
@@ -170,8 +228,9 @@ while r < 20:
     r += 1
     temp = 0
     while temp < len(cache.DNSM.AFKfoodTimes):
-        if e = temp++ == 0
-            or cache.DNSM.AFKfoodTimes[e][0] < cache.DNSM.AFKfoodTimesSortDN:
+        e = temp
+        temp += 1
+        if e == 0 or cache.DNSM.AFKfoodTimes[e][0] < cache.DNSM.AFKfoodTimesSortDN:
             cache.DNSM.AFKfoodTimesSortDN2 = e
             i = cache.DNSM
             i.AFKfoodTimesSortDN = cache.DNSM.AFKfoodTimes[e][0]
@@ -184,7 +243,8 @@ while r < 20:
             )
 cache.DNSM.AFKfoodConsumeWARNING.push(
     t / 3600
-    * HourlyKillRate("Fighting") * HourlyKillRate_value
+    * HourlyKillRate("Fighting")
+    * (HourlyKillRate("SurvivabilityPCT") / 100)
 )
 if len(cache.DNSM.AFKfoodTimesFINAL) > 0:
     for index in range(len(cache.DNSM.AFKfoodTimesFINAL)):
@@ -193,14 +253,16 @@ if len(cache.DNSM.AFKfoodTimesFINAL) > 0:
                 i = cache.DNSM
                 i.AFKfoodTimesSortDNreturn = cache.DNSM.AFKfoodTimesSortDNreturn
                   + t / 3600
-                    * HourlyKillRate("Fighting") * HourlyKillRate_value
+                    * HourlyKillRate("Fighting")
+                    * (HourlyKillRate("SurvivabilityPCT") / 100)
             else:
                 s = cache.DNSM
                 s.AFKfoodTimesSortDNreturn = cache.DNSM.AFKfoodTimesSortDNreturn + (
                     t
                     - cache.DNSM.AFKfoodTimesFINAL[index - 1][0]
                 ) / 3600
-                    * HourlyKillRate("Fighting") * HourlyKillRate_value
+                    * HourlyKillRate("Fighting")
+                    * (HourlyKillRate("SurvivabilityPCT") / 100)
             if cache.DNSM.AFKfoodTimesFINAL[index][2] != -1:
                 if cache.DNSM.AFKfoodTimesSortDN4 == 1:
                     save.EquipmentQuantity[2][floor(cache.DNSM.AFKfoodTimesFINAL[index][1])] = round(max(save.EquipmentQuantity[2][floor(cache.DNSM.AFKfoodTimesFINAL[index][1])]
@@ -217,14 +279,16 @@ if len(cache.DNSM.AFKfoodTimesFINAL) > 0:
             i.AFKfoodTimesSortDNreturn = cache.DNSM.AFKfoodTimesSortDNreturn
               + cache.DNSM.AFKfoodTimesFINAL[index][0]
               / 3600
-                * HourlyKillRate("Fighting") * HourlyKillRate_value
+                * HourlyKillRate("Fighting")
+                * (HourlyKillRate("SurvivabilityPCT") / 100)
         else:
             i = cache.DNSM
             i.AFKfoodTimesSortDNreturn = cache.DNSM.AFKfoodTimesSortDNreturn + (
                 cache.DNSM.AFKfoodTimesFINAL[index][0]
                 - cache.DNSM.AFKfoodTimesFINAL[index - 1][0]
             ) / 3600
-                * HourlyKillRate("Fighting") * HourlyKillRate_value
+                * HourlyKillRate("Fighting")
+                * (HourlyKillRate("SurvivabilityPCT") / 100)
         if save.EquipmentQuantity[2][floor(cache.DNSM.AFKfoodTimesFINAL[index][1])] <= cache.DNSM.AFKfoodTimesFINAL[index][2]
             or cache.DNSM.AFKfoodTimesFINAL[index][2] == -1:
             if cache.DNSM.AFKfoodTimesSortDN4 == 1:
@@ -255,11 +319,13 @@ if len(cache.DNSM.AFKfoodTimesFINAL) > 0:
             - cache.DNSM.AFKfoodTimesFINAL[round(len(cache.DNSM.AFKfoodTimesFINAL)
               - 1)][0]
         ) / 3600
-            * HourlyKillRate("Fighting") * HourlyKillRate_value
+            * HourlyKillRate("Fighting")
+            * (HourlyKillRate("SurvivabilityPCT") / 100)
 else:
     i = cache.DNSM
     i.AFKfoodTimesSortDNreturn = cache.DNSM.AFKfoodTimesSortDNreturn + t / 3600
-        * HourlyKillRate("Fighting") * HourlyKillRate_value
+        * HourlyKillRate("Fighting")
+        * (HourlyKillRate("SurvivabilityPCT") / 100)
 cache.DNSM.AFKfoodConsumeWARNING.push(cache.DNSM.AFKfoodTimesSortDNreturn)
 return cache.DNSM.AFKfoodTimesSortDNreturn
 ```
@@ -269,4 +335,4 @@ return cache.DNSM.AFKfoodTimesSortDNreturn
 
 **Follows on to:** [CatchingSpeed](SkillStats.md#catchingspeed), [ChoppinSpeed](SkillStats.md#choppinspeed), [Fighting](HourlyKillRate.md#fighting), [FishingSpeed](SkillStats.md#fishingspeed), [FoodNOTconsume](ArbitraryCode.md#foodnotconsume), [MiningSpeed](SkillStats.md#miningspeed), [SurvivabilityPCT](HourlyKillRate.md#survivabilitypct), [cFood](MaxCapacity.md#cfood)
 
-**Engine residue:** `engine-behavior`, `post-increment`, `uncounted-loop`
+**Engine residue:** `engine-behavior`, `uncounted-loop`

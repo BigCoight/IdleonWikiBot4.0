@@ -17,11 +17,10 @@
 **Inputs:** `e`, `t` (read, then reused as a counter)
 
 ```python
-i = Engine.engine
-i.gameAttributes._Parent = []
-Engine.engine.gameAttributes._Path = []
-Engine.engine.gameAttributes._Queue = []
-Engine.engine.gameAttributes._Visited = []
+save._Parent = []
+save._Path = []
+save._Queue = []
+save._Visited = []
 save._Queue.push(e)
 i = 0
 s = len(save.NodeNeighbors)
@@ -31,7 +30,7 @@ while i < s:
 while len(save._Queue) != 0:
     save._Visited.push(save._Queue[0])
     if save._Queue[0] == t:
-        Engine.engine.gameAttributes._Current = t
+        save._Current = t
         while save._Current != e:
             for index in range(len(save.NodeNeighbors[floor(save._Parent[floor(save._Current)])])):
                 if save.NodeNeighbors[floor(save._Parent[floor(save._Current)])][index] == save._Current:
@@ -39,7 +38,7 @@ while len(save._Queue) != 0:
                         0, 0, index
                     )
             i = Engine.engine
-            i.gameAttributes._Current = save._Parent[floor(save._Current)]
+            save._Current = save._Parent[floor(save._Current)]
         return save._Path
     i = 0
     s = save.NodeNeighbors[floor(save._Queue[0])]

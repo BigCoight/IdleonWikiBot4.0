@@ -17,8 +17,7 @@
 **Inputs:** `e`
 
 ```python
-t = Engine.engine
-t.gameAttributes.DummyMap = new StringMap()
+save.DummyMap = new StringMap()
 t = save.DummyMap
 t.AttackLoadout = FirebaseStorage.deepCopyList(save.AttackLoadout)
 t = save.DummyMap

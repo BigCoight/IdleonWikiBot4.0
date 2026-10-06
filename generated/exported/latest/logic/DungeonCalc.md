@@ -106,7 +106,8 @@ elif t == 1:
     cache.DNSM.DungeonStatsB.QTYofItemRAR2 = 0
     cache.DNSM.DungeonStatsB.QTYofItemRAR3 = 0
     temp = save.DungItems
-    e = len(t = keys(temp))
+    t = keys(temp)
+    e = len(t)
     o = 0
     while o < e:
         temp = t[o++]
@@ -126,14 +127,16 @@ elif t == 1:
         i[r] = s
         if "allGreyDmg" == CustomMaps.DungItems[str(temp)][1]:
             temp = save.DungItems
-            i = len(temp = keys(temp))
+            temp = keys(temp)
+            i = len(temp)
             r = 0
             while r < i:
                 s = temp[r++]
                 if "0" != CustomMaps.DungItems[str(s)][3]:
                     cache.DNSM.DungeonStatsB.allGreyDmg = 0
 temp = cache.DNSM.DungeonStatsA
-e = len(t = keys(temp))
+t = keys(temp)
+e = len(t)
 o = 0
 while o < e:
     temp = t[o++]
@@ -141,7 +144,8 @@ while o < e:
     i[str(temp)] = cache.DNSM.DungeonStatsA[str(temp)]
       + (cache.DNSM.DungeonStatsB[str(temp)] + cache.DNSM.DungeonStatsC[str(temp)])
 temp = cache.DNSM.DungeonStatsB
-e = len(t = keys(temp))
+t = keys(temp)
+e = len(t)
 o = 0
 while o < e:
     temp = t[o++]
@@ -242,6 +246,7 @@ max(
 ```python
 save.PixelHelperActor[9].ActorEvents_498._GenINFO[54] = round(save.PixelHelperActor[9].ActorEvents_498._GenINFO[54]
   + t)
+return save.PixelHelperActor[9].ActorEvents_498._GenINFO[54]
 ```
 
 **Reads:** `PixelHelperActor`  
@@ -255,6 +260,7 @@ save.PixelHelperActor[9].ActorEvents_498._GenINFO[54] = round(save.PixelHelperAc
 ```python
 save.PixelHelperActor[9].ActorEvents_498._GenINFO[54] = ceil(save.PixelHelperActor[9].ActorEvents_498._GenINFO[54]
   / max(t, 0.01))
+return save.PixelHelperActor[9].ActorEvents_498._GenINFO[54]
 ```
 
 **Reads:** `PixelHelperActor`  

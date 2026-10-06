@@ -90,7 +90,7 @@ cache.DNSM.RefineDN1 = 0
 for index in range(6):
     if "Blank" != CustomLists.RefineryInfo[floor(t)][index]:
         if "Refinery" in str(CustomLists.RefineryInfo[floor(t)][index]):
-            Engine.engine.gameAttributes.DummyText2 = "SaltySpitoon_" + round(t)
+            save.DummyText2 = "SaltySpitoon_" + round(t)
         s = save.PixelHelperActor[5].ActorEvents_232._JustStorageOWNED
         cache.DNSM.RefineDN1 = floor(
             s[str(CustomLists.RefineryInfo[floor(t)][index])]
@@ -103,7 +103,7 @@ for index in range(6):
                 * CustomLists.RefineryInfo[floor(t)][index + 6]
             )
         )
-        Engine.engine.gameAttributes.DummyText2 = "no"
+        save.DummyText2 = "no"
         if cache.DNSM.RefineDN1 < cache.DNSM.RefineDN0 or index == 0:
             cache.DNSM.RefineDN0 = cache.DNSM.RefineDN1
 return cache.DNSM.RefineDN0
@@ -111,7 +111,7 @@ return cache.DNSM.RefineDN0
 ```
 
 **Uses:** `Refinery`  
-**Reads:** `CustomLists`, `DNSM`, `PixelHelperActor`, `Refinery`  
+**Reads:** `CustomLists`, `DNSM`, `DummyText2`, `PixelHelperActor`, `Refinery`  
 
 **Engine residue:** `engine-behavior`
 

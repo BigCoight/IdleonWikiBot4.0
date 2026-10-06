@@ -17,8 +17,6 @@
 **Inputs:** `e` (read, then reused as a counter)
 
 ```python
-CardBonusSdl_entry2 = cache.DNSM.CardBonusSdl[4]
-CardBonusSdl_entry = str(cache.DNSM.CardBonusSdl[3])
 t = cache.DNSM
 if cache.DNSM.TotStatMAP is not set:
     t = cache.DNSM
@@ -89,7 +87,9 @@ if e != -7044.5:
             cache.DNSM.CalcTalentDN1 = 1000
             s = 0
             while s < 9:
-                if (not (r = s++ > 8) or save.KillsLeft2Advance[100][0] < 1)
+                r = s
+                s += 1
+                if (not (r > 8) or save.KillsLeft2Advance[100][0] < 1)
                     and save.Lv0[r + 1] < cache.DNSM.CalcTalentDN1:
                     t = cache.DNSM
                     t.CalcTalentDN1 = save.Lv0[r + 1]
@@ -107,7 +107,8 @@ if e != -7044.5:
                 cache.DNSM.CalcTalentDL2z.push(0)
             cache.DNSM.CalcTalentDT1 = "No"
             temp = save.PlayerDATABASE
-            o = len(temp = keys(temp))
+            temp = keys(temp)
+            o = len(temp)
             g = 0
             while g < o:
                 d = temp[g++]
@@ -164,7 +165,8 @@ if e != -7044.5:
             t[43] = cache.DNSM.CalcTalentDL2z
             cache.DNSM.CalcTalentDN1 = 0
             temp = save.PlayerDATABASE
-            o = len(temp = keys(temp))
+            temp = keys(temp)
+            o = len(temp)
             g = 0
             while g < o:
                 d = temp[g++]
@@ -188,7 +190,8 @@ if e != -7044.5:
             cache.DNSM.CalcTalentDN4 = 0
             cache.DNSM.CalcTalentDT1 = "No"
             temp = save.PlayerDATABASE
-            o = len(temp = keys(temp))
+            temp = keys(temp)
+            o = len(temp)
             g = 0
             while g < o:
                 d = temp[g++]
@@ -280,7 +283,8 @@ if e != -7044.5:
             cache.DNSM.CalcTalentMAP[616] = 0
             cache.DNSM.CalcTalentMAP[620] = 0
             temp = save.PlayerDATABASE
-            o = len(temp = keys(temp))
+            temp = keys(temp)
+            o = len(temp)
             g = 0
             while g < o:
                 d = temp[g++]
@@ -333,9 +337,8 @@ if e != -7044.5:
                 for r in range(4):
                     cache.DNSM.CalcTalentDN2 = r
                     for I in range(len(CustomLists.AlchemyDescription[floor(cache.DNSM.CalcTalentDN2)])):
-                        y = Engine.engine
                         i = str(CustomLists.AlchemyDescription[floor(cache.DNSM.CalcTalentDN2)][I][15])
-                        y.gameAttributes.DummyText = i
+                        save.DummyText = i
                         if (Companions(4 = Sheepie) == 1 or "ACTIVE" in save.DummyText and save.Number2Letter[floor(cache.DNSM.CalcTalentDN2)] + str(I) in save.CauldronBubbles[save.GetPlayersUsernames.indexOf(save.UserInfo[0])] or "ACTIVE" not in save.DummyText)
                             and save.CauldronInfo[floor(cache.DNSM.CalcTalentDN2)][I] > 0:
                             t = cache.DNSM.AlchBubbles
@@ -398,9 +401,8 @@ if e != -7044.5:
                 for r in range(4):
                     cache.DNSM.CalcTalentDN2 = r
                     for index7 in range(len(CustomLists.AlchemyDescription[floor(cache.DNSM.CalcTalentDN2)])):
-                        y = Engine.engine
                         i = str(CustomLists.AlchemyDescription[floor(cache.DNSM.CalcTalentDN2)][index7][15])
-                        y.gameAttributes.DummyText = i
+                        save.DummyText = i
                         if cache.DNSM.CalcTalentDN2 == 0:
                             if not (index7 != 0
                                 and index7 != 2
@@ -519,7 +521,8 @@ if e != -7044.5:
                 cache.DNSM.CalcTalentDN2 = 0
                 cache.DNSM.CalcTalentDN3 = 0
                 temp = save.PlayerDATABASE
-                o = len(temp = keys(temp))
+                temp = keys(temp)
+                o = len(temp)
                 g = 0
                 while g < o:
                     d = temp[g++]
@@ -585,7 +588,8 @@ if e != -7044.5:
                     cache.DNSM.AlchBubbles.A6 = 0
                 cache.DNSM.CalcTalentDN1 = 0
                 temp = save.PlayerDATABASE
-                o = len(temp = keys(temp))
+                temp = keys(temp)
+                o = len(temp)
                 g = 0
                 while g < o:
                     d = temp[g++]
@@ -611,7 +615,8 @@ if e != -7044.5:
                 i = new StringMap()
                 t.FamBonusQTYs = i
                 temp = save.PlayerDATABASE
-                o = len(temp = keys(temp))
+                temp = keys(temp)
+                o = len(temp)
                 g = 0
                 while g < o:
                     d = temp[g++]
@@ -667,182 +672,191 @@ if e != -7044.5:
                                     * cache.DNSM.CalcTalentDL1[floor(cache.DNSM.CalcTalentDN2)]
                                 ) + "list"
                                 t[I] = cache.DNSM.CalcTalentDL2
-            if e == -4
-                and (t = cache.DNSM, i = new StringMap(), t.CardBonusS = i, i = [], t = cache.DNSM.CardBonusSdl = i, null != save.Cards[2] and null != save.PixelHelperActor[6].ActorEvents_312._GenINFO[45]):
-                for r in range(10):
-                    if "B" != save.Cards[2][r]:
-                        t = cache.DNSM
-                        y = save.PixelHelperActor[6].ActorEvents_312._GenINFO[45]
-                        t.CardBonusSdl = y[str(save.Cards[2][r])]
-                        if r == 0
-                            and chipBonuses("card1") == 1
-                            or r == 7
-                            and chipBonuses("card2") == 1:
-                            t = cache.DNSM.CardBonusS
-                            b = CardBonusSdl_entry
-                            i = 2
-                                * (1 + Thingies("LegendPTS_bonus", 21, 0) / 100)
-                                * RunCodeOfTypeXforThingY(
-                                    "CardLv",
-                                    str(save.Cards[2][r])
-                                ) * CardBonusSdl_entry2
-                            y = cache.DNSM.CardBonusS
-                            A = i + y[CardBonusSdl_entry]
-                            t[b] = A
-                        else:
-                            G = cache.DNSM.CardBonusS
-                            A = CardBonusSdl_entry
-                            i = (1 + Thingies("LegendPTS_bonus", 21, 0) / 100)
-                                * RunCodeOfTypeXforThingY(
-                                    "CardLv",
-                                    str(save.Cards[2][r])
-                                ) * CardBonusSdl_entry2
-                            y = cache.DNSM.CardBonusS
-                            b = i + y[CardBonusSdl_entry]
-                            G[A] = b
+            if e == -4:
                 t = cache.DNSM
-                i = FirebaseStorage.deepCopyMap(cache.DNSM.CardBonusS)
-                t.CardBonusS_old = i
-                if RiftStuff("RiftSkillBonus,0", 2) > 0.1:
-                    t = cache.DNSM.CardBonusS
-                    t[str(CustomMaps.IDforCardBonus[24])] = 0
-                    t = cache.DNSM.CardBonusS
-                    t[str(CustomMaps.IDforCardBonus[25])] = 0
-                    t = cache.DNSM.CardBonusS
-                    t[str(CustomMaps.IDforCardBonus[33])] = 0
-                    t = cache.DNSM.CardBonusS
-                    t[str(CustomMaps.IDforCardBonus[34])] = 0
-                if RiftStuff("RiftSkillBonus,2", 2) > 0.1:
-                    t = cache.DNSM.CardBonusS
-                    t[str(CustomMaps.IDforCardBonus[27])] = 0
-                    t = cache.DNSM.CardBonusS
-                    t[str(CustomMaps.IDforCardBonus[28])] = 0
-                    t = cache.DNSM.CardBonusS
-                    t[str(CustomMaps.IDforCardBonus[36])] = 0
-                    t = cache.DNSM.CardBonusS
-                    t[str(CustomMaps.IDforCardBonus[37])] = 0
-                if RiftStuff("RiftSkillBonus,3", 2) > 0.1:
-                    t = cache.DNSM.CardBonusS
-                    t[str(CustomMaps.IDforCardBonus[30])] = 0
-                    t = cache.DNSM.CardBonusS
-                    t[str(CustomMaps.IDforCardBonus[31])] = 0
-                    t = cache.DNSM.CardBonusS
-                    t[str(CustomMaps.IDforCardBonus[39])] = 0
-                    t = cache.DNSM.CardBonusS
-                    t[str(CustomMaps.IDforCardBonus[45])] = 0
-                if RiftStuff("RiftSkillBonus,5", 2) > 0.1:
-                    t = cache.DNSM.CardBonusS
-                    t[str(CustomMaps.IDforCardBonus[32])] = 0
-                    t = cache.DNSM.CardBonusS
-                    t[str(CustomMaps.IDforCardBonus[40])] = 0
-                    t = cache.DNSM.CardBonusS
-                    t[str(CustomMaps.IDforCardBonus[41])] = 0
-                    t = cache.DNSM.CardBonusS
-                    t[str(CustomMaps.IDforCardBonus[75])] = 0
-                if RiftStuff("RiftSkillBonus,6", 2) > 0.1:
-                    t = cache.DNSM.CardBonusS
-                    t[str(CustomMaps.IDforCardBonus[53])] = 0
-                    t = cache.DNSM.CardBonusS
-                    t[str(CustomMaps.IDforCardBonus[57])] = 0
-                    t = cache.DNSM.CardBonusS
-                    t[str(CustomMaps.IDforCardBonus[58])] = 0
-                if RiftStuff("RiftSkillBonus,8", 2) > 0.1:
-                    t = cache.DNSM.CardBonusS
-                    t[str(CustomMaps.IDforCardBonus[54])] = 0
-                    t = cache.DNSM.CardBonusS
-                    t[str(CustomMaps.IDforCardBonus[55])] = 0
-                    t = cache.DNSM.CardBonusS
-                    t[str(CustomMaps.IDforCardBonus[52])] = 0
-                if RiftStuff("RiftSkillBonus,18", 2) > 0.1:
-                    t = cache.DNSM.CardBonusS
-                    t[str(CustomMaps.IDforCardBonus[97])] = 0
-                    t = cache.DNSM.CardBonusS
-                    t[str(CustomMaps.IDforCardBonus[98])] = 0
-                    t = cache.DNSM.CardBonusS
-                    t[str(CustomMaps.IDforCardBonus[99])] = 0
-                if Summoning("VaultUpgBonus", 44, 0) > 0.1:
-                    t = cache.DNSM.CardBonusS
-                    t[str(CustomMaps.IDforCardBonus[12])] = 0
-                temp = save.PixelHelperActor[6].ActorEvents_312._GenINFO[45]
-                o = len(temp = keys(temp))
-                g = 0
-                while g < o:
-                    d = temp[g++]
+                t.CardBonusS = new StringMap()
+                i = []
+                t = cache.DNSM
+                cache.DNSM.CardBonusSdl = i
+                if null != save.Cards[2]
+                    and null != save.PixelHelperActor[6].ActorEvents_312._GenINFO[45]:
+                    for r in range(10):
+                        if "B" != save.Cards[2][r]:
+                            t = cache.DNSM
+                            y = save.PixelHelperActor[6].ActorEvents_312._GenINFO[45]
+                            t.CardBonusSdl = y[str(save.Cards[2][r])]
+                            if r == 0
+                                and chipBonuses("card1") == 1
+                                or r == 7
+                                and chipBonuses("card2") == 1:
+                                t = cache.DNSM.CardBonusS
+                                b = str(cache.DNSM.CardBonusSdl[3])
+                                i = 2
+                                    * (1 + Thingies("LegendPTS_bonus", 21, 0) / 100)
+                                    * RunCodeOfTypeXforThingY(
+                                        "CardLv",
+                                        str(save.Cards[2][r])
+                                    )
+                                    * cache.DNSM.CardBonusSdl[4]
+                                y = cache.DNSM.CardBonusS
+                                A = i + y[str(cache.DNSM.CardBonusSdl[3])]
+                                t[b] = A
+                            else:
+                                G = cache.DNSM.CardBonusS
+                                A = str(cache.DNSM.CardBonusSdl[3])
+                                i = (1 + Thingies("LegendPTS_bonus", 21, 0) / 100)
+                                    * RunCodeOfTypeXforThingY(
+                                        "CardLv",
+                                        str(save.Cards[2][r])
+                                    )
+                                    * cache.DNSM.CardBonusSdl[4]
+                                y = cache.DNSM.CardBonusS
+                                b = i + y[str(cache.DNSM.CardBonusSdl[3])]
+                                G[A] = b
                     t = cache.DNSM
-                    i = save.PixelHelperActor[6].ActorEvents_312._GenINFO[45][str(d)]
-                    t.CardBonusSdl = i
-                    if "Mining" in CardBonusSdl_entry
-                        and RiftStuff("RiftSkillBonus,0", 2) > 0.1:
-                        y = cache.DNSM.CardBonusS
-                        R = CardBonusSdl_entry
-                        A = RunCodeOfTypeXforThingY("CardLv", str(d))
-                          * CardBonusSdl_entry2
+                    i = FirebaseStorage.deepCopyMap(cache.DNSM.CardBonusS)
+                    t.CardBonusS_old = i
+                    if RiftStuff("RiftSkillBonus,0", 2) > 0.1:
                         t = cache.DNSM.CardBonusS
-                        i = A + t[CardBonusSdl_entry]
-                        y[R] = i
-                    elif "Choppin" in CardBonusSdl_entry
-                        and RiftStuff("RiftSkillBonus,2", 2) > 0.1:
-                        y = cache.DNSM.CardBonusS
-                        R = CardBonusSdl_entry
-                        b = RunCodeOfTypeXforThingY("CardLv", str(d))
-                          * CardBonusSdl_entry2
-                        G = cache.DNSM.CardBonusS
-                        G = b + G[CardBonusSdl_entry]
-                        y[R] = G
-                    elif "Fishing" in CardBonusSdl_entry
-                        and RiftStuff("RiftSkillBonus,3", 2) > 0.1:
-                        y = cache.DNSM.CardBonusS
-                        t = CardBonusSdl_entry
-                        i = RunCodeOfTypeXforThingY("CardLv", str(d))
-                          * CardBonusSdl_entry2
-                        R = cache.DNSM.CardBonusS
-                        I = i + R[CardBonusSdl_entry]
-                        y[t] = I
-                    elif "Catching" in CardBonusSdl_entry
-                        and RiftStuff("RiftSkillBonus,5", 2) > 0.1:
-                        y = cache.DNSM.CardBonusS
-                        I = CardBonusSdl_entry
-                        i = RunCodeOfTypeXforThingY("CardLv", str(d))
-                          * CardBonusSdl_entry2
-                        b = cache.DNSM.CardBonusS
-                        b = i + b[CardBonusSdl_entry]
-                        y[I] = b
-                    elif ("Trapping" in CardBonusSdl_entry or "+{%_Shiny_Critter_Chance" == cache.DNSM.CardBonusSdl[3])
-                        and RiftStuff("RiftSkillBonus,6", 2) > 0.1:
-                        y = cache.DNSM.CardBonusS
-                        I = CardBonusSdl_entry
-                        s = RunCodeOfTypeXforThingY("CardLv", str(d))
-                          * CardBonusSdl_entry2
+                        t[str(CustomMaps.IDforCardBonus[24])] = 0
                         t = cache.DNSM.CardBonusS
-                        s += t[CardBonusSdl_entry]
-                        y[I] = s
-                    elif ("+{%_Charge_Rate" == cache.DNSM.CardBonusSdl[3] or "+{_Starting_Pts_in_Worship" == cache.DNSM.CardBonusSdl[3] or "+{%_Max_Charge" == cache.DNSM.CardBonusSdl[3])
-                        and RiftStuff("RiftSkillBonus,8", 2) > 0.1:
-                        b = cache.DNSM.CardBonusS
-                        I = CardBonusSdl_entry
-                        s = RunCodeOfTypeXforThingY("CardLv", str(d))
-                          * CardBonusSdl_entry2
+                        t[str(CustomMaps.IDforCardBonus[25])] = 0
                         t = cache.DNSM.CardBonusS
-                        s += t[CardBonusSdl_entry]
-                        b[I] = s
-                    elif "Spelunking" in CardBonusSdl_entry
-                        and RiftStuff("RiftSkillBonus,18", 2) > 0.1:
-                        s = cache.DNSM.CardBonusS
-                        y = CardBonusSdl_entry
-                        d = RunCodeOfTypeXforThingY("CardLv", str(d))
-                          * CardBonusSdl_entry2
-                        r = cache.DNSM.CardBonusS
-                        d += r[CardBonusSdl_entry]
-                        s[y] = d
-                    elif "+{%_Card_Drop_Chance" == cache.DNSM.CardBonusSdl[3]
-                        and Summoning("VaultUpgBonus", 44, 0) > 0.1:
-                        s = cache.DNSM.CardBonusS
-                        r = CardBonusSdl_entry
-                        d = RunCodeOfTypeXforThingY("CardLv", str(d))
-                          * CardBonusSdl_entry2
-                        y = cache.DNSM.CardBonusS
-                        d += y[CardBonusSdl_entry]
-                        s[r] = d
+                        t[str(CustomMaps.IDforCardBonus[33])] = 0
+                        t = cache.DNSM.CardBonusS
+                        t[str(CustomMaps.IDforCardBonus[34])] = 0
+                    if RiftStuff("RiftSkillBonus,2", 2) > 0.1:
+                        t = cache.DNSM.CardBonusS
+                        t[str(CustomMaps.IDforCardBonus[27])] = 0
+                        t = cache.DNSM.CardBonusS
+                        t[str(CustomMaps.IDforCardBonus[28])] = 0
+                        t = cache.DNSM.CardBonusS
+                        t[str(CustomMaps.IDforCardBonus[36])] = 0
+                        t = cache.DNSM.CardBonusS
+                        t[str(CustomMaps.IDforCardBonus[37])] = 0
+                    if RiftStuff("RiftSkillBonus,3", 2) > 0.1:
+                        t = cache.DNSM.CardBonusS
+                        t[str(CustomMaps.IDforCardBonus[30])] = 0
+                        t = cache.DNSM.CardBonusS
+                        t[str(CustomMaps.IDforCardBonus[31])] = 0
+                        t = cache.DNSM.CardBonusS
+                        t[str(CustomMaps.IDforCardBonus[39])] = 0
+                        t = cache.DNSM.CardBonusS
+                        t[str(CustomMaps.IDforCardBonus[45])] = 0
+                    if RiftStuff("RiftSkillBonus,5", 2) > 0.1:
+                        t = cache.DNSM.CardBonusS
+                        t[str(CustomMaps.IDforCardBonus[32])] = 0
+                        t = cache.DNSM.CardBonusS
+                        t[str(CustomMaps.IDforCardBonus[40])] = 0
+                        t = cache.DNSM.CardBonusS
+                        t[str(CustomMaps.IDforCardBonus[41])] = 0
+                        t = cache.DNSM.CardBonusS
+                        t[str(CustomMaps.IDforCardBonus[75])] = 0
+                    if RiftStuff("RiftSkillBonus,6", 2) > 0.1:
+                        t = cache.DNSM.CardBonusS
+                        t[str(CustomMaps.IDforCardBonus[53])] = 0
+                        t = cache.DNSM.CardBonusS
+                        t[str(CustomMaps.IDforCardBonus[57])] = 0
+                        t = cache.DNSM.CardBonusS
+                        t[str(CustomMaps.IDforCardBonus[58])] = 0
+                    if RiftStuff("RiftSkillBonus,8", 2) > 0.1:
+                        t = cache.DNSM.CardBonusS
+                        t[str(CustomMaps.IDforCardBonus[54])] = 0
+                        t = cache.DNSM.CardBonusS
+                        t[str(CustomMaps.IDforCardBonus[55])] = 0
+                        t = cache.DNSM.CardBonusS
+                        t[str(CustomMaps.IDforCardBonus[52])] = 0
+                    if RiftStuff("RiftSkillBonus,18", 2) > 0.1:
+                        t = cache.DNSM.CardBonusS
+                        t[str(CustomMaps.IDforCardBonus[97])] = 0
+                        t = cache.DNSM.CardBonusS
+                        t[str(CustomMaps.IDforCardBonus[98])] = 0
+                        t = cache.DNSM.CardBonusS
+                        t[str(CustomMaps.IDforCardBonus[99])] = 0
+                    if Summoning("VaultUpgBonus", 44, 0) > 0.1:
+                        t = cache.DNSM.CardBonusS
+                        t[str(CustomMaps.IDforCardBonus[12])] = 0
+                    temp = save.PixelHelperActor[6].ActorEvents_312._GenINFO[45]
+                    temp = keys(temp)
+                    o = len(temp)
+                    g = 0
+                    while g < o:
+                        d = temp[g++]
+                        t = cache.DNSM
+                        i = save.PixelHelperActor[6].ActorEvents_312._GenINFO[45][str(d)]
+                        t.CardBonusSdl = i
+                        if "Mining" in str(cache.DNSM.CardBonusSdl[3])
+                            and RiftStuff("RiftSkillBonus,0", 2) > 0.1:
+                            y = cache.DNSM.CardBonusS
+                            R = str(cache.DNSM.CardBonusSdl[3])
+                            A = RunCodeOfTypeXforThingY("CardLv", str(d))
+                                * cache.DNSM.CardBonusSdl[4]
+                            t = cache.DNSM.CardBonusS
+                            i = A + t[str(cache.DNSM.CardBonusSdl[3])]
+                            y[R] = i
+                        elif "Choppin" in str(cache.DNSM.CardBonusSdl[3])
+                            and RiftStuff("RiftSkillBonus,2", 2) > 0.1:
+                            y = cache.DNSM.CardBonusS
+                            R = str(cache.DNSM.CardBonusSdl[3])
+                            b = RunCodeOfTypeXforThingY("CardLv", str(d))
+                                * cache.DNSM.CardBonusSdl[4]
+                            G = cache.DNSM.CardBonusS
+                            G = b + G[str(cache.DNSM.CardBonusSdl[3])]
+                            y[R] = G
+                        elif "Fishing" in str(cache.DNSM.CardBonusSdl[3])
+                            and RiftStuff("RiftSkillBonus,3", 2) > 0.1:
+                            y = cache.DNSM.CardBonusS
+                            t = str(cache.DNSM.CardBonusSdl[3])
+                            i = RunCodeOfTypeXforThingY("CardLv", str(d))
+                                * cache.DNSM.CardBonusSdl[4]
+                            R = cache.DNSM.CardBonusS
+                            I = i + R[str(cache.DNSM.CardBonusSdl[3])]
+                            y[t] = I
+                        elif "Catching" in str(cache.DNSM.CardBonusSdl[3])
+                            and RiftStuff("RiftSkillBonus,5", 2) > 0.1:
+                            y = cache.DNSM.CardBonusS
+                            I = str(cache.DNSM.CardBonusSdl[3])
+                            i = RunCodeOfTypeXforThingY("CardLv", str(d))
+                                * cache.DNSM.CardBonusSdl[4]
+                            b = cache.DNSM.CardBonusS
+                            b = i + b[str(cache.DNSM.CardBonusSdl[3])]
+                            y[I] = b
+                        elif ("Trapping" in str(cache.DNSM.CardBonusSdl[3]) or "+{%_Shiny_Critter_Chance" == cache.DNSM.CardBonusSdl[3])
+                            and RiftStuff("RiftSkillBonus,6", 2) > 0.1:
+                            y = cache.DNSM.CardBonusS
+                            I = str(cache.DNSM.CardBonusSdl[3])
+                            s = RunCodeOfTypeXforThingY("CardLv", str(d))
+                                * cache.DNSM.CardBonusSdl[4]
+                            t = cache.DNSM.CardBonusS
+                            s += t[str(cache.DNSM.CardBonusSdl[3])]
+                            y[I] = s
+                        elif ("+{%_Charge_Rate" == cache.DNSM.CardBonusSdl[3] or "+{_Starting_Pts_in_Worship" == cache.DNSM.CardBonusSdl[3] or "+{%_Max_Charge" == cache.DNSM.CardBonusSdl[3])
+                            and RiftStuff("RiftSkillBonus,8", 2) > 0.1:
+                            b = cache.DNSM.CardBonusS
+                            I = str(cache.DNSM.CardBonusSdl[3])
+                            s = RunCodeOfTypeXforThingY("CardLv", str(d))
+                                * cache.DNSM.CardBonusSdl[4]
+                            t = cache.DNSM.CardBonusS
+                            s += t[str(cache.DNSM.CardBonusSdl[3])]
+                            b[I] = s
+                        elif "Spelunking" in str(cache.DNSM.CardBonusSdl[3])
+                            and RiftStuff("RiftSkillBonus,18", 2) > 0.1:
+                            s = cache.DNSM.CardBonusS
+                            y = str(cache.DNSM.CardBonusSdl[3])
+                            d = RunCodeOfTypeXforThingY("CardLv", str(d))
+                                * cache.DNSM.CardBonusSdl[4]
+                            r = cache.DNSM.CardBonusS
+                            d += r[str(cache.DNSM.CardBonusSdl[3])]
+                            s[y] = d
+                        elif "+{%_Card_Drop_Chance" == cache.DNSM.CardBonusSdl[3]
+                            and Summoning("VaultUpgBonus", 44, 0) > 0.1:
+                            s = cache.DNSM.CardBonusS
+                            r = str(cache.DNSM.CardBonusSdl[3])
+                            d = RunCodeOfTypeXforThingY("CardLv", str(d))
+                                * cache.DNSM.CardBonusSdl[4]
+                            y = cache.DNSM.CardBonusS
+                            d += y[str(cache.DNSM.CardBonusSdl[3])]
+                            s[r] = d
             if e == -6:
                 t = cache.DNSM
                 i = new StringMap()
@@ -904,22 +918,21 @@ if e != -7044.5:
                     t[114] = cache.DNSM.LabMFbonuses[114]
                         * floor((cache.DNSM.CalcTalentDN2 + 0.5) / 25)
                 if cache.DNSM.LabMFbonuses[9] > 0:
-                    y = Engine.engine
                     i = CustomLists.MapAFKtarget.indexOf("mushG")
-                    y.gameAttributes.DummyNumber3 = i
-                    Engine.engine.gameAttributes.DummyNumber4 = 0
+                    save.DummyNumber3 = i
+                    save.DummyNumber4 = 0
                     if save.DummyNumber3 >= 0:
-                        y = Engine.engine
-                        y.gameAttributes.DummyNumber4 = CustomLists.MapDetails[floor(save.DummyNumber3)][0][0]
+                        save.DummyNumber4 = CustomLists.MapDetails[floor(save.DummyNumber3)][0][0]
                           - save.KillsLeft2Advance[floor(save.DummyNumber3)][0]
                         temp = save.PlayerDATABASE
-                        o = len(temp = keys(temp))
+                        temp = keys(temp)
+                        o = len(temp)
                         g = 0
                         while g < o:
                             d = temp[g++]
                             if save.UserInfo[0] != d:
                                 y = Engine.engine
-                                y.gameAttributes.DummyNumber4 = save.DummyNumber4 + (
+                                save.DummyNumber4 += (
                                     CustomLists.MapDetails[floor(save.DummyNumber3)][0][0]
                                     - save.PlayerDATABASE[str(d)].KillsLeft2Advance[floor(save.DummyNumber3)][0]
                                 )
@@ -1066,36 +1079,36 @@ if cache.DNSM.ItemzzSellPricesz is not set:
         t = CustomLists
         t.ItemToCraftCostTYPE = CustomLists.ItemToCraftCostTYPE()
     if len(save.ItemDefinitionsGET) == 0:
+        save.ItemDefinitionsGET = FirebaseStorage.deepCopyMap(ItemDefinitions.get())
         y = Engine.engine
-        y.gameAttributes.ItemDefinitionsGET = FirebaseStorage.deepCopyMap(ItemDefinitions.get())
-        y = Engine.engine
-        y.gameAttributes.DummyMap = FirebaseStorage.deepCopyMap(ItemDefinitions2.get())
+        save.DummyMap = FirebaseStorage.deepCopyMap(ItemDefinitions2.get())
         temp = save.DummyMap
-        o = len(temp = keys(temp))
+        temp = keys(temp)
+        o = len(temp)
         g = 0
         while g < o:
             d = temp[g++]
             t = save.ItemDefinitionsGET
             t[str(d)] = save.DummyMap[str(d)]
+        save.DummyMap = new StringMap()
         y = Engine.engine
-        y.gameAttributes.DummyMap = new StringMap()
-        y = Engine.engine
-        y.gameAttributes.DummyMap = FirebaseStorage.deepCopyMap(ItemDefinitions3.get())
+        save.DummyMap = FirebaseStorage.deepCopyMap(ItemDefinitions3.get())
         temp = save.DummyMap
-        o = len(temp = keys(temp))
+        temp = keys(temp)
+        o = len(temp)
         g = 0
         while g < o:
             d = temp[g++]
             t = save.ItemDefinitionsGET
             t[str(d)] = save.DummyMap[str(d)]
-        y = Engine.engine
-        y.gameAttributes.DummyMap = new StringMap()
+        save.DummyMap = new StringMap()
         ActionBlock("InitItemDefinitions", "no", 0, 0)
     if Language() >= 0:
         t = CustomLists
         t.ItemNamesLANG = LanguageLists2.ItemNamesLANG()
         temp = save.ItemDefinitionsGET
-        o = len(temp = keys(temp))
+        temp = keys(temp)
+        o = len(temp)
         g = 0
         while g < o:
             d = temp[g++]

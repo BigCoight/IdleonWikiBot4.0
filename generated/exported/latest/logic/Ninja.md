@@ -390,12 +390,18 @@ while o < u:
             len(CustomLists.NinjaInfo[round(12 + save.Ninja[floor(t)][0])]) / 2
         )
         while i < o:
-            if (temp = i++ == round(len(CustomLists.NinjaInfo[round(12 + save.Ninja[floor(t)][0])]) / 2 - 1) or randomFloat() < CustomLists.NinjaInfo[round(12 + save.Ninja[floor(t)][0])][round(1 + 2 * temp)])
-                and (s = cache.DNSM, r = CustomLists.NinjaInfo[round(12 + save.Ninja[floor(t)][0])], s.NjaDT = r[round(2 * temp)], Ninja("PlayerUntied", 1, 0) != 0):
-                if "NjItem" not in str(cache.DNSM.NjaDT):
-                    break
-                if not (randomFloat() < 0.8 and cache.DNSM.NjaDT in save.Ninja[106]):
-                    break
+            if (temp = i++) == round(len(CustomLists.NinjaInfo[round(12 + save.Ninja[floor(t)][0])]) / 2 - 1)
+                or randomFloat() < CustomLists.NinjaInfo[round(12 + save.Ninja[floor(t)][0])][round(1 + 2 * temp)]:
+                s = cache.DNSM
+                s.NjaDT = CustomLists.NinjaInfo[round(12
+                  + save.Ninja[floor(t)][0])][round(2
+                  * temp)]
+                if Ninja("PlayerUntied", 1, 0) != 0:
+                    if "NjItem" not in str(cache.DNSM.NjaDT):
+                        break
+                    if not (randomFloat() < 0.8
+                        and cache.DNSM.NjaDT in save.Ninja[106]):
+                        break
         save.Ninja[60 + e][0] = cache.DNSM.NjaDT
         temp = cache.DNSM
         s = randomFloat()
@@ -453,32 +459,49 @@ while o < u:
                               * Ninja("NLbonuses", 10, 0)), Ninja("NLbonuses", 10, 0))
         if cache.DNSM.NjaDT not in save.Ninja[106]:
             save.Ninja[106].push(cache.DNSM.NjaDT)
-        if save.Ninja[102][5] == 1
-            and (if cache.DNSM.NjaDN22 == -1 and cache.DNSM.NjaDN2 < 0.8 + save.Lv0[17] / (300 + save.Lv0[17]) * 0.18 then (t = CustomMaps.NjEQ, s = str(cache.DNSM.NjaDT), if t[s][0] != 0 then (t = CustomMaps.NjEQ, s = str(cache.DNSM.NjaDT), if t[s][0] != 4 then (t = CustomMaps.NjEQ, s = str(cache.DNSM.NjaDT), i = t[s][0] != 5) else i = false) else i = false) else i = false, i and save.Ninja[60 + e][0] = "Blank", save.Ninja[60 + e][1] = 0, save.OptionsListAccount[535] == 1):
-            cache.DNSM.NjaDNsuperTrash = 0
-            t = CustomMaps.NjEQ
-            s = str(cache.DNSM.NjaDT)
-            if t[s][0] == 0:
-                cache.DNSM.NjaDNsuperTrash = 1
-            else:
+        if save.Ninja[102][5] == 1:
+            if cache.DNSM.NjaDN22 == -1
+                and cache.DNSM.NjaDN2 < 0.8 + save.Lv0[17] / (300 + save.Lv0[17]) * 0.18:
                 t = CustomMaps.NjEQ
-                s = str(cache.DNSM.NjaDT)
-                if t[s][0] != 1:
+                if t[str(cache.DNSM.NjaDT)][0] != 0:
                     t = CustomMaps.NjEQ
-                    o = t[str(cache.DNSM.NjaDT)][0] == 2
+                    if t[str(cache.DNSM.NjaDT)][0] != 4:
+                        t = CustomMaps.NjEQ
+                        i = t[str(cache.DNSM.NjaDT)][0] != 5
+                    else:
+                        i = false
                 else:
-                    o = true
-                if o:
-                    cache.DNSM.NjaDRI_real = e
-                    for index in range(88):
-                        if save.Ninja[12 + index][0] == cache.DNSM.NjaDT
-                            and save.Ninja[12 + index][1] >= save.Ninja[floor(60 + cache.DNSM.NjaDRI_real)][1]
-                            and 12 + index != 60 + cache.DNSM.NjaDRI_real:
-                            cache.DNSM.NjaDNsuperTrash = 1
-                            break
-            if cache.DNSM.NjaDNsuperTrash == 1:
+                    i = false
+            else:
+                i = false
+            if i:
                 save.Ninja[60 + e][0] = "Blank"
                 save.Ninja[60 + e][1] = 0
+            if save.OptionsListAccount[535] == 1:
+                cache.DNSM.NjaDNsuperTrash = 0
+                t = CustomMaps.NjEQ
+                s = str(cache.DNSM.NjaDT)
+                if t[s][0] == 0:
+                    cache.DNSM.NjaDNsuperTrash = 1
+                else:
+                    t = CustomMaps.NjEQ
+                    s = str(cache.DNSM.NjaDT)
+                    if t[s][0] != 1:
+                        t = CustomMaps.NjEQ
+                        o = t[str(cache.DNSM.NjaDT)][0] == 2
+                    else:
+                        o = true
+                    if o:
+                        cache.DNSM.NjaDRI_real = e
+                        for index in range(88):
+                            if save.Ninja[12 + index][0] == cache.DNSM.NjaDT
+                                and save.Ninja[12 + index][1] >= save.Ninja[floor(60 + cache.DNSM.NjaDRI_real)][1]
+                                and 12 + index != 60 + cache.DNSM.NjaDRI_real:
+                                cache.DNSM.NjaDNsuperTrash = 1
+                                break
+                if cache.DNSM.NjaDNsuperTrash == 1:
+                    save.Ninja[60 + e][0] = "Blank"
+                    save.Ninja[60 + e][1] = 0
         if Ninja("PlayerUntied", 10, 0) == 1:
             t = CustomMaps.NjEQ
             temp = "Kunai" in str(t[str(cache.DNSM.NjaDT)][2])

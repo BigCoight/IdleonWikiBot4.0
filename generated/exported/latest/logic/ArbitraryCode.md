@@ -254,36 +254,35 @@ if "Lava_Flame2" == save.DummyList[1]
             if save.OptionsListAccount[102] < 10:
                 save.OptionsListAccount[29] = 0
             save.OptionsListAccount[102] += 11
-            Engine.engine.gameAttributes.DummyText3 = "KillDialogueEarly"
-            Engine.engine.gameAttributes.DummyNumber = 15
-            s = Engine.engine
-            s.gameAttributes.DummyText2 = str(DialogueETC("Lava_Flame2", "I_just_reset_your_Event_progress!_Go_collect_50_gifts_again,_and_get_+1_Event_Plays_for_doing_so!", 480, 50))
+            save.DummyText3 = "KillDialogueEarly"
+            save.DummyNumber = 15
+            save.DummyText2 = str(DialogueETC("Lava_Flame2", "I_just_reset_your_Event_progress!_Go_collect_50_gifts_again,_and_get_+1_Event_Plays_for_doing_so!", 480, 50))
         elif "q" == save.DummyList[2]:
             if save.OptionsListAccount[102] < 10:
                 save.Research[7][2] = ResearchStuff("RollsPerDay", 0, 0)
             save.OptionsListAccount[102] += 6
-            Engine.engine.gameAttributes.DummyText3 = "KillDialogueEarly"
-            Engine.engine.gameAttributes.DummyNumber = 15
-            s = Engine.engine
-            s.gameAttributes.DummyText2 = str(DialogueETC("Lava_Flame2", "I_just_reset_your_daily_Research_Observation_Attempts!_Good_luck!", 480, 50))
+            save.DummyText3 = "KillDialogueEarly"
+            save.DummyNumber = 15
+            save.DummyText2 = str(DialogueETC("Lava_Flame2", "I_just_reset_your_daily_Research_Observation_Attempts!_Good_luck!", 480, 50))
     elif len(str(save.DummyList[2])) == 1:
-        Engine.engine.gameAttributes.DummyText3 = "KillDialogueEarly"
-        Engine.engine.gameAttributes.DummyNumber = 5
-        s = Engine.engine
-        s.gameAttributes.DummyText2 = str(DialogueETC("Lava_Flame2", "You've_already_gotten_enough_rewards_today!", 480, 50))
+        save.DummyText3 = "KillDialogueEarly"
+        save.DummyNumber = 5
+        save.DummyText2 = str(DialogueETC("Lava_Flame2", "You've_already_gotten_enough_rewards_today!", 480, 50))
     if "fillerTexto" != save.DummyList[2]:
         if "m" == save.DummyList[2]:
             if "JungleGAME" != getCurrentSceneName():
                 t = GameModel.get().scenes[48].getID()
-                if null == r = temp = e = 0:
-                    r = 0
+                r = 0
+                temp = 0
+                e = 0
                 if null == temp:
                     temp = 0
                 if null == e:
                     e = 0
                 s = createFadeOut(1, e << 16 | temp << 8 | r)
-                if null == r = temp = e = 0:
-                    r = 0
+                r = 0
+                temp = 0
+                e = 0
                 if null == temp:
                     temp = 0
                 if null == e:
@@ -305,20 +304,22 @@ if "Lava_Flame2" == save.DummyList[1]
                 s = save.OtherPlayers
                 DropSomething("EquipmentPendant18", 1, 0, 0, 0, 0, 0, t, randomInt(0, floor(s[UserInfo_entry].ActorEvents_20._PlayerNode)))
         elif "Die_Noob" == save.DummyList[2]:
-            Engine.engine.gameAttributes.PlayerHP = 0
+            save.PlayerHP = 0
         elif save.DummyList[2] == "Ban_" + save.UserInfo[0]:
             FirebaseStorage.cleanMarkedFiles(true)
             save.OptionsListAccount[26] = 4
             t = GameModel.get().scenes[15].getID()
-            if null == r = temp = e = 0:
-                r = 0
+            r = 0
+            temp = 0
+            e = 0
             if null == temp:
                 temp = 0
             if null == e:
                 e = 0
             s = createFadeOut(1, e << 16 | temp << 8 | r)
-            if null == r = temp = e = 0:
-                r = 0
+            r = 0
+            temp = 0
+            e = 0
             if null == temp:
                 temp = 0
             if null == e:
@@ -329,15 +330,17 @@ if "Lava_Flame2" == save.DummyList[1]
             )
         elif save.DummyList[2] == "Kick_" + save.UserInfo[0]:
             t = GameModel.get().scenes[15].getID()
-            if null == r = temp = e = 0:
-                r = 0
+            r = 0
+            temp = 0
+            e = 0
             if null == temp:
                 temp = 0
             if null == e:
                 e = 0
             s = createFadeOut(1, e << 16 | temp << 8 | r)
-            if null == r = temp = e = 0:
-                r = 0
+            r = 0
+            temp = 0
+            e = 0
             if null == temp:
                 temp = 0
             if null == e:
@@ -365,27 +368,22 @@ return 1
 ```
 
 **Uses:** `CreateMonster`, `DialogueETC`, `DropSomething`, `FriendsListREALz`, `ResearchStuff`, `getID`, `getXCenter`  
-**Reads:** `CustomLists`, `DummyList`, `Holes`, `NONdummies`, `OptionsListAccount`, `OtherPlayers`, `Research`, `TimeAway`, `UserInfo`  
+**Reads:** `CustomLists`, `DummyList`, `DummyNumber`, `DummyText2`, `DummyText3`, `Holes`, `NONdummies`, `OptionsListAccount`, `OtherPlayers`, `PlayerHP`, `Research`, `TimeAway`, `UserInfo`  
 
 **Engine residue:** `uncounted-loop`
 
 ### AddNewPlayer
 
 ```python
-NodeY_entry = save.NodeY[floor(save.dummyMonsterNODE)]
-NodeX_entry = save.NodeX[floor(save.dummyMonsterNODE)]
-NodeLength_entry = save.NodeLength[floor(save.dummyMonsterNODE)]
-s = Engine.engine
-s.gameAttributes.DummyText = str(save.DummyList[1])
+save.DummyText = str(save.DummyList[1])
 if save.DummyText != save.UserInfo[0]:
     s = save.OtherPlayers
     temp = str(save.DummyList[1])
     if temp not in save.OtherPlayers:
-        s = Engine.engine
-        s.gameAttributes.dummyMonsterNODE = save.DummyList[2].moveData.destinationNode
+        save.dummyMonsterNODE = save.DummyList[2].moveData.destinationNode
         if not (save.dummyMonsterNODE >= 0
             and save.dummyMonsterNODE <= round(len(save.NodeNeighbors) - 1)):
-            Engine.engine.gameAttributes.dummyMonsterNODE = 0
+            save.dummyMonsterNODE = 0
         s = save.PlayerMoveMaps[2]
         temp = save.DummyText
         s[temp] = save.dummyMonsterNODE
@@ -395,22 +393,49 @@ if save.DummyText != save.UserInfo[0]:
         s[save.DummyText] = 0
         createRecycledActor(
             getActorType(20),
-            max(NodeX_entry, min(-47 + save.DummyList[2].moveData.destinationX, NodeLength_entry)), NodeY_entry
-              - 49, 1
+            max(
+                save.NodeX[floor(save.dummyMonsterNODE)],
+                min(
+                    -47
+                    + save.DummyList[2].moveData.destinationX,
+                    save.NodeLength[floor(save.dummyMonsterNODE)]
+                )
+            ),
+            save.NodeY[floor(save.dummyMonsterNODE)] - 49, 1
         )
-        getLastCreatedActor().ActorEvents_20._MouseClickX = max(NodeX_entry, min(save.DummyList[2].moveData.destinationX, NodeLength_entry))
+        getLastCreatedActor().ActorEvents_20._MouseClickX = max(
+            save.NodeX[floor(save.dummyMonsterNODE)],
+            min(
+                save.DummyList[2].moveData.destinationX,
+                save.NodeLength[floor(save.dummyMonsterNODE)]
+            )
+        )
         s = save.OtherPlayers
         temp = save.DummyText
         s[temp] = getLastCreatedActor()
         createRecycledActor(
             getActorType(31),
-            max(NodeX_entry, min(-47 + save.DummyList[2].moveData.destinationX, NodeLength_entry)), NodeY_entry
-              - 49, 1
+            max(
+                save.NodeX[floor(save.dummyMonsterNODE)],
+                min(
+                    -47
+                    + save.DummyList[2].moveData.destinationX,
+                    save.NodeLength[floor(save.dummyMonsterNODE)]
+                )
+            ),
+            save.NodeY[floor(save.dummyMonsterNODE)] - 49, 1
         )
         createRecycledActor(
             getActorType(24),
-            max(NodeX_entry, min(-47 + save.DummyList[2].moveData.destinationX, NodeLength_entry)), NodeY_entry
-              - 49, 1
+            max(
+                save.NodeX[floor(save.dummyMonsterNODE)],
+                min(
+                    -47
+                    + save.DummyList[2].moveData.destinationX,
+                    save.NodeLength[floor(save.dummyMonsterNODE)]
+                )
+            ),
+            save.NodeY[floor(save.dummyMonsterNODE)] - 49, 1
         )
 return 1
 ```
@@ -486,17 +511,18 @@ if Dungon() == -1
 
 ```python
 cache.DNSM.CCdal3DN = 0
-if null != save.AFKtarget
-    and s = CustomMaps.MonsterDrops, temp = save.AFKtarget, temp in s:
-    e = 0
+if null != save.AFKtarget:
     s = CustomMaps.MonsterDrops
-    t = s[save.AFKtarget]
-    while e < len(t):
-        s = t[e]
-        e += 1
-        if "Cards" in str(s[0]):
-            cache.DNSM.CCdal3DN = s[1]
-            break
+    if save.AFKtarget in CustomMaps.MonsterDrops:
+        e = 0
+        s = CustomMaps.MonsterDrops
+        t = s[save.AFKtarget]
+        while e < len(t):
+            s = t[e]
+            e += 1
+            if "Cards" in str(s[0]):
+                cache.DNSM.CCdal3DN = s[1]
+                break
 return cache.DNSM.CCdal3DN
 ```
 
@@ -538,62 +564,98 @@ cache.DNSM.BoxRewards.CatchProw / 100 * 0.1
 ### ChangeExistingPlayer
 
 ```python
-if save.DummyList[1] != save.UserInfo[0]
-    and (s = save.OtherPlayers, temp = str(save.DummyList[1]), temp in s and (s = Engine.engine, r = save.DummyList[2].moveData.destinationNode, s.gameAttributes.dummyMonsterNODE = r, save.dummyMonsterNODE >= 0 and save.dummyMonsterNODE <= round(len(save.NodeNeighbors) - 1) or Engine.engine.gameAttributes.dummyMonsterNODE = 0, s = save.DummyList[2], if "moveData" in s then s = save.DummyList[2].moveData, t = "destinationNode" in s else t = false, t and s = save.PlayerMoveMaps[2], temp = str(save.DummyList[1]), r = save.dummyMonsterNODE, s[temp] = r, s = save.DummyList[2], if "moveData" in s then s = save.DummyList[2].moveData, t = "destinationX" in s else t = false, t and s = save.OtherPlayers, temp = str(save.DummyList[1]), t = s[temp], s = save.NodeX[floor(save.dummyMonsterNODE)], temp = min(save.DummyList[2].moveData.destinationX, save.NodeLength[floor(save.dummyMonsterNODE)]), t.ActorEvents_20._MouseClickX = max(s, temp), s = save.DummyList[2], "displayData" in s)):
-    s = save.DummyList[2].displayData
-    if "PlayerEquipmentOrder" in save.DummyList[2].displayData
-        and save.DummyList[1] != save.UserInfo[0]:
-        save.DummyList[2].displayData.PlayerEquipmentOrder[2] = []
-        save.DummyList[2].displayData.PlayerEquipmentOrder[2].push("Blank")
-        save.DummyList[2].displayData.PlayerEquipmentOrder[2].push("Blank")
-        save.DummyList[2].displayData.PlayerEquipmentOrder[2].push("Blank")
-        save.DummyList[2].displayData.PlayerEquipmentOrder[2].push("Blank")
-        save.DummyList[2].displayData.PlayerEquipmentOrder[2].push("Blank")
-        save.DummyList[2].displayData.PlayerEquipmentOrder[2].push("Blank")
-        save.DummyList[2].displayData.PlayerEquipmentOrder[2].push("Blank")
-        save.DummyList[2].displayData.PlayerEquipmentOrder[2].push("Blank")
-        for index in range(len(save.DummyList[2].displayData.PlayerEquipmentOrder)):
-            Engine.engine.gameAttributes.DummyNumber = index
-            for index2 in range(len(save.DummyList[2].displayData.PlayerEquipmentOrder[floor(save.DummyNumber)])):
-                s = save.ItemDefinitionsGET
-                if str(save.DummyList[2].displayData.PlayerEquipmentOrder[floor(save.DummyNumber)][index2]) in save.ItemDefinitionsGET:
-                    if "Lava_Flame2" != save.DummyList[1]
-                        and save.DummyList[2].displayData.PlayerEquipmentOrder[floor(save.DummyNumber)][index2] in CustomLists.RANDOlist[64 = ChangeExistingPlayer]:
-                        save.DummyList[2].displayData.PlayerEquipmentOrder[floor(save.DummyNumber)][index2] = "Blank"
+if save.DummyList[1] != save.UserInfo[0]:
+    s = save.OtherPlayers
+    temp = str(save.DummyList[1])
+    if temp in save.OtherPlayers:
+        save.dummyMonsterNODE = save.DummyList[2].moveData.destinationNode
+        if not (save.dummyMonsterNODE >= 0
+            and save.dummyMonsterNODE <= round(len(save.NodeNeighbors) - 1)):
+            save.dummyMonsterNODE = 0
+        s = save.DummyList[2]
+        if "moveData" in save.DummyList[2]:
+            s = save.DummyList[2].moveData
+            t = "destinationNode" in save.DummyList[2].moveData
+        else:
+            t = false
+        if t:
+            s = save.PlayerMoveMaps[2]
+            temp = str(save.DummyList[1])
+            s[temp] = save.dummyMonsterNODE
+        s = save.DummyList[2]
+        if "moveData" in save.DummyList[2]:
+            s = save.DummyList[2].moveData
+            t = "destinationX" in save.DummyList[2].moveData
+        else:
+            t = false
+        if t:
+            s = save.OtherPlayers
+            t = s[str(save.DummyList[1])]
+            s = save.NodeX[floor(save.dummyMonsterNODE)]
+            t.ActorEvents_20._MouseClickX = max(
+                s,
+                min(
+                    save.DummyList[2].moveData.destinationX,
+                    save.NodeLength[floor(save.dummyMonsterNODE)]
+                )
+            )
+        s = save.DummyList[2]
+        if "displayData" in save.DummyList[2]:
+            s = save.DummyList[2].displayData
+            if "PlayerEquipmentOrder" in save.DummyList[2].displayData
+                and save.DummyList[1] != save.UserInfo[0]:
+                save.DummyList[2].displayData.PlayerEquipmentOrder[2] = []
+                save.DummyList[2].displayData.PlayerEquipmentOrder[2].push("Blank")
+                save.DummyList[2].displayData.PlayerEquipmentOrder[2].push("Blank")
+                save.DummyList[2].displayData.PlayerEquipmentOrder[2].push("Blank")
+                save.DummyList[2].displayData.PlayerEquipmentOrder[2].push("Blank")
+                save.DummyList[2].displayData.PlayerEquipmentOrder[2].push("Blank")
+                save.DummyList[2].displayData.PlayerEquipmentOrder[2].push("Blank")
+                save.DummyList[2].displayData.PlayerEquipmentOrder[2].push("Blank")
+                save.DummyList[2].displayData.PlayerEquipmentOrder[2].push("Blank")
+                for index in range(len(save.DummyList[2].displayData.PlayerEquipmentOrder)):
+                    save.DummyNumber = index
+                    for index2 in range(len(save.DummyList[2].displayData.PlayerEquipmentOrder[floor(save.DummyNumber)])):
+                        s = save.ItemDefinitionsGET
+                        if str(save.DummyList[2].displayData.PlayerEquipmentOrder[floor(save.DummyNumber)][index2]) in save.ItemDefinitionsGET:
+                            if "Lava_Flame2" != save.DummyList[1]
+                                and save.DummyList[2].displayData.PlayerEquipmentOrder[floor(save.DummyNumber)][index2] in CustomLists.RANDOlist[64 = ChangeExistingPlayer]:
+                                save.DummyList[2].displayData.PlayerEquipmentOrder[floor(save.DummyNumber)][index2] = "Blank"
+                        else:
+                            save.DummyList[2].displayData.PlayerEquipmentOrder[floor(save.DummyNumber)][index2] = "Blank"
+                s = save.OtherPlayers
+                t = s[str(save.DummyList[1])]
+                t.ActorEvents_20._PlayerEquipmentOrder = save.DummyList[2].displayData.PlayerEquipmentOrder
+            s = save.DummyList[2].displayData
+            if "P0" in save.DummyList[2].displayData
+                and save.DummyList[1] != save.UserInfo[0]:
+                s = save.OtherPlayers
+                s[str(save.DummyList[1])].ActorEvents_20._Pinfo[0] = save.DummyList[2].displayData.P0
+            s = save.DummyList[2].displayData
+            if "GN" in save.DummyList[2].displayData:
+                s = save.DummyList[2].displayData
+                t = "Gi" in save.DummyList[2].displayData
+            else:
+                t = false
+            if t:
+                if null != save.DummyList[2].displayData.GN:
+                    s = save.OtherPlayers
+                    s[str(save.DummyList[1])].ActorEvents_20._Pinfo[2] = save.DummyList[2].displayData.GN
+                    s = save.OtherPlayers
+                    s[str(save.DummyList[1])].ActorEvents_20._Pinfo[3] = save.DummyList[2].displayData.Gi
                 else:
-                    save.DummyList[2].displayData.PlayerEquipmentOrder[floor(save.DummyNumber)][index2] = "Blank"
-        s = save.OtherPlayers
-        t = s[str(save.DummyList[1])]
-        t.ActorEvents_20._PlayerEquipmentOrder = save.DummyList[2].displayData.PlayerEquipmentOrder
-    s = save.DummyList[2].displayData
-    if "P0" in save.DummyList[2].displayData and save.DummyList[1] != save.UserInfo[0]:
-        s = save.OtherPlayers
-        s[str(save.DummyList[1])].ActorEvents_20._Pinfo[0] = save.DummyList[2].displayData.P0
-    s = save.DummyList[2].displayData
-    if "GN" in save.DummyList[2].displayData:
-        s = save.DummyList[2].displayData
-        t = "Gi" in save.DummyList[2].displayData
-    else:
-        t = false
-    if t:
-        if null != save.DummyList[2].displayData.GN:
-            s = save.OtherPlayers
-            s[str(save.DummyList[1])].ActorEvents_20._Pinfo[2] = save.DummyList[2].displayData.GN
-            s = save.OtherPlayers
-            s[str(save.DummyList[1])].ActorEvents_20._Pinfo[3] = save.DummyList[2].displayData.Gi
-        else:
-            s = save.OtherPlayers
-            s[str(save.DummyList[1])].ActorEvents_20._Pinfo[2] = ""
-            s = save.OtherPlayers
-            s[str(save.DummyList[1])].ActorEvents_20._Pinfo[3] = 0
-    s = save.DummyList[2].displayData
-    if "SAWLFstats" in save.DummyList[2].displayData:
-        if save.DummyList[2].displayData.SAWLFstats[5] > 0:
-            s = save.OtherPlayers
-            s[str(save.DummyList[1])].ActorEvents_20._Pinfo[1][5] = round(max(1, min(50, save.DummyList[2].displayData.SAWLFstats[5])))
-        else:
-            s = save.OtherPlayers
-            s[str(save.DummyList[1])].ActorEvents_20._Pinfo[1][5] = 1
+                    s = save.OtherPlayers
+                    s[str(save.DummyList[1])].ActorEvents_20._Pinfo[2] = ""
+                    s = save.OtherPlayers
+                    s[str(save.DummyList[1])].ActorEvents_20._Pinfo[3] = 0
+            s = save.DummyList[2].displayData
+            if "SAWLFstats" in save.DummyList[2].displayData:
+                if save.DummyList[2].displayData.SAWLFstats[5] > 0:
+                    s = save.OtherPlayers
+                    s[str(save.DummyList[1])].ActorEvents_20._Pinfo[1][5] = round(max(1, min(50, save.DummyList[2].displayData.SAWLFstats[5])))
+                else:
+                    s = save.OtherPlayers
+                    s[str(save.DummyList[1])].ActorEvents_20._Pinfo[1][5] = 1
 return 1
 ```
 
@@ -907,9 +969,11 @@ return 1
 ### MakeNewPlayerMap
 
 ```python
-Engine.engine.gameAttributes.OtherPlayers = new StringMap()
+save.OtherPlayers = new StringMap()
 return 1
 ```
+
+**Reads:** `OtherPlayers`  
 
 ### MiningProwess
 
@@ -1105,42 +1169,44 @@ return 1
 
 ```python
 DummyList_entry = str(save.DummyList[1])
-if save.DummyList[1] != save.UserInfo[0]
-    and s = save.OtherPlayers, temp = DummyList_entry, temp in s:
-    s = save.OtherPlayers
-    if null != s[DummyList_entry].ActorEvents_20._HelmetActor:
-        s = save.OtherPlayers
-        recycleActor(s[DummyList_entry].ActorEvents_20._HelmetActor)
-    s = save.OtherPlayers
-    if null != s[DummyList_entry].ActorEvents_20._WeaponActor:
-        s = save.OtherPlayers
-        recycleActor(s[DummyList_entry].ActorEvents_20._WeaponActor)
-    s = save.OtherPlayers
-    if null != s[DummyList_entry].ActorEvents_20._CapeActor:
-        s = save.OtherPlayers
-        recycleActor(s[DummyList_entry].ActorEvents_20._CapeActor)
-    s = save.OtherPlayers
-    if null != s[DummyList_entry].ActorEvents_20._ShirtActor:
-        s = save.OtherPlayers
-        recycleActor(s[DummyList_entry].ActorEvents_20._ShirtActor)
-    s = save.OtherPlayers
-    if null != s[DummyList_entry].ActorEvents_20._PetActor:
-        s = save.OtherPlayers
-        recycleActor(s[DummyList_entry].ActorEvents_20._PetActor)
-    s = save.OtherPlayers
-    recycleActor(s[DummyList_entry])
+if save.DummyList[1] != save.UserInfo[0]:
     s = save.OtherPlayers
     temp = DummyList_entry
     if temp in save.OtherPlayers:
-        deletes[temp]
-    for index in range(len(save.PlayerMoveMaps)):
-        s = save.PlayerMoveMaps[index]
+        s = save.OtherPlayers
+        if null != s[DummyList_entry].ActorEvents_20._HelmetActor:
+            s = save.OtherPlayers
+            recycleActor(s[DummyList_entry].ActorEvents_20._HelmetActor)
+        s = save.OtherPlayers
+        if null != s[DummyList_entry].ActorEvents_20._WeaponActor:
+            s = save.OtherPlayers
+            recycleActor(s[DummyList_entry].ActorEvents_20._WeaponActor)
+        s = save.OtherPlayers
+        if null != s[DummyList_entry].ActorEvents_20._CapeActor:
+            s = save.OtherPlayers
+            recycleActor(s[DummyList_entry].ActorEvents_20._CapeActor)
+        s = save.OtherPlayers
+        if null != s[DummyList_entry].ActorEvents_20._ShirtActor:
+            s = save.OtherPlayers
+            recycleActor(s[DummyList_entry].ActorEvents_20._ShirtActor)
+        s = save.OtherPlayers
+        if null != s[DummyList_entry].ActorEvents_20._PetActor:
+            s = save.OtherPlayers
+            recycleActor(s[DummyList_entry].ActorEvents_20._PetActor)
+        s = save.OtherPlayers
+        recycleActor(s[DummyList_entry])
+        s = save.OtherPlayers
         temp = DummyList_entry
-        if temp in save.PlayerMoveMaps[index]:
-            temp = DummyList_entry
+        if temp in save.OtherPlayers:
+            deletes[temp]
+        for index in range(len(save.PlayerMoveMaps)):
             s = save.PlayerMoveMaps[index]
+            temp = DummyList_entry
             if temp in save.PlayerMoveMaps[index]:
-                deletes[temp]
+                temp = DummyList_entry
+                s = save.PlayerMoveMaps[index]
+                if temp in save.PlayerMoveMaps[index]:
+                    deletes[temp]
 return 1
 ```
 
@@ -1195,7 +1261,10 @@ return cache.DNSM.StatueZenithOwned
 ### TotalQuestsComplete
 
 ```python
-(if cache.DNSM.TomeQTY is set then cache.DNSM.TomeQTY[4] else if null != save.PixelHelperActor[1].ActorEvents_116._GeneralINFO then len(save.PixelHelperActor[1].ActorEvents_116._GeneralINFO[12]) else 0)
+if cache.DNSM.TomeQTY is set
+    then cache.DNSM.TomeQTY[4]
+    else if null != save.PixelHelperActor[1].ActorEvents_116._GeneralINFO
+    then len(save.PixelHelperActor[1].ActorEvents_116._GeneralINFO[12]) else 0
 ```
 
 **Reads:** `DNSM`, `PixelHelperActor`  

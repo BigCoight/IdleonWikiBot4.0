@@ -479,15 +479,16 @@ GamingStatType("PaletteLuck", 0, 0)
 **Inputs:** `t`
 
 ```python
-(
-    e = cache.DNSM,
-    i = save.PixelHelperActor[23].ActorEvents_577._GenINFO[62], e.RallyHitsP = i,
-    e = cache.DNSM,
-    i = save.PixelHelperActor[23].ActorEvents_577._GenINFO[65], e.GoalsP = i, if t == 0 then 5
-    * (1 + cache.DNSM.GoalsP) else if t == 1 then 2
-    * (1 + cache.DNSM.GoalsP) else if t == 2 or t == 2 then 50
-    * (1 + cache.DNSM.GoalsP) else 0
-)
+cache.DNSM.RallyHitsP = save.PixelHelperActor[23].ActorEvents_577._GenINFO[62]
+cache.DNSM.GoalsP = save.PixelHelperActor[23].ActorEvents_577._GenINFO[65]
+if t == 0:
+    return 5 * (1 + cache.DNSM.GoalsP)
+elif t == 1:
+    return 2 * (1 + cache.DNSM.GoalsP)
+elif t == 2 or t == 2:
+    return 50 * (1 + cache.DNSM.GoalsP)
+else:
+    return 0
 ```
 
 **Reads:** `DNSM`, `PixelHelperActor`  

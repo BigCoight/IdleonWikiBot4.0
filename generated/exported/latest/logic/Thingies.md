@@ -82,7 +82,8 @@
 ```python
 cache.DNSM.StuffioDN = 0
 e = save.PlayerDATABASE
-s = len(i = keys(e))
+i = keys(e)
+s = len(i)
 t = 0
 while t < s:
     r = i[t++]

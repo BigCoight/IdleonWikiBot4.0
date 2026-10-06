@@ -24,16 +24,16 @@ if t[i] != 7 and save.TakeDmgTimer < 0.01:
         cache.DNSM.HurtPlayerDN = 1
     if Dungon() != -1:
         if e > 0:
-            Engine.engine.gameAttributes.dummyCritDmgMulti = -1
-            Engine.engine.gameAttributes.dummyDamageDealt = e
+            save.dummyCritDmgMulti = -1
+            save.dummyDamageDealt = e
             if DungeonCalc("TraitBonus", 24) == 1:
-                Engine.engine.gameAttributes.dummyDamageDealt = 1
+                save.dummyDamageDealt = 1
             t = cache.DNSM
             t.blockStackVAL = cache.DNSM.blockStackVAL + 1
             if TotalStats("Defence") > 100 * randomFloat():
                 if save.PixelHelperActor[9].ActorEvents_498._GenINFO[96] == 11:
                     DungAction("Dungeon3", 1, 11)
-                Engine.engine.gameAttributes.dummyDamageDealt = 0
+                save.dummyDamageDealt = 0
                 if getValueForScene(save.SceneEvents_n, "_RoomID") == 30:
                     save.PixelHelperActor[9].ActorEvents_498._GenINFO[54] = 10000
             else:
@@ -48,8 +48,7 @@ if t[i] != 7 and save.TakeDmgTimer < 0.01:
                         save.PixelHelperActor[9].ActorEvents_498._GenINFO[54] = 0
                     elif getValueForScene(save.SceneEvents_n, "_RoomID") == 12:
                         save.PixelHelperActor[9].ActorEvents_498._GenINFO[1] = 0
-            t = Engine.engine
-            t.gameAttributes.PlayerHP = save.PlayerHP - save.dummyDamageDealt
+            save.PlayerHP -= save.dummyDamageDealt
             e = getActorType(10)
             t = save.OtherPlayers
             s = t[str(save.UserInfo[0])].getXCenter()
@@ -58,38 +57,37 @@ if t[i] != 7 and save.TakeDmgTimer < 0.01:
                 e, s,
                 t[str(save.UserInfo[0])].getY() + -5, 0
             )
-            t = Engine.engine
-            t.gameAttributes.TakeDmgTimer = ActionWaitTime("Invuln")
+            i = ActionWaitTime("Invuln")
+            save.TakeDmgTimer = i
             if save.PlayerHP < 0:
-                Engine.engine.gameAttributes.PlayerHP = 0
+                save.PlayerHP = 0
             if "DmgOwieOwieOffOuch4530983" == save.DummyText:
                 if save.dummyDamageDealt == 0:
                     cache.DNSM.blokcritretDUNG = 1
                 else:
                     cache.DNSM.blokcritretDUNG = -5
-                cache.DNSM.BlCrDungDL = []
+                i = []
+                t = cache.DNSM
+                cache.DNSM.BlCrDungDL = i
                 cache.DNSM.BlCrDungDL.push(
                     cache.DNSM.DungeonStats.retaliate / 100
                 )
-                Engine.engine.gameAttributes.DummyText = "nonn"
-                t = Engine.engine
-                t.gameAttributes.DummyText = str(CreateDmgPixel(1, save.DummyList[0], cache.DNSM.BlCrDungDL))
+                save.DummyText = "nonn"
+                save.DummyText = str(CreateDmgPixel(1, save.DummyList[0], cache.DNSM.BlCrDungDL))
                 cache.DNSM.blokcritretDUNG = 0
     elif MonsterDamage(e * cache.DNSM.HurtPlayerDN) > 0:
         save.PixelHelperActor[2].ActorEvents_167._GeneralInfo[17] = 1
         if not (save.Tasks[1][1][6] != 6 and save.Tasks[1][2][6] != 6):
             save.PixelHelperActor[2].ActorEvents_167._GeneralInfo[22] = 1
-        t = Engine.engine
         i = ActionWaitTime("Invuln")
-        t.gameAttributes.TakeDmgTimer = i
+        save.TakeDmgTimer = i
         if GetBuffBonuses(469, 1) != 0:
             t = cache.DNSM
             t.HurtPlayerDN2 = MonsterDamage(e
               * cache.DNSM.HurtPlayerDN)
               - min(MonsterDamage(e * cache.DNSM.HurtPlayerDN)
               * (GetBuffBonuses(469, 1) / 100), save.PlayerMP)
-            t = Engine.engine
-            t.gameAttributes.PlayerMP = max(
+            save.PlayerMP = max(
                 save.PlayerMP
                 - MonsterDamage(
                     e
@@ -97,23 +95,20 @@ if t[i] != 7 and save.TakeDmgTimer < 0.01:
                 )
                 * (GetBuffBonuses(469, 1) / 100), 0
             )
-            t = Engine.engine
             i = save.PlayerHP - cache.DNSM.HurtPlayerDN2
         else:
-            t = Engine.engine
             i = save.PlayerHP - MonsterDamage(
                 e
                 * cache.DNSM.HurtPlayerDN
             )
-        t.gameAttributes.PlayerHP = i
-        Engine.engine.gameAttributes.dummyCritDmgMulti = -1
-        t = Engine.engine
-        t.gameAttributes.dummyDamageDealt = MonsterDamage(
+        save.PlayerHP = i
+        save.dummyCritDmgMulti = -1
+        save.dummyDamageDealt = MonsterDamage(
             e
             * cache.DNSM.HurtPlayerDN
         )
         if save.dummyDamageDealt > 9999999:
-            Engine.engine.gameAttributes.dummyDamageDealt = 9999999
+            save.dummyDamageDealt = 9999999
         e = getActorType(10)
         t = save.OtherPlayers
         s = t[str(save.UserInfo[0])].getXCenter()
@@ -123,12 +118,12 @@ if t[i] != 7 and save.TakeDmgTimer < 0.01:
             t[str(save.UserInfo[0])].getY() + -5, 0
         )
         if save.PlayerHP < 0:
-            Engine.engine.gameAttributes.PlayerHP = 0
+            save.PlayerHP = 0
 return "done"
 ```
 
 **Uses:** `ActionWaitTime`, `CreateDmgPixel`, `DungAction`, `DungeonCalc`, `Dungon`, `GetBuffBonuses`, `MonsterDamage`, `TotalStats`, `getXCenter`, `getY`, `push`  
-**Reads:** `DNSM`, `DummyList`, `DummyNumbersStatManager`, `DummyText`, `OtherPlayers`, `PixelHelperActor`, `PlayerHP`, `PlayerMP`, `PlayerMoveMaps`, `SceneEvents_n`, `TakeDmgTimer`, `Tasks`, `UserInfo`, `dummyDamageDealt`  
+**Reads:** `DNSM`, `DummyList`, `DummyNumbersStatManager`, `DummyText`, `OtherPlayers`, `PixelHelperActor`, `PlayerHP`, `PlayerMP`, `PlayerMoveMaps`, `SceneEvents_n`, `TakeDmgTimer`, `Tasks`, `UserInfo`, `dummyCritDmgMulti`, `dummyDamageDealt`  
 
 **Follows on to:** [Defence](TotalStats.md#defence), [Invuln](ActionWaitTime.md#invuln)
 

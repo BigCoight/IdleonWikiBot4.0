@@ -26,36 +26,36 @@
 ### D0
 
 ```python
-i = []
-t = i
-cache.DNSM.FishTKdl2 = i
+cache.DNSM.FishTKdl2 = []
 cache.DNSM.FishTKdn3 = 0
-CurrentMap_value = save.CurrentMap == 61
-    and (
-        if cache.DNSM.FishTKdn3 == 2
-        then cache.DNSM.FishTKdl2[2] = 45
-        else if cache.DNSM.FishTKdn3 == 1
-        then cache.DNSM.FishTKdl2[3] = 54
-        else cache.DNSM.FishTKdn3 == 0
-        and cache.DNSM.FishTKdl2[3] = 70
-    )
-i = []
-t = i
-cache.DNSM.FishTKdl3 = i
+cache.DNSM.FishTKdl3 = []
 cache.DNSM.FishTKdl2.push(0)
 cache.DNSM.FishTKdl2.push(0)
 cache.DNSM.FishTKdl2.push(0)
 cache.DNSM.FishTKdl2.push(0)
-t = cache.DNSM
-t.FishTKdn3 = save.PersonalValuesMap.FishingSpotIndex
-if save.CurrentMap == 54 then if cache.DNSM.FishTKdn3 == 1 then cache.DNSM.FishTKdl2[0] = 40 else CurrentMap_value
-30, cache.DNSM.FishTKdl2[1] = 40 else CurrentMap_value
-5 else cache.DNSM.FishTKdn3 == 0 and cache.DNSM.FishTKdl2[1] = 40 else CurrentMap_value
-25, cache.DNSM.FishTKdl2[2] = 40 else CurrentMap_value
-5 else if save.CurrentMap == 55 then if cache.DNSM.FishTKdn3 == 2 then cache.DNSM.FishTKdl2[2] = 40 else CurrentMap_value
-35 else if cache.DNSM.FishTKdn3 == 1 then cache.DNSM.FishTKdl2[2] = 40 else CurrentMap_value
-15, cache.DNSM.FishTKdl2[3] = 40 else CurrentMap_value
-30 else cache.DNSM.FishTKdn3 == 0 and cache.DNSM.FishTKdl2[3] = 40 else CurrentMap_value
+cache.DNSM.FishTKdn3 = save.PersonalValuesMap.FishingSpotIndex
+if save.CurrentMap == 54:
+    if cache.DNSM.FishTKdn3 == 1:
+        cache.DNSM.FishTKdl2[0] = 30
+        cache.DNSM.FishTKdl2[1] = 5
+    elif cache.DNSM.FishTKdn3 == 0:
+        cache.DNSM.FishTKdl2[1] = 25
+        cache.DNSM.FishTKdl2[2] = 5
+elif save.CurrentMap == 55:
+    if cache.DNSM.FishTKdn3 == 2:
+        cache.DNSM.FishTKdl2[2] = 35
+    elif cache.DNSM.FishTKdn3 == 1:
+        cache.DNSM.FishTKdl2[2] = 15
+        cache.DNSM.FishTKdl2[3] = 30
+    elif cache.DNSM.FishTKdn3 == 0:
+        cache.DNSM.FishTKdl2[3] = 40
+elif save.CurrentMap == 61:
+    if cache.DNSM.FishTKdn3 == 2:
+        cache.DNSM.FishTKdl2[2] = 45
+    elif cache.DNSM.FishTKdn3 == 1:
+        cache.DNSM.FishTKdl2[3] = 54
+    elif cache.DNSM.FishTKdn3 == 0:
+        cache.DNSM.FishTKdl2[3] = 70
 return cache.DNSM.FishTKdl[0] + cache.DNSM.FishTKdl2[0]
 ```
 

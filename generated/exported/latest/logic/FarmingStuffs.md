@@ -96,7 +96,8 @@ return if t == 0 then save.FarmUpg[round(2 + i + 8 * min(1, t))]
 ```python
 cache.DNSM.FarmiBeanDN = 0
 e = save.FarmCrop
-o = len(t = keys(e))
+t = keys(e)
+o = len(t)
 u = 0
 while u < o:
     h = t[u++]

@@ -48,9 +48,7 @@ round(
 
 ```python
 t.HourlyKillsMAP = i
-i = []
-t = i
-cache.DNSM.HourlyKillsMAPoutput = i
+cache.DNSM.HourlyKillsMAPoutput = []
 cache.DNSM.HourlyKillsHealsHRdn = 0
 t = cache.DNSM.HourlyKillsMAP
 t.H = save.MapMonstersList[0].ActorEvents_1._MonsterHPtot
@@ -200,9 +198,8 @@ else:
     i = CustomLists.MapDetails[floor(save.CurrentMap)][1][2]
 t.r = i
 for temp in range(floor(save.FoodSlotsOwned)):
-    i = Engine.engine
     t = save.ItemDefinitionsGET
-    i.gameAttributes.DummyMap = t[str(save.EquipmentOrder[2][temp])]
+    save.DummyMap = t[str(save.EquipmentOrder[2][temp])]
     if save.DummyMap.Trigger > 0:
         s = cache.DNSM
         s.HourlyKillsHealsHRdn = cache.DNSM.HourlyKillsHealsHRdn + save.DummyMap.Amount

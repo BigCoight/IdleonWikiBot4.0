@@ -56,7 +56,7 @@ if save.PixelHelperActor[24].ActorEvents_623._GenINFO[14] == 0
 
 ```python
 if Dungon() != -1:
-    Engine.engine.gameAttributes.PlayerMP = min(
+    save.PlayerMP = min(
         PlayerMPmax(),
         save.PlayerMP
         + PlayerMPmax()
@@ -78,7 +78,9 @@ for index in range(100):
     ActionBlock("GiveBreedEXP", "0", 0, 0)
     F = 0
     while F < len(save.Breeding[0]):
-        if f = F++ + 1 == len(save.Breeding[0]):
+        f = F
+        F += 1
+        if f + 1 == len(save.Breeding[0]):
             save.Breeding[0][f] = 0
         else:
             save.Breeding[0][f] = save.Breeding[0][f + 1]
@@ -87,7 +89,7 @@ for index in range(100):
 **Uses:** `ActionBlock`, `Breeding`, `steamachieve`  
 **Reads:** `Breeding`  
 
-**Engine residue:** `post-increment`, `uncounted-loop`
+**Engine residue:** `uncounted-loop`
 
 ### CompleteSpelunkTut
 
@@ -121,40 +123,40 @@ for index in range(len(save.ChestOrder)): # walks save.ChestQuantity[0..len(save
 
 ```python
 if save.AchieveReg[34 = Platinum 200G] == -1:
-    Engine.engine.gameAttributes.DummyNumber = 0
-    d = len(g = keys(save.PlayerDATABASE))
+    save.DummyNumber = 0
+    g = keys(save.PlayerDATABASE)
+    d = len(g)
     b = 0
     while b < d:
         N = g[b++]
         if save.PlayerDATABASE[str(N)].NPCdialogue.Dog_Bone > 5:
-            r = Engine.engine
-            r.gameAttributes.DummyNumber = save.DummyNumber + 1
+            save.DummyNumber += 1
     if save.DummyNumber > 0 and save.OptionsListAccount[16] > 0:
         for index in range(floor(min(save.OptionsListAccount[16], 3))):
             save.CurrenciesOwned.KeysAll[0] += save.DummyNumber
         save.OptionsListAccount[16] = 0
 if save.AchieveReg[118 = Skill Master] == -1:
-    Engine.engine.gameAttributes.DummyNumber = 0
-    d = len(g = keys(save.PlayerDATABASE))
+    save.DummyNumber = 0
+    g = keys(save.PlayerDATABASE)
+    d = len(g)
     b = 0
     while b < d:
         N = g[b++]
         if save.PlayerDATABASE[str(N)].NPCdialogue.Djonnut > 5:
-            r = Engine.engine
-            r.gameAttributes.DummyNumber = save.DummyNumber + 1
+            save.DummyNumber += 1
     if save.DummyNumber > 0 and save.OptionsListAccount[31] > 0:
         for index2 in range(floor(min(save.OptionsListAccount[31], 3))):
             save.CurrenciesOwned.KeysAll[1] += save.DummyNumber
         save.OptionsListAccount[31] = 0
 if save.AchieveReg[173 = Top Cogs] == -1:
-    Engine.engine.gameAttributes.DummyNumber = 0
-    d = len(g = keys(save.PlayerDATABASE))
+    save.DummyNumber = 0
+    g = keys(save.PlayerDATABASE)
+    d = len(g)
     b = 0
     while b < d:
         N = g[b++]
         if save.PlayerDATABASE[str(N)].NPCdialogue.Bellows > 8.5:
-            r = Engine.engine
-            r.gameAttributes.DummyNumber = save.DummyNumber + 1
+            save.DummyNumber += 1
     if save.DummyNumber > 0 and save.OptionsListAccount[80] > 0:
         for index3 in range(floor(min(save.OptionsListAccount[80], 3))):
             save.CurrenciesOwned.KeysAll[0] += save.DummyNumber
@@ -348,9 +350,9 @@ for index in range(len(save.GetPlayersUsernames)):
                     elif index3 == 8:
                         save.OptionsListAccount[74] += 750
                         save.OptionsListAccount[121] = 14
-                        Engine.engine.gameAttributes.DummyText3 = "KillDialogueEarly"
-                        Engine.engine.gameAttributes.DummyNumber = 10
-                        Engine.engine.gameAttributes.DummyText = str(DialogueETC("Lava_Flame2", "Nice_job_"
+                        save.DummyText3 = "KillDialogueEarly"
+                        save.DummyNumber = 10
+                        save.DummyText = str(DialogueETC("Lava_Flame2", "Nice_job_"
                           + save.UserInfo[0] + ",_I_deposited_the_750_balls_to_your_arcade!", getScreenX()
                           + 400, getScreenY() + 25))
                     elif index3 == 9:
@@ -359,25 +361,25 @@ for index in range(len(save.GetPlayersUsernames)):
                             (xt[Pt].getXCenter() - 16), OtherPlayers_entry.ActorEvents_20._PlayerNode
                         )
                 elif index3 > save.OptionsListAccount[120]:
-                    Engine.engine.gameAttributes.DummyText3 = "KillDialogueEarly"
-                    Engine.engine.gameAttributes.DummyNumber = 10
-                    Engine.engine.gameAttributes.DummyText = str(DialogueETC("Lava_Flame2", "Woah_there_"
+                    save.DummyText3 = "KillDialogueEarly"
+                    save.DummyNumber = 10
+                    save.DummyText = str(DialogueETC("Lava_Flame2", "Woah_there_"
                       + save.UserInfo[0] + ",_you_gotta_claim_the_rewards_in_order!", getScreenX()
                       + 400, getScreenY() + 25))
                 else:
-                    Engine.engine.gameAttributes.DummyText3 = "KillDialogueEarly"
-                    Engine.engine.gameAttributes.DummyNumber = 10
-                    Engine.engine.gameAttributes.DummyText = str(DialogueETC("Lava_Flame2", "You_already_claimed_that_reward!_If_you_want_more_free_stuff,_you're_gonna_have_to_come_back_with_a_different_code!", getScreenX()
+                    save.DummyText3 = "KillDialogueEarly"
+                    save.DummyNumber = 10
+                    save.DummyText = str(DialogueETC("Lava_Flame2", "You_already_claimed_that_reward!_If_you_want_more_free_stuff,_you're_gonna_have_to_come_back_with_a_different_code!", getScreenX()
                       + 400, getScreenY() + 25))
                 break
-            Engine.engine.gameAttributes.DummyText3 = "KillDialogueEarly"
-            Engine.engine.gameAttributes.DummyNumber = 10
+            save.DummyText3 = "KillDialogueEarly"
+            save.DummyNumber = 10
             if save.OptionsListAccount[121] < 2:
-                Engine.engine.gameAttributes.DummyText = str(DialogueETC("Lava_Flame2", "Yo_yo_hold_up_"
+                save.DummyText = str(DialogueETC("Lava_Flame2", "Yo_yo_hold_up_"
                   + save.UserInfo[0] + "!_Sorry_to_slow_you_down,_but_I'm_gonna_need_you_to_wait_until_tomorrow_before_you_claim_the_next_reward!", getScreenX()
                   + 400, getScreenY() + 25))
             else:
-                Engine.engine.gameAttributes.DummyText = str(DialogueETC("Lava_Flame2", "Yo_yo_hold_up_"
+                save.DummyText = str(DialogueETC("Lava_Flame2", "Yo_yo_hold_up_"
                   + save.UserInfo[0] + "!_Sorry_to_slow_you_down,_but_I'm_gonna_need_you_to_wait_another_"
                   + save.OptionsListAccount[121]
                   + "_days_before_you_claim_more_rewards!", getScreenX()
@@ -385,41 +387,39 @@ for index in range(len(save.GetPlayersUsernames)):
 ```
 
 **Uses:** `DialogueETC`, `DropSomething`, `charAt`, `getXCenter`, `indexOf`  
-**Reads:** `DNSM`, `GetPlayersUsernames`, `Number2Letter`, `OptionsListAccount`, `OtherPlayers`, `UserInfo`  
+**Reads:** `DNSM`, `DummyNumber`, `DummyText`, `DummyText3`, `GetPlayersUsernames`, `Number2Letter`, `OptionsListAccount`, `OtherPlayers`, `UserInfo`  
 
 **Engine residue:** `index-search`
 
 ### InitItemDefinitions
 
 ```python
-r = Engine.engine
-r.gameAttributes.DummyMap = FirebaseStorage.deepCopyMap(ItemDefinitions4.get())
+save.DummyMap = FirebaseStorage.deepCopyMap(ItemDefinitions4.get())
 g = keys(save.DummyMap)
 d = len(g)
 b = 0
 while b < d:
     N = g[b++]
     save.ItemDefinitionsGET[str(N)] = save.DummyMap[str(N)]
+save.DummyMap = new StringMap()
 r = Engine.engine
-r.gameAttributes.DummyMap = new StringMap()
-r = Engine.engine
-r.gameAttributes.DummyMap = FirebaseStorage.deepCopyMap(ItemDefinitions5.get())
-d = len(g = keys(save.DummyMap))
+save.DummyMap = FirebaseStorage.deepCopyMap(ItemDefinitions5.get())
+g = keys(save.DummyMap)
+d = len(g)
 b = 0
 while b < d:
     N = g[b++]
     save.ItemDefinitionsGET[str(N)] = save.DummyMap[str(N)]
+save.DummyMap = new StringMap()
 r = Engine.engine
-r.gameAttributes.DummyMap = new StringMap()
-r = Engine.engine
-r.gameAttributes.DummyMap = FirebaseStorage.deepCopyMap(ItemDefinitions6.get())
-d = len(g = keys(save.DummyMap))
+save.DummyMap = FirebaseStorage.deepCopyMap(ItemDefinitions6.get())
+g = keys(save.DummyMap)
+d = len(g)
 b = 0
 while b < d:
     N = g[b++]
     save.ItemDefinitionsGET[str(N)] = save.DummyMap[str(N)]
-r = Engine.engine
-r.gameAttributes.DummyMap = new StringMap()
+save.DummyMap = new StringMap()
 ```
 
 **Reads:** `DummyMap`, `ItemDefinitionsGET`  
@@ -477,10 +477,31 @@ for index in range(len(save.MapMonstersList)):
 **Inputs:** `i`
 
 ```python
-if len(save.RoyalMaps[floor(i)]) < 3
-    and (i == 2 and save.RoyalG[3][3] == 2 and save.RoyalG[3][3] = 3, temp = [], r = Engine.engine.gameAttributes.DummyList2 = temp, save.DummyList2.push(0), save.DummyList2.push(0), save.DummyList2.push(0), save.DummyList2.push(0), save.DummyList2.push(0), save.DummyList2.push(0), save.DummyList2.push(0), save.DummyList2.push(0), save.DummyList2.push(-1), save.DummyList2.push(-1), save.DummyList2.push(0), save.DummyList2.push(211111111), save.DummyList2.push(0), save.RoyalMaps[floor(i)] = save.DummyList2, temp = [], r = Engine.engine.gameAttributes.DummyList2 = temp, R = cache.DNSM, "TotKngdSt" in R and R = cache.DNSM.TotKngdSt, "4" in R):
-    if cache.DNSM.TotKngdSt["4"] is set:
-        deleter["4"]
+if len(save.RoyalMaps[floor(i)]) < 3:
+    if i == 2 and save.RoyalG[3][3] == 2:
+        save.RoyalG[3][3] = 3
+    save.DummyList2 = []
+    save.DummyList2.push(0)
+    save.DummyList2.push(0)
+    save.DummyList2.push(0)
+    save.DummyList2.push(0)
+    save.DummyList2.push(0)
+    save.DummyList2.push(0)
+    save.DummyList2.push(0)
+    save.DummyList2.push(0)
+    save.DummyList2.push(-1)
+    save.DummyList2.push(-1)
+    save.DummyList2.push(0)
+    save.DummyList2.push(211111111)
+    save.DummyList2.push(0)
+    save.RoyalMaps[floor(i)] = save.DummyList2
+    save.DummyList2 = []
+    R = cache.DNSM
+    if cache.DNSM.TotKngdSt is set:
+        R = cache.DNSM.TotKngdSt
+        if cache.DNSM.TotKngdSt["4"] is set:
+            if cache.DNSM.TotKngdSt["4"] is set:
+                deleter["4"]
 ```
 
 **Uses:** `push`  
@@ -518,33 +539,31 @@ if "PlayerSelect" != getCurrentSceneName()
 **Inputs:** `i`
 
 ```python
-Engine.engine.gameAttributes.DummyNumber3 = 1
-Engine.engine.gameAttributes.DummyNumber4 = 0
-Engine.engine.gameAttributes.DummyNumber5 = i
-d = len(g = keys(save.PlayerDATABASE))
+save.DummyNumber3 = 1
+save.DummyNumber4 = 0
+save.DummyNumber5 = i
+g = keys(save.PlayerDATABASE)
+d = len(g)
 b = 0
 while b < d:
     N = g[b++]
     if save.UserInfo[0] != N:
         if save.PlayerDATABASE[str(N)].Lv0[floor(save.DummyNumber5)] > save.DummyNumber3:
-            r = Engine.engine
-            r.gameAttributes.DummyNumber3 = save.PlayerDATABASE[str(N)].Lv0[floor(save.DummyNumber5)]
+            save.DummyNumber3 = save.PlayerDATABASE[str(N)].Lv0[floor(save.DummyNumber5)]
     elif save.Lv0[floor(save.DummyNumber5)] > save.DummyNumber3:
-        Wt = Engine.engine
-        Wt.gameAttributes.DummyNumber3 = save.Lv0[floor(save.DummyNumber5)]
-d = len(g = keys(save.PlayerDATABASE))
+        save.DummyNumber3 = save.Lv0[floor(save.DummyNumber5)]
+g = keys(save.PlayerDATABASE)
+d = len(g)
 b = 0
 while b < d:
     N = g[b++]
     if save.UserInfo[0] != N:
         if save.PlayerDATABASE[str(N)].Lv0[floor(save.DummyNumber5)] == save.DummyNumber3
             and save.PlayerDATABASE[str(N)].Exp0[floor(save.DummyNumber5)] > save.DummyNumber4:
-            r = Engine.engine
-            r.gameAttributes.DummyNumber4 = save.PlayerDATABASE[str(N)].Exp0[floor(save.DummyNumber5)]
+            save.DummyNumber4 = save.PlayerDATABASE[str(N)].Exp0[floor(save.DummyNumber5)]
     elif save.Lv0[floor(save.DummyNumber5)] == save.DummyNumber3
         and save.Exp0[floor(save.DummyNumber5)] > save.DummyNumber4:
-        Wt = Engine.engine
-        Wt.gameAttributes.DummyNumber4 = save.Exp0[floor(save.DummyNumber5)]
+        save.DummyNumber4 = save.Exp0[floor(save.DummyNumber5)]
 if save.DummyNumber3 > save.Lv0[floor(save.DummyNumber5)]:
     save.Lv0[floor(save.DummyNumber5)] = save.DummyNumber3
     IncreaseExpREQ(save.DummyNumber5)
@@ -607,11 +626,6 @@ if i > 0
     and "StonePremStatswap" == str(save.InventoryOrder[floor(i)])
     and (R = save.ItemDefinitionsGET, y = str(save.InventoryOrder[floor(i - 1)]), "PREMIUM_HELMET" == R[y].Type or save.ItemMap[floor(i - 1)].Premiumified == 1)
     and (R = save.ItemDefinitionsGET, y = str(save.InventoryOrder[floor(i + 1)]), "PREMIUM_HELMET" == R[y].Type or save.ItemMap[floor(i + 1)].Premiumified == 1):
-    createRecycledActor_value = createRecycledActor(
-        getActorType(38),
-        getMouseX() - randomInt(-20, 20),
-        getMouseY() - randomInt(-25, 5), 0
-    )
     cache.DNSM.PremSwapUQtxt = "0"
     cache.DNSM.PremSwapUQval = 0
     R = save.ItemDefinitionsGET
@@ -677,29 +691,44 @@ if i > 0
     R = save.ItemDefinitionsGET
     K = "PREMIUM_HELMET" != R[str(save.InventoryOrder[floor(i + 1)])].Type
         and cache.DNSM.PremSwapUQval == 0
-    Engine.engine.gameAttributes.DummyPixelType = 10
-    r = Engine.engine
-    r.gameAttributes.DummyNumber = randomInt(120, 140)
-    createRecycledActor_value
-    Engine.engine.gameAttributes.DummyPixelType = 10
-    r = Engine.engine
-    r.gameAttributes.DummyNumber = randomInt(120, 140)
-    createRecycledActor_value
-    Engine.engine.gameAttributes.DummyPixelType = 10
-    r = Engine.engine
-    r.gameAttributes.DummyNumber = randomInt(120, 140)
-    createRecycledActor_value
-    Engine.engine.gameAttributes.DummyPixelType = 10
-    r = Engine.engine
-    r.gameAttributes.DummyNumber = randomInt(120, 140)
-    createRecycledActor_value
-    Engine.engine.gameAttributes.DummyPixelType = 10
-    r = Engine.engine
-    r.gameAttributes.DummyNumber = randomInt(120, 140)
-    createRecycledActor_value
+    save.DummyPixelType = 10
+    save.DummyNumber = randomInt(120, 140)
+    createRecycledActor(
+        getActorType(38),
+        getMouseX() - randomInt(-20, 20),
+        getMouseY() - randomInt(-25, 5), 0
+    )
+    save.DummyPixelType = 10
+    save.DummyNumber = randomInt(120, 140)
+    createRecycledActor(
+        getActorType(38),
+        getMouseX() - randomInt(-20, 20),
+        getMouseY() - randomInt(-25, 5), 0
+    )
+    save.DummyPixelType = 10
+    save.DummyNumber = randomInt(120, 140)
+    createRecycledActor(
+        getActorType(38),
+        getMouseX() - randomInt(-20, 20),
+        getMouseY() - randomInt(-25, 5), 0
+    )
+    save.DummyPixelType = 10
+    save.DummyNumber = randomInt(120, 140)
+    createRecycledActor(
+        getActorType(38),
+        getMouseX() - randomInt(-20, 20),
+        getMouseY() - randomInt(-25, 5), 0
+    )
+    save.DummyPixelType = 10
+    save.DummyNumber = randomInt(120, 140)
+    createRecycledActor(
+        getActorType(38),
+        getMouseX() - randomInt(-20, 20),
+        getMouseY() - randomInt(-25, 5), 0
+    )
 ```
 
-**Reads:** `DNSM`, `InventoryOrder`, `ItemDefinitionsGET`, `ItemMap`  
+**Reads:** `DNSM`, `DummyNumber`, `DummyPixelType`, `InventoryOrder`, `ItemDefinitionsGET`, `ItemMap`  
 
 ### WormholeMob
 
@@ -709,7 +738,7 @@ if i > 0
 save.PixelHelperActor[8].ActorEvents_481._GenINFO[84] += i
 save.PixelHelperActor[8].ActorEvents_481._GenINFO[85] = t
 if save.CurrentMap == 166:
-    save.PixelHelperActor[8].ActorEvents_481._GenINFO[85] = CustomLists.RiftStuff[2][floor(RiftStuff("Mob", 0))]
+    save.PixelHelperActor[8].ActorEvents_481._GenINFO[85] = CustomLists.RiftStuff[2 = WormholeMob][floor(RiftStuff("Mob", 0))]
 ```
 
 **Uses:** `RiftStuff`  

@@ -143,23 +143,19 @@ Talent(2, 590 = GHASTLY POWER)
 ### Arcane_DMG
 
 ```python
-(
-    cache.DNSM.ACzWepAtk = 0,
-    "EquipmentWandsArc" in str(save.EquipmentOrder[0][1])
-    and (
-        i = str(save.EquipmentOrder[0][1]),
-        i = save.ItemDefinitionsGET[i].Weapon_Power
-        + save.EquipmentMap[0][1].Weapon_Power,
-        cache.DNSM.ACzWepAtk = i
-    ),
-    (
-        5
-        + ArcaneType("ArcaneUpgBonus", 0, 0)
-        + ArcaneType("ArcaneUpgBonus", 6, 0)
-        + ArcaneType("ArcaneUpgBonus", 15, 0)
-        + ArcaneType("ArcaneUpgBonus", 36, 0)
-        + ArcaneType("ArcaneUpgBonus", 50, 0)
-    )
+cache.DNSM.ACzWepAtk = 0
+if "EquipmentWandsArc" in str(save.EquipmentOrder[0][1]):
+    i = str(save.EquipmentOrder[0][1])
+    cache.DNSM.ACzWepAtk = save.ItemDefinitionsGET[i].Weapon_Power
+      + save.EquipmentMap[0][1].Weapon_Power
+return (
+    5
+    + ArcaneType("ArcaneUpgBonus", 0, 0)
+    + ArcaneType("ArcaneUpgBonus", 6, 0)
+    + ArcaneType("ArcaneUpgBonus", 15, 0)
+    + ArcaneType("ArcaneUpgBonus", 36, 0)
+    + ArcaneType("ArcaneUpgBonus", 50, 0)
+)
     * (
         1
         + Talent(1, 590 = GHASTLY POWER)
@@ -179,7 +175,6 @@ Talent(2, 590 = GHASTLY POWER)
         ) / 100
     )
     * (1 + EtcBonus("93" = % ARCANIST DMG) / 100)
-)
 ```
 
 **Uses:** `ArcaneType`, `EtcBonus`, `Talent`, `getLOG`  
@@ -215,11 +210,14 @@ if t < 1 then 0 else (2 * max(0, getLOG(t) - 3.5) + max(0, Log2(t) - 12))
 ```python
 if len(save.MapBon[floor(save.CurrentMap)]) < 3 then 0
     else (
-        e = cache.DNSM, "ArcMultBon" in e and i != 99 or i = [],
-        e = cache.DNSM.ArcMultBon = i,
-        cache.DNSM.ArcMultBon.push(min(ArcaneType("ArcaneMapMulti_bonMAX", 0, 0), ArcaneType("ArcaneMapMulti", save.MapBon[floor(save.CurrentMap)][0], 0))),
-        cache.DNSM.ArcMultBon.push(min(ArcaneType("ArcaneMapMulti_bonMAX", 0, 0), ArcaneType("ArcaneMapMulti", save.MapBon[floor(save.CurrentMap)][1], 0))),
-        cache.DNSM.ArcMultBon.push(min(ArcaneType("ArcaneMapMulti_bonMAX", 0, 0), ArcaneType("ArcaneMapMulti", save.MapBon[floor(save.CurrentMap)][2], 0))),
+        e = cache.DNSM, "ArcMultBon" in e and i != 99
+        or (
+            i = [],
+            (e = cache.DNSM).ArcMultBon = i,
+            cache.DNSM.ArcMultBon.push(min(ArcaneType("ArcaneMapMulti_bonMAX", 0, 0), ArcaneType("ArcaneMapMulti", save.MapBon[floor(save.CurrentMap)][0], 0))),
+            cache.DNSM.ArcMultBon.push(min(ArcaneType("ArcaneMapMulti_bonMAX", 0, 0), ArcaneType("ArcaneMapMulti", save.MapBon[floor(save.CurrentMap)][1], 0))),
+            cache.DNSM.ArcMultBon.push(min(ArcaneType("ArcaneMapMulti_bonMAX", 0, 0), ArcaneType("ArcaneMapMulti", save.MapBon[floor(save.CurrentMap)][2], 0)))
+        ),
         cache.DNSM.ArcMultBon[floor(t)]
     )
 ```
@@ -452,26 +450,18 @@ if save.CurrentMap < 25 then 5
 **Inputs:** `t`
 
 ```python
-(
-    e = Engine.engine,
-    i = max(1, MainframeBonus(3) - 1), e.gameAttributes.DummyNumber = i, t != 0
-    and (
-        e = Engine.engine,
-        i = round(save.DummyNumber + 1), e.gameAttributes.DummyNumber = i,
-        save.BundlesReceived.bun_s == 1
-        and (
-            e = Engine.engine,
-            i = round(save.DummyNumber + 3), e.gameAttributes.DummyNumber = i,
-            MainframeBonus(3) > 0.5 and e = Engine.engine,
-            i = round(save.DummyNumber + 1), e.gameAttributes.DummyNumber = i
-        ),
-        Summoning("EventShopOwned", 2, 0) == 1 and e = Engine.engine,
-        i = round(save.DummyNumber + 2), e.gameAttributes.DummyNumber = i,
-        getbonus2(1, 598, -1) >= 1 and e = Engine.engine,
-        i = round(save.DummyNumber + 3), e.gameAttributes.DummyNumber = i
-    ),
-    round(save.DummyNumber)
-)
+save.DummyNumber = max(1, MainframeBonus(3) - 1)
+if t != 0:
+    save.DummyNumber = round(save.DummyNumber + 1)
+    if save.BundlesReceived.bun_s == 1:
+        save.DummyNumber = round(save.DummyNumber + 3)
+        if MainframeBonus(3) > 0.5:
+            save.DummyNumber = round(save.DummyNumber + 1)
+    if Summoning("EventShopOwned", 2, 0) == 1:
+        save.DummyNumber = round(save.DummyNumber + 2)
+    if getbonus2(1, 598, -1) >= 1:
+        save.DummyNumber = round(save.DummyNumber + 3)
+return round(save.DummyNumber)
 ```
 
 **Uses:** `MainframeBonus`, `Summoning`, `getbonus2`  

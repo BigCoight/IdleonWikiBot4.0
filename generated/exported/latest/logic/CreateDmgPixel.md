@@ -26,9 +26,9 @@ else:
 if not s:
     if "PartyMemberDmg" in save.DummyList:
         if randomFloat() < 0.15:
-            Engine.engine.gameAttributes.dummyCritDmgMulti = 2
+            save.dummyCritDmgMulti = 2
         else:
-            Engine.engine.gameAttributes.dummyCritDmgMulti = 1
+            save.dummyCritDmgMulti = 1
         save.MonsterHP[floor(t.ActorEvents_1._MonsterID)] -= save.dummyDamageDealt
         createRecycledActor(
             getActorType(10), t.getX()
@@ -40,7 +40,7 @@ if not s:
         if "StatusMark" in t.ActorEvents_1._StatusList:
             i.push(1 + Talent(2, 454 = YOU'RE NEXT) / 100)
         for r in range(floor(e)):
-            Engine.engine.gameAttributes.DummyListDMGpixel = []
+            save.DummyListDMGpixel = []
             save.DummyListDMGpixel.push(r)
             if e == 1:
                 save.DummyListDMGpixel.push(1)
@@ -53,55 +53,48 @@ if not s:
                         if save.CurrentMap == 160:
                             ProgressStarsign(40, 100)
                         r = Engine.engine
-                        r.gameAttributes.dummyCritDmgMulti = CritDamage() + max(
+                        save.dummyCritDmgMulti = CritDamage() + max(
                             2,
                             min(6, Talent(2, 640 = MEGA CRIT) / 100)
                         )
                     else:
                         r = Engine.engine
-                        r.gameAttributes.dummyCritDmgMulti = CritDamage()
+                        save.dummyCritDmgMulti = CritDamage()
                 else:
-                    Engine.engine.gameAttributes.dummyCritDmgMulti = 1
+                    save.dummyCritDmgMulti = 1
             elif save.dummyCritDmgMulti == -1:
-                Engine.engine.gameAttributes.dummyCritDmgMulti = 1
+                save.dummyCritDmgMulti = 1
             if Dungon() != -1:
                 if cache.DNSM.blokcritretDUNG == 1:
+                    save.dummyCritDmgMulti = CritDamage()
                     r = Engine.engine
-                    r.gameAttributes.dummyCritDmgMulti = CritDamage()
-                    r = Engine.engine
-                    r.gameAttributes.dummyDamageDealt = save.dummyDamageDealt
-                        * (cache.DNSM.DungeonStats.retaliate / 100)
+                    save.dummyDamageDealt *= (cache.DNSM.DungeonStats.retaliate / 100)
                 elif cache.DNSM.blokcritretDUNG == -5:
-                    Engine.engine.gameAttributes.dummyCritDmgMulti = 1
+                    save.dummyCritDmgMulti = 1
                     r = Engine.engine
-                    r.gameAttributes.dummyDamageDealt = save.dummyDamageDealt
-                        * (cache.DNSM.DungeonStats.retaliate / 100)
+                    save.dummyDamageDealt *= (cache.DNSM.DungeonStats.retaliate / 100)
                 r = Engine.engine
-                r.gameAttributes.PlayerMP = min(
+                save.PlayerMP = min(
                     PlayerMPmax(),
                     save.PlayerMP
                     + PlayerMPmax()
                     * cache.DNSM.DungeonStats.manaGodU / 100
                 )
-            r = Engine.engine
-            r.gameAttributes.dummyDamageDealt = DamageDealed("RNG")
+            save.dummyDamageDealt = DamageDealed("RNG")
                 * save.dummyCritDmgMulti
             for index in range(len(i)):
                 if "Line" in str(i[index]):
                     if "Line" + save.DummyListDMGpixel[0] in str(i[index]):
-                        l = Engine.engine
-                        l.gameAttributes.dummyDamageDealt = save.dummyDamageDealt
-                            * StringTools.replace(str(i[index]), "Line"
-                              + save.DummyListDMGpixel[0], "")
+                        save.dummyDamageDealt *= StringTools.replace(str(i[index]), "Line"
+                          + save.DummyListDMGpixel[0], "")
                 else:
                     l = Engine.engine
-                    l.gameAttributes.dummyDamageDealt = save.dummyDamageDealt * i[index]
+                    save.dummyDamageDealt *= i[index]
             r = save.MonsterDefinitionsGET
             if "a" in str(r[t.ActorEvents_1._MonsterType].SpecialType):
                 if Dungon() == -1:
                     r = Engine.engine
-                    r.gameAttributes.dummyDamageDealt = save.dummyDamageDealt
-                        * DamageMultipliers("Boss")[0]
+                    save.dummyDamageDealt *= DamageMultipliers("Boss")[0]
                         * (
                             1
                             + (
@@ -112,12 +105,11 @@ if not s:
                         )
                 else:
                     r = Engine.engine
-                    r.gameAttributes.dummyDamageDealt = save.dummyDamageDealt
-                        * (1 + DungeonStat("BossDMG") / 100)
+                    save.dummyDamageDealt *= (1 + DungeonStat("BossDMG") / 100)
             if Dungon() == 3 and "iceknight" == t.ActorEvents_1._MonsterType:
                 r = Engine.engine
-                r.gameAttributes.dummyDamageDealt = save.dummyDamageDealt
-                    * (1 + 0.5 * save.PixelHelperActor[9].ActorEvents_498._GenINFO[94][2])
+                save.dummyDamageDealt *= (1
+                  + 0.5 * save.PixelHelperActor[9].ActorEvents_498._GenINFO[94][2])
                     * (1 + save.PixelHelperActor[9].ActorEvents_498._GenINFO[94][3])
             if Windwalker("CompassTempest", 0, 0) == 1:
                 r = save.MonsterDefinitionsGET
@@ -125,32 +117,30 @@ if not s:
                     if save.PixelHelperActor[26].ActorEvents_713._GenINFO[10][0] > 0
                         and Windwalker("CurrentEffect", 0, 0) == Windwalker("TitanWeakness", save.PixelHelperActor[26].ActorEvents_713._GenINFO[10][1], 0):
                         r = Engine.engine
-                        r.gameAttributes.dummyDamageDealt = save.dummyDamageDealt
-                            * (
-                                1
-                                + Windwalker(
-                                    "EffectAmount",
-                                    Windwalker("CurrentEffect", 0, 0), 0
-                                ) / 100
-                            )
-                elif Windwalker("CurrentEffect", 0, 0) == save.PixelHelperActor[26].ActorEvents_713._GenINFO[15]:
-                    r = Engine.engine
-                    r.gameAttributes.dummyDamageDealt = save.dummyDamageDealt
-                        * (
+                        save.dummyDamageDealt *= (
                             1
                             + Windwalker(
                                 "EffectAmount",
                                 Windwalker("CurrentEffect", 0, 0), 0
                             ) / 100
                         )
+                elif Windwalker("CurrentEffect", 0, 0) == save.PixelHelperActor[26].ActorEvents_713._GenINFO[15]:
+                    r = Engine.engine
+                    save.dummyDamageDealt *= (
+                        1
+                        + Windwalker(
+                            "EffectAmount",
+                            Windwalker("CurrentEffect", 0, 0), 0
+                        ) / 100
+                    )
             r = cache.DNSM
             temp = save.MonsterDefinitionsGET
             r.arbAcc3 = temp[t.ActorEvents_1._MonsterType].Defence
             if t.ActorEvents_1._IsWorshipMob == 1:
-                Engine.engine.gameAttributes.dummyDamageDealt = 1
+                save.dummyDamageDealt = 1
                 if save.DummyText.indexOf("WorshipTowerDMG") == 0:
                     r = Engine.engine
-                    r.gameAttributes.dummyDamageDealt = round(
+                    save.dummyDamageDealt = round(
                         StringTools.replace(save.DummyText, "WorshipTowerDMG", "")
                         * save.dummyCritDmgMulti
                     )
@@ -161,10 +151,10 @@ if not s:
                         t.ActorEvents_1._PersNum += 1
                         if t.ActorEvents_1._PersNum > 5:
                             t.ActorEvents_1._PersNum = -3
-                            Engine.engine.gameAttributes.dummyDamageDealt = 0
+                            save.dummyDamageDealt = 0
                             t.set_alpha(0.5)
                     else:
-                        Engine.engine.gameAttributes.dummyDamageDealt = 0
+                        save.dummyDamageDealt = 0
                 elif t.ActorEvents_1._WorshipMOD == 5:
                     if t.getXVelocity() > 0:
                         t.setX(round(min(save.NodeLength[floor(t.ActorEvents_1._MonsterNODE)]
@@ -175,18 +165,18 @@ if not s:
             if t.ActorEvents_1._IsWorshipMob == 0
                 and ArbitraryCode("HitChancePCT") < randomInt(1, 100):
                 UnlockHint(0, 9)
-                Engine.engine.gameAttributes.dummyDamageDealt = 0
+                save.dummyDamageDealt = 0
             cache.DNSM.arbAcc3 = 0.444
             if "StatusBlockFull" in t.ActorEvents_1._StatusList:
                 if save.CurrentMap == 165:
                     shoutToScene("_customEvent_HitShieldMob")
                 if Dungon() != -1:
-                    Engine.engine.gameAttributes.dummyDamageDealt = 0
+                    save.dummyDamageDealt = 0
                 else:
-                    Engine.engine.gameAttributes.dummyDamageDealt = 10
+                    save.dummyDamageDealt = 10
             if Dungon() != -1 and cache.DNSM.DungeonStats.critGodU > 0.5:
                 if save.dummyCritDmgMulti <= 1:
-                    Engine.engine.gameAttributes.dummyDamageDealt = 0
+                    save.dummyDamageDealt = 0
             r = save.MonsterDefinitionsGET
             temp = t.ActorEvents_1._MonsterType
             if "Monster" == r[temp].Type:
@@ -205,7 +195,7 @@ if not s:
                         shoutToScene("_customEvent_HitShieldMob")
                     else:
                         r = Engine.engine
-                        r.gameAttributes.BossHP = save.BossHP - save.dummyDamageDealt
+                        save.BossHP -= save.dummyDamageDealt
                 elif "BugNest" in t.ActorEvents_1._MonsterType:
                     r = cache.DNSM
                     temp = save.MonsterDefinitionsGET
@@ -261,7 +251,7 @@ if not s:
                       - t.ActorEvents_1._Monster0ffsetY
                       + 25, 0
                 )
-        Engine.engine.gameAttributes.DummyText = "blah"
+        save.DummyText = "blah"
 return "done"
 ```
 

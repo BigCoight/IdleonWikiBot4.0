@@ -17,11 +17,10 @@
 **Inputs:** `e`
 
 ```python
-t = cache.DNSM
 if cache.DNSM.MealBonusesS is not set:
-    Engine.engine.gameAttributes.DummyNumber4 = TalentCalc(-6)
+    save.DummyNumber4 = TalentCalc(-6)
 return cache.DNSM.MealBonusesS[e]
 ```
 
 **Uses:** `TalentCalc`  
-**Reads:** `DNSM`  
+**Reads:** `DNSM`, `DummyNumber4`  

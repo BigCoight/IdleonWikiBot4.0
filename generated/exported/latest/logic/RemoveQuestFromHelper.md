@@ -17,12 +17,10 @@
 **Inputs:** `e` (read, then reused as a counter)
 
 ```python
-i = Engine.engine
-i.gameAttributes.DummyList = []
-i = Engine.engine
-i.gameAttributes.DummyList3 = save.DialogueDefGET[len(save.QuestHelperMenu)][1][floor(e)]
-for i in range(len(save.QuestHelperMenu)):
-    save.DummyList.push(save.QuestHelperMenu[i][0])
+save.DummyList = []
+save.DummyList3 = save.DialogueDefGET[len(save.QuestHelperMenu)][1][floor(e)]
+for index in range(len(save.QuestHelperMenu)):
+    save.DummyList.push(save.QuestHelperMenu[index][0])
 if save.DummyList3[8] in save.DummyList:
     save.QuestHelperMenu.splice(
         save.DummyList.indexOf(save.DummyList3[8]), 1

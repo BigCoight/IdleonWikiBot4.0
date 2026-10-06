@@ -177,7 +177,7 @@ if save.CauldronJobs[1][floor(t)] == -1 then 0
     else (
         cache.DNSM.CauldStatDN1 = 1,
         save.CauldronJobs[1][floor(t)] > 3
-        and cache.DNSM.CauldStatDN1 = 2, 15
+        and (cache.DNSM.CauldStatDN1 = 2), 15
         * ExpMulti(5)
         * cache.DNSM.CauldStatDN1
     )
@@ -218,10 +218,6 @@ if save.OptionsListAccount[123] > t:
           / 100 + 2
 cache.DNSM.CauldStatDNh20 = cache.DNSM.AlchBubbles.LqdCap
     * max(pow(save.PixelHelperActor[5].ActorEvents_232._GenINFO[87] / 25, 0.3), 0)
-CauldStatDNh20_value = cache.DNSM.CauldStatDNh20 + (
-    StampBonus("LiquidCap")
-    + ceil(ArcadeBonus(7 = +{ Cap for all Liquids))
-)
 if t == 0:
     return (
         1
@@ -233,7 +229,10 @@ if t == 0:
             10
             + cache.DNSM.CauldStatDN1
             + cache.DNSM.AlchVials.Liquid1Cap
-            + cauldronp2wbonuses("CauldronBonus", 1, 0, "1") + CauldStatDNh20_value
+            + cauldronp2wbonuses("CauldronBonus", 1, 0, "1")
+            + cache.DNSM.CauldStatDNh20
+            + StampBonus("LiquidCap")
+            + ceil(ArcadeBonus(7 = +{ Cap for all Liquids))
         )
 elif t == 1:
     return if save.PixelHelperActor[5].ActorEvents_232._GenINFO[56] >= 2
@@ -247,7 +246,10 @@ elif t == 1:
             10
             + cache.DNSM.CauldStatDN1
             + cache.DNSM.AlchVials.Liquid2Cap
-            + cauldronp2wbonuses("CauldronBonus", 1, 1, "1") + CauldStatDNh20_value
+            + cauldronp2wbonuses("CauldronBonus", 1, 1, "1")
+            + cache.DNSM.CauldStatDNh20
+            + StampBonus("LiquidCap")
+            + ceil(ArcadeBonus(7 = +{ Cap for all Liquids))
         ) else 0
 elif t == 2:
     return if save.PixelHelperActor[5].ActorEvents_232._GenINFO[56] >= 3
@@ -276,7 +278,10 @@ elif save.PixelHelperActor[5].ActorEvents_232._GenINFO[56] >= 4:
         * (
             10
             + cache.DNSM.CauldStatDN1
-            + cauldronp2wbonuses("CauldronBonus", 1, 3, "1") + CauldStatDNh20_value
+            + cauldronp2wbonuses("CauldronBonus", 1, 3, "1")
+            + cache.DNSM.CauldStatDNh20
+            + StampBonus("LiquidCap")
+            + ceil(ArcadeBonus(7 = +{ Cap for all Liquids))
         )
 else:
     return 0
