@@ -596,6 +596,13 @@ local function titled(cell, level, row)
         '</div>' .. levelBox(level, row) .. '</div>'
 end
 
+-- A column's class name, on the tables a subject module draws: gt-col-<id>,
+-- for the subject's own stylesheet.
+local function hook(spec, id)
+    if not spec.hooks or not id then return '' end
+    return ' gt-col-' .. tostring(id)
+end
+
 local function drawTable(frame, spec, role, title, filled, cards)
     local levels, anyLevel = spec.levels or {}, spec.anyLevel
     local out = { '{| class="' .. (spec.class or 'wikitable') .. ' gt-table' .. (cards and ' gt-ncards' or '') ..
@@ -683,7 +690,7 @@ local function drawTable(frame, spec, role, title, filled, cards)
                     cell = titled(cell, level, row)
                 end
                 local attr = attrs[column.id] or (column.align and ('align="' .. column.align .. '"'))
-                local class = cellClass(column, role, title)
+                local class = cellClass(column, role, title) .. hook(spec, column.id)
                 if cards and not filled[column.id] then class = class .. ' gt-none' end
                 if class ~= '' and not (attr and attr:find('class=', 1, true)) then
                     attr = 'class="' .. mw.text.trim(class) .. '"' .. (attr and (' ' .. attr) or '')
@@ -778,47 +785,59 @@ local function drawUpgrades(frame, spec, role, title, filled)
                 local id = attr:match('id="([^"]*)"')
                 if id then line = line .. ' id="' .. id .. '"' end
             end
+            if spec.card then
+                -- A subject module's own card (card=): the row, its cells drawn by id
+                -- with the notes applied, and its level box in; the card's inside out.
+                local level = levels[row] and levelBox(levels[row], row, 'card') or ''
+                out[#out + 1] = '<div class="gt-item gt-own"' .. line .. '>\n' ..
+                    tostring(spec.card(row.data or {}, cells, level) or '') .. '\n</div>'
+            else
             local image, body, chips, more, costs = '', '', {}, {}, {}
+            local bodyId, imageId
             for _, column in ipairs(spec.columns) do
                 local cell = cells[column.id] or ''
                 if column.id == title then
                     -- drawn in the head
                 elseif role[column.id] == 'image' then
-                    if image == '' and cell ~= '' then image = cell end
+                    if image == '' and cell ~= '' then image, imageId = cell, column.id end
                 elseif blank(cell) and foot[column.id] then
                     -- A foot field keeps its line, a dash, so cards list the same lines.
-                    costs[#costs + 1] = '<div class="gt-cost"><span class="gt-label">' .. headText(column.head) ..
+                    costs[#costs + 1] = '<div class="gt-cost' .. hook(spec, column.id) .. '"><span class="gt-label">' ..
+                        headText(column.head) ..
                         '</span><span class="gt-value">&mdash;</span></div>'
                 elseif blank(cell) then
                     -- no chip for a field with no data
                 elseif role[column.id] == 'long' and body == '' then
-                    body = cell
+                    body, bodyId = cell, column.id
                 elseif role[column.id] == 'long' then
                     -- A further text column: a labelled line under the text.
-                    more[#more + 1] = '<div class="gt-more"><span class="gt-label">' .. headText(column.head) ..
+                    more[#more + 1] = '<div class="gt-more' .. hook(spec, column.id) .. '"><span class="gt-label">' ..
+                        headText(column.head) ..
                         '</span>\n' .. cell .. '\n</div>'
                 elseif foot[column.id] then
                     -- A column with no head draws its value alone.
                     local label = headText(column.head)
-                    costs[#costs + 1] = '<div class="gt-cost' .. (label == '' and ' gt-unlabelled' or '') .. '">' ..
+                    costs[#costs + 1] = '<div class="gt-cost' .. (label == '' and ' gt-unlabelled' or '') ..
+                        hook(spec, column.id) .. '">' ..
                         (label ~= '' and ('<span class="gt-label">' .. label .. '</span>') or '') ..
                         '<span class="gt-value">' .. cell .. '</span></div>'
                 elseif filled[column.id] then
-                    chips[#chips + 1] = '<span class="gt-chip"><span class="gt-label">' .. headText(column.head) ..
+                    chips[#chips + 1] = '<span class="gt-chip' .. hook(spec, column.id) .. '"><span class="gt-label">' ..
+                        headText(column.head) ..
                         '</span><span class="gt-value">' .. cell .. '</span></span>'
                 end
             end
             -- With a level box the head is floats: the picture top left, the
             -- box top right, and the name between them, wrapping below the box
             -- when it does not fit beside it (gt-head-level).
-            local head = (image ~= '' and ('<span class="gt-pic">' .. image .. '</span>') or '') ..
+            local head = (image ~= '' and ('<span class="gt-pic' .. hook(spec, imageId) .. '">' .. image .. '</span>') or '') ..
                 (levels[row] and levelBox(levels[row], row, 'card') or '') ..
-                (title and ('<span class="gt-name">' .. (cells[title] or '') .. '</span>') or '')
+                (title and ('<span class="gt-name' .. hook(spec, title) .. '">' .. (cells[title] or '') .. '</span>') or '')
             -- The text and any further text lines in one block: on a wide screen
             -- the block fills one grid cell, and two blocks there overlap.
             local text = ''
             if body ~= '' or #more > 0 then
-                text = '<div class="gt-body">' .. (body ~= '' and ('\n' .. body .. '\n') or '') ..
+                text = '<div class="gt-body' .. hook(spec, bodyId) .. '">' .. (body ~= '' and ('\n' .. body .. '\n') or '') ..
                     table.concat(more, '') .. '</div>'
             end
             -- A card with no text (gt-bare) is its fields alone, laid out as a grid.
@@ -827,6 +846,7 @@ local function drawUpgrades(frame, spec, role, title, filled)
                     head .. '</div>') or '') ..
                 '<div class="gt-chips">' .. table.concat(chips, '') .. '</div>' .. text ..
                 (#costs > 0 and ('<div class="gt-costs">' .. table.concat(costs, '') .. '</div>') or '') .. '</div>'
+            end
         end
     end
     out[#out + 1] = '</div></div>'
@@ -1089,10 +1109,12 @@ local function drawPart(part, row, value, nested)
         if nested and part.field then return nil end
     end
     local kind = KINDS[part.kind]
-    if not kind then
+    if not kind and not part.draw then
         return '<span class="error">Module:GameTable: no column kind ' .. mw.text.nowiki(tostring(part.kind)) .. '</span>'
     end
-    local drawn = kind(value, part, row)
+    local drawn = kind and kind(value, part, row)
+    -- A subject module's own drawing (draw=): the row, the kind's drawing and the value in.
+    if part.draw then drawn = part.draw(row, drawn, value) end
     if drawn == nil then return nil end
     local out = dressed(part, drawn, row)
     -- Parts drawn after this one: straight after it (then), or on lines below (under).
@@ -1733,7 +1755,7 @@ local function drawDeclared(frame, args, name, declared, only)
             current = { notes = notes, name = name, key = noteKey(row) }
             local cells = {}
             for _, maker in ipairs(makers) do cells[maker.id] = maker.draw(row) end
-            rows[#rows + 1] = { key = row[declared.key], noteKey = keys and noteKey(row) or nil, cells = cells,
+            rows[#rows + 1] = { key = row[declared.key], noteKey = keys and noteKey(row) or nil, cells = cells, data = row,
                 attrs = attrsOf(row),
                 line = highlighted(row),
                 maxLevel = declared.max_level and row[declared.max_level] or nil,
@@ -1795,7 +1817,8 @@ local function drawDeclared(frame, args, name, declared, only)
         (declared.classes and (' ' .. declared.classes) or ''))
     local drawn = p.draw(frame, { name = name, caption = caption, class = class, form = declared.form, title = declared.title, head = declared.head,
         perRow = declared.per_row, across = declared.across, wide = declared.wide, style = declared.style,
-        attrs = declared.attrs, level = declared.level, notes = notes, rows = rows, columns = columns })
+        attrs = declared.attrs, level = declared.level, notes = notes, rows = rows, columns = columns,
+        card = declared.card, hooks = declared.hooks })
     -- Wikitext around the table: an intro before it, a footer after it in
     -- italics, small, or as its lines stand (a list). A {field} in either is
     -- filled from the first row drawn, and a line whose fields are all empty is
@@ -1846,24 +1869,21 @@ local function filledLine(text, row, field, args)
     end))
 end
 
---- {{#invoke:GameTable|table|<Subject>|<table>}}: a table a subject declares
---- on its data page. Options: caption=, style= (table, upgrade or numbers),
---- collapsed=yes, level=no, columns= (column ids, comma-separated: those
---- columns, in that order), and <field>=<value> to keep only the rows whose
---- field holds that value (world=3). A table split by a field (tabs, sections)
---- is one table per value, in the rows' order: tabs in a tabber, titled;
---- sections each under a heading, with an intro line left out where its
---- fields are empty.
-local function drawCalled(frame)
-    local args = frame.args
-    local subject, name = mw.text.trim(args[1] or ''), mw.text.trim(args[2] or '')
-    local data = mw.loadJsonData('Module:' .. subject .. '/data.json')
-    local declared = data._tables and data._tables[name]
-    if not declared then
-        return '<strong class="error">Module:GameTable: Module:' .. mw.text.nowiki(subject) ..
-            '/data.json declares no table ' .. mw.text.nowiki(name) .. '</strong>'
+-- A declared table drawn with a call's options: caption=, style= (table,
+-- upgrade or numbers), collapsed=yes, level=no, columns= (column ids,
+-- comma-separated: those columns, in that order), and <field>=<value> to keep
+-- only the rows whose field holds that value (world=3). A table split by a
+-- field (tabs, sections) is one table per value, in the rows' order: tabs in a
+-- tabber, titled; sections each under a heading, with an intro line left out
+-- where its fields are empty.
+local function drawSplit(frame, args, name, declared)
+    -- A board reads its rows with the fields published once filled in.
+    if declared.board then
+        local board = {}
+        for key, value in pairs(declared) do board[key] = value end
+        board.rows = expandedRows(declared)
+        return drawBoard(frame, name, board)
     end
-    if declared.board then return drawBoard(frame, name, declared) end
     local split = declared.tabs or declared.sections
     if not split then return drawDeclared(frame, args, name, declared) end
     local filters = {}
@@ -1907,33 +1927,170 @@ local function drawCalled(frame)
     return table.concat(out, split.sep or '\n\n')
 end
 
-function p.table(frame)
-    local drawn = drawCalled(frame)
-    local args = frame.args
-    local subject, name = mw.text.trim(args[1] or ''), mw.text.trim(args[2] or '')
+-- Layout options a subject module writes in snake case, as the data page names them.
+local LAYOUT_NAMES = { at_level = 'atLevel', page_input = 'pageInput', level_box = 'levelBox' }
+
+-- A layout with each { value = 'x' } in it replaced by the data page's value x
+-- (a formula of the build's numbers, a heading the game writes).
+local function withValues(layout, values)
+    if type(layout) ~= 'table' then return layout end
+    if layout.value ~= nil and layout.kind == nil and next(layout, next(layout)) == nil then
+        return values and values[layout.value]
+    end
+    local out = {}
+    for key, value in pairs(layout) do out[key] = withValues(value, values) end
+    return out
+end
+
+-- A table's declaration: the data page's (its rows, key, filters and fields)
+-- with the subject module's layout over it, option by option.
+local function withLayout(declared, layout)
+    if not layout then return declared end
+    local out = {}
+    for key, value in pairs(declared) do out[key] = value end
+    for key, value in pairs(withValues(layout, declared.values)) do out[LAYOUT_NAMES[key] or key] = value end
+    out.hooks = true
+    return out
+end
+
+-- The fields a layout reads that its data page does not publish, as an error
+-- line naming them; nil where every field is published. Read: a part's field,
+-- an option written { field = 'x' }, a note's key field, a template's {x}, and
+-- the table's own key, filters, tabs, sections, group and highlight fields. A
+-- list's or a spread's `each` reads the list's entries, which are not checked.
+local function missingFields(subject, name, declared, layout)
+    if not (layout and declared.fields) then return nil end
+    local published, missing, seen = {}, {}, {}
+    for _, field in ipairs(declared.fields) do published[field] = true end
+    local function need(field)
+        if type(field) == 'string' and field ~= '' and not published[field] and not seen[field] then
+            seen[field] = true
+            missing[#missing + 1] = field
+        end
+    end
+    local walk
+    walk = function(value)
+        if type(value) ~= 'table' then return end
+        need(value.field)
+        if value.note then need(value.key) end
+        if value.kind == 'template' then
+            for _, text in pairs(value.args or {}) do for field in tostring(text):gmatch('{([%w_]+)}') do need(field) end end
+            for _, text in pairs(value.named or {}) do for field in tostring(text):gmatch('{([%w_]+)}') do need(field) end end
+        end
+        for key, one in pairs(value) do
+            if key ~= 'each' and type(one) == 'table' then walk(one) end
+        end
+    end
+    walk(layout.columns)
+    walk(layout.body)
+    for _, option in ipairs({ 'tabs', 'sections', 'group', 'highlight' }) do walk(layout[option]) end
+    if #missing == 0 then return nil end
+    table.sort(missing)
+    return '<strong class="error">Module:' .. mw.text.nowiki(subject) .. ': the layout of ' .. mw.text.nowiki(name) ..
+        ' reads ' .. mw.text.nowiki(table.concat(missing, ', ')) .. ', which Module:' .. mw.text.nowiki(subject) ..
+        '/data.json does not publish</strong>'
+end
+
+-- A table of a subject, drawn: the data page's declaration with the subject
+-- module's layout (`layouts[name]`) over it, then its related tables (after_tables).
+-- `settings.styles` names the subject's own stylesheet, loaded after GameTable's.
+local function drawNamed(frame, args, subject, name, layouts, settings)
     local data = mw.loadJsonData('Module:' .. subject .. '/data.json')
     local declared = data._tables and data._tables[name]
-    if not (declared and declared.after_tables) then return drawn end
+    if not declared then
+        return '<strong class="error">Module:GameTable: Module:' .. mw.text.nowiki(subject) ..
+            '/data.json declares no table ' .. mw.text.nowiki(name) .. '</strong>'
+    end
+    local layout = layouts and layouts[name]
+    local problem = missingFields(subject, name, declared, layout)
+    declared = withLayout(declared, layout)
+    local out = {}
+    if problem then out[1] = problem end
+    local drawn = drawSplit(frame, args, name, declared)
+    if drawn ~= '' then out[#out + 1] = drawn end
     -- Related tables, drawn after this one with the call's own arguments, each
     -- only where it draws something: also= names which (no for none); after_sep
     -- stands between them (a blank line).
-    local wanted
-    if args.also and args.also ~= '' then
-        wanted = {}
-        for one in mw.text.gsplit(args.also, ',', true) do wanted[mw.text.trim(one)] = true end
-    end
-    local out = {}
-    if drawn ~= '' then out[1] = drawn end
-    for _, related in ipairs(declared.after_tables) do
-        if not wanted or wanted[related] then
-            local copied = {}
-            for key, value in pairs(args) do copied[key] = value end
-            copied[2], copied.also = related, nil
-            local more = drawCalled(frame:newChild { title = frame:getTitle(), args = copied })
-            if more ~= '' then out[#out + 1] = more end
+    if declared.after_tables then
+        local wanted
+        if args.also and args.also ~= '' then
+            wanted = {}
+            for one in mw.text.gsplit(args.also, ',', true) do wanted[mw.text.trim(one)] = true end
+        end
+        for _, related in ipairs(declared.after_tables) do
+            if not wanted or wanted[related] then
+                local copied = {}
+                for key, value in pairs(args) do copied[key] = value end
+                copied.also = nil
+                local child = frame:newChild { title = frame:getTitle(), args = copied }
+                local more = drawNamed(child, copied, subject, related, layouts, nil)
+                if more ~= '' then out[#out + 1] = more end
+            end
         end
     end
-    return table.concat(out, declared.after_sep or '\n\n')
+    local text = table.concat(out, declared.after_sep or '\n\n')
+    if not layout then return text end
+    -- A subject module's table carries the subject's and its own class names,
+    -- for the subject's stylesheet: gt-<subject> and gt-<subject>-<table>.
+    local subjectClass = 'gt-' .. mw.ustring.lower(subject)
+    text = '<div class="gt-subject ' .. subjectClass .. ' ' .. subjectClass .. '-' .. mw.ustring.lower(name) .. '">\n' ..
+        text .. '\n</div>'
+    if settings and settings.styles then
+        text = text .. frame:extensionTag('templatestyles', '', { src = settings.styles })
+    end
+    return text
+end
+
+--- {{#invoke:GameTable|table|<Subject>|<table>}}: a table a subject declares
+--- on its data page, styled by its subject module's layout where the module
+--- gives one (see p.subject). Options as p.subject's tables take them.
+function p.table(frame)
+    local args = frame.args
+    local subject, name = mw.text.trim(args[1] or ''), mw.text.trim(args[2] or '')
+    -- The subject module's layouts, where it is one T.subject made.
+    local found, module = pcall(require, 'Module:' .. subject)
+    local layouts = found and type(module) == 'table' and rawget(module, '_layouts') or nil
+    local settings = found and type(module) == 'table' and rawget(module, '_settings') or nil
+    return drawNamed(frame, args, subject, name, layouts, settings)
+end
+
+--- A subject module: T.subject('Breeding', layouts, settings) is the module
+--- Module:Breeding returns. It has a function for every table the subject's
+--- data page holds, so an article calls {{#invoke:Breeding|mobs}}; each draws
+--- the bot's rows with `layouts[<table>]` (Module:GameTable/doc lists every
+--- option), and a function the module sets itself (p.mobs = function(frame)
+--- ... end) draws that table instead. `settings.styles` names the subject's
+--- stylesheet (Template:Breeding/styles.css), loaded after GameTable's.
+function p.subject(subject, layouts, settings)
+    layouts, settings = layouts or {}, settings or {}
+    local module = { _subject = subject, _layouts = layouts, _settings = settings }
+    local data = mw.loadJsonData('Module:' .. subject .. '/data.json')
+    local names = {}
+    for name in pairs(data._tables or {}) do names[name] = true end
+    for name in pairs(layouts) do names[name] = true end
+    for name in pairs(names) do
+        module[name] = function(frame)
+            return drawNamed(frame, frame.args, subject, name, layouts, settings)
+        end
+    end
+    return module
+end
+
+--- The rows of a subject's table a call keeps, for a table a subject module
+--- draws itself: every row the data page holds, with the fields it publishes
+--- once filled in, kept by the call's filters (`args`, a frame's args) where
+--- the table declares them.
+function p.rows(subject, name, args)
+    local data = mw.loadJsonData('Module:' .. subject .. '/data.json')
+    local declared = data._tables and data._tables[name]
+    if not declared then return {} end
+    local filters = {}
+    for _, field in ipairs(declared.filters or {}) do filters[field] = true end
+    local out = {}
+    for _, row in ipairs(expandedRows(declared)) do
+        if not args or kept_row(row, args, declared.range, filters) then out[#out + 1] = row end
+    end
+    return out
 end
 
 return p

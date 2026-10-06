@@ -40,12 +40,13 @@ import importlib
 import json
 import pkgutil
 import re
-from collections.abc import Callable, Iterator, Sequence
+from collections.abc import Callable, Iterator, Mapping, Sequence
 from dataclasses import fields
 from types import ModuleType
 from typing import Any, ClassVar
 
 from idleonwikibot.core.wiki.columns import Picture
+from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.notes import audit, note_calls
 from idleonwikibot.core.wiki.part import Part, Reader, UnknownField, _declared, said
@@ -165,8 +166,46 @@ class Subject:
         return [one for _key, one in self.source.repo(table.rows).items()]
 
     def declare(self, name: str, table: Table | Board) -> dict[str, Any]:
-        """One table's declaration and its published rows."""
+        """One table's declaration and its published rows, with ``fields``: every
+        field a row holds, for Module:GameTable to check a layout against."""
         rows = self.rows_of(table)
+        if isinstance(table, Table) and not table.columns:
+            out = self._declare_data(table, rows)
+        else:
+            out = self._declare_drawn(table, rows)
+        out["fields"] = _fields_of(out)
+        return out
+
+    def _declare_data(self, table: Table, rows: list[Any]) -> dict[str, Any]:
+        """A data-only table: its key, filters, notes, values and rows; its
+        module lays it out."""
+        out: dict[str, Any] = {"key": table.key}
+        if table.filters:
+            out["filters"] = list(table.filters)
+        if table.range:
+            out["range"] = table.range
+        notes = self.notes_of(table)
+        if notes is not None:
+            out["notes"] = _notes(notes)
+        if table.values:
+            out["values"] = said(getattr(self, table.values)())
+        out["rows"] = [self._data_row(table, row, at) for at, row in enumerate(rows, 1)]
+        _publish_once(table, out)
+        return out
+
+    def _data_row(self, table: Table, row: Any, position: int) -> dict[str, Any]:
+        """A data-only table's row: its named fields, or every field of a mapping."""
+        read = self.reader_at(position)
+        if table.fields:
+            names = [table.key, *table.filters, *([table.range] if table.range else []), *table.fields]
+        elif isinstance(row, Mapping):
+            names = [table.key, *row]
+        else:
+            raise TypeError(f"{type(self).__name__}: a data-only table of {type(row).__name__} rows needs fields=")
+        return {one: _published(read(row, one)) for one in dict.fromkeys(names)}
+
+    def _declare_drawn(self, table: Table | Board, rows: list[Any]) -> dict[str, Any]:
+        """A table drawn from the data page's own layout."""
         reader: Reader = self.read
         out: dict[str, Any] = {"key": table.key}
         if table.caption:
@@ -184,9 +223,9 @@ class Subject:
                     if (value := getattr(table, option)) != defaults[option] and value != []}
             notes = self.notes_of(table)
             if notes is not None:
-                out["notes"] = {"page": notes.page, "template": notes.template} | (
-                    {"table": notes.table, "key": notes.key} if notes.table else {}) | (
-                    {"keys": list(notes.keys)} if notes.keys else {})
+                out["notes"] = _notes(notes)
+            if table.values:
+                out["values"] = said(getattr(self, table.values)())
             if table.group:
                 out["group"] = {"field": table.group.field, "title": table.group.title, "heads": table.group.heads} | (
                     {"style": table.group.style} if table.group.style else {})
@@ -267,6 +306,11 @@ class Subject:
         """
         found: dict[str, None] = {}
         for name, table in self.tables().items():
+            if isinstance(table, Table) and not table.columns:
+                if not optional:
+                    for row in expanded(self.declare(name, table)):
+                        _collect(row, set(table.pictures), found)
+                continue
             fields = {part.field for part in _every_part(table.parts()) if isinstance(part, Picture) and part.field
                       and bool(part.settings.get("if_exists")) == optional}
             for row in expanded(self.declare(name, table)):
@@ -320,6 +364,31 @@ class Subject:
                         and not part.common.get("trim")):
                     empty.append(f"{name}.{part.id}")
         return empty
+
+
+def _notes(notes: Notes) -> dict[str, Any]:
+    """Where a table's notes are, as the data page declares it."""
+    return {"page": notes.page, "template": notes.template} | (
+        {"table": notes.table, "key": notes.key} if notes.table else {}) | (
+        {"keys": list(notes.keys)} if notes.keys else {})
+
+
+def _published(value: Any) -> Any:
+    """A data-only row's value as the data page carries it: a fitted curve as its data."""
+    if hasattr(value, "kind") and not isinstance(value, Mapping):
+        return fitted_curve(value)
+    return said(value)
+
+
+def _fields_of(declared: dict[str, Any]) -> list[str]:
+    """Every field a declared table's rows hold, those published once included."""
+    found: dict[str, None] = {}
+    for row in declared.get("rows", []):
+        found |= dict.fromkeys(row)
+    found |= dict.fromkeys(declared.get("constant", {}))
+    for values in (declared.get("shared") or {}).get("values", {}).values():
+        found |= dict.fromkeys(values)
+    return sorted(found)
 
 
 def _every_part(parts: Iterator[Part]) -> Iterator[Part]:

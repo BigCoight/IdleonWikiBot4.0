@@ -173,3 +173,49 @@ chosen on.
     filling them back in as it draws. Both go out with batch 4: a GameTable
     reading the old shape and the new, and every declared subject's data page
     resent in the new shape, compared before and after.
+
+## Styling on the wiki, data in Python (asked 2026-10-07)
+
+37. **Each subject's module draws its tables; data.json holds data only.**
+    Module:GameTable is a library, not the one place a table is drawn.
+    - `data.json` holds rows, row keys, the filter fields a call selects rows
+      by, a `fields` list per table, and a picture file name only where it
+      needs a lookup the bot holds.
+    - `Module:<Subject>` holds every styling choice: captions, headings,
+      column order, kinds, chips, roles, alignment, before/after text, cards
+      or table, tabs and sections, intro and footer wording, how a game
+      text's marks are filled, the notes page read. Its layout is the shape
+      the JSON declarations have now, read by `T.subject(name, layout)`.
+    - Three levels of control in the module: change a declared option; give
+      one column a `draw` function (the bot's row and the generic drawing in,
+      wikitext out); write the whole table as `p.<table>` over the bot's rows
+      with GameTable's helpers.
+    - Hand-over: Python writes each module once from its declaration, as a
+      sandbox draft published with a go; articles call
+      `{{#invoke:<Subject>|<table>}}` again; Python's declaration then
+      shrinks to rows, key and filters, and wikitext built into rows moves
+      to the module. The bot never rewrites a handed-over module: a new
+      table's layout is drafted in the sandbox for the wiki side to merge.
+    - Guards: GameTable draws a red error naming a field a layout reads and
+      the data does not publish; before a data publish the bot renders every
+      article calling the subject and stops on an error.
+    - GameTable gains an option only where several subjects need it; a
+      one-off is Lua in the subject's module.
+    - The module and every layout option are documented comprehensively, in
+      plain words (the maintainer's requirement).
+38. **Killroy's shop and Skill Mastery (asked 2026-10-07, no preference)**:
+    superseded by 37. Killroy's shop, Skill Mastery's overview and its
+    editor-kept skills, and Star Signs' chart are hand-written tables in
+    their modules over the bot's rows; no generic option is added for them.
+39. **The hand-over's details (asked 2026-10-07)**:
+    - Documentation: `Module:GameTable/doc` documents the module and every
+      layout option; a Help page (`Help:Game Tables`) teaches it with worked
+      examples. Both are plain words, comprehensive, synced to `wiki/`.
+    - Order: a pilot first — `T.subject`, the layout generator and the docs,
+      then Breeding (with the shiny bonus chip labelled "Shiny Bonus"),
+      Cooking, and Killroy with its shop hand-written — reviewed before the
+      other subjects follow in batches.
+    - Cooking, Forging, Gaming and JellyOperator start from layouts generated
+      from their declarations in this branch.
+    - Articles call `{{#invoke:<Subject>|<table>}}` again: each subject's
+      hand-over publish rewrites its articles' calls.

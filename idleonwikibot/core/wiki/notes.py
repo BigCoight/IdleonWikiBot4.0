@@ -138,6 +138,9 @@ def audit(tables: Mapping[str, Mapping[str, Any]], calls: Sequence[NoteCall], pa
         if row is None:
             found.append(f"{page} line {call.line}: {name}|{key} matches no row")
             continue
+        # A data-only table's columns are its module's: its notes are checked by row.
+        if "columns" not in declared:
+            continue
         columns = {one.get("id"): one for one in declared.get("columns", []) if one.get("id")}
         for column, text in call.named.items():
             if column in OWN_FIELDS or not text:

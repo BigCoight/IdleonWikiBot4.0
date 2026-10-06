@@ -125,11 +125,25 @@ class PageInput:
 class Table:
     """One table a subject declares.
 
+    **A table with no columns is data only**: its subject's module
+    (``Module:<Subject>``) holds its layout, and the data page its rows, key,
+    filters, notes and the ``values`` the layout reads. The options below past
+    ``values`` style a table drawn from the data page's own layout, and are
+    written once into a new module's first version (``wiki-module``).
+
     Args:
         rows: The repository whose rows it draws, or the name of a subject
             method returning them (filtered, joined, ordered).
         key: The field naming a row: what notes match and a level box is named by.
-        columns: The parts drawn, in order.
+        columns: The parts drawn, in order; none for a table its module lays out.
+        fields: For a data-only table: the fields each row publishes, read as a
+            column reads them (a subject method, else the row's own). A row that
+            is a mapping publishes all of its own where none are named.
+        pictures: For a data-only table: the fields naming a file on the wiki,
+            which the bot checks before it publishes.
+        values: The name of a subject method returning the table's own values
+            (a formula of the build's numbers, a heading the game writes),
+            published once; a layout reads one as ``{ value = 'name' }``.
         caption: Its title; ``{field}`` in it is filled from the first row drawn
             (a tab's own title, where the article keeps one tab), and the
             field is published. ``{{PAGENAME}}`` is the article's title.
@@ -182,7 +196,10 @@ class Table:
     rows: type[Any] | str
     _: KW_ONLY
     key: str
-    columns: Sequence[Part]
+    columns: Sequence[Part] = ()
+    fields: Sequence[str] = ()
+    pictures: Sequence[str] = ()
+    values: str | None = None
     caption: str = ""
     caption_anchor: bool = False
     filters: Sequence[str] = ()
