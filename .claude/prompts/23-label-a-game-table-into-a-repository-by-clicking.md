@@ -7,7 +7,7 @@
 | **Model** | **Opus** |
 | **Effort** | **`medium`** — `/effort medium` |
 | **Size** | **L** |
-| **Status** | **Waits on Task 21's merge.** Take a worktree. |
+| **Status** | **Ready** (Task 21 merged). Take a worktree. |
 
 **Why this model.** The screen writes code and the side lists for whoever maintains the bot. Reopening a hand-written repository without losing its custom `build()` is a design question, and a type suggestion applied silently is the failure the docs warn of.
 

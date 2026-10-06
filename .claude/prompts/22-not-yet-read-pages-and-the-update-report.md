@@ -7,7 +7,7 @@
 | **Model** | **Opus** |
 | **Effort** | **`medium`** — `/effort medium` |
 | **Size** | **M** |
-| **Status** | **Waits on Task 21's merge.** Take a worktree. |
+| **Status** | **Ready** (Task 21 merged). Take a worktree. |
 
 **Why this model.** The "Not yet read: code" heuristic decides what a maintainer is told to look at; a noisy one is ignored and a narrow one hides work. That judgement, measured on its top 20, is the task.
 

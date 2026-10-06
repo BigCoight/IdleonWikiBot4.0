@@ -7,7 +7,7 @@
 | **Model** | **Sonnet 5.5** |
 | **Effort** | **`medium`** — `/effort medium` |
 | **Size** | **M** |
-| **Status** | **Waits on Task 21's merge.** Take a worktree. |
+| **Status** | **Ready** (Task 21 merged). Take a worktree. |
 
 **Why this model.** Well specified, with checks you can script: three searches with known answers, a catalogue search with a known first hit, and a timing. Sonnet 5.5's weakness, reporting a change done without a real check, is what the CHECK paragraph and those answers are for.
 
