@@ -159,3 +159,9 @@ chosen on.
     editions' builds are not extracted here, so its tables are checked against
     the published `Module:Events/data.json`, and Events stays out of the
     batch-3 publish until a run with those builds regenerates its data page.
+35. **Batch 3 goes straight to live** (25 subjects; Events, Stamps and
+    Gemshop left out), with the switch and the finish in one go. Accepted
+    differences: the Tasks merit shops show their purchase words, and a task
+    text the game ends with a space loses it. Kept Lua: Anvil's picker,
+    recipe templates and Lua API; Laboratory's board; Wind Walker's drop tiles
+    and medallion; Trapping's `forItem`, drawn through Module:GameTable.
