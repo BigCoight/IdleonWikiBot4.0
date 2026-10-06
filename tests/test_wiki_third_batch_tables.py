@@ -9,11 +9,11 @@ from typing import Any
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects import (
-    clamworks,
     mechanics,
     skilling,
     star_signs,
 )
+from idleonwikibot.subjects.clamworks import Clamworks
 from idleonwikibot.subjects.research import Research
 
 
@@ -41,8 +41,9 @@ def test_lenses_and_slots(extracted: Callable[[str], Version]) -> None:
 
 
 def test_clamworks_upgrades_carry_their_amount_per_level(extracted: Callable[[str], Version]) -> None:
-    upgrades = _page(clamworks.clamworks_data, extracted("1.22"))["upgrades"]
-    assert all("perLevel" in one for one in upgrades)
+    page = json.loads(Clamworks(Source.for_version(extracted("1.22")), "1.22").page().text)
+    upgrades = page["_tables"]["upgrades"]["rows"]
+    assert all(one["per_level"]["kind"] == "add" for one in upgrades)
 
 
 def test_cave_nodes_follow_the_same_harvest_rule(extracted: Callable[[str], Version]) -> None:

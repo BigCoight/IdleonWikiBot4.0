@@ -44,7 +44,15 @@ from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.notes import audit, note_calls
 from idleonwikibot.core.wiki.part import Part, Reader, UnknownField, said
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.table import AtLevel, Board, Group, LevelBox, Notes, Table
+from idleonwikibot.core.wiki.table import (
+    AtLevel,
+    Board,
+    Group,
+    LevelBox,
+    Notes,
+    PageInput,
+    Table,
+)
 
 
 class Subject:
@@ -160,6 +168,10 @@ class Subject:
                 out["atLevel"] = {"name": table.at_level.name, "label": table.at_level.label,
                                   "least": table.at_level.least,
                                   "outputs": [list(one) for one in table.at_level.outputs]}
+            if table.page_input:
+                found = table.page_input
+                out["pageInput"] = {"name": found.name, "label": found.label, "least": found.least} | (
+                    {"most": found.most} if found.most is not None else {})
             if table.footer is not None:
                 footer = table.footer
                 if isinstance(footer, str) and callable(getattr(type(self), footer, None)):
@@ -310,4 +322,4 @@ def discover(package: ModuleType) -> list[type[Subject]]:
     return found
 
 
-__all__ = ["AtLevel", "Board", "Group", "LevelBox", "Notes", "Subject", "Table", "discover"]
+__all__ = ["AtLevel", "Board", "Group", "LevelBox", "Notes", "PageInput", "Subject", "Table", "discover"]

@@ -68,6 +68,16 @@ class AtLevel:
     least: int = 1
 
 
+@dataclass(frozen=True, slots=True)
+class PageInput:
+    """A number box above a table (``T.pageInput``) that the cost formulas read by its name."""
+
+    name: str
+    label: str
+    least: int = 0
+    most: int | None = None
+
+
 @dataclass
 class Table:
     """One table a subject declares.
@@ -93,6 +103,7 @@ class Table:
         group: Heading rows (`Group`).
         head: False leaves out the heading row.
         at_level: A box over the table computing each output at a typed N.
+        page_input: A number box over the table its cost formulas read (``promotion``).
         footer: A line drawn under the table, in italics: text, the name of a
             subject method, or a function, either given the rows (``Tier:
             Bronze 0, Silver 1.``).
@@ -121,6 +132,7 @@ class Table:
     group: Group | None = None
     head: bool = True
     at_level: AtLevel | None = None
+    page_input: PageInput | None = None
     footer: str | Callable[[Sequence[Any]], str] | None = None
     footer_small: bool = False
     across: int | None = None

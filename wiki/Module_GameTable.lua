@@ -1382,6 +1382,10 @@ function p.table(frame)
         drawn = frame:preprocess(p.atLevel({ name = box.name, label = box.label, min = box.least,
             outputs = outputs })) .. drawn
     end
+    if declared.pageInput then
+        local input = declared.pageInput
+        drawn = p.pageInput({ name = input.name, label = input.label, min = input.least, max = input.most }) .. drawn
+    end
     return drawn
 end
 

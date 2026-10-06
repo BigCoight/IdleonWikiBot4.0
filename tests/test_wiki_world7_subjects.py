@@ -14,11 +14,11 @@ from idleonwikibot.core.wiki.subject import Subject
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects import (
     button,
-    clamworks,
     coral_reef,
     legend_talents,
 )
 from idleonwikibot.subjects.bubba import Bubba
+from idleonwikibot.subjects.clamworks import Clamworks
 from idleonwikibot.subjects.minehead import Minehead
 from idleonwikibot.subjects.orion import Orion
 from idleonwikibot.subjects.poppy import Poppy
@@ -29,11 +29,10 @@ BUILDERS = [
     button.button_data,
     coral_reef.coral_reef_data,
     legend_talents.legend_talents_data,
-    clamworks.clamworks_data,
 ]
 
 #: World 7's subjects declared as classes, found by discovery rather than listed.
-DECLARED = [ZenithMarket, Research, Bubba, Orion, Poppy, Minehead]
+DECLARED = [ZenithMarket, Research, Bubba, Orion, Poppy, Minehead, Clamworks]
 
 
 @pytest.mark.parametrize("builder", BUILDERS, ids=lambda b: b.__name__)
@@ -97,7 +96,8 @@ def test_build_122_holds_the_rows_the_wiki_tables_draw(extracted: Callable[[str]
                                           "maxLevel": 3, "extra": 3, "anchor": "research-grid-37"}
     assert raised["Whats in your Jar?"]["anchor"] == "research-grid-45"
     assert len(_declared(ZenithMarket, version)["_tables"]["purchases"]["rows"]) == 11
-    assert len(_page(clamworks.clamworks_data, version)["promotions"]) == 9
+    # The game's nine promotions, then each further one to 15.
+    assert len(_declared(Clamworks, version)["_tables"]["promotions"]["rows"]) == 15
     lab = _declared(Research, version)["_tables"]
     assert [len(lab[k]["rows"]) for k in ("observations", "postyNotes", "shapes")] == [43, 14, 10]
 
@@ -116,7 +116,7 @@ def test_world_7s_hand_written_tables_are_drawn_from_the_game(extracted: Callabl
     assert [system in mine["footer"] for system in ("(Super Bit)", "(Equinox cloud)", "(Jade Emporium)")] == [True] * 3
     seal = _declared(Bubba, version)["_tables"]
     assert [one["name"] for one in seal["megaflesh"]["rows"]][:2] == ["GLAZED HAM", "MUTTON CHOP"]
-    clams = _page(clamworks.clamworks_data, version)["upgrades"]
+    clams = _declared(Clamworks, version)["_tables"]["upgrades"]["rows"]
     assert [one["name"] for one in clams][:2] == ["PEARL VALUE", "CLAM COMRADES"]
     corals = _page(coral_reef.coral_reef_data, version)["corals"]
     # The game's two placeholders (Orange..., Blue...) are left out.
