@@ -9,8 +9,9 @@ from typing import Any
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import cooking, gallery, sailing
+from idleonwikibot.subjects import cooking, sailing
 from idleonwikibot.subjects.equinox import Equinox
+from idleonwikibot.subjects.gallery import Gallery
 from idleonwikibot.subjects.islands import Islands
 
 
@@ -20,7 +21,7 @@ def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
 
 
 def test_the_new_pages_are_listed_once() -> None:
-    assert data_pages.BUILDERS.count(gallery.gallery_data) == 1
+    assert data_pages.declared().count(Gallery) == 1
     assert data_pages.declared().count(Islands) == 1
 
 
@@ -48,9 +49,9 @@ def test_islands_and_shimmer(extracted: Callable[[str], Version]) -> None:
 
 
 def test_gallery(extracted: Callable[[str], Version]) -> None:
-    page = _page(gallery.gallery_data, extracted("1.22"))
-    assert [one["multiplier"] for one in page["grades"]] == [0.3, 1, 1.5, 2, 2.5]
-    assert [one["multiplier"] for one in page["nametags"]] == [1, 1.6, 2, 2.3, 2.5]
+    tables = _tables(Gallery, extracted("1.22"))
+    assert [one["multiplier"] for one in tables["grades"]["rows"]] == [0.3, 1, 1.5, 2, 2.5]
+    assert [one["multiplier"] for one in tables["nametags"]["rows"]] == [1, 1.6, 2, 2.3, 2.5]
 
 
 def test_kitchens(extracted: Callable[[str], Version]) -> None:
