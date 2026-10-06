@@ -130,3 +130,28 @@ chosen on.
     move. The others (Button's bonus names and corrected task text, the coral
     names, The Rift's link targets and line, Weekly Battles' "also" lines) are
     the wiki's and stay note arguments.
+
+## Batch 3 (asked 2026-10-06)
+
+30. **One call that draws several tables keeps one call, through generic
+    options**: `tabs=<field>` draws a tabber of one table per value (Breeding
+    mobs by world); `sections=<field>` a heading and banner per value (each
+    Limited Specials period); intro lines are filled from the first drawn row
+    (an Events box's milestone, once-per-account and rare-drop lines); a
+    table's related tables (a box's rare-chance, spawn and count tables) are
+    drawn after it with the same arguments.
+31. **A list in a call is an any-of filter**: a declared filter given a
+    comma-separated list keeps the rows matching any listed value (Dungeon
+    `rooms=0,14,16`). CardPack's `packs=` becomes `columns=` through the
+    subject's call mapping, its `pass=` the roll that covers it, and its odds
+    footer is filled from the drawn rows.
+32. **Anvil's tab table is declared, the rest kept**: the call switch writes
+    `tab=N` into each tab page's call; the picker, the template-driving
+    functions (itemDisplay, forgeRows, eachItem) and the Lua API read by other
+    modules (smithed, recipeFrom, usedIn, costs) stay in Module:Anvil.
+33. **Boxes drawn by a template per row are declared too**: a template-per-row
+    form makes DungeonItems' `{{RNGItem}}`, Dungeon enemies' `{{DungeonEnemy}}`
+    and PortalRequirements' row templates declarations; Trapping's cards are
+    declared with a tier-slider kind, and its `forItem` (read by
+    Module:ItemSections) calls the generic table. Gemshop's Cargo store stays
+    in Lua.
