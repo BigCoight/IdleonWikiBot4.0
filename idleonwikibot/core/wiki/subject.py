@@ -170,6 +170,8 @@ class Subject:
                 out["atLevel"] = {"name": table.at_level.name, "label": table.at_level.label,
                                   "least": table.at_level.least,
                                   "outputs": [list(one) for one in table.at_level.outputs]}
+            if table.head_rows:
+                out["head_rows"] = list(table.head_rows)
             if table.highlight:
                 out["highlight"] = {"field": table.highlight.field,
                                     "styles": {str(said(key)): style for key, style in table.highlight.styles.items()}}
@@ -253,7 +255,8 @@ class Subject:
 
         On the build the subject is published from, a column with nothing in
         any row is a declaration naming the wrong field, or a field the build
-        never fills; either way the table would draw an empty column.
+        never fills; either way the table would draw an empty column. A column
+        whose value is a note's argument (``noted=``) is the notes page's to fill.
         """
         empty = []
         for name, table in self.tables().items():
@@ -266,7 +269,7 @@ class Subject:
                     if any(value not in (None, "", [], {}) for value in published.values()):
                         found = True
                         break
-                if not found and (part.field or list(part.parts())):
+                if not found and (part.field or list(part.parts())) and part.common.get("noted") is None:
                     empty.append(f"{name}.{part.id}")
         return empty
 

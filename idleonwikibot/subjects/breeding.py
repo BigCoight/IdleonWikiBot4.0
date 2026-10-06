@@ -17,14 +17,21 @@
 - **Arena waves** (`BreedingInfiniteTerritoryRepo`): the fifty waves the arena
   repeats, their enemies by name and their health summed for each of the first
   four cycles.
+
+The Unlockable Mobs (a tab per world) and the Upgrade Tab stay drawn by
+``Module:Breeding``. The keys the unconverted module reads are published
+beside the declared tables until nothing reads them.
 """
 
 from __future__ import annotations
 
-import json
+import math
+from typing import Any
 
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki import columns as col
+from idleonwikibot.core.wiki.columns import Noted
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.world4.breeding_arena_bonus_repo import BreedingArenaBonusRepo
@@ -47,7 +54,7 @@ def said(text: object) -> str:
     return raw.replace("_", " ")
 
 
-def breeding_data(source: Source, version: str) -> DataPage:
+def _payload(source: Source) -> dict[str, Any]:
     """Breeding's genetics, territories, arena, mobs, upgrades, eggs, hearts and shiny levels."""
     monsters = source.repo(MonsterRepo)
 
@@ -55,8 +62,7 @@ def breeding_data(source: Source, version: str) -> DataPage:
         one = monsters.get(key)
         return said(one.name) if one is not None else key
 
-    payload = {
-        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
+    return {
         "genes": [
             {
                 "name": said(one.name),
@@ -101,9 +107,134 @@ def breeding_data(source: Source, version: str) -> DataPage:
             for at, one in enumerate(source.repo(BreedingInfiniteTerritoryRepo).as_list, start=1)
         ],
     }
-    return DataPage(
-        title="Module:Breeding/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Breeding-data.json",
+
+
+#: The game's gene types, as the wiki names them. The fourth type (Shiny's) has
+#: no name anyone has settled on, and is a dash.
+TYPES = {"Red": "Fighter", "Green": "Forager", "Special": "Special", "Unsure": "&mdash;"}
+
+
+def times(value: float) -> str:
+    """A multiplier: to two decimals below 100 (1.25x), whole and grouped from 100 (1,379x)."""
+    if value >= 100:
+        return f"{math.floor(value + 0.5):,}x"
+    return f"{value:.2f}".rstrip("0").rstrip(".") + "x"
+
+
+class Breeding(Subject):
+    """Breeding's genetics, territories, arena, eggs, hearts and shiny levels; the mobs and upgrades stay
+    drawn by ``Module:Breeding``."""
+
+    genetics = Table(
+        "gene_rows", key="name", caption="Genetics", sortable=True, collapsible=True,
+        columns=[
+            col.template('style="min-width:160px;"|Genetic', "Icons", "{name} Genetics", id="genetic", text="{name}"),
+            col.plain("Type", "type_shown", id="type"),
+            col.amount("Cooldown", "cooldown"),
+            col.text("Genetic Effects", "fighting", id="effects", before="'''Fighting/Primary: '''",
+                     then=[col.text(field="secondary", before="<br/>'''Secondary: '''")]),
+        ],
     )
+    # A territory's name is the wiki's: a note's territory= on this table.
+    territories = Table(
+        "territory_rows", key="group", caption="Territory Fights", collapsed=True,
+        columns=[
+            col.note("Territory Name", id="territory"),
+            col.plain("Group Name", "group"),
+            col.amount("Total Health", "health"),
+            col.plain("Enemies", "enemy_names", id="enemies"),
+        ],
+    )
+    # Territory i forages spice i (the game sets it to CookingSpice<i>); the spice
+    # and its picture are named after the territory's note.
+    spices = Table(
+        "territory_rows", key="group", caption="Territory & Spices", collapsed=True,
+        columns=[
+            col.plain("Territory Name", id="territory", noted=Noted("territory", table="territories")),
+            col.amount("Forage Amount", "forage"),
+            col.picture("Foraged Spice", file=lambda row: "", id="spice",
+                        noted=Noted("territory", table="territories", format="{} Spice.png"),
+                        then=[col.plain(noted=Noted("territory", table="territories", format="{} Spice"),
+                                        before=" ")]),
+        ],
+    )
+    arena = Table(
+        "arena_rows", key="rank_key", caption="Arena Bonuses",
+        columns=[
+            col.amount("Rounds Defeated", "round", id="rounds", empty=""),
+            # The game writes these in capitals, a bar for a line break.
+            col.name("Reward Unlocked", "reward"),
+        ],
+    )
+    # A rarity's name is the wiki's: a note's egg= on this table.
+    eggs = Table(
+        "egg_rows", key="rarity", caption="Egg Rarity", collapsible=True,
+        columns=[
+            col.picture("Egg", file="Egg_Rarity_{rarity}.png", id="rarity", link=False,
+                        then=[col.plain(field="rarity_name", noted=Noted("egg"), before=" ")]),
+            col.number("Base Exp", "exp", format="%.2f"),
+            col.plain("Mob Power Cap", "power_times", id="power"),
+            col.plain("Next Mob Chance", "next_times", id="nextPet"),
+            col.chance("Chance To Rank Up", "rank_up", id="rankUp"),
+        ],
+    )
+    hearts = Table(
+        "heart_rows", key="heart", caption="Breedability", form="table", collapsible=True,
+        columns=[
+            col.picture("Image", file="Breeding_Heart_{heart}.png", id="image"),
+            col.number("Heart", "heart", format="%d"),
+            col.number("Multi Required", "multi", format="%.2f"),
+            col.amount("Days to Obtain", "breedability"),
+        ],
+    )
+    shinyLevels = Table(
+        "shiny_rows", key="level", caption="Shiny Mobs", per_row=5,
+        columns=[col.number("Level", "level", format="%d"), col.amount("Days to Obtain", "days")],
+    )
+    arenaWaves = Table(
+        "wave_rows", key="wave", caption="Pet Arena First 200 Waves", head=False,
+        class_name="wikitable mw-collapsed mw-collapsible",
+        head_rows=["!rowspan='2'|Wave!!rowspan='2'|Enemies!!colspan='4'|Wave Adjusted HP Totals",
+                   "!+0!!+50!!+100!!+150"],
+        columns=[
+            col.number(None, "wave", format="%d"),
+            col.plain(None, "enemy_names", id="enemies"),
+            col.spread("health", heads=["+0", "+50", "+100", "+150"], each=col.amount, id="hp"),
+        ],
+    )
+
+    def gene_rows(self) -> list[dict[str, Any]]:
+        return [one | {"type_shown": TYPES.get(one["type"], one["type"])} for one in _payload(self.source)["genes"]]
+
+    def territory_rows(self) -> list[dict[str, Any]]:
+        return [
+            one | {"health": sum(float(enemy["health"]) for enemy in one["enemies"]),
+                   "enemy_names": ", ".join(enemy["name"] for enemy in one["enemies"])}
+            for one in _payload(self.source)["territories"]
+        ]
+
+    def arena_rows(self) -> list[dict[str, Any]]:
+        return [
+            one | {"rank_key": f"{float(one['rank']) + 1:.0f}", "reward": one["text"].replace("|", " ")}
+            for one in _payload(self.source)["arena"]
+        ]
+
+    def egg_rows(self) -> list[dict[str, Any]]:
+        return [
+            one | {"rarity_name": f"Rarity {int(one['rarity'])}", "power_times": times(float(one["power"])),
+                   "next_times": times(float(one["nextPet"])), "rank_up": one["rankUp"]}
+            for one in _payload(self.source)["eggs"]
+        ]
+
+    def heart_rows(self) -> list[dict[str, Any]]:
+        return list(_payload(self.source)["hearts"])
+
+    def shiny_rows(self) -> list[dict[str, Any]]:
+        return list(_payload(self.source)["shinyLevels"])
+
+    def wave_rows(self) -> list[dict[str, Any]]:
+        return [one | {"enemy_names": ", ".join(one["enemies"])} for one in _payload(self.source)["arenaWaves"]]
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys ``Module:Breeding`` reads until its tables are drawn from ``_tables``."""
+        return _payload(self.source)

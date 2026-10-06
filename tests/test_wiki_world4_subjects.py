@@ -11,13 +11,13 @@ import pytest
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import breeding, cooking, laboratory
+from idleonwikibot.subjects import cooking, laboratory
+from idleonwikibot.subjects.breeding import Breeding, times
 from idleonwikibot.subjects.the_rift import TheRift, task
 
 BUILDERS = [
     cooking.cooking_data,
     laboratory.laboratory_data,
-    breeding.breeding_data,
 ]
 
 
@@ -51,30 +51,34 @@ def test_laboratory_on_build_122(extracted: Callable[[str], Version]) -> None:
 
 
 def test_breeding_on_build_122(extracted: Callable[[str], Version]) -> None:
-    page = _page(breeding.breeding_data, extracted("1.22"))
-    assert [len(page[k]) for k in ("genes", "territories", "arena")] == [34, 27, 16]
+    tables = json.loads(Breeding(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+    assert [len(tables[k]["rows"]) for k in ("genetics", "territories", "arena")] == [34, 27, 16]
     # The round each Arena bonus unlocks at is the game's RANDOlist entry.
-    assert [one["round"] for one in page["arena"]][:4] == [2, 5, 8, 12]
+    assert [one["round"] for one in tables["arena"]["rows"]][:4] == [2, 5, 8, 12]
     # Column 2 of a gene is its ability's cooldown: the Fighter's is 5.
-    assert (page["genes"][0]["name"], page["genes"][0]["cooldown"]) == ("Fighter", 5.0)
+    genes = tables["genetics"]["rows"]
+    assert (genes[0]["name"], genes[0]["cooldown"], genes[0]["type_shown"]) == ("Fighter", 5, "Fighter")
     # The Nebulon Mantle's fight group is named BRuh in the game.
-    assert page["territories"][14]["group"] == "BRuh"
+    assert tables["territories"]["rows"][14]["group"] == "BRuh"
 
 
 def test_breeding_draws_its_eggs_hearts_shiny_levels_and_arena_waves(extracted: Callable[[str], Version]) -> None:
-    page = _page(breeding.breeding_data, extracted("1.22"))
+    tables = json.loads(Breeding(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
     # 3rdMulti: 1 + .25 * rarity ** 1.4 + (rarity / 3) ** 6; the wiki rounded these (Normal 1x, Godshard 2438x).
-    next_pet = [one["nextPet"] for one in page["eggs"]]
-    assert next_pet[0] == pytest.approx(1.2513717, rel=1e-6)
-    assert round(next_pet[9]) == 1379 and round(next_pet[10]) == 2438
-    assert page["eggs"][0]["rankUp"] == pytest.approx(0.09)
-    assert [one["heart"] for one in page["hearts"]] == list(range(1, 11))
-    assert page["shinyLevels"][0] == {"level": 1, "days": 0}
-    assert page["shinyLevels"][-1] == {"level": 20, "days": 2681786}
-    assert len(page["arenaWaves"]) == 50
-    assert page["arenaWaves"][0]["enemies"] == ["Dig Doug", "Dig Doug", "Dig Doug"]
+    eggs = tables["eggs"]["rows"]
+    assert [one["next_times"] for one in eggs][:1] == ["1.25x"]
+    assert (eggs[9]["next_times"], eggs[10]["next_times"]) == ("1,379x", "2,438x")
+    assert times(1.2513717) == "1.25x" and times(1379.4) == "1,379x" and times(1.5) == "1.5x"
+    assert eggs[0]["rank_up"] == pytest.approx(0.09)
+    assert [one["heart"] for one in tables["hearts"]["rows"]] == list(range(1, 11))
+    shiny = tables["shinyLevels"]["rows"]
+    assert (shiny[0]["level"], shiny[0]["days"]) == (1, 0)
+    assert (shiny[-1]["level"], shiny[-1]["days"]) == (20, 2681786)
+    waves = tables["arenaWaves"]["rows"]
+    assert len(waves) == 50
+    assert waves[0]["enemy_names"] == "Dig Doug, Dig Doug, Dig Doug"
     # The arena's own health rule: wave 1 is 273 in cycle 0, where the wiki wrote 225.
-    assert round(page["arenaWaves"][0]["health"][0]) == 273
+    assert round(waves[0]["health"][0]) == 273
 
 
 def test_the_rift_on_build_122(extracted: Callable[[str], Version]) -> None:

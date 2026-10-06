@@ -1011,6 +1011,8 @@ local function notedValue(spec, row)
     local note = current.notes.get(spec.table or current.name, key)
     local value = note and note[spec.note]
     if value == nil or value == '' then return nil end
+    -- Written into a format where the declaration gives one: {} stands for it.
+    if spec.format then return (spec.format:gsub('{}', function() return value end)) end
     return value
 end
 
@@ -1398,6 +1400,8 @@ function p.table(frame)
     end
     -- A row's own attributes by a field's value; the data's keys are text, and a
     -- number-like one is read back as a number.
+    -- Rows written as they stand above the data rows (a heading of two rows).
+    for _, raw in ipairs(declared.head_rows or {}) do rows[#rows + 1] = { raw = raw } end
     local highlight = declared.highlight
     local function highlighted(row)
         local value = highlight and row[highlight.field]
