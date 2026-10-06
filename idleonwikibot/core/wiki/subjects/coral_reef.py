@@ -7,7 +7,7 @@
 - **Dancing Coral** (`DancingCoralUpgradeRepo`, `CoralRulesFacts`): each coral's cost,
   bonus text, amount per level, the shrine it raises and by how many levels,
   and the shrine level its bonus counts from.
-- **Corals** (`CoralReefUpgradeRepo`, `CoralReefFillRepo`): each reef coral's text,
+- **Corals** (`CoralReefUpgradeRepo`, `CoralReefFillFacts`): each reef coral's text,
   most levels, base cost and cost growth (a level costs ``base * growth^level``,
   ``ReefCost``), each mark's amount per level where the screen fills it so, and
   ``fills``: each mark as a curve of the coral's level, the coral's own share
@@ -39,7 +39,7 @@ from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
 from idleonwikibot.repos.world7.coral_kid_upgrade_repo import CoralKidUpgradeRepo
-from idleonwikibot.repos.world7.coral_reef_fill_repo import CoralReefFillRepo
+from idleonwikibot.repos.world7.coral_reef_fill_facts import CoralReefFillFacts
 from idleonwikibot.repos.world7.coral_reef_fish_repo import CoralReefFishRepo
 from idleonwikibot.repos.world7.coral_reef_upgrade_repo import CoralReefUpgradeRepo
 from idleonwikibot.repos.world7.dancing_coral_upgrade_repo import DancingCoralUpgradeRepo
@@ -93,7 +93,7 @@ def _with_cost(row: dict[str, Any]) -> dict[str, Any]:
 
 
 def _corals(source: Source) -> list[dict[str, Any]]:
-    fills = source.repo(CoralReefFillRepo).as_list
+    fills = source.repo(CoralReefFillFacts).as_list
     out = []
     for at, one in enumerate(source.repo(CoralReefUpgradeRepo).as_list):
         text = said(one.desc)

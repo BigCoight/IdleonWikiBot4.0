@@ -89,7 +89,7 @@ def _line(node: Node, source: bytes) -> str:
 
 
 class Task(Model):
-    """One ``Task`` entry."""
+    """One of ``MasterClassTasksRecord.tasks``."""
 
     class_id: int | None
     line: str

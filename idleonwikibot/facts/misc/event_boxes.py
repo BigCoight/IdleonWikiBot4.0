@@ -270,7 +270,7 @@ def _methods(prototype: Node, source: bytes) -> dict[str, Node]:
 
 
 class Counter(Model):
-    """One ``counter`` entry."""
+    """``EventBoxesBox.counter``."""
 
     slot: int
     before_roll: bool
@@ -307,7 +307,7 @@ class BoxRules(Model):
 
 
 class EventBoxesBox(Model):
-    """One ``EventBoxesBox`` entry."""
+    """One of ``EventBoxesRecord.boxes``."""
 
     box: str
     trigger: str

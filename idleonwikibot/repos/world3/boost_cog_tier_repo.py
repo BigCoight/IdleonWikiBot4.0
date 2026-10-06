@@ -12,7 +12,6 @@ from idleonwikibot.models.world3.boost_cog_tier import (
 )
 from idleonwikibot.repos.base import Repository
 
-FACT = "boost_cog_roll"
 KEYS = "CogMapKeys"
 
 

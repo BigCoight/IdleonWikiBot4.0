@@ -7,8 +7,6 @@ from idleonwikibot.models.world3.basic_cog import BasicCogBody, BasicCogTier
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.world3.boost_cog_tier_repo import BoostCogTierRepo
 
-FACT = "basic_cog_roll"
-
 
 class BasicCogTierRepo(Repository[BasicCogTier]):
     """``_customblocks.basic_cog_roll``'s tiers, keyed by tier from 0, named as `BoostCogTierRepo` names them."""
@@ -27,7 +25,7 @@ class BasicCogTierRepo(Repository[BasicCogTier]):
                                        from_level=found.from_level.get(key), most=most))
 
 
-class BasicCogBodyRepo(Repository[BasicCogBody]):
+class BasicCogBodyFacts(Repository[BasicCogBody]):
     """``_customblocks.basic_cog_roll``'s bodies, keyed by code: the broken one first, then one stat, then more.
 
     The broken body shares its name with ``A0``: the cog naming reads the

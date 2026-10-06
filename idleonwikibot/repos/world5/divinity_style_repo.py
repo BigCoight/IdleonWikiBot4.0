@@ -7,7 +7,7 @@ from idleonwikibot.facts.world7.table_rules import DIVINITY_RULES
 from idleonwikibot.models.world5.divinity_style import DivinityStyle
 from idleonwikibot.repos.base import Repository
 
-RULES, LEVEL = "divinity_rules", "StyleLvReq"
+LEVEL = "StyleLvReq"
 
 
 class DivinityStyleRepo(Repository[DivinityStyle]):

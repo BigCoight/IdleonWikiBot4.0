@@ -13,7 +13,6 @@ from idleonwikibot.models.world7.jelly_upgrade_fill import JellyUpgradeFill
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.screen_fill import FORMATTING, number_part
 
-FILLS, RULES = "jelly_upgrade_fills", "jelly_operation_rules"
 SECTION = "JellyUPG"
 
 #: The row of the save that holds each upgrade's level: ``Research[17][row]``.

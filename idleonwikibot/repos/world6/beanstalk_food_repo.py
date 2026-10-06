@@ -11,8 +11,8 @@ from idleonwikibot.models.world6.beanstalk_food import BeanstalkFood
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.item.item_repo import ItemRepo
 
-FACT, RULE = "beanstalk_bonus", "Beanstalk"
-LOGS, LOG10 = "log_rules", "getLOG"
+RULE = "Beanstalk"
+LOG10 = "getLOG"
 
 #: The stack tiers: the Gold Food Beanstalk opens 10,000, Supersized Gold
 #: Beanstacking 100,000, and Sad Urie's rock 1 million. The rule's stack is
@@ -42,7 +42,7 @@ class BeanstalkFoodRepo(Repository[BeanstalkFood]):
             food = self.item_list.get(str(item))
             data = getattr(getattr(food, "specific", None), "golden_food_data", None)
             if data is None:
-                self.version.problem(f"{FACT}: the Beanstalk's food {item} is not a golden food")
+                self.version.problem(f"{BEANSTALK_BONUS.name}: the Beanstalk's food {item} is not a golden food")
                 continue
             bonuses = []
             for tier in TIERS:
@@ -56,7 +56,7 @@ class BeanstalkFoodRepo(Repository[BeanstalkFood]):
                 try:
                     bonuses.append(rules[RULE].run(place, bindings=bindings))
                 except RuleRefused as error:
-                    self.version.problem(f"{FACT}: {error}")
+                    self.version.problem(f"{BEANSTALK_BONUS.name}: {error}")
                     return
             row = BeanstalkFood(place=place, item=str(item), effect=str(data.effect), stacks=[int(1e3 * 10**t) for t in TIERS], bonuses=bonuses)
             self.add(row.item, row)

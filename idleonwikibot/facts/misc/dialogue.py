@@ -199,7 +199,7 @@ def _constant(node: Node, source: bytes) -> Any:
 
 
 class Line(Model):
-    """One ``Line`` entry."""
+    """One of ``DialogueRecord.lines``."""
 
     speaker: str
     group: str
@@ -207,20 +207,20 @@ class Line(Model):
 
 
 class Computed(Model):
-    """One ``Computed`` entry."""
+    """One of ``DialogueRecord.computed``."""
 
     speaker: str | None
     group: str
 
 
 class Part(Model):
-    """One ``Part`` entry."""
+    """One of ``Spliced.parts``."""
 
     term: str
 
 
 class Spliced(Model):
-    """One ``Spliced`` entry."""
+    """One of ``DialogueRecord.spliced``."""
 
     speaker: str
     group: str

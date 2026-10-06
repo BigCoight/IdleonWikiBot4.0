@@ -130,7 +130,7 @@ def _converted(index: Node, source: bytes) -> Node | None:
 
 
 class ColosseumChestsChest(Model):
-    """One ``ColosseumChestsChest`` entry."""
+    """One of ``ColosseumChestsRecord.chests``."""
 
     chest: str
     count: int

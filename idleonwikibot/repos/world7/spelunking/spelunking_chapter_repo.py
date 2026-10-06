@@ -16,9 +16,6 @@ from idleonwikibot.models.world7.spelunking.chapter import (
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import load
 
-#: The record of ``_customblocks`` holding how a stack is read.
-READ_FACT = "lore_page_read"
-
 #: The column :attr:`SpelunkingChapterBonus.required_pages` reads, which the
 #: game's read must compare a stack with.
 PAGES_COLUMN = 5
@@ -54,7 +51,7 @@ class SpelunkingChapterRepo(Repository[SpelunkingChapter]):
         read = self.fact(LORE_PAGE_READ)
         if read is not None and int(read.pages_column) != PAGES_COLUMN:
             self.version.problem(
-                f"{READ_FACT} compares a stack with column {read.pages_column}, "
+                f"{LORE_PAGE_READ.name} compares a stack with column {read.pages_column}, "
                 f"not the {PAGES_COLUMN} `required_pages` reads"
             )
             read = None
@@ -83,7 +80,7 @@ class SpelunkingChapterRepo(Repository[SpelunkingChapter]):
                 try:
                     chapter = _with_reads(chapter, read)
                 except RuleRefused as error:
-                    self.version.problem(f"{READ_FACT}, chapter {index}: {error}")
+                    self.version.problem(f"{LORE_PAGE_READ.name}, chapter {index}: {error}")
             self.add(str(names[index]["name"]), chapter)
 
     def is_placeholder(self, key: str, value: SpelunkingChapter) -> bool:

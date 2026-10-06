@@ -334,14 +334,14 @@ def _set_slots(node: Node, source: bytes) -> list[tuple[int, Node]]:
 
 
 class Step(Model):
-    """One ``Step`` entry."""
+    """One of ``OneInTerms.steps``."""
 
     times: int
     per_levels: int
 
 
 class OneInTerms(Model):
-    """One ``one_in_terms`` entry."""
+    """``EventBoxDropRecord.one_in_terms``."""
 
     at_least: int
     base: int
@@ -349,14 +349,14 @@ class OneInTerms(Model):
 
 
 class Cap(Model):
-    """One ``Cap`` entry."""
+    """One of ``EventBoxDropRecord.caps``."""
 
     slot: int
     below: int
 
 
 class AtCap(Model):
-    """One ``at_cap`` entry."""
+    """``EventBoxDropRecord.at_cap``."""
 
     slot: int
     at: int
@@ -364,7 +364,7 @@ class AtCap(Model):
 
 
 class Token(Model):
-    """One ``Token`` entry."""
+    """One of ``EventBoxDropRecord.tokens``."""
 
     item: str
     unless: str

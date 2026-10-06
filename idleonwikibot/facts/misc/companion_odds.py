@@ -98,7 +98,7 @@ def _fraction(raw: bytes) -> float | None:
 
 
 class Tier(Model):
-    """One ``Tier`` entry."""
+    """One of ``CompanionOddsRecord.tiers``."""
 
     tier: int
     thresholds: list[float]

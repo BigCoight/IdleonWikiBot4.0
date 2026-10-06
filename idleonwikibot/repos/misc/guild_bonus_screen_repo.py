@@ -7,8 +7,6 @@ from idleonwikibot.models.misc.guild_bonus_screen import GuildBonusScreen
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.guild_bonus_repo import GuildBonusRepo
 
-FACT = "guild_bonus_screen"
-
 
 class GuildBonusScreenRepo(Repository[GuildBonusScreen]):
     """One row per guild bonus, keyed by its place in the game's list.

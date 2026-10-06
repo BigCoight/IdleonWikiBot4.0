@@ -7,9 +7,6 @@ from idleonwikibot.models.world6.farming_crop import FarmingCrop
 from idleonwikibot.models.world6.farming_seed import FarmingSeed
 from idleonwikibot.repos.base import Repository
 
-#: What the record is filed under inside the section.
-FACT = "crop_rules"
-
 
 class FarmingCropRepo(Repository[FarmingCrop]):
     """Every crop, keyed by its id, from ``SeedInfo`` and the ``crop_rules`` code fact.

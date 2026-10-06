@@ -10,7 +10,7 @@ from idleonwikibot.models.world4.cooking_meal_level_cost import CookingMealLevel
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
 
-FACT, RULE, MOST = "cooking_rules", "CookingMenuMealCosts", "CookingMealMaxLVlol"
+RULE, MOST = "CookingMenuMealCosts", "CookingMealMaxLVlol"
 
 #: The artifact whose bonus raises every meal's highest level: Causticolumn.
 CAUSTICOLUMN = 17
@@ -75,13 +75,13 @@ class CookingMealLevelCostRepo(Repository[CookingMealLevelCost]):
         try:
             most = self.highest_level(rules)
         except (RuleRefused, IndexError, OverflowError) as error:
-            self.version.problem(f"{FACT}: {MOST}: {error}")
+            self.version.problem(f"{COOKING_RULES.name}: {MOST}: {error}")
             return
         for level in range(0, most):
             bindings = {**NO_REDUCTIONS, "Meals": [[level]]}
             try:
                 cost = rules[RULE].run(0, 0, bindings=bindings)
             except RuleRefused as error:
-                self.version.problem(f"{FACT}: {error}")
+                self.version.problem(f"{COOKING_RULES.name}: {error}")
                 return
             self.add(str(level), CookingMealLevelCost(level=level, cost=cost))

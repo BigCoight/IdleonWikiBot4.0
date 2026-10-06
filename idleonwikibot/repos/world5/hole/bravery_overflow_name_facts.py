@@ -1,0 +1,18 @@
+"""The name of a Bravery foe past its list, from ``Bravery_EnemyName``."""
+
+from __future__ import annotations
+
+from idleonwikibot.facts.world5.hole.bravery_overflow_name import BRAVERY_OVERFLOW_NAME
+from idleonwikibot.models.world5.hole.bravery_overflow_name import BraveryOverflowName
+from idleonwikibot.repos.base import Repository
+
+
+class BraveryOverflowNameFacts(Repository[BraveryOverflowName]):
+    """``_customblocks.bravery_overflow_name``, one row keyed ``overflow``."""
+    category = "Worlds/5/Hole"
+
+    def build(self) -> None:
+        found = self.fact(BRAVERY_OVERFLOW_NAME)
+        if found is None:
+            return
+        self.add("overflow", BraveryOverflowName(prefix=found.prefix, names_list=found.list_))

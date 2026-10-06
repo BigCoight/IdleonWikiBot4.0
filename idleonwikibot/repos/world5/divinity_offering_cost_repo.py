@@ -10,7 +10,7 @@ from idleonwikibot.models.world5.divinity_offering_cost import DivinityOfferingC
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.server.server_var_repo import VARS, ServerVarRepo
 
-FACT, COST, ODDS = "divinity_rules", "OfferingCost", "OfferingOdds"
+COST, ODDS = "OfferingCost", "OfferingOdds"
 
 #: The server variable the cost reads past the second divine.
 SERVER_VAR = "DivCostAfter3"
@@ -60,7 +60,7 @@ class DivinityOfferingCostRepo(Repository[DivinityOfferingCost]):
                     for tier in TIERS
                 ]
             except RuleRefused as error:
-                self.version.problem(f"{FACT}: {error}")
+                self.version.problem(f"{DIVINITY_RULES.name}: {error}")
                 return
             row = DivinityOfferingCost(divines_pleased=pleased, odds=odds, costs=costs)
             self.add(str(pleased), row)

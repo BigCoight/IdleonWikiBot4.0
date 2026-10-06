@@ -53,3 +53,27 @@ builder (facts become declarations in `facts/`, read typed by repositories).
 - One `exported/<version>/sources.json` maps each repository to its `source`
   (`table`, `code`, `server`, `derived`, `hand`) and `category`. Every repository
   file stays byte-identical, so the export's format does not change.
+
+## Decided in the build (not asked)
+
+- **The facts section is inferred per class**: a repository whose own methods
+  name a `Fact` lists `_customblocks`. One that builds without its facts on a
+  build extracted before them says `facts_optional = True` (14 do), which keeps
+  every repository present on exactly the builds it was before.
+- **`source` is worked out from the inputs**: one kind is that kind; a server
+  payload named by a game table is `server`; any other mixture, and other
+  repositories alone, are `derived`; nothing the game ships is `hand`. A
+  repository that reaches others through the loader states `source =
+  "derived"` (4 do). Three server-backed repositories that also run code rules
+  (`DivinityOfferingCostRepo`, `GamingFertilizerRepo`,
+  `MineheadOpponentFightRepo`) are `derived` by this rule.
+- **A record's model is named `<Fact>Record`** where it would otherwise share a
+  name with a row's model (`CompanionOdds` is both).
+- **Models accept a record by attribute** (`from_attributes`), so a repository
+  hands a record or part of one to a row's model without unpacking it.
+  `as_record` gives the record's keys as a mapping where `**` is wanted.
+- **A record keyed by data is a `RootModel`** of a mapping (6 facts).
+- **A published fact's repository is reached by its declaration**:
+  `source.repo(published(DECLARATION)).row()`; there is no class name to import.
+- **The archived-capture readers in `core/store/`** read a record of another
+  shape as absent, as they did, rather than refusing the capture.

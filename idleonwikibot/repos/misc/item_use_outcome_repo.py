@@ -11,9 +11,6 @@ from idleonwikibot.models.misc.item_use_outcome import ItemUseOutcome
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 
-#: The record the facts pass writes the uses under.
-FACT = "item_uses"
-
 #: A computed item that is a random pick from one `RANDOlist` entry. Matched
 #: against the code fact's own text of the expression, not the bundle.
 FROM_RANDO = re.compile(r"RANDOlist\[(\d+)\]")
@@ -48,7 +45,7 @@ class ItemUseOutcomeRepo(Repository[ItemUseOutcome]):
                         }
                     )
                 except ValueError as error:
-                    self.version.problem(f"{FACT} {use.item} {index}: {error}")
+                    self.version.problem(f"{ITEM_USES.name} {use.item} {index}: {error}")
                     continue
                 self.add(f"{use.item}:{index}", outcome)
 
@@ -65,7 +62,7 @@ class ItemUseOutcomeRepo(Repository[ItemUseOutcome]):
             return []
         rando = RandoListRepo.load(self.version)
         if index >= len(rando):
-            self.version.problem(f"{FACT}: RANDOlist has no entry {index}")
+            self.version.problem(f"{ITEM_USES.name}: RANDOlist has no entry {index}")
             return []
         return list(rando.at(index).elements)
 

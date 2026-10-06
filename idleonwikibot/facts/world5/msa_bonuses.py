@@ -59,8 +59,8 @@ def read_msa_bonuses(body: Node, source: bytes) -> Record:
     return {"inputs": inputs, "bonuses": sorted(bonuses, key=lambda one: one["index"])}
 
 
-class Bonuse(Model):
-    """One ``Bonuse`` entry."""
+class Bonus(Model):
+    """One of ``MsaBonusesRecord.bonuses``."""
 
     index: int
     gate: str
@@ -72,7 +72,7 @@ class MsaBonusesRecord(Model):
     """The ``msa_bonuses`` record."""
 
     inputs: list[str]
-    bonuses: list[Bonuse]
+    bonuses: list[Bonus]
 
 
 MSA_BONUSES = Fact(

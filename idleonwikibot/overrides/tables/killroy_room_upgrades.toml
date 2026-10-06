@@ -10,7 +10,7 @@
 # ## [[upgrade]]
 #
 #   slot     the OptionsListAccount slot that holds the upgrade's level.
-#            `KillroyRoomUpgradeRepo` refuses a slot the code does not read,
+#            `KillroyRoomUpgradeFacts` refuses a slot the code does not read,
 #            and lists a read slot with no entry here as a problem.
 #   name     what the code does with the level, in a few words.
 #   picture  the wiki's file for it, as the article shows it. A file that is

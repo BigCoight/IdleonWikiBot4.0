@@ -9,7 +9,7 @@ from idleonwikibot.facts.world7.table_rules import CAULDRON_COSTS
 from idleonwikibot.models.world2.alchemy_liquid_shop_cost import AlchemyLiquidShopCost
 from idleonwikibot.repos.base import Repository
 
-FACT, RULE = "cauldron_cost_rule", "CauldronCosts"
+RULE = "CauldronCosts"
 
 #: The section, the group of it that is the Liquid Shop, and a row's columns:
 #: the name, then the liquids it takes from column 5.
@@ -70,7 +70,7 @@ class AlchemyLiquidShopCostRepo(Repository[AlchemyLiquidShopCost]):
                         costs=costs,
                     )
                 except RuleRefused as error:
-                    self.version.problem(f"{FACT}: {error}")
+                    self.version.problem(f"{CAULDRON_COSTS.name}: {error}")
                     return
                 except ValueError as error:
                     self.version.problem(f"{SECTION}[{SHOP}][{item}]: {error}")

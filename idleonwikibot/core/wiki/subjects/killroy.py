@@ -6,9 +6,9 @@
   function that uses it with what it takes. **A reader that applies another
   figure than the shop prints is published as the game has it**, with the
   figure it does apply; the page states both.
-- **Rooms** (`KillroyRoomUpgradeRepo`): each upgrade's name, picture, the runs
+- **Rooms** (`KillroyRoomUpgradeFacts`): each upgrade's name, picture, the runs
   that unlock it, its formula with a key to its symbols, and its numbers.
-- **Prime** (`KillroyPrimeRepo`): the kills that reach each percent of Killroy
+- **Prime** (`KillroyPrimeFacts`): the kills that reach each percent of Killroy
   Prime's damage bonus, and the percent damage takes of it.
 """
 
@@ -31,8 +31,8 @@ from idleonwikibot.models.misc.killroy_skull_shop_offer import (
     KillroySkullShopOffer,
 )
 from idleonwikibot.models.types import GameText
-from idleonwikibot.repos.misc.killroy_prime_repo import KillroyPrimeRepo
-from idleonwikibot.repos.misc.killroy_room_upgrade_repo import KillroyRoomUpgradeRepo
+from idleonwikibot.repos.misc.killroy_prime_facts import KillroyPrimeFacts
+from idleonwikibot.repos.misc.killroy_room_upgrade_facts import KillroyRoomUpgradeFacts
 from idleonwikibot.repos.misc.killroy_skull_shop_repo import KillroySkullShopRepo
 
 #: Decimal places a worked figure is kept to: ``100 * 0.29`` is ``28.999999999999996``.
@@ -122,14 +122,14 @@ def rooms(source: Source) -> list[dict[str, Any]]:
             "cycle": [source.item_name(item) for item in one.item_cycle],
             "offered": one.offered,
         }
-        for one in source.repo(KillroyRoomUpgradeRepo).as_list
+        for one in source.repo(KillroyRoomUpgradeFacts).as_list
     ]
 
 
 def prime(source: Source) -> list[dict[str, Any]]:
     return [
         {"percent": one.percent, "kills": one.kills_required, "damage": whole(round(one.damage_percent, PLACES))}
-        for one in source.repo(KillroyPrimeRepo).as_list
+        for one in source.repo(KillroyPrimeFacts).as_list
     ]
 
 

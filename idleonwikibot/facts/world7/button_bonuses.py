@@ -96,7 +96,7 @@ def _labels(root: Node, source: bytes) -> list[str]:
 
 
 class Slot(Model):
-    """One ``slot`` entry."""
+    """``ButtonBonusesRecord.slot``."""
 
     inputs: list[str]
     expression: str

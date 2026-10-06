@@ -60,7 +60,7 @@ def read_atom_rules(root: Node, source: bytes) -> Record:
 
 
 class Open(Model):
-    """One ``Open`` entry."""
+    """One of ``AtomRulesRecord.opens``."""
 
     block: str
     bonus: str
@@ -68,7 +68,7 @@ class Open(Model):
 
 
 class Source(Model):
-    """One ``Source`` entry."""
+    """One of ``MaxLevel.sources``."""
 
     block: str
     bonus: str
@@ -77,7 +77,7 @@ class Source(Model):
 
 
 class MaxLevel(Model):
-    """One ``maxLevel`` entry."""
+    """``AtomRulesRecord.max_level``."""
 
     base: int
     sources: list[Source]

@@ -11,9 +11,6 @@ from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.world4.cooking_meal_repo import CookingMealRepo
 
-#: What the record is filed under inside the section.
-FACT = "recipe_rules"
-
 #: The most spices a table holds.
 SLOTS = 4
 
@@ -71,7 +68,7 @@ class CookingRecipeRepo(Repository[CookingRecipe]):
         if rules is None:
             return
         if rules.fire_column != REQUIREMENT:
-            self.version.problem(f"{FACT}: fire reads MealINFO column {rules.fire_column}, "
+            self.version.problem(f"{RECIPE_RULES.name}: fire reads MealINFO column {rules.fire_column}, "
                                  f"not the requirement ({REQUIREMENT})")
             return
         lists = self.rando.as_list

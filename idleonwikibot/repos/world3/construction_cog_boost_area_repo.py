@@ -10,9 +10,6 @@ from idleonwikibot.models.world3.construction_cog_boost_area import (
 )
 from idleonwikibot.repos.base import Repository
 
-#: The record the facts pass writes the board's area words under.
-FACT = "cog_boost_areas"
-
 #: An offset is `[dx, dy]`.
 PAIR = 2
 

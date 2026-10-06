@@ -94,7 +94,7 @@ def read_scene_portals(root: Node, source: bytes) -> Record:
 
 
 class Scene(Model):
-    """One ``Scene`` entry."""
+    """One value of ``ScenePortalsRecord.scenes``, by its key."""
 
     exits: list[list[float]]
     portals: list[list[float | None]]

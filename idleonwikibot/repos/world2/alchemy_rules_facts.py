@@ -1,0 +1,29 @@
+"""Alchemy's code-held rules, read out of the game's code."""
+
+from __future__ import annotations
+
+from idleonwikibot.core.extract.facts import as_record
+from idleonwikibot.facts.world2.alchemy_shop_rewards import ALCHEMY_SHOP_REWARDS
+from idleonwikibot.models.world2.alchemy_rules import AlchemyShopReward
+from idleonwikibot.repos.base import Repository
+
+
+class AlchemyShopRewardFacts(Repository[AlchemyShopReward]):
+    """What each Liquid Shop purchase gives, from ``_customEvent_AlchShopPurchase``:
+    one row per purchase that gives an item, keyed by its index in
+    ``AlchemyDescription[5]``, from the ``alchemy_shop_rewards`` code fact.
+
+    A fixed purchase names its item and quantity; a random one is a chain of
+    ``steps`` on one roll, each giving its items alike below its threshold
+    (``AlchemyShopReward.odds``). A purchase that raises a bonus and gives no
+    item has no row.
+    """
+
+    category = "Worlds/2"
+
+    def build(self) -> None:
+        found = self.fact(ALCHEMY_SHOP_REWARDS)
+        if found is None:
+            return
+        for index, reward in sorted(found.purchases.items(), key=lambda pair: int(pair[0])):
+            self.add(index, AlchemyShopReward(index=int(index), **as_record(reward)))

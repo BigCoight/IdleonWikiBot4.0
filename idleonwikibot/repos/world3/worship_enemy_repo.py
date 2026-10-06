@@ -8,13 +8,13 @@ from idleonwikibot.facts.world7.table_rules import WORSHIP_MOB_RULES
 from idleonwikibot.models.world3.worship_enemy import WorshipEnemy, WorshipScreen
 from idleonwikibot.repos.base import Repository
 
-RULES, HEALTH, ENEMIES = "worship_mob_rules", "WorshipMobHpMulti", "worship_enemies"
+HEALTH = "WorshipMobHpMulti"
 
 #: The screen's one row.
 ONLY = "worship"
 
 
-class WorshipScreenRepo(Repository[WorshipScreen]):
+class WorshipScreenFacts(Repository[WorshipScreen]):
     """One row, ``worship``, from the ``worship_enemies`` code fact."""
     category = "Worlds/3"
 
@@ -34,7 +34,7 @@ class WorshipEnemyRepo(Repository[WorshipEnemy]):
     """
     category = "Worlds/3"
 
-    screens: WorshipScreenRepo
+    screens: WorshipScreenFacts
 
     def build(self) -> None:
         screen = self.screens.get(ONLY)
@@ -49,4 +49,4 @@ class WorshipEnemyRepo(Repository[WorshipEnemy]):
             for size, name in enumerate(screen.sizes, start=1):
                 self.add(f"size {size}", WorshipEnemy(kind="size", number=size, name=name, health=rule.run(size, 0)))
         except RuleRefused as error:
-            self.version.problem(f"{RULES}: {error}")
+            self.version.problem(f"{WORSHIP_MOB_RULES.name}: {error}")

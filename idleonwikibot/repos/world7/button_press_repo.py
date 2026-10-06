@@ -11,7 +11,6 @@ from idleonwikibot.facts.world7.table_rules import BUTTON_RULES
 from idleonwikibot.models.world7.button_press import ButtonPress
 from idleonwikibot.repos.base import Repository
 
-RULES, SCREEN = "button_rules", "button_bonuses"
 TASK, REQUIREMENT = "Button_Task", "Button_REQ"
 
 #: ``OptionsListAccount``'s slot counting the presses made.
@@ -52,7 +51,7 @@ class ButtonPressRepo(Repository[ButtonPress]):
                     bonus=int(run_rule(slot.expression, slot.inputs, (made,))),
                 )
             except (RuleRefused, ValueError) as error:
-                self.version.problem(f"{RULES} press {press}: {error}")
+                self.version.problem(f"{BUTTON_RULES.name} press {press}: {error}")
                 return
             self.add(str(press), row)
 

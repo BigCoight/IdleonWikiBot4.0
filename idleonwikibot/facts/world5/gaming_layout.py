@@ -60,7 +60,7 @@ def _superbits(text: str) -> tuple[str, str]:
 
 
 class GamingLayoutPalette(Model):
-    """One ``palette`` entry."""
+    """``GamingLayoutRecord.palette``."""
 
     per_row: float
     shift: float
@@ -68,7 +68,7 @@ class GamingLayoutPalette(Model):
 
 
 class GamingLayoutSuperbits(Model):
-    """One ``superbits`` entry."""
+    """``GamingLayoutRecord.superbits``."""
 
     page: int
     columns_: int = Field(alias="columns")

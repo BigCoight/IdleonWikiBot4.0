@@ -18,7 +18,6 @@ from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_rules import least_whole
 from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo
 
-FACT = "post_office_rewards"
 SECTION = "PostOfficePossibleOrders"
 
 #: The key the pick is made under: a completed order.
@@ -56,7 +55,7 @@ class PostOfficeRewardRepo(Repository[PostOfficeReward]):
             try:
                 self._box(pick, lists, box, name, one.rewards)
             except RuleRefused as error:
-                self.version.problem(f"{FACT} {name}: {error}")
+                self.version.problem(f"{POST_OFFICE_REWARDS.name} {name}: {error}")
 
     def _box(
         self, pick: PostOfficeRewardsRecord, lists: Any, box: int, name: str, rewards: list[PostOfficePart]

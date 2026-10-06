@@ -10,8 +10,6 @@ from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.map_layout_repo import MapLayoutRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
 
-FACT = "scene_portals"
-
 #: How far a portal may stand from the exit it serves: the scene makes it a few
 #: pixels off the place `_PortalsXY` lists.
 NEAR = 12

@@ -11,7 +11,7 @@ from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.server.server_var_repo import VARS, ServerVarRepo
 from idleonwikibot.repos.world7.minehead_opponent_repo import MineheadOpponentRepo
 
-FACT, HIT_POINTS, DEPTH_CHARGES = "minehead_opponent_rules", "MaxHP_Opp", "Mines_Opp"
+HIT_POINTS, DEPTH_CHARGES = "MaxHP_Opp", "Mines_Opp"
 
 #: The server variable the hit points read.
 SERVER_VAR = "A_MineHP"
@@ -56,6 +56,6 @@ class MineheadOpponentFightRepo(Repository[MineheadOpponentFight]):
                     depth_charges=round(rules[DEPTH_CHARGES].run(at, 0, bindings=NEW_ACCOUNT)),
                 )
             except (RuleRefused, ValueError) as error:
-                self.version.problem(f"{FACT} {at}: {error}")
+                self.version.problem(f"{MINEHEAD_OPPONENT_RULES.name} {at}: {error}")
                 continue
             self.add(str(at), row)

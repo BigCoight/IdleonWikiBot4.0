@@ -12,10 +12,10 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import skill_mastery
 from idleonwikibot.repos.misc.sneaking_mastery_repo import SneakingMasteryRepo
 from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world4.rift_construct_mastery_repo import (
-    RiftConstructMasteryRepo,
+from idleonwikibot.repos.world4.rift_construct_mastery_facts import (
+    RiftConstructMasteryFacts,
 )
-from idleonwikibot.repos.world4.rift_skill_mastery_repo import RiftSkillMasteryRepo
+from idleonwikibot.repos.world4.rift_skill_mastery_facts import RiftSkillMasteryFacts
 
 
 class _Repo:
@@ -55,12 +55,12 @@ def test_a_skill_is_named_by_its_word_and_the_unworded_one_is_spelunking() -> No
 
 def test_lines_are_grouped_by_skill_in_grid_and_line_order() -> None:
     source = _Source({
-        RiftSkillMasteryRepo: [
+        RiftSkillMasteryFacts: [
             ("18:1", _line(18, None, 1, 200, "+30% SPELUNKING EFFICIENCY")),
             ("0:1", _line(0, "MINING", 1, 200, "+10% MINING EFFICIENCY")),
             ("0:0", _line(0, "MINING", 0, 150, "+25% MINING EXP GAIN")),
         ],
-        RiftConstructMasteryRepo: [
+        RiftConstructMasteryFacts: [
             ("1", SimpleNamespace(line=1, level_required=500, bonus="B")),
             ("0", SimpleNamespace(line=0, level_required=250, bonus="A")),
         ],

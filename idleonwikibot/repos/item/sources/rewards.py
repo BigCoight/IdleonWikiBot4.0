@@ -19,11 +19,11 @@ from idleonwikibot.repos.overrides import load
 
 if TYPE_CHECKING:
     from idleonwikibot.models.world2.alchemy_rules import AlchemyLevelUpGift
-    from idleonwikibot.repos.arcade.arcade_grant_repo import ArcadeGrantRepo
+    from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
     from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
     from idleonwikibot.repos.item.item_code_grant_repo import ItemCodeGrantRepo
     from idleonwikibot.repos.item.sources import Found, Namer
-    from idleonwikibot.repos.misc.crossover_reward_repo import CrossoverRewardRepo
+    from idleonwikibot.repos.misc.crossover_reward_facts import CrossoverRewardFacts
     from idleonwikibot.repos.misc.random_event_reward_repo import RandomEventRewardRepo
     from idleonwikibot.repos.npc.npc_repo import NpcRepo
     from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
@@ -180,7 +180,7 @@ def code_grants(
             )
 
 
-def arcade(odds: ArcadeOddsRepo, grants: ArcadeGrantRepo, found: Found) -> None:
+def arcade(odds: ArcadeOddsRepo, grants: ArcadeGrantFacts, found: Found) -> None:
     """Every item an Arcade ball can win, at its odds per ball launched.
 
     `ArcadeOddsRepo` holds a row per reward, split per item where the reward
@@ -207,7 +207,7 @@ def arcade(odds: ArcadeOddsRepo, grants: ArcadeGrantRepo, found: Found) -> None:
             )
 
 
-def crossover(tiers: CrossoverRewardRepo | None, found: Found) -> None:
+def crossover(tiers: CrossoverRewardFacts | None, found: Found) -> None:
     """Every item a tier of the Idle Skilling Crossover drops.
 
     Referenced by the tier. A drop repeated in a loop gives the loop's count
@@ -226,7 +226,7 @@ def crossover(tiers: CrossoverRewardRepo | None, found: Found) -> None:
                     kind=SourceKind.Crossover,
                     reference=str(tier.tier),
                     named_by=SourceNamedBy.Kind,
-                    origin="CrossoverRewardRepo",
+                    origin="CrossoverRewardFacts",
                     quantity=quantity,
                 )
             )

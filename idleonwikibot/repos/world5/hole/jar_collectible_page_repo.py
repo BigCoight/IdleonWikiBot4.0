@@ -7,8 +7,6 @@ from idleonwikibot.models.world5.hole.jar_collectible_page import JarCollectible
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.world5.hole.jar_collectible_repo import JarCollectibleRepo
 
-FACT = "jar_collectible_pages"
-
 
 class JarCollectiblePageRepo(Repository[JarCollectiblePage]):
     """One row per collectible of `JarCollectibleRepo`, keyed by its place in the list."""

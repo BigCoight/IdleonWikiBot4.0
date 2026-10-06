@@ -8,9 +8,6 @@ from idleonwikibot.facts.misc.upgrade_vault_rules import UPGRADE_VAULT_RULES
 from idleonwikibot.models.misc.tiered_upgrade import TieredUpgrade, VaultUpgrade
 from idleonwikibot.repos.misc.upgrades.base import TieredUpgradeRepo
 
-#: The record the facts pass writes the Vault's bonus and cost rules under.
-FACT = "upgrade_vault_rules"
-
 
 class VaultUpgradeRepo(TieredUpgradeRepo):
     """`UpgradeVault`, whose rows carry a second description line.

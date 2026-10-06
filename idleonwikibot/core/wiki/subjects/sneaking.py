@@ -1,7 +1,7 @@
 """``Module:Sneaking/data.json``: Sneaking's floors, twins, upgrades, Jade Emporium and items.
 
 - **Floors** (`SneakingFloorRepo`, `SneakingMasteryLootRepo`,
-  `SneakingMasteryScalingRepo`): each floor's door, detection constant, coin and
+  `SneakingMasteryScalingFacts`): each floor's door, detection constant, coin and
   experience gain, its loot, the loot a Sneak Mastery rank adds to it, and the
   rule a rank rescales each figure by (``scaling``).
 - **Twins** (`SneakingTwinRepo`): the floor each character's twin starts on and
@@ -51,8 +51,8 @@ from idleonwikibot.repos.world6.jade_emporium_upgrade_repo import JadeEmporiumUp
 from idleonwikibot.repos.world6.sneaking_floor_repo import SneakingFloorRepo
 from idleonwikibot.repos.world6.sneaking_item_repo import SneakingItemRepo
 from idleonwikibot.repos.world6.sneaking_mastery_loot_repo import SneakingMasteryLootRepo
-from idleonwikibot.repos.world6.sneaking_mastery_scaling_repo import (
-    SneakingMasteryScalingRepo,
+from idleonwikibot.repos.world6.sneaking_mastery_scaling_facts import (
+    SneakingMasteryScalingFacts,
 )
 from idleonwikibot.repos.world6.sneaking_twin_repo import SneakingTwinRepo
 from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
@@ -172,7 +172,7 @@ def sneaking_data(source: Source, version: str) -> DataPage:
                 "base": one.base,
                 "first": one.first_floor,
             }
-            for one in source.repo(SneakingMasteryScalingRepo).as_list
+            for one in source.repo(SneakingMasteryScalingFacts).as_list
             if one.figure in FIGURE_KEYS
         },
         "twins": [

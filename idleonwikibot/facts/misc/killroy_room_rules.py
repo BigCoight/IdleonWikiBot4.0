@@ -353,7 +353,7 @@ def _items(name: Node, source: bytes, share: float, when: str | None) -> list[di
 
 
 class Unlock(Model):
-    """One ``unlock`` entry."""
+    """``KillroyRoomRecord.unlock``."""
 
     input_: str = Field(alias='input')
     expression: str
@@ -361,7 +361,7 @@ class Unlock(Model):
 
 
 class Drop(Model):
-    """One ``Drop`` entry."""
+    """One of ``Read.drops``."""
 
     item: str | None
     item_rule: str | None
@@ -370,7 +370,7 @@ class Drop(Model):
 
 
 class Read(Model):
-    """One ``Read`` entry."""
+    """One of ``Upgrade.reads``."""
 
     kind: str
     expression: str
@@ -379,7 +379,7 @@ class Read(Model):
 
 
 class Upgrade(Model):
-    """One ``Upgrade`` entry."""
+    """One of ``KillroyRoomRecord.upgrades``."""
 
     slot: int
     reads: list[Read]

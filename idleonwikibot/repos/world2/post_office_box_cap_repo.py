@@ -15,7 +15,7 @@ from idleonwikibot.repos.world2.post_office_box_upgrade_repo import (
     PostOfficeBoxUpgradeRepo,
 )
 
-FACT, RULE = "post_office_rules", "BonusAmount"
+RULE = "BonusAmount"
 SECTION = "PostOffUpgradeInfo"
 
 #: A box's three bonuses.
@@ -46,7 +46,7 @@ class PostOfficeBoxCapRepo(Repository[PostOfficeBoxCap]):
             try:
                 values = [rules[RULE].run(index, which, bindings=bindings) for which in BONUSES]
             except RuleRefused as error:
-                self.version.problem(f"{FACT} {name}: {error}")
+                self.version.problem(f"{POST_OFFICE_RULES.name} {name}: {error}")
                 continue
             self.add(name, PostOfficeBoxCap(box=name, most_boxes=most, at_most=values))
 

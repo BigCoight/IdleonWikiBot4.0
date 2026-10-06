@@ -8,8 +8,6 @@ from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.map_layout_repo import MapLayoutRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
 
-FACT = "scene_pictures"
-
 
 class ScenePictureRepo(Repository[ScenePicture]):
     """``_customblocks.scene_pictures`` as rows keyed ``map:picture``, joined as `SceneMonsterRepo` joins."""

@@ -118,7 +118,7 @@ def _operands(node: Node, operator: str, source: bytes) -> tuple[Node, Node] | N
 
 
 class OrionPoppyBonusesOrion(Model):
-    """One ``orion`` entry."""
+    """``OrionPoppyBonusesRecord.orion``."""
 
     slot: int
     cycle: float
@@ -126,7 +126,7 @@ class OrionPoppyBonusesOrion(Model):
 
 
 class OrionPoppyBonusesPoppy(Model):
-    """One ``poppy`` entry."""
+    """``OrionPoppyBonusesRecord.poppy``."""
 
     slot: int
     cycle: float

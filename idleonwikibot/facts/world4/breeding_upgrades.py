@@ -81,8 +81,8 @@ def read_breeding_upgrades(root: Node, source: bytes) -> Record:
             "late_step": int(late_step), "late_from": int(late_from)}
 
 
-class Bonuse(Model):
-    """One ``Bonuse`` entry."""
+class Bonus(Model):
+    """One value of ``BreedingUpgradesRecord.bonuses``, by its key."""
 
     kind: str
     scale: float
@@ -95,7 +95,7 @@ class Bonuse(Model):
 class BreedingUpgradesRecord(Model):
     """The ``breeding_upgrades`` record."""
 
-    bonuses: dict[str, Bonuse]
+    bonuses: dict[str, Bonus]
     max_raised: list[int]
     step: int
     late_step: int

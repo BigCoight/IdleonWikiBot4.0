@@ -11,9 +11,6 @@ from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeR
 from idleonwikibot.repos.misc.equipment_set_repo import EquipmentSetRepo
 from idleonwikibot.repos.world7.jelly_obstruction_repo import JellyObstructionRepo
 
-#: What the record is filed under inside the section.
-FACT = "ribbon_rules"
-
 
 class CookingRibbonRepo(Repository[CookingRibbon]):
     """Every ribbon rank from 1 to the game's highest, keyed by the rank.
@@ -45,7 +42,7 @@ class CookingRibbonRepo(Repository[CookingRibbon]):
         found = self.sets.get(rules.emperor_set)
         obstruction = self.jelly.get(str(rules.jelly))
         if found is None or obstruction is None or len(self.dreams.as_list) <= rules.dream:
-            self.version.problem(f"{FACT}: the set, dream or Jelly bonus it names is not held")
+            self.version.problem(f"{RIBBON_RULES.name}: the set, dream or Jelly bonus it names is not held")
             return
         self.bonus_texts = {
             "emperor": str(found.description).replace("_", " "),

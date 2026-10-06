@@ -8,9 +8,6 @@ from idleonwikibot.models.world7.orblet_market_price import OrbletMarketPrice
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.world7.orblet_market_upgrade_repo import OrbletMarketUpgradeRepo
 
-#: The code fact holding the shop's rules.
-RULES = "orblet_market_rules"
-
 #: Where the shop's levels are kept, as the rule reads it.
 LEVELS = "RoyalG"
 

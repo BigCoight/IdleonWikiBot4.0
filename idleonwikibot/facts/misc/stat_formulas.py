@@ -164,7 +164,7 @@ def _read(root: Node, source: bytes) -> Record:
 
 
 class StatRule(Model):
-    """One ``Block`` entry."""
+    """One value of ``StatFormulasRecord.blocks``, by its key."""
 
     inputs: list[str]
     statements: list[str]

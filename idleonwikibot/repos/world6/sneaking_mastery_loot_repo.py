@@ -9,9 +9,6 @@ from idleonwikibot.repos.misc.game_class_repo import GameClassRepo
 from idleonwikibot.repos.world6.sneaking_floor_repo import FIRST_LOOT
 from idleonwikibot.repos.world6.sneaking_item_repo import SneakingItemRepo
 
-#: The record the facts pass writes the loot under.
-FACT = "sneaking_mastery_loot"
-
 
 class SneakingMasteryLootRepo(Repository[SneakingMasteryLoot]):
     """`_customblocks.sneaking_mastery_loot`, keyed by item id.
@@ -40,9 +37,9 @@ class SneakingMasteryLootRepo(Repository[SneakingMasteryLoot]):
         for one in found.loot or []:
             item, class_type = one.item, one.class_type
             if item not in items:
-                self.version.problem(f"{FACT}: {item} is not in NjEQ")
+                self.version.problem(f"{SNEAKING_MASTERY_LOOT.name}: {item} is not in NjEQ")
             if class_type is not None and class_type not in classes:
-                self.version.problem(f"{FACT}: class {class_type} is not in ClassNames")
+                self.version.problem(f"{SNEAKING_MASTERY_LOOT.name}: class {class_type} is not in ClassNames")
             try:
                 row = SneakingMasteryLoot(
                     rank=one.rank,
@@ -56,6 +53,6 @@ class SneakingMasteryLootRepo(Repository[SneakingMasteryLoot]):
                     else None,
                 )
             except (ValueError, KeyError) as error:
-                self.version.problem(f"{FACT} {item}: {error}")
+                self.version.problem(f"{SNEAKING_MASTERY_LOOT.name} {item}: {error}")
                 continue
             self.add(item, row)

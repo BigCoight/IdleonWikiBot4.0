@@ -11,7 +11,7 @@
   the cost of the obol in each slot. A tier's figures are those most of its
   obols share; ``exceptions`` names the obols that differ (the random events'
   obols carry another tier's). A tier combines only where a tier above it exists.
-- **Reroll** (`ObolRerollStepRepo`, `ObolShapeRepo`): the rolls a reroll makes,
+- **Reroll** (`ObolRerollStepFacts`, `ObolShapeRepo`): the rolls a reroll makes,
   and per stat the chance one roll sets it on an obol of each shape and the range
   it is set in. The chain tries each stat in turn, so a stat's chance is its own
   draw's times every earlier draw missing; a shape a step skips has 0 there and
@@ -29,7 +29,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage, curve
-from idleonwikibot.repos.misc.obol_reroll_step_repo import ObolRerollStepRepo
+from idleonwikibot.repos.misc.obol_reroll_step_facts import ObolRerollStepFacts
 from idleonwikibot.repos.misc.obol_rule_repo import ObolRuleRepo
 from idleonwikibot.repos.misc.obol_slot_repo import ObolSlotRepo
 from idleonwikibot.repos.namedlist.obol_shape_repo import ObolShapeRepo
@@ -102,7 +102,7 @@ def _high(high: str) -> dict[str, Any]:
 
 
 def _reroll(source: Source) -> dict[str, Any]:
-    repo = source.repo(ObolRerollStepRepo)
+    repo = source.repo(ObolRerollStepFacts)
     steps = repo.as_list
     shapes = [str(one.name) for one in source.repo(ObolShapeRepo).as_list]
     rows: list[dict[str, Any]] = []

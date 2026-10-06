@@ -6,7 +6,7 @@ below a million, before the player's reductions (``AtomCollider("AtomCost")``):
 ``costFormula`` writes it on ``L`` in the calculator gadget's language, and
 ``totalCost`` sums it from level 0 to the cap.
 
-`AtomRulesRepo` holds the cap and the order the atoms open in
+`AtomRulesFacts` holds the cap and the order the atoms open in
 (``AtomCollider("AtomMaxLv")`` and ``("AtomsAvailableAtAll")``). The cap is a
 base plus each source at its most: a Compass upgrade's at its own highest
 level (`CompassUpgradeRepo`), a superbit or event-shop item's at 1, owned. The
@@ -25,7 +25,7 @@ from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.world3.atom_rules import AtomRuleSource
 from idleonwikibot.repos.misc.compass_upgrade_repo import CompassUpgradeRepo
 from idleonwikibot.repos.world3.atom_collider_repo import AtomColliderRepo
-from idleonwikibot.repos.world3.atom_rules_repo import ONLY, AtomRulesRepo
+from idleonwikibot.repos.world3.atom_rules_facts import ONLY, AtomRulesFacts
 
 #: The feature each opening source belongs to, by the game's code block.
 FEATURES = {
@@ -70,7 +70,7 @@ def cost_formula(base: float, growth: float, exponent: float) -> str:
 
 def atom_collider_data(source: Source, version: str) -> DataPage:
     """The atoms, in the collider's order, and the rules that open and cap them."""
-    rules = source.repo(AtomRulesRepo).get(ONLY)
+    rules = source.repo(AtomRulesFacts).get(ONLY)
     assert rules is not None, "the atom_rules code fact is missing: run extract --facts-only"
     cap = round(rules.max_base + sum(one.times * _most(source, one) for one in rules.max_sources))
     atoms = []

@@ -156,7 +156,7 @@ def _growth(cost: Node, source: bytes) -> tuple[float, int]:
 
 
 class Special(Model):
-    """One ``Special`` entry."""
+    """One value of ``UpgradeVaultRulesRecord.special``, by its key."""
 
     mastery: int
     extra: list[list[float]]

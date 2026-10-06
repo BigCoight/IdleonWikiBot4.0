@@ -11,9 +11,6 @@ from idleonwikibot.repos.base import Repository
 #: The section the font pass writes.
 FONTS = "_fonts"
 
-#: The record naming the fonts a translated text is written in.
-LANGUAGE_FACT = "language_fonts"
-
 
 def glyph_key(font: int, code_point: int) -> str:
     """The key a glyph is filed under: ``"109:35782"``."""

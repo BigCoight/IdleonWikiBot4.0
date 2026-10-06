@@ -9,7 +9,6 @@ from idleonwikibot.facts.world7.table_rules import REFINERY_RULES
 from idleonwikibot.models.world3.refinery_salt_rank import RefinerySaltRank
 from idleonwikibot.repos.base import Repository
 
-FACT = "refinery_rules"
 CAP, COST, POWER = "PowerCAP", "CostsMulti", "PowerPerCycle"
 
 #: The list the cap reads, and its entry.
@@ -52,7 +51,7 @@ class RefinerySaltRankRepo(Repository[RefinerySaltRank]):
                     power_cap=rules[CAP].run(rank, bindings=plain),
                 )
             except RuleRefused as error:
-                self.version.problem(f"{FACT}: {error}")
+                self.version.problem(f"{REFINERY_RULES.name}: {error}")
                 return
             self.add(str(rank), row)
 

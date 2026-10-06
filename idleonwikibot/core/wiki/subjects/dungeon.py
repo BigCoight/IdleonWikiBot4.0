@@ -9,9 +9,9 @@ in these rows**: the pages name the ones they draw.
 A room's or a job's text is published as the game writes it, its running
 counter included (``{s left.``); the module leaves the counter out.
 
-`FrogPartRepo` holds Grandfrog's Gazebo's frog parts: each part's item, the
+`FrogPartFacts` holds Grandfrog's Gazebo's frog parts: each part's item, the
 monster that drops it and the chance, and the monster it summons;
-`FrogCauldronStageRepo` each summoning stage's ingredients, from the first.
+`FrogCauldronStageFacts` each summoning stage's ingredients, from the first.
 `DungeonKeychainBonusRepo` holds each keychain's tier and the bonus it rolls at
 its three levels; a tier's second roll draws from its keychains' bonuses.
 """
@@ -30,8 +30,8 @@ from idleonwikibot.repos.dungeons.dungeon_keychain_bonus_repo import (
     DungeonKeychainBonusRepo,
 )
 from idleonwikibot.repos.dungeons.dungeon_room_repo import DungeonRoomRepo
-from idleonwikibot.repos.dungeons.frog_cauldron_stage_repo import FrogCauldronStageRepo
-from idleonwikibot.repos.dungeons.frog_part_repo import FrogPartRepo
+from idleonwikibot.repos.dungeons.frog_cauldron_stage_facts import FrogCauldronStageFacts
+from idleonwikibot.repos.dungeons.frog_part_facts import FrogPartFacts
 from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
 
 #: ``card_value`` of a monster with no card.
@@ -65,7 +65,7 @@ def _enemies(source: Source) -> list[dict[str, Any]]:
 def _frog_parts(source: Source) -> list[dict[str, Any]]:
     items = source.repo(SpecificItemRepo)
     out = []
-    for one in source.repo(FrogPartRepo).as_list:
+    for one in source.repo(FrogPartFacts).as_list:
         item = items.get(str(one.item))
         out.append({
             "part": one.part, "item": source.item_name(str(one.item)),
@@ -100,7 +100,7 @@ def dungeon_data(source: Source, version: str) -> DataPage:
         "grandfroggers": [
             {"stage": one.stage,
              "ingredients": [{"item": source.item_name(str(part.item)), "count": part.count} for part in one.ingredients]}
-            for one in source.repo(FrogCauldronStageRepo).as_list
+            for one in source.repo(FrogCauldronStageFacts).as_list
         ],
     }
     return DataPage(

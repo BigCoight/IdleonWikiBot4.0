@@ -208,7 +208,7 @@ def _scratch_reads(node: Node, source: bytes) -> set[int]:
 
 
 class SkillMasterySkill(Model):
-    """One ``SkillMasterySkill`` entry."""
+    """One of ``SkillMasteryRecord.skills``."""
 
     skill: int
     word: str | None
@@ -218,7 +218,7 @@ class SkillMasterySkill(Model):
 
 
 class SkillMasteryConstruct(Model):
-    """One ``SkillMasteryConstruct`` entry."""
+    """One of ``SkillMasteryRecord.construct_``."""
 
     line: int
     level: int | float

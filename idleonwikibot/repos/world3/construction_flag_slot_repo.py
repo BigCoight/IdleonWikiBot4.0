@@ -11,7 +11,7 @@ from idleonwikibot.repos.world3.construction_flag_requirement_repo import (
     ConstructionFlagRequirementRepo,
 )
 
-RULES, REQUIREMENT, BOARD = "flag_rules", "FlagReq", "flag_board"
+REQUIREMENT = "FlagReq"
 
 
 class ConstructionFlagSlotRepo(Repository[ConstructionFlagSlot]):
@@ -39,7 +39,7 @@ class ConstructionFlagSlotRepo(Repository[ConstructionFlagSlot]):
             try:
                 requirement = None if slot in opened else rules[REQUIREMENT].run(slot, 0, bindings=bindings)
             except RuleRefused as error:
-                self.version.problem(f"{RULES} {slot}: {error}")
+                self.version.problem(f"{FLAG_RULES.name} {slot}: {error}")
                 continue
             self.add(str(slot), ConstructionFlagSlot(slot=slot, board=kind, row=row, column=column,
                                                      requirement=requirement))

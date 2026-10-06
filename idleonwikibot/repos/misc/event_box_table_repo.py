@@ -6,14 +6,14 @@ from idleonwikibot.models.misc.event_box_outcome import EventBoxOutcome
 from idleonwikibot.models.misc.event_box_table import EventBoxTable
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.misc.event_box_facts import EventBoxFacts
 from idleonwikibot.repos.misc.event_box_fold import fold
-from idleonwikibot.repos.misc.event_box_repo import EventBoxRepo
 
 
 class EventBoxTableRepo(Repository[EventBoxTable]):
     """One row per box the build opens, keyed by the box's item id.
 
-    `EventBoxRepo`'s leaves folded (:mod:`.event_box_fold`): the rows a reader
+    `EventBoxFacts`'s leaves folded (:mod:`.event_box_fold`): the rows a reader
     is told, and the rules stated beside them. A box whose leaves cannot be
     folded without guessing holds the reason (``refused``) and nothing else; a
     box with no outcome has no row.
@@ -22,7 +22,7 @@ class EventBoxTableRepo(Repository[EventBoxTable]):
     sections = ()
     category = "Events"
 
-    boxes: EventBoxRepo
+    boxes: EventBoxFacts
     monsters: MonsterRepo
 
     def build(self) -> None:

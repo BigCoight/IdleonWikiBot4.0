@@ -208,9 +208,10 @@ Extraction sits behind a narrow interface, so a JS backend can be swapped in lat
 if the `_customBlock_*` engine functions ever need running rather than reading.
 
 Some are already read. Constants the game ships in no table live as literals
-inside these functions; the **facts pass** reads them off the syntax tree into a
-`_customblocks` section that repositories consume like any other. See
-[adding-a-data-type.md](adding-a-data-type.md#5-a-constant-the-game-ships-in-no-table).
+inside these functions; each is a declared **fact** in `facts/`, and the **facts
+pass** reads every declaration off the syntax tree into a `_customblocks` section.
+A repository reads one typed, with `self.fact(DECLARATION)`. See
+[adding-a-data-type.md](adding-a-data-type.md#8-a-constant-the-game-ships-in-no-table).
 
 ### Publishing to the wiki
 

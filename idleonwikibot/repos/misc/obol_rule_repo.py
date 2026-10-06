@@ -11,8 +11,6 @@ from idleonwikibot.models.misc.obol_rule import ObolRule
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
 
-FACT = "obol_rules"
-
 #: The obols' ``typeGen`` share this prefix.
 OBOL = "aObol"
 
@@ -41,7 +39,7 @@ class ObolRuleRepo(Repository[ObolRule]):
             try:
                 row = self._row(rules, detail.internal_name, detail.item_id, detail.sell_price)
             except (RuleRefused, ValueError) as error:
-                self.version.problem(f"{FACT} {detail.internal_name}: {error}")
+                self.version.problem(f"{OBOL_RULES.name} {detail.internal_name}: {error}")
                 return
             self.add(row.item, row)
 

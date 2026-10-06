@@ -13,8 +13,6 @@ TROLL_LINES = ("troll_boss_openers", "troll_minigames", "troll_dying")
 #: The speaker the game passes to its dialogue box for those lines.
 TROLL = "Massive_Troll"
 
-#: The record the facts pass writes the code's own lines under.
-FACT = "dialogue"
 
 #: The terms a spliced line may be built round, and what its text writes for
 #: each: the character's name, as the game writes it into the line. A line

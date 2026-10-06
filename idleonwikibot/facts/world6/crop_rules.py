@@ -106,7 +106,7 @@ def read_crop_rules(root: Node, source: bytes) -> Record:
 
 
 class Base(Model):
-    """One ``base`` entry."""
+    """``CropRulesRecord.base``."""
 
     index: int
     seed: int
@@ -114,7 +114,7 @@ class Base(Model):
 
 
 class Exp(Model):
-    """One ``exp`` entry."""
+    """``CropRulesRecord.exp``."""
 
     base: float
     scale: float

@@ -10,9 +10,6 @@ from idleonwikibot.repos.world6.jade_emporium_upgrade_repo import JadeEmporiumUp
 #: The entry of `NinjaInfo` holding the order, one `JadeUpg` row number a place.
 ORDER = 24
 
-#: The record the facts pass writes each place's price under.
-PRICES = "jade_emporium_prices"
-
 
 class JadeEmporiumOrderRepo(Repository[JadeEmporiumSlot]):
     """`NinjaInfo[24]`, keyed by position.

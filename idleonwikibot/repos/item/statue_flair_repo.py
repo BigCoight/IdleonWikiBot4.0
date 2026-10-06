@@ -15,9 +15,6 @@ from idleonwikibot.repos.item.statue_repo import StatueRepo
 from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
 from idleonwikibot.repos.world7.royal_outpost_repo import RoyalOutpostRepo
 
-#: The code facts: the Royal Guardian's rules, and the items statues spend.
-RULES, SCREEN = "royal_guardian_rules", "royal_statues"
-
 #: Where each statue's flair tier is kept, as the rules read it.
 TIERS = "RoyalG"
 

@@ -90,7 +90,7 @@ def read_chest_tiers(body: Node, source: bytes) -> Record:
 
 
 class Tier(Model):
-    """One ``Tier`` entry."""
+    """One of ``SailingChestTiersRecord.tiers``."""
 
     below: float | None
     value: int

@@ -15,7 +15,7 @@ from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
 from idleonwikibot.repos.misc.event_box_table_repo import EventBoxTableRepo
-from idleonwikibot.repos.misc.event_minigame_prize_repo import EventMinigamePrizeRepo
+from idleonwikibot.repos.misc.event_minigame_prize_facts import EventMinigamePrizeFacts
 from idleonwikibot.repos.misc.limited_specials_history_repo import (
     LimitedSpecialsHistoryRepo,
 )
@@ -64,7 +64,7 @@ class TimelySourceRepo(Repository[TimelySource]):
     category = "Item/Sources"
 
     tables: EventBoxTableRepo
-    prizes: EventMinigamePrizeRepo
+    prizes: EventMinigamePrizeFacts
     specials: LimitedSpecialsHistoryRepo
     details: ItemDetailRepo
 

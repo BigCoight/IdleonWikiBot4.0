@@ -53,9 +53,9 @@ from idleonwikibot.core.wiki.subjects.spelunking import shop as spelunking_shop
 from idleonwikibot.facts.registry import fact_named
 from idleonwikibot.facts.rules import GameRule
 from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
+from idleonwikibot.facts.world7.table_rules import ARCADE_COST
 from idleonwikibot.facts.world7.zenith_market_cost import ZENITH_MARKET_COST
 from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import (
-    FACT,
     RULE,
     STAMP,
     ArcadeBonusCostRepo,
@@ -63,11 +63,11 @@ from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import (
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.dungeons.dungeon_item_repo import RARITIES, DungeonItemRepo
-from idleonwikibot.repos.misc.arcane_crystal_step_repo import ArcaneCrystalStepRepo
+from idleonwikibot.repos.misc.arcane_crystal_step_facts import ArcaneCrystalStepFacts
 from idleonwikibot.repos.misc.compass_upgrade_repo import CompassUpgradeRepo
 from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
-from idleonwikibot.repos.misc.killroy_prime_repo import KillroyPrimeRepo
-from idleonwikibot.repos.misc.minigame_upgrade_repo import MinigameUpgradeRepo
+from idleonwikibot.repos.misc.killroy_prime_facts import KillroyPrimeFacts
+from idleonwikibot.repos.misc.minigame_upgrade_facts import MinigameUpgradeFacts
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.misc.tome_line_repo import TomeLineRepo
 from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
@@ -76,18 +76,18 @@ from idleonwikibot.repos.misc.upgrades.tesseract_upgrade_repo import TesseractUp
 from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world2.post_office_streak_repo import PostOfficeStreakRepo
+from idleonwikibot.repos.world2.post_office_streak_facts import PostOfficeStreakFacts
 from idleonwikibot.repos.world3.atom_collider_repo import AtomColliderRepo
-from idleonwikibot.repos.world4.breeding_upgrade_effect_repo import (
-    BreedingUpgradeEffectRepo,
+from idleonwikibot.repos.world4.breeding_upgrade_effect_facts import (
+    BreedingUpgradeEffectFacts,
 )
 from idleonwikibot.repos.world4.breeding_upgrade_repo import BreedingUpgradeRepo
 from idleonwikibot.repos.world4.cooking_meal_level_cost_repo import (
     CookingMealLevelCostRepo,
 )
 from idleonwikibot.repos.world5.gaming_palette_repo import GamingPaletteRepo
-from idleonwikibot.repos.world5.gaming_palette_rule_repo import ONLY as PALETTE_RULE
-from idleonwikibot.repos.world5.gaming_palette_rule_repo import GamingPaletteRuleRepo
+from idleonwikibot.repos.world5.gaming_palette_rule_facts import ONLY as PALETTE_RULE
+from idleonwikibot.repos.world5.gaming_palette_rule_facts import GamingPaletteRuleFacts
 from idleonwikibot.repos.world5.hole.hole_measurement_repo import HoleMeasurementRepo
 from idleonwikibot.repos.world6.farming_market_upgrade_repo import (
     FarmingMarketUpgradeRepo,
@@ -157,7 +157,7 @@ def test_every_arcade_cost_formula_is_the_games_rule(v122: Version) -> None:
     # The formula is written from constants read off `ArcadeCost`; the rule
     # itself runs here, so a constant read wrongly, or a row priced by the wrong
     # branch, fails at the level where they part.
-    rules = ArcadeBonusCostRepo.load(v122).rules(fact_named(FACT))
+    rules = ArcadeBonusCostRepo.load(v122).rules(ARCADE_COST)
     assert rules is not None
     rows = arcade.arcade_shop_rows(Source.for_version(v122))
     assert len(rows) == 73
@@ -541,7 +541,7 @@ def test_every_breeding_cost_formula_is_the_games_rule(v122: Version) -> None:
 def test_the_arcane_crystal_formula_is_the_games_rule(v122: Version) -> None:
     # Run against ArcaneMapMulti itself at kill counts across its whole range,
     # and against each listed step: the least kills reach it, one fewer do not.
-    repo = ArcaneCrystalStepRepo.load(v122)
+    repo = ArcaneCrystalStepFacts.load(v122)
     rules, logs = repo.rules(fact_named("arcane_rules")), repo.rules(fact_named("log_rules"))
     assert rules is not None and logs is not None
     bindings = {"getLOG(...)": logs["getLOG"].run, "Log2(...)": logs["Log2"].run}
@@ -555,7 +555,7 @@ def test_the_arcane_crystal_formula_is_the_games_rule(v122: Version) -> None:
 
 
 def test_the_killroy_prime_formulas_give_the_listed_rows(v122: Version) -> None:
-    for row in KillroyPrimeRepo.load(v122).as_list:
+    for row in KillroyPrimeFacts.load(v122).as_list:
         assert cost_formula.at(killroy.PRIME_FORMULA, row.kills_required) == row.percent
         assert cost_formula.at(killroy.PRIME_FORMULA, row.kills_required - 1) < row.percent or row.percent == 0
         assert cost_formula.at(killroy.PRIME_DAMAGE_FORMULA, row.kills_required) == pytest.approx(
@@ -563,7 +563,7 @@ def test_the_killroy_prime_formulas_give_the_listed_rows(v122: Version) -> None:
 
 
 def test_the_post_office_streak_formula_gives_the_listed_rows(v122: Version) -> None:
-    rows = PostOfficeStreakRepo.load(v122).as_list
+    rows = PostOfficeStreakFacts.load(v122).as_list
     assert len(rows) == 40
     for row in rows:
         assert cost_formula.at(post_office.STREAK_FORMULA, row.streak) == row.bonus_boxes, row.streak
@@ -573,7 +573,7 @@ def test_the_post_office_streak_formula_gives_the_listed_rows(v122: Version) -> 
 def test_every_minigame_cost_formula_is_the_games_rule(v122: Version) -> None:
     # The rules read the level from OptionsListAccount[419 + t] (Hoops) and
     # [435 + t] (Darts), each upgrade's own slot.
-    repo = MinigameUpgradeRepo.load(v122)
+    repo = MinigameUpgradeFacts.load(v122)
     rules = repo.rules(fact_named("minigame_cost_rules"))
     if rules is None:
         pytest.skip("1.22's facts predate minigame_cost_rules: extract --facts-only --version 1.22")
@@ -594,7 +594,7 @@ def test_every_palette_level_up_formula_is_the_games_rule(v122: Version) -> None
     rules = repo.rules(fact_named("palette_level_up_rule"))
     if rules is None:
         pytest.skip("1.22's facts predate palette_level_up_rule: extract --facts-only --version 1.22")
-    rule = GamingPaletteRuleRepo.load(v122).by_key[PALETTE_RULE]
+    rule = GamingPaletteRuleFacts.load(v122).by_key[PALETTE_RULE]
     rows = list(repo.as_list)
     assert len(rows) == 37
     for at, one in enumerate(rows):
@@ -615,7 +615,7 @@ def _curve_at(curve: dict[str, Any], level: int) -> float:
 
 def test_every_breeding_bonus_curve_and_formula_is_the_games_rule(v122: Version) -> None:
     # PetUpgBONUS, read shape by shape into BreedingUpgradeEffect; bonus_at is that rule.
-    effects = BreedingUpgradeEffectRepo.load(v122).as_list
+    effects = BreedingUpgradeEffectFacts.load(v122).as_list
     assert len(effects) == 13
     for effect in effects:
         curve, formula = breeding_tables.bonus_curve(effect), breeding_tables.bonus_formula(effect)

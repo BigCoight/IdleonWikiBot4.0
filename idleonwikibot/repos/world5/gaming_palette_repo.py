@@ -5,15 +5,15 @@ from __future__ import annotations
 from idleonwikibot.models.common.level_curve import LevelCurve
 from idleonwikibot.models.world5.gaming_palette import GamingPalette
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.world5.gaming_palette_rule_repo import ONLY as PALETTE_RULE
-from idleonwikibot.repos.world5.gaming_palette_rule_repo import GamingPaletteRuleRepo
+from idleonwikibot.repos.world5.gaming_palette_rule_facts import ONLY as PALETTE_RULE
+from idleonwikibot.repos.world5.gaming_palette_rule_facts import GamingPaletteRuleFacts
 
 
 class GamingPaletteRepo(Repository[GamingPalette]):
     sections = ("GamingPalette",)
     category = "Worlds/5"
 
-    palette_rules: GamingPaletteRuleRepo
+    palette_rules: GamingPaletteRuleFacts
 
     def build(self) -> None:
         for index, raw in enumerate(self.section()):

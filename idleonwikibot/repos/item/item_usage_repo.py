@@ -13,7 +13,7 @@ from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.overrides import load
-from idleonwikibot.repos.world1.anvil_point_cost_repo import AnvilPointCostRepo
+from idleonwikibot.repos.world1.anvil_point_cost_facts import AnvilPointCostFacts
 from idleonwikibot.repos.world2.alchemy_bubble_repo import VIALS, AlchemyBubbleRepo
 from idleonwikibot.repos.world2.alchemy_vial_repo import AlchemyVialRepo
 from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo
@@ -84,7 +84,7 @@ class ItemUsageRepo(Repository[ItemUses]):
     salt_lick: SaltLickRepo
     buildings: ConstructionBuildingRepo
     prayers: WorshipPrayerRepo
-    anvil_points: AnvilPointCostRepo
+    anvil_points: AnvilPointCostFacts
 
     def build(self) -> None:
         found: dict[str, list[ItemUsage]] = defaultdict(list)
@@ -242,7 +242,7 @@ class ItemUsageRepo(Repository[ItemUses]):
             found[str(step.item)].append(
                 ItemUsage(
                     kind=UseKind.AnvilPoint,
-                    repository="AnvilPointCostRepo",
+                    repository="AnvilPointCostFacts",
                     key=f"{step.bought_from + 1}-{step.last_point}",
                     quantity=step.total,
                 )

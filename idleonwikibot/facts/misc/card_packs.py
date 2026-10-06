@@ -110,7 +110,7 @@ def _passes(loop: Node, source: bytes) -> int:
 
 
 class Pack(Model):
-    """One ``Pack`` entry."""
+    """One of ``CardPacksRecord.packs``."""
 
     pack: str
     passes: int

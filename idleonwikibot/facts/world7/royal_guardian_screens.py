@@ -281,7 +281,7 @@ ROYAL_STATUES = Fact(
 )
 
 class Texts(Model):
-    """One ``texts`` entry."""
+    """``OrbletGlorificationRecord.texts``."""
 
     offer: str
     glorified: str

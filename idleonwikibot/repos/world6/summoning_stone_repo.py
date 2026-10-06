@@ -9,9 +9,6 @@ from idleonwikibot.models.world6.summoning_stone import SummoningStone
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.world6.summoning_battle_repo import NAME, NO_OPPONENT
 
-#: The record the facts pass writes the stones' choice of opponent under.
-FACT = "summoning_stones"
-
 #: `SummonEnemies`: the opponent ids, and each boss's base damage and HP.
 ENEMY_ID, BOSS_DAMAGE, BOSS_HP = 0, 13, 14
 

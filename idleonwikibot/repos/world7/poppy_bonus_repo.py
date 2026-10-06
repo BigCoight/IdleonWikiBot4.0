@@ -13,9 +13,6 @@ from idleonwikibot.repos.world7.orion_bonus_repo import PANEL
 POPPY_BONUS_ROWS = range(10, 17)
 
 
-#: The record the facts pass writes the bonuses' amounts under.
-AMOUNTS = "orion_poppy_bonuses"
-
 class PoppyBonusRepo(Repository[PoppyBonus]):
     """`Owlz` column 4 at rows 10 to 16, keyed by the bonus's position from 0.
 

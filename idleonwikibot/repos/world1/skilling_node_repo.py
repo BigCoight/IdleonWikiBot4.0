@@ -13,7 +13,6 @@ from idleonwikibot.repos.code_rules import least_whole
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
 
-RULES = "harvest_rules"
 CHANCE = "ChanceToHarvest"
 
 #: Each skill's ``afkType``, and the ``SkillStats`` branch giving its items a hit.
@@ -87,6 +86,6 @@ class SkillingNodeRepo(Repository[SkillingNode]):
                     areas=list(dict.fromkeys(areas.get(node, []))),
                 )
             except (RuleRefused, ValueError) as error:
-                self.version.problem(f"{RULES} {node}: {error}")
+                self.version.problem(f"{HARVEST_RULES.name} {node}: {error}")
                 continue
             self.add(node, row)

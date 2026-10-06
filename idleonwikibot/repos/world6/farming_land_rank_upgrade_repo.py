@@ -9,9 +9,6 @@ from idleonwikibot.repos.base import Repository
 #: The `NinjaInfo` entries holding the upgrades, one field each, by position.
 NAMES, DESCRIPTIONS, VALUES, RANKS_REQUIRED = 34, 35, 36, 37
 
-#: The record the facts pass writes the upgrades' growth under.
-FACT = "farming_rules"
-
 
 class FarmingLandRankUpgradeRepo(Repository[FarmingLandRankUpgrade]):
     """`NinjaInfo[34..37]`, keyed by the upgrade's name.

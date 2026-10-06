@@ -31,7 +31,7 @@ if TYPE_CHECKING:
     from idleonwikibot.repos.world2.alchemy_liquid_shop_cost_repo import (
         AlchemyLiquidShopCostRepo,
     )
-    from idleonwikibot.repos.world2.alchemy_rules_repo import AlchemyShopRewardRepo
+    from idleonwikibot.repos.world2.alchemy_rules_facts import AlchemyShopRewardFacts
 
 #: The weekly boss shop's two halves. Only the second sells items -- the first is
 #: interface skins whose `internal_name` is `UImain_a` and not an item at all --
@@ -199,7 +199,7 @@ def task_shop(shop_rows: TaskShopUpgradeRepo, world: Namer, found: Found) -> Non
 
 
 def liquid_shop(
-    rewards: AlchemyShopRewardRepo, purchases: AlchemyLiquidShopCostRepo, found: Found
+    rewards: AlchemyShopRewardFacts, purchases: AlchemyLiquidShopCostRepo, found: Found
 ) -> None:
     """Everything a Liquid Shop purchase gives, named by the shop's own title.
 
@@ -226,7 +226,7 @@ def liquid_shop(
                     reference=str(reward.index),
                     name=name,
                     named_by=named_by,
-                    origin="AlchemyShopRewardRepo",
+                    origin="AlchemyShopRewardFacts",
                     chance=chance,
                     quantity=quantity,
                 )

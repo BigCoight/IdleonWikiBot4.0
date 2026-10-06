@@ -7,9 +7,9 @@
 - **Breakpoints** (`FamilyBonusBreakpointRepo`): per class of the family list
   with a ``decay`` bonus, the class level at which the bonus first reaches each
   whole point.
-- **The Arcane Cultist's crystal** (`ArcaneCrystalStepRepo`): each multiplier
+- **The Arcane Cultist's crystal** (`ArcaneCrystalStepFacts`): each multiplier
   step and the total kills on the map it needs.
-- **Master classes** (`MasterClassTaskRepo`): each class's Inner Voice line, the
+- **Master classes** (`MasterClassTaskFacts`): each class's Inner Voice line, the
   task it sets, with the master class it promotes into (its last promotion).
 """
 
@@ -21,12 +21,12 @@ from typing import Any
 from idleonwikibot.core.wiki.cost_formula import check
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
-from idleonwikibot.repos.misc.arcane_crystal_step_repo import ArcaneCrystalStepRepo
+from idleonwikibot.repos.misc.arcane_crystal_step_facts import ArcaneCrystalStepFacts
 from idleonwikibot.repos.misc.family_bonus_breakpoint_repo import (
     FamilyBonusBreakpointRepo,
 )
 from idleonwikibot.repos.misc.game_class_repo import GameClassRepo
-from idleonwikibot.repos.misc.master_class_task_repo import MasterClassTaskRepo
+from idleonwikibot.repos.misc.master_class_task_facts import MasterClassTaskFacts
 
 #: A curve that is text, not a number.
 TEXT = "txt"
@@ -63,7 +63,7 @@ def _breakpoints(source: Source, family: list[dict[str, Any]]) -> dict[str, list
 def _masters(source: Source) -> list[dict[str, Any]]:
     classes = {one.index: one for one in source.repo(GameClassRepo).as_list}
     out = []
-    for one in source.repo(MasterClassTaskRepo).as_list:
+    for one in source.repo(MasterClassTaskFacts).as_list:
         if one.class_id is None:
             continue
         promotions = classes[one.class_id].promotions
@@ -96,7 +96,7 @@ def classes_data(source: Source, version: str) -> DataPage:
         "breakpoints": _breakpoints(source, family),
         "arcaneCrystal": [
             {"multiplier": one.multiplier, "kills": one.kills_required}
-            for one in source.repo(ArcaneCrystalStepRepo).as_list
+            for one in source.repo(ArcaneCrystalStepFacts).as_list
         ],
         "arcaneCrystalFormula": ARCANE_CRYSTAL_FORMULA,
         "masters": _masters(source),

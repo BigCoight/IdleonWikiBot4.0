@@ -10,7 +10,7 @@ from idleonwikibot.models.misc.giant_monster_chance import GiantMonsterChance
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.world3.worship_prayer_repo import WorshipPrayerRepo
 
-FACT, RULE = "giant_mob_rule", "GiantMob"
+RULE = "GiantMob"
 
 #: The prayer that lets giants spawn, Tachion of the Titans, by its row.
 TITANS = 5
@@ -52,6 +52,6 @@ class GiantMonsterChanceRepo(Repository[GiantMonsterChance]):
             try:
                 chance = rules[RULE].run(bindings=bindings)
             except RuleRefused as error:
-                self.version.problem(f"{FACT}: {error}")
+                self.version.problem(f"{GIANT_MOB.name}: {error}")
                 return
             self.add(str(spawned), GiantMonsterChance(spawned=spawned, chance=chance))

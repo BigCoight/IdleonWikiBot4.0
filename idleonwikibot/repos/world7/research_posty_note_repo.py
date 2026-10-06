@@ -11,9 +11,6 @@ from idleonwikibot.repos.base import Repository
 POSITIONS, DELIMITER = 2, ","
 TEXTS = 6
 
-#: The record the facts pass writes the notes' Research levels under.
-FACT = "posty_notes"
-
 
 class ResearchPostyNoteRepo(Repository[ResearchPostyNote]):
     """`Research[6]` with the positions of `Research[2]`, keyed by position.

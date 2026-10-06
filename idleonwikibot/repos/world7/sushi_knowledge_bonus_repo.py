@@ -10,7 +10,7 @@ from idleonwikibot.models.world7.sushi_knowledge_bonus import SushiKnowledgeBonu
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.world7.sushi_repo import CATEGORY, SushiRepo
 
-FACT, RULE = "sushi_rules", "KnowledgeBonusSpecific"
+RULE = "KnowledgeBonusSpecific"
 SECTION = "Research"
 
 #: The rows of the save the rule reads: whether a sushi is perfected
@@ -47,7 +47,7 @@ class SushiKnowledgeBonusRepo(Repository[SushiKnowledgeBonus]):
                     for state in (0, 1)
                 )
             except RuleRefused as error:
-                self.version.problem(f"{FACT} sushi {index}: {error}")
+                self.version.problem(f"{SUSHI_RULES.name} sushi {index}: {error}")
                 continue
             self.add(str(index), SushiKnowledgeBonus(
                 index=index, per_level=found, perfected_per_level=perfected))

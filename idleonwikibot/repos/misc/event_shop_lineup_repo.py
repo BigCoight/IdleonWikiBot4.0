@@ -7,9 +7,6 @@ from idleonwikibot.models.misc.event_shop_lineup_slot import EventShopLineupSlot
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.event_shop_upgrade_repo import EventShopUpgradeRepo
 
-#: The record the facts pass writes the event screen under.
-FACT = "event_screen"
-
 
 class EventShopLineupRepo(Repository[EventShopLineupSlot]):
     """`_customblocks.event_screen`'s lineup, keyed by position.
@@ -29,10 +26,10 @@ class EventShopLineupRepo(Repository[EventShopLineupSlot]):
         for position, number in enumerate(found.lineup or []):
             name = names.get(int(number))
             if name is None:
-                self.version.problem(f"{FACT}: the lineup names upgrade {number}, which NinjaInfo[39] has not got")
+                self.version.problem(f"{EVENT_SCREEN.name}: the lineup names upgrade {number}, which NinjaInfo[39] has not got")
             try:
                 slot = EventShopLineupSlot(position=position, upgrade_index=number, upgrade=name)
             except ValueError as error:
-                self.version.problem(f"{FACT} lineup {position}: {error}")
+                self.version.problem(f"{EVENT_SCREEN.name} lineup {position}: {error}")
                 continue
             self.add(str(position), slot)

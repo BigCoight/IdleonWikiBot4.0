@@ -44,7 +44,7 @@ def read_pet_arena_rules(root: Node, source: bytes) -> Record:
 
 
 class RulesRecord(Model):
-    """One ``rules`` entry."""
+    """``PetArenaRulesRecord.rules``."""
 
     health: RuleBranch
 

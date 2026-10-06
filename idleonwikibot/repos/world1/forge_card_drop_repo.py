@@ -15,9 +15,6 @@ from idleonwikibot.models.world1.forge_card_drop import ForgeCardDrop, ForgeCard
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 
-#: The record the facts pass writes the rule under.
-FACT = "forge_card_drop"
-
 #: The one row.
 ONLY = "forge"
 
@@ -51,7 +48,7 @@ class ForgeCardDropRepo(Repository[ForgeCardDrop]):
         caps = self.lists.at(found.max_levels_list).elements
         upgrade = found.bonus_upgrade
         if upgrade >= len(caps):
-            self.version.problem(f"{FACT}: RANDOlist {found.max_levels_list} has no upgrade {upgrade}")
+            self.version.problem(f"{FORGE_CARD_DROP.name}: RANDOlist {found.max_levels_list} has no upgrade {upgrade}")
             return
         self.add(
             ONLY,
@@ -73,7 +70,7 @@ class ForgeCardDropRepo(Repository[ForgeCardDrop]):
         width = found.slots_per_tab
         slots = max(step.below_slot for step in found.rolls if step.below_slot is not None)
         if slots % width:
-            self.version.problem(f"{FACT}: {slots} slots do not fill tabs of {width}")
+            self.version.problem(f"{FORGE_CARD_DROP.name}: {slots} slots do not fill tabs of {width}")
             return None
         tabs = []
         for tab in range(slots // width):
@@ -81,7 +78,7 @@ class ForgeCardDropRepo(Repository[ForgeCardDrop]):
             rolls = {_at(found.rolls, slot, "roll") for slot in range(first, last + 1)}
             cards = {_at(found.cards, slot, "card") for slot in range(first, last + 1)}
             if len(rolls) != 1 or len(cards) != 1:
-                self.version.problem(f"{FACT}: tab {tab + 1} rolls {sorted(rolls)} for {sorted(cards)}")
+                self.version.problem(f"{FORGE_CARD_DROP.name}: tab {tab + 1} rolls {sorted(rolls)} for {sorted(cards)}")
                 return None
             tabs.append(
                 ForgeCardTab(tab=tab + 1, first_slot=first + 1, last_slot=last + 1, card=cards.pop(), roll=rolls.pop())

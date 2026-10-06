@@ -66,7 +66,7 @@ def read_obol_reroll(root: Node, source: bytes) -> Record:
 
 
 class Step(Model):
-    """One ``Step`` entry."""
+    """One of ``ObolRerollRecord.steps``."""
 
     stat: str
     odds: list[int] | None

@@ -75,7 +75,7 @@ def read_island_expeditions(root: Node, source: bytes) -> Record:
 
 
 class RulesRecord(Model):
-    """One ``rules`` entry."""
+    """``IslandExpeditionsRecord.rules``."""
 
     costs: RuleBranch
     shimmers: RuleBranch

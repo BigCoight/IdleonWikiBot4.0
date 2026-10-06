@@ -206,7 +206,7 @@ def _less_one(value: Node, source: bytes) -> bool:
 
 
 class Epoch(Model):
-    """One ``Epoch`` entry."""
+    """One of ``EventStatusRecord.epochs``."""
 
     epoch: int
     test: str
@@ -242,7 +242,7 @@ EVENT_NAMES = Fact(
 )
 
 class Start(Model):
-    """One ``Start`` entry."""
+    """One of ``JackpotPityRecord.starts``."""
 
     value: int
     set_in: str

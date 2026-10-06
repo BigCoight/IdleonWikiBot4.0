@@ -121,6 +121,12 @@ are read, refresh just that section of an existing extraction:
 python -m idleonwikibot extract --version 1.22 --facts-only
 ```
 
+or just one fact, merged into the file that is there:
+
+```bash
+python -m idleonwikibot extract --version 1.22 --facts-only --only tiny_cog_roll
+```
+
 ## 4. The server's values
 
 Some values the game fetches from its server when it starts, rather than

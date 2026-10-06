@@ -189,7 +189,7 @@ class Drop(Model):
 
 
 class Tier(Model):
-    """One ``Tier`` entry."""
+    """One of ``CrossoverRewardsRecord.tiers``."""
 
     tier: int
     drops: list[Drop]

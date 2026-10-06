@@ -328,14 +328,14 @@ def _number(node: Node, source: bytes) -> float:
 
 
 class Roll(Model):
-    """One ``Roll`` entry."""
+    """One of ``ForgeCardDropRecord.rolls``."""
 
     below_slot: int | None
     roll: int | float
 
 
 class Card(Model):
-    """One ``Card`` entry."""
+    """One of ``ForgeCardDropRecord.cards``."""
 
     below_slot: int | None
     card: str

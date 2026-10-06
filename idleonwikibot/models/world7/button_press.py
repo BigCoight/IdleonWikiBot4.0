@@ -19,7 +19,7 @@ class ButtonPress(Model):
     #: ``Minehead("Button_REQ")``: the rule's own value, rounded up by the game
     #: for a linear or step task and not for an exponent one.
     requirement: Numeric
-    #: Which of the nine bonuses the press adds to (``ButtonBonusRepo``).
+    #: Which of the nine bonuses the press adds to (``ButtonBonusFacts``).
     bonus: Count
 
     class Meta:

@@ -12,9 +12,6 @@ from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
 from idleonwikibot.repos.overrides import maps_per_world
 
-#: The code fact holding the rules.
-RULES = "royal_guardian_rules"
-
 #: The tables the rules read: every map's details, the kills set map by map,
 #: and the maps that are screens of another.
 DETAILS, KILLS_SET, SCREENS = "MapDetails", "RG_KillReq", "NonAFKscreens"

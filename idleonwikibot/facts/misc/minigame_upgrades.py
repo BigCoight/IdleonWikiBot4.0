@@ -77,7 +77,7 @@ def _level_slot(statement: Node, source: bytes, minigame: str) -> int:
 
 
 class Minigame(Model):
-    """One ``Minigame`` entry."""
+    """One of ``MinigameUpgradesRecord.minigames``."""
 
     minigame: str
     level_slot: int

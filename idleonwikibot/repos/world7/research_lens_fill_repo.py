@@ -10,8 +10,6 @@ from idleonwikibot.models.world7.research_lens_fill import ResearchLensFill
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.world7.research_magnifier_repo import ResearchMagnifierRepo
 
-RULES = "research_lens_rules"
-
 #: The lens whose text the screen fills: the Kaleidoscope, type 2.
 KALEIDOSCOPE = 2
 
@@ -43,6 +41,6 @@ class ResearchLensFillRepo(Repository[ResearchLensFill]):
         try:
             value = rules["Kalei_MultiBase"].run(0, 0, bindings=bindings)
         except (RuleRefused, ArithmeticError) as error:
-            self.version.problem(f"{RULES}: {error}")
+            self.version.problem(f"{RESEARCH_LENS_RULES.name}: {error}")
             return
         self.add(str(KALEIDOSCOPE), ResearchLensFill(index=KALEIDOSCOPE, value=round(100 * float(value))))

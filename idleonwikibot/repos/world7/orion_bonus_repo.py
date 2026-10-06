@@ -15,9 +15,6 @@ PANEL = 4
 ORION_BONUS_ROWS = range(1, 7)
 
 
-#: The record the facts pass writes the bonuses' amounts under.
-AMOUNTS = "orion_poppy_bonuses"
-
 class OrionBonusRepo(Repository[OrionBonus]):
     """`Owlz` column 4 at rows 1 to 6, keyed by the bonus's position from 0.
 

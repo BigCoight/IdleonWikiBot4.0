@@ -71,11 +71,9 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     )
     extract.add_argument(
         "--only",
-        action="append",
-        default=[],
         metavar="FACT",
-        help="With --facts-only: reread just this fact (repeatable) and merge it "
-        "into the build's existing _customblocks.json.",
+        help="With --facts-only: reread just this fact and merge it into the "
+        "build's existing _customblocks.json.",
     )
     add_common(extract)
     add_archive_root(extract)
@@ -97,7 +95,7 @@ def run(args: argparse.Namespace) -> int:
     if args.only and not args.facts_only:
         return fail("--only rereads facts: give it with --facts-only")
     if args.facts_only:
-        return _facts_only(source, args.sections_root / label, args.only)
+        return _facts_only(source, args.sections_root / label, [args.only] if args.only else [])
 
     # The blob beside the bundle holds Stencyl's resource table, which is what
     # names `sprite-673-54.png`. Its absence costs those names, nothing else.

@@ -306,7 +306,7 @@ def _call_number(node: Node, source: bytes, key: str) -> int:
 
 
 class Elixir(Model):
-    """One ``Elixir`` entry."""
+    """One of ``SpelunkingAutoModeRecord.elixirs``."""
 
     elixir: int
     when: str

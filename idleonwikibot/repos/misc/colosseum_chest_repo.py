@@ -8,7 +8,6 @@ from idleonwikibot.models.misc.colosseum_chest import ColosseumChest
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.colosseum_repo import ColosseumRepo
 
-FACT = "colosseum_chests"
 SECTION = "ColosseumInfo"
 
 
@@ -37,7 +36,7 @@ class ColosseumChestRepo(Repository[ColosseumChest]):
                     try:
                         score = float(run_rule(kind.expression, bindings=bindings))
                     except RuleRefused as error:
-                        self.version.problem(f"{FACT} {name} {kind.chest}: {error}")
+                        self.version.problem(f"{COLOSSEUM_CHESTS.name} {name} {kind.chest}: {error}")
                         break
                     self.add(f"{name}:{kind.chest}:{order}", ColosseumChest(
                         colosseum=name, chest=kind.chest, order=order, score=score))

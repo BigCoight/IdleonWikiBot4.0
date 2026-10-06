@@ -100,7 +100,7 @@ def _drawn(outcome: dict[str, Any]) -> bool:
 
 
 class Item(Model):
-    """One ``Item`` entry."""
+    """One of ``ItemUsesRecord.items``."""
 
     item: str
     outcomes: list[RollLeaf]

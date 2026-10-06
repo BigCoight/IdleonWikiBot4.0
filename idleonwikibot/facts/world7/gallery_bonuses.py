@@ -129,7 +129,7 @@ def _assigned(node: Node, source: bytes) -> float:
 
 
 class Podium(Model):
-    """One ``Podium`` entry."""
+    """One of ``GalleryBonusesRecord.podiums``."""
 
     level: int
     multiplier: float

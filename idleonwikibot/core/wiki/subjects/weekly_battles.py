@@ -9,7 +9,7 @@
 - **Shop** (`WeeklyBossShopRepo`): each purchase's section (UI or items), name,
   Trophy cost and the game's text; an item purchase names the item it hands
   out where it hands out one.
-- **Picks** (`WeeklyShopPickRepo`): for a purchase the week picks (Gold Food,
+- **Picks** (`WeeklyShopPickFacts`): for a purchase the week picks (Gold Food,
   Statues), each progress level: the map whose portal reaches it, and every
   item it can be with its chance.
 - **Trophies** (`WeeklyTrophiesFacts`): the Trophies each difficulty pays, the
@@ -31,7 +31,7 @@ from idleonwikibot.repos.published import published
 from idleonwikibot.repos.weeklyboss.weekly_boss_action_repo import WeeklyBossActionRepo
 from idleonwikibot.repos.weeklyboss.weekly_boss_repo import WeeklyBossRepo
 from idleonwikibot.repos.weeklyboss.weekly_boss_shop_repo import WeeklyBossShopRepo
-from idleonwikibot.repos.weeklyboss.weekly_shop_pick_repo import WeeklyShopPickRepo
+from idleonwikibot.repos.weeklyboss.weekly_shop_pick_facts import WeeklyShopPickFacts
 from idleonwikibot.repos.weeklyboss.weekly_task_repo import WeeklyTaskRepo
 
 #: The text the game gives a shop entry it has none for.
@@ -47,7 +47,7 @@ def said(text: object) -> str:
 def _picks(source: Source) -> dict[str, list[dict[str, Any]]]:
     maps = source.repo(MapNameRepo).as_list
     out: dict[str, list[dict[str, Any]]] = {}
-    for one in source.repo(WeeklyShopPickRepo).as_list:
+    for one in source.repo(WeeklyShopPickFacts).as_list:
         levels = out.setdefault(one.prefix, [])
         if not levels or levels[-1]["level"] != one.level:
             place = maps[one.map].name if one.map is not None and one.map < len(maps) else None

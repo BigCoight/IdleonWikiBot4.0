@@ -80,7 +80,7 @@ def read_weekly_shop_picks(root: Node, source: bytes) -> Record:
 
 
 class Ladder(Model):
-    """One ``Ladder`` entry."""
+    """One of ``WeeklyShopPicksRecord.ladder``."""
 
     map_: int = Field(alias='map')
     level: int

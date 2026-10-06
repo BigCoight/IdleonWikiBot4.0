@@ -34,7 +34,7 @@ from idleonwikibot.facts.world2.level_up_gift import LEVEL_UP_GIFT
 from idleonwikibot.models.enums.source_kind import SourceKind
 from idleonwikibot.models.enums.source_named_by import SourceNamedBy
 from idleonwikibot.models.item.item_source import ItemSource, ItemSources
-from idleonwikibot.repos.arcade.arcade_grant_repo import ArcadeGrantRepo
+from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
 from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.card.card_repo import CardRepo
@@ -42,7 +42,7 @@ from idleonwikibot.repos.dungeons.dungeon_flurbo_shop_repo import DungeonFlurboS
 from idleonwikibot.repos.dungeons.dungeon_keychain_bonus_repo import (
     DungeonKeychainBonusRepo,
 )
-from idleonwikibot.repos.dungeons.dungeon_kill_repo import DungeonKillRepo
+from idleonwikibot.repos.dungeons.dungeon_kill_facts import DungeonKillFacts
 from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
 from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo
 from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
@@ -65,7 +65,7 @@ from idleonwikibot.repos.item.timely_source_repo import TimelySourceRepo
 from idleonwikibot.repos.item.trapping_critter_repo import TrappingCritterRepo
 from idleonwikibot.repos.item.vendor_repo import VendorRepo
 from idleonwikibot.repos.misc.card_pack_card_repo import CardPackCardRepo
-from idleonwikibot.repos.misc.crossover_reward_repo import CrossoverRewardRepo
+from idleonwikibot.repos.misc.crossover_reward_facts import CrossoverRewardFacts
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.misc.event_box_drop_repo import EventBoxDropRepo
 from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
@@ -86,7 +86,7 @@ from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
 from idleonwikibot.repos.world2.alchemy_liquid_shop_cost_repo import (
     AlchemyLiquidShopCostRepo,
 )
-from idleonwikibot.repos.world2.alchemy_rules_repo import AlchemyShopRewardRepo
+from idleonwikibot.repos.world2.alchemy_rules_facts import AlchemyShopRewardFacts
 from idleonwikibot.repos.world2.fishing_pool_repo import FishingPoolRepo
 from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo
 from idleonwikibot.repos.world3.refinery_cost_repo import RefineryCostRepo
@@ -176,12 +176,12 @@ class ItemSourceRepo(Repository[ItemSources]):
     #: The routes added for what the game hands out outside its tables. Each is
     #: None for a build older than its table and its route then gives nothing.
     cards: CardPackCardRepo | None
-    liquid_rewards: AlchemyShopRewardRepo | None
+    liquid_rewards: AlchemyShopRewardFacts | None
     liquid_purchases: AlchemyLiquidShopCostRepo | None
     bubbles: AlchemyBubbleRepo | None
     arcade_odds: ArcadeOddsRepo | None
-    arcade_grants: ArcadeGrantRepo | None
-    crossover: CrossoverRewardRepo | None
+    arcade_grants: ArcadeGrantFacts | None
+    crossover: CrossoverRewardFacts | None
     nodes: SkillingNodeRepo | None
     critters: TrappingCritterRepo | None
     ores: ForgeOreRepo | None
@@ -191,7 +191,7 @@ class ItemSourceRepo(Repository[ItemSources]):
     stacks: ObolStackRepo | None
     totems: WorshipTotemRepo | None
     box_drops: EventBoxDropRepo | None
-    dungeon_kills: DungeonKillRepo | None
+    dungeon_kills: DungeonKillFacts | None
     cards_held: CardRepo | None
 
     def build(self) -> None:

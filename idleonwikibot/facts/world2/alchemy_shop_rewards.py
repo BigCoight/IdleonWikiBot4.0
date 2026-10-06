@@ -143,14 +143,14 @@ def read_shop_rewards(root: Node, source: bytes) -> Record:
 
 
 class Step(Model):
-    """One ``Step`` entry."""
+    """One of ``Purchase.steps``."""
 
     below: float | None
     items: list[str]
 
 
 class Purchase(Model):
-    """One ``Purchase`` entry."""
+    """One value of ``AlchemyShopRewardsRecord.purchases``, by its key."""
 
     steps: list[Step] | None = None
     item: str | None = None

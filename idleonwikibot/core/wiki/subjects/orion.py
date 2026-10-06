@@ -8,7 +8,7 @@ discounts, ``cost × growth^L``, and for the first upgrade ``cost × L ×
 max(1.05, growth)^L``.
 
 `OrionBonusRepo` holds the bonuses the Bonuses upgrade grants in turn, each with its
-amount per turn; `MegaRewardRepo` the Megafeathers the final reset gives, the
+amount per turn; `MegaRewardFacts` the Megafeathers the final reset gives, the
 last with what its `{` is when first given and how much each reset after adds.
 """
 
@@ -22,7 +22,7 @@ from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.facts.world7.orion_fills import ORION_FILLS
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.published import published
-from idleonwikibot.repos.world7.mega_reward_repo import MegaRewardRepo
+from idleonwikibot.repos.world7.mega_reward_facts import MegaRewardFacts
 from idleonwikibot.repos.world7.orion_bonus_repo import OrionBonusRepo
 from idleonwikibot.repos.world7.orion_upgrade_repo import OrionUpgradeRepo
 
@@ -67,7 +67,7 @@ def megas(source: Source) -> list[dict[str, object]]:
             "repeatFirst": one.repeat_first,
             "repeatStep": one.repeat_step,
         }
-        for one in source.repo(MegaRewardRepo).as_list
+        for one in source.repo(MegaRewardFacts).as_list
         if one.owner == "orion"
     ]
 

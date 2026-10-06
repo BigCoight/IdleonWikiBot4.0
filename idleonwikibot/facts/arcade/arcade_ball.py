@@ -123,7 +123,7 @@ def read_arcade_ball(root: Node, source: bytes) -> Record:
 
 
 class Kick(Model):
-    """One ``Kick`` entry."""
+    """One of ``ArcadeBallRecord.kicks``."""
 
     odds: int | None
     speed: float
@@ -131,7 +131,7 @@ class Kick(Model):
 
 
 class Rows(Model):
-    """One ``rows`` entry."""
+    """``ArcadeBallRecord.rows``."""
 
     first: str
     last: str
@@ -140,7 +140,7 @@ class Rows(Model):
 
 
 class Turn(Model):
-    """One ``turn`` entry."""
+    """``ArcadeBallRecord.turn``."""
 
     chance: float
     wall: int
@@ -148,13 +148,13 @@ class Turn(Model):
 
 
 class Launch(Model):
-    """One ``launch`` entry."""
+    """``ArcadeBallRecord.launch``."""
 
     x: int
 
 
 class Drop(Model):
-    """One ``drop`` entry."""
+    """``ArcadeBallRecord.drop``."""
 
     x: int
     gap: int
@@ -163,7 +163,7 @@ class Drop(Model):
 
 
 class Jackpot(Model):
-    """One ``jackpot`` entry."""
+    """``ArcadeBallRecord.jackpot``."""
 
     balls: int
     gate: int
@@ -172,7 +172,7 @@ class Jackpot(Model):
 
 
 class Edge(Model):
-    """One ``Edge`` entry."""
+    """One of ``ArcadeBallRecord.edges``."""
 
     below: int
     bucket: str

@@ -9,7 +9,7 @@ from idleonwikibot.models.misc.companion import Companion
 from idleonwikibot.models.misc.companion_pool import CompanionPool
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.companion_bundle_repo import CompanionBundleRepo
-from idleonwikibot.repos.misc.companion_odds_repo import CompanionOddsRepo
+from idleonwikibot.repos.misc.companion_odds_facts import CompanionOddsFacts
 from idleonwikibot.repos.misc.companion_pool_repo import CompanionPoolRepo
 from idleonwikibot.repos.names import NameSource
 
@@ -40,7 +40,7 @@ class CompanionRepo(Repository[Companion]):
 
     pools: CompanionPoolRepo
     bundles: CompanionBundleRepo
-    odds: CompanionOddsRepo
+    odds: CompanionOddsFacts
 
     def build(self) -> None:
         for index, raw in enumerate(self.section()):

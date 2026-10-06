@@ -171,7 +171,7 @@ def _drops(node: Node, source: bytes) -> list[str]:
 
 
 class Dungeon(Model):
-    """One ``Dungeon`` entry."""
+    """One of ``DungeonKillsRecord.dungeons``."""
 
     dungeon: int
     monsters: list[str]

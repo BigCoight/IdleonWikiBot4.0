@@ -6,11 +6,9 @@ from typing import Any
 
 from idleonwikibot.facts.arcade.arcade_ball import ARCADE_BALL, ArcadeBallRecord
 from idleonwikibot.models.arcade.arcade_odds import ArcadeOdds
-from idleonwikibot.repos.arcade.arcade_grant_repo import ArcadeGrantRepo
+from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
 from idleonwikibot.repos.arcade.arcade_reward_repo import ArcadeRewardRepo
 from idleonwikibot.repos.base import Repository
-
-FACT = "arcade_ball"
 
 
 def frames(timer: float, tick: float) -> int:
@@ -103,7 +101,7 @@ class ArcadeOddsRepo(Repository[ArcadeOdds]):
     category = "Arcade"
 
     rewards: ArcadeRewardRepo
-    grants: ArcadeGrantRepo
+    grants: ArcadeGrantFacts
 
     def build(self) -> None:
         ball = self.fact(ARCADE_BALL)

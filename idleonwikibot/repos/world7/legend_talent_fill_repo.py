@@ -11,7 +11,6 @@ from idleonwikibot.models.world7.legend_talent_fill import LegendTalentFill
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.screen_fill import FORMATTING, number_part
 
-FILLS = "legend_talent_fills"
 SECTION = "LegendTalents"
 
 #: The column of ``LegendTalents`` holding the bonus a level gives.

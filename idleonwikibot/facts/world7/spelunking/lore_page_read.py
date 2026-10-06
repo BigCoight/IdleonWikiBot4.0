@@ -173,7 +173,7 @@ def _refused_below(inventory: Node, source: bytes) -> float:
 
 
 class TryChance(Model):
-    """One ``try_chance`` entry."""
+    """``LorePageReadRecord.try_chance``."""
 
     input_: str = Field(alias='input')
     expression: str

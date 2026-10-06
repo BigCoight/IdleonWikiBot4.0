@@ -19,9 +19,6 @@ from idleonwikibot.repos.world7.spelunking.spelunking_upgrade_repo import (
     SpelunkingUpgradeRepo,
 )
 
-#: The record the facts pass writes the rule under.
-FACT = "spelunking_auto_mode"
-
 #: The one row.
 ONLY = "auto"
 
@@ -50,11 +47,11 @@ class SpelunkingAutoModeRepo(Repository[SpelunkingAutoMode]):
             return
         upgrades = self.upgrades.as_list
         if found.shop_upgrade >= len(upgrades):
-            self.version.problem(f"{FACT}: the shop has no upgrade {found.shop_upgrade}")
+            self.version.problem(f"{SPELUNKING_AUTO_MODE.name}: the shop has no upgrade {found.shop_upgrade}")
             return
         gems = [one for one in self.gems.as_list if one.purchase_index == found.gem_item]
         if len(gems) != 1:
-            self.version.problem(f"{FACT}: {len(gems)} gem purchases count at {found.gem_item}, not one")
+            self.version.problem(f"{SPELUNKING_AUTO_MODE.name}: {len(gems)} gem purchases count at {found.gem_item}, not one")
             return
         held = found.model_dump(exclude_unset=True)
         fields = {
@@ -71,7 +68,7 @@ class SpelunkingAutoModeRepo(Repository[SpelunkingAutoMode]):
                 **fields,
             )
         except (ValueError, KeyError) as error:
-            self.version.problem(f"{FACT}: {error}")
+            self.version.problem(f"{SPELUNKING_AUTO_MODE.name}: {error}")
             return
         self.add(ONLY, row)
 

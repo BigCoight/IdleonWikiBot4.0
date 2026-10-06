@@ -10,9 +10,6 @@ from idleonwikibot.repos.base import Repository
 #: logic annotates the second `ClamBonuses` and the third `Clam_Cost`.
 DESCRIPTIONS, PER_LEVEL, GROWTH = 27, 28, 29
 
-#: The code fact holding the names the screen draws.
-NAMES = "clamworks_names"
-
 
 class ClamworksUpgradeRepo(Repository[ClamworksUpgrade]):
     """`Spelunky[27..29]` and the screen's names, keyed by the upgrade's position.

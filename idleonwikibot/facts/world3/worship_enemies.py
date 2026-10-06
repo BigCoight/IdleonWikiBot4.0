@@ -56,7 +56,7 @@ def read_worship_enemies(root: Node, source: bytes) -> Record:
 
 
 class WorshipEnemiesSoul(Model):
-    """One ``soul`` entry."""
+    """``WorshipEnemiesRecord.soul``."""
 
     prefix: str
     from_: int = Field(alias='from')

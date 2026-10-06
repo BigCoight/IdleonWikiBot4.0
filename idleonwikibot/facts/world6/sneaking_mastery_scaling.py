@@ -137,7 +137,7 @@ def _inside(node: Node, outer: Node) -> bool:
 
 
 class List(Model):
-    """One ``List`` entry."""
+    """One of ``SneakingMasteryScalingRecord.lists``."""
 
     list_: int = Field(alias='list')
     factor: float
@@ -145,7 +145,7 @@ class List(Model):
 
 
 class FirstFloor(Model):
-    """One ``FirstFloor`` entry."""
+    """One of ``SneakingMasteryScalingRecord.first_floor``."""
 
     list_: int = Field(alias='list')
     entry: int

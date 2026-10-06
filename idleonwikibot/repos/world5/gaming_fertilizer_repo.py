@@ -11,7 +11,7 @@ from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_rules import least_whole
 from idleonwikibot.repos.server.server_var_repo import VARS, ServerVarRepo
 
-FACT, COST = "gaming_rules", "FertilizerUpgCosts"
+COST = "FertilizerUpgCosts"
 
 #: Each upgrade's effect rule, by its row in ``GamingUpgrades``.
 EFFECTS = ("SproutValueBase", "SproutGrowthTime", "SproutCapacity")
@@ -67,7 +67,7 @@ class GamingFertilizerRepo(Repository[GamingFertilizerLevel]):
             try:
                 self._levels(upgrade, rules[COST], rules[effect], server)
             except (RuleRefused, KeyError, ValueError) as error:
-                self.version.problem(f"{FACT} {effect}: {error}")
+                self.version.problem(f"{GAMING_RULES.name} {effect}: {error}")
 
     def _levels(self, upgrade: int, cost: GameRule, effect: GameRule, server: dict[str, Any]) -> None:
         """Every level of one upgrade, up to its cap or :data:`LEVELS`."""

@@ -12,7 +12,6 @@ from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_rules import least_whole
 from idleonwikibot.repos.world4.rift_bonus_repo import RiftBonusRepo
 
-RULES, SCREEN = "rift_rules", "rift_screen"
 MOB, HEALTH, TASK, BONUS = "Mob", "mobHP", "Task", "riftBonus"
 
 #: `RiftStuff`'s lists: the task texts, the monsters, the task each level sets.
@@ -56,7 +55,7 @@ class RiftLevelRepo(Repository[RiftLevel]):
                     task=task,
                 )
             except (RuleRefused, IndexError, ValueError) as error:
-                self.version.problem(f"{RULES} level {at + 1}: {error}")
+                self.version.problem(f"{RIFT_RULES.name} level {at + 1}: {error}")
                 return
             self.add(str(row.level), row)
             if PROGRESS not in task:
@@ -86,10 +85,10 @@ class RiftBonusDetailRepo(Repository[RiftBonusDetail]):
             try:
                 opens = least_whole(opened, 0, MOST_LEVELS)
             except RuleRefused as error:
-                self.version.problem(f"{RULES} bonus {index}: {error}")
+                self.version.problem(f"{RIFT_RULES.name} bonus {index}: {error}")
                 continue
             if opens is None:
-                self.version.problem(f"{RULES} bonus {index} opens at no level up to {MOST_LEVELS}")
+                self.version.problem(f"{RIFT_RULES.name} bonus {index} opens at no level up to {MOST_LEVELS}")
                 continue
             self.add(str(bonus.name), RiftBonusDetail(
                 index=index, name=str(bonus.name), opens_at=opens + 1,

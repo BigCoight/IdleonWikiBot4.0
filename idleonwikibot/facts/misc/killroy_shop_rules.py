@@ -343,7 +343,7 @@ def _hash_fills(node: Node, source: bytes) -> list[Node]:
 
 
 class Purchase(Model):
-    """One ``Purchase`` entry."""
+    """One of ``KillroyShopRecord.purchases``."""
 
     offer: int
     slot: int
@@ -352,7 +352,7 @@ class Purchase(Model):
 
 
 class Shown(Model):
-    """One ``Shown`` entry."""
+    """One of ``KillroyShopRecord.shown``."""
 
     offer: int
     bonus: int
@@ -364,7 +364,7 @@ class Shown(Model):
 
 
 class Reader(Model):
-    """One ``Reader`` entry."""
+    """One of ``KillroyShopRecord.readers``."""
 
     bonus: int
     place: str
@@ -373,7 +373,7 @@ class Reader(Model):
 
 
 class Candy(Model):
-    """One ``candy`` entry."""
+    """``KillroyShopRecord.candy``."""
 
     chance: float
     then: list[int]

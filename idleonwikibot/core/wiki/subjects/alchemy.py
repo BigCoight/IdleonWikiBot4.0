@@ -7,7 +7,7 @@
   level 0; ``CauldronCosts`` raises it by the bubble's level).
 - **Charge** (`AlchemyRulesFacts`): what a cauldron's next bubble needs with
   0, 1, ... bubbles unlocked, as many as the longest cauldron has.
-- **Shop** (`AlchemyBubbleRepo`, `AlchemyShopRewardRepo`, `ItemRepo`): each Liquid Shop
+- **Shop** (`AlchemyBubbleRepo`, `AlchemyShopRewardFacts`, `ItemRepo`): each Liquid Shop
   purchase in the game's order (nine to a shop), its text, its base cost in
   each liquid and the growth per purchase (``CauldronCosts`` in shop mode:
   ``round(base * growth ** bought)``), and what it gives: an item and quantity,
@@ -45,9 +45,9 @@ from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.skill_repo import SkillRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.published import published
-from idleonwikibot.repos.world2.alchemy_bubble_fill_repo import AlchemyBubbleFillRepo
+from idleonwikibot.repos.world2.alchemy_bubble_fill_facts import AlchemyBubbleFillFacts
 from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
-from idleonwikibot.repos.world2.alchemy_rules_repo import AlchemyShopRewardRepo
+from idleonwikibot.repos.world2.alchemy_rules_facts import AlchemyShopRewardFacts
 from idleonwikibot.repos.world2.alchemy_sigil_repo import AlchemySigilRepo
 from idleonwikibot.repos.world2.alchemy_vial_level_repo import AlchemyVialLevelRepo
 from idleonwikibot.repos.world2.alchemy_vial_repo import AlchemyVialRepo
@@ -87,7 +87,7 @@ def cauldrons(source: Source) -> dict[str, list[dict[str, Any]]]:
     the screen fills from the player (HP, speed, the cauldrons' totals).
     """
     items = source.repo(ItemRepo)
-    fills = {(one.cauldron, one.position): one for one in source.repo(AlchemyBubbleFillRepo).as_list}
+    fills = {(one.cauldron, one.position): one for one in source.repo(AlchemyBubbleFillFacts).as_list}
     found: dict[str, list[dict[str, Any]]] = {name: [] for name in CAULDRONS}
     for one in source.repo(AlchemyBubbleRepo).as_list:
         if one.cauldron not in found:
@@ -128,7 +128,7 @@ def cauldrons(source: Source) -> dict[str, list[dict[str, Any]]]:
 
 def shop(source: Source) -> list[dict[str, Any]]:
     items = source.repo(ItemRepo)
-    rewards = source.repo(AlchemyShopRewardRepo)
+    rewards = source.repo(AlchemyShopRewardFacts)
     rows = []
     for one in source.repo(AlchemyBubbleRepo).as_list:
         if one.cauldron != "Liquid Shop":

@@ -344,7 +344,7 @@ def _raised(scope: Node, source: bytes, target: str) -> float:
 
 
 class Wind(Model):
-    """One ``wind`` entry."""
+    """``DartsRulesRecord.wind``."""
 
     every: int
     new_wind_chance: float
@@ -358,7 +358,7 @@ class Wind(Model):
 
 
 class Shown(Model):
-    """One ``shown`` entry."""
+    """``DartsRulesRecord.shown``."""
 
     expression: str
     bands: list[float]
@@ -366,14 +366,14 @@ class Shown(Model):
 
 
 class LowestRing(Model):
-    """One ``LowestRing`` entry."""
+    """One of ``DartsRulesRecord.lowest_ring``."""
 
     from_hits: int
     ring: int
 
 
 class Rings(Model):
-    """One ``rings`` entry."""
+    """``DartsRulesRecord.rings``."""
 
     count: int
     ring: str
@@ -381,7 +381,7 @@ class Rings(Model):
 
 
 class Streak(Model):
-    """One ``Streak`` entry."""
+    """One of ``DartsRulesRecord.streak``."""
 
     every: int
     lives: float

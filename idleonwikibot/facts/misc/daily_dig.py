@@ -204,7 +204,7 @@ def _shown(node: Node, source: bytes) -> str:
 
 
 class Drop(Model):
-    """One ``Drop`` entry."""
+    """One of ``Kind.drops``."""
 
     item: str | None = None
     quantity: str
@@ -213,7 +213,7 @@ class Drop(Model):
 
 
 class Kind(Model):
-    """One ``Kind`` entry."""
+    """One of ``DailyDigRecord.kinds``."""
 
     kind: int
     drops: list[Drop]

@@ -12,9 +12,6 @@ from idleonwikibot.repos.item.anvil_recipe_source_repo import (
     AnvilRecipeSourceRepo,
 )
 
-#: The record the facts pass writes the card under.
-FACT = "birthday_card"
-
 
 class BirthdayCardRepo(Repository[BirthdayCardDrop]):
     """``_customblocks.birthday_card``, one row per drop, keyed by its place in the code.
@@ -38,11 +35,11 @@ class BirthdayCardRepo(Repository[BirthdayCardDrop]):
         for index, leaf in enumerate(found.outcomes):
             item, chance = leaf.item, leaf.chance
             if not isinstance(item, str) or chance is None or leaf.states:
-                self.version.problem(f"{FACT} {index}: no item, no chance or behind a state test")
+                self.version.problem(f"{BIRTHDAY_CARD.name} {index}: no item, no chance or behind a state test")
                 continue
             recipe = self._recipe(card, item) if item.startswith(RECIPE_ITEM) else None
             if item.startswith(RECIPE_ITEM) and recipe is None:
-                self.version.problem(f"{FACT} {index}: no {item} recipe names {card} as its source")
+                self.version.problem(f"{BIRTHDAY_CARD.name} {index}: no {item} recipe names {card} as its source")
                 continue
             try:
                 row = BirthdayCardDrop.model_validate({
@@ -53,7 +50,7 @@ class BirthdayCardRepo(Repository[BirthdayCardDrop]):
                     "chance": chance,
                 })
             except ValueError as error:
-                self.version.problem(f"{FACT} {index}: {error}")
+                self.version.problem(f"{BIRTHDAY_CARD.name} {index}: {error}")
                 continue
             self.add(str(index), row)
 

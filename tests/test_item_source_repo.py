@@ -345,19 +345,19 @@ ROUTES = (
     ("_card_packs", "CardPackCardRepo"),
     ("_level_up_gift", "AlchemyLevelUpGiftFacts"),
     ("_arcade", "ArcadeOddsRepo"),
-    ("_crossover", "CrossoverRewardRepo"),
+    ("_crossover", "CrossoverRewardFacts"),
     ("_harvests", "SkillingNodeRepo"),
     ("_trapping", "TrappingCritterRepo"),
     ("_forge", "ForgeOreRepo"),
     ("_obol_combining", "ObolRuleRepo"),
-    ("_liquid_shop", "AlchemyShopRewardRepo"),
+    ("_liquid_shop", "AlchemyShopRewardFacts"),
     ("_obol_stacks", "ObolStackRepo"),
     ("_random_event_loot", "overrides/tables/random_event_loot.toml"),
     ("_worship", "WorshipTotemRepo"),
     ("_ability_drops", "overrides/tables/ability_drops.toml"),
     ("_loot_dice", "DungeonKeychainBonusRepo"),
     ("_event_box_drops", "EventBoxDropRepo"),
-    ("_dungeon_kills", "DungeonKillRepo"),
+    ("_dungeon_kills", "DungeonKillFacts"),
 )
 
 

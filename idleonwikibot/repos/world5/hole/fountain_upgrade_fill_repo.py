@@ -14,8 +14,6 @@ from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.screen_fill import FORMATTING, number_part
 from idleonwikibot.repos.world5.hole.fountain_upgrade_repo import FountainUpgradeRepo
 
-FILLS, RULES = "fountain_fills", "fountain_rules"
-
 
 class FountainUpgradeFillRepo(Repository[FountainUpgradeFill]):
     """One row per Fountain upgrade the screen fills ``$`` for, keyed ``water:index``.

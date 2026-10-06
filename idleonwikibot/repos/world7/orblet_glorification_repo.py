@@ -7,9 +7,6 @@ from idleonwikibot.models.world7.orblet_glorification import OrbletGlorification
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.world7.orblet_market_price_repo import OrbletMarketPriceRepo
 
-#: The code fact holding the shop's own branch for it.
-FACT = "orblet_glorification"
-
 
 class OrbletGlorificationRepo(Repository[OrbletGlorification]):
     """One row, keyed by the upgrade's row, from the ``orblet_glorification`` code fact.
@@ -49,6 +46,6 @@ class OrbletGlorificationRepo(Repository[OrbletGlorification]):
                 no_outpost=texts.no_outpost,
             )
         except ValueError as error:
-            self.version.problem(f"{FACT}: {error}")
+            self.version.problem(f"{ORBLET_GLORIFICATION.name}: {error}")
             return
         self.add(str(position), row)

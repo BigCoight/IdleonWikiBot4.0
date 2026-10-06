@@ -107,7 +107,7 @@ def _entry_set(consequence: Node, source: bytes) -> int | None:
 
 
 class Area(Model):
-    """One ``Area`` entry."""
+    """One of ``CogBoostAreasRecord.areas``."""
 
     word: str
     entry: int | None

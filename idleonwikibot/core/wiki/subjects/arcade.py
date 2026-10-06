@@ -2,7 +2,7 @@
 
 The buckets are `ArcadeRewardRepo`'s rewards per tier (amount and chance, as
 the bucket's panel shows them) with what each hands out from
-`ArcadeGrantRepo`: its items, each with its share of the reward where the code
+`ArcadeGrantFacts`: its items, each with its share of the reward where the code
 picks one of several, or the kind of grant (portal, account slot, currency,
 gems, money, a picture placed on the board).
 
@@ -28,7 +28,7 @@ from idleonwikibot.core.wiki.subjects.shared import (
 )
 from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import ArcadeBonusCostRepo
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
-from idleonwikibot.repos.arcade.arcade_grant_repo import ArcadeGrantRepo
+from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
 from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
 from idleonwikibot.repos.arcade.arcade_reward_repo import ArcadeRewardRepo
 
@@ -152,7 +152,7 @@ def arcade_shop_rows(source: Source) -> list[dict[str, Any]]:
 
 
 def _grant(source: Source, reward_id: str, chance: float) -> dict[str, Any]:
-    grant = source.repo(ArcadeGrantRepo).by_key.get(reward_id)
+    grant = source.repo(ArcadeGrantFacts).by_key.get(reward_id)
     if grant is None:
         return {}
     found: dict[str, Any] = {}

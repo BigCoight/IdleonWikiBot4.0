@@ -1,6 +1,6 @@
 """An event box's leaves folded into its loot table, for an ordinary box.
 
-`EventBoxRepo` gives one row per leaf of the box's branch: an outcome and every
+`EventBoxFacts` gives one row per leaf of the box's branch: an outcome and every
 condition on the way to it. A reader wants one row per draw range, so the
 leaves are folded:
 

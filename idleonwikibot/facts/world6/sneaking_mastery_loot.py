@@ -207,7 +207,7 @@ def _paired(found: list[dict[str, object]]) -> list[dict[str, object]]:
 
 
 class Loot(Model):
-    """One ``Loot`` entry."""
+    """One of ``SneakingMasteryLootRecord.loot``."""
 
     rank: int
     list_: int = Field(alias='list')

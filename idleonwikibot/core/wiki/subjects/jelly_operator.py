@@ -13,7 +13,7 @@
   ``dollarReadsSave`` where it reads the operation's state. An upgrade with 2
   to ``TIERED_MOST`` levels carries
   ``levels``: each level's marks filled, its price and the sum to it.
-- **Fevers** (`JellyFeverRepo`): the Feverizer's level *L* lets the player pick
+- **Fevers** (`JellyFeverFacts`): the Feverizer's level *L* lets the player pick
   among the first *L*; each level of its table names the fever it adds. A
   ``{`` in a fever's effect is one the screen fills with nothing.
 - **Obstructions** (`JellyObstructionRepo`, `JellyRulesFacts`): in the fight
@@ -56,7 +56,7 @@ from idleonwikibot.models.world7.jelly_upgrade_fill import JellyUpgradeFill
 from idleonwikibot.models.world7.sushi import SushiStationUpgrade
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world7.jelly_cell_repo import JellyCellRepo
-from idleonwikibot.repos.world7.jelly_fever_repo import JellyFeverRepo
+from idleonwikibot.repos.world7.jelly_fever_facts import JellyFeverFacts
 from idleonwikibot.repos.world7.jelly_obstruction_repo import JellyObstructionRepo
 from idleonwikibot.repos.world7.jelly_upgrade_fill_repo import JellyUpgradeFillRepo
 from idleonwikibot.repos.world7.jelly_upgrade_repo import JellyUpgradeRepo
@@ -121,7 +121,7 @@ def upgrade_rows(source: Source, rules: JellyRules) -> list[dict[str, Any]]:
     screen = {int(one.row): one for one in source.repo(JellyUpgradeFillRepo).as_list}
     fevers = [
         {"name": said(one.name), "effect": [said(line).replace("{", "") for line in one.effect]}
-        for one in source.repo(JellyFeverRepo).as_list
+        for one in source.repo(JellyFeverFacts).as_list
     ]
     cells = dict(zip(rules.cultivation_upgrades, _cells_in_order(source, rules), strict=True))
     rows: list[dict[str, Any]] = []

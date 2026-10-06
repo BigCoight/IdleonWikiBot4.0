@@ -15,7 +15,7 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.world7.mega_rewards import read_mega_rewards
 from idleonwikibot.facts.world7.orion_poppy_bonuses import read_bonuses
 from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world7.mega_reward_repo import MegaRewardRepo
+from idleonwikibot.repos.world7.mega_reward_facts import MegaRewardFacts
 from idleonwikibot.repos.world7.orion_bonus_repo import OrionBonusRepo
 
 ACCOUNT = 'a.engine.getGameAttribute("OptionsListAccount")'
@@ -90,6 +90,6 @@ def test_a_last_reward_filled_another_way_is_refused() -> None:
 def test_build_122_has_the_live_tables_figures(extracted: Callable[[str], Version]) -> None:
     version = extracted("1.22")
     assert [one.amount for one in OrionBonusRepo.load(version).as_list] == [5, 10, 2, 4, 1, 2]
-    rewards = MegaRewardRepo.load(version)
+    rewards = MegaRewardFacts.load(version)
     assert str(rewards.require("orion:0").name) == "Maple Megafeather"
     assert str(rewards.require("poppy:11").name) == "Eclectic Megafish"

@@ -218,7 +218,7 @@ def read_anvil_recipe_unlocks(root: Node, source: bytes) -> Record:
 
 
 class Drop(Model):
-    """One ``Drop`` entry."""
+    """One of ``AnvilRecipeUnlocksRecord.drops``."""
 
     tab: int
     recipes: list[int]
@@ -229,7 +229,7 @@ class Drop(Model):
 
 
 class AnvilRecipeUnlocksMerit(Model):
-    """One ``AnvilRecipeUnlocksMerit`` entry."""
+    """One of ``AnvilRecipeUnlocksRecord.merit``."""
 
     world: int
     tab: int
@@ -237,7 +237,7 @@ class AnvilRecipeUnlocksMerit(Model):
 
 
 class Dream(Model):
-    """One ``Dream`` entry."""
+    """One of ``AnvilRecipeUnlocksRecord.dreams``."""
 
     tab: int
     recipe: int
@@ -245,14 +245,14 @@ class Dream(Model):
 
 
 class Start(Model):
-    """One ``Start`` entry."""
+    """One of ``AnvilRecipeUnlocksRecord.starts``."""
 
     tab: int
     recipes: list[int]
 
 
 class Crafted(Model):
-    """One ``Crafted`` entry."""
+    """One of ``AnvilRecipeUnlocksRecord.crafted``."""
 
     tab: int
     recipe: int
@@ -261,7 +261,7 @@ class Crafted(Model):
 
 
 class Achievement(Model):
-    """One ``Achievement`` entry."""
+    """One of ``AnvilRecipeUnlocksRecord.achievements``."""
 
     tab: int
     recipe: int
@@ -269,7 +269,7 @@ class Achievement(Model):
 
 
 class AnvilRecipeUnlocksScene(Model):
-    """One ``AnvilRecipeUnlocksScene`` entry."""
+    """One of ``AnvilRecipeUnlocksRecord.scenes``."""
 
     tab: int
     recipe: int

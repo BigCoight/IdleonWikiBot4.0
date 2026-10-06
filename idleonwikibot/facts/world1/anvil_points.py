@@ -33,7 +33,7 @@ def read_anvil_costs(body: Node, source: bytes) -> Record:
 
 
 class Step(Model):
-    """One ``Step`` entry."""
+    """One of ``AnvilPointCostsRecord.steps``."""
 
     below: float | None
     value: str

@@ -46,7 +46,7 @@ def read_sticker_depot(root: Node, source: bytes) -> Record:
 
 
 class EventSticker(Model):
-    """One ``EventSticker`` entry."""
+    """One of ``StickerDepotRecord.event_stickers``."""
 
     event_shop: int
     sprite: str

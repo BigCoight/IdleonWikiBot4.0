@@ -269,7 +269,7 @@ picture = "GrimoireUpg{#i}.png"
 family = "World 6"
 
 [[system]]
-repository = "RiftSkillMasteryRepo"
+repository = "RiftSkillMasteryFacts"
 system = "Skill Mastery"
 page = "Skill Mastery"
 name = "Skill Mastery: {skillWord} {levelRequired}"
@@ -560,7 +560,7 @@ picture = "{name}.png"
 family = "World 3"
 
 [[system]]
-repository = "MsaBonusRepo"
+repository = "MsaBonusFacts"
 system = "Gaming"
 page = "Gaming"
 name = "MSA Bonus"

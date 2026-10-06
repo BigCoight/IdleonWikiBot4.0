@@ -43,8 +43,6 @@ from idleonwikibot.repos.rule_text import readable
 
 DESCRIPTION, PRICE, DROPS, REWARD, QUANTITY = range(5)
 
-#: The record of ``_customblocks`` this reads.
-FACT = "killroy_shop"
 
 #: The purchases the examples are worked at.
 EXAMPLE_PURCHASES = 100

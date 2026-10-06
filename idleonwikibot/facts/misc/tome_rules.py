@@ -84,8 +84,8 @@ def read_tome_rules(root: Node, source: bytes) -> Record:
     }
 
 
-class Bonuse(Model):
-    """One ``Bonuse`` entry."""
+class Bonus(Model):
+    """One of ``TomeRulesRecord.bonuses``."""
 
     bonus: int
     coefficient: float | None = None
@@ -98,7 +98,7 @@ class Bonuse(Model):
 
 
 class Epilogue(Model):
-    """One ``epilogue`` entry."""
+    """``TomeRulesRecord.epilogue``."""
 
     step: float
     power: float
@@ -108,7 +108,7 @@ class Epilogue(Model):
 class TomeRulesRecord(Model):
     """The ``tome_rules`` record."""
 
-    bonuses: list[Bonuse]
+    bonuses: list[Bonus]
     beside: dict[str, int]
     epilogue: Epilogue
 

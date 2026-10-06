@@ -12,7 +12,6 @@ from idleonwikibot.models.common.level_curve import fit_level_curve
 from idleonwikibot.models.world7.sushi_upgrade_fills import SushiUpgradeFill
 from idleonwikibot.repos.base import Repository
 
-FILLS, RULES = "sushi_upgrade_fills", "sushi_rules"
 SECTION = "SushiUPG"
 
 #: The row of the save that holds each upgrade's level: ``Sushi[2][row]``.

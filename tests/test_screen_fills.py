@@ -209,7 +209,7 @@ def test_the_justice_endings_are_the_judges_two_lines() -> None:
 
 def test_build_122_basic_cogs_reach_one_more_body_per_tier(extracted: Callable[[str], Version]) -> None:
     from idleonwikibot.repos.world3.basic_cog_repo import (
-        BasicCogBodyRepo,
+        BasicCogBodyFacts,
         BasicCogTierRepo,
     )
 
@@ -218,7 +218,7 @@ def test_build_122_basic_cogs_reach_one_more_body_per_tier(extracted: Callable[[
     # Nooby from the start; Decent at 15, Superb at 40, Ulti at 70; one more body each.
     assert [(one.name, one.from_level, one.most) for one in tiers] == [
         ("Nooby", None, 1), ("Decent", 15, 2), ("Superb", 40, 3), ("Ulti", 70, 4)]
-    bodies = source.repo(BasicCogBodyRepo).as_list
+    bodies = source.repo(BasicCogBodyFacts).as_list
     assert [one.code for one in bodies][:2] == ["A00", "A0"]
     assert {one.code: one.name for one in bodies}["B4"] == "Penta"
 

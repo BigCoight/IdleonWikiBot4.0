@@ -20,7 +20,6 @@ from idleonwikibot.repos.screen_fill import (
     pieces,
 )
 
-FILLS, RULES = "minehead_upgrade_fills", "minehead_screen_rules"
 SECTION = "MineheadUPG"
 #: The game lists a fill picks an entry from by the level (the grid sizes).
 LISTS = "Research"

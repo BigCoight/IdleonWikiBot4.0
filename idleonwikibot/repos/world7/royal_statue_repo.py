@@ -17,8 +17,6 @@ from idleonwikibot.repos.rule_text import readable
 #: The entries of `Research` read in step.
 DESCRIPTION, BASE_BONUS, BONUS_PER_LEVEL = 40, 41, 42
 
-#: The code facts: the statue screen's rules, and its names and items.
-RULES, SCREEN = "royal_guardian_rules", "royal_statues"
 
 #: Where the statues' levels are kept, as the rules read it.
 LEVELS = "RoyalG"

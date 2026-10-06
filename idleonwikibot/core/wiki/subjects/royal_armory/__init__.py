@@ -24,7 +24,7 @@ from idleonwikibot.models.world7.armory_fills import ArmoryFills
 from idleonwikibot.models.world7.outpost_command_rank import OutpostCommandRank
 from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
 from idleonwikibot.repos.published import published
-from idleonwikibot.repos.world7.outpost_command_rank_repo import OutpostCommandRankRepo
+from idleonwikibot.repos.world7.outpost_command_rank_facts import OutpostCommandRankFacts
 
 #: The smallest max level the levelled-upgrade tables write for "no limit". The
 #: developer's notes: `Max LV (99999 = infinite)`; the Armory writes 999999.
@@ -112,7 +112,7 @@ def royal_armory_rows(source: Source) -> list[dict[str, Any]]:
     """
     upgrades = source.repo(ArmoryUpgradeRepo).as_list
     fills = source.repo(published(ARMORY_FILLS)).row()
-    ranks = source.repo(OutpostCommandRankRepo).as_list
+    ranks = source.repo(OutpostCommandRankFacts).as_list
     shelves = Shelves([one for one in upgrades if isinstance(one, ArmoryUpgrade)])
     rows: list[dict[str, Any]] = []
     for at, one in enumerate(upgrades):

@@ -599,7 +599,7 @@ def _method_name(node: Node, prototype: Node, source: bytes) -> str:
 
 
 class Tier(Model):
-    """One ``Tier`` entry."""
+    """One of ``Chain.tiers``."""
 
     test: str | None
     row: int | None
@@ -610,7 +610,7 @@ class Tier(Model):
 
 
 class Chain(Model):
-    """One ``Chain`` entry."""
+    """One of ``EventScreenRecord.chains``."""
 
     method: str
     selector: int
@@ -619,7 +619,7 @@ class Chain(Model):
 
 
 class Wheel(Model):
-    """One ``wheel`` entry."""
+    """``EventScreenRecord.wheel``."""
 
     slot: int
     slices: list[list[int | float]]

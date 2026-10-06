@@ -12,7 +12,7 @@ from idleonwikibot.models.common.level_curve import fit_level_curve
 from idleonwikibot.models.misc.compass_upgrade_fill import CompassUpgradeFill
 from idleonwikibot.repos.base import Repository
 
-FILLS, RULES, RULE = "compass_fills", "compass_bonus_rule", "CompassBonus"
+RULE = "CompassBonus"
 SECTION = "CompassUpg"
 
 #: The row of the save that holds each upgrade's level: ``Compass[0][index]``.

@@ -342,7 +342,7 @@ def _chop(node: Node, source: bytes) -> dict[str, Any]:
 
 
 class FrogCauldronPart(Model):
-    """One ``FrogCauldronPart`` entry."""
+    """One of ``FrogCauldronRecord.parts``."""
 
     part: int
     item: str
@@ -352,21 +352,21 @@ class FrogCauldronPart(Model):
 
 
 class Ingredient(Model):
-    """One ``Ingredient`` entry."""
+    """One of ``Stage.ingredients``."""
 
     part: int
     count: int
 
 
 class Stage(Model):
-    """One ``Stage`` entry."""
+    """One of ``FrogCauldronRecord.stages``."""
 
     stage: int
     ingredients: list[Ingredient]
 
 
 class Chop(Model):
-    """One ``Chop`` entry."""
+    """One of ``FrogCauldronRecord.chops``."""
 
     stage: int | None
     threshold: int
