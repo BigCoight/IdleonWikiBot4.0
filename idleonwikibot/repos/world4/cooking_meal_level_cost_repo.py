@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.facts.rules import RuleRefused
+from idleonwikibot.facts.world7.table_rules import COOKING_RULES
 from idleonwikibot.models.world4.cooking_meal_level_cost import CookingMealLevelCost
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS
-from idleonwikibot.repos.code_rules import RuleRefused, game_rules
 from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
 
-FACT, RULE, MOST = "cooking_rules", "CookingMenuMealCosts", "CookingMealMaxLVlol"
+RULE, MOST = "CookingMenuMealCosts", "CookingMealMaxLVlol"
 
 #: The artifact whose bonus raises every meal's highest level: Causticolumn.
 CAUSTICOLUMN = 17
@@ -41,7 +41,7 @@ class CookingMealLevelCostRepo(Repository[CookingMealLevelCost]):
     it at its most (:meth:`highest_level`).
     """
 
-    sections = (FACTS, "ArtifactInfo")
+    sections = ("ArtifactInfo",)
     category = "Worlds/4"
 
     artifacts: SailingArtifactRepo
@@ -69,19 +69,19 @@ class CookingMealLevelCostRepo(Repository[CookingMealLevelCost]):
         return int(rules[MOST].run(0, 0, bindings=bindings))
 
     def build(self) -> None:
-        rules = game_rules(self, FACT)
+        rules = self.rules(COOKING_RULES)
         if rules is None:
             return
         try:
             most = self.highest_level(rules)
         except (RuleRefused, IndexError, OverflowError) as error:
-            self.version.problem(f"{FACT}: {MOST}: {error}")
+            self.version.problem(f"{COOKING_RULES.name}: {MOST}: {error}")
             return
         for level in range(0, most):
             bindings = {**NO_REDUCTIONS, "Meals": [[level]]}
             try:
                 cost = rules[RULE].run(0, 0, bindings=bindings)
             except RuleRefused as error:
-                self.version.problem(f"{FACT}: {error}")
+                self.version.problem(f"{COOKING_RULES.name}: {error}")
                 return
             self.add(str(level), CookingMealLevelCost(level=level, cost=cost))

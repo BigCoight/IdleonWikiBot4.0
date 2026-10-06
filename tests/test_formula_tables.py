@@ -11,25 +11,25 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import ArcadeBonusCostRepo
-from idleonwikibot.repos.dungeons.dungeon_party_drop_repo import DungeonPartyDropRepo
-from idleonwikibot.repos.equinox.equinox_bar_repo import EquinoxBarRepo
-from idleonwikibot.repos.misc.arcane_crystal_step_repo import ArcaneCrystalStepRepo
-from idleonwikibot.repos.misc.drop_count_repo import DropCountRepo
+from idleonwikibot.repos.dungeons.dungeon_party_drop_facts import DungeonPartyDropFacts
+from idleonwikibot.repos.equinox.equinox_bar_facts import EquinoxBarFacts
+from idleonwikibot.repos.misc.arcane_crystal_step_facts import ArcaneCrystalStepFacts
+from idleonwikibot.repos.misc.drop_count_facts import DropCountFacts
 from idleonwikibot.repos.misc.family_bonus_breakpoint_repo import (
     FamilyBonusBreakpointRepo,
 )
 from idleonwikibot.repos.misc.giant_monster_chance_repo import GiantMonsterChanceRepo
-from idleonwikibot.repos.misc.killroy_prime_repo import KillroyPrimeRepo
+from idleonwikibot.repos.misc.killroy_prime_facts import KillroyPrimeFacts
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world2.alchemy_liquid_shop_cost_repo import (
     AlchemyLiquidShopCostRepo,
 )
-from idleonwikibot.repos.world2.post_office_streak_repo import PostOfficeStreakRepo
+from idleonwikibot.repos.world2.post_office_streak_facts import PostOfficeStreakFacts
 from idleonwikibot.repos.world3.refinery_salt_rank_repo import RefinerySaltRankRepo
-from idleonwikibot.repos.world4.breeding_egg_rarity_repo import BreedingEggRarityRepo
-from idleonwikibot.repos.world4.breeding_heart_repo import BreedingHeartRepo
-from idleonwikibot.repos.world4.breeding_shiny_level_repo import BreedingShinyLevelRepo
-from idleonwikibot.repos.world4.cooking_kitchen_repo import CookingKitchenRepo
+from idleonwikibot.repos.world4.breeding_egg_rarity_facts import BreedingEggRarityFacts
+from idleonwikibot.repos.world4.breeding_heart_facts import BreedingHeartFacts
+from idleonwikibot.repos.world4.breeding_shiny_level_facts import BreedingShinyLevelFacts
+from idleonwikibot.repos.world4.cooking_kitchen_facts import CookingKitchenFacts
 from idleonwikibot.repos.world4.cooking_meal_level_cost_repo import (
     CookingMealLevelCostRepo,
 )
@@ -37,10 +37,10 @@ from idleonwikibot.repos.world5.divinity_offering_cost_repo import (
     DivinityOfferingCostRepo,
 )
 from idleonwikibot.repos.world5.gaming_fertilizer_repo import GamingFertilizerRepo
-from idleonwikibot.repos.world5.gaming_seashell_rank_repo import GamingSeashellRankRepo
-from idleonwikibot.repos.world5.sailing_chest_tier_repo import SailingChestTierRepo
-from idleonwikibot.repos.world5.sailing_ship_frame_repo import SailingShipFrameRepo
-from idleonwikibot.repos.world5.sailing_slot_cost_repo import SailingSlotCostRepo
+from idleonwikibot.repos.world5.gaming_seashell_rank_facts import GamingSeashellRankFacts
+from idleonwikibot.repos.world5.sailing_chest_tier_facts import SailingChestTierFacts
+from idleonwikibot.repos.world5.sailing_ship_frame_facts import SailingShipFrameFacts
+from idleonwikibot.repos.world5.sailing_slot_cost_facts import SailingSlotCostFacts
 
 
 @pytest.fixture(scope="module")
@@ -67,7 +67,7 @@ def test_arcade_costs_to_max(v122: Version) -> None:
 
 
 def test_arcane_crystal_uses_the_games_own_logarithm(v122: Version) -> None:
-    steps = ArcaneCrystalStepRepo.load(v122)
+    steps = ArcaneCrystalStepFacts.load(v122)
     assert steps.require("1.001").kills_required == 100
     # `getLOG` divides by 2.30259, so 2.000x takes 172,380,090 kills; the wiki's
     # 172,375,471 is an exact base-10 logarithm's.
@@ -75,12 +75,12 @@ def test_arcane_crystal_uses_the_games_own_logarithm(v122: Version) -> None:
 
 
 def test_shiny_levels(v122: Version) -> None:
-    levels = BreedingShinyLevelRepo.load(v122)
+    levels = BreedingShinyLevelFacts.load(v122)
     assert [levels.require(str(n)).days_exceeded for n in (2, 3, 4, 5)] == [3, 11, 33, 85]
 
 
 def test_coin_drops_at_their_breakpoints(v122: Version) -> None:
-    drops = DropCountRepo.load(v122)
+    drops = DropCountFacts.load(v122)
     half = {"1": 0.5, "1.5": 0.75, "2": 1, "4": 1, "4.01": 2, "5": 3, "7": 4, "2e+06": 1e6}
     assert {rate: drops.require(f"0.5:{rate}").expected for rate in half} == half
     whole = {"1": 1, "2": 1, "2.01": 2, "2.5": 3, "13": 13, "2e+06": 2e6}
@@ -115,7 +115,7 @@ def test_divinity_offering_costs(v122: Version) -> None:
 
 
 def test_dungeon_party_size(v122: Version) -> None:
-    party = DungeonPartyDropRepo.load(v122)
+    party = DungeonPartyDropFacts.load(v122)
     assert party.require("2").drop_rate_multiplier == pytest.approx(2**-0.5)
 
 
@@ -128,7 +128,7 @@ def test_elemental_sorcerer_breakpoints(v122: Version) -> None:
 
 
 def test_seashell_ranks(v122: Version) -> None:
-    ranks = GamingSeashellRankRepo.load(v122)
+    ranks = GamingSeashellRankFacts.load(v122)
     assert [ranks.require(str(n)).evolutions_required for n in (1, 2, 39)] == [11, 55, 6_890_065]
 
 
@@ -139,7 +139,7 @@ def test_giant_monster_chances(v122: Version) -> None:
 
 
 def test_killroy_prime(v122: Version) -> None:
-    steps = KillroyPrimeRepo.load(v122)
+    steps = KillroyPrimeFacts.load(v122)
     assert [steps.require(str(p)).kills_required for p in (1, 2, 3)] == [1, 6, 16]
     assert steps.require("251").kills_required == 998_124
     # Damage counts the bonus up to 200%.
@@ -147,36 +147,36 @@ def test_killroy_prime(v122: Version) -> None:
 
 
 def test_sailing_slots_frames_and_chests(v122: Version) -> None:
-    slots = SailingSlotCostRepo.load(v122)
+    slots = SailingSlotCostFacts.load(v122)
     assert (slots.require("2").captain_cost, slots.require("2").ship_cost) == (69, 117)
-    frames = SailingShipFrameRepo.load(v122)
+    frames = SailingShipFrameFacts.load(v122)
     assert [one.level_from for one in frames.as_list] == [0, 25, 50, 100, 200, 300, 400]
     # The seventh frame, which the wiki has not got, waits on grid square 105.
     assert frames.require("6").needs_grid_square
-    chests = SailingChestTierRepo.load(v122)
+    chests = SailingChestTierFacts.load(v122)
     assert chests.require("2").below == 0.04
     assert chests.require("0").base_chance == pytest.approx(0.8)
 
 
 def test_equinox_bar_and_post_office_streaks(v122: Version) -> None:
-    assert EquinoxBarRepo.load(v122).require("1").fill_required == pytest.approx(163.2)
-    streaks = PostOfficeStreakRepo.load(v122)
+    assert EquinoxBarFacts.load(v122).require("1").fill_required == pytest.approx(163.2)
+    streaks = PostOfficeStreakFacts.load(v122)
     assert [streaks.require(str(s)).bonus_boxes for s in (5, 20, 50, 100)] == [1, 3, 5, 9]
 
 
 def test_breeding_eggs_and_hearts(v122: Version) -> None:
-    eggs = BreedingEggRarityRepo.load(v122)
+    eggs = BreedingEggRarityFacts.load(v122)
     one = eggs.require("1")
     assert (one.exp_multiplier, one.power_multiplier) == (pytest.approx(1.85), pytest.approx(1.2))
     assert len(eggs.as_list) == 11
-    hearts = BreedingHeartRepo.load(v122)
+    hearts = BreedingHeartFacts.load(v122)
     # The wiki's heart 3 is the game's image index 2: 3.38x at 25.59.
     assert hearts.require("2").multi_required == pytest.approx(3.378, abs=1e-3)
     assert hearts.require("2").breedability_required == pytest.approx(25.59, abs=1e-2)
 
 
 def test_kitchens(v122: Version) -> None:
-    kitchens = CookingKitchenRepo.load(v122)
+    kitchens = CookingKitchenFacts.load(v122)
     one = kitchens.require("1")
     assert (one.coin_cost, one.speed_spice, one.fire_spice, one.luck_spice) == (8_200_000, 2, 3, 4)
     assert kitchens.require("0").coin_cost is None

@@ -10,7 +10,7 @@ class AmpDebuff(Model):
     """Amplifier ``amplifier``'s effect: ``formula`` on ``L``, its level.
 
     The formula is plain arithmetic with ``pow(a, b)``
-    (`core.extract.amp_debuffs`); it fills the ``{`` of the amplifier's text.
+    (`facts.world5.hole.amp_debuffs`); it fills the ``{`` of the amplifier's text.
     """
 
     amplifier: Count

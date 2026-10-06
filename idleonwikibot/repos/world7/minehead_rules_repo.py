@@ -2,11 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.extract.facts import as_record
+from idleonwikibot.facts.world7.minehead_rules import MINEHEAD_RULES
 from idleonwikibot.models.world7.minehead_rules import MineheadRules
 from idleonwikibot.repos.base import Repository
-
-#: What the record is filed under inside the section.
-FACT = "minehead_rules"
 
 #: The one row.
 ONLY = "minehead"
@@ -26,20 +25,17 @@ class MineheadRulesRepo(Repository[MineheadRules]):
     A build extracted before the fact existed holds nothing here.
     """
 
-    sections = ("_customblocks", "Research")
+    sections = ("Research",)
     columns_from = "_customblocks"
     category = "Worlds/7"
 
     def build(self) -> None:
-        if not self.sections_present():
-            return
-        found = self.section("_customblocks").get(FACT)
+        found = self.fact(MINEHEAD_RULES)
         if found is None:
-            self.version.problem(f"{FACT} is not in _customblocks; the Minehead Research levels were not read")
             return
         research = self.section("Research")
         boards = research[BOARDS] if len(research) > BOARDS else []
         if not boards:
             self.version.problem(f"Research has no entry {BOARDS}; no board sizes")
         sizes = [[int(side) for side in str(one).split(",")] for one in boards]
-        self.add(ONLY, MineheadRules(**found, board_sizes=sizes))
+        self.add(ONLY, MineheadRules(**as_record(found), board_sizes=sizes))

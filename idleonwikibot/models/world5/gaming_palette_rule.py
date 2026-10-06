@@ -11,7 +11,7 @@ class GamingPaletteRule(Model):
     A decay colour gives ``L / (L + decay_half)`` times its value, another
     ``L`` times it. Levelling up is ``luck / (base * max(scale_least, scale -
     scale_less) ** L)``, ``base`` and ``scale`` the colour's own columns; the
-    unlock chance is ``luck / unlock``. See :mod:`core.extract.palette_rules`.
+    unlock chance is ``luck / unlock``. See :mod:`facts.world5.palette_rules`.
     """
 
     decay_half: float

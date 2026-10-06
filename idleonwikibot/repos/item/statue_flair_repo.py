@@ -6,16 +6,14 @@ from collections.abc import Callable
 from typing import Any
 
 from idleonwikibot.core.logic.run_rule import run_rule
+from idleonwikibot.facts.rules import RuleRefused
+from idleonwikibot.facts.world7.royal_guardian_rules import ROYAL_GUARDIAN_RULES
+from idleonwikibot.facts.world7.royal_guardian_screens import ROYAL_STATUES
 from idleonwikibot.models.item.statue_flair import StatueFlair, StatueFlairTier
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
-from idleonwikibot.repos.code_rules import RuleRefused, game_rules
 from idleonwikibot.repos.item.statue_repo import StatueRepo
 from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
 from idleonwikibot.repos.world7.royal_outpost_repo import RoyalOutpostRepo
-
-#: The code facts: the Royal Guardian's rules, and the items statues spend.
-RULES, SCREEN = "royal_guardian_rules", "royal_statues"
 
 #: Where each statue's flair tier is kept, as the rules read it.
 TIERS = "RoyalG"
@@ -37,8 +35,6 @@ class StatueFlairRepo(Repository[StatueFlair]):
 
     A build whose statues carry no marble column holds no flairs.
     """
-
-    sections = (FACTS,)
     category = "Item"
 
     statues: StatueRepo
@@ -46,8 +42,8 @@ class StatueFlairRepo(Repository[StatueFlair]):
     outposts: RoyalOutpostRepo
 
     def build(self) -> None:
-        rules = game_rules(self, RULES)
-        screen = code_fact(self, SCREEN)
+        rules = self.rules(ROYAL_GUARDIAN_RULES)
+        screen = self.fact(ROYAL_STATUES)
         if rules is None or screen is None:
             return
         try:
@@ -59,7 +55,7 @@ class StatueFlairRepo(Repository[StatueFlair]):
         bonus = rules["SF_bonus"]
         try:
             dropped = {
-                int(run_rule(str(screen["marble_drop"]), bindings={"CurrentMap": one.map_id}))
+                int(run_rule(str(screen.marble_drop), bindings={"CurrentMap": one.map_id}))
                 for one in self.outposts.as_list
                 if one.world_reached
             }
@@ -91,7 +87,7 @@ class StatueFlairRepo(Repository[StatueFlair]):
                 continue
             self.add(key, StatueFlair(
                 statue=index,
-                marble=f"{screen['flair_prefix']}{statue.flair_marble}",
+                marble=f"{screen.flair_prefix}{statue.flair_marble}",
                 unlocked_by=unlock,
                 obtainable=statue.flair_marble in dropped,
                 tiers=tiers,

@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.facts.misc.star_sign_keys import STAR_SIGN_KEYS
 from idleonwikibot.models.misc.star_sign import StarSign
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import code_fact
 
 #: `SSignInfoUI` columns: the sign's index, then where the interface draws it.
 UI_INDEX, UI_X, UI_Y, UI_PREVIOUS, UI_COST = range(5)
@@ -24,11 +24,13 @@ class StarSignRepo(Repository[StarSign]):
 
     sections = ("StarSigns", "SSignInfoUI")
     category = "Misc"
+    facts_optional = True
 
     def build(self) -> None:
         placement = self._placement()
         rows = self._rows()
-        keys = (code_fact(self, "star_sign_keys") or {}).get("signs", {})
+        found = self.fact(STAR_SIGN_KEYS)
+        keys = found.signs if found is not None else {}
         for index, row in enumerate(self.section("StarSigns")):
             ui = placement.get(str(index))
             if ui is None:

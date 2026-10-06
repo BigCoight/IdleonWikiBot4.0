@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.stat_formulas import block_rules, function_bodies
+from idleonwikibot.facts.misc.stat_formulas import block_rules, function_bodies
 
 CODE = (
     'x._customBlock_Rates=function(e){'

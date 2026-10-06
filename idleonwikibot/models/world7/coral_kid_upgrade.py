@@ -13,10 +13,10 @@ class CoralKidUpgrade(Model):
 
     The text is the game's data; the cost growth, the bonus curve and the total
     Divinity level that unlocks the upgrade are constants of its code, read by
-    `CoralRulesRepo` one list per kind in upgrade order and joined here by
+    `CoralRulesFacts` one list per kind in upgrade order and joined here by
     position. They are `None` on a build extracted before that code fact
     existed. The cost's base (`kidBase * kidPositionGrowth ** index`) stays in
-    `CoralRulesRepo`: it is one rule for every upgrade.
+    `CoralRulesFacts`: it is one rule for every upgrade.
     """
 
     #: The position in ``Spelunky[25]``, from 0.

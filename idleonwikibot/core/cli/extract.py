@@ -20,7 +20,8 @@ worktree) and its sections are written under this checkout's `--sections-root`.
 ``--facts-only`` rereads only the facts the game keeps in its code
 (``_customblocks.json``, :mod:`core.extract.facts_pass`) into a build's existing
 sections, leaving every other section as it is: a new code fact reaches an
-archived build in about a minute instead of a full extraction.
+archived build without a full extraction. ``--only <fact>`` rereads that one
+fact and merges its record into the file, for trying a reader in seconds.
 """
 
 from __future__ import annotations
@@ -37,6 +38,7 @@ from idleonwikibot.core.extract.pak import Pak, PakError, load_pak
 from idleonwikibot.core.extract.runner import extract_bundle
 from idleonwikibot.core.extract.source import BundleSource, GameNotFound
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.facts.registry import all_facts
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -67,6 +69,12 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         help="Reread only the facts held in the game's code (_customblocks.json) "
         "into the build's existing sections, leaving the others as they are.",
     )
+    extract.add_argument(
+        "--only",
+        metavar="FACT",
+        help="With --facts-only: reread just this fact and merge it into the "
+        "build's existing _customblocks.json.",
+    )
     add_common(extract)
     add_archive_root(extract)
     extract.set_defaults(handler=run)
@@ -84,8 +92,10 @@ def run(args: argparse.Namespace) -> int:
     source = resolved.source
     assert source is not None
     label = resolved.label or _hash_name(source)
+    if args.only and not args.facts_only:
+        return fail("--only rereads facts: give it with --facts-only")
     if args.facts_only:
-        return _facts_only(source, args.sections_root / label)
+        return _facts_only(source, args.sections_root / label, [args.only] if args.only else [])
 
     # The blob beside the bundle holds Stencyl's resource table, which is what
     # names `sprite-673-54.png`. Its absence costs those names, nothing else.
@@ -132,15 +142,18 @@ def _archived_pak(resolved: Resolution) -> Path | None:
     return path if path.is_file() else None
 
 
-def _facts_only(source: BundleSource, destination: Path) -> int:
-    """Rewrite one build's ``_customblocks.json`` from its bundle."""
+def _facts_only(source: BundleSource, destination: Path, only: list[str]) -> int:
+    """Rewrite one build's ``_customblocks.json`` from its bundle, or just ``only``'s records in it."""
     if not destination.is_dir():
         return fail(
             f"no sections at {destination}: extract the build in full first; "
             f"--facts-only rewrites one section of an extraction"
         )
+    unknown = [name for name in only if name not in {fact.name for fact in all_facts()}]
+    if unknown:
+        return fail(f"no fact is named {', '.join(unknown)}")
     started = time.monotonic()
-    results = facts_pass(parse(source.data), source.data, destination, indent=1)
+    results = facts_pass(parse(source.data), source.data, destination, indent=1, only=only)
     for result in results:
         said = result.error or f"{result.entries} records"
         print(f"  {result.name:<34}: {result.status}, {said}")

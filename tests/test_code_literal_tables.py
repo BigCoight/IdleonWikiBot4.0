@@ -13,18 +13,18 @@ from typing import Any
 import pytest
 
 from idleonwikibot.models.types import GameText
-from idleonwikibot.repos.misc.card_pack_repo import CardPackRepo
+from idleonwikibot.repos.misc.card_pack_facts import CardPackFacts
 from idleonwikibot.repos.misc.dialogue_line_repo import DialogueLineRepo
-from idleonwikibot.repos.misc.event_box_repo import EventBoxRepo
+from idleonwikibot.repos.misc.event_box_facts import EventBoxFacts
 from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world1.anvil_point_cost_repo import AnvilPointCostRepo
+from idleonwikibot.repos.world1.anvil_point_cost_facts import AnvilPointCostFacts
 from idleonwikibot.repos.world3.construction_cog_boost_area_repo import (
     ConstructionCogBoostAreaRepo,
 )
-from idleonwikibot.repos.world4.rift_construct_mastery_repo import (
-    RiftConstructMasteryRepo,
+from idleonwikibot.repos.world4.rift_construct_mastery_facts import (
+    RiftConstructMasteryFacts,
 )
-from idleonwikibot.repos.world4.rift_skill_mastery_repo import RiftSkillMasteryRepo
+from idleonwikibot.repos.world4.rift_skill_mastery_facts import RiftSkillMasteryFacts
 from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
 
 
@@ -40,7 +40,7 @@ def raw(text: Any) -> str:
 
 
 def test_anvil_points_are_26_steps(v122: Version) -> None:
-    costs = AnvilPointCostRepo.load(v122).as_list
+    costs = AnvilPointCostFacts.load(v122).as_list
     assert len(costs) == 26
     # The wiki's first row: points 1-5 cost Spore Caps (`Grasslands1`).
     assert (costs[0].bought_from, costs[0].bought_below, costs[0].item) == (0, 5, "Grasslands1")
@@ -48,7 +48,7 @@ def test_anvil_points_are_26_steps(v122: Version) -> None:
 
 
 def test_skill_mastery_is_the_rifts_own_lines(v122: Version) -> None:
-    mastery = RiftSkillMasteryRepo.load(v122)
+    mastery = RiftSkillMasteryFacts.load(v122)
     # 18 skills and Spelunking, 7 lines each.
     assert len(mastery.as_list) == 19 * 7
     # The wiki's Alchemy row: "200 | +5% All liquid cap".
@@ -63,7 +63,7 @@ def test_skill_mastery_is_the_rifts_own_lines(v122: Version) -> None:
 
 
 def test_construct_mastery(v122: Version) -> None:
-    lines = RiftConstructMasteryRepo.load(v122).as_list
+    lines = RiftConstructMasteryFacts.load(v122).as_list
     assert [one.level_required for one in lines] == [250, 500, 750, 1000, 1250, 1500, 2500]
 
 
@@ -102,7 +102,7 @@ def test_king_doot_and_the_mobile_phone_have_their_lines(v122: Version) -> None:
 
 
 def test_an_event_box_is_its_rolled_outcomes(v122: Version) -> None:
-    boxes = EventBoxRepo.load(v122).as_list
+    boxes = EventBoxFacts.load(v122).as_list
     egg = [one for one in boxes if one.box == "Quest42"]
     # The Egg Capsule: eleven outcomes, no state test, summing to one.
     assert len(egg) == 11
@@ -114,14 +114,14 @@ def test_an_event_box_is_its_rolled_outcomes(v122: Version) -> None:
 
 
 def test_a_summoning_box_names_its_monsters(v122: Version) -> None:
-    gold_egg = {one.item: one.chance for one in EventBoxRepo.load(v122).as_list if one.box == "Quest44"}
+    gold_egg = {one.item: one.chance for one in EventBoxFacts.load(v122).as_list if one.box == "Quest44"}
     assert gold_egg["mushG"] == pytest.approx(0.37)
-    oyster = [one for one in EventBoxRepo.load(v122).as_list if one.box == "Quest50"]
+    oyster = [one for one in EventBoxFacts.load(v122).as_list if one.box == "Quest50"]
     assert {one.monster for one in oyster} == {"crabcakeB", "shovelY"}
 
 
 def test_a_card_pack_splits_a_family_member_out(v122: Version) -> None:
-    pack = [one for one in CardPackRepo.load(v122).as_list if one.pack == "CardPack1"]
+    pack = [one for one in CardPackFacts.load(v122).as_list if one.pack == "CardPack1"]
     assert pack[0].passes == 3
     swapped = [one for one in pack if one.item == "CardsA16"]
     # 95% a normal card, 59% of those the A set, one in sixteen of it swapped,

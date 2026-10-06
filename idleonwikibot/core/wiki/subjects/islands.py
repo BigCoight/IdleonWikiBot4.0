@@ -1,8 +1,8 @@
 """``Module:Islands/data.json``: Island Expeditions' unlock costs and Shimmer Island's challenges.
 
-- **Islands** (`IslandExpeditionRepo`): each island's name and its cost, by the
+- **Islands** (`IslandExpeditionFacts`): each island's name and its cost, by the
   islands unlocked before it.
-- **Shimmer challenges** (`ShimmerChallengeRepo`): each challenge, the score
+- **Shimmer challenges** (`ShimmerChallengeFacts`): each challenge, the score
   that earns the shimmers it starts at, and the score that earns the most.
 """
 
@@ -12,8 +12,8 @@ import json
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
-from idleonwikibot.repos.world2.island_expedition_repo import IslandExpeditionRepo
-from idleonwikibot.repos.world2.shimmer_challenge_repo import ShimmerChallengeRepo
+from idleonwikibot.repos.world2.island_expedition_facts import IslandExpeditionFacts
+from idleonwikibot.repos.world2.shimmer_challenge_facts import ShimmerChallengeFacts
 
 
 def islands_data(source: Source, version: str) -> DataPage:
@@ -22,12 +22,12 @@ def islands_data(source: Source, version: str) -> DataPage:
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "islands": [
             {"name": str(one.name).replace("_", " ").title() + " Island", "costs": list(one.costs)}
-            for one in source.repo(IslandExpeditionRepo).as_list
+            for one in source.repo(IslandExpeditionFacts).as_list
         ],
         "shimmer": [
             {"challenge": str(one.challenge).replace("_", " "), "threshold": one.threshold,
              "shimmers": one.shimmers_at_threshold, "most": one.most_shimmers, "scoreForMost": one.score_for_most}
-            for one in source.repo(ShimmerChallengeRepo).as_list
+            for one in source.repo(ShimmerChallengeFacts).as_list
         ],
     }
     return DataPage(

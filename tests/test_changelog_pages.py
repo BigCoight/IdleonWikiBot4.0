@@ -629,7 +629,7 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
     # `MineheadOpponentRepo` is keyed by position because a name is not
     # unique: `Brainhead` is opponents 20 and 21.
     #
-    # `JellyCellRepo`, `JellyFeverRepo` and `JellyObstructionRepo` are keyed
+    # `JellyCellRepo`, `JellyFeverFacts` and `JellyObstructionRepo` are keyed
     # by the index the game's lists share, so a changed row would be headed
     # `3` rather than `Organelle`.
     #
@@ -644,7 +644,7 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
         "EquinoxUpgradeRepo",
         "HarpNoteRepo",
         "JellyCellRepo",
-        "JellyFeverRepo",
+        "JellyFeverFacts",
         "JellyObstructionRepo",
         "MapRepo",
         "MineheadOpponentRepo",

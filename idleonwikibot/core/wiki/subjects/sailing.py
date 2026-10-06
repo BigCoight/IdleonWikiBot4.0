@@ -1,8 +1,8 @@
 """``Module:SailingShips/data.json``: Sailing's islands, artifacts, captains and ships.
 
-``slots`` (`SailingSlotCostRepo`) gives each captain and ship slot's cost,
-``frames`` (`SailingShipFrameRepo`) the ship level each frame is drawn from and
-whether it waits on a grid square, and ``chests`` (`SailingChestTierRepo`) each
+``slots`` (`SailingSlotCostFacts`) gives each captain and ship slot's cost,
+``frames`` (`SailingShipFrameFacts`) the ship level each frame is drawn from and
+whether it waits on a grid square, and ``chests`` (`SailingChestTierFacts`) each
 chest tier's base chance, from the game's ``NewCaptBoatSlot``, ``BoatFrame`` and
 ``AddChest``.
 
@@ -41,10 +41,10 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
 from idleonwikibot.repos.world5.sailing_captain_bonus_repo import SailingCaptainBonusRepo
-from idleonwikibot.repos.world5.sailing_chest_tier_repo import SailingChestTierRepo
+from idleonwikibot.repos.world5.sailing_chest_tier_facts import SailingChestTierFacts
 from idleonwikibot.repos.world5.sailing_island_repo import SailingIslandRepo
-from idleonwikibot.repos.world5.sailing_ship_frame_repo import SailingShipFrameRepo
-from idleonwikibot.repos.world5.sailing_slot_cost_repo import SailingSlotCostRepo
+from idleonwikibot.repos.world5.sailing_ship_frame_facts import SailingShipFrameFacts
+from idleonwikibot.repos.world5.sailing_slot_cost_facts import SailingSlotCostFacts
 
 #: How many ships there are. The game creates `Boats` with a loop to 20.
 SHIPS = 20
@@ -229,14 +229,14 @@ def sailing_ships_data(source: Source, version: str) -> DataPage:
         "speed": upgrade_table(SPEED),
         "slots": [
             {"slot": one.slot, "captain": one.captain_cost, "ship": one.ship_cost}
-            for one in source.repo(SailingSlotCostRepo).as_list
+            for one in source.repo(SailingSlotCostFacts).as_list
         ],
         "frames": [
             {"frame": one.frame, "from": one.level_from, "gridSquare": one.needs_grid_square}
-            for one in source.repo(SailingShipFrameRepo).as_list
+            for one in source.repo(SailingShipFrameFacts).as_list
         ],
         "chests": sorted(
-            ({"tier": one.tier, "chance": one.base_chance} for one in source.repo(SailingChestTierRepo).as_list),
+            ({"tier": one.tier, "chance": one.base_chance} for one in source.repo(SailingChestTierFacts).as_list),
             key=lambda one: one["tier"],
         ),
     }

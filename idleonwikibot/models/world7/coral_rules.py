@@ -22,7 +22,7 @@ class KidBonus(BonusCurved):
 
 
 class CoralRules(Model):
-    """Constants of the game's code (``core.extract.coral_rules``).
+    """Constants of the game's code (``facts.world7.coral_rules``).
 
     Coral Kid upgrade ``t`` costs ``kid_base * kid_position_growth ** t``,
     growing by ``kid_level_growth[t]`` per level; its bonus is

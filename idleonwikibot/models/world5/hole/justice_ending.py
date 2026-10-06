@@ -10,7 +10,7 @@ class JusticeEnding(Model):
     """One of the two end-of-run lines, by whether the run collected a chest.
 
     ``none`` is said when no chest was collected, ``chests`` when one or more
-    was (`core.extract.justice_endings`).
+    was (`facts.world5.hole.justice_endings`).
     """
 
     kind: str

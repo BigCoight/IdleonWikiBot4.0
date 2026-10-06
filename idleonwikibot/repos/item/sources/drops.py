@@ -20,7 +20,7 @@ from idleonwikibot.models.item.item_source import ItemSource
 
 if TYPE_CHECKING:
     from idleonwikibot.repos.card.card_repo import CardRepo
-    from idleonwikibot.repos.dungeons.dungeon_kill_repo import DungeonKillRepo
+    from idleonwikibot.repos.dungeons.dungeon_kill_facts import DungeonKillFacts
     from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
     from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo
     from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
@@ -250,10 +250,10 @@ def trapping(critters: TrappingCritterRepo, item: Namer, found: Found) -> None:
 DUNGEON = "Dungeon"
 
 
-def dungeon_kills(kills: DungeonKillRepo, cards: CardRepo, found: Found) -> None:
+def dungeon_kills(kills: DungeonKillFacts, cards: CardRepo, found: Found) -> None:
     """What a dungeon's kills drop, and each of its monsters' cards, by dungeon.
 
-    `DungeonKillRepo` gives each dungeon's monsters and the items its branch of
+    `DungeonKillFacts` gives each dungeon's monsters and the items its branch of
     the kill function drops. A monster's card is the card `CardRepo` gives it,
     or a harder variant's: a variant is its monster's id with a number after it
     (``frogGR2``), and its card falls in the same dungeon. Referenced by the
@@ -276,6 +276,6 @@ def dungeon_kills(kills: DungeonKillRepo, cards: CardRepo, found: Found) -> None
                     kind=SourceKind.Dungeon,
                     reference=reference,
                     named_by=SourceNamedBy.Unnamed,
-                    origin="DungeonKillRepo",
+                    origin="DungeonKillFacts",
                 )
             )

@@ -1,0 +1,62 @@
+"""Every fact declared in this package, found by walking it.
+
+A fact is a module-level :class:`~core.extract.facts.Fact` in any module under
+:mod:`facts`; declaring one is the whole of registering it. The facts pass reads
+what this returns, and nothing lists a fact by hand.
+"""
+
+from __future__ import annotations
+
+import importlib
+import pkgutil
+from functools import cache
+from types import ModuleType
+from typing import Any
+
+from idleonwikibot import facts as package
+from idleonwikibot.core.extract.facts import Fact
+
+
+class DuplicateFact(Exception):
+    """Two declarations share one name, and one record could hold only one."""
+
+
+def discover(root: ModuleType) -> tuple[Fact[Any], ...]:
+    """Every fact declared under the package ``root``, sorted by name.
+
+    A fact imported into a second module is the same object and counted once.
+
+    Raises:
+        DuplicateFact: If two different declarations share a name.
+    """
+    found: dict[str, Fact[Any]] = {}
+    for info in pkgutil.walk_packages(root.__path__, prefix=f"{root.__name__}."):
+        module = importlib.import_module(info.name)
+        for value in vars(module).values():
+            if not isinstance(value, Fact):
+                continue
+            held = found.setdefault(value.name, value)
+            if held is not value:
+                raise DuplicateFact(
+                    f"two facts are named {value.name!r}; one is in {info.name}"
+                )
+    return tuple(found[name] for name in sorted(found))
+
+
+@cache
+def all_facts() -> tuple[Fact[Any], ...]:
+    """Every fact under :mod:`facts`, sorted by name."""
+    return discover(package)
+
+
+def fact_named(name: str) -> Fact[Any]:
+    """The fact filed under ``name``.
+
+    Raises:
+        KeyError: If no fact has that name, listing the nearest.
+    """
+    for fact in all_facts():
+        if fact.name == name:
+            return fact
+    near = sorted(one.name for one in all_facts() if name[:4] in one.name)
+    raise KeyError(f"no fact is named {name!r}" + (f"; near: {', '.join(near)}" if near else ""))

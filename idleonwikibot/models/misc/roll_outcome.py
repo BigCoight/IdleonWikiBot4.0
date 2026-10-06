@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.enums.slot_comparison import SlotComparison
 from idleonwikibot.models.types import Count, Numeric
@@ -99,50 +97,3 @@ class RollOutcome(Model):
 
     def render(self) -> str:
         return str(self.item or self.family or self.monster or self.item_computed)
-
-
-def outcome_fields(leaf: dict[str, Any]) -> dict[str, Any]:
-    """A roll reader's leaf as :class:`RollOutcome`'s fields, less the index."""
-    fields: dict[str, Any] = {
-        "monster": leaf.get("monster"),
-        "spawns": bool(leaf.get("spawns")),
-        "chance": leaf.get("chance"),
-        "picks": list(leaf.get("picks", [])),
-        "states": list(leaf.get("states", [])),
-        "grants": list(leaf.get("effects", [])),
-        "account_tests": list(leaf.get("account_tests", [])),
-        "account_settings": list(leaf.get("account_settings", [])),
-        "ranges": [
-            {
-                "draw_low": span["draw"]["low"],
-                "draw_high": span["draw"]["high"],
-                "whole": span["draw"].get("random") == "randomInt",
-                "start": span["from"],
-                "stop": span["below"],
-            }
-            for span in leaf.get("ranges", [])
-            if span.get("draw")
-        ],
-    }
-    item = leaf.get("item")
-    if isinstance(item, str):
-        fields["item"] = item
-    elif isinstance(item, dict) and "family" in item:
-        fields["family"] = item["family"]
-        fields["family_low"] = item["low"]
-        fields["family_high"] = item["high"]
-        fields["family_except"] = list(item.get("except", []))
-    elif isinstance(item, dict) and "computed" in item:
-        fields["item_computed"] = item["computed"]
-    spawn_count = leaf.get("spawn_count")
-    if isinstance(spawn_count, (int, float)) and not isinstance(spawn_count, bool):
-        fields["spawn_count"] = spawn_count
-    quantity = leaf.get("quantity")
-    if isinstance(quantity, (int, float)) and not isinstance(quantity, bool):
-        fields["quantity"] = quantity
-    elif isinstance(quantity, dict) and "random" in quantity:
-        fields["quantity_low"] = quantity["low"]
-        fields["quantity_high"] = quantity["high"]
-    elif isinstance(quantity, dict) and "computed" in quantity:
-        fields["quantity_computed"] = quantity["computed"]
-    return fields

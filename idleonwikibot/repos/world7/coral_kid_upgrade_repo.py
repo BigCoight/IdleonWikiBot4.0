@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world7.coral_rules import CORAL_RULES
 from idleonwikibot.models.world7.coral_kid_upgrade import CoralKidUpgrade
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.world7.coral_rules_repo import CoralRulesRepo
 
 #: Which entry of `Spelunky` holds the upgrades' text.
 SPELUNKY_ROW = 25
@@ -12,16 +12,14 @@ SPELUNKY_ROW = 25
 
 class CoralKidUpgradeRepo(Repository[CoralKidUpgrade]):
     """`Spelunky[25]`, keyed by the upgrade's position, with each upgrade's
-    numbers from `CoralRulesRepo` joined on by position."""
+    numbers from `CoralRulesFacts` joined on by position."""
 
     sections = ("Spelunky",)
+    columns_from = "Spelunky"
     category = "Worlds/7"
 
-    rules: CoralRulesRepo
-
     def build(self) -> None:
-        facts = self.rules.as_list
-        rules = facts[0] if facts else None
+        rules = self.fact(CORAL_RULES)
         section = self.section()
         if len(section) <= SPELUNKY_ROW:
             self.version.problem(

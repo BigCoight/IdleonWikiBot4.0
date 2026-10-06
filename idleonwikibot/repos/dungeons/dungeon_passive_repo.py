@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.dungeons.dungeon_passive_caps import DUNGEON_PASSIVE_CAPS
 from idleonwikibot.models.dungeons.dungeon_passive import (
     DungeonPassive,
     DungeonPassiveSet,
 )
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 
 #: The two sections, and what each one's passives are offered by. The order is
 #: the order `sections` declares, and the names are the game's two sources.
@@ -32,7 +32,7 @@ class DungeonPassiveRepo(Repository[DungeonPassiveSet]):
     game buys a passive level only under it.
     """
 
-    sections = (*PASSIVE_SECTIONS, FACTS)
+    sections = PASSIVE_SECTIONS
     category = "Dungeon"
 
     def build(self) -> None:
@@ -42,7 +42,8 @@ class DungeonPassiveRepo(Repository[DungeonPassiveSet]):
                 f"names {len(SOURCES)} source(s)"
             )
             return
-        caps = code_fact(self, "dungeon_passive_caps") or {}
+        found = self.fact(DUNGEON_PASSIVE_CAPS)
+        caps = found.root if found is not None else {}
         for index, source in enumerate(SOURCES):
             passives = []
             for position, row in enumerate(self.section(PASSIVE_SECTIONS[index])):

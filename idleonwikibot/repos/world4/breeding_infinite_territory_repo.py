@@ -2,16 +2,14 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.logic.run_rule import run_rule
+from idleonwikibot.facts.rules import RuleBranch, RuleRefused
+from idleonwikibot.facts.world4.pet_arena_rules import PET_ARENA_RULES
 from idleonwikibot.models.world4.breeding_infinite_territory import (
     BreedingInfiniteTerritory,
 )
 from idleonwikibot.models.world4.breeding_territory_enemy import ENEMY_WIDTH, MAX_ENEMIES
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
-from idleonwikibot.repos.code_rules import RuleRefused
 
 #: The column after the five enemy groups.
 X1 = 20
@@ -20,8 +18,6 @@ X1 = 20
 #: enemy only when its id does not begin with this.
 EMPTY_SLOT = "Mob"
 
-#: The record holding the arena's health rule.
-FACT, HEALTH = "pet_arena_rules", "health"
 
 #: The cycles each wave's health is given for: the wiki's four. The arena has
 #: no last cycle.
@@ -46,14 +42,14 @@ class BreedingInfiniteTerritoryRepo(Repository[BreedingInfiniteTerritory]):
     over the wave's enemies, per cycle.
     """
 
-    sections = ("TerritoryINF", FACTS)
+    sections = ("TerritoryINF",)
     columns_from = "TerritoryINF"
     category = "Worlds/4"
 
     def build(self) -> None:
         rows = self.section("TerritoryINF")
-        found = code_fact(self, FACT) if self.version.has_section(FACTS) else None
-        rule = found["rules"][HEALTH] if found is not None else None
+        found = self.fact(PET_ARENA_RULES)
+        rule = found.rules.health if found is not None else None
         for index, row in enumerate(rows):
             try:
                 # Every slot the arena spawns, whatever its shipped health says.
@@ -73,7 +69,7 @@ class BreedingInfiniteTerritoryRepo(Repository[BreedingInfiniteTerritory]):
                     hp_by_cycle=health,
                 )
             except RuleRefused as error:
-                self.version.problem(f"{FACT}: {error}")
+                self.version.problem(f"{PET_ARENA_RULES.name}: {error}")
                 return
             except (ValueError, IndexError) as error:
                 self.version.problem(f"TerritoryINF row {index}: {error}")
@@ -85,12 +81,12 @@ class BreedingInfiniteTerritoryRepo(Repository[BreedingInfiniteTerritory]):
         return self.version.has_section("TerritoryINF")
 
 
-def _health(rule: dict[str, Any], wave: int, cycle: int, rows: int, slots: list[int]) -> float:
+def _health(rule: RuleBranch, wave: int, cycle: int, rows: int, slots: list[int]) -> float:
     """The wave's enemies' health summed, at ``cycle``."""
     bindings = {
         "this": {"_DN1": wave, "_DN2": cycle},
         "CustomLists": {"h": {"TerritoryINF": [None] * rows}},
     }
     return sum(
-        float(run_rule(rule["expression"], rule["inputs"], (slot,), bindings)) for slot in slots
+        float(run_rule(rule.expression, rule.inputs, (slot,), bindings)) for slot in slots
     )

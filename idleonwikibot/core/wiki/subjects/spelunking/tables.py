@@ -11,7 +11,7 @@ from idleonwikibot.core.wiki.subjects.shared import (
     scaling,
     whole,
 )
-from idleonwikibot.repos.code_facts import code_fact
+from idleonwikibot.facts.world7.spelunking.lore_page_read import LORE_PAGE_READ
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.world7.spelunking.spelunking_amber_repo import (
     SpelunkingAmberRepo,
@@ -23,8 +23,8 @@ from idleonwikibot.repos.world7.spelunking.spelunking_elixir_repo import (
     SpelunkingElixirRepo,
 )
 from idleonwikibot.repos.world7.spelunking.spelunking_haul_repo import SpelunkingHaulRepo
-from idleonwikibot.repos.world7.spelunking.spelunking_page_read_repo import (
-    SpelunkingPageReadRepo,
+from idleonwikibot.repos.world7.spelunking.spelunking_page_read_facts import (
+    SpelunkingPageReadFacts,
 )
 
 
@@ -101,18 +101,18 @@ def spelunking_page_read_rows(source: Source) -> dict[str, Any] | None:
     """The fewest pages a read needs for each count of lore levels, and what raises the count.
 
     ``rows`` holds, per count, the fewest pages that can give it and the fewest
-    that always give at least it (`SpelunkingPageReadRepo`), with no chapter
+    that always give at least it (`SpelunkingPageReadFacts`), with no chapter
     bonus to the levels; ``boostedBy`` names the chapter bonus the rule
     multiplies by, read from the rule itself.
     """
     rows = [
         {"levels": one.levels, "canFrom": one.can_from, "alwaysFrom": one.always_from}
-        for one in source.repo(SpelunkingPageReadRepo).as_list
+        for one in source.repo(SpelunkingPageReadFacts).as_list
     ]
     if not rows:
         return None
-    read = code_fact(source.repo(SpelunkingPageReadRepo), "lore_page_read")
-    found = CHAPTER_BONUS.search(str((read or {}).get("levels_gained", {}).get("expression", "")))
+    read = source.repo(SpelunkingPageReadFacts).fact(LORE_PAGE_READ)
+    found = CHAPTER_BONUS.search(read.levels_gained.expression if read is not None else "")
     boosted = None
     if found:
         chapters = source.repo(SpelunkingChapterRepo).as_list

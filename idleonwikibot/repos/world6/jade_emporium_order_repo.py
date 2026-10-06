@@ -2,16 +2,13 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world6.jade_emporium_prices import JADE_EMPORIUM_PRICES
 from idleonwikibot.models.world6.jade_emporium_slot import JadeEmporiumSlot
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import code_fact
 from idleonwikibot.repos.world6.jade_emporium_upgrade_repo import JadeEmporiumUpgradeRepo
 
 #: The entry of `NinjaInfo` holding the order, one `JadeUpg` row number a place.
 ORDER = 24
-
-#: The record the facts pass writes each place's price under.
-PRICES = "jade_emporium_prices"
 
 
 class JadeEmporiumOrderRepo(Repository[JadeEmporiumSlot]):
@@ -26,6 +23,7 @@ class JadeEmporiumOrderRepo(Repository[JadeEmporiumSlot]):
     # before the facts pass still has the order, and its prices are None.
     sections = ("NinjaInfo",)
     category = "Worlds/6"
+    facts_optional = True
 
     upgrades: JadeEmporiumUpgradeRepo
 
@@ -35,8 +33,8 @@ class JadeEmporiumOrderRepo(Repository[JadeEmporiumSlot]):
             self.version.problem(f"NinjaInfo has no entry {ORDER}")
             return
         rows = self.upgrades.as_list
-        found = code_fact(self, PRICES)
-        prices = list(found.get("prices") or []) if found is not None else []
+        found = self.fact(JADE_EMPORIUM_PRICES)
+        prices = list(found.prices or []) if found is not None else []
         for position, number in enumerate(entries[ORDER]):
             index = int(number)
             name = None

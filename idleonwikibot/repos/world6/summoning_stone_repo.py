@@ -4,13 +4,10 @@ from __future__ import annotations
 
 import re
 
+from idleonwikibot.facts.world6.summoning_stones import SUMMONING_STONES
 from idleonwikibot.models.world6.summoning_stone import SummoningStone
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import code_fact
 from idleonwikibot.repos.world6.summoning_battle_repo import NAME, NO_OPPONENT
-
-#: The record the facts pass writes the stones' choice of opponent under.
-FACT = "summoning_stones"
 
 #: `SummonEnemies`: the opponent ids, and each boss's base damage and HP.
 ENEMY_ID, BOSS_DAMAGE, BOSS_HP = 0, 13, 14
@@ -34,6 +31,7 @@ class SummoningStoneRepo(Repository[SummoningStone]):
 
     sections = ("SummonEnemies", "DeathNoteMobs")
     category = "Worlds/6"
+    facts_optional = True
 
     #: The `SummonEnemies` positions that hold an opponent.
     _fields: set[int]
@@ -49,10 +47,10 @@ class SummoningStoneRepo(Repository[SummoningStone]):
         ids = list(enemies[ENEMY_ID])
         names = list(enemies[NAME])
         self._fields = {at for at, name in enumerate(names) if name != NO_OPPONENT}
-        found = code_fact(self, FACT)
-        first = dict(found.get("first_opponent") or {}) if found is not None else {}
-        offset = found.get("deathnote_offset") if found is not None else None
-        fights = dict(found.get("fights") or {}) if found is not None else {}
+        found = self.fact(SUMMONING_STONES)
+        first = dict(found.first_opponent or {}) if found is not None else {}
+        offset = found.deathnote_offset if found is not None else None
+        fights = dict(found.fights or {}) if found is not None else {}
         boss_first = ids.index(first[BOSS_MODE]) if first.get(BOSS_MODE) in ids else None
         for stone in range(len(enemies[BOSS_HP])):
             try:

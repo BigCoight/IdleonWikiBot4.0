@@ -29,9 +29,10 @@ from typing import Any
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.locate import Definition
 from idleonwikibot.core.logic.dispatch import Branch, scan
+from idleonwikibot.facts.rules import Rules
 
 
 def branch_rule(body: Node, source: bytes, key: str) -> dict[str, Any]:
@@ -100,7 +101,7 @@ def _branch(body: Node, source: bytes, key: str) -> Branch:
     raise FactNotFound(f"no branch {key!r}")
 
 
-def rules_fact(name: str, block: str, keys: tuple[str, ...], about: str) -> Fact:
+def rules_fact(name: str, block: str, keys: tuple[str, ...], about: str) -> Fact[Rules]:
     """A fact holding the branches ``keys`` of ``_customBlock_<block>``.
 
     The record is ``{"block": block, "rules": {key: branch_rule}}``, and a key
@@ -111,4 +112,4 @@ def rules_fact(name: str, block: str, keys: tuple[str, ...], about: str) -> Fact
     def read(body: Node, source: bytes) -> Record:
         return {"block": block, "rules": {key: branch_rule(body, source, key) for key in keys}}
 
-    return Fact(name=name, block=block, about=about, read=read)
+    return Fact(name=name, about=about, at=Block(block), read=read, gives=Rules)

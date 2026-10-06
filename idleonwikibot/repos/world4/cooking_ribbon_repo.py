@@ -4,15 +4,12 @@ from __future__ import annotations
 
 import math
 
+from idleonwikibot.facts.world4.ribbon_rules import RIBBON_RULES
 from idleonwikibot.models.world4.cooking_ribbon import CookingRibbon
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
 from idleonwikibot.repos.misc.equipment_set_repo import EquipmentSetRepo
 from idleonwikibot.repos.world7.jelly_obstruction_repo import JellyObstructionRepo
-
-#: What the record is filed under inside the section.
-FACT = "ribbon_rules"
 
 
 class CookingRibbonRepo(Repository[CookingRibbon]):
@@ -29,8 +26,6 @@ class CookingRibbonRepo(Repository[CookingRibbon]):
 
     A build extracted before the fact existed holds nothing here.
     """
-
-    sections = (FACTS,)
     category = "Worlds/4"
 
     sets: EquipmentSetRepo
@@ -41,27 +36,27 @@ class CookingRibbonRepo(Repository[CookingRibbon]):
 
     def build(self) -> None:
         self.bonus_texts = {}
-        rules = code_fact(self, FACT)
+        rules = self.fact(RIBBON_RULES)
         if rules is None:
             return
-        found = self.sets.get(rules["emperor_set"])
-        obstruction = self.jelly.get(str(rules["jelly"]))
-        if found is None or obstruction is None or len(self.dreams.as_list) <= rules["dream"]:
-            self.version.problem(f"{FACT}: the set, dream or Jelly bonus it names is not held")
+        found = self.sets.get(rules.emperor_set)
+        obstruction = self.jelly.get(str(rules.jelly))
+        if found is None or obstruction is None or len(self.dreams.as_list) <= rules.dream:
+            self.version.problem(f"{RIBBON_RULES.name}: the set, dream or Jelly bonus it names is not held")
             return
         self.bonus_texts = {
             "emperor": str(found.description).replace("_", " "),
-            "equinox": str(self.dreams.as_list[rules["dream"]].reward).replace("_", " "),
+            "equinox": str(self.dreams.as_list[rules.dream].reward).replace("_", " "),
             "jelly": str(obstruction.bonus).replace("_", " "),
         }
-        emperor = float(found.bonus_value) / rules["emperor_share"]
+        emperor = float(found.bonus_value) / rules.emperor_share
         jelly = float(obstruction.bonus_amount)
-        for rank in range(1, rules["max_rank"] + 1):
-            base = math.floor(rules["base"] * rank + rank // rules["pair"]
-                              * (rules["pair_base"] + rules["pair_step"] * (rank // rules["step"])))
-            extra_emperor = rank // rules["emperor_every"] * emperor
-            extra_dream = rank // rules["dream_every"] * 1
-            extra_jelly = rank // rules["jelly_every"] * jelly
+        for rank in range(1, rules.max_rank + 1):
+            base = math.floor(rules.base * rank + rank // rules.pair
+                              * (rules.pair_base + rules.pair_step * (rank // rules.step)))
+            extra_emperor = rank // rules.emperor_every * emperor
+            extra_dream = rank // rules.dream_every * 1
+            extra_jelly = rank // rules.jelly_every * jelly
             self.add(str(rank), CookingRibbon(
                 rank=rank,
                 base=1 + base / 100,

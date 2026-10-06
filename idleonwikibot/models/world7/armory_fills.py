@@ -49,7 +49,7 @@ class ArmoryRankExpRows(Model):
 
 
 class ArmoryFills(Model):
-    """The Armory screen's `$` branches and the constants under them (``core.extract.armory_fills``).
+    """The Armory screen's `$` branches and the constants under them (``facts.world7.armory_fills``).
 
     ``rows`` and ``ranges`` are the upgrade rows the screen fills `$` for, a
     range inclusive. ``rank_exp_rows`` maps a row ``first + i`` of the range

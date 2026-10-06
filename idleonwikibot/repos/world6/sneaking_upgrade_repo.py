@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world6.coral_unlocks import CORAL_UNLOCKS
 from idleonwikibot.models.world6.sneaking_upgrade import SneakingUpgrade
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import code_fact
 
 #: The record the facts pass writes the Coral Reef's gate under.
-CORAL_UNLOCKS = "coral_ninja_unlocks"
 
 
 class SneakingUpgradeRepo(Repository[SneakingUpgrade]):
@@ -21,10 +20,11 @@ class SneakingUpgradeRepo(Repository[SneakingUpgrade]):
 
     sections = ("NinjaUpg",)
     category = "Worlds/6"
+    facts_optional = True
 
     def build(self) -> None:
-        gate = code_fact(self, CORAL_UNLOCKS)
-        first_row = int(gate["first_row"]) if gate is not None else None
+        gate = self.fact(CORAL_UNLOCKS)
+        first_row = int(gate.first_row) if gate is not None else None
         for index, raw in enumerate(self.section()):
             required = (
                 index - first_row + 1

@@ -36,7 +36,7 @@ def all_repositories() -> tuple[type[Repository[Any]], ...]:
     found: dict[str, type[Repository[Any]]] = {}
 
     for info in pkgutil.walk_packages(repos.__path__, prefix=f"{repos.__name__}."):
-        if info.name.endswith((".base", ".registry", ".version", ".overrides")):
+        if info.name.endswith((".base", ".registry", ".version", ".overrides", ".published")):
             continue
         module = importlib.import_module(info.name)
         for _, obj in inspect.getmembers(module, inspect.isclass):
@@ -47,6 +47,18 @@ def all_repositories() -> tuple[type[Repository[Any]], ...]:
                 and obj.__module__ == info.name
             ):
                 found[obj.__name__] = obj
+
+    # Imported here: a fact module may name a repository's model, and the
+    # facts are walked only once every written repository is in.
+    from idleonwikibot.facts.registry import all_facts
+    from idleonwikibot.repos.published import published_repositories
+
+    for made in published_repositories(all_facts()):
+        if made.__name__ in found:
+            raise TypeError(
+                f"{made.__name__} is both written in repos/ and published by a fact"
+            )
+        found[made.__name__] = made
 
     return tuple(
         sorted(found.values(), key=lambda r: (r.category, r.__name__))

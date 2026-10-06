@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.facts.rules import GameRule, RuleRefused
+from idleonwikibot.facts.world7.table_rules import DIVINITY_RULES
 from idleonwikibot.models.world5.divinity_offering_cost import DivinityOfferingCost
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS
-from idleonwikibot.repos.code_rules import GameRule, RuleRefused, game_rules
 from idleonwikibot.repos.server.server_var_repo import VARS, ServerVarRepo
 
-FACT, COST, ODDS = "divinity_rules", "OfferingCost", "OfferingOdds"
+COST, ODDS = "OfferingCost", "OfferingOdds"
 
 #: The server variable the cost reads past the second divine.
 SERVER_VAR = "DivCostAfter3"
@@ -36,13 +36,13 @@ class DivinityOfferingCostRepo(Repository[DivinityOfferingCost]):
     server holds no such variable has none past the second divine, and says so.
     """
 
-    sections = (FACTS, VARS)
+    sections = (VARS,)
     category = "Worlds/5"
 
     server: ServerVarRepo
 
     def build(self) -> None:
-        rules = game_rules(self, FACT)
+        rules = self.rules(DIVINITY_RULES)
         if rules is None:
             return
         after = self.server.get(SERVER_VAR)
@@ -60,7 +60,7 @@ class DivinityOfferingCostRepo(Repository[DivinityOfferingCost]):
                     for tier in TIERS
                 ]
             except RuleRefused as error:
-                self.version.problem(f"{FACT}: {error}")
+                self.version.problem(f"{DIVINITY_RULES.name}: {error}")
                 return
             row = DivinityOfferingCost(divines_pleased=pleased, odds=odds, costs=costs)
             self.add(str(pleased), row)

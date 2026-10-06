@@ -5,14 +5,14 @@ calculator.
 
 The bonuses come in the Tome page's three groups:
 
-- **pages** (`TomeRulesRepo`, `TomeBonusRepo`): each of ``Summoning("TomeBonus")``'s
+- **pages** (`TomeRulesFacts`, `TomeBonusRepo`): each of ``Summoning("TomeBonus")``'s
   formula bonuses, with the text the Tome screen draws, its rule's numbers,
   what it needs (an account slot, an event-shop upgrade, named by the shop),
   and, for a multiplier, the bonus it sits beside;
 - **bubbles** (`AlchemyBubbleRepo`): the bubbles whose value is a Tome bonus
   (by the rule's bonus keys), then every other bubble whose text counts Tome
   Completion Points, with its curve;
-- **epilogue** (`TomeEpilogueBonusRepo`, `TomeRulesRepo`): each bonus, its most
+- **epilogue** (`TomeEpilogueBonusRepo`, `TomeRulesFacts`): each bonus, its most
   and the points it counts from, in the epilogue rule's shape.
 """
 
@@ -33,7 +33,7 @@ from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.misc.event_shop_upgrade_repo import EventShopUpgradeRepo
 from idleonwikibot.repos.misc.tome_bonus_repo import TomeBonusRepo
 from idleonwikibot.repos.misc.tome_line_repo import TomeLineRepo
-from idleonwikibot.repos.misc.tome_rules_repo import TomeRulesRepo
+from idleonwikibot.repos.misc.tome_rules_facts import TomeRulesFacts
 from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
 from idleonwikibot.repos.world7.tome_epilogue_bonus_repo import TomeEpilogueBonusRepo
 
@@ -119,7 +119,7 @@ def said(text: object) -> str:
 
 def tome_bonuses(source: Source) -> dict[str, list[dict[str, Any]]]:
     """The Tome's bonuses, in its three groups."""
-    rules = source.repo(TomeRulesRepo).by_key.get("tome")
+    rules = source.repo(TomeRulesFacts).by_key.get("tome")
     if rules is None:
         return {}
     texts = [str(one.bonus) for one in source.repo(TomeBonusRepo).as_list]

@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.core.extract import early_output
 from idleonwikibot.core.extract.early_output import is_early, normalise
-from idleonwikibot.core.extract.event_boxes import read_event_boxes
 from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.facts.misc.event_boxes import read_event_boxes
 
 #: Enough setReserved writes to mark a bundle as early output.
 MARK = 'null!=d.Z?q.setReserved("Z",1):q.h.Z=1;' * early_output.EARLY_AT_LEAST

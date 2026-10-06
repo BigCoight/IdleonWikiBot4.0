@@ -1,0 +1,138 @@
+"""One leaf of a random roll -- an outcome and its conditions -- as
+:mod:`core.extract.rolls` reads it.
+
+Shared by every fact that reads a box, a pack or an item's use through that
+module. A field one kind of roll never writes is absent from its records and
+``None`` here: ``times`` and ``slot`` belong to an item's use, ``spawn_count``
+to a roll that spawns monsters.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+from pydantic import Field
+
+from idleonwikibot.models.base import Model
+
+
+class ItemFamily(Model):
+    """An item drawn from a numbered family (``"CardsA" + randomInt(0, 15)``),
+    or one the code computes, kept as its text under ``computed``."""
+
+    family: str | None = None
+    low: int | float | None = None
+    high: int | float | None = None
+    #: Members the code excludes from the family.
+    excepted: list[str] | None = Field(default=None, alias="except")
+    computed: str | None = None
+
+
+class RolledNumber(Model):
+    """A number drawn between two literals, or one the code computes."""
+
+    random: str | None = None
+    low: int | float | None = None
+    high: int | float | None = None
+    computed: str | None = None
+
+
+class Draw(Model):
+    """The draw a range is taken on: the call, its bounds, and where it is made."""
+
+    random: str
+    low: int | float
+    high: int | float
+    at: int
+
+
+class DrawRange(Model):
+    """``start <= draw < below`` on one draw; ``below`` is None where unbounded."""
+
+    draw: Draw
+    start: int | float | None = Field(alias="from")
+    below: int | float | None
+
+
+class AccountSetting(Model):
+    """An account slot the outcome sets."""
+
+    slot: int
+    value: int | float
+
+
+class AccountTest(Model):
+    """A state test on an account slot, as a comparison with a literal."""
+
+    slot: int
+    comparison: str
+    value: int | float
+
+
+class RollLeaf(Model):
+    """One outcome: what it hands out, and the conditions on the path to it."""
+
+    item: str | ItemFamily | None
+    monster: str | None
+    spawns: bool
+    quantity: int | float | RolledNumber | None
+    ranges: list[DrawRange]
+    #: Second rolls on the path, as the code's text.
+    picks: list[str]
+    #: State tests on the path, as the code's text.
+    states: list[str]
+    #: None where a state test leaves the chance unconditional on nothing.
+    chance: float | None
+    effects: list[Any]
+    account_settings: list[AccountSetting] | None = None
+    account_tests: list[AccountTest] | None = None
+    #: An item's use: how many times its drops run.
+    times: int | RolledNumber | None = None
+    #: An item's use: the account slot it raises.
+    slot: int | None = None
+    spawn_count: int | RolledNumber | None = None
+
+
+def outcome_fields(leaf: RollLeaf) -> dict[str, Any]:
+    """A leaf as :class:`models.misc.roll_outcome.RollOutcome`'s fields, less the index."""
+    fields: dict[str, Any] = {
+        "monster": leaf.monster,
+        "spawns": bool(leaf.spawns),
+        "chance": leaf.chance,
+        "picks": list(leaf.picks),
+        "states": list(leaf.states),
+        "grants": list(leaf.effects),
+        "account_tests": [one.model_dump() for one in leaf.account_tests or []],
+        "account_settings": [one.model_dump() for one in leaf.account_settings or []],
+        "ranges": [
+            {
+                "draw_low": span.draw.low,
+                "draw_high": span.draw.high,
+                "whole": span.draw.random == "randomInt",
+                "start": span.start,
+                "stop": span.below,
+            }
+            for span in leaf.ranges
+        ],
+    }
+    item = leaf.item
+    if isinstance(item, str):
+        fields["item"] = item
+    elif isinstance(item, ItemFamily) and item.family is not None:
+        fields["family"] = item.family
+        fields["family_low"] = item.low
+        fields["family_high"] = item.high
+        fields["family_except"] = list(item.excepted or [])
+    elif isinstance(item, ItemFamily) and item.computed is not None:
+        fields["item_computed"] = item.computed
+    if isinstance(leaf.spawn_count, int | float) and not isinstance(leaf.spawn_count, bool):
+        fields["spawn_count"] = leaf.spawn_count
+    quantity = leaf.quantity
+    if isinstance(quantity, int | float) and not isinstance(quantity, bool):
+        fields["quantity"] = quantity
+    elif isinstance(quantity, RolledNumber) and quantity.random is not None:
+        fields["quantity_low"] = quantity.low
+        fields["quantity_high"] = quantity.high
+    elif isinstance(quantity, RolledNumber) and quantity.computed is not None:
+        fields["quantity_computed"] = quantity.computed
+    return fields

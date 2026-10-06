@@ -14,9 +14,9 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
-from idleonwikibot.core.extract.sushi_upgrade_fills import _read
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import sushi_station
+from idleonwikibot.facts.world7.sushi_upgrade_fills import _read
 from idleonwikibot.models.common.level_curve import LevelCurve, fit_level_curve
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world7.sushi_knowledge_bonus_repo import SushiKnowledgeBonusRepo
@@ -122,21 +122,10 @@ class TestTheBubbleScreensDollar:
     )
 
     def test_a_string_is_kept_and_an_expression_reads_the_player(self) -> None:
-        from idleonwikibot.core.extract.alchemy_bubble_fills import _read as read_bubbles
+        from idleonwikibot.facts.world2.alchemy_bubble_fills import _read as read_bubbles
 
         assert read_bubbles(self.SCREEN) == {
             "literals": {"0:7": "Pickaxes and Fishing Rods."}, "from_save": ["0:5"]}
-
-
-def test_every_fact_has_its_own_name() -> None:
-    # Two facts under one name write one record over the other in
-    # _customblocks.json, and the repository reading the first then fails on
-    # the second's shape.
-    from collections import Counter
-
-    from idleonwikibot.core.extract.facts_pass import FACTS
-
-    assert [name for name, n in Counter(one.name for one in FACTS).items() if n > 1] == []
 
 
 def test_build_122_gives_every_compass_upgrade_its_curve(extracted: Callable[[str], Version]) -> None:
@@ -195,7 +184,7 @@ def test_build_122_fits_the_fountains_own_share(extracted: Callable[[str], Versi
 
 
 def test_the_guild_screen_reads_its_marks_and_second_lines() -> None:
-    from idleonwikibot.core.extract.guild_bonus_screen import _read
+    from idleonwikibot.facts.misc.guild_bonus_screen import _read
 
     code = (
         'y.replace(this._DummyText,"}",""+w._customBlock_FormatBonuses(100-x._customBlock_ArbitraryCode5Inputs(a,b,c)),'
@@ -211,7 +200,7 @@ def test_the_guild_screen_reads_its_marks_and_second_lines() -> None:
 
 
 def test_the_justice_endings_are_the_judges_two_lines() -> None:
-    from idleonwikibot.core.extract.justice_endings import _read
+    from idleonwikibot.facts.world5.hole.justice_endings import _read
 
     code = ('hasOwnProperty.call(e._GenINFO[143].h,"NoRewards!")?e._GenINFO[75]="So_uh..._next_time...":'
             'e._GenINFO[75]="Well_that_was_stressful!"')
@@ -220,7 +209,7 @@ def test_the_justice_endings_are_the_judges_two_lines() -> None:
 
 def test_build_122_basic_cogs_reach_one_more_body_per_tier(extracted: Callable[[str], Version]) -> None:
     from idleonwikibot.repos.world3.basic_cog_repo import (
-        BasicCogBodyRepo,
+        BasicCogBodyFacts,
         BasicCogTierRepo,
     )
 
@@ -229,13 +218,13 @@ def test_build_122_basic_cogs_reach_one_more_body_per_tier(extracted: Callable[[
     # Nooby from the start; Decent at 15, Superb at 40, Ulti at 70; one more body each.
     assert [(one.name, one.from_level, one.most) for one in tiers] == [
         ("Nooby", None, 1), ("Decent", 15, 2), ("Superb", 40, 3), ("Ulti", 70, 4)]
-    bodies = source.repo(BasicCogBodyRepo).as_list
+    bodies = source.repo(BasicCogBodyFacts).as_list
     assert [one.code for one in bodies][:2] == ["A00", "A0"]
     assert {one.code: one.name for one in bodies}["B4"] == "Penta"
 
 
 def test_the_jar_collectibles_first_page_holds_the_rolls_shorter_list() -> None:
-    from idleonwikibot.core.extract.jar_collectible_pages import _read
+    from idleonwikibot.facts.world5.hole.jar_collectible_pages import _read
 
     code = ('"JarExtraUI",2,0))for(i=0;40>i;)s=i++,0==a.engine.getGameAttribute("Holes")[24][s]'
             '&&this._DL1.push(s);else for(i=0;16>i;)')
@@ -243,7 +232,7 @@ def test_the_jar_collectibles_first_page_holds_the_rolls_shorter_list() -> None:
 
 
 def test_the_lamps_curved_wish_costs_are_read_with_their_limit() -> None:
-    from idleonwikibot.core.extract.lamp_wish_costs import _read
+    from idleonwikibot.facts.world5.hole.lamp_wish_costs import _read
 
     level = 'c.asNumber(a.engine.getGameAttribute("Holes")[21][0|t])'
     code = (f'"LampWishCost"==e)return 0==t?11>{level}?Math.floor(1+(2*{level}+Math.pow({level},2))):999999'
@@ -255,7 +244,7 @@ def test_the_lamps_curved_wish_costs_are_read_with_their_limit() -> None:
 
 
 def test_a_bravery_foe_past_the_list_is_named_by_the_games_text() -> None:
-    from idleonwikibot.core.extract.bravery_overflow_name import _read
+    from idleonwikibot.facts.world5.hole.bravery_overflow_name import _read
 
     counter = 'c.asNumber(n.__cast(a.engine.getGameAttribute("PixelHelperActor")[25].behaviors.getBehavior("ActorEvents_670"),Ea)._GenINFO[76])'
     code = (f'if("Bravery_EnemyName"==e)return {counter}<a.engine.getGameAttribute("CustomLists").h.HolesInfo[33].length?'
@@ -264,7 +253,7 @@ def test_a_bravery_foe_past_the_list_is_named_by_the_games_text() -> None:
 
 
 def test_a_monument_reward_first_appears_where_the_highest_roll_reaches_it() -> None:
-    from idleonwikibot.core.extract.monument_reward_waves import _read
+    from idleonwikibot.facts.world5.hole.monument_reward_waves import _read
 
     w = "c.asNumber(this._GenINFO[{}])"
     def roll(slot: int, counter: int, body: str) -> str:
@@ -315,7 +304,7 @@ def test_a_joined_text_is_cut_into_its_pieces_and_a_level_entry_is_read() -> Non
 
 
 def test_the_amplifiers_effects_are_formulas_of_their_level() -> None:
-    from idleonwikibot.core.extract.amp_debuffs import _read
+    from idleonwikibot.facts.world5.hole.amp_debuffs import _read
 
     level = 'c.asNumber(a.engine.getGameAttribute("Holes")[12][{}])'
     code = ('"AmpDebuff"==e)return 0==t?(5e3+800*' + level.format(0) + ')*Math.pow(1.25,' + level.format(0) + '):1==t?5*'

@@ -379,7 +379,7 @@ sample = 21
 reason = "chip cost"
 
 [[route]]
-repository = "AnvilPointCostRepo"
+repository = "AnvilPointCostFacts"
 verdict = "Use"
 fields = "item"
 sample = 26
@@ -435,14 +435,14 @@ sample = 119
 reason = "what opening the box gives; read through TimelySourceRepo"
 
 [[route]]
-repository = "EventBoxRepo"
+repository = "EventBoxFacts"
 verdict = "Source"
 fields = "item"
 sample = 119
 reason = "one leaf of what opening the box gives; folded by EventBoxTableRepo"
 
 [[route]]
-repository = "EventMinigamePrizeRepo"
+repository = "EventMinigamePrizeFacts"
 verdict = "Source"
 fields = "items[].item"
 sample = 14
@@ -463,7 +463,7 @@ sample = 244
 reason = "opening the pack rolls this card on one of its pulls; chance is a new account's odds per pack (1.22)"
 
 [[route]]
-repository = "AlchemyShopRewardRepo"
+repository = "AlchemyShopRewardFacts"
 verdict = "Source"
 fields = "steps.items, item"
 sample = 58
@@ -484,7 +484,7 @@ sample = 22
 reason = "a launched Arcade ball wins the reward that hands this item over, at per_launch (1.22)"
 
 [[route]]
-repository = "CrossoverRewardRepo"
+repository = "CrossoverRewardFacts"
 verdict = "Source"
 fields = "drops.item"
 sample = 11
@@ -533,7 +533,7 @@ sample = 4
 reason = "the kill branch drops the running event's box, and each token once, while the event is on (Event_BoxDrop, 1.22)"
 
 [[route]]
-repository = "DungeonKillRepo"
+repository = "DungeonKillFacts"
 verdict = "Source"
 fields = "items"
 sample = 21

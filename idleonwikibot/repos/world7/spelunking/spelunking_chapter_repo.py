@@ -3,20 +3,18 @@
 from __future__ import annotations
 
 import math
-from collections.abc import Mapping
-from typing import Any
 
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
+from idleonwikibot.facts.world7.spelunking.lore_page_read import (
+    LORE_PAGE_READ,
+    LorePageReadRecord,
+)
 from idleonwikibot.models.world7.spelunking.chapter import (
     SpelunkingChapter,
     SpelunkingChapterBonus,
 )
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import code_fact
 from idleonwikibot.repos.overrides import load
-
-#: The record of ``_customblocks`` holding how a stack is read.
-READ_FACT = "lore_page_read"
 
 #: The column :attr:`SpelunkingChapterBonus.required_pages` reads, which the
 #: game's read must compare a stack with.
@@ -35,7 +33,7 @@ class SpelunkingChapterRepo(Repository[SpelunkingChapter]):
     under the name of the one before it.
 
     **A read raises one bonus, and its chance depends on the stack.** The read
-    (``core.extract.lore_page_read``) tries the bonuses last first, each with
+    (``facts.world7.spelunking.lore_page_read``) tries the bonuses last first, each with
     its own chance and only where the stack holds that bonus's page count, and
     takes the first bonus whenever it gets that far. So a bonus is likelier
     from a stack too small to try the ones after it; the chances are worked
@@ -45,14 +43,15 @@ class SpelunkingChapterRepo(Repository[SpelunkingChapter]):
 
     sections = ("SpelunkChapters",)
     category = "Worlds/7"
+    facts_optional = True
 
     def build(self) -> None:
         groups = self.section()
         names = load("spelunking_chapters").get("chapter", [])
-        read = code_fact(self, READ_FACT)
-        if read is not None and int(read["pages_column"]) != PAGES_COLUMN:
+        read = self.fact(LORE_PAGE_READ)
+        if read is not None and int(read.pages_column) != PAGES_COLUMN:
             self.version.problem(
-                f"{READ_FACT} compares a stack with column {read['pages_column']}, "
+                f"{LORE_PAGE_READ.name} compares a stack with column {read.pages_column}, "
                 f"not the {PAGES_COLUMN} `required_pages` reads"
             )
             read = None
@@ -81,7 +80,7 @@ class SpelunkingChapterRepo(Repository[SpelunkingChapter]):
                 try:
                     chapter = _with_reads(chapter, read)
                 except RuleRefused as error:
-                    self.version.problem(f"{READ_FACT}, chapter {index}: {error}")
+                    self.version.problem(f"{LORE_PAGE_READ.name}, chapter {index}: {error}")
             self.add(str(names[index]["name"]), chapter)
 
     def is_placeholder(self, key: str, value: SpelunkingChapter) -> bool:
@@ -96,7 +95,7 @@ class SpelunkingChapterRepo(Repository[SpelunkingChapter]):
         return False
 
 
-def _with_reads(chapter: SpelunkingChapter, read: Mapping[str, Any]) -> SpelunkingChapter:
+def _with_reads(chapter: SpelunkingChapter, read: LorePageReadRecord) -> SpelunkingChapter:
     """``chapter`` with each bonus's try chance, least pages and chances by stack.
 
     Raises:
@@ -104,13 +103,13 @@ def _with_reads(chapter: SpelunkingChapter, read: Mapping[str, Any]) -> Spelunki
             reach the fallback bonus.
     """
     count = len(chapter.bonuses)
-    fallback = int(read["fallback_bonus"])
-    least_stack = math.ceil(float(read["refused_below"]))
-    rule = read["try_chance"]
+    fallback = int(read.fallback_bonus)
+    least_stack = math.ceil(float(read.refused_below))
+    rule = read.try_chance
     tries: list[tuple[int, float]] = []
     for attempt in range(count):
-        bonus = count - (attempt + int(read["tried_from_end"]))
-        chance = float(run_rule(str(rule["expression"]), (str(rule["input"]),), (attempt,), {}))
+        bonus = count - (attempt + int(read.tried_from_end))
+        chance = float(run_rule(str(rule.expression), (str(rule.input_),), (attempt,), {}))
         tries.append((bonus, chance))
     if fallback not in {bonus for bonus, _ in tries}:
         raise RuleRefused(f"the tries never reach bonus {fallback}")

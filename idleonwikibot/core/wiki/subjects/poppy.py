@@ -9,7 +9,7 @@ first upgrade ``(1 + L) × cost × growth^L``; the Tar Pit's ``RooCost_T``,
 ``L + cost × growth^L``.
 
 `PoppyBonusRepo` holds the bonuses the Bonuses upgrade grants in turn, each with its
-amount per turn; `MegaRewardRepo` the Megafish the final reset gives, the
+amount per turn; `MegaRewardFacts` the Megafish the final reset gives, the
 last with what its `{` is when first given and how much each reset after adds.
 """
 
@@ -22,7 +22,7 @@ from idleonwikibot.core.wiki.cost_formula import check, geometric, number
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
-from idleonwikibot.repos.world7.mega_reward_repo import MegaRewardRepo
+from idleonwikibot.repos.world7.mega_reward_facts import MegaRewardFacts
 from idleonwikibot.repos.world7.poppy_bonus_repo import PoppyBonusRepo
 from idleonwikibot.repos.world7.poppy_upgrade_repo import PoppyUpgradeRepo
 
@@ -72,7 +72,7 @@ def megas(source: Source) -> list[dict[str, object]]:
             "repeatFirst": one.repeat_first,
             "repeatStep": one.repeat_step,
         }
-        for one in source.repo(MegaRewardRepo).as_list
+        for one in source.repo(MegaRewardFacts).as_list
         if one.owner == "poppy"
     ]
 

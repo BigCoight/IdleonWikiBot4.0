@@ -459,7 +459,7 @@ Shared input is the weakest signal here, and this is the measurement of how weak
 | --- | --- | ---: |
 | `HolesInfo` | `BellBonusRepo`, `BellMethodRepo`, `BolaiaStudyRepo`, `BraveryEnemyRepo`, `BraveryLineRepo`, `CosmoUpgradeRepo`, `DenAmplifierRepo`, `GambitBonusRepo`, `HarpStringRepo`, `HoleBuildingRepo`, `HoleMeasurementRepo`, `JarCollectibleRepo`, `JarTypeRepo`, `JusticeCaseRepo`, `MonumentRewardRepo`, `MonumentUnlockRepo`, `WellSedimentRepo` | 0 |
 | `Spelunky` | `BigFishBonusRepo`, `BubbaBonusRepo`, `BubbaGiftRepo`, `ClamworksPromotionRepo`, `ClamworksUpgradeRepo`, `CoralKidUpgradeRepo`, `CoralReefFishRepo`, `DancingCoralUpgradeRepo`, `GamingPaletteTipRepo`, `SpelunkingElixirRepo`, `SpelunkingHaulRepo`, `SpelunkingTunnelRepo`, `TextMarkReadoutRepo`, `TomeEpilogueBonusRepo` | 0 |
-| `_customblocks` | `AnvilPointCostRepo`, `CardPackRepo`, `CompanionLegacyOddsRepo`, `CompanionOddsRepo`, `CrossoverRewardRepo`, `DailyDigRepo`, `EventBoxDropRepo`, `EventBoxRepo`, `EventMinigamePrizeRepo`, `EventShopLineupRepo`, `ItemUseOutcomeRepo`, `RiftConstructMasteryRepo`, `RiftSkillMasteryRepo`, `RunningEventRepo` | 0 |
+| `_customblocks` | `AnvilPointCostRepo`, `CardPackRepo`, `CompanionLegacyOddsFacts`, `CompanionOddsRepo`, `CrossoverRewardRepo`, `DailyDigRepo`, `EventBoxDropRepo`, `EventBoxRepo`, `EventMinigamePrizeRepo`, `EventShopLineupRepo`, `ItemUseOutcomeRepo`, `RiftConstructMasteryRepo`, `RiftSkillMasteryRepo`, `RunningEventRepo` | 0 |
 | `NinjaInfo` | `BallotBonusRepo`, `EventShopUpgradeRepo`, `FarmingLandRankUpgradeRepo`, `LabBonusRepo`, `MeritocracyBonusRepo`, `SneakingFloorRepo`, `SneakingTwinRepo`, `TextMarkReadoutRepo`, `TomeBonusRepo`, `TomeLineRepo` | 0 |
 | `Research` | `ArmoryUpgradeRepo`, `ButtonTaskRepo`, `FarmingStickerRepo`, `MineheadOpponentRepo`, `ResearchPostyNoteRepo`, `ResearchShapeRepo`, `SushiRepo`, `SushiStationUpgradeRepo`, `TextMarkReadoutRepo` | 0 |
 | `Owlz` | `OrionBonusRepo`, `OrionFeatherRepo`, `OrionUpgradeRepo`, `PoppyBonusRepo`, `PoppyUpgradeRepo`, `TextMarkReadoutRepo` | 0 |
@@ -602,7 +602,7 @@ Shared input is the weakest signal here, and this is the measurement of how weak
 | `ClamworksUpgradeRepo` | 9 | position | 76 |
 | `ColosseumRepo` | 6 | name | 0 |
 | `CompanionBundleRepo` | 19 | position | 5 |
-| `CompanionLegacyOddsRepo` | 1 | name | 0 |
+| `CompanionLegacyOddsFacts` | 1 | name | 0 |
 | `CompanionOddsRepo` | 4 | position | 73 |
 | `CompanionPoolRepo` | 5 | position | 74 |
 | `CompanionRepo` | 174 | name | 4 |

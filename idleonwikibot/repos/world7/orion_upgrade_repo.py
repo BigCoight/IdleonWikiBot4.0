@@ -8,9 +8,9 @@ about where the boundary is.
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world7.orion_fills import ORION_FILLS
 from idleonwikibot.models.world7.owl_upgrade import OrionUpgrade, reworked
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.world7.orion_fills_repo import OrionFillsRepo
 
 #: Where Orion's upgrades end and Poppy's begin.
 POPPY_STARTS_AT = 9
@@ -18,16 +18,15 @@ POPPY_STARTS_AT = 9
 
 class OrionUpgradeRepo(Repository[OrionUpgrade]):
     """`Owlz` rows 0-8, keyed by position, each with the `}` its text is filled
-    with from `OrionFillsRepo`."""
+    with from `OrionFillsFacts`."""
 
     sections = ("Owlz",)
+    columns_from = "Owlz"
     category = "Worlds/7"
 
-    fills: OrionFillsRepo
-
     def build(self) -> None:
-        facts = self.fills.as_list
-        per_level = list(facts[0].per_level) if facts else []
+        fills = self.fact(ORION_FILLS)
+        per_level = list(fills.per_level) if fills else []
         rows = self.section()[:POPPY_STARTS_AT]
         if per_level and len(per_level) != len(rows):
             self.version.problem(

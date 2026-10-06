@@ -7,7 +7,7 @@ from idleonwikibot.models.types import Numeric
 
 
 class OrionFills(Model):
-    """Constants of Orion's screen (``core.extract.orion_fills``).
+    """Constants of Orion's screen (``facts.world7.orion_fills``).
 
     Upgrade ``i``'s ``}`` is ``per_level[i]`` per level; its ``@`` a discount of
     ``discount_per_level`` per level; ``{`` the restart multiplier,

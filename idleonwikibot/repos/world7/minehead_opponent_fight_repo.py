@@ -4,14 +4,14 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.facts.rules import RuleRefused
+from idleonwikibot.facts.world7.table_rules import MINEHEAD_OPPONENT_RULES
 from idleonwikibot.models.world7.minehead_opponent_fight import MineheadOpponentFight
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS
-from idleonwikibot.repos.code_rules import RuleRefused, game_rules
 from idleonwikibot.repos.server.server_var_repo import VARS, ServerVarRepo
 from idleonwikibot.repos.world7.minehead_opponent_repo import MineheadOpponentRepo
 
-FACT, HIT_POINTS, DEPTH_CHARGES = "minehead_opponent_rules", "MaxHP_Opp", "Mines_Opp"
+HIT_POINTS, DEPTH_CHARGES = "MaxHP_Opp", "Mines_Opp"
 
 #: The server variable the hit points read.
 SERVER_VAR = "A_MineHP"
@@ -32,14 +32,14 @@ class MineheadOpponentFightRepo(Repository[MineheadOpponentFight]):
     no rows, and says so.
     """
 
-    sections = (FACTS, VARS)
+    sections = (VARS,)
     category = "Worlds/7"
 
     server: ServerVarRepo
     opponents: MineheadOpponentRepo
 
     def build(self) -> None:
-        rules = game_rules(self, FACT)
+        rules = self.rules(MINEHEAD_OPPONENT_RULES)
         if rules is None:
             return
         growth = self.server.get(SERVER_VAR)
@@ -56,6 +56,6 @@ class MineheadOpponentFightRepo(Repository[MineheadOpponentFight]):
                     depth_charges=round(rules[DEPTH_CHARGES].run(at, 0, bindings=NEW_ACCOUNT)),
                 )
             except (RuleRefused, ValueError) as error:
-                self.version.problem(f"{FACT} {at}: {error}")
+                self.version.problem(f"{MINEHEAD_OPPONENT_RULES.name} {at}: {error}")
                 continue
             self.add(str(at), row)

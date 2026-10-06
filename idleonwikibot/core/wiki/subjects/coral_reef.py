@@ -2,12 +2,12 @@
 
 - **Fish** (`CoralReefFishRepo`, `MapNameRepo`): each reef fish, the POW it
   needs (a mantissa and a power of ten in the game) and the map its cage is on.
-- **Coral Kid** (`CoralKidUpgradeRepo`, `CoralRulesRepo`): each upgrade's text,
+- **Coral Kid** (`CoralKidUpgradeRepo`, `CoralRulesFacts`): each upgrade's text,
   and from the game's code its cost, cost growth, bonus curve and unlock.
-- **Dancing Coral** (`DancingCoralUpgradeRepo`, `CoralRulesRepo`): each coral's cost,
+- **Dancing Coral** (`DancingCoralUpgradeRepo`, `CoralRulesFacts`): each coral's cost,
   bonus text, amount per level, the shrine it raises and by how many levels,
   and the shrine level its bonus counts from.
-- **Corals** (`CoralReefUpgradeRepo`, `CoralReefFillRepo`): each reef coral's text,
+- **Corals** (`CoralReefUpgradeRepo`, `CoralReefFillFacts`): each reef coral's text,
   most levels, base cost and cost growth (a level costs ``base * growth^level``,
   ``ReefCost``), each mark's amount per level where the screen fills it so, and
   ``fills``: each mark as a curve of the coral's level, the coral's own share
@@ -32,15 +32,16 @@ from idleonwikibot.core.wiki.subjects.shared import (
     curve,
     fitted_curve,
 )
+from idleonwikibot.facts.world7.coral_rules import CORAL_RULES
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world7.coral_rules import CoralRules
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
 from idleonwikibot.repos.world7.coral_kid_upgrade_repo import CoralKidUpgradeRepo
-from idleonwikibot.repos.world7.coral_reef_fill_repo import CoralReefFillRepo
+from idleonwikibot.repos.world7.coral_reef_fill_facts import CoralReefFillFacts
 from idleonwikibot.repos.world7.coral_reef_fish_repo import CoralReefFishRepo
 from idleonwikibot.repos.world7.coral_reef_upgrade_repo import CoralReefUpgradeRepo
-from idleonwikibot.repos.world7.coral_rules_repo import CoralRulesRepo
 from idleonwikibot.repos.world7.dancing_coral_upgrade_repo import DancingCoralUpgradeRepo
 from idleonwikibot.repos.world7.tome_epilogue_bonus_repo import TomeEpilogueBonusRepo
 
@@ -92,7 +93,7 @@ def _with_cost(row: dict[str, Any]) -> dict[str, Any]:
 
 
 def _corals(source: Source) -> list[dict[str, Any]]:
-    fills = source.repo(CoralReefFillRepo).as_list
+    fills = source.repo(CoralReefFillFacts).as_list
     out = []
     for at, one in enumerate(source.repo(CoralReefUpgradeRepo).as_list):
         text = said(one.desc)
@@ -119,7 +120,7 @@ def _corals(source: Source) -> list[dict[str, Any]]:
 
 def coral_reef_data(source: Source, version: str) -> DataPage:
     """The reef's fish and corals, Coral Kid's upgrades and the Dancing Corals."""
-    rules = source.repo(CoralRulesRepo).by_key.get("coral")
+    rules = source.repo(published(CORAL_RULES)).row()
     maps = source.repo(MapNameRepo).as_list
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},

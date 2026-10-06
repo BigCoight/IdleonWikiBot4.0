@@ -23,7 +23,7 @@ class DailyDigDrop(Model):
 class DailyDigKind(Model):
     """What one kind of Daily Dig treasure pays.
 
-    Read off the dig's code (``core.extract.daily_dig``). The server string
+    Read off the dig's code (``facts.misc.daily_dig``). The server string
     ``EventFun`` names the day's treasure; field :attr:`kind_field` is its kind,
     and a kind's payout reads the other fields, written ``EventFun[n]`` (field 5
     is the amount in every archived build). The day's values are the server's.

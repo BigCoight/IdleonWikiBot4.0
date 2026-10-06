@@ -777,7 +777,7 @@ evidence = "GamingStatType(\"PaletteBonus\", t) totals CustomLists.GamingPalette
 call = "GamingStatType"
 dispatch = "MSA_Bonus"
 key = 1
-repository = "MsaBonusRepo"
+repository = "MsaBonusFacts"
 match = "index"
 evidence = "GamingStatType(\"MSA_Bonus\", t): bonus t, gated on its superbit (bonus 0 on superbit 7)."
 
@@ -919,7 +919,7 @@ evidence = "Ninja(\"GemstoneBonus\", t): CustomMaps.NjEQ[\"NjGem\"+t][3] by Opti
 call = "RiftStuff"
 prefix = "RiftSkillBonus,"
 key = [-1, 1]
-repository = "RiftSkillMasteryRepo"
+repository = "RiftSkillMasteryFacts"
 match = "#key"
 text = "bonus"
 evidence = "RiftStuff(\"RiftSkillBonus,0\", 1) in Mining Efficiency: skill 0 (Mining), line 1, \"+10% MINING EFFICIENCY\"."

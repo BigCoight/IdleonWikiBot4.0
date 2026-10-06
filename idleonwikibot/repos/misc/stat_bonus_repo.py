@@ -14,6 +14,7 @@ from idleonwikibot.core.bonuses.places import (
 )
 from idleonwikibot.core.bonuses.resolve import POSITION, Resolver, Row, Rows, bonus_terms
 from idleonwikibot.core.bonuses.terms import Formulas, Term, rule_code
+from idleonwikibot.facts.misc.stat_formulas import STAT_FORMULAS
 from idleonwikibot.models.misc.stat_bonus import (
     StatBonus,
     StatBonusGrant,
@@ -22,7 +23,6 @@ from idleonwikibot.models.misc.stat_bonus import (
     StatBonusTerm,
 )
 from idleonwikibot.repos.base import Loader, Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.registry import all_repositories
@@ -106,15 +106,15 @@ class StatBonusRepo(Repository[StatBonus]):
     A term that reaches no row is kept on its stat under ``unresolved`` with
     the reason, never dropped: an empty list reads as "nothing feeds this".
     """
-
-    sections = (FACTS,)
     category = "Misc"
+    #: It reaches other repositories through the loader.
+    source = "derived"
 
     def build(self) -> None:
-        record = code_fact(self, "stat_formulas")
+        record = self.fact(STAT_FORMULAS)
         if record is None:
             return
-        formulas = Formulas.from_record(record)
+        formulas = Formulas.from_record(record.model_dump())
         sources, working = bonus_terms()
         resolver = Resolver(self._repositories({one.repository for one in sources}
                                                | {one.via_repository for one in sources}),

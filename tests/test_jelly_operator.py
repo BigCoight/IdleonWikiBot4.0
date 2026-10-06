@@ -13,13 +13,14 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from pydantic import BaseModel
 
 from idleonwikibot.core.extract.facts import FactNotFound
-from idleonwikibot.core.extract.jelly_rules import read_jelly_rules
-from idleonwikibot.core.extract.jelly_screen import read_jelly_screen
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import jelly_operator
+from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES, read_jelly_rules
+from idleonwikibot.facts.world7.jelly_screen import JELLY_SCREEN, read_jelly_screen
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world7.jelly_cell_repo import SHAPES, JellyCellRepo
 from idleonwikibot.repos.world7.jelly_obstruction_repo import NAMES, JellyObstructionRepo
@@ -132,9 +133,23 @@ def test_obstruction_lists_out_of_step_are_read_only_where_all_reach(build: Buil
     assert any("only the first 1" in problem for problem in version.warnings)
 
 
+def _whole(model: type[BaseModel], given: dict[str, Any]) -> dict[str, Any]:
+    """A record of ``model`` with the fields a test states, and an empty value for
+    every other field the model requires: a record that does not fit its model
+    is refused before a repository reads it."""
+    empty: dict[str, Any] = {
+        name: [] if "list" in str(field.annotation) else 0
+        for name, field in model.model_fields.items()
+        if field.is_required()
+    }
+    return {**empty, **given}
+
+
 def test_a_cell_past_the_owned_cap_is_kept_and_marked(build: BuildVersion) -> None:
-    rules = {"damage_scale": 5, "damages": [1, 2], "cooldown_scale": 1.5, "cooldowns": [10, 20], "cells_most": 1}
-    screen = {"cell_names": ["Amoeba", "Bruhollio"], "cell_specials": ["_", "_"], "cell_passives": ["None"]}
+    rules = _whole(JELLY_RULES.gives, {"damage_scale": 5, "damages": [1, 2], "cooldown_scale": 1.5,
+                                       "cooldowns": [10, 20], "cells_most": 1})
+    screen = _whole(JELLY_SCREEN.gives, {"cell_names": ["Amoeba", "Bruhollio"], "cell_specials": ["_", "_"],
+                                         "cell_passives": ["None"]})
     research: list[Any] = [[]] * SHAPES + [["0", "0,1,18"]]
     version = build({"_customblocks": {"jelly_rules": rules, "jelly_screen": screen}, "Research": research})
     cells = JellyCellRepo.load(version).as_list

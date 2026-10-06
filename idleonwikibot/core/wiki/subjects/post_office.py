@@ -1,6 +1,6 @@
 """``Module:PostOffice/data.json``: the Post Office's streaks, shipments and boxes.
 
-`PostOfficeStreakRepo` holds the bonus boxes by streak; `PostOfficeBoxUpgradeRepo`
+`PostOfficeStreakFacts` holds the bonus boxes by streak; `PostOfficeBoxUpgradeRepo`
 each shipment's three bonuses and their curves, with `PostOfficeBoxCapRepo`
 their values at the most boxes the game allows; `PostOfficeOrderRepo` and
 `PostOfficeRewardRepo` each box's orders and rewards, the rewards with the
@@ -32,7 +32,7 @@ from idleonwikibot.repos.world2.post_office_box_upgrade_repo import (
 )
 from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo
 from idleonwikibot.repos.world2.post_office_reward_repo import PostOfficeRewardRepo
-from idleonwikibot.repos.world2.post_office_streak_repo import PostOfficeStreakRepo
+from idleonwikibot.repos.world2.post_office_streak_facts import PostOfficeStreakFacts
 
 
 def said(text: object) -> str:
@@ -117,7 +117,7 @@ def post_office_data(source: Source, version: str) -> DataPage:
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "streaks": [
             {"streak": one.streak, "boxes": one.bonus_boxes}
-            for one in source.repo(PostOfficeStreakRepo).as_list
+            for one in source.repo(PostOfficeStreakFacts).as_list
         ],
         "streakFormula": STREAK_FORMULA,
         "boxes": _boxes(source),

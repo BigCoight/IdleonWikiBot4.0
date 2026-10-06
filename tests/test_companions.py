@@ -99,12 +99,13 @@ class TestFactsHeldInLogic:
     def test_a_fact_that_cannot_be_read_is_absent_rather_than_empty(self) -> None:
         # A repository reading an empty record would hold a convincing nothing.
         # Absent means the run knows it failed and says which fact failed.
-        from idleonwikibot.core.extract.facts import Fact, FactNotFound, read_facts
+        from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, read_facts
+        from idleonwikibot.facts.misc.companion_odds import CompanionOddsRecord
 
         def refuses(body: object, source: bytes) -> dict[str, object]:
             raise FactNotFound("the constants moved")
 
-        fact = Fact(name="made_up", block="NoSuchBlock", about="-", read=refuses)
+        fact = Fact(name="made_up", about="-", at=Block("NoSuchBlock"), read=refuses, gives=CompanionOddsRecord)
         records, refused = read_facts(_tree(), b"", (fact,))  # type: ignore[arg-type]
         assert records == {}
         assert "made_up" in refused
@@ -112,11 +113,12 @@ class TestFactsHeldInLogic:
     def test_the_odds_are_a_named_record_not_a_bare_list(self) -> None:
         # Reading element two of an unlabelled list is how a build that changes
         # shape shifts an index instead of failing.
-        from idleonwikibot.core.extract.companion_odds import COMPANION_ODDS
+        from idleonwikibot.core.extract.facts import Block
+        from idleonwikibot.facts.misc.companion_odds import COMPANION_ODDS
         from idleonwikibot.repos.overrides import load  # noqa: F401
 
         assert COMPANION_ODDS.name == "companion_odds"
-        assert COMPANION_ODDS.block == "RunCodeOfTypeXforThingY"
+        assert COMPANION_ODDS.at == Block("RunCodeOfTypeXforThingY")
 
 
 def _tree() -> object:
@@ -169,7 +171,7 @@ class TestAWeightedBanner:
     """Legacy, which the game prices per companion rather than per band."""
 
     # The game's own numbers, read off the syntax tree by
-    # `core.extract.companion_legacy_odds`. The weights are reciprocals: 350 is
+    # `facts.misc.companion_legacy_odds`. The weights are reciprocals: 350 is
     # "one in 350", and the screen divides.
     WEIGHTS = [350, 100, 40, 40, 9, 9, 9, 6.62, 6.62, 6.62, 6.62]
     MULTIPLIERS = [1, 1.25, 1.6, 2, 3]

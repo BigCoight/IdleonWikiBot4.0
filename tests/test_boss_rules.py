@@ -12,7 +12,9 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.core.extract.boss_rules import (
+from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.facts.enemy.boss_rules import (
+    BOSS_RULES,
     _emperor_hit,
     _fights,
     _kills,
@@ -20,10 +22,9 @@ from idleonwikibot.core.extract.boss_rules import (
     _round_ends,
     _spawns,
 )
-from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.models.enemy.boss_rules import BossHealth, MeritGate, WorldBossSpawn
-from idleonwikibot.repos.enemy.boss_rules_repo import BossRulesRepo
 from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.version import Version
 
 GA = 'a.engine.getGameAttribute'
@@ -220,7 +221,7 @@ def test_a_kill_s_splices_are_its_crystal_first_and_its_reachable_merit_rows_las
 
 
 def test_build_122_reads_the_boss_rules(extracted: Callable[[str], Version]) -> None:
-    rules = BossRulesRepo.load(extracted("1.22")).rules()
+    rules = published(BOSS_RULES).load(extracted("1.22")).row()
     assert rules is not None
     assert [one.damage_row for one in rules.fights] == [0, 1, 2, 2, 2, 2]
     assert rules.fight(4) is not None and rules.fight(4).health.times == [100, 2500, 1e6]

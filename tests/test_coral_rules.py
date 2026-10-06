@@ -11,11 +11,11 @@ from collections.abc import Callable
 
 import pytest
 
-from idleonwikibot.core.extract.coral_rules import read_coral_rules
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import coral_reef
+from idleonwikibot.facts.world7.coral_rules import read_coral_rules
 from idleonwikibot.repos.version import Version
 
 LV = 'c.asNumber(a.engine.getGameAttribute("OptionsListAccount")[Math.round(427+t)])'

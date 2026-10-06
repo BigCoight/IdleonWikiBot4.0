@@ -10,9 +10,9 @@ from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
 from idleonwikibot.models.misc.card_pack_card import CardPackCard
 from idleonwikibot.models.misc.roll_outcome import RollOutcome
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.misc.card_pack_repo import CardPackRepo
+from idleonwikibot.repos.misc.card_pack_facts import CardPackFacts
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
-from idleonwikibot.repos.misc.event_box_repo import EventBoxRepo
+from idleonwikibot.repos.misc.event_box_facts import EventBoxFacts
 from idleonwikibot.repos.names import NameSource
 
 #: Every term a pack's state tests read, at a new account's value: no card
@@ -29,7 +29,7 @@ PASS_COUNTERS = ("s", "u")
 #: pack's card count.
 PASS_PROBE = 32
 
-#: The item ids of card packs share this prefix; `EventBoxRepo` holds the packs
+#: The item ids of card packs share this prefix; `EventBoxFacts` holds the packs
 #: the inventory opens through an event-box function under it.
 PACK = "CardPack"
 
@@ -44,8 +44,8 @@ class CardPackCardRepo(Repository[CardPackCard]):
     of at least one copy from one pack, ``1 - prod(1 - p)`` over its passes:
     each pass is its own roll.
 
-    `CardPackRepo` holds the packs the inventory opens in place, each with its
-    passes; `EventBoxRepo` holds the ones it opens through an event-box
+    `CardPackFacts` holds the packs the inventory opens in place, each with its
+    passes; `EventBoxFacts` holds the ones it opens through an event-box
     function, whose loop it does not record. Those make one pass more than the
     highest pass a test of theirs singles out (``3!=u``: the fourth card is the
     boss card), found by running each test over the pass numbers rather than by
@@ -59,8 +59,8 @@ class CardPackCardRepo(Repository[CardPackCard]):
     sections = ()
     category = "Cards"
 
-    packs: CardPackRepo
-    boxes: EventBoxRepo
+    packs: CardPackFacts
+    boxes: EventBoxFacts
     names: DisplayNameRepo
 
     def build(self) -> None:

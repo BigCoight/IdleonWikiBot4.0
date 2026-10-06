@@ -5,12 +5,12 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.logic.run_rule import run_rule
+from idleonwikibot.facts.rules import GameRule, RuleRefused
+from idleonwikibot.facts.world7.button_bonuses import BUTTON_BONUSES
+from idleonwikibot.facts.world7.table_rules import BUTTON_RULES
 from idleonwikibot.models.world7.button_press import ButtonPress
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
-from idleonwikibot.repos.code_rules import GameRule, RuleRefused, game_rules
 
-RULES, SCREEN = "button_rules", "button_bonuses"
 TASK, REQUIREMENT = "Button_Task", "Button_REQ"
 
 #: ``OptionsListAccount``'s slot counting the presses made.
@@ -29,17 +29,17 @@ class ButtonPressRepo(Repository[ButtonPress]):
     adds the press at.
     """
 
-    sections = (FACTS, "ButtonTasks", "Research")
+    sections = ("ButtonTasks", "Research")
     category = "Worlds/7"
 
     def build(self) -> None:
-        rules = game_rules(self, RULES)
-        screen = code_fact(self, SCREEN)
+        rules = self.rules(BUTTON_RULES)
+        screen = self.fact(BUTTON_BONUSES)
         if rules is None or screen is None:
             return
         lists = {"h": {"ButtonTasks": self.section("ButtonTasks"),
                        "Research": self.section("Research")}}
-        slot = screen["slot"]
+        slot = screen.slot
         for press in PRESSES:
             made = press - 1
             try:
@@ -48,10 +48,10 @@ class ButtonPressRepo(Repository[ButtonPress]):
                     press=press,
                     task=int(rules[TASK].run(0, 0, bindings=bindings)),
                     requirement=rules[REQUIREMENT].run(0, 0, bindings=bindings),
-                    bonus=int(run_rule(slot["expression"], slot["inputs"], (made,))),
+                    bonus=int(run_rule(slot.expression, slot.inputs, (made,))),
                 )
             except (RuleRefused, ValueError) as error:
-                self.version.problem(f"{RULES} press {press}: {error}")
+                self.version.problem(f"{BUTTON_RULES.name} press {press}: {error}")
                 return
             self.add(str(press), row)
 

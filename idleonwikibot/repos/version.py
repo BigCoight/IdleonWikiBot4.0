@@ -57,6 +57,8 @@ class Version:
                 f"    python -m idleonwikibot extract --version <label>"
             )
         self._cache: dict[str, Any] = {}
+        #: Code facts already validated against their models, by name.
+        self.facts_read: dict[str, Any] = {}
         self._warnings: list[str] = []
 
     def __repr__(self) -> str:

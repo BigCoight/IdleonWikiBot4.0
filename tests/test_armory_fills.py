@@ -16,8 +16,9 @@ import pytest
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import royal_armory
 from idleonwikibot.core.wiki.subjects.royal_armory.fills import without_saved
+from idleonwikibot.facts.world7.armory_fills import ARMORY_FILLS
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world7.armory_fills_repo import ONLY, ArmoryFillsRepo
 
 
 @pytest.fixture(scope="module")
@@ -32,14 +33,14 @@ def shelves(v122: Version) -> dict[int, dict[str, Any]]:
 
 
 def test_the_screen_fills_dollar_for_these_rows(v122: Version) -> None:
-    fills = ArmoryFillsRepo.load(v122).require(ONLY)
+    fills = published(ARMORY_FILLS).load(v122).row()
     assert fills.rows == [0, 1, 17, 18, 19, 21, 23, 37, 39, 40, 41, 42, 44, 50, 51, 52, 53,
                           68, 71, 79]
     assert fills.ranges == [[20, 26], [60, 67]]
 
 
 def test_the_constants_are_the_codes(v122: Version) -> None:
-    fills = ArmoryFillsRepo.load(v122).require(ONLY)
+    fills = published(ARMORY_FILLS).load(v122).row()
     assert (fills.worker_base, fills.guard_base, fills.militia_base) == (50, 25, 4000)
     assert (fills.support_base, fills.savage_base, fills.purify_base) == (200, 5, 200)
     assert (fills.parchment_chance, fills.marble_base, fills.recycle_cap) == (0.001, 1000, 0.75)
