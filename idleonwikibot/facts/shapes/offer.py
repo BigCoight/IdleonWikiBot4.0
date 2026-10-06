@@ -194,8 +194,8 @@ def pieces_offer(
             anchor=Literal(anchor) if anchor is not None else None,
         )
         trees = scopes_of(where.root if anchor is not None else where.body, source, shape.anchor)
-        found = shape.found(trees)
-        offer.record = shape.values(trees)
+        found = shape.found(trees, source)
+        offer.record = shape.values(trees, source)
         offer.matched = [_code(source, one.node) for one in found]
     except (FactNotFound, PatternError, ValueError) as error:
         offer.refused = str(error)

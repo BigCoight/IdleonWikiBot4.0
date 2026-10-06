@@ -149,3 +149,21 @@ class Code:
 
     def describe(self) -> str:
         return "any code"
+
+
+@dataclass(frozen=True, slots=True)
+class Raw:
+    """Any code, read as the bundle writes it: a rule stored to be run
+    (:mod:`core.logic.run_rule`) keeps the bundle's own text, which the patch
+    report compares build to build."""
+
+    def read(self, node: Canon) -> str:
+        raise HoleRefused("a raw hole needs the bundle it was matched in")
+
+    def read_from(self, node: Canon, source: bytes) -> str:
+        if not source:
+            raise HoleRefused("a raw hole needs the bundle it was matched in")
+        return source[node.start : node.end].decode("utf-8", "replace")
+
+    def describe(self) -> str:
+        return "code, as written"
