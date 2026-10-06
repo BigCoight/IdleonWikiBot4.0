@@ -20,14 +20,16 @@ from idleonwikibot.core.wiki.part import Part
 class Group:
     """Heading rows: one before each run of rows sharing ``field``'s value.
 
-    ``title`` is a format string over the first row of the run (``"{hand}"``);
-    ``heads`` maps a column id to the heading it takes under this group, where
-    a group repeats the column heads with its own words.
+    ``title`` is a format string over the first row of the run (``"{hand}"``),
+    a run whose title is empty taking no heading; ``heads`` maps a column id to
+    the heading it takes under this group, where a group repeats the column
+    heads with its own words; ``style`` styles the heading cell.
     """
 
     field: str
     title: str = "{value}"
     heads: dict[str, str] = dataclasses.field(default_factory=dict)
+    style: str | None = None
 
 
 @dataclass(frozen=True, slots=True)

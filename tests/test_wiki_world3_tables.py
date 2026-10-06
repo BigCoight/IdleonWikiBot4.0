@@ -13,11 +13,11 @@ from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects import (
-    atom_collider,
     construction,
     trapping,
     worship,
 )
+from idleonwikibot.subjects.atom_collider import AtomCollider
 from idleonwikibot.subjects.salt_lick import SaltLick
 
 
@@ -58,17 +58,21 @@ def test_the_salt_lick_costs_every_level_by_the_game_rule(extracted: Callable[[s
 
 
 def test_the_atom_collider_and_construction_pages_are_listed_once() -> None:
-    assert data_pages.BUILDERS.count(atom_collider.atom_collider_data) == 1
+    assert data_pages.declared().count(AtomCollider) == 1
     assert data_pages.BUILDERS.count(construction.construction_data) == 1
 
 
 def test_the_atoms_cost_to_the_cap_the_game_computes(extracted: Callable[[str], Version]) -> None:
-    page = _page(atom_collider.atom_collider_data, extracted("1.22"))
+    atoms = json.loads(AtomCollider(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]["atoms"]
+    rows = atoms["rows"]
     # 20, +10 from a superbit, +20 from the Compass's Atomic Potential, +20 from an event-shop item.
-    assert (page["baseLevel"], page["maxLevel"]) == (20, 70)
-    assert page["available"] == 11
-    assert [one["feature"] for one in page["opens"]] == ["Compass", "Compass", "Jelly Operation", "Minehead", "Sushi Station"]
-    hydrogen = page["atoms"][0]
+    assert rows[0]["max_level"] == 70
+    # The first 11 are open from the start; a heading before the rest names what opens each, in turn.
+    assert [one["opened"] for one in rows].count("first") == 11
+    heading = rows[11]["opens_heading"]
+    assert [heading.index(one) for one in ("Compass", "Jelly Operation", "Minehead", "Sushi Station")] == sorted(
+        heading.index(one) for one in ("Compass", "Jelly Operation", "Minehead", "Sushi Station"))
+    hydrogen = {"totalCost": rows[0]["total_cost"]}
     # (2 + 1 * level) * 1.35 ** level over levels 0 to 69, each price floored below a
     # million as AtomCost floors it: the unfloored sum overstates it by about 19.
     priced = [(2 + level) * 1.35**level for level in range(70)]

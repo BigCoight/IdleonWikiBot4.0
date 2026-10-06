@@ -1303,7 +1303,11 @@ local function groupHead(group, row, columns)
             return tostring(name == 'value' and row[group.field] or row[name] or '')
         end))
     end
-    local raw = '! colspan="' .. #columns .. '" | ' .. filled(group.title)
+    -- A run whose heading is empty draws none (the rows before the first heading).
+    local title = filled(group.title)
+    if title == '' then return nil end
+    local raw = '! colspan="' .. #columns .. '"' .. (group.style and (' style="' .. group.style .. '"') or '') ..
+        ' | ' .. title
     local heads = {}
     for name in pairs(group.heads or {}) do heads[#heads + 1] = name end
     if #heads == 0 then return raw end
@@ -1404,7 +1408,8 @@ function p.table(frame)
     for _, row in ipairs(declared.rows) do
         if kept_row(row, args, declared.range) then
             if group and row[group.field] ~= last then
-                rows[#rows + 1] = { raw = groupHead(group, row, columns) }
+                local head = groupHead(group, row, columns)
+                if head then rows[#rows + 1] = { raw = head } end
                 last = row[group.field]
             end
             current = { notes = notes, name = name, key = row[declared.key] }

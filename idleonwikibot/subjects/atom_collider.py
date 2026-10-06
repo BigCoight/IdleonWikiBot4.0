@@ -11,17 +11,23 @@ below a million, before the player's reductions (``AtomCollider("AtomCost")``):
 base plus each source at its most: a Compass upgrade's at its own highest
 level (`CompassUpgradeRepo`), a superbit or event-shop item's at 1, owned. The
 first ``available`` atoms are open from the start; each source in ``opens``
-opens the next.
+opens the next, which the table heads the later atoms with.
+
+The keys the unconverted ``Module:AtomCollider`` reads (baseLevel, maxLevel,
+available, opens, atoms) are published beside the declared table until nothing
+reads them.
 """
 
 from __future__ import annotations
 
-import json
+import re
 from typing import Any
 
+from idleonwikibot.core.wiki import columns as col
+from idleonwikibot.core.wiki.columns import Noted
 from idleonwikibot.core.wiki.cost_formula import floored_below, number, total
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Group, Subject, Table
 from idleonwikibot.models.world3.atom_rules import AtomRuleSource
 from idleonwikibot.repos.misc.compass_upgrade_repo import CompassUpgradeRepo
 from idleonwikibot.repos.world3.atom_collider_repo import AtomColliderRepo
@@ -68,11 +74,18 @@ def cost_formula(base: float, growth: float, exponent: float) -> str:
     return floored_below(f"({number(base)} + {number(growth)} * L) * pow({number(exponent)}, L)", FLOOR_BELOW)
 
 
-def atom_collider_data(source: Source, version: str) -> DataPage:
-    """The atoms, in the collider's order, and the rules that open and cap them."""
+#: Where an opening source's feature is explained, where its name is not its page.
+LINKS = {"Compass": "Wind Walker#Compass"}
+
+
+def _cap(source: Source) -> int:
     rules = source.repo(AtomRulesRepo).get(ONLY)
     assert rules is not None, "the atom_rules code fact is missing: run extract --facts-only"
-    cap = round(rules.max_base + sum(one.times * _most(source, one) for one in rules.max_sources))
+    return round(rules.max_base + sum(one.times * _most(source, one) for one in rules.max_sources))
+
+
+def _atoms(source: Source) -> list[dict[str, Any]]:
+    cap = _cap(source)
     atoms = []
     for one in source.repo(AtomColliderRepo).as_list:
         base, growth, exponent = float(one.base_cost), float(one.growth_factor), float(one.base_exponent)
@@ -82,17 +95,69 @@ def atom_collider_data(source: Source, version: str) -> DataPage:
             "costFormula": cost_formula(base, growth, exponent),
             "totalCost": total(cost_formula(base, growth, exponent), 0, cap),
         })
-    payload = {
-        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
-        "baseLevel": rules.max_base,
-        "maxLevel": cap,
-        "available": rules.available,
-        "opens": [_opens(source, one) for one in rules.opens],
-        "atoms": atoms,
-    }
-    return DataPage(
-        title="Module:AtomCollider/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="AtomCollider-data.json",
+    return atoms
+
+
+def _listed(items: list[str]) -> str:
+    """``a``, ``a and b``, ``a, b and c``."""
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+class AtomCollider(Subject):
+    """The atoms, in the collider's order, and the rules that open and cap them."""
+
+    # The atoms after the first ones open one at a time: a heading before them
+    # names what opens each. A note's file= names an atom's picture, its after=
+    # a line under the effect.
+    atoms = Table(
+        "atom_rows", key="name", caption="Atoms", max_level="max_level", classes="Building",
+        group=Group("opened", title="{opens_heading}", style="text-align:center"),
+        columns=[
+            col.picture("Atom Image", file="{name}.png", id="image", noted=Noted("file")),
+            col.plain("Name", "name"),
+            # { is the bonus per level and ~ the atom's level, 1 a level.
+            col.text("Effect", "text", id="effect", fill={
+                "{": col.per_level(field="per_level"), "~": col.per_level(field="one_per_level"),
+            }, under=[col.plain(noted=Noted("after"))]),
+            # Typed a level, the atoms it costs: the formula, before reductions.
+            col.costs(lambda rows: f"style='width: 230px;'|Atoms to Lvl {rows[0]['max_level']}" if rows else "",
+                      id="cost", formula="cost_formula", max="max_level", unit="x Atoms", note="Before reductions.",
+                      today=col.amount(field="total_cost", before="{{Icons|Atoms}} ")),
+        ],
     )
+
+    def atom_rows(self) -> list[dict[str, Any]]:
+        rules = self.source.repo(AtomRulesRepo).get(ONLY)
+        assert rules is not None
+        named = []
+        for rule in rules.opens:
+            opened = _opens(self.source, rule)
+            feature = opened["feature"]
+            link = f"[[{LINKS[feature]}|{feature}]]" if feature in LINKS else f"[[{feature}]]"
+            named.append(f"{link} ({opened['name']})" if opened.get("name") else link)
+        heading = ("The atoms below open one at a time, in this order, one for each of: " + _listed(named)
+                   if named else "")
+        cap = _cap(self.source)
+        out = []
+        for at, one in enumerate(_atoms(self.source)):
+            later = at >= rules.available
+            out.append({
+                "name": one["name"], "max_level": cap, "per_level": one["perLevel"], "one_per_level": 1,
+                # The player's own total is left out; < is the atom's level.
+                "text": re.sub(r"\s*Total bonus:.*$", "", one["text"], flags=re.S).replace("<", "~"),
+                "cost_formula": one["costFormula"], "total_cost": one["totalCost"],
+                "opened": "later" if later else "first", "opens_heading": heading if later else "",
+            })
+        return out
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys ``Module:AtomCollider`` reads until its table is drawn from ``_tables``."""
+        rules = self.source.repo(AtomRulesRepo).get(ONLY)
+        assert rules is not None, "the atom_rules code fact is missing: run extract --facts-only"
+        return {
+            "baseLevel": rules.max_base,
+            "maxLevel": _cap(self.source),
+            "available": rules.available,
+            "opens": [_opens(self.source, one) for one in rules.opens],
+            "atoms": _atoms(self.source),
+        }

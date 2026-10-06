@@ -164,7 +164,8 @@ class Subject:
                 out["notes"] = {"page": notes.page, "template": notes.template} | (
                     {"table": notes.table, "key": notes.key} if notes.table else {})
             if table.group:
-                out["group"] = {"field": table.group.field, "title": table.group.title, "heads": table.group.heads}
+                out["group"] = {"field": table.group.field, "title": table.group.title, "heads": table.group.heads} | (
+                    {"style": table.group.style} if table.group.style else {})
             if table.at_level:
                 out["atLevel"] = {"name": table.at_level.name, "label": table.at_level.label,
                                   "least": table.at_level.least,
@@ -299,6 +300,7 @@ def _row_fields(table: Table | Board) -> list[str]:
         named = [table.max_level, table.min_level if isinstance(table.min_level, str) else None]
         if table.group:
             named.append(table.group.field)
+            named += re.findall(r"\{(\w+)\}", table.group.title.replace("{value}", ""))
         if table.highlight:
             named.append(table.highlight.field)
         named += list(table.filters)
