@@ -77,7 +77,6 @@ from idleonwikibot.subjects import (
     tome,
     trapping,
     worlds,
-    worship,
 )
 from idleonwikibot.subjects.caverns import page as caverns_page
 from idleonwikibot.subjects.events import page as events_page
@@ -153,7 +152,6 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     cooking.cooking_data,
     dungeon_items.dungeon_items_data,
     star_signs.star_signs_data,
-    worship.worship_data,
     alchemy.alchemy_data,
     area.area_data,
     worlds.worlds_data,

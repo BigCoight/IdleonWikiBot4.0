@@ -9,12 +9,13 @@ from typing import Any
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import star_signs, worship
+from idleonwikibot.subjects import star_signs
+from idleonwikibot.subjects.worship import Worship
 
 
 def test_the_page_is_listed_once() -> None:
     assert data_pages.BUILDERS.count(star_signs.star_signs_data) == 1
-    assert data_pages.BUILDERS.count(worship.worship_data) == 1
+    assert data_pages.declared().count(Worship) == 1
 
 
 def test_star_signs_on_build_122(extracted: Callable[[str], Version]) -> None:
@@ -32,9 +33,7 @@ def test_star_signs_on_build_122(extracted: Callable[[str], Version]) -> None:
 
 
 def test_worship_on_build_122(extracted: Callable[[str], Version]) -> None:
-    page: dict[str, Any] = json.loads(
-        worship.worship_data(Source.for_version(extracted("1.22")), "1.22").text
-    )
+    page: dict[str, Any] = json.loads(Worship(Source.for_version(extracted("1.22")), "1.22").page().text)
     prayers = page["prayers"]
     # 25 in the game, less its 6 placeholders.
     assert len(prayers) == 19

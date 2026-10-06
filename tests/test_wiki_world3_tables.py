@@ -12,13 +12,11 @@ import pytest
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import (
-    trapping,
-    worship,
-)
+from idleonwikibot.subjects import trapping
 from idleonwikibot.subjects.atom_collider import AtomCollider
 from idleonwikibot.subjects.construction import Construction
 from idleonwikibot.subjects.salt_lick import SaltLick
+from idleonwikibot.subjects.worship import Worship
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
@@ -105,7 +103,7 @@ def test_the_flag_board_is_the_game_s(extracted: Callable[[str], Version]) -> No
 
 
 def test_worship_draws_its_totems_towers_ranks_and_sizes(extracted: Callable[[str], Version]) -> None:
-    page = _page(worship.worship_data, extracted("1.22"))
+    page = json.loads(Worship(Source.for_version(extracted("1.22")), "1.22").page().text)
     assert [one["soul"] for one in page["totems"]][:2] == ["Forest Soul", "Dune Soul"]
     assert page["totems"][0] == {"area": "Forest Outskirts", "level": 1, "charge": 25, "soul": "Forest Soul"}
     assert page["towers"][0]["name"] == "Pulse Mage"
@@ -116,6 +114,15 @@ def test_worship_draws_its_totems_towers_ranks_and_sizes(extracted: Callable[[st
     assert page["ranks"][10]["health"] == 6**10
     assert [(one["name"], one["health"]) for one in page["sizes"]] == [
         ("Zoomo", 1 / 3), ("Normo", 1), ("Largo", 3), ("Gigao", 9)]
+
+
+def test_a_prayer_grows_a_tenth_of_its_first_level_value_each_level(extracted: Callable[[str], Version]) -> None:
+    tables = json.loads(Worship(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+    brain = tables["prayers"]["rows"][0]
+    assert brain["bonus_curve"] == {"kind": "add", "per": 3, "base": 30, "offset": -1}
+    assert (brain["bonus_range"], brain["max_level"]) == ("30 - 177", 50)
+    # A totem is named by its note: the game names it only in its picture.
+    assert tables["totems"]["rows"][0]["default_name"] == "Totem 1"
 
 
 def test_a_new_tiny_cog_halves_its_chance_each_tier(extracted: Callable[[str], Version]) -> None:
