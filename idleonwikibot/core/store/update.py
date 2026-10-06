@@ -176,7 +176,7 @@ def run_update(
     )
 
     progress("deciphering logic")
-    decipherer = Decipherer(label, source.data)
+    decipherer = Decipherer(label, source.data, sections_root=sections_root)
     written = write_all(label, exported_root / label / "logic", decipherer)
     result.rules = len(written)
     progress("rendering the handlers that read the game's tables")
