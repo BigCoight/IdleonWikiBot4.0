@@ -10,13 +10,12 @@ import json
 from collections.abc import Callable
 
 import pytest
-from tree_sitter import Node
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import grimoire, tesseract
-from idleonwikibot.facts.misc.tesseract_rules import read_tesseract_rules
+from idleonwikibot.facts.misc.tesseract_rules import TESSERACT_RULES
 from idleonwikibot.repos.version import Version
 
 AT = 'm._customBlock_ArcaneType("ArcaneUpgBonus"'
@@ -25,24 +24,22 @@ AT = 'm._customBlock_ArcaneType("ArcaneUpgBonus"'
 def arcane(charge: str) -> bytes:
     branches = (
         f'"PrismaBubDropChance"==e?1/(1e3*Math.pow(1.27,N))*2'
-        f':"PrismaBonusMult"==e?Math.min(4,2+{AT},45,0))'
+        f':"PrismaBonusMult"==e?Math.min(4,2+({AT},45,0)+x)/100)'
         f':"CrystalChargeReq"==e?{charge}'
         f':"TenteyeclePCT"==e?Math.min({AT},7,0),k._customBlock_GetTalentNumber(1,483)):0'
     )
-    screen = f'x=Math.round(100*(1.1+{AT},40,0)/100))/100'
+    # The screen is found by its own "Arcane_" text, as on 1.22.
+    screen = f'y="Arcane_";x=Math.round(100*(1.1+{AT},40,0)/100))/100'
     return f"function _customBlock_ArcaneType(e,t,i){{return {branches}}}function draw(){{{screen}}}".encode()
 
 
-def body(source: bytes) -> Node:
-    """The body of the snippet's `_customBlock_ArcaneType`, which the reader is given."""
-    found = parse(source).root_node.children[0].child_by_field_name("body")
-    assert found is not None
-    return found
+def read(source: bytes) -> object:
+    return TESSERACT_RULES.read(parse(source).root_node, source)
 
 
 def test_the_rules_are_read() -> None:
     source = arcane(f"Math.ceil(Math.max(50,200-(Math.min(100,{AT},13,0))+1)))")
-    assert read_tesseract_rules(body(source), source) == {
+    assert read(source) == {
         "prisma_base": 1000.0,
         "prisma_growth": 1.27,
         "prisma_mult_cap": 4.0,
@@ -58,7 +55,7 @@ def test_the_rules_are_read() -> None:
 def test_a_charge_rule_of_another_shape_is_refused() -> None:
     source = arcane(f"200-{AT},13,0)")
     with pytest.raises(FactNotFound):
-        read_tesseract_rules(body(source), source)
+        read(source)
 
 
 def test_build_122_names_each_upgrades_currency(extracted: Callable[[str], Version]) -> None:

@@ -13,46 +13,20 @@ the highest rank a ribbon can reach: ``max_rank``.
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text
+from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.base import Model
 
-N = r"(\d+(?:\.\d+)?)"
-SHAPE = (
-    r'"RibbonBonus"==e\)return 1\+\(Math\.floor\(' + N + r"\*t\+Math\.floor\(t/" + N + r"\)\*\(" + N + r"\+"
-    + N + r"\*Math\.floor\(t/" + N + r"\)\)\)\+\(Math\.floor\(t/" + N
-    + r'\)\*\(m\._customBlock_GetSetBonus\("(\w+)","Bonus",0,0\)/' + N + r"\)\+\(Math\.floor\(t/" + N
-    + r'\)\*m\._customBlock_Dreamstuff\("CloudBonus",' + N + r"\)\+Math\.floor\(t/" + N
-    + r'\)\*q\._customBlock_JellyOperation\("RoG_BonusQTY",' + N + r",0\)\)\)\)/100;"
-)
+#: The ribbon's rank, a name only within the rule.
+RANK = "$rank"
 
 
-def read_ribbon_rules(root: Node, source: bytes) -> Record:
-    """The constants of ``RibbonBonus`` and the highest rank.
-
-    Raises:
-        FactNotFound: If either is not found once in the shape above.
-    """
-    text = text_of(root, source)
-    found = set(re.findall(SHAPE, text))
-    most = set(re.findall(r'"RibbonsMaxLV"==e\?(\d+)', text))
-    if len(found) != 1 or len(most) != 1:
-        raise FactNotFound(f"RibbonBonus: {len(found)} matches; RibbonsMaxLV: {len(most)}")
-    (base, pair, pair_base, pair_step, step, emperor_every, emperor_set, emperor_share, dream_every,
-     dream, jelly_every, jelly) = found.pop()
-    return {
-        "base": float(base), "pair": int(pair), "pair_base": float(pair_base),
-        "pair_step": float(pair_step), "step": int(step),
-        "emperor_every": int(emperor_every), "emperor_set": emperor_set,
-        "emperor_share": float(emperor_share),
-        "dream_every": int(dream_every), "dream": int(dream),
-        "jelly_every": int(jelly_every), "jelly": int(jelly),
-        "max_rank": int(most.pop()),
-    }
+def _record(holes: dict[str, Any]) -> Record:
+    return {name: value for name, value in holes.items() if name != "rank"}
 
 
 class RibbonRulesRecord(Model):
@@ -77,6 +51,23 @@ RIBBON_RULES = Fact(
     name="ribbon_rules",
     at=WHOLE_FILE,
     about="how a Cooking ribbon's multiplier grows with its rank",
-    read=read_ribbon_rules,
+    read=Pieces(
+        anchor=(Literal("RibbonBonus"), Literal("RibbonsMaxLV")),
+        pieces=(
+            f"1 + (floor($base * {RANK} + floor({RANK} / $pair) * ($pair_base + $pair_step * floor({RANK} / $step)))"
+            f" + (floor({RANK} / $emperor_every) * (GetSetBonus($emperor_set, \"Bonus\", 0, 0) / $emperor_share)"
+            f" + (floor({RANK} / $dream_every) * Dreamstuff(\"CloudBonus\", $dream)"
+            f" + floor({RANK} / $jelly_every) * JellyOperation(\"RoG_BonusQTY\", $jelly, 0)))) / 100",
+            Same('$_ == "RibbonsMaxLV" ? $max_rank : $_'),
+        ),
+        holes={
+            "base": Number(0, 1000), "pair": Int(1, 1000), "pair_base": Number(0, 1000),
+            "pair_step": Number(0, 1000), "step": Int(1, 1000), "emperor_every": Int(1, 1000),
+            "emperor_set": Text(), "emperor_share": Number(0, 1000), "dream_every": Int(1, 1000),
+            "dream": Int(0, 1000), "jelly_every": Int(1, 1000), "jelly": Int(0, 1000),
+            "max_rank": Int(1, 10_000), "rank": Code(),
+        },
+        record=_record,
+    ),
     gives=RibbonRulesRecord,
 )
