@@ -285,7 +285,7 @@ class Note(Part):
 
     kind = "note"
 
-    def __init__(self, head: str = "Notes", id: str = "note", **kw: Any) -> None:  # noqa: A002
+    def __init__(self, head: str | None = "Notes", id: str = "note", **kw: Any) -> None:  # noqa: A002
         super().__init__(head, None, id=id, **kw)
 
 
@@ -404,10 +404,11 @@ plain, name, amount, number, chance, text = Plain, Name, Amount, Number, Chance,
 base = base_fills
 picture, link, tooltip, area, item, coins, bits, price = Picture, Link, Tooltip, Area, Item, Coins, Bits, Price
 template, per_level, costs, note, list_of, spread = Template, PerLevel, Costs, Note, List, Spread
-choose = Choose
+choose, level_group = Choose, LevelGroup
 
 __all__ = [
-    "Amount", "Area", "Bits", "Chance", "Choose", "Coins", "Costs", "Field", "Item", "Link", "List", "Name",
+    "Amount", "Area", "Bits", "Chance", "Choose", "Coins", "Costs", "Field", "Item", "LevelGroup", "Link", "List",
+    "Name",
     "Note", "Noted", "Number", "Part", "PerLevel", "Picture", "Plain", "Price", "Spread", "Template", "Text",
     "Tooltip", "UnknownField", "said",
 ]
