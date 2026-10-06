@@ -41,13 +41,14 @@ from idleonwikibot.core.extract.facts import (
     Record,
     walk,
 )
+from idleonwikibot.facts.shapes.anchors import Literal, occurrences
 from idleonwikibot.models.misc.companion_legacy_odds import CompanionLegacyOdds
 
 #: The array the companion screen pushes one weight per companion onto.
 WEIGHTS_ON = b"this._GenINFO[137].push("
 
 #: The dispatch key whose branch holds the five tier multipliers.
-MULTIPLIERS_KEY = '"COMP_foodtypeOdds"'
+MULTIPLIERS_KEY = "COMP_foodtypeOdds"
 
 #: How many food tiers Legacy has. Four is the other banner's count, and a
 #: build that changed either has changed the pull.
@@ -61,7 +62,7 @@ LEAST = 5
 REACH = 900
 
 
-def read_legacy_odds(body: Node, source: bytes) -> Record:
+def read_legacy_odds(root: Node, source: bytes) -> Record:
     """Legacy's per-companion weights and its five tier multipliers.
 
     Raises:
@@ -69,18 +70,17 @@ def read_legacy_odds(body: Node, source: bytes) -> Record:
             partial answer is refused**: weights without multipliers price
             every tier the same, which is wrong without looking wrong.
     """
-    weights = _weights(body, source)
-    multipliers = _multipliers(body, source)
+    weights = _weights(root, source)
+    multipliers = _multipliers(root, source)
     return {"weights": weights, "multipliers": multipliers}
 
 
-def _weights(body: Node, source: bytes) -> list[float]:
+def _weights(root: Node, source: bytes) -> list[float]:
     """One weight per companion, in the pool's own order."""
     pushes = sorted(
-        (node.start_byte, _only_number(node, source))
-        for node in walk(body)
-        if node.type == "call_expression"
-        and source[node.start_byte : node.end_byte].startswith(WEIGHTS_ON)
+        (call.start_byte, _only_number(call, source))
+        for at in _found(source, WEIGHTS_ON, root)
+        for call in _calls_at(root, at)
     )
     found = [value for _at, value in pushes if value is not None]
     if len(found) < LEAST:
@@ -91,16 +91,36 @@ def _weights(body: Node, source: bytes) -> list[float]:
     return found
 
 
+def _found(source: bytes, needle: bytes, within: Node) -> list[int]:
+    """Every byte offset of ``needle`` inside ``within``."""
+    offsets: list[int] = []
+    at = source.find(needle, within.start_byte, within.end_byte)
+    while at != -1:
+        offsets.append(at)
+        at = source.find(needle, at + 1, within.end_byte)
+    return offsets
+
+
+def _calls_at(root: Node, at: int) -> list[Node]:
+    """Every call starting at byte ``at``: the push, and any call chained on it."""
+    node = root.descendant_for_byte_range(at, at + 1)
+    calls: list[Node] = []
+    while node is not None and node.start_byte == at:
+        if node.type == "call_expression":
+            calls.append(node)
+        node = node.parent
+    return calls
+
+
 def _only_number(node: Node, source: bytes) -> float | None:
     """The single number a ``push`` was given, or None for anything else."""
     numbers = sorted(
         (one for one in walk(node) if one.type == "number"),
         key=lambda one: one.start_byte,
     )
-    # **The subscript's own index is a number too**, and it comes first in the
-    # source. `walk` returns no particular order, so they are sorted rather
-    # than trusted -- reading the wrong one gave every companion the weight
-    # 137, which is the array's index and looks like data.
+    # The subscript's own index is a number too, and it comes first in the
+    # source: the weight is the last number, never the first (137, the
+    # array's index, looks like data).
     if len(numbers) < 2:
         return None
     raw = source[numbers[-1].start_byte : numbers[-1].end_byte]
@@ -110,27 +130,19 @@ def _only_number(node: Node, source: bytes) -> float | None:
         return None
 
 
-def _multipliers(body: Node, source: bytes) -> list[float]:
+def _multipliers(root: Node, source: bytes) -> list[float]:
     """The tier multipliers, worst food first.
 
     The branch writes them **best first**, as a chain testing the highest tier
     before the lower ones, so they are reversed into the order every other tier
     list here is written in.
     """
-    marks = [
-        node.start_byte
-        for node in walk(body)
-        if node.type == "string"
-        and source[node.start_byte : node.end_byte].decode("utf-8", "replace")
-        == MULTIPLIERS_KEY
-    ]
+    marks = occurrences(root, source, Literal(MULTIPLIERS_KEY))
     if not marks:
-        raise FactNotFound(f"{MULTIPLIERS_KEY} is not in this build")
-    at = min(marks)
+        raise FactNotFound(f"{MULTIPLIERS_KEY!r} is not in this build")
+    at = marks[0].start_byte
     found: list[float] = []
-    for node in sorted(walk(body), key=lambda one: one.start_byte):
-        if node.type != "string" or not at < node.start_byte <= at + REACH:
-            continue
+    for node in _strings_after(root, source, at):
         text = source[node.start_byte : node.end_byte].decode("utf-8", "replace")
         try:
             found.append(float(text.strip("\"'")))
@@ -140,13 +152,27 @@ def _multipliers(body: Node, source: bytes) -> list[float]:
             break
     if len(found) != TIERS:
         raise FactNotFound(
-            f"the branch after {MULTIPLIERS_KEY} holds {len(found)} multipliers, "
+            f"the branch after {MULTIPLIERS_KEY!r} holds {len(found)} multipliers, "
             f"not the {TIERS} Legacy's food tiers need"
         )
     found.reverse()
     if found != sorted(found):
         raise FactNotFound(f"the tier multipliers do not rise: {found}")
     return found
+
+
+def _strings_after(root: Node, source: bytes, at: int) -> list[Node]:
+    """The string literals starting within ``REACH`` bytes after ``at``, in order."""
+    strings: list[Node] = []
+    for offset in range(at + 1, min(at + REACH + 1, root.end_byte)):
+        if source[offset] not in b"\"'":
+            continue
+        node = root.descendant_for_byte_range(offset, offset + 1)
+        while node is not None and node.start_byte == offset and node.type != "string":
+            node = node.parent
+        if node is not None and node.type == "string" and node.start_byte == offset:
+            strings.append(node)
+    return strings
 
 
 COMPANION_LEGACY_ODDS = Fact(

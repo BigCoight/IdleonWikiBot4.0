@@ -1,0 +1,154 @@
+"""The pieces shape: small patterns near an anchor, with named, typed holes.
+
+``Pieces`` is a fact's reader (it is called with the pointed node and the
+bundle, as every reader is), so a fact declared with a shape is the same
+:class:`~core.extract.facts.Fact` as one with a hand-written reader.
+
+**Each piece must match exactly once, and every hole in it must read.** A piece
+that matches nowhere refuses with the candidate that came closest and the
+holes it lacks; one that matches twice refuses with both places and the holes
+whose values differ. A changed term costs the hole that held it, never the
+fact's other pieces' reasons.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, field
+from typing import Any
+
+from tree_sitter import Node
+
+from idleonwikibot.core.extract.facts import FactNotFound, Record
+from idleonwikibot.core.logic.canonical import Canon, text
+from idleonwikibot.facts.shapes.anchors import Anchor, scopes
+from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType
+from idleonwikibot.facts.shapes.pattern import (
+    Binding,
+    holes_in,
+    matches,
+    nearest,
+    pattern,
+)
+
+
+@dataclass(frozen=True, slots=True)
+class Found:
+    """One piece's match: where it is and what its holes read."""
+
+    node: Canon
+    values: dict[str, Any]
+
+
+@dataclass(frozen=True)
+class Pieces:
+    """Patterns read near an anchor, as one record.
+
+    Raises:
+        ValueError: At declaration, if a hole has no type or a type no hole.
+    """
+
+    pieces: tuple[str, ...]
+    holes: Mapping[str, HoleType]
+    #: Where to look; None looks in the node the fact is pointed at.
+    anchor: Anchor | None = None
+    #: The record from the holes' values; None is the values themselves.
+    record: Callable[[dict[str, Any]], Record] | None = field(default=None)
+
+    def __post_init__(self) -> None:
+        named = [name for piece in self.pieces for name in holes_in(pattern(piece))]
+        untyped = sorted(set(named) - set(self.holes))
+        unused = sorted(set(self.holes) - set(named))
+        if untyped or unused:
+            raise ValueError(f"holes without a type: {untyped}; types without a hole: {unused}")
+
+    def __call__(self, node: Node, source: bytes) -> Record:
+        values = self.values(scopes(node, source, self.anchor))
+        return self.record(values) if self.record is not None else values
+
+    def values(self, trees: list[Canon]) -> dict[str, Any]:
+        """Every hole's value, read from the scopes' canonical trees.
+
+        Raises:
+            FactNotFound: If the anchor is absent, or a piece does not match
+                exactly once.
+        """
+        if not trees:
+            raise FactNotFound(f"{self.anchor} is not in this build")
+        values: dict[str, Any] = {}
+        for index, piece in enumerate(self.pieces):
+            values.update(read_piece(piece, self.holes, trees, index).values)
+        return values
+
+
+def read_piece(piece: str, holes: Mapping[str, HoleType], trees: list[Canon], index: int = 0) -> Found:
+    """The one match of ``piece`` in ``trees``.
+
+    Raises:
+        FactNotFound: If it matches no node, or more than one, naming the holes.
+    """
+    p = pattern(piece)
+    found, refused = candidates(p, holes, trees)
+    if len(found) == 1:
+        return found[0]
+    names = ", ".join(holes_in(p)) or "none"
+    label = f"piece {index + 1} (holes: {names})"
+    if len(found) > 1:
+        raise FactNotFound(f"{label} matches {len(found)} times, at bytes "
+                           f"{', '.join(str(one.node.start) for one in found)}{_differing(found)}")
+    if refused:
+        raise FactNotFound(f"{label} matches only where {refused[0]}")
+    near = nearest(p, trees)
+    if near is None:
+        raise FactNotFound(f"{label} matches nothing, and nothing is even a {p.kind}")
+    missed = ", ".join(near.holes_missed()) or "none"
+    raise FactNotFound(
+        f"{label} matches nothing; holes not found: {missed}; nearest at byte {near.node.start} "
+        f"({near.score:.0%} alike): `{text(near.node)[:160]}`; differs: {near.describe()}"
+    )
+
+
+def candidates(
+    p: Canon, holes: Mapping[str, HoleType], trees: list[Canon]
+) -> tuple[list[Found], list[str]]:
+    """Every match of ``p`` whose holes read, and why each other match did not."""
+    found: dict[tuple[int, int, tuple[tuple[str, bytes], ...]], Found] = {}
+    refused: list[str] = []
+    for tree in trees:
+        for node in tree.walk():
+            if node.kind != p.kind:
+                continue
+            for binding in matches(p, node):
+                try:
+                    values = read_holes(binding, holes)
+                except HoleRefused as error:
+                    refused.append(str(error))
+                    continue
+                key = (node.start, node.end, tuple(sorted((k, v.digest) for k, v in binding.items())))
+                found.setdefault(key, Found(node, values))
+    return list(found.values()), refused
+
+
+def read_holes(binding: Binding, holes: Mapping[str, HoleType]) -> dict[str, Any]:
+    """Each hole's value from the code it matched.
+
+    Raises:
+        HoleRefused: If a hole's code is not its type, naming the hole.
+    """
+    values: dict[str, Any] = {}
+    for name, node in binding.items():
+        try:
+            values[name] = holes[name].read(node)
+        except HoleRefused as error:
+            raise HoleRefused(f"hole {name} holds {error}") from error
+    return values
+
+
+def _differing(found: list[Found]) -> str:
+    names = sorted({name for one in found for name in one.values})
+    differing = [name for name in names if len({repr(one.values.get(name)) for one in found}) > 1]
+    if not differing:
+        return "; the holes read the same values at each"
+    return "; holes differing: " + ", ".join(
+        f"{name} ({' / '.join(repr(one.values.get(name)) for one in found)})" for name in differing
+    )

@@ -1,0 +1,101 @@
+"""Where a shape looks: the code around something the minifier never renames.
+
+A shape is anchored on a string literal (``"CogSm"``, a save key, a behaviour's
+name) or on a name the compiler keeps (``_customBlock_ResearchStuff``). Its
+scope is **the innermost function holding each occurrence**, so a pattern is
+matched against a few thousand nodes rather than the bundle's ten million, and
+its pieces are the code near the anchor.
+
+An occurrence is found by its bytes and confirmed by the syntax tree: the
+node at those bytes must be a string literal of exactly that value, or a name
+of exactly that spelling. A comment or a longer string that happens to hold
+the text is not an occurrence.
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+
+from tree_sitter import Node
+
+from idleonwikibot.core.extract.facts import remembered
+from idleonwikibot.core.logic.canonical import Canon, canonical
+from idleonwikibot.core.logic.canonical import unquoted as string_value
+
+#: Node types that are a function's whole body.
+FUNCTIONS = frozenset({
+    "function_expression", "function_declaration", "arrow_function",
+    "method_definition", "function",
+})  # fmt: skip
+
+
+@dataclass(frozen=True, slots=True)
+class Literal:
+    """A string literal in the code, by its value."""
+
+    value: str
+
+    def needles(self) -> tuple[bytes, ...]:
+        quoted = json.dumps(self.value, ensure_ascii=False).encode()
+        return quoted, f"'{self.value}'".encode()
+
+    def holds(self, node: Node) -> bool:
+        raw = node.text
+        return node.type == "string" and raw is not None and string_value(raw.decode()) == self.value
+
+
+@dataclass(frozen=True, slots=True)
+class Name:
+    """A name the compiler keeps: a block (``_customBlock_X``), a property."""
+
+    name: str
+
+    def needles(self) -> tuple[bytes, ...]:
+        return (self.name.encode(),)
+
+    def holds(self, node: Node) -> bool:
+        return node.type in {"identifier", "property_identifier"} and node.text == self.name.encode()
+
+
+#: What a shape is anchored on.
+type Anchor = Literal | Name
+
+
+def occurrences(within: Node, source: bytes, anchor: Anchor) -> list[Node]:
+    """Every node under ``within`` that is ``anchor``, in the code's order."""
+    found: list[Node] = []
+    for needle in anchor.needles():
+        at = source.find(needle, within.start_byte, within.end_byte)
+        while at != -1:
+            node = within.descendant_for_byte_range(at, at + len(needle))
+            if node is not None and node.start_byte == at and anchor.holds(node):
+                found.append(node)
+            at = source.find(needle, at + 1, within.end_byte)
+    return sorted(found, key=lambda one: one.start_byte)
+
+
+def scope_of(node: Node, within: Node) -> Node:
+    """The innermost function holding ``node``, or ``within`` where that is
+    smaller or there is none."""
+    current: Node | None = node
+    while current is not None and current != within:
+        if current.type in FUNCTIONS:
+            return current
+        current = current.parent
+    return within
+
+
+def scopes(within: Node, source: bytes, anchor: Anchor | None) -> list[Canon]:
+    """The canonical tree of each scope ``anchor`` has under ``within``, each once.
+
+    No anchor is ``within`` itself: a fact already pointed at its block or branch.
+    """
+    nodes = [within] if anchor is None else [scope_of(one, within) for one in occurrences(within, source, anchor)]
+    unique = {(one.start_byte, one.end_byte): one for one in nodes}
+    return [canonical_of(one) for _span, one in sorted(unique.items())]
+
+
+def canonical_of(node: Node) -> Canon:
+    """``node``'s canonical tree, built once per facts pass."""
+    return remembered(("canonical", node.start_byte, node.end_byte), lambda: canonical(node))

@@ -14,48 +14,45 @@ likely. The tier digit is the game's T1 to T10, less one.
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.facts import (
-    WHOLE_FILE,
-    Fact,
-    FactNotFound,
-    OneRow,
-    Record,
-)
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.holes import Chance, Int
+from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.world3.tiny_cog_roll import TinyCogRoll
 
-NUMBER = r"\d*\.?\d+"
-ROLL = re.compile(
-    rf"Math\.floor\(Math\.min\((\d+),c\.randomFloat\(\)\+\(m\._customBlock_ResearchStuff\(\"Grid_Bonus\",(\d+),0\)"
-    rf"\+q\._customBlock_JellyOperation\(\"RoG_BonusQTY\",(\d+),0\)\)/100\)\),[^;]{{0,80}}?d=0;(\d+)>d&&\(_=d\+\+,({NUMBER})>c\.randomFloat\(\)\);\)"
-    rf".{{0,200}}?\"CogSm\"\+h\.string\(a\.engine\.getGameAttribute\(\"Number2Letter\"\)\[c\.randomInt\(0,(\d+)\)\]\)"
-    rf"\+Math\.max\(0,Math\.min\((\d+),",
-    re.S,
-)
 
-
-def read_tiny_cog_roll(root: Node, source: bytes) -> Record:
-    """``{"startCap", "gridBonus", "jellyBonus", "climbs", "climbChance", "kinds", "tierCap"}``.
-
-    Raises:
-        FactNotFound: If the roll is not found once.
-    """
-    found = set(ROLL.findall(source.decode("utf-8", "replace")))
-    if len(found) != 1:
-        raise FactNotFound(f"the Tiny Cog roll is written {len(found)} ways, not one")
-    start_cap, grid, jelly, climbs, chance, last_kind, tier_cap = found.pop()
-    return {"startCap": int(start_cap), "gridBonus": int(grid), "jellyBonus": int(jelly),
-            "climbs": int(climbs), "climbChance": float(chance), "kinds": int(last_kind) + 1, "tierCap": int(tier_cap)}
+def _record(holes: dict[str, Any]) -> Record:
+    """The holes as the row: the last kind's index is one less than the kinds."""
+    kinds = holes.pop("lastKind") + 1
+    return {**holes, "kinds": kinds}
 
 
 TINY_COG_ROLL = Fact(
     name="tiny_cog_roll",
     at=WHOLE_FILE,
     about="how a new Tiny Cog's tier and kind are rolled",
-    read=read_tiny_cog_roll,
+    read=Pieces(
+        anchor=Literal("CogSm"),
+        pieces=(
+            "floor(min($startCap, random.randomFloat() + (ResearchStuff(\"Grid_Bonus\", $gridBonus, 0)"
+            " + JellyOperation(\"RoG_BonusQTY\", $jellyBonus, 0)) / 100))",
+            "for ($_; $climbs > $_ && $climbChance > random.randomFloat(); $_)"
+            " DummyNumber2 = round(DummyNumber2 + 1)",
+            "\"CogSm\" + Number2Letter[random.randomInt(0, $lastKind)] + max(0, min($tierCap, $_))",
+        ),
+        holes={
+            "startCap": Int(1, 9),
+            "gridBonus": Int(0, 999),
+            "jellyBonus": Int(0, 999),
+            "climbs": Int(1, 20),
+            "climbChance": Chance(),
+            "lastKind": Int(0, 25),
+            "tierCap": Int(1, 20),
+        },
+        record=_record,
+    ),
     gives=TinyCogRoll,
     publish=OneRow("tiny_cogs", category="Worlds/3"),
 )
