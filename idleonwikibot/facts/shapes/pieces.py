@@ -39,6 +39,9 @@ from idleonwikibot.facts.shapes.pattern import (
     pattern,
 )
 
+#: Kinds that are a run of statements or sequenced values, matched alike.
+RUNS = frozenset({"block", "seq"})
+
 
 @dataclass(frozen=True, slots=True)
 class Found:
@@ -206,7 +209,7 @@ def candidates(
     refused: list[str] = []
     for tree in trees:
         for node in tree.walk():
-            if node.kind != p.kind:
+            if node.kind != p.kind and not (node.kind in RUNS and p.kind in RUNS):
                 continue
             for binding in matches(p, node):
                 try:
