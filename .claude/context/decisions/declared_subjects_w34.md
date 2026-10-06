@@ -165,3 +165,11 @@ chosen on.
     text the game ends with a space loses it. Kept Lua: Anvil's picker,
     recipe templates and Lua API; Laboratory's board; Wind Walker's drop tiles
     and medallion; Trapping's `forItem`, drawn through Module:GameTable.
+36. **The data pages are made smaller, in W34's scope (asked 2026-10-06)**:
+    a spread or list whose part reads a single field publishes that field's
+    values as a plain list; a field holding one value across all rows sharing
+    the table's filter values is published once per group under the table,
+    and one the same on every row once for the table, the generic table
+    filling them back in as it draws. Both go out with batch 4: a GameTable
+    reading the old shape and the new, and every declared subject's data page
+    resent in the new shape, compared before and after.
