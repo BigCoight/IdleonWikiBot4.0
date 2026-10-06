@@ -1,0 +1,30 @@
+[
+  {
+    "index": 0,
+    "continued": "...Storage Chest every week.",
+    "inverseOf": null,
+    "membersFrom": null
+  },
+  {"index": 1, "continued": null, "inverseOf": null, "membersFrom": null},
+  {"index": 2, "continued": null, "inverseOf": null, "membersFrom": null},
+  {"index": 3, "continued": null, "inverseOf": null, "membersFrom": null},
+  {"index": 4, "continued": null, "inverseOf": null, "membersFrom": null},
+  {"index": 5, "continued": null, "inverseOf": null, "membersFrom": null},
+  {"index": 6, "continued": null, "inverseOf": null, "membersFrom": null},
+  {"index": 7, "continued": null, "inverseOf": null, "membersFrom": null},
+  {"index": 8, "continued": null, "inverseOf": null, "membersFrom": null},
+  {
+    "index": 9,
+    "continued": "...Upgrading this DECREASES the bonus % GP, but raises the Cap",
+    "inverseOf": 100,
+    "membersFrom": 10
+  },
+  {"index": 10, "continued": null, "inverseOf": null, "membersFrom": null},
+  {"index": 11, "continued": null, "inverseOf": null, "membersFrom": null},
+  {"index": 12, "continued": null, "inverseOf": null, "membersFrom": null},
+  {"index": 13, "continued": null, "inverseOf": null, "membersFrom": null},
+  {"index": 14, "continued": null, "inverseOf": null, "membersFrom": null},
+  {"index": 15, "continued": null, "inverseOf": null, "membersFrom": null},
+  {"index": 16, "continued": null, "inverseOf": null, "membersFrom": null},
+  {"index": 17, "continued": null, "inverseOf": null, "membersFrom": null}
+]

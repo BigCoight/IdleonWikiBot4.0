@@ -1,5 +1,6 @@
 {
   "BEGINNER": {
+    "bonusCurve": null,
     "index": 1,
     "name": "BEGINNER",
     "familyBonus": "NO FAMILY BONUS",
@@ -8,9 +9,11 @@
     "accountBonus": "Base Damage",
     "accountBonusLevel": 0,
     "promotions": [7, 19, 31],
-    "familyBonusOrder": null
+    "familyBonusOrder": null,
+    "secondCurve": null
   },
   "JOURNEYMAN": {
+    "bonusCurve": {"kind": "intervalAdd", "per": 0, "base": 0, "every": 0, "x1": 1, "x2": 5, "round": ""},
     "index": 2,
     "name": "JOURNEYMAN",
     "familyBonus": "+{ TOTAL LUK",
@@ -19,9 +22,11 @@
     "accountBonus": "% Rare Drop Chance",
     "accountBonusLevel": 9,
     "promotions": [3],
-    "familyBonusOrder": 3
+    "familyBonusOrder": 3,
+    "secondCurve": null
   },
   "MAESTRO": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 6, "x2": 100, "round": ""},
     "index": 3,
     "name": "MAESTRO",
     "familyBonus": "+{% PRINTER SAMPLE SIZE",
@@ -30,9 +35,11 @@
     "accountBonus": "% Exp Gained Instantly After Leveling Up a skill",
     "accountBonusLevel": 29,
     "promotions": [4],
-    "familyBonusOrder": 10
+    "familyBonusOrder": 10,
+    "secondCurve": null
   },
   "VOIDWALKER": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 250, "round": ""},
     "index": 4,
     "name": "VOIDWALKER",
     "familyBonus": "+{% FIGHTING AFK GAINS",
@@ -41,9 +48,11 @@
     "accountBonus": "% bonus exp gain for all skills",
     "accountBonusLevel": 69,
     "promotions": [5],
-    "familyBonusOrder": 17
+    "familyBonusOrder": 17,
+    "secondCurve": null
   },
   "INFINILYTE": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 5,
     "name": "INFINILYTE",
     "familyBonus": "INFINILYTE",
@@ -52,9 +61,11 @@
     "accountBonus": "% bonus exp gain for Class level",
     "accountBonusLevel": 129,
     "promotions": [],
-    "familyBonusOrder": 24
+    "familyBonusOrder": 24,
+    "secondCurve": null
   },
   "RAGE BASICS": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 250, "round": ""},
     "index": 6,
     "name": "RAGE BASICS",
     "familyBonus": "NO FAMILY BONUS",
@@ -63,9 +74,11 @@
     "accountBonus": "RAGE BASICS",
     "accountBonusLevel": 0,
     "promotions": [],
-    "familyBonusOrder": null
+    "familyBonusOrder": null,
+    "secondCurve": null
   },
   "WARRIOR": {
+    "bonusCurve": {"kind": "intervalAdd", "per": 0, "base": 0, "every": 0, "x1": 1, "x2": 5, "round": ""},
     "index": 7,
     "name": "WARRIOR",
     "familyBonus": "+{ TOTAL STR",
@@ -74,9 +87,11 @@
     "accountBonus": "WARRIOR",
     "accountBonusLevel": 9,
     "promotions": [8, 9],
-    "familyBonusOrder": 0
+    "familyBonusOrder": 0,
+    "secondCurve": null
   },
   "BARBARIAN": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 100, "round": ""},
     "index": 8,
     "name": "BARBARIAN",
     "familyBonus": "+{ WEAPON POWER",
@@ -85,9 +100,11 @@
     "accountBonus": "BARBARIAN",
     "accountBonusLevel": 29,
     "promotions": [10],
-    "familyBonusOrder": 4
+    "familyBonusOrder": 4,
+    "secondCurve": null
   },
   "SQUIRE": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 100, "round": ""},
     "index": 9,
     "name": "SQUIRE",
     "familyBonus": "+{% TOTAL HP",
@@ -96,9 +113,11 @@
     "accountBonus": "SQUIRE",
     "accountBonusLevel": 29,
     "promotions": [12],
-    "familyBonusOrder": 5
+    "familyBonusOrder": 5,
+    "secondCurve": null
   },
   "BLOOD BERSERKER": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 180, "round": ""},
     "index": 10,
     "name": "BLOOD BERSERKER",
     "familyBonus": "+{% TOTAL DAMAGE",
@@ -107,9 +126,11 @@
     "accountBonus": "BLOOD BERSERKER",
     "accountBonusLevel": 69,
     "promotions": [14],
-    "familyBonusOrder": 11
+    "familyBonusOrder": 11,
+    "secondCurve": null
   },
   "DIVINE KNIGHT": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 150, "round": ""},
     "index": 12,
     "name": "DIVINE KNIGHT",
     "familyBonus": "+{% Refinery Speed",
@@ -118,9 +139,11 @@
     "accountBonus": "DIVINE KNIGHT",
     "accountBonusLevel": 69,
     "promotions": [16],
-    "familyBonusOrder": 12
+    "familyBonusOrder": 12,
+    "secondCurve": null
   },
   "DEATH BRINGER": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 60, "x2": 800, "round": ""},
     "index": 14,
     "name": "DEATH BRINGER",
     "familyBonus": "+{% KILL PER KILL",
@@ -129,9 +152,11 @@
     "accountBonus": "FILLER",
     "accountBonusLevel": 129,
     "promotions": [],
-    "familyBonusOrder": 18
+    "familyBonusOrder": 18,
+    "secondCurve": null
   },
   "ROYAL GUARDIAN": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 800, "round": ""},
     "index": 16,
     "name": "ROYAL GUARDIAN",
     "familyBonus": "+{% DROP RATE MULTIPLIER",
@@ -140,9 +165,11 @@
     "accountBonus": "FILLER",
     "accountBonusLevel": 129,
     "promotions": [],
-    "familyBonusOrder": 19
+    "familyBonusOrder": 19,
+    "secondCurve": null
   },
   "CALM BASICS": {
+    "bonusCurve": null,
     "index": 18,
     "name": "CALM BASICS",
     "familyBonus": "NO FAMILY BONUS",
@@ -151,9 +178,11 @@
     "accountBonus": "CALM BASICS",
     "accountBonusLevel": 0,
     "promotions": [],
-    "familyBonusOrder": null
+    "familyBonusOrder": null,
+    "secondCurve": null
   },
   "ARCHER": {
+    "bonusCurve": {"kind": "intervalAdd", "per": 0, "base": 0, "every": 0, "x1": 1, "x2": 5, "round": ""},
     "index": 19,
     "name": "ARCHER",
     "familyBonus": "+{ TOTAL AGI",
@@ -162,9 +191,11 @@
     "accountBonus": "ARCHER",
     "accountBonusLevel": 9,
     "promotions": [20, 21],
-    "familyBonusOrder": 1
+    "familyBonusOrder": 1,
+    "secondCurve": null
   },
   "BOWMAN": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 38, "x2": 100, "round": ""},
     "index": 20,
     "name": "BOWMAN",
     "familyBonus": "+{% EXP WHEN FIGHT MONSTERS ACTIVELY",
@@ -173,9 +204,11 @@
     "accountBonus": "BOWMAN",
     "accountBonusLevel": 29,
     "promotions": [22],
-    "familyBonusOrder": 6
+    "familyBonusOrder": 6,
+    "secondCurve": null
   },
   "HUNTER": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
     "index": 21,
     "name": "HUNTER",
     "familyBonus": "+{% EFFICIENCY FOR ALL SKILLS",
@@ -184,9 +217,11 @@
     "accountBonus": "HUNTER",
     "accountBonusLevel": 29,
     "promotions": [25],
-    "familyBonusOrder": 7
+    "familyBonusOrder": 7,
+    "secondCurve": null
   },
   "SIEGE BREAKER": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 170, "round": ""},
     "index": 22,
     "name": "SIEGE BREAKER",
     "familyBonus": "+{% FASTER MINIMUM BOAT TRAVEL TIME",
@@ -195,9 +230,11 @@
     "accountBonus": "SIEGE BREAKER",
     "accountBonusLevel": 69,
     "promotions": [23],
-    "familyBonusOrder": 13
+    "familyBonusOrder": 13,
+    "secondCurve": null
   },
   "BEAST MASTER": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 180, "round": ""},
     "index": 25,
     "name": "BEAST MASTER",
     "familyBonus": "+{% ALL SKILL AFK GAINS",
@@ -206,9 +243,11 @@
     "accountBonus": "BEAST MASTER",
     "accountBonusLevel": 69,
     "promotions": [29],
-    "familyBonusOrder": 14
+    "familyBonusOrder": 14,
+    "secondCurve": null
   },
   "WIND WALKER": {
+    "bonusCurve": {"kind": "decayMulti", "per": 0, "base": 0, "every": 0, "x1": 1.4, "x2": 800, "round": ""},
     "index": 29,
     "name": "WIND WALKER",
     "familyBonus": "{千 COINS FROM MOBS",
@@ -217,9 +256,11 @@
     "accountBonus": "FILLER",
     "accountBonusLevel": 129,
     "promotions": [],
-    "familyBonusOrder": 21
+    "familyBonusOrder": 21,
+    "secondCurve": null
   },
   "SAVVY BASICS": {
+    "bonusCurve": null,
     "index": 30,
     "name": "SAVVY BASICS",
     "familyBonus": "NO FAMILY BONUS",
@@ -228,9 +269,11 @@
     "accountBonus": "SAVVY BASICS",
     "accountBonusLevel": 0,
     "promotions": [],
-    "familyBonusOrder": null
+    "familyBonusOrder": null,
+    "secondCurve": null
   },
   "MAGE": {
+    "bonusCurve": {"kind": "intervalAdd", "per": 0, "base": 0, "every": 0, "x1": 1, "x2": 5, "round": ""},
     "index": 31,
     "name": "MAGE",
     "familyBonus": "+{ TOTAL WIS",
@@ -239,9 +282,11 @@
     "accountBonus": "WIZARD",
     "accountBonusLevel": 9,
     "promotions": [32, 33],
-    "familyBonusOrder": 2
+    "familyBonusOrder": 2,
+    "secondCurve": null
   },
   "WIZARD": {
+    "bonusCurve": {"kind": "intervalAdd", "per": 0, "base": 0, "every": 0, "x1": 1, "x2": 6, "round": ""},
     "index": 32,
     "name": "WIZARD",
     "familyBonus": "+{ STAR TAB TALENT POINTS",
@@ -250,9 +295,11 @@
     "accountBonus": "FILLER",
     "accountBonusLevel": 29,
     "promotions": [34],
-    "familyBonusOrder": 8
+    "familyBonusOrder": 8,
+    "secondCurve": null
   },
   "SHAMAN": {
+    "bonusCurve": {"kind": "decayMulti", "per": 0, "base": 0, "every": 0, "x1": 0.4, "x2": 100, "round": ""},
     "index": 33,
     "name": "SHAMAN",
     "familyBonus": "{千@HIGHER BONUSES FROM GOLDEN FOODS",
@@ -261,9 +308,11 @@
     "accountBonus": "FILLER",
     "accountBonusLevel": 29,
     "promotions": [36],
-    "familyBonusOrder": 9
+    "familyBonusOrder": 9,
+    "secondCurve": null
   },
   "ELEMENTAL SORCERER": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 350, "round": ""},
     "index": 34,
     "name": "ELEMENTAL SORCERER",
     "familyBonus": "+{ LV FOR ALL TALENTS ABOVE LV 1",
@@ -272,9 +321,11 @@
     "accountBonus": "FILLER",
     "accountBonusLevel": 69,
     "promotions": [35],
-    "familyBonusOrder": 15
+    "familyBonusOrder": 15,
+    "secondCurve": null
   },
   "SPIRITUAL MONK": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 100, "round": ""},
     "index": 35,
     "name": "SPIRITUAL MONK",
     "familyBonus": "SPIRITUAL MONK",
@@ -283,9 +334,11 @@
     "accountBonus": "FILLER",
     "accountBonusLevel": 69,
     "promotions": [37],
-    "familyBonusOrder": null
+    "familyBonusOrder": null,
+    "secondCurve": null
   },
   "BUBONIC CONJUROR": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 180, "round": ""},
     "index": 36,
     "name": "BUBONIC CONJUROR",
     "familyBonus": "+{% ALL STAT. STR, AGI, WIS, LUK.",
@@ -294,9 +347,11 @@
     "accountBonus": "FILLER",
     "accountBonusLevel": 69,
     "promotions": [40],
-    "familyBonusOrder": 16
+    "familyBonusOrder": 16,
+    "secondCurve": null
   },
   "ARCANE CULTIST": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 12, "x2": 800, "round": ""},
     "index": 40,
     "name": "ARCANE CULTIST",
     "familyBonus": "+{% TOTAL DMG MULTIPLIER",
@@ -305,6 +360,7 @@
     "accountBonus": "FILLER",
     "accountBonusLevel": 129,
     "promotions": [],
-    "familyBonusOrder": 23
+    "familyBonusOrder": 23,
+    "secondCurve": null
   }
 }

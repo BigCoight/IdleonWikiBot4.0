@@ -1,5 +1,6 @@
 {
   "Centurion Lineage": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 382,
     "screenY": 45,
     "width": 21,
@@ -15,6 +16,7 @@
     "coralLevelRequired": null
   },
   "Way of Bargain": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 477,
     "screenY": 45,
     "width": 39,
@@ -30,6 +32,7 @@
     "coralLevelRequired": null
   },
   "Respect for the Art": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 631,
     "screenY": 47,
     "width": 35,
@@ -45,6 +48,7 @@
     "coralLevelRequired": null
   },
   "Mastery Loot": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 746,
     "screenY": 47,
     "width": 97,
@@ -60,6 +64,7 @@
     "coralLevelRequired": null
   },
   "Way of Haste": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 549,
     "screenY": 92,
     "width": 52,
@@ -75,6 +80,7 @@
     "coralLevelRequired": null
   },
   "Mahjong Boosters": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 746,
     "screenY": 164,
     "width": 12,
@@ -90,6 +96,7 @@
     "coralLevelRequired": null
   },
   "Gemstone Pilfer": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 122,
     "screenY": 196,
     "width": 16,
@@ -105,6 +112,7 @@
     "coralLevelRequired": null
   },
   "Kunai Knowledge": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 383,
     "screenY": 149,
     "width": 31,
@@ -120,6 +128,7 @@
     "coralLevelRequired": null
   },
   "Currency Conduit": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 650,
     "screenY": 191,
     "width": 11,
@@ -135,6 +144,7 @@
     "coralLevelRequired": null
   },
   "Glove Ingenuity": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 168,
     "screenY": 246,
     "width": 66,
@@ -150,6 +160,7 @@
     "coralLevelRequired": null
   },
   "Charm Collector": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 266,
     "screenY": 149,
     "width": 42,
@@ -165,6 +176,7 @@
     "coralLevelRequired": null
   },
   "Nunchaku Grip": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 445,
     "screenY": 244,
     "width": 50,
@@ -180,6 +192,7 @@
     "coralLevelRequired": null
   },
   "Way of Stealth": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 0,
     "screenY": 0,
     "width": 0,
@@ -195,6 +208,7 @@
     "coralLevelRequired": null
   },
   "Looting Ambition": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 568,
     "screenY": 244,
     "width": 49,
@@ -210,6 +224,7 @@
     "coralLevelRequired": null
   },
   "Thick Skin": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 692,
     "screenY": 244,
     "width": 23,
@@ -225,6 +240,7 @@
     "coralLevelRequired": null
   },
   "Star Sweeping": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 789,
     "screenY": 243,
     "width": 74,
@@ -240,6 +256,7 @@
     "coralLevelRequired": null
   },
   "Strange Symbols": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 0,
     "screenY": 0,
     "width": 0,
@@ -255,6 +272,7 @@
     "coralLevelRequired": 1
   },
   "Cheaper Stealth": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 0,
     "screenY": 0,
     "width": 0,
@@ -270,6 +288,7 @@
     "coralLevelRequired": 2
   },
   "Admiring the Art": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 0,
     "screenY": 0,
     "width": 0,
@@ -285,6 +304,7 @@
     "coralLevelRequired": 3
   },
   "Charming Symbols": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 0,
     "screenY": 0,
     "width": 0,
@@ -300,6 +320,7 @@
     "coralLevelRequired": 4
   },
   "Funeral Flowers": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 0,
     "screenY": 0,
     "width": 0,
@@ -315,6 +336,7 @@
     "coralLevelRequired": 5
   },
   "Double Gemstones": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 0,
     "screenY": 0,
     "width": 0,
@@ -330,6 +352,7 @@
     "coralLevelRequired": 6
   },
   "Shhhhhhhhhhh": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 0,
     "screenY": 0,
     "width": 0,
@@ -345,6 +368,7 @@
     "coralLevelRequired": 7
   },
   "Cheaper Mastery": {
+    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 0,
     "screenY": 0,
     "width": 0,
@@ -360,6 +384,7 @@
     "coralLevelRequired": 8
   },
   "Cheaper Haste": {
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 0,
     "screenY": 0,
     "width": 0,
@@ -375,6 +400,7 @@
     "coralLevelRequired": 9
   },
   "Cheaper Bargain": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 0,
     "screenY": 0,
     "width": 0,
@@ -390,6 +416,7 @@
     "coralLevelRequired": 10
   },
   "True Battering": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 0,
     "screenY": 0,
     "width": 0,
@@ -405,6 +432,7 @@
     "coralLevelRequired": 11
   },
   "Jadevalanche": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 0,
     "screenY": 0,
     "width": 0,

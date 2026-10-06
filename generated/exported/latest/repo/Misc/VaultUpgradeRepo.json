@@ -1,5 +1,6 @@
 {
   "Bigger Damage": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Bigger Damage",
     "baseCost": 8,
     "costScaling": 1.025,
@@ -22,6 +23,7 @@
     "costMultiplier": 1
   },
   "Natural Talent": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Natural Talent",
     "baseCost": 14,
     "costScaling": 1.15,
@@ -40,6 +42,7 @@
     "costMultiplier": 1
   },
   "Monster Tax": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Monster Tax",
     "baseCost": 10,
     "costScaling": 1.05,
@@ -58,6 +61,7 @@
     "costMultiplier": 1
   },
   "Wicked Smart": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wicked Smart",
     "baseCost": 15,
     "costScaling": 1.2,
@@ -76,6 +80,7 @@
     "costMultiplier": 1
   },
   "Bullseye": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Bullseye",
     "baseCost": 25,
     "costScaling": 1.15,
@@ -94,6 +99,7 @@
     "costMultiplier": 1
   },
   "Steel Guard": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Steel Guard",
     "baseCost": 40,
     "costScaling": 1.3,
@@ -112,6 +118,7 @@
     "costMultiplier": 1
   },
   "Evolving Talent": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Evolving Talent",
     "baseCost": 90,
     "costScaling": 1.18,
@@ -130,6 +137,7 @@
     "costMultiplier": 1
   },
   "Massive Whirl": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Massive Whirl",
     "baseCost": 777,
     "costScaling": 1.1,
@@ -148,6 +156,7 @@
     "costMultiplier": 1
   },
   "Rapid Arrows": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Rapid Arrows",
     "baseCost": 777,
     "costScaling": 1.1,
@@ -166,6 +175,7 @@
     "costMultiplier": 1
   },
   "Dual Fireballs": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Dual Fireballs",
     "baseCost": 777,
     "costScaling": 1.1,
@@ -184,6 +194,7 @@
     "costMultiplier": 1
   },
   "Weapon Craft": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Weapon Craft",
     "baseCost": 170,
     "costScaling": 7.5,
@@ -202,6 +213,7 @@
     "costMultiplier": 1
   },
   "Carry Capacity": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Carry Capacity",
     "baseCost": 200,
     "costScaling": 1.35,
@@ -220,6 +232,7 @@
     "costMultiplier": 1
   },
   "Baby on Board": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Baby on Board",
     "baseCost": 250,
     "costScaling": 1.08,
@@ -238,6 +251,7 @@
     "costMultiplier": 1
   },
   "Major Discount": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Major Discount",
     "baseCost": 300,
     "costScaling": 1.3,
@@ -256,6 +270,7 @@
     "costMultiplier": 1
   },
   "Bored to Death": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Bored to Death",
     "baseCost": 300,
     "costScaling": 4.5,
@@ -274,6 +289,7 @@
     "costMultiplier": 1
   },
   "Knockout!": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Knockout!",
     "baseCost": 1000,
     "costScaling": 6,
@@ -292,6 +308,7 @@
     "costMultiplier": 1
   },
   "Stamp Bonanza": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Stamp Bonanza",
     "baseCost": 500,
     "costScaling": 1.2,
@@ -310,6 +327,7 @@
     "costMultiplier": 1
   },
   "Mining Payday$": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Mining Payday$",
     "baseCost": 650,
     "costScaling": 1.28,
@@ -328,6 +346,7 @@
     "costMultiplier": 1
   },
   "Drops for Days": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Drops for Days",
     "baseCost": 700,
     "costScaling": 1.17,
@@ -346,6 +365,7 @@
     "costMultiplier": 1
   },
   "Happy Doggy": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Happy Doggy",
     "baseCost": 800,
     "costScaling": 1.25,
@@ -364,6 +384,7 @@
     "costMultiplier": 1
   },
   "Slice N Dice": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Slice N Dice",
     "baseCost": 900,
     "costScaling": 1.1,
@@ -382,6 +403,7 @@
     "costMultiplier": 1
   },
   "Go Go Secret Owl": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Go Go Secret Owl",
     "baseCost": 400,
     "costScaling": 1.1,
@@ -400,6 +422,7 @@
     "costMultiplier": 1
   },
   "Boss Decimation": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Boss Decimation",
     "baseCost": 1150,
     "costScaling": 1.12,
@@ -418,6 +441,7 @@
     "costMultiplier": 1
   },
   "Sleepy Time": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Sleepy Time",
     "baseCost": 1200,
     "costScaling": 1.55,
@@ -436,6 +460,7 @@
     "costMultiplier": 1
   },
   "Production Revolution": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Production Revolution",
     "baseCost": 1300,
     "costScaling": 1.15,
@@ -454,6 +479,7 @@
     "costMultiplier": 1
   },
   "Statue Bonanza": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Statue Bonanza",
     "baseCost": 1500,
     "costScaling": 1.28,
@@ -472,6 +498,7 @@
     "costMultiplier": 1
   },
   "Beeg Forge": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Beeg Forge",
     "baseCost": 1600,
     "costScaling": 1.15,
@@ -490,6 +517,7 @@
     "costMultiplier": 1
   },
   "Stick Snapping": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Stick Snapping",
     "baseCost": 1800,
     "costScaling": 1.13,
@@ -508,6 +536,7 @@
     "costMultiplier": 1
   },
   "Liquid Knowledge": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Liquid Knowledge",
     "baseCost": 2000,
     "costScaling": 1.06,
@@ -526,6 +555,7 @@
     "costMultiplier": 1
   },
   "Bug Knowledge": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Bug Knowledge",
     "baseCost": 2100,
     "costScaling": 1.06,
@@ -544,6 +574,7 @@
     "costMultiplier": 1
   },
   "Fish Knowledge": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Fish Knowledge",
     "baseCost": 2200,
     "costScaling": 1.06,
@@ -562,6 +593,7 @@
     "costMultiplier": 1
   },
   "Dirty Money": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Dirty Money",
     "baseCost": 3000,
     "costScaling": 1.1,
@@ -580,6 +612,7 @@
     "costMultiplier": 1
   },
   "Vault Mastery": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Vault Mastery",
     "baseCost": 10000,
     "costScaling": 1.65,
@@ -598,6 +631,7 @@
     "costMultiplier": 1
   },
   "Storage Slots": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Storage Slots",
     "baseCost": 5000,
     "costScaling": 4,
@@ -616,6 +650,7 @@
     "costMultiplier": 1
   },
   "Recipe for Profit": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Recipe for Profit",
     "baseCost": 8000,
     "costScaling": 1.35,
@@ -634,6 +669,7 @@
     "costMultiplier": 1
   },
   "Schoolin' the Fish$": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Schoolin' the Fish$",
     "baseCost": 15000,
     "costScaling": 1.5,
@@ -652,6 +688,7 @@
     "costMultiplier": 1
   },
   "Straight to Storage": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Straight to Storage",
     "baseCost": 3000000,
     "costScaling": 1.85,
@@ -670,6 +707,7 @@
     "costMultiplier": 1
   },
   "Bubble Money": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Bubble Money",
     "baseCost": 36000,
     "costScaling": 1.7,
@@ -688,6 +726,7 @@
     "costMultiplier": 1
   },
   "Drip Drip Drip": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Drip Drip Drip",
     "baseCost": 55000,
     "costScaling": 1.35,
@@ -706,6 +745,7 @@
     "costMultiplier": 1
   },
   "Active Learning": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Active Learning",
     "baseCost": 85000,
     "costScaling": 1.1,
@@ -724,6 +764,7 @@
     "costMultiplier": 1
   },
   "Stunning Talent": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Stunning Talent",
     "baseCost": 120000,
     "costScaling": 1.14,
@@ -742,6 +783,7 @@
     "costMultiplier": 1
   },
   "Bug Power En Masse$": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Bug Power En Masse$",
     "baseCost": 170000,
     "costScaling": 1.5,
@@ -760,6 +802,7 @@
     "costMultiplier": 1
   },
   "Vial Overtune": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Vial Overtune",
     "baseCost": 245000,
     "costScaling": 25,
@@ -778,6 +821,7 @@
     "costMultiplier": 1
   },
   "Active Murdering": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Active Murdering",
     "baseCost": 400000,
     "costScaling": 1.35,
@@ -796,6 +840,7 @@
     "costMultiplier": 1
   },
   "Card Retirement": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Card Retirement",
     "baseCost": 50000000,
     "costScaling": 1,
@@ -814,6 +859,7 @@
     "costMultiplier": 1
   },
   "Go Go Secret Kangaroo Mouse": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Go Go Secret Kangaroo Mouse",
     "baseCost": 580000,
     "costScaling": 1.1,
@@ -832,6 +878,7 @@
     "costMultiplier": 1
   },
   "All Armoured Up": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "All Armoured Up",
     "baseCost": 700000,
     "costScaling": 1.15,
@@ -850,6 +897,7 @@
     "costMultiplier": 1
   },
   "Daily Mailbox": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Daily Mailbox",
     "baseCost": 1100000,
     "costScaling": 2.5,
@@ -868,6 +916,7 @@
     "costMultiplier": 1
   },
   "Buildie Sheepie": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Buildie Sheepie",
     "baseCost": 1500000,
     "costScaling": 1.65,
@@ -886,6 +935,7 @@
     "costMultiplier": 1
   },
   "Quest KAPOW!": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Quest KAPOW!",
     "baseCost": 2200000,
     "costScaling": 1.08,
@@ -904,6 +954,7 @@
     "costMultiplier": 1
   },
   "Critters 'n Souls": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Critters 'n Souls",
     "baseCost": 3500000,
     "costScaling": 1.06,
@@ -922,6 +973,7 @@
     "costMultiplier": 1
   },
   "Slight Do-Over": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Slight Do-Over",
     "baseCost": 5500000,
     "costScaling": 2.1,
@@ -940,6 +992,7 @@
     "costMultiplier": 1
   },
   "Duplicate Entries": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Duplicate Entries",
     "baseCost": 100000000,
     "costScaling": 1,
@@ -958,6 +1011,7 @@
     "costMultiplier": 1
   },
   "Special Talent": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Special Talent",
     "baseCost": 15000000,
     "costScaling": 1.08,
@@ -976,6 +1030,7 @@
     "costMultiplier": 1
   },
   "Kitchen Dream-mare": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Kitchen Dream-mare",
     "baseCost": 25000000,
     "costScaling": 1.2,
@@ -994,6 +1049,7 @@
     "costMultiplier": 1
   },
   "Lab Knowledge": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Lab Knowledge",
     "baseCost": 40000000,
     "costScaling": 1.1,
@@ -1012,6 +1068,7 @@
     "costMultiplier": 1
   },
   "Foraging Forever": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Foraging Forever",
     "baseCost": 70000000,
     "costScaling": 1.15,
@@ -1030,6 +1087,7 @@
     "costMultiplier": 1
   },
   "Teh TOM": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Teh TOM",
     "baseCost": 112000000,
     "costScaling": 1.25,
@@ -1048,6 +1106,7 @@
     "costMultiplier": 1
   },
   "Pet Punchies": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Pet Punchies",
     "baseCost": 175000000,
     "costScaling": 1.13,
@@ -1066,6 +1125,7 @@
     "costMultiplier": 1
   },
   "Breeding Knowledge": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Breeding Knowledge",
     "baseCost": 300000000,
     "costScaling": 1.1,
@@ -1084,6 +1144,7 @@
     "costMultiplier": 1
   },
   "Cooking Knowledge": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Cooking Knowledge",
     "baseCost": 600000000,
     "costScaling": 1.14,
@@ -1110,6 +1171,7 @@
     "costMultiplier": 1
   },
   "Vault Mastery II": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Vault Mastery II",
     "baseCost": 1500000000,
     "costScaling": 2,
@@ -1128,6 +1190,7 @@
     "costMultiplier": 1
   },
   "Speedy Sailing": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Speedy Sailing",
     "baseCost": 10000000000,
     "costScaling": 1.33,
@@ -1146,6 +1209,7 @@
     "costMultiplier": 1.1
   },
   "Artifact Find Chance": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Artifact Find Chance",
     "baseCost": 25000000000,
     "costScaling": 1.2,
@@ -1164,6 +1228,7 @@
     "costMultiplier": 1.2100000000000002
   },
   "Skulltrick": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Skulltrick",
     "baseCost": 45000000000,
     "costScaling": 1.33,
@@ -1182,6 +1247,7 @@
     "costMultiplier": 1.3310000000000004
   },
   "Go Go Bubba the Seal": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Go Go Bubba the Seal",
     "baseCost": 90000000000,
     "costScaling": 1.23,
@@ -1200,6 +1266,7 @@
     "costMultiplier": 1.4641000000000004
   },
   "Ocean Knowledge": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Ocean Knowledge",
     "baseCost": 150000000000,
     "costScaling": 1.33,
@@ -1218,6 +1285,7 @@
     "costMultiplier": 1.6105100000000006
   },
   "Sailing Loot": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Sailing Loot",
     "baseCost": 300000000000,
     "costScaling": 1.25,
@@ -1236,6 +1304,7 @@
     "costMultiplier": 1.7715610000000008
   },
   "Mega Bits": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Mega Bits",
     "baseCost": 550000000000,
     "costScaling": 1.22,
@@ -1254,6 +1323,7 @@
     "costMultiplier": 1.9487171000000012
   },
   "Gamer Knowledge": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Gamer Knowledge",
     "baseCost": 850000000000,
     "costScaling": 1.33,
@@ -1272,6 +1342,7 @@
     "costMultiplier": 2.1435888100000016
   },
   "Collection Cashout": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Collection Cashout",
     "baseCost": 1200000000000,
     "costScaling": 4,
@@ -1290,6 +1361,7 @@
     "costMultiplier": 2.357947691000002
   },
   "Divinity Points": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Divinity Points",
     "baseCost": 4600000000000,
     "costScaling": 1.33,
@@ -1308,6 +1380,7 @@
     "costMultiplier": 2.5937424601000023
   },
   "Divine Knowledge": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Divine Knowledge",
     "baseCost": 7500000000000,
     "costScaling": 1.35,
@@ -1326,6 +1399,7 @@
     "costMultiplier": 2.8531167061100025
   },
   "Smarter Villagers": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Smarter Villagers",
     "baseCost": 9000000000000,
     "costScaling": 3.15,
@@ -1344,6 +1418,7 @@
     "costMultiplier": 3.138428376721003
   },
   "Super Slab": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Super Slab",
     "baseCost": 15000000000000,
     "costScaling": 15,
@@ -1362,6 +1437,7 @@
     "costMultiplier": 3.452271214393104
   },
   "Better Captains": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Better Captains",
     "baseCost": 25000000000000,
     "costScaling": 1.35,
@@ -1380,6 +1456,7 @@
     "costMultiplier": 3.7974983358324144
   },
   "Big Blessings": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Big Blessings",
     "baseCost": 45000000000000,
     "costScaling": 3.5,
@@ -1398,6 +1475,7 @@
     "costMultiplier": 4.177248169415656
   },
   "Farming Knowledge": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Farming Knowledge",
     "baseCost": 100000000000000,
     "costScaling": 1.33,
@@ -1416,6 +1494,7 @@
     "costMultiplier": 4.594972986357222
   },
   "Croppius Evolvius": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Croppius Evolvius",
     "baseCost": 220000000000000,
     "costScaling": 1.23,
@@ -1434,6 +1513,7 @@
     "costMultiplier": 5.054470284992945
   },
   "Properly Funded Research": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Properly Funded Research",
     "baseCost": 450000000000000,
     "costScaling": 40,
@@ -1452,6 +1532,7 @@
     "costMultiplier": 5.55991731349224
   },
   "Raw Damage": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Raw Damage",
     "baseCost": 2000000000000000,
     "costScaling": 1.5,
@@ -1470,6 +1551,7 @@
     "costMultiplier": 6.115909044841464
   },
   "Finders Keepers": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Finders Keepers",
     "baseCost": 6500000000000000,
     "costScaling": 1.22,
@@ -1488,6 +1570,7 @@
     "costMultiplier": 6.727499949325611
   },
   "Sneaking Knowledge": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Sneaking Knowledge",
     "baseCost": 1.5e+16,
     "costScaling": 1.3,
@@ -1506,6 +1589,7 @@
     "costMultiplier": 7.400249944258173
   },
   "White Essentials": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "White Essentials",
     "baseCost": 6.5e+16,
     "costScaling": 1.2,
@@ -1524,6 +1608,7 @@
     "costMultiplier": 8.14027493868399
   },
   "Summoning Knowledge": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Summoning Knowledge",
     "baseCost": 3e+17,
     "costScaling": 1.3,
@@ -1542,6 +1627,7 @@
     "costMultiplier": 8.95430243255239
   },
   "Bigger Better Beans": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Bigger Better Beans",
     "baseCost": 2.5e+18,
     "costScaling": 2.5,
@@ -1560,6 +1646,7 @@
     "costMultiplier": 9.84973267580763
   },
   "24 Karat Foods": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "24 Karat Foods",
     "baseCost": 4e+19,
     "costScaling": 4,
@@ -1578,6 +1665,7 @@
     "costMultiplier": 10.834705943388395
   },
   "Rest of the Essentials": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Rest of the Essentials",
     "baseCost": 2e+20,
     "costScaling": 1.2,
@@ -1596,6 +1684,7 @@
     "costMultiplier": 11.918176537727234
   },
   "Topheavy Charms": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Topheavy Charms",
     "baseCost": 5e+21,
     "costScaling": 1.3,
@@ -1614,6 +1703,7 @@
     "costMultiplier": 13.10999419149996
   },
   "Vault Mastery III": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Vault Mastery III",
     "baseCost": 1.5e+22,
     "costScaling": 3.25,

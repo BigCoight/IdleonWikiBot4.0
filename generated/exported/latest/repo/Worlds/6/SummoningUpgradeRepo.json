@@ -1,5 +1,6 @@
 {
   "White Essence Champ": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 427,
     "screenY": 171,
     "colour": 0,
@@ -14,6 +15,7 @@
     "discount": false
   },
   "Unit Health": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 374,
     "screenY": 158,
     "colour": 0,
@@ -28,6 +30,7 @@
     "discount": false
   },
   "Familiar": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 479,
     "screenY": 145,
     "colour": 0,
@@ -42,6 +45,7 @@
     "discount": false
   },
   "Unit Damage": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 391,
     "screenY": 113,
     "colour": 0,
@@ -56,6 +60,7 @@
     "discount": false
   },
   "Green Summoning": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 389,
     "screenY": 59,
     "colour": 0,
@@ -70,6 +75,7 @@
     "discount": false
   },
   "Mana Generation": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 449,
     "screenY": 80,
     "colour": 0,
@@ -84,6 +90,7 @@
     "discount": false
   },
   "Familiar Merging": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 536,
     "screenY": 126,
     "colour": 0,
@@ -98,6 +105,7 @@
     "discount": false
   },
   "Dodge Roll": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 499,
     "screenY": 58,
     "colour": 0,
@@ -112,6 +120,7 @@
     "discount": false
   },
   "Multi-Number Cards": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 554,
     "screenY": 66,
     "colour": 0,
@@ -126,6 +135,7 @@
     "discount": false
   },
   "Vrumbi": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 356,
     "screenY": 226,
     "colour": 1,
@@ -140,6 +150,7 @@
     "discount": false
   },
   "Unit Wellness": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 301,
     "screenY": 209,
     "colour": 1,
@@ -154,6 +165,7 @@
     "discount": false
   },
   "Green Essence Victor": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 306,
     "screenY": 154,
     "colour": 1,
@@ -168,6 +180,7 @@
     "discount": false
   },
   "Powerful Units": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 252,
     "screenY": 137,
     "colour": 1,
@@ -182,6 +195,7 @@
     "discount": false
   },
   "Yellow Summoning": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 274,
     "screenY": 86,
     "colour": 1,
@@ -196,6 +210,7 @@
     "discount": false
   },
   "Mana Overflow": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 200,
     "screenY": 152,
     "colour": 1,
@@ -210,6 +225,7 @@
     "discount": false
   },
   "Spiked Placement": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 215,
     "screenY": 94,
     "colour": 1,
@@ -224,6 +240,7 @@
     "discount": false
   },
   "Starting Mana frfr": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 169,
     "screenY": 62,
     "colour": 1,
@@ -238,6 +255,7 @@
     "discount": false
   },
   "Bloomy": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 509,
     "screenY": 201,
     "colour": 2,
@@ -252,6 +270,7 @@
     "discount": false
   },
   "Yellow Essence Winnin'": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 566,
     "screenY": 188,
     "colour": 2,
@@ -266,6 +285,7 @@
     "discount": false
   },
   "Luck of the Draw": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 622,
     "screenY": 159,
     "colour": 2,
@@ -280,6 +300,7 @@
     "discount": false
   },
   "Unit Constitution": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 607,
     "screenY": 106,
     "colour": 2,
@@ -294,6 +315,7 @@
     "discount": false
   },
   "Stronger Units": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 661,
     "screenY": 70,
     "colour": 2,
@@ -308,6 +330,7 @@
     "discount": false
   },
   "Slime Cellsplit": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 714,
     "screenY": 89,
     "colour": 2,
@@ -322,6 +345,7 @@
     "discount": false
   },
   "Blue Summoning": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 747,
     "screenY": 137,
     "colour": 2,
@@ -336,6 +360,7 @@
     "discount": false
   },
   "Re-Draw": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 769,
     "screenY": 78,
     "colour": 2,
@@ -350,6 +375,7 @@
     "discount": false
   },
   "Another Slot": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 826,
     "screenY": 88,
     "colour": 2,
@@ -364,6 +390,7 @@
     "discount": false
   },
   "Tonka": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 367,
     "screenY": 295,
     "colour": 3,
@@ -378,6 +405,7 @@
     "discount": false
   },
   "Blue Essence Ballin'": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 312,
     "screenY": 285,
     "colour": 3,
@@ -392,6 +420,7 @@
     "discount": false
   },
   "Slime Mitosis": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 258,
     "screenY": 300,
     "colour": 3,
@@ -406,6 +435,7 @@
     "discount": false
   },
   "Manaranarr": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 207,
     "screenY": 275,
     "colour": 3,
@@ -420,6 +450,7 @@
     "discount": false
   },
   "Blue Knowledge": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 220,
     "screenY": 224,
     "colour": 3,
@@ -434,6 +465,7 @@
     "discount": false
   },
   "Beefier Units": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 168,
     "screenY": 214,
     "colour": 3,
@@ -448,6 +480,7 @@
     "discount": false
   },
   "Jeweled Cards": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 117,
     "screenY": 183,
     "colour": 3,
@@ -462,6 +495,7 @@
     "discount": false
   },
   "Purple Summoning": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 62,
     "screenY": 208,
     "colour": 3,
@@ -476,6 +510,7 @@
     "discount": false
   },
   "Unit Ache Pea": {
+    "bonusCurve": {"kind": "add", "per": 9, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 58,
     "screenY": 77,
     "colour": 3,
@@ -490,6 +525,7 @@
     "discount": false
   },
   "Regalis": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 530,
     "screenY": 263,
     "colour": 4,
@@ -504,6 +540,7 @@
     "discount": false
   },
   "Unit Hitpoints": {
+    "bonusCurve": {"kind": "add", "per": 13, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 588,
     "screenY": 238,
     "colour": 4,
@@ -518,6 +555,7 @@
     "discount": false
   },
   "Purp Essence Pumpin'": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 644,
     "screenY": 228,
     "colour": 4,
@@ -532,6 +570,7 @@
     "discount": false
   },
   "Familiar Skipping": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 693,
     "screenY": 256,
     "colour": 4,
@@ -546,6 +585,7 @@
     "discount": false
   },
   "Purple Knowledge": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 747,
     "screenY": 262,
     "colour": 4,
@@ -560,6 +600,7 @@
     "discount": false
   },
   "Final Card": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 705,
     "screenY": 207,
     "colour": 4,
@@ -574,6 +615,7 @@
     "discount": false
   },
   "Mana Dividends": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 764,
     "screenY": 204,
     "colour": 4,
@@ -588,6 +630,7 @@
     "discount": false
   },
   "Brutal Units": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 821,
     "screenY": 165,
     "colour": 4,
@@ -602,6 +645,7 @@
     "discount": false
   },
   "Red Summoning": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 875,
     "screenY": 186,
     "colour": 4,
@@ -616,6 +660,7 @@
     "discount": false
   },
   "Sparkie": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 404,
     "screenY": 353,
     "colour": 5,
@@ -630,6 +675,7 @@
     "discount": false
   },
   "Red Essence Ragin'": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 349,
     "screenY": 391,
     "colour": 5,
@@ -644,6 +690,7 @@
     "discount": false
   },
   "Seeing Red": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 293,
     "screenY": 362,
     "colour": 5,
@@ -658,6 +705,7 @@
     "discount": false
   },
   "Slime Duplication": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 230,
     "screenY": 370,
     "colour": 5,
@@ -672,6 +720,7 @@
     "discount": false
   },
   "Cost Crashing": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 164,
     "screenY": 377,
     "colour": 5,
@@ -686,6 +735,7 @@
     "discount": true
   },
   "Unit Blood": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 146,
     "screenY": 322,
     "colour": 5,
@@ -700,6 +750,7 @@
     "discount": false
   },
   "Merciless Units": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 100,
     "screenY": 276,
     "colour": 5,
@@ -714,6 +765,7 @@
     "discount": false
   },
   "Red Knowledge": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 48,
     "screenY": 302,
     "colour": 5,
@@ -728,6 +780,7 @@
     "discount": false
   },
   "Cyan Summoning": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 108,
     "screenY": 391,
     "colour": 5,
@@ -742,6 +795,7 @@
     "discount": false
   },
   "Cyan Essence King": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 477,
     "screenY": 374,
     "colour": 6,
@@ -756,6 +810,7 @@
     "discount": false
   },
   "I Frames": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 534,
     "screenY": 384,
     "colour": 6,
@@ -770,6 +825,7 @@
     "discount": false
   },
   "Units of Destruction": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 598,
     "screenY": 390,
     "colour": 6,
@@ -784,6 +840,7 @@
     "discount": false
   },
   "Cost Deflation": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 574,
     "screenY": 322,
     "colour": 6,
@@ -798,6 +855,7 @@
     "discount": true
   },
   "Cyan Knowledge": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 630,
     "screenY": 339,
     "colour": 6,
@@ -812,6 +870,7 @@
     "discount": false
   },
   "Undying Units": {
+    "bonusCurve": {"kind": "add", "per": 14, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 683,
     "screenY": 373,
     "colour": 6,
@@ -826,6 +885,7 @@
     "discount": false
   },
   "DMG Laundering": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 739,
     "screenY": 385,
     "colour": 6,
@@ -840,6 +900,7 @@
     "discount": false
   },
   "HP Laundering": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 795,
     "screenY": 394,
     "colour": 6,
@@ -854,6 +915,7 @@
     "discount": false
   },
   "Infinite Essence": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 736,
     "screenY": 320,
     "colour": 6,
@@ -868,6 +930,7 @@
     "discount": false
   },
   "Infinite Health": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 792,
     "screenY": 312,
     "colour": 6,
@@ -882,6 +945,7 @@
     "discount": false
   },
   "Infinite Damage": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 834,
     "screenY": 266,
     "colour": 6,
@@ -896,6 +960,7 @@
     "discount": false
   },
   "White Knowledge": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 340,
     "screenY": 76,
     "colour": 0,
@@ -910,6 +975,7 @@
     "discount": false
   },
   "Green Knowledge": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 148,
     "screenY": 109,
     "colour": 1,
@@ -924,6 +990,7 @@
     "discount": false
   },
   "Yellow Knowledge": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 678,
     "screenY": 153,
     "colour": 2,
@@ -938,6 +1005,7 @@
     "discount": false
   },
   "Sharpened Spikes": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 874,
     "screenY": 122,
     "colour": 2,
@@ -952,6 +1020,7 @@
     "discount": false
   },
   "Guardio": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 514,
     "screenY": 327,
     "colour": 6,
@@ -966,6 +1035,7 @@
     "discount": false
   },
   "Endless Summoning": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 680,
     "screenY": 315,
     "colour": 6,
@@ -980,6 +1050,7 @@
     "discount": false
   },
   "Muddah": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 408,
     "screenY": 344,
     "colour": 7,
@@ -994,6 +1065,7 @@
     "discount": false
   },
   "Sell Sell Sell": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 395,
     "screenY": 392,
     "colour": 7,
@@ -1008,6 +1080,7 @@
     "discount": true
   },
   "Teal Tirade": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 349,
     "screenY": 360,
     "colour": 7,
@@ -1022,6 +1095,7 @@
     "discount": false
   },
   "Unit Obliteration": {
+    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 298,
     "screenY": 387,
     "colour": 7,
@@ -1036,6 +1110,7 @@
     "discount": false
   },
   "Cost Laundering": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 247,
     "screenY": 369,
     "colour": 7,
@@ -1050,6 +1125,7 @@
     "discount": false
   },
   "Hundredaire": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 198,
     "screenY": 398,
     "colour": 7,
@@ -1064,6 +1140,7 @@
     "discount": false
   },
   "Serrated Spikes": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 177,
     "screenY": 348,
     "colour": 7,
@@ -1078,6 +1155,7 @@
     "discount": false
   },
   "Allstar": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 129,
     "screenY": 384,
     "colour": 7,
@@ -1092,6 +1170,7 @@
     "discount": false
   },
   "Whims of the Tide": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 109,
     "screenY": 335,
     "colour": 7,
@@ -1106,6 +1185,7 @@
     "discount": false
   },
   "Teal Knowledge": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 51,
     "screenY": 332,
     "colour": 7,
@@ -1120,6 +1200,7 @@
     "discount": false
   },
   "Glombolic Units": {
+    "bonusCurve": {"kind": "add", "per": 100, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "screenX": 48,
     "screenY": 388,
     "colour": 7,

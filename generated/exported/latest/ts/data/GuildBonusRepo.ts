@@ -1,5 +1,6 @@
 import { GameText } from '../model/gameText';
 import { GuildBonusModel } from '../model/guildBonusModel';
+import { LevelCurveModel } from '../model/levelCurveModel';
 import { ScalingModel } from '../model/scalingModel';
 
 export class GuildBonusBase { constructor(public index: number, public data: GuildBonusModel) { } }
@@ -9,6 +10,15 @@ export class GuildBonusBase { constructor(public index: number, public data: Gui
 export const initGuildBonusRepo = () => {
     return [    
         new GuildBonusBase(0, <GuildBonusModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 700,
+                "x2": 100,
+                "round": ""
+            },
             "name": new GameText("Guild_Gifts"),
             "xPos": 194,
             "yPos": 401,
@@ -25,6 +35,15 @@ export const initGuildBonusRepo = () => {
             "gpIncrease": 40
         }),
         new GuildBonusBase(1, <GuildBonusModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 40,
+                "x2": 50,
+                "round": ""
+            },
             "name": new GameText("Stat_Runes"),
             "xPos": 110,
             "yPos": 395,
@@ -41,6 +60,15 @@ export const initGuildBonusRepo = () => {
             "gpIncrease": 60
         }),
         new GuildBonusBase(2, <GuildBonusModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 70,
+                "x2": 50,
+                "round": ""
+            },
             "name": new GameText("Rucksack"),
             "xPos": 115,
             "yPos": 329,
@@ -57,6 +85,15 @@ export const initGuildBonusRepo = () => {
             "gpIncrease": 70
         }),
         new GuildBonusBase(3, <GuildBonusModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 10,
+                "x2": 50,
+                "round": ""
+            },
             "name": new GameText("Power_of_Pow"),
             "xPos": 90,
             "yPos": 265,
@@ -73,6 +110,15 @@ export const initGuildBonusRepo = () => {
             "gpIncrease": 80
         }),
         new GuildBonusBase(4, <GuildBonusModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 10,
+                "x2": 50,
+                "round": ""
+            },
             "name": new GameText("REM_Fighting"),
             "xPos": 98,
             "yPos": 201,
@@ -89,6 +135,15 @@ export const initGuildBonusRepo = () => {
             "gpIncrease": 90
         }),
         new GuildBonusBase(5, <GuildBonusModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 30,
+                "x2": 50,
+                "round": ""
+            },
             "name": new GameText("Make_or_Break"),
             "xPos": 98,
             "yPos": 137,
@@ -105,6 +160,15 @@ export const initGuildBonusRepo = () => {
             "gpIncrease": 100
         }),
         new GuildBonusBase(6, <GuildBonusModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 30,
+                "x2": 50,
+                "round": ""
+            },
             "name": new GameText("Multi_Tool"),
             "xPos": 160,
             "yPos": 265,
@@ -121,6 +185,15 @@ export const initGuildBonusRepo = () => {
             "gpIncrease": 80
         }),
         new GuildBonusBase(7, <GuildBonusModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 10,
+                "x2": 50,
+                "round": ""
+            },
             "name": new GameText("Sleepy_Skiller"),
             "xPos": 167,
             "yPos": 201,
@@ -137,6 +210,15 @@ export const initGuildBonusRepo = () => {
             "gpIncrease": 90
         }),
         new GuildBonusBase(8, <GuildBonusModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 20,
+                "x2": 20,
+                "round": ""
+            },
             "name": new GameText("Coin_Supercharger"),
             "xPos": 167,
             "yPos": 137,
@@ -153,6 +235,15 @@ export const initGuildBonusRepo = () => {
             "gpIncrease": 120
         }),
         new GuildBonusBase(9, <GuildBonusModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 200,
+                "x2": 50,
+                "round": ""
+            },
             "name": new GameText("Bonus_GP_for_small_guilds"),
             "xPos": 194,
             "yPos": 335,
@@ -169,6 +260,15 @@ export const initGuildBonusRepo = () => {
             "gpIncrease": 10
         }),
         new GuildBonusBase(10, <GuildBonusModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 40,
+                "x2": 50,
+                "round": ""
+            },
             "name": new GameText("Gold_Charm"),
             "xPos": 284,
             "yPos": 395,
@@ -185,6 +285,15 @@ export const initGuildBonusRepo = () => {
             "gpIncrease": 60
         }),
         new GuildBonusBase(11, <GuildBonusModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 120,
+                "x2": 50,
+                "round": ""
+            },
             "name": new GameText("Star_Dazzle"),
             "xPos": 270,
             "yPos": 329,
@@ -201,6 +310,15 @@ export const initGuildBonusRepo = () => {
             "gpIncrease": 70
         }),
         new GuildBonusBase(12, <GuildBonusModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 60,
+                "x2": 50,
+                "round": ""
+            },
             "name": new GameText("C2_Card_Spotter"),
             "xPos": 238,
             "yPos": 265,
@@ -217,6 +335,15 @@ export const initGuildBonusRepo = () => {
             "gpIncrease": 80
         }),
         new GuildBonusBase(13, <GuildBonusModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 16,
+                "x2": 50,
+                "round": ""
+            },
             "name": new GameText("Bestone"),
             "xPos": 232,
             "yPos": 201,
@@ -233,6 +360,15 @@ export const initGuildBonusRepo = () => {
             "gpIncrease": 90
         }),
         new GuildBonusBase(14, <GuildBonusModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 30,
+                "x2": 120,
+                "round": ""
+            },
             "name": new GameText("Skilley_Skillet"),
             "xPos": 232,
             "yPos": 137,
@@ -249,6 +385,15 @@ export const initGuildBonusRepo = () => {
             "gpIncrease": 150
         }),
         new GuildBonusBase(15, <GuildBonusModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 28,
+                "x2": 50,
+                "round": ""
+            },
             "name": new GameText("Craps"),
             "xPos": 305,
             "yPos": 265,
@@ -265,6 +410,15 @@ export const initGuildBonusRepo = () => {
             "gpIncrease": 80
         }),
         new GuildBonusBase(16, <GuildBonusModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 26,
+                "x2": 50,
+                "round": ""
+            },
             "name": new GameText("Anotha_One"),
             "xPos": 296,
             "yPos": 201,
@@ -281,6 +435,15 @@ export const initGuildBonusRepo = () => {
             "gpIncrease": 90
         }),
         new GuildBonusBase(17, <GuildBonusModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wait_A_Minute"),
             "xPos": 296,
             "yPos": 137,

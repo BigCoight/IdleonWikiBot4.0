@@ -1,5 +1,6 @@
 [
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Resource Grades",
     "baseCost": 1,
     "costScaling": 1,
@@ -11,11 +12,13 @@
     "costType": 0,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 21,
     "shelfCostType": 10,
     "shelfRequires": 270
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Perfect Purification",
     "baseCost": 1,
     "costScaling": 1.3,
@@ -27,11 +30,13 @@
     "costType": 0,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": {"kind": "add", "per": 0.01, "base": 3, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "shelf": 63,
     "shelfCostType": 34,
     "shelfRequires": 2250
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Kingdom Expansion 2",
     "baseCost": 1,
     "costScaling": 1,
@@ -43,11 +48,13 @@
     "costType": 0,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 17,
     "shelfCostType": 5,
     "shelfRequires": 170
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Kingdom Expansion 3",
     "baseCost": 1,
     "costScaling": 1,
@@ -59,11 +66,13 @@
     "costType": 0,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 36,
     "shelfCostType": 15,
     "shelfRequires": 710
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Kingdom Expansion 4",
     "baseCost": 1,
     "costScaling": 1,
@@ -75,11 +84,13 @@
     "costType": 0,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 54,
     "shelfCostType": 26,
     "shelfRequires": 1750
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Kingdom Expansion 5",
     "baseCost": 1,
     "costScaling": 1,
@@ -91,11 +102,13 @@
     "costType": 0,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
     "shelfRequires": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Kingdom Expansion 6",
     "baseCost": 1,
     "costScaling": 1,
@@ -107,11 +120,13 @@
     "costType": 1,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
     "shelfRequires": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Kingdom Expansion 7",
     "baseCost": 1,
     "costScaling": 1,
@@ -123,11 +138,13 @@
     "costType": 2,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
     "shelfRequires": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Kingdom Expansion 8",
     "baseCost": 1,
     "costScaling": 1,
@@ -139,11 +156,13 @@
     "costType": 1,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
     "shelfRequires": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Blunder Outpost PTS",
     "baseCost": 1,
     "costScaling": 1.5,
@@ -155,11 +174,13 @@
     "costType": 2,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 4,
     "shelfCostType": 0,
     "shelfRequires": 15
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Yumyum Outpost PTS",
     "baseCost": 1,
     "costScaling": 1.55,
@@ -171,11 +192,13 @@
     "costType": 1,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 23,
     "shelfCostType": 11,
     "shelfRequires": 300
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tundra Outpost PTS",
     "baseCost": 1,
     "costScaling": 1.6,
@@ -187,11 +210,13 @@
     "costType": 2,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 39,
     "shelfCostType": 20,
     "shelfRequires": 850
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Hyperion Outpost PTS",
     "baseCost": 1,
     "costScaling": 1.65,
@@ -203,11 +228,13 @@
     "costType": 4,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 56,
     "shelfCostType": 30,
     "shelfRequires": 1850
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Plateau Outpost PTS",
     "baseCost": 1,
     "costScaling": 1.7,
@@ -219,11 +246,13 @@
     "costType": 2,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
     "shelfRequires": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Valley Outpost PTS",
     "baseCost": 1,
     "costScaling": 1.8,
@@ -235,11 +264,13 @@
     "costType": 2,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
     "shelfRequires": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Shimmerfin Outpost PTS",
     "baseCost": 1,
     "costScaling": 1.9,
@@ -251,11 +282,13 @@
     "costType": 3,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
     "shelfRequires": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "World 8 Outpost PTS",
     "baseCost": 1,
     "costScaling": 2,
@@ -267,11 +300,13 @@
     "costType": 4,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
     "shelfRequires": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Peacetime Milita",
     "baseCost": 1,
     "costScaling": 1,
@@ -283,11 +318,13 @@
     "costType": 5,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 51,
     "shelfCostType": 24,
     "shelfRequires": 1600
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Global Decree - RG",
     "baseCost": 1,
     "costScaling": 3.5,
@@ -299,11 +336,13 @@
     "costType": 10,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 38,
     "shelfCostType": 20,
     "shelfRequires": 800
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wonderful Workers",
     "baseCost": 1,
     "costScaling": 2.1,
@@ -315,11 +354,13 @@
     "costType": 10,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": {"kind": "add", "per": 10, "base": 50, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "shelf": 15,
     "shelfCostType": 3,
     "shelfRequires": 115
   },
   {
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tremendous Traders",
     "baseCost": 1,
     "costScaling": 2.1,
@@ -331,11 +372,13 @@
     "costType": 5,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": {"kind": "add", "per": 0.2, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "shelf": 12,
     "shelfCostType": 4,
     "shelfRequires": 80
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Great Guards",
     "baseCost": 1,
     "costScaling": 15,
@@ -347,11 +390,13 @@
     "costType": 10,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": {"kind": "add", "per": 5, "base": 25, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "shelf": 26,
     "shelfCostType": 12,
     "shelfRequires": 380
   },
   {
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Super Surveyors",
     "baseCost": 1,
     "costScaling": 1.9,
@@ -363,11 +408,13 @@
     "costType": 11,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": {"kind": "add", "per": 0.15, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "shelf": 44,
     "shelfCostType": 22,
     "shelfRequires": 1200
   },
   {
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Mighty Militia",
     "baseCost": 1,
     "costScaling": 1.2,
@@ -379,11 +426,13 @@
     "costType": 11,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": {"kind": "add", "per": 1000, "base": 4000, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "shelf": 20,
     "shelfCostType": 5,
     "shelfRequires": 260
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Charismatic Commanders",
     "baseCost": 1,
     "costScaling": 3.5,
@@ -395,11 +444,13 @@
     "costType": 11,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": {"kind": "add", "per": 0.05, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "shelf": 29,
     "shelfCostType": 13,
     "shelfRequires": 450
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Kingsman Knights",
     "baseCost": 1,
     "costScaling": 5,
@@ -411,11 +462,13 @@
     "costType": 12,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": {"kind": "add", "per": 0.05, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "shelf": 50,
     "shelfCostType": 23,
     "shelfRequires": 1550
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Passionate Priests",
     "baseCost": 1,
     "costScaling": 2.1,
@@ -427,11 +480,13 @@
     "costType": 12,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": {"kind": "add", "per": 0.1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "shelf": 58,
     "shelfCostType": 31,
     "shelfRequires": 1950
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Trader Profession",
     "baseCost": 1,
     "costScaling": 1,
@@ -443,11 +498,13 @@
     "costType": 10,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 10,
     "shelfCostType": 1,
     "shelfRequires": 70
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Guard Profession",
     "baseCost": 1,
     "costScaling": 1,
@@ -459,11 +516,13 @@
     "costType": 13,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 25,
     "shelfCostType": 12,
     "shelfRequires": 340
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Surveyor Profession",
     "baseCost": 1,
     "costScaling": 1,
@@ -475,11 +534,13 @@
     "costType": 13,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 42,
     "shelfCostType": 21,
     "shelfRequires": 1000
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Collect Resources Tool",
     "baseCost": 0,
     "costScaling": 1,
@@ -491,11 +552,13 @@
     "costType": 14,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 0,
     "shelfCostType": 0,
     "shelfRequires": 0
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Upgrade Outposts Tool",
     "baseCost": 0,
     "costScaling": 1,
@@ -507,11 +570,13 @@
     "costType": 13,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 3,
     "shelfCostType": 0,
     "shelfRequires": 10
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Move Units Tool",
     "baseCost": 0.1,
     "costScaling": 1,
@@ -523,11 +588,13 @@
     "costType": 14,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 14,
     "shelfCostType": 2,
     "shelfRequires": 101
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Rat Breeding Protocol I",
     "baseCost": 1,
     "costScaling": 100,
@@ -539,11 +606,13 @@
     "costType": 15,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 52,
     "shelfCostType": 25,
     "shelfRequires": 1650
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Rat Breeding Protocol II",
     "baseCost": 1,
     "costScaling": 1.95,
@@ -555,11 +624,13 @@
     "costType": 14,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
     "shelfRequires": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Anti-Rodent Power Move I",
     "baseCost": 1,
     "costScaling": 1.2,
@@ -571,11 +642,13 @@
     "costType": 15,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 9,
     "shelfCostType": 2,
     "shelfRequires": 50
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Anti-Rodent Power Move II",
     "baseCost": 1,
     "costScaling": 1.25,
@@ -587,11 +660,13 @@
     "costType": 15,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 41,
     "shelfCostType": 22,
     "shelfRequires": 950
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Parchment of Enchantment",
     "baseCost": 1,
     "costScaling": 1,
@@ -603,11 +678,13 @@
     "costType": 20,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 7,
     "shelfCostType": 2,
     "shelfRequires": 40
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Parchment Surplus",
     "baseCost": 1,
     "costScaling": 1.1,
@@ -619,11 +696,13 @@
     "costType": 20,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 32,
     "shelfCostType": 14,
     "shelfRequires": 560
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Parchment Doubleprint",
     "baseCost": 1,
     "costScaling": 1.85,
@@ -635,11 +714,13 @@
     "costType": 20,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "shelf": 53,
     "shelfCostType": 26,
     "shelfRequires": 1700
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Parchment Recycling",
     "baseCost": 1,
     "costScaling": 3.2,
@@ -651,11 +732,13 @@
     "costType": 21,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "shelf": 62,
     "shelfCostType": 33,
     "shelfRequires": 2150
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Royal Marble",
     "baseCost": 1,
     "costScaling": 6,
@@ -667,11 +750,13 @@
     "costType": 22,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 5,
     "shelfCostType": 0,
     "shelfRequires": 16
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Support Camps",
     "baseCost": 1,
     "costScaling": 1000000000,
@@ -683,11 +768,13 @@
     "costType": 21,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 34,
     "shelfCostType": 14,
     "shelfRequires": 630
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Super Support",
     "baseCost": 1,
     "costScaling": 2.1,
@@ -699,11 +786,13 @@
     "costType": 21,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 35,
     "shelfCostType": 15,
     "shelfRequires": 660
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Savage Strongholds",
     "baseCost": 1,
     "costScaling": 1000000000,
@@ -715,11 +804,13 @@
     "costType": 22,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 46,
     "shelfCostType": 22,
     "shelfRequires": 1350
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Royal Reverence",
     "baseCost": 0.1,
     "costScaling": 100,
@@ -731,11 +822,13 @@
     "costType": 23,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 67,
     "shelfCostType": 36,
     "shelfRequires": 2600
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Royal Talent Points I",
     "baseCost": 0.2,
     "costScaling": 1.13,
@@ -747,11 +840,13 @@
     "costType": 22,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 1,
     "shelfCostType": 0,
     "shelfRequires": 1
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Royal Talent Points II",
     "baseCost": 1,
     "costScaling": 1.22,
@@ -763,11 +858,13 @@
     "costType": 22,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 22,
     "shelfCostType": 11,
     "shelfRequires": 280
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Royal Talent Points III",
     "baseCost": 1,
     "costScaling": 1.7,
@@ -779,11 +876,13 @@
     "costType": 23,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 48,
     "shelfCostType": 23,
     "shelfRequires": 1450
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Royal Talent Points IV",
     "baseCost": 1,
     "costScaling": 2,
@@ -795,11 +894,13 @@
     "costType": 23,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 61,
     "shelfCostType": 32,
     "shelfRequires": 2100
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Global Decree - OL",
     "baseCost": 1,
     "costScaling": 1.95,
@@ -811,11 +912,13 @@
     "costType": 23,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 30,
     "shelfCostType": 14,
     "shelfRequires": 480
   },
   {
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Global Decree - PM",
     "baseCost": 1,
     "costScaling": 4.25,
@@ -827,11 +930,13 @@
     "costType": 24,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 64,
     "shelfCostType": 35,
     "shelfRequires": 2300
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Experiential Triumph",
     "baseCost": 1,
     "costScaling": 1.9,
@@ -843,11 +948,13 @@
     "costType": 25,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 40,
     "shelfCostType": 21,
     "shelfRequires": 900
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tip-Top 'sources",
     "baseCost": 1,
     "costScaling": 750,
@@ -859,11 +966,13 @@
     "costType": 26,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 60,
     "shelfCostType": 33,
     "shelfRequires": 2050
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Guardian Loyalty",
     "baseCost": 1,
     "costScaling": 1,
@@ -875,11 +984,13 @@
     "costType": 26,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
     "shelfRequires": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Talent Reattainment",
     "baseCost": 1,
     "costScaling": 1.75,
@@ -891,11 +1002,13 @@
     "costType": 30,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 68,
     "shelfCostType": 37,
     "shelfRequires": 2700
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Super Talent Unban",
     "baseCost": 1,
     "costScaling": 1,
@@ -907,11 +1020,13 @@
     "costType": 30,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 31,
     "shelfCostType": 13,
     "shelfRequires": 520
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Greater Education",
     "baseCost": 1,
     "costScaling": 1,
@@ -923,11 +1038,13 @@
     "costType": 31,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 19,
     "shelfCostType": 10,
     "shelfRequires": 230
   },
   {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Solo Militia Status",
     "baseCost": 0.1,
     "costScaling": 1.16,
@@ -939,11 +1056,13 @@
     "costType": 31,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 2,
     "shelfCostType": 0,
     "shelfRequires": 4
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Orblet Pittance",
     "baseCost": 1,
     "costScaling": 3.5,
@@ -955,11 +1074,13 @@
     "costType": 32,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 66,
     "shelfCostType": 36,
     "shelfRequires": 2500
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Blunder Hills Militia",
     "baseCost": 0.25,
     "costScaling": 10,
@@ -971,11 +1092,13 @@
     "costType": 33,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 13,
     "shelfCostType": 2,
     "shelfRequires": 100
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Yumyum Desert Militia",
     "baseCost": 1,
     "costScaling": 20,
@@ -987,11 +1110,13 @@
     "costType": 32,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 18,
     "shelfCostType": 10,
     "shelfRequires": 200
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Frostbite Tundra Militia",
     "baseCost": 1,
     "costScaling": 30,
@@ -1003,11 +1128,13 @@
     "costType": 33,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 37,
     "shelfCostType": 20,
     "shelfRequires": 750
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Hyperion Nebula Militia",
     "baseCost": 1,
     "costScaling": 60,
@@ -1019,11 +1146,13 @@
     "costType": 34,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 55,
     "shelfCostType": 30,
     "shelfRequires": 1800
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Smouldering Plateau Militia",
     "baseCost": 1,
     "costScaling": 80,
@@ -1035,11 +1164,13 @@
     "costType": 35,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
     "shelfRequires": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Spirited Valley Militia",
     "baseCost": 1,
     "costScaling": 100,
@@ -1051,11 +1182,13 @@
     "costType": 35,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
     "shelfRequires": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Shimmerfin Deep Militia",
     "baseCost": 1,
     "costScaling": 150,
@@ -1067,11 +1200,13 @@
     "costType": 36,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
     "shelfRequires": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "World 8 Militia",
     "baseCost": 1,
     "costScaling": 4000,
@@ -1083,11 +1218,13 @@
     "costType": 36,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
     "shelfRequires": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Kingdom Sovereignty",
     "baseCost": 0.25,
     "costScaling": 4,
@@ -1099,11 +1236,13 @@
     "costType": 37,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 27,
     "shelfCostType": 10,
     "shelfRequires": 400
   },
   {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Super Savagery",
     "baseCost": 1,
     "costScaling": 2.3,
@@ -1115,11 +1254,13 @@
     "costType": 9,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 47,
     "shelfCostType": 22,
     "shelfRequires": 1400
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Resource Replenish",
     "baseCost": 1,
     "costScaling": 1.05,
@@ -1131,11 +1272,13 @@
     "costType": 9,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 6,
     "shelfCostType": 1,
     "shelfRequires": 25
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Trading Rank",
     "baseCost": 1,
     "costScaling": 10000000,
@@ -1147,11 +1290,13 @@
     "costType": 9,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 11,
     "shelfCostType": 2,
     "shelfRequires": 75
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Intel Rank",
     "baseCost": 1,
     "costScaling": 1000000,
@@ -1163,11 +1308,13 @@
     "costType": 9,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 43,
     "shelfCostType": 21,
     "shelfRequires": 1100
   },
   {
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Command Rank",
     "baseCost": 1,
     "costScaling": 1000000,
@@ -1179,11 +1326,13 @@
     "costType": 9,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 28,
     "shelfCostType": 13,
     "shelfRequires": 420
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Military Rank",
     "baseCost": 1,
     "costScaling": 1000000,
@@ -1195,11 +1344,13 @@
     "costType": 9,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 49,
     "shelfCostType": 23,
     "shelfRequires": 1500
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Purity Rank",
     "baseCost": 1,
     "costScaling": 1,
@@ -1211,11 +1362,13 @@
     "costType": 9,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 57,
     "shelfCostType": 31,
     "shelfRequires": 1900
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Farmer Joe",
     "baseCost": 1,
     "costScaling": 1.8,
@@ -1227,11 +1380,13 @@
     "costType": 9,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 45,
     "shelfCostType": 23,
     "shelfRequires": 1300
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "State-Wide Propoganda",
     "baseCost": 1,
     "costScaling": 2.2,
@@ -1243,11 +1398,13 @@
     "costType": 9,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 59,
     "shelfCostType": 32,
     "shelfRequires": 2000
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Statue Flair",
     "baseCost": 1,
     "costScaling": 1,
@@ -1259,11 +1416,13 @@
     "costType": 9,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 8,
     "shelfCostType": 1,
     "shelfRequires": 45
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Compounding Outposting",
     "baseCost": 1,
     "costScaling": 17,
@@ -1275,11 +1434,13 @@
     "costType": 9,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 16,
     "shelfCostType": 4,
     "shelfRequires": 140
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Prismatic Guardian",
     "baseCost": 1,
     "costScaling": 2.5,
@@ -1291,11 +1452,13 @@
     "costType": 9,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 24,
     "shelfCostType": 11,
     "shelfRequires": 320
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Weekly Skull Stipend",
     "baseCost": 1,
     "costScaling": 2.1,
@@ -1307,11 +1470,13 @@
     "costType": 9,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 33,
     "shelfCostType": 15,
     "shelfRequires": 590
   },
   {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Ribbonic Guardian",
     "baseCost": 1,
     "costScaling": 20,
@@ -1323,6 +1488,7 @@
     "costType": 9,
     "filler1": 0,
     "filler2": 0,
+    "dollarCurve": null,
     "shelf": 65,
     "shelfCostType": 35,
     "shelfRequires": 2400

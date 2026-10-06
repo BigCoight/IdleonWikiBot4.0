@@ -12,6 +12,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
             "name": new GameText("Civil_War_Memory_Box"),
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 1,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "bonus": new GameText("_Base_Damage"),
                     "scaling": {
                         "func": "add",
@@ -22,6 +31,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 0
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 13,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Fight_AFK_Gains"),
                     "scaling": {
                         "func": "decay",
@@ -32,6 +50,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 24.9
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 10,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Critical_Chance"),
                     "scaling": {
                         "func": "decay",
@@ -48,6 +75,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
             "name": new GameText("Locally_Sourced_Organs"),
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "intervalAdd",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 1,
+                        "x2": 2,
+                        "round": ""
+                    },
                     "bonus": new GameText("_Base_Max_HP"),
                     "scaling": {
                         "func": "intervalAdd",
@@ -58,6 +94,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 0
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 0.1,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Max_HP"),
                     "scaling": {
                         "func": "add",
@@ -68,6 +113,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 24.9
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 30,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Faster_Respawns"),
                     "scaling": {
                         "func": "decay",
@@ -84,6 +138,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
             "name": new GameText("Magician_Starterpack"),
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "intervalAdd",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 1,
+                        "x2": 3,
+                        "round": ""
+                    },
                     "bonus": new GameText("_Base_Max_MP"),
                     "scaling": {
                         "func": "intervalAdd",
@@ -94,6 +157,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 0
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 0.1,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Max_MP"),
                     "scaling": {
                         "func": "add",
@@ -104,6 +176,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 24.9
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 17,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Faster_Cooldowns"),
                     "scaling": {
                         "func": "decay",
@@ -120,6 +201,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
             "name": new GameText("Box_of_Unwanted_Stats"),
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 0.25,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "bonus": new GameText("_Base_Accuracy"),
                     "scaling": {
                         "func": "add",
@@ -130,6 +220,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 0
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 0.3,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "bonus": new GameText("_Base_Defence"),
                     "scaling": {
                         "func": "add",
@@ -140,6 +239,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 24.9
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 29,
+                        "x2": 170,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Monster_EXP"),
                     "scaling": {
                         "func": "decay",
@@ -156,6 +264,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
             "name": new GameText("Dwarven_Supplies"),
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 50,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Mining_Efficiency"),
                     "scaling": {
                         "func": "decay",
@@ -166,6 +283,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 0
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 40,
+                        "x2": 150,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Prowess_Effect"),
                     "scaling": {
                         "func": "decay",
@@ -176,6 +302,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 24.9
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 15,
+                        "x2": 175,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Mining_AFK_Gain"),
                     "scaling": {
                         "func": "decay",
@@ -192,6 +327,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
             "name": new GameText("Blacksmith_Box"),
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 50,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Smithing_EXP"),
                     "scaling": {
                         "func": "decay",
@@ -202,6 +346,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 0
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 75,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Production_Speed"),
                     "scaling": {
                         "func": "decay",
@@ -212,6 +365,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 24.9
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 30,
+                        "x2": 150,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_to_Craft_+1_Slot"),
                     "scaling": {
                         "func": "decay",
@@ -228,6 +390,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
             "name": new GameText("Taped_Up_Timber"),
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 50,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Choppin_Efficiency"),
                     "scaling": {
                         "func": "decay",
@@ -238,6 +409,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 0
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 40,
+                        "x2": 150,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Prowess_Effect"),
                     "scaling": {
                         "func": "decay",
@@ -248,6 +428,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 24.9
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 15,
+                        "x2": 175,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Choppin_AFK_Gain"),
                     "scaling": {
                         "func": "decay",
@@ -264,6 +453,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
             "name": new GameText("Carepack_From_Mum"),
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 23,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Not_Consume_Food"),
                     "scaling": {
                         "func": "decay",
@@ -274,6 +472,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 0
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 30,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Health_Food_Effect"),
                     "scaling": {
                         "func": "decay",
@@ -284,6 +491,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 24.9
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 30,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Boost_Food_Effect"),
                     "scaling": {
                         "func": "decay",
@@ -300,6 +516,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
             "name": new GameText("Sealed_Fishheads"),
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 50,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Fishin_Efficiency"),
                     "scaling": {
                         "func": "decay",
@@ -310,6 +535,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 0
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 40,
+                        "x2": 150,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Prowess_Effect"),
                     "scaling": {
                         "func": "decay",
@@ -320,6 +554,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 24.9
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 15,
+                        "x2": 175,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Fishin_AFK_Gain"),
                     "scaling": {
                         "func": "decay",
@@ -336,6 +579,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
             "name": new GameText("Potion_Package"),
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 70,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Brewing_Speed"),
                     "scaling": {
                         "func": "decay",
@@ -346,6 +598,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 0
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 60,
+                        "x2": 150,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Alchemy_EXP"),
                     "scaling": {
                         "func": "decay",
@@ -356,6 +617,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 24.9
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 0.1,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "bonus": new GameText("_Cranium_Cook_Time"),
                     "scaling": {
                         "func": "add",
@@ -372,6 +642,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
             "name": new GameText("Bug_Hunting_Supplies"),
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 50,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Catchin_Efficiency"),
                     "scaling": {
                         "func": "decay",
@@ -382,6 +661,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 0
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 40,
+                        "x2": 150,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Prowess_Effect"),
                     "scaling": {
                         "func": "decay",
@@ -392,6 +680,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 24.9
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 15,
+                        "x2": 175,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Catchin_AFK_Gain"),
                     "scaling": {
                         "func": "decay",
@@ -408,6 +705,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
             "name": new GameText("Non_Predatory_Loot_Box"),
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 50,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Drop_Rate"),
                     "scaling": {
                         "func": "decay",
@@ -418,6 +724,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 0
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 0.25,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "bonus": new GameText("_LUK"),
                     "scaling": {
                         "func": "add",
@@ -428,6 +743,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 24.9
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 65,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Crystal_Mob_Spawn"),
                     "scaling": {
                         "func": "decay",
@@ -444,6 +768,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
             "name": new GameText("Deaths_Storage_Unit"),
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 22,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("_Weapon_Power"),
                     "scaling": {
                         "func": "decay",
@@ -454,6 +787,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 0
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 15,
+                        "x2": 150,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Basic_Atk_Speed"),
                     "scaling": {
                         "func": "decay",
@@ -464,6 +806,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 24.9
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 15,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Total_Damage"),
                     "scaling": {
                         "func": "decay",
@@ -480,6 +831,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
             "name": new GameText("Utilitarian_Capsule"),
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 5,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Printer_Sample_Size"),
                     "scaling": {
                         "func": "decay",
@@ -490,6 +850,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 0
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 15,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Multikill_per_Tier"),
                     "scaling": {
                         "func": "decay",
@@ -500,6 +869,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 24.9
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 39,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Cash_from_Mobs"),
                     "scaling": {
                         "func": "decay",
@@ -516,6 +894,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
             "name": new GameText("Lazzzy_Lootcrate"),
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 30,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_2X_AFK_XP_chance"),
                     "scaling": {
                         "func": "decay",
@@ -526,6 +913,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 0
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 35,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_AFK_exp_if_36hr+"),
                     "scaling": {
                         "func": "decay",
@@ -536,6 +932,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 24.9
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 35,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_AFK_Cash_if_36hr+"),
                     "scaling": {
                         "func": "decay",
@@ -552,6 +957,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
             "name": new GameText("Science_Spare_Parts"),
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 4,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "bonus": new GameText("_Lab_Efficiency"),
                     "scaling": {
                         "func": "add",
@@ -562,6 +976,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 0
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 40,
+                        "x2": 150,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Lab_EXP_gain"),
                     "scaling": {
                         "func": "decay",
@@ -572,6 +995,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 24.9
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 30,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("_Base_LUK"),
                     "scaling": {
                         "func": "decay",
@@ -588,6 +1020,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
             "name": new GameText("Trapping_Lockbox"),
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 50,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Trapping_Efficiency"),
                     "scaling": {
                         "func": "decay",
@@ -598,6 +1039,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 0
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 50,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Trapping_EXP"),
                     "scaling": {
                         "func": "decay",
@@ -608,6 +1058,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 24.9
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 45,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Critters_Trapped"),
                     "scaling": {
                         "func": "decay",
@@ -624,6 +1083,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
             "name": new GameText("Construction_Container"),
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 0.25,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Base_Build_Rate"),
                     "scaling": {
                         "func": "add",
@@ -634,6 +1102,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 0
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 75,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Shrine_Charge_Rate"),
                     "scaling": {
                         "func": "decay",
@@ -644,6 +1121,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 24.9
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 0.5,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Construction_EXP"),
                     "scaling": {
                         "func": "add",
@@ -660,6 +1146,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
             "name": new GameText("Crate_of_the_Creator"),
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 50,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Worship_Efficiency"),
                     "scaling": {
                         "func": "decay",
@@ -670,6 +1165,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 0
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 200,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Max_Charge"),
                     "scaling": {
                         "func": "decay",
@@ -680,6 +1184,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 24.9
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 90,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("_Starting_Worship_Pts"),
                     "scaling": {
                         "func": "decay",
@@ -696,6 +1209,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
             "name": new GameText("Chefs_Essentials"),
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 4,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "bonus": new GameText("_Cooking_Efficiency"),
                     "scaling": {
                         "func": "add",
@@ -706,6 +1228,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 0
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 60,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Cooking_EXP_gain"),
                     "scaling": {
                         "func": "decay",
@@ -716,6 +1247,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 24.9
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 88,
+                        "x2": 200,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_for_2x_Ladle_Drop"),
                     "scaling": {
                         "func": "decay",
@@ -732,6 +1272,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
             "name": new GameText("Myriad_Crate"),
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 400,
+                        "x2": 20000,
+                        "round": ""
+                    },
                     "bonus": new GameText("_Base_All_Stat"),
                     "scaling": {
                         "func": "decay",
@@ -742,6 +1291,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 0
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 1000,
+                        "x2": 20000,
+                        "round": ""
+                    },
                     "bonus": new GameText("_Base_All_Efficiency"),
                     "scaling": {
                         "func": "decay",
@@ -752,6 +1310,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 99.9
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 100,
+                        "x2": 20000,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_All_Skills_exp"),
                     "scaling": {
                         "func": "decay",
@@ -768,6 +1335,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
             "name": new GameText("Scurvy_C'arr'ate"),
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 8,
+                        "x2": 400,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_afk_counts_for_sailing"),
                     "scaling": {
                         "func": "decay",
@@ -778,6 +1354,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 0
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 0.2,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "bonus": new GameText("_AGI"),
                     "scaling": {
                         "func": "add",
@@ -788,6 +1373,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 49.9
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 25,
+                        "x2": 400,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Total_Damage"),
                     "scaling": {
                         "func": "decay",
@@ -804,6 +1398,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
             "name": new GameText("Box_of_Gosh"),
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 75,
+                        "x2": 400,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Divinity_EXP"),
                     "scaling": {
                         "func": "decay",
@@ -814,6 +1417,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 0
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 0.2,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "bonus": new GameText("_WIS"),
                     "scaling": {
                         "func": "add",
@@ -824,6 +1436,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 49.9
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 30,
+                        "x2": 400,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Divinity_Gain"),
                     "scaling": {
                         "func": "decay",
@@ -840,6 +1461,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
             "name": new GameText("Gaming_Lootcrate"),
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 14,
+                        "x2": 400,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_afk_counts_for_gaming"),
                     "scaling": {
                         "func": "decay",
@@ -850,6 +1480,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 0
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 0.2,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "bonus": new GameText("_STR"),
                     "scaling": {
                         "func": "add",
@@ -860,6 +1499,15 @@ export const initPostOfficeBoxUpgradeRepo = () => {
                     "investmentReq": 49.9
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 25,
+                        "x2": 400,
+                        "round": ""
+                    },
                     "bonus": new GameText("%_Total_Damage"),
                     "scaling": {
                         "func": "decay",

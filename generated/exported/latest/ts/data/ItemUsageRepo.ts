@@ -2492,7 +2492,7 @@ export const initItemUsageRepo = () => {
                 },
                 {
                     "kind": UseKindEnum.AnvilPoint,
-                    "repository": "AnvilPointCostRepo",
+                    "repository": "AnvilPointCostFacts",
                     "key": "86-100",
                     "quantity": 14844
                 },
@@ -2618,7 +2618,7 @@ export const initItemUsageRepo = () => {
                 },
                 {
                     "kind": UseKindEnum.AnvilPoint,
-                    "repository": "AnvilPointCostRepo",
+                    "repository": "AnvilPointCostFacts",
                     "key": "101-115",
                     "quantity": 18449
                 },
@@ -2726,7 +2726,7 @@ export const initItemUsageRepo = () => {
                 },
                 {
                     "kind": UseKindEnum.AnvilPoint,
-                    "repository": "AnvilPointCostRepo",
+                    "repository": "AnvilPointCostFacts",
                     "key": "116-130",
                     "quantity": 22302
                 },
@@ -2774,7 +2774,7 @@ export const initItemUsageRepo = () => {
                 },
                 {
                     "kind": UseKindEnum.AnvilPoint,
-                    "repository": "AnvilPointCostRepo",
+                    "repository": "AnvilPointCostFacts",
                     "key": "131-150",
                     "quantity": 36119
                 },
@@ -2822,7 +2822,7 @@ export const initItemUsageRepo = () => {
                 },
                 {
                     "kind": UseKindEnum.AnvilPoint,
-                    "repository": "AnvilPointCostRepo",
+                    "repository": "AnvilPointCostFacts",
                     "key": "151-175",
                     "quantity": 56115
                 },
@@ -2852,7 +2852,7 @@ export const initItemUsageRepo = () => {
                 },
                 {
                     "kind": UseKindEnum.AnvilPoint,
-                    "repository": "AnvilPointCostRepo",
+                    "repository": "AnvilPointCostFacts",
                     "key": "176-200",
                     "quantity": 69153
                 },
@@ -2936,7 +2936,7 @@ export const initItemUsageRepo = () => {
             "uses": [
                 {
                     "kind": UseKindEnum.AnvilPoint,
-                    "repository": "AnvilPointCostRepo",
+                    "repository": "AnvilPointCostFacts",
                     "key": "201-225",
                     "quantity": 83052
                 },
@@ -6788,7 +6788,7 @@ export const initItemUsageRepo = () => {
                 },
                 {
                     "kind": UseKindEnum.AnvilPoint,
-                    "repository": "AnvilPointCostRepo",
+                    "repository": "AnvilPointCostFacts",
                     "key": "56-70",
                     "quantity": 8443
                 },
@@ -6854,7 +6854,7 @@ export const initItemUsageRepo = () => {
                 },
                 {
                     "kind": UseKindEnum.AnvilPoint,
-                    "repository": "AnvilPointCostRepo",
+                    "repository": "AnvilPointCostFacts",
                     "key": "71-85",
                     "quantity": 11503
                 },
@@ -6962,7 +6962,7 @@ export const initItemUsageRepo = () => {
                 },
                 {
                     "kind": UseKindEnum.AnvilPoint,
-                    "repository": "AnvilPointCostRepo",
+                    "repository": "AnvilPointCostFacts",
                     "key": "376-410",
                     "quantity": 286469
                 },
@@ -7064,7 +7064,7 @@ export const initItemUsageRepo = () => {
                 },
                 {
                     "kind": UseKindEnum.AnvilPoint,
-                    "repository": "AnvilPointCostRepo",
+                    "repository": "AnvilPointCostFacts",
                     "key": "411-440",
                     "quantity": 276091
                 },
@@ -7094,7 +7094,7 @@ export const initItemUsageRepo = () => {
                 },
                 {
                     "kind": UseKindEnum.AnvilPoint,
-                    "repository": "AnvilPointCostRepo",
+                    "repository": "AnvilPointCostFacts",
                     "key": "441-470",
                     "quantity": 305321
                 }
@@ -7106,7 +7106,7 @@ export const initItemUsageRepo = () => {
             "uses": [
                 {
                     "kind": UseKindEnum.AnvilPoint,
-                    "repository": "AnvilPointCostRepo",
+                    "repository": "AnvilPointCostFacts",
                     "key": "471-500",
                     "quantity": 335497
                 },
@@ -7154,7 +7154,7 @@ export const initItemUsageRepo = () => {
                 },
                 {
                     "kind": UseKindEnum.AnvilPoint,
-                    "repository": "AnvilPointCostRepo",
+                    "repository": "AnvilPointCostFacts",
                     "key": "501-540",
                     "quantity": 495864
                 },
@@ -7190,7 +7190,7 @@ export const initItemUsageRepo = () => {
             "uses": [
                 {
                     "kind": UseKindEnum.AnvilPoint,
-                    "repository": "AnvilPointCostRepo",
+                    "repository": "AnvilPointCostFacts",
                     "key": "541-600",
                     "quantity": 852041
                 },
@@ -7316,7 +7316,7 @@ export const initItemUsageRepo = () => {
                 },
                 {
                     "kind": UseKindEnum.AnvilPoint,
-                    "repository": "AnvilPointCostRepo",
+                    "repository": "AnvilPointCostFacts",
                     "key": "601-700",
                     "quantity": 1725270
                 },
@@ -7652,7 +7652,7 @@ export const initItemUsageRepo = () => {
                 },
                 {
                     "kind": UseKindEnum.AnvilPoint,
-                    "repository": "AnvilPointCostRepo",
+                    "repository": "AnvilPointCostFacts",
                     "key": "1-5",
                     "quantity": 38
                 },
@@ -7688,7 +7688,7 @@ export const initItemUsageRepo = () => {
                 },
                 {
                     "kind": UseKindEnum.AnvilPoint,
-                    "repository": "AnvilPointCostRepo",
+                    "repository": "AnvilPointCostFacts",
                     "key": "6-15",
                     "quantity": 446
                 },
@@ -7748,7 +7748,7 @@ export const initItemUsageRepo = () => {
                 },
                 {
                     "kind": UseKindEnum.AnvilPoint,
-                    "repository": "AnvilPointCostRepo",
+                    "repository": "AnvilPointCostFacts",
                     "key": "16-25",
                     "quantity": 1129
                 },
@@ -8090,7 +8090,7 @@ export const initItemUsageRepo = () => {
                 },
                 {
                     "kind": UseKindEnum.AnvilPoint,
-                    "repository": "AnvilPointCostRepo",
+                    "repository": "AnvilPointCostFacts",
                     "key": "26-40",
                     "quantity": 3342
                 },
@@ -8150,7 +8150,7 @@ export const initItemUsageRepo = () => {
             "uses": [
                 {
                     "kind": UseKindEnum.AnvilPoint,
-                    "repository": "AnvilPointCostRepo",
+                    "repository": "AnvilPointCostFacts",
                     "key": "41-55",
                     "quantity": 5710
                 },
@@ -11624,7 +11624,7 @@ export const initItemUsageRepo = () => {
                 },
                 {
                     "kind": UseKindEnum.AnvilPoint,
-                    "repository": "AnvilPointCostRepo",
+                    "repository": "AnvilPointCostFacts",
                     "key": "226-250",
                     "quantity": 97751
                 },
@@ -11708,7 +11708,7 @@ export const initItemUsageRepo = () => {
             "uses": [
                 {
                     "kind": UseKindEnum.AnvilPoint,
-                    "repository": "AnvilPointCostRepo",
+                    "repository": "AnvilPointCostFacts",
                     "key": "351-375",
                     "quantity": 181978
                 },
@@ -11732,7 +11732,7 @@ export const initItemUsageRepo = () => {
                 },
                 {
                     "kind": UseKindEnum.AnvilPoint,
-                    "repository": "AnvilPointCostRepo",
+                    "repository": "AnvilPointCostFacts",
                     "key": "251-280",
                     "quantity": 137768
                 },
@@ -11834,7 +11834,7 @@ export const initItemUsageRepo = () => {
                 },
                 {
                     "kind": UseKindEnum.AnvilPoint,
-                    "repository": "AnvilPointCostRepo",
+                    "repository": "AnvilPointCostFacts",
                     "key": "281-310",
                     "quantity": 161274
                 },
@@ -11912,7 +11912,7 @@ export const initItemUsageRepo = () => {
                 },
                 {
                     "kind": UseKindEnum.AnvilPoint,
-                    "repository": "AnvilPointCostRepo",
+                    "repository": "AnvilPointCostFacts",
                     "key": "311-350",
                     "quantity": 253626
                 },

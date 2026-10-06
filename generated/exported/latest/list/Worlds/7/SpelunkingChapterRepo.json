@@ -4,6 +4,7 @@
     "name": "The fear within",
     "bonuses": [
       {
+        "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
         "name": "+{ Base Spelunking Efficiency",
         "scaling": {"func": "add", "x1": 5, "x2": 0},
         "artifactBoosted": 1,
@@ -15,6 +16,7 @@
         "readChances": [1, 0.625, 0.546875]
       },
       {
+        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 1000, "x2": 1000, "round": ""},
         "name": "+{% Total Spelunking Efficiency",
         "scaling": {"func": "decay", "x1": 1000, "x2": 1000},
         "artifactBoosted": 1,
@@ -26,6 +28,7 @@
         "readChances": [0, 0.375, 0.328125]
       },
       {
+        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 2000, "round": ""},
         "name": "+{% Faster Spelunking Speed",
         "scaling": {"func": "decay", "x1": 30, "x2": 2000},
         "artifactBoosted": 1,
@@ -44,6 +47,7 @@
     "name": "Decay surrounds",
     "bonuses": [
       {
+        "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
         "name": "+{ Base Spelunking Efficiency",
         "scaling": {"func": "add", "x1": 10, "x2": 0},
         "artifactBoosted": 1,
@@ -55,6 +59,7 @@
         "readChances": [1, 0.5, 0.3125, 0.2734375]
       },
       {
+        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 500, "round": ""},
         "name": "+{% Spelunking EXP gain",
         "scaling": {"func": "decay", "x1": 30, "x2": 500},
         "artifactBoosted": 1,
@@ -66,6 +71,7 @@
         "readChances": [0, 0.5, 0.3125, 0.2734375]
       },
       {
+        "bonusCurve": {"kind": "decayMulti", "per": 0, "base": 0, "every": 0, "x1": 4, "x2": 1000, "round": ""},
         "name": "}x Total Spelunking POW",
         "scaling": {"func": "decayMulti", "x1": 4, "x2": 1000},
         "artifactBoosted": 1,
@@ -77,6 +83,7 @@
         "readChances": [0, 0, 0.375, 0.328125]
       },
       {
+        "bonusCurve": {"kind": "decayMulti", "per": 0, "base": 0, "every": 0, "x1": 4, "x2": 1000, "round": ""},
         "name": "}x Total Amber Found",
         "scaling": {"func": "decayMulti", "x1": 4, "x2": 1000},
         "artifactBoosted": 1,
@@ -95,6 +102,7 @@
     "name": "This is gospel",
     "bonuses": [
       {
+        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 500, "round": ""},
         "name": "+{ Max Stamina for All Players",
         "scaling": {"func": "decay", "x1": 25, "x2": 500},
         "artifactBoosted": 1,
@@ -106,6 +114,7 @@
         "readChances": [1, 0.625, 0.546875]
       },
       {
+        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 600, "round": ""},
         "name": "+{% Faster Stamina Regeneration",
         "scaling": {"func": "decay", "x1": 50, "x2": 600},
         "artifactBoosted": 1,
@@ -117,6 +126,7 @@
         "readChances": [0, 0.375, 0.328125]
       },
       {
+        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 250, "x2": 1000, "round": ""},
         "name": "{% extra Overstim Fill Rate",
         "scaling": {"func": "decay", "x1": 250, "x2": 1000},
         "artifactBoosted": 1,
@@ -135,6 +145,7 @@
     "name": "No escape",
     "bonuses": [
       {
+        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 400, "round": ""},
         "name": "+{% Max Stamina for All Players",
         "scaling": {"func": "decay", "x1": 10, "x2": 400},
         "artifactBoosted": 1,
@@ -146,6 +157,7 @@
         "readChances": [1, 0.5, 0.3125, 0.2734375]
       },
       {
+        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 600, "round": ""},
         "name": "+{% Spelunking EXP gain",
         "scaling": {"func": "decay", "x1": 50, "x2": 600},
         "artifactBoosted": 1,
@@ -157,6 +169,7 @@
         "readChances": [0, 0.5, 0.3125, 0.2734375]
       },
       {
+        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 3, "x2": 1000, "round": ""},
         "name": "+{% chance to not use up Elixir",
         "scaling": {"func": "decay", "x1": 3, "x2": 1000},
         "artifactBoosted": 1,
@@ -168,6 +181,7 @@
         "readChances": [0, 0, 0.375, 0.328125]
       },
       {
+        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 2000, "round": ""},
         "name": "{% extra Chapter LVs from Pages",
         "scaling": {"func": "decay", "x1": 50, "x2": 2000},
         "artifactBoosted": 1,
@@ -186,6 +200,7 @@
     "name": "Sunken Plunder",
     "bonuses": [
       {
+        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 1000, "round": ""},
         "name": "+{% Grand Discovery Chance",
         "scaling": {"func": "decay", "x1": 25, "x2": 1000},
         "artifactBoosted": 1,
@@ -197,6 +212,7 @@
         "readChances": [1, 0.625, 0.546875]
       },
       {
+        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 3, "x2": 3500, "round": ""},
         "name": "}x Total Amber Found",
         "scaling": {"func": "decay", "x1": 3, "x2": 3500},
         "artifactBoosted": 1,
@@ -208,6 +224,7 @@
         "readChances": [0, 0.375, 0.328125]
       },
       {
+        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 3, "x2": 3500, "round": ""},
         "name": "}x Total Spelunking POW",
         "scaling": {"func": "decay", "x1": 3, "x2": 3500},
         "artifactBoosted": 1,
@@ -226,6 +243,7 @@
     "name": "Kelp Primeval",
     "bonuses": [
       {
+        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 3500, "round": ""},
         "name": "}x Total Spelunking POW",
         "scaling": {"func": "decay", "x1": 10, "x2": 3500},
         "artifactBoosted": 1,
@@ -237,6 +255,7 @@
         "readChances": [1, 0.625, 0.546875]
       },
       {
+        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 3500, "round": ""},
         "name": "}x Total Amber Found",
         "scaling": {"func": "decay", "x1": 10, "x2": 3500},
         "artifactBoosted": 1,
@@ -248,6 +267,7 @@
         "readChances": [0, 0.375, 0.328125]
       },
       {
+        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 60, "x2": 6000, "round": ""},
         "name": "+{% Faster Stamina Regeneration",
         "scaling": {"func": "decay", "x1": 60, "x2": 6000},
         "artifactBoosted": 1,
@@ -266,6 +286,7 @@
     "name": "FILLER",
     "bonuses": [
       {
+        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 1000, "round": ""},
         "name": "+{% Filler",
         "scaling": {"func": "decay", "x1": 25, "x2": 1000},
         "artifactBoosted": 1,
@@ -277,6 +298,7 @@
         "readChances": [1, 0.625, 0.546875]
       },
       {
+        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 3, "x2": 3500, "round": ""},
         "name": "}x Filler",
         "scaling": {"func": "decay", "x1": 3, "x2": 3500},
         "artifactBoosted": 1,
@@ -288,6 +310,7 @@
         "readChances": [0, 0.375, 0.328125]
       },
       {
+        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 3, "x2": 3500, "round": ""},
         "name": "}x Filler",
         "scaling": {"func": "decay", "x1": 3, "x2": 3500},
         "artifactBoosted": 1,

@@ -1,7 +1,9 @@
 import { GameText } from './gameText';
+import { LevelCurveModel } from './levelCurveModel';
 import { ScalingModel } from './scalingModel';
 
 export interface GuildBonusModel {
+    bonusCurve?: LevelCurveModel,
     name: GameText,
     xPos: number,
     yPos: number,

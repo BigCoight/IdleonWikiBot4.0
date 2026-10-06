@@ -1,4 +1,5 @@
 import { GameText } from '../model/gameText';
+import { LevelCurveModel } from '../model/levelCurveModel';
 import { VaultUpgradeModel } from '../model/vaultUpgradeModel';
 
 export class VaultUpgradeBase { constructor(public index: number, public data: VaultUpgradeModel) { } }
@@ -8,6 +9,15 @@ export class VaultUpgradeBase { constructor(public index: number, public data: V
 export const initVaultUpgradeRepo = () => {
     return [    
         new VaultUpgradeBase(0, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Bigger_Damage"),
             "baseCost": 8,
             "costScaling": 1.025,
@@ -39,6 +49,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(1, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Natural_Talent"),
             "baseCost": 14,
             "costScaling": 1.15,
@@ -57,6 +76,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(2, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Monster_Tax"),
             "baseCost": 10,
             "costScaling": 1.05,
@@ -75,6 +103,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(3, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wicked_Smart"),
             "baseCost": 15,
             "costScaling": 1.2,
@@ -93,6 +130,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(4, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Bullseye"),
             "baseCost": 25,
             "costScaling": 1.15,
@@ -111,6 +157,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(5, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Steel_Guard"),
             "baseCost": 40,
             "costScaling": 1.3,
@@ -129,6 +184,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(6, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Evolving_Talent"),
             "baseCost": 90,
             "costScaling": 1.18,
@@ -147,6 +211,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(7, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Massive_Whirl"),
             "baseCost": 777,
             "costScaling": 1.1,
@@ -165,6 +238,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(8, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Rapid_Arrows"),
             "baseCost": 777,
             "costScaling": 1.1,
@@ -183,6 +265,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(9, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Dual_Fireballs"),
             "baseCost": 777,
             "costScaling": 1.1,
@@ -201,6 +292,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(10, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Weapon_Craft"),
             "baseCost": 170,
             "costScaling": 7.5,
@@ -219,6 +319,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(11, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Carry_Capacity"),
             "baseCost": 200,
             "costScaling": 1.35,
@@ -237,6 +346,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(12, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Baby_on_Board"),
             "baseCost": 250,
             "costScaling": 1.08,
@@ -255,6 +373,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(13, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Major_Discount"),
             "baseCost": 300,
             "costScaling": 1.3,
@@ -273,6 +400,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(14, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Bored_to_Death"),
             "baseCost": 300,
             "costScaling": 4.5,
@@ -291,6 +427,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(15, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Knockout!"),
             "baseCost": 1000,
             "costScaling": 6,
@@ -309,6 +454,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(16, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Stamp_Bonanza"),
             "baseCost": 500,
             "costScaling": 1.2,
@@ -327,6 +481,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(17, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Mining_Payday$"),
             "baseCost": 650,
             "costScaling": 1.28,
@@ -345,6 +508,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(18, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Drops_for_Days"),
             "baseCost": 700,
             "costScaling": 1.17,
@@ -363,6 +535,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(19, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Happy_Doggy"),
             "baseCost": 800,
             "costScaling": 1.25,
@@ -381,6 +562,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(20, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Slice_N_Dice"),
             "baseCost": 900,
             "costScaling": 1.1,
@@ -399,6 +589,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(21, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Go_Go_Secret_Owl"),
             "baseCost": 400,
             "costScaling": 1.1,
@@ -417,6 +616,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(22, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Boss_Decimation"),
             "baseCost": 1150,
             "costScaling": 1.12,
@@ -435,6 +643,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(23, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Sleepy_Time"),
             "baseCost": 1200,
             "costScaling": 1.55,
@@ -453,6 +670,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(24, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Production_Revolution"),
             "baseCost": 1300,
             "costScaling": 1.15,
@@ -471,6 +697,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(25, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Statue_Bonanza"),
             "baseCost": 1500,
             "costScaling": 1.28,
@@ -489,6 +724,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(26, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Beeg_Forge"),
             "baseCost": 1600,
             "costScaling": 1.15,
@@ -507,6 +751,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(27, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Stick_Snapping"),
             "baseCost": 1800,
             "costScaling": 1.13,
@@ -525,6 +778,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(28, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Liquid_Knowledge"),
             "baseCost": 2000,
             "costScaling": 1.06,
@@ -543,6 +805,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(29, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Bug_Knowledge"),
             "baseCost": 2100,
             "costScaling": 1.06,
@@ -561,6 +832,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(30, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Fish_Knowledge"),
             "baseCost": 2200,
             "costScaling": 1.06,
@@ -579,6 +859,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(31, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Dirty_Money"),
             "baseCost": 3000,
             "costScaling": 1.1,
@@ -597,6 +886,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(32, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Vault_Mastery"),
             "baseCost": 10000,
             "costScaling": 1.65,
@@ -615,6 +913,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(33, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Storage Slots"),
             "baseCost": 5000,
             "costScaling": 4,
@@ -633,6 +940,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(34, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Recipe_for_Profit"),
             "baseCost": 8000,
             "costScaling": 1.35,
@@ -651,6 +967,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(35, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Schoolin'_the_Fish$"),
             "baseCost": 15000,
             "costScaling": 1.5,
@@ -669,6 +994,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(36, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Straight_to_Storage"),
             "baseCost": 3000000,
             "costScaling": 1.85,
@@ -687,6 +1021,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(37, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Bubble_Money"),
             "baseCost": 36000,
             "costScaling": 1.7,
@@ -705,6 +1048,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(38, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Drip_Drip_Drip"),
             "baseCost": 55000,
             "costScaling": 1.35,
@@ -723,6 +1075,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(39, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Active_Learning"),
             "baseCost": 85000,
             "costScaling": 1.1,
@@ -741,6 +1102,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(40, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Stunning_Talent"),
             "baseCost": 120000,
             "costScaling": 1.14,
@@ -759,6 +1129,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(41, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Bug_Power_En_Masse$"),
             "baseCost": 170000,
             "costScaling": 1.5,
@@ -777,6 +1156,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(42, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Vial_Overtune"),
             "baseCost": 245000,
             "costScaling": 25,
@@ -795,6 +1183,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(43, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Active_Murdering"),
             "baseCost": 400000,
             "costScaling": 1.35,
@@ -813,6 +1210,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(44, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Card_Retirement"),
             "baseCost": 50000000,
             "costScaling": 1,
@@ -831,6 +1237,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(45, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Go_Go_Secret_Kangaroo_Mouse"),
             "baseCost": 580000,
             "costScaling": 1.1,
@@ -849,6 +1264,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(46, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("All_Armoured_Up"),
             "baseCost": 700000,
             "costScaling": 1.15,
@@ -867,6 +1291,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(47, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Daily_Mailbox"),
             "baseCost": 1100000,
             "costScaling": 2.5,
@@ -885,6 +1318,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(48, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Buildie_Sheepie"),
             "baseCost": 1500000,
             "costScaling": 1.65,
@@ -903,6 +1345,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(49, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Quest_KAPOW!"),
             "baseCost": 2200000,
             "costScaling": 1.08,
@@ -921,6 +1372,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(50, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Critters_'n_Souls"),
             "baseCost": 3500000,
             "costScaling": 1.06,
@@ -939,6 +1399,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(51, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Slight_Do-Over"),
             "baseCost": 5500000,
             "costScaling": 2.1,
@@ -957,6 +1426,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(52, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Duplicate_Entries"),
             "baseCost": 100000000,
             "costScaling": 1,
@@ -975,6 +1453,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(53, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Special_Talent"),
             "baseCost": 15000000,
             "costScaling": 1.08,
@@ -993,6 +1480,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(54, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Kitchen_Dream-mare"),
             "baseCost": 25000000,
             "costScaling": 1.2,
@@ -1011,6 +1507,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(55, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Lab_Knowledge"),
             "baseCost": 40000000,
             "costScaling": 1.1,
@@ -1029,6 +1534,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(56, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Foraging_Forever"),
             "baseCost": 70000000,
             "costScaling": 1.15,
@@ -1047,6 +1561,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(57, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Teh_TOM"),
             "baseCost": 112000000,
             "costScaling": 1.25,
@@ -1065,6 +1588,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(58, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Pet_Punchies"),
             "baseCost": 175000000,
             "costScaling": 1.13,
@@ -1083,6 +1615,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(59, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Breeding_Knowledge"),
             "baseCost": 300000000,
             "costScaling": 1.1,
@@ -1101,6 +1642,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(60, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Cooking_Knowledge"),
             "baseCost": 600000000,
             "costScaling": 1.14,
@@ -1151,6 +1701,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(61, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Vault_Mastery_II"),
             "baseCost": 1500000000,
             "costScaling": 2,
@@ -1169,6 +1728,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1
         }),
         new VaultUpgradeBase(62, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Speedy_Sailing"),
             "baseCost": 10000000000,
             "costScaling": 1.33,
@@ -1187,6 +1755,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1.1
         }),
         new VaultUpgradeBase(63, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Artifact_Find_Chance"),
             "baseCost": 25000000000,
             "costScaling": 1.2,
@@ -1205,6 +1782,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1.2100000000000002
         }),
         new VaultUpgradeBase(64, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Skulltrick"),
             "baseCost": 45000000000,
             "costScaling": 1.33,
@@ -1223,6 +1809,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1.3310000000000004
         }),
         new VaultUpgradeBase(65, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Go_Go_Bubba_the_Seal"),
             "baseCost": 90000000000,
             "costScaling": 1.23,
@@ -1241,6 +1836,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1.4641000000000004
         }),
         new VaultUpgradeBase(66, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Ocean_Knowledge"),
             "baseCost": 150000000000,
             "costScaling": 1.33,
@@ -1259,6 +1863,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1.6105100000000006
         }),
         new VaultUpgradeBase(67, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Sailing_Loot"),
             "baseCost": 300000000000,
             "costScaling": 1.25,
@@ -1277,6 +1890,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1.7715610000000008
         }),
         new VaultUpgradeBase(68, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Mega_Bits"),
             "baseCost": 550000000000,
             "costScaling": 1.22,
@@ -1295,6 +1917,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 1.9487171000000012
         }),
         new VaultUpgradeBase(69, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Gamer_Knowledge"),
             "baseCost": 850000000000,
             "costScaling": 1.33,
@@ -1313,6 +1944,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 2.1435888100000016
         }),
         new VaultUpgradeBase(70, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Collection_Cashout"),
             "baseCost": 1200000000000,
             "costScaling": 4,
@@ -1331,6 +1971,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 2.357947691000002
         }),
         new VaultUpgradeBase(71, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Divinity_Points"),
             "baseCost": 4600000000000,
             "costScaling": 1.33,
@@ -1349,6 +1998,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 2.5937424601000023
         }),
         new VaultUpgradeBase(72, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Divine_Knowledge"),
             "baseCost": 7500000000000,
             "costScaling": 1.35,
@@ -1367,6 +2025,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 2.8531167061100025
         }),
         new VaultUpgradeBase(73, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Smarter_Villagers"),
             "baseCost": 9000000000000,
             "costScaling": 3.15,
@@ -1385,6 +2052,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 3.138428376721003
         }),
         new VaultUpgradeBase(74, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Super_Slab"),
             "baseCost": 15000000000000,
             "costScaling": 15,
@@ -1403,6 +2079,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 3.452271214393104
         }),
         new VaultUpgradeBase(75, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Better_Captains"),
             "baseCost": 25000000000000,
             "costScaling": 1.35,
@@ -1421,6 +2106,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 3.7974983358324144
         }),
         new VaultUpgradeBase(76, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Big_Blessings"),
             "baseCost": 45000000000000,
             "costScaling": 3.5,
@@ -1439,6 +2133,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 4.177248169415656
         }),
         new VaultUpgradeBase(77, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Farming_Knowledge"),
             "baseCost": 100000000000000,
             "costScaling": 1.33,
@@ -1457,6 +2160,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 4.594972986357222
         }),
         new VaultUpgradeBase(78, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Croppius_Evolvius"),
             "baseCost": 220000000000000,
             "costScaling": 1.23,
@@ -1475,6 +2187,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 5.054470284992945
         }),
         new VaultUpgradeBase(79, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Properly_Funded_Research"),
             "baseCost": 450000000000000,
             "costScaling": 40,
@@ -1493,6 +2214,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 5.55991731349224
         }),
         new VaultUpgradeBase(80, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Raw_Damage"),
             "baseCost": 2000000000000000,
             "costScaling": 1.5,
@@ -1511,6 +2241,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 6.115909044841464
         }),
         new VaultUpgradeBase(81, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Finders_Keepers"),
             "baseCost": 6500000000000000,
             "costScaling": 1.22,
@@ -1529,6 +2268,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 6.727499949325611
         }),
         new VaultUpgradeBase(82, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Sneaking_Knowledge"),
             "baseCost": 1.5e+16,
             "costScaling": 1.3,
@@ -1547,6 +2295,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 7.400249944258173
         }),
         new VaultUpgradeBase(83, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("White_Essentials"),
             "baseCost": 6.5e+16,
             "costScaling": 1.2,
@@ -1565,6 +2322,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 8.14027493868399
         }),
         new VaultUpgradeBase(84, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Summoning_Knowledge"),
             "baseCost": 3e+17,
             "costScaling": 1.3,
@@ -1583,6 +2349,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 8.95430243255239
         }),
         new VaultUpgradeBase(85, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Bigger_Better_Beans"),
             "baseCost": 2.5e+18,
             "costScaling": 2.5,
@@ -1601,6 +2376,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 9.84973267580763
         }),
         new VaultUpgradeBase(86, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("24_Karat_Foods"),
             "baseCost": 4e+19,
             "costScaling": 4,
@@ -1619,6 +2403,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 10.834705943388395
         }),
         new VaultUpgradeBase(87, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Rest_of_the_Essentials"),
             "baseCost": 2e+20,
             "costScaling": 1.2,
@@ -1637,6 +2430,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 11.918176537727234
         }),
         new VaultUpgradeBase(88, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Topheavy_Charms"),
             "baseCost": 5e+21,
             "costScaling": 1.3,
@@ -1655,6 +2457,15 @@ export const initVaultUpgradeRepo = () => {
             "costMultiplier": 13.10999419149996
         }),
         new VaultUpgradeBase(89, <VaultUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Vault_Mastery_III"),
             "baseCost": 1.5e+22,
             "costScaling": 3.25,

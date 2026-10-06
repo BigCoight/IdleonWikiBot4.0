@@ -1,6 +1,8 @@
 import { GameText } from './gameText';
+import { LevelCurveModel } from './levelCurveModel';
 
 export interface DungeonItemModel {
+    bonusCurve?: LevelCurveModel,
     name: GameText,
     bonus: string,
     increment: number,

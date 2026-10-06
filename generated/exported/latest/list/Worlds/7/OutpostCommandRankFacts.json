@@ -1,0 +1,10 @@
+[
+  {"upgrade": 73, "rank": 1, "adds": "Worker", "cycle": 4, "glorifiedAdds": "Worker"},
+  {"upgrade": 73, "rank": 2, "adds": "Trader", "cycle": 4, "glorifiedAdds": "Worker"},
+  {"upgrade": 73, "rank": 3, "adds": "Guard", "cycle": 4, "glorifiedAdds": "Worker"},
+  {"upgrade": 73, "rank": 4, "adds": "Surveyor", "cycle": 4, "glorifiedAdds": "Worker"},
+  {"upgrade": 73, "rank": 5, "adds": "Worker", "cycle": 4, "glorifiedAdds": "Worker"},
+  {"upgrade": 73, "rank": 6, "adds": "Trader", "cycle": 4, "glorifiedAdds": "Worker"},
+  {"upgrade": 73, "rank": 7, "adds": "Guard", "cycle": 4, "glorifiedAdds": "Worker"},
+  {"upgrade": 73, "rank": 8, "adds": "Surveyor", "cycle": 4, "glorifiedAdds": "Worker"}
+]

@@ -1,5 +1,6 @@
 [
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 0,
     "name": "Mega Mongo Sticker",
     "description": "Multiplies Class EXP gain for all of your players by a staggering }x",
@@ -7,6 +8,7 @@
     "seed": "BASIC"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 1,
     "name": "Laissez Maize Sticker",
     "description": "Boosts your Research EXP gain rate by approximately +{%",
@@ -14,6 +16,7 @@
     "seed": "EARTHY"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 2,
     "name": "Chocotastic Muffin Sticker",
     "description": "Increases Artifact Find Chance by a measly, almost imperceivable +{%",
@@ -21,6 +24,7 @@
     "seed": "BULBO"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 250, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 3,
     "name": "UWU Kawaii Rice Sticker",
     "description": "Multiplies your Bits Gained in Gaming by a whopping }x",
@@ -28,6 +32,7 @@
     "seed": "SUSHI"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 40, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 4,
     "name": "Sporrious Stalk Sticker",
     "description": "Boost Crop Evolution chance by what some consider a lot, that being }x",
@@ -35,6 +40,7 @@
     "seed": "MUSHIE"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 5,
     "name": "Glassical Bananical Sticker",
     "description": "Multiplies Megacrop growth chance, AKA your Sticker Find chance, by }x",
@@ -42,6 +48,7 @@
     "seed": "GLASSY"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 60, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 6,
     "name": "Threepeat Champ Sticker",
     "description": "Multiplies Spelunking POW by }x in an effort to help you defeat Lore bosses!",
@@ -49,6 +56,7 @@
     "seed": "MEDAL"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 7,
     "name": "Nonexistent Sticker",
     "description": "Exclusive access to secret areas that only cool people are in",
@@ -56,6 +64,7 @@
     "seed": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 8,
     "name": "Nonexistent Sticker",
     "description": "Unlimited Tradeable pets",
@@ -63,6 +72,7 @@
     "seed": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 9,
     "name": "Nonexistent Sticker",
     "description": "Infinite Gems",
@@ -70,6 +80,7 @@
     "seed": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 10,
     "name": "Nonexistent Sticker",
     "description": "200% Character Size",
@@ -77,6 +88,7 @@
     "seed": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 11,
     "name": "Nonexistent Sticker",
     "description": "Complete ownership of all players' storage chests",

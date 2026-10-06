@@ -1,0 +1,37 @@
+{
+  "0:8": {
+    "water": 0,
+    "index": 8,
+    "curve": {"kind": "decay", "per": 0, "base": 10, "every": 0, "x1": 50, "x2": 100, "round": ""}
+  },
+  "0:9": {"water": 0, "index": 9, "curve": null},
+  "0:10": {"water": 0, "index": 10, "curve": null},
+  "0:11": {"water": 0, "index": 11, "curve": null},
+  "0:12": {
+    "water": 0,
+    "index": 12,
+    "curve": {"kind": "add", "per": 0.1, "base": 5, "every": 0, "x1": 0, "x2": 0, "round": ""}
+  },
+  "0:19": {"water": 0, "index": 19, "curve": null},
+  "1:8": {"water": 1, "index": 8, "curve": null},
+  "1:9": {
+    "water": 1,
+    "index": 9,
+    "curve": {"kind": "add", "per": 0.1, "base": 5, "every": 0, "x1": 0, "x2": 0, "round": ""}
+  },
+  "1:10": {
+    "water": 1,
+    "index": 10,
+    "curve": {"kind": "add", "per": 5, "base": 100, "every": 0, "x1": 0, "x2": 0, "round": ""}
+  },
+  "1:19": {"water": 1, "index": 19, "curve": null},
+  "2:4": {"water": 2, "index": 4, "curve": null},
+  "2:8": {"water": 2, "index": 8, "curve": null},
+  "2:9": {
+    "water": 2,
+    "index": 9,
+    "curve": {"kind": "add", "per": 1, "base": 25, "every": 0, "x1": 0, "x2": 0, "round": ""}
+  },
+  "2:11": {"water": 2, "index": 11, "curve": null},
+  "2:12": {"water": 2, "index": 12, "curve": null}
+}

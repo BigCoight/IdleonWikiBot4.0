@@ -1,5 +1,6 @@
 import { FarmingLandRankUpgradeModel } from '../model/farmingLandRankUpgradeModel';
 import { GameText } from '../model/gameText';
+import { LevelCurveModel } from '../model/levelCurveModel';
 
 export class FarmingLandRankUpgradeBase { constructor(public index: number, public data: FarmingLandRankUpgradeModel) { } }
 
@@ -8,6 +9,15 @@ export class FarmingLandRankUpgradeBase { constructor(public index: number, publ
 export const initFarmingLandRankUpgradeRepo = () => {
     return [    
         new FarmingLandRankUpgradeBase(0, <FarmingLandRankUpgradeModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 425,
+                "x2": 80,
+                "round": ""
+            },
             "index": 0,
             "name": new GameText("Evolution_Boost"),
             "description": new GameText("Increases_next_crop_chance_by_+{%_per_rank_of_the_land_plot"),
@@ -17,6 +27,15 @@ export const initFarmingLandRankUpgradeRepo = () => {
             "curveHalf": 80
         }),
         new FarmingLandRankUpgradeBase(1, <FarmingLandRankUpgradeModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 8.5,
+                "x2": 80,
+                "round": ""
+            },
             "index": 1,
             "name": new GameText("Production_Boost"),
             "description": new GameText("Boosts_value_of_crops_harvested_by_+{%_per_rank_of_the_land_plot"),
@@ -26,6 +45,15 @@ export const initFarmingLandRankUpgradeRepo = () => {
             "curveHalf": 80
         }),
         new FarmingLandRankUpgradeBase(2, <FarmingLandRankUpgradeModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 42.5,
+                "x2": 80,
+                "round": ""
+            },
             "index": 2,
             "name": new GameText("Soil_Exp_Boost"),
             "description": new GameText("Each_land_gains_+{%_extra_Rank_EXP_per_rank_of_the_previous_land"),
@@ -35,6 +63,15 @@ export const initFarmingLandRankUpgradeRepo = () => {
             "curveHalf": 80
         }),
         new FarmingLandRankUpgradeBase(3, <FarmingLandRankUpgradeModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 1020,
+                "x2": 80,
+                "round": ""
+            },
             "index": 3,
             "name": new GameText("Evolution_Megaboost"),
             "description": new GameText("Increases_next_crop_chance_by_+{%_multiplicatively!"),
@@ -44,6 +81,15 @@ export const initFarmingLandRankUpgradeRepo = () => {
             "curveHalf": 80
         }),
         new FarmingLandRankUpgradeBase(4, <FarmingLandRankUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "index": 4,
             "name": new GameText("Seed_of_Stealth"),
             "description": new GameText("Increases_the_Stealth_of_all_Ninja_Twins_by_+{%_per_Farming_LV"),
@@ -53,6 +99,15 @@ export const initFarmingLandRankUpgradeRepo = () => {
             "curveHalf": undefined
         }),
         new FarmingLandRankUpgradeBase(5, <FarmingLandRankUpgradeModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 153,
+                "x2": 80,
+                "round": ""
+            },
             "index": 5,
             "name": new GameText("Farmtastic_Boost"),
             "description": new GameText("Increases_Farming_Skill_EXP_gained_by_+{%"),
@@ -62,6 +117,15 @@ export const initFarmingLandRankUpgradeRepo = () => {
             "curveHalf": 80
         }),
         new FarmingLandRankUpgradeBase(6, <FarmingLandRankUpgradeModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 340,
+                "x2": 80,
+                "round": ""
+            },
             "index": 6,
             "name": new GameText("Soil_Exp_Megaboost"),
             "description": new GameText("All_plots_of_land_gain_+{%_more_Rank_EXP"),
@@ -71,6 +135,15 @@ export const initFarmingLandRankUpgradeRepo = () => {
             "curveHalf": 80
         }),
         new FarmingLandRankUpgradeBase(7, <FarmingLandRankUpgradeModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 204,
+                "x2": 80,
+                "round": ""
+            },
             "index": 7,
             "name": new GameText("Overgrowth_Boost"),
             "description": new GameText("Increases_chance_for_Overgrowth_by_+{%"),
@@ -80,6 +153,15 @@ export const initFarmingLandRankUpgradeRepo = () => {
             "curveHalf": 80
         }),
         new FarmingLandRankUpgradeBase(8, <FarmingLandRankUpgradeModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 170,
+                "x2": 80,
+                "round": ""
+            },
             "index": 8,
             "name": new GameText("Production_Megaboost"),
             "description": new GameText("Increases_the_amount_of_crops_harvested_by_+{%"),
@@ -89,6 +171,15 @@ export const initFarmingLandRankUpgradeRepo = () => {
             "curveHalf": 80
         }),
         new FarmingLandRankUpgradeBase(9, <FarmingLandRankUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "index": 9,
             "name": new GameText("Seed_of_Loot"),
             "description": new GameText("Increases_the_Drop_Rate_of_all_characters_by_+{%"),
@@ -98,6 +189,15 @@ export const initFarmingLandRankUpgradeRepo = () => {
             "curveHalf": undefined
         }),
         new FarmingLandRankUpgradeBase(10, <FarmingLandRankUpgradeModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 5100,
+                "x2": 80,
+                "round": ""
+            },
             "index": 10,
             "name": new GameText("Evolution_Superboost"),
             "description": new GameText("Increases_next_crop_chance_by_+{%_multiplicatively!"),
@@ -107,6 +207,15 @@ export const initFarmingLandRankUpgradeRepo = () => {
             "curveHalf": 80
         }),
         new FarmingLandRankUpgradeBase(11, <FarmingLandRankUpgradeModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 578,
+                "x2": 80,
+                "round": ""
+            },
             "index": 11,
             "name": new GameText("Overgrowth_Megaboost"),
             "description": new GameText("Increases_chance_for_Overgrowth_by_+{%"),
@@ -116,6 +225,15 @@ export const initFarmingLandRankUpgradeRepo = () => {
             "curveHalf": 80
         }),
         new FarmingLandRankUpgradeBase(12, <FarmingLandRankUpgradeModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 187,
+                "x2": 80,
+                "round": ""
+            },
             "index": 12,
             "name": new GameText("Farmtastic_Megaboost"),
             "description": new GameText("Increases_Farming_Skill_EXP_gained_by_+{%"),
@@ -125,6 +243,15 @@ export const initFarmingLandRankUpgradeRepo = () => {
             "curveHalf": 80
         }),
         new FarmingLandRankUpgradeBase(13, <FarmingLandRankUpgradeModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 884,
+                "x2": 80,
+                "round": ""
+            },
             "index": 13,
             "name": new GameText("Soil_Exp_Superboost"),
             "description": new GameText("All_plots_of_land_gain_+{%_more_Rank_EXP"),
@@ -134,6 +261,15 @@ export const initFarmingLandRankUpgradeRepo = () => {
             "curveHalf": 80
         }),
         new FarmingLandRankUpgradeBase(14, <FarmingLandRankUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 20,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "index": 14,
             "name": new GameText("Seed_of_Damage"),
             "description": new GameText("Gives_a_+{%_Total_Damage_bonus_to_all_characters"),
@@ -143,6 +279,15 @@ export const initFarmingLandRankUpgradeRepo = () => {
             "curveHalf": undefined
         }),
         new FarmingLandRankUpgradeBase(15, <FarmingLandRankUpgradeModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 68000,
+                "x2": 80,
+                "round": ""
+            },
             "index": 15,
             "name": new GameText("Evolution_Ultraboost"),
             "description": new GameText("Increases_next_crop_chance_by_+{%_multiplicatively!"),
@@ -152,6 +297,15 @@ export const initFarmingLandRankUpgradeRepo = () => {
             "curveHalf": 80
         }),
         new FarmingLandRankUpgradeBase(16, <FarmingLandRankUpgradeModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 374,
+                "x2": 80,
+                "round": ""
+            },
             "index": 16,
             "name": new GameText("Farmtastic_Superboost"),
             "description": new GameText("Increases_Farming_Skill_EXP_gained_by_+{%"),
@@ -161,6 +315,15 @@ export const initFarmingLandRankUpgradeRepo = () => {
             "curveHalf": 80
         }),
         new FarmingLandRankUpgradeBase(17, <FarmingLandRankUpgradeModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 1020,
+                "x2": 80,
+                "round": ""
+            },
             "index": 17,
             "name": new GameText("Production_Superboost"),
             "description": new GameText("Increases_the_amount_of_crops_harvested_by_+{%"),
@@ -170,6 +333,15 @@ export const initFarmingLandRankUpgradeRepo = () => {
             "curveHalf": 80
         }),
         new FarmingLandRankUpgradeBase(18, <FarmingLandRankUpgradeModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 2550,
+                "x2": 80,
+                "round": ""
+            },
             "index": 18,
             "name": new GameText("Overgrowth_Superboost"),
             "description": new GameText("Increases_chance_for_Overgrowth_by_+{%"),
@@ -179,6 +351,15 @@ export const initFarmingLandRankUpgradeRepo = () => {
             "curveHalf": 80
         }),
         new FarmingLandRankUpgradeBase(19, <FarmingLandRankUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "index": 19,
             "name": new GameText("Seed_of_Stats"),
             "description": new GameText("Gives_a_+{%_All_Stat_bonus_to_your_characters"),

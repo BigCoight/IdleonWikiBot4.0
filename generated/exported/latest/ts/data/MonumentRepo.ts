@@ -72,6 +72,15 @@ export const initMonumentRepo = () => {
             ],
             "rewards": [
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 2,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "monument": 0,
                     "monumentName": new GameText("Bravery"),
                     "position": 0,
@@ -79,6 +88,15 @@ export const initMonumentRepo = () => {
                     "value": 2
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 4,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "monument": 0,
                     "monumentName": new GameText("Bravery"),
                     "position": 1,
@@ -86,6 +104,15 @@ export const initMonumentRepo = () => {
                     "value": 4
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 10,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "monument": 0,
                     "monumentName": new GameText("Bravery"),
                     "position": 2,
@@ -93,6 +120,15 @@ export const initMonumentRepo = () => {
                     "value": 10
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 1,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "monument": 0,
                     "monumentName": new GameText("Bravery"),
                     "position": 3,
@@ -100,6 +136,15 @@ export const initMonumentRepo = () => {
                     "value": 1
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 8,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "monument": 0,
                     "monumentName": new GameText("Bravery"),
                     "position": 4,
@@ -107,6 +152,15 @@ export const initMonumentRepo = () => {
                     "value": 8
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 2,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "monument": 0,
                     "monumentName": new GameText("Bravery"),
                     "position": 5,
@@ -114,6 +168,15 @@ export const initMonumentRepo = () => {
                     "value": 2
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 1,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "monument": 0,
                     "monumentName": new GameText("Bravery"),
                     "position": 6,
@@ -121,6 +184,15 @@ export const initMonumentRepo = () => {
                     "value": 1
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 1,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "monument": 0,
                     "monumentName": new GameText("Bravery"),
                     "position": 7,
@@ -128,6 +200,15 @@ export const initMonumentRepo = () => {
                     "value": 1
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 50,
+                        "x2": 250,
+                        "round": ""
+                    },
                     "monument": 0,
                     "monumentName": new GameText("Bravery"),
                     "position": 8,
@@ -135,6 +216,15 @@ export const initMonumentRepo = () => {
                     "value": 50
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 250,
+                        "x2": 250,
+                        "round": ""
+                    },
                     "monument": 0,
                     "monumentName": new GameText("Bravery"),
                     "position": 9,
@@ -206,6 +296,15 @@ export const initMonumentRepo = () => {
             ],
             "rewards": [
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 2,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "monument": 1,
                     "monumentName": new GameText("Justice"),
                     "position": 0,
@@ -213,6 +312,15 @@ export const initMonumentRepo = () => {
                     "value": 2
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 4,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "monument": 1,
                     "monumentName": new GameText("Justice"),
                     "position": 1,
@@ -220,6 +328,15 @@ export const initMonumentRepo = () => {
                     "value": 4
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 500,
+                        "x2": 250,
+                        "round": ""
+                    },
                     "monument": 1,
                     "monumentName": new GameText("Justice"),
                     "position": 2,
@@ -227,6 +344,15 @@ export const initMonumentRepo = () => {
                     "value": 500
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 1,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "monument": 1,
                     "monumentName": new GameText("Justice"),
                     "position": 3,
@@ -234,6 +360,15 @@ export const initMonumentRepo = () => {
                     "value": 1
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 5,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "monument": 1,
                     "monumentName": new GameText("Justice"),
                     "position": 4,
@@ -241,6 +376,15 @@ export const initMonumentRepo = () => {
                     "value": 5
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 2,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "monument": 1,
                     "monumentName": new GameText("Justice"),
                     "position": 5,
@@ -248,6 +392,15 @@ export const initMonumentRepo = () => {
                     "value": 2
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 1,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "monument": 1,
                     "monumentName": new GameText("Justice"),
                     "position": 6,
@@ -255,6 +408,15 @@ export const initMonumentRepo = () => {
                     "value": 1
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 300,
+                        "x2": 250,
+                        "round": ""
+                    },
                     "monument": 1,
                     "monumentName": new GameText("Justice"),
                     "position": 7,
@@ -262,6 +424,15 @@ export const initMonumentRepo = () => {
                     "value": 300
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 50,
+                        "x2": 250,
+                        "round": ""
+                    },
                     "monument": 1,
                     "monumentName": new GameText("Justice"),
                     "position": 8,
@@ -269,6 +440,15 @@ export const initMonumentRepo = () => {
                     "value": 50
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 250,
+                        "x2": 250,
+                        "round": ""
+                    },
                     "monument": 1,
                     "monumentName": new GameText("Justice"),
                     "position": 9,
@@ -340,6 +520,15 @@ export const initMonumentRepo = () => {
             ],
             "rewards": [
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 2,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "monument": 2,
                     "monumentName": new GameText("Wisdom"),
                     "position": 0,
@@ -347,6 +536,15 @@ export const initMonumentRepo = () => {
                     "value": 2
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 3,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "monument": 2,
                     "monumentName": new GameText("Wisdom"),
                     "position": 1,
@@ -354,6 +552,15 @@ export const initMonumentRepo = () => {
                     "value": 3
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 2,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "monument": 2,
                     "monumentName": new GameText("Wisdom"),
                     "position": 2,
@@ -361,6 +568,15 @@ export const initMonumentRepo = () => {
                     "value": 2
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 1,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "monument": 2,
                     "monumentName": new GameText("Wisdom"),
                     "position": 3,
@@ -368,6 +584,15 @@ export const initMonumentRepo = () => {
                     "value": 1
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 4,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "monument": 2,
                     "monumentName": new GameText("Wisdom"),
                     "position": 4,
@@ -375,6 +600,15 @@ export const initMonumentRepo = () => {
                     "value": 4
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 2,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "monument": 2,
                     "monumentName": new GameText("Wisdom"),
                     "position": 5,
@@ -382,6 +616,15 @@ export const initMonumentRepo = () => {
                     "value": 2
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 100,
+                        "x2": 250,
+                        "round": ""
+                    },
                     "monument": 2,
                     "monumentName": new GameText("Wisdom"),
                     "position": 6,
@@ -389,6 +632,15 @@ export const initMonumentRepo = () => {
                     "value": 100
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 35,
+                        "x2": 250,
+                        "round": ""
+                    },
                     "monument": 2,
                     "monumentName": new GameText("Wisdom"),
                     "position": 7,
@@ -396,6 +648,15 @@ export const initMonumentRepo = () => {
                     "value": 35
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 50,
+                        "x2": 250,
+                        "round": ""
+                    },
                     "monument": 2,
                     "monumentName": new GameText("Wisdom"),
                     "position": 8,
@@ -403,6 +664,15 @@ export const initMonumentRepo = () => {
                     "value": 50
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 250,
+                        "x2": 250,
+                        "round": ""
+                    },
                     "monument": 2,
                     "monumentName": new GameText("Wisdom"),
                     "position": 9,
@@ -474,6 +744,7 @@ export const initMonumentRepo = () => {
             ],
             "rewards": [
                 {
+                    "bonusCurve": undefined,
                     "monument": 3,
                     "monumentName": new GameText("Compassion"),
                     "position": 0,
@@ -481,6 +752,7 @@ export const initMonumentRepo = () => {
                     "value": 0
                 },
                 {
+                    "bonusCurve": undefined,
                     "monument": 3,
                     "monumentName": new GameText("Compassion"),
                     "position": 1,
@@ -488,6 +760,7 @@ export const initMonumentRepo = () => {
                     "value": 0
                 },
                 {
+                    "bonusCurve": undefined,
                     "monument": 3,
                     "monumentName": new GameText("Compassion"),
                     "position": 2,
@@ -495,6 +768,7 @@ export const initMonumentRepo = () => {
                     "value": 0
                 },
                 {
+                    "bonusCurve": undefined,
                     "monument": 3,
                     "monumentName": new GameText("Compassion"),
                     "position": 3,
@@ -502,6 +776,7 @@ export const initMonumentRepo = () => {
                     "value": 0
                 },
                 {
+                    "bonusCurve": undefined,
                     "monument": 3,
                     "monumentName": new GameText("Compassion"),
                     "position": 4,
@@ -509,6 +784,7 @@ export const initMonumentRepo = () => {
                     "value": 0
                 },
                 {
+                    "bonusCurve": undefined,
                     "monument": 3,
                     "monumentName": new GameText("Compassion"),
                     "position": 5,
@@ -516,6 +792,7 @@ export const initMonumentRepo = () => {
                     "value": 0
                 },
                 {
+                    "bonusCurve": undefined,
                     "monument": 3,
                     "monumentName": new GameText("Compassion"),
                     "position": 6,
@@ -523,6 +800,7 @@ export const initMonumentRepo = () => {
                     "value": 0
                 },
                 {
+                    "bonusCurve": undefined,
                     "monument": 3,
                     "monumentName": new GameText("Compassion"),
                     "position": 7,
@@ -530,6 +808,7 @@ export const initMonumentRepo = () => {
                     "value": 0
                 },
                 {
+                    "bonusCurve": undefined,
                     "monument": 3,
                     "monumentName": new GameText("Compassion"),
                     "position": 8,
@@ -537,6 +816,7 @@ export const initMonumentRepo = () => {
                     "value": 0
                 },
                 {
+                    "bonusCurve": undefined,
                     "monument": 3,
                     "monumentName": new GameText("Compassion"),
                     "position": 9,
@@ -608,6 +888,7 @@ export const initMonumentRepo = () => {
             ],
             "rewards": [
                 {
+                    "bonusCurve": undefined,
                     "monument": 4,
                     "monumentName": new GameText("Type5"),
                     "position": 0,
@@ -615,6 +896,7 @@ export const initMonumentRepo = () => {
                     "value": 0
                 },
                 {
+                    "bonusCurve": undefined,
                     "monument": 4,
                     "monumentName": new GameText("Type5"),
                     "position": 1,
@@ -622,6 +904,7 @@ export const initMonumentRepo = () => {
                     "value": 0
                 },
                 {
+                    "bonusCurve": undefined,
                     "monument": 4,
                     "monumentName": new GameText("Type5"),
                     "position": 2,
@@ -629,6 +912,7 @@ export const initMonumentRepo = () => {
                     "value": 0
                 },
                 {
+                    "bonusCurve": undefined,
                     "monument": 4,
                     "monumentName": new GameText("Type5"),
                     "position": 3,
@@ -636,6 +920,7 @@ export const initMonumentRepo = () => {
                     "value": 0
                 },
                 {
+                    "bonusCurve": undefined,
                     "monument": 4,
                     "monumentName": new GameText("Type5"),
                     "position": 4,
@@ -643,6 +928,7 @@ export const initMonumentRepo = () => {
                     "value": 0
                 },
                 {
+                    "bonusCurve": undefined,
                     "monument": 4,
                     "monumentName": new GameText("Type5"),
                     "position": 5,
@@ -650,6 +936,7 @@ export const initMonumentRepo = () => {
                     "value": 0
                 },
                 {
+                    "bonusCurve": undefined,
                     "monument": 4,
                     "monumentName": new GameText("Type5"),
                     "position": 6,
@@ -657,6 +944,7 @@ export const initMonumentRepo = () => {
                     "value": 0
                 },
                 {
+                    "bonusCurve": undefined,
                     "monument": 4,
                     "monumentName": new GameText("Type5"),
                     "position": 7,
@@ -664,6 +952,7 @@ export const initMonumentRepo = () => {
                     "value": 0
                 },
                 {
+                    "bonusCurve": undefined,
                     "monument": 4,
                     "monumentName": new GameText("Type5"),
                     "position": 8,
@@ -671,6 +960,7 @@ export const initMonumentRepo = () => {
                     "value": 0
                 },
                 {
+                    "bonusCurve": undefined,
                     "monument": 4,
                     "monumentName": new GameText("Type5"),
                     "position": 9,
@@ -728,6 +1018,7 @@ export const initMonumentRepo = () => {
             ],
             "rewards": [
                 {
+                    "bonusCurve": undefined,
                     "monument": 5,
                     "monumentName": new GameText("Type6"),
                     "position": 0,
@@ -735,6 +1026,7 @@ export const initMonumentRepo = () => {
                     "value": 0
                 },
                 {
+                    "bonusCurve": undefined,
                     "monument": 5,
                     "monumentName": new GameText("Type6"),
                     "position": 1,
@@ -742,6 +1034,7 @@ export const initMonumentRepo = () => {
                     "value": 0
                 },
                 {
+                    "bonusCurve": undefined,
                     "monument": 5,
                     "monumentName": new GameText("Type6"),
                     "position": 2,
@@ -749,6 +1042,7 @@ export const initMonumentRepo = () => {
                     "value": 0
                 },
                 {
+                    "bonusCurve": undefined,
                     "monument": 5,
                     "monumentName": new GameText("Type6"),
                     "position": 3,
@@ -756,6 +1050,7 @@ export const initMonumentRepo = () => {
                     "value": 0
                 },
                 {
+                    "bonusCurve": undefined,
                     "monument": 5,
                     "monumentName": new GameText("Type6"),
                     "position": 4,
@@ -763,6 +1058,7 @@ export const initMonumentRepo = () => {
                     "value": 0
                 },
                 {
+                    "bonusCurve": undefined,
                     "monument": 5,
                     "monumentName": new GameText("Type6"),
                     "position": 5,
@@ -770,6 +1066,7 @@ export const initMonumentRepo = () => {
                     "value": 0
                 },
                 {
+                    "bonusCurve": undefined,
                     "monument": 5,
                     "monumentName": new GameText("Type6"),
                     "position": 6,
@@ -777,6 +1074,7 @@ export const initMonumentRepo = () => {
                     "value": 0
                 },
                 {
+                    "bonusCurve": undefined,
                     "monument": 5,
                     "monumentName": new GameText("Type6"),
                     "position": 7,

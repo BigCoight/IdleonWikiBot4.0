@@ -1,11 +1,12 @@
-import { BonusRouteEnum } from '../enum/bonusRouteEnum';
-
 export interface StatBonusGrantModel {
     repository: string,
     key: string,
     name: string,
-    path: string,
-    text: string,
-    route: BonusRouteEnum,
-    confidence?: number
+    slot?: number,
+    term: string,
+    text?: string,
+    percent?: boolean,
+    via?: string,
+    where?: string,
+    target?: string
 }

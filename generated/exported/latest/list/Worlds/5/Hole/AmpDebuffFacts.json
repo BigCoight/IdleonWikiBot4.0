@@ -1,0 +1,10 @@
+[
+  {"amplifier": 0, "formula": "(5000 + 800 * L) * pow(1.25, L)"},
+  {"amplifier": 1, "formula": "(6000 + 4000 * L) * pow(1.3, L)"},
+  {"amplifier": 2, "formula": "5 * L"},
+  {"amplifier": 3, "formula": "(1 + L) * pow(1.05, L)"},
+  {"amplifier": 4, "formula": "(1 + L) * pow(1.07, L)"},
+  {"amplifier": 5, "formula": "1 + L"},
+  {"amplifier": 6, "formula": "4 * L"},
+  {"amplifier": 7, "formula": "L / 10"}
+]

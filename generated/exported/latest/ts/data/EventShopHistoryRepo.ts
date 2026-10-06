@@ -13,9 +13,28 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Golden_Tome"),
             "editions": [
                 {
+                    "build": "O2.12b",
+                    "event": "SumOn",
+                    "eventName": undefined,
+                    "edition": "Summer Break 2024",
+                    "name": new GameText("Golden_Tome"),
+                    "price": 25,
+                    "position": 0
+                },
+                {
+                    "build": "O2.34b",
+                    "event": "BabaBooeyOn",
+                    "eventName": undefined,
+                    "edition": "Anniversary 2025",
+                    "name": new GameText("Golden_Tome"),
+                    "price": 25,
+                    "position": 3
+                },
+                {
                     "build": "1.06",
                     "event": "LovelyDovey",
                     "eventName": undefined,
+                    "edition": "Valenslimes Day 2026",
                     "name": new GameText("Golden_Tome"),
                     "price": 25,
                     "position": 0
@@ -24,6 +43,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.19",
                     "event": "SummerFunner",
                     "eventName": new GameText("Buried_Treasure"),
+                    "edition": "Summer Break 2026",
                     "name": new GameText("Golden_Tome"),
                     "price": 35,
                     "position": 0
@@ -35,9 +55,28 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Stamp_Stack"),
             "editions": [
                 {
-                    "build": "1.00",
+                    "build": "O2.12b",
+                    "event": "SumOn",
+                    "eventName": undefined,
+                    "edition": "Summer Break 2024",
+                    "name": new GameText("Stamp_Stack"),
+                    "price": 20,
+                    "position": 1
+                },
+                {
+                    "build": "O2.28",
+                    "event": "ValOn",
+                    "eventName": undefined,
+                    "edition": "Valenslimes Day 2025",
+                    "name": new GameText("Stamp_Stack"),
+                    "price": 30,
+                    "position": 3
+                },
+                {
+                    "build": "O2.38",
                     "event": "SummerFRlessgo",
                     "eventName": undefined,
+                    "edition": "Summer Break 2025",
                     "name": new GameText("Stamp_Stack"),
                     "price": 30,
                     "position": 1
@@ -46,6 +85,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.19",
                     "event": "SummerFunner",
                     "eventName": new GameText("Buried_Treasure"),
+                    "edition": "Summer Break 2026",
                     "name": new GameText("Stamp_Stack"),
                     "price": 30,
                     "position": 1
@@ -57,9 +97,19 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Bubble_Broth"),
             "editions": [
                 {
-                    "build": "1.00",
+                    "build": "O2.12b",
+                    "event": "SumOn",
+                    "eventName": undefined,
+                    "edition": "Summer Break 2024",
+                    "name": new GameText("Bubble_Broth"),
+                    "price": 15,
+                    "position": 2
+                },
+                {
+                    "build": "O2.38",
                     "event": "SummerFRlessgo",
                     "eventName": undefined,
+                    "edition": "Summer Break 2025",
                     "name": new GameText("Bubble_Broth"),
                     "price": 20,
                     "position": 5
@@ -68,6 +118,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.09",
                     "event": "NowayyyYes",
                     "eventName": new GameText("Pots_o_Gold"),
+                    "edition": "Goldrush 2026",
                     "name": new GameText("Bubble_Broth"),
                     "price": 20,
                     "position": 0
@@ -79,9 +130,19 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Equinox_Enhancement"),
             "editions": [
                 {
+                    "build": "O2.12b",
+                    "event": "SumOn",
+                    "eventName": undefined,
+                    "edition": "Summer Break 2024",
+                    "name": new GameText("Equinox_Enhancement"),
+                    "price": 15,
+                    "position": 3
+                },
+                {
                     "build": "1.04",
                     "event": "SummerSummer",
                     "eventName": undefined,
+                    "edition": "Giftmas 2025",
                     "name": new GameText("Equinox_Enhancement"),
                     "price": 15,
                     "position": 0
@@ -93,9 +154,19 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Supreme_Wiring"),
             "editions": [
                 {
+                    "build": "O2.24",
+                    "event": "WintoOn",
+                    "eventName": undefined,
+                    "edition": "Giftmas 2024",
+                    "name": new GameText("Supreme_Wiring"),
+                    "price": 45,
+                    "position": 0
+                },
+                {
                     "build": "1.00e",
                     "event": "WeeklyDealz",
                     "eventName": undefined,
+                    "edition": "Cropfall 2025",
                     "name": new GameText("Supreme_Wiring"),
                     "price": 45,
                     "position": 5
@@ -104,6 +175,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.13",
                     "event": "EventioG",
                     "eventName": new GameText("Birthday_Ticket"),
+                    "edition": "Anniversary 2026",
                     "name": new GameText("Supreme_Wiring"),
                     "price": 45,
                     "position": 4
@@ -115,9 +187,19 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Sleepy_Joe_Armstrong"),
             "editions": [
                 {
+                    "build": "O2.24",
+                    "event": "WintoOn",
+                    "eventName": undefined,
+                    "edition": "Giftmas 2024",
+                    "name": new GameText("Sleepy_Joe_Armstrong"),
+                    "price": 25,
+                    "position": 1
+                },
+                {
                     "build": "1.00e",
                     "event": "WeeklyDealz",
                     "eventName": undefined,
+                    "edition": "Cropfall 2025",
                     "name": new GameText("Sleepy_Joe_Armstrong"),
                     "price": 25,
                     "position": 1
@@ -129,9 +211,19 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Village_Encouragement"),
             "editions": [
                 {
+                    "build": "O2.24",
+                    "event": "WintoOn",
+                    "eventName": undefined,
+                    "edition": "Giftmas 2024",
+                    "name": new GameText("Village_Encouragement"),
+                    "price": 30,
+                    "position": 2
+                },
+                {
                     "build": "1.19",
                     "event": "SummerFunner",
                     "eventName": new GameText("Buried_Treasure"),
+                    "edition": "Summer Break 2026",
                     "name": new GameText("Village_Encouragement"),
                     "price": 40,
                     "position": 2
@@ -143,9 +235,28 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Gilded_Vote_Button"),
             "editions": [
                 {
+                    "build": "O2.24",
+                    "event": "WintoOn",
+                    "eventName": undefined,
+                    "edition": "Giftmas 2024",
+                    "name": new GameText("Gilded_Vote_Button"),
+                    "price": 35,
+                    "position": 3
+                },
+                {
+                    "build": "O2.34b",
+                    "event": "BabaBooeyOn",
+                    "eventName": undefined,
+                    "edition": "Anniversary 2025",
+                    "name": new GameText("Gilded_Vote_Button"),
+                    "price": 35,
+                    "position": 2
+                },
+                {
                     "build": "1.04",
                     "event": "SummerSummer",
                     "eventName": undefined,
+                    "edition": "Giftmas 2025",
                     "name": new GameText("Gilded_Vote_Button"),
                     "price": 35,
                     "position": 3
@@ -154,6 +265,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.20c",
                     "event": "CropFun",
                     "eventName": new GameText("Singed_Cards"),
+                    "edition": "Cropfall 2026",
                     "name": new GameText("Gilded_Vote_Button"),
                     "price": 35,
                     "position": 1
@@ -165,9 +277,19 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Extra_Page"),
             "editions": [
                 {
+                    "build": "O2.28",
+                    "event": "ValOn",
+                    "eventName": undefined,
+                    "edition": "Valenslimes Day 2025",
+                    "name": new GameText("Extra_Page"),
+                    "price": 20,
+                    "position": 0
+                },
+                {
                     "build": "1.09",
                     "event": "NowayyyYes",
                     "eventName": new GameText("Pots_o_Gold"),
+                    "edition": "Goldrush 2026",
                     "name": new GameText("Extra_Page"),
                     "price": 20,
                     "position": 1
@@ -179,9 +301,19 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Coin_Stacking"),
             "editions": [
                 {
+                    "build": "O2.28",
+                    "event": "ValOn",
+                    "eventName": undefined,
+                    "edition": "Valenslimes Day 2025",
+                    "name": new GameText("Coin_Stacking"),
+                    "price": 15,
+                    "position": 1
+                },
+                {
                     "build": "1.00e",
                     "event": "WeeklyDealz",
                     "eventName": undefined,
+                    "edition": "Cropfall 2025",
                     "name": new GameText("Coin_Stacking"),
                     "price": 15,
                     "position": 2
@@ -190,6 +322,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.13",
                     "event": "EventioG",
                     "eventName": new GameText("Birthday_Ticket"),
+                    "edition": "Anniversary 2026",
                     "name": new GameText("Coin_Stacking"),
                     "price": 15,
                     "position": 0
@@ -201,9 +334,19 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Storage_Chest"),
             "editions": [
                 {
-                    "build": "1.00",
+                    "build": "O2.28",
+                    "event": "ValOn",
+                    "eventName": undefined,
+                    "edition": "Valenslimes Day 2025",
+                    "name": new GameText("More_Storage"),
+                    "price": 10,
+                    "position": 2
+                },
+                {
+                    "build": "O2.38",
                     "event": "SummerFRlessgo",
                     "eventName": undefined,
+                    "edition": "Summer Break 2025",
                     "name": new GameText("Storage_Chest"),
                     "price": 15,
                     "position": 2
@@ -212,6 +355,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.06",
                     "event": "LovelyDovey",
                     "eventName": undefined,
+                    "edition": "Valenslimes Day 2026",
                     "name": new GameText("Storage_Chest"),
                     "price": 15,
                     "position": 3
@@ -220,6 +364,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.20c",
                     "event": "CropFun",
                     "eventName": new GameText("Singed_Cards"),
+                    "edition": "Cropfall 2026",
                     "name": new GameText("Storage_Chest"),
                     "price": 20,
                     "position": 0
@@ -231,9 +376,19 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Storage_Vault"),
             "editions": [
                 {
+                    "build": "O2.34b",
+                    "event": "BabaBooeyOn",
+                    "eventName": undefined,
+                    "edition": "Anniversary 2025",
+                    "name": new GameText("Storage_Vault"),
+                    "price": 32,
+                    "position": 0
+                },
+                {
                     "build": "1.09",
                     "event": "NowayyyYes",
                     "eventName": new GameText("Pots_o_Gold"),
+                    "edition": "Goldrush 2026",
                     "name": new GameText("Storage_Vault"),
                     "price": 40,
                     "position": 4
@@ -245,9 +400,19 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Secret_Pouch"),
             "editions": [
                 {
+                    "build": "O2.34b",
+                    "event": "BabaBooeyOn",
+                    "eventName": undefined,
+                    "edition": "Anniversary 2025",
+                    "name": new GameText("Secret_Pouch"),
+                    "price": 27,
+                    "position": 4
+                },
+                {
                     "build": "1.04",
                     "event": "SummerSummer",
                     "eventName": undefined,
+                    "edition": "Giftmas 2025",
                     "name": new GameText("Secret_Pouch"),
                     "price": 27,
                     "position": 2
@@ -256,6 +421,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.19",
                     "event": "SummerFunner",
                     "eventName": new GameText("Buried_Treasure"),
+                    "edition": "Summer Break 2026",
                     "name": new GameText("Secret_Pouch"),
                     "price": 30,
                     "position": 3
@@ -267,9 +433,19 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Ribbon_Connoisseur"),
             "editions": [
                 {
+                    "build": "O2.34b",
+                    "event": "BabaBooeyOn",
+                    "eventName": undefined,
+                    "edition": "Anniversary 2025",
+                    "name": new GameText("Ribbon_Connoisseur"),
+                    "price": 35,
+                    "position": 1
+                },
+                {
                     "build": "1.09",
                     "event": "NowayyyYes",
                     "eventName": new GameText("Pots_o_Gold"),
+                    "edition": "Goldrush 2026",
                     "name": new GameText("Ribbon_Connoisseur"),
                     "price": 55,
                     "position": 5
@@ -278,6 +454,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.20c",
                     "event": "CropFun",
                     "eventName": new GameText("Singed_Cards"),
+                    "edition": "Cropfall 2026",
                     "name": new GameText("Ribbon_Connoisseur"),
                     "price": 60,
                     "position": 5
@@ -289,9 +466,19 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Golden_Square"),
             "editions": [
                 {
+                    "build": "O2.34b",
+                    "event": "BabaBooeyOn",
+                    "eventName": undefined,
+                    "edition": "Anniversary 2025",
+                    "name": new GameText("Golden_Square"),
+                    "price": 23,
+                    "position": 7
+                },
+                {
                     "build": "1.04",
                     "event": "SummerSummer",
                     "eventName": undefined,
+                    "edition": "Giftmas 2025",
                     "name": new GameText("Golden_Square"),
                     "price": 23,
                     "position": 1
@@ -303,9 +490,19 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Summoning_Star"),
             "editions": [
                 {
+                    "build": "O2.34b",
+                    "event": "BabaBooeyOn",
+                    "eventName": undefined,
+                    "edition": "Anniversary 2025",
+                    "name": new GameText("Summoning_Star"),
+                    "price": 30,
+                    "position": 5
+                },
+                {
                     "build": "1.04",
                     "event": "SummerSummer",
                     "eventName": undefined,
+                    "edition": "Giftmas 2025",
                     "name": new GameText("Summoning_Star"),
                     "price": 30,
                     "position": 4
@@ -314,6 +511,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.19",
                     "event": "SummerFunner",
                     "eventName": new GameText("Buried_Treasure"),
+                    "edition": "Summer Break 2026",
                     "name": new GameText("Summoning_Star"),
                     "price": 50,
                     "position": 4
@@ -325,9 +523,19 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Royal_Vote_Button"),
             "editions": [
                 {
+                    "build": "O2.34b",
+                    "event": "BabaBooeyOn",
+                    "eventName": undefined,
+                    "edition": "Anniversary 2025",
+                    "name": new GameText("Royal_Vote_Button"),
+                    "price": 25,
+                    "position": 6
+                },
+                {
                     "build": "1.04",
                     "event": "SummerSummer",
                     "eventName": undefined,
+                    "edition": "Giftmas 2025",
                     "name": new GameText("Royal_Vote_Button"),
                     "price": 25,
                     "position": 5
@@ -339,9 +547,10 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Another_Page"),
             "editions": [
                 {
-                    "build": "1.00",
+                    "build": "O2.38",
                     "event": "SummerFRlessgo",
                     "eventName": undefined,
+                    "edition": "Summer Break 2025",
                     "name": new GameText("Extra_Page"),
                     "price": 22,
                     "position": 7
@@ -350,6 +559,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.13",
                     "event": "EventioG",
                     "eventName": new GameText("Birthday_Ticket"),
+                    "edition": "Anniversary 2026",
                     "name": new GameText("Another_Page"),
                     "price": 50,
                     "position": 5
@@ -361,9 +571,10 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Extra_Exaltedness"),
             "editions": [
                 {
-                    "build": "1.00",
+                    "build": "O2.38",
                     "event": "SummerFRlessgo",
                     "eventName": undefined,
+                    "edition": "Summer Break 2025",
                     "name": new GameText("Extra_Exaltedness"),
                     "price": 35,
                     "position": 4
@@ -372,6 +583,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.13",
                     "event": "EventioG",
                     "eventName": new GameText("Birthday_Ticket"),
+                    "edition": "Anniversary 2026",
                     "name": new GameText("Extra_Exaltedness"),
                     "price": 35,
                     "position": 6
@@ -383,9 +595,10 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Smiley_Statue"),
             "editions": [
                 {
-                    "build": "1.00",
+                    "build": "O2.38",
                     "event": "SummerFRlessgo",
                     "eventName": undefined,
+                    "edition": "Summer Break 2025",
                     "name": new GameText("Smiley_Statue"),
                     "price": 30,
                     "position": 3
@@ -394,6 +607,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.09",
                     "event": "NowayyyYes",
                     "eventName": new GameText("Pots_o_Gold"),
+                    "edition": "Goldrush 2026",
                     "name": new GameText("Smiley_Statue"),
                     "price": 70,
                     "position": 6
@@ -402,6 +616,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.20c",
                     "event": "CropFun",
                     "eventName": new GameText("Singed_Cards"),
+                    "edition": "Cropfall 2026",
                     "name": new GameText("Smiley_Statue"),
                     "price": 90,
                     "position": 4
@@ -413,9 +628,10 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Government_Subsidy"),
             "editions": [
                 {
-                    "build": "1.00",
+                    "build": "O2.38",
                     "event": "SummerFRlessgo",
                     "eventName": undefined,
+                    "edition": "Summer Break 2025",
                     "name": new GameText("Government_Subsidy"),
                     "price": 17,
                     "position": 6
@@ -424,6 +640,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.09",
                     "event": "NowayyyYes",
                     "eventName": new GameText("Pots_o_Gold"),
+                    "edition": "Goldrush 2026",
                     "name": new GameText("Government_Subsidy"),
                     "price": 17,
                     "position": 2
@@ -435,9 +652,10 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Automated_Mail"),
             "editions": [
                 {
-                    "build": "1.00",
+                    "build": "O2.38",
                     "event": "SummerFRlessgo",
                     "eventName": undefined,
+                    "edition": "Summer Break 2025",
                     "name": new GameText("Automated_Mail"),
                     "price": 15,
                     "position": 0
@@ -446,6 +664,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.06",
                     "event": "LovelyDovey",
                     "eventName": undefined,
+                    "edition": "Valenslimes Day 2026",
                     "name": new GameText("Automated_Mail"),
                     "price": 15,
                     "position": 2
@@ -460,6 +679,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.00e",
                     "event": "WeeklyDealz",
                     "eventName": undefined,
+                    "edition": "Cropfall 2025",
                     "name": new GameText("Friendly_Slot"),
                     "price": 12,
                     "position": 3
@@ -468,6 +688,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.13",
                     "event": "EventioG",
                     "eventName": new GameText("Birthday_Ticket"),
+                    "edition": "Anniversary 2026",
                     "name": new GameText("Friendly_Slot"),
                     "price": 12,
                     "position": 1
@@ -482,6 +703,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.00e",
                     "event": "WeeklyDealz",
                     "eventName": undefined,
+                    "edition": "Cropfall 2025",
                     "name": new GameText("Fossil_Meritocracy"),
                     "price": 45,
                     "position": 4
@@ -490,6 +712,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.19",
                     "event": "SummerFunner",
                     "eventName": new GameText("Buried_Treasure"),
+                    "edition": "Summer Break 2026",
                     "name": new GameText("Fossil_Meritocracy"),
                     "price": 45,
                     "position": 5
@@ -504,6 +727,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.00e",
                     "event": "WeeklyDealz",
                     "eventName": undefined,
+                    "edition": "Cropfall 2025",
                     "name": new GameText("Bonus_Points"),
                     "price": 20,
                     "position": 0
@@ -512,6 +736,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.13",
                     "event": "EventioG",
                     "eventName": new GameText("Birthday_Ticket"),
+                    "edition": "Anniversary 2026",
                     "name": new GameText("Bonus_Points"),
                     "price": 20,
                     "position": 2
@@ -526,6 +751,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.00e",
                     "event": "WeeklyDealz",
                     "eventName": undefined,
+                    "edition": "Cropfall 2025",
                     "name": new GameText("Coolral"),
                     "price": 30,
                     "position": 6
@@ -540,6 +766,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.00e",
                     "event": "WeeklyDealz",
                     "eventName": undefined,
+                    "edition": "Cropfall 2025",
                     "name": new GameText("Plain_Showcase"),
                     "price": 35,
                     "position": 7
@@ -548,6 +775,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.19",
                     "event": "SummerFunner",
                     "eventName": new GameText("Buried_Treasure"),
+                    "edition": "Summer Break 2026",
                     "name": new GameText("Plain_Showcase"),
                     "price": 35,
                     "position": 6
@@ -562,6 +790,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.04",
                     "event": "SummerSummer",
                     "eventName": undefined,
+                    "edition": "Giftmas 2025",
                     "name": new GameText("Singed_Tome"),
                     "price": 125,
                     "position": 8
@@ -570,6 +799,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.09",
                     "event": "NowayyyYes",
                     "eventName": new GameText("Pots_o_Gold"),
+                    "edition": "Goldrush 2026",
                     "name": new GameText("Singed_Tome"),
                     "price": 125,
                     "position": 8
@@ -584,6 +814,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.04",
                     "event": "SummerSummer",
                     "eventName": undefined,
+                    "edition": "Giftmas 2025",
                     "name": new GameText("Higgs_Boson"),
                     "price": 150,
                     "position": 9
@@ -592,6 +823,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.06",
                     "event": "LovelyDovey",
                     "eventName": undefined,
+                    "edition": "Valenslimes Day 2026",
                     "name": new GameText("Higgs_Boson"),
                     "price": 150,
                     "position": 11
@@ -600,6 +832,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.19",
                     "event": "SummerFunner",
                     "eventName": new GameText("Buried_Treasure"),
+                    "edition": "Summer Break 2026",
                     "name": new GameText("Higgs_Boson"),
                     "price": 150,
                     "position": 8
@@ -614,6 +847,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.04",
                     "event": "SummerSummer",
                     "eventName": undefined,
+                    "edition": "Giftmas 2025",
                     "name": new GameText("Worldclass_Showcase"),
                     "price": 180,
                     "position": 10
@@ -622,6 +856,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.09",
                     "event": "NowayyyYes",
                     "eventName": new GameText("Pots_o_Gold"),
+                    "edition": "Goldrush 2026",
                     "name": new GameText("Worldclass_Showcase"),
                     "price": 180,
                     "position": 9
@@ -636,6 +871,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.04",
                     "event": "SummerSummer",
                     "eventName": undefined,
+                    "edition": "Giftmas 2025",
                     "name": new GameText("King_of_the_Rack"),
                     "price": 30,
                     "position": 6
@@ -644,6 +880,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.20c",
                     "event": "CropFun",
                     "eventName": new GameText("Singed_Cards"),
+                    "edition": "Cropfall 2026",
                     "name": new GameText("King_of_the_Rack"),
                     "price": 35,
                     "position": 3
@@ -658,6 +895,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.04",
                     "event": "SummerSummer",
                     "eventName": undefined,
+                    "edition": "Giftmas 2025",
                     "name": new GameText("Omega_Bubble"),
                     "price": 75,
                     "position": 11
@@ -666,6 +904,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.06",
                     "event": "LovelyDovey",
                     "eventName": undefined,
+                    "edition": "Valenslimes Day 2026",
                     "name": new GameText("Omega_Bubble"),
                     "price": 75,
                     "position": 10
@@ -674,6 +913,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.19",
                     "event": "SummerFunner",
                     "eventName": new GameText("Buried_Treasure"),
+                    "edition": "Summer Break 2026",
                     "name": new GameText("Omega_Bubble"),
                     "price": 90,
                     "position": 9
@@ -688,6 +928,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.04",
                     "event": "SummerSummer",
                     "eventName": undefined,
+                    "edition": "Giftmas 2025",
                     "name": new GameText("Plain_Showcase"),
                     "price": 25,
                     "position": 7
@@ -702,6 +943,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.06",
                     "event": "LovelyDovey",
                     "eventName": undefined,
+                    "edition": "Valenslimes Day 2026",
                     "name": new GameText("Kaleidoscope"),
                     "price": 35,
                     "position": 5
@@ -716,6 +958,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.06",
                     "event": "LovelyDovey",
                     "eventName": undefined,
+                    "edition": "Valenslimes Day 2026",
                     "name": new GameText("Magnifying_Glass"),
                     "price": 25,
                     "position": 1
@@ -730,6 +973,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.06",
                     "event": "LovelyDovey",
                     "eventName": undefined,
+                    "edition": "Valenslimes Day 2026",
                     "name": new GameText("Keen_Observations"),
                     "price": 33,
                     "position": 4
@@ -744,6 +988,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.06",
                     "event": "LovelyDovey",
                     "eventName": undefined,
+                    "edition": "Valenslimes Day 2026",
                     "name": new GameText("Shape_Obsession"),
                     "price": 200,
                     "position": 9
@@ -752,6 +997,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.13",
                     "event": "EventioG",
                     "eventName": new GameText("Birthday_Ticket"),
+                    "edition": "Anniversary 2026",
                     "name": new GameText("Shape_Obsession"),
                     "price": 200,
                     "position": 8
@@ -766,6 +1012,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.06",
                     "event": "LovelyDovey",
                     "eventName": undefined,
+                    "edition": "Valenslimes Day 2026",
                     "name": new GameText("Rift_Guy_Sticker"),
                     "price": 75,
                     "position": 6
@@ -774,6 +1021,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.20c",
                     "event": "CropFun",
                     "eventName": new GameText("Singed_Cards"),
+                    "edition": "Cropfall 2026",
                     "name": new GameText("Rift_Guy_Sticker"),
                     "price": 75,
                     "position": 7
@@ -788,6 +1036,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.06",
                     "event": "LovelyDovey",
                     "eventName": undefined,
+                    "edition": "Valenslimes Day 2026",
                     "name": new GameText("Glimbo_Coupon"),
                     "price": 60,
                     "position": 7
@@ -802,6 +1051,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.06",
                     "event": "LovelyDovey",
                     "eventName": undefined,
+                    "edition": "Valenslimes Day 2026",
                     "name": new GameText("Tiny_Cog_Twins"),
                     "price": 175,
                     "position": 8
@@ -810,6 +1060,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.13",
                     "event": "EventioG",
                     "eventName": new GameText("Birthday_Ticket"),
+                    "edition": "Anniversary 2026",
                     "name": new GameText("Tiny_Cog_Twins"),
                     "price": 175,
                     "position": 9
@@ -824,6 +1075,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.09",
                     "event": "NowayyyYes",
                     "eventName": new GameText("Pots_o_Gold"),
+                    "edition": "Goldrush 2026",
                     "name": new GameText("Glimbo_VIP_Pass"),
                     "price": 199,
                     "position": 10
@@ -838,6 +1090,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.09",
                     "event": "NowayyyYes",
                     "eventName": new GameText("Pots_o_Gold"),
+                    "edition": "Goldrush 2026",
                     "name": new GameText("Golden_Registrant"),
                     "price": 15,
                     "position": 3
@@ -852,6 +1105,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.09",
                     "event": "NowayyyYes",
                     "eventName": new GameText("Pots_o_Gold"),
+                    "edition": "Goldrush 2026",
                     "name": new GameText("Glass_Dice"),
                     "price": 35,
                     "position": 7
@@ -866,6 +1120,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.09",
                     "event": "NowayyyYes",
                     "eventName": new GameText("Pots_o_Gold"),
+                    "edition": "Goldrush 2026",
                     "name": new GameText("Magnate_Exotica"),
                     "price": 170,
                     "position": 11
@@ -874,6 +1129,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.20c",
                     "event": "CropFun",
                     "eventName": new GameText("Singed_Cards"),
+                    "edition": "Cropfall 2026",
                     "name": new GameText("Magnate_Exotica"),
                     "price": 170,
                     "position": 9
@@ -888,6 +1144,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.13",
                     "event": "EventioG",
                     "eventName": new GameText("Birthday_Ticket"),
+                    "edition": "Anniversary 2026",
                     "name": new GameText("Minehead_Money"),
                     "price": 35,
                     "position": 7
@@ -902,6 +1159,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.13",
                     "event": "EventioG",
                     "eventName": new GameText("Birthday_Ticket"),
+                    "edition": "Anniversary 2026",
                     "name": new GameText("Sushi_Stackz"),
                     "price": 20,
                     "position": 3
@@ -916,6 +1174,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.13",
                     "event": "EventioG",
                     "eventName": new GameText("Birthday_Ticket"),
+                    "edition": "Anniversary 2026",
                     "name": new GameText("Research_Registrant"),
                     "price": 150,
                     "position": 10
@@ -930,6 +1189,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.13",
                     "event": "EventioG",
                     "eventName": new GameText("Birthday_Ticket"),
+                    "edition": "Anniversary 2026",
                     "name": new GameText("Monumental_Reverence"),
                     "price": 100,
                     "position": 11
@@ -944,6 +1204,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.19",
                     "event": "SummerFunner",
                     "eventName": new GameText("Buried_Treasure"),
+                    "edition": "Summer Break 2026",
                     "name": new GameText("Noble_Sluggo"),
                     "price": 90,
                     "position": 7
@@ -958,6 +1219,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.19",
                     "event": "SummerFunner",
                     "eventName": new GameText("Buried_Treasure"),
+                    "edition": "Summer Break 2026",
                     "name": new GameText("Doggie_Sticker"),
                     "price": 250,
                     "position": 10
@@ -972,6 +1234,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.19",
                     "event": "SummerFunner",
                     "eventName": new GameText("Buried_Treasure"),
+                    "edition": "Summer Break 2026",
                     "name": new GameText("6_Star_Cardifiers"),
                     "price": 200,
                     "position": 11
@@ -986,6 +1249,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.20c",
                     "event": "CropFun",
                     "eventName": new GameText("Singed_Cards"),
+                    "edition": "Cropfall 2026",
                     "name": new GameText("Elegant_Ribbons"),
                     "price": 190,
                     "position": 8
@@ -1000,6 +1264,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.20c",
                     "event": "CropFun",
                     "eventName": new GameText("Singed_Cards"),
+                    "edition": "Cropfall 2026",
                     "name": new GameText("Fishmaxxing"),
                     "price": 275,
                     "position": 11
@@ -1014,6 +1279,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.20c",
                     "event": "CropFun",
                     "eventName": new GameText("Singed_Cards"),
+                    "edition": "Cropfall 2026",
                     "name": new GameText("Dough_Roller"),
                     "price": 50,
                     "position": 2
@@ -1028,6 +1294,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.20c",
                     "event": "CropFun",
                     "eventName": new GameText("Singed_Cards"),
+                    "edition": "Cropfall 2026",
                     "name": new GameText("Bejeweled_Ladle"),
                     "price": 250,
                     "position": 10
@@ -1042,6 +1309,7 @@ export const initEventShopHistoryRepo = () => {
                     "build": "1.20c",
                     "event": "CropFun",
                     "eventName": new GameText("Singed_Cards"),
+                    "edition": "Cropfall 2026",
                     "name": new GameText("Boat_Discount"),
                     "price": 100,
                     "position": 6

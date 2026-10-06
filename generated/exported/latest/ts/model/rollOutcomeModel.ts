@@ -12,6 +12,7 @@ export interface RollOutcomeModel {
     itemComputed?: string,
     monster?: string,
     spawns?: boolean,
+    spawnCount?: number,
     quantity?: number,
     quantityLow?: number,
     quantityHigh?: number,

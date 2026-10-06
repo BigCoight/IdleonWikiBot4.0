@@ -1,5 +1,6 @@
 [
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 0,
     "canMarbleize": true,
@@ -13,6 +14,7 @@
     "description": "Unlock Yellow Water. Tap the Change Water button to toggle which water the Fountain is using. Also, }x Currency Value"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 1,
     "canMarbleize": true,
@@ -26,6 +28,7 @@
     "description": "All currencies are worth +{% more. @ Currencies are ALL money types here at the Fountain, from coins to dollars and more!"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 2,
     "canMarbleize": true,
@@ -39,6 +42,7 @@
     "description": "Increases the value of Bronze Coins. @ All bronze coins you find have a base value of $ @   @ Your total Currency multi: @ ^ @ (Affects value of all Fountain money)"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 3,
     "canMarbleize": true,
@@ -52,6 +56,7 @@
     "description": "You can now find Silver Coins. @ All silver coins you find have a base value of $"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 4,
     "canMarbleize": true,
@@ -65,6 +70,7 @@
     "description": "You can now find Golden Coins. @ All golden coins you find have a base value of $"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 5,
     "canMarbleize": true,
@@ -78,6 +84,7 @@
     "description": "Silver coins are worth }x more."
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 6,
     "canMarbleize": true,
@@ -91,6 +98,7 @@
     "description": "Golden coins are worth }x more."
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 7,
     "canMarbleize": true,
@@ -104,6 +112,7 @@
     "description": "Dollar Bills are worth }x more."
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 8,
     "canMarbleize": false,
@@ -117,6 +126,7 @@
     "description": "Currency generated while at maximum capacity aren't wasted, and instead auto collected at $% of their value."
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 9,
     "canMarbleize": true,
@@ -130,6 +140,7 @@
     "description": "Every time the fountain fills up, it creates a new coin. @ This will happen in $ @   @ From empty, it takes: @ # to fill"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 10,
     "canMarbleize": false,
@@ -143,6 +154,7 @@
     "description": "Coins can appear in $ different areas on the ground. @ This means your current max coin capacity is # coins"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 11,
     "canMarbleize": false,
@@ -156,6 +168,7 @@
     "description": "Each area can stack up to $ coins, this upgrade increases it by +{. @ This means your current max coin capacity is # coins"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 12,
     "canMarbleize": true,
@@ -169,6 +182,7 @@
     "description": "The fountain fills up $x faster while you are actively standing in this cavern specifically. @"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 13,
     "canMarbleize": true,
@@ -182,6 +196,7 @@
     "description": "All Bravery Monument bonuses are }x larger."
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 14,
     "canMarbleize": true,
@@ -195,6 +210,7 @@
     "description": "Cosmo the Villager gains }x more EXP than normal."
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 15,
     "canMarbleize": true,
@@ -208,6 +224,7 @@
     "description": "Your 1st bucket at The Well cavern is golden. Golden buckets have }x fill rate."
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 16,
     "canMarbleize": true,
@@ -221,6 +238,7 @@
     "description": "Boosts Class EXP gain by }x"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 17,
     "canMarbleize": true,
@@ -234,6 +252,7 @@
     "description": "All Sailing Chests you open contain }x more Treasure to upgrade your Boats with!"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 18,
     "canMarbleize": true,
@@ -247,6 +266,7 @@
     "description": "Permanently boost Feather Generation rate at Orion the Horned Owl by }x"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 19,
     "canMarbleize": true,
@@ -260,6 +280,7 @@
     "description": "Bronze, silver, and gold coins are worth +{% more per POW 10 Mythril you have, over at The Well cavern. @ Total Bonus:$x"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 0,
     "canMarbleize": true,
@@ -273,6 +294,7 @@
     "description": "Unlock Green Water. Also, }x Currency Value."
   },
   {
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 1,
     "canMarbleize": true,
@@ -286,6 +308,7 @@
     "description": "All currencies are worth +{% more."
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 2,
     "canMarbleize": true,
@@ -299,6 +322,7 @@
     "description": "You can now find Dollar Bills. @ All dollar bills you find have a base value of $"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 3,
     "canMarbleize": true,
@@ -312,6 +336,7 @@
     "description": "You can now find Credit Bills. @ All credit bills you find have a base value of $"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 4,
     "canMarbleize": true,
@@ -325,6 +350,7 @@
     "description": "You can now find Treasury Bills. @ All treasury bills you find have a base value of $"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 5,
     "canMarbleize": true,
@@ -338,6 +364,7 @@
     "description": "Credit bills are worth }x more."
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 6,
     "canMarbleize": true,
@@ -351,6 +378,7 @@
     "description": "Treasury bills are worth }x more."
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 7,
     "canMarbleize": true,
@@ -364,6 +392,7 @@
     "description": "Moolah Stacks are worth }x more."
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 8,
     "canMarbleize": false,
@@ -377,6 +406,7 @@
     "description": "There's a 1 in $ chance for a currency stack to become 'royal' when the fountain fills. @ All coins in a royal stack are worth more."
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 9,
     "canMarbleize": true,
@@ -390,6 +420,7 @@
     "description": "Royal stacks are worth $x more, to be specific."
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 10,
     "canMarbleize": false,
@@ -403,6 +434,7 @@
     "description": "Adds a new fountain bar, which when filled creates $ marble. @ Spend these on upgrades to multiply their bonuses via Marbleization."
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 11,
     "canMarbleize": true,
@@ -416,6 +448,7 @@
     "description": "You can now click and HOLD on a currency at the top of the screen to DESIRE it, making them worth }x more when collected."
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 12,
     "canMarbleize": true,
@@ -429,6 +462,7 @@
     "description": "You can now click a currency at the top to IGNORE it, so it's never created. Click again to undo this at any time. @ Also, +{% all currency"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 13,
     "canMarbleize": true,
@@ -442,6 +476,7 @@
     "description": "All Justice Monument bonuses are }x larger."
   },
   {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 14,
     "canMarbleize": true,
@@ -455,6 +490,7 @@
     "description": "Boost the Study Rate for Bolaia the Villager by }x"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 15,
     "canMarbleize": true,
@@ -468,6 +504,7 @@
     "description": "All your Harp Strings gain }x more exp than normal"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 16,
     "canMarbleize": true,
@@ -481,6 +518,7 @@
     "description": "Boosts Damage for all characters by }x"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 17,
     "canMarbleize": true,
@@ -494,6 +532,7 @@
     "description": "All Summoning Essence generation is }x greater than before"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 18,
     "canMarbleize": true,
@@ -507,6 +546,7 @@
     "description": "Permanently boost Fish Generation rate at Poppy the Kangaroo Mouse by }x"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 19,
     "canMarbleize": true,
@@ -520,6 +560,7 @@
     "description": "Dollar, Credit, and Treasury bills are worth +{% more per POW 10 Sharp Notes you have, over at The Harp cavern. @ Total Bonus:$x"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 0,
     "canMarbleize": true,
@@ -533,6 +574,7 @@
     "description": "Unlock Red Water... well, it will in the future. Also, }x Currency Value, at least THAT'S here in the present!"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 1,
     "canMarbleize": true,
@@ -546,6 +588,7 @@
     "description": "All currencies are worth +{% more."
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 2,
     "canMarbleize": true,
@@ -559,6 +602,7 @@
     "description": "You can now find Moolah Stacks. @ All moolah stacks you find have a base value of $, but only get 鉢(Total Currency Multi) which is: @ ^"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 3,
     "canMarbleize": true,
@@ -572,6 +616,7 @@
     "description": "You can now find Shilling Stacks. @ All shilling stacks you find have a base value of $, but only get 鉢(Total Currency Multi) which is: @ ^"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 4,
     "canMarbleize": true,
@@ -585,6 +630,7 @@
     "description": "You can now find Greane Stacks. @ All greane stacks you find have a base value of $, but only get 鉢(Total Currency Multi) which is: @ ^"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 5,
     "canMarbleize": true,
@@ -598,6 +644,7 @@
     "description": "Shilling Stacks are worth }x more."
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 6,
     "canMarbleize": true,
@@ -611,6 +658,7 @@
     "description": "Greane Stacks are worth }x more."
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 7,
     "canMarbleize": true,
@@ -624,6 +672,7 @@
     "description": "Oldmoney Stacks are worth }x more."
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 8,
     "canMarbleize": true,
@@ -637,6 +686,7 @@
     "description": "All currencies collected have a 1 in $ of being LUCKY, multiplying the value of that currency type forever! @ Each additional one is 4x rarer"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 9,
     "canMarbleize": true,
@@ -650,6 +700,7 @@
     "description": "Boosts bonus of each LUCKY coin to +$%. @ Also, you can see how many LUCKY coins of each type you have from the number of dots above them."
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 10,
     "canMarbleize": true,
@@ -663,6 +714,7 @@
     "description": "Boost Rubber Ducky chance and LUCKY coin chance by +{%"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 11,
     "canMarbleize": true,
@@ -676,6 +728,7 @@
     "description": "Your Rubber Duckies each boost the value of all coins you find by }x. @ Total Ducky Bonus: $x"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 12,
     "canMarbleize": true,
@@ -689,6 +742,7 @@
     "description": "Adds a new fountain bar, which when filled has a 1 in $ chance of giving +1 Rubber Ducky stack."
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 13,
     "canMarbleize": true,
@@ -702,6 +756,7 @@
     "description": "All Wisdom Monument bonuses are }x larger."
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 14,
     "canMarbleize": true,
@@ -715,6 +770,7 @@
     "description": "Minau the Villager's upgrades all are }x cheaper than before"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 15,
     "canMarbleize": true,
@@ -728,6 +784,7 @@
     "description": "Your Enchant chance over at The Jar cavern is }x larger than before"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 16,
     "canMarbleize": true,
@@ -741,6 +798,7 @@
     "description": "Boosts Research EXP gain by }x"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 17,
     "canMarbleize": true,
@@ -754,6 +812,7 @@
     "description": "Boosts Cooking Mastery EXP gain by }x. Note that Cooking Mastery is unlocked at Rift 61."
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 18,
     "canMarbleize": true,
@@ -767,6 +826,7 @@
     "description": "Permanently boost Meat Slice Production rate at Bubba the Seal by }x"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 19,
     "canMarbleize": true,

@@ -1,5 +1,6 @@
 import { GameText } from '../model/gameText';
 import { HoleMeasurementModel } from '../model/holeMeasurementModel';
+import { LevelCurveModel } from '../model/levelCurveModel';
 
 export class HoleMeasurementBase { constructor(public index: number, public data: HoleMeasurementModel) { } }
 
@@ -8,6 +9,15 @@ export class HoleMeasurementBase { constructor(public index: number, public data
 export const initHoleMeasurementRepo = () => {
     return [    
         new HoleMeasurementBase(0, <HoleMeasurementModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 45,
+                "x2": 100,
+                "round": ""
+            },
             "index": 0,
             "description": new GameText("+{%_VILLAGER|EXP_GAIN"),
             "statIndex": 3,
@@ -17,6 +27,15 @@ export const initHoleMeasurementRepo = () => {
             "approachesCap": true
         }),
         new HoleMeasurementBase(1, <HoleMeasurementModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "index": 1,
             "description": new GameText("+{%_BRAVERY|SWORD_MAX_DMG"),
             "statIndex": 4,
@@ -26,6 +45,15 @@ export const initHoleMeasurementRepo = () => {
             "approachesCap": false
         }),
         new HoleMeasurementBase(2, <HoleMeasurementModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "index": 2,
             "description": new GameText("+{%_BELL_RING|访_PING_RATE"),
             "statIndex": 6,
@@ -35,6 +63,15 @@ export const initHoleMeasurementRepo = () => {
             "approachesCap": false
         }),
         new HoleMeasurementBase(3, <HoleMeasurementModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "index": 3,
             "description": new GameText("+{%_HARP|NOTE_GAIN"),
             "statIndex": 8,
@@ -44,6 +81,15 @@ export const initHoleMeasurementRepo = () => {
             "approachesCap": false
         }),
         new HoleMeasurementBase(4, <HoleMeasurementModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 80,
+                "x2": 100,
+                "round": ""
+            },
             "index": 4,
             "description": new GameText("+{%_DAILY|LAMP_WISHES"),
             "statIndex": 1,
@@ -53,6 +99,15 @@ export const initHoleMeasurementRepo = () => {
             "approachesCap": true
         }),
         new HoleMeasurementBase(5, <HoleMeasurementModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 11,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "index": 5,
             "description": new GameText("+{%_BUCKET|FILL_RATE"),
             "statIndex": 7,
@@ -62,6 +117,15 @@ export const initHoleMeasurementRepo = () => {
             "approachesCap": false
         }),
         new HoleMeasurementBase(6, <HoleMeasurementModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 13,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "index": 6,
             "description": new GameText("+{%_HARP|STRING_EXP"),
             "statIndex": 2,
@@ -71,6 +135,15 @@ export const initHoleMeasurementRepo = () => {
             "approachesCap": false
         }),
         new HoleMeasurementBase(7, <HoleMeasurementModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 60,
+                "x2": 100,
+                "round": ""
+            },
             "index": 7,
             "description": new GameText("+{%_VILLAGER|EXP_GAIN"),
             "statIndex": 8,
@@ -80,6 +153,15 @@ export const initHoleMeasurementRepo = () => {
             "approachesCap": true
         }),
         new HoleMeasurementBase(8, <HoleMeasurementModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 30,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "index": 8,
             "description": new GameText("+{%_HARP|NOTE_GAIN"),
             "statIndex": 3,
@@ -89,6 +171,15 @@ export const initHoleMeasurementRepo = () => {
             "approachesCap": false
         }),
         new HoleMeasurementBase(9, <HoleMeasurementModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 40,
+                "x2": 100,
+                "round": ""
+            },
             "index": 9,
             "description": new GameText("+{%_MULTIKILL|PER_TIER"),
             "statIndex": 0,
@@ -98,6 +189,15 @@ export const initHoleMeasurementRepo = () => {
             "approachesCap": true
         }),
         new HoleMeasurementBase(10, <HoleMeasurementModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "index": 10,
             "description": new GameText("+{%_RUPIE|VALUE"),
             "statIndex": 9,
@@ -107,6 +207,15 @@ export const initHoleMeasurementRepo = () => {
             "approachesCap": false
         }),
         new HoleMeasurementBase(11, <HoleMeasurementModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 5,
+                "x2": 100,
+                "round": ""
+            },
             "index": 11,
             "description": new GameText("+{%_MONUMENT|AFK_RATE"),
             "statIndex": 4,
@@ -116,6 +225,15 @@ export const initHoleMeasurementRepo = () => {
             "approachesCap": true
         }),
         new HoleMeasurementBase(12, <HoleMeasurementModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 30,
+                "x2": 100,
+                "round": ""
+            },
             "index": 12,
             "description": new GameText("+{%_JAR|PRODUCE_SPD"),
             "statIndex": 2,
@@ -125,6 +243,15 @@ export const initHoleMeasurementRepo = () => {
             "approachesCap": true
         }),
         new HoleMeasurementBase(13, <HoleMeasurementModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 10,
+                "x2": 100,
+                "round": ""
+            },
             "index": 13,
             "description": new GameText("+{%_GAMBIT|POINTS"),
             "statIndex": 6,
@@ -134,6 +261,15 @@ export const initHoleMeasurementRepo = () => {
             "approachesCap": true
         }),
         new HoleMeasurementBase(14, <HoleMeasurementModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 18,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "index": 14,
             "description": new GameText("+{%_RUPIE|VALUE"),
             "statIndex": 7,
@@ -143,6 +279,15 @@ export const initHoleMeasurementRepo = () => {
             "approachesCap": false
         }),
         new HoleMeasurementBase(15, <HoleMeasurementModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 50,
+                "x2": 100,
+                "round": ""
+            },
             "index": 15,
             "description": new GameText("+{%_DROP|RATE"),
             "statIndex": 10,
@@ -152,6 +297,15 @@ export const initHoleMeasurementRepo = () => {
             "approachesCap": true
         }),
         new HoleMeasurementBase(16, <HoleMeasurementModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 10,
+                "x2": 100,
+                "round": ""
+            },
             "index": 16,
             "description": new GameText("+{%_FOUNTAIN|COINS_VALUE"),
             "statIndex": 8,

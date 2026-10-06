@@ -1,5 +1,6 @@
 {
   "Learn 2 Forge": {
+    "index": 0,
     "name": "Learn 2 Forge",
     "quantity": 1,
     "description": "Get the mining certificate from Glumlee.",
@@ -10,6 +11,7 @@
     "displayOrder": 0
   },
   "Another Me!": {
+    "index": 1,
     "name": "Another Me!",
     "quantity": 1,
     "description": "Create a 2nd character. Trust me, you wanna do this ASAP.",
@@ -20,6 +22,7 @@
     "displayOrder": 2
   },
   "Sleepy Gamer": {
+    "index": 2,
     "name": "Sleepy Gamer",
     "quantity": 1,
     "description": "Claim 100+ hours of AFK rewards.",
@@ -30,6 +33,7 @@
     "displayOrder": 1
   },
   "Classy!": {
+    "index": 3,
     "name": "Classy!",
     "quantity": 1,
     "description": "Choose one of the 3 starting classes from Promotheus.",
@@ -40,6 +44,7 @@
     "displayOrder": 3
   },
   "Hitting the Mark": {
+    "index": 4,
     "name": "Hitting the Mark",
     "quantity": 1,
     "description": "Chop 15 yellow sections in a row during the Choppin' Minigame.",
@@ -50,6 +55,7 @@
     "displayOrder": 4
   },
   "Learn 2 Entertain": {
+    "index": 5,
     "name": "Learn 2 Entertain",
     "quantity": 1,
     "description": "Get the golden jam from the Picnic Stowaway.",
@@ -60,6 +66,7 @@
     "displayOrder": 5
   },
   "5 'hunned Copper": {
+    "index": 6,
     "name": "5 'hunned Copper",
     "quantity": 1,
     "description": "Have a stack of exactly 500 Copper Ore in your Storage Chest.",
@@ -70,6 +77,7 @@
     "displayOrder": 6
   },
   "Rookie Player": {
+    "index": 7,
     "name": "Rookie Player",
     "quantity": 1,
     "description": "Reach level 20 on any character.",
@@ -80,6 +88,7 @@
     "displayOrder": 8
   },
   "1.5 Ki'log'grams": {
+    "index": 8,
     "name": "1.5 Ki'log'grams",
     "quantity": 1,
     "description": "Have a stack of exactly 1500 Oak Logs in your Storage Chest.",
@@ -90,6 +99,7 @@
     "displayOrder": 9
   },
   "Small Savings": {
+    "index": 9,
     "name": "Small Savings",
     "quantity": 1,
     "description": "Save up 10000 coins.",
@@ -100,6 +110,7 @@
     "displayOrder": 10
   },
   "Copper Quipment": {
+    "index": 10,
     "name": "Copper Quipment",
     "quantity": 1,
     "description": "Equip the Copper Helmet and Copper Platebody",
@@ -110,6 +121,7 @@
     "displayOrder": 11
   },
   "The Sculpture Within": {
+    "index": 11,
     "name": "The Sculpture Within",
     "quantity": 1,
     "description": "Buy the Sculpting Tools from the Blunder Hills town shop",
@@ -120,6 +132,7 @@
     "displayOrder": 12
   },
   "Card Collector": {
+    "index": 12,
     "name": "Card Collector",
     "quantity": 1,
     "description": "Collect 10 unique cards. They drop randomly from monsters!",
@@ -130,6 +143,7 @@
     "displayOrder": 13
   },
   "Do What You're Told": {
+    "index": 13,
     "name": "Do What You're Told",
     "quantity": 1,
     "description": "Complete 25 unique quests. Unique here means different, not interesting btw lol",
@@ -140,6 +154,7 @@
     "displayOrder": 14
   },
   "Learn 2 Translate": {
+    "index": 14,
     "name": "Learn 2 Translate",
     "quantity": 1,
     "description": "Get the scouting report from Stiltzcho, the friendly jungle leaf",
@@ -150,6 +165,7 @@
     "displayOrder": 15
   },
   "Wode Together": {
+    "index": 15,
     "name": "Wode Together",
     "quantity": 250,
     "description": "Defeat 250 Wode Boards with at least 1 other party member",
@@ -160,6 +176,7 @@
     "displayOrder": 16
   },
   "2 Tons of Iron": {
+    "index": 16,
     "name": "2 Tons of Iron",
     "quantity": 1,
     "description": "Have a stack of exactly 2,000 Iron Ore in your Storage Chest.",
@@ -170,6 +187,7 @@
     "displayOrder": 17
   },
   "Giga Decimation": {
+    "index": 17,
     "name": "Giga Decimation",
     "quantity": 1,
     "description": "Defeat all Giga Frogs before any respawn.",
@@ -180,6 +198,7 @@
     "displayOrder": 20
   },
   "Shut it Poochy": {
+    "index": 18,
     "name": "Shut it Poochy",
     "quantity": 1,
     "description": "Defeat Amarok, the stone golem wolf of the Encroaching Forest.",
@@ -190,6 +209,7 @@
     "displayOrder": 21
   },
   "Average Player": {
+    "index": 19,
     "name": "Average Player",
     "quantity": 1,
     "description": "Reach level 40 on any character",
@@ -200,6 +220,7 @@
     "displayOrder": 22
   },
   "Slimeicidal Endeavor": {
+    "index": 20,
     "name": "Slimeicidal Endeavor",
     "quantity": 1,
     "description": "Defeat 25,000 slimes in total. This counts kills from all your characters!",
@@ -210,6 +231,7 @@
     "displayOrder": 23
   },
   "Right to Bear Iron": {
+    "index": 21,
     "name": "Right to Bear Iron",
     "quantity": 1,
     "description": "Equip an Iron Helmet, Iron Chestplate, Iron Pants, and one Iron Tool.",
@@ -220,6 +242,7 @@
     "displayOrder": 24
   },
   "5-6 Pick up Sticks": {
+    "index": 22,
     "name": "5-6 Pick up Sticks",
     "quantity": 1,
     "description": "Have a stack of exactly 20,000 Sticks in your Storage Chest.",
@@ -230,6 +253,7 @@
     "displayOrder": 25
   },
   "20 Bundles of Jungle": {
+    "index": 23,
     "name": "20 Bundles of Jungle",
     "quantity": 1,
     "description": "Have a stack of exactly 20,000 Forest Fibers in your Storage Chest.",
@@ -240,6 +264,7 @@
     "displayOrder": 26
   },
   "Colosseum Contender": {
+    "index": 24,
     "name": "Colosseum Contender",
     "quantity": 1,
     "description": "Get a score of 25,000 or more in the Dewdrop Colosseum.",
@@ -250,6 +275,7 @@
     "displayOrder": 27
   },
   "Crystal Beatdown": {
+    "index": 25,
     "name": "Crystal Beatdown",
     "quantity": 1,
     "description": "Defeat a Crystal monster, who have a 1 in 2000 chance of spawning when a monster dies.",
@@ -260,6 +286,7 @@
     "displayOrder": 28
   },
   "Ten Trips of Gold": {
+    "index": 26,
     "name": "Ten Trips of Gold",
     "quantity": 1,
     "description": "Have a stack of exactly 30,000 Gold Ore in your Storage Chest.",
@@ -270,6 +297,7 @@
     "displayOrder": 29
   },
   "Minecart Maniac": {
+    "index": 27,
     "name": "Minecart Maniac",
     "quantity": 1,
     "description": "Slam on a yellow ore vein in the Mining Minigame, which gives 3 points!",
@@ -280,6 +308,7 @@
     "displayOrder": 30
   },
   "Spike Minigame Master": {
+    "index": 28,
     "name": "Spike Minigame Master",
     "quantity": 1,
     "description": "Get a score of 13 in the spike minigame. Remember to say 'If u love me let me go'",
@@ -290,6 +319,7 @@
     "displayOrder": 31
   },
   "Anvil Expansion": {
+    "index": 29,
     "name": "Anvil Expansion",
     "quantity": 1,
     "description": "Craft the anvil expander, and unlock a new tab of item recipes!",
@@ -300,6 +330,7 @@
     "displayOrder": 32
   },
   "Steppin' on the Rats": {
+    "index": 30,
     "name": "Steppin' on the Rats",
     "quantity": 500,
     "description": "Defeat 500 Rats with at least 1 other party member",
@@ -310,6 +341,7 @@
     "displayOrder": 33
   },
   "Tree Top Dropout": {
+    "index": 31,
     "name": "Tree Top Dropout",
     "quantity": 1,
     "description": "Reach the top of the Giant Tree in Blunder Hills",
@@ -320,6 +352,7 @@
     "displayOrder": 34
   },
   "Naked and Unafraid": {
+    "index": 32,
     "name": "Naked and Unafraid",
     "quantity": 1,
     "description": "Enter the Sewers with no equipment or weapon, and defeat a sewer poop. Don't want to get your stuff dirty!",
@@ -330,6 +363,7 @@
     "displayOrder": 35
   },
   "House Flipper": {
+    "index": 33,
     "name": "House Flipper",
     "quantity": 1,
     "description": "Defeat Baba Yaga in under 25 seconds after they spawn in the Birch Enclave",
@@ -340,6 +374,7 @@
     "displayOrder": 36
   },
   "Platinum 200G": {
+    "index": 34,
     "name": "Platinum 200G",
     "quantity": 1,
     "description": "Have a stack of exactly 200,000 Platinum Ore in your Storage Chest.",
@@ -350,6 +385,7 @@
     "displayOrder": 37
   },
   "Guild Member": {
+    "index": 35,
     "name": "Guild Member",
     "quantity": 1,
     "description": "Claim 500 GP for your guild.",
@@ -360,6 +396,7 @@
     "displayOrder": 39
   },
   "Boss Buster": {
+    "index": 36,
     "name": "Boss Buster",
     "quantity": 1,
     "description": "Defeat both minibosses in Blunder Hills",
@@ -370,6 +407,7 @@
     "displayOrder": 40
   },
   "Nutty Crafter": {
+    "index": 37,
     "name": "Nutty Crafter",
     "quantity": 42,
     "description": "Craft 42 golden peanuts, whatever those might be!",
@@ -380,6 +418,7 @@
     "displayOrder": 43
   },
   "Minecart Master": {
+    "index": 38,
     "name": "Minecart Master",
     "quantity": 1,
     "description": "Get a score of 103+ in the Mining Minigame, beating the developers highscore!",
@@ -390,6 +429,7 @@
     "displayOrder": 44
   },
   "Choppin' to the Beat": {
+    "index": 39,
     "name": "Choppin' to the Beat",
     "quantity": 1,
     "description": "Get a score of 141+ in the Choppin' Minigame, beating the developers highscore!",
@@ -400,6 +440,7 @@
     "displayOrder": 45
   },
   "Decked Out in Gold": {
+    "index": 40,
     "name": "Decked Out in Gold",
     "quantity": 1,
     "description": "Equip Golden Helmet, Chestplate, Pants, Shoes, two Golden tools, and the Defenders Dignity ring.",
@@ -410,6 +451,7 @@
     "displayOrder": 46
   },
   "Nice Fur Suit": {
+    "index": 41,
     "name": "Nice Fur Suit",
     "quantity": 1,
     "description": "Equip all 4 pieces of Amarok armor.",
@@ -420,6 +462,7 @@
     "displayOrder": 47
   },
   "Half a Mill-log": {
+    "index": 42,
     "name": "Half a Mill-log",
     "quantity": 1,
     "description": "Have a stack of exactly 500,000 Veiny Logs in your Storage Chest.",
@@ -430,6 +473,7 @@
     "displayOrder": 48
   },
   "Bad Doggy!": {
+    "index": 43,
     "name": "Bad Doggy!",
     "quantity": 1,
     "description": "Defeat Chaotic Amarok.",
@@ -440,6 +484,7 @@
     "displayOrder": 50
   },
   "Two-Time Savior": {
+    "index": 44,
     "name": "Two-Time Savior",
     "quantity": 2,
     "description": "Equip the Blunder Hero Trophy, while also having another in your inventory.",
@@ -450,6 +495,7 @@
     "displayOrder": 51
   },
   "Million Null 'n Void": {
+    "index": 45,
     "name": "Million Null 'n Void",
     "quantity": 1,
     "description": "Have a stack of exactly 1,000,000 Void Ore in your Storage Chest.",
@@ -460,6 +506,7 @@
     "displayOrder": 52
   },
   "Lucky 7s": {
+    "index": 46,
     "name": "Lucky 7s",
     "quantity": 1,
     "description": "SECRET ACHIEVEMENT ------------------------ Punch a monster, win the Jackpot! Well, hypothetically...",
@@ -470,6 +517,7 @@
     "displayOrder": 54
   },
   "What a View!": {
+    "index": 47,
     "name": "What a View!",
     "quantity": 1,
     "description": "SECRET ACHIEVEMENT ------------------------ Climb the 2nd tallest tree in all of Blunder Hills, and say 'Great view, 1 star'",
@@ -480,6 +528,7 @@
     "displayOrder": 55
   },
   "Cavernous Nook": {
+    "index": 48,
     "name": "Cavernous Nook",
     "quantity": 1,
     "description": "SECRET ACHIEVEMENT ------------------------ Find the SECRET mining area!",
@@ -490,6 +539,7 @@
     "displayOrder": 56
   },
   "Seriousleaf-ast!": {
+    "index": 49,
     "name": "Seriousleaf-ast!",
     "quantity": 1,
     "description": "SECRET ACHIEVEMENT ------------------------ Score a point in the Choppin' Minigame while the leaf is zooming at hyperspeed",
@@ -500,6 +550,7 @@
     "displayOrder": 57
   },
   "Peanut Pioneer": {
+    "index": 50,
     "name": "Peanut Pioneer",
     "quantity": 1,
     "description": "SECRET ACHIEVEMENT ------------------------ Talk to the jungle bush, join the club...",
@@ -510,6 +561,7 @@
     "displayOrder": 58
   },
   "Meel Time!": {
+    "index": 51,
     "name": "Meel Time!",
     "quantity": 1,
     "description": "SECRET ACHIEVEMENT ------------------------ Shake it! To the left, to the left! Oh yea!!!",
@@ -520,6 +572,7 @@
     "displayOrder": 59
   },
   "Pro Gamer Move": {
+    "index": 52,
     "name": "Pro Gamer Move",
     "quantity": 1,
     "description": "SECRET ACHIEVEMENT ------------------------ Keep the oil. Precious, precious oil...",
@@ -530,6 +583,7 @@
     "displayOrder": 60
   },
   "Meet the Dev": {
+    "index": 53,
     "name": "Meet the Dev",
     "quantity": 1,
     "description": "SECRET ACHIEVEMENT ------------------------ I heard he's 12 feet tall and can spawn bosses just by talking...",
@@ -540,6 +594,7 @@
     "displayOrder": 61
   },
   "Heyo!": {
+    "index": 54,
     "name": "Heyo!",
     "quantity": 1,
     "description": "Say 'Hi' to 250 different people without closing the game.",
@@ -550,6 +605,7 @@
     "displayOrder": 7
   },
   "Anothervil Expansion": {
+    "index": 55,
     "name": "Anothervil Expansion",
     "quantity": 1,
     "description": "Craft the Anvil III expander. More things to craft, hooray!",
@@ -560,6 +616,7 @@
     "displayOrder": 49
   },
   "Based Roots": {
+    "index": 56,
     "name": "Based Roots",
     "quantity": 20,
     "description": "Reach The Roots, which is the map below the Sticks monsters in the Giant Tree",
@@ -570,6 +627,7 @@
     "displayOrder": 38
   },
   "Dungeon Pinch": {
+    "index": 57,
     "name": "Dungeon Pinch",
     "quantity": 1,
     "description": "Deal 100 or more damage in a single hit in any party dungeon.",
@@ -580,6 +638,7 @@
     "displayOrder": 18
   },
   "Big Frog Angry": {
+    "index": 58,
     "name": "Big Frog Angry",
     "quantity": 1,
     "description": "Defeat Grandfrogger on his 1st Difficulty.",
@@ -590,6 +649,7 @@
     "displayOrder": 19
   },
   "Big Frog Furious": {
+    "index": 59,
     "name": "Big Frog Furious",
     "quantity": 1,
     "description": "Defeat Grandfrogger on his 2nd Difficulty.",
@@ -600,6 +660,7 @@
     "displayOrder": 42
   },
   "Big Frog Big Sad": {
+    "index": 60,
     "name": "Big Frog Big Sad",
     "quantity": 1,
     "description": "Defeat Grandfrogger on his 3rd Difficulty.",
@@ -610,6 +671,7 @@
     "displayOrder": 53
   },
   "2 minute meal": {
+    "index": 61,
     "name": "2 minute meal",
     "quantity": 1,
     "description": "Spawn Grandfrogger within 2 minutes of entering the dungeon.",
@@ -620,6 +682,7 @@
     "displayOrder": 41
   },
   "Big Frog Big Mad": {
+    "index": 62,
     "name": "Big Frog Big Mad",
     "quantity": 1,
     "description": "Defeat Grandfrogger on his 4th Difficulty, and avoid becoming one with the soup...",
@@ -630,6 +693,7 @@
     "displayOrder": 62
   },
   "Down by the Desert": {
+    "index": 70,
     "name": "Down by the Desert",
     "quantity": 1,
     "description": "Reach world 2!",
@@ -640,6 +704,7 @@
     "displayOrder": 70
   },
   "Elite Player": {
+    "index": 71,
     "name": "Elite Player",
     "quantity": 1,
     "description": "Reach level 60 on any character",
@@ -650,6 +715,7 @@
     "displayOrder": 2
   },
   "Retirement Fund": {
+    "index": 72,
     "name": "Retirement Fund",
     "quantity": 1,
     "description": "Save up 1,000,000 coins, also known as 1 Platinum coin!",
@@ -660,6 +726,7 @@
     "displayOrder": 3
   },
   "More and More Me!": {
+    "index": 73,
     "name": "More and More Me!",
     "quantity": 1,
     "description": "Create your 4th character, who will never appreciate the struggle your first 3 characters had.",
@@ -670,6 +737,7 @@
     "displayOrder": 1
   },
   "Golden Fly": {
+    "index": 74,
     "name": "Golden Fly",
     "quantity": 1,
     "description": "Pass through the small golden hoop in the Catching Minigame. It's worth 3 points!",
@@ -680,6 +748,7 @@
     "displayOrder": 4
   },
   "Hammer Bub": {
+    "index": 75,
     "name": "Hammer Bub",
     "quantity": 1,
     "description": "Level up the 'Hammer Hammer' Alchemy bubble to Lv. 10",
@@ -690,6 +759,7 @@
     "displayOrder": 5
   },
   "Wassup Yo!": {
+    "index": 76,
     "name": "Wassup Yo!",
     "quantity": 1,
     "description": "Say 'Hi' to 100 unique people without closing the game or changing Servers.",
@@ -700,6 +770,7 @@
     "displayOrder": 6
   },
   "Gold School": {
+    "index": 77,
     "name": "Gold School",
     "quantity": 1,
     "description": "Have a stack of exactly 1500 Goldfish in your Storage Chest.",
@@ -710,6 +781,7 @@
     "displayOrder": 7
   },
   "Buzz Buzz": {
+    "index": 78,
     "name": "Buzz Buzz",
     "quantity": 1,
     "description": "Have a stack of exactly 2500 Flies in your Storage Chest.",
@@ -720,6 +792,7 @@
     "displayOrder": 8
   },
   "Careful, it's Sharp!": {
+    "index": 79,
     "name": "Careful, it's Sharp!",
     "quantity": 1,
     "description": "Have a stack of exactly 15 Glass Shards in your Storage Chest.",
@@ -730,6 +803,7 @@
     "displayOrder": 9
   },
   "Hybernation": {
+    "index": 80,
     "name": "Hybernation",
     "quantity": 1,
     "description": "Leave one of your players AFK for an entire week, which is 168 hours! Anything more counts too!",
@@ -740,6 +814,7 @@
     "displayOrder": 10
   },
   "Vial Noob": {
+    "index": 81,
     "name": "Vial Noob",
     "quantity": 1,
     "description": "Get 3 vials to Lv. 4, which are the green ones",
@@ -750,6 +825,7 @@
     "displayOrder": 11
   },
   "Specializational!": {
+    "index": 82,
     "name": "Specializational!",
     "quantity": 2,
     "description": "Choose a subclass for two of your characters.",
@@ -760,6 +836,7 @@
     "displayOrder": 12
   },
   "Obols Oh Boy!": {
+    "index": 83,
     "name": "Obols Oh Boy!",
     "quantity": 1,
     "description": "Have 10 Silver Obols equipped at once. The Family tab counts here!",
@@ -770,6 +847,7 @@
     "displayOrder": 13
   },
   "Well Learned": {
+    "index": 84,
     "name": "Well Learned",
     "quantity": 1,
     "description": "Get a lv 92 or higher Star Book from Alchemy! The 1st one, specifically.",
@@ -780,6 +858,7 @@
     "displayOrder": 14
   },
   "B-o-B to Help": {
+    "index": 85,
     "name": "B-o-B to Help",
     "quantity": 1,
     "description": "Complete 75 unique quests on a single character. I'm not sure what B-o-B stands for either...",
@@ -790,6 +869,7 @@
     "displayOrder": 17
   },
   "Card Enthusiast": {
+    "index": 86,
     "name": "Card Enthusiast",
     "quantity": 1,
     "description": "Collect 30 unique cards. If u wanna trade, I got some spare Amarok cards!",
@@ -800,6 +880,7 @@
     "displayOrder": 18
   },
   "Efaunt Trumped": {
+    "index": 87,
     "name": "Efaunt Trumped",
     "quantity": 1,
     "description": "Defeat Efaunt, the Mummified Elephant God. He will remember you doing this.",
@@ -810,6 +891,7 @@
     "displayOrder": 19
   },
   "Fishing Finesse": {
+    "index": 88,
     "name": "Fishing Finesse",
     "quantity": 1,
     "description": "Get a score of 67+ in the Fishing Minigame, beating the developers highscore!",
@@ -820,6 +902,7 @@
     "displayOrder": 20
   },
   "Catching Coronation": {
+    "index": 89,
     "name": "Catching Coronation",
     "quantity": 1,
     "description": "Get a score of 128+ in the Catching Minigame, beating the developers highscore!",
@@ -830,6 +913,7 @@
     "displayOrder": 21
   },
   "Crystal Superslam": {
+    "index": 90,
     "name": "Crystal Superslam",
     "quantity": 1,
     "description": "Defeat 100 Crystal Mobs. This could go a couple rounds...",
@@ -840,6 +924,7 @@
     "displayOrder": 22
   },
   "Slumbering Gamer": {
+    "index": 91,
     "name": "Slumbering Gamer",
     "quantity": 1,
     "description": "Claim 2000+ hours of AFK progress across all characters. So lazy!",
@@ -850,6 +935,7 @@
     "displayOrder": 23
   },
   "My First Trophy!": {
+    "index": 92,
     "name": "My First Trophy!",
     "quantity": 1,
     "description": "Equip any trophy, other than the limited edition ones which don't count lol.",
@@ -860,6 +946,7 @@
     "displayOrder": 24
   },
   "A Fish Too Far": {
+    "index": 93,
     "name": "A Fish Too Far",
     "quantity": 1000,
     "description": "Catch a total of 1000 fish across all Fishing Minigame plays.",
@@ -870,6 +957,7 @@
     "displayOrder": 25
   },
   "Rat-a-tat-tat": {
+    "index": 94,
     "name": "Rat-a-tat-tat",
     "quantity": 1,
     "description": "Level up the 'FMJ' Alchemy bubble to Lv. 30",
@@ -880,6 +968,7 @@
     "displayOrder": 26
   },
   "Pillars of Sand": {
+    "index": 95,
     "name": "Pillars of Sand",
     "quantity": 1,
     "description": "Defeat 250,000 Sandy Pots combined across all characters. Forget the Pillars of Salt though.",
@@ -890,6 +979,7 @@
     "displayOrder": 27
   },
   "Vial Connoisseur": {
+    "index": 96,
     "name": "Vial Connoisseur",
     "quantity": 1,
     "description": "Get 6 vials to Lv. 7, which are the pink ones",
@@ -900,6 +990,7 @@
     "displayOrder": 28
   },
   "Coarse Cards": {
+    "index": 97,
     "name": "Coarse Cards",
     "quantity": 1,
     "description": "Level up cards for Mafioso, Sandcastle, Pincermin, and Mashed Potato, all up to 1 star.",
@@ -910,6 +1001,7 @@
     "displayOrder": 29
   },
   "Trial by Time": {
+    "index": 98,
     "name": "Trial by Time",
     "quantity": 1,
     "description": "Run from Town to Efaunt's Tomb in under 2 minutes. No teleporting using the World Map.",
@@ -920,6 +1012,7 @@
     "displayOrder": 30
   },
   "Golden Obolden!": {
+    "index": 99,
     "name": "Golden Obolden!",
     "quantity": 1,
     "description": "Have 15 Golden Obols equipped at once. The Family tab counts here!",
@@ -930,6 +1023,7 @@
     "displayOrder": 31
   },
   "Monocle No More": {
+    "index": 100,
     "name": "Monocle No More",
     "quantity": 1,
     "description": "Defeat 160 Sand Giants within 10 minutes of entering the map. Auto must be off.",
@@ -940,6 +1034,7 @@
     "displayOrder": 32
   },
   "Jellyfish Jelly": {
+    "index": 101,
     "name": "Jellyfish Jelly",
     "quantity": 1,
     "description": "Have a stack of exactly 6000 Jellyfish in your Storage Chest. I heard their Jelly goes good with burgers btw.",
@@ -950,6 +1045,7 @@
     "displayOrder": 33
   },
   "Super Cereal": {
+    "index": 102,
     "name": "Super Cereal",
     "quantity": 1,
     "description": "Have a stack of exactly 50,000 Sentient Cereal in your Storage Chest.",
@@ -960,6 +1056,7 @@
     "displayOrder": 34
   },
   "Sweet Victory": {
+    "index": 103,
     "name": "Sweet Victory",
     "quantity": 1,
     "description": "Get a Score of 200,000 or more in the Sandstone Colosseum",
@@ -970,6 +1067,7 @@
     "displayOrder": 35
   },
   "Ink Blot": {
+    "index": 104,
     "name": "Ink Blot",
     "quantity": 101,
     "description": "Use 101 silver pens in the Post Office",
@@ -980,6 +1078,7 @@
     "displayOrder": 36
   },
   "Demon Demolisher": {
+    "index": 105,
     "name": "Demon Demolisher",
     "quantity": 1,
     "description": "Defeat the big hourglass and the toilet paper guy!",
@@ -990,6 +1089,7 @@
     "displayOrder": 37
   },
   "Dumbo Destroyer": {
+    "index": 106,
     "name": "Dumbo Destroyer",
     "quantity": 1,
     "description": "Defeat Chaotic Efaunt. Look out for the kick, kapow!",
@@ -1000,6 +1100,7 @@
     "displayOrder": 41
   },
   "Threadin' the Needle": {
+    "index": 107,
     "name": "Threadin' the Needle",
     "quantity": 1,
     "description": "Pass through the teenie tiny Lava hoop in the Catching Minigame. It only appears if you go through 25 hoops in a row!",
@@ -1010,6 +1111,7 @@
     "displayOrder": 42
   },
   "S-M-R-T": {
+    "index": 108,
     "name": "S-M-R-T",
     "quantity": 1,
     "description": "Level up the 'Smarty Boi' Alchemy bubble to Lv. 50",
@@ -1020,6 +1122,7 @@
     "displayOrder": 43
   },
   "Two Desserts!": {
+    "index": 109,
     "name": "Two Desserts!",
     "quantity": 2,
     "description": "Have the YumYum Sheriff trophy equipped, while also having another in your inventory.",
@@ -1030,6 +1133,7 @@
     "displayOrder": 44
   },
   "Nuget Nightmare": {
+    "index": 110,
     "name": "Nuget Nightmare",
     "quantity": 1,
     "description": "Kill Crabbycakes manually, without Auto on, until one drops a Nuget Cake. Good luck...",
@@ -1040,6 +1144,7 @@
     "displayOrder": 45
   },
   "Bigtime Bloacher": {
+    "index": 111,
     "name": "Bigtime Bloacher",
     "quantity": 1,
     "description": "Have a stack of exactly 100,000 Bloaches in your Storage Chest.",
@@ -1050,6 +1155,7 @@
     "displayOrder": 46
   },
   "Vial Junkee": {
+    "index": 112,
     "name": "Vial Junkee",
     "quantity": 1,
     "description": "Get 10 vials to Lv. 9, which are the hyperlight Orange ones. Stop focusing so much on vials, it's not healthy!",
@@ -1060,6 +1166,7 @@
     "displayOrder": 47
   },
   "Fruit Salad": {
+    "index": 113,
     "name": "Fruit Salad",
     "quantity": 1,
     "description": "Have a stack of exactly 1,000,000 Fruit Flies in your Storage Chest.",
@@ -1070,6 +1177,7 @@
     "displayOrder": 48
   },
   "Your Skin, My Skin": {
+    "index": 114,
     "name": "Your Skin, My Skin",
     "quantity": 1,
     "description": "Wear the Efaunt helmet, Ribcage, Hipillium, and Ankles. Also have 1 Efaunt Obol equipped.",
@@ -1080,6 +1188,7 @@
     "displayOrder": 49
   },
   "WAAAAAAAHH!": {
+    "index": 115,
     "name": "WAAAAAAAHH!",
     "quantity": 1,
     "description": "SECRET ACHIEVEMENT ------------------------ Complete all available Treasure Hunts! You can find them on Youtube, just search for it!",
@@ -1090,6 +1199,7 @@
     "displayOrder": 51
   },
   "Bobjoepicklejar": {
+    "index": 116,
     "name": "Bobjoepicklejar",
     "quantity": 1,
     "description": "SECRET ACHIEVEMENT ------------------------ Pickles belong in containers, after all!",
@@ -1100,6 +1210,7 @@
     "displayOrder": 52
   },
   "Fish Aint Biting": {
+    "index": 117,
     "name": "Fish Aint Biting",
     "quantity": 1,
     "description": "SECRET ACHIEVEMENT ------------------------ I'm tellin' ya, the fish ain't bitin' today gosh darn it!",
@@ -1110,6 +1221,7 @@
     "displayOrder": 53
   },
   "Skill Master": {
+    "index": 118,
     "name": "Skill Master",
     "quantity": 1,
     "description": "SECRET ACHIEVEMENT ------------------------ Goldric's bag of peanuts may be nearly empty, but even just one peanut is enough for some...",
@@ -1120,6 +1232,7 @@
     "displayOrder": 54
   },
   "Tomb Raider": {
+    "index": 119,
     "name": "Tomb Raider",
     "quantity": 1,
     "description": "Defeat Snakenhotep on his 1st Difficulty.",
@@ -1130,6 +1243,7 @@
     "displayOrder": 15
   },
   "Tomb Defiler": {
+    "index": 120,
     "name": "Tomb Defiler",
     "quantity": 1,
     "description": "Defeat Snakenhotep on his 2nd Difficulty.",
@@ -1140,6 +1254,7 @@
     "displayOrder": 38
   },
   "Tomb Completionist": {
+    "index": 121,
     "name": "Tomb Completionist",
     "quantity": 1,
     "description": "Defeat Snakenhotep on his 3rd Difficulty.",
@@ -1150,6 +1265,7 @@
     "displayOrder": 50
   },
   "Wazzzzam!": {
+    "index": 122,
     "name": "Wazzzzam!",
     "quantity": 125,
     "description": "Wazam 125 rooms in Snakenhotep's Dungeon by performing exceptionally well in a room.",
@@ -1160,6 +1276,7 @@
     "displayOrder": 40
   },
   "Just Passing By": {
+    "index": 123,
     "name": "Just Passing By",
     "quantity": 30,
     "description": "Pass 30 rooms in Snakenhotep's Dungeon by doing the thingy the room says to do.",
@@ -1170,6 +1287,7 @@
     "displayOrder": 16
   },
   "Dungeon Slap": {
+    "index": 124,
     "name": "Dungeon Slap",
     "quantity": 1,
     "description": "Deal 1000 or more damage in a single hit within any Dungeon.",
@@ -1180,6 +1298,7 @@
     "displayOrder": 39
   },
   "Snowy Wonderland": {
+    "index": 140,
     "name": "Snowy Wonderland",
     "quantity": 1,
     "description": "Reach World 3, the coolest world in the game!",
@@ -1190,6 +1309,7 @@
     "displayOrder": 70
   },
   "Veteran Gamer": {
+    "index": 141,
     "name": "Veteran Gamer",
     "quantity": 1,
     "description": "Reach level 80 on any character. I'm glad you're enjoying the game, hope you get to Lv. 100!",
@@ -1200,6 +1320,7 @@
     "displayOrder": 2
   },
   "A Family of Me!": {
+    "index": 142,
     "name": "A Family of Me!",
     "quantity": 1,
     "description": "Create your 8th character, who will never get the love you gave to your earlier characters when making new ones was still special.",
@@ -1210,6 +1331,7 @@
     "displayOrder": 5
   },
   "Croakin' Froge": {
+    "index": 143,
     "name": "Croakin' Froge",
     "quantity": 1,
     "description": "Have a stack of exactly 250 Doge -I mean froge- critters in your Storage Chest.",
@@ -1220,6 +1342,7 @@
     "displayOrder": 4
   },
   "Sad Souls": {
+    "index": 144,
     "name": "Sad Souls",
     "quantity": 1,
     "description": "Have a stack of exactly 1,000 Forest Souls in your Storage Chest.",
@@ -1230,6 +1353,7 @@
     "displayOrder": 1
   },
   "Checkout Takeout": {
+    "index": 145,
     "name": "Checkout Takeout",
     "quantity": 1000,
     "description": "Checkout a total of 1000 talent books from the Talent Book Library",
@@ -1240,6 +1364,7 @@
     "displayOrder": 3
   },
   "Yawning Cogs": {
+    "index": 146,
     "name": "Yawning Cogs",
     "quantity": 1,
     "description": "Have 4 unclaimed Yellow Cogs during any single moment in time, apart from March 16, 2022 at 3.07pm",
@@ -1250,6 +1375,7 @@
     "displayOrder": 6
   },
   "Blunder Skull": {
+    "index": 147,
     "name": "Blunder Skull",
     "quantity": 1,
     "description": "Get a Copper Skull or higher on every Blunder Hills monster in the Deathnote.",
@@ -1260,6 +1386,7 @@
     "displayOrder": 7
   },
   "Too Cute To Live": {
+    "index": 148,
     "name": "Too Cute To Live",
     "quantity": 1,
     "description": "You're gonna kill all them lil' poofs? You monster... well, at least make it quick, like 20s or less after entering the map.",
@@ -1270,6 +1397,7 @@
     "displayOrder": 8
   },
   "Big Mobs Eek": {
+    "index": 149,
     "name": "Big Mobs Eek",
     "quantity": 5,
     "description": "Defeat 5 Giant Monsters. Giants only spawn IF you equip the Titan Tachion prayer, unlocked by beating wave 10 of Waka Tower Defence (world 2)",
@@ -1280,6 +1408,7 @@
     "displayOrder": 9
   },
   "Powdered Neutronium": {
+    "index": 150,
     "name": "Powdered Neutronium",
     "quantity": 1,
     "description": "Rank up the Explosive Combustion refinery chamber to Rank 2.",
@@ -1290,6 +1419,7 @@
     "displayOrder": 10
   },
   "Soulslike": {
+    "index": 151,
     "name": "Soulslike",
     "quantity": 1,
     "description": "Have 4 Prayers in your Prayer Rock thingy. You get Prayers by placing these wizard dudes into towers and stuff and kickin' butt!",
@@ -1300,6 +1430,7 @@
     "displayOrder": 11
   },
   "Good Times Roll": {
+    "index": 152,
     "name": "Good Times Roll",
     "quantity": 1,
     "description": "Beat wave 50 in Glublin Gorefest using ONLY Boulder Roller wizards. No freeze, no confetti, just boulder.",
@@ -1310,6 +1441,7 @@
     "displayOrder": 12
   },
   "Cog in the System": {
+    "index": 153,
     "name": "Cog in the System",
     "quantity": 1,
     "description": "Have 20 Grey Cogs placed on the board at once. Not sure why this is an achievement, cogs are boring.",
@@ -1320,6 +1452,7 @@
     "displayOrder": 13
   },
   "I Create...": {
+    "index": 154,
     "name": "I Create...",
     "quantity": 1,
     "description": "Upgrade buildings in construction a total of 50 times. Any buildings, utilities, wizards, shrines, they all count!",
@@ -1330,6 +1463,7 @@
     "displayOrder": 14
   },
   "I Sawed...": {
+    "index": 155,
     "name": "I Sawed...",
     "quantity": 1,
     "description": "Upgrade buildings in construction a total of 250 times.",
@@ -1340,6 +1474,7 @@
     "displayOrder": 16
   },
   "Hairy Ice Comb": {
+    "index": 156,
     "name": "Hairy Ice Comb",
     "quantity": 3000,
     "description": "Manually loot 1000 floof poofs, then 1000 melty cubes, then 1000 moustache combs. So 3000 in total!",
@@ -1350,6 +1485,7 @@
     "displayOrder": 17
   },
   "Giant Slayer": {
+    "index": 157,
     "name": "Giant Slayer",
     "quantity": 25,
     "description": "Defeat 5 Giant Mobs of each type; Bloque, Mamooth, Snowman, Penguin, then Thermister, IN THAT ORDER. So 25 in total!.",
@@ -1360,6 +1496,7 @@
     "displayOrder": 18
   },
   "Saharan Skull": {
+    "index": 158,
     "name": "Saharan Skull",
     "quantity": 1,
     "description": "Get a Golden Skull or higher on every YumYum Desert monster in the Deathnote.",
@@ -1370,6 +1507,7 @@
     "displayOrder": 19
   },
   "Fat Souls": {
+    "index": 159,
     "name": "Fat Souls",
     "quantity": 1,
     "description": "Have a stack of exactly 10,000 Dune Souls in your Storage Chest.",
@@ -1380,6 +1518,7 @@
     "displayOrder": 20
   },
   "Borrowed Pens": {
+    "index": 160,
     "name": "Borrowed Pens",
     "quantity": 1,
     "description": "Remember all those pens you lent out in school and never got back? You've got 13 seconds to vent your anger on every penguin mob!",
@@ -1390,6 +1529,7 @@
     "displayOrder": 21
   },
   "Large Fortune": {
+    "index": 161,
     "name": "Large Fortune",
     "quantity": 1,
     "description": "Save up 100,000,000 coins. But remember, as far as the idleon government knows, none of those coins came from a taxable income wink wink.",
@@ -1400,6 +1540,7 @@
     "displayOrder": 22
   },
   "Sqeakin' Mousey": {
+    "index": 162,
     "name": "Sqeakin' Mousey",
     "quantity": 1,
     "description": "Have a stack of exactly 60,000 Mouseys in your Storage Chest. Imagine the noise in that chest of yours... or even the smell, ugh.",
@@ -1410,6 +1551,7 @@
     "displayOrder": 23
   },
   "Geared for Success": {
+    "index": 163,
     "name": "Geared for Success",
     "quantity": 1,
     "description": "Have 40 Yellow Cogs placed on the board at once. Alright now I see how this is achievement worthy, cogs are kinda neat.",
@@ -1420,6 +1562,7 @@
     "displayOrder": 24
   },
   "Guild Higher-Up": {
+    "index": 164,
     "name": "Guild Higher-Up",
     "quantity": 1,
     "description": "Contribute 3,000 GP to your guild, putting you above the other guild members who only have the 500 GP Achievment!",
@@ -1430,6 +1573,7 @@
     "displayOrder": 25
   },
   "Legendary Gamer": {
+    "index": 165,
     "name": "Legendary Gamer",
     "quantity": 1,
     "description": "Reach level 100 on any character! Just 4 more digits and you'd have a phone number!",
@@ -1440,6 +1584,7 @@
     "displayOrder": 26
   },
   "Entangled Compounds": {
+    "index": 166,
     "name": "Entangled Compounds",
     "quantity": 1,
     "description": "Rank up the Spontaneous Combustion refinery chamber to Rank 3.",
@@ -1450,6 +1595,7 @@
     "displayOrder": 27
   },
   "There Can Be Only 1": {
+    "index": 167,
     "name": "There Can Be Only 1",
     "quantity": 1,
     "description": "Beat wave 50 of Wakawaka War without using more than 1 of any specific tower. Can't have 2 pulsers, or 2 frozones!",
@@ -1460,6 +1606,7 @@
     "displayOrder": 28
   },
   "Blurple Skull": {
+    "index": 168,
     "name": "Blurple Skull",
     "quantity": 1,
     "description": "Get a Dementia Skull or higher on every Frostbite Tundra monster in the Deathnote.",
@@ -1470,6 +1617,7 @@
     "displayOrder": 30
   },
   "Souped Up Salts": {
+    "index": 169,
     "name": "Souped Up Salts",
     "quantity": 1,
     "description": "Rank up the Redox Combustion refinery chamber to Rank 10.",
@@ -1480,6 +1628,7 @@
     "displayOrder": 31
   },
   "I Constructed!": {
+    "index": 170,
     "name": "I Constructed!",
     "quantity": 1,
     "description": "Upgrade buildings in construction a total of 900 times.",
@@ -1490,6 +1639,7 @@
     "displayOrder": 32
   },
   "Cogs Be Waitin'": {
+    "index": 171,
     "name": "Cogs Be Waitin'",
     "quantity": 1,
     "description": "Have 16 unclaimed Grey Cogs at once. Jeez, I'm glad anthropomorphic cogs aren't real.",
@@ -1500,6 +1650,7 @@
     "displayOrder": 33
   },
   "Simpin' for NPC's": {
+    "index": 172,
     "name": "Simpin' for NPC's",
     "quantity": 1,
     "description": "Complete 150 unique quests on a single character. Apparently people find 'simp' offensive, and I'm kinda offended by that...",
@@ -1510,6 +1661,7 @@
     "displayOrder": 35
   },
   "Top Cogs": {
+    "index": 173,
     "name": "Top Cogs",
     "quantity": 1,
     "description": "78 Cogs. All purple cogs. Did I say cogs are great? I think cogs are great. Cog cog cog!",
@@ -1520,6 +1672,7 @@
     "displayOrder": 36
   },
   "Card Dude": {
+    "index": 174,
     "name": "Card Dude",
     "quantity": 1,
     "description": "Collect 120 unique cards. Not sure why something as mundane as 'dude' is the descriptor here, don't read too much into it.",
@@ -1530,6 +1683,7 @@
     "displayOrder": 37
   },
   "Crystal Champ": {
+    "index": 175,
     "name": "Crystal Champ",
     "quantity": 1,
     "description": "Defeat 2000 crystal mobs. You must've watched a whole lotta Dev Streams to get this!",
@@ -1540,6 +1694,7 @@
     "displayOrder": 38
   },
   "Smirky Souls": {
+    "index": 176,
     "name": "Smirky Souls",
     "quantity": 1,
     "description": "Have a stack of exactly 250,000 Rooted Souls in your Storage Chest.",
@@ -1550,6 +1705,7 @@
     "displayOrder": 39
   },
   "Comatosed Gamer": {
+    "index": 177,
     "name": "Comatosed Gamer",
     "quantity": 1,
     "description": "Claim 30,000+ Hrs of AFK gains. Thats two years, woah!",
@@ -1560,6 +1716,7 @@
     "displayOrder": 40
   },
   "Knock on Wood": {
+    "index": 178,
     "name": "Knock on Wood",
     "quantity": 1,
     "description": "Beat wave 50 of Acorn Assault with just 4 towers active. Place down a 5th tower at any time, and it wont count!",
@@ -1570,6 +1727,7 @@
     "displayOrder": 41
   },
   "The Goose is Loose": {
+    "index": 179,
     "name": "The Goose is Loose",
     "quantity": 1,
     "description": "Have a HONK of exactly 1,000,000 Honkers in your HONK Chest. HONKHONKHONK HOOOONK!!!",
@@ -1580,6 +1738,7 @@
     "displayOrder": 42
   },
   "Sepia Vision": {
+    "index": 180,
     "name": "Sepia Vision",
     "quantity": 1,
     "description": "Have a stack of exactly 500 Black Lenses in your Storage Chest. Better complete this before I make it 1,000!",
@@ -1590,6 +1749,7 @@
     "displayOrder": 43
   },
   "Rattle them Bones": {
+    "index": 181,
     "name": "Rattle them Bones",
     "quantity": 1,
     "description": "Defeat every Bloodbone in just 12 seconds after entering the map. Wow, wild.",
@@ -1600,6 +1760,7 @@
     "displayOrder": 45
   },
   "A Most Nice Sale": {
+    "index": 182,
     "name": "A Most Nice Sale",
     "quantity": 1,
     "description": "SECRET ACHIEVEMENT ------------------------ You SOLD gems to the World 3 town store...? All at once? How many...? Nice.",
@@ -1610,6 +1771,7 @@
     "displayOrder": 48
   },
   "Cool Score!": {
+    "index": 183,
     "name": "Cool Score!",
     "quantity": 1,
     "description": "Get a Score of 2,500,000 or more in the Chillsnap Colosseum",
@@ -1620,6 +1782,7 @@
     "displayOrder": 34
   },
   "Dungeon Wallop": {
+    "index": 184,
     "name": "Dungeon Wallop",
     "quantity": 1,
     "description": "Deal 25000 or more damage in a single hit within any Dungeon.",
@@ -1630,6 +1793,7 @@
     "displayOrder": 47
   },
   "Boss Defeated": {
+    "index": 185,
     "name": "Boss Defeated",
     "quantity": 1,
     "description": "Defeat Glaciaxus on its 1st difficulty",
@@ -1640,6 +1804,7 @@
     "displayOrder": 15
   },
   "Manager Defeated": {
+    "index": 186,
     "name": "Manager Defeated",
     "quantity": 1,
     "description": "Defeat Glaciaxus on its 2nd difficulty",
@@ -1650,6 +1815,7 @@
     "displayOrder": 29
   },
   "Kingpin Defeated": {
+    "index": 187,
     "name": "Kingpin Defeated",
     "quantity": 1,
     "description": "Defeat Glaciaxus on its 3rd difficulty",
@@ -1660,6 +1826,7 @@
     "displayOrder": 46
   },
   "Capitalist Win": {
+    "index": 188,
     "name": "Capitalist Win",
     "quantity": 1000,
     "description": "Complete 1000 jobs within the Glacial Basement dungeon.",
@@ -1670,6 +1837,7 @@
     "displayOrder": 44
   },
   "Equinox Visitor": {
+    "index": 189,
     "name": "Equinox Visitor",
     "quantity": 1,
     "description": "Find the Equinox Mirror drop from Bloodbones, a 1 in 1000 drop, and use it to visit the Equinox Valley.",
@@ -1680,6 +1848,7 @@
     "displayOrder": 49
   },
   "Milky Wayfarer": {
+    "index": 210,
     "name": "Milky Wayfarer",
     "quantity": 1,
     "description": "Reach World 4, the purple one with outer space stuff!",
@@ -1690,6 +1859,7 @@
     "displayOrder": 70
   },
   "Channel Surfing": {
+    "index": 211,
     "name": "Channel Surfing",
     "quantity": 1,
     "description": "Have a stack of exactly 75,000 TV remotes in your Storage Chest.",
@@ -1700,6 +1870,7 @@
     "displayOrder": 1
   },
   "Bottle Capital": {
+    "index": 212,
     "name": "Bottle Capital",
     "quantity": 1,
     "description": "Have a stack of exactly 800,000 Bottle Caps in your Storage Chest.",
@@ -1710,6 +1881,7 @@
     "displayOrder": 8
   },
   "Too Many Tentacles": {
+    "index": 213,
     "name": "Too Many Tentacles",
     "quantity": 1,
     "description": "Have a stack of exactly 10,000,000 Wriggly Balls in your Storage Chest. Green Stack bro!",
@@ -1720,6 +1892,7 @@
     "displayOrder": 20
   },
   "Mythical Gamer": {
+    "index": 214,
     "name": "Mythical Gamer",
     "quantity": 1,
     "description": "Reach level 125 on any character! This used to be a HUGE deal, now it's just a big deal.",
@@ -1730,6 +1903,7 @@
     "displayOrder": 10
   },
   "Matrix Wickermen": {
+    "index": 215,
     "name": "Matrix Wickermen",
     "quantity": 8760,
     "description": "Accumulate 8760 hours, or an entire year, of Lab AFK time across all players.",
@@ -1740,6 +1914,7 @@
     "displayOrder": 21
   },
   "Bland Dish": {
+    "index": 216,
     "name": "Bland Dish",
     "quantity": 1,
     "description": "SECRET ACHIEVEMENT ------------------------ What exactly were you expecting to cook, an invisible meal?",
@@ -1750,6 +1925,7 @@
     "displayOrder": 26
   },
   "Lv. 5 Nothing": {
+    "index": 217,
     "name": "Lv. 5 Nothing",
     "quantity": 1,
     "description": "SECRET ACHIEVEMENT ------------------------ Ah, I see you enjoy reading upgrade flavor text as well!",
@@ -1760,6 +1936,7 @@
     "displayOrder": 27
   },
   "I Like This Mob": {
+    "index": 218,
     "name": "I Like This Mob",
     "quantity": 1,
     "description": "Get a Breedability III heart on at least 2 Mobs within the nest.",
@@ -1770,6 +1947,7 @@
     "displayOrder": 2
   },
   "I LOVE These Mobs": {
+    "index": 219,
     "name": "I LOVE These Mobs",
     "quantity": 1,
     "description": "Get a Breedability VII heart on at least 15 Mobs within the nest.",
@@ -1780,6 +1958,7 @@
     "displayOrder": 11
   },
   "Shiny Shells": {
+    "index": 220,
     "name": "Shiny Shells",
     "quantity": 1,
     "description": "Have 6 bronze (or rarer) eggs in your nest at the same time, waiting to be hatched!",
@@ -1790,6 +1969,7 @@
     "displayOrder": 3
   },
   "Gilded Shells": {
+    "index": 221,
     "name": "Gilded Shells",
     "quantity": 1,
     "description": "Have 12 gold (or rarer) eggs in your nest at the same time, waiting to be hatched!",
@@ -1800,6 +1980,7 @@
     "displayOrder": 12
   },
   "Barley Lost": {
+    "index": 222,
     "name": "Barley Lost",
     "quantity": 1,
     "description": "Fail a Mob battle with the enemy team having only 5% HP or less. Wait, it's spelled HOW???",
@@ -1810,6 +1991,7 @@
     "displayOrder": 4
   },
   "Mobless": {
+    "index": 223,
     "name": "Mobless",
     "quantity": 1,
     "description": "Trash a total of 2500 Mobs. How could you be so heartless, so cold...",
@@ -1820,6 +2002,7 @@
     "displayOrder": 13
   },
   "Cabbage Patch": {
+    "index": 224,
     "name": "Cabbage Patch",
     "quantity": 1,
     "description": "Have 5 kitchens all cooking cabbages at the same time. Remember gamers, eat your vegetables, they ain't so bad!",
@@ -1830,6 +2013,7 @@
     "displayOrder": 5
   },
   "Le Pretzel Bleu": {
+    "index": 225,
     "name": "Le Pretzel Bleu",
     "quantity": 1,
     "description": "Have 8 kitchens all cooking Pretzels at the same time. Don't get it twisted, them pretzels are the real deal.",
@@ -1840,6 +2024,7 @@
     "displayOrder": 14
   },
   "Michelin Ranked": {
+    "index": 226,
     "name": "Michelin Ranked",
     "quantity": 1,
     "description": "Upgrade any kitchen stat to Lv. 300, giving you an elite crown over the upgrade bars, thus resulting in dopamine.",
@@ -1850,6 +2035,7 @@
     "displayOrder": 15
   },
   "WOAH That's Fast": {
+    "index": 227,
     "name": "WOAH That's Fast",
     "quantity": 1,
     "description": "Have a speed of 'Too Fast' displayed while cooking an Eggplant. No this is not a metaphor.",
@@ -1860,6 +2046,7 @@
     "displayOrder": 16
   },
   "Stars Among Stars": {
+    "index": 228,
     "name": "Stars Among Stars",
     "quantity": 1,
     "description": "Complete all constellations in the Hyperion Nebula. Thats what world 4 is called btw.",
@@ -1870,6 +2057,7 @@
     "displayOrder": 22
   },
   "Chippin' Away": {
+    "index": 229,
     "name": "Chippin' Away",
     "quantity": 25,
     "description": "Claim 25 chips from the Chip Repository. I was gonna make this 250 chips, but people from the future told me not to.",
@@ -1880,6 +2068,7 @@
     "displayOrder": 17
   },
   "Hunned Times a Day": {
+    "index": 230,
     "name": "Hunned Times a Day",
     "quantity": 10000,
     "description": "Claim spices by any means 10,000 times. Like, individual claims.",
@@ -1890,6 +2079,7 @@
     "displayOrder": 9
   },
   "Good Plate": {
+    "index": 231,
     "name": "Good Plate",
     "quantity": 1,
     "description": "Upgrade a meal at the Dinner Menu to the point where it gets a diamond plate!",
@@ -1900,6 +2090,7 @@
     "displayOrder": 6
   },
   "Great Plate": {
+    "index": 232,
     "name": "Great Plate",
     "quantity": 1,
     "description": "Upgrade a meal at the Dinner Menu to the point where it gets a purple plate!",
@@ -1910,6 +2101,7 @@
     "displayOrder": 18
   },
   "Best Plate": {
+    "index": 233,
     "name": "Best Plate",
     "quantity": 1,
     "description": "Upgrade a meal at the Dinner Menu to the point where it gets a void pearl plate!",
@@ -1920,6 +2112,7 @@
     "displayOrder": 23
   },
   "Space Party!!!": {
+    "index": 234,
     "name": "Space Party!!!",
     "quantity": 1,
     "description": "Dance with at least 5 other people while you're all in World 4 town!",
@@ -1930,6 +2123,7 @@
     "displayOrder": 7
   },
   "Zero G Scorin'": {
+    "index": 235,
     "name": "Zero G Scorin'",
     "quantity": 1,
     "description": "Get a Score of 10,000,000 or more in the Astro Colosseum",
@@ -1940,6 +2134,7 @@
     "displayOrder": 19
   },
   "Hibernating Gamer": {
+    "index": 236,
     "name": "Hibernating Gamer",
     "quantity": 1,
     "description": "Claim 111,000 hours of AFK time. Jeez, thats like an entire year of all characters idling to the max.",
@@ -1950,6 +2145,7 @@
     "displayOrder": 24
   },
   "Mutant Massacrer": {
+    "index": 237,
     "name": "Mutant Massacrer",
     "quantity": 1,
     "description": "Defeat both Mutant Minibosses, the W3 Slush and W4 Mush. You must defeat Slush before Mush, in that order.",
@@ -1960,6 +2156,7 @@
     "displayOrder": 25
   },
   "Soda Poisoning": {
+    "index": 238,
     "name": "Soda Poisoning",
     "quantity": 1,
     "description": "Beat wave 50 of Clash of Cans with 3 Poisonic Elders at Lv 5 or higher. Also, you can't sell towers.",
@@ -1970,6 +2167,7 @@
     "displayOrder": 28
   },
   "The True King": {
+    "index": 239,
     "name": "The True King",
     "quantity": 1000000,
     "description": "Reach a total of 1 million Orb Kills.",
@@ -1980,6 +2178,7 @@
     "displayOrder": 29
   },
   "The True Pirate": {
+    "index": 240,
     "name": "The True Pirate",
     "quantity": 1000000,
     "description": "Reach a total of 1 million Plunderous Kills. This one is the true challenge of the three.",
@@ -1990,6 +2189,7 @@
     "displayOrder": 30
   },
   "The True Emperor": {
+    "index": 241,
     "name": "The True Emperor",
     "quantity": 1000000,
     "description": "Reach a total of 1 million Wormhole Kills.",
@@ -2000,6 +2200,7 @@
     "displayOrder": 31
   },
   "Veritable Master": {
+    "index": 242,
     "name": "Veritable Master",
     "quantity": 1,
     "description": "SECRET ACHIEVEMENT ------------------------ Destruction comes to all who cross your path, no matter how many times you cross paths.",
@@ -2010,6 +2211,7 @@
     "displayOrder": 32
   },
   "Maple Logger": {
+    "index": 280,
     "name": "Maple Logger",
     "quantity": 1,
     "description": "Have a stack of exactly 200,000 Maple Logs in your Storage Chest.",
@@ -2020,6 +2222,7 @@
     "displayOrder": 70
   },
   "Vitamin D-licious": {
+    "index": 281,
     "name": "Vitamin D-licious",
     "quantity": 1,
     "description": "Have a stack of exactly 5,000,000 Orange Slices in your Storage Chest.",
@@ -2030,6 +2233,7 @@
     "displayOrder": 7
   },
   "Wurm Wumbo": {
+    "index": 282,
     "name": "Wurm Wumbo",
     "quantity": 1,
     "description": "Have a stack of exactly 100,000,000 Mongo Worm Slices in your Storage Chest.",
@@ -2040,6 +2244,7 @@
     "displayOrder": 24
   },
   "Supernatural Gamer": {
+    "index": 283,
     "name": "Supernatural Gamer",
     "quantity": 1,
     "description": "Reach level 300 on any character! My oh my! This would have been inconceivable just a few years ago!",
@@ -2050,6 +2255,7 @@
     "displayOrder": 5
   },
   "Smokin' Stars": {
+    "index": 284,
     "name": "Smokin' Stars",
     "quantity": 1,
     "description": "Complete all constellations in the Smolderin' Plateau. You can check your progress within the Telescope.",
@@ -2060,6 +2266,7 @@
     "displayOrder": 20
   },
   "The Plateauourist": {
+    "index": 285,
     "name": "The Plateauourist",
     "quantity": 1,
     "description": "Reach World 5, a personal favorite world of mine! Look, I like lava what can I say.",
@@ -2070,6 +2277,7 @@
     "displayOrder": 0
   },
   "No Krakens? ):": {
+    "index": 286,
     "name": "No Krakens? ):",
     "quantity": 1,
     "description": "Reach Wave 50 of Citric Conflict tower defence without placing a single Kraken Towers. Not even one.",
@@ -2080,6 +2288,7 @@
     "displayOrder": 19
   },
   "Artifact Finder": {
+    "index": 287,
     "name": "Artifact Finder",
     "quantity": 1,
     "description": "Collect 15 Artifacts from Sailing",
@@ -2090,6 +2299,7 @@
     "displayOrder": 2
   },
   "Artifact Enjoyer": {
+    "index": 288,
     "name": "Artifact Enjoyer",
     "quantity": 1,
     "description": "Collect all 30 Artifacts from Sailing",
@@ -2100,6 +2310,7 @@
     "displayOrder": 6
   },
   "Artifact Jones": {
+    "index": 289,
     "name": "Artifact Jones",
     "quantity": 1,
     "description": "Collect all 30 ANCIENT Artifacts from Sailing. All that glitters is not gold, but it sure is shiny!",
@@ -2110,6 +2321,7 @@
     "displayOrder": 23
   },
   "Gilded Vessel": {
+    "index": 290,
     "name": "Gilded Vessel",
     "quantity": 1,
     "description": "Upgrade a boat to Lv 100 in Sailing. It'll turn gold to reflect its power!",
@@ -2120,6 +2332,7 @@
     "displayOrder": 18
   },
   "Maroon Warship": {
+    "index": 291,
     "name": "Maroon Warship",
     "quantity": 1,
     "description": "Upgrade a boat to Lv 300 in Sailing. This is the pinnacle of naval prowess, it doesn't get fancier than this!",
@@ -2130,6 +2343,7 @@
     "displayOrder": 21
   },
   "Glory To Nobisect": {
+    "index": 292,
     "name": "Glory To Nobisect",
     "quantity": 1,
     "description": "Unlock the 3rd Divinity God.",
@@ -2140,6 +2354,7 @@
     "displayOrder": 4
   },
   "All Hail Purrmep": {
+    "index": 293,
     "name": "All Hail Purrmep",
     "quantity": 1,
     "description": "Unlock the 7th Divinity God.",
@@ -2150,6 +2365,7 @@
     "displayOrder": 17
   },
   "Long Live Bagur": {
+    "index": 294,
     "name": "Long Live Bagur",
     "quantity": 1,
     "description": "Unlock the 10th and final Divinity God.",
@@ -2160,6 +2376,7 @@
     "displayOrder": 22
   },
   "POiNG Champion": {
+    "index": 295,
     "name": "POiNG Champion",
     "quantity": 1,
     "description": "Get a POiNG score of 25,000 or more! My personal highscore is 38,323 at the time of coding this!",
@@ -2170,6 +2387,7 @@
     "displayOrder": 8
   },
   "Lucky Harvest": {
+    "index": 296,
     "name": "Lucky Harvest",
     "quantity": 1,
     "description": "Harvest a plant with a Bit worth who's first 3 digits are 777. For example, 77.7K Bits would count, or 777M Bits too!",
@@ -2180,6 +2398,7 @@
     "displayOrder": 14
   },
   "Chemical Collector": {
+    "index": 297,
     "name": "Chemical Collector",
     "quantity": 1000,
     "description": "Harvest a total of 1000 Chemical-type Plants in Gaming.",
@@ -2190,6 +2409,7 @@
     "displayOrder": 25
   },
   "Voraci Vantasia": {
+    "index": 298,
     "name": "Voraci Vantasia",
     "quantity": 500,
     "description": "Harvest a total of 500 Voraci-type Plants in Gaming.",
@@ -2200,6 +2420,7 @@
     "displayOrder": 9
   },
   "Bonsai Bonanza": {
+    "index": 299,
     "name": "Bonsai Bonanza",
     "quantity": 100,
     "description": "Harvest a total of 100 Bonsai-type Plants in Gaming.",
@@ -2210,6 +2431,7 @@
     "displayOrder": 3
   },
   "Perfect Trade Deal": {
+    "index": 300,
     "name": "Perfect Trade Deal",
     "quantity": 1,
     "description": "Make a trade with Blobby G worth a gold bar amount that starts with 777, like 777K or 7.77M for example. PS; 776 and 778 work too lol",
@@ -2220,6 +2442,7 @@
     "displayOrder": 15
   },
   "True Naval Captain": {
+    "index": 301,
     "name": "True Naval Captain",
     "quantity": 1,
     "description": "Buy all 20 Boats in Sailing. Uh, yea, there is a scroll bar below the boats, you can buy more than 5 boats #",
@@ -2230,6 +2453,7 @@
     "displayOrder": 10
   },
   "Legendary Orb": {
+    "index": 302,
     "name": "Legendary Orb",
     "quantity": 1,
     "description": "On your Divine Knight, get an Orb Score of 400 or more on OJ Bay. This is the number above your Orb!",
@@ -2240,6 +2464,7 @@
     "displayOrder": 11
   },
   "Legendary Flag": {
+    "index": 303,
     "name": "Legendary Flag",
     "quantity": 1,
     "description": "On your Siege Breaker, get a Flag Score of 150 or more on Erruption River. This is the number above your Flag!",
@@ -2250,6 +2475,7 @@
     "displayOrder": 12
   },
   "Legendary Wormhole": {
+    "index": 304,
     "name": "Legendary Wormhole",
     "quantity": 1,
     "description": "On your Elemental Sorcerer, get a Wormhole Score of 83 or more on Niagrilled Falls. This is the number above your Wormhole!",
@@ -2260,6 +2486,7 @@
     "displayOrder": 13
   },
   "Utter DISRESPECT": {
+    "index": 305,
     "name": "Utter DISRESPECT",
     "quantity": 1,
     "description": "SECRET ACHIEVEMENT ------------------------ Why did you even hire the poor fella in the first place???",
@@ -2270,6 +2497,7 @@
     "displayOrder": 28
   },
   "Sneaky Stealing": {
+    "index": 306,
     "name": "Sneaky Stealing",
     "quantity": 1,
     "description": "SECRET ACHIEVEMENT ------------------------ Walk to a uh... weird location? Well it's not that weird, but it's just like, what ya doin' back there?",
@@ -2280,6 +2508,7 @@
     "displayOrder": 29
   },
   "Broken Controller": {
+    "index": 307,
     "name": "Broken Controller",
     "quantity": 1,
     "description": "SECRET ACHIEVEMENT ------------------------ You got... zero? Literally zero?? Jeez, Im sorry but I think you need to uninstall ^",
@@ -2290,6 +2519,7 @@
     "displayOrder": 30
   },
   "Lavathian Skulls": {
+    "index": 308,
     "name": "Lavathian Skulls",
     "quantity": 1,
     "description": "Get a Lava Skull or higher on every Smolderin' Plateau monster in the Deathnote. Yea, the 100M Kill Skull. This is gonna take a while.",
@@ -2300,6 +2530,7 @@
     "displayOrder": 27
   },
   "Seaworthy Captain": {
+    "index": 309,
     "name": "Seaworthy Captain",
     "quantity": 1,
     "description": "Level up a Sailing Captain to Lv 15. Few captains in the universe can rival their ability to plunder!",
@@ -2310,6 +2541,7 @@
     "displayOrder": 26
   },
   "Grand Captain": {
+    "index": 310,
     "name": "Grand Captain",
     "quantity": 1,
     "description": "Level up a Sailing Captain to Lv 10. They shall sail the seas with confidence!",
@@ -2320,6 +2552,7 @@
     "displayOrder": 16
   },
   "Hug from Timmy": {
+    "index": 311,
     "name": "Hug from Timmy",
     "quantity": 1,
     "description": "SECRET ACHIEVEMENT ------------------------ The lil' fella REALLY likes icecream!",
@@ -2330,6 +2563,7 @@
     "displayOrder": 31
   },
   "Valley Visitor": {
+    "index": 350,
     "name": "Valley Visitor",
     "quantity": 1,
     "description": "Reach World 6, the Spirited Valley! You'll love it here, all the spirits are very friendly!",
@@ -2340,6 +2574,7 @@
     "displayOrder": 70
   },
   "Scorin' the Ladies": {
+    "index": 351,
     "name": "Scorin' the Ladies",
     "quantity": 1,
     "description": "Have a stack of exactly 250,000 Ladybugs in your Storage Chest.",
@@ -2350,6 +2585,7 @@
     "displayOrder": 1
   },
   "Effervess Enthusiess": {
+    "index": 352,
     "name": "Effervess Enthusiess",
     "quantity": 1,
     "description": "Have a stack of exactly 5,000,000 Effervescent Logs in your Storage Chest.",
@@ -2360,6 +2596,7 @@
     "displayOrder": 16
   },
   "That's MY Crown": {
+    "index": 353,
     "name": "That's MY Crown",
     "quantity": 1,
     "description": "Have a stack of exactly 100,000,000 Royal Headpiece in your Storage Chest.",
@@ -2370,6 +2607,7 @@
     "displayOrder": 28
   },
   "Leet Lanterns": {
+    "index": 354,
     "name": "Leet Lanterns",
     "quantity": 1,
     "description": "SECRET ACHIEVEMENT ------------------------ Oh yea, that's a good number. Sure, it's no 69420, but it's vintage!",
@@ -2380,6 +2618,7 @@
     "displayOrder": 33
   },
   "Lil' Overgrowth": {
+    "index": 355,
     "name": "Lil' Overgrowth",
     "quantity": 1,
     "description": "Get an overgrowth of 32x on a single crop.",
@@ -2390,6 +2629,7 @@
     "displayOrder": 2
   },
   "Major Overgrowth": {
+    "index": 356,
     "name": "Major Overgrowth",
     "quantity": 1,
     "description": "Get an overgrowth of 1,024x on a single crop.",
@@ -2400,6 +2640,7 @@
     "displayOrder": 12
   },
   "Unreal Overgrowth": {
+    "index": 357,
     "name": "Unreal Overgrowth",
     "quantity": 1,
     "description": "Get an overgrowth of 8,192x on a single crop.",
@@ -2410,6 +2651,7 @@
     "displayOrder": 21
   },
   "Doctor Repellant": {
+    "index": 358,
     "name": "Doctor Repellant",
     "quantity": 1,
     "description": "Have 10,000 or more Apple crops in your Depot at once. You can lock the first crop before it grows to guarantee an apple!",
@@ -2420,6 +2662,7 @@
     "displayOrder": 9
   },
   "Cob Enjoyer": {
+    "index": 359,
     "name": "Cob Enjoyer",
     "quantity": 1,
     "description": "Have 1,000,000 or more Corn crops in your Depot at once. Mmmm, Corn!",
@@ -2430,6 +2673,7 @@
     "displayOrder": 26
   },
   "Science Undergrad": {
+    "index": 360,
     "name": "Science Undergrad",
     "quantity": 1,
     "description": "Find 30 unique crops, as shown by the Crop Scientist!",
@@ -2440,6 +2684,7 @@
     "displayOrder": 3
   },
   "Science Graduate": {
+    "index": 361,
     "name": "Science Graduate",
     "quantity": 1,
     "description": "Find 70 unique crops, as shown by the Crop Scientist!",
@@ -2450,6 +2695,7 @@
     "displayOrder": 11
   },
   "Science Post Doc": {
+    "index": 362,
     "name": "Science Post Doc",
     "quantity": 1,
     "description": "Find 110 unique crops, as shown by the Crop Scientist!",
@@ -2460,6 +2706,7 @@
     "displayOrder": 24
   },
   "Crop Flooding": {
+    "index": 363,
     "name": "Crop Flooding",
     "quantity": 1,
     "description": "SECRET ACHIEVEMENT ------------------------ That's... That's enough... THAT'S ENOUGH WATER! THAT'S ENOUGH!",
@@ -2470,6 +2717,7 @@
     "displayOrder": 30
   },
   "Legumulucky": {
+    "index": 364,
     "name": "Legumulucky",
     "quantity": 1,
     "description": "Make a crop trade with the Legumulyte worth exactly 777 magic beans.",
@@ -2480,6 +2728,7 @@
     "displayOrder": 7
   },
   "Big Time Land Owner": {
+    "index": 365,
     "name": "Big Time Land Owner",
     "quantity": 1,
     "description": "Get 27 plots of land in your farm.",
@@ -2490,6 +2739,7 @@
     "displayOrder": 15
   },
   "Ceramic Sneaking": {
+    "index": 366,
     "name": "Ceramic Sneaking",
     "quantity": 1,
     "description": "Reach the Sneaking Floor with the Petrified Ceramist guest.",
@@ -2500,6 +2750,7 @@
     "displayOrder": 4
   },
   "Top Floor Sneaking": {
+    "index": 367,
     "name": "Top Floor Sneaking",
     "quantity": 1,
     "description": "Reach what seems like the top Floor of Sneaking with the Eldar Kingulyte guest.",
@@ -2510,6 +2761,7 @@
     "displayOrder": 23
   },
   "Untying Extraordinaire": {
+    "index": 368,
     "name": "Untying Extraordinaire",
     "quantity": 1,
     "description": "Untie 6 other Ninja Twins.",
@@ -2520,6 +2772,7 @@
     "displayOrder": 10
   },
   "Lucky Stealy": {
+    "index": 369,
     "name": "Lucky Stealy",
     "quantity": 1,
     "description": "Successfully find 6 items in a row, in a single AFK claim within Sneaking.",
@@ -2530,6 +2783,7 @@
     "displayOrder": 20
   },
   "Yellow Belt": {
+    "index": 370,
     "name": "Yellow Belt",
     "quantity": 1,
     "description": "Find a 论50 Yellow Belt Sneaking Charm. Yes, exactly 论50.",
@@ -2540,6 +2794,7 @@
     "displayOrder": 13
   },
   "Straw Hat Stacking": {
+    "index": 371,
     "name": "Straw Hat Stacking",
     "quantity": 1,
     "description": "SECRET ACHIEVEMENT ------------------------ It's a shame you can't wear them all at once...",
@@ -2550,6 +2805,7 @@
     "displayOrder": 34
   },
   "Best Bloomie": {
+    "index": 372,
     "name": "Best Bloomie",
     "quantity": 1,
     "description": "Get a Bloomy Summoning Familiar.",
@@ -2560,6 +2816,7 @@
     "displayOrder": 8
   },
   "Regalis My Beloved": {
+    "index": 373,
     "name": "Regalis My Beloved",
     "quantity": 1,
     "description": "Get a Regalis Summoning Familiar.",
@@ -2570,6 +2827,7 @@
     "displayOrder": 27
   },
   "This, is, Summoning!": {
+    "index": 374,
     "name": "This, is, Summoning!",
     "quantity": 1,
     "description": "Survive for 5 minutes in The King's Gambit. Find this feature in Cavern 14 of the Hole in world 5.",
@@ -2580,6 +2838,7 @@
     "displayOrder": 14
   },
   "Summoning CM": {
+    "index": 375,
     "name": "Summoning CM",
     "quantity": 1,
     "description": "Get 10 Career Wins within Summoning",
@@ -2590,6 +2849,7 @@
     "displayOrder": 5
   },
   "Summoning IM": {
+    "index": 376,
     "name": "Summoning IM",
     "quantity": 1,
     "description": "Get 25 Career Wins within Summoning",
@@ -2600,6 +2860,7 @@
     "displayOrder": 17
   },
   "Summoning GM": {
+    "index": 377,
     "name": "Summoning GM",
     "quantity": 1,
     "description": "Get 58 Career Wins within Summoning",
@@ -2610,6 +2871,7 @@
     "displayOrder": 25
   },
   "Penta Defence": {
+    "index": 378,
     "name": "Penta Defence",
     "quantity": 1,
     "description": "Reach Wave 50 in Breezy Battle without placing more than 5 Towers in total.",
@@ -2620,6 +2882,7 @@
     "displayOrder": 18
   },
   "Spectre Stars": {
+    "index": 379,
     "name": "Spectre Stars",
     "quantity": 1,
     "description": "Complete all constellations in the Spirited Valley. You can check your progress within the Telescope.",
@@ -2630,6 +2893,7 @@
     "displayOrder": 22
   },
   "Beanstacker Trainee": {
+    "index": 380,
     "name": "Beanstacker Trainee",
     "quantity": 1,
     "description": "Add 5 different golden foods to The Beanstalk.",
@@ -2640,6 +2904,7 @@
     "displayOrder": 6
   },
   "Big Big Hampter": {
+    "index": 381,
     "name": "Big Big Hampter",
     "quantity": 1,
     "description": "SECRET ACHIEVEMENT ------------------------ Hampter is worth it!",
@@ -2650,6 +2915,7 @@
     "displayOrder": 32
   },
   "Ghost Buster": {
+    "index": 382,
     "name": "Ghost Buster",
     "quantity": 1,
     "description": "SECRET ACHIEVEMENT ------------------------ You took out the baddest spirit of them all!",
@@ -2660,6 +2926,7 @@
     "displayOrder": 31
   },
   "Beanstacker Prodigy": {
+    "index": 383,
     "name": "Beanstacker Prodigy",
     "quantity": 1,
     "description": "Add 14 different golden foods to The Beanstalk.",
@@ -2670,6 +2937,7 @@
     "displayOrder": 19
   },
   "W6 is Donezo": {
+    "index": 384,
     "name": "W6 is Donezo",
     "quantity": 1,
     "description": "Get a Lava Skull or higher on every Spirited Valley monster in the Deathnote.",

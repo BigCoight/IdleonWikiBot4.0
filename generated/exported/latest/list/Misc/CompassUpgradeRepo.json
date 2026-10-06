@@ -1,5 +1,6 @@
 [
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Pathfinder",
     "baseCost": 2,
     "costScaling": 1.1,
@@ -12,9 +13,11 @@
     "circleShaped": 0,
     "path": 0,
     "description": "You can open portals using dust dropped by mobs, simply hold down on a portal for 2 seconds!",
-    "group": ""
+    "group": "",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Elemental Path",
     "baseCost": 30,
     "costScaling": 3.1,
@@ -27,9 +30,11 @@
     "circleShaped": 0,
     "path": 0,
     "description": "Unlocks a new Elemental upgrade, right here in The Compass!",
-    "group": ""
+    "group": "",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Elemental Vision",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -42,9 +47,11 @@
     "circleShaped": 0,
     "path": 0,
     "description": "You can now see the elemental weakness of abominations, as well as mobs in AFK Info. Your current element is $",
-    "group": "Elemental"
+    "group": "Elemental",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Weapon Drop",
     "baseCost": 14,
     "costScaling": 1.1,
@@ -57,9 +64,11 @@
     "circleShaped": 0,
     "path": 0,
     "description": "Certain mobs can now drop Tempest Weapons at a 1 in $ chance. Check AFK Info to see what Tempest Items can be found!",
-    "group": "Elemental"
+    "group": "Elemental",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Stone Drop",
     "baseCost": 20,
     "costScaling": 1.1,
@@ -72,9 +81,11 @@
     "circleShaped": 0,
     "path": 0,
     "description": "All mobs can now drop Tempest Upgrade Stones, at a 1 in $ chance",
-    "group": "Elemental"
+    "group": "Elemental",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Medallion Collection",
     "baseCost": 50,
     "costScaling": 1.1,
@@ -87,9 +98,11 @@
     "circleShaped": 0,
     "path": 0,
     "description": "All mobs can now drop their very own commemorative Medallion! They have a 1 in $ chance of dropping, and only while in Tempest Form!",
-    "group": "Elemental"
+    "group": "Elemental",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Medallion Magnate",
     "baseCost": 8,
     "costScaling": 28,
@@ -102,9 +115,11 @@
     "circleShaped": 0,
     "path": 0,
     "description": "Medallions now show up visually next to the monster's name in its Card Info. @ Also, +{% Tempest Damage AND Accuracy per Medallion collected.",
-    "group": "Elemental"
+    "group": "Elemental",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "The Luck Factor",
     "baseCost": 8,
     "costScaling": 9.6,
@@ -117,9 +132,11 @@
     "circleShaped": 0,
     "path": 0,
     "description": "Boosts the drop chance of ALL Tempest items, including medallions, by {% of your normal Drop Rate. @ Total Bonus: +$% Tempest Drop Rate",
-    "group": "Elemental"
+    "group": "Elemental",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Elemental Destruction",
     "baseCost": 8,
     "costScaling": 1.6,
@@ -132,9 +149,11 @@
     "circleShaped": 0,
     "path": 0,
     "description": "All elemental damage is +{% higher. In other words, this is a damage multi, but it only works when using the right element!",
-    "group": "Elemental"
+    "group": "Elemental",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Top of the Mornin'",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -147,9 +166,11 @@
     "circleShaped": 0,
     "path": 0,
     "description": "The first { kills at the start of each day have a 200x chance to drop Tempest items!",
-    "group": "Elemental"
+    "group": "Elemental",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Weapon Improvement",
     "baseCost": 8,
     "costScaling": 1.08,
@@ -162,9 +183,11 @@
     "circleShaped": 0,
     "path": 0,
     "description": "Tempest Weapons dropped by mobs now have higher weapon power the more HP the mob has! @ Also, +{% Tempest DMG!",
-    "group": "Elemental"
+    "group": "Elemental",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Stone Failsafe",
     "baseCost": 8,
     "costScaling": 1.9,
@@ -177,9 +200,11 @@
     "circleShaped": 0,
     "path": 1,
     "description": "All Tempest stones now have a {% chance to not use up a slot when they fail!",
-    "group": "Elemental"
+    "group": "Elemental",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Ring Drop",
     "baseCost": 40,
     "costScaling": 1.1,
@@ -192,9 +217,11 @@
     "circleShaped": 0,
     "path": 0,
     "description": "Certain mobs can now drop Tempest Rings at a 1 in $ chance. Check AFK Info to see what Tempest Items can be found!",
-    "group": "Elemental"
+    "group": "Elemental",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Fighter Path",
     "baseCost": 2,
     "costScaling": 2.9,
@@ -207,9 +234,11 @@
     "circleShaped": 0,
     "path": 1,
     "description": "Unlocks a new Fighter upgrade, right here in The Compass!",
-    "group": ""
+    "group": "",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Damage",
     "baseCost": 4,
     "costScaling": 1.12,
@@ -222,9 +251,11 @@
     "circleShaped": 0,
     "path": 1,
     "description": "Boosts your Base Damage in Tempest Form by +{",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Mega Damage",
     "baseCost": 8,
     "costScaling": 1.15,
@@ -237,9 +268,11 @@
     "circleShaped": 0,
     "path": 1,
     "description": "Boosts your Base Damage in Tempest Form by +{",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Crits",
     "baseCost": 8,
     "costScaling": 1.7,
@@ -252,9 +285,11 @@
     "circleShaped": 0,
     "path": 1,
     "description": "+{% Critical Hit chance in Tempest Form",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Accuracy",
     "baseCost": 5,
     "costScaling": 1.07,
@@ -267,9 +302,11 @@
     "circleShaped": 0,
     "path": 1,
     "description": "+{ Base Accuracy in Tempest Form",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Multishot",
     "baseCost": 8,
     "costScaling": 1.25,
@@ -282,9 +319,11 @@
     "circleShaped": 0,
     "path": 1,
     "description": "+{% chance to shoot multiple arrows while in Tempest Form",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Bullseye",
     "baseCost": 8,
     "costScaling": 1.085,
@@ -297,9 +336,11 @@
     "circleShaped": 0,
     "path": 1,
     "description": "+{ Base Accuracy in Tempest Form",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Maxhit",
     "baseCost": 8,
     "costScaling": 1.35,
@@ -312,9 +353,11 @@
     "circleShaped": 0,
     "path": 1,
     "description": "+{% Crit DMG in Tempest Form",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Rapidshot",
     "baseCost": 8,
     "costScaling": 1.75,
@@ -327,9 +370,11 @@
     "circleShaped": 0,
     "path": 1,
     "description": "+{% Basic Attack speed in Tempest Form",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Stardust Hoarding",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -342,9 +387,11 @@
     "circleShaped": 0,
     "path": 1,
     "description": "+{% Tempest Accuracy per POW 10 Stardust owned @ Total Bonus: $%",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Cooldust Hoarding",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -357,9 +404,11 @@
     "circleShaped": 0,
     "path": 1,
     "description": "+{% Tempest DMG per POW 10 Cooldust owned",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Ultra Damage",
     "baseCost": 8,
     "costScaling": 1.15,
@@ -372,9 +421,11 @@
     "circleShaped": 0,
     "path": 1,
     "description": "Boosts your damage in Tempest Mode by +{",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest One Huuuundred and Eighty",
     "baseCost": 8,
     "costScaling": 1.13,
@@ -387,9 +438,11 @@
     "circleShaped": 0,
     "path": 1,
     "description": "+{ Base Accuracy in Tempest Form",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Mastery Destruction",
     "baseCost": 8,
     "costScaling": 1.35,
@@ -402,9 +455,11 @@
     "circleShaped": 0,
     "path": 1,
     "description": "}x Tempest DMG per Mastery completed in Sneaking @ Total Bonus: $",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Survival Path",
     "baseCost": 4,
     "costScaling": 3,
@@ -417,9 +472,11 @@
     "circleShaped": 0,
     "path": 2,
     "description": "Unlocks a new Survival upgrade, right here in The Compass!",
-    "group": ""
+    "group": "",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Heartbeat",
     "baseCost": 8,
     "costScaling": 1.08,
@@ -432,9 +489,11 @@
     "circleShaped": 0,
     "path": 2,
     "description": "+{ Base HP in Tempest Form",
-    "group": "Survival"
+    "group": "Survival",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Defence",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -447,9 +506,11 @@
     "circleShaped": 0,
     "path": 2,
     "description": "+{ Base Defence in Tempest Form",
-    "group": "Survival"
+    "group": "Survival",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Moondust Hoarding",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -462,9 +523,11 @@
     "circleShaped": 0,
     "path": 2,
     "description": "+{% Tempest Defence per POW 10 Moondust owned @ Total Bonus: $%",
-    "group": "Survival"
+    "group": "Survival",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Mountains of Dust",
     "baseCost": 8,
     "costScaling": 1.25,
@@ -477,9 +540,11 @@
     "circleShaped": 0,
     "path": 2,
     "description": "+{% Extra Dust",
-    "group": "Survival"
+    "group": "Survival",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Reach",
     "baseCost": 8,
     "costScaling": 1.3,
@@ -492,9 +557,11 @@
     "circleShaped": 0,
     "path": 2,
     "description": "+{ Pixels of Reach in Tempest Mode",
-    "group": "Survival"
+    "group": "Survival",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Novadust Discovery",
     "baseCost": 8,
     "costScaling": 1.2,
@@ -507,9 +574,11 @@
     "circleShaped": 0,
     "path": 2,
     "description": "You can now find Novadust from any monster, at a 1 in 10,000 chance. This upgrade boosts this chance by +{%",
-    "group": "Survival"
+    "group": "Survival",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Solardust Hoarding",
     "baseCost": 8,
     "costScaling": 1.42,
@@ -522,9 +591,11 @@
     "circleShaped": 0,
     "path": 2,
     "description": "+{% Extra Dust per POW 10 Solardust owned @ Total Bonus: $%",
-    "group": "Survival"
+    "group": "Survival",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "5 Minute Mile",
     "baseCost": 8,
     "costScaling": 1.15,
@@ -537,9 +608,11 @@
     "circleShaped": 0,
     "path": 2,
     "description": "+{% Movement Speed in Tempest Mode. @ Have you ever run a 5 minute mile? I haven't, but I'll edit this if I ever do!",
-    "group": "Survival"
+    "group": "Survival",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Knockoff Compass",
     "baseCost": 8,
     "costScaling": 1.75,
@@ -552,9 +625,11 @@
     "circleShaped": 0,
     "path": 2,
     "description": "All compass upgrades are +$% Cheaper!",
-    "group": "Survival"
+    "group": "Survival",
+    "dollarCurve": {"kind": "cheaper", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""}
   },
   {
+    "bonusCurve": {"kind": "add", "per": 0.1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Can't Touch This",
     "baseCost": 8,
     "costScaling": 1.6,
@@ -567,9 +642,11 @@
     "circleShaped": 0,
     "path": 2,
     "description": "Increases invulnerability time in Tempest Form by +{ sec",
-    "group": "Survival"
+    "group": "Survival",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Spire of Dust",
     "baseCost": 8,
     "costScaling": 1.4,
@@ -582,9 +659,11 @@
     "circleShaped": 0,
     "path": 2,
     "description": "}x Extra Dust. @ Yea, this bonus is a whole new Multiplier, kinda baller...",
-    "group": "Survival"
+    "group": "Survival",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Circle Supremacy",
     "baseCost": 8,
     "costScaling": 1.9,
@@ -597,9 +676,11 @@
     "circleShaped": 0,
     "path": 2,
     "description": "All Circle shaped Compass bonuses give }x higher bonuses!",
-    "group": "Survival"
+    "group": "Survival",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Nomadic Path",
     "baseCost": 8,
     "costScaling": 2.8,
@@ -612,9 +693,11 @@
     "circleShaped": 0,
     "path": 3,
     "description": "Unlocks a new Nomadic upgrade, right here in The Compass!",
-    "group": ""
+    "group": "",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Jade Coinage",
     "baseCost": 8,
     "costScaling": 1.07,
@@ -627,9 +710,11 @@
     "circleShaped": 0,
     "path": 3,
     "description": "}x Jade Coin gain in Sneaking",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Critter Culture",
     "baseCost": 8,
     "costScaling": 1.4,
@@ -642,9 +727,11 @@
     "circleShaped": 0,
     "path": 3,
     "description": "+{ base Critter per Trap, and +{% higher Trap-O-Vision collection rate!",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 0.02, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Moon of Print",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -657,9 +744,11 @@
     "circleShaped": 0,
     "path": 3,
     "description": "3d Printer Samples grow by +{% every day for 100 days",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Exalted Stamps",
     "baseCost": 95,
     "costScaling": 20,
@@ -672,9 +761,11 @@
     "circleShaped": 0,
     "path": 3,
     "description": "+{ Exalted Stamp uses. Apply them to a stamp to PERMANENTLY double its bonus! Other sources can push Exalted Stamps beyond 2x!",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "double", "per": 1, "base": 0, "every": 50, "x1": 0, "x2": 0, "round": ""},
     "name": "Moon of Sneak",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -687,9 +778,11 @@
     "circleShaped": 0,
     "path": 3,
     "description": "}x higher Stealth for all ninja twins. You know what, I'll DOUBLE this bonus every 50 levels, trust me bro!",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Talented Masters",
     "baseCost": 8,
     "costScaling": 1.22,
@@ -702,9 +795,11 @@
     "circleShaped": 0,
     "path": 3,
     "description": "+{ Talent PTS for all other Master Classes",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Magnesium Atom",
     "baseCost": 80,
     "costScaling": 1.1,
@@ -717,9 +812,11 @@
     "circleShaped": 0,
     "path": 3,
     "description": "Unlocks a new atom in the Atom Collider in World 3",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Moon of Damage",
     "baseCost": 8,
     "costScaling": 1.06,
@@ -732,9 +829,11 @@
     "circleShaped": 0,
     "path": 3,
     "description": "+{% higher damage for all characters. Not tempest damage, just good ol' classic IdleOn damage.",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "All Knowing Eye",
     "baseCost": 8,
     "costScaling": 1.05,
@@ -747,9 +846,11 @@
     "circleShaped": 0,
     "path": 3,
     "description": "}x higher Sneaking EXP Gain for all ninja twins",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Atomic Cost Crash",
     "baseCost": 8,
     "costScaling": 1.18,
@@ -762,9 +863,11 @@
     "circleShaped": 0,
     "path": 3,
     "description": "All Atoms are +{% cheaper to upgrade",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Moon of Experience",
     "baseCost": 8,
     "costScaling": 1.04,
@@ -777,9 +880,11 @@
     "circleShaped": 0,
     "path": 3,
     "description": "+{% Class EXP for all characters",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Opa Opa Opa!",
     "baseCost": 8,
     "costScaling": 2.1,
@@ -792,9 +897,11 @@
     "circleShaped": 0,
     "path": 3,
     "description": "+{ Opals to give to Villagers",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Atomic Potential",
     "baseCost": 8,
     "costScaling": 1.95,
@@ -807,9 +914,11 @@
     "circleShaped": 0,
     "path": 3,
     "description": "+{ Max LV for all atoms in the Atom Collider",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Pristine Collector",
     "baseCost": 8,
     "costScaling": 1.65,
@@ -822,9 +931,11 @@
     "circleShaped": 0,
     "path": 3,
     "description": "+{% higher chance to find Pristine Charms in Sneaking",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Monument Homage",
     "baseCost": 8,
     "costScaling": 1.3,
@@ -837,9 +948,11 @@
     "circleShaped": 0,
     "path": 3,
     "description": "+{% Monument AFK rate for all monuments in the Hole",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "My Talent is Best Talent",
     "baseCost": 8,
     "costScaling": 1.16,
@@ -852,9 +965,11 @@
     "circleShaped": 0,
     "path": 3,
     "description": "+{ Talent PTS for the Wind Walker class only",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Moon of Sleep",
     "baseCost": 8,
     "costScaling": 1.4,
@@ -867,9 +982,11 @@
     "circleShaped": 0,
     "path": 3,
     "description": "+{% AFK Gains for all characters",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Aluminium Atom",
     "baseCost": 2800,
     "costScaling": 1.1,
@@ -882,9 +999,11 @@
     "circleShaped": 0,
     "path": 3,
     "description": "Unlocks a new atom in the Atom Collider in World 3",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Villagerz Learnz",
     "baseCost": 8,
     "costScaling": 1.32,
@@ -897,9 +1016,11 @@
     "circleShaped": 0,
     "path": 3,
     "description": "}x Villager EXP Gain, not that you need it though...",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer I",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -912,9 +1033,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the green mushroom abomination! @ +{ Base Tempest Damage",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer II",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -927,9 +1050,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the bored bean abomination! @ +{ Base Tempest Accuracy",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer III",
     "baseCost": 8,
     "costScaling": 1.21,
@@ -942,9 +1067,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the carrot abomination! @ +{% Tempest Move Speed",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer IV",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -957,9 +1084,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the gigafrog abomination! @ +{ Base Tempest Defence",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer V",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -972,9 +1101,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the acorn abomination! @ +{% Tempest Damage",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer VI",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -987,9 +1118,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the rat abomination! @ +{ Pixels of Reach in Tempest Mode",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer VII",
     "baseCost": 8,
     "costScaling": 3.5,
@@ -1002,9 +1135,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the sandypot abomination! @ +{% Tempest Crit Chance",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer VIII",
     "baseCost": 8,
     "costScaling": 2.1,
@@ -1017,9 +1152,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the crabcake abomination! @ +{ Windwalker Talent PTS",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer IX",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1032,9 +1169,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the sandcastle abomination! @ +{% Extra Dust",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer X",
     "baseCost": 8,
     "costScaling": 1.5,
@@ -1047,9 +1186,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the mashed potato abomination! @ +{% Tempest Attack Speed",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XI",
     "baseCost": 8,
     "costScaling": 5.1,
@@ -1062,9 +1203,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the moonmoon abomination! @ +{% Tempest Minimum DMG",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XII",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1077,9 +1220,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the fishcrate abomination! @ +{ extra kills for Top of the Mornin'",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XIII",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1092,9 +1237,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the snelbie abomination! @ +{% Medallion Drop Chance",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XIV",
     "baseCost": 8,
     "costScaling": 1.3,
@@ -1107,9 +1254,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the flake abomination! @ +{% Multishot Chance in Tempest Mode",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XV",
     "baseCost": 8,
     "costScaling": 1.2,
@@ -1122,9 +1271,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the bloque abomination! @ +{% Elemental Damage",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XVI",
     "baseCost": 8,
     "costScaling": 1.25,
@@ -1137,9 +1288,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the snowman abomination! @ +{% Tempest Critical Damage",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XVII",
     "baseCost": 8,
     "costScaling": 37,
@@ -1152,9 +1305,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the quenchie abomination! @ +{% higher Exalted Stamp bonuses",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XVIII",
     "baseCost": 8,
     "costScaling": 1.45,
@@ -1167,9 +1322,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the neyeptune abomination! @ +{% cheaper Compass upgrade costs",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XIX",
     "baseCost": 8,
     "costScaling": 1.25,
@@ -1182,9 +1339,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the bloodbone abomination! @ +{% Tempest DMG per POW 10 HP",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XX",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1197,9 +1356,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the purple mushroom abomination! @ +{% Tempest Accuracy",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XXI",
     "baseCost": 8,
     "costScaling": 4.65,
@@ -1212,9 +1373,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the donut abomination! @ +{% bonus from ALL circle shaped compass upgrades",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XXII",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1227,9 +1390,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the soda abomination! @ +{ Base Tempest Damage",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XXIII",
     "baseCost": 8,
     "costScaling": 1.12,
@@ -1242,9 +1407,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the gelatinous cuboid abomination! @ +{% Tempest Stone drop chance",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XXIV",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1257,9 +1424,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the worm abomination! @ +{% Tempest Defence",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XXV",
     "baseCost": 8,
     "costScaling": 1.25,
@@ -1272,9 +1441,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the squid abomination! @ +{% Tempest Accuracy per POW 10 HP",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XXVI",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1287,9 +1458,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the grilled cheese abomination! @ +{% Tempest Damage",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XXVII",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1302,9 +1475,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the stiltmole abomination! @ +{% Novadust drop chance",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XXVIII",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1317,9 +1492,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the purgatory twins abomination! @ +{ Base Tempest HP",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 0.1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XXIX",
     "baseCost": 8,
     "costScaling": 1.5,
@@ -1332,9 +1509,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the lampar abomination! @ +{ sec invulnerability time in Tempest Form",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XXX",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1347,9 +1526,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the tremor wurm abomination! @ +{% Extra Dust",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XXXI",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1362,9 +1543,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the sprout abomination! @ +{% Tempest Accuracy",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XXXII",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1377,9 +1560,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the woodlin abomination! @ +{% Tempest Defence",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XXXIII",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1392,9 +1577,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the lantern abomination! @ +{% Tempest HP",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XXXIV",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1407,9 +1594,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the ceramic abomination! @ +{% Extra Dust",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XXXV",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1422,9 +1611,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "You have slain the egg abomination! @ +{% Tempest Damage",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XXXVI",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1437,9 +1628,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "Titan doesnt exist",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XXXVII",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1452,9 +1645,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "Titan doesnt exist",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XXXVIII",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1467,9 +1662,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "Titan doesnt exist",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XXXIX",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1482,9 +1679,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "Titan doesnt exist",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XL",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1497,9 +1696,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "Titan doesnt exist",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XLI",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1512,9 +1713,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "Titan doesnt exist",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XLII",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1527,9 +1730,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "Titan doesnt exist",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XLIII",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1542,9 +1747,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "Titan doesnt exist",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XLIV",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1557,9 +1764,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "Titan doesnt exist",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XLV",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1572,9 +1781,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "Titan doesnt exist",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Abomination Slayer XLVI",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1587,9 +1798,11 @@
     "circleShaped": 0,
     "path": 4,
     "description": "Titan doesnt exist",
-    "group": "Abomination"
+    "group": "Abomination",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Weapon Drops",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1602,9 +1815,11 @@
     "circleShaped": 1,
     "path": 0,
     "description": "+{% drop chance for all Tempest Weapons",
-    "group": "Elemental"
+    "group": "Elemental",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Medallion Drops",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1617,9 +1832,11 @@
     "circleShaped": 1,
     "path": 0,
     "description": "+{% drop chance for all monster Medallions",
-    "group": "Elemental"
+    "group": "Elemental",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Grass Weapon Drops",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1632,9 +1849,11 @@
     "circleShaped": 1,
     "path": 0,
     "description": "+{% chance for Grass Tempest Weapon that drop to be more powerful",
-    "group": "Elemental"
+    "group": "Elemental",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Fire Weapon Drops",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1647,9 +1866,11 @@
     "circleShaped": 1,
     "path": 0,
     "description": "+{% chance for Fire Tempest Weapons that drop to be more powerful",
-    "group": "Elemental"
+    "group": "Elemental",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Stone Drops I",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1662,9 +1883,11 @@
     "circleShaped": 1,
     "path": 0,
     "description": "+{% drop chance for all Tempest Stones",
-    "group": "Elemental"
+    "group": "Elemental",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Lucky Drops I",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1677,9 +1900,11 @@
     "circleShaped": 1,
     "path": 0,
     "description": "+{% drop chance for ALL Tempest items. Weapons, stones, rings, all of them!",
-    "group": "Elemental"
+    "group": "Elemental",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Ring Drops I",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1692,9 +1917,11 @@
     "circleShaped": 1,
     "path": 0,
     "description": "+{% drop chance for Tempest Rings that give weird stats unrelated to element damage",
-    "group": "Elemental"
+    "group": "Elemental",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Stone Drops II",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1707,9 +1934,11 @@
     "circleShaped": 1,
     "path": 0,
     "description": "+{% drop chance for Tempest Rings that give element damage",
-    "group": "Elemental"
+    "group": "Elemental",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wind Weapon Drops",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1722,9 +1951,11 @@
     "circleShaped": 1,
     "path": 0,
     "description": "+{% chance for Wind Tempest Weapons that drop to be more powerful",
-    "group": "Elemental"
+    "group": "Elemental",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Lucky Drops II",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1737,9 +1968,11 @@
     "circleShaped": 1,
     "path": 0,
     "description": "+{% drop chance for ALL Tempest items!",
-    "group": "Elemental"
+    "group": "Elemental",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Lucky Drops III",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1752,9 +1985,11 @@
     "circleShaped": 1,
     "path": 0,
     "description": "+{% drop chance for ALL Tempest items!",
-    "group": "Elemental"
+    "group": "Elemental",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Ice Weapon Drops",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1767,9 +2002,11 @@
     "circleShaped": 1,
     "path": 0,
     "description": "+{% chance for Ice Tempest Weapons that drop to be more powerful",
-    "group": "Elemental"
+    "group": "Elemental",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Ring Drops II",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1782,9 +2019,11 @@
     "circleShaped": 1,
     "path": 1,
     "description": "+{% drop chance for all Tempest Rings",
-    "group": "Elemental"
+    "group": "Elemental",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Damage I",
     "baseCost": 8,
     "costScaling": 1.04,
@@ -1797,9 +2036,11 @@
     "circleShaped": 1,
     "path": 1,
     "description": "+{% damage in Tempest Form",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Accuracy I",
     "baseCost": 8,
     "costScaling": 1.03,
@@ -1812,9 +2053,11 @@
     "circleShaped": 1,
     "path": 1,
     "description": "+{% accuracy in Tempest Form",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Damage IV",
     "baseCost": 8,
     "costScaling": 1.06,
@@ -1827,9 +2070,11 @@
     "circleShaped": 1,
     "path": 1,
     "description": "+{% damage in Tempest Form @ Also, Weapon Power from your Tempest Equipment is giving you $ DMG!",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Damage II",
     "baseCost": 8,
     "costScaling": 1.04,
@@ -1842,9 +2087,11 @@
     "circleShaped": 1,
     "path": 1,
     "description": "+{% damage in Tempest Form",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Damage III",
     "baseCost": 8,
     "costScaling": 1.05,
@@ -1857,9 +2104,11 @@
     "circleShaped": 1,
     "path": 1,
     "description": "+{% damage in Tempest Form @ +{% Critical DMG in Tempest Form",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Accuracy II",
     "baseCost": 8,
     "costScaling": 1.04,
@@ -1872,9 +2121,11 @@
     "circleShaped": 1,
     "path": 1,
     "description": "+{% accuracy in Tempest Form",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Accuracy III",
     "baseCost": 8,
     "costScaling": 1.05,
@@ -1887,9 +2138,11 @@
     "circleShaped": 1,
     "path": 1,
     "description": "+{% accuracy in Tempest Form @ +{% Multishot chance in Tempest Form",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Damage X",
     "baseCost": 1,
     "costScaling": 1.04,
@@ -1902,9 +2155,11 @@
     "circleShaped": 1,
     "path": 1,
     "description": "+{% damage in Tempest Form",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Damage VII",
     "baseCost": 8,
     "costScaling": 1.09,
@@ -1917,9 +2172,11 @@
     "circleShaped": 1,
     "path": 1,
     "description": "+{% damage in Tempest Form",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Accuracy V",
     "baseCost": 8,
     "costScaling": 1.07,
@@ -1932,9 +2189,11 @@
     "circleShaped": 1,
     "path": 1,
     "description": "+{% accuracy in Tempest Form",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Damage V",
     "baseCost": 8,
     "costScaling": 1.07,
@@ -1947,9 +2206,11 @@
     "circleShaped": 1,
     "path": 1,
     "description": "+{% damage in Tempest Form",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Damage VI",
     "baseCost": 8,
     "costScaling": 1.08,
@@ -1962,9 +2223,11 @@
     "circleShaped": 1,
     "path": 1,
     "description": "+{% damage in Tempest Form",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Accuracy VII",
     "baseCost": 8,
     "costScaling": 1.09,
@@ -1977,9 +2240,11 @@
     "circleShaped": 1,
     "path": 1,
     "description": "+{% accuracy in Tempest Form",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Damage VIII",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1992,9 +2257,11 @@
     "circleShaped": 1,
     "path": 1,
     "description": "+{% damage in Tempest Form",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Accuracy VI",
     "baseCost": 8,
     "costScaling": 1.08,
@@ -2007,9 +2274,11 @@
     "circleShaped": 1,
     "path": 1,
     "description": "+{% accuracy in Tempest Form",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Accuracy IV",
     "baseCost": 8,
     "costScaling": 1.06,
@@ -2022,9 +2291,11 @@
     "circleShaped": 1,
     "path": 1,
     "description": "+{% accuracy in Tempest Form",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Damage IX",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2037,9 +2308,11 @@
     "circleShaped": 1,
     "path": 1,
     "description": "+{% damage in Tempest Form",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Accuracy VIII",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2052,9 +2325,11 @@
     "circleShaped": 1,
     "path": 1,
     "description": "+{% accuracy in Tempest Form",
-    "group": "Fighter"
+    "group": "Fighter",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Defence I",
     "baseCost": 8,
     "costScaling": 1.05,
@@ -2067,9 +2342,11 @@
     "circleShaped": 1,
     "path": 2,
     "description": "+{% defence in Tempest Form",
-    "group": "Survival"
+    "group": "Survival",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Defence III",
     "baseCost": 8,
     "costScaling": 1.08,
@@ -2082,9 +2359,11 @@
     "circleShaped": 1,
     "path": 2,
     "description": "+{% defence in Tempest Form",
-    "group": "Survival"
+    "group": "Survival",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "De Dust I",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2097,9 +2376,11 @@
     "circleShaped": 1,
     "path": 2,
     "description": "+{% Extra Dust",
-    "group": "Survival"
+    "group": "Survival",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Health I",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2112,9 +2393,11 @@
     "circleShaped": 1,
     "path": 2,
     "description": "+{% total health in Tempest Form",
-    "group": "Survival"
+    "group": "Survival",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Defence II",
     "baseCost": 8,
     "costScaling": 1.06,
@@ -2127,9 +2410,11 @@
     "circleShaped": 1,
     "path": 2,
     "description": "+{% defence in Tempest Form @ +{% Movement Speed in Tempest Form",
-    "group": "Survival"
+    "group": "Survival",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "De Dust II",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2142,9 +2427,11 @@
     "circleShaped": 1,
     "path": 2,
     "description": "+{% Extra Dust",
-    "group": "Survival"
+    "group": "Survival",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Defence VI",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2157,9 +2444,11 @@
     "circleShaped": 1,
     "path": 2,
     "description": "+{% defence in Tempest Form",
-    "group": "Survival"
+    "group": "Survival",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Defence IV",
     "baseCost": 8,
     "costScaling": 1.09,
@@ -2172,9 +2461,11 @@
     "circleShaped": 1,
     "path": 2,
     "description": "+{% defence in Tempest Form",
-    "group": "Survival"
+    "group": "Survival",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "De Dust III",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2187,9 +2478,11 @@
     "circleShaped": 1,
     "path": 2,
     "description": "+{% Extra Dust",
-    "group": "Survival"
+    "group": "Survival",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Health II",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2202,9 +2495,11 @@
     "circleShaped": 1,
     "path": 2,
     "description": "+{% total health in Tempest Form",
-    "group": "Survival"
+    "group": "Survival",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Accuracy..?",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2217,9 +2512,11 @@
     "circleShaped": 1,
     "path": 2,
     "description": "+{% accur.. wait, accuracy? What are you doing in this section?",
-    "group": "Survival"
+    "group": "Survival",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "De Dust IV",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2232,9 +2529,11 @@
     "circleShaped": 1,
     "path": 2,
     "description": "+{% Extra Dust",
-    "group": "Survival"
+    "group": "Survival",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempest Defence V",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2247,9 +2546,11 @@
     "circleShaped": 1,
     "path": 2,
     "description": "+{% defence in Tempest Form",
-    "group": "Survival"
+    "group": "Survival",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "De Dust V",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2262,9 +2563,11 @@
     "circleShaped": 1,
     "path": 2,
     "description": "+{% Extra Dust",
-    "group": "Survival"
+    "group": "Survival",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Sneaky Sale I",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2277,9 +2580,11 @@
     "circleShaped": 1,
     "path": 2,
     "description": "+{% reduction in cost for the Moon of Sneak upgrade",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Sneaky Sale II",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2292,9 +2597,11 @@
     "circleShaped": 1,
     "path": 3,
     "description": "+{% reduction in cost for the Moon of Sneak upgrade",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Sneaky Sale III",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2307,9 +2614,11 @@
     "circleShaped": 1,
     "path": 3,
     "description": "+{% reduction in cost for the Moon of Sneak upgrade",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Printer Sale I",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2322,9 +2631,11 @@
     "circleShaped": 1,
     "path": 3,
     "description": "+{% reduction in cost for the Moon of Print upgrade",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Damage Sale I",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2337,9 +2648,11 @@
     "circleShaped": 1,
     "path": 3,
     "description": "+{% reduction in cost for the Moon of Damage upgrade",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Printer Sale II",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2352,9 +2665,11 @@
     "circleShaped": 1,
     "path": 3,
     "description": "+{% reduction in cost for the Moon of Print upgrade",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Damage Sale II",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2367,9 +2682,11 @@
     "circleShaped": 1,
     "path": 3,
     "description": "+{% reduction in cost for the Moon of Damage upgrade",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Damage Sale III",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2382,9 +2699,11 @@
     "circleShaped": 1,
     "path": 3,
     "description": "+{% reduction in cost for the Moon of Damage upgrade",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Snoozer Sale I",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2397,9 +2716,11 @@
     "circleShaped": 1,
     "path": 3,
     "description": "+{% reduction in cost for the Moon of Sleep upgrade",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Snoozer Sale II",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2412,9 +2733,11 @@
     "circleShaped": 1,
     "path": 3,
     "description": "+{% reduction in cost for the Moon of Sleep upgrade",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Snoozer Sale III",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2427,9 +2750,11 @@
     "circleShaped": 1,
     "path": 3,
     "description": "+{% reduction in cost for the Moon of Sleep upgrade",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Experience Sale I",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2442,9 +2767,11 @@
     "circleShaped": 1,
     "path": 3,
     "description": "+{% reduction in cost for the Moon of Experience upgrade",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Experience Sale II",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2457,9 +2784,11 @@
     "circleShaped": 1,
     "path": 3,
     "description": "+{% reduction in cost for the Moon of Experience upgrade",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Experience Sale III",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2472,9 +2801,11 @@
     "circleShaped": 1,
     "path": 3,
     "description": "+{% reduction in cost for the Moon of Experience upgrade",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Pristine Sale I",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2487,9 +2818,11 @@
     "circleShaped": 1,
     "path": 3,
     "description": "+{% reduction in cost for the Pristine Collector upgrade",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Experience Sale IV",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2502,9 +2835,11 @@
     "circleShaped": 1,
     "path": 3,
     "description": "+{% reduction in cost for the Moon of Experience upgrade",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Experience Sale V",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2517,9 +2852,11 @@
     "circleShaped": 1,
     "path": 3,
     "description": "+{% reduction in cost for the Moon of Experience upgrade",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Snoozer Sale IV",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2532,9 +2869,11 @@
     "circleShaped": 1,
     "path": 3,
     "description": "+{% reduction in cost for the Moon of Sleep upgrade",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Pristine Sale II",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2547,9 +2886,11 @@
     "circleShaped": 1,
     "path": 3,
     "description": "+{% reduction in cost for the Pristine Collector upgrade",
-    "group": "Nomadic"
+    "group": "Nomadic",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Worldfinder",
     "baseCost": 2,
     "costScaling": 1.1,
@@ -2562,9 +2903,11 @@
     "circleShaped": 0,
     "path": 0,
     "description": "You can open portals to the next world by defeating enough Abominations. The amount is shown above each town portal!",
-    "group": ""
+    "group": "",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Stop Drop and Roll",
     "baseCost": 5000,
     "costScaling": 1.1,
@@ -2577,9 +2920,11 @@
     "circleShaped": 0,
     "path": 0,
     "description": "You can now toggle Tempest drops. Just click off the TOGGLE button found in the description of the 'tempest drop' upgrades!",
-    "group": ""
+    "group": "",
+    "dollarCurve": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Grumblo's Guarantee",
     "baseCost": 20000,
     "costScaling": 1.1,
@@ -2592,6 +2937,7 @@
     "circleShaped": 0,
     "path": 0,
     "description": "You can now GUARANTEE a Tempest stone to succeed by dragging a stack of 500 at once. This will use up 500 stones.",
-    "group": ""
+    "group": "",
+    "dollarCurve": null
   }
 ]

@@ -1,5 +1,6 @@
 {
   "Turkey of Thank": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Turkey of Thank",
     "cookingReq": 10,
     "bonusQty": 2,
@@ -8,6 +9,7 @@
     "bonusKey": "TotDmg"
   },
   "Egg": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Egg",
     "cookingReq": 15,
     "bonusQty": 5,
@@ -16,6 +18,7 @@
     "bonusKey": "Mcook"
   },
   "Salad": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Salad",
     "cookingReq": 25,
     "bonusQty": 3,
@@ -24,6 +27,7 @@
     "bonusKey": "Cash"
   },
   "Pie": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Pie",
     "cookingReq": 40,
     "bonusQty": 5,
@@ -32,6 +36,7 @@
     "bonusKey": "Rcook"
   },
   "Frenk Fries": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Frenk Fries",
     "cookingReq": 60,
     "bonusQty": 5,
@@ -40,6 +45,7 @@
     "bonusKey": "Npet"
   },
   "Spaghetti": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Spaghetti",
     "cookingReq": 90,
     "bonusQty": 4,
@@ -48,6 +54,7 @@
     "bonusKey": "BrExp"
   },
   "Corn": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Corn",
     "cookingReq": 125,
     "bonusQty": 2,
@@ -56,6 +63,7 @@
     "bonusKey": "Seff"
   },
   "Garlic Bread": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Garlic Bread",
     "cookingReq": 175,
     "bonusQty": 4,
@@ -64,6 +72,7 @@
     "bonusKey": "VIP"
   },
   "Garlicles Bread": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Garlicles Bread",
     "cookingReq": 250,
     "bonusQty": 2,
@@ -72,6 +81,7 @@
     "bonusKey": "Lexp"
   },
   "Pizza": {
+    "bonusCurve": {"kind": "add", "per": 9, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Pizza",
     "cookingReq": 350,
     "bonusQty": 9,
@@ -80,6 +90,7 @@
     "bonusKey": "Npet"
   },
   "Apple": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Apple",
     "cookingReq": 500,
     "bonusQty": 5,
@@ -88,6 +99,7 @@
     "bonusKey": "Def"
   },
   "Pancakes": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Pancakes",
     "cookingReq": 700,
     "bonusQty": 2,
@@ -96,6 +108,7 @@
     "bonusKey": "PxLine"
   },
   "Corndog": {
+    "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Corndog",
     "cookingReq": 1000,
     "bonusQty": 12,
@@ -104,6 +117,7 @@
     "bonusKey": "Mcook"
   },
   "Cabbage": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Cabbage",
     "cookingReq": 1400,
     "bonusQty": 5,
@@ -112,6 +126,7 @@
     "bonusKey": "KitchenEff"
   },
   "Potato P Pastry": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Potato P Pastry",
     "cookingReq": 2000,
     "bonusQty": 1,
@@ -120,6 +135,7 @@
     "bonusKey": "TimeEgg"
   },
   "Dango": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Dango",
     "cookingReq": 3000,
     "bonusQty": 2,
@@ -128,6 +144,7 @@
     "bonusKey": "KitchC"
   },
   "Sourish Fish": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Sourish Fish",
     "cookingReq": 4000,
     "bonusQty": 4,
@@ -136,6 +153,7 @@
     "bonusKey": "VIP"
   },
   "Octoplop": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Octoplop",
     "cookingReq": 5000,
     "bonusQty": 2,
@@ -144,6 +162,7 @@
     "bonusKey": "TotDmg"
   },
   "Croissant": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Croissant",
     "cookingReq": 8000,
     "bonusQty": 1,
@@ -152,6 +171,7 @@
     "bonusKey": "PetDmg"
   },
   "Canopy": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Canopy",
     "cookingReq": 12500,
     "bonusQty": 10,
@@ -160,6 +180,7 @@
     "bonusKey": "Rcook"
   },
   "Cannoli": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Cannoli",
     "cookingReq": 20000,
     "bonusQty": 1,
@@ -168,6 +189,7 @@
     "bonusKey": "TDpts"
   },
   "Cheese": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Cheese",
     "cookingReq": 35000,
     "bonusQty": 5,
@@ -176,6 +198,7 @@
     "bonusKey": "CookExp"
   },
   "Sawdust": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Sawdust",
     "cookingReq": 50000,
     "bonusQty": 5,
@@ -184,6 +207,7 @@
     "bonusKey": "Lexp"
   },
   "Eggplant": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Eggplant",
     "cookingReq": 75000,
     "bonusQty": 5,
@@ -192,6 +216,7 @@
     "bonusKey": "Breed"
   },
   "Cheesy Bread": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Cheesy Bread",
     "cookingReq": 110000,
     "bonusQty": 1,
@@ -200,6 +225,7 @@
     "bonusKey": "TotAcc"
   },
   "Wild Boar": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wild Boar",
     "cookingReq": 200000,
     "bonusQty": 2,
@@ -208,6 +234,7 @@
     "bonusKey": "PxLine"
   },
   "Donut": {
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Donut",
     "cookingReq": 300000,
     "bonusQty": 15,
@@ -216,6 +243,7 @@
     "bonusKey": "Npet"
   },
   "Riceball": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Riceball",
     "cookingReq": 500000,
     "bonusQty": 3,
@@ -224,6 +252,7 @@
     "bonusKey": "Seff"
   },
   "Cauliflower": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Cauliflower",
     "cookingReq": 750000,
     "bonusQty": 1,
@@ -232,6 +261,7 @@
     "bonusKey": "AtkSpd"
   },
   "Durian Fruit": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Durian Fruit",
     "cookingReq": 1000000,
     "bonusQty": 6,
@@ -240,6 +270,7 @@
     "bonusKey": "KitchC"
   },
   "Orange": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Orange",
     "cookingReq": 1500000,
     "bonusQty": 3,
@@ -248,6 +279,7 @@
     "bonusKey": "VIP"
   },
   "Bunt Cake": {
+    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Bunt Cake",
     "cookingReq": 3000000,
     "bonusQty": 7,
@@ -256,6 +288,7 @@
     "bonusKey": "Cash"
   },
   "Chocala Truffle": {
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Chocala Truffle",
     "cookingReq": 5000000,
     "bonusQty": 25,
@@ -264,6 +297,7 @@
     "bonusKey": "Npet"
   },
   "Leek": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Leek",
     "cookingReq": 8000000,
     "bonusQty": 2,
@@ -272,6 +306,7 @@
     "bonusKey": "Sprow"
   },
   "Fortune Cookie": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Fortune Cookie",
     "cookingReq": 12000000,
     "bonusQty": 4,
@@ -280,6 +315,7 @@
     "bonusKey": "Lib"
   },
   "Pretzel": {
+    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Pretzel",
     "cookingReq": 20000000,
     "bonusQty": 7,
@@ -288,6 +324,7 @@
     "bonusKey": "Lexp"
   },
   "Sea Urchin": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Sea Urchin",
     "cookingReq": 30000000,
     "bonusQty": 1,
@@ -296,6 +333,7 @@
     "bonusKey": "Critter"
   },
   "Mashed Potato": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Mashed Potato",
     "cookingReq": 40000000,
     "bonusQty": 6,
@@ -304,6 +342,7 @@
     "bonusKey": "CookExp"
   },
   "Mutton": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Mutton",
     "cookingReq": 90000000,
     "bonusQty": 1,
@@ -312,6 +351,7 @@
     "bonusKey": "Crit"
   },
   "Wedding Cake": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wedding Cake",
     "cookingReq": 135000000,
     "bonusQty": 2,
@@ -320,6 +360,7 @@
     "bonusKey": "PetDmg"
   },
   "Eel": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Eel",
     "cookingReq": 200000000,
     "bonusQty": 1,
@@ -328,6 +369,7 @@
     "bonusKey": "LinePct"
   },
   "Whipped Cocoa": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Whipped Cocoa",
     "cookingReq": 300000000,
     "bonusQty": 4,
@@ -336,6 +378,7 @@
     "bonusKey": "Seff"
   },
   "Onion": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Onion",
     "cookingReq": 500000000,
     "bonusQty": 3,
@@ -344,6 +387,7 @@
     "bonusKey": "TotDmg"
   },
   "Soda": {
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Soda",
     "cookingReq": 700000000,
     "bonusQty": 20,
@@ -352,6 +396,7 @@
     "bonusKey": "Mcook"
   },
   "Sushi Roll": {
+    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Sushi Roll",
     "cookingReq": 900000000,
     "bonusQty": 7,
@@ -360,6 +405,7 @@
     "bonusKey": "VIP"
   },
   "Buncha Banana": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Buncha Banana",
     "cookingReq": 1250000000,
     "bonusQty": 4,
@@ -368,6 +414,7 @@
     "bonusKey": "TPpete"
   },
   "Pumpkin": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Pumpkin",
     "cookingReq": 1700000000,
     "bonusQty": 2,
@@ -376,6 +423,7 @@
     "bonusKey": "Liquid12"
   },
   "Cotton Candy": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Cotton Candy",
     "cookingReq": 4000000000,
     "bonusQty": 2,
@@ -384,6 +432,7 @@
     "bonusKey": "DivExp"
   },
   "Massive Fig": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Massive Fig",
     "cookingReq": 7000000000,
     "bonusQty": 3,
@@ -392,6 +441,7 @@
     "bonusKey": "TotDmg"
   },
   "Chef Geustloaf": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Chef Geustloaf",
     "cookingReq": 10000000000,
     "bonusQty": 4,
@@ -400,6 +450,7 @@
     "bonusKey": "GamingBits"
   },
   "Kiwi Fruit": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Kiwi Fruit",
     "cookingReq": 14000000000,
     "bonusQty": 2,
@@ -408,6 +459,7 @@
     "bonusKey": "Liquid34"
   },
   "Popped Corn": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Popped Corn",
     "cookingReq": 20000000000,
     "bonusQty": 2,
@@ -416,6 +468,7 @@
     "bonusKey": "Sailing"
   },
   "Double Cherry": {
+    "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Double Cherry",
     "cookingReq": 32000000000,
     "bonusQty": 30,
@@ -424,6 +477,7 @@
     "bonusKey": "Mcook"
   },
   "Ratatouey": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Ratatouey",
     "cookingReq": 52000000000,
     "bonusQty": 8,
@@ -432,6 +486,7 @@
     "bonusKey": "KitchC"
   },
   "Giant Tomato": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Giant Tomato",
     "cookingReq": 90000000000,
     "bonusQty": 5,
@@ -440,6 +495,7 @@
     "bonusKey": "GamingExp"
   },
   "Wrath Grapes": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wrath Grapes",
     "cookingReq": 130000000000,
     "bonusQty": 4,
@@ -448,6 +504,7 @@
     "bonusKey": "DivExp"
   },
   "Sausy Sausage": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Sausy Sausage",
     "cookingReq": 225000000000,
     "bonusQty": 6,
@@ -456,6 +513,7 @@
     "bonusKey": "GamingBits"
   },
   "Seasoned Marrow": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Seasoned Marrow",
     "cookingReq": 350000000000,
     "bonusQty": 3,
@@ -464,6 +522,7 @@
     "bonusKey": "zFarmExp"
   },
   "Sticky Bun": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Sticky Bun",
     "cookingReq": 700000000000,
     "bonusQty": 5,
@@ -472,6 +531,7 @@
     "bonusKey": "zSumEss"
   },
   "Frazzleberry": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Frazzleberry",
     "cookingReq": 1000000000000,
     "bonusQty": 2,
@@ -480,6 +540,7 @@
     "bonusKey": "zSneakExp"
   },
   "MrLoin Steak": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "MrLoin Steak",
     "cookingReq": 1700000000000,
     "bonusQty": 6,
@@ -488,6 +549,7 @@
     "bonusKey": "zJade"
   },
   "Large Pohayoh": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Large Pohayoh",
     "cookingReq": 6000000000000,
     "bonusQty": 2,
@@ -496,6 +558,7 @@
     "bonusKey": "zSummonExp"
   },
   "Bill Jack Pep": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Bill Jack Pep",
     "cookingReq": 35000000000000,
     "bonusQty": 5,
@@ -504,6 +567,7 @@
     "bonusKey": "zCropEvo"
   },
   "Burned Mello": {
+    "bonusCurve": {"kind": "add", "per": 40, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Burned Mello",
     "cookingReq": 90000000000000,
     "bonusQty": 40,
@@ -512,6 +576,7 @@
     "bonusKey": "zMealFarm"
   },
   "Yumi Peachring": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Yumi Peachring",
     "cookingReq": 800000000000000,
     "bonusQty": 2,
@@ -520,6 +585,7 @@
     "bonusKey": "zGoldFood"
   },
   "Plumpcakes": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Plumpcakes",
     "cookingReq": 6000000000000000,
     "bonusQty": 6,
@@ -528,6 +594,7 @@
     "bonusKey": "TotDmg"
   },
   "Nyanborgir": {
+    "bonusCurve": {"kind": "add", "per": 9, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Nyanborgir",
     "cookingReq": 5e+16,
     "bonusQty": 9,
@@ -536,6 +603,7 @@
     "bonusKey": "zCropEvoSumm"
   },
   "Tempura Shrimp": {
+    "bonusCurve": {"kind": "add", "per": 0.07, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tempura Shrimp",
     "cookingReq": 2.5e+43,
     "bonusQty": 0.07,
@@ -544,6 +612,7 @@
     "bonusKey": "SplkExp"
   },
   "Woahtermelon": {
+    "bonusCurve": {"kind": "add", "per": 0.03, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Woahtermelon",
     "cookingReq": 5e+48,
     "bonusQty": 0.03,
@@ -552,6 +621,7 @@
     "bonusKey": "SplkUpg"
   },
   "Cookies": {
+    "bonusCurve": {"kind": "add", "per": 0.3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Cookies",
     "cookingReq": 8.8888e+53,
     "bonusQty": 0.3,
@@ -560,6 +630,7 @@
     "bonusKey": "SplkPOW"
   },
   "Singing Seed": {
+    "bonusCurve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Singing Seed",
     "cookingReq": 1e+59,
     "bonusQty": 0.2,
@@ -568,6 +639,7 @@
     "bonusKey": "SplkAmb"
   },
   "Tasty Treat": {
+    "bonusCurve": {"kind": "add", "per": 0.01, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tasty Treat",
     "cookingReq": 1e+61,
     "bonusQty": 0.01,
@@ -576,6 +648,7 @@
     "bonusKey": "PolyRefSpd"
   },
   "Giga Chip": {
+    "bonusCurve": {"kind": "add", "per": 0.01, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Giga Chip",
     "cookingReq": 1e+64,
     "bonusQty": 0.01,
@@ -584,6 +657,7 @@
     "bonusKey": "ResearchXP"
   },
   "Divorce Cake": {
+    "bonusCurve": {"kind": "add", "per": 0.02, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Divorce Cake",
     "cookingReq": 1e+66,
     "bonusQty": 0.02,

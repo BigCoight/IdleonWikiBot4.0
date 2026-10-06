@@ -1,0 +1,14 @@
+{
+  "4": {
+    "position": 4,
+    "name": "GLORIFICATION",
+    "levelSet": 1,
+    "setBeforePaying": true,
+    "price": 32,
+    "shownPrice": 25,
+    "chance": 0.1,
+    "offer": "10% chance to Glorify the current Outpost",
+    "glorified": "This outpost is Glorified! It gets +10 PTS, 2x Rank EXP, and +1 Worker.",
+    "noOutpost": "This map has no outpost."
+  }
+}

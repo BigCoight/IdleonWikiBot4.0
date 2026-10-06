@@ -1,5 +1,6 @@
 {
   "Evolution Boost": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 425, "x2": 80, "round": ""},
     "index": 0,
     "name": "Evolution Boost",
     "description": "Increases next crop chance by +{% per rank of the land plot",
@@ -9,6 +10,7 @@
     "curveHalf": 80
   },
   "Production Boost": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 8.5, "x2": 80, "round": ""},
     "index": 1,
     "name": "Production Boost",
     "description": "Boosts value of crops harvested by +{% per rank of the land plot",
@@ -18,6 +20,7 @@
     "curveHalf": 80
   },
   "Soil Exp Boost": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 42.5, "x2": 80, "round": ""},
     "index": 2,
     "name": "Soil Exp Boost",
     "description": "Each land gains +{% extra Rank EXP per rank of the previous land",
@@ -27,6 +30,7 @@
     "curveHalf": 80
   },
   "Evolution Megaboost": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 1020, "x2": 80, "round": ""},
     "index": 3,
     "name": "Evolution Megaboost",
     "description": "Increases next crop chance by +{% multiplicatively!",
@@ -36,6 +40,7 @@
     "curveHalf": 80
   },
   "Seed of Stealth": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 4,
     "name": "Seed of Stealth",
     "description": "Increases the Stealth of all Ninja Twins by +{% per Farming LV",
@@ -45,6 +50,7 @@
     "curveHalf": null
   },
   "Farmtastic Boost": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 153, "x2": 80, "round": ""},
     "index": 5,
     "name": "Farmtastic Boost",
     "description": "Increases Farming Skill EXP gained by +{%",
@@ -54,6 +60,7 @@
     "curveHalf": 80
   },
   "Soil Exp Megaboost": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 340, "x2": 80, "round": ""},
     "index": 6,
     "name": "Soil Exp Megaboost",
     "description": "All plots of land gain +{% more Rank EXP",
@@ -63,6 +70,7 @@
     "curveHalf": 80
   },
   "Overgrowth Boost": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 204, "x2": 80, "round": ""},
     "index": 7,
     "name": "Overgrowth Boost",
     "description": "Increases chance for Overgrowth by +{%",
@@ -72,6 +80,7 @@
     "curveHalf": 80
   },
   "Production Megaboost": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 170, "x2": 80, "round": ""},
     "index": 8,
     "name": "Production Megaboost",
     "description": "Increases the amount of crops harvested by +{%",
@@ -81,6 +90,7 @@
     "curveHalf": 80
   },
   "Seed of Loot": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 9,
     "name": "Seed of Loot",
     "description": "Increases the Drop Rate of all characters by +{%",
@@ -90,6 +100,7 @@
     "curveHalf": null
   },
   "Evolution Superboost": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 5100, "x2": 80, "round": ""},
     "index": 10,
     "name": "Evolution Superboost",
     "description": "Increases next crop chance by +{% multiplicatively!",
@@ -99,6 +110,7 @@
     "curveHalf": 80
   },
   "Overgrowth Megaboost": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 578, "x2": 80, "round": ""},
     "index": 11,
     "name": "Overgrowth Megaboost",
     "description": "Increases chance for Overgrowth by +{%",
@@ -108,6 +120,7 @@
     "curveHalf": 80
   },
   "Farmtastic Megaboost": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 187, "x2": 80, "round": ""},
     "index": 12,
     "name": "Farmtastic Megaboost",
     "description": "Increases Farming Skill EXP gained by +{%",
@@ -117,6 +130,7 @@
     "curveHalf": 80
   },
   "Soil Exp Superboost": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 884, "x2": 80, "round": ""},
     "index": 13,
     "name": "Soil Exp Superboost",
     "description": "All plots of land gain +{% more Rank EXP",
@@ -126,6 +140,7 @@
     "curveHalf": 80
   },
   "Seed of Damage": {
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 14,
     "name": "Seed of Damage",
     "description": "Gives a +{% Total Damage bonus to all characters",
@@ -135,6 +150,7 @@
     "curveHalf": null
   },
   "Evolution Ultraboost": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 68000, "x2": 80, "round": ""},
     "index": 15,
     "name": "Evolution Ultraboost",
     "description": "Increases next crop chance by +{% multiplicatively!",
@@ -144,6 +160,7 @@
     "curveHalf": 80
   },
   "Farmtastic Superboost": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 374, "x2": 80, "round": ""},
     "index": 16,
     "name": "Farmtastic Superboost",
     "description": "Increases Farming Skill EXP gained by +{%",
@@ -153,6 +170,7 @@
     "curveHalf": 80
   },
   "Production Superboost": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 1020, "x2": 80, "round": ""},
     "index": 17,
     "name": "Production Superboost",
     "description": "Increases the amount of crops harvested by +{%",
@@ -162,6 +180,7 @@
     "curveHalf": 80
   },
   "Overgrowth Superboost": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 2550, "x2": 80, "round": ""},
     "index": 18,
     "name": "Overgrowth Superboost",
     "description": "Increases chance for Overgrowth by +{%",
@@ -171,6 +190,7 @@
     "curveHalf": 80
   },
   "Seed of Stats": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 19,
     "name": "Seed of Stats",
     "description": "Gives a +{% All Stat bonus to your characters",

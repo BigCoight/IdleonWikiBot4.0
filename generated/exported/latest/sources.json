@@ -1,0 +1,1690 @@
+{
+ "AccountWideQuestRepo": {
+  "source": "table",
+  "category": "Npc"
+ },
+ "AchievementRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "ActiveTalentRepo": {
+  "source": "table",
+  "category": "Talents"
+ },
+ "AlchemyBubbleFillFacts": {
+  "source": "code",
+  "category": "Worlds/2"
+ },
+ "AlchemyBubbleRepo": {
+  "source": "table",
+  "category": "Worlds/2"
+ },
+ "AlchemyLevelUpGiftFacts": {
+  "source": "code",
+  "category": "Worlds/2"
+ },
+ "AlchemyLiquidShopCostRepo": {
+  "source": "derived",
+  "category": "Worlds/2"
+ },
+ "AlchemyRulesFacts": {
+  "source": "code",
+  "category": "Worlds/2"
+ },
+ "AlchemyShopRewardFacts": {
+  "source": "code",
+  "category": "Worlds/2"
+ },
+ "AlchemySigilRepo": {
+  "source": "table",
+  "category": "Worlds/2"
+ },
+ "AlchemyVialLevelRepo": {
+  "source": "table",
+  "category": "Worlds/2"
+ },
+ "AlchemyVialRepo": {
+  "source": "table",
+  "category": "Worlds/2"
+ },
+ "AmpDebuffFacts": {
+  "source": "code",
+  "category": "Worlds/5/Hole"
+ },
+ "AnvilPointCostFacts": {
+  "source": "code",
+  "category": "Worlds/1"
+ },
+ "AnvilProductionRepo": {
+  "source": "table",
+  "category": "Item"
+ },
+ "AnvilRecipeRepo": {
+  "source": "derived",
+  "category": "Item"
+ },
+ "AnvilRecipeSourceRepo": {
+  "source": "derived",
+  "category": "Items"
+ },
+ "ArcadeBonusCostRepo": {
+  "source": "derived",
+  "category": "Arcade"
+ },
+ "ArcadeBonusRepo": {
+  "source": "table",
+  "category": "Arcade"
+ },
+ "ArcadeGrantFacts": {
+  "source": "code",
+  "category": "Arcade"
+ },
+ "ArcadeOddsRepo": {
+  "source": "derived",
+  "category": "Arcade"
+ },
+ "ArcadeRewardRepo": {
+  "source": "table",
+  "category": "Arcade"
+ },
+ "ArcaneCrystalStepFacts": {
+  "source": "code",
+  "category": "Misc"
+ },
+ "ArmoryFillsFacts": {
+  "source": "code",
+  "category": "Worlds/7"
+ },
+ "ArmoryUpgradeRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "AssetRepo": {
+  "source": "derived",
+  "category": "Misc"
+ },
+ "AtomColliderRepo": {
+  "source": "table",
+  "category": "Worlds/3"
+ },
+ "AtomRulesFacts": {
+  "source": "code",
+  "category": "Worlds/3"
+ },
+ "BallotBonusRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "BasicCogBodyFacts": {
+  "source": "code",
+  "category": "Worlds/3"
+ },
+ "BasicCogTierRepo": {
+  "source": "derived",
+  "category": "Worlds/3"
+ },
+ "BeanstalkFoodRepo": {
+  "source": "derived",
+  "category": "Worlds/6"
+ },
+ "BehaviourRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "BellActionRepo": {
+  "source": "hand",
+  "category": "Worlds/5/Hole"
+ },
+ "BellBonusRepo": {
+  "source": "table",
+  "category": "Worlds/5/Hole"
+ },
+ "BellMethodRepo": {
+  "source": "table",
+  "category": "Worlds/5/Hole"
+ },
+ "BigFishBonusRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "BirthdayCardRepo": {
+  "source": "derived",
+  "category": "Item"
+ },
+ "BogLogGuessRepo": {
+  "source": "derived",
+  "category": "Worlds/5"
+ },
+ "BolaiaStudyRepo": {
+  "source": "table",
+  "category": "Worlds/5/Hole"
+ },
+ "BoostCogTierRepo": {
+  "source": "derived",
+  "category": "Worlds/3"
+ },
+ "BossDetailRepo": {
+  "source": "table",
+  "category": "Enemies"
+ },
+ "BossRulesFacts": {
+  "source": "code",
+  "category": "Enemies"
+ },
+ "BraveryEnemyRepo": {
+  "source": "table",
+  "category": "Worlds/5/Hole"
+ },
+ "BraveryLineRepo": {
+  "source": "table",
+  "category": "Worlds/5/Hole"
+ },
+ "BraveryOverflowNameFacts": {
+  "source": "code",
+  "category": "Worlds/5/Hole"
+ },
+ "BreedingArenaBonusRepo": {
+  "source": "derived",
+  "category": "Worlds/4"
+ },
+ "BreedingEggRarityFacts": {
+  "source": "code",
+  "category": "Worlds/4"
+ },
+ "BreedingGeneRepo": {
+  "source": "table",
+  "category": "Worlds/4"
+ },
+ "BreedingHeartFacts": {
+  "source": "code",
+  "category": "Worlds/4"
+ },
+ "BreedingInfiniteTerritoryRepo": {
+  "source": "derived",
+  "category": "Worlds/4"
+ },
+ "BreedingPetRepo": {
+  "source": "derived",
+  "category": "Worlds/4"
+ },
+ "BreedingPetStatRepo": {
+  "source": "table",
+  "category": "Worlds/4"
+ },
+ "BreedingShinyLevelFacts": {
+  "source": "code",
+  "category": "Worlds/4"
+ },
+ "BreedingTerritoryFightRepo": {
+  "source": "table",
+  "category": "Worlds/4"
+ },
+ "BreedingUpgradeEffectFacts": {
+  "source": "code",
+  "category": "Worlds/4"
+ },
+ "BreedingUpgradeRepo": {
+  "source": "table",
+  "category": "Worlds/4"
+ },
+ "BribeRepo": {
+  "source": "table",
+  "category": "Worlds/1"
+ },
+ "BubbaBonusRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "BubbaCharismaRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "BubbaFillsRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "BubbaGiftRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "BubbaMegafleshRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "BubbaUpgradeRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "ButtonBonusFacts": {
+  "source": "code",
+  "category": "Worlds/7"
+ },
+ "ButtonPressRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "ButtonTaskRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "CardBonusRepo": {
+  "source": "table",
+  "category": "Misc/BonusMap"
+ },
+ "CardDropChanceRepo": {
+  "source": "derived",
+  "category": "Item"
+ },
+ "CardPackCardRepo": {
+  "source": "derived",
+  "category": "Cards"
+ },
+ "CardPackFacts": {
+  "source": "code",
+  "category": "Cards"
+ },
+ "CardRepo": {
+  "source": "table",
+  "category": "Cards"
+ },
+ "CardSetBonusRepo": {
+  "source": "table",
+  "category": "Misc/BonusMap"
+ },
+ "CardSetRepo": {
+  "source": "table",
+  "category": "Cards"
+ },
+ "CarryCapacityRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "CharacterSlotRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "ClamworksClassExpFacts": {
+  "source": "code",
+  "category": "Worlds/7"
+ },
+ "ClamworksPromotionRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "ClamworksUpgradeRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "ClassDropsFacts": {
+  "source": "code",
+  "category": "Enemies"
+ },
+ "ColosseumChestRepo": {
+  "source": "derived",
+  "category": "Misc"
+ },
+ "ColosseumRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "CompanionBundleRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "CompanionFoodFacts": {
+  "source": "code",
+  "category": "Misc"
+ },
+ "CompanionLegacyOddsFacts": {
+  "source": "code",
+  "category": "Misc"
+ },
+ "CompanionOddsFacts": {
+  "source": "code",
+  "category": "Misc"
+ },
+ "CompanionPoolRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "CompanionRepo": {
+  "source": "derived",
+  "category": "Misc"
+ },
+ "CompassRulesRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "CompassTitanRepo": {
+  "source": "table",
+  "category": "Enemies"
+ },
+ "CompassUpgradeFillRepo": {
+  "source": "derived",
+  "category": "Misc"
+ },
+ "CompassUpgradeRepo": {
+  "source": "derived",
+  "category": "Misc"
+ },
+ "ConstructionBuildingRepo": {
+  "source": "table",
+  "category": "Worlds/3"
+ },
+ "ConstructionCogBoostAreaRepo": {
+  "source": "derived",
+  "category": "Worlds/3"
+ },
+ "ConstructionFlagRequirementRepo": {
+  "source": "table",
+  "category": "Worlds/3"
+ },
+ "ConstructionFlagSlotRepo": {
+  "source": "derived",
+  "category": "Worlds/3"
+ },
+ "ConstructionRulesRepo": {
+  "source": "table",
+  "category": "Worlds/3"
+ },
+ "ConstructionShrineRepo": {
+  "source": "table",
+  "category": "Worlds/3"
+ },
+ "CookingKitchenFacts": {
+  "source": "code",
+  "category": "Worlds/4"
+ },
+ "CookingMealLevelCostRepo": {
+  "source": "derived",
+  "category": "Worlds/4"
+ },
+ "CookingMealRepo": {
+  "source": "table",
+  "category": "Worlds/4"
+ },
+ "CookingRecipeRepo": {
+  "source": "derived",
+  "category": "Worlds/4"
+ },
+ "CookingRibbonRepo": {
+  "source": "derived",
+  "category": "Worlds/4"
+ },
+ "CookingRulesRepo": {
+  "source": "table",
+  "category": "Worlds/4"
+ },
+ "CookingSpiceRepo": {
+  "source": "derived",
+  "category": "Worlds/4"
+ },
+ "CoralKidUpgradeRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "CoralReefFillFacts": {
+  "source": "code",
+  "category": "Worlds/7"
+ },
+ "CoralReefFishRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "CoralReefUpgradeRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "CoralRulesFacts": {
+  "source": "code",
+  "category": "Worlds/7"
+ },
+ "CosmoUpgradeRepo": {
+  "source": "table",
+  "category": "Worlds/5/Hole"
+ },
+ "CoveUpgradeRepo": {
+  "source": "derived",
+  "category": "Worlds/5/Hole"
+ },
+ "CrossoverRewardFacts": {
+  "source": "code",
+  "category": "Events"
+ },
+ "DailyDigFacts": {
+  "source": "code",
+  "category": "Events"
+ },
+ "DancingCoralUpgradeRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "DartsRingFacts": {
+  "source": "code",
+  "category": "Misc"
+ },
+ "DartsStreakFacts": {
+  "source": "code",
+  "category": "Misc"
+ },
+ "DartsWindFacts": {
+  "source": "code",
+  "category": "Misc"
+ },
+ "DeathNoteMonsterRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "DenAmplifierRepo": {
+  "source": "table",
+  "category": "Worlds/5/Hole"
+ },
+ "DetDropsRepo": {
+  "source": "derived",
+  "category": "Item"
+ },
+ "DialogueLineRepo": {
+  "source": "derived",
+  "category": "Misc"
+ },
+ "DisplayNameRepo": {
+  "source": "derived",
+  "category": "Misc"
+ },
+ "DivinityGodRepo": {
+  "source": "derived",
+  "category": "Worlds/5"
+ },
+ "DivinityOfferingCostRepo": {
+  "source": "derived",
+  "category": "Worlds/5"
+ },
+ "DivinityStyleRepo": {
+  "source": "derived",
+  "category": "Worlds/5"
+ },
+ "DropCountFacts": {
+  "source": "code",
+  "category": "Misc"
+ },
+ "DropTableRepo": {
+  "source": "table",
+  "category": "Enemies"
+ },
+ "DropTableSourceRepo": {
+  "source": "derived",
+  "category": "Enemies"
+ },
+ "DungeonEnemyRepo": {
+  "source": "table",
+  "category": "Dungeon"
+ },
+ "DungeonEnhancementRepo": {
+  "source": "table",
+  "category": "Dungeon"
+ },
+ "DungeonFlurboShopRepo": {
+  "source": "table",
+  "category": "Dungeon"
+ },
+ "DungeonItemRepo": {
+  "source": "derived",
+  "category": "Dungeon"
+ },
+ "DungeonJobRepo": {
+  "source": "table",
+  "category": "Dungeon"
+ },
+ "DungeonKeychainBonusRepo": {
+  "source": "table",
+  "category": "Dungeon"
+ },
+ "DungeonKillFacts": {
+  "source": "code",
+  "category": "Dungeon"
+ },
+ "DungeonPartyDropFacts": {
+  "source": "code",
+  "category": "Dungeon"
+ },
+ "DungeonPassiveRepo": {
+  "source": "derived",
+  "category": "Dungeon"
+ },
+ "DungeonRankFacts": {
+  "source": "code",
+  "category": "Dungeons"
+ },
+ "DungeonRoomRepo": {
+  "source": "table",
+  "category": "Dungeon"
+ },
+ "DungeonRulesRepo": {
+  "source": "table",
+  "category": "Dungeon"
+ },
+ "DungeonTraitRepo": {
+  "source": "table",
+  "category": "Dungeon"
+ },
+ "EmperorBonusRepo": {
+  "source": "table",
+  "category": "Worlds/6"
+ },
+ "EnemyNavRepo": {
+  "source": "derived",
+  "category": "Enemies"
+ },
+ "EnemyRepo": {
+  "source": "derived",
+  "category": "Enemies"
+ },
+ "EnemyRulesFacts": {
+  "source": "code",
+  "category": "Enemies"
+ },
+ "EquinoxBarFacts": {
+  "source": "code",
+  "category": "Misc/Equinox"
+ },
+ "EquinoxChallengeRepo": {
+  "source": "table",
+  "category": "Misc/Equinox"
+ },
+ "EquinoxUpgradeRepo": {
+  "source": "table",
+  "category": "Misc/Equinox"
+ },
+ "EquipmentSetMemberRepo": {
+  "source": "table",
+  "category": "Item"
+ },
+ "EquipmentSetRepo": {
+  "source": "derived",
+  "category": "Misc"
+ },
+ "EtcBonusRepo": {
+  "source": "table",
+  "category": "Misc/BonusMap"
+ },
+ "EventBoxDropRepo": {
+  "source": "derived",
+  "category": "Events"
+ },
+ "EventBoxFacts": {
+  "source": "code",
+  "category": "Events"
+ },
+ "EventBoxTableRepo": {
+  "source": "derived",
+  "category": "Events"
+ },
+ "EventMinigamePrizeFacts": {
+  "source": "code",
+  "category": "Events"
+ },
+ "EventShopHistoryRepo": {
+  "source": "derived",
+  "category": "Events"
+ },
+ "EventShopLineupRepo": {
+  "source": "derived",
+  "category": "Events"
+ },
+ "EventShopUpgradeRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "ExoticMarketUpgradeRepo": {
+  "source": "table",
+  "category": "Worlds/6"
+ },
+ "FamilyBonusBreakpointRepo": {
+  "source": "derived",
+  "category": "Misc"
+ },
+ "FarmingCropRepo": {
+  "source": "derived",
+  "category": "Worlds/6"
+ },
+ "FarmingCropScientistRepo": {
+  "source": "table",
+  "category": "Worlds/6"
+ },
+ "FarmingEventStickerRepo": {
+  "source": "derived",
+  "category": "Worlds/6"
+ },
+ "FarmingLandRankUpgradeRepo": {
+  "source": "derived",
+  "category": "Worlds/6"
+ },
+ "FarmingMarketUpgradeRepo": {
+  "source": "table",
+  "category": "Worlds/6"
+ },
+ "FarmingSeedRepo": {
+  "source": "table",
+  "category": "Worlds/6"
+ },
+ "FarmingStickerRepo": {
+  "source": "derived",
+  "category": "Worlds/6"
+ },
+ "FishingPoolRepo": {
+  "source": "table",
+  "category": "Worlds/2"
+ },
+ "FishingToolkitRepo": {
+  "source": "table",
+  "category": "Item"
+ },
+ "FontGlyphRepo": {
+  "source": "derived",
+  "category": "Misc"
+ },
+ "ForgeCardDropRepo": {
+  "source": "derived",
+  "category": "Worlds/1"
+ },
+ "ForgeOilRepo": {
+  "source": "table",
+  "category": "Worlds/1"
+ },
+ "ForgeOreRepo": {
+  "source": "table",
+  "category": "Worlds/1"
+ },
+ "ForgeUpgradeRepo": {
+  "source": "derived",
+  "category": "Worlds/1"
+ },
+ "FountainUpgradeFillRepo": {
+  "source": "derived",
+  "category": "Worlds/5/Hole"
+ },
+ "FountainUpgradeRepo": {
+  "source": "table",
+  "category": "Worlds/5/Hole"
+ },
+ "FrogCauldronStageFacts": {
+  "source": "code",
+  "category": "Dungeon"
+ },
+ "FrogChopSummonFacts": {
+  "source": "code",
+  "category": "Dungeon"
+ },
+ "FrogPartFacts": {
+  "source": "code",
+  "category": "Dungeon"
+ },
+ "GallerySlotGradeFacts": {
+  "source": "code",
+  "category": "Worlds/7"
+ },
+ "GambitBonusRepo": {
+  "source": "table",
+  "category": "Worlds/5/Hole"
+ },
+ "GameAttributeRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "GameClassRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "GamingBoxRepo": {
+  "source": "table",
+  "category": "Worlds/5"
+ },
+ "GamingFertilizerRepo": {
+  "source": "derived",
+  "category": "Worlds/5"
+ },
+ "GamingImportRepo": {
+  "source": "derived",
+  "category": "Worlds/5"
+ },
+ "GamingMutationRepo": {
+  "source": "derived",
+  "category": "Worlds/5"
+ },
+ "GamingPalettePlaceRepo": {
+  "source": "derived",
+  "category": "Worlds/5"
+ },
+ "GamingPaletteRepo": {
+  "source": "derived",
+  "category": "Worlds/5"
+ },
+ "GamingPaletteRuleFacts": {
+  "source": "code",
+  "category": "Worlds/5"
+ },
+ "GamingPaletteTipRepo": {
+  "source": "table",
+  "category": "Worlds/5"
+ },
+ "GamingSeashellRankFacts": {
+  "source": "code",
+  "category": "Worlds/5"
+ },
+ "GamingSnailRankFacts": {
+  "source": "code",
+  "category": "Worlds/5"
+ },
+ "GamingSuperbitPlaceRepo": {
+  "source": "derived",
+  "category": "Worlds/5"
+ },
+ "GamingSuperbitRepo": {
+  "source": "table",
+  "category": "Worlds/5"
+ },
+ "GamingUpgradeRepo": {
+  "source": "table",
+  "category": "Worlds/5"
+ },
+ "GemShopItemRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "GiantMonsterChanceRepo": {
+  "source": "derived",
+  "category": "Misc"
+ },
+ "GrimoireUpgradeRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "GuildBonusRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "GuildBonusScreenRepo": {
+  "source": "derived",
+  "category": "Misc"
+ },
+ "GuildGiftboxFacts": {
+  "source": "code",
+  "category": "Worlds/3"
+ },
+ "GuildIconRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "GuildTaskRepo": {
+  "source": "table",
+  "category": "Worlds/3"
+ },
+ "HarpNoteRepo": {
+  "source": "hand",
+  "category": "Worlds/5/Hole"
+ },
+ "HarpStringRepo": {
+  "source": "table",
+  "category": "Worlds/5/Hole"
+ },
+ "HoleBuildingRepo": {
+  "source": "table",
+  "category": "Worlds/5/Hole"
+ },
+ "HoleMeasurementRepo": {
+  "source": "table",
+  "category": "Worlds/5/Hole"
+ },
+ "HoleRulesRepo": {
+  "source": "table",
+  "category": "Worlds/5/Hole"
+ },
+ "IslandExpeditionFacts": {
+  "source": "code",
+  "category": "Worlds/2"
+ },
+ "ItemCodeGrantRepo": {
+  "source": "derived",
+  "category": "Item"
+ },
+ "ItemCouponRepo": {
+  "source": "derived",
+  "category": "Item"
+ },
+ "ItemDetailRepo": {
+  "source": "table",
+  "category": "Item"
+ },
+ "ItemEquipNoteRepo": {
+  "source": "table",
+  "category": "Item"
+ },
+ "ItemRepo": {
+  "source": "derived",
+  "category": "Item"
+ },
+ "ItemSourceRepo": {
+  "source": "derived",
+  "category": "Item/Sources"
+ },
+ "ItemUsageRepo": {
+  "source": "derived",
+  "category": "Item"
+ },
+ "ItemUseOutcomeRepo": {
+  "source": "derived",
+  "category": "Events"
+ },
+ "JadeEmporiumOrderRepo": {
+  "source": "derived",
+  "category": "Worlds/6"
+ },
+ "JadeEmporiumRulesRepo": {
+  "source": "table",
+  "category": "Worlds/6"
+ },
+ "JadeEmporiumUpgradeRepo": {
+  "source": "table",
+  "category": "Worlds/6"
+ },
+ "JarCollectiblePageRepo": {
+  "source": "derived",
+  "category": "Worlds/5/Hole"
+ },
+ "JarCollectibleRepo": {
+  "source": "table",
+  "category": "Worlds/5/Hole"
+ },
+ "JarTypeRepo": {
+  "source": "table",
+  "category": "Worlds/5/Hole"
+ },
+ "JellyCellRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "JellyFeverFacts": {
+  "source": "code",
+  "category": "Worlds/7"
+ },
+ "JellyObstructionRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "JellyRulesFacts": {
+  "source": "code",
+  "category": "Worlds/7"
+ },
+ "JellyUpgradeFillRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "JellyUpgradeRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "JewelCogTierFacts": {
+  "source": "code",
+  "category": "Worlds/3"
+ },
+ "JewelRulesFacts": {
+  "source": "code",
+  "category": "Worlds/4"
+ },
+ "JusticeCaseRepo": {
+  "source": "table",
+  "category": "Worlds/5/Hole"
+ },
+ "JusticeEndingFacts": {
+  "source": "code",
+  "category": "Worlds/5/Hole"
+ },
+ "KillroyPrimeFacts": {
+  "source": "code",
+  "category": "Misc"
+ },
+ "KillroyRoomUpgradeFacts": {
+  "source": "code",
+  "category": "Misc"
+ },
+ "KillroySkullShopRepo": {
+  "source": "derived",
+  "category": "Misc"
+ },
+ "LabBoardFacts": {
+  "source": "code",
+  "category": "Worlds/4"
+ },
+ "LabBoardSpotRepo": {
+  "source": "derived",
+  "category": "Worlds/4"
+ },
+ "LabBonusRepo": {
+  "source": "table",
+  "category": "Worlds/4"
+ },
+ "LabChipRepo": {
+  "source": "table",
+  "category": "Worlds/4"
+ },
+ "LabJewelRepo": {
+  "source": "table",
+  "category": "Worlds/4"
+ },
+ "LampWishCostFacts": {
+  "source": "code",
+  "category": "Worlds/5/Hole"
+ },
+ "LampWishRepo": {
+  "source": "table",
+  "category": "Worlds/5/Hole"
+ },
+ "LegendTalentFillRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "LegendTalentRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "LimitedSpecialsHistoryRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "MainQuestRepo": {
+  "source": "table",
+  "category": "Npc"
+ },
+ "MapExitRepo": {
+  "source": "derived",
+  "category": "Misc"
+ },
+ "MapLayoutRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "MapNameRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "MapPortalRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "MapRepo": {
+  "source": "derived",
+  "category": "Misc"
+ },
+ "MapSceneRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "MasterClassTaskFacts": {
+  "source": "code",
+  "category": "Misc"
+ },
+ "MegaRewardFacts": {
+  "source": "code",
+  "category": "Worlds/7"
+ },
+ "MeritocracyBonusRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "MineheadGlimboTradeRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "MineheadOpponentFightRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "MineheadOpponentRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "MineheadRulesRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "MineheadUpgradeFillRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "MineheadUpgradeRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "MinigameUpgradeFacts": {
+  "source": "code",
+  "category": "Misc"
+ },
+ "MonsterDropRepo": {
+  "source": "derived",
+  "category": "Enemies"
+ },
+ "MonsterMapRepo": {
+  "source": "derived",
+  "category": "Enemies"
+ },
+ "MonsterRepo": {
+  "source": "table",
+  "category": "Enemies"
+ },
+ "MonumentRepo": {
+  "source": "derived",
+  "category": "Worlds/5/Hole"
+ },
+ "MonumentRewardRepo": {
+  "source": "table",
+  "category": "Worlds/5/Hole"
+ },
+ "MonumentRewardWaveFacts": {
+  "source": "code",
+  "category": "Worlds/5/Hole"
+ },
+ "MonumentUnlockRepo": {
+  "source": "table",
+  "category": "Worlds/5/Hole"
+ },
+ "MsaBonusFacts": {
+  "source": "code",
+  "category": "Worlds/5"
+ },
+ "NametagDepositFacts": {
+  "source": "code",
+  "category": "Worlds/7"
+ },
+ "NpcHeadRepo": {
+  "source": "derived",
+  "category": "Npc"
+ },
+ "NpcRepo": {
+  "source": "derived",
+  "category": "Npc"
+ },
+ "ObolRarityRepo": {
+  "source": "table",
+  "category": "Item"
+ },
+ "ObolRerollStepFacts": {
+  "source": "code",
+  "category": "Misc"
+ },
+ "ObolRuleRepo": {
+  "source": "derived",
+  "category": "Misc"
+ },
+ "ObolShapeRepo": {
+  "source": "table",
+  "category": "Item"
+ },
+ "ObolSlotRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "ObolStackRepo": {
+  "source": "derived",
+  "category": "Item"
+ },
+ "OccurrenceRepo": {
+  "source": "table",
+  "category": "Worlds/5"
+ },
+ "OrbletGlorificationRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "OrbletMarketPriceRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "OrbletMarketUpgradeRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "OrionBonusRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "OrionFeatherRepo": {
+  "source": "table",
+  "category": "Worlds/1"
+ },
+ "OrionFillsFacts": {
+  "source": "code",
+  "category": "Worlds/7"
+ },
+ "OrionUpgradeRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "OutpostCommandRankFacts": {
+  "source": "code",
+  "category": "Worlds/7"
+ },
+ "PenPalsBonusRepo": {
+  "source": "derived",
+  "category": "Worlds/3"
+ },
+ "PoppyBonusRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "PoppyUpgradeRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "PostOfficeBoxCapRepo": {
+  "source": "derived",
+  "category": "Worlds/2"
+ },
+ "PostOfficeBoxUpgradeRepo": {
+  "source": "table",
+  "category": "Worlds/2"
+ },
+ "PostOfficeOrderRepo": {
+  "source": "table",
+  "category": "Worlds/2"
+ },
+ "PostOfficeRewardRepo": {
+  "source": "derived",
+  "category": "Worlds/2"
+ },
+ "PostOfficeStreakFacts": {
+  "source": "code",
+  "category": "Worlds/2"
+ },
+ "QuestNameRepo": {
+  "source": "table",
+  "category": "Npc"
+ },
+ "RandoListRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "RandoListo2Repo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "RandomEventRewardRepo": {
+  "source": "derived",
+  "category": "Misc"
+ },
+ "RandomEventRulesRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "RefineryCostRepo": {
+  "source": "table",
+  "category": "Worlds/3"
+ },
+ "RefineryRulesRepo": {
+  "source": "table",
+  "category": "Worlds/3"
+ },
+ "RefinerySaltRankRepo": {
+  "source": "derived",
+  "category": "Worlds/3"
+ },
+ "RefineryUnlockFacts": {
+  "source": "code",
+  "category": "Worlds/3"
+ },
+ "ResearchGridBonusRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "ResearchGridFillsFacts": {
+  "source": "code",
+  "category": "Worlds/7"
+ },
+ "ResearchLensFillRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "ResearchMagnifierRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "ResearchPostyNoteRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "ResearchShapeRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "RiftBonusDetailRepo": {
+  "source": "derived",
+  "category": "Worlds/4"
+ },
+ "RiftBonusRepo": {
+  "source": "table",
+  "category": "Worlds/4"
+ },
+ "RiftConstructMasteryFacts": {
+  "source": "code",
+  "category": "Worlds/4"
+ },
+ "RiftLevelRepo": {
+  "source": "derived",
+  "category": "Worlds/4"
+ },
+ "RiftMonsterRepo": {
+  "source": "table",
+  "category": "Worlds/4"
+ },
+ "RiftSkillMasteryFacts": {
+  "source": "code",
+  "category": "Worlds/4"
+ },
+ "RiftTaskRepo": {
+  "source": "table",
+  "category": "Worlds/4"
+ },
+ "RoyalOutpostRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "RoyalResourceRepo": {
+  "source": "table",
+  "category": "Worlds/6"
+ },
+ "RoyalStatueRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "RunningEventFacts": {
+  "source": "code",
+  "category": "Events"
+ },
+ "SailingArtifactRepo": {
+  "source": "table",
+  "category": "Worlds/5"
+ },
+ "SailingCaptainBonusRepo": {
+  "source": "table",
+  "category": "Worlds/5"
+ },
+ "SailingChestTierFacts": {
+  "source": "code",
+  "category": "Worlds/5"
+ },
+ "SailingIslandRepo": {
+  "source": "table",
+  "category": "Worlds/5"
+ },
+ "SailingShipFrameFacts": {
+  "source": "code",
+  "category": "Worlds/5"
+ },
+ "SailingSlotCostFacts": {
+  "source": "code",
+  "category": "Worlds/5"
+ },
+ "SaltLickRepo": {
+  "source": "table",
+  "category": "Worlds/3"
+ },
+ "SceneMonsterRepo": {
+  "source": "derived",
+  "category": "Misc"
+ },
+ "ScenePictureRepo": {
+  "source": "derived",
+  "category": "Misc"
+ },
+ "ServerVarRepo": {
+  "source": "server",
+  "category": "Server"
+ },
+ "ShimmerChallengeFacts": {
+  "source": "code",
+  "category": "Worlds/2"
+ },
+ "SkillRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "SkillingNodeRepo": {
+  "source": "derived",
+  "category": "Worlds/1"
+ },
+ "SlabItemOrderRepo": {
+  "source": "table",
+  "category": "Worlds/5"
+ },
+ "SlabRulesRepo": {
+  "source": "table",
+  "category": "Worlds/5"
+ },
+ "SneakingFloorRepo": {
+  "source": "derived",
+  "category": "Worlds/6"
+ },
+ "SneakingItemRepo": {
+  "source": "derived",
+  "category": "Worlds/6"
+ },
+ "SneakingMasteryLootRepo": {
+  "source": "derived",
+  "category": "Worlds/6"
+ },
+ "SneakingMasteryRepo": {
+  "source": "derived",
+  "category": "Worlds/6"
+ },
+ "SneakingMasteryScalingFacts": {
+  "source": "code",
+  "category": "Worlds/6"
+ },
+ "SneakingRulesFacts": {
+  "source": "code",
+  "category": "Worlds/6"
+ },
+ "SneakingTwinRepo": {
+  "source": "table",
+  "category": "Worlds/6"
+ },
+ "SneakingUpgradeRepo": {
+  "source": "derived",
+  "category": "Worlds/6"
+ },
+ "SpecificItemRepo": {
+  "source": "derived",
+  "category": "Item"
+ },
+ "SpelunkingAmberRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "SpelunkingAutoModeRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "SpelunkingChapterRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "SpelunkingDiscoveryRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "SpelunkingElixirRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "SpelunkingHaulRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "SpelunkingPageReadFacts": {
+  "source": "code",
+  "category": "Worlds/7"
+ },
+ "SpelunkingRulesRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "SpelunkingToolRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "SpelunkingTunnelRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "SpelunkingUpgradeRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "StampBonusIndexRepo": {
+  "source": "table",
+  "category": "Item"
+ },
+ "StampDescriptionRepo": {
+  "source": "table",
+  "category": "Item"
+ },
+ "StarChartConstellationRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "StarSignRepo": {
+  "source": "derived",
+  "category": "Misc"
+ },
+ "StatBonusRepo": {
+  "source": "derived",
+  "category": "Misc"
+ },
+ "StatueFlairRepo": {
+  "source": "derived",
+  "category": "Item"
+ },
+ "StatueRepo": {
+  "source": "table",
+  "category": "Item"
+ },
+ "SteamAchievementRepo": {
+  "source": "derived",
+  "category": "Misc"
+ },
+ "SteamAchievementRewardRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "StorageOrderRepo": {
+  "source": "table",
+  "category": "Item"
+ },
+ "SummoningBattleRepo": {
+  "source": "table",
+  "category": "Worlds/6"
+ },
+ "SummoningEndlessRoundRepo": {
+  "source": "table",
+  "category": "Worlds/6"
+ },
+ "SummoningStoneRepo": {
+  "source": "derived",
+  "category": "Worlds/6"
+ },
+ "SummoningUnitRepo": {
+  "source": "table",
+  "category": "Worlds/6"
+ },
+ "SummoningUpgradeRepo": {
+  "source": "derived",
+  "category": "Worlds/6"
+ },
+ "SummoningWinBonusRepo": {
+  "source": "table",
+  "category": "Worlds/6"
+ },
+ "SushiKnowledgeBonusRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "SushiRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "SushiStationUpgradeRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "SushiUpgradeFillsRepo": {
+  "source": "derived",
+  "category": "Worlds/7"
+ },
+ "TalentBookRepo": {
+  "source": "derived",
+  "category": "Talents"
+ },
+ "TalentDetailRepo": {
+  "source": "table",
+  "category": "Talents"
+ },
+ "TalentEnhancementRepo": {
+  "source": "table",
+  "category": "Talents"
+ },
+ "TalentLibraryVipRepo": {
+  "source": "derived",
+  "category": "Misc"
+ },
+ "TalentRepo": {
+  "source": "derived",
+  "category": "Talents"
+ },
+ "TalentTreeRepo": {
+  "source": "derived",
+  "category": "Talents"
+ },
+ "TaskRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "TaskShopUpgradeRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "TaskUnlockRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "TempestDropsFacts": {
+  "source": "code",
+  "category": "Misc"
+ },
+ "TesseractRulesRepo": {
+  "source": "derived",
+  "category": "Misc"
+ },
+ "TesseractUpgradeRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "TextMarkReadoutRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "TimelySourceRepo": {
+  "source": "derived",
+  "category": "Item/Sources"
+ },
+ "TinyCogBonusFacts": {
+  "source": "code",
+  "category": "Worlds/3"
+ },
+ "TinyCogRollFacts": {
+  "source": "code",
+  "category": "Worlds/3"
+ },
+ "TomeBonusRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "TomeEpilogueBonusRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "TomeLineRepo": {
+  "source": "table",
+  "category": "Misc"
+ },
+ "TomeRulesFacts": {
+  "source": "code",
+  "category": "Misc"
+ },
+ "TrappingCritterRepo": {
+  "source": "table",
+  "category": "Item"
+ },
+ "TrappingTrapBoxRepo": {
+  "source": "table",
+  "category": "Item"
+ },
+ "VaultUpgradeRepo": {
+  "source": "derived",
+  "category": "Misc"
+ },
+ "VendorRepo": {
+  "source": "table",
+  "category": "Item"
+ },
+ "WeeklyBossActionRepo": {
+  "source": "table",
+  "category": "Misc/WeeklyBoss"
+ },
+ "WeeklyBossRepo": {
+  "source": "derived",
+  "category": "Misc/WeeklyBoss"
+ },
+ "WeeklyBossShopRepo": {
+  "source": "table",
+  "category": "Misc/WeeklyBoss"
+ },
+ "WeeklyShopPickFacts": {
+  "source": "code",
+  "category": "Misc/WeeklyBoss"
+ },
+ "WeeklyTaskRepo": {
+  "source": "table",
+  "category": "Misc/WeeklyTask"
+ },
+ "WeeklyTrophiesFacts": {
+  "source": "code",
+  "category": "Misc/WeeklyBoss"
+ },
+ "WellSedimentRepo": {
+  "source": "table",
+  "category": "Worlds/5/Hole"
+ },
+ "WindwalkerRulesFacts": {
+  "source": "code",
+  "category": "Misc"
+ },
+ "WorshipEnemyRepo": {
+  "source": "derived",
+  "category": "Worlds/3"
+ },
+ "WorshipPrayerRepo": {
+  "source": "table",
+  "category": "Worlds/3"
+ },
+ "WorshipRulesRepo": {
+  "source": "table",
+  "category": "Worlds/3"
+ },
+ "WorshipScreenFacts": {
+  "source": "code",
+  "category": "Worlds/3"
+ },
+ "WorshipTotemRepo": {
+  "source": "table",
+  "category": "Worlds/3"
+ },
+ "WorshipTowerTraitRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ },
+ "WorshipTrialRepo": {
+  "source": "derived",
+  "category": "Worlds/3"
+ },
+ "WorshipWaveRepo": {
+  "source": "table",
+  "category": "Worlds/3"
+ },
+ "ZenithMarketCostFacts": {
+  "source": "code",
+  "category": "Worlds/7"
+ },
+ "ZenithMarketUpgradeRepo": {
+  "source": "table",
+  "category": "Worlds/7"
+ }
+}

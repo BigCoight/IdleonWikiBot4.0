@@ -1,5 +1,6 @@
 {
   "Wraith Damage": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wraith Damage",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -13,6 +14,7 @@
     "unreadColumn8": 0
   },
   "Wraith Accuracy": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wraith Accuracy",
     "baseCost": 8,
     "costScaling": 1.04,
@@ -26,6 +28,7 @@
     "unreadColumn8": 0
   },
   "Wraith Defence": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wraith Defence",
     "baseCost": 9,
     "costScaling": 1.1,
@@ -39,6 +42,7 @@
     "unreadColumn8": 0
   },
   "Wraith Health": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wraith Health",
     "baseCost": 10,
     "costScaling": 1.07,
@@ -52,6 +56,7 @@
     "unreadColumn8": 0
   },
   "Ribbon Shelf": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Ribbon Shelf",
     "baseCost": 1000,
     "costScaling": 1.3,
@@ -65,6 +70,7 @@
     "unreadColumn8": 0
   },
   "Ribbon Winning": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Ribbon Winning",
     "baseCost": 50,
     "costScaling": 1.6,
@@ -78,6 +84,7 @@
     "unreadColumn8": 0
   },
   "Wraith Damage II": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wraith Damage II",
     "baseCost": 25,
     "costScaling": 1.11,
@@ -91,6 +98,7 @@
     "unreadColumn8": 0
   },
   "Wraith of all Trades": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wraith of all Trades",
     "baseCost": 50,
     "costScaling": 1.18,
@@ -104,6 +112,7 @@
     "unreadColumn8": 0
   },
   "Wraith Destruction": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wraith Destruction",
     "baseCost": 70,
     "costScaling": 1.15,
@@ -117,6 +126,7 @@
     "unreadColumn8": 0
   },
   "Land Rank Database Maxim": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Land Rank Database Maxim",
     "baseCost": 100,
     "costScaling": 10,
@@ -130,6 +140,7 @@
     "unreadColumn8": 0
   },
   "Wraith Crits": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wraith Crits",
     "baseCost": 150,
     "costScaling": 1.25,
@@ -143,6 +154,7 @@
     "unreadColumn8": 0
   },
   "Pure Opals": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Pure Opals",
     "baseCost": 1500,
     "costScaling": 1.8,
@@ -156,6 +168,7 @@
     "unreadColumn8": 0
   },
   "Wraith Accuracy II": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wraith Accuracy II",
     "baseCost": 200,
     "costScaling": 1.06,
@@ -169,6 +182,7 @@
     "unreadColumn8": 0
   },
   "Knockout! (#)": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Knockout! (#)",
     "baseCost": 450,
     "costScaling": 1.45,
@@ -182,6 +196,7 @@
     "unreadColumn8": 0
   },
   "Sacrifice of Harvest": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Sacrifice of Harvest",
     "baseCost": 300,
     "costScaling": 1.04,
@@ -195,6 +210,7 @@
     "unreadColumn8": 0
   },
   "Wraith Defence II": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wraith Defence II",
     "baseCost": 500,
     "costScaling": 1.12,
@@ -208,6 +224,7 @@
     "unreadColumn8": 0
   },
   "Wraith Damage III": {
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wraith Damage III",
     "baseCost": 750,
     "costScaling": 1.12,
@@ -221,6 +238,7 @@
     "unreadColumn8": 0
   },
   "Grey Tome Book": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Grey Tome Book",
     "baseCost": 2000,
     "costScaling": 1.25,
@@ -234,6 +252,7 @@
     "unreadColumn8": 0
   },
   "Femur Hoarding": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Femur Hoarding",
     "baseCost": 3500,
     "costScaling": 1.15,
@@ -247,6 +266,7 @@
     "unreadColumn8": 0
   },
   "Wraith Health II": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wraith Health II",
     "baseCost": 4000,
     "costScaling": 1.07,
@@ -260,6 +280,7 @@
     "unreadColumn8": 0
   },
   "Wraith Strikeforce": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wraith Strikeforce",
     "baseCost": 5800,
     "costScaling": 1.15,
@@ -273,6 +294,7 @@
     "unreadColumn8": 0
   },
   "Elimination! (#)": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Elimination! (#)",
     "baseCost": 6250,
     "costScaling": 1.45,
@@ -286,6 +308,7 @@
     "unreadColumn8": 0
   },
   "Superior Crop Research": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Superior Crop Research",
     "baseCost": 7500,
     "costScaling": 1.25,
@@ -299,6 +322,7 @@
     "unreadColumn8": 0
   },
   "Bones o' Plenty": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Bones o' Plenty",
     "baseCost": 8000,
     "costScaling": 1.2,
@@ -312,6 +336,7 @@
     "unreadColumn8": 0
   },
   "Skull of Major Experience": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Skull of Major Experience",
     "baseCost": 8500,
     "costScaling": 1.03,
@@ -325,6 +350,7 @@
     "unreadColumn8": 0
   },
   "Wraith Accuracy III": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wraith Accuracy III",
     "baseCost": 10500,
     "costScaling": 1.07,
@@ -338,6 +364,7 @@
     "unreadColumn8": 0
   },
   "Supreme Head Chef Status": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Supreme Head Chef Status",
     "baseCost": 11000,
     "costScaling": 1.4,
@@ -351,6 +378,7 @@
     "unreadColumn8": 0
   },
   "Ribcage Hoarding": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Ribcage Hoarding",
     "baseCost": 12000,
     "costScaling": 1.2,
@@ -364,6 +392,7 @@
     "unreadColumn8": 0
   },
   "Wraith Destruction II": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wraith Destruction II",
     "baseCost": 13900,
     "costScaling": 1.17,
@@ -377,6 +406,7 @@
     "unreadColumn8": 0
   },
   "Villager Extraciricular": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Villager Extraciricular",
     "baseCost": 15000,
     "costScaling": 1.15,
@@ -390,6 +420,7 @@
     "unreadColumn8": 0
   },
   "Wraith Defence III": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wraith Defence III",
     "baseCost": 14500,
     "costScaling": 1.11,
@@ -403,6 +434,7 @@
     "unreadColumn8": 0
   },
   "Annihilation! (#)": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Annihilation! (#)",
     "baseCost": 16500,
     "costScaling": 1.55,
@@ -416,6 +448,7 @@
     "unreadColumn8": 0
   },
   "Talents for Me, not for Thee": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Talents for Me, not for Thee",
     "baseCost": 18000,
     "costScaling": 1.1,
@@ -429,6 +462,7 @@
     "unreadColumn8": 0
   },
   "Wraith Damage IV": {
+    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wraith Damage IV",
     "baseCost": 19750,
     "costScaling": 1.13,
@@ -442,6 +476,7 @@
     "unreadColumn8": 0
   },
   "Wraith Health III": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wraith Health III",
     "baseCost": 21500,
     "costScaling": 1.07,
@@ -455,6 +490,7 @@
     "unreadColumn8": 0
   },
   "Skull of Major Damage": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Skull of Major Damage",
     "baseCost": 23000,
     "costScaling": 1.04,
@@ -468,6 +504,7 @@
     "unreadColumn8": 0
   },
   "Writhing Grimoire": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Writhing Grimoire",
     "baseCost": 27000,
     "costScaling": 1.2,
@@ -481,6 +518,7 @@
     "unreadColumn8": 0
   },
   "Wraith Accuracy IV": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wraith Accuracy IV",
     "baseCost": 34000,
     "costScaling": 1.08,
@@ -494,6 +532,7 @@
     "unreadColumn8": 0
   },
   "Wraith of all Trades II": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wraith of all Trades II",
     "baseCost": 42000,
     "costScaling": 1.06,
@@ -507,6 +546,7 @@
     "unreadColumn8": 0
   },
   "Skull of Major Talent": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Skull of Major Talent",
     "baseCost": 50000,
     "costScaling": 1.65,
@@ -520,6 +560,7 @@
     "unreadColumn8": 0
   },
   "Wraith Defence IV": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wraith Defence IV",
     "baseCost": 57000,
     "costScaling": 1.13,
@@ -533,6 +574,7 @@
     "unreadColumn8": 0
   },
   "Cranium Hoarding": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Cranium Hoarding",
     "baseCost": 63000,
     "costScaling": 1.07,
@@ -546,6 +588,7 @@
     "unreadColumn8": 0
   },
   "Wraith Health IV": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wraith Health IV",
     "baseCost": 75000,
     "costScaling": 1.09,
@@ -559,6 +602,7 @@
     "unreadColumn8": 0
   },
   "Wraith Destruction III": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wraith Destruction III",
     "baseCost": 85000,
     "costScaling": 1.17,
@@ -572,6 +616,7 @@
     "unreadColumn8": 0
   },
   "Skull of Major Droprate": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Skull of Major Droprate",
     "baseCost": 100000,
     "costScaling": 1.08,
@@ -585,6 +630,7 @@
     "unreadColumn8": 0
   },
   "Ok fine, Talents for Thee too": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Ok fine, Talents for Thee too",
     "baseCost": 120000,
     "costScaling": 1.15,
@@ -598,6 +644,7 @@
     "unreadColumn8": 0
   },
   "Wraith Damage V": {
+    "bonusCurve": {"kind": "add", "per": 80, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wraith Damage V",
     "baseCost": 150000,
     "costScaling": 1.15,
@@ -611,6 +658,7 @@
     "unreadColumn8": 0
   },
   "Wraith Accuracy V": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wraith Accuracy V",
     "baseCost": 200000,
     "costScaling": 1.1,
@@ -624,6 +672,7 @@
     "unreadColumn8": 0
   },
   "Bovinae Hoarding": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Bovinae Hoarding",
     "baseCost": 300000,
     "costScaling": 1.35,
@@ -637,6 +686,7 @@
     "unreadColumn8": 0
   },
   "Wraith Defence V": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wraith Defence V",
     "baseCost": 500000,
     "costScaling": 1.15,
@@ -650,6 +700,7 @@
     "unreadColumn8": 0
   },
   "Wraith Destruction IV": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wraith Destruction IV",
     "baseCost": 600000,
     "costScaling": 1.18,
@@ -663,6 +714,7 @@
     "unreadColumn8": 0
   },
   "Death of the Atom Price": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Death of the Atom Price",
     "baseCost": 750000,
     "costScaling": 1.15,
@@ -676,6 +728,7 @@
     "unreadColumn8": 0
   },
   "Ripped Page": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Ripped Page",
     "baseCost": 1999999999,
     "costScaling": 99999,

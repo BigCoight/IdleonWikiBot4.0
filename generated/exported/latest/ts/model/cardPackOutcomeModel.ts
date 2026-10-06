@@ -12,6 +12,7 @@ export interface CardPackOutcomeModel {
     itemComputed?: string,
     monster?: string,
     spawns?: boolean,
+    spawnCount?: number,
     quantity?: number,
     quantityLow?: number,
     quantityHigh?: number,

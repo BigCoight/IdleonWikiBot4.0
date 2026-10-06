@@ -1,5 +1,6 @@
 [
   {
+    "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "id": 0,
     "bonus": "}x Ninja Stealth",
     "value": 30,
@@ -16,66 +17,77 @@
     ]
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "id": 1,
     "bonus": "}x Deathbringer Extra Bones",
     "value": 5,
     "awardedAt": [1, 4, 10, 16, 26, 37, 47]
   },
   {
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "id": 2,
     "bonus": "$% cheaper Farming Upgrades",
     "value": 20,
     "awardedAt": [3, 7, 12, 17, 23, 36, 45]
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "id": 3,
     "bonus": "+{ Opals",
     "value": 1,
     "awardedAt": [9, 27]
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "id": 4,
     "bonus": "}x Windwalker Extra Dust",
     "value": 5,
     "awardedAt": [5, 8, 13, 18, 22, 29, 40]
   },
   {
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "id": 5,
     "bonus": "+{% Equinox Bar Fill Rate",
     "value": 15,
     "awardedAt": [14, 21, 28, 41]
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "id": 6,
     "bonus": "}x Arcane Cultist Extra Tachyons",
     "value": 5,
     "awardedAt": [20, 34, 43]
   },
   {
+    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "id": 7,
     "bonus": "}x Gaming Bit gain",
     "value": 50,
     "awardedAt": [24, 33, 38, 42]
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "id": 8,
     "bonus": "}x Summoning Winner Bonuses",
     "value": 1,
     "awardedAt": [31]
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "id": 9,
     "bonus": "+{% something World 7ish",
     "value": 5,
     "awardedAt": [35]
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "id": 10,
     "bonus": "+{% something World 7ish",
     "value": 5,
     "awardedAt": [39]
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "id": 11,
     "bonus": "+{% Drop Rate",
     "value": 10,

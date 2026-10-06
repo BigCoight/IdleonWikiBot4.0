@@ -1,4 +1,5 @@
 import { GameText } from '../model/gameText';
+import { LevelCurveModel } from '../model/levelCurveModel';
 import { SummoningUpgradeModel } from '../model/summoningUpgradeModel';
 
 export class SummoningUpgradeBase { constructor(public index: number, public data: SummoningUpgradeModel) { } }
@@ -8,6 +9,15 @@ export class SummoningUpgradeBase { constructor(public index: number, public dat
 export const initSummoningUpgradeRepo = () => {
     return [    
         new SummoningUpgradeBase(0, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 427,
             "screenY": 171,
             "colour": 0,
@@ -22,6 +32,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(1, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 374,
             "screenY": 158,
             "colour": 0,
@@ -36,6 +55,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(2, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 479,
             "screenY": 145,
             "colour": 0,
@@ -50,6 +78,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(3, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 391,
             "screenY": 113,
             "colour": 0,
@@ -64,6 +101,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(4, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 389,
             "screenY": 59,
             "colour": 0,
@@ -78,6 +124,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(5, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 449,
             "screenY": 80,
             "colour": 0,
@@ -92,6 +147,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(6, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 536,
             "screenY": 126,
             "colour": 0,
@@ -106,6 +170,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(7, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 499,
             "screenY": 58,
             "colour": 0,
@@ -120,6 +193,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(8, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 554,
             "screenY": 66,
             "colour": 0,
@@ -134,6 +216,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(9, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 356,
             "screenY": 226,
             "colour": 1,
@@ -148,6 +239,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(10, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 301,
             "screenY": 209,
             "colour": 1,
@@ -162,6 +262,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(11, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 306,
             "screenY": 154,
             "colour": 1,
@@ -176,6 +285,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(12, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 252,
             "screenY": 137,
             "colour": 1,
@@ -190,6 +308,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(13, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 274,
             "screenY": 86,
             "colour": 1,
@@ -204,6 +331,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(14, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 200,
             "screenY": 152,
             "colour": 1,
@@ -218,6 +354,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(15, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 215,
             "screenY": 94,
             "colour": 1,
@@ -232,6 +377,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(16, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 169,
             "screenY": 62,
             "colour": 1,
@@ -246,6 +400,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(17, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 509,
             "screenY": 201,
             "colour": 2,
@@ -260,6 +423,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(18, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 566,
             "screenY": 188,
             "colour": 2,
@@ -274,6 +446,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(19, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 622,
             "screenY": 159,
             "colour": 2,
@@ -288,6 +469,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(20, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 607,
             "screenY": 106,
             "colour": 2,
@@ -302,6 +492,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(21, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 661,
             "screenY": 70,
             "colour": 2,
@@ -316,6 +515,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(22, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 714,
             "screenY": 89,
             "colour": 2,
@@ -330,6 +538,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(23, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 747,
             "screenY": 137,
             "colour": 2,
@@ -344,6 +561,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(24, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 769,
             "screenY": 78,
             "colour": 2,
@@ -358,6 +584,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(25, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 826,
             "screenY": 88,
             "colour": 2,
@@ -372,6 +607,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(26, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 367,
             "screenY": 295,
             "colour": 3,
@@ -386,6 +630,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(27, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 312,
             "screenY": 285,
             "colour": 3,
@@ -400,6 +653,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(28, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 258,
             "screenY": 300,
             "colour": 3,
@@ -414,6 +676,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(29, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 207,
             "screenY": 275,
             "colour": 3,
@@ -428,6 +699,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(30, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 220,
             "screenY": 224,
             "colour": 3,
@@ -442,6 +722,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(31, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 168,
             "screenY": 214,
             "colour": 3,
@@ -456,6 +745,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(32, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 117,
             "screenY": 183,
             "colour": 3,
@@ -470,6 +768,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(33, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 62,
             "screenY": 208,
             "colour": 3,
@@ -484,6 +791,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(34, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 78,
             "screenY": 129,
             "colour": 3,
@@ -498,6 +814,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(35, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 9,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 58,
             "screenY": 77,
             "colour": 3,
@@ -512,6 +837,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(36, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 530,
             "screenY": 263,
             "colour": 4,
@@ -526,6 +860,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(37, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 13,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 588,
             "screenY": 238,
             "colour": 4,
@@ -540,6 +883,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(38, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 644,
             "screenY": 228,
             "colour": 4,
@@ -554,6 +906,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(39, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 693,
             "screenY": 256,
             "colour": 4,
@@ -568,6 +929,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(40, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 747,
             "screenY": 262,
             "colour": 4,
@@ -582,6 +952,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(41, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 705,
             "screenY": 207,
             "colour": 4,
@@ -596,6 +975,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(42, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 764,
             "screenY": 204,
             "colour": 4,
@@ -610,6 +998,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(43, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 821,
             "screenY": 165,
             "colour": 4,
@@ -624,6 +1021,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(44, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 875,
             "screenY": 186,
             "colour": 4,
@@ -638,6 +1044,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(45, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 404,
             "screenY": 353,
             "colour": 5,
@@ -652,6 +1067,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(46, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 349,
             "screenY": 391,
             "colour": 5,
@@ -666,6 +1090,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(47, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 293,
             "screenY": 362,
             "colour": 5,
@@ -680,6 +1113,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(48, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 230,
             "screenY": 370,
             "colour": 5,
@@ -694,6 +1136,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(49, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 164,
             "screenY": 377,
             "colour": 5,
@@ -708,6 +1159,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": true
         }),
         new SummoningUpgradeBase(50, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 146,
             "screenY": 322,
             "colour": 5,
@@ -722,6 +1182,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(51, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 100,
             "screenY": 276,
             "colour": 5,
@@ -736,6 +1205,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(52, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 48,
             "screenY": 302,
             "colour": 5,
@@ -750,6 +1228,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(53, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 108,
             "screenY": 391,
             "colour": 5,
@@ -764,6 +1251,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(54, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 477,
             "screenY": 374,
             "colour": 6,
@@ -778,6 +1274,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(55, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 534,
             "screenY": 384,
             "colour": 6,
@@ -792,6 +1297,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(56, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 598,
             "screenY": 390,
             "colour": 6,
@@ -806,6 +1320,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(57, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 574,
             "screenY": 322,
             "colour": 6,
@@ -820,6 +1343,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": true
         }),
         new SummoningUpgradeBase(58, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 630,
             "screenY": 339,
             "colour": 6,
@@ -834,6 +1366,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(59, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 14,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 683,
             "screenY": 373,
             "colour": 6,
@@ -848,6 +1389,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(60, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 739,
             "screenY": 385,
             "colour": 6,
@@ -862,6 +1412,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(61, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 795,
             "screenY": 394,
             "colour": 6,
@@ -876,6 +1435,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(62, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 736,
             "screenY": 320,
             "colour": 6,
@@ -890,6 +1458,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(63, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 792,
             "screenY": 312,
             "colour": 6,
@@ -904,6 +1481,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(64, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 834,
             "screenY": 266,
             "colour": 6,
@@ -918,6 +1504,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(65, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 340,
             "screenY": 76,
             "colour": 0,
@@ -932,6 +1527,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(66, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 148,
             "screenY": 109,
             "colour": 1,
@@ -946,6 +1550,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(67, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 678,
             "screenY": 153,
             "colour": 2,
@@ -960,6 +1573,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(68, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 874,
             "screenY": 122,
             "colour": 2,
@@ -974,6 +1596,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(69, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 514,
             "screenY": 327,
             "colour": 6,
@@ -988,6 +1619,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(70, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 680,
             "screenY": 315,
             "colour": 6,
@@ -1002,6 +1642,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(71, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 408,
             "screenY": 344,
             "colour": 7,
@@ -1016,6 +1665,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(72, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 395,
             "screenY": 392,
             "colour": 7,
@@ -1030,6 +1688,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": true
         }),
         new SummoningUpgradeBase(73, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 349,
             "screenY": 360,
             "colour": 7,
@@ -1044,6 +1711,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(74, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 50,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 298,
             "screenY": 387,
             "colour": 7,
@@ -1058,6 +1734,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(75, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 247,
             "screenY": 369,
             "colour": 7,
@@ -1072,6 +1757,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(76, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 198,
             "screenY": 398,
             "colour": 7,
@@ -1086,6 +1780,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(77, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 177,
             "screenY": 348,
             "colour": 7,
@@ -1100,6 +1803,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(78, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 129,
             "screenY": 384,
             "colour": 7,
@@ -1114,6 +1826,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(79, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 109,
             "screenY": 335,
             "colour": 7,
@@ -1128,6 +1849,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(80, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 51,
             "screenY": 332,
             "colour": 7,
@@ -1142,6 +1872,15 @@ export const initSummoningUpgradeRepo = () => {
             "discount": false
         }),
         new SummoningUpgradeBase(81, <SummoningUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 100,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 48,
             "screenY": 388,
             "colour": 7,

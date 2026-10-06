@@ -1,4 +1,5 @@
 import { GameText } from '../model/gameText';
+import { LevelCurveModel } from '../model/levelCurveModel';
 import { SpelunkingUpgradeModel } from '../model/spelunkingUpgradeModel';
 
 export class SpelunkingUpgradeBase { constructor(public index: number, public data: SpelunkingUpgradeModel) { } }
@@ -8,6 +9,15 @@ export class SpelunkingUpgradeBase { constructor(public index: number, public da
 export const initSpelunkingUpgradeRepo = () => {
     return [    
         new SpelunkingUpgradeBase(0, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Learning_the_POW"),
             "costBase": 0.07,
             "costIncrement": 1.5,
@@ -24,6 +34,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(1, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 12,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Discovering_the_POW"),
             "costBase": 10,
             "costIncrement": 1.11,
@@ -40,6 +59,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(2, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 7,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Depthing_the_POW"),
             "costBase": 600,
             "costIncrement": 1.13,
@@ -56,6 +84,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(3, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Hauling_the_POW"),
             "costBase": 15000,
             "costIncrement": 1.12,
@@ -72,6 +109,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(4, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Big_Time_Stamina"),
             "costBase": 0.3,
             "costIncrement": 2.8,
@@ -88,6 +134,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(5, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Stamina_Resurgence"),
             "costBase": 0.4,
             "costIncrement": 1.9,
@@ -104,6 +159,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(6, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Overstim_Meter"),
             "costBase": 5,
             "costIncrement": 1.4,
@@ -120,6 +184,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(7, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 25,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Amber_on_the_Rocks"),
             "costBase": 0.034,
             "costIncrement": 1.08,
@@ -136,6 +209,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(8, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Amber_on_the_Brain"),
             "costBase": 1,
             "costIncrement": 1.11,
@@ -152,6 +234,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(9, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Amber_from_the_Depths"),
             "costBase": 1000,
             "costIncrement": 1.15,
@@ -168,6 +259,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(10, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Amber_from_'Em_All"),
             "costBase": 150000,
             "costIncrement": 1.14,
@@ -184,6 +284,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(11, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("The_Biggest_Haul"),
             "costBase": 0.5,
             "costIncrement": 1.999,
@@ -200,6 +309,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(12, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Auto_Button"),
             "costBase": 0.08,
             "costIncrement": 1.999,
@@ -216,6 +334,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(13, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Unexplainable_daily_Amber_Gains_to_satiate_the_playerbase"),
             "costBase": 0.05,
             "costIncrement": 2.4,
@@ -232,6 +359,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(14, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("The_Reliable_Mace"),
             "costBase": 0.14,
             "costIncrement": 1.15,
@@ -248,6 +384,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(15, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("The_Sturdy_Mallet"),
             "costBase": 50,
             "costIncrement": 1.25,
@@ -264,6 +409,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(16, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("The_Risque_Flail"),
             "costBase": 5000,
             "costIncrement": 1.33,
@@ -280,6 +434,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(17, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 30,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("The_Unaffiliated_Warhammer"),
             "costBase": 1000000,
             "costIncrement": 1.45,
@@ -296,6 +459,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(18, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 12,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Uncanny_Ability_to_Find_Narrow_Passages"),
             "costBase": 0.3,
             "costIncrement": 7500,
@@ -312,6 +484,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(19, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Less_Taxes"),
             "costBase": 0.4,
             "costIncrement": 7.2,
@@ -328,6 +509,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(20, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Blue_Amber_Exclusivity_Agreement"),
             "costBase": 0.2,
             "costIncrement": 1.22,
@@ -344,6 +534,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(21, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Deep_Pockets"),
             "costBase": 2,
             "costIncrement": 6,
@@ -360,6 +559,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(22, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Rope_Subsidy"),
             "costBase": 1,
             "costIncrement": 1.85,
@@ -376,6 +584,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(23, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("New_Brand_of_Elixir"),
             "costBase": 0.2,
             "costIncrement": 12,
@@ -392,6 +609,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(24, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Elixir_Slot"),
             "costBase": 1,
             "costIncrement": 400000,
@@ -408,6 +634,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(25, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Duplicate_Elixirs"),
             "costBase": 1,
             "costIncrement": 25000,
@@ -424,6 +659,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(26, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Free_Refills"),
             "costBase": 1,
             "costIncrement": 7,
@@ -440,6 +684,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(27, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("A_Truly_Exalted_Find"),
             "costBase": 0.8,
             "costIncrement": 1.25,
@@ -456,6 +709,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(28, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("A_Scintillatingly_Prismatic_Find"),
             "costBase": 1,
             "costIncrement": 1.25,
@@ -472,6 +734,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(29, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("A_Bunch-of-Random-Junk-ly_Find"),
             "costBase": 1,
             "costIncrement": 1.25,
@@ -488,6 +759,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(30, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("由[申由?-由申~[申"),
             "costBase": 1,
             "costIncrement": 1.4,
@@ -504,6 +784,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(31, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Shadow_Strike"),
             "costBase": 1,
             "costIncrement": 5,
@@ -520,6 +809,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(32, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("More_Shadow_Strikes"),
             "costBase": 1,
             "costIncrement": 2.5,
@@ -536,6 +834,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(33, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Critical_Impact"),
             "costBase": 1,
             "costIncrement": 1.2,
@@ -552,6 +859,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(34, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Overpow_Technique"),
             "costBase": 1,
             "costIncrement": 1.999,
@@ -568,6 +884,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(35, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Jobs_All_Done"),
             "costBase": 1,
             "costIncrement": 1.35,
@@ -584,6 +909,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(36, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Hidden_Elixirs"),
             "costBase": 1,
             "costIncrement": 1.999,
@@ -600,6 +934,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(37, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Partaking_in_Skull_Fluid"),
             "costBase": 1,
             "costIncrement": 25000,
@@ -616,6 +959,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(38, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Nova_Blast"),
             "costBase": 1,
             "costIncrement": 1.75,
@@ -632,6 +984,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(39, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Nova_X_Elixir_Crossover_Events"),
             "costBase": 1,
             "costIncrement": 1.5,
@@ -648,6 +1009,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(40, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Min-Maxed_Nova_Blasts"),
             "costBase": 1,
             "costIncrement": 1.999,
@@ -664,6 +1034,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(41, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("The_Green_Amber_Clause_of_the_Contract"),
             "costBase": 1,
             "costIncrement": 1.13,
@@ -680,6 +1059,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(42, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Amber_Mitosis"),
             "costBase": 1,
             "costIncrement": 1.8,
@@ -696,6 +1084,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(43, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Grand_Discoveries"),
             "costBase": 50,
             "costIncrement": 1.15,
@@ -712,6 +1109,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(44, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Grandiose_Amber"),
             "costBase": 200,
             "costIncrement": 1.8,
@@ -728,6 +1134,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(45, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Grandiose_EXP"),
             "costBase": 4000,
             "costIncrement": 1.5,
@@ -744,6 +1159,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(46, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Grandiose_POW"),
             "costBase": 80000,
             "costIncrement": 2.5,
@@ -760,6 +1184,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(47, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Mirage_Hardhat"),
             "costBase": 1000,
             "costIncrement": 1.6,
@@ -776,6 +1209,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(48, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Grey_Hardhat"),
             "costBase": 6000,
             "costIncrement": 1.32,
@@ -792,6 +1234,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(49, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Turquoise_Hardhat"),
             "costBase": 30000,
             "costIncrement": 1.4,
@@ -808,6 +1259,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(50, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Golden_Hardhat"),
             "costBase": 400000,
             "costIncrement": 1.25,
@@ -824,6 +1284,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(51, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("The_Red_Amber_Fine_Print_of_the_Contract"),
             "costBase": 3000000,
             "costIncrement": 1.15,
@@ -840,6 +1309,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(52, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Amber_Be_Here"),
             "costBase": 1,
             "costIncrement": 29.5,
@@ -856,6 +1334,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(53, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Manic_Mode"),
             "costBase": 1,
             "costIncrement": 29.5,
@@ -872,6 +1359,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(54, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Manic_POW"),
             "costBase": 10,
             "costIncrement": 2.15,
@@ -888,6 +1384,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(55, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Manic_Discoveries"),
             "costBase": 25,
             "costIncrement": 2.2,
@@ -904,6 +1409,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(56, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Manic_Efficiency"),
             "costBase": 200,
             "costIncrement": 2.3,
@@ -920,6 +1434,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(57, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Elixir_Memorization"),
             "costBase": 1200,
             "costIncrement": 300000000,
@@ -936,6 +1459,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(58, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Doublethink_Memory"),
             "costBase": 4000,
             "costIncrement": 2.4,
@@ -952,6 +1484,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(59, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Stamina_Trackometer"),
             "costBase": 20000,
             "costIncrement": 3.5,
@@ -968,6 +1509,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(60, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Amber-Track"),
             "costBase": 75000,
             "costIncrement": 3.6,
@@ -984,6 +1534,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(61, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Maxima-Track"),
             "costBase": 200000,
             "costIncrement": 100,
@@ -1000,6 +1559,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(62, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Royal_Hardhat"),
             "costBase": 1000000,
             "costIncrement": 5.5,
@@ -1016,6 +1584,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(63, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Paper_Hardhat"),
             "costBase": 5000000,
             "costIncrement": 2.2,
@@ -1032,6 +1609,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(64, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Fire_Hardhat"),
             "costBase": 60000000,
             "costIncrement": 1.85,
@@ -1048,6 +1634,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(65, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Striped_Hardhat"),
             "costBase": 125000000,
             "costIncrement": 1.7,
@@ -1064,6 +1659,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(66, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("The_Pink_Amber_Purposefully-Misleading-Part_of_the_Contract"),
             "costBase": 1,
             "costIncrement": 1.25,
@@ -1080,6 +1684,15 @@ export const initSpelunkingUpgradeRepo = () => {
             "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(67, <SpelunkingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Amber_Supply_Swap"),
             "costBase": 2,
             "costIncrement": 29.5,

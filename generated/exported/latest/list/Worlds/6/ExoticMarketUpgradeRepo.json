@@ -1,5 +1,6 @@
 [
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 500, "x2": 1000, "round": ""},
     "name": "SPROUTLUCK I",
     "bonus": "}x crop evolution chance",
     "costType": 3,
@@ -8,6 +9,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 600, "x2": 1000, "round": ""},
     "name": "SPROUTLUCK II",
     "bonus": "}x crop evolution chance",
     "costType": 5,
@@ -16,6 +18,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 700, "x2": 1000, "round": ""},
     "name": "SPROUTLUCK III",
     "bonus": "}x crop evolution chance",
     "costType": 6,
@@ -24,6 +27,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 800, "x2": 1000, "round": ""},
     "name": "SPROUTLUCK IV",
     "bonus": "}x crop evolution chance",
     "costType": 7,
@@ -32,6 +36,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 6, "x2": 1000, "round": ""},
     "name": "GENEOLOGY I",
     "bonus": "+{% crop evolution chance per Farming LV above 50",
     "costType": 9,
@@ -40,6 +45,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 12, "x2": 1000, "round": ""},
     "name": "GENEOLOGY II",
     "bonus": "+{% crop evolution chance per Farming LV above 100",
     "costType": 11,
@@ -48,6 +54,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 1000, "round": ""},
     "name": "GENEOLOGY III",
     "bonus": "+{% crop evolution chance per Farming LV above 150",
     "costType": 13,
@@ -56,6 +63,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 28, "x2": 1000, "round": ""},
     "name": "GENEOLOGY IV",
     "bonus": "+{% crop evolution chance per Farming LV above 200",
     "costType": 15,
@@ -64,6 +72,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 1000, "round": ""},
     "name": "GENEOLOGY V",
     "bonus": "+{% crop evolution chance per Farming LV above 250",
     "costType": 16,
@@ -72,6 +81,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 350, "x2": 1000, "round": ""},
     "name": "STABLEROOT I",
     "bonus": "+{% Land Rank EXP gain for all plots",
     "costType": 17,
@@ -80,6 +90,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 250, "x2": 1000, "round": ""},
     "name": "STABLEROOT II",
     "bonus": "+{% Land Rank EXP gain for all plots",
     "costType": 18,
@@ -88,6 +99,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 400, "x2": 1000, "round": ""},
     "name": "STABLEROOT III",
     "bonus": "+{% Land Rank EXP gain for all plots",
     "costType": 20,
@@ -96,6 +108,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 1000, "round": ""},
     "name": "VIGOUROOT I",
     "bonus": "}x Land Rank EXP gain for all plots",
     "costType": 21,
@@ -104,6 +117,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 130, "x2": 1000, "round": ""},
     "name": "VIGOUROOT II",
     "bonus": "}x Land Rank EXP gain for all plots",
     "costType": 23,
@@ -112,6 +126,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 60, "x2": 1000, "round": ""},
     "name": "PLUMP DATABASE",
     "bonus": "+{% higher bonuses from the Land Rank Database",
     "costType": 24,
@@ -120,6 +135,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 1000, "round": ""},
     "name": "DATADIGGING",
     "bonus": "+$ higher max LV for 5th column of Land Rank Database",
     "costType": 25,
@@ -128,6 +144,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 250, "x2": 1000, "round": ""},
     "name": "LEGUMIOSO I",
     "bonus": "+{% Extra Beans from Legumulyte",
     "costType": 27,
@@ -136,6 +153,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 350, "x2": 1000, "round": ""},
     "name": "LEGUMIOSO II",
     "bonus": "+{% Extra Beans from Legumulyte",
     "costType": 29,
@@ -144,6 +162,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 420, "x2": 1000, "round": ""},
     "name": "LEGUMIOSO III",
     "bonus": "+{% Extra Beans from Legumulyte",
     "costType": 30,
@@ -152,6 +171,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 90, "x2": 1000, "round": ""},
     "name": "LARGUMES I",
     "bonus": "}x more Beans from Lugumulyte",
     "costType": 31,
@@ -160,6 +180,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 130, "x2": 1000, "round": ""},
     "name": "LARGUMES II",
     "bonus": "}x more Beans from Lugumulyte",
     "costType": 32,
@@ -168,6 +189,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 300, "x2": 1000, "round": ""},
     "name": "FARMER BRAIN",
     "bonus": "+{% Farming EXP gain on all characters",
     "costType": 33,
@@ -176,6 +198,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 120, "x2": 1000, "round": ""},
     "name": "FARMER KNOWHOW",
     "bonus": "}x Farming EXP gain on all characters",
     "costType": 34,
@@ -184,6 +207,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 1000, "round": ""},
     "name": "STALK VALUE I",
     "bonus": "+{% higher Crop Value max cap",
     "costType": 36,
@@ -192,6 +216,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 70, "x2": 1000, "round": ""},
     "name": "STALK VALUE II",
     "bonus": "+{% higher Crop Value max cap",
     "costType": 37,
@@ -200,6 +225,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 120, "x2": 1000, "round": ""},
     "name": "STALK VALUE III",
     "bonus": "+{% higher Crop Value max cap",
     "costType": 38,
@@ -208,6 +234,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 1000, "round": ""},
     "name": "EVERGROW I",
     "bonus": "}x Overgrowth Chance for all crops",
     "costType": 40,
@@ -216,6 +243,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 150, "x2": 1000, "round": ""},
     "name": "EVERGROW II",
     "bonus": "}x Overgrowth Chance for all crops",
     "costType": 41,
@@ -224,6 +252,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 1000, "round": ""},
     "name": "DOUBLE PETAL I",
     "bonus": "+{% chance for crops to be worth 2x when harvested",
     "costType": 42,
@@ -232,6 +261,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 70, "x2": 1000, "round": ""},
     "name": "DOUBLE PETAL II",
     "bonus": "+{% chance for crops to be worth 2x when harvested",
     "costType": 44,
@@ -240,6 +270,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 1000, "round": ""},
     "name": "GOGOGROW",
     "bonus": "+{% Growth Speed for all land plots",
     "costType": 45,
@@ -248,6 +279,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 1000, "round": ""},
     "name": "BOUNTIFUL I",
     "bonus": "+{% chance for +1 crop when fully grown",
     "costType": 46,
@@ -256,6 +288,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 60, "x2": 1000, "round": ""},
     "name": "BOUNTIFUL II",
     "bonus": "+{% chance for +1 crop when fully grown",
     "costType": 48,
@@ -264,6 +297,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 70, "x2": 1000, "round": ""},
     "name": "BOUNTIFUL III",
     "bonus": "+{% chance for +1 crop when fully grown",
     "costType": 50,
@@ -272,6 +306,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 1000, "round": ""},
     "name": "BETTER DAY I",
     "bonus": "+{% cheaper Day Market upgrades",
     "costType": 51,
@@ -280,6 +315,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 55, "x2": 1000, "round": ""},
     "name": "BETTER DAY II",
     "bonus": "+{% cheaper Day Market upgrades",
     "costType": 53,
@@ -288,6 +324,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 1000, "round": ""},
     "name": "BETTER NIGHT I",
     "bonus": "+{% cheaper Night Market upgrades",
     "costType": 54,
@@ -296,6 +333,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 55, "x2": 1000, "round": ""},
     "name": "BETTER NIGHT II",
     "bonus": "+{% cheaper Night Market upgrades",
     "costType": 56,
@@ -304,6 +342,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 70, "x2": 1000, "round": ""},
     "name": "BETTER EXOTIC",
     "bonus": "+{% extra LVs when buying Exotic Upgrades",
     "costType": 58,
@@ -312,6 +351,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 1000, "round": ""},
     "name": "FREEXOTIC",
     "bonus": "+{% chance to save a purchase when buying Exotic",
     "costType": 60,
@@ -320,6 +360,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 1000, "round": ""},
     "name": "SCIENTERRIFIC",
     "bonus": "+{% higher bonuses from Crop Scientist",
     "costType": 62,
@@ -328,6 +369,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "BRIAR PATCH",
     "bonus": "+{% Total Damage @ (Not Farming Related)",
     "costType": 64,
@@ -336,6 +378,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 300, "x2": 1000, "round": ""},
     "name": "GRAVEL POUND",
     "bonus": "}x Total Spelunking POW @ (Not Farming Related)",
     "costType": 66,
@@ -344,6 +387,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 500, "x2": 1000, "round": ""},
     "name": "SAP SURGE",
     "bonus": "}x Amber found in Spelunking @ (Not Farming Related)",
     "costType": 67,
@@ -352,6 +396,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 150, "x2": 1000, "round": ""},
     "name": "4 LEAF CLOVER",
     "bonus": "+{% Palette Luck in Gaming @ (Not Farming Related)",
     "costType": 69,
@@ -360,6 +405,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 1000, "round": ""},
     "name": "5 LEAF CLOVER",
     "bonus": "}x Artifact Find Chance @ (Not Farming Related)",
     "costType": 79,
@@ -368,6 +414,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 35, "x2": 1000, "round": ""},
     "name": "BUD COURIER",
     "bonus": "+{% chance for 2x Snail Mail @ (Not Farming Related)",
     "costType": 71,
@@ -376,6 +423,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 200, "x2": 1000, "round": ""},
     "name": "STUDIOUS SPORE",
     "bonus": "+{% Spelunking EXP Gain @ (Not Farming Related)",
     "costType": 73,
@@ -384,6 +432,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 2, "x2": 1000, "round": ""},
     "name": "PRISMA PETAL",
     "bonus": "+{% Prisma Bubble Bonus @ (Not Farming Related)",
     "costType": 75,
@@ -392,6 +441,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 2, "x2": 1000, "round": ""},
     "name": "EXALTED ELDOU",
     "bonus": "+{% Exalted Stamp Bonus @ (Not Farming Related)",
     "costType": 77,
@@ -400,6 +450,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 300, "x2": 1000, "round": ""},
     "name": "INTELLEAF",
     "bonus": "+{% Class EXP @ (Not Farming Related)",
     "costType": 78,
@@ -408,6 +459,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 70, "x2": 1000, "round": ""},
     "name": "GRAPEVINE",
     "bonus": "}x Villager EXP gain @ (Not Farming Related)",
     "costType": 81,
@@ -416,6 +468,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 200, "x2": 1000, "round": ""},
     "name": "HOLLOW TRUNK",
     "bonus": "}x Jar Collectibles Chance @ (Not Farming Related)",
     "costType": 83,
@@ -424,6 +477,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 160, "x2": 1000, "round": ""},
     "name": "BONEMEAL SOIL",
     "bonus": "+{% Deathbringer Bones @ (Not Farming Related)",
     "costType": 85,
@@ -432,6 +486,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 160, "x2": 1000, "round": ""},
     "name": "FORCE OF NAUTRE",
     "bonus": "+{% Windwalker Dust @ (Not Farming Related)",
     "costType": 86,
@@ -440,6 +495,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 160, "x2": 1000, "round": ""},
     "name": "PURPLE GRASS",
     "bonus": "+{% Arcane Cultist Tachyons @ (Not Farming Related)",
     "costType": 87,
@@ -448,6 +504,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 35, "x2": 1000, "round": ""},
     "name": "POTENT HEMLOCK",
     "bonus": "+{% Kill per Kill @ (Not Farming Related)",
     "costType": 88,
@@ -456,6 +513,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 1000, "round": ""},
     "name": "GOLD FIGLEAF",
     "bonus": "+{% Gold Balls gained in Arcade @ (Not Farming Related)",
     "costType": 89,
@@ -464,6 +522,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 1500, "x2": 1000, "round": ""},
     "name": "SNAPEGRASS",
     "bonus": "}x Jade Gain in Sneaking @ (Not Farming Related)",
     "costType": 91,
@@ -472,6 +531,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 1000, "round": ""},
     "name": "POMMELION SEED",
     "bonus": "+{% Drop Rate @ (Not Farming Related)",
     "costType": 92,
@@ -480,6 +540,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "NAME MAGNI",
     "bonus": "+{% everything is awesome evrythn is cool when u r tem",
     "costType": 93,
@@ -488,6 +549,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "NAME MAGNI",
     "bonus": "+{% everything is awesome evrythn is cool when u r tem",
     "costType": 94,
@@ -496,6 +558,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "NAME MAGNI",
     "bonus": "+{% everything is awesome evrythn is cool when u r tem",
     "costType": 95,
@@ -504,6 +567,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "NAME MAGNI",
     "bonus": "+{% everything is awesome evrythn is cool when u r tem",
     "costType": 96,
@@ -512,6 +576,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "NAME MAGNI",
     "bonus": "+{% everything is awesome evrythn is cool when u r tem",
     "costType": 97,
@@ -520,6 +585,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "NAME MAGNI",
     "bonus": "+{% everything is awesome evrythn is cool when u r tem",
     "costType": 98,
@@ -528,6 +594,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "NAME MAGNI",
     "bonus": "+{% everything is awesome evrythn is cool when u r tem",
     "costType": 99,
@@ -536,6 +603,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "NAME MAGNI",
     "bonus": "+{% everything is awesome evrythn is cool when u r tem",
     "costType": 100,
@@ -544,6 +612,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "NAME MAGNI",
     "bonus": "+{% everything is awesome evrythn is cool when u r tem",
     "costType": 101,
@@ -552,6 +621,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "NAME MAGNI",
     "bonus": "+{% everything is awesome evrythn is cool when u r tem",
     "costType": 102,
@@ -560,6 +630,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "NAME MAGNI",
     "bonus": "+{% everything is awesome evrythn is cool when u r tem",
     "costType": 104,
@@ -568,6 +639,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "NAME MAGNI",
     "bonus": "+{% everything is awesome evrythn is cool when u r tem",
     "costType": 106,
@@ -576,6 +648,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "NAME MAGNI",
     "bonus": "+{% everything is awesome evrythn is cool when u r tem",
     "costType": 108,
@@ -584,6 +657,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "NAME MAGNI",
     "bonus": "+{% everything is awesome evrythn is cool when u r tem",
     "costType": 110,
@@ -592,6 +666,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "NAME MAGNI",
     "bonus": "+{% everything is awesome evrythn is cool when u r tem",
     "costType": 112,
@@ -600,6 +675,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "NAME MAGNI",
     "bonus": "+{% everything is awesome evrythn is cool when u r tem",
     "costType": 113,
@@ -608,6 +684,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "NAME MAGNI",
     "bonus": "+{% everything is awesome evrythn is cool when u r tem",
     "costType": 114,
@@ -616,6 +693,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "NAME MAGNI",
     "bonus": "+{% everything is awesome evrythn is cool when u r tem",
     "costType": 116,
@@ -624,6 +702,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "NAME MAGNI",
     "bonus": "+{% everything is awesome evrythn is cool when u r tem",
     "costType": 118,
@@ -632,6 +711,7 @@
     "unreadColumn5": 2
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "NAME MAGNI",
     "bonus": "+{% everything is awesome evrythn is cool when u r tem",
     "costType": 119,

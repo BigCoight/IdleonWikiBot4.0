@@ -13,5 +13,7 @@ export interface ItemSourceModel {
     condition?: string,
     origin?: string,
     namedBy?: SourceNamedByEnum,
-    runtime?: boolean
+    runtime?: boolean,
+    when?: string[],
+    available?: boolean
 }

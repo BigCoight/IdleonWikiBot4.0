@@ -1,5 +1,6 @@
 {
   "Learning the POW": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Learning the POW",
     "costBase": 0.07,
     "costIncrement": 1.5,
@@ -16,6 +17,7 @@
     "dash3": ""
   },
   "Discovering the POW": {
+    "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Discovering the POW",
     "costBase": 10,
     "costIncrement": 1.11,
@@ -32,6 +34,7 @@
     "dash3": ""
   },
   "Depthing the POW": {
+    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Depthing the POW",
     "costBase": 600,
     "costIncrement": 1.13,
@@ -48,6 +51,7 @@
     "dash3": ""
   },
   "Hauling the POW": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Hauling the POW",
     "costBase": 15000,
     "costIncrement": 1.12,
@@ -64,6 +68,7 @@
     "dash3": ""
   },
   "Big Time Stamina": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Big Time Stamina",
     "costBase": 0.3,
     "costIncrement": 2.8,
@@ -80,6 +85,7 @@
     "dash3": ""
   },
   "Stamina Resurgence": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Stamina Resurgence",
     "costBase": 0.4,
     "costIncrement": 1.9,
@@ -96,6 +102,7 @@
     "dash3": ""
   },
   "Overstim Meter": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Overstim Meter",
     "costBase": 5,
     "costIncrement": 1.4,
@@ -112,6 +119,7 @@
     "dash3": ""
   },
   "Amber on the Rocks": {
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Amber on the Rocks",
     "costBase": 0.034,
     "costIncrement": 1.08,
@@ -128,6 +136,7 @@
     "dash3": ""
   },
   "Amber on the Brain": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Amber on the Brain",
     "costBase": 1,
     "costIncrement": 1.11,
@@ -144,6 +153,7 @@
     "dash3": ""
   },
   "Amber from the Depths": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Amber from the Depths",
     "costBase": 1000,
     "costIncrement": 1.15,
@@ -160,6 +170,7 @@
     "dash3": ""
   },
   "Amber from 'Em All": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Amber from 'Em All",
     "costBase": 150000,
     "costIncrement": 1.14,
@@ -176,6 +187,7 @@
     "dash3": ""
   },
   "The Biggest Haul": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "The Biggest Haul",
     "costBase": 0.5,
     "costIncrement": 1.999,
@@ -192,6 +204,7 @@
     "dash3": ""
   },
   "Auto Button": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Auto Button",
     "costBase": 0.08,
     "costIncrement": 1.999,
@@ -208,6 +221,7 @@
     "dash3": ""
   },
   "Unexplainable daily Amber Gains to satiate the playerbase": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Unexplainable daily Amber Gains to satiate the playerbase",
     "costBase": 0.05,
     "costIncrement": 2.4,
@@ -224,6 +238,7 @@
     "dash3": ""
   },
   "The Reliable Mace": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "The Reliable Mace",
     "costBase": 0.14,
     "costIncrement": 1.15,
@@ -240,6 +255,7 @@
     "dash3": ""
   },
   "The Sturdy Mallet": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "The Sturdy Mallet",
     "costBase": 50,
     "costIncrement": 1.25,
@@ -256,6 +272,7 @@
     "dash3": ""
   },
   "The Risque Flail": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "The Risque Flail",
     "costBase": 5000,
     "costIncrement": 1.33,
@@ -272,6 +289,7 @@
     "dash3": ""
   },
   "The Unaffiliated Warhammer": {
+    "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "The Unaffiliated Warhammer",
     "costBase": 1000000,
     "costIncrement": 1.45,
@@ -288,6 +306,7 @@
     "dash3": ""
   },
   "Uncanny Ability to Find Narrow Passages": {
+    "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Uncanny Ability to Find Narrow Passages",
     "costBase": 0.3,
     "costIncrement": 7500,
@@ -304,6 +323,7 @@
     "dash3": ""
   },
   "Less Taxes": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Less Taxes",
     "costBase": 0.4,
     "costIncrement": 7.2,
@@ -320,6 +340,7 @@
     "dash3": ""
   },
   "Blue Amber Exclusivity Agreement": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Blue Amber Exclusivity Agreement",
     "costBase": 0.2,
     "costIncrement": 1.22,
@@ -336,6 +357,7 @@
     "dash3": ""
   },
   "Deep Pockets": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Deep Pockets",
     "costBase": 2,
     "costIncrement": 6,
@@ -352,6 +374,7 @@
     "dash3": ""
   },
   "Rope Subsidy": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Rope Subsidy",
     "costBase": 1,
     "costIncrement": 1.85,
@@ -368,6 +391,7 @@
     "dash3": ""
   },
   "New Brand of Elixir": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "New Brand of Elixir",
     "costBase": 0.2,
     "costIncrement": 12,
@@ -384,6 +408,7 @@
     "dash3": ""
   },
   "Elixir Slot": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Elixir Slot",
     "costBase": 1,
     "costIncrement": 400000,
@@ -400,6 +425,7 @@
     "dash3": ""
   },
   "Duplicate Elixirs": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Duplicate Elixirs",
     "costBase": 1,
     "costIncrement": 25000,
@@ -416,6 +442,7 @@
     "dash3": ""
   },
   "Free Refills": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Free Refills",
     "costBase": 1,
     "costIncrement": 7,
@@ -432,6 +459,7 @@
     "dash3": ""
   },
   "A Truly Exalted Find": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "A Truly Exalted Find",
     "costBase": 0.8,
     "costIncrement": 1.25,
@@ -448,6 +476,7 @@
     "dash3": ""
   },
   "A Scintillatingly Prismatic Find": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "A Scintillatingly Prismatic Find",
     "costBase": 1,
     "costIncrement": 1.25,
@@ -464,6 +493,7 @@
     "dash3": ""
   },
   "A Bunch-of-Random-Junk-ly Find": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "A Bunch-of-Random-Junk-ly Find",
     "costBase": 1,
     "costIncrement": 1.25,
@@ -480,6 +510,7 @@
     "dash3": ""
   },
   "\u7531[\u7533\u7531?-\u7531\u7533~[\u7533": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "由[申由?-由申~[申",
     "costBase": 1,
     "costIncrement": 1.4,
@@ -496,6 +527,7 @@
     "dash3": ""
   },
   "Shadow Strike": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Shadow Strike",
     "costBase": 1,
     "costIncrement": 5,
@@ -512,6 +544,7 @@
     "dash3": ""
   },
   "More Shadow Strikes": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "More Shadow Strikes",
     "costBase": 1,
     "costIncrement": 2.5,
@@ -528,6 +561,7 @@
     "dash3": ""
   },
   "Critical Impact": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Critical Impact",
     "costBase": 1,
     "costIncrement": 1.2,
@@ -544,6 +578,7 @@
     "dash3": ""
   },
   "Overpow Technique": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Overpow Technique",
     "costBase": 1,
     "costIncrement": 1.999,
@@ -560,6 +595,7 @@
     "dash3": ""
   },
   "Jobs All Done": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Jobs All Done",
     "costBase": 1,
     "costIncrement": 1.35,
@@ -576,6 +612,7 @@
     "dash3": ""
   },
   "Hidden Elixirs": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Hidden Elixirs",
     "costBase": 1,
     "costIncrement": 1.999,
@@ -592,6 +629,7 @@
     "dash3": ""
   },
   "Partaking in Skull Fluid": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Partaking in Skull Fluid",
     "costBase": 1,
     "costIncrement": 25000,
@@ -608,6 +646,7 @@
     "dash3": ""
   },
   "Nova Blast": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Nova Blast",
     "costBase": 1,
     "costIncrement": 1.75,
@@ -624,6 +663,7 @@
     "dash3": ""
   },
   "Nova X Elixir Crossover Events": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Nova X Elixir Crossover Events",
     "costBase": 1,
     "costIncrement": 1.5,
@@ -640,6 +680,7 @@
     "dash3": ""
   },
   "Min-Maxed Nova Blasts": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Min-Maxed Nova Blasts",
     "costBase": 1,
     "costIncrement": 1.999,
@@ -656,6 +697,7 @@
     "dash3": ""
   },
   "The Green Amber Clause of the Contract": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "The Green Amber Clause of the Contract",
     "costBase": 1,
     "costIncrement": 1.13,
@@ -672,6 +714,7 @@
     "dash3": ""
   },
   "Amber Mitosis": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Amber Mitosis",
     "costBase": 1,
     "costIncrement": 1.8,
@@ -688,6 +731,7 @@
     "dash3": ""
   },
   "Grand Discoveries": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Grand Discoveries",
     "costBase": 50,
     "costIncrement": 1.15,
@@ -704,6 +748,7 @@
     "dash3": ""
   },
   "Grandiose Amber": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Grandiose Amber",
     "costBase": 200,
     "costIncrement": 1.8,
@@ -720,6 +765,7 @@
     "dash3": ""
   },
   "Grandiose EXP": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Grandiose EXP",
     "costBase": 4000,
     "costIncrement": 1.5,
@@ -736,6 +782,7 @@
     "dash3": ""
   },
   "Grandiose POW": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Grandiose POW",
     "costBase": 80000,
     "costIncrement": 2.5,
@@ -752,6 +799,7 @@
     "dash3": ""
   },
   "Mirage Hardhat": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Mirage Hardhat",
     "costBase": 1000,
     "costIncrement": 1.6,
@@ -768,6 +816,7 @@
     "dash3": ""
   },
   "Grey Hardhat": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Grey Hardhat",
     "costBase": 6000,
     "costIncrement": 1.32,
@@ -784,6 +833,7 @@
     "dash3": ""
   },
   "Turquoise Hardhat": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Turquoise Hardhat",
     "costBase": 30000,
     "costIncrement": 1.4,
@@ -800,6 +850,7 @@
     "dash3": ""
   },
   "Golden Hardhat": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Golden Hardhat",
     "costBase": 400000,
     "costIncrement": 1.25,
@@ -816,6 +867,7 @@
     "dash3": ""
   },
   "The Red Amber Fine Print of the Contract": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "The Red Amber Fine Print of the Contract",
     "costBase": 3000000,
     "costIncrement": 1.15,
@@ -832,6 +884,7 @@
     "dash3": ""
   },
   "Amber Be Here": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Amber Be Here",
     "costBase": 1,
     "costIncrement": 29.5,
@@ -848,6 +901,7 @@
     "dash3": ""
   },
   "Manic Mode": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Manic Mode",
     "costBase": 1,
     "costIncrement": 29.5,
@@ -864,6 +918,7 @@
     "dash3": ""
   },
   "Manic POW": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Manic POW",
     "costBase": 10,
     "costIncrement": 2.15,
@@ -880,6 +935,7 @@
     "dash3": ""
   },
   "Manic Discoveries": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Manic Discoveries",
     "costBase": 25,
     "costIncrement": 2.2,
@@ -896,6 +952,7 @@
     "dash3": ""
   },
   "Manic Efficiency": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Manic Efficiency",
     "costBase": 200,
     "costIncrement": 2.3,
@@ -912,6 +969,7 @@
     "dash3": ""
   },
   "Elixir Memorization": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Elixir Memorization",
     "costBase": 1200,
     "costIncrement": 300000000,
@@ -928,6 +986,7 @@
     "dash3": ""
   },
   "Doublethink Memory": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Doublethink Memory",
     "costBase": 4000,
     "costIncrement": 2.4,
@@ -944,6 +1003,7 @@
     "dash3": ""
   },
   "Stamina Trackometer": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Stamina Trackometer",
     "costBase": 20000,
     "costIncrement": 3.5,
@@ -960,6 +1020,7 @@
     "dash3": ""
   },
   "Amber-Track": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Amber-Track",
     "costBase": 75000,
     "costIncrement": 3.6,
@@ -976,6 +1037,7 @@
     "dash3": ""
   },
   "Maxima-Track": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Maxima-Track",
     "costBase": 200000,
     "costIncrement": 100,
@@ -992,6 +1054,7 @@
     "dash3": ""
   },
   "Royal Hardhat": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Royal Hardhat",
     "costBase": 1000000,
     "costIncrement": 5.5,
@@ -1008,6 +1071,7 @@
     "dash3": ""
   },
   "Paper Hardhat": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Paper Hardhat",
     "costBase": 5000000,
     "costIncrement": 2.2,
@@ -1024,6 +1088,7 @@
     "dash3": ""
   },
   "Fire Hardhat": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Fire Hardhat",
     "costBase": 60000000,
     "costIncrement": 1.85,
@@ -1040,6 +1105,7 @@
     "dash3": ""
   },
   "Striped Hardhat": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Striped Hardhat",
     "costBase": 125000000,
     "costIncrement": 1.7,
@@ -1056,6 +1122,7 @@
     "dash3": ""
   },
   "The Pink Amber Purposefully-Misleading-Part of the Contract": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "The Pink Amber Purposefully-Misleading-Part of the Contract",
     "costBase": 1,
     "costIncrement": 1.25,
@@ -1072,6 +1139,7 @@
     "dash3": ""
   },
   "Amber Supply Swap": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Amber Supply Swap",
     "costBase": 2,
     "costIncrement": 29.5,

@@ -1,4 +1,5 @@
 import { GameText } from '../model/gameText';
+import { LevelCurveModel } from '../model/levelCurveModel';
 import { TesseractUpgradeModel } from '../model/tesseractUpgradeModel';
 
 export class TesseractUpgradeBase { constructor(public index: number, public data: TesseractUpgradeModel) { } }
@@ -8,6 +9,15 @@ export class TesseractUpgradeBase { constructor(public index: number, public dat
 export const initTesseractUpgradeRepo = () => {
     return [    
         new TesseractUpgradeBase(0, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Arcanist_Damage"),
             "baseCost": 8,
             "costScaling": 1.08,
@@ -21,6 +31,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(1, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Arcanist_Accuracy"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -34,6 +53,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(2, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Arcanist_Defence"),
             "baseCost": 9,
             "costScaling": 1.12,
@@ -47,6 +75,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(3, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("The_Prisma_Bubble_is_Real"),
             "baseCost": 10,
             "costScaling": 1.07,
@@ -60,6 +97,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(4, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Arcanist_Cataclysm"),
             "baseCost": 1000,
             "costScaling": 1.15,
@@ -73,6 +119,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(5, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wand_Drops"),
             "baseCost": 50,
             "costScaling": 1.2,
@@ -86,6 +141,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(6, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Arcanist_Damage_II"),
             "baseCost": 25,
             "costScaling": 1.11,
@@ -99,6 +163,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(7, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tenteyecle_Nostalgia"),
             "baseCost": 50,
             "costScaling": 1.27,
@@ -112,6 +185,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(8, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Arcanist_Crits"),
             "baseCost": 70,
             "costScaling": 1.4,
@@ -125,6 +207,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(9, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Arcanist_Accuracy_II"),
             "baseCost": 100,
             "costScaling": 1.12,
@@ -138,6 +229,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(10, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("World_Ender"),
             "baseCost": 1000,
             "costScaling": 1.25,
@@ -151,6 +251,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(11, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Arcanist_Defence_II"),
             "baseCost": 150,
             "costScaling": 1.15,
@@ -164,6 +273,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(12, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Singulon_Hoarding"),
             "baseCost": 200,
             "costScaling": 1.16,
@@ -177,6 +295,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(13, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Arcane_Charging"),
             "baseCost": 350,
             "costScaling": 1.35,
@@ -190,6 +317,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(14, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Arcanist_Supercharge"),
             "baseCost": 500,
             "costScaling": 1.25,
@@ -203,6 +339,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(15, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Arcanist_Damage_III"),
             "baseCost": 800,
             "costScaling": 1.11,
@@ -216,6 +361,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(16, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Spheres_of_Gold"),
             "baseCost": 1200,
             "costScaling": 5,
@@ -229,6 +383,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(17, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Ripple_in_Spacetime"),
             "baseCost": 1550,
             "costScaling": 1.23,
@@ -242,6 +405,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(18, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Parallel_Statues"),
             "baseCost": 2000,
             "costScaling": 1.55,
@@ -255,6 +427,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(19, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Arcanist_Accuracy_III"),
             "baseCost": 3500,
             "costScaling": 1.13,
@@ -268,6 +449,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(20, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Arcane_Basics"),
             "baseCost": 10000,
             "costScaling": 1.07,
@@ -281,6 +471,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(21, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Fastcasting"),
             "baseCost": 5800,
             "costScaling": 1.15,
@@ -294,6 +493,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(22, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Arcanist_of_All_Trades"),
             "baseCost": 6250,
             "costScaling": 1.18,
@@ -307,6 +515,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(23, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Ring_Drops"),
             "baseCost": 7500,
             "costScaling": 1.2,
@@ -320,6 +537,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(24, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Arcanist_Cataclysm_II"),
             "baseCost": 8000,
             "costScaling": 1.21,
@@ -333,6 +559,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(25, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Ethereal_Opals"),
             "baseCost": 8500,
             "costScaling": 1.8,
@@ -346,6 +581,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(26, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Inviting_a_Plus_One"),
             "baseCost": 5000,
             "costScaling": 1.15,
@@ -359,6 +603,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(27, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Doubulon_Hoarding"),
             "baseCost": 11000,
             "costScaling": 1.28,
@@ -372,6 +625,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(28, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Jewel_of_Deadly_Wrath"),
             "baseCost": 50000,
             "costScaling": 1.2,
@@ -385,6 +647,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(29, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Arcanist_Defence_III"),
             "baseCost": 13900,
             "costScaling": 1.16,
@@ -398,6 +669,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(30, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Parallel_Golden_Food"),
             "baseCost": 7000,
             "costScaling": 1.55,
@@ -411,6 +691,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(31, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Arcanist_Cataclysm_III"),
             "baseCost": 14500,
             "costScaling": 1.15,
@@ -424,6 +713,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(32, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Villager_Indoctrination"),
             "baseCost": 16500,
             "costScaling": 1.16,
@@ -437,6 +735,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(33, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("My_Talents,_and_Mine_Alone"),
             "baseCost": 9000,
             "costScaling": 1.11,
@@ -450,6 +757,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(34, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Verdon_Hoarding"),
             "baseCost": 19750,
             "costScaling": 1.26,
@@ -463,6 +779,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(35, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Jewel_of_the_North_Winds"),
             "baseCost": 200000,
             "costScaling": 1.07,
@@ -476,6 +801,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(36, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Arcanist_Damage_IV"),
             "baseCost": 14000,
             "costScaling": 1.04,
@@ -489,6 +823,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(37, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Eternal_Stream"),
             "baseCost": 20000,
             "costScaling": 1.35,
@@ -502,6 +845,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(38, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Arcanist_Accuracy_IV"),
             "baseCost": 30000,
             "costScaling": 1.08,
@@ -515,6 +867,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(39, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Fractal_Tesseract"),
             "baseCost": 40000,
             "costScaling": 2.35,
@@ -528,6 +889,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(40, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Astrology_Cultism"),
             "baseCost": 50000,
             "costScaling": 150,
@@ -541,6 +911,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(41, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Bludon_Hoarding"),
             "baseCost": 57000,
             "costScaling": 1.25,
@@ -554,6 +933,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(42, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Arcanist_Cataclysm_IV"),
             "baseCost": 63000,
             "costScaling": 1.17,
@@ -567,6 +955,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(43, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Jewel_of_Eternal_Energy"),
             "baseCost": 1500000,
             "costScaling": 1.09,
@@ -580,6 +977,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(44, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Arcanist_of_All_Trades_II"),
             "baseCost": 85000,
             "costScaling": 1.22,
@@ -593,6 +999,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(45, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Pinnacle_of_Prisma"),
             "baseCost": 10000,
             "costScaling": 40,
@@ -606,6 +1021,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(46, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Arcanist_Defence_IV"),
             "baseCost": 120000,
             "costScaling": 1.15,
@@ -619,6 +1043,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(47, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Gambit_Grandmaster"),
             "baseCost": 150000,
             "costScaling": 1.25,
@@ -632,6 +1065,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(48, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Vicar_of_the_Emperor"),
             "baseCost": 50000,
             "costScaling": 4.5,
@@ -645,6 +1087,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(49, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Massivon_Hoarding"),
             "baseCost": 300000,
             "costScaling": 1.35,
@@ -658,6 +1109,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(50, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Arcanist_Damage_V"),
             "baseCost": 500000,
             "costScaling": 1.14,
@@ -671,6 +1131,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(51, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Drop_Rate_Crossfire"),
             "baseCost": 600000,
             "costScaling": 1.5,
@@ -684,6 +1153,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(52, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 12,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Arcanist_Accuracy_V"),
             "baseCost": 750000,
             "costScaling": 1.15,
@@ -697,6 +1175,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(53, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Arcanist_Cataclysm_V"),
             "baseCost": 950000,
             "costScaling": 1.17,
@@ -710,6 +1197,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(54, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Endless_Reductions"),
             "baseCost": 1200000,
             "costScaling": 1.8,
@@ -723,6 +1219,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(55, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Arcanist_of_All_Trades_III"),
             "baseCost": 1500000,
             "costScaling": 1.35,
@@ -736,6 +1241,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(56, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Aurion_Hoarding"),
             "baseCost": 2000000,
             "costScaling": 1.8,
@@ -749,6 +1263,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(57, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Universe_Talent"),
             "baseCost": 3000000,
             "costScaling": 500,
@@ -762,6 +1285,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(58, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Beyond_All_Limits"),
             "baseCost": 5000000,
             "costScaling": 200,
@@ -775,6 +1307,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(59, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Boundless_Energy"),
             "baseCost": 1999999999,
             "costScaling": 99999,
@@ -788,6 +1329,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(60, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Boundless_Energy"),
             "baseCost": 1999999999,
             "costScaling": 99999,
@@ -801,6 +1351,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(61, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Boundless_Energy"),
             "baseCost": 1999999999,
             "costScaling": 99999,
@@ -814,6 +1373,15 @@ export const initTesseractUpgradeRepo = () => {
             "filler2": 0
         }),
         new TesseractUpgradeBase(62, <TesseractUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Boundless_Energy"),
             "baseCost": 1999999999,
             "costScaling": 99999,

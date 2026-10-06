@@ -1,5 +1,6 @@
 import { NinjaItemKindEnum } from '../enum/ninjaItemKindEnum';
 import { GameText } from '../model/gameText';
+import { LevelCurveModel } from '../model/levelCurveModel';
 import { SneakingCharmModel } from '../model/sneakingCharmModel';
 import { SneakingGemstoneModel } from '../model/sneakingGemstoneModel';
 import { SneakingHandItemModel } from '../model/sneakingHandItemModel';
@@ -223,6 +224,15 @@ export const initSneakingItemRepo = () => {
             "equippedValue": "0"
         }),
         new SneakingItemBase(28, <SneakingCharmModel>{
+            "bonusCurve": {
+                "kind": "charm",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 8,
+                "x2": 13,
+                "round": ""
+            },
             "internalName": "NjTr0",
             "kind": NinjaItemKindEnum.Charm,
             "name": new GameText("Ninja_Log"),
@@ -232,6 +242,15 @@ export const initSneakingItemRepo = () => {
             "growth": 13
         }),
         new SneakingItemBase(29, <SneakingCharmModel>{
+            "bonusCurve": {
+                "kind": "charm",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 10,
+                "x2": 40,
+                "round": ""
+            },
             "internalName": "NjTr1",
             "kind": NinjaItemKindEnum.Charm,
             "name": new GameText("Taunting_Mark"),
@@ -241,6 +260,15 @@ export const initSneakingItemRepo = () => {
             "growth": 40
         }),
         new SneakingItemBase(30, <SneakingCharmModel>{
+            "bonusCurve": {
+                "kind": "charm",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 5,
+                "x2": 30,
+                "round": ""
+            },
             "internalName": "NjTr2",
             "kind": NinjaItemKindEnum.Charm,
             "name": new GameText("Yellow_Belt"),
@@ -250,6 +278,15 @@ export const initSneakingItemRepo = () => {
             "growth": 30
         }),
         new SneakingItemBase(31, <SneakingCharmModel>{
+            "bonusCurve": {
+                "kind": "charm",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 5,
+                "x2": 50,
+                "round": ""
+            },
             "internalName": "NjTr3",
             "kind": NinjaItemKindEnum.Charm,
             "name": new GameText("Strange_Comb"),
@@ -259,6 +296,15 @@ export const initSneakingItemRepo = () => {
             "growth": 50
         }),
         new SneakingItemBase(32, <SneakingCharmModel>{
+            "bonusCurve": {
+                "kind": "charm",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 20,
+                "x2": 1000,
+                "round": ""
+            },
             "internalName": "NjTr4",
             "kind": NinjaItemKindEnum.Charm,
             "name": new GameText("Silk_Veil"),
@@ -268,6 +314,15 @@ export const initSneakingItemRepo = () => {
             "growth": 1000
         }),
         new SneakingItemBase(33, <SneakingCharmModel>{
+            "bonusCurve": {
+                "kind": "charm",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 15,
+                "x2": 50,
+                "round": ""
+            },
             "internalName": "NjTr5",
             "kind": NinjaItemKindEnum.Charm,
             "name": new GameText("Meteorite"),
@@ -277,6 +332,15 @@ export const initSneakingItemRepo = () => {
             "growth": 50
         }),
         new SneakingItemBase(34, <SneakingCharmModel>{
+            "bonusCurve": {
+                "kind": "charm",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 20,
+                "x2": 200,
+                "round": ""
+            },
             "internalName": "NjTr6",
             "kind": NinjaItemKindEnum.Charm,
             "name": new GameText("Shiny_Smoke"),
@@ -286,6 +350,15 @@ export const initSneakingItemRepo = () => {
             "growth": 200
         }),
         new SneakingItemBase(35, <SneakingCharmModel>{
+            "bonusCurve": {
+                "kind": "charm",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 30,
+                "x2": 300,
+                "round": ""
+            },
             "internalName": "NjTr7",
             "kind": NinjaItemKindEnum.Charm,
             "name": new GameText("Scroll_of_Power"),
@@ -295,6 +368,15 @@ export const initSneakingItemRepo = () => {
             "growth": 300
         }),
         new SneakingItemBase(36, <SneakingCharmModel>{
+            "bonusCurve": {
+                "kind": "charm",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 15,
+                "x2": 400,
+                "round": ""
+            },
             "internalName": "NjTr8",
             "kind": NinjaItemKindEnum.Charm,
             "name": new GameText("Smoke_Bomb"),
@@ -304,6 +386,15 @@ export const initSneakingItemRepo = () => {
             "growth": 400
         }),
         new SneakingItemBase(37, <SneakingCharmModel>{
+            "bonusCurve": {
+                "kind": "charm",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 5,
+                "x2": 100,
+                "round": ""
+            },
             "internalName": "NjTr9",
             "kind": NinjaItemKindEnum.Charm,
             "name": new GameText("Gold_Coin"),
@@ -313,6 +404,15 @@ export const initSneakingItemRepo = () => {
             "growth": 100
         }),
         new SneakingItemBase(38, <SneakingCharmModel>{
+            "bonusCurve": {
+                "kind": "charm",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 3,
+                "x2": 200,
+                "round": ""
+            },
             "internalName": "NjTr10",
             "kind": NinjaItemKindEnum.Charm,
             "name": new GameText("Gold_Eye"),
@@ -322,6 +422,15 @@ export const initSneakingItemRepo = () => {
             "growth": 200
         }),
         new SneakingItemBase(39, <SneakingCharmModel>{
+            "bonusCurve": {
+                "kind": "charm",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 3,
+                "x2": 60,
+                "round": ""
+            },
             "internalName": "NjTr11",
             "kind": NinjaItemKindEnum.Charm,
             "name": new GameText("Gold_Coupon"),
@@ -331,6 +440,15 @@ export const initSneakingItemRepo = () => {
             "growth": 60
         }),
         new SneakingItemBase(40, <SneakingCharmModel>{
+            "bonusCurve": {
+                "kind": "charm",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 3,
+                "x2": 125,
+                "round": ""
+            },
             "internalName": "NjTr12",
             "kind": NinjaItemKindEnum.Charm,
             "name": new GameText("Gold_Scroll"),
@@ -340,6 +458,15 @@ export const initSneakingItemRepo = () => {
             "growth": 125
         }),
         new SneakingItemBase(41, <SneakingCharmModel>{
+            "bonusCurve": {
+                "kind": "charm",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 10,
+                "x2": 200,
+                "round": ""
+            },
             "internalName": "NjTr13",
             "kind": NinjaItemKindEnum.Charm,
             "name": new GameText("Blue_Belt"),
@@ -349,6 +476,15 @@ export const initSneakingItemRepo = () => {
             "growth": 200
         }),
         new SneakingItemBase(42, <SneakingCharmModel>{
+            "bonusCurve": {
+                "kind": "charm",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 10,
+                "x2": 200,
+                "round": ""
+            },
             "internalName": "NjTr14",
             "kind": NinjaItemKindEnum.Charm,
             "name": new GameText("Green_Belt"),
@@ -358,6 +494,15 @@ export const initSneakingItemRepo = () => {
             "growth": 200
         }),
         new SneakingItemBase(43, <SneakingCharmModel>{
+            "bonusCurve": {
+                "kind": "charm",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 25,
+                "x2": 250,
+                "round": ""
+            },
             "internalName": "NjTr15",
             "kind": NinjaItemKindEnum.Charm,
             "name": new GameText("Goodie_Bag"),
@@ -367,6 +512,15 @@ export const initSneakingItemRepo = () => {
             "growth": 250
         }),
         new SneakingItemBase(44, <SneakingCharmModel>{
+            "bonusCurve": {
+                "kind": "charm",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 25,
+                "x2": 700,
+                "round": ""
+            },
             "internalName": "NjTr16",
             "kind": NinjaItemKindEnum.Charm,
             "name": new GameText("Lotus_Flower"),
@@ -376,6 +530,15 @@ export const initSneakingItemRepo = () => {
             "growth": 700
         }),
         new SneakingItemBase(45, <SneakingCharmModel>{
+            "bonusCurve": {
+                "kind": "charm",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 35,
+                "x2": 1700,
+                "round": ""
+            },
             "internalName": "NjTr17",
             "kind": NinjaItemKindEnum.Charm,
             "name": new GameText("Rosaries"),
@@ -385,6 +548,15 @@ export const initSneakingItemRepo = () => {
             "growth": 1700
         }),
         new SneakingItemBase(46, <SneakingCharmModel>{
+            "bonusCurve": {
+                "kind": "charm",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 5,
+                "x2": 200,
+                "round": ""
+            },
             "internalName": "NjTr18",
             "kind": NinjaItemKindEnum.Charm,
             "name": new GameText("Gold_Dagger"),
@@ -394,6 +566,15 @@ export const initSneakingItemRepo = () => {
             "growth": 200
         }),
         new SneakingItemBase(47, <SneakingCharmModel>{
+            "bonusCurve": {
+                "kind": "charm",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 20,
+                "x2": 400,
+                "round": ""
+            },
             "internalName": "NjTr19",
             "kind": NinjaItemKindEnum.Charm,
             "name": new GameText("Black_Belt"),
@@ -403,6 +584,15 @@ export const initSneakingItemRepo = () => {
             "growth": 400
         }),
         new SneakingItemBase(48, <SneakingCharmModel>{
+            "bonusCurve": {
+                "kind": "charm",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 25,
+                "x2": 500,
+                "round": ""
+            },
             "internalName": "NjTr20",
             "kind": NinjaItemKindEnum.Charm,
             "name": new GameText("Gold_Beads"),
@@ -412,6 +602,15 @@ export const initSneakingItemRepo = () => {
             "growth": 500
         }),
         new SneakingItemBase(49, <SneakingCharmModel>{
+            "bonusCurve": {
+                "kind": "charm",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 2,
+                "x2": 25,
+                "round": ""
+            },
             "internalName": "NjTr21",
             "kind": NinjaItemKindEnum.Charm,
             "name": new GameText("Gold_Star"),
@@ -421,6 +620,15 @@ export const initSneakingItemRepo = () => {
             "growth": 25
         }),
         new SneakingItemBase(50, <SneakingCharmModel>{
+            "bonusCurve": {
+                "kind": "charm",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 4,
+                "x2": 25,
+                "round": ""
+            },
             "internalName": "NjTr22",
             "kind": NinjaItemKindEnum.Charm,
             "name": new GameText("Gold_Sai"),
@@ -430,6 +638,15 @@ export const initSneakingItemRepo = () => {
             "growth": 25
         }),
         new SneakingItemBase(51, <SneakingCharmModel>{
+            "bonusCurve": {
+                "kind": "charm",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 5,
+                "x2": 50,
+                "round": ""
+            },
             "internalName": "NjTr23",
             "kind": NinjaItemKindEnum.Charm,
             "name": new GameText("Gold_Envelope"),
@@ -439,6 +656,15 @@ export const initSneakingItemRepo = () => {
             "growth": 50
         }),
         new SneakingItemBase(52, <SneakingCharmModel>{
+            "bonusCurve": {
+                "kind": "charm",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 3,
+                "x2": 30,
+                "round": ""
+            },
             "internalName": "NjTr24",
             "kind": NinjaItemKindEnum.Charm,
             "name": new GameText("Gold_Q_Mark"),
@@ -448,6 +674,15 @@ export const initSneakingItemRepo = () => {
             "growth": 30
         }),
         new SneakingItemBase(53, <SneakingGemstoneModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 40,
+                "every": 0,
+                "x1": 10000,
+                "x2": 1000,
+                "round": ""
+            },
             "internalName": "NjGem0",
             "kind": NinjaItemKindEnum.Gemstone,
             "name": new GameText("Aquamarine"),
@@ -458,6 +693,15 @@ export const initSneakingItemRepo = () => {
             "bonus": new GameText("{}%_Stealth_@_for_all_Ninjas")
         }),
         new SneakingItemBase(54, <SneakingGemstoneModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 15,
+                "every": 0,
+                "x1": 5000,
+                "x2": 1000,
+                "round": ""
+            },
             "internalName": "NjGem1",
             "kind": NinjaItemKindEnum.Gemstone,
             "name": new GameText("Malachite"),
@@ -468,6 +712,15 @@ export const initSneakingItemRepo = () => {
             "bonus": new GameText("{}%_Jade_@_Gain")
         }),
         new SneakingItemBase(55, <SneakingGemstoneModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 12,
+                "every": 0,
+                "x1": 2500,
+                "x2": 1000,
+                "round": ""
+            },
             "internalName": "NjGem2",
             "kind": NinjaItemKindEnum.Gemstone,
             "name": new GameText("Garnet"),
@@ -478,6 +731,15 @@ export const initSneakingItemRepo = () => {
             "bonus": new GameText("{}%_Damage_@_to_Doors")
         }),
         new SneakingItemBase(56, <SneakingGemstoneModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 5,
+                "every": 0,
+                "x1": 200,
+                "x2": 1000,
+                "round": ""
+            },
             "internalName": "NjGem3",
             "kind": NinjaItemKindEnum.Gemstone,
             "name": new GameText("Starite"),
@@ -488,6 +750,15 @@ export const initSneakingItemRepo = () => {
             "bonus": new GameText("+}%_Gold_@_Charm_Bonus")
         }),
         new SneakingItemBase(57, <SneakingGemstoneModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 10,
+                "every": 0,
+                "x1": 1000,
+                "x2": 1000,
+                "round": ""
+            },
             "internalName": "NjGem4",
             "kind": NinjaItemKindEnum.Gemstone,
             "name": new GameText("Topaz"),
@@ -498,6 +769,15 @@ export const initSneakingItemRepo = () => {
             "bonus": new GameText("{}%_Sneak_@_EXP_Gain")
         }),
         new SneakingItemBase(58, <SneakingGemstoneModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 3,
+                "every": 0,
+                "x1": 300,
+                "x2": 1000,
+                "round": ""
+            },
             "internalName": "NjGem5",
             "kind": NinjaItemKindEnum.Gemstone,
             "name": new GameText("Moissanite"),
@@ -508,6 +788,15 @@ export const initSneakingItemRepo = () => {
             "bonus": new GameText("{}%_Bonuses_@_from_Gemstones")
         }),
         new SneakingItemBase(59, <SneakingGemstoneModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 1,
+                "every": 0,
+                "x1": 2500,
+                "x2": 1000,
+                "round": ""
+            },
             "internalName": "NjGem6",
             "kind": NinjaItemKindEnum.Gemstone,
             "name": new GameText("Emerald"),
@@ -518,6 +807,15 @@ export const initSneakingItemRepo = () => {
             "bonus": new GameText("$%_Cheaper_@_Upgrades")
         }),
         new SneakingItemBase(60, <SneakingGemstoneModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 1,
+                "every": 0,
+                "x1": 30,
+                "x2": 1000,
+                "round": ""
+            },
             "internalName": "NjGem7",
             "kind": NinjaItemKindEnum.Gemstone,
             "name": new GameText("Firefrost"),

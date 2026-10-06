@@ -13,6 +13,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 1,
             "geneIndex": 0,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 16,
                 "description": new GameText("+{%_Faster_Shiny_Mob_Lv_Up_Rate"),
                 "perLevel": 3
@@ -25,6 +34,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 2,
             "geneIndex": 2,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 3,
                 "description": new GameText("+{_Infinite_Star_Signs"),
                 "perLevel": 2
@@ -37,6 +55,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 3,
             "geneIndex": 7,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 5,
                 "description": new GameText("+{%_Total_Damage"),
                 "perLevel": 1
@@ -49,6 +76,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 4,
             "geneIndex": 3,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 15,
                 "description": new GameText("+{%_Faster_Refinery_Speed"),
                 "perLevel": 2
@@ -61,6 +97,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 5,
             "geneIndex": 0,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 20,
                 "description": new GameText("+{%_Bonuses_from_All_Meals"),
                 "perLevel": 1
@@ -73,6 +118,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 6,
             "geneIndex": 12,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 0,
                 "description": new GameText("+{%_Drop_Rate"),
                 "perLevel": 1
@@ -85,6 +139,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 8,
             "geneIndex": 9,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 3,
                 "description": new GameText("+{_Infinite_Star_Signs"),
                 "perLevel": 2
@@ -97,6 +160,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 9,
             "geneIndex": 20,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 4,
                 "description": new GameText("+{%_Multikill_Per_Tier"),
                 "perLevel": 1
@@ -109,6 +181,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 11,
             "geneIndex": 6,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 20,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 22,
                 "description": new GameText("+{_Base_Efficiency_for_All_Skills"),
                 "perLevel": 20
@@ -121,6 +202,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 13,
             "geneIndex": 22,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 3,
                 "description": new GameText("+{_Infinite_Star_Signs"),
                 "perLevel": 2
@@ -133,6 +223,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 16,
             "geneIndex": 26,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 16,
                 "description": new GameText("+{%_Faster_Shiny_Mob_Lv_Up_Rate"),
                 "perLevel": 3
@@ -145,6 +244,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 19,
             "geneIndex": 9,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 20,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 22,
                 "description": new GameText("+{_Base_Efficiency_for_All_Skills"),
                 "perLevel": 20
@@ -157,6 +265,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 22,
             "geneIndex": 28,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 7,
                 "description": new GameText("+{_Base_AGI"),
                 "perLevel": 2
@@ -169,6 +286,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 28,
             "geneIndex": 22,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 23,
                 "description": new GameText("+{_Base_Critters_per_Trap"),
                 "perLevel": 1
@@ -181,6 +307,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 33,
             "geneIndex": 33,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 5,
                 "description": new GameText("+{%_Total_Damage"),
                 "perLevel": 1
@@ -193,6 +328,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 38,
             "geneIndex": 10,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 24,
                 "description": new GameText("+{%_Farming_EXP_gain"),
                 "perLevel": 1
@@ -205,6 +349,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 44,
             "geneIndex": 16,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 4,
                 "description": new GameText("+{%_Multikill_Per_Tier"),
                 "perLevel": 1
@@ -217,6 +370,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 7,
             "geneIndex": 21,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 1,
                 "description": new GameText("+{%_Class_EXP"),
                 "perLevel": 1
@@ -229,6 +391,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 10,
             "geneIndex": 1,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 10,
                 "description": new GameText("+{_Tab_1_Talent_Pts"),
                 "perLevel": 2
@@ -241,6 +412,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 12,
             "geneIndex": 3,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 2,
                 "description": new GameText("+{%_Skill_EXP"),
                 "perLevel": 2
@@ -253,6 +433,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 14,
             "geneIndex": 2,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 11,
                 "description": new GameText("+{_Tab_2_Talent_Pts"),
                 "perLevel": 2
@@ -265,6 +454,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 15,
             "geneIndex": 15,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 19,
                 "description": new GameText("+{%_Line_Width_in_Lab"),
                 "perLevel": 1
@@ -277,6 +475,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 17,
             "geneIndex": 19,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 6,
                 "description": new GameText("+{_Base_STR"),
                 "perLevel": 2
@@ -289,6 +496,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 18,
             "geneIndex": 0,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 5,
                 "description": new GameText("+{%_Total_Damage"),
                 "perLevel": 1
@@ -301,6 +517,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 19,
             "geneIndex": 9,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 20,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 22,
                 "description": new GameText("+{_Base_Efficiency_for_All_Skills"),
                 "perLevel": 20
@@ -313,6 +538,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 20,
             "geneIndex": 13,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 21,
                 "description": new GameText("+{%_Higher_Artifact_Find_Chance"),
                 "perLevel": 2
@@ -325,6 +559,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 24,
             "geneIndex": 18,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 15,
                 "description": new GameText("+{%_Faster_Refinery_Speed"),
                 "perLevel": 2
@@ -337,6 +580,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 26,
             "geneIndex": 6,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 8,
                 "description": new GameText("+{_Base_WIS"),
                 "perLevel": 2
@@ -349,6 +601,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 30,
             "geneIndex": 11,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 20,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 22,
                 "description": new GameText("+{_Base_Efficiency_for_All_Skills"),
                 "perLevel": 20
@@ -361,6 +622,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 35,
             "geneIndex": 16,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 13,
                 "description": new GameText("+{_Tab_4_Talent_Pts"),
                 "perLevel": 2
@@ -373,6 +643,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 46,
             "geneIndex": 24,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 24,
                 "description": new GameText("+{%_Farming_EXP_gain"),
                 "perLevel": 1
@@ -385,6 +664,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 53,
             "geneIndex": 25,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 9,
                 "description": new GameText("+{_Base_LUK"),
                 "perLevel": 2
@@ -397,6 +685,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 60,
             "geneIndex": 16,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 16,
                 "description": new GameText("+{%_Faster_Shiny_Mob_Lv_Up_Rate"),
                 "perLevel": 3
@@ -409,6 +706,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 62,
             "geneIndex": 23,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 25,
                 "description": new GameText("+{%_Summoning_EXP_gain"),
                 "perLevel": 1
@@ -421,6 +727,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 21,
             "geneIndex": 8,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 20,
                 "description": new GameText("+{%_Bonuses_from_All_Meals"),
                 "perLevel": 1
@@ -433,6 +748,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 23,
             "geneIndex": 30,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 12,
                 "description": new GameText("+{_Tab_3_Talent_Pts"),
                 "perLevel": 2
@@ -445,6 +769,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 25,
             "geneIndex": 23,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 3,
                 "description": new GameText("+{_Infinite_Star_Signs"),
                 "perLevel": 2
@@ -457,6 +790,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 27,
             "geneIndex": 15,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 0,
                 "description": new GameText("+{%_Drop_Rate"),
                 "perLevel": 1
@@ -469,6 +811,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 29,
             "geneIndex": 14,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 9,
                 "description": new GameText("+{_Base_LUK"),
                 "perLevel": 2
@@ -481,6 +832,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 31,
             "geneIndex": 17,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 4,
                 "description": new GameText("+{%_Multikill_Per_Tier"),
                 "perLevel": 1
@@ -493,6 +853,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 32,
             "geneIndex": 21,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 21,
                 "description": new GameText("+{%_Higher_Artifact_Find_Chance"),
                 "perLevel": 2
@@ -505,6 +874,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 34,
             "geneIndex": 19,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 1,
                 "description": new GameText("+{%_Class_EXP"),
                 "perLevel": 1
@@ -517,6 +895,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 36,
             "geneIndex": 13,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 3,
                 "description": new GameText("+{_Infinite_Star_Signs"),
                 "perLevel": 2
@@ -529,6 +916,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 37,
             "geneIndex": 8,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 2,
                 "description": new GameText("+{%_Skill_EXP"),
                 "perLevel": 2
@@ -541,6 +937,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 39,
             "geneIndex": 7,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 16,
                 "description": new GameText("+{%_Faster_Shiny_Mob_Lv_Up_Rate"),
                 "perLevel": 3
@@ -553,6 +958,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 40,
             "geneIndex": 23,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 14,
                 "description": new GameText("+{_Star_Talent_Pts"),
                 "perLevel": 2
@@ -565,6 +979,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 43,
             "geneIndex": 25,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 6,
                 "description": new GameText("+{_Base_STR"),
                 "perLevel": 2
@@ -577,6 +1000,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 51,
             "geneIndex": 27,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 3,
                 "description": new GameText("+{_Infinite_Star_Signs"),
                 "perLevel": 2
@@ -589,6 +1021,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 54,
             "geneIndex": 24,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 24,
                 "description": new GameText("+{%_Farming_EXP_gain"),
                 "perLevel": 1
@@ -601,6 +1042,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 58,
             "geneIndex": 9,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 4,
                 "description": new GameText("+{%_Multikill_Per_Tier"),
                 "perLevel": 1
@@ -613,6 +1063,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 61,
             "geneIndex": 20,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 24,
                 "description": new GameText("+{%_Farming_EXP_gain"),
                 "perLevel": 1
@@ -625,6 +1084,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 64,
             "geneIndex": 27,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 5,
                 "description": new GameText("+{%_Total_Damage"),
                 "perLevel": 1
@@ -637,6 +1105,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 38,
             "geneIndex": 10,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 24,
                 "description": new GameText("+{%_Farming_EXP_gain"),
                 "perLevel": 1
@@ -649,6 +1126,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 41,
             "geneIndex": 11,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 17,
                 "description": new GameText("+{%_Sail_Captain_EXP_Gain"),
                 "perLevel": 3
@@ -661,6 +1147,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 42,
             "geneIndex": 14,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 25,
                 "description": new GameText("+{%_Summoning_EXP_gain"),
                 "perLevel": 1
@@ -673,6 +1168,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 45,
             "geneIndex": 31,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 15,
                 "description": new GameText("+{%_Faster_Refinery_Speed"),
                 "perLevel": 2
@@ -685,6 +1189,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 47,
             "geneIndex": 33,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 7,
                 "description": new GameText("+{_Base_AGI"),
                 "perLevel": 2
@@ -697,6 +1210,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 48,
             "geneIndex": 32,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 18,
                 "description": new GameText("+{%_Lower_Minimum_Travel_Time_for_Sailing"),
                 "perLevel": 1
@@ -709,6 +1231,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 49,
             "geneIndex": 29,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 21,
                 "description": new GameText("+{%_Higher_Artifact_Find_Chance"),
                 "perLevel": 2
@@ -721,6 +1252,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 50,
             "geneIndex": 14,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 5,
                 "description": new GameText("+{%_Total_Damage"),
                 "perLevel": 1
@@ -733,6 +1273,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 52,
             "geneIndex": 31,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 0,
                 "description": new GameText("+{%_Drop_Rate"),
                 "perLevel": 1
@@ -745,6 +1294,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 55,
             "geneIndex": 10,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 1,
                 "description": new GameText("+{%_Class_EXP"),
                 "perLevel": 1
@@ -757,6 +1315,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 56,
             "geneIndex": 33,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 6,
                 "description": new GameText("+{_Base_STR"),
                 "perLevel": 2
@@ -769,6 +1336,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 57,
             "geneIndex": 6,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 2,
                 "description": new GameText("+{%_Skill_EXP"),
                 "perLevel": 2
@@ -781,6 +1357,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 59,
             "geneIndex": 12,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 23,
                 "description": new GameText("+{_Base_Critters_per_Trap"),
                 "perLevel": 1
@@ -793,6 +1378,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 63,
             "geneIndex": 25,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 7,
                 "description": new GameText("+{_Base_AGI"),
                 "perLevel": 2
@@ -805,6 +1399,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 65,
             "geneIndex": 33,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 8,
                 "description": new GameText("+{_Base_WIS"),
                 "perLevel": 2
@@ -817,6 +1420,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 66,
             "geneIndex": 32,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 9,
                 "description": new GameText("+{_Base_LUK"),
                 "perLevel": 2
@@ -829,6 +1441,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 10,
             "geneIndex": 1,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 10,
                 "description": new GameText("+{_Tab_1_Talent_Pts"),
                 "perLevel": 2
@@ -841,6 +1462,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 10,
             "geneIndex": 1,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 10,
                 "description": new GameText("+{_Tab_1_Talent_Pts"),
                 "perLevel": 2
@@ -853,6 +1483,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 10,
             "geneIndex": 1,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 10,
                 "description": new GameText("+{_Tab_1_Talent_Pts"),
                 "perLevel": 2
@@ -865,6 +1504,15 @@ export const initBreedingPetRepo = () => {
             "unlockOrder": 10,
             "geneIndex": 1,
             "shinyBonus": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "index": 10,
                 "description": new GameText("+{_Tab_1_Talent_Pts"),
                 "perLevel": 2

@@ -1,0 +1,263 @@
+{
+  "1": {
+    "mapId": 1,
+    "map": "GrasslandsA",
+    "kills": 156.39405897989235,
+    "world": 0,
+    "worldReached": true
+  },
+  "2": {
+    "mapId": 2,
+    "map": "GrasslandsB",
+    "kills": 188.29877301257415,
+    "world": 0,
+    "worldReached": true
+  },
+  "6": {"mapId": 6, "map": "MininggA", "kills": 8000, "world": 0, "worldReached": true},
+  "7": {"mapId": 7, "map": "MininggB", "kills": 15000, "world": 0, "worldReached": true},
+  "10": {"mapId": 10, "map": "MininggC", "kills": 25000, "world": 0, "worldReached": true},
+  "11": {"mapId": 11, "map": "MininggD", "kills": 60000, "world": 0, "worldReached": true},
+  "12": {"mapId": 12, "map": "MininggE", "kills": 250000, "world": 0, "worldReached": true},
+  "13": {"mapId": 13, "map": "TreeInteriorA", "kills": 75000, "world": 0, "worldReached": true},
+  "14": {"mapId": 14, "map": "GrasslandsC", "kills": 500, "world": 0, "worldReached": true},
+  "15": {"mapId": 15, "map": "SewerB", "kills": 230985, "world": 0, "worldReached": true},
+  "16": {"mapId": 16, "map": "JungleA", "kills": 1000, "world": 0, "worldReached": true},
+  "17": {"mapId": 17, "map": "GrasslandsD", "kills": 5000, "world": 0, "worldReached": true},
+  "18": {"mapId": 18, "map": "TreeInteriorB", "kills": 200000, "world": 0, "worldReached": true},
+  "19": {"mapId": 19, "map": "JungleB", "kills": 2000, "world": 0, "worldReached": true},
+  "24": {"mapId": 24, "map": "JungleC", "kills": 7500, "world": 0, "worldReached": true},
+  "26": {"mapId": 26, "map": "ForestA", "kills": 20000, "world": 0, "worldReached": true},
+  "27": {"mapId": 27, "map": "ForestB", "kills": 60000, "world": 0, "worldReached": true},
+  "28": {"mapId": 28, "map": "ForestC", "kills": 100000, "world": 0, "worldReached": true},
+  "30": {"mapId": 30, "map": "TreeInteriorD", "kills": 125000, "world": 0, "worldReached": true},
+  "31": {"mapId": 31, "map": "TreeInteriorC", "kills": 500000, "world": 0, "worldReached": true},
+  "32": {"mapId": 32, "map": "MininggF", "kills": 750000, "world": 0, "worldReached": true},
+  "42": {"mapId": 42, "map": "GrasslandsG", "kills": 60000, "world": 0, "worldReached": true},
+  "51": {
+    "mapId": 51,
+    "map": "zDesertCalmA",
+    "kills": 38720.91344224774,
+    "world": 1,
+    "worldReached": true
+  },
+  "52": {
+    "mapId": 52,
+    "map": "zDesertCalmB",
+    "kills": 48687.12010730218,
+    "world": 1,
+    "worldReached": true
+  },
+  "53": {
+    "mapId": 53,
+    "map": "zDesertCalmC",
+    "kills": 63784.041720274705,
+    "world": 1,
+    "worldReached": true
+  },
+  "54": {"mapId": 54, "map": "zFishingA", "kills": 250000, "world": 1, "worldReached": true},
+  "55": {"mapId": 55, "map": "zFishingB", "kills": 800000, "world": 1, "worldReached": true},
+  "57": {
+    "mapId": 57,
+    "map": "zDesertMildA",
+    "kills": 103769.05823069968,
+    "world": 1,
+    "worldReached": true
+  },
+  "58": {
+    "mapId": 58,
+    "map": "zDesertMildB",
+    "kills": 136210.18969859064,
+    "world": 1,
+    "worldReached": true
+  },
+  "59": {
+    "mapId": 59,
+    "map": "zDesertMildC",
+    "kills": 171758.96475738438,
+    "world": 1,
+    "worldReached": true
+  },
+  "60": {
+    "mapId": 60,
+    "map": "zDesertMildD",
+    "kills": 300513.00000000006,
+    "world": 1,
+    "worldReached": true
+  },
+  "61": {"mapId": 61, "map": "zFishingC", "kills": 1500000, "world": 1, "worldReached": true},
+  "62": {
+    "mapId": 62,
+    "map": "zDesertNightA",
+    "kills": 664316.9255880131,
+    "world": 1,
+    "worldReached": true
+  },
+  "63": {
+    "mapId": 63,
+    "map": "zDesertNightB",
+    "kills": 1396956.7576894553,
+    "world": 1,
+    "worldReached": true
+  },
+  "64": {
+    "mapId": 64,
+    "map": "zDesertNightC",
+    "kills": 2204341.645370259,
+    "world": 1,
+    "worldReached": true
+  },
+  "65": {"mapId": 65, "map": "zDesertNightD", "kills": 3000000, "world": 1, "worldReached": true},
+  "67": {"mapId": 67, "map": "zDesertCavernA", "kills": 125000, "world": 1, "worldReached": true},
+  "73": {"mapId": 73, "map": "zDesertCalmD", "kills": 250000, "world": 1, "worldReached": true},
+  "101": {"mapId": 101, "map": "ySnowA1", "kills": 1514470.0153365699, "world": 2, "worldReached": true},
+  "102": {"mapId": 102, "map": "ySnowZ1", "kills": 6359399.280013278, "world": 2, "worldReached": true},
+  "103": {"mapId": 103, "map": "ySnowA2", "kills": 3341404.690226821, "world": 2, "worldReached": true},
+  "104": {"mapId": 104, "map": "ySnowA3", "kills": 5264857.409761662, "world": 2, "worldReached": true},
+  "105": {"mapId": 105, "map": "ySnowB1", "kills": 7374450, "world": 2, "worldReached": true},
+  "106": {"mapId": 106, "map": "ySnowB2", "kills": 11620583.517784858, "world": 2, "worldReached": true},
+  "107": {"mapId": 107, "map": "ySnowB3", "kills": 16277633.35683399, "world": 2, "worldReached": true},
+  "108": {"mapId": 108, "map": "ySnowB4", "kills": 23513779.21919682, "world": 2, "worldReached": true},
+  "109": {"mapId": 109, "map": "ySnowB5", "kills": 33686333.42247464, "world": 2, "worldReached": true},
+  "110": {"mapId": 110, "map": "ySnowC1", "kills": 42469053, "world": 2, "worldReached": true},
+  "111": {"mapId": 111, "map": "ySnowC2", "kills": 54533197.5768036, "world": 2, "worldReached": true},
+  "112": {"mapId": 112, "map": "ySnowC3", "kills": 80000000, "world": 2, "worldReached": true},
+  "113": {"mapId": 113, "map": "ySnowC4", "kills": 120000000, "world": 2, "worldReached": true},
+  "116": {"mapId": 116, "map": "ySnowD1", "kills": 40000000, "world": 2, "worldReached": true},
+  "117": {"mapId": 117, "map": "ySnowD2", "kills": 75000000, "world": 2, "worldReached": true},
+  "151": {"mapId": 151, "map": "xSpaceA1", "kills": 30212514.367711663, "world": 3, "worldReached": true},
+  "152": {"mapId": 152, "map": "xSpaceA2", "kills": 76056907.94396187, "world": 3, "worldReached": true},
+  "153": {"mapId": 153, "map": "xSpaceA3", "kills": 119670146.34872115, "world": 3, "worldReached": true},
+  "154": {"mapId": 154, "map": "xSpaceA4", "kills": 174345767.99050865, "world": 3, "worldReached": true},
+  "155": {"mapId": 155, "map": "xSpaceB1", "kills": 292610400, "world": 3, "worldReached": true},
+  "156": {"mapId": 156, "map": "xSpaceB2", "kills": 460405472.3639257, "world": 3, "worldReached": true},
+  "157": {"mapId": 157, "map": "xSpaceB3", "kills": 724422046.7912369, "world": 3, "worldReached": true},
+  "158": {"mapId": 158, "map": "xSpaceB4", "kills": 1013189618.0858392, "world": 3, "worldReached": true},
+  "159": {"mapId": 159, "map": "xSpaceB5", "kills": 1328499038.3876758, "world": 3, "worldReached": true},
+  "160": {"mapId": 160, "map": "xSpaceC1", "kills": 1765160235, "world": 3, "worldReached": true},
+  "161": {"mapId": 161, "map": "xSpaceC2", "kills": 2436302001.8841066, "world": 3, "worldReached": true},
+  "162": {"mapId": 162, "map": "xSpaceC3", "kills": 3066712216.0829034, "world": 3, "worldReached": true},
+  "163": {"mapId": 163, "map": "xSpaceC4", "kills": 3753016673.638796, "world": 3, "worldReached": true},
+  "166": {"mapId": 166, "map": "xSpaceRift", "kills": 4000000000, "world": 3, "worldReached": true},
+  "201": {"mapId": 201, "map": "wLavaA1", "kills": 361952474.8243044, "world": 4, "worldReached": false},
+  "202": {"mapId": 202, "map": "wLavaA2", "kills": 631790128.4119037, "world": 4, "worldReached": false},
+  "203": {"mapId": 203, "map": "wLavaA3", "kills": 1058683325.8514674, "world": 4, "worldReached": false},
+  "204": {"mapId": 204, "map": "wLavaA4", "kills": 1385957450.8044214, "world": 4, "worldReached": false},
+  "205": {"mapId": 205, "map": "wLavaA5", "kills": 2177283150, "world": 4, "worldReached": false},
+  "206": {"mapId": 206, "map": "wLavaB1", "kills": 3040377997.5241566, "world": 4, "worldReached": false},
+  "207": {"mapId": 207, "map": "wLavaB2", "kills": 6368416375.99199, "world": 4, "worldReached": false},
+  "208": {"mapId": 208, "map": "wLavaB3", "kills": 10004531140.296366, "world": 4, "worldReached": false},
+  "209": {"mapId": 209, "map": "wLavaB4", "kills": 15716725151.222141, "world": 4, "worldReached": false},
+  "210": {"mapId": 210, "map": "wLavaB5", "kills": 21946985625.000004, "world": 4, "worldReached": false},
+  "211": {"mapId": 211, "map": "wLavaB6", "kills": 38308726129.804375, "world": 4, "worldReached": false},
+  "212": {"mapId": 212, "map": "wLavaC1", "kills": 120363012659.24863, "world": 4, "worldReached": false},
+  "213": {"mapId": 213, "map": "wLavaC2", "kills": 2521144312.2146845, "world": 4, "worldReached": false},
+  "251": {
+    "mapId": 251,
+    "map": "vSpiritA1",
+    "kills": 2890988075.0043516,
+    "world": 5,
+    "worldReached": false
+  },
+  "252": {
+    "mapId": 252,
+    "map": "vSpiritA2",
+    "kills": 5038216291.730625,
+    "world": 5,
+    "worldReached": false
+  },
+  "253": {"mapId": 253, "map": "vSpiritA3", "kills": 10536312266.4056, "world": 5, "worldReached": false},
+  "254": {
+    "mapId": 254,
+    "map": "vSpiritA4",
+    "kills": 27542955878.953068,
+    "world": 5,
+    "worldReached": false
+  },
+  "255": {"mapId": 255, "map": "vSpiritA5", "kills": 46080003900, "world": 5, "worldReached": false},
+  "256": {
+    "mapId": 256,
+    "map": "vSpiritB1",
+    "kills": 132503448019.36615,
+    "world": 5,
+    "worldReached": false
+  },
+  "257": {"mapId": 257, "map": "vSpiritB2", "kills": 403056998868.45, "world": 5, "worldReached": false},
+  "258": {
+    "mapId": 258,
+    "map": "vSpiritB3",
+    "kills": 1053630843585.5599,
+    "world": 5,
+    "worldReached": false
+  },
+  "259": {
+    "mapId": 259,
+    "map": "vSpiritB4",
+    "kills": 1652577123597.184,
+    "world": 5,
+    "worldReached": false
+  },
+  "260": {"mapId": 260, "map": "vSpiritC1", "kills": 3600000003975, "world": 5, "worldReached": false},
+  "261": {
+    "mapId": 261,
+    "map": "vSpiritC2",
+    "kills": 10540046694110.035,
+    "world": 5,
+    "worldReached": false
+  },
+  "262": {
+    "mapId": 262,
+    "map": "vSpiritD1",
+    "kills": 15744413868788.207,
+    "world": 5,
+    "worldReached": false
+  },
+  "263": {
+    "mapId": 263,
+    "map": "vSpiritD2",
+    "kills": 24694472808095.62,
+    "world": 5,
+    "worldReached": false
+  },
+  "264": {
+    "mapId": 264,
+    "map": "vSpiritD3",
+    "kills": 17218379.996220667,
+    "world": 5,
+    "worldReached": false
+  },
+  "301": {"mapId": 301, "map": "uAquaA1", "kills": 38484588415.86567, "world": 6, "worldReached": false},
+  "302": {"mapId": 302, "map": "uAquaA2", "kills": 100441030555.11948, "world": 6, "worldReached": false},
+  "303": {"mapId": 303, "map": "uAquaA3", "kills": 4194261162099.7334, "world": 6, "worldReached": false},
+  "304": {"mapId": 304, "map": "uAquaA4", "kills": 2189322854876.4438, "world": 6, "worldReached": false},
+  "305": {"mapId": 305, "map": "uAquaA5", "kills": 9142272004650, "world": 6, "worldReached": false},
+  "307": {"mapId": 307, "map": "uAquaA7", "kills": 124546872182828.12, "world": 6, "worldReached": false},
+  "308": {"mapId": 308, "map": "uAquaA8", "kills": 31205303016344.215, "world": 6, "worldReached": false},
+  "309": {"mapId": 309, "map": "uAquaA9", "kills": 4710, "world": 6, "worldReached": false},
+  "310": {"mapId": 310, "map": "uAquaA10", "kills": 283410432004725, "world": 6, "worldReached": false},
+  "311": {"mapId": 311, "map": "uAquaA11", "kills": 591738960911250.5, "world": 6, "worldReached": false},
+  "312": {"mapId": 312, "map": "uAquaA12", "kills": 4755, "world": 6, "worldReached": false},
+  "315": {"mapId": 315, "map": "uAquaB1", "kills": 1405715747519.9998, "world": 6, "worldReached": false},
+  "316": {"mapId": 316, "map": "uAquaB2", "kills": 4402537873959.438, "world": 6, "worldReached": false},
+  "317": {"mapId": 317, "map": "uAquaB3", "kills": 766013082649312.2, "world": 6, "worldReached": false},
+  "318": {"mapId": 318, "map": "uAquaB4", "kills": 47981273915556.83, "world": 6, "worldReached": false},
+  "319": {"mapId": 319, "map": "uAquaB5", "kills": 104355387255328.56, "world": 6, "worldReached": false},
+  "320": {"mapId": 320, "map": "uAquaB6", "kills": 217885940126474.94, "world": 6, "worldReached": false},
+  "321": {"mapId": 321, "map": "uAquaB7", "kills": 318450239206337.75, "world": 6, "worldReached": false},
+  "322": {"mapId": 322, "map": "uAquaB8", "kills": 474928111244484.1, "world": 6, "worldReached": false},
+  "323": {"mapId": 323, "map": "uAquaB9", "kills": 743709745620953.5, "world": 6, "worldReached": false},
+  "324": {
+    "mapId": 324,
+    "map": "uAquaB10",
+    "kills": 1035205441529583.4,
+    "world": 6,
+    "worldReached": false
+  },
+  "325": {
+    "mapId": 325,
+    "map": "uAquaB11",
+    "kills": 2161428526011221.5,
+    "world": 6,
+    "worldReached": false
+  },
+  "326": {"mapId": 326, "map": "uAquaB12", "kills": 4965, "world": 6, "worldReached": false}
+}

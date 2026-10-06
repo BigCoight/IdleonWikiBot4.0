@@ -1,5 +1,6 @@
 import { CompassUpgradeModel } from '../model/compassUpgradeModel';
 import { GameText } from '../model/gameText';
+import { LevelCurveModel } from '../model/levelCurveModel';
 
 export class CompassUpgradeBase { constructor(public index: number, public data: CompassUpgradeModel) { } }
 
@@ -8,6 +9,15 @@ export class CompassUpgradeBase { constructor(public index: number, public data:
 export const initCompassUpgradeRepo = () => {
     return [    
         new CompassUpgradeBase(0, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Pathfinder"),
             "baseCost": 2,
             "costScaling": 1.1,
@@ -20,9 +30,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 0,
             "description": new GameText("You_can_open_portals_using_dust_dropped_by_mobs,_simply_hold_down_on_a_portal_for_2_seconds!"),
-            "group": ""
+            "group": "",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(1, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Elemental_Path"),
             "baseCost": 30,
             "costScaling": 3.1,
@@ -35,9 +55,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 0,
             "description": new GameText("Unlocks_a_new_Elemental_upgrade,_right_here_in_The_Compass!"),
-            "group": ""
+            "group": "",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(2, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Elemental_Vision"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -50,9 +80,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 0,
             "description": new GameText("You_can_now_see_the_elemental_weakness_of_abominations,_as_well_as_mobs_in_AFK_Info._Your_current_element_is_$"),
-            "group": "Elemental"
+            "group": "Elemental",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(3, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Weapon_Drop"),
             "baseCost": 14,
             "costScaling": 1.1,
@@ -65,9 +105,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 0,
             "description": new GameText("Certain_mobs_can_now_drop_Tempest_Weapons_at_a_1_in_$_chance._Check_AFK_Info_to_see_what_Tempest_Items_can_be_found!"),
-            "group": "Elemental"
+            "group": "Elemental",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(4, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Stone_Drop"),
             "baseCost": 20,
             "costScaling": 1.1,
@@ -80,9 +130,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 0,
             "description": new GameText("All_mobs_can_now_drop_Tempest_Upgrade_Stones,_at_a_1_in_$_chance"),
-            "group": "Elemental"
+            "group": "Elemental",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(5, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Medallion_Collection"),
             "baseCost": 50,
             "costScaling": 1.1,
@@ -95,9 +155,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 0,
             "description": new GameText("All_mobs_can_now_drop_their_very_own_commemorative_Medallion!_They_have_a_1_in_$_chance_of_dropping,_and_only_while_in_Tempest_Form!"),
-            "group": "Elemental"
+            "group": "Elemental",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(6, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Medallion_Magnate"),
             "baseCost": 8,
             "costScaling": 28,
@@ -110,9 +180,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 0,
             "description": new GameText("Medallions_now_show_up_visually_next_to_the_monster's_name_in_its_Card_Info._@_Also,_+{%_Tempest_Damage_AND_Accuracy_per_Medallion_collected."),
-            "group": "Elemental"
+            "group": "Elemental",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(7, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("The_Luck_Factor"),
             "baseCost": 8,
             "costScaling": 9.6,
@@ -125,9 +205,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 0,
             "description": new GameText("Boosts_the_drop_chance_of_ALL_Tempest_items,_including_medallions,_by_{%_of_your_normal_Drop_Rate._@_Total_Bonus:_+$%_Tempest_Drop_Rate"),
-            "group": "Elemental"
+            "group": "Elemental",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(8, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Elemental_Destruction"),
             "baseCost": 8,
             "costScaling": 1.6,
@@ -140,9 +230,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 0,
             "description": new GameText("All_elemental_damage_is_+{%_higher._In_other_words,_this_is_a_damage_multi,_but_it_only_works_when_using_the_right_element!"),
-            "group": "Elemental"
+            "group": "Elemental",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(9, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Top_of_the_Mornin'"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -155,9 +255,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 0,
             "description": new GameText("The_first_{_kills_at_the_start_of_each_day_have_a_200x_chance_to_drop_Tempest_items!"),
-            "group": "Elemental"
+            "group": "Elemental",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(10, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Weapon_Improvement"),
             "baseCost": 8,
             "costScaling": 1.08,
@@ -170,9 +280,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 0,
             "description": new GameText("Tempest_Weapons_dropped_by_mobs_now_have_higher_weapon_power_the_more_HP_the_mob_has!_@_Also,_+{%_Tempest_DMG!"),
-            "group": "Elemental"
+            "group": "Elemental",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(11, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Stone_Failsafe"),
             "baseCost": 8,
             "costScaling": 1.9,
@@ -185,9 +305,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 1,
             "description": new GameText("All_Tempest_stones_now_have_a_{%_chance_to_not_use_up_a_slot_when_they_fail!"),
-            "group": "Elemental"
+            "group": "Elemental",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(12, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Ring_Drop"),
             "baseCost": 40,
             "costScaling": 1.1,
@@ -200,9 +330,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 0,
             "description": new GameText("Certain_mobs_can_now_drop_Tempest_Rings_at_a_1_in_$_chance._Check_AFK_Info_to_see_what_Tempest_Items_can_be_found!"),
-            "group": "Elemental"
+            "group": "Elemental",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(13, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Fighter_Path"),
             "baseCost": 2,
             "costScaling": 2.9,
@@ -215,9 +355,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 1,
             "description": new GameText("Unlocks_a_new_Fighter_upgrade,_right_here_in_The_Compass!"),
-            "group": ""
+            "group": "",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(14, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Damage"),
             "baseCost": 4,
             "costScaling": 1.12,
@@ -230,9 +380,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 1,
             "description": new GameText("Boosts_your_Base_Damage_in_Tempest_Form_by_+{"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(15, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Mega_Damage"),
             "baseCost": 8,
             "costScaling": 1.15,
@@ -245,9 +405,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 1,
             "description": new GameText("Boosts_your_Base_Damage_in_Tempest_Form_by_+{"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(16, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Crits"),
             "baseCost": 8,
             "costScaling": 1.7,
@@ -260,9 +430,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 1,
             "description": new GameText("+{%_Critical_Hit_chance_in_Tempest_Form"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(17, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Accuracy"),
             "baseCost": 5,
             "costScaling": 1.07,
@@ -275,9 +455,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 1,
             "description": new GameText("+{_Base_Accuracy_in_Tempest_Form"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(18, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Multishot"),
             "baseCost": 8,
             "costScaling": 1.25,
@@ -290,9 +480,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 1,
             "description": new GameText("+{%_chance_to_shoot_multiple_arrows_while_in_Tempest_Form"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(19, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Bullseye"),
             "baseCost": 8,
             "costScaling": 1.085,
@@ -305,9 +505,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 1,
             "description": new GameText("+{_Base_Accuracy_in_Tempest_Form"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(20, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Maxhit"),
             "baseCost": 8,
             "costScaling": 1.35,
@@ -320,9 +530,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 1,
             "description": new GameText("+{%_Crit_DMG_in_Tempest_Form"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(21, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Rapidshot"),
             "baseCost": 8,
             "costScaling": 1.75,
@@ -335,9 +555,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 1,
             "description": new GameText("+{%_Basic_Attack_speed_in_Tempest_Form"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(22, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Stardust_Hoarding"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -350,9 +580,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 1,
             "description": new GameText("+{%_Tempest_Accuracy_per_POW_10_Stardust_owned_@_Total_Bonus:_$%"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(23, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Cooldust_Hoarding"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -365,9 +605,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 1,
             "description": new GameText("+{%_Tempest_DMG_per_POW_10_Cooldust_owned"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(24, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Ultra_Damage"),
             "baseCost": 8,
             "costScaling": 1.15,
@@ -380,9 +630,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 1,
             "description": new GameText("Boosts_your_damage_in_Tempest_Mode_by_+{"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(25, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_One_Huuuundred_and_Eighty"),
             "baseCost": 8,
             "costScaling": 1.13,
@@ -395,9 +655,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 1,
             "description": new GameText("+{_Base_Accuracy_in_Tempest_Form"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(26, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Mastery_Destruction"),
             "baseCost": 8,
             "costScaling": 1.35,
@@ -410,9 +680,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 1,
             "description": new GameText("}x_Tempest_DMG_per_Mastery_completed_in_Sneaking_@_Total_Bonus:_$"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(27, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Survival_Path"),
             "baseCost": 4,
             "costScaling": 3,
@@ -425,9 +705,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 2,
             "description": new GameText("Unlocks_a_new_Survival_upgrade,_right_here_in_The_Compass!"),
-            "group": ""
+            "group": "",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(28, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Heartbeat"),
             "baseCost": 8,
             "costScaling": 1.08,
@@ -440,9 +730,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 2,
             "description": new GameText("+{_Base_HP_in_Tempest_Form"),
-            "group": "Survival"
+            "group": "Survival",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(29, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Defence"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -455,9 +755,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 2,
             "description": new GameText("+{_Base_Defence_in_Tempest_Form"),
-            "group": "Survival"
+            "group": "Survival",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(30, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Moondust_Hoarding"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -470,9 +780,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 2,
             "description": new GameText("+{%_Tempest_Defence_per_POW_10_Moondust_owned_@_Total_Bonus:_$%"),
-            "group": "Survival"
+            "group": "Survival",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(31, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Mountains_of_Dust"),
             "baseCost": 8,
             "costScaling": 1.25,
@@ -485,9 +805,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 2,
             "description": new GameText("+{%_Extra_Dust"),
-            "group": "Survival"
+            "group": "Survival",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(32, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Reach"),
             "baseCost": 8,
             "costScaling": 1.3,
@@ -500,9 +830,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 2,
             "description": new GameText("+{_Pixels_of_Reach_in_Tempest_Mode"),
-            "group": "Survival"
+            "group": "Survival",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(33, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Novadust_Discovery"),
             "baseCost": 8,
             "costScaling": 1.2,
@@ -515,9 +855,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 2,
             "description": new GameText("You_can_now_find_Novadust_from_any_monster,_at_a_1_in_10,000_chance._This_upgrade_boosts_this_chance_by_+{%"),
-            "group": "Survival"
+            "group": "Survival",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(34, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Solardust_Hoarding"),
             "baseCost": 8,
             "costScaling": 1.42,
@@ -530,9 +880,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 2,
             "description": new GameText("+{%_Extra_Dust_per_POW_10_Solardust_owned_@_Total_Bonus:_$%"),
-            "group": "Survival"
+            "group": "Survival",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(35, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("5_Minute_Mile"),
             "baseCost": 8,
             "costScaling": 1.15,
@@ -545,9 +905,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 2,
             "description": new GameText("+{%_Movement_Speed_in_Tempest_Mode._@_Have_you_ever_run_a_5_minute_mile?_I_haven't,_but_I'll_edit_this_if_I_ever_do!"),
-            "group": "Survival"
+            "group": "Survival",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(36, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Knockoff_Compass"),
             "baseCost": 8,
             "costScaling": 1.75,
@@ -560,9 +930,27 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 2,
             "description": new GameText("All_compass_upgrades_are_+$%_Cheaper!"),
-            "group": "Survival"
+            "group": "Survival",
+            "dollarCurve": {
+                "kind": "cheaper",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            }
         }),
         new CompassUpgradeBase(37, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Can't_Touch_This"),
             "baseCost": 8,
             "costScaling": 1.6,
@@ -575,9 +963,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 2,
             "description": new GameText("Increases_invulnerability_time_in_Tempest_Form_by_+{_sec"),
-            "group": "Survival"
+            "group": "Survival",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(38, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Spire_of_Dust"),
             "baseCost": 8,
             "costScaling": 1.4,
@@ -590,9 +988,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 2,
             "description": new GameText("}x_Extra_Dust._@_Yea,_this_bonus_is_a_whole_new_Multiplier,_kinda_baller..."),
-            "group": "Survival"
+            "group": "Survival",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(39, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Circle_Supremacy"),
             "baseCost": 8,
             "costScaling": 1.9,
@@ -605,9 +1013,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 2,
             "description": new GameText("All_Circle_shaped_Compass_bonuses_give_}x_higher_bonuses!"),
-            "group": "Survival"
+            "group": "Survival",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(40, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Nomadic_Path"),
             "baseCost": 8,
             "costScaling": 2.8,
@@ -620,9 +1038,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 3,
             "description": new GameText("Unlocks_a_new_Nomadic_upgrade,_right_here_in_The_Compass!"),
-            "group": ""
+            "group": "",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(41, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Jade_Coinage"),
             "baseCost": 8,
             "costScaling": 1.07,
@@ -635,9 +1063,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 3,
             "description": new GameText("}x_Jade_Coin_gain_in_Sneaking"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(42, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Critter_Culture"),
             "baseCost": 8,
             "costScaling": 1.4,
@@ -650,9 +1088,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 3,
             "description": new GameText("+{_base_Critter_per_Trap,_and_+{%_higher_Trap-O-Vision_collection_rate!"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(43, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.02,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Moon_of_Print"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -665,9 +1113,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 3,
             "description": new GameText("3d_Printer_Samples_grow_by_+{%_every_day_for_100_days"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(44, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Exalted_Stamps"),
             "baseCost": 95,
             "costScaling": 20,
@@ -680,9 +1138,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 3,
             "description": new GameText("+{_Exalted_Stamp_uses._Apply_them_to_a_stamp_to_PERMANENTLY_double_its_bonus!_Other_sources_can_push_Exalted_Stamps_beyond_2x!"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(45, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "double",
+                "per": 1,
+                "base": 0,
+                "every": 50,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Moon_of_Sneak"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -695,9 +1163,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 3,
             "description": new GameText("}x_higher_Stealth_for_all_ninja_twins._You_know_what,_I'll_DOUBLE_this_bonus_every_50_levels,_trust_me_bro!"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(46, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Talented_Masters"),
             "baseCost": 8,
             "costScaling": 1.22,
@@ -710,9 +1188,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 3,
             "description": new GameText("+{_Talent_PTS_for_all_other_Master_Classes"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(47, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Magnesium_Atom"),
             "baseCost": 80,
             "costScaling": 1.1,
@@ -725,9 +1213,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 3,
             "description": new GameText("Unlocks_a_new_atom_in_the_Atom_Collider_in_World_3"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(48, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Moon_of_Damage"),
             "baseCost": 8,
             "costScaling": 1.06,
@@ -740,9 +1238,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 3,
             "description": new GameText("+{%_higher_damage_for_all_characters._Not_tempest_damage,_just_good_ol'_classic_IdleOn_damage."),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(49, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("All_Knowing_Eye"),
             "baseCost": 8,
             "costScaling": 1.05,
@@ -755,9 +1263,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 3,
             "description": new GameText("}x_higher_Sneaking_EXP_Gain_for_all_ninja_twins"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(50, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Atomic_Cost_Crash"),
             "baseCost": 8,
             "costScaling": 1.18,
@@ -770,9 +1288,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 3,
             "description": new GameText("All_Atoms_are_+{%_cheaper_to_upgrade"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(51, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 15,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Moon_of_Experience"),
             "baseCost": 8,
             "costScaling": 1.04,
@@ -785,9 +1313,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 3,
             "description": new GameText("+{%_Class_EXP_for_all_characters"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(52, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Opa_Opa_Opa!"),
             "baseCost": 8,
             "costScaling": 2.1,
@@ -800,9 +1338,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 3,
             "description": new GameText("+{_Opals_to_give_to_Villagers"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(53, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Atomic_Potential"),
             "baseCost": 8,
             "costScaling": 1.95,
@@ -815,9 +1363,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 3,
             "description": new GameText("+{_Max_LV_for_all_atoms_in_the_Atom_Collider"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(54, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Pristine_Collector"),
             "baseCost": 8,
             "costScaling": 1.65,
@@ -830,9 +1388,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 3,
             "description": new GameText("+{%_higher_chance_to_find_Pristine_Charms_in_Sneaking"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(55, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Monument_Homage"),
             "baseCost": 8,
             "costScaling": 1.3,
@@ -845,9 +1413,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 3,
             "description": new GameText("+{%_Monument_AFK_rate_for_all_monuments_in_the_Hole"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(56, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("My_Talent_is_Best_Talent"),
             "baseCost": 8,
             "costScaling": 1.16,
@@ -860,9 +1438,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 3,
             "description": new GameText("+{_Talent_PTS_for_the_Wind_Walker_class_only"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(57, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Moon_of_Sleep"),
             "baseCost": 8,
             "costScaling": 1.4,
@@ -875,9 +1463,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 3,
             "description": new GameText("+{%_AFK_Gains_for_all_characters"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(58, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Aluminium_Atom"),
             "baseCost": 2800,
             "costScaling": 1.1,
@@ -890,9 +1488,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 3,
             "description": new GameText("Unlocks_a_new_atom_in_the_Atom_Collider_in_World_3"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(59, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Villagerz_Learnz"),
             "baseCost": 8,
             "costScaling": 1.32,
@@ -905,9 +1513,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 3,
             "description": new GameText("}x_Villager_EXP_Gain,_not_that_you_need_it_though..."),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(60, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_I"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -920,9 +1538,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_green_mushroom_abomination!_@_+{_Base_Tempest_Damage"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(61, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_II"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -935,9 +1563,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_bored_bean_abomination!_@_+{_Base_Tempest_Accuracy"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(62, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_III"),
             "baseCost": 8,
             "costScaling": 1.21,
@@ -950,9 +1588,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_carrot_abomination!_@_+{%_Tempest_Move_Speed"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(63, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_IV"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -965,9 +1613,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_gigafrog_abomination!_@_+{_Base_Tempest_Defence"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(64, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_V"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -980,9 +1638,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_acorn_abomination!_@_+{%_Tempest_Damage"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(65, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_VI"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -995,9 +1663,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_rat_abomination!_@_+{_Pixels_of_Reach_in_Tempest_Mode"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(66, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_VII"),
             "baseCost": 8,
             "costScaling": 3.5,
@@ -1010,9 +1688,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_sandypot_abomination!_@_+{%_Tempest_Crit_Chance"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(67, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_VIII"),
             "baseCost": 8,
             "costScaling": 2.1,
@@ -1025,9 +1713,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_crabcake_abomination!_@_+{_Windwalker_Talent_PTS"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(68, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_IX"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1040,9 +1738,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_sandcastle_abomination!_@_+{%_Extra_Dust"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(69, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_X"),
             "baseCost": 8,
             "costScaling": 1.5,
@@ -1055,9 +1763,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_mashed_potato_abomination!_@_+{%_Tempest_Attack_Speed"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(70, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XI"),
             "baseCost": 8,
             "costScaling": 5.1,
@@ -1070,9 +1788,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_moonmoon_abomination!_@_+{%_Tempest_Minimum_DMG"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(71, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XII"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1085,9 +1813,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_fishcrate_abomination!_@_+{_extra_kills_for_Top_of_the_Mornin'"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(72, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XIII"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1100,9 +1838,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_snelbie_abomination!_@_+{%_Medallion_Drop_Chance"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(73, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XIV"),
             "baseCost": 8,
             "costScaling": 1.3,
@@ -1115,9 +1863,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_flake_abomination!_@_+{%_Multishot_Chance_in_Tempest_Mode"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(74, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XV"),
             "baseCost": 8,
             "costScaling": 1.2,
@@ -1130,9 +1888,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_bloque_abomination!_@_+{%_Elemental_Damage"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(75, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XVI"),
             "baseCost": 8,
             "costScaling": 1.25,
@@ -1145,9 +1913,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_snowman_abomination!_@_+{%_Tempest_Critical_Damage"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(76, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XVII"),
             "baseCost": 8,
             "costScaling": 37,
@@ -1160,9 +1938,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_quenchie_abomination!_@_+{%_higher_Exalted_Stamp_bonuses"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(77, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XVIII"),
             "baseCost": 8,
             "costScaling": 1.45,
@@ -1175,9 +1963,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_neyeptune_abomination!_@_+{%_cheaper_Compass_upgrade_costs"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(78, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XIX"),
             "baseCost": 8,
             "costScaling": 1.25,
@@ -1190,9 +1988,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_bloodbone_abomination!_@_+{%_Tempest_DMG_per_POW_10_HP"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(79, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XX"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1205,9 +2013,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_purple_mushroom_abomination!_@_+{%_Tempest_Accuracy"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(80, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XXI"),
             "baseCost": 8,
             "costScaling": 4.65,
@@ -1220,9 +2038,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_donut_abomination!_@_+{%_bonus_from_ALL_circle_shaped_compass_upgrades"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(81, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XXII"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1235,9 +2063,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_soda_abomination!_@_+{_Base_Tempest_Damage"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(82, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XXIII"),
             "baseCost": 8,
             "costScaling": 1.12,
@@ -1250,9 +2088,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_gelatinous_cuboid_abomination!_@_+{%_Tempest_Stone_drop_chance"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(83, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XXIV"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1265,9 +2113,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_worm_abomination!_@_+{%_Tempest_Defence"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(84, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XXV"),
             "baseCost": 8,
             "costScaling": 1.25,
@@ -1280,9 +2138,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_squid_abomination!_@_+{%_Tempest_Accuracy_per_POW_10_HP"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(85, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XXVI"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1295,9 +2163,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_grilled_cheese_abomination!_@_+{%_Tempest_Damage"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(86, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XXVII"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1310,9 +2188,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_stiltmole_abomination!_@_+{%_Novadust_drop_chance"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(87, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XXVIII"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1325,9 +2213,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_purgatory_twins_abomination!_@_+{_Base_Tempest_HP"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(88, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XXIX"),
             "baseCost": 8,
             "costScaling": 1.5,
@@ -1340,9 +2238,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_lampar_abomination!_@_+{_sec_invulnerability_time_in_Tempest_Form"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(89, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XXX"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1355,9 +2263,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_tremor_wurm_abomination!_@_+{%_Extra_Dust"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(90, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XXXI"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1370,9 +2288,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_sprout_abomination!_@_+{%_Tempest_Accuracy"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(91, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XXXII"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1385,9 +2313,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_woodlin_abomination!_@_+{%_Tempest_Defence"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(92, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XXXIII"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1400,9 +2338,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_lantern_abomination!_@_+{%_Tempest_HP"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(93, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XXXIV"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1415,9 +2363,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_ceramic_abomination!_@_+{%_Extra_Dust"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(94, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XXXV"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1430,9 +2388,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("You_have_slain_the_egg_abomination!_@_+{%_Tempest_Damage"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(95, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XXXVI"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1445,9 +2413,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("Titan_doesnt_exist"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(96, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XXXVII"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1460,9 +2438,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("Titan_doesnt_exist"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(97, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XXXVIII"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1475,9 +2463,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("Titan_doesnt_exist"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(98, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XXXIX"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1490,9 +2488,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("Titan_doesnt_exist"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(99, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XL"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1505,9 +2513,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("Titan_doesnt_exist"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(100, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XLI"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1520,9 +2538,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("Titan_doesnt_exist"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(101, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XLII"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1535,9 +2563,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("Titan_doesnt_exist"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(102, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XLIII"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1550,9 +2588,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("Titan_doesnt_exist"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(103, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XLIV"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1565,9 +2613,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("Titan_doesnt_exist"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(104, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XLV"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1580,9 +2638,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("Titan_doesnt_exist"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(105, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Abomination_Slayer_XLVI"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1595,9 +2663,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 4,
             "description": new GameText("Titan_doesnt_exist"),
-            "group": "Abomination"
+            "group": "Abomination",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(106, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Weapon_Drops"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1610,9 +2688,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 0,
             "description": new GameText("+{%_drop_chance_for_all_Tempest_Weapons"),
-            "group": "Elemental"
+            "group": "Elemental",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(107, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Medallion_Drops"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1625,9 +2713,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 0,
             "description": new GameText("+{%_drop_chance_for_all_monster_Medallions"),
-            "group": "Elemental"
+            "group": "Elemental",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(108, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Grass_Weapon_Drops"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1640,9 +2738,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 0,
             "description": new GameText("+{%_chance_for_Grass_Tempest_Weapon_that_drop_to_be_more_powerful"),
-            "group": "Elemental"
+            "group": "Elemental",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(109, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Fire_Weapon_Drops"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1655,9 +2763,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 0,
             "description": new GameText("+{%_chance_for_Fire_Tempest_Weapons_that_drop_to_be_more_powerful"),
-            "group": "Elemental"
+            "group": "Elemental",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(110, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Stone_Drops_I"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1670,9 +2788,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 0,
             "description": new GameText("+{%_drop_chance_for_all_Tempest_Stones"),
-            "group": "Elemental"
+            "group": "Elemental",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(111, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Lucky_Drops_I"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1685,9 +2813,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 0,
             "description": new GameText("+{%_drop_chance_for_ALL_Tempest_items._Weapons,_stones,_rings,_all_of_them!"),
-            "group": "Elemental"
+            "group": "Elemental",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(112, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Ring_Drops_I"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1700,9 +2838,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 0,
             "description": new GameText("+{%_drop_chance_for_Tempest_Rings_that_give_weird_stats_unrelated_to_element_damage"),
-            "group": "Elemental"
+            "group": "Elemental",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(113, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Stone_Drops_II"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1715,9 +2863,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 0,
             "description": new GameText("+{%_drop_chance_for_Tempest_Rings_that_give_element_damage"),
-            "group": "Elemental"
+            "group": "Elemental",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(114, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wind_Weapon_Drops"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1730,9 +2888,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 0,
             "description": new GameText("+{%_chance_for_Wind_Tempest_Weapons_that_drop_to_be_more_powerful"),
-            "group": "Elemental"
+            "group": "Elemental",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(115, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Lucky_Drops_II"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1745,9 +2913,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 0,
             "description": new GameText("+{%_drop_chance_for_ALL_Tempest_items!"),
-            "group": "Elemental"
+            "group": "Elemental",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(116, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Lucky_Drops_III"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1760,9 +2938,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 0,
             "description": new GameText("+{%_drop_chance_for_ALL_Tempest_items!"),
-            "group": "Elemental"
+            "group": "Elemental",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(117, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Ice_Weapon_Drops"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1775,9 +2963,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 0,
             "description": new GameText("+{%_chance_for_Ice_Tempest_Weapons_that_drop_to_be_more_powerful"),
-            "group": "Elemental"
+            "group": "Elemental",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(118, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Ring_Drops_II"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -1790,9 +2988,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 1,
             "description": new GameText("+{%_drop_chance_for_all_Tempest_Rings"),
-            "group": "Elemental"
+            "group": "Elemental",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(119, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Damage_I"),
             "baseCost": 8,
             "costScaling": 1.04,
@@ -1805,9 +3013,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 1,
             "description": new GameText("+{%_damage_in_Tempest_Form"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(120, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Accuracy_I"),
             "baseCost": 8,
             "costScaling": 1.03,
@@ -1820,9 +3038,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 1,
             "description": new GameText("+{%_accuracy_in_Tempest_Form"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(121, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Damage_IV"),
             "baseCost": 8,
             "costScaling": 1.06,
@@ -1835,9 +3063,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 1,
             "description": new GameText("+{%_damage_in_Tempest_Form_@_Also,_Weapon_Power_from_your_Tempest_Equipment_is_giving_you_$_DMG!"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(122, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Damage_II"),
             "baseCost": 8,
             "costScaling": 1.04,
@@ -1850,9 +3088,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 1,
             "description": new GameText("+{%_damage_in_Tempest_Form"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(123, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Damage_III"),
             "baseCost": 8,
             "costScaling": 1.05,
@@ -1865,9 +3113,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 1,
             "description": new GameText("+{%_damage_in_Tempest_Form_@_+{%_Critical_DMG_in_Tempest_Form"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(124, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Accuracy_II"),
             "baseCost": 8,
             "costScaling": 1.04,
@@ -1880,9 +3138,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 1,
             "description": new GameText("+{%_accuracy_in_Tempest_Form"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(125, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Accuracy_III"),
             "baseCost": 8,
             "costScaling": 1.05,
@@ -1895,9 +3163,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 1,
             "description": new GameText("+{%_accuracy_in_Tempest_Form_@_+{%_Multishot_chance_in_Tempest_Form"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(126, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Damage_X"),
             "baseCost": 1,
             "costScaling": 1.04,
@@ -1910,9 +3188,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 1,
             "description": new GameText("+{%_damage_in_Tempest_Form"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(127, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Damage_VII"),
             "baseCost": 8,
             "costScaling": 1.09,
@@ -1925,9 +3213,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 1,
             "description": new GameText("+{%_damage_in_Tempest_Form"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(128, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Accuracy_V"),
             "baseCost": 8,
             "costScaling": 1.07,
@@ -1940,9 +3238,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 1,
             "description": new GameText("+{%_accuracy_in_Tempest_Form"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(129, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Damage_V"),
             "baseCost": 8,
             "costScaling": 1.07,
@@ -1955,9 +3263,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 1,
             "description": new GameText("+{%_damage_in_Tempest_Form"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(130, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Damage_VI"),
             "baseCost": 8,
             "costScaling": 1.08,
@@ -1970,9 +3288,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 1,
             "description": new GameText("+{%_damage_in_Tempest_Form"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(131, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Accuracy_VII"),
             "baseCost": 8,
             "costScaling": 1.09,
@@ -1985,9 +3313,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 1,
             "description": new GameText("+{%_accuracy_in_Tempest_Form"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(132, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Damage_VIII"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2000,9 +3338,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 1,
             "description": new GameText("+{%_damage_in_Tempest_Form"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(133, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Accuracy_VI"),
             "baseCost": 8,
             "costScaling": 1.08,
@@ -2015,9 +3363,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 1,
             "description": new GameText("+{%_accuracy_in_Tempest_Form"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(134, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Accuracy_IV"),
             "baseCost": 8,
             "costScaling": 1.06,
@@ -2030,9 +3388,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 1,
             "description": new GameText("+{%_accuracy_in_Tempest_Form"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(135, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Damage_IX"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2045,9 +3413,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 1,
             "description": new GameText("+{%_damage_in_Tempest_Form"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(136, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 7,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Accuracy_VIII"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2060,9 +3438,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 1,
             "description": new GameText("+{%_accuracy_in_Tempest_Form"),
-            "group": "Fighter"
+            "group": "Fighter",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(137, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Defence_I"),
             "baseCost": 8,
             "costScaling": 1.05,
@@ -2075,9 +3463,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 2,
             "description": new GameText("+{%_defence_in_Tempest_Form"),
-            "group": "Survival"
+            "group": "Survival",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(138, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Defence_III"),
             "baseCost": 8,
             "costScaling": 1.08,
@@ -2090,9 +3488,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 2,
             "description": new GameText("+{%_defence_in_Tempest_Form"),
-            "group": "Survival"
+            "group": "Survival",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(139, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("De_Dust_I"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2105,9 +3513,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 2,
             "description": new GameText("+{%_Extra_Dust"),
-            "group": "Survival"
+            "group": "Survival",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(140, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Health_I"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2120,9 +3538,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 2,
             "description": new GameText("+{%_total_health_in_Tempest_Form"),
-            "group": "Survival"
+            "group": "Survival",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(141, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Defence_II"),
             "baseCost": 8,
             "costScaling": 1.06,
@@ -2135,9 +3563,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 2,
             "description": new GameText("+{%_defence_in_Tempest_Form_@_+{%_Movement_Speed_in_Tempest_Form"),
-            "group": "Survival"
+            "group": "Survival",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(142, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("De_Dust_II"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2150,9 +3588,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 2,
             "description": new GameText("+{%_Extra_Dust"),
-            "group": "Survival"
+            "group": "Survival",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(143, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Defence_VI"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2165,9 +3613,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 2,
             "description": new GameText("+{%_defence_in_Tempest_Form"),
-            "group": "Survival"
+            "group": "Survival",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(144, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Defence_IV"),
             "baseCost": 8,
             "costScaling": 1.09,
@@ -2180,9 +3638,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 2,
             "description": new GameText("+{%_defence_in_Tempest_Form"),
-            "group": "Survival"
+            "group": "Survival",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(145, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("De_Dust_III"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2195,9 +3663,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 2,
             "description": new GameText("+{%_Extra_Dust"),
-            "group": "Survival"
+            "group": "Survival",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(146, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Health_II"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2210,9 +3688,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 2,
             "description": new GameText("+{%_total_health_in_Tempest_Form"),
-            "group": "Survival"
+            "group": "Survival",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(147, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Accuracy..?"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2225,9 +3713,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 2,
             "description": new GameText("+{%_accur.._wait,_accuracy?_What_are_you_doing_in_this_section?"),
-            "group": "Survival"
+            "group": "Survival",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(148, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("De_Dust_IV"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2240,9 +3738,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 2,
             "description": new GameText("+{%_Extra_Dust"),
-            "group": "Survival"
+            "group": "Survival",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(149, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempest_Defence_V"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2255,9 +3763,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 2,
             "description": new GameText("+{%_defence_in_Tempest_Form"),
-            "group": "Survival"
+            "group": "Survival",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(150, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("De_Dust_V"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2270,9 +3788,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 2,
             "description": new GameText("+{%_Extra_Dust"),
-            "group": "Survival"
+            "group": "Survival",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(151, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Sneaky_Sale_I"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2285,9 +3813,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 2,
             "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Sneak_upgrade"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(152, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Sneaky_Sale_II"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2300,9 +3838,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 3,
             "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Sneak_upgrade"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(153, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 20,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Sneaky_Sale_III"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2315,9 +3863,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 3,
             "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Sneak_upgrade"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(154, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Printer_Sale_I"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2330,9 +3888,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 3,
             "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Print_upgrade"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(155, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Damage_Sale_I"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2345,9 +3913,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 3,
             "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Damage_upgrade"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(156, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Printer_Sale_II"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2360,9 +3938,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 3,
             "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Print_upgrade"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(157, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Damage_Sale_II"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2375,9 +3963,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 3,
             "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Damage_upgrade"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(158, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 15,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Damage_Sale_III"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2390,9 +3988,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 3,
             "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Damage_upgrade"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(159, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Snoozer_Sale_I"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2405,9 +4013,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 3,
             "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Sleep_upgrade"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(160, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Snoozer_Sale_II"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2420,9 +4038,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 3,
             "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Sleep_upgrade"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(161, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 15,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Snoozer_Sale_III"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2435,9 +4063,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 3,
             "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Sleep_upgrade"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(162, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Experience_Sale_I"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2450,9 +4088,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 3,
             "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Experience_upgrade"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(163, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Experience_Sale_II"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2465,9 +4113,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 3,
             "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Experience_upgrade"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(164, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 15,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Experience_Sale_III"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2480,9 +4138,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 3,
             "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Experience_upgrade"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(165, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Pristine_Sale_I"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2495,9 +4163,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 3,
             "description": new GameText("+{%_reduction_in_cost_for_the_Pristine_Collector_upgrade"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(166, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 20,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Experience_Sale_IV"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2510,9 +4188,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 3,
             "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Experience_upgrade"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(167, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 25,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Experience_Sale_V"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2525,9 +4213,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 3,
             "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Experience_upgrade"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(168, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 20,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Snoozer_Sale_IV"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2540,9 +4238,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 3,
             "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Sleep_upgrade"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(169, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Pristine_Sale_II"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -2555,9 +4263,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 1,
             "path": 3,
             "description": new GameText("+{%_reduction_in_cost_for_the_Pristine_Collector_upgrade"),
-            "group": "Nomadic"
+            "group": "Nomadic",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(170, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Worldfinder"),
             "baseCost": 2,
             "costScaling": 1.1,
@@ -2570,9 +4288,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 0,
             "description": new GameText("You_can_open_portals_to_the_next_world_by_defeating_enough_Abominations._The_amount_is_shown_above_each_town_portal!"),
-            "group": ""
+            "group": "",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(171, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Stop_Drop_and_Roll"),
             "baseCost": 5000,
             "costScaling": 1.1,
@@ -2585,9 +4313,19 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 0,
             "description": new GameText("You_can_now_toggle_Tempest_drops._Just_click_off_the_TOGGLE_button_found_in_the_description_of_the_'tempest_drop'_upgrades!"),
-            "group": ""
+            "group": "",
+            "dollarCurve": undefined
         }),
         new CompassUpgradeBase(172, <CompassUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Grumblo's_Guarantee"),
             "baseCost": 20000,
             "costScaling": 1.1,
@@ -2600,7 +4338,8 @@ export const initCompassUpgradeRepo = () => {
             "circleShaped": 0,
             "path": 0,
             "description": new GameText("You_can_now_GUARANTEE_a_Tempest_stone_to_succeed_by_dragging_a_stack_of_500_at_once._This_will_use_up_500_stones."),
-            "group": ""
+            "group": "",
+            "dollarCurve": undefined
         })    
 ]
 }

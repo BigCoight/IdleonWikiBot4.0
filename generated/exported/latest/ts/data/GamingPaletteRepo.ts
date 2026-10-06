@@ -1,5 +1,6 @@
 import { GameText } from '../model/gameText';
 import { GamingPaletteModel } from '../model/gamingPaletteModel';
+import { LevelCurveModel } from '../model/levelCurveModel';
 
 export class GamingPaletteBase { constructor(public index: number, public data: GamingPaletteModel) { } }
 
@@ -8,6 +9,15 @@ export class GamingPaletteBase { constructor(public index: number, public data: 
 export const initGamingPaletteRepo = () => {
     return [    
         new GamingPaletteBase(0, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "red": 128,
             "green": 150,
             "blue": 0,
@@ -21,6 +31,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("Nothing_yet...")
         }),
         new GamingPaletteBase(1, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 3,
+                "x2": 25,
+                "round": ""
+            },
             "red": 147,
             "green": 200,
             "blue": 0,
@@ -34,6 +53,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("+{%_all_Cell_DMG_in_Jelly_Operator")
         }),
         new GamingPaletteBase(2, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 25,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "red": 145,
             "green": 255,
             "blue": 65,
@@ -47,6 +75,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("}x_New_Collectible_Chance_from_Jars_in_Cavern_11")
         }),
         new GamingPaletteBase(3, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 80,
+                "x2": 25,
+                "round": ""
+            },
             "red": 46,
             "green": 255,
             "blue": 85,
@@ -60,6 +97,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("+{%_Palette_Luck")
         }),
         new GamingPaletteBase(4, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "red": 0,
             "green": 227,
             "blue": 156,
@@ -73,6 +119,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("+{%_Extra_Dust_for_Windwalkers")
         }),
         new GamingPaletteBase(5, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 300,
+                "x2": 25,
+                "round": ""
+            },
             "red": 0,
             "green": 248,
             "blue": 255,
@@ -86,6 +141,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("}x_Artifact_Find_chance")
         }),
         new GamingPaletteBase(6, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "red": 29,
             "green": 189,
             "blue": 255,
@@ -99,6 +163,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("Nothing_yet...")
         }),
         new GamingPaletteBase(7, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "red": 190,
             "green": 190,
             "blue": 0,
@@ -112,6 +185,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("}x_extra_Bits_gained_from_all_Sprouts")
         }),
         new GamingPaletteBase(8, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "red": 213,
             "green": 227,
             "blue": 0,
@@ -125,6 +207,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("}x_Sprout_Growth_speed")
         }),
         new GamingPaletteBase(9, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 30,
+                "x2": 25,
+                "round": ""
+            },
             "red": 203,
             "green": 255,
             "blue": 72,
@@ -138,6 +229,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("+{%_higher_chance_for_a_Free_Log_Game")
         }),
         new GamingPaletteBase(10, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "red": 177,
             "green": 255,
             "blue": 131,
@@ -151,6 +251,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("+{%_All_Skill_Efficiency")
         }),
         new GamingPaletteBase(11, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "red": 153,
             "green": 255,
             "blue": 196,
@@ -164,6 +273,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("}x_Sprout_Growth_speed")
         }),
         new GamingPaletteBase(12, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "red": 127,
             "green": 246,
             "blue": 255,
@@ -177,6 +295,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("+{%_Critters_when_collecting_from_Trapping_Drone")
         }),
         new GamingPaletteBase(13, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 200,
+                "x2": 25,
+                "round": ""
+            },
             "red": 102,
             "green": 203,
             "blue": 255,
@@ -190,6 +317,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("}x_Total_Spelunking_POW")
         }),
         new GamingPaletteBase(14, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "red": 65,
             "green": 108,
             "blue": 255,
@@ -203,6 +339,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("Nothing_yet...")
         }),
         new GamingPaletteBase(15, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 40,
+                "x2": 25,
+                "round": ""
+            },
             "red": 255,
             "green": 202,
             "blue": 24,
@@ -216,6 +361,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("+#%_Gold_Ball_gain_from_Arcade")
         }),
         new GamingPaletteBase(16, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 25,
+                "x2": 25,
+                "round": ""
+            },
             "red": 255,
             "green": 232,
             "blue": 56,
@@ -229,6 +383,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("Gold_Sprinkler_has_+#%_chance_to_not_use_up_charge")
         }),
         new GamingPaletteBase(17, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 100,
+                "x2": 25,
+                "round": ""
+            },
             "red": 252,
             "green": 255,
             "blue": 171,
@@ -242,6 +405,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("+{%_chance_for_Double_Snail_Mail")
         }),
         new GamingPaletteBase(18, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "red": 234,
             "green": 234,
             "blue": 234,
@@ -255,6 +427,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("}x_extra_Bits_gained_from_all_Sprouts")
         }),
         new GamingPaletteBase(19, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 25,
+                "x2": 25,
+                "round": ""
+            },
             "red": 212,
             "green": 245,
             "blue": 255,
@@ -268,6 +449,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("+#%_chance_for_monsters_to_drop_double_Statues")
         }),
         new GamingPaletteBase(20, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 150,
+                "x2": 25,
+                "round": ""
+            },
             "red": 167,
             "green": 184,
             "blue": 255,
@@ -281,6 +471,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("}x_Sigil_EXP_gain")
         }),
         new GamingPaletteBase(21, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "red": 155,
             "green": 132,
             "blue": 255,
@@ -294,6 +493,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("Nothing_yet...")
         }),
         new GamingPaletteBase(22, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "red": 227,
             "green": 140,
             "blue": 0,
@@ -307,6 +515,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("+{%_extra_Bones_for_Deathbringers")
         }),
         new GamingPaletteBase(23, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 8,
+                "x2": 25,
+                "round": ""
+            },
             "red": 255,
             "green": 202,
             "blue": 77,
@@ -320,6 +537,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("+#%_higher_Exalted_Stamp_bonus")
         }),
         new GamingPaletteBase(24, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 25,
+                "x2": 25,
+                "round": ""
+            },
             "red": 255,
             "green": 210,
             "blue": 146,
@@ -333,6 +559,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("+#%_chance_for_monsters_to_drop_double_Gold_Food")
         }),
         new GamingPaletteBase(25, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "red": 255,
             "green": 219,
             "blue": 216,
@@ -346,6 +581,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("}x_higher_Construction_Build_Rate")
         }),
         new GamingPaletteBase(26, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "red": 236,
             "green": 220,
             "blue": 255,
@@ -359,6 +603,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("}x_Mob_Damage_in_Breeding_fights")
         }),
         new GamingPaletteBase(27, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "red": 217,
             "green": 178,
             "blue": 255,
@@ -372,6 +625,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("+{%_Laboratory_EXP_gain")
         }),
         new GamingPaletteBase(28, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 6,
+                "x2": 25,
+                "round": ""
+            },
             "red": 214,
             "green": 122,
             "blue": 255,
@@ -385,6 +647,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("+#%_higher_Prisma_Bubble_bonus")
         }),
         new GamingPaletteBase(29, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "red": 210,
             "green": 71,
             "blue": 255,
@@ -398,6 +669,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("+{%_extra_Tachyons_for_Arcane_Cultists")
         }),
         new GamingPaletteBase(30, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "red": 232,
             "green": 93,
             "blue": 0,
@@ -411,6 +691,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("+{_Max_Charm_LV_in_Sneaking")
         }),
         new GamingPaletteBase(31, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 15,
+                "x2": 25,
+                "round": ""
+            },
             "red": 255,
             "green": 118,
             "blue": 50,
@@ -424,6 +713,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("+#%_chance_for_a_Mega_Nut_from_Squirrel_worth_50x")
         }),
         new GamingPaletteBase(32, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 10,
+                "x2": 25,
+                "round": ""
+            },
             "red": 255,
             "green": 156,
             "blue": 135,
@@ -437,6 +735,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("+#%_Bonus_Ballot_multiplier")
         }),
         new GamingPaletteBase(33, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 100,
+                "x2": 25,
+                "round": ""
+            },
             "red": 255,
             "green": 117,
             "blue": 104,
@@ -450,6 +757,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("+{%_chance_to_get_an_extra_Ribbon_each_day")
         }),
         new GamingPaletteBase(34, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 50,
+                "x2": 25,
+                "round": ""
+            },
             "red": 255,
             "green": 32,
             "blue": 63,
@@ -463,6 +779,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("}x_total_Damage_for_all_players")
         }),
         new GamingPaletteBase(35, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 80,
+                "x2": 25,
+                "round": ""
+            },
             "red": 255,
             "green": 32,
             "blue": 173,
@@ -476,6 +801,15 @@ export const initGamingPaletteRepo = () => {
             "bonus": new GameText("{%_cheaper_Atom_costs_at_the_Atom_Collider")
         }),
         new GamingPaletteBase(36, <GamingPaletteModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 40,
+                "x2": 25,
+                "round": ""
+            },
             "red": 203,
             "green": 0,
             "blue": 192,

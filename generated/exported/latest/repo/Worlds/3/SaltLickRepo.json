@@ -1,5 +1,6 @@
 {
   "Refinery1": {
+    "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "item": "Refinery1",
     "desc": "Samples taken for the 3D printer are +{% bigger!",
     "baseCost": 5,
@@ -9,6 +10,7 @@
     "displayName": "Redox Salts"
   },
   "Refinery2": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "item": "Refinery2",
     "desc": "+{% Refinery Speed for all cycle types. In other words, cycles take less time.",
     "baseCost": 5,
@@ -18,6 +20,7 @@
     "displayName": "Explosive Salts"
   },
   "Refinery3": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "item": "Refinery3",
     "desc": "+{ Max level for talent books from the library. RNG be with you!",
     "baseCost": 5,
@@ -27,6 +30,7 @@
     "displayName": "Spontaneity Salts"
   },
   "Refinery4": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "item": "Refinery4",
     "desc": "+{% Points Earned during Worship Tower Defense from killing monsters.",
     "baseCost": 5,
@@ -36,6 +40,7 @@
     "displayName": "Dioxide Synthesis"
   },
   "Refinery5": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "item": "Refinery5",
     "desc": "+{% Multikill Rate for all worlds. All of them!",
     "baseCost": 5,
@@ -45,6 +50,7 @@
     "displayName": "Purple Salt"
   },
   "Refinery6": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "item": "Refinery6",
     "desc": "+{% Cooking Mastery EXP gain, a feature unlocked via Rift 61 deep in World 4.",
     "baseCost": 100,

@@ -1,0 +1,13 @@
+{
+  "A00": {"code": "A00", "name": "Cog", "rank": null},
+  "A0": {"code": "A0", "name": "Cog", "rank": 0},
+  "A1": {"code": "A1", "name": "Average", "rank": 1},
+  "A2": {"code": "A2", "name": "Spur", "rank": 2},
+  "A3": {"code": "A3", "name": "Stacked", "rank": 3},
+  "A4": {"code": "A4", "name": "Deckered", "rank": 4},
+  "B0": {"code": "B0", "name": "Double", "rank": 0},
+  "B1": {"code": "B1", "name": "Trips", "rank": 1},
+  "B2": {"code": "B2", "name": "Trabble", "rank": 2},
+  "B3": {"code": "B3", "name": "Quad", "rank": 3},
+  "B4": {"code": "B4", "name": "Penta", "rank": 4}
+}

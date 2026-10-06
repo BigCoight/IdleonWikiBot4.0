@@ -1,5 +1,6 @@
 import { ArmoryUpgradeModel } from '../model/armoryUpgradeModel';
 import { GameText } from '../model/gameText';
+import { LevelCurveModel } from '../model/levelCurveModel';
 
 export class ArmoryUpgradeBase { constructor(public index: number, public data: ArmoryUpgradeModel) { } }
 
@@ -8,6 +9,15 @@ export class ArmoryUpgradeBase { constructor(public index: number, public data: 
 export const initArmoryUpgradeRepo = () => {
     return [    
         new ArmoryUpgradeBase(0, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Resource_Grades"),
             "baseCost": 1,
             "costScaling": 1,
@@ -19,11 +29,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 0,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 21,
             "shelfCostType": 10,
             "shelfRequires": 270
         }),
         new ArmoryUpgradeBase(1, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Perfect_Purification"),
             "baseCost": 1,
             "costScaling": 1.3,
@@ -35,11 +55,29 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 0,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": {
+                "kind": "add",
+                "per": 0.01,
+                "base": 3,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "shelf": 63,
             "shelfCostType": 34,
             "shelfRequires": 2250
         }),
         new ArmoryUpgradeBase(2, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Kingdom_Expansion_2"),
             "baseCost": 1,
             "costScaling": 1,
@@ -51,11 +89,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 0,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 17,
             "shelfCostType": 5,
             "shelfRequires": 170
         }),
         new ArmoryUpgradeBase(3, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Kingdom_Expansion_3"),
             "baseCost": 1,
             "costScaling": 1,
@@ -67,11 +115,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 0,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 36,
             "shelfCostType": 15,
             "shelfRequires": 710
         }),
         new ArmoryUpgradeBase(4, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Kingdom_Expansion_4"),
             "baseCost": 1,
             "costScaling": 1,
@@ -83,11 +141,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 0,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 54,
             "shelfCostType": 26,
             "shelfRequires": 1750
         }),
         new ArmoryUpgradeBase(5, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Kingdom_Expansion_5"),
             "baseCost": 1,
             "costScaling": 1,
@@ -99,11 +167,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 0,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
             "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(6, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Kingdom_Expansion_6"),
             "baseCost": 1,
             "costScaling": 1,
@@ -115,11 +193,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 1,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
             "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(7, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Kingdom_Expansion_7"),
             "baseCost": 1,
             "costScaling": 1,
@@ -131,11 +219,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 2,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
             "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(8, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Kingdom_Expansion_8"),
             "baseCost": 1,
             "costScaling": 1,
@@ -147,11 +245,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 1,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
             "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(9, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Blunder_Outpost_PTS"),
             "baseCost": 1,
             "costScaling": 1.5,
@@ -163,11 +271,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 2,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 4,
             "shelfCostType": 0,
             "shelfRequires": 15
         }),
         new ArmoryUpgradeBase(10, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Yumyum_Outpost_PTS"),
             "baseCost": 1,
             "costScaling": 1.55,
@@ -179,11 +297,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 1,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 23,
             "shelfCostType": 11,
             "shelfRequires": 300
         }),
         new ArmoryUpgradeBase(11, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tundra_Outpost_PTS"),
             "baseCost": 1,
             "costScaling": 1.6,
@@ -195,11 +323,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 2,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 39,
             "shelfCostType": 20,
             "shelfRequires": 850
         }),
         new ArmoryUpgradeBase(12, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Hyperion_Outpost_PTS"),
             "baseCost": 1,
             "costScaling": 1.65,
@@ -211,11 +349,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 4,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 56,
             "shelfCostType": 30,
             "shelfRequires": 1850
         }),
         new ArmoryUpgradeBase(13, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Plateau_Outpost_PTS"),
             "baseCost": 1,
             "costScaling": 1.7,
@@ -227,11 +375,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 2,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
             "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(14, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Valley_Outpost_PTS"),
             "baseCost": 1,
             "costScaling": 1.8,
@@ -243,11 +401,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 2,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
             "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(15, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Shimmerfin_Outpost_PTS"),
             "baseCost": 1,
             "costScaling": 1.9,
@@ -259,11 +427,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 3,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
             "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(16, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("World_8_Outpost_PTS"),
             "baseCost": 1,
             "costScaling": 2,
@@ -275,11 +453,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 4,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
             "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(17, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Peacetime_Milita"),
             "baseCost": 1,
             "costScaling": 1,
@@ -291,11 +479,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 5,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 51,
             "shelfCostType": 24,
             "shelfRequires": 1600
         }),
         new ArmoryUpgradeBase(18, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Global_Decree_-_RG"),
             "baseCost": 1,
             "costScaling": 3.5,
@@ -307,11 +505,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 10,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 38,
             "shelfCostType": 20,
             "shelfRequires": 800
         }),
         new ArmoryUpgradeBase(19, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wonderful_Workers"),
             "baseCost": 1,
             "costScaling": 2.1,
@@ -323,11 +531,29 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 10,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 50,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "shelf": 15,
             "shelfCostType": 3,
             "shelfRequires": 115
         }),
         new ArmoryUpgradeBase(20, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 20,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tremendous_Traders"),
             "baseCost": 1,
             "costScaling": 2.1,
@@ -339,11 +565,29 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 5,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": {
+                "kind": "add",
+                "per": 0.2,
+                "base": 1,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "shelf": 12,
             "shelfCostType": 4,
             "shelfRequires": 80
         }),
         new ArmoryUpgradeBase(21, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Great_Guards"),
             "baseCost": 1,
             "costScaling": 15,
@@ -355,11 +599,29 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 10,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 25,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "shelf": 26,
             "shelfCostType": 12,
             "shelfRequires": 380
         }),
         new ArmoryUpgradeBase(22, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 15,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Super_Surveyors"),
             "baseCost": 1,
             "costScaling": 1.9,
@@ -371,11 +633,29 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 11,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": {
+                "kind": "add",
+                "per": 0.15,
+                "base": 1,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "shelf": 44,
             "shelfCostType": 22,
             "shelfRequires": 1200
         }),
         new ArmoryUpgradeBase(23, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 25,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Mighty_Militia"),
             "baseCost": 1,
             "costScaling": 1.2,
@@ -387,11 +667,29 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 11,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": {
+                "kind": "add",
+                "per": 1000,
+                "base": 4000,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "shelf": 20,
             "shelfCostType": 5,
             "shelfRequires": 260
         }),
         new ArmoryUpgradeBase(24, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Charismatic_Commanders"),
             "baseCost": 1,
             "costScaling": 3.5,
@@ -403,11 +701,29 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 11,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": {
+                "kind": "add",
+                "per": 0.05,
+                "base": 1,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "shelf": 29,
             "shelfCostType": 13,
             "shelfRequires": 450
         }),
         new ArmoryUpgradeBase(25, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Kingsman_Knights"),
             "baseCost": 1,
             "costScaling": 5,
@@ -419,11 +735,29 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 12,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": {
+                "kind": "add",
+                "per": 0.05,
+                "base": 1,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "shelf": 50,
             "shelfCostType": 23,
             "shelfRequires": 1550
         }),
         new ArmoryUpgradeBase(26, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Passionate_Priests"),
             "baseCost": 1,
             "costScaling": 2.1,
@@ -435,11 +769,29 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 12,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": {
+                "kind": "add",
+                "per": 0.1,
+                "base": 1,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "shelf": 58,
             "shelfCostType": 31,
             "shelfRequires": 1950
         }),
         new ArmoryUpgradeBase(27, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Trader_Profession"),
             "baseCost": 1,
             "costScaling": 1,
@@ -451,11 +803,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 10,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 10,
             "shelfCostType": 1,
             "shelfRequires": 70
         }),
         new ArmoryUpgradeBase(28, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Guard_Profession"),
             "baseCost": 1,
             "costScaling": 1,
@@ -467,11 +829,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 13,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 25,
             "shelfCostType": 12,
             "shelfRequires": 340
         }),
         new ArmoryUpgradeBase(29, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Surveyor_Profession"),
             "baseCost": 1,
             "costScaling": 1,
@@ -483,11 +855,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 13,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 42,
             "shelfCostType": 21,
             "shelfRequires": 1000
         }),
         new ArmoryUpgradeBase(30, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Collect_Resources_Tool"),
             "baseCost": 0,
             "costScaling": 1,
@@ -499,11 +881,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 14,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 0,
             "shelfCostType": 0,
             "shelfRequires": 0
         }),
         new ArmoryUpgradeBase(31, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Upgrade_Outposts_Tool"),
             "baseCost": 0,
             "costScaling": 1,
@@ -515,11 +907,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 13,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 3,
             "shelfCostType": 0,
             "shelfRequires": 10
         }),
         new ArmoryUpgradeBase(32, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Move_Units_Tool"),
             "baseCost": 0.1,
             "costScaling": 1,
@@ -531,11 +933,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 14,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 14,
             "shelfCostType": 2,
             "shelfRequires": 101
         }),
         new ArmoryUpgradeBase(33, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Rat_Breeding_Protocol_I"),
             "baseCost": 1,
             "costScaling": 100,
@@ -547,11 +959,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 15,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 52,
             "shelfCostType": 25,
             "shelfRequires": 1650
         }),
         new ArmoryUpgradeBase(34, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Rat_Breeding_Protocol_II"),
             "baseCost": 1,
             "costScaling": 1.95,
@@ -563,11 +985,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 14,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
             "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(35, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Anti-Rodent_Power_Move_I"),
             "baseCost": 1,
             "costScaling": 1.2,
@@ -579,11 +1011,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 15,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 9,
             "shelfCostType": 2,
             "shelfRequires": 50
         }),
         new ArmoryUpgradeBase(36, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Anti-Rodent_Power_Move_II"),
             "baseCost": 1,
             "costScaling": 1.25,
@@ -595,11 +1037,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 15,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 41,
             "shelfCostType": 22,
             "shelfRequires": 950
         }),
         new ArmoryUpgradeBase(37, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Parchment_of_Enchantment"),
             "baseCost": 1,
             "costScaling": 1,
@@ -611,11 +1063,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 20,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 7,
             "shelfCostType": 2,
             "shelfRequires": 40
         }),
         new ArmoryUpgradeBase(38, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Parchment_Surplus"),
             "baseCost": 1,
             "costScaling": 1.1,
@@ -627,11 +1089,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 20,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 32,
             "shelfCostType": 14,
             "shelfRequires": 560
         }),
         new ArmoryUpgradeBase(39, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Parchment_Doubleprint"),
             "baseCost": 1,
             "costScaling": 1.85,
@@ -643,11 +1115,29 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 20,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "shelf": 53,
             "shelfCostType": 26,
             "shelfRequires": 1700
         }),
         new ArmoryUpgradeBase(40, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Parchment_Recycling"),
             "baseCost": 1,
             "costScaling": 3.2,
@@ -659,11 +1149,29 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 21,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "shelf": 62,
             "shelfCostType": 33,
             "shelfRequires": 2150
         }),
         new ArmoryUpgradeBase(41, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Royal_Marble"),
             "baseCost": 1,
             "costScaling": 6,
@@ -675,11 +1183,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 22,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 5,
             "shelfCostType": 0,
             "shelfRequires": 16
         }),
         new ArmoryUpgradeBase(42, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Support_Camps"),
             "baseCost": 1,
             "costScaling": 1000000000,
@@ -691,11 +1209,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 21,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 34,
             "shelfCostType": 14,
             "shelfRequires": 630
         }),
         new ArmoryUpgradeBase(43, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Super_Support"),
             "baseCost": 1,
             "costScaling": 2.1,
@@ -707,11 +1235,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 21,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 35,
             "shelfCostType": 15,
             "shelfRequires": 660
         }),
         new ArmoryUpgradeBase(44, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Savage_Strongholds"),
             "baseCost": 1,
             "costScaling": 1000000000,
@@ -723,11 +1261,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 22,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 46,
             "shelfCostType": 22,
             "shelfRequires": 1350
         }),
         new ArmoryUpgradeBase(45, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Royal_Reverence"),
             "baseCost": 0.1,
             "costScaling": 100,
@@ -739,11 +1287,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 23,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 67,
             "shelfCostType": 36,
             "shelfRequires": 2600
         }),
         new ArmoryUpgradeBase(46, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Royal_Talent_Points_I"),
             "baseCost": 0.2,
             "costScaling": 1.13,
@@ -755,11 +1313,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 22,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 1,
             "shelfCostType": 0,
             "shelfRequires": 1
         }),
         new ArmoryUpgradeBase(47, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Royal_Talent_Points_II"),
             "baseCost": 1,
             "costScaling": 1.22,
@@ -771,11 +1339,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 22,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 22,
             "shelfCostType": 11,
             "shelfRequires": 280
         }),
         new ArmoryUpgradeBase(48, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Royal_Talent_Points_III"),
             "baseCost": 1,
             "costScaling": 1.7,
@@ -787,11 +1365,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 23,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 48,
             "shelfCostType": 23,
             "shelfRequires": 1450
         }),
         new ArmoryUpgradeBase(49, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Royal_Talent_Points_IV"),
             "baseCost": 1,
             "costScaling": 2,
@@ -803,11 +1391,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 23,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 61,
             "shelfCostType": 32,
             "shelfRequires": 2100
         }),
         new ArmoryUpgradeBase(50, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Global_Decree_-_OL"),
             "baseCost": 1,
             "costScaling": 1.95,
@@ -819,11 +1417,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 23,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 30,
             "shelfCostType": 14,
             "shelfRequires": 480
         }),
         new ArmoryUpgradeBase(51, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 25,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Global_Decree_-_PM"),
             "baseCost": 1,
             "costScaling": 4.25,
@@ -835,11 +1443,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 24,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 64,
             "shelfCostType": 35,
             "shelfRequires": 2300
         }),
         new ArmoryUpgradeBase(52, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Experiential_Triumph"),
             "baseCost": 1,
             "costScaling": 1.9,
@@ -851,11 +1469,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 25,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 40,
             "shelfCostType": 21,
             "shelfRequires": 900
         }),
         new ArmoryUpgradeBase(53, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tip-Top_'sources"),
             "baseCost": 1,
             "costScaling": 750,
@@ -867,11 +1495,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 26,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 60,
             "shelfCostType": 33,
             "shelfRequires": 2050
         }),
         new ArmoryUpgradeBase(54, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Guardian_Loyalty"),
             "baseCost": 1,
             "costScaling": 1,
@@ -883,11 +1521,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 26,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
             "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(55, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Talent_Reattainment"),
             "baseCost": 1,
             "costScaling": 1.75,
@@ -899,11 +1547,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 30,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 68,
             "shelfCostType": 37,
             "shelfRequires": 2700
         }),
         new ArmoryUpgradeBase(56, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Super_Talent_Unban"),
             "baseCost": 1,
             "costScaling": 1,
@@ -915,11 +1573,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 30,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 31,
             "shelfCostType": 13,
             "shelfRequires": 520
         }),
         new ArmoryUpgradeBase(57, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Greater_Education"),
             "baseCost": 1,
             "costScaling": 1,
@@ -931,11 +1599,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 31,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 19,
             "shelfCostType": 10,
             "shelfRequires": 230
         }),
         new ArmoryUpgradeBase(58, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Solo_Militia_Status"),
             "baseCost": 0.1,
             "costScaling": 1.16,
@@ -947,11 +1625,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 31,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 2,
             "shelfCostType": 0,
             "shelfRequires": 4
         }),
         new ArmoryUpgradeBase(59, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Orblet_Pittance"),
             "baseCost": 1,
             "costScaling": 3.5,
@@ -963,11 +1651,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 32,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 66,
             "shelfCostType": 36,
             "shelfRequires": 2500
         }),
         new ArmoryUpgradeBase(60, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Blunder_Hills_Militia"),
             "baseCost": 0.25,
             "costScaling": 10,
@@ -979,11 +1677,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 33,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 13,
             "shelfCostType": 2,
             "shelfRequires": 100
         }),
         new ArmoryUpgradeBase(61, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Yumyum_Desert_Militia"),
             "baseCost": 1,
             "costScaling": 20,
@@ -995,11 +1703,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 32,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 18,
             "shelfCostType": 10,
             "shelfRequires": 200
         }),
         new ArmoryUpgradeBase(62, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Frostbite_Tundra_Militia"),
             "baseCost": 1,
             "costScaling": 30,
@@ -1011,11 +1729,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 33,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 37,
             "shelfCostType": 20,
             "shelfRequires": 750
         }),
         new ArmoryUpgradeBase(63, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Hyperion_Nebula_Militia"),
             "baseCost": 1,
             "costScaling": 60,
@@ -1027,11 +1755,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 34,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 55,
             "shelfCostType": 30,
             "shelfRequires": 1800
         }),
         new ArmoryUpgradeBase(64, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Smouldering_Plateau_Militia"),
             "baseCost": 1,
             "costScaling": 80,
@@ -1043,11 +1781,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 35,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
             "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(65, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Spirited_Valley_Militia"),
             "baseCost": 1,
             "costScaling": 100,
@@ -1059,11 +1807,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 35,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
             "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(66, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Shimmerfin_Deep_Militia"),
             "baseCost": 1,
             "costScaling": 150,
@@ -1075,11 +1833,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 36,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
             "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(67, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("World_8_Militia"),
             "baseCost": 1,
             "costScaling": 4000,
@@ -1091,11 +1859,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 36,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
             "shelfRequires": undefined
         }),
         new ArmoryUpgradeBase(68, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Kingdom_Sovereignty"),
             "baseCost": 0.25,
             "costScaling": 4,
@@ -1107,11 +1885,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 37,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 27,
             "shelfCostType": 10,
             "shelfRequires": 400
         }),
         new ArmoryUpgradeBase(69, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Super_Savagery"),
             "baseCost": 1,
             "costScaling": 2.3,
@@ -1123,11 +1911,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 9,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 47,
             "shelfCostType": 22,
             "shelfRequires": 1400
         }),
         new ArmoryUpgradeBase(70, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Resource_Replenish"),
             "baseCost": 1,
             "costScaling": 1.05,
@@ -1139,11 +1937,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 9,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 6,
             "shelfCostType": 1,
             "shelfRequires": 25
         }),
         new ArmoryUpgradeBase(71, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Trading_Rank"),
             "baseCost": 1,
             "costScaling": 10000000,
@@ -1155,11 +1963,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 9,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 11,
             "shelfCostType": 2,
             "shelfRequires": 75
         }),
         new ArmoryUpgradeBase(72, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Intel_Rank"),
             "baseCost": 1,
             "costScaling": 1000000,
@@ -1171,11 +1989,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 9,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 43,
             "shelfCostType": 21,
             "shelfRequires": 1100
         }),
         new ArmoryUpgradeBase(73, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 25,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Command_Rank"),
             "baseCost": 1,
             "costScaling": 1000000,
@@ -1187,11 +2015,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 9,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 28,
             "shelfCostType": 13,
             "shelfRequires": 420
         }),
         new ArmoryUpgradeBase(74, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Military_Rank"),
             "baseCost": 1,
             "costScaling": 1000000,
@@ -1203,11 +2041,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 9,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 49,
             "shelfCostType": 23,
             "shelfRequires": 1500
         }),
         new ArmoryUpgradeBase(75, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Purity_Rank"),
             "baseCost": 1,
             "costScaling": 1,
@@ -1219,11 +2067,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 9,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 57,
             "shelfCostType": 31,
             "shelfRequires": 1900
         }),
         new ArmoryUpgradeBase(76, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Farmer_Joe"),
             "baseCost": 1,
             "costScaling": 1.8,
@@ -1235,11 +2093,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 9,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 45,
             "shelfCostType": 23,
             "shelfRequires": 1300
         }),
         new ArmoryUpgradeBase(77, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("State-Wide_Propoganda"),
             "baseCost": 1,
             "costScaling": 2.2,
@@ -1251,11 +2119,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 9,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 59,
             "shelfCostType": 32,
             "shelfRequires": 2000
         }),
         new ArmoryUpgradeBase(78, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Statue_Flair"),
             "baseCost": 1,
             "costScaling": 1,
@@ -1267,11 +2145,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 9,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 8,
             "shelfCostType": 1,
             "shelfRequires": 45
         }),
         new ArmoryUpgradeBase(79, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Compounding_Outposting"),
             "baseCost": 1,
             "costScaling": 17,
@@ -1283,11 +2171,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 9,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 16,
             "shelfCostType": 4,
             "shelfRequires": 140
         }),
         new ArmoryUpgradeBase(80, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Prismatic_Guardian"),
             "baseCost": 1,
             "costScaling": 2.5,
@@ -1299,11 +2197,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 9,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 24,
             "shelfCostType": 11,
             "shelfRequires": 320
         }),
         new ArmoryUpgradeBase(81, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Weekly_Skull_Stipend"),
             "baseCost": 1,
             "costScaling": 2.1,
@@ -1315,11 +2223,21 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 9,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 33,
             "shelfCostType": 15,
             "shelfRequires": 590
         }),
         new ArmoryUpgradeBase(82, <ArmoryUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Ribbonic_Guardian"),
             "baseCost": 1,
             "costScaling": 20,
@@ -1331,6 +2249,7 @@ export const initArmoryUpgradeRepo = () => {
             "costType": 9,
             "filler1": 0,
             "filler2": 0,
+            "dollarCurve": undefined,
             "shelf": 65,
             "shelfCostType": 35,
             "shelfRequires": 2400

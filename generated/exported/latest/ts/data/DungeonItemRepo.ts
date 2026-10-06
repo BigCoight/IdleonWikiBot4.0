@@ -1,5 +1,6 @@
 import { DungeonItemModel } from '../model/dungeonItemModel';
 import { GameText } from '../model/gameText';
+import { LevelCurveModel } from '../model/levelCurveModel';
 
 export class DungeonItemBase { constructor(public index: number, public data: DungeonItemModel) { } }
 
@@ -8,6 +9,15 @@ export class DungeonItemBase { constructor(public index: number, public data: Du
 export const initDungeonItemRepo = () => {
     return [    
         new DungeonItemBase(0, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.2,
+                "base": 3,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Helping_Heart"),
             "bonus": "maxHp",
             "increment": 0.2,
@@ -19,6 +29,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": undefined
         }),
         new DungeonItemBase(1, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.2,
+                "base": 3,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Rusty_Blade"),
             "bonus": "baseDmg2",
             "increment": 0.2,
@@ -30,6 +49,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": undefined
         }),
         new DungeonItemBase(2, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.2,
+                "base": 2,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Mana_Crystal"),
             "bonus": "maxMp",
             "increment": 0.2,
@@ -41,6 +69,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": undefined
         }),
         new DungeonItemBase(3, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.1,
+                "base": 2.5,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Sandulls"),
             "bonus": "MoveSpeed",
             "increment": 0.1,
@@ -52,6 +89,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": undefined
         }),
         new DungeonItemBase(4, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.1,
+                "base": 3,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Pan_Lid"),
             "bonus": "BlockChance",
             "increment": 0.1,
@@ -63,6 +109,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": undefined
         }),
         new DungeonItemBase(5, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.2,
+                "base": 5,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Rabbit_Paw"),
             "bonus": "DropRarity",
             "increment": 0.2,
@@ -74,6 +129,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": undefined
         }),
         new DungeonItemBase(6, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 14,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tax_Ledger"),
             "bonus": "monsterCash",
             "increment": 1,
@@ -85,6 +149,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": undefined
         }),
         new DungeonItemBase(7, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1.5,
+                "base": 20,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Big_Ol_Belly"),
             "bonus": "foodEff",
             "increment": 1.5,
@@ -96,6 +169,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": undefined
         }),
         new DungeonItemBase(8, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 25,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Decaf_Latte"),
             "bonus": "skillSpd",
             "increment": 2,
@@ -107,6 +189,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": undefined
         }),
         new DungeonItemBase(9, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.5,
+                "base": 3,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Sharp_Eye"),
             "bonus": "critChance",
             "increment": 0.5,
@@ -118,6 +209,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": undefined
         }),
         new DungeonItemBase(10, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 20,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Unbalanced_Scale"),
             "bonus": "sellPrice",
             "increment": 2,
@@ -129,6 +229,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("5 'hunned Copper")
         }),
         new DungeonItemBase(11, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 15,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Sugar_Rush"),
             "bonus": "attackSpd",
             "increment": 1,
@@ -140,6 +249,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("1.5 Ki'log'grams")
         }),
         new DungeonItemBase(12, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 25,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Handy_Icepick"),
             "bonus": "multiHit",
             "increment": 2,
@@ -151,6 +269,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("Copper Quipment")
         }),
         new DungeonItemBase(13, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 50,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Stardew_Drop"),
             "bonus": "fullMpDmg",
             "increment": 2,
@@ -162,6 +289,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("Rat-a-tat-tat")
         }),
         new DungeonItemBase(14, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 40,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Grey_Grumblo"),
             "bonus": "allGreyDmg",
             "increment": 2,
@@ -173,6 +309,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("Naked and Unafraid")
         }),
         new DungeonItemBase(15, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.02,
+                "base": 0.5,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Muscle_Memory"),
             "bonus": "skillingDmg",
             "increment": 0.02,
@@ -184,6 +329,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("20 Bundles of Jungle")
         }),
         new DungeonItemBase(16, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 20,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Boss_Skull"),
             "bonus": "bossDmg",
             "increment": 3,
@@ -195,6 +349,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("Shut it Poochy")
         }),
         new DungeonItemBase(17, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 10,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Golden_Dice"),
             "bonus": "diceMoney",
             "increment": 5,
@@ -206,6 +369,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("2 Tons of Iron")
         }),
         new DungeonItemBase(18, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 10,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Plump_Dice"),
             "bonus": "diceHP",
             "increment": 5,
@@ -217,6 +389,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("Croakin' Froge")
         }),
         new DungeonItemBase(19, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.5,
+                "base": 5,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Recycler"),
             "bonus": "nothing",
             "increment": 0.5,
@@ -228,6 +409,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("Specializational!")
         }),
         new DungeonItemBase(20, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 30,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Sucker_Punch"),
             "bonus": "critDmg",
             "increment": 3,
@@ -239,6 +429,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": undefined
         }),
         new DungeonItemBase(21, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 13,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Thorny_Rose"),
             "bonus": "maxHp",
             "increment": 1,
@@ -250,6 +449,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": undefined
         }),
         new DungeonItemBase(22, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 25,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Battery"),
             "bonus": "abilityCD",
             "increment": 1,
@@ -261,6 +469,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": undefined
         }),
         new DungeonItemBase(23, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 15,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Liars_Craps"),
             "bonus": "DRandHP",
             "increment": 1,
@@ -272,6 +489,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": undefined
         }),
         new DungeonItemBase(24, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 30,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Blood_Vial"),
             "bonus": "hpMissingDmg",
             "increment": 2,
@@ -283,6 +509,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("Colosseum Contender")
         }),
         new DungeonItemBase(25, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 25,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Fashion_Sense"),
             "bonus": "rareEquips",
             "increment": 2,
@@ -294,6 +529,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("Careful, it's Sharp!")
         }),
         new DungeonItemBase(26, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 30,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Can_of_Varnish"),
             "bonus": "baseDmgPLUS",
             "increment": 2,
@@ -305,6 +549,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("Bigtime Bloacher")
         }),
         new DungeonItemBase(27, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 50,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Spare_Change"),
             "bonus": "cashFloor",
             "increment": 5,
@@ -316,6 +569,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("Wode Together")
         }),
         new DungeonItemBase(28, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.1,
+                "base": 10,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Sneaky_Cap"),
             "bonus": "sneakCR",
             "increment": 0.1,
@@ -327,6 +589,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("Well Learned")
         }),
         new DungeonItemBase(29, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.1,
+                "base": 2,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Ninja_Smoke"),
             "bonus": "invuln",
             "increment": 0.1,
@@ -338,6 +609,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("Hammer Bub")
         }),
         new DungeonItemBase(30, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.2,
+                "base": 6,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tortoise_Shell"),
             "bonus": "blockStack",
             "increment": 0.2,
@@ -349,6 +629,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("Jellyfish Jelly")
         }),
         new DungeonItemBase(31, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2.5,
+                "base": 50,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Vampire_Fangs"),
             "bonus": "healKill",
             "increment": 2.5,
@@ -360,6 +649,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("Right to Bear Iron")
         }),
         new DungeonItemBase(32, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.05,
+                "base": 0.6,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Dead_Book"),
             "bonus": "dmgCritSpdU",
             "increment": 0.05,
@@ -371,6 +669,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": undefined
         }),
         new DungeonItemBase(33, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.1,
+                "base": 3,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Armadillo"),
             "bonus": "hpDmgArma",
             "increment": 0.1,
@@ -382,6 +689,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": undefined
         }),
         new DungeonItemBase(34, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 120,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Spiky_Spine"),
             "bonus": "retaliate",
             "increment": 5,
@@ -393,6 +709,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("Blunder Skull")
         }),
         new DungeonItemBase(35, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.2,
+                "base": 6,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Single_Cut"),
             "bonus": "dmgTakenU",
             "increment": 0.2,
@@ -404,6 +729,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("Vial Noob")
         }),
         new DungeonItemBase(36, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 10,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("RNG_Voucher"),
             "bonus": "enhanceSellRNG",
             "increment": 1,
@@ -415,6 +749,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("Souped Up Salts")
         }),
         new DungeonItemBase(37, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.1,
+                "base": 1.5,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Prepaid_Debit_Card"),
             "bonus": "_",
             "increment": 0.1,
@@ -426,6 +769,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("Michelin Ranked")
         }),
         new DungeonItemBase(38, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.2,
+                "base": 5,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Super_Soda"),
             "bonus": "atkManaRegen",
             "increment": 0.2,
@@ -437,6 +789,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("Milky Wayfarer")
         }),
         new DungeonItemBase(39, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.6,
+                "base": 5,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("3_of_a_Kind"),
             "bonus": "_",
             "increment": 0.6,
@@ -448,6 +809,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("Good Plate")
         }),
         new DungeonItemBase(40, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 20,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Angelite"),
             "bonus": "reviveU",
             "increment": 1,
@@ -459,6 +829,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("Smirky Souls")
         }),
         new DungeonItemBase(41, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.3,
+                "base": 18.5,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Genesis_Sphere"),
             "bonus": "greyGenesisU",
             "increment": 0.3,
@@ -470,6 +849,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("Good Times Roll")
         }),
         new DungeonItemBase(42, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 25,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Shattered_Mirror"),
             "bonus": "doubleAbility",
             "increment": 1,
@@ -481,6 +869,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("Efaunt Trumped")
         }),
         new DungeonItemBase(43, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 1,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Transmogrifier_Box"),
             "bonus": "Nothing",
             "increment": 1,
@@ -492,6 +889,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("Vial Connoisseur")
         }),
         new DungeonItemBase(44, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 10,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Coin_Flip"),
             "bonus": "_",
             "increment": 5,
@@ -503,6 +909,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("Mutant Massacrer")
         }),
         new DungeonItemBase(45, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 15,
+                "base": 600,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Horn_of_the_Foal"),
             "bonus": "critGodU",
             "increment": 15,
@@ -514,6 +929,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("House Flipper")
         }),
         new DungeonItemBase(46, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 500,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Stone_of_the_Bulwark"),
             "bonus": "defGodU",
             "increment": 10,
@@ -525,6 +949,15 @@ export const initDungeonItemRepo = () => {
             "unlockAchievement": new GameText("I Sawed...")
         }),
         new DungeonItemBase(47, <DungeonItemModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.1,
+                "base": 2,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Triad_of_Manafine"),
             "bonus": "manaGodU",
             "increment": 0.1,

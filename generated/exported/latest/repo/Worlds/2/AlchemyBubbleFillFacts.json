@@ -1,0 +1,10 @@
+{
+  "0:7": {"cauldron": 0, "position": 7, "text": "Pickaxes and Fishing Rods."},
+  "1:6": {"cauldron": 1, "position": 6, "text": "Catching Nets and Traps."},
+  "2:6": {"cauldron": 2, "position": 6, "text": "Hatchets and Worship Skulls."},
+  "0:5": {"cauldron": 0, "position": 5, "text": null},
+  "1:5": {"cauldron": 1, "position": 5, "text": null},
+  "2:5": {"cauldron": 2, "position": 5, "text": null},
+  "3:7": {"cauldron": 3, "position": 7, "text": null},
+  "3:25": {"cauldron": 3, "position": 25, "text": null}
+}

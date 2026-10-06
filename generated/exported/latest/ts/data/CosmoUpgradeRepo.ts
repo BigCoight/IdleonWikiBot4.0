@@ -1,5 +1,6 @@
 import { CosmoUpgradeModel } from '../model/cosmoUpgradeModel';
 import { GameText } from '../model/gameText';
+import { LevelCurveModel } from '../model/levelCurveModel';
 
 export class CosmoUpgradeBase { constructor(public index: number, public data: CosmoUpgradeModel) { } }
 
@@ -8,6 +9,15 @@ export class CosmoUpgradeBase { constructor(public index: number, public data: C
 export const initCosmoUpgradeRepo = () => {
     return [    
         new CosmoUpgradeBase(0, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 25,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 0,
             "bonusPerLevel": 25,
@@ -16,6 +26,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 3
         }),
         new CosmoUpgradeBase(1, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 1,
             "bonusPerLevel": 1,
@@ -24,6 +43,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 4
         }),
         new CosmoUpgradeBase(2, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 30,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 2,
             "bonusPerLevel": 30,
@@ -32,6 +60,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 2
         }),
         new CosmoUpgradeBase(3, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 35,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 3,
             "bonusPerLevel": 35,
@@ -40,6 +77,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 4
         }),
         new CosmoUpgradeBase(4, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 4,
             "bonusPerLevel": 1,
@@ -48,6 +94,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 4
         }),
         new CosmoUpgradeBase(5, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 5,
             "bonusPerLevel": 10,
@@ -56,6 +111,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 1
         }),
         new CosmoUpgradeBase(6, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 6,
             "bonusPerLevel": 10,
@@ -64,6 +128,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 1
         }),
         new CosmoUpgradeBase(7, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 7,
             "bonusPerLevel": 10,
@@ -72,6 +145,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 1
         }),
         new CosmoUpgradeBase(8, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 8,
             "bonusPerLevel": 10,
@@ -80,6 +162,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 1
         }),
         new CosmoUpgradeBase(9, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 30,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 0,
             "bonusPerLevel": 30,
@@ -88,6 +179,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 4
         }),
         new CosmoUpgradeBase(10, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 1,
             "bonusPerLevel": 1,
@@ -96,6 +196,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 3
         }),
         new CosmoUpgradeBase(11, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 2,
             "bonusPerLevel": 10,
@@ -104,6 +213,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 2
         }),
         new CosmoUpgradeBase(12, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 25,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 3,
             "bonusPerLevel": 25,
@@ -112,6 +230,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 3
         }),
         new CosmoUpgradeBase(13, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 20,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 4,
             "bonusPerLevel": 20,
@@ -120,6 +247,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 4
         }),
         new CosmoUpgradeBase(14, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 5,
             "bonusPerLevel": 2,
@@ -128,6 +264,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 3
         }),
         new CosmoUpgradeBase(15, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 6,
             "bonusPerLevel": 10,
@@ -136,6 +281,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 1
         }),
         new CosmoUpgradeBase(16, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 7,
             "bonusPerLevel": 10,
@@ -144,6 +298,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 1
         }),
         new CosmoUpgradeBase(17, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 8,
             "bonusPerLevel": 10,
@@ -152,6 +315,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 1
         }),
         new CosmoUpgradeBase(18, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 9,
             "bonusPerLevel": 10,
@@ -160,6 +332,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 1
         }),
         new CosmoUpgradeBase(19, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 10,
             "bonusPerLevel": 10,
@@ -168,6 +349,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 1
         }),
         new CosmoUpgradeBase(20, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 11,
             "bonusPerLevel": 10,
@@ -176,6 +366,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 1
         }),
         new CosmoUpgradeBase(21, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 0,
             "bonusPerLevel": 1,
@@ -184,6 +383,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 1
         }),
         new CosmoUpgradeBase(22, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "power",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 1,
             "bonusPerLevel": 2,
@@ -192,6 +400,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 4
         }),
         new CosmoUpgradeBase(23, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 100,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 2,
             "bonusPerLevel": 100,
@@ -200,6 +417,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 2
         }),
         new CosmoUpgradeBase(24, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 3,
             "bonusPerLevel": 6,
@@ -208,6 +434,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 4
         }),
         new CosmoUpgradeBase(25, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 75,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 4,
             "bonusPerLevel": 75,
@@ -216,6 +451,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 3
         }),
         new CosmoUpgradeBase(26, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 12,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 5,
             "bonusPerLevel": 12,
@@ -224,6 +468,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 4
         }),
         new CosmoUpgradeBase(27, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 6,
             "bonusPerLevel": 10,
@@ -232,6 +485,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 1
         }),
         new CosmoUpgradeBase(28, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 7,
             "bonusPerLevel": 10,
@@ -240,6 +502,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 1
         }),
         new CosmoUpgradeBase(29, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 8,
             "bonusPerLevel": 10,
@@ -248,6 +519,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 1
         }),
         new CosmoUpgradeBase(30, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 9,
             "bonusPerLevel": 10,
@@ -256,6 +536,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 1
         }),
         new CosmoUpgradeBase(31, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 10,
             "bonusPerLevel": 10,
@@ -264,6 +553,15 @@ export const initCosmoUpgradeRepo = () => {
             "enhanceMaxLevel": 1
         }),
         new CosmoUpgradeBase(32, <CosmoUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 11,
             "bonusPerLevel": 10,

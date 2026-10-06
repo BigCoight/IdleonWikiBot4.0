@@ -3,42 +3,78 @@
     "index": 0,
     "description": "Lets you click the volcano, linking the divinity of your choice to ALL players! Also, +{% Divinity EXP gain for all!",
     "costGrowth": 1.1,
-    "bonus": {"kind": "linear", "per": 10, "most": null, "half": null},
+    "bonus": {
+      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "kind": "linear",
+      "per": 10,
+      "most": null,
+      "half": null
+    },
     "unlockLevel": 0
   },
   "1": {
     "index": 1,
     "description": "The Max Level of the ''Blessing'' upgrade for each @ Divinity is +{ levels higher!",
     "costGrowth": 1.25,
-    "bonus": {"kind": "linear", "per": 2, "most": null, "half": null},
+    "bonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "kind": "linear",
+      "per": 2,
+      "most": null,
+      "half": null
+    },
     "unlockLevel": 600
   },
   "2": {
     "index": 2,
     "description": "God Rank now also gives }x Class EXP to all players! @ Total Bonus:$x Class EXP",
     "costGrowth": 1.1,
-    "bonus": {"kind": "curve", "per": null, "most": 20, "half": 25},
+    "bonus": {
+      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 25, "round": ""},
+      "kind": "curve",
+      "per": null,
+      "most": 20,
+      "half": 25
+    },
     "unlockLevel": 900
   },
   "3": {
     "index": 3,
     "description": "Divinity Skill Lv boosts Minor Link Bonuses a bit more! @ (Your Divinity LV of $ boosts Minor Link Bonuses by ^x)",
     "costGrowth": 1.1,
-    "bonus": {"kind": "linear", "per": 1, "most": null, "half": null},
+    "bonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "kind": "linear",
+      "per": 1,
+      "most": null,
+      "half": null
+    },
     "unlockLevel": 1250
   },
   "4": {
     "index": 4,
     "description": "Boosts Divinity PTS gain by +{% per Coral Reef upgrade! Total Bonus:+$% Divinity PTS",
     "costGrowth": 1.1,
-    "bonus": {"kind": "linear", "per": 2, "most": null, "half": null},
+    "bonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "kind": "linear",
+      "per": 2,
+      "most": null,
+      "half": null
+    },
     "unlockLevel": 1700
   },
   "5": {
     "index": 5,
     "description": "You now generate {% more Daily Coral for the Coral Reef back in W7 town!",
     "costGrowth": 1.1,
-    "bonus": {"kind": "curve", "per": null, "most": 100, "half": 40},
+    "bonus": {
+      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 40, "round": ""},
+      "kind": "curve",
+      "per": null,
+      "most": 100,
+      "half": 40
+    },
     "unlockLevel": 2200
   }
 }
