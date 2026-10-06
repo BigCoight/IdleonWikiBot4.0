@@ -14,12 +14,12 @@ from idleonwikibot.core.wiki.subject import Subject
 from idleonwikibot.repos.equinox.equinox_upgrade_repo import EquinoxUpgradeRepo
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects import (
-    grimoire,
     guilds,
     weekly_battles,
 )
 from idleonwikibot.subjects.bonus_ballot import BonusBallot
 from idleonwikibot.subjects.equinox import Equinox
+from idleonwikibot.subjects.grimoire import Grimoire
 from idleonwikibot.subjects.multi_meritocracy import MultiMeritocracy
 from idleonwikibot.subjects.tesseract import Tesseract
 from idleonwikibot.subjects.upgrade_vault import UpgradeVault
@@ -27,7 +27,6 @@ from idleonwikibot.subjects.upgrade_vault import UpgradeVault
 BUILDERS = [
     weekly_battles.weekly_battles_data,
     guilds.guilds_data,
-    grimoire.grimoire_data,
 ]
 
 
@@ -36,7 +35,7 @@ def test_each_page_is_listed_once(builder: Callable[..., Any]) -> None:
     assert data_pages.BUILDERS.count(builder) == 1
 
 
-@pytest.mark.parametrize("subject", [BonusBallot, MultiMeritocracy, Equinox, Tesseract, UpgradeVault], ids=lambda s: s.__name__)
+@pytest.mark.parametrize("subject", [BonusBallot, MultiMeritocracy, Equinox, Tesseract, UpgradeVault, Grimoire], ids=lambda s: s.__name__)
 def test_each_declared_subject_is_found_once(subject: type[Subject]) -> None:
     assert data_pages.declared().count(subject) == 1
 
@@ -115,9 +114,9 @@ def test_upgrade_vault_on_build_122(extracted: Callable[[str], Version]) -> None
 
 def test_class_systems_on_build_122(extracted: Callable[[str], Version]) -> None:
     version = extracted("1.22")
-    grim = _page(grimoire.grimoire_data, version)["upgrades"]
+    grim = _rows(Grimoire, "upgrades", version)
     tess = _rows(Tesseract, "upgrades", version)
     # The Tesseract's four unwritten slots (These pages are missing...) are left out of 63.
     assert (len(grim), len(tess)) == (55, 59)
     # 999999 is the game's "no highest level".
-    assert grim[0]["maxLevel"] is None and tess[0]["max_level"] is None
+    assert grim[0]["max_level"] is None and tess[0]["max_level"] is None

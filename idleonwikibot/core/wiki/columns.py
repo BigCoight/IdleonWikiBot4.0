@@ -199,7 +199,7 @@ class Template(Part):
 
     kind = "template"
 
-    def __init__(self, head: str, template: str, *args: str, id: str | None = None,  # noqa: A002
+    def __init__(self, head: str | None, template: str, *args: str, id: str | None = None,  # noqa: A002
                  field: str | None = None, **named: Any) -> None:
         common = {key: named.pop(key) for key in ("before", "after", "bold", "italic", "small", "empty",
                                                   "role", "chip", "align", "cell") if key in named}

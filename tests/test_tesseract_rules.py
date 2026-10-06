@@ -17,7 +17,8 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.tesseract_rules import read_tesseract_rules
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import grimoire, tesseract
+from idleonwikibot.subjects import tesseract
+from idleonwikibot.subjects.grimoire import Grimoire
 from idleonwikibot.subjects.tesseract import Tesseract
 
 AT = 'm._customBlock_ArcaneType("ArcaneUpgBonus"'
@@ -71,5 +72,5 @@ def test_build_122_names_each_upgrades_currency(extracted: Callable[[str], Versi
     assert all(one["text"] != tesseract.PLACEHOLDER for one in arcane)
     assert [one["image_file"] for one in arcane] == [f"ArcaneUpg{at}.png" for at in range(len(arcane))]
     assert arcane[7]["dollar_after"] == " (at most the Tenteyecle talent's chance)"
-    bones = json.loads(grimoire.grimoire_data(source, "1.22").text)
-    assert {one["cost"]["name"] for one in bones["upgrades"]} == {"Femur", "Ribcage", "Cranium", "Bovinae"}
+    bones = json.loads(Grimoire(source, "1.22").page().text)["_tables"]["upgrades"]["rows"]
+    assert {one["cost_name"] for one in bones} == {"Femur", "Ribcage", "Cranium", "Bovinae"}
