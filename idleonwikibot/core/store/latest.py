@@ -43,9 +43,10 @@ from pathlib import Path
 LATEST = "latest"
 
 #: What is not copied. Excluded by name rather than by size: the rule is "these
-#: rebuild from the pak", and a folder that happens to be small this build is
-#: still one of them next build.
-EXCLUDED = ("images",)
+#: rebuild from the pak or the export", and a folder that happens to be small
+#: this build is still one of them next build. `find.sqlite` is the search
+#: index the export builds (130 MB on 1.22), never committed.
+EXCLUDED = ("images", "find.sqlite")
 
 
 def refresh(exported_root: Path, label: str) -> int:

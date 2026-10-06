@@ -274,11 +274,16 @@ Twelve names, and everything under them.
 | `/data` | GET | The data browser. `?version=`, `?repo=`, `?section=` |
 | `/label` | GET | The labelling screen. `?version=`, and `?section=` or `?repo=`; neither lists the sections. |
 | `/review` | GET | The review queue. `?version=` |
+| `/find` | GET | Find a value anywhere the game keeps one: section cells, rule and handler literals, exported rows, matched also as the game displays it. `?q=`, `?version=` (builds with a search index) |
+| `/catalogue` | GET | Every repository and fact, searchable by name and description. `?q=` |
+| `/catalogue/<name>` | GET | One repository's page: its source, columns and the code that reads each, its health across builds, the wiki pages that read it, its files. `?version=` |
 | `/report` | GET | What the last `update` of a build found: what broke, what is new, what changed. `?version=` |
 | `/not-yet-read/tables` | GET | Tables no repository reads, columns the game reads that no repository exports, and exported columns still unnamed. `?version=`, `?new=1` for this build's new entries only |
 | `/not-yet-read/code` | GET | Literal data in the game's rules and handlers that no fact reads. `?version=`, `?new=1` |
 | `/commands` | GET | Every command. |
 | `/commands/<name>...` | GET | One command's form. |
+| `/api/find` | GET | A search's hits, as JSON. `?q=`, `?version=` |
+| `/api/find-row` | GET | The exported row a search hit names, flattened. `?version=`, `?repo=`, `?key=` |
 | `/api/rules/<label>` | GET | That capture's rules, as JSON, for the rule browser's own search. |
 | `/api/handlers/<label>` | GET | That capture's handlers, as JSON, from its export; none where they were never written. |
 | `/api/data/<label>` | GET | That capture's exported rows, as JSON. |

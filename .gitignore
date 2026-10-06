@@ -70,6 +70,7 @@ generated/exported/*
 # copy git holds of what `archive-old/` sold (`core/store/history.py`).
 !generated/exported/history/
 generated/exported/latest/images/
+generated/exported/latest/find.sqlite
 generated/exported/latest/new/images/
 
 # The version archive is COMMITTED, from 2026-08-28 (decision 140). It was local
