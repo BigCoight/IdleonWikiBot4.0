@@ -113,7 +113,8 @@ class Part:
         empty: What the cell draws when the value is missing; the kind's own
             (a dash for an amount) when left out.
         role, chip, align: Passed to ``T.draw`` for the column as they are.
-        cell: Attributes on each of the column's cells (``style="text-align:center"``).
+        cell: Attributes on each of the column's cells (``style="text-align:center"``); a
+            ``Field`` where they differ by row (an anchor).
         noted: A `Noted` argument of the row's note that stands for the value where the note sets it.
         trim: The column left out where no drawn row fills it (an article's call keeping some rows).
     """
@@ -235,12 +236,13 @@ class Noted:
     note: ``Noted("coralName")``. ``table`` and ``key`` read another table's note,
     keyed by a field of the row (``Noted("name", table="bonuses", key="bonus")``);
     ``format`` writes the argument into words, ``{}`` standing for it
-    (``"{} Spice.png"``)."""
+    (``"{} Spice.png"``); ``page`` reads another subject's notes page."""
 
     arg: str
     table: str | None = None
     key: str | None = None
     format: str | None = None
+    page: str | None = None
 
 
 Reader = Callable[[Any, str], Any]
@@ -278,7 +280,7 @@ def _declared(one: Any, read: Reader, rows: Sequence[Any]) -> Any:
     if isinstance(one, Field):
         return {"field": one.name}
     if isinstance(one, Noted):
-        return {"note": one.arg} | {name: getattr(one, name) for name in ("table", "key", "format") if getattr(one, name)}
+        return {"note": one.arg} | {name: getattr(one, name) for name in ("table", "key", "format", "page") if getattr(one, name)}
     if isinstance(one, Mapping):
         return {str(key): _declared(each, read, rows) for key, each in one.items()}
     if isinstance(one, (list, tuple)):

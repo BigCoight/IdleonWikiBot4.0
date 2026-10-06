@@ -215,6 +215,9 @@ class Template(Part):
     def publish(self, read: Reader, row: Any, into: dict[str, Any]) -> None:
         for key in named_in([*self.args, *self.named.values()]):
             into[key] = said(read(row, key))
+        if self.field:
+            into[self.field] = said(read(row, self.field))
+        self.publish_fields(read, row, into)
 
     def declaration(self, read: Reader, rows: Sequence[Any]) -> dict[str, Any]:
         return super().declaration(read, rows) | {"template": self.template, "args": self.args, "named": self.named}

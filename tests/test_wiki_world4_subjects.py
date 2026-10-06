@@ -11,13 +11,13 @@ import pytest
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import cooking, laboratory
+from idleonwikibot.subjects import cooking
 from idleonwikibot.subjects.breeding import Breeding, times
+from idleonwikibot.subjects.laboratory import Laboratory, both
 from idleonwikibot.subjects.the_rift import TheRift, task
 
 BUILDERS = [
     cooking.cooking_data,
-    laboratory.laboratory_data,
 ]
 
 
@@ -44,10 +44,16 @@ def test_cooking_on_build_122(extracted: Callable[[str], Version]) -> None:
     assert levels[-1]["level"] == 159
 
 
+def _laboratory(version: Version) -> dict[str, Any]:
+    payload: dict[str, Any] = json.loads(Laboratory(Source.for_version(version), "1.22").page().text)
+    return payload
+
+
 def test_laboratory_on_build_122(extracted: Callable[[str], Version]) -> None:
-    nodes = _page(laboratory.laboratory_data, extracted("1.22"))["nodes"]
+    nodes = _laboratory(extracted("1.22"))["_tables"]["nodes"]["rows"]
     assert len(nodes) == 18
-    assert nodes[0]["name"] == "Animal Farm"
+    # Other pages link to a node by its anchor (the wiki writes its spaces as underscores).
+    assert (nodes[0]["name"], nodes[0]["anchor"]) == ("Animal Farm", 'id="Animal Farm"')
 
 
 def test_breeding_on_build_122(extracted: Callable[[str], Version]) -> None:
@@ -100,19 +106,20 @@ def test_the_rift_on_build_122(extracted: Callable[[str], Version]) -> None:
 
 
 def test_the_laboratory_draws_its_jewels_and_chips(extracted: Callable[[str], Version]) -> None:
-    page = _page(laboratory.laboratory_data, extracted("1.22"))
-    assert page["nodeForJewels"] == "Spelunker Obol"
-    jewels = {one["name"]: one for one in page["jewels"]}
+    tables = _laboratory(extracted("1.22"))["_tables"]
+    jewels = {one["name"]: one for one in tables["jewels"]["rows"]}
+    assert tables["jewels"]["columns"][2]["head"] == "Effect (Base/Spelunker Obol Node)"
     # Each jewel is multiplied by the Spelunker Obol's 1.5 when connected; Pure Opal Navette is not.
-    assert (jewels["Amethyst Rhinestone"]["value"], jewels["Amethyst Rhinestone"]["withNode"]) == (1.5, 2.25)
-    assert jewels["Pure Opal Navette"]["withNode"] == jewels["Pure Opal Navette"]["value"]
+    assert "(1.5x/2.25x)" in jewels["Amethyst Rhinestone"]["effect_text"]
+    assert both("+{% damage", 4, 4) == "+(4%/4%) damage" and both("1.}x speed", 10, 15) == "(1.10x/1.15x) speed"
     # Spice 14 is foraged by the Blue Jeans Group: the territory list's fifteenth row is the pet arena's.
-    assert jewels["Emerald Pyramite"]["cost"]["spiceTerritory"] == "The Blue Jeans Group"
-    assert len(page["chips"]) == 22
+    assert jewels["Emerald Pyramite"]["spice_territory"] == "The Blue Jeans Group"
+    assert len(tables["chips"]["rows"]) == 22
 
 
 def test_the_mainframe_board_places_every_node_and_jewel(extracted: Callable[[str], Version]) -> None:
-    board = _page(laboratory.laboratory_data, extracted("1.22"))["board"]
+    # The board is drawn by the module, from the key it reads.
+    board = _laboratory(extracted("1.22"))["board"]
     assert (len(board["nodes"]), len(board["jewels"])) == (18, 24)
     # Positions are icon centres from the background's corner, attached 58 px down the screen.
     amethyst = board["jewels"][0]

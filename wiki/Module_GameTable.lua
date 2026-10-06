@@ -1005,10 +1005,17 @@ local current = {}
 
 -- An argument of a row's note (`note`), of this table's or another's (`table`),
 -- keyed by this row's key or a field of it (`key`); nil where the note sets none.
+local pageNotes = {}
 local function notedValue(spec, row)
-    if not current.notes then return nil end
+    -- Another subject's notes page where the declaration names one.
+    local notes = current.notes
+    if spec.page then
+        pageNotes[spec.page] = pageNotes[spec.page] or p.notes(spec.page)
+        notes = pageNotes[spec.page]
+    end
+    if not notes then return nil end
     local key = spec.key and row[spec.key] or current.key
-    local note = current.notes.get(spec.table or current.name, key)
+    local note = notes.get(spec.table or current.name, key)
     local value = note and note[spec.note]
     if value == nil or value == '' then return nil end
     -- Written into a format where the declaration gives one: {} stands for it.
@@ -1397,13 +1404,17 @@ function p.table(frame)
     if notes then
         for _, row in ipairs(declared.rows) do notes.get(name, row[declared.key]) end
     end
-    -- Each column's own cell attributes (cell=), on every row.
-    local attrs
+    -- Each column's own cell attributes (cell=), on every row, read per row where
+    -- the declaration gives a field.
+    local cellColumns = {}
     for _, column in ipairs(columns) do
-        if column.cell then
-            attrs = attrs or {}
-            attrs[column.id] = column.cell
-        end
+        if column.cell then cellColumns[#cellColumns + 1] = column end
+    end
+    local function attrsOf(row)
+        if #cellColumns == 0 then return nil end
+        local attrs = {}
+        for _, column in ipairs(cellColumns) do attrs[column.id] = option(column.cell, row) end
+        return attrs
     end
     -- A row's own attributes by a field's value; the data's keys are text, and a
     -- number-like one is read back as a number.
@@ -1426,7 +1437,7 @@ function p.table(frame)
             current = { notes = notes, name = name, key = row[declared.key] }
             local cells = {}
             for _, maker in ipairs(makers) do cells[maker.id] = maker.draw(row) end
-            rows[#rows + 1] = { key = row[declared.key], cells = cells, attrs = attrs,
+            rows[#rows + 1] = { key = row[declared.key], cells = cells, attrs = attrsOf(row),
                 line = highlighted(row),
                 maxLevel = declared.max_level and row[declared.max_level] or nil,
                 minLevel = type(declared.min_level) == 'string' and row[declared.min_level] or declared.min_level,
