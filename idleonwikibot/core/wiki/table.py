@@ -44,13 +44,17 @@ class Tabs:
 @dataclass(frozen=True, slots=True)
 class Sections:
     """One table per value of ``field``, each under a heading of ``level``
-    (``heading`` filled as a tab's title), with an ``intro`` line between, left
-    out where every field it names is empty (a period's banner)."""
+    (``heading`` filled as a tab's title; None for none), with an ``intro`` line
+    between, left out where every field it names is empty (a period's banner),
+    and an ``outro`` line after; ``sep`` between sections. ``{@name}`` in a
+    line is the call's argument ``name``."""
 
     field: str
-    heading: str = "{value}"
+    heading: str | None = "{value}"
     intro: str | None = None
+    outro: str | None = None
     level: int = 2
+    sep: str = "\n\n"
 
 
 @dataclass(frozen=True, slots=True)
@@ -145,6 +149,8 @@ class Table:
             (``Noted("display", row="after")``), where the note sets it.
         tabs, sections: One table per value of a field, in a tabber or under
             headings (``Tabs``, ``Sections``): one call, several tables.
+        template: Each row drawn as a call of this template (an infobox), its
+            columns the named arguments by id, in place of a table.
         at_level: A box over the table computing each output at a typed N.
         page_input: A number box over the table its cost formulas read (``promotion``).
         intro, footer: Wikitext drawn before or after the table: text, the
@@ -185,6 +191,7 @@ class Table:
     last_row: Noted | None = None
     tabs: Tabs | None = None
     sections: Sections | None = None
+    template: str | None = None
     at_level: AtLevel | None = None
     page_input: PageInput | None = None
     intro: str | Callable[[Sequence[Any]], str] | None = None
@@ -203,7 +210,7 @@ class Table:
     PASSED: ClassVar[tuple[str, ...]] = (
         "form", "collapsible", "collapsed", "sortable", "max_level", "min_level", "level", "digits", "footer_form",
         "range",
-        "classes", "class_name", "filters", "caption_anchor",
+        "classes", "class_name", "filters", "caption_anchor", "template",
         "placeholder", "title", "per_row", "head", "across", "wide", "style", "attrs",
     )
 

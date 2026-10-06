@@ -339,6 +339,14 @@ class Choose(Part):
     options = ("by", "kinds")
 
 
+class LevelGroup(Part):
+    """A level box named by the value (``T.levelGroup``), its ``body`` the parts it
+    drives at the typed level; ``max`` its most level (a ``Field``), ``least`` its least."""
+
+    kind = "level_group"
+    options = ("max", "least", "body")
+
+
 class Spread(Part):
     """One column per entry of a list field, headed by another list.
 

@@ -1264,6 +1264,18 @@ function KINDS.perLevel(value, part)
     return PerLevel.text(value, part.form)
 end
 
+-- A level box (p.levelGroup) named by the value, its body the parts inside it,
+-- computed at the box's level.
+function KINDS.level_group(value, part, row)
+    local body = {}
+    for _, sub in ipairs(part.body or {}) do
+        local drawn = drawPart(sub, row, nil, true)
+        if drawn and drawn ~= '' then body[#body + 1] = drawn end
+    end
+    return p.levelGroup({ name = value, maxLevel = option(part.max, row), minLevel = part.least,
+        body = table.concat(body) })
+end
+
 function KINDS.costs(_, part, row)
     local today = part.today and drawPart(part.today, row, nil, true) or nil
     local formula = option(part.formula, row)
@@ -1342,8 +1354,19 @@ local RESERVED = { caption = true, style = true, collapsed = true, columns = tru
 -- filter the table declares is one even where its name is an option's (class=).
 local function kept_row(row, args, range, filters)
     for name, value in pairs(args) do
-        if type(name) == 'string' and (not RESERVED[name] or (filters and filters[name]))
-            and tostring(row[name]) ~= value then return false end
+        if type(name) == 'string' and (not RESERVED[name] or (filters and filters[name])) then
+            local held = tostring(row[name])
+            -- A declared filter given a list keeps a row holding any listed value.
+            if filters and filters[name] and value:find(',', 1, true) then
+                local any = false
+                for one in mw.text.gsplit(value, ',', true) do
+                    if held == mw.text.trim(one) then any = true break end
+                end
+                if not any then return false end
+            elseif held ~= value then
+                return false
+            end
+        end
     end
     if range then
         local at = tonumber(row[range])
@@ -1432,6 +1455,25 @@ local function drawDeclared(frame, args, name, declared, only)
     local rows, group = {}, declared.group
     local filters = {}
     for _, name in ipairs(declared.filters or {}) do filters[name] = true end
+    -- A filter given a list keeps its rows in the list's order, rows of one value
+    -- in the data's.
+    local source = declared.rows
+    for field, value in pairs(args) do
+        if type(field) == 'string' and filters[field] and value:find(',', 1, true) then
+            local place, ordered = {}, {}
+            for at, one in ipairs(mw.text.split(value, '%s*,%s*')) do place[one] = place[one] or at end
+            for at, row in ipairs(declared.rows) do ordered[#ordered + 1] = { row = row, at = at } end
+            table.sort(ordered, function(a, b)
+                local pa = place[tostring(a.row[field])] or math.huge
+                local pb = place[tostring(b.row[field])] or math.huge
+                if pa ~= pb then return pa < pb end
+                return a.at < b.at
+            end)
+            source = {}
+            for at, one in ipairs(ordered) do source[at] = one.row end
+            break
+        end
+    end
     local keys = declared.notes and declared.notes.keys
     local notes = declared.notes and p.notes(declared.notes.page,
         declared.notes.template ~= 'TableNote' and declared.notes.template or nil, keys and #keys or nil) or nil
@@ -1449,6 +1491,34 @@ local function drawDeclared(frame, args, name, declared, only)
             notes.mark(name, noteKey(row))
             notes.mark(name, 'before ' .. tostring(row[declared.key]))
         end
+    end
+    -- Each row a call of the declared template, its columns the named arguments:
+    -- one that draws nothing is left out, and a note's argument of the same name
+    -- replaces it. A level box inside a template's box loses its category, so
+    -- the gadget's is added once.
+    if declared.template then
+        local lines = {}
+        for _, row in ipairs(source) do
+            if keep(row, filters) then
+                current = { notes = notes, name = name, key = noteKey(row) }
+                local note = notes and notes.get(name, noteKey(row)) or {}
+                local call = { '{{' .. declared.template }
+                for _, column in ipairs(declared.columns) do
+                    local id = column.id or column.field
+                    local value = note[id]
+                    if value == nil or value == '' then value = drawPart(column, row, nil, true) end
+                    if value and value ~= '' then call[#call + 1] = id .. '=' .. value end
+                end
+                lines[#lines + 1] = table.concat(call, '|') .. '}}'
+            end
+        end
+        current = {}
+        if notes then
+            for _, line in ipairs(notes.problems(name)) do lines[#lines + 1] = line end
+        end
+        local text = table.concat(lines, '\n')
+        if text:find('data-gt-level', 1, true) then text = text .. '\n[[Category:Pages using gadget GameCalculator]]' end
+        return frame:preprocess(text)
     end
     -- Each column's own cell attributes (cell=), on every row, read per row where
     -- the declaration gives a field.
@@ -1473,7 +1543,7 @@ local function drawDeclared(frame, args, name, declared, only)
         return highlight.styles[value] or highlight.styles[tostring(value)] or highlight.styles[tonumber(value)]
     end
     local last
-    for _, row in ipairs(declared.rows) do
+    for _, row in ipairs(source) do
         if keep(row, filters) then
             if group and row[group.field] ~= last then
                 local head = groupHead(group, row, columns)
@@ -1510,7 +1580,7 @@ local function drawDeclared(frame, args, name, declared, only)
     columns = kept
     -- The first row drawn fills a heading's {field}, as it does a caption's.
     local first
-    for _, row in ipairs(declared.rows) do
+    for _, row in ipairs(source) do
         if keep(row, filters) then first = row break end
     end
     for _, column in ipairs(columns) do
@@ -1571,9 +1641,11 @@ end
 
 -- A field's value in a line written once per tab or section: {value} is the
 -- value, {field} any field of the first row with it.
-local function filledLine(text, row, field)
-    return (tostring(text):gsub('{([%w_]+)}', function(name)
-        local value = name == 'value' and row[field] or row[name]
+local function filledLine(text, row, field, args)
+    return (tostring(text):gsub('{(@?[%w_]+)}', function(name)
+        local value
+        if name:sub(1, 1) == '@' then value = args and args[name:sub(2)] else
+            value = name == 'value' and row[field] or row[name] end
         return value == nil and '' or tostring(value)
     end))
 end
@@ -1614,8 +1686,11 @@ function p.table(frame)
         if declared.tabs then
             out[#out + 1] = filledLine(split.title or '{value}', first, split.field) .. '=' .. drawn
         else
-            local marks = string.rep('=', split.level or 2)
-            local lines = { marks .. filledLine(split.heading or '{value}', first, split.field) .. marks }
+            local lines = {}
+            if split.heading then
+                local marks = string.rep('=', split.level or 2)
+                lines[1] = marks .. filledLine(split.heading, first, split.field, args) .. marks
+            end
             if split.intro then
                 local fields, empty = 0, 0
                 for field in split.intro:gmatch('{([%w_]+)}') do
@@ -1624,15 +1699,16 @@ function p.table(frame)
                     if value == nil or value == '' then empty = empty + 1 end
                 end
                 if fields == 0 or empty < fields then
-                    lines[#lines + 1] = filledLine(split.intro, first, split.field)
+                    lines[#lines + 1] = frame:preprocess(filledLine(split.intro, first, split.field, args))
                 end
             end
             lines[#lines + 1] = drawn
+            if split.outro then lines[#lines + 1] = frame:preprocess(filledLine(split.outro, first, split.field, args)) end
             out[#out + 1] = table.concat(lines, '\n')
         end
     end
     if declared.tabs then return frame:extensionTag('tabber', table.concat(out, '\n|-|\n')) end
-    return table.concat(out, '\n\n')
+    return table.concat(out, split.sep or '\n\n')
 end
 
 return p
