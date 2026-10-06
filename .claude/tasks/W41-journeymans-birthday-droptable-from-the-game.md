@@ -7,6 +7,12 @@
 2026-10-06: "W41 can create the repo needed too"); it does not wait for bot
 Task 20.
 
+
+**Starts after W34 merges** (the maintainer, 2026-10-06): a subject this task
+writes or changes uses W34's declared form (`Subject`, `Table`, the column
+kinds) in `idleonwikibot/subjects/`, drawn by `Module:GameTable`'s generic
+entry where no layout of its own is needed. Merge `main` first.
+
 ## Source
 
 GitHub issue #4 on `BigCoight/IdleonWikiBot4.0`, filed by tomxc; the part of
