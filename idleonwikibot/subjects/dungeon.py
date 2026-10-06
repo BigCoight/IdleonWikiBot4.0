@@ -15,9 +15,9 @@ monster that drops it and the chance, and the monster it summons;
 `DungeonKeychainBonusRepo` holds each keychain's tier and the bonus it rolls at
 its three levels; a tier's second roll draws from its keychains' bonuses.
 
-The monsters' {{DungeonEnemy}} boxes and the rooms an article lists stay drawn
-by ``Module:Dungeon``. The keys the unconverted module reads are published
-beside the declared tables until nothing reads them.
+The monsters' {{DungeonEnemy}} boxes are declared as a template a row. The
+keys the unconverted ``Module:Dungeon`` reads are published beside the
+declared tables until nothing reads them.
 """
 
 from __future__ import annotations
@@ -124,10 +124,41 @@ def _monster(head: str, field: str) -> Any:
     return col.link(head, field, noted=Noted("name", table="enemies", key=field), empty="&mdash;")
 
 
-class Dungeon(Subject):
-    """The dungeons' jobs, frog parts, Grandfroggers and keychains; the monsters' boxes and the
-    rooms an article lists stay drawn by ``Module:Dungeon``."""
+def figure(value: float | None) -> str | None:
+    """A number as the boxes write it, to ten significant figures."""
+    return None if value is None else f"{value:.10g}"
 
+
+class Dungeon(Subject):
+    """The dungeons' monsters' boxes, rooms, jobs, frog parts, Grandfroggers and keychains."""
+
+    # A {{DungeonEnemy}} box a monster, in the order an article lists them
+    # (name=, a list); its name is a note's name= where the wiki's differs. An
+    # attack or card chance of 0 is left out: the box would show a card nobody gets.
+    enemies = Table(
+        "enemy_rows", key="name", filters=("name",), template="DungeonEnemy",
+        columns=[
+            col.plain(None, "name"),
+            col.plain(None, "hp"),
+            col.plain(None, "dmg"),
+            col.plain(None, "dcred"),
+            col.plain(None, "fcred"),
+            col.plain(None, "itemdr"),
+            col.plain(None, "coins"),
+            col.plain(None, "cdc"),
+        ],
+    )
+    # The rooms an article lists (room=, a list): each goal without the screen's
+    # running counter, and the scores that pass it and that wazam it.
+    rooms = Table(
+        "room_rows", key="room", filters=("room",),
+        columns=[
+            col.picture(" Img ", file="Dung2Map{room}.png", params="center", id="image"),
+            col.plain(" Room ", "goal", id="room"),
+            col.amount(' style="width:25%" | Pass ', "pass", before="Score ", after="+", empty="&mdash;"),
+            col.amount(' style="width:25%" | Wazam', "wazam", before="Score ", after="+", empty="&mdash;"),
+        ],
+    )
     jobs = Table(
         "job_rows", key="job",
         columns=[
@@ -180,6 +211,23 @@ class Dungeon(Subject):
             col.amount("High", "high"),
         ],
     )
+
+    def call_for(self, function: str, args: str) -> tuple[str, str]:
+        """An article's ``names=`` and ``rooms=`` lists are the ``name=`` and ``room=`` filters."""
+        return function, args.replace("|names=", "|name=").replace("|rooms=", "|room=")
+
+    def enemy_rows(self) -> list[dict[str, Any]]:
+        return [
+            {"name": one["name"], "hp": figure(one["health"]),
+             "dmg": figure(one["damage"]) if one["damage"] > 0 else None,
+             "dcred": figure(one["credits"]), "fcred": figure(one["flurboCredits"]),
+             "itemdr": figure(one["itemChance"]), "coins": figure(one["coins"]),
+             "cdc": figure(one["cardChance"]) if one["cardChance"] else None}
+            for one in _enemies(self.source)
+        ]
+
+    def room_rows(self) -> list[dict[str, Any]]:
+        return [one | {"goal": goal(one["text"])} for one in _payload(self.source)["rooms"]]
 
     def job_rows(self) -> list[dict[str, Any]]:
         return [one | {"goal": goal(one["text"])} for one in _payload(self.source)["jobs"]]

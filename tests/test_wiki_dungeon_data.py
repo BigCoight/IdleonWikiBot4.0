@@ -18,8 +18,8 @@ def test_the_subject_is_declared_once() -> None:
 
 def test_the_page_holds_the_dungeons_rows(extracted: Callable[[str], Version]) -> None:
     page: dict[str, Any] = json.loads(Dungeon(Source.for_version(extracted("1.22")), "1.22").page().text)
-    # The monsters' boxes and the rooms are drawn by the module, from the keys it reads.
-    assert (len(page["rooms"]), len(page["_tables"]["jobs"]["rows"])) == (42, 18)
+    tables = page["_tables"]
+    assert (len(tables["rooms"]["rows"]), len(tables["jobs"]["rows"])) == (42, 18)
     enemies = {one["name"]: one for one in page["enemies"]}
     # The wiki's Mafioso infobox: 105 HP, 2 damage, 1.5% and 0.18% credits, 16 coins.
     assert {k: enemies["Mafioso"][k] for k in ("health", "damage", "credits", "flurboCredits", "coins")} == {
@@ -29,3 +29,19 @@ def test_the_page_holds_the_dungeons_rows(extracted: Callable[[str], Version]) -
     # The game's text without its running counter.
     assert page["_tables"]["jobs"]["rows"][0]["goal"] == "Collect goldfish from the water reservoire."
     assert goal("It has }m to go. Dig {m.") == "It has Xm to go."
+
+
+def test_a_monster_is_a_box_and_its_zero_chances_are_left_out(extracted: Callable[[str], Version]) -> None:
+    tables = json.loads(Dungeon(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+    enemies = tables["enemies"]
+    assert (enemies["template"], enemies["filters"]) == ("DungeonEnemy", ["name"])
+    mafioso = next(one for one in enemies["rows"] if one["name"] == "Mafioso")
+    assert (mafioso["hp"], mafioso["dmg"], mafioso["dcred"], mafioso["fcred"]) == ("105", "2", "0.015", "0.0018")
+    sandy = next(one for one in enemies["rows"] if one["name"] == "Sandy Pot")
+    assert sandy["cdc"] is None
+
+
+def test_an_articles_lists_are_the_name_and_room_filters() -> None:
+    dungeon = Dungeon(None, "1.22")  # type: ignore[arg-type]
+    assert dungeon.call_for("rooms", "|rooms=0,14|caption=Set 2") == ("rooms", "|room=0,14|caption=Set 2")
+    assert dungeon.call_for("enemies", "|names=Frog,Gigafrog") == ("enemies", "|name=Frog,Gigafrog")
