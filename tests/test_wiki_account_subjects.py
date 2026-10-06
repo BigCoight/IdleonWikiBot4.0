@@ -13,19 +13,16 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject
 from idleonwikibot.repos.equinox.equinox_upgrade_repo import EquinoxUpgradeRepo
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import (
-    guilds,
-)
 from idleonwikibot.subjects.bonus_ballot import BonusBallot
 from idleonwikibot.subjects.equinox import Equinox
 from idleonwikibot.subjects.grimoire import Grimoire
+from idleonwikibot.subjects.guilds import Guilds
 from idleonwikibot.subjects.multi_meritocracy import MultiMeritocracy
 from idleonwikibot.subjects.tesseract import Tesseract
 from idleonwikibot.subjects.upgrade_vault import UpgradeVault
 from idleonwikibot.subjects.weekly_battles import WeeklyBattles
 
 BUILDERS = [
-    guilds.guilds_data,
 ]
 
 
@@ -34,7 +31,7 @@ def test_each_page_is_listed_once(builder: Callable[..., Any]) -> None:
     assert data_pages.BUILDERS.count(builder) == 1
 
 
-@pytest.mark.parametrize("subject", [BonusBallot, MultiMeritocracy, Equinox, Tesseract, UpgradeVault, Grimoire, WeeklyBattles], ids=lambda s: s.__name__)
+@pytest.mark.parametrize("subject", [BonusBallot, MultiMeritocracy, Equinox, Tesseract, UpgradeVault, Grimoire, WeeklyBattles, Guilds], ids=lambda s: s.__name__)
 def test_each_declared_subject_is_found_once(subject: type[Subject]) -> None:
     assert data_pages.declared().count(subject) == 1
 
@@ -85,7 +82,8 @@ def test_weekly_battles_on_build_122(extracted: Callable[[str], Version]) -> Non
 
 
 def test_guilds_on_build_122(extracted: Callable[[str], Version]) -> None:
-    bonuses = _page(guilds.guilds_data, extracted("1.22"))["bonuses"]
+    # The bonuses' calculator boxes are drawn by the module, from the key it reads.
+    bonuses = json.loads(Guilds(Source.for_version(extracted("1.22")), "1.22").page().text)["bonuses"]
     assert len(bonuses) == 18
     # Guild Gifts needs nothing; Stat Runes needs Guild Gifts at level 2.
     assert bonuses[0]["needs"] is None

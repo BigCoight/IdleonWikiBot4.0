@@ -1371,6 +1371,11 @@ function p.table(frame)
     local rows, group = {}, declared.group
     local notes = declared.notes and p.notes(declared.notes.page,
         declared.notes.template ~= 'TableNote' and declared.notes.template or nil) or nil
+    -- A note on a row this call leaves out (a filter, a range) names a row of the
+    -- table all the same, and is not reported as matching none.
+    if notes then
+        for _, row in ipairs(declared.rows) do notes.get(name, row[declared.key]) end
+    end
     -- Each column's own cell attributes (cell=), on every row.
     local attrs
     for _, column in ipairs(columns) do

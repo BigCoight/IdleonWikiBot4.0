@@ -14,16 +14,22 @@
 - **Giftbox** (`GuildGiftboxRepo`): each outcome of opening a Guild Giftbox, in
   the code's order: the item, its type, how many (one figure, or a range), and
   its chance.
+
+The bonuses' summary, the tasks and the Giftbox are declared tables; each
+bonus's calculator box stays drawn by ``Module:Guilds``, which reads
+``bonuses``. The keys the unconverted module reads are published beside the
+declared tables until nothing reads them.
 """
 
 from __future__ import annotations
 
-import json
 from typing import Any
 
+from idleonwikibot.core.wiki import columns as col
+from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.curves import curve, scaling_curve
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.guild_bonus_repo import GuildBonusRepo
@@ -87,8 +93,7 @@ def _screen(text: str, scaling: Any, screen: Any) -> dict[str, Any]:
     return out
 
 
-def guilds_data(source: Source, version: str) -> DataPage:
-    """The guild bonuses, tasks and Giftbox."""
+def _bonuses(source: Source) -> list[dict[str, Any]]:
     bonuses = source.repo(GuildBonusRepo).as_list
     names = [said(one.name) for one in bonuses]
     screens = source.repo(GuildBonusScreenRepo)
@@ -113,21 +118,81 @@ def guilds_data(source: Source, version: str) -> DataPage:
                 **_screen(said(one.bonus), scaling, screens.get(str(index))),
             }
         )
-    tasks = [
+    return out
+
+
+def _tasks(source: Source) -> list[dict[str, Any]]:
+    return [
         {"name": said(one.name), "objective": one.quantity, "gp": one.guild_points,
          "kind": "weekly" if one.guild_points >= WEEKLY_GP else "daily"}
         for one in source.repo(GuildTaskRepo).as_list
         if said(one.name) != FILLER
     ]
-    payload = {
-        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
-        "bonuses": out,
-        "tasks": tasks,
-        "giftbox": _giftbox(source),
-    }
-    return DataPage(
-        title="Module:Guilds/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Guilds-data.json",
+
+
+class Guilds(Subject):
+    """The guild bonuses, tasks and Giftbox."""
+
+    # Every guild bonus in the game's order. The effect is the text the screen
+    # shows, its second line joined where it cuts the first; { is the bonus, }
+    # the number the screen takes it from, ] the members it allows, each by level.
+    summary = Table(
+        "bonus_rows", key="name", caption="Guild Bonuses", sortable=True, collapsible=True,
+        columns=[
+            col.picture("Icon", file="{name}.png", id="icon", size=50, align="center"),
+            col.plain("Bonus", "name", align="center"),
+            col.amount("MaxLvl", "max_level", id="max", align="center"),
+            col.text("Effect", "effect_text", id="effect", fill={
+                "{": col.per_level(field="curve"),
+                "}": col.per_level(field="inverse_curve"),
+                "]": col.per_level(field="members_curve"),
+            }),
+            col.plain("Req", "needs", empty="None", align="center",
+                      then=[col.number(field="needs_level", format="%.10g", before=", Level ")]),
+        ],
     )
+    # A kind's tasks (kind=daily or weekly): the guild points each pays, and the
+    # wiki's notes and rotation.
+    tasks = Table(
+        "task_rows", key="name", filters=["kind"], style="width:75%;", sortable=True, collapsible=True,
+        columns=[
+            col.plain('style="width:10%"|Task', "name", id="task"),
+            col.amount('style="width:5%"|Objective', "objective"),
+            col.amount('style="width:5%"|GP', "gp"),
+            col.note('style="width:20%"|Notes', id="notes"),
+            col.note('style="width:5%"|Rotates', id="rotates"),
+        ],
+    )
+    # What a Guild Giftbox rolls, in the code's order.
+    giftbox = Table(
+        "giftbox_rows", key="position", caption="Guild Giftboxes", sortable=True, collapsible=True,
+        columns=[
+            col.plain("Item Type", "type"),
+            col.item("Name", "item"),
+            col.choose("Quantity", by=Field("quantity_kind"), id="quantity", kinds={
+                "one": col.amount(field="quantity", after="&times;"),
+                "range": col.amount(field="low", then=[col.amount(field="high", before="~", after="&times;")]),
+            }),
+            col.chance("Chance", "chance"),
+            col.note("Notes"),
+        ],
+    )
+
+    def bonus_rows(self) -> list[dict[str, Any]]:
+        return [
+            {"name": one["name"], "max_level": one["maxLevel"], "effect_text": one.get("screenText") or one["text"],
+             "curve": one.get("curve"), "inverse_curve": one.get("inverseCurve"),
+             "members_curve": one.get("membersCurve"), "needs": one["needs"],
+             "needs_level": one["needsLevel"] if one["needs"] else None}
+            for one in _bonuses(self.source)
+        ]
+
+    def task_rows(self) -> list[dict[str, Any]]:
+        return _tasks(self.source)
+
+    def giftbox_rows(self) -> list[dict[str, Any]]:
+        return [one | {"quantity_kind": "one" if one["quantity"] else "range"} for one in _giftbox(self.source)]
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys ``Module:Guilds`` reads until its tables are drawn from ``_tables``."""
+        return {"bonuses": _bonuses(self.source), "tasks": _tasks(self.source), "giftbox": _giftbox(self.source)}

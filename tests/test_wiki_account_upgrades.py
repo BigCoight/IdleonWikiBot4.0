@@ -16,9 +16,9 @@ from idleonwikibot.repos.weeklyboss.weekly_shop_pick_repo import WeeklyShopPickR
 from idleonwikibot.repos.world3.guild_giftbox_repo import GuildGiftboxRepo
 from idleonwikibot.subjects import (
     arcade,
-    guilds,
     tome,
 )
+from idleonwikibot.subjects.guilds import Guilds
 from idleonwikibot.subjects.upgrade_vault import UpgradeVault
 from idleonwikibot.subjects.weekly_battles import WeeklyBattles
 
@@ -55,7 +55,7 @@ def test_arcade_buckets_carry_each_rewards_grant(extracted: Callable[[str], Vers
 
 
 def test_guild_tasks_split_daily_from_weekly_by_their_points(extracted: Callable[[str], Version]) -> None:
-    tasks = _page(guilds.guilds_data, extracted("1.22"))["tasks"]
+    tasks = json.loads(Guilds(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]["tasks"]["rows"]
     kinds = [one["kind"] for one in tasks]
     assert (kinds.count("daily"), kinds.count("weekly")) == (13, 7)
     assert all(one["name"] != "Filler" for one in tasks)
@@ -95,8 +95,8 @@ def test_the_guild_giftbox_rolls(extracted: Callable[[str], Version]) -> None:
     assert len(outcomes) == 20
     assert (outcomes[0].item, outcomes[0].quantity, outcomes[0].chance) == ("Trophy9", 1, pytest.approx(0.002))
     assert sum(float(one.chance or 0) for one in outcomes) == pytest.approx(1)
-    page = _page(guilds.guilds_data, extracted("1.22"))["giftbox"]
-    assert (page[11]["low"], page[11]["high"]) == (1, 4)
+    page = json.loads(Guilds(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]["giftbox"]["rows"]
+    assert (page[11]["quantity_kind"], page[11]["low"], page[11]["high"]) == ("range", 1, 4)
 
 
 def test_weekly_picks_by_progress(extracted: Callable[[str], Version]) -> None:
