@@ -15,48 +15,26 @@ before it, above it, is bought).
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
 from pydantic import Field
-from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.facts.shapes.anchors import Name
+from idleonwikibot.facts.shapes.holes import Code, Int, Number
+from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.base import Model
 
-N = r"(-?\d*\.?\d+)"
+#: The Palette colour's place, and the Superbits page's row of ``GamingUpg``.
+PLACE = "$place"
+ROW = "$row"
 
 
-def _one(pattern: str, text: str, what: str) -> tuple[str, ...]:
-    found = set(re.findall(pattern, text))
-    if len(found) != 1:
-        raise FactNotFound(f"{what}: {len(found)} matches of the known shape")
-    one = found.pop()
-    return one if isinstance(one, tuple) else (one,)
-
-
-def read_gaming_layout(root: Node, source: bytes) -> Record:
-    """``{"palette": {"per_row", "shift", "step"}, "superbits": {"page", "columns"}}``.
-
-    Raises:
-        FactNotFound: If either screen's placement is not the shape above.
-    """
-    text = text_of(root, source).replace("c.asNumber", "")
-    per, shift, step, per2 = _one(
-        r"attachImageToActor\(this\._UIinventory13\[40\]\[s\],this\.actor,Math\.round\(\d+\+Math\.floor\(\(s\+\.5\)/"
-        + N + r"\)%2\*" + N + r"\+" + N + r"\*Math\.ceil\(s-Math\.floor\(" + N, text, "the Palette's placement")
-    if per != per2:
-        raise FactNotFound(f"the Palette's rows are {per} and {per2} wide")
-    page, columns = _superbits(text)
-    return {"palette": {"per_row": float(per), "shift": float(shift), "step": float(step)},
-            "superbits": {"page": int(page), "columns": int(columns)}}
-
-
-def _superbits(text: str) -> tuple[str, str]:
-    page = _one(r'h\.GamingUpg\[r\+(\d+)\*\(this\._GenINFO\[203\]\)\|0\]\[3\]', text, "the Superbits page")[0]
-    columns = _one(r"i=0;" + page + r">i;\)\{var r=i\+\+;if\(this\._DN1=0,0<=r-(\d+)&&", text,
-                   "the Superbits rows")[0]
-    return page, columns
+def _record(holes: dict[str, Any]) -> Record:
+    return {
+        "palette": {"per_row": holes["per_row"], "shift": holes["shift"], "step": holes["step"]},
+        "superbits": {"page": holes["page"], "columns": holes["columns"]},
+    }
 
 
 class GamingLayoutPalette(Model):
@@ -81,10 +59,30 @@ class GamingLayoutRecord(Model):
     superbits: GamingLayoutSuperbits
 
 
+#: The Palette's colours sit in staggered rows of ``per_row``; the Superbits
+#: page draws ``page`` upgrades, ``columns`` to a row, a neighbour one row up
+#: being ``columns`` places back.
 GAMING_LAYOUT = Fact(
     name="gaming_layout",
     at=WHOLE_FILE,
     about="where Gaming's Palette colours and Superbits sit on their screens",
-    read=read_gaming_layout,
+    read=Pieces(
+        anchor=Name("_UIinventory13"),
+        pieces=(
+            f"$_.attachImageToActor(this._UIinventory13[40][{PLACE}], this.actor, round($_"
+            f" + floor(({PLACE} + 0.5) / $per_row) % 2 * $shift"
+            f" + $step * ceil({PLACE} - floor($per_row * floor(({PLACE} + 0.5) / $per_row)))), $$$)",
+            Same(f"CustomLists.h.GamingUpg[this._GenINFO[203] * $page + {ROW}][3]"),
+            Same(
+                f'{ROW} - $columns >= 0 && ("" + Gaming[12]).indexOf("" + Number2Letter[this._GenINFO[203]'
+                f" * $page + ({ROW} - $columns)]) != -1 && (this._DN1 = 1)"
+            ),
+        ),
+        holes={
+            "per_row": Number(0, 100), "shift": Number(-1000, 1000), "step": Number(-1000, 1000),
+            "page": Int(1, 1000), "columns": Int(1, 100), "place": Code(), "row": Code(),
+        },
+        record=_record,
+    ),
     gives=GamingLayoutRecord,
 )

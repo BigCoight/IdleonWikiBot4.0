@@ -12,35 +12,19 @@ the second. The record: ``{"first": 16, "all": 40}``.
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
 from pydantic import Field
-from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.holes import Int
+from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.base import Model
 
-#: The new-collectible roll: every collectible with the second panel, else the first page's.
-ROLL = re.compile(r'"JarExtraUI",2,0\)\)for\(i=0;(\d+)>i;\)s=i\+\+,0==\w+\.engine\.getGameAttribute\("Holes"\)\[24\]\[s\]'
-                  r'&&this\._DL1\.push\(s\);else for\(i=0;(\d+)>i;\)')
 
-
-def _read(code: str) -> Record:
-    found = {(int(match.group(1)), int(match.group(2))) for match in ROLL.finditer(code)}
-    if len(found) != 1:
-        raise FactNotFound(f"the jar collectible roll: {sorted(found)} in the known shape")
-    every, first = found.pop()
-    return {"first": first, "all": every}
-
-
-def read_jar_collectible_pages(root: Node, source: bytes) -> Record:
-    """``{"first": n, "all": n}``: the first page's collectibles and all of them.
-
-    Raises:
-        FactNotFound: If the roll is not in the shape above.
-    """
-    return _read(text_of(root, source))
+def _record(holes: dict[str, Any]) -> Record:
+    return {"first": holes["first"], "all": holes["all"]}
 
 
 class JarCollectiblePagesRecord(Model):
@@ -50,10 +34,22 @@ class JarCollectiblePagesRecord(Model):
     all_: int = Field(alias='all')
 
 
+#: Both of the jar's lists -- the collectibles not yet found and those found --
+#: are rolled the same way, and must give the same two lengths.
 JAR_COLLECTIBLE_PAGES = Fact(
     name="jar_collectible_pages",
     at=WHOLE_FILE,
     about="how many jar collectibles the first page holds, before the second panel is unlocked",
-    read=read_jar_collectible_pages,
+    read=Pieces(
+        anchor=Literal("JarExtraUI"),
+        pieces=(
+            Same(
+                'if (Holes("JarExtraUI", 2, 0) == 1) { for ($_ = 0; $all > $_; ) { $$$ } }'
+                " else { for ($_ = 0; $first > $_; ) { $$$ } }"
+            ),
+        ),
+        holes={"all": Int(1, 10_000), "first": Int(1, 10_000)},
+        record=_record,
+    ),
     gives=JarCollectiblePagesRecord,
 )

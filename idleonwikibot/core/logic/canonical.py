@@ -221,7 +221,10 @@ def _ordered(kind: str, label: str, children: tuple[Canon, ...]) -> tuple[str, s
     flat: list[Canon] = []
     for child in children:
         flat.extend(child.children if child.kind == "binary" and child.label == label else (child,))
-    if label == "*" or (label == "+" and not stringy(flat)):
+    # A pattern's hole may stand for a string, so a sum holding one keeps its
+    # written order; matching follows the code, which sorts a numeric sum.
+    holed = any(one.kind == "name" and one.label.startswith("$") for one in flat)
+    if label == "*" or (label == "+" and not stringy(flat) and not holed):
         flat.sort(key=lambda one: one.sort_key)
     return kind, label, tuple(flat)
 

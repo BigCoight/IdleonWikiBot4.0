@@ -12,8 +12,8 @@ history answers two questions the facts pass cannot, because it sees one build:
 
 **The history is incremental.** Each entry is keyed by the build's bundle and by
 the declaration's hash -- its module's source and the source of every module of
-this package it imports -- so changing one fact reruns that fact only, and a
-build already read is never parsed again for it. One file per fact under
+this package it imports, however deep -- so changing one fact reruns that fact
+only, and a build already read is never parsed again for it. One file per fact under
 ``generated/facts/history/``; a value is stored once however many builds share
 it.
 """
@@ -27,6 +27,7 @@ import sys
 from collections.abc import Iterable
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict, dataclass, field
+from functools import cache
 from pathlib import Path
 from types import ModuleType
 from typing import Any
@@ -99,23 +100,47 @@ def digest(record: Any) -> str:
 
 
 def declaration_hash(fact: Fact[Any]) -> str:
-    """The source the fact's value depends on: its module and what it imports.
+    """The source the fact's value depends on: its module and every module of
+    this package it imports, however deep.
 
-    One level of imports, from this package only. A change deeper than that --
-    a helper of a helper -- is not seen; ``--again`` reruns regardless.
+    A change to the shape library or the canonical tree therefore reads every
+    shaped fact again, and a change to one fact's module reads that fact alone.
     """
-    module = declaring_module(fact)
-    path = Path(module.__file__ or "")
-    sources = [path.read_bytes()]
-    for name in sorted(_imported(path.read_text(encoding="utf-8"))):
-        imported = sys.modules.get(name)
-        file = getattr(imported, "__file__", None)
-        if file is not None and Path(file).is_relative_to(PACKAGE_ROOT):
-            sources.append(Path(file).read_bytes())
     hashed = hashlib.sha256()
-    for one in sources:
-        hashed.update(hashlib.sha256(one).digest())
+    for path in sorted(_closure(Path(declaring_module(fact).__file__ or ""))):
+        hashed.update(_file_hash(path))
     return hashed.hexdigest()[:16]
+
+
+@cache
+def _file_hash(path: Path) -> bytes:
+    return hashlib.sha256(path.read_bytes()).digest()
+
+
+@cache
+def _closure(path: Path) -> frozenset[Path]:
+    """``path`` and every module file of this package it imports, transitively."""
+    seen: set[Path] = set()
+    stack = [path]
+    while stack:
+        one = stack.pop()
+        if one in seen:
+            continue
+        seen.add(one)
+        stack.extend(_imported_files(one))
+    return frozenset(seen)
+
+
+@cache
+def _imported_files(path: Path) -> tuple[Path, ...]:
+    found = []
+    for name in sorted(_imported(path.read_text(encoding="utf-8"))):
+        relative = Path(*name.split(".")[1:])
+        for candidate in (PACKAGE_ROOT / relative.with_suffix(".py"), PACKAGE_ROOT / relative / "__init__.py"):
+            if candidate.is_file():
+                found.append(candidate)
+                break
+    return tuple(found)
 
 
 def declaring_module(fact: Fact[Any]) -> ModuleType:

@@ -10,35 +10,22 @@ The record: ``{"prefix": ";]_BORED_GAMER_", "list": 33}``.
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
 from pydantic import Field
-from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.holes import Code, Int, Text
+from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.base import Model
 
-NAME = re.compile(
-    r'"Bravery_EnemyName"==e\)return [^?]{0,300}<[^?]{0,120}\.HolesInfo\[(\d+)\]\.length\?'
-    r'[^:]{0,300}:"([^"]{1,60})"\+Math\.round\('
-)
+#: The foes' list, and the foe's place in it.
+LIST, FOE = "CustomLists.h.HolesInfo[$list]", "$foe"
 
 
-def _read(code: str) -> Record:
-    found = list(NAME.finditer(code))
-    if len(found) != 1:
-        raise FactNotFound(f"the Bravery foe past the list: {len(found)} matches of the known shape")
-    return {"prefix": found[0].group(2), "list": int(found[0].group(1))}
-
-
-def read_bravery_overflow_name(root: Node, source: bytes) -> Record:
-    """``{"prefix", "list"}``: the name of a Bravery foe past ``HolesInfo[list]``, before its number.
-
-    Raises:
-        FactNotFound: If the naming rule is not in the shape above.
-    """
-    return _read(text_of(root, source))
+def _record(holes: dict[str, Any]) -> Record:
+    return {"prefix": holes["prefix"], "list": holes["list"]}
 
 
 class BraveryOverflowNameRecord(Model):
@@ -52,6 +39,11 @@ BRAVERY_OVERFLOW_NAME = Fact(
     name="bravery_overflow_name",
     at=WHOLE_FILE,
     about="what the Bravery monument names a foe past the end of its list",
-    read=read_bravery_overflow_name,
+    read=Pieces(
+        anchor=Literal("Bravery_EnemyName"),
+        pieces=(f"{LIST}.length > {FOE} ? {LIST}[{FOE}] : $prefix + round({FOE} + 1 - {LIST}.length)",),
+        holes={"list": Int(0, 1000), "foe": Code(), "prefix": Text()},
+        record=_record,
+    ),
     gives=BraveryOverflowNameRecord,
 )
