@@ -35,13 +35,19 @@ class RepoExport:
 
 
 #: The folders of a version's directory that an export writes, and so the ones a
-#: full export replaces; it writes :data:`SOURCES` beside them. `changelog/`,
+#: full export replaces; it writes :data:`SOURCES` and :data:`PROBLEMS` beside
+#: them. `changelog/`,
 #: `logic/`, `new/`, `wiki/`, `wikitext/` and `images/` beside them are written
 #: by other commands and are left alone.
 REPLACED = ("repo", "list", "ts")
 
 #: The file beside those folders saying where each repository's rows come from.
 SOURCES = "sources.json"
+
+#: The file beside those folders holding each repository's problems, by name.
+#: Written on every full export, empty included, so a build with none says so
+#: rather than looking like one exported before the file existed.
+PROBLEMS = "problems.json"
 
 #: Called with how many repositories are done, how many there are, and the name
 #: of the one just finished.
@@ -134,7 +140,17 @@ def export_all(
         summary.files += len(export_typescript(built, root))
     _write_sources(root, [type(repo) for repo in built], merge=only is not None)
     summary.files += 1
+    if only is None:
+        _write_problems(root, version)
+        summary.files += 1
     return summary
+
+
+def _write_problems(root: Path, version: Version) -> None:
+    """Write ``problems.json``: each repository's recorded problems, by name."""
+    text = json.dumps(version.problems_by_repository(), indent=1, ensure_ascii=False)
+    root.mkdir(parents=True, exist_ok=True)
+    (root / PROBLEMS).write_text(f"{text}\n", encoding="utf-8")
 
 
 def _write_sources(root: Path, classes: list[type[Repository[Any]]], merge: bool) -> None:

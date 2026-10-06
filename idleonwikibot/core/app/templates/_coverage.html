@@ -1,0 +1,44 @@
+{# Shared by the two "Not yet read" pages and the update report. #}
+{% macro picker(action, page) %}
+<form method="get" action="{{ action }}" class="toolbar">
+  <label class="dim">version <select name="version" style="width:auto"
+    onchange="this.form.submit()">
+    {% for v in page.versions %}<option value="{{ v.label }}" {% if v.label == page.label %}selected{% endif %}>{{ v.label }}</option>{% endfor %}
+  </select></label>
+  {% if action != "/report" %}
+  <label class="dim"><input type="checkbox" name="new" value="1" style="width:auto"
+    {% if page.new_only %}checked{% endif %} onchange="this.form.submit()">
+    new in this build only</label>
+  {% endif %}
+</form>
+{% endmacro %}
+
+{% macro missing(page) %}
+<div class="empty"><pre>{{ page.missing }}</pre></div>
+{% endmacro %}
+
+{% macro against(lists) %}
+{% if lists.previous %}
+<p class="dim">"New" is against <strong>{{ lists.previous }}</strong>, the build before
+{{ lists.label }}, compared by: {{ lists.compared|join(", ") or "nothing" }}.
+{% if "handlers" not in lists.compared %}{{ lists.previous }}'s handlers were never
+exported, so no column or handler is marked new; <code>logic --version {{ lists.previous }}
+--markdown</code> writes them.{% endif %}</p>
+{% else %}
+<p class="dim">{{ lists.label }} is the earliest build, so nothing is marked new.</p>
+{% endif %}
+{% endmacro %}
+
+{% macro section_link(label, name) -%}
+<a class="mono" href="/data?version={{ label|urlencode }}&amp;section={{ name|urlencode }}">{{ name }}</a>
+{%- endmacro %}
+
+{% macro handler_links(label, names, limit=4) -%}
+{% for name in names[:limit] %}<a class="mono" href="/handlers?version={{ label|urlencode }}&amp;q={{ name|urlencode }}">{{ name }}</a>{{ ", " if not loop.last }}{% endfor %}{% if names|length > limit %} <span class="dim">and {{ names|length - limit }} more</span>{% endif %}
+{%- endmacro %}
+
+{% macro rule_links(label, names, limit=4) -%}
+{% for name in names[:limit] %}<a class="mono" href="/rules?version={{ label|urlencode }}&amp;q={{ name|urlencode }}">{{ name }}</a>{{ ", " if not loop.last }}{% endfor %}{% if names|length > limit %} <span class="dim">and {{ names|length - limit }} more</span>{% endif %}
+{%- endmacro %}
+
+{% macro new_tag(entry) %}{% if entry.new %}<span class="tag">new</span>{% endif %}{% endmacro %}

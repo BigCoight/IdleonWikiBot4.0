@@ -34,7 +34,14 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from idleonwikibot import paths
-from idleonwikibot.core.app import build_status, commands, handlers_view, runner, views
+from idleonwikibot.core.app import (
+    build_status,
+    commands,
+    coverage_view,
+    handlers_view,
+    runner,
+    views,
+)
 from idleonwikibot.core.diff import pictures
 from idleonwikibot.core.extract.images import NotAnImage
 from idleonwikibot.core.store.archive import ARCHIVE_ROOT, Archive, MissingArtefact
@@ -62,6 +69,9 @@ NAV_SECTION = {
     "review.html": "/review",
     "commands.html": "/commands",
     "command.html": "/commands",
+    "not_yet_read_tables.html": "/report",
+    "not_yet_read_code.html": "/report",
+    "report.html": "/report",
 }
 
 
@@ -151,6 +161,12 @@ class Handler(BaseHTTPRequestHandler):
             self._rules_page(archive, query.get("version"))
         elif parts[0] == "handlers" and len(parts) == 1:
             self._handlers_page(archive, query.get("version"))
+        elif parts[0] == "report" and len(parts) == 1:
+            self._report_page(archive, query.get("version"))
+        elif parts[0] == "not-yet-read" and len(parts) == 2 and parts[1] in ("tables", "code"):
+            self._not_yet_read_page(
+                archive, parts[1], query.get("version"), query.get("new") == "1"
+            )
         elif parts[0] == "review" and len(parts) == 1:
             self._review_page(archive, query.get("version"))
         elif parts[0] == "data" and len(parts) == 1:
@@ -276,6 +292,19 @@ class Handler(BaseHTTPRequestHandler):
             key=views.colour_key(),
             marks=False,
         )
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+
+    def _report_page(self, archive: Archive, version: str | None) -> None:
+        """What the last update of a build found: what broke, what is new, what changed."""
+        page = coverage_view.report_page(archive, self.server.exported_root, version)
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", _html("report.html", page=page))
+
+    def _not_yet_read_page(
+        self, archive: Archive, which: str, version: str | None, new_only: bool
+    ) -> None:
+        """One of the two "Not yet read" lists, optionally only what is new."""
+        page = coverage_view.lists_page(archive, self.server.exported_root, version, new_only)
+        body = _html(f"not_yet_read_{which}.html", page=page)
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
     def _data_page(

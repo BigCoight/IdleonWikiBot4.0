@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% import "_coverage.html" as c %}
+{% block title %}Update report{% endblock %}
+{% block content %}
+<h1>Update report{% if page.label %} -- {{ page.label }}{% endif %}</h1>
+{{ c.picker("/report", page) }}
+{% if page.missing %}{{ c.missing(page) }}{% else %}
+{% set R = page.report %}
+{% set V = page.label|urlencode %}
+
+<h2>What broke <span class="count">{{ R.broke }}</span></h2>
+{% if not R.broke %}<p class="card">Nothing: every fact was read, every repository built, and no repository has a new problem.</p>{% endif %}
+{% if R.refused_facts %}
+<h3>Facts that refused <span class="count">{{ R.refused_facts|length }}</span></h3>
+<table><tr><th>Fact</th><th>Why</th></tr>
+{% for name, why in R.refused_facts.items() %}<tr><td class="mono">{{ name }}</td><td class="dim">{{ why }}</td></tr>{% endfor %}
+</table>
+{% endif %}
+{% if R.failed_repositories %}
+<h3>Repositories that failed to build <span class="count">{{ R.failed_repositories|length }}</span></h3>
+<table><tr><th>Repository</th><th>Error</th></tr>
+{% for name, why in R.failed_repositories.items() %}<tr><td class="mono">{{ name }}</td><td class="dim">{{ why }}</td></tr>{% endfor %}
+</table>
+{% endif %}
+{% if R.new_problems %}
+<h3>Repositories with new problems <span class="count">{{ R.new_problems|length }}</span></h3>
+{% if not R.problems_compared %}<p class="dim">{{ R.previous or "The previous build" }} has no problems file to compare against, so every problem is listed.</p>{% endif %}
+<table><tr><th>Repository</th><th>Problems</th></tr>
+{% for name, messages in R.new_problems.items() %}<tr><td class="mono"><a href="/data?version={{ V }}&amp;repo={{ name|urlencode }}">{{ name or "(outside any repository)" }}</a></td>
+<td class="dim">{% for m in messages[:5] %}{{ m }}<br>{% endfor %}{% if messages|length > 5 %}and {{ messages|length - 5 }} more{% endif %}</td></tr>{% endfor %}
+</table>
+{% endif %}
+
+<h2>What's new <span class="count">against {{ R.previous or "nothing" }}</span></h2>
+<table>
+  <tr><th>List</th><th>New</th><th>All</th></tr>
+  <tr><td><a href="/not-yet-read/tables?version={{ V }}&amp;new=1">Tables no repository reads</a></td><td class="mono">{{ R.new_sections|length }}</td><td class="mono">{{ R.totals.sections }}</td></tr>
+  <tr><td><a href="/not-yet-read/tables?version={{ V }}&amp;new=1">Columns the game reads that no repository exports</a></td><td class="mono">{{ R.new_columns|length }}</td><td class="mono">{{ R.totals.columns }}</td></tr>
+  <tr><td><a href="/not-yet-read/tables?version={{ V }}&amp;new=1">Exported columns still unnamed</a></td><td class="mono">{{ R.new_unnamed|length }}</td><td class="mono">{{ R.totals.unnamed }}</td></tr>
+  <tr><td><a href="/not-yet-read/code?version={{ V }}&amp;new=1">Code-held data no fact reads</a></td><td class="mono">{{ R.new_code|length }}</td><td class="mono">{{ R.totals.code }}</td></tr>
+</table>
+{% if R.new_sections %}<p>New tables: {% for s in R.new_sections %}{{ c.section_link(page.label, s) }}{{ ", " if not loop.last }}{% endfor %}</p>{% endif %}
+{% if R.new_columns %}<p>New columns: <span class="mono">{{ R.new_columns|join(", ") }}</span></p>{% endif %}
+
+<h2>What changed</h2>
+{% if R.no_changelog %}<p class="dim">{{ R.no_changelog }}</p>{% else %}
+<table><tr><th>Comparison</th><th>Outcome</th></tr>
+{% for one in R.changes %}<tr><td>{{ one.title }}</td><td>{{ one.summary }}{% if one.needs_attention %} <span class="tag">look</span>{% endif %}</td></tr>{% endfor %}
+</table>
+<p><a href="/changelog?old={{ (R.previous or '')|urlencode }}&amp;new={{ V }}">The whole changelog</a></p>
+{% endif %}
+{% endif %}
+{% endblock %}

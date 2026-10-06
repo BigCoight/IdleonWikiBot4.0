@@ -171,6 +171,43 @@ of a minute, so the first request for a label is slow and every later one is
 not. A bundle for a label cannot change, so keeping the built table is keeping
 a fact rather than caching a guess.
 
+### The update report — `/report`
+
+What the last `update` of a build found, from `update_report.json` beside its
+export: **what broke** (every fact that refused, every repository that failed to
+build, every repository with a problem the previous build did not record),
+**what's new** (how many entries of each "Not yet read" list are new in this
+build, linked to them filtered), and **what changed** (one line per comparison
+of the changelog, linked to the whole of it). An update is: run one command,
+read this page, work down it.
+
+### Not yet read — `/not-yet-read/tables` and `/not-yet-read/code`
+
+What a build holds that the bot does not read, from `not_yet_read.json` beside
+its export. `update` writes it; `not-yet-read --version <label>` writes it again
+after a repository or fact is added. `?new=1` keeps only what is new against
+the build before.
+
+- **Tables**: sections no repository reads; columns the game's handlers read in
+  a section a repository reads, where no repository reads that column; and
+  exported columns whose name is still a proposal. A repository's reads are
+  recorded while it builds, so a column read in code counts as much as one
+  declared on a model.
+- **Code**: literal data in rules and handlers that no fact reads -- arrays,
+  packed number strings, threshold chains, constant rules, runs of strings --
+  most literals first. A fact has read a structure when its reader sliced the
+  literals and its record keeps their values; lists of screen positions are set
+  aside and counted.
+
+Each entry links to its section on `/data` and its readers on `/handlers` and
+`/rules`, which open already searching for the name.
+
+On 1.22, against 1.21: 115 tables, 15 columns, 25 unnamed columns and 179
+code entries, 37 of them new; 93 structures read by a fact and 23 lists of
+screen positions set aside. Of the code list's top 20, 5 are not data
+(a tutorial's text, sprite names, a skill-name mapping, dialogue, a
+character-creation grade).
+
 ### Commands — `/commands`
 
 Every command the CLI has, with a form per command generated from the argument
@@ -196,17 +233,20 @@ that matters.
 
 ## Every route it answers
 
-Nine names, and everything under them.
+Eleven names, and everything under them.
 
 | Route | Method | What it is |
 | --- | --- | --- |
 | `/` | GET | The front page. |
 | `/changelog` | GET | One patch, as four comparisons. `?old=` and `?new=`. |
 | `/changelog/<kind>/<slug>` | GET | One repository's or one function's page of that patch. |
-| `/rules` | GET | The rule browser. `?version=` |
-| `/handlers` | GET | The handler browser. `?version=` |
+| `/rules` | GET | The rule browser. `?version=`, `?q=` to open it searching |
+| `/handlers` | GET | The handler browser. `?version=`, `?q=` to open it searching |
 | `/data` | GET | The data browser. `?version=`, `?repo=`, `?section=` |
 | `/review` | GET | The review queue. `?version=` |
+| `/report` | GET | What the last `update` of a build found: what broke, what is new, what changed. `?version=` |
+| `/not-yet-read/tables` | GET | Tables no repository reads, columns the game reads that no repository exports, and exported columns still unnamed. `?version=`, `?new=1` for this build's new entries only |
+| `/not-yet-read/code` | GET | Literal data in the game's rules and handlers that no fact reads. `?version=`, `?new=1` |
 | `/commands` | GET | Every command. |
 | `/commands/<name>...` | GET | One command's form. |
 | `/api/rules/<label>` | GET | That capture's rules, as JSON, for the rule browser's own search. |

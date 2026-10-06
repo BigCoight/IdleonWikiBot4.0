@@ -166,6 +166,8 @@ def report(result: UpdateResult, *, strict: bool) -> int:
     print()
     print(result.captured.render())
     print()
+    for line in report_page_lines(result):
+        print(line)
 
     if result.changelog is None:
         print(result.no_changelog)
@@ -175,6 +177,22 @@ def report(result: UpdateResult, *, strict: bool) -> int:
     for line in page_lines(result.wiki_root, result.wiki_pages):
         print(line)
     return 1 if strict and result.changelog.needs_attention else 0
+
+
+def report_page_lines(result: UpdateResult) -> list[str]:
+    """Where the report page is, and how much it lists under each heading."""
+    page = result.report_page
+    if page is None:
+        return []
+    return [
+        f"update report: {result.report_path} (in the app: /report?version={page.label})",
+        f"  what broke : {len(page.refused_facts)} refused fact(s), "
+        f"{len(page.failed_repositories)} failed repositor(ies), "
+        f"{len(page.new_problems)} repositor(ies) with new problems",
+        f"  what's new : {len(page.new_sections)} section(s), {len(page.new_columns)} column(s), "
+        f"{len(page.new_unnamed)} unnamed column(s), {len(page.new_code)} code entr(ies)",
+        "",
+    ]
 
 
 def page_lines(root: Path | None, pages: list[Path]) -> list[str]:

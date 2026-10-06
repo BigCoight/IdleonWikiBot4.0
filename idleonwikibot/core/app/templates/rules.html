@@ -138,6 +138,11 @@ function fillFunctions() {
     + names.map(n => `<option value="${esc(n)}">${esc(n)} (${counts.get(n)})</option>`).join("");
 }
 
+// `?q=` opens the page already searching, so another page can link to one rule
+// or one handler by name.
+const ASKED = new URLSearchParams(window.location.search).get("q");
+if (ASKED) document.getElementById("q").value = ASKED;
+
 fetch(`/api/${KIND}/${encodeURIComponent(LABEL)}`)
   .then(r => r.json())
   .then(payload => {

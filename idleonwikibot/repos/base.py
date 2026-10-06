@@ -639,3 +639,8 @@ class Loader:
     def built(self) -> list[Repository[Any]]:
         """Everything built so far, in the order it finished building."""
         return list(self._built.values())
+
+    @property
+    def building(self) -> list[str]:
+        """The repositories being built now, outermost first, by class name."""
+        return list(self._building)
