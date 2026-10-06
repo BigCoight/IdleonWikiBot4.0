@@ -18,7 +18,8 @@
     {% for name in reading_section %}<code>{{ name }}</code>{{ ", " if not loop.last }}{% endfor %}.</p>
   {% else %}
   <p>Nothing is built from <strong>{{ section }}</strong> in this capture. The
-    game ships the table and no repository reads it yet.</p>
+    game ships the table and no repository reads it yet.
+    <a href="/label?version={{ label|urlencode }}&section={{ section|urlencode }}">Label it into a repository</a>.</p>
   {% endif %}
 </div>
 {% endif %}
@@ -27,6 +28,7 @@
   <label class="dim">repository <select id="repo" style="width:auto"></select></label>
   <input type="search" id="q" placeholder="search rows...">
   <span id="count" class="count"></span>
+  <a id="label-link" href="#">open in the labelling screen</a>
 </div>
 <div id="links"></div>
 <div id="results" class="empty"><p>Reading {{ label }}'s data...</p></div>
@@ -95,6 +97,8 @@ function renderRows() {
 }
 
 function selectRepo(repo) {
+  document.getElementById("label-link").href =
+    `/label?version=${encodeURIComponent(LABEL)}&repo=${encodeURIComponent(repo)}`;
   ROWS = Object.entries(DATA[repo] || {});
   renderLinks(repo);
   renderRows();

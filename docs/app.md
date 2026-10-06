@@ -194,9 +194,38 @@ The rest are tiered by worst-case cost — `reads`, `writes-generated`,
 that prints and one that touches `archive/` is the one distinction on that page
 that matters.
 
+### The labelling screen — `/label`
+
+A game table into a repository, by clicking. `/label` lists every row-shaped
+section of a build and which repositories read each, the ones nothing reads
+first; `?section=` opens one as a grid, `?repo=` opens an existing repository
+already labelled. It reads `generated/sections/<label>/`, which a capture does
+not hold, so a build has to be extracted for the screen to open it.
+
+Under each column: its values and their counts, a **suggested type with its
+evidence** (*"all 18 values are whole numbers, 4 to 65"*), the repositories
+whose keys its values are, and the game's handlers that read it. A suggestion
+is applied only by its button. Where nothing settles a type the screen says
+why, and the column is marked *asked* for the developer's question list. Links
+are suggested only from repositories keyed by names: a column of small numbers
+is 100% keys of every repository keyed by position, so those are listed with
+their share and not suggested. The handlers come from
+`exported/<label>/logic/_handlers.json`, which `logic --markdown` writes.
+
+**Preview** shows every file the save would change as a diff, the rows it
+would export and the TypeScript interface. **Save** writes the model, the
+repository and a test for a new table; for an existing one it rewrites only
+the field lines that changed and keeps a hand-written `build()` as written. A
+rename is recorded in `overrides/names/renamed.toml` and follows the field's
+`bonus_fields.toml` path; code elsewhere that reads the old name is listed, not
+rewritten. Then it checks what it wrote, each step in its own process:
+`ruff`, `mypy` over the written files and those readers, the new test, an
+`export --only` of the repository, and the wiki data pages of any subject that
+reads it.
+
 ## Every route it answers
 
-Nine names, and everything under them.
+Ten names, and everything under them.
 
 | Route | Method | What it is |
 | --- | --- | --- |
@@ -206,6 +235,7 @@ Nine names, and everything under them.
 | `/rules` | GET | The rule browser. `?version=` |
 | `/handlers` | GET | The handler browser. `?version=` |
 | `/data` | GET | The data browser. `?version=`, `?repo=`, `?section=` |
+| `/label` | GET | The labelling screen. `?version=`, and `?section=` or `?repo=`; neither lists the sections. |
 | `/review` | GET | The review queue. `?version=` |
 | `/commands` | GET | Every command. |
 | `/commands/<name>...` | GET | One command's form. |
@@ -218,6 +248,8 @@ Nine names, and everything under them.
 | `/diff/<old>/<new>.png` | GET | The third pane: the newer picture with every changed pixel painted. 409 for a pair that cannot be aligned. |
 | `/run` | POST | Start a command. |
 | `/review/decide` | POST | Confirm or reject one name. |
+| `/label/preview` | POST | What saving these labels would write, as JSON; or every reason it cannot. |
+| `/label/save` | POST | Write the labelled table's files, then check them. |
 
 `GET` is everything except those two, because everything else reads.
 

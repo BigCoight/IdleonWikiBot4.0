@@ -221,10 +221,11 @@ def test_a_second_run_while_one_is_in_flight_is_refused(running_server: str) -> 
     assert "update --version 1.21" in caught.value.read().decode("utf-8")
 
 
-def test_only_the_two_writing_routes_answer_a_post(running_server: str) -> None:
-    # Every other route reads. `/run` starts a subprocess and `/review/decide`
-    # writes one override entry; those two are the only places a request can
-    # change something on disk, and it should stay that way.
+def test_only_the_writing_routes_answer_a_post(running_server: str) -> None:
+    # Every other route reads. `/run` starts a subprocess, `/review/decide`
+    # writes one override entry, and `/label/preview` and `/label/save` plan and
+    # write a labelled table; those are the only places a request can change
+    # something on disk, and it should stay that way.
     request = Request(
         running_server + "/commands",
         data=urlencode({"command": "game"}).encode("utf-8"),

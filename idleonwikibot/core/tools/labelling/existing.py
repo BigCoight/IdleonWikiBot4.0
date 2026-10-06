@@ -24,6 +24,7 @@ from __future__ import annotations
 import ast
 import inspect
 import re
+import textwrap
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -34,7 +35,11 @@ from idleonwikibot.core.tools.labelling.labels import (
     NeverShownLabel,
     TableLabels,
 )
-from idleonwikibot.core.tools.labelling.render import comment, field_line
+from idleonwikibot.core.tools.labelling.render import (
+    comment,
+    field_line,
+    never_shown_block,
+)
 from idleonwikibot.models.base import Model
 from idleonwikibot.paths import PACKAGE_ROOT
 from idleonwikibot.repos.base import Repository
@@ -124,9 +129,15 @@ def open_repository(repo_class: type[Repository[Any]]) -> Opened:
         repo_path=repo_path,
         spans=spans,
         generated_build=key is not None,
-        build_source=ast.get_source_segment(repo_text, build) or "" if build else "",
+        build_source=_source_of(repo_text, build) if build else "",
         other_fields=others,
     )
+
+
+def _source_of(text: str, node: ast.FunctionDef) -> str:
+    """A method's source as written, dedented to the left margin."""
+    segment = ast.get_source_segment(text, node) or ""
+    return textwrap.dedent(" " * node.col_offset + segment)
 
 
 def _class(tree: ast.Module, name: str) -> ast.ClassDef:
@@ -307,6 +318,71 @@ def other_readers(model: type[Model], repo: type[Repository[Any]], old: str) -> 
                 found.append(f"{where}:{number}: {line.strip()}")
     return found
 
+#: The import a ``never_shown`` declaration needs.
+NEVER_SHOWN_IMPORT = "from idleonwikibot.repos.never_shown import NeverShown"
+
+
+def repository_text(opened: Opened, wanted: TableLabels, text: str) -> str:
+    """The repository file with the key and ``never_shown`` of ``wanted``.
+
+    The key is changed only in a generated ``build()``; ``never_shown`` is
+    written, replaced or removed on any repository. Everything else is kept.
+
+    Raises:
+        ValueError: If ``wanted`` changes the key of a hand-written ``build()``.
+    """
+    tree = _class(ast.parse(text), wanted.repository)
+    lines = text.splitlines()
+    edits: list[Edit] = []
+    if wanted.key != opened.labels.key:
+        if not opened.generated_build:
+            raise ValueError(
+                f"{wanted.repository}.build() is hand-written; its key is changed by hand"
+            )
+        edits.append(_key_edit(tree, lines, wanted.key))
+    if wanted.never_shown != opened.labels.never_shown:
+        edits.append(_never_shown_edit(tree, wanted))
+    changed = apply(text, edits) if edits else text
+    if wanted.never_shown and NEVER_SHOWN_IMPORT not in changed:
+        anchor = "from idleonwikibot.repos.base import Repository"
+        if anchor not in changed:
+            raise ValueError(f"{wanted.repository}'s module does not import Repository plainly")
+        changed = changed.replace(anchor, f"{anchor}\n{NEVER_SHOWN_IMPORT}", 1)
+    return changed
+
+
+def _key_edit(tree: ast.ClassDef, lines: list[str], key: str) -> Edit:
+    """The generated ``self.add(...)`` line, keyed on ``key`` (the index where empty)."""
+    for node in ast.walk(tree):
+        if (
+            isinstance(node, ast.Call)
+            and ast.unparse(node.func) == "self.add"
+            and len(node.args) == 2
+        ):
+            line = lines[node.lineno - 1]
+            indent = line[: len(line) - len(line.lstrip())]
+            argument = f"str(row.{key})" if key else "str(index)"
+            replacement = f"{indent}self.add({argument}, row)"
+            return Edit(node.lineno, node.end_lineno or node.lineno, replacement)
+    raise ValueError("The generated build() has no self.add call")
+
+
+def _never_shown_edit(tree: ast.ClassDef, wanted: TableLabels) -> Edit:
+    """Replace, remove or insert the class's ``never_shown`` declaration."""
+    block = "\n".join(never_shown_block(wanted))
+    for node in tree.body:
+        targets = node.targets if isinstance(node, ast.Assign) else []
+        if any(isinstance(one, ast.Name) and one.id == "never_shown" for one in targets):
+            return Edit(node.lineno, node.end_lineno or node.lineno, block)
+    settings = [
+        node
+        for node in tree.body
+        if isinstance(node, ast.Assign)
+        and any(isinstance(one, ast.Name) and one.id in ("sections", "category") for one in node.targets)
+    ]
+    after = max((node.end_lineno or node.lineno for node in settings), default=tree.lineno)
+    return Edit(after + 1, after, block)
+
 
 __all__ = [
     "Edit",
@@ -318,4 +394,5 @@ __all__ = [
     "other_readers",
     "rename_attributes",
     "renames",
+    "repository_text",
 ]

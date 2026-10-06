@@ -68,7 +68,7 @@ def divinity_data(source: Source, version: str) -> DataPage:
         "odds": list(offerings[0].odds) if offerings else [],
         "offerings": [{"pleased": one.divines_pleased, "costs": list(one.costs)} for one in offerings],
         "styles": [
-            {"name": str(one.name), "text": str(one.desc).replace("_", " "), "level": one.level_required}
+            {"name": str(one.name), "text": str(one.description).replace("_", " "), "level": one.level_required}
             for one in source.repo(DivinityStyleRepo).as_list
         ],
         "gods": [_god(one) for one in source.repo(DivinityGodRepo).as_list if isinstance(one, DivinityGod)],

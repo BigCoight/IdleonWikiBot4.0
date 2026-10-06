@@ -1,0 +1,20 @@
+"""Every row of `EvolvingBundles`."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.misc.gem_shop_evolving_bundle import GemShopEvolvingBundle
+from idleonwikibot.repos.base import Repository
+
+
+class GemShopEvolvingBundleRepo(Repository[GemShopEvolvingBundle]):
+    sections = ("EvolvingBundles",)
+    category = "Misc"
+
+    def build(self) -> None:
+        for index, raw in enumerate(self.section()):
+            try:
+                row = GemShopEvolvingBundle.from_row(raw)
+            except ValueError as error:
+                self.version.problem(f"EvolvingBundles row {index}: {error}")
+                continue
+            self.add(str(row.code), row)

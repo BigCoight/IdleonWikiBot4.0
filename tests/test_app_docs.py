@@ -117,4 +117,5 @@ def test_the_table_is_actually_being_read() -> None:
     # both of them pass over an empty set and prove nothing.
     gets, posts = _described()
     assert len(gets) >= 8
-    assert len(posts) == 2
+    # `/run`, `/review/decide`, and the labelling screen's preview and save.
+    assert len(posts) == 4

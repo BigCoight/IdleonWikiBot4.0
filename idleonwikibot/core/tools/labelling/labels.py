@@ -36,7 +36,7 @@ ROUTE_VERDICTS = ("Source", "Use", "SourceAndUse", "Mention")
 
 CLASS_NAME = re.compile(r"[A-Z][A-Za-z0-9]*")
 FIELD_NAME = re.compile(r"[a-z][a-z0-9_]*")
-AREA_NAME = re.compile(r"[a-z][a-z0-9_]*")
+AREA_NAME = re.compile(r"[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)*")
 
 #: Names a field may not take: the base model's own attributes.
 RESERVED = frozenset(dir(Model)) | {"model_config", "Meta"}
@@ -153,8 +153,14 @@ def from_json(payload: dict[str, Any]) -> TableLabels:
         raise ValueError(f"The labels are not complete: {error}") from None
 
 
-def problems(labels: TableLabels) -> list[str]:
-    """Every reason these labels cannot be saved; empty when they can."""
+def problems(labels: TableLabels, settled: frozenset[int] = frozenset()) -> list[str]:
+    """Every reason these labels cannot be saved; empty when they can.
+
+    Args:
+        settled: Columns an existing model already declares and the labels
+            leave unchanged. They are not asked for evidence they were written
+            without: the screen edits what it is told to, not the rest.
+    """
     found = []
     if not CLASS_NAME.fullmatch(labels.name):
         found.append(f"{labels.name!r} is not a class name: CamelCase, e.g. EvolvingBundle")
@@ -164,7 +170,7 @@ def problems(labels: TableLabels) -> list[str]:
         found.append("Say what one row is, in one line")
     seen: set[str] = set()
     for one in labels.columns:
-        found.extend(_column_problems(one, seen))
+        found.extend(_column_problems(one, seen, one.index in settled))
     names = labels.field_names()
     if labels.key and labels.key not in names:
         found.append(f"The key {labels.key!r} is not an exported column")
@@ -182,7 +188,7 @@ def problems(labels: TableLabels) -> list[str]:
     return found
 
 
-def _column_problems(one: ColumnLabel, seen: set[str]) -> list[str]:
+def _column_problems(one: ColumnLabel, seen: set[str], settled: bool = False) -> list[str]:
     """Why one column's label cannot be saved."""
     where = f"Column {one.index}"
     if not one.exported:
@@ -199,7 +205,7 @@ def _column_problems(one: ColumnLabel, seen: set[str]) -> list[str]:
     seen.add(one.name)
     if one.type not in TYPES:
         found.append(f"{where}: pick a type ({', '.join(TYPES)})")
-    if not one.comment:
+    if not one.comment and not settled:
         found.append(f"{where}: write the evidence: what the game does with the column")
     if one.refers and not CLASS_NAME.fullmatch(one.refers):
         found.append(f"{where}: {one.refers!r} is not a repository's class name")

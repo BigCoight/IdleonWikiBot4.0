@@ -101,7 +101,7 @@ def repository_source(labels: TableLabels) -> str:
     module = snake(labels.name)
     key = f"str(row.{labels.key})" if labels.key else "str(index)"
     imports = [
-        f"from idleonwikibot.models.{labels.area}.{module} import {labels.name}",
+        *_import(f"idleonwikibot.models.{labels.area}.{module}", labels.name),
         "from idleonwikibot.repos.base import Repository",
     ]
     if labels.never_shown:
@@ -160,7 +160,7 @@ def test_source(labels: TableLabels, row: list[Any]) -> str:
         "import json",
         "from pathlib import Path",
         "",
-        f"from idleonwikibot.repos.{labels.area}.{module}_repo import {labels.repository}",
+        *_import(f"idleonwikibot.repos.{labels.area}.{module}_repo", labels.repository),
         "from idleonwikibot.repos.version import Version",
         "",
         "#: Row 0 of the real section, verbatim.",
@@ -179,6 +179,12 @@ def test_source(labels: TableLabels, row: list[Any]) -> str:
         *asserts,
     ]
     return "\n".join(_fit(line) for line in lines) + "\n"
+
+
+def _import(module: str, name: str) -> list[str]:
+    """One import, wrapped in parentheses where it would pass the line length."""
+    line = f"from {module} import {name}"
+    return [line] if len(line) <= WIDTH else [f"from {module} import (", f"    {name},", ")"]
 
 
 def _fit(line: str) -> str:
