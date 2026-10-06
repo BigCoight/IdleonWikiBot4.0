@@ -15,7 +15,7 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field
+from idleonwikibot.core.wiki.columns import Field, Noted
 from idleonwikibot.core.wiki.part import Part, UnknownField, said, shown_name
 from idleonwikibot.core.wiki.subject import Board, LevelBox, Subject, Table, discover
 
@@ -151,6 +151,41 @@ def test_a_table_option_left_at_its_default_is_not_published() -> None:
     declared = _payload(Offerings)["_tables"]["offerings"]
     assert declared["collapsible"] is True
     assert "sortable" not in declared and "level" not in declared and "head" not in declared
+
+
+class Presses(Subject):
+    presses = Table(
+        "every_row", key="name", range="level", intro="intro_line", footer="Each level pays once.",
+        footer_form="small",
+        columns=[
+            col.plain("Name", "name", noted=Noted("name", table="bonuses", key="currency")),
+            col.link("Page", "name", to=Noted("link")),
+        ],
+    )
+
+    def every_row(self) -> list[dict[str, Any]]:
+        return ROWS
+
+    def intro_line(self, rows: list[dict[str, Any]]) -> str:
+        return f"{len(rows)} presses."
+
+
+def test_a_note_argument_is_declared_and_its_key_field_published() -> None:
+    declared = _payload(Presses)["_tables"]["presses"]
+    name, page = declared["columns"]
+    assert name["noted"] == {"note": "name", "table": "bonuses", "key": "currency"}
+    assert page["to"] == {"note": "link"}
+    # The note is read by the row's currency, so the currency is published.
+    assert [one["currency"] for one in declared["rows"]] == ["Bits", "Coins"]
+
+
+def test_lines_around_a_table_and_its_range_field_are_published() -> None:
+    declared = _payload(Presses)["_tables"]["presses"]
+    # A subject method named as the intro is given the rows.
+    assert (declared["intro"], declared["footer"], declared["footer_form"]) == (
+        "2 presses.", "Each level pays once.", "small")
+    assert declared["range"] == "level"
+    assert [one["level"] for one in declared["rows"]] == [0, 5]
 
 
 class Squares(Subject):

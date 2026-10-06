@@ -16,7 +16,7 @@ from idleonwikibot.repos.misc.darts_ring_repo import DartsRingRepo
 from idleonwikibot.repos.misc.darts_streak_repo import DartsStreakRepo
 from idleonwikibot.repos.misc.darts_wind_repo import DartsWindRepo
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import minigames
+from idleonwikibot.subjects.minigames import Minigames
 
 
 def test_the_wind_strengthens_with_scoring_hits(extracted: Callable[[str], Version]) -> None:
@@ -46,8 +46,9 @@ def test_bullseye_streaks_pay_lives_points_and_the_trophy(extracted: Callable[[s
 
 
 def test_the_minigames_page_shows_the_wind_at_its_named_counts(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(minigames.minigames_data(Source.for_version(extracted("1.22")), "1.22").text)["dartsPlay"]
-    assert [one["hits"] for one in page["wind"]] == [*range(6, 61, 6), 90, 120, 180, 240, 300]
-    assert (page["windEvery"], page["newWindChance"]) == (6, 0.6)
-    assert page["rings"][1] == {"ring": 2, "points": 2, "missesAfterHits": 26}
-    assert page["streaks"][1]["items"] == ["Nine Dart Finish"]
+    tables = json.loads(Minigames(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+    assert [one["hits"] for one in tables["wind"]["rows"]] == [*range(6, 61, 6), 90, 120, 180, 240, 300]
+    assert tables["wind"]["intro"].startswith("The wind changes after every 6th scoring hit.")
+    assert "new wind 60% of the time" in tables["wind"]["intro"]
+    assert tables["rings"]["rows"][1]["stops"] == "A miss after the 26th scoring hit"
+    assert "the {{ItemDisplay|Nine Dart Finish}} trophy" in tables["rings"]["footer"]

@@ -10,10 +10,6 @@
   fight order, each with its picture, its bonus without the player's own
   figure, its introduction, its hit points and a new account's depth charges;
   under the table, the three bonuses that each remove one depth charge.
-
-The keys the unconverted ``Module:Minehead`` reads (upgrades, mineCost,
-opponents, lowers) are published beside the declared tables until nothing
-reads them.
 """
 
 from __future__ import annotations
@@ -167,7 +163,7 @@ class Minehead(Subject):
         ],
     )
     opponents = Table(
-        "opponent_rows", key="order", caption="Opponents & Bonuses", footer="lowers_line", footer_small=True,
+        "opponent_rows", key="order", caption="Opponents & Bonuses", footer="lowers_line", footer_form="small",
         columns=[
             col.picture("Minehead", file="{opponent_file}", id="picture", size=80),
             # { is the amount, } the amount as a multiplier, to two places as the
@@ -233,30 +229,3 @@ class Minehead(Subject):
         if not lowers:
             return None
         return f"Depth charges for a new account; {_listed(lowers)} each remove one."
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:Minehead`` reads until its tables are drawn from ``_tables``."""
-        source = self.source
-        rules = source.repo(MineheadRulesRepo).by_key.get("minehead")
-        mine_cost = server_mine_cost(source)
-        fills = {int(one.row): one for one in source.repo(MineheadUpgradeFillRepo).as_list}
-        return {
-            "upgrades": [
-                {
-                    "name": said(one.name),
-                    "maxLevel": one.max_level,
-                    "perLevel": one.bonus_per_level,
-                    "costExponent": one.cost_exponent,
-                    "costFormula": (minehead_cost_formula(at, float(one.cost_exponent), mine_cost)
-                                    if mine_cost is not None else None),
-                    "text": said(one.description),
-                    "research": rules.research_level(at) if rules else None,
-                    "curve": curve("add", per=float(one.bonus_per_level)),
-                    **_dollar(fills.get(at)),
-                }
-                for at, (_key, one) in enumerate(source.repo(MineheadUpgradeRepo).items())
-            ],
-            "mineCost": mine_cost,
-            "opponents": _opponents(source),
-            "lowers": _lowers(source),
-        }

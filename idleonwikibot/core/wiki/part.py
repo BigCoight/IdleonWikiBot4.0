@@ -18,7 +18,9 @@ kind of the same name draws them. A kind's class refuses an option it does not
 know rather than publishing one the Lua ignores.
 
 Any option can be read from the row instead of written once: ``Field("cost_unit")``
-publishes the row's value and the Lua reads it per row.
+publishes the row's value and the Lua reads it per row. ``Noted("link")`` reads
+it from an argument of the row's note on the notes page instead: the wiki's own
+words where the game has none (a coral's name, a link's target).
 """
 from __future__ import annotations
 
@@ -112,6 +114,7 @@ class Part:
             (a dash for an amount) when left out.
         role, chip, align: Passed to ``T.draw`` for the column as they are.
         cell: Attributes on each of the column's cells (``style="text-align:center"``).
+        noted: A `Noted` argument of the row's note that stands for the value where the note sets it.
     """
 
     #: The Lua function in ``Module:GameTable``'s ``KINDS`` that draws this part.
@@ -146,6 +149,7 @@ class Part:
         chip: str | None = None,
         align: str | None = None,
         cell: str | None = None,
+        noted: Noted | None = None,
         then: Sequence[Part] = (),
         under: Sequence[Part] = (),
         **options: Any,
@@ -162,7 +166,7 @@ class Part:
         self.value = value
         self.common = {
             "before": before, "after": after, "bold": bold, "italic": italic, "small": small,
-            "empty": empty, "role": role, "chip": chip, "align": align, "cell": cell,
+            "empty": empty, "role": role, "chip": chip, "align": align, "cell": cell, "noted": noted,
         }
         self.settings = options
 
@@ -222,6 +226,17 @@ def _ident(head: str) -> str | None:
 
 
 #: A reader of a row's fields: a subject method or the row's own attribute.
+@dataclass(frozen=True, slots=True)
+class Noted:
+    """An option, or a part's value (``noted=``), read from an argument of the row's
+    note: ``Noted("coralName")``. ``table`` and ``key`` read another table's note,
+    keyed by a field of the row (``Noted("name", table="bonuses", key="bonus")``)."""
+
+    arg: str
+    table: str | None = None
+    key: str | None = None
+
+
 Reader = Callable[[Any, str], Any]
 
 
@@ -229,6 +244,9 @@ def fields_in(one: Any) -> Iterator[Field]:
     """The options read per row anywhere in an option's value, a part's own excluded."""
     if isinstance(one, Field):
         yield one
+    elif isinstance(one, Noted):
+        if one.key:
+            yield Field(one.key)
     elif isinstance(one, Mapping):
         for each in one.values():
             yield from fields_in(each)
@@ -253,6 +271,8 @@ def _declared(one: Any, read: Reader, rows: Sequence[Any]) -> Any:
         return one.declaration(read, rows)
     if isinstance(one, Field):
         return {"field": one.name}
+    if isinstance(one, Noted):
+        return {"note": one.arg} | ({"table": one.table} if one.table else {}) | ({"key": one.key} if one.key else {})
     if isinstance(one, Mapping):
         return {str(key): _declared(each, read, rows) for key, each in one.items()}
     if isinstance(one, (list, tuple)):

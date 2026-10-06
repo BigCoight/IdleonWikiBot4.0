@@ -112,10 +112,12 @@ class Table:
         head: False leaves out the heading row.
         at_level: A box over the table computing each output at a typed N.
         page_input: A number box over the table its cost formulas read (``promotion``).
-        footer: A line drawn under the table, in italics: text, the name of a
-            subject method, or a function, either given the rows (``Tier:
-            Bronze 0, Silver 1.``).
-        footer_small: The footer drawn small rather than in italics.
+        intro, footer: Wikitext drawn before or after the table: text, the
+            name of a subject method, or a function, either given the rows
+            (``Tier: Bronze 0, Silver 1.``). Templates in it are expanded.
+        footer_form: How the footer is drawn: ``italic`` (the default),
+            ``small``, or ``lines`` as written (a list).
+        range: A field an article keeps rows by with ``from=`` and ``to=`` (``press``).
         classes: Further classes on the table (``Building``).
         highlight: Each row's attributes, by a field's value (`Highlight`).
         across, wide, style, attrs: As ``T.draw`` takes them.
@@ -143,8 +145,10 @@ class Table:
     head: bool = True
     at_level: AtLevel | None = None
     page_input: PageInput | None = None
+    intro: str | Callable[[Sequence[Any]], str] | None = None
     footer: str | Callable[[Sequence[Any]], str] | None = None
-    footer_small: bool = False
+    footer_form: str = "italic"
+    range: str | None = None
     classes: str | None = None
     highlight: Highlight | None = None
     across: int | None = None
@@ -154,7 +158,8 @@ class Table:
 
     #: The options passed to the Lua as they are, when set.
     PASSED: ClassVar[tuple[str, ...]] = (
-        "form", "collapsible", "collapsed", "sortable", "max_level", "min_level", "level", "digits", "footer_small",
+        "form", "collapsible", "collapsed", "sortable", "max_level", "min_level", "level", "digits", "footer_form",
+        "range",
         "classes",
         "placeholder", "title", "per_row", "head", "across", "wide", "style", "attrs",
     )

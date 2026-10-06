@@ -18,9 +18,9 @@ from idleonwikibot.subjects import (
     arcade,
     guilds,
     tome,
-    weekly_battles,
 )
 from idleonwikibot.subjects.upgrade_vault import UpgradeVault
+from idleonwikibot.subjects.weekly_battles import WeeklyBattles
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
@@ -63,7 +63,8 @@ def test_guild_tasks_split_daily_from_weekly_by_their_points(extracted: Callable
 
 
 def test_weekly_bosses_and_shop(extracted: Callable[[str], Version]) -> None:
-    page = _page(weekly_battles.weekly_battles_data, extracted("1.22"))
+    # The bosses' boxes and the UI rows are drawn by the module, from the keys it reads.
+    page = json.loads(WeeklyBattles(Source.for_version(extracted("1.22")), "1.22").page().text)
     lazlo = page["bosses"][0]
     assert (lazlo["name"], lazlo["requires"], lazlo["health"]) == ("Eclectic Lazlo", [2, 3, 18], 200)
     sections = [one["section"] for one in page["shop"]]
@@ -108,10 +109,13 @@ def test_weekly_picks_by_progress(extracted: Callable[[str], Version]) -> None:
 
 
 def test_weekly_trophies_per_difficulty(extracted: Callable[[str], Version]) -> None:
-    trophies = _page(weekly_battles.weekly_battles_data, extracted("1.22"))["trophies"]
-    # floor(6 + (difficulty + 1) / 3): the wiki's row.
-    assert trophies["perDifficulty"] == [6, 7, 7, 7, 8]
-    assert len(trophies["clouds"]) == 2
+    trophies = json.loads(WeeklyBattles(Source.for_version(extracted("1.22")), "1.22").page().text)[
+        "_tables"]["trophies"]
+    # floor(6 + (difficulty + 1) / 3): the wiki's row, a column per difficulty.
+    assert trophies["rows"][0]["pays"] == [6, 7, 7, 7, 8]
+    assert trophies["columns"][0]["heads"] == ["1st", "2nd", "3rd", "4th", "5th"]
+    # Two Equinox clouds add to every payment.
+    assert trophies["footer"].count("; ") == 1
 
 
 def test_the_tomes_bonuses_are_its_rules(extracted: Callable[[str], Version]) -> None:

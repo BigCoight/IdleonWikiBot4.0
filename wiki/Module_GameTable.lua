@@ -999,8 +999,26 @@ local KINDS = {}
 p.KINDS = KINDS
 
 -- An option as the row gives it: written once, or { field = 'x' } read per row.
+-- The row a declared table is drawing, for a part reading its note: the
+-- notes, the table's name and the row's key.
+local current = {}
+
+-- An argument of a row's note (`note`), of this table's or another's (`table`),
+-- keyed by this row's key or a field of it (`key`); nil where the note sets none.
+local function notedValue(spec, row)
+    if not current.notes then return nil end
+    local key = spec.key and row[spec.key] or current.key
+    local note = current.notes.get(spec.table or current.name, key)
+    local value = note and note[spec.note]
+    if value == nil or value == '' then return nil end
+    return value
+end
+
 local function option(value, row)
-    if type(value) == 'table' and value.field and not value.kind then return row[value.field] end
+    if type(value) == 'table' and not value.kind then
+        if value.field then return row[value.field] end
+        if value.note then return notedValue(value, row) end
+    end
     return value
 end
 
@@ -1020,6 +1038,9 @@ end
 --- which draws nothing where it has no value. A column with no value draws its
 --- `empty`, or its kind's own (a dash for an amount).
 local function drawPart(part, row, value, nested)
+    -- A note's argument stands for the value where the note sets it.
+    local noted = part.noted and notedValue(part.noted, row)
+    if noted ~= nil then value = noted end
     if value == nil and part.field then value = row[part.field] end
     if value == nil then
         if part.empty ~= nil then return part.empty end
@@ -1037,9 +1058,11 @@ local function drawPart(part, row, value, nested)
         local more = drawPart(sub, row, nil, true)
         if more and more ~= '' then out = out .. more end
     end
+    -- A line that starts with '{' (a table, a template drawing one) starts a line
+    -- of its own: a table opened mid-line is not one.
     for _, sub in ipairs(part.under or {}) do
         local more = drawPart(sub, row, nil, true)
-        if more and more ~= '' then out = out .. '<br>' .. more end
+        if more and more ~= '' then out = out .. (more:sub(1, 1) == '{' and '\n' or '<br>') .. more end
     end
     return out
 end
@@ -1095,7 +1118,8 @@ end
 function KINDS.picture(value, part, row)
     if not value or value == '' then return '' end
     local link = option(part.link, row)
-    local out = '[[File:' .. value .. (part.params and ('|' .. part.params) or '') ..
+    local params = option(part.params, row)
+    local out = '[[File:' .. value .. (params and ('|' .. params) or '') ..
         (part.size and ('|' .. string.format('%d', part.size) .. 'px') or '') ..
         (link == false and '' or ('|link=' .. tostring(link or ''))) .. ']]'
     if part.name then
@@ -1246,12 +1270,19 @@ local function declaredColumns(declared, wanted)
 end
 
 -- The #invoke's options that are not a filter on a field.
-local RESERVED = { caption = true, style = true, collapsed = true, columns = true, level = true, id = true }
+local RESERVED = { caption = true, style = true, collapsed = true, columns = true, level = true, id = true,
+    class = true, from = true, to = true }
 
--- Whether a row passes the #invoke's filters: <field>=<value>, by the value as text.
-local function kept_row(row, args)
+-- Whether a row passes the #invoke's filters: <field>=<value>, by the value as
+-- text; and, where the table names a range field, from= and to= by number.
+local function kept_row(row, args, range)
     for name, value in pairs(args) do
         if type(name) == 'string' and not RESERVED[name] and tostring(row[name]) ~= value then return false end
+    end
+    if range then
+        local at = tonumber(row[range])
+        if args.from and args.from ~= '' and (not at or at < tonumber(args.from)) then return false end
+        if args.to and args.to ~= '' and (not at or at > tonumber(args.to)) then return false end
     end
     return true
 end
@@ -1338,6 +1369,8 @@ function p.table(frame)
         table.sort(columns, function(a, b) return place(a) < place(b) end)
     end
     local rows, group = {}, declared.group
+    local notes = declared.notes and p.notes(declared.notes.page,
+        declared.notes.template ~= 'TableNote' and declared.notes.template or nil) or nil
     -- Each column's own cell attributes (cell=), on every row.
     local attrs
     for _, column in ipairs(columns) do
@@ -1356,11 +1389,12 @@ function p.table(frame)
     end
     local last
     for _, row in ipairs(declared.rows) do
-        if kept_row(row, args) then
+        if kept_row(row, args, declared.range) then
             if group and row[group.field] ~= last then
                 rows[#rows + 1] = { raw = groupHead(group, row, columns) }
                 last = row[group.field]
             end
+            current = { notes = notes, name = name, key = row[declared.key] }
             local cells = {}
             for _, maker in ipairs(makers) do cells[maker.id] = maker.draw(row) end
             rows[#rows + 1] = { key = row[declared.key], cells = cells, attrs = attrs,
@@ -1386,24 +1420,30 @@ function p.table(frame)
     if caption and caption:find('{', 1, true) then
         local first
         for _, row in ipairs(declared.rows) do
-            if kept_row(row, args) then first = row break end
+            if kept_row(row, args, declared.range) then first = row break end
         end
         caption = caption:gsub('{([%w_]+)}', function(name) return tostring(first and first[name] or '') end)
     end
+    current = {}
     local collapsed = args.collapsed == 'yes'
-    local class = 'wikitable' .. (declared.sortable and ' sortable' or '') ..
+    -- An article's class= stands for the table's classes.
+    local class = (args.class and args.class ~= '') and args.class or ('wikitable' ..
+        (declared.sortable and ' sortable' or '') ..
         ((declared.collapsible or declared.collapsed or collapsed) and ' mw-collapsible' or '') ..
         ((declared.collapsed or collapsed) and ' mw-collapsed' or '') ..
-        (declared.classes and (' ' .. declared.classes) or '')
-    local notes = declared.notes and p.notes(declared.notes.page,
-        declared.notes.template ~= 'TableNote' and declared.notes.template or nil) or nil
+        (declared.classes and (' ' .. declared.classes) or ''))
     local drawn = p.draw(frame, { name = name, caption = caption, class = class, form = declared.form, title = declared.title, head = declared.head,
         perRow = declared.per_row, across = declared.across, wide = declared.wide, style = declared.style,
         attrs = declared.attrs, level = declared.level, notes = notes, rows = rows, columns = columns })
+    -- Wikitext around the table: an intro before it, a footer after it in
+    -- italics, small, or as its lines stand (a list).
     if declared.footer then
-        drawn = drawn .. (declared.footer_small and ('\n<small>' .. declared.footer .. '</small>') or
-            ("\n''" .. declared.footer .. "''"))
+        local form = declared.footer_form or 'italic'
+        local footer = form == 'small' and ('<small>' .. declared.footer .. '</small>') or
+            (form == 'lines' and declared.footer or ("''" .. declared.footer .. "''"))
+        drawn = drawn .. '\n' .. frame:preprocess(footer)
     end
+    if declared.intro then drawn = frame:preprocess(declared.intro) .. '\n' .. drawn end
     if declared.atLevel then
         local box = declared.atLevel
         local outputs = {}

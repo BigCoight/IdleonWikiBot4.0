@@ -176,11 +176,13 @@ class Subject:
                 found = table.page_input
                 out["pageInput"] = {"name": found.name, "label": found.label, "least": found.least} | (
                     {"most": found.most} if found.most is not None else {})
-            if table.footer is not None:
-                footer = table.footer
-                if isinstance(footer, str) and callable(getattr(type(self), footer, None)):
-                    footer = getattr(self, footer)
-                out["footer"] = footer(rows) if callable(footer) else footer
+            for name in ("intro", "footer"):
+                line = getattr(table, name)
+                if isinstance(line, str) and callable(getattr(type(self), line, None)):
+                    line = getattr(self, line)
+                drawn = line(rows) if callable(line) else line
+                if drawn is not None:
+                    out[name] = drawn
             out["columns"] = [part.declaration(reader, rows) for part in table.columns]
         out["rows"] = [self.publish_row(table, row, at) for at, row in enumerate(rows, 1)]
         return out
@@ -295,6 +297,8 @@ def _row_fields(table: Table | Board) -> list[str]:
         if table.highlight:
             named.append(table.highlight.field)
         named += list(table.filters)
+        if table.range:
+            named.append(table.range)
     named += re.findall(r"\{(\w+)\}", table.caption)
     return [one for one in named if one]
 

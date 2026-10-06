@@ -18,6 +18,7 @@ from typing import Any
 from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.part import (
     Field,
+    Noted,
     Part,
     Reader,
     RowFields,
@@ -202,7 +203,7 @@ class Template(Part):
     def __init__(self, head: str | None, template: str, *args: str, id: str | None = None,  # noqa: A002
                  field: str | None = None, **named: Any) -> None:
         common = {key: named.pop(key) for key in ("before", "after", "bold", "italic", "small", "empty",
-                                                  "role", "chip", "align", "cell") if key in named}
+                                                  "role", "chip", "align", "cell", "noted") if key in named}
         super().__init__(head, field, id=id or template.lower(), **common)
         self.template, self.args, self.named = template, list(args), {k: str(v) for k, v in named.items()}
 
@@ -385,6 +386,6 @@ choose = Choose
 
 __all__ = [
     "Amount", "Area", "Bits", "Chance", "Choose", "Coins", "Costs", "Field", "Item", "Link", "List", "Name",
-    "Note", "Number", "Part", "PerLevel", "Picture", "Plain", "Price", "Spread", "Template", "Text",
-    "UnknownField", "said",
+    "Note", "Noted", "Number", "Part", "PerLevel", "Picture", "Plain", "Price", "Spread", "Template", "Text",
+    "Tooltip", "UnknownField", "said",
 ]
