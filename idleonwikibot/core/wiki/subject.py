@@ -174,6 +174,8 @@ class Subject:
         if isinstance(table, Board):
             out |= _board(table)
             out["body"] = [part.declaration(reader, rows) for part in table.body]
+            if table.notes:
+                out["notes"] = {"page": self.notes_page(), "template": "TableNote"}
         else:
             defaults = {one.name: one.default for one in fields(Table) if one.name != "_"}
             out |= {option: list(value) if isinstance(value, tuple) else value for option in Table.PASSED
@@ -444,6 +446,9 @@ def _board(board: Board) -> dict[str, Any]:
     if board.level_box:
         out["levelBox"] = {"name": board.level_box.name, "max": board.level_box.max} | (
             {"parts": board.level_box.parts} if board.level_box.parts else {})
+    if board.at_level:
+        out["atLevel"] = {"name": board.at_level.name, "label": board.at_level.label, "least": board.at_level.least,
+                          "outputs": [list(one) for one in board.at_level.outputs]}
     return out
 
 

@@ -16,14 +16,9 @@ from idleonwikibot.subjects.breeding import Breeding, times
 from idleonwikibot.subjects.laboratory import Laboratory, both
 from idleonwikibot.subjects.the_rift import TheRift, task
 
-BUILDERS = [
-    cooking.cooking_data,
-]
 
-
-@pytest.mark.parametrize("builder", BUILDERS, ids=lambda b: b.__name__)
-def test_each_page_is_listed_once(builder: Callable[..., Any]) -> None:
-    assert data_pages.BUILDERS.count(builder) == 1
+def test_cooking_is_declared_once() -> None:
+    assert data_pages.declared().count(cooking.Cooking) == 1
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
@@ -34,14 +29,18 @@ def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
 
 
 def test_cooking_on_build_122(extracted: Callable[[str], Version]) -> None:
-    meals = _page(cooking.cooking_data, extracted("1.22"))["meals"]
+    source = Source.for_version(extracted("1.22"))
+    meals = cooking._meals(source)
     assert len(meals) == 74
-    assert (meals[0]["name"], meals[0]["perLevel"]) == ("Turkey of Thank", 2.0)
-    levels = _page(cooking.cooking_data, extracted("1.22"))["mealLevels"]
+    assert (meals[0]["name"], meals[0]["per_level"]) == ("Turkey of Thank", 2.0)
+    levels = cooking._meal_levels(source)
     # Level 1 to 2 costs 15, then 27.04: the running total is 42.04.
     assert [one["level"] for one in levels[:2]] == [1, 2]
     assert levels[1]["total"] == pytest.approx(42.04)
     assert levels[-1]["level"] == 159
+    # The meal levels' board: level 1 costs nothing, and a plate's row is ten to a row.
+    plates = cooking.Cooking(source, "1.22").plate_rows()
+    assert (plates[0]["cost"], plates[11]["row"], plates[11]["column"]) == (None, 1, 1)
 
 
 def _laboratory(version: Version) -> dict[str, Any]:

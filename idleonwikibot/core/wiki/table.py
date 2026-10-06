@@ -247,6 +247,8 @@ class Board:
         columns: The board's width in cards; the widest row when left out.
         id: The board's anchor, unique on the page.
         compact: Tiles and a key at every width.
+        notes: Read the subject's notes page, a part reading a card's note.
+        at_level: A box over the board computing each output at a typed N.
     """
 
     rows: type[Any] | str
@@ -263,6 +265,8 @@ class Board:
     level_box: LevelBox | None = None
     columns: int | None = None
     compact: bool = False
+    notes: bool = False
+    at_level: AtLevel | None = None
 
     def parts(self) -> Iterator[Part]:
         yield from self.body

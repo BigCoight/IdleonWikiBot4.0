@@ -1495,7 +1495,15 @@ end
 -- A board (p.cards) from its declaration: each row a card at its place.
 local function drawBoard(frame, name, declared)
     local cards, widest = {}, 0
+    -- The board's notes, where it declares them: a part reads a card's note, and
+    -- a note naming no card is reported under the board.
+    local notes = declared.notes and p.notes(declared.notes.page,
+        declared.notes.template ~= 'TableNote' and declared.notes.template or nil) or nil
+    if notes then
+        for _, row in ipairs(declared.rows) do notes.mark(name, row[declared.key]) end
+    end
     for _, row in ipairs(declared.rows) do
+        current = { notes = notes, name = name, key = row[declared.key] }
         if kept_row(row, frame.args) then
             -- The level box drives the first `parts` lines (all where it names none).
             local box = declared.levelBox
@@ -1520,10 +1528,23 @@ local function drawBoard(frame, name, declared)
                 style = declared.style and row[declared.style] or nil }
         end
     end
+    current = {}
     local caption = frame.args.caption
-    return p.cards(frame, { id = frame.args.id or declared.id or name, columns = declared.columns or widest,
+    local out = p.cards(frame, { id = frame.args.id or declared.id or name, columns = declared.columns or widest,
         compact = declared.compact, cards = cards,
         caption = (caption and caption ~= '') and caption or declared.caption })
+    -- A box over the board computing each output at a typed level.
+    if declared.atLevel then
+        local box = declared.atLevel
+        local outputs = {}
+        for _, output in ipairs(box.outputs) do outputs[#outputs + 1] = { label = output[1], formula = output[2] } end
+        out = frame:preprocess(p.atLevel({ name = box.name, label = box.label, min = box.least,
+            outputs = outputs })) .. out
+    end
+    if notes then
+        for _, line in ipairs(notes.problems(name)) do out = out .. '\n' .. line end
+    end
+    return out
 end
 
 -- A declared table's rows, each with the fields its data page publishes once

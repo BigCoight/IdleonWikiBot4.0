@@ -57,9 +57,11 @@ def test_gallery(extracted: Callable[[str], Version]) -> None:
 
 
 def test_kitchens(extracted: Callable[[str], Version]) -> None:
-    kitchens = _page(cooking.cooking_data, extracted("1.22"))["kitchens"]
-    assert kitchens[0] == {"kitchen": 0, "coinCost": None, "speed": 0, "fire": 1, "luck": 2}
-    assert kitchens[1]["coinCost"] == 8200000
+    kitchens = cooking.Cooking(Source.for_version(extracted("1.22")), "1.22").kitchen_rows()
+    first = kitchens[0]
+    assert (first["order"], first["coin_cost"], first["speed_fallback"], first["luck_fallback"]) == (
+        1, None, "Spice 1", "Spice 3")
+    assert kitchens[1]["coin_cost"] == 8200000
     assert len(kitchens) == 10
 
 
