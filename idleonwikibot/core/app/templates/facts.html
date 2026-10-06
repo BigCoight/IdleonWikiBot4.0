@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Facts{% endblock %}
+{% block content %}
+<h1>Facts over every build</h1>
+<p class="dim">Each fact's value on every archived build, as <code>facts-history</code> last wrote it.
+A fact that <strong>refuses after reading</strong> has lost code it once matched; a
+<strong>changed</strong> value is a patch that moved something, or a reader now matching other code.
+Both want a look. Capture a new one from <a href="/rules">Rules</a>, <a href="/handlers">Handlers</a>
+or <a href="/capture">any string in the code</a>.</p>
+
+{% if detail %}
+<h2 class="mono">{{ detail.name }}</h2>
+{% if detail.lost %}<p class="warn">Refuses {{ detail.lost|length }} build(s) after reading: {{ detail.lost|join(", ") }}</p>{% endif %}
+<table>
+  <tr><th>Builds</th><th>Count</th><th>Value</th></tr>
+  {% for run in detail.runs %}
+  <tr>
+    <td class="mono">{{ run.first }}{% if run.last != run.first %} &ndash; {{ run.last }}{% endif %}</td>
+    <td class="mono">{{ run.builds }}</td>
+    <td>{% if run.value %}<a class="mono" href="#v-{{ run.value }}">{{ run.value }}</a>{% else %}<span class="dim">refused: {{ run.refused }}</span>{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% for key, text in detail["values"].items() %}
+<details id="v-{{ key }}"><summary class="mono">{{ key }}</summary><pre>{{ text }}</pre></details>
+{% endfor %}
+<p><a href="/facts">All facts</a></p>
+{% else %}
+{% set held = rows|selectattr("held")|list %}
+{% if not held %}
+<div class="note"><p>No history is written yet. <code>python -m idleonwikibot facts-history</code> writes it:
+every fact on every archived build, about five minutes a build across its workers, and only what is missing after that.</p></div>
+{% endif %}
+<table>
+  <tr><th>Fact</th><th>Read</th><th>Refused</th><th>Refuses after reading</th><th>Changed in</th></tr>
+  {% for row in rows %}
+  <tr>
+    <td><a class="mono" href="/facts?fact={{ row.name|urlencode }}">{{ row.name }}</a><br><span class="dim">{{ row.about }}</span></td>
+    {% if row.held %}
+    <td class="mono">{{ row.read }}</td>
+    <td class="mono">{{ row.refused }}</td>
+    <td>{% if row.lost %}<span class="tag residue">{{ row.lost|length }}</span> from {{ row.lost[0] }}{% endif %}</td>
+    <td class="mono">{% for before, after in row.changes %}{{ after }}{{ ", " if not loop.last }}{% endfor %}</td>
+    {% else %}
+    <td colspan="4" class="dim">no history written</td>
+    {% endif %}
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

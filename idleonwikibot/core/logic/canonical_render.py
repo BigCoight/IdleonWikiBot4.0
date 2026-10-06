@@ -10,6 +10,7 @@ under a click is the node clicked.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 
 from idleonwikibot.core.logic.canonical import SYMMETRIC, Canon
@@ -40,9 +41,14 @@ class Drawn:
     spans: list[tuple[int, int, Canon]] = field(default_factory=list)
 
 
-def canonical_text(node: Canon) -> str:
-    """``node`` with sorted operands in canonical order."""
-    printer = _Printer(source_order=False)
+def canonical_text(node: Canon, holes: Mapping[tuple[int, int], str] | None = None) -> str:
+    """``node`` with sorted operands in canonical order.
+
+    Args:
+        holes: Text to print in place of a literal, by the literal's byte span:
+            how a pattern is written from captured code.
+    """
+    printer = _Printer(source_order=False, holes=holes)
     printer.node(node, 0)
     return "".join(printer.parts)
 
@@ -57,8 +63,9 @@ def drawn(node: Canon) -> Drawn:
 class _Printer:
     """One pass over a tree, writing text and recording spans."""
 
-    def __init__(self, source_order: bool) -> None:
+    def __init__(self, source_order: bool, holes: Mapping[tuple[int, int], str] | None = None) -> None:
         self.source_order = source_order
+        self.holes = holes or {}
         self.parts: list[str] = []
         self.length = 0
         self.depth = 0
@@ -93,7 +100,7 @@ class _Printer:
         return node.children
 
     def _num(self, node: Canon) -> None:
-        self.write(node.label)
+        self.write(self.holes.get((node.start, node.end), node.label))
 
     _str = _lit = _name = _attr = _num
 

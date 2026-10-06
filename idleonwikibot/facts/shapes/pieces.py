@@ -40,9 +40,12 @@ class Found:
     values: dict[str, Any]
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, eq=False)
 class Pieces:
     """Patterns read near an anchor, as one record.
+
+    Compared and hashed as itself, as a reader function is: a fact holding it
+    is a key in the published repositories' cache.
 
     Raises:
         ValueError: At declaration, if a hole has no type or a type no hole.
@@ -52,7 +55,8 @@ class Pieces:
     holes: Mapping[str, HoleType]
     #: Where to look; None looks in the node the fact is pointed at.
     anchor: Anchor | None = None
-    #: The record from the holes' values; None is the values themselves.
+    #: The record from the holes' values, given in the order ``holes`` lists
+    #: them; None is the values themselves.
     record: Callable[[dict[str, Any]], Record] | None = field(default=None)
 
     def __post_init__(self) -> None:
@@ -73,12 +77,21 @@ class Pieces:
             FactNotFound: If the anchor is absent, or a piece does not match
                 exactly once.
         """
+        values: dict[str, Any] = {}
+        for found in self.found(trees):
+            values.update(found.values)
+        # In the order the holes are declared: the record is written as read.
+        return {name: values[name] for name in self.holes}
+
+    def found(self, trees: list[Canon]) -> list[Found]:
+        """Each piece's one match, in order.
+
+        Raises:
+            FactNotFound: As :meth:`values`.
+        """
         if not trees:
             raise FactNotFound(f"{self.anchor} is not in this build")
-        values: dict[str, Any] = {}
-        for index, piece in enumerate(self.pieces):
-            values.update(read_piece(piece, self.holes, trees, index).values)
-        return values
+        return [read_piece(piece, self.holes, trees, index) for index, piece in enumerate(self.pieces)]
 
 
 def read_piece(piece: str, holes: Mapping[str, HoleType], trees: list[Canon], index: int = 0) -> Found:

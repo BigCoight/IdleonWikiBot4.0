@@ -1,0 +1,262 @@
+"""What the capture view offers for a piece of code someone clicked.
+
+Given the node selected in a body's canonical tree, this proposes the shapes
+that could read it and what each would read on the build loaded:
+
+- **pieces**: the node as a pattern, its numbers holes. A literal ``0`` or
+  ``1`` stays written (``ResearchStuff("Grid_Bonus", 69, 0)``: the ``0`` is an
+  argument, not a value), and the person ticks any literal in or out;
+- **chain**: where the node is, or sits in, a threshold chain, the chain run
+  over its input.
+
+A hole's name is suggested from the nearest string the code gives it --
+``ResearchStuff("Grid_Bonus", 69, 0)`` names ``69`` ``grid_bonus`` -- and its
+type from its value: a number in (0, 1) is a chance, a whole number a range
+around it. Every suggestion is only that; the page sends back what was chosen,
+and the preview is run on exactly that.
+
+The anchor offered is the rarest string literal in the selection, or, where
+it holds none, in the body: rarer is nearer to unique, and a unique anchor
+keeps the scope to one function.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+from typing import Any
+
+from tree_sitter import Node
+
+from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.logic.canonical import Canon
+from idleonwikibot.core.logic.canonical_render import canonical_text
+from idleonwikibot.facts.shapes.anchors import Literal, scopes
+from idleonwikibot.facts.shapes.chain import Chain, chain_around
+from idleonwikibot.facts.shapes.holes import Chance, HoleType, Int, Number, Text, Words
+from idleonwikibot.facts.shapes.pattern import PatternError
+from idleonwikibot.facts.shapes.pieces import Pieces
+
+#: Literals left written by default: an argument, not a value.
+WRITTEN = frozenset({0.0, 1.0})
+
+#: The engine's own functions, which name nothing about a value.
+MATH = frozenset({"floor", "ceil", "round", "min", "max", "pow", "abs", "log", "sqrt"})
+
+
+@dataclass
+class HoleOffer:
+    """One literal of the selection, and what it would be as a hole."""
+
+    start: int
+    end: int
+    #: The literal as the code writes it.
+    code: str
+    value: float | str
+    hole: bool
+    name: str
+    type: str
+    low: float | None = None
+    high: float | None = None
+
+    def hole_type(self) -> HoleType:
+        """The declared type this offer stands for.
+
+        Raises:
+            ValueError: If the type is not one the library has.
+        """
+        if self.type == "Int":
+            return Int(int(self.low or 0), int(self.high or 0))
+        if self.type == "Number":
+            return Number(float(self.low or 0), float(self.high or 0))
+        if self.type == "Chance":
+            return Chance()
+        if self.type == "Text":
+            return Text()
+        if self.type == "Words":
+            return Words(" ")
+        raise ValueError(f"no hole type {self.type!r}")
+
+
+@dataclass
+class Offer:
+    """One shape that could read the selection, and what it reads now."""
+
+    kind: str
+    anchor: str | None
+    #: ``(literal, occurrences in the bundle)``, rarest first.
+    anchors: list[tuple[str, int]]
+    #: One pattern per piece, holes written as ``$name``.
+    pieces: list[str] = field(default_factory=list)
+    holes: list[HoleOffer] = field(default_factory=list)
+    record: Any = None
+    refused: str | None = None
+    #: The code each piece matched, as the bundle writes it: the saved test's
+    #: source.
+    matched: list[str] = field(default_factory=list)
+
+
+def snake(text: str) -> str:
+    """``"Grid_Bonus"`` as ``grid_bonus``: the name a string suggests.
+
+    A string with underscores already says where its words break
+    (``"RoG_BonusQTY"`` is ``rog_bonusqty``); one without is split at its
+    capitals (``"TinyCogsPerDay"`` is ``tiny_cogs_per_day``).
+    """
+    spaced = text if "_" in text else re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", text)
+    cleaned = re.sub(r"[^0-9A-Za-z]+", "_", spaced).strip("_").lower()
+    return cleaned or "value"
+
+
+def hole_offers(selected: list[Canon]) -> list[HoleOffer]:
+    """Every literal of the selected pieces, numbers holed by default, names
+    suggested and distinct across the pieces."""
+    parents = {id(child): node for piece in selected for node in piece.walk() for child in node.children}
+    offers: list[HoleOffer] = []
+    used: dict[str, int] = {}
+    spans = {(node.start, node.end): node for piece in selected for node in piece.walk()}
+    for node in sorted(spans.values(), key=lambda one: one.start):
+        if node.kind not in {"num", "str"} or node.value is None:
+            continue
+        name = _suggested(node, parents)
+        used[name] = used.get(name, 0) + 1
+        if used[name] > 1:
+            name = f"{name}_{used[name]}"
+        kind, low, high = _suggested_type(node.value)
+        holed = isinstance(node.value, float) and node.value not in WRITTEN
+        offers.append(HoleOffer(node.start, node.end, node.label, node.value, holed, name, kind, low, high))
+    return offers
+
+
+def _suggested(node: Canon, parents: dict[int, Canon]) -> str:
+    """The name of the nearest string the code gives this literal."""
+    current = parents.get(id(node))
+    while current is not None:
+        strings = [one for one in current.children if one.kind == "str" and one is not node]
+        if current.kind in {"call", "method"} and strings:
+            return snake(str(strings[0].value))
+        if current.kind == "index" and current.children[0].kind in {"attr", "name"}:
+            return snake(current.children[0].label)
+        if current.kind == "call" and current.label not in MATH:
+            return snake(current.label)
+        current = parents.get(id(current))
+    return "value"
+
+
+def _suggested_type(value: float | str) -> tuple[str, float | None, float | None]:
+    if isinstance(value, str):
+        return ("Words", None, None) if " " in value.strip() else ("Text", None, None)
+    if 0 < value < 1:
+        return "Chance", None, None
+    if value.is_integer():
+        low = 0.0 if value >= 0 else value * 2
+        return "Int", low, max(10.0, abs(value) * 2)
+    return "Number", min(0.0, value * 2), max(1.0, value * 2)
+
+
+def anchors_for(selected: list[Canon], body: Canon, source: bytes) -> list[tuple[str, int]]:
+    """String literals to anchor on, rarest in the bundle first."""
+    inside = [
+        one for piece in selected for one in piece.walk()
+        if one.kind == "str" and isinstance(one.value, str) and one.value
+    ]
+    pool = inside or [one for one in body.walk() if one.kind == "str" and isinstance(one.value, str) and one.value]
+    counted = {str(one.value): source.count(one.label.encode()) for one in pool}
+    return sorted(counted.items(), key=lambda item: (item[1], item[0]))
+
+
+def pieces_offer(
+    selected: list[Canon],
+    body: Canon,
+    where: Where,
+    source: bytes,
+    chosen: list[HoleOffer] | None = None,
+    anchor: str | None = None,
+) -> Offer:
+    """The selected pieces, their chosen literals holes, read on this build as
+    the declaration would read them: from the anchor across the whole bundle."""
+    holes = chosen if chosen is not None else hole_offers(selected)
+    anchors = anchors_for(selected, body, source)
+    anchor = anchor if anchor is not None else (anchors[0][0] if anchors else None)
+    named = {(one.start, one.end): f"${one.name}" for one in holes if one.hole}
+    patterns = [canonical_text(piece, named) for piece in selected]
+    offer = Offer("pieces", anchor, anchors, patterns, holes)
+    try:
+        shape = Pieces(
+            pieces=tuple(patterns),
+            holes={one.name: one.hole_type() for one in holes if one.hole},
+            anchor=Literal(anchor) if anchor is not None else None,
+        )
+        trees = scopes(where.root if anchor is not None else where.body, source, shape.anchor)
+        found = shape.found(trees)
+        offer.record = shape.values(trees)
+        offer.matched = [_code(source, one.node) for one in found]
+    except (FactNotFound, PatternError, ValueError) as error:
+        offer.refused = str(error)
+    return offer
+
+
+def chain_offer(selected: Canon, body: Canon, where: Where, source: bytes) -> Offer | None:
+    """The threshold chain the selection is or sits in, run; None where there is none.
+
+    A chain that is the whole of a rule's value is declared on the rule's
+    branch and needs no anchor; any other is anchored on its rarest string.
+    """
+    chain = chain_around(body, selected.start, selected.end)
+    if chain is None:
+        return None
+    whole = (chain.start, chain.end) == (body.start, body.end) and where.branch is not None
+    anchors = [] if whole else anchors_for([chain], body, source)
+    anchor = anchors[0][0] if anchors else None
+    offer = Offer("chain", anchor, anchors, [canonical_text(chain)], matched=[_code(source, chain)])
+    try:
+        if anchor is not None:
+            offer.record = Chain(anchor=Literal(anchor))(where.root, source)
+        else:
+            offer.record = Chain()(where.body, source)
+    except FactNotFound as error:
+        offer.refused = str(error)
+    return offer
+
+
+@dataclass(frozen=True)
+class Where:
+    """Where the clicked body is: the bundle's root, the body's own syntax node,
+    and, for a rule, its block and key."""
+
+    root: Node
+    body: Node
+    branch: tuple[str, str] | None = None
+
+
+def offers(
+    selected: list[Canon], body: Canon, where: Where, source: bytes, chosen: Mapping[str, Any] | None = None
+) -> list[Offer]:
+    """Every shape offered for the selected pieces, the pieces first; a chain is
+    offered for the last piece selected.
+
+    Args:
+        chosen: What the page sent back: ``holes`` and ``anchor``.
+    """
+    holes = [HoleOffer(**one) for one in chosen["holes"]] if chosen and chosen.get("holes") else None
+    anchor = chosen.get("anchor") if chosen else None
+    # A piece inside another piece is read by that one already.
+    outer = [
+        one for one in selected
+        if not any(other is not one and other.start <= one.start and one.end <= other.end for other in selected)
+    ]
+    found = [pieces_offer(outer, body, where, source, holes, anchor)]
+    chain = chain_offer(selected[-1], body, where, source)
+    if chain is not None:
+        found.append(chain)
+    return found
+
+
+def _code(source: bytes, node: Canon) -> str:
+    return source[node.start : node.end].decode("utf-8", "replace")
+
+
+def body_tree(body: Node, source: bytes) -> Canon:
+    """The canonical tree of a body, as its shapes will see it."""
+    return scopes(body, source, None)[0]

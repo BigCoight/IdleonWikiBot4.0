@@ -47,6 +47,9 @@ def test_the_tiny_cog_roll_reads_from_its_code() -> None:
     records, refused = read(TINY_COG_ROLL, ROLL)
     assert refused == {}
     assert records["tiny_cog_roll"] == EXPECTED
+    # `_customblocks.json` keeps a record's keys in the order read, so the
+    # order is part of the bytes the old reader wrote.
+    assert list(records["tiny_cog_roll"]) == list(EXPECTED)
 
 
 def test_a_renamed_and_reordered_build_still_reads() -> None:
@@ -159,3 +162,9 @@ def test_the_migrated_facts_read_1_22_as_their_old_readers_did() -> None:
         {"below": 15.0, "value": "Grasslands2"},
         {"below": 25.0, "value": "Grasslands3"},
     ]
+
+
+def test_a_shaped_fact_can_be_a_key() -> None:
+    # The published repositories are cached by their fact; a shape holding a
+    # dict of holes must still hash, as a reader function does.
+    assert {TINY_COG_ROLL: 1}[TINY_COG_ROLL] == 1

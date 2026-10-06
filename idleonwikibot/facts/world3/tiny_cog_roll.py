@@ -25,8 +25,8 @@ from idleonwikibot.models.world3.tiny_cog_roll import TinyCogRoll
 
 def _record(holes: dict[str, Any]) -> Record:
     """The holes as the row: the last kind's index is one less than the kinds."""
-    kinds = holes.pop("lastKind") + 1
-    return {**holes, "kinds": kinds}
+    kept = {name: value for name, value in holes.items() if name not in {"lastKind", "tierCap"}}
+    return {**kept, "kinds": holes["lastKind"] + 1, "tierCap": holes["tierCap"]}
 
 
 TINY_COG_ROLL = Fact(

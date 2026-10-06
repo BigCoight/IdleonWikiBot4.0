@@ -65,6 +65,15 @@ def _built(node: Node | None, at: Node) -> Canon:
     return build(node)
 
 
+def _body(node: Node | None, at: Node) -> Canon:
+    """A statement's body, always a block: ``for(..)x`` and ``for(..){x}`` are
+    one loop."""
+    built = _built(node, at)
+    if built.kind in {"block", "empty"}:
+        return built
+    return make("block", "", (built,), built.start, built.end)
+
+
 def _text(node: Node) -> str:
     raw = node.text
     return raw.decode("utf-8", "replace") if raw is not None else ""
@@ -201,8 +210,8 @@ def _if(node: Node) -> Canon:
         otherwise = inner[0] if inner else None
     parts = [
         _built(_field(node, "condition"), node),
-        _built(_field(node, "consequence"), node),
-        _built(otherwise, node),
+        _body(_field(node, "consequence"), node),
+        _body(otherwise, node),
     ]
     return make("if", "if", parts, node.start_byte, node.end_byte)
 
@@ -216,17 +225,17 @@ def _for(node: Node) -> Canon:
     middle = [one for one in named if one not in (initializer, body)]
     condition = middle[0] if middle and middle[0].type != "empty_statement" else None
     increment = middle[1] if len(middle) > 1 else None
-    parts = [_built(initializer, node), _built(condition, node), _built(increment, node), _built(body, node)]
+    parts = [_built(initializer, node), _built(condition, node), _built(increment, node), _body(body, node)]
     return make("for", "for", parts, node.start_byte, node.end_byte)
 
 
 def _for_in(node: Node) -> Canon:
-    parts = [_built(_field(node, name), node) for name in ("left", "right", "body")]
+    parts = [_built(_field(node, "left"), node), _built(_field(node, "right"), node), _body(_field(node, "body"), node)]
     return make("forin", _operator(node) or "in", parts, node.start_byte, node.end_byte)
 
 
 def _while(node: Node) -> Canon:
-    parts = [_built(_field(node, "condition"), node), _built(_field(node, "body"), node)]
+    parts = [_built(_field(node, "condition"), node), _body(_field(node, "body"), node)]
     return make("while", node.type, parts, node.start_byte, node.end_byte)
 
 

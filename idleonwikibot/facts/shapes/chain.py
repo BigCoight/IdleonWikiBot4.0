@@ -29,7 +29,7 @@ from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.facts import FactNotFound, Record
 from idleonwikibot.core.logic.canonical import Canon, number_value, text
 from idleonwikibot.core.logic.run_rule import RuleRefused, RuleRunner, term_name
-from idleonwikibot.facts.shapes.anchors import Anchor, scopes
+from idleonwikibot.facts.shapes.anchors import Anchor, Literal, scopes
 from idleonwikibot.facts.shapes.pieces import read_piece
 
 #: The comparisons a step is written with, after canonical order faced them.
@@ -65,12 +65,14 @@ def _default_record(chain: ChainRead) -> Record:
     }
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, eq=False)
 class Chain:
-    """A threshold chain, run over its input.
+    """A threshold chain, run over its input. Compared and hashed as itself.
 
-    The chain is the node the fact is pointed at, or, with ``piece``, the one
-    match of that pattern near ``anchor``; its ``$chain`` hole is the chain.
+    The chain is, in order of preference: the ``$chain`` hole of the one match
+    of ``piece`` near ``anchor``; the chain around ``anchor`` (a string one of
+    its arms gives, say), which must be one chain; or, with neither, the node
+    the fact is pointed at.
     """
 
     anchor: Anchor | None = None
@@ -82,7 +84,12 @@ class Chain:
         trees = scopes(node, source, self.anchor)
         if not trees:
             raise FactNotFound(f"{self.anchor} is not in this build")
-        chain = trees[0] if self.piece is None else _hole_node(self.piece, trees)
+        if self.piece is not None:
+            chain = _hole_node(self.piece, trees)
+        elif self.anchor is not None:
+            chain = _anchored(self.anchor, trees)
+        else:
+            chain = trees[0]
         return self.record(run_chain(chain, node, source))
 
 
@@ -94,6 +101,41 @@ class _Whole:
 
     def describe(self) -> str:
         return "the chain"
+
+
+def _anchored(anchor: Anchor, trees: list[Canon]) -> Canon:
+    """The one chain around the anchor's occurrences."""
+    found: dict[tuple[int, int], Canon] = {}
+    for tree in trees:
+        for node in tree.walk():
+            if node.kind == "str" and isinstance(anchor, Literal) and node.value == anchor.value:
+                chain = chain_around(tree, node.start, node.end)
+                if chain is not None:
+                    found[(chain.start, chain.end)] = chain
+    if len(found) != 1:
+        raise FactNotFound(f"{anchor} sits in {len(found)} threshold chains, not one")
+    return next(iter(found.values()))
+
+
+def chain_around(tree: Canon, start: int, end: int) -> Canon | None:
+    """The outermost ternary of the chain holding the code at ``start..end``.
+
+    A chain is ternaries nested in each other's arms: ``5>P?A:15>P?B:C``, or
+    the Birthday gift's ``4>N?(...):10>N?(...):...``. Climbing from the code,
+    the chain's root is the last ternary before something that is not one.
+    """
+    path: list[Canon] = []
+    node: Canon | None = tree
+    while node is not None:
+        path.append(node)
+        node = next((one for one in node.children if one.start <= start and end <= one.end), None)
+    ternaries = [at for at, one in enumerate(path) if one.kind == "ternary"]
+    if not ternaries:
+        return None
+    at = ternaries[-1]
+    while at > 0 and path[at - 1].kind == "ternary" and path[at] is not path[at - 1].children[0]:
+        at -= 1
+    return path[at]
 
 
 def _hole_node(piece: str, trees: list[Canon]) -> Canon:
@@ -119,13 +161,24 @@ def run_chain(chain: Canon, within: Node, source: bytes) -> ChainRead:
 
     def at(value: float) -> Any:
         try:
-            return RuleRunner({term: value}).evaluate(code)
+            return _ChainRunner({term: value}).evaluate(code)
         except (RuleRefused, ExtractionError, KeyError, IndexError, TypeError, ZeroDivisionError) as error:
             raise FactNotFound(f"the chain cannot be run at {term} = {value}: {error}") from error
 
     steps = _steps(sorted(thresholds), at)
     raw = source[subject_code.start_byte : subject_code.end_byte].decode("utf-8", "replace")
     return ChainRead(reads=raw, term=term, steps=tuple(steps))
+
+
+class _ChainRunner(RuleRunner):
+    """The rule runner, with an arm that assigns its value read as that value.
+
+    ``4>N?DummyText="ResetFrag":...`` gives "ResetFrag": the chain chooses what
+    is assigned, and where it is assigned is the same for every arm.
+    """
+
+    def _eval_assignment_expression(self, node: Node) -> Any:
+        return self.evaluate(self._field(node, "right"))
 
 
 def _steps(thresholds: list[float], at: Callable[[float], Any]) -> list[Step]:

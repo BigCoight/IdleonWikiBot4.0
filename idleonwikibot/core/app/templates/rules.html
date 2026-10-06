@@ -80,7 +80,9 @@ function render(rows) {
   results.className = "";
   results.innerHTML = rows.map(r => `
     <section id="${esc(r.name)}">
-      <h3>${esc(r.name)}${r.residue.length ? " " + r.residue.map(f => tag("residue", f)).join("") : ""}</h3>
+      <h3>${esc(r.name)}${r.residue.length ? " " + r.residue.map(f => tag("residue", f)).join("") : ""}
+        <a class="dim" style="font-size: var(--step--1); font-weight: normal"
+           href="/capture?version=${encodeURIComponent(LABEL)}&amp;${KIND === "handlers" ? "handler" : "rule"}=${encodeURIComponent(r.name)}">capture</a></h3>
       ${r.params.length ? `<p class="dim">inputs: ${r.params.map(esc).join(", ")}</p>` : ""}
       ${(r.tables || []).length ? `<p><strong>Tables:</strong> ${r.tables.map(t => tag("", t)).join("")}</p>` : ""}
       <pre class="rule">${r.formula_html || esc(r.formula)}</pre>
