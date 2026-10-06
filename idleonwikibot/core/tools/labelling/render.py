@@ -1,0 +1,202 @@
+"""The source of a new table's model, repository and test, from its labels.
+
+The repository is written in the one shape every generated repository has --
+one loop over the section, ``from_row``, ``add`` -- so reopening it later finds
+that shape and offers its key again. The test carries row 0 of the real section
+as a literal and asserts each exported field's value on it, written out from
+the row rather than computed by the model under test.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import textwrap
+from typing import Any
+
+from idleonwikibot.core.tools.labelling.labels import ColumnLabel, TableLabels
+
+#: The project's line length, which every rendered line respects.
+WIDTH = 90
+
+#: The types `models.types` declares; ``str`` needs no import.
+IMPORTED_TYPES = ("Count", "DisplayText", "Flag", "Numeric")
+
+
+def snake(name: str) -> str:
+    """``EvolvingBundle`` -> ``evolving_bundle``, the module name the tree uses."""
+    return re.sub(r"(?<!^)(?=[A-Z])", "_", name).lower()
+
+
+def comment(text: str, indent: str = "    ") -> list[str]:
+    """A ``#:`` comment, wrapped to the line length."""
+    return textwrap.wrap(
+        text, WIDTH, initial_indent=f"{indent}#: ", subsequent_indent=f"{indent}#: "
+    )
+
+
+def docstring(text: str, indent: str = "    ") -> str:
+    """A one-paragraph docstring, wrapped to the line length."""
+    lines = textwrap.wrap(f'"""{text}', WIDTH - len(indent))
+    if len(lines[-1]) + 3 <= WIDTH - len(indent):
+        lines[-1] += '"""'
+    else:
+        lines.append('"""')
+    return "\n".join(f"{indent}{line}" for line in lines)
+
+
+def field_line(one: ColumnLabel) -> str:
+    """The declaration of one column: ``name: Type = column(n, ...)``."""
+    arguments = [str(one.index)]
+    if one.asked:
+        arguments.append("asked=True")
+    if one.refers:
+        arguments.append(f'refers="{one.refers}"')
+    return f"    {one.name}: {one.type} = column({', '.join(arguments)})"
+
+
+def model_source(labels: TableLabels) -> str:
+    """The model module."""
+    used = sorted({one.type for one in labels.exported()} & set(IMPORTED_TYPES))
+    imports = (
+        f"from idleonwikibot.models.types import {', '.join(used)}\n" if used else ""
+    )
+    fields = []
+    for one in labels.exported():
+        fields.extend(comment(one.comment))
+        fields.append(field_line(one))
+    meta = [f"        width = {labels.width}"]
+    if labels.key:
+        meta.append(f'        match_on = "{labels.key}"')
+    return (
+        f'"""One row of `{labels.section}`."""\n\n'
+        "from __future__ import annotations\n\n"
+        "from idleonwikibot.models.base import Model, column\n"
+        f"{imports}\n\n"
+        f"class {labels.name}(Model):\n"
+        f"{docstring(labels.about)}\n\n"
+        + "\n".join(fields)
+        + "\n\n    class Meta:\n"
+        + "\n".join(meta)
+        + "\n"
+    )
+
+
+def never_shown_block(labels: TableLabels) -> list[str]:
+    """The repository's ``never_shown`` declaration; empty where there is none."""
+    if not labels.never_shown:
+        return []
+    lines = ["    never_shown = ("]
+    for row in labels.never_shown:
+        lines.append(
+            f"        NeverShown({json.dumps(row.field)}, {json.dumps(row.value)}, "
+            f"{json.dumps(row.reason)}),"
+        )
+    lines.append("    )")
+    return lines
+
+
+def repository_source(labels: TableLabels) -> str:
+    """The repository module, in the generated shape."""
+    module = snake(labels.name)
+    key = f"str(row.{labels.key})" if labels.key else "str(index)"
+    imports = [
+        *_import(f"idleonwikibot.models.{labels.area}.{module}", labels.name),
+        "from idleonwikibot.repos.base import Repository",
+    ]
+    if labels.never_shown:
+        imports.append("from idleonwikibot.repos.never_shown import NeverShown")
+    body = [
+        f"class {labels.repository}(Repository[{labels.name}]):",
+        f'    sections = ("{labels.section}",)',
+        f'    category = "{labels.category or labels.area.title()}"',
+        *never_shown_block(labels),
+        "",
+        "    def build(self) -> None:",
+        "        for index, raw in enumerate(self.section()):",
+        "            try:",
+        f"                row = {labels.name}.from_row(raw)",
+        "            except ValueError as error:",
+        f'                self.version.problem(f"{labels.section} row {{index}}: {{error}}")',
+        "                continue",
+        f"            self.add({key}, row)",
+    ]
+    return (
+        f'"""Every row of `{labels.section}`."""\n\n'
+        "from __future__ import annotations\n\n"
+        + "\n".join(imports)
+        + "\n\n\n"
+        + "\n".join(body)
+        + "\n"
+    )
+
+
+def expected(one: ColumnLabel, value: Any) -> str:
+    """The assertion's right-hand side for one field on row 0, written from the cell."""
+    raw = str(value)
+    if one.type == "Count":
+        return str(int(float(raw)))
+    if one.type == "Numeric":
+        return repr(float(raw))
+    if one.type == "Flag":
+        return "True" if raw == "1" else "False"
+    return json.dumps(raw, ensure_ascii=False)
+
+
+def test_source(labels: TableLabels, row: list[Any]) -> str:
+    """The test module: row 0 of the real section, and every exported field read from it."""
+    module = snake(labels.name)
+    asserts = []
+    for one in labels.exported():
+        target = f"row.{one.name}.raw" if one.type == "DisplayText" else f"row.{one.name}"
+        operator = "is" if one.type == "Flag" else "=="
+        asserts.append(f"    assert {target} {operator} {expected(one, row[one.index])}")
+    fixture = json.dumps([row], ensure_ascii=False)
+    lines = [
+        f'"""What `{labels.section}` rows mean."""',
+        "",
+        "from __future__ import annotations",
+        "",
+        "import json",
+        "from pathlib import Path",
+        "",
+        *_import(f"idleonwikibot.repos.{labels.area}.{module}_repo", labels.repository),
+        "from idleonwikibot.repos.version import Version",
+        "",
+        "#: Row 0 of the real section, verbatim.",
+        f"ROW = {fixture}",
+        "",
+        "",
+        "def test_row_0_reads_as_labelled(tmp_path: Path) -> None:",
+        '    directory = tmp_path / "1.00"',
+        "    directory.mkdir(parents=True)",
+        f'    (directory / "{labels.section}.json").write_text(json.dumps(ROW), encoding="utf-8")',
+        "",
+        f'    rows = {labels.repository}.load(Version("1.00", tmp_path)).as_list',
+        "",
+        "    assert len(rows) == 1",
+        "    row = rows[0]",
+        *asserts,
+    ]
+    return "\n".join(_fit(line) for line in lines) + "\n"
+
+
+def _import(module: str, name: str) -> list[str]:
+    """One import, wrapped in parentheses where it would pass the line length."""
+    line = f"from {module} import {name}"
+    return [line] if len(line) <= WIDTH else [f"from {module} import (", f"    {name},", ")"]
+
+
+def _fit(line: str) -> str:
+    """A rendered line too long for the project's width, marked for ruff to allow."""
+    return line if len(line) <= WIDTH else f"{line}  # noqa: E501"
+
+
+__all__ = [
+    "comment",
+    "field_line",
+    "model_source",
+    "repository_source",
+    "snake",
+    "test_source",
+]

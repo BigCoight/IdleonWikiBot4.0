@@ -12,6 +12,10 @@ run view. It computes nothing either -- :mod:`app.commands` reads the parser and
 :mod:`app.runner` starts a subprocess, so what the app runs is the command line
 it shows you.
 
+The labelling screen (:mod:`app.labelling_view`) turns a game table into a
+repository: it reads a build's sections, and its save writes the model, the
+repository, a test and the side lists into this checkout.
+
 Binds to localhost only. This is a single-user tool over a developer's own
 archive, not a service anyone else reaches, so there is no authentication and
 no option to bind wider. That was a small claim while the app only read; it is
@@ -41,6 +45,7 @@ from idleonwikibot.core.app import (
     coverage_view,
     find,
     handlers_view,
+    labelling_view,
     runner,
     views,
 )
@@ -78,6 +83,8 @@ NAV_SECTION = {
     "not_yet_read_tables.html": "/report",
     "not_yet_read_code.html": "/report",
     "report.html": "/report",
+    "label.html": "/label",
+    "label_list.html": "/label",
 }
 
 
@@ -113,12 +120,20 @@ class ArchiveServer(ThreadingHTTPServer):
         handler: type[BaseHTTPRequestHandler],
         archive: Archive,
         exported_root: Path = paths.EXPORTED_ROOT,
+        sections_root: Path = paths.SECTIONS_ROOT,
     ) -> None:
         super().__init__(address, handler)
         self.archive = archive
         #: Where the handler page reads from: handlers are re-derived from the
         #: archived bundle, not archived themselves.
         self.exported_root = exported_root
+        #: Where the labelling screen reads a build's sections, which a capture
+        #: does not hold.
+        self.sections_root = sections_root
+
+    @property
+    def roots(self) -> labelling_view.Roots:
+        return labelling_view.Roots(self.sections_root, self.exported_root, self.archive.root)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -202,6 +217,10 @@ class Handler(BaseHTTPRequestHandler):
             self._api_data(archive, parts[2])
         elif parts[0] == "api" and len(parts) == 2 and parts[1] == "running":
             self._api_running()
+        elif parts[0] == "label" and len(parts) == 1:
+            self._label_page(
+                archive, query.get("version"), query.get("section"), query.get("repo")
+            )
         elif parts[0] == "commands" and len(parts) == 1:
             self._commands_page()
         elif parts[0] == "commands":
@@ -423,6 +442,33 @@ class Handler(BaseHTTPRequestHandler):
         )
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
+    def _label_page(
+        self,
+        archive: Archive,
+        version: str | None,
+        section: str | None,
+        repo: str | None,
+    ) -> None:
+        """The labelling screen on one section or repository, or the list of sections."""
+        label = views.resolve_label(archive, version, Artefact.DATA)
+        versions = views.picker_versions(archive)
+        roots = self.server.roots
+        if not section and not repo:
+            body = _html(
+                "label_list.html",
+                label=label,
+                versions=versions,
+                sections=labelling_view.section_rows(roots, label),
+            )
+        else:
+            body = _html(
+                "label.html",
+                label=label,
+                versions=versions,
+                context=labelling_view.page_context(roots, label, section, repo),
+            )
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+
     # ------------------------------------------------------------------
     # JSON APIs the page scripts search client-side
     # ------------------------------------------------------------------
@@ -506,24 +552,46 @@ class Handler(BaseHTTPRequestHandler):
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
     def do_POST(self) -> None:
-        """Run a command. The only POST this app answers.
+        """Run a command, record a review decision, or preview or save labels.
 
-        GET is every other route because the rest of the app reads. This one
-        starts a subprocess, so it is a POST and it is the one place in the
-        server where the request can change something on disk.
+        GET is every other route because the rest of the app reads. These
+        change something on disk -- a subprocess, an override entry, the
+        labelled table's files -- so they are POSTs, and they are the only
+        places in the server a request can.
         """
         split = urlsplit(self.path)
         path = split.path.rstrip("/")
-        if path not in ("/run", "/review/decide"):
+        if path not in ("/run", "/review/decide", "/label/preview", "/label/save"):
             self._send(HTTPStatus.NOT_FOUND, "text/plain; charset=utf-8", b"Not found.")
             return
         length = int(self.headers.get("Content-Length") or 0)
         body = self.rfile.read(length).decode("utf-8")
+        if path.startswith("/label/"):
+            self._label(path, body)
+            return
         values = {k: v[0] for k, v in parse_qs(body, keep_blank_values=True).items()}
         if path == "/review/decide":
             self._decide(values)
             return
         self._run(values)
+
+    def _label(self, path: str, body: str) -> None:
+        """Preview or save the labels a labelling page posted, as JSON.
+
+        A refusal -- labels with problems, a file in the way -- is an answer,
+        not an error: it comes back with every reason, for the page to show.
+        """
+        try:
+            payload = json.loads(body)
+            roots = self.server.roots
+            if path == "/label/preview":
+                answer = labelling_view.preview_payload(roots, payload)
+            else:
+                answer = labelling_view.save_payload(roots, payload)
+        except (KeyError, ValueError) as error:
+            self._send(HTTPStatus.BAD_REQUEST, "text/plain; charset=utf-8", _text(error))
+            return
+        self._send(HTTPStatus.OK, "application/json", _json(answer))
 
     def _decide(self, values: dict[str, str]) -> None:
         """Confirm or reject **one** proposal.

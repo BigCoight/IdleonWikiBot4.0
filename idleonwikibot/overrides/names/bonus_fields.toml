@@ -975,7 +975,7 @@ reason = "what the captain's trait grants"
 
 [[field]]
 repository = "DivinityStyleRepo"
-path = "desc"
+path = "description"
 verdict = "Mixed"
 shape = "prose"
 rows = 8
