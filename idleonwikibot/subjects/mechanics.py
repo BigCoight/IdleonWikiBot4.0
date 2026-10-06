@@ -84,7 +84,7 @@ class Mechanics(Subject):
         ],
     )
 
-    def call_for(self, function: str, args: str) -> tuple[str, str]:
+    def call_for(self, function: str, args: str, page: str | None = None) -> tuple[str, str]:
         """``slots|from=<a>|to=<b>`` draws those slots' columns."""
         found = re.match(r"^\|from=(\d+)\|to=(\d+)$", args) if function == "slots" else None
         if found:

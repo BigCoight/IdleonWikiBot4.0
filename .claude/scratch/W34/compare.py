@@ -70,9 +70,13 @@ def main() -> None:
         live_module, function = key.split("|", 1)
         if live_module.replace(" ", "") != module_name:
             continue
-        for args, page in sorted({args: page for page, args in found}.items()):
+        # One page a distinct call, or every page where the page decides the table's arguments.
+        chosen: dict[tuple[str, str, str], str] = {}
+        for page, args in sorted(found, key=lambda one: (one[1], one[0])):
+            mapped = built.call_for(renamed.get(function, function), args, page)
+            chosen.setdefault((args, *mapped), page)
+        for (args, table, declared_args), page in sorted(chosen.items()):
             total += 1
-            table, declared_args = built.call_for(renamed.get(function, function), args)
             old = parse("{{#invoke:" + live_module + "|" + function + args + "}}", page, False)
             new = parse("{{#invoke:GameTable|table|" + wiki_name + "|" + table + declared_args + "}}", page, True)
             tag = re.sub(r"[^\w]+", "_", function + args)[:60]

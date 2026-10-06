@@ -8,16 +8,22 @@
   world's task unlocks or Merit Shop purchase, a quest, an item used, an
   Equinox dream, the start of the tab, crafting another recipe, an achievement,
   or a map entered. A recipe nothing in the code unlocks has none.
+
+A tab's recipes are a declared table. ``Module:Anvil`` keeps the tab picker,
+the recipe templates (``ForgeSlot``) and the recipe lookups other modules read,
+from the published ``tabs``.
 """
 
 from __future__ import annotations
 
-import json
+import re
 from collections import defaultdict
 from typing import Any
 
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki import columns as col
+from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.item.anvil_recipe_source import RecipeSource, RecipeSourceKind
 from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
@@ -29,6 +35,7 @@ from idleonwikibot.repos.item.anvil_recipe_source_repo import (
 from idleonwikibot.repos.misc.achievement_repo import AchievementRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.subjects.shared import chance_text
 
 #: The suffix the recipe items' names carry: ``Beginner Recipe``.
 RECIPE = " Recipe"
@@ -65,8 +72,8 @@ def _source(one: RecipeSource, source: Source, names: dict[str, str], tables: di
     return {"kind": kind.value, "order": one.order}
 
 
-def anvil_data(source: Source, version: str) -> DataPage:
-    """Every anvil recipe and where it is unlocked."""
+def _tabs(source: Source) -> list[dict[str, Any]]:
+    """Every anvil recipe and where it is unlocked, tab by tab."""
     names = {str(one.internal_name): _said(one.name) for one in source.repo(MonsterRepo).as_list}
     tables = {one.name: sorted({names.get(entry.name, _said(entry.name)) for entry in one.sources})
               for one in source.repo(DropTableSourceRepo).as_list}
@@ -84,16 +91,95 @@ def anvil_data(source: Source, version: str) -> DataPage:
             "costs": [{"item": source.item_name(str(part.item)), "quantity": part.quantity} for part in one.components],
             "from": [_source(s, source, names, tables, quests, maps, worlds) for s in (found.sources if found else [])],
         })
-    payload = {
-        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
-        "tabs": [
-            {"tab": tab, "tier": source.item_name(f"{RECIPE_ITEM}{tab}").removesuffix(RECIPE), "recipes": recipes}
-            for tab, recipes in sorted(tabs.items())
+    return [
+        {"tab": tab, "tier": source.item_name(f"{RECIPE_ITEM}{tab}").removesuffix(RECIPE), "recipes": recipes}
+        for tab, recipes in sorted(tabs.items())
+    ]
+
+
+#: The Tasks page of each world, by the game's world number from 0.
+WORLDS = ("Blunder Hills", "Yum Yum Desert", "Frostbite Tundra", "Hyperion Nebula", "Smolderin' Plateau",
+          "Spirited Valley", "Shimmerfin Deep")
+
+
+def _world(number: int) -> str:
+    return WORLDS[number] if 0 <= number < len(WORLDS) else f"World {number + 1}"
+
+
+def unlocked_by(one: dict[str, Any]) -> str:
+    """One way a recipe is unlocked, as wikitext that says what it is (a monster's
+    drop is listed apart, linked only where its page exists)."""
+    kind = one["kind"]
+    if kind == "Table":
+        return (f"Drop table: {{{{Tooltip|{', '.join(one['monsters'])}|[[{one['name']}]]|nocolor=true|"
+                "nospace=1}}")
+    if kind == "TaskUnlock":
+        return f"[[Tasks/Unlocks|{_world(one['world'])} Task Unlocks]]"
+    if kind == "MeritShop":
+        world = _world(one["world"])
+        return f"[[Tasks/{world}#Merit_Shop|{world} Merit Shop]] (purchase {int(one['order'])})"
+    if kind == "Quest":
+        return f"Quest: [[{one['npc']}#{one['quest']}|{one['quest']}]]"
+    if kind == "Item":
+        return f"Using {{{{ItemDisplay|{one['name']}}}}} {chance_text(one['chance'])}"
+    if kind == "Equinox":
+        return f"[[Equinox|Equinox Dream {int(one['order'])}]]"
+    if kind == "Start":
+        return "Start of the tab"
+    if kind == "Crafting":
+        return f"Crafting {{{{ItemDisplay|{one['name']}}}}}"
+    if kind == "Achievement":
+        # The Achievements page is a tab per world.
+        tab = f"#tabber-{one['world'].replace(' ', '_')}" if one.get("world") else ""
+        return f"Achievement: [[Achievements{tab}|{one['name']}]]"
+    if kind == "Map":
+        return f"Entering [[{one['name']}]]"
+    return ""
+
+
+class Anvil(Subject):
+    """One anvil tab's recipes; the tab picker, the recipe templates and the recipe
+    lookups other modules read stay in ``Module:Anvil``."""
+
+    # One tab's recipes (tab=; an article's tab page names its number in its
+    # title). Where a recipe is unlocked: the monsters that drop it as one
+    # "Dropped by" entry, then the rest.
+    tab = Table(
+        "recipe_rows", key="item", caption="[[File:{tier} Tier.png|300px]]", filters=("tab",), form="upgrade",
+        class_name="wikitable sortable mw-collapsible", notes=False,
+        columns=[
+            col.item("Item", "item", role="plain"),
+            col.number("#", "craft", format="%d", align="center"),
+            col.amount("Exp", "exp"),
+            col.number("[[File:Smithing.png|25px|link=Smithing]]LV", "level", format="%d", align="center"),
+            col.list_of("Recipe", "costs", col.amount(field="quantity", after="x ", then=[
+                col.template(None, "ItemDisplay", "{item}")]), sep="<br>", id="recipe", role="long"),
+            col.list_of("Recipe From", "monsters", col.link(field="name", if_exists=True), sep=", ",
+                        before="Dropped by ", id="from", role="long", then=[
+                            col.list_of(None, "others", col.plain(), sep="; ", before=Field("others_before"))]),
         ],
-    }
-    return DataPage(
-        title="Module:Anvil/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Anvil-data.json",
     )
+
+    def call_for(self, function: str, args: str, page: str | None = None) -> tuple[str, str]:
+        """A tab page's call names its tab, as its title's number did."""
+        found = re.search(r"(\d+)$", page or "")
+        if function == "tab" and "|tab=" not in args and found:
+            return function, f"|tab={found.group(1)}{args}"
+        return function, args
+
+    def recipe_rows(self) -> list[dict[str, Any]]:
+        out = []
+        for tab in _tabs(self.source):
+            for recipe in tab["recipes"]:
+                monsters = [{"name": one["name"]} for one in recipe["from"] if one["kind"] == "Monster"]
+                others = [unlocked_by(one) for one in recipe["from"] if one["kind"] != "Monster"]
+                out.append({
+                    "tab": tab["tab"], "tier": tab["tier"], "item": recipe["item"], "craft": recipe["craft"],
+                    "exp": recipe["exp"], "level": recipe["level"], "costs": recipe["costs"],
+                    "monsters": monsters, "others": others, "others_before": "; " if monsters else "",
+                })
+        return out
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys ``Module:Anvil`` reads: its picker, recipe templates and lookups."""
+        return {"tabs": _tabs(self.source)}

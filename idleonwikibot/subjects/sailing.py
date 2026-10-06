@@ -333,7 +333,7 @@ class SailingShips(Subject):
         ],
     )
 
-    def call_for(self, function: str, args: str) -> tuple[str, str]:
+    def call_for(self, function: str, args: str, page: str | None = None) -> tuple[str, str]:
         """``table|upgrade=<loot or speed>`` draws that kind's table."""
         found = re.match(r"^\|upgrade=(loot|speed)(.*)$", args) if function == "table" else None
         return (found.group(1), found.group(2)) if found else (function, args)

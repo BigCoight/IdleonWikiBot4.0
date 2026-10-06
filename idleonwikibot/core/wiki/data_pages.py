@@ -38,7 +38,6 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, discover
 from idleonwikibot.subjects import (
     alchemy,
-    anvil,
     arcade,
     area,
     bonuses,
@@ -121,7 +120,6 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     gemshop.gem_shop_data,
     tome.tome_data,
     trapping.trapping_data,
-    anvil.anvil_data,
     skilling.skilling_data,
     spelunking_page.spelunking_data,
     arcade.arcade_data,

@@ -1186,11 +1186,22 @@ function KINDS.picture(value, part, row)
 end
 
 -- A link to the page the value names, or to `to`; a row whose declared `to`
--- is empty draws the value unlinked.
+-- is empty draws the value unlinked, as does a missing page where it asks.
+-- Whether a page exists, asked once per title.
+local pageExists = {}
 function KINDS.link(value, part, row)
     if not value or value == '' then return '' end
     local to = option(part.to, row)
     if part.to ~= nil and (to == nil or to == '') then return tostring(value) end
+    -- if_exists: a page the wiki has not got is named, not linked.
+    if part.if_exists then
+        local target = tostring(to or value)
+        if pageExists[target] == nil then
+            local title = mw.title.new(target)
+            pageExists[target] = title ~= nil and title.exists
+        end
+        if not pageExists[target] then return tostring(value) end
+    end
     return '[[' .. (to and (tostring(to) .. '|') or '') .. tostring(value) .. ']]'
 end
 

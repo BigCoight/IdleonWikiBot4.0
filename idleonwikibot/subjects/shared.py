@@ -194,3 +194,17 @@ def without_phrases(text: str, phrases: tuple[str, ...]) -> str:
         if kept.strip():
             lines.append(kept)
     return "@".join(lines)
+
+
+def chance_text(value: float | None) -> str:
+    """A chance as a table draws it: ``{{Chancedisplay}}`` of its figure, a dash for none."""
+    if value is None or value <= 0:
+        return "&mdash;"
+    found = re.match(r"^(\d)\.(\d+)e([-+]\d+)$", f"{value:.14e}")
+    assert found is not None
+    lead, rest, exponent = found.group(1), found.group(2), int(found.group(3))
+    if exponent >= 0:
+        text = re.sub(r"\.$", "", f"{value:.15f}".rstrip("0"))
+    else:
+        text = ("0." + "0" * (-exponent - 1) + lead + rest).rstrip("0")
+    return "{{Chancedisplay|" + text + "}}"

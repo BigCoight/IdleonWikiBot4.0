@@ -16,7 +16,7 @@ def _recipe(tabs: list[dict[str, Any]], item: str) -> dict[str, Any]:
 
 
 def test_anvil_tabs_and_recipe_sources(extracted: Callable[[str], Version]) -> None:
-    tabs = json.loads(anvil.anvil_data(Source.for_version(extracted("1.22")), "1.22").text)["tabs"]
+    tabs = json.loads(anvil.Anvil(Source.for_version(extracted("1.22")), "1.22").page().text)["tabs"]
     assert [(one["tab"], one["tier"], len(one["recipes"])) for one in tabs] == [
         (1, "Beginner", 84), (2, "Novice", 80), (3, "Apprentice", 72), (4, "Journeyman", 64),
         (5, "Adept", 36), (6, "Master", 52), (7, "Virtuoso", 24)]
@@ -36,3 +36,18 @@ def test_anvil_tabs_and_recipe_sources(extracted: Callable[[str], Version]) -> N
     # Only the last tab's two Emperor recipes have nothing in the code that unlocks them.
     assert [one["item"] for tab in tabs for one in tab["recipes"] if not one["from"]] == [
         "Demented Emperor Opal", "Bramble of the Emperor"]
+
+
+def test_a_recipe_is_unlocked_as_the_tab_page_writes_it() -> None:
+    assert anvil.unlocked_by({"kind": "MeritShop", "world": 5, "order": 4}) == (
+        "[[Tasks/Spirited Valley#Merit_Shop|Spirited Valley Merit Shop]] (purchase 4)")
+    assert anvil.unlocked_by({"kind": "Item", "name": "Birthday Card", "chance": 1 / 75}) == (
+        "Using {{ItemDisplay|Birthday Card}} {{Chancedisplay|0.0133333333333333}}")
+    assert anvil.unlocked_by({"kind": "Start"}) == "Start of the tab"
+
+
+def test_a_tab_pages_call_names_its_tab() -> None:
+    tabs = anvil.Anvil(None, "1.22")  # type: ignore[arg-type]
+    assert tabs.call_for("tab", "", "Smithing/Anvil Tab 3") == ("tab", "|tab=3")
+    assert tabs.call_for("tab", "|tab=2", "Smithing/Anvil Tab 3") == ("tab", "|tab=2")
+    assert tabs.call_for("picker", "", "Smithing/Anvil Tab 3") == ("picker", "")

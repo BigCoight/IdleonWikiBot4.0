@@ -39,6 +39,7 @@ from idleonwikibot.models.misc.roll_outcome import RollOutcome
 from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.misc.card_pack_facts import CardPackFacts
 from idleonwikibot.repos.misc.event_box_facts import EventBoxFacts
+from idleonwikibot.subjects.shared import chance_text
 
 #: Every term a pack's state tests read, at a new account's value: no card
 #: levelled, every account slot 0.
@@ -255,20 +256,6 @@ def _payload(source: Source) -> dict[str, Any]:
     }
 
 
-def chance_text(value: float | None) -> str:
-    """A chance as a table draws it: ``{{Chancedisplay}}`` of its figure, a dash for none."""
-    if value is None or value <= 0:
-        return "&mdash;"
-    found = re.match(r"^(\d)\.(\d+)e([-+]\d+)$", f"{value:.14e}")
-    assert found is not None
-    lead, rest, exponent = found.group(1), found.group(2), int(found.group(3))
-    if exponent >= 0:
-        text = re.sub(r"\.$", "", f"{value:.15f}".rstrip("0"))
-    else:
-        text = ("0." + "0" * (-exponent - 1) + lead + rest).rstrip("0")
-    return "{{Chancedisplay|" + text + "}}"
-
-
 def _listed(items: list[str]) -> str:
     """``a``, ``a and b``, ``a, b and c``."""
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1] if items else ""
@@ -321,7 +308,7 @@ class CardPack(Subject):
     def _packs(self) -> list[dict[str, Any]]:
         return list(_payload(self.source)["packs"])
 
-    def call_for(self, function: str, args: str) -> tuple[str, str]:
+    def call_for(self, function: str, args: str, page: str | None = None) -> tuple[str, str]:
         """``pass=`` is the roll covering that pass, a call without ``notes=`` has no
         notes column, and ``packs=`` chooses the pack columns in its order."""
         packs = self._packs()

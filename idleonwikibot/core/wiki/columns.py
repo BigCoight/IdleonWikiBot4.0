@@ -146,10 +146,11 @@ class Picture(Part):
 
 class Link(Part):
     """A link to the page the value names; ``to`` another target (a ``Field`` or a
-    ``Noted``), the value drawn unlinked where a row's target is empty."""
+    ``Noted``), the value drawn unlinked where a row's target is empty, and where
+    the page does not exist with ``if_exists=True`` (a chest, a boss's phase)."""
 
     kind = "link"
-    options = ("to",)
+    options = ("to", "if_exists")
 
 
 class Area(Part):
@@ -318,8 +319,9 @@ class List(Part):
             self.each.publish(entry_reader, entry, record)
             published.append(record)
         into[self.field or ""] = published
-        # The list's own options read per row (its sep) are the row's, not an entry's.
-        self.publish_fields(read, row, into, ("sep",))
+        # The list's own options read per row (its sep, its before) are the row's,
+        # not an entry's.
+        self.publish_fields(read, row, into)
         self.publish_nested(read, row, into)
 
 

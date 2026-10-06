@@ -175,7 +175,7 @@ class PostOffice(Subject):
         ],
     )
 
-    def call_for(self, function: str, args: str) -> tuple[str, str]:
+    def call_for(self, function: str, args: str, page: str | None = None) -> tuple[str, str]:
         """``streaks|from=<a>|to=<b>`` draws those streaks' columns, the first call
         (from the first streak) with the box computing any streak."""
         found = re.match(r"^\|from=(\d+)\|to=(\d+)$", args) if function == "streaks" else None

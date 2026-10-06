@@ -212,7 +212,7 @@ class Dungeon(Subject):
         ],
     )
 
-    def call_for(self, function: str, args: str) -> tuple[str, str]:
+    def call_for(self, function: str, args: str, page: str | None = None) -> tuple[str, str]:
         """An article's ``names=`` and ``rooms=`` lists are the ``name=`` and ``room=`` filters."""
         return function, args.replace("|names=", "|name=").replace("|rooms=", "|room=")
 

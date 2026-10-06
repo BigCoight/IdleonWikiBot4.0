@@ -87,11 +87,12 @@ class Subject:
     def title(cls) -> str:
         return f"Module:{cls.wiki_name()}/data.json"
 
-    def call_for(self, function: str, args: str) -> tuple[str, str]:
+    def call_for(self, function: str, args: str, page: str | None = None) -> tuple[str, str]:
         """The declared table, and its arguments, an article's call of the old
-        module's ``function`` with ``args`` (``|group=talents``) becomes. Most keep
-        both; a subject whose module drew several tables through one function says
-        which here, from the build where it must (a column's place)."""
+        module's ``function`` with ``args`` (``|group=talents``) on ``page`` becomes.
+        Most keep both; a subject whose module drew several tables through one
+        function says which here, from the build where it must (a column's place),
+        and from the page where the old module read its title."""
         return function, args
 
     @classmethod
