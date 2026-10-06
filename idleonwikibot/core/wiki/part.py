@@ -111,6 +111,7 @@ class Part:
         empty: What the cell draws when the value is missing; the kind's own
             (a dash for an amount) when left out.
         role, chip, align: Passed to ``T.draw`` for the column as they are.
+        cell: Attributes on each of the column's cells (``style="text-align:center"``).
     """
 
     #: The Lua function in ``Module:GameTable``'s ``KINDS`` that draws this part.
@@ -144,6 +145,7 @@ class Part:
         role: str | None = None,
         chip: str | None = None,
         align: str | None = None,
+        cell: str | None = None,
         then: Sequence[Part] = (),
         under: Sequence[Part] = (),
         **options: Any,
@@ -160,7 +162,7 @@ class Part:
         self.value = value
         self.common = {
             "before": before, "after": after, "bold": bold, "italic": italic, "small": small,
-            "empty": empty, "role": role, "chip": chip, "align": align,
+            "empty": empty, "role": role, "chip": chip, "align": align, "cell": cell,
         }
         self.settings = options
 

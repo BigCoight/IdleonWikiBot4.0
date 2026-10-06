@@ -18,9 +18,9 @@ from idleonwikibot.subjects import (
     arcade,
     guilds,
     tome,
-    upgrade_vault,
     weekly_battles,
 )
+from idleonwikibot.subjects.upgrade_vault import UpgradeVault
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
@@ -72,10 +72,11 @@ def test_weekly_bosses_and_shop(extracted: Callable[[str], Version]) -> None:
 
 
 def test_glimbos_trades(extracted: Callable[[str], Version]) -> None:
-    trades = _page(upgrade_vault.upgrade_vault_data, extracted("1.22"))["glimbo"]
+    page = json.loads(UpgradeVault(Source.for_version(extracted("1.22")), "1.22").page().text)
+    trades = page["_tables"]["glimbo"]["rows"]
     assert len(trades) == 22
-    assert trades[0] == {"item": "Char Coral", "vault": "Monster Tax", "bogo": True}
-    assert trades[2]["bogo"] is False
+    assert trades[0] == {"item": "Char Coral", "vault": "Monster Tax", "bogo": "Yes"}
+    assert trades[2]["bogo"] == "No"
 
 
 def test_arcade_odds_from_the_balls_motion(extracted: Callable[[str], Version]) -> None:

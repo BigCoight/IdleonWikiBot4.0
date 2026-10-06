@@ -159,9 +159,11 @@ class Item(Part):
 
 
 class Coins(Part):
-    """A price in coins, as ``{{Coindisplay}}`` draws it."""
+    """A price in coins, as ``{{Coindisplay}}`` draws it; ``format`` how the number is
+    written to it (``%.0f`` for a sum written whole)."""
 
     kind = "coins"
+    options = ("format",)
 
 
 class Bits(Part):
@@ -183,16 +185,17 @@ class Template(Part):
 
     ``Template("Class", "ClassIcon", "{class}", size=38)`` draws
     ``{{ClassIcon|Warrior|size=38}}``. Each argument is a format string over the
-    row's fields; the fields it names are published.
+    row's fields; the fields it names are published. ``field`` names one the
+    template is drawn only where the row has; ``empty`` draws in its place.
     """
 
     kind = "template"
 
     def __init__(self, head: str, template: str, *args: str, id: str | None = None,  # noqa: A002
-                 **named: Any) -> None:
+                 field: str | None = None, **named: Any) -> None:
         common = {key: named.pop(key) for key in ("before", "after", "bold", "italic", "small", "empty",
-                                                  "role", "chip", "align") if key in named}
-        super().__init__(head, None, id=id or template.lower(), **common)
+                                                  "role", "chip", "align", "cell") if key in named}
+        super().__init__(head, field, id=id or template.lower(), **common)
         self.template, self.args, self.named = template, list(args), {k: str(v) for k, v in named.items()}
 
     def publish(self, read: Reader, row: Any, into: dict[str, Any]) -> None:

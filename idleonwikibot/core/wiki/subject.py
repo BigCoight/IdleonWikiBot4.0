@@ -48,6 +48,7 @@ from idleonwikibot.core.wiki.table import (
     AtLevel,
     Board,
     Group,
+    Highlight,
     LevelBox,
     Notes,
     PageInput,
@@ -168,6 +169,9 @@ class Subject:
                 out["atLevel"] = {"name": table.at_level.name, "label": table.at_level.label,
                                   "least": table.at_level.least,
                                   "outputs": [list(one) for one in table.at_level.outputs]}
+            if table.highlight:
+                out["highlight"] = {"field": table.highlight.field,
+                                    "styles": {str(said(key)): style for key, style in table.highlight.styles.items()}}
             if table.page_input:
                 found = table.page_input
                 out["pageInput"] = {"name": found.name, "label": found.label, "least": found.least} | (
@@ -288,6 +292,8 @@ def _row_fields(table: Table | Board) -> list[str]:
         named = [table.max_level, table.min_level if isinstance(table.min_level, str) else None]
         if table.group:
             named.append(table.group.field)
+        if table.highlight:
+            named.append(table.highlight.field)
         named += list(table.filters)
     named += re.findall(r"\{(\w+)\}", table.caption)
     return [one for one in named if one]
@@ -322,4 +328,4 @@ def discover(package: ModuleType) -> list[type[Subject]]:
     return found
 
 
-__all__ = ["AtLevel", "Board", "Group", "LevelBox", "Notes", "PageInput", "Subject", "Table", "discover"]
+__all__ = ["AtLevel", "Board", "Group", "Highlight", "LevelBox", "Notes", "PageInput", "Subject", "Table", "discover"]

@@ -1117,9 +1117,9 @@ function KINDS.item(value, part, row)
     return (quantity and (quantity .. 'x ') or '') .. '{{ItemDisplay|' .. tostring(value) .. '}}'
 end
 
-function KINDS.coins(value)
+function KINDS.coins(value, part)
     if value == nil then return '&mdash;' end
-    return '{{Coindisplay|' .. string.format('%.17g', value) .. '}}'
+    return '{{Coindisplay|' .. string.format(part.format or '%.17g', value) .. '}}'
 end
 
 function KINDS.bits(value)
@@ -1209,7 +1209,7 @@ local function declaredColumns(declared, wanted)
                 local id = column.id .. at
                 if not wanted or wanted[column.id] or wanted[id] then
                     columns[#columns + 1] = { id = id, head = head, align = column.align, role = column.role,
-                        chip = column.chip, trim = column.trim }
+                        chip = column.chip, trim = column.trim, cell = column.cell }
                     makers[#makers + 1] = { id = id, draw = function(row)
                         local list = row[column.field]
                         local entry = list and list[at]
@@ -1226,7 +1226,7 @@ local function declaredColumns(declared, wanted)
             local id = column.id or column.field
             if not wanted or wanted[id] then
                 columns[#columns + 1] = { id = id, head = column.head, role = column.role, chip = column.chip,
-                    align = column.align }
+                    align = column.align, cell = column.cell }
                 makers[#makers + 1] = { id = id, draw = function(row) return drawPart(column, row) or '' end }
             end
         end
@@ -1327,6 +1327,22 @@ function p.table(frame)
         table.sort(columns, function(a, b) return place(a) < place(b) end)
     end
     local rows, group = {}, declared.group
+    -- Each column's own cell attributes (cell=), on every row.
+    local attrs
+    for _, column in ipairs(columns) do
+        if column.cell then
+            attrs = attrs or {}
+            attrs[column.id] = column.cell
+        end
+    end
+    -- A row's own attributes by a field's value; the data's keys are text, and a
+    -- number-like one is read back as a number.
+    local highlight = declared.highlight
+    local function highlighted(row)
+        local value = highlight and row[highlight.field]
+        if value == nil then return nil end
+        return highlight.styles[value] or highlight.styles[tostring(value)] or highlight.styles[tonumber(value)]
+    end
     local last
     for _, row in ipairs(declared.rows) do
         if kept_row(row, args) then
@@ -1336,7 +1352,8 @@ function p.table(frame)
             end
             local cells = {}
             for _, maker in ipairs(makers) do cells[maker.id] = maker.draw(row) end
-            rows[#rows + 1] = { key = row[declared.key], cells = cells,
+            rows[#rows + 1] = { key = row[declared.key], cells = cells, attrs = attrs,
+                line = highlighted(row),
                 maxLevel = declared.max_level and row[declared.max_level] or nil,
                 minLevel = type(declared.min_level) == 'string' and row[declared.min_level] or declared.min_level,
                 digits = declared.digits, placeholder = declared.placeholder }

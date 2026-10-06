@@ -17,7 +17,7 @@ from idleonwikibot.core.extract.upgrade_vault_rules import read_vault_rules
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import upgrade_vault
+from idleonwikibot.subjects.upgrade_vault import UpgradeVault
 
 LV = 'c.asNumber(a.engine.getGameAttribute("UpgVault")[Math.round(t)])'
 UV = 'c.asNumber(a.engine.getGameAttribute("CustomLists").h.UpgradeVault[0|t][5])'
@@ -59,8 +59,8 @@ def test_build_122_draws_every_cost_and_mastery(extracted: Callable[[str], Versi
     rows = VaultUpgradeRepo.load(version).as_list
     # Blue, green and red: the upgrades Vault Mastery I, II and III boost.
     assert [sum(1 for one in rows if one.mastery == m) for m in (32, 61, 89)] == [26, 17, 18]
-    payload = json.loads(upgrade_vault.upgrade_vault_data(Source.for_version(version), "1.22").text)
-    first = payload["upgrades"][0]
+    payload = json.loads(UpgradeVault(Source.for_version(version), "1.22").page().text)
+    upgrades = payload["_tables"]["upgrades"]["rows"]
     # The wiki's own figure for Bigger Damage's every level.
-    assert round(first["totalCost"]) == 4298553191
-    assert payload["upgrades"][16]["text2"] == "Target, and Shield Stamps"
+    assert round(upgrades[0]["total_cost"]) == 4298553191
+    assert (upgrades[0]["mastery"], upgrades[16]["second"]) == (32, "Target, and Shield Stamps")

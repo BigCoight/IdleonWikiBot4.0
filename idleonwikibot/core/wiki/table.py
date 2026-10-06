@@ -9,7 +9,7 @@ publishes them.
 from __future__ import annotations
 
 import dataclasses
-from collections.abc import Callable, Iterator, Sequence
+from collections.abc import Callable, Iterator, Mapping, Sequence
 from dataclasses import KW_ONLY, dataclass
 from typing import Any, ClassVar
 
@@ -69,6 +69,14 @@ class AtLevel:
 
 
 @dataclass(frozen=True, slots=True)
+class Highlight:
+    """A row's own attributes, chosen by a field's value (a Vault Mastery's colour)."""
+
+    field: str
+    styles: Mapping[Any, str]
+
+
+@dataclass(frozen=True, slots=True)
 class PageInput:
     """A number box above a table (``T.pageInput``) that the cost formulas read by its name."""
 
@@ -109,6 +117,7 @@ class Table:
             Bronze 0, Silver 1.``).
         footer_small: The footer drawn small rather than in italics.
         classes: Further classes on the table (``Building``).
+        highlight: Each row's attributes, by a field's value (`Highlight`).
         across, wide, style, attrs: As ``T.draw`` takes them.
     """
 
@@ -137,6 +146,7 @@ class Table:
     footer: str | Callable[[Sequence[Any]], str] | None = None
     footer_small: bool = False
     classes: str | None = None
+    highlight: Highlight | None = None
     across: int | None = None
     wide: bool = False
     style: str | None = None
