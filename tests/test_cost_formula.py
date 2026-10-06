@@ -62,6 +62,7 @@ from idleonwikibot.repos.world7.coral_reef_upgrade_repo import CoralReefUpgradeR
 from idleonwikibot.repos.world7.jelly_rules_repo import ONLY as JELLY_RULES
 from idleonwikibot.repos.world7.jelly_rules_repo import JellyRulesRepo
 from idleonwikibot.repos.world7.jelly_upgrade_repo import JellyUpgradeRepo
+from idleonwikibot.repos.world7.minehead_upgrade_repo import MineheadUpgradeRepo
 from idleonwikibot.repos.world7.orion_upgrade_repo import OrionUpgradeRepo
 from idleonwikibot.repos.world7.poppy_upgrade_repo import PoppyUpgradeRepo
 from idleonwikibot.repos.world7.spelunking.spelunking_upgrade_repo import (
@@ -822,12 +823,14 @@ def test_every_station_cost_formula_is_the_games_rule(v122: Version) -> None:
             game = jelly["UpgCost"].run(t, 0, bindings={**none, "Research": {17: {row: level}},
                 "CustomLists": {"h": {"Research": {44: {t: row}}, "JellyUPG": {row: columns}}}})
             assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (one["name"], level)
-    data = json.loads(minehead.minehead_data(source, "1.22").text)
-    for t, one in enumerate(data["upgrades"]):
+    mine_cost = minehead.server_mine_cost(source)
+    assert mine_cost is not None
+    for t, (_key, owl) in enumerate(source.repo(MineheadUpgradeRepo).items()):
+        formula = minehead.minehead_cost_formula(t, float(owl.cost_exponent), mine_cost)
         for level in (0, 4, 15):
-            game = mine["UpgCost"].run(t, 0, bindings={**none, "server.A_MineCost": data["mineCost"],
-                "Research": {8: {t: level}}, "CustomLists": {"h": {"MineheadUPG": {t: {2: one["costExponent"]}}}}})
-            assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (one["name"], level)
+            game = mine["UpgCost"].run(t, 0, bindings={**none, "server.A_MineCost": mine_cost,
+                "Research": {8: {t: level}}, "CustomLists": {"h": {"MineheadUPG": {t: {2: float(owl.cost_exponent)}}}}})
+            assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (owl.name, level)
 
 
 def test_the_meal_level_formula_is_the_games_rule(v122: Version) -> None:

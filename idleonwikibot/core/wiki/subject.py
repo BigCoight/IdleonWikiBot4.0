@@ -161,7 +161,10 @@ class Subject:
                                   "least": table.at_level.least,
                                   "outputs": [list(one) for one in table.at_level.outputs]}
             if table.footer is not None:
-                out["footer"] = table.footer(rows) if callable(table.footer) else table.footer
+                footer = table.footer
+                if isinstance(footer, str) and callable(getattr(type(self), footer, None)):
+                    footer = getattr(self, footer)
+                out["footer"] = footer(rows) if callable(footer) else footer
             out["columns"] = [part.declaration(reader, rows) for part in table.columns]
         out["rows"] = [self.publish_row(table, row, at) for at, row in enumerate(rows, 1)]
         return out

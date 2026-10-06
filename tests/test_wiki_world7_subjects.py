@@ -17,16 +17,15 @@ from idleonwikibot.subjects import (
     clamworks,
     coral_reef,
     legend_talents,
-    minehead,
 )
 from idleonwikibot.subjects.bubba import Bubba
+from idleonwikibot.subjects.minehead import Minehead
 from idleonwikibot.subjects.orion import Orion
 from idleonwikibot.subjects.poppy import Poppy
 from idleonwikibot.subjects.research import Research
 from idleonwikibot.subjects.zenith_market import ZenithMarket
 
 BUILDERS = [
-    minehead.minehead_data,
     button.button_data,
     coral_reef.coral_reef_data,
     legend_talents.legend_talents_data,
@@ -34,7 +33,7 @@ BUILDERS = [
 ]
 
 #: World 7's subjects declared as classes, found by discovery rather than listed.
-DECLARED = [ZenithMarket, Research, Bubba, Orion, Poppy]
+DECLARED = [ZenithMarket, Research, Bubba, Orion, Poppy, Minehead]
 
 
 @pytest.mark.parametrize("builder", BUILDERS, ids=lambda b: b.__name__)
@@ -79,7 +78,7 @@ def test_build_122_holds_the_rows_the_wiki_tables_draw(extracted: Callable[[str]
     assert (len(owl["megas"]["rows"]), len(pond["megas"]["rows"])) == (10, 12)
     assert owl["megas"]["rows"][0]["name"] == "Maple Megafeather"
     assert (owl["megas"]["rows"][-1]["repeat_first"], pond["megas"]["rows"][-1]["repeat_first"]) == (6, 3.5)
-    mine = _page(minehead.minehead_data, version)["upgrades"]
+    mine = _declared(Minehead, version)["_tables"]["upgrades"]["rows"]
     assert len(mine) == 30
     # The Research level each upgrade needs is the game's UpgLvREQ.
     assert [one["research"] for one in mine[:4]] == [1, 4, 7, 11]
@@ -106,12 +105,15 @@ def test_build_122_holds_the_rows_the_wiki_tables_draw(extracted: Callable[[str]
 
 def test_world_7s_hand_written_tables_are_drawn_from_the_game(extracted: Callable[[str], Version]) -> None:
     version = extracted("1.22")
-    mine = _page(minehead.minehead_data, version)
-    assert len(mine["opponents"]) == 32
-    first = mine["opponents"][0]
-    assert (first["name"], first["ordinal"], first["hitPoints"], first["depthCharges"]) == ("Bronzehead", "first", 5, 1)
+    mine = _declared(Minehead, version)["_tables"]["opponents"]
+    assert len(mine["rows"]) == 32
+    first = mine["rows"][0]
+    assert (first["intro"], first["hit_points"], first["depth_charges"]) == (
+        "Your first opponent the honorable Bronzehead", 5, 1)
+    # The second Brainhead's picture is numbered: two opponents share the name.
+    assert mine["rows"][21]["picture_file"] == "minehead Brainhead 2.png"
     # Super Bit 66, the Equinox cloud 41, Jade Emporium 45: one depth charge each.
-    assert [one["system"] for one in mine["lowers"]] == ["Super Bit", "Equinox cloud", "Jade Emporium"]
+    assert [system in mine["footer"] for system in ("(Super Bit)", "(Equinox cloud)", "(Jade Emporium)")] == [True] * 3
     seal = _declared(Bubba, version)["_tables"]
     assert [one["name"] for one in seal["megaflesh"]["rows"]][:2] == ["GLAZED HAM", "MUTTON CHOP"]
     clams = _page(clamworks.clamworks_data, version)["upgrades"]

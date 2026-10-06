@@ -1172,7 +1172,7 @@ function KINDS.costs(_, part, row)
     local formula = option(part.formula, row)
     if not formula then return today or '' end
     return p.costs({ formula = formula, max = option(part.max, row), format = option(part.format, row),
-        unit = option(part.unit, row), today = today, note = part.note, prefix = part.prefix,
+        unit = option(part.unit, row), today = today, note = option(part.note, row), prefix = part.prefix,
         lines = part.lines, from = option(part.least, row) })
 end
 
@@ -1371,7 +1371,10 @@ function p.table(frame)
     local drawn = p.draw(frame, { name = name, caption = caption, class = class, form = declared.form, title = declared.title, head = declared.head,
         perRow = declared.per_row, across = declared.across, wide = declared.wide, style = declared.style,
         attrs = declared.attrs, level = declared.level, notes = notes, rows = rows, columns = columns })
-    if declared.footer then drawn = drawn .. "\n''" .. declared.footer .. "''" end
+    if declared.footer then
+        drawn = drawn .. (declared.footer_small and ('\n<small>' .. declared.footer .. '</small>') or
+            ("\n''" .. declared.footer .. "''"))
+    end
     if declared.atLevel then
         local box = declared.atLevel
         local outputs = {}

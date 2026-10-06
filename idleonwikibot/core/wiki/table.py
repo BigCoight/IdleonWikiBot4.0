@@ -93,8 +93,10 @@ class Table:
         group: Heading rows (`Group`).
         head: False leaves out the heading row.
         at_level: A box over the table computing each output at a typed N.
-        footer: A line drawn under the table, in italics: text, or a function of
-            the rows (``Tier: Bronze 0, Silver 1.``).
+        footer: A line drawn under the table, in italics: text, the name of a
+            subject method, or a function, either given the rows (``Tier:
+            Bronze 0, Silver 1.``).
+        footer_small: The footer drawn small rather than in italics.
         across, wide, style, attrs: As ``T.draw`` takes them.
     """
 
@@ -120,6 +122,7 @@ class Table:
     head: bool = True
     at_level: AtLevel | None = None
     footer: str | Callable[[Sequence[Any]], str] | None = None
+    footer_small: bool = False
     across: int | None = None
     wide: bool = False
     style: str | None = None
@@ -127,7 +130,7 @@ class Table:
 
     #: The options passed to the Lua as they are, when set.
     PASSED: ClassVar[tuple[str, ...]] = (
-        "form", "collapsible", "collapsed", "sortable", "max_level", "min_level", "level", "digits",
+        "form", "collapsible", "collapsed", "sortable", "max_level", "min_level", "level", "digits", "footer_small",
         "placeholder", "title", "per_row", "head", "across", "wide", "style", "attrs",
     )
 

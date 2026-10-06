@@ -1,26 +1,33 @@
 """``Module:Minehead/data.json``: Mr Minehead's Depth Charge upgrades and opponents.
 
-`MineheadUpgradeRepo` holds the thirty upgrades in the order the game lists
-them: name, the most levels, the bonus per level the text's `{` stands for,
-and the game's text, marks and all; each upgrade's ``curve`` (what ``{``
-stands for) and its ``$`` as the upgrades screen fills it
-(`MineheadUpgradeFillRepo`). `MineheadOpponentRepo` holds the opponents
-in the fight order, and `MineheadOpponentFightRepo` their hit points and a new
-account's depth charges; ``lowers`` names the three bonuses that each remove
-one depth charge. Each upgrade's ``costFormula`` is its next level at level
-``L`` before discounts, at the server's mine cost (``mineCost``, the
-``A_MineCost`` the server held when the build was read).
+- **Upgrades** (`MineheadUpgradeRepo`): the thirty upgrades in the order the
+  game lists them: picture, name, the most levels, the game's text with its
+  `{` and `}` filled from the bonus per level and its `$` as the upgrades
+  screen fills it (`MineheadUpgradeFillRepo`), the cost of the next level at
+  level ``L`` before discounts at the server's mine cost (the ``A_MineCost``
+  the server held when the build was read), and the Research level it needs.
+- **Opponents** (`MineheadOpponentRepo`, `MineheadOpponentFightRepo`): in the
+  fight order, each with its picture, its bonus without the player's own
+  figure, its introduction, its hit points and a new account's depth charges;
+  under the table, the three bonuses that each remove one depth charge.
+
+The keys the unconverted ``Module:Minehead`` reads (upgrades, mineCost,
+opponents, lowers) are published beside the declared tables until nothing
+reads them.
 """
 
 from __future__ import annotations
 
-import json
+import math
+import re
 from typing import Any
 
+from idleonwikibot.core.wiki import columns as col
+from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.cost_formula import geometric
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world7.minehead_upgrade_fill import MineheadUpgradeFill
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
@@ -114,36 +121,142 @@ def minehead_cost_formula(position: int, growth: float, mine_cost: float) -> str
     return geometric(first, growth)
 
 
-def minehead_data(source: Source, version: str) -> DataPage:
-    """Mr Minehead's upgrades."""
-    rules = source.repo(MineheadRulesRepo).by_key.get("minehead")
+def server_mine_cost(source: Source) -> float | None:
+    """The server's ``A_MineCost`` when the build was read."""
     server = source.repo(ServerVarRepo).by_key.get(MINE_COST)
-    mine_cost = float(server.value) if server is not None and isinstance(server.value, int | float) else None
-    fills = {int(one.row): one for one in source.repo(MineheadUpgradeFillRepo).as_list}
-    payload = {
-        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
-        "upgrades": [
-            {
-                "name": said(one.name),
-                "maxLevel": one.max_level,
-                "perLevel": one.bonus_per_level,
-                "costExponent": one.cost_exponent,
-                "costFormula": (minehead_cost_formula(at, float(one.cost_exponent), mine_cost)
-                                if mine_cost is not None else None),
-                "text": said(one.description),
-                "research": rules.research_level(at) if rules else None,
-                "curve": curve("add", per=float(one.bonus_per_level)),
-                **_dollar(fills.get(at)),
-            }
-            for at, (_key, one) in enumerate(source.repo(MineheadUpgradeRepo).items())
+    return float(server.value) if server is not None and isinstance(server.value, int | float) else None
+
+
+def _without_readout(text: str) -> str:
+    """An opponent's bonus without the sentence reporting the player's own figure
+    ("Current Research AFK rate: $%.", "Based on your current weapon, you're
+    getting $x Damage"): the wiki has no save to fill it from."""
+    text = re.sub(r"\s*Current [^@.!]*?\$%?\.?", "", text)
+    return re.sub(r"\s*Based on your current [^@]*?\$x? Damage", "", text)
+
+
+def _listed(items: list[str]) -> str:
+    """``a``, ``a and b``, ``a, b and c``."""
+    if len(items) <= 1:
+        return items[0] if items else ""
+    return ", ".join(items[:-1]) + " and " + items[-1]
+
+
+class Minehead(Subject):
+    """Mr Minehead's upgrades and opponents."""
+
+    upgrades = Table(
+        "upgrade_rows", key="name", caption="Upgrades", max_level="max_level",
+        columns=[
+            col.picture('colspan="2" | Name', file="Minehead Upgrade {position}.png", id="image"),
+            col.plain(None, "name"),
+            col.amount("Max Level", "max_level", id="max"),
+            # { is the bonus, } the bonus as a multiplier, $ what the screen fills:
+            # a curve of the level with its unit, or the words it picks by the
+            # level, shown as their range from level 1. A $ the screen fills from
+            # the player is left unfilled.
+            col.text("Description", "text", id="effect", fill={
+                "{": col.per_level(field="curve"),
+                "}": col.per_level(field="curve", form="multi"),
+                "$": col.choose(by=Field("dollar"), kinds={
+                    "curve": col.per_level(field="dollar_curve", after=Field("dollar_unit")),
+                    "words": col.plain(field="dollar_words"),
+                }),
+            }, costs=col.costs(formula="cost_formula", max="cost_max", note=Field("cost_note"))),
+            col.amount("Research Level Required", "research"),
         ],
-        "mineCost": mine_cost,
-        "opponents": _opponents(source),
-        "lowers": _lowers(source),
-    }
-    return DataPage(
-        title="Module:Minehead/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Minehead-data.json",
     )
+    opponents = Table(
+        "opponent_rows", key="order", caption="Opponents & Bonuses", footer="lowers_line", footer_small=True,
+        columns=[
+            col.picture("Minehead", file="{opponent_file}", id="picture", size=80),
+            # { is the amount, } the amount as a multiplier, to two places as the
+            # fight screen draws it (1.10x).
+            col.text("Bonus", "bonus", role="long", fill={
+                "{": col.number(field="amount", format="%.10g"),
+                "}": col.number(field="amount", format="%.2f", scale=0.01, offset=1),
+            }),
+            col.plain("Introduction", "intro", role="long"),
+            col.amount("Hp", "hit_points", id="hp"),
+            col.amount("Depth Charges", "depth_charges", id="charges"),
+        ],
+    )
+
+    def upgrade_rows(self) -> list[dict[str, Any]]:
+        """Each upgrade in the game's order, with its fills and its cost formula."""
+        source = self.source
+        rules = source.repo(MineheadRulesRepo).by_key.get("minehead")
+        mine_cost = server_mine_cost(source)
+        fills = {int(one.row): one for one in source.repo(MineheadUpgradeFillRepo).as_list}
+        out = []
+        for at, (_key, one) in enumerate(source.repo(MineheadUpgradeRepo).items()):
+            found = _dollar(fills.get(at))
+            words, unit = found.get("dollarWords"), found.get("dollarUnit") or ""
+            dollar = "curve" if "dollarCurve" in found else "words" if words else None
+            # A most past 998 is no limit a player reaches: no To Max line.
+            out.append({
+                "name": said(one.name), "max_level": one.max_level,
+                "text": found.get("text", said(one.description)),
+                "curve": curve("add", per=float(one.bonus_per_level)),
+                "dollar": dollar, "dollar_curve": found.get("dollarCurve"), "dollar_unit": found.get("dollarUnit"),
+                "dollar_words": f"{words[1]}{unit} → {words[-1]}{unit}" if words else None,
+                "cost_formula": (minehead_cost_formula(at, float(one.cost_exponent), mine_cost)
+                                 if mine_cost is not None and one.max_level != 1 else None),
+                "cost_max": one.max_level if one.max_level <= 998 else None,
+                "cost_note": f"Before discounts, at the server's mine cost of {mine_cost:.14g}." if mine_cost else None,
+                "research": rules.research_level(at) if rules else None,
+            })
+        return out
+
+    def opponent_rows(self) -> list[dict[str, Any]]:
+        """Each opponent in the fight order, keyed by its place: two are called Brainhead."""
+        out = _opponents(self.source)
+        for one in out:
+            one["intro"] = f"Your {one['ordinal']} opponent {one['title']} {one['name']}"
+            one["bonus"] = _without_readout(one["bonus"])
+            # Below 100 million the screen writes the hit points whole, rounded
+            # (CommaNotation); above, in its notation.
+            hit_points = one["hitPoints"]
+            one["hit_points"] = math.floor(hit_points + 0.5) if hit_points is not None and hit_points < 1e8 else hit_points
+            one["depth_charges"] = one["depthCharges"]
+        return out
+
+    def opponent_file(self, one: dict[str, Any]) -> str:
+        """An opponent's picture: ``minehead_<name>.png``, a later opponent of the same name numbered from 2."""
+        same = [other for other in _opponents(self.source) if other["name"] == one["name"]]
+        number = next(at for at, other in enumerate(same, 1) if other["order"] == one["order"])
+        return f"minehead_{one['name']}{f' {number}' if number > 1 else ''}.png"
+
+    def lowers_line(self, _rows: object) -> str | None:
+        """The line under the opponents: what removes one depth charge each."""
+        lowers = [f"''{one['name']}'' ({one['system']})" for one in _lowers(self.source)]
+        if not lowers:
+            return None
+        return f"Depth charges for a new account; {_listed(lowers)} each remove one."
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys ``Module:Minehead`` reads until its tables are drawn from ``_tables``."""
+        source = self.source
+        rules = source.repo(MineheadRulesRepo).by_key.get("minehead")
+        mine_cost = server_mine_cost(source)
+        fills = {int(one.row): one for one in source.repo(MineheadUpgradeFillRepo).as_list}
+        return {
+            "upgrades": [
+                {
+                    "name": said(one.name),
+                    "maxLevel": one.max_level,
+                    "perLevel": one.bonus_per_level,
+                    "costExponent": one.cost_exponent,
+                    "costFormula": (minehead_cost_formula(at, float(one.cost_exponent), mine_cost)
+                                    if mine_cost is not None else None),
+                    "text": said(one.description),
+                    "research": rules.research_level(at) if rules else None,
+                    "curve": curve("add", per=float(one.bonus_per_level)),
+                    **_dollar(fills.get(at)),
+                }
+                for at, (_key, one) in enumerate(source.repo(MineheadUpgradeRepo).items())
+            ],
+            "mineCost": mine_cost,
+            "opponents": _opponents(source),
+            "lowers": _lowers(source),
+        }
