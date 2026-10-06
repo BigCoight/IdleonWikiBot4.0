@@ -7,7 +7,7 @@
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
-| **Status** | **Waits on Task 21's merge**, best after Task 23 (it shares the app's preview). Take a worktree. |
+| **Status** | **Ready** (Task 21 merged), best after Task 23 (it shares the app's preview). Take a worktree. |
 
 **Why this model.** Code positions carried through the renderer's rewrites, a canonical tree that survives renderer changes, and matching that must refuse rather than guess: each wrong answer reads plausibly, and the robustness design is the task.
 
