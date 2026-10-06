@@ -1,0 +1,144 @@
+{
+ "AchievementRepo": [
+  "RegAchieves has 490 rows, more than the 6 known worlds account for (420). A world may need adding to overrides/tables/worlds.toml."
+ ],
+ "AlchemyBubbleRepo": [
+  "AlchemyBubbleRepo: duplicate key 'Liquid Shop: TALENT POINT'; keeping the first in the keyed view, both in the ordered one"
+ ],
+ "AnvilRecipeRepo": [
+  "AnvilRecipeRepo: duplicate key 'EquipmentRings36'; keeping the first in the keyed view, both in the ordered one",
+  "AnvilRecipeRepo: duplicate key 'EquipmentPendant35'; keeping the first in the keyed view, both in the ordered one"
+ ],
+ "BreedingPetStatRepo": [
+  "PetStats holds 1 group(s) past the 8 worlds -- 30 row(s) of a different width, left unread. See reports/questions-for-the-developer.md."
+ ],
+ "CompanionRepo": [
+  "CompanionDB row 160 repeats the name 'slimeB'; the later row wins and the earlier one's pool is not kept"
+ ],
+ "DungeonFlurboShopRepo": [
+  "DungeonFlurboShopRepo: duplicate key 'TalentBook1'; keeping the first in the keyed view, both in the ordered one",
+  "DungeonFlurboShopRepo: duplicate key 'TalentBook1'; keeping the first in the keyed view, both in the ordered one",
+  "DungeonFlurboShopRepo: duplicate key 'TalentBook1'; keeping the first in the keyed view, both in the ordered one",
+  "DungeonFlurboShopRepo: duplicate key 'TalentBook1'; keeping the first in the keyed view, both in the ordered one"
+ ],
+ "GamingSuperbitRepo": [
+  "GamingSuperbitRepo: duplicate key 'The Immortal Snail now has +10 Max LV'; keeping the first in the keyed view, both in the ordered one"
+ ],
+ "GemShopItemRepo": [
+  "MTXinfo[0][3] sells 'NAME OF ITEM' and gem_shop.toml names no section for it",
+  "MTXinfo[0][3] sells 'NAME OF ITEM' and gem_shop.toml names no section for it",
+  "MTXinfo[0][3] sells 'NAME OF ITEM' and gem_shop.toml names no section for it",
+  "MTXinfo[0][3] sells 'NAME OF ITEM' and gem_shop.toml names no section for it",
+  "MTXinfo[0][3] sells 'NAME OF ITEM' and gem_shop.toml names no section for it",
+  "MTXinfo[0][3] sells 'NAME OF ITEM' and gem_shop.toml names no section for it",
+  "MTXinfo[0][3] sells 'NAME OF ITEM' and gem_shop.toml names no section for it",
+  "MTXinfo[0][3] sells 'NAME OF ITEM' and gem_shop.toml names no section for it",
+  "MTXinfo[0][4] sells 'NAME OF ITEM' and gem_shop.toml names no section for it",
+  "MTXinfo[0][4] sells 'NAME OF ITEM' and gem_shop.toml names no section for it",
+  "MTXinfo[0][4] sells 'NAME OF ITEM' and gem_shop.toml names no section for it",
+  "MTXinfo[0][4] sells 'NAME OF ITEM' and gem_shop.toml names no section for it",
+  "MTXinfo[0][4] sells 'NAME OF ITEM' and gem_shop.toml names no section for it",
+  "MTXinfo[0][4] sells 'NAME OF ITEM' and gem_shop.toml names no section for it",
+  "MTXinfo[0][4] sells 'NAME OF ITEM' and gem_shop.toml names no section for it",
+  "MTXinfo[0][4] sells 'NAME OF ITEM' and gem_shop.toml names no section for it"
+ ],
+ "GrimoireUpgradeRepo": [
+  "GrimoireUpgradeRepo: duplicate key 'Ripped Page'; keeping the first in the keyed view, both in the ordered one",
+  "GrimoireUpgradeRepo: duplicate key 'Ripped Page'; keeping the first in the keyed view, both in the ordered one"
+ ],
+ "HoleBuildingRepo": [
+  "HolesBuildings holds 107 building(s) and HolesInfo[40] places 106; row(s) [106] keep their rows with no position"
+ ],
+ "ItemCodeGrantRepo": [
+  "2 item famil(ies) named by a code grant are not a contiguous run in the item list, so nothing was sourced from them: EquipmentNametag, StonePrem"
+ ],
+ "ItemUsageRepo": [
+  "277 ingredient(s) name a meal, liquid, spice or quantity of jade rather than an item, so they are not indexed here -- their reference is an index into another table, not an item id"
+ ],
+ "MapExitRepo": [
+  "Slamabam Straightaway: requirement 0 (500 kills) is on no exit's portal",
+  "Deepwater Docks: requirement 0 (30 kills) is on no exit's portal",
+  "Sands of Time: requirement 0 (3000 kills) is on no exit's portal",
+  "Djonnuttown: requirement 0 (1 kills) is on no exit's portal",
+  "Frostbite Towndra: requirement 0 (1 kills) is on no exit's portal",
+  "Trappers Folley: requirement 0 (4000 kills) is on no exit's portal",
+  "Crystal Basecamp: requirement 0 (120000 kills) is on no exit's portal",
+  "Chizoar's Cavern: requirement 0 (1000 kills) is on no exit's portal",
+  "Coldsnap Colosseum: requirement 0 (1000 kills) is on no exit's portal",
+  "Enclave of Eyes: requirement 0 (350000 kills) is on no exit's portal",
+  "Astro Colosseum: requirement 0 (250 kills) is on no exit's portal",
+  "Enclave a la Troll: requirement 0 (700 kills) is on no exit's portal",
+  "The Rift: requirement 0 (100 kills) is on no exit's portal",
+  "The Killer Roundabout: exit 2's portal 1 has no requirement listed",
+  "The Worm Nest: requirement 0 (60000 kills) is on no exit's portal",
+  "KattleKruk's Volcano: requirement 0 (100 kills) is on no exit's portal",
+  "Emperor's Castle Doorstep: requirement 0 (100 kills) is on no exit's portal"
+ ],
+ "MapNameRepo": [
+  "MapNameRepo: duplicate key 'PlayerSelect'; keeping the first in the keyed view, both in the ordered one"
+ ],
+ "MapRepo": [
+  "MapRepo: duplicate key 'PlayerSelect'; keeping the first in the keyed view, both in the ordered one"
+ ],
+ "SaltLickRepo": [
+  "SaltLickRepo: duplicate key 'Refinery1'; keeping the first in the keyed view, both in the ordered one",
+  "SaltLickRepo: duplicate key 'Refinery2'; keeping the first in the keyed view, both in the ordered one",
+  "SaltLickRepo: duplicate key 'Refinery3'; keeping the first in the keyed view, both in the ordered one",
+  "SaltLickRepo: duplicate key 'Refinery4'; keeping the first in the keyed view, both in the ordered one",
+  "SaltLickRepo: duplicate key 'Refinery5'; keeping the first in the keyed view, both in the ordered one"
+ ],
+ "SpecificItemRepo": [
+  "SpecificItemRepo: 5 item(s) of type 'NothingERROR' have no model; exported as plain items. Add one in models/item/specific/ if they carry more than a name.",
+  "SpecificItemRepo: 23 item(s) of type 'aError' have no model; exported as plain items. Add one in models/item/specific/ if they carry more than a name.",
+  "SpecificItemRepo: 7 item(s) of type 'aRecipe' have no model; exported as plain items. Add one in models/item/specific/ if they carry more than a name.",
+  "SpecificItemRepo: 5 item(s) of type 'aTalentBook' have no model; exported as plain items. Add one in models/item/specific/ if they carry more than a name.",
+  "SpecificItemRepo: 1 item(s) of type 'dExpOrb' have no model; exported as plain items. Add one in models/item/specific/ if they carry more than a name."
+ ],
+ "SpelunkingTunnelRepo": [
+  "5 of the 15 tunnels have no rocks in SpelunkRocks, which groups them into 10"
+ ],
+ "StatBonusRepo": [
+  "stat_formulas: RunCodeOfTypeXforThingY.AllTalentLVz was not read: guarded by .5<c.asNumber(a.engine.getGameAttribute(\"SkillLevels\")[0|c.asNumber(t.split(\"...",
+  "stat_formulas: TotalStats.calcEtcBonuses was not read: guarded by 1==m._customBlock_Gallery(\"PremHatBonusesSystemON\",0,0)&&1==m._customBlock_Ga...",
+  "stat_formulas: afkAttackBonses.D was not read: guarded by null!=a.engine.getGameAttribute(\"AttackLoadout\")"
+ ],
+ "SummoningStoneRepo": [
+  "Summoning stone 7: fight 16 is w7b11, which is in DeathNoteMobs and fields no opponent",
+  "Summoning stone 7: fight 17 is w7b12, which is in DeathNoteMobs and fields no opponent"
+ ],
+ "SummoningUpgradeRepo": [
+  "SummoningUpgradeRepo: duplicate key 'Another Slot'; keeping the first in the keyed view, both in the ordered one"
+ ],
+ "TalentBookRepo": [
+  "TalentBookRepo: the code grant at scripts.ActorEvents_1._event_KILL names no talent ('')",
+  "TalentBookRepo: the code grant at scripts.ActorEvents_1._event_KILL names no talent ('')",
+  "TalentBookRepo: the code grant at scripts.ActorEvents_1._event_KILL names no talent ('')",
+  "TalentBookRepo: the code grant at scripts.ActorEvents_1._event_KILL names no talent ('')",
+  "TalentBookRepo: the code grant at scripts.ActorEvents_232._customEvent_AlchShopPurchase names no talent ('')",
+  "TalentBookRepo: the code grant at scripts.ActorEvents_481._event_3dPrinterLib names no talent ('')",
+  "TalentBookRepo: the code grant at scripts.ActorEvents_498._event_4 names no talent ('')",
+  "TalentBookRepo: the code grant at scripts.ActorEvents_498._event_4 names no talent ('')",
+  "TalentBookRepo: the code grant at scripts.ActorEvents_623._event_2 names no talent ('')",
+  "TalentBookRepo: the code grant at scripts.ActorEvents_623._event_2 names no talent ('')",
+  "TalentBookRepo: the code grant at scripts.ActorEvents_623._event_Released names no talent ('')",
+  "TalentBookRepo: the code grant at scripts.ActorEvents_623._event_Released names no talent ('')",
+  "TalentBookRepo: the code grant at scripts.ActorEvents_623._event_Released names no talent ('')",
+  "TalentBookRepo: the code grant at scripts.ActorEvents_91._event_Updating2 names no talent ('')",
+  "TalentBookRepo: the code grant at scripts.SceneEvents_53.init names no talent ('')",
+  "TalentBookRepo: the code grant at scripts.SceneEvents_53.init names no talent ('')"
+ ],
+ "TalentRepo": [
+  "Attack move 'FROM DOWNTOWN' matches no talent in TalentIconNames, so it appears only in ActiveTalentRepo"
+ ],
+ "TaskRepo": [
+  "TaskDescriptions[0] row 7 ('Achievement_Hunter') is 14 wide where every other row is 15; it has no third column, and is read by the positions the game reads",
+  "TaskRepo: duplicate key 'Nuh uh'; keeping the first in the keyed view, both in the ordered one",
+  "TaskRepo: duplicate key 'Undisclosed Task'; keeping the first in the keyed view, both in the ordered one",
+  "TaskRepo: duplicate key 'Nuh uh'; keeping the first in the keyed view, both in the ordered one"
+ ],
+ "TesseractUpgradeRepo": [
+  "TesseractUpgradeRepo: duplicate key 'Boundless Energy'; keeping the first in the keyed view, both in the ordered one",
+  "TesseractUpgradeRepo: duplicate key 'Boundless Energy'; keeping the first in the keyed view, both in the ordered one",
+  "TesseractUpgradeRepo: duplicate key 'Boundless Energy'; keeping the first in the keyed view, both in the ordered one"
+ ]
+}
