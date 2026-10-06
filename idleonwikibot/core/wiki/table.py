@@ -250,6 +250,7 @@ class Board:
         id: The board's anchor, unique on the page.
         compact: Tiles and a key at every width.
         notes: Read the subject's notes page, a part reading a card's note.
+        filters: Fields an article keeps cards by (``page=1``).
         at_level: A box over the board computing each output at a typed N.
     """
 
@@ -269,6 +270,7 @@ class Board:
     compact: bool = False
     notes: bool = False
     at_level: AtLevel | None = None
+    filters: Sequence[str] = ()
 
     def parts(self) -> Iterator[Part]:
         yield from self.body

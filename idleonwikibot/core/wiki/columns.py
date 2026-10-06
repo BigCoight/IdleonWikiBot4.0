@@ -356,10 +356,19 @@ class Choose(Part):
 
 class LevelGroup(Part):
     """A level box named by the value (``T.levelGroup``), its ``body`` the parts it
-    drives at the typed level; ``max`` its most level (a ``Field``), ``least`` its least."""
+    drives at the typed level; ``max`` its most level (a ``Field``), ``least`` its
+    least, ``digits`` how many the box shows."""
 
     kind = "level_group"
-    options = ("max", "least", "body")
+    options = ("max", "least", "digits", "body")
+
+
+class AtLevelBox(Part):
+    """A box inside a cell computing each output at a typed level (``T.atLevel``):
+    the value a record of its ``name``, ``label``, ``least`` level and ``outputs``
+    (``[label, formula, format]``); nothing where the row has none."""
+
+    kind = "at_level"
 
 
 class Tiers(Part):
@@ -429,10 +438,10 @@ plain, name, amount, number, chance, text = Plain, Name, Amount, Number, Chance,
 base = base_fills
 picture, link, tooltip, area, item, coins, bits, price = Picture, Link, Tooltip, Area, Item, Coins, Bits, Price
 template, per_level, costs, note, list_of, spread = Template, PerLevel, Costs, Note, List, Spread
-choose, level_group, tiers = Choose, LevelGroup, Tiers
+choose, level_group, tiers, at_level = Choose, LevelGroup, Tiers, AtLevelBox
 
 __all__ = [
-    "Amount", "Area", "Bits", "Chance", "Choose", "Coins", "Costs", "Field", "Item", "LevelGroup", "Link", "List",
+    "Amount", "Area", "AtLevelBox", "Bits", "Chance", "Choose", "Coins", "Costs", "Field", "Item", "LevelGroup", "Link", "List",
     "Name",
     "Note", "Noted", "Number", "Part", "PerLevel", "Picture", "Plain", "Price", "Spread", "Template", "Text",
     "Tiers", "Tooltip", "UnknownField", "said",

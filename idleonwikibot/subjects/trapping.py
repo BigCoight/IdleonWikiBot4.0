@@ -134,8 +134,8 @@ class Trapping(Subject):
         for item, own in payload["traps"].items():
             box = payload["boxes"][own - 1]
             owner = box["owner"] == item
-            line = (f"This trap adds the \'\'\'{box['name']}\'\'\' box to those before it." if owner
-                    else f"This trap chooses the same boxes as \'\'\'[[{box['name']}]]\'\'\'.")
+            line = (f"This trap adds the '''{box['name']}''' box to those before it." if owner
+                    else f"This trap chooses the same boxes as '''[[{box['name']}]]'''.")
             for one in payload["boxes"][:own]:
                 row = self._box_row(one)
                 out.append(row | {"item": item, "trap_line": line,

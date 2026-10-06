@@ -370,7 +370,7 @@ class Events(Subject):
         return [
             {"edition": edition["key"], "page": one["page"], "name": one["name"], "price": one["price"],
              "description": one["description"],
-             "divider": f"\'\'\'{SHOP_DIVIDERS[one['page']]}\'\'\'" if one["page"] in SHOP_DIVIDERS else None}
+             "divider": f"'''{SHOP_DIVIDERS[one['page']]}'''" if one["page"] in SHOP_DIVIDERS else None}
             for edition in self.events_payload()["editions"] for one in edition.get("shop", [])
         ]
 

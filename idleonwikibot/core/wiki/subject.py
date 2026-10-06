@@ -336,7 +336,7 @@ def _collect(value: Any, fields: set[str], found: dict[str, None]) -> None:
 def _row_fields(table: Table | Board) -> list[str]:
     """The fields a table's own options read from each row, beside its columns'."""
     if isinstance(table, Board):
-        named = [table.row, table.column, table.half, table.label, table.style]
+        named = [table.row, table.column, table.half, table.label, table.style, *table.filters]
         if table.level_box:
             named += [table.level_box.name, table.level_box.max]
     else:

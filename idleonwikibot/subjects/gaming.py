@@ -35,14 +35,16 @@ Palette's instructions.
 
 from __future__ import annotations
 
-import json
+import re
 from typing import Any
 
+from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki import cost_formula
+from idleonwikibot.core.wiki.columns import Field, Noted
 from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.curves import figure, per_level
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Board, Subject, Table
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world5.gaming_palette import GamingPalette
 from idleonwikibot.models.world5.gaming_palette_rule import GamingPaletteRule
@@ -228,31 +230,195 @@ def shell_rank_formula(source: Source) -> str | None:
 BOG_LOG_CARDS = 10
 
 
-def gaming_data(source: Source, version: str) -> DataPage:
-    """Gaming's Superbits and Palette."""
-    upgrades, server = fertilizer(source)
-    payload = {
-        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
-        "superbits": superbits(source),
-        "palette": palette(source),
-        "mutations": [{"index": one.index, "text": str(one.description)} for one in source.repo(GamingMutationRepo).as_list],
-        "shellRanks": [
-            {"rank": one.rank, "evolutions": one.evolutions_required, "picture": one.picture}
-            for one in source.repo(GamingSeashellRankFacts).as_list
-        ],
-        "bogLog": [
-            {"guess": one.guess, "hours": one.hours_won, "safe": 1 - one.death_cards / BOG_LOG_CARDS}
-            for one in source.repo(BogLogGuessRepo).as_list
-        ],
-        "shellRankFormula": shell_rank_formula(source),
-        "fertilizer": upgrades,
-        "fertilizerServer": server,
-        "snails": [str(one.name) for one in source.repo(GamingSnailRankFacts).as_list],
-        "paletteTips": [str(one.text) for one in source.repo(GamingPaletteTipRepo).as_list],
-    }
-    return DataPage(
-        title="Module:Gaming/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Gaming-data.json",
+def _said(text: str) -> str:
+    """The game's text as the Gaming tables write it: its glyph for Bits written
+    out, its ``@`` a line break, and each per-level fill (``{...}``) in bold."""
+    out = re.sub(r"\s+", " ", re.sub(r"\s*@\s*", "<br>", text.replace("₣", " Bits"))).strip()
+    return re.sub(r"(\{[^{}]*\})", r"'''\1'''", out)
+
+
+def _title(name: str) -> str:
+    """A name with each word capitalised; the game writes some in lower case."""
+    return re.sub(r"([A-Za-z0-9])([A-Za-z0-9']*)", lambda found: found.group(1).upper() + found.group(2), name)
+
+
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+          "November", "December")
+
+#: A colour's chances to level up, under its text: as written, and with the level
+#: box, the chance at the typed level (the bot's formula, before Palette Luck).
+CHANCES = col.chance(field="level_up", before="'''Lvl Up Chance:''' ", then=[
+    col.amount(field="level_up_scale", before="<br>'''Lvl Up Chance Scale:''' ", after="x per level")])
+
+
+class Gaming(Subject):
+    """Gaming's Superbits and Palette boards, mutations, shell ranks, Fertilizer,
+    Bog Log, snails and the Palette's instructions."""
+
+    # One page of Superbits (page=) as the screen lays it out, six to a row.
+    superbits = Board(
+        "superbit_rows", key="index", row="row", column="column", id="superbits", caption="Superbits",
+        filters=("page",),
+        body=[col.plain(field="title", bold=True), col.plain(field="text", italic=True), col.bits(field="cost")],
     )
+    # The Palette: rows of 7 and 8 (a row of 7 half a colour over), each colour in
+    # its own colour. Typed a level, the colour's bonus and its chance to level up.
+    palette = Board(
+        "palette_rows", key="index", row="row", column="column", half="half", style="style", id="palette",
+        caption="Palette",
+        body=[col.level_group(field="box", least=0, digits=5, body=[
+            col.plain(field="name", before="<br>'''", after="'''"),
+            col.text(field="effect", before="<br>''", after="''", bold_fills=True, fill={
+                "{": col.per_level(field="curve"), "#": col.per_level(field="curve"),
+                "}": col.per_level(field="curve", form="multi")}),
+            col.chance(field="unlock", before="<br><small>'''Unlock Chance:''' ", after="<br>", then=[
+                col.costs(formula="level_up_formula", prefix="1 in ", lines=[["Lvl Up Chance", "next"]],
+                          note="Before Palette Luck.", today=CHANCES, after="</small>")]),
+        ])],
+    )
+    # Every mutation's effect; the plant's name is the wiki's, a note's plant=.
+    mutations = Table(
+        "mutation_rows", key="plant", caption="Mutations", form="table",
+        columns=[
+            col.picture("Mutation/<br/>Plant Name", file="Gaming Plant {plant}.gif", id="name", after="<br/>",
+                        then=[col.plain(noted=Noted("plant"))]),
+            col.plain("Effect", "text", id="effect"),
+        ],
+    )
+    # The Elegant Seashell's ranks, by the picture the screen draws them with;
+    # each one higher than the game stores it, as the screen shows it. Counts in
+    # full; the last picture holds a box for any rank past the table.
+    shellRanks = Table(
+        "shell_rows", key="picture", caption="Total Plants Evolved Requirement For Rank Up", form="table",
+        collapsible=True, per_row=3, head=False, notes=False,
+        columns=[
+            col.picture(None, file="Elegant Seashell Tier {tier}.png", id="rank", align="center",
+                        then=[col.plain(field="label", before="<br>")]),
+            col.plain(None, "need", then=[col.at_level(field="box", before="\n")]),
+        ],
+    )
+    # The three Fertilizer upgrades: typed a level, the effect at it, the cost of
+    # the next level, what reaching it spent, from the bot's formulas.
+    fertilizer = Table(
+        "fertilizer_rows", key="name", caption="Fertilizer Upgrades", max_level="max_level",
+        columns=[
+            col.picture("Image", file="Gaming Fertilizer {number}.png", id="picture", role="image"),
+            col.plain("Upgrade", "name"),
+            col.plain("Effect", "effect_text", id="effect", then=[
+                col.costs(formula="effect_formula", lines=[["At This Level", "next"]], format=Field("effect_format"),
+                          unit=Field("effect_unit"))]),
+            col.costs("Cost", formula="cost_formula", max="max_level", format="bits", id="cost",
+                      today=col.bits(field="first_cost", before="'''Level 0:''' "),
+                      then=[col.plain(field="server_note")]),
+            col.note("Notes"),
+        ],
+    )
+    bogLog = Table(
+        "bog_rows", key="guess", caption="Time Forward For Guesses", form="table", collapsible=True, notes=False,
+        columns=[
+            col.number("Guess #", "guess", format="%d"),
+            col.amount("Time", "hours", id="time", after=Field("hours_unit")),
+            col.chance("Chance", "safe", id="chance"),
+        ],
+    )
+    snails = Table(
+        "snail_rows", key="rank", caption="Snail Titles", form="table", collapsible=True, head=False, notes=False,
+        columns=[col.plain(None, "title")],
+    )
+    paletteTips = Table(
+        "tip_rows", key="number", caption="Palette Instructions", form="table", collapsible=True, head=False,
+        style="width:100%",
+        columns=[col.plain(None, "tip")],
+    )
+
+    def call_for(self, function: str, args: str, page: str | None = None) -> tuple[str, str]:
+        """A Superbits page's board is named by its page (``superbits-1``), as its anchor."""
+        found = re.search(r"\|page=(\d+)", args)
+        if function == "superbits":
+            return function, f"{args}|id=superbits-{found.group(1) if found else 0}" + ("" if found else "|page=0")
+        return function, args
+
+    def superbit_rows(self) -> list[dict[str, Any]]:
+        return [{"index": one["index"], "page": one["page"], "row": one["row"], "column": one["column"],
+                 "title": _title(one["name"]), "text": _said(one["text"]), "cost": one["cost"]}
+                for one in superbits(self.source)]
+
+    def palette_rows(self) -> list[dict[str, Any]]:
+        return [{"index": one["index"], "row": one["row"], "column": one["column"], "half": not one["shifted"],
+                 "style": f" background-color: rgba({one['rgb'][0]}, {one['rgb'][1]}, {one['rgb'][2]}, 0.5);",
+                 "box": f"palette{one['index']}", "name": one["name"], "effect": one["effect"].replace("₣", " Bits"),
+                 "curve": one["curve"], "level_up_formula": one["levelUpFormula"], "unlock": one["unlock"],
+                 "level_up": one["levelUp"], "level_up_scale": one["levelUpScale"]}
+                for one in palette(self.source)]
+
+    def mutation_rows(self) -> list[dict[str, Any]]:
+        return [{"plant": one.index + 1, "text": _said(str(one.description))}
+                for one in self.source.repo(GamingMutationRepo).as_list]
+
+    def shell_rows(self) -> list[dict[str, Any]]:
+        ranks = list(self.source.repo(GamingSeashellRankFacts).as_list)
+        formula = shell_rank_formula(self.source)
+        groups: dict[int, list[Any]] = {}
+        for one in ranks:
+            if one.picture is not None:
+                groups.setdefault(one.picture, []).append(one)
+        before, previous = {}, 0
+        for one in ranks:
+            before[one.rank] = previous
+            previous = one.evolutions_required
+        last = max(groups) if groups else -1
+        out = []
+        for picture, group in groups.items():
+            first, final = group[0].rank + 1, group[-1].rank + 1
+            if picture == last:
+                label = f"Ranks {first}+"
+            elif first == final:
+                label = f"Rank {first}"
+            else:
+                label = f"Ranks {first} ~ {final}"
+            lines = []
+            for one in group:
+                total = f"{int(one.evolutions_required):,}"
+                up = f"{int(one.evolutions_required - before.get(one.rank, 0)):,}"
+                if len(group) == 1:
+                    lines.append(f"'''Total:''' {total}<br>'''To Rank Up:''' {up}")
+                else:
+                    lines.append(f"* '''Total For Rank {one.rank + 1}:''' {total}<br>'''To Rank Up:''' {up}")
+            box = None
+            if picture == last and formula:
+                earlier = re.sub(r"(?<![A-Za-z0-9_])L(?![A-Za-z0-9_])", "(L - 1)", formula)
+                box = {"name": "shellRank", "label": "Rank", "least": final + 1,
+                       "outputs": [["Total", formula, "full"], ["To Rank Up", f"{formula} - {earlier}", "full"]]}
+            out.append({"picture": picture, "tier": picture + 1, "label": f"'''{label}'''",
+                        "need": ("\n" if len(group) > 1 else "") + "\n".join(lines), "box": box})
+        return out
+
+    def fertilizer_rows(self) -> list[dict[str, Any]]:
+        upgrades, server = fertilizer(self.source)
+        out = []
+        for one in upgrades:
+            bits = one["effectUnit"] == "bits"
+            note = None
+            if one["index"] == 0 and server:
+                year, month, day = (int(part) for part in str(server["taken"])[:10].split("-"))
+                note = (f"<br><small>Priced with the game server's {server['name']} of {int(server['value'])}, read "
+                        f"{day} {MONTHS[month - 1]} {year}; the developer can change it without a patch.</small>")
+            out.append({"name": one["name"], "number": one["index"] + 1, "max_level": one["maxLevel"],
+                        "effect_text": _said(one["text"].replace("{", one["effectFill"])),
+                        "effect_formula": one["effectFormula"], "effect_format": "bits" if bits else "full",
+                        "effect_unit": None if bits else f" {one['effectUnit']}", "cost_formula": one["costFormula"],
+                        "first_cost": one["firstCost"], "server_note": note})
+        return out
+
+    def bog_rows(self) -> list[dict[str, Any]]:
+        return [{"guess": one.guess, "hours": one.hours_won, "hours_unit": " Hour" if one.hours_won == 1 else " Hours",
+                 "safe": 1 - one.death_cards / BOG_LOG_CARDS}
+                for one in self.source.repo(BogLogGuessRepo).as_list]
+
+    def snail_rows(self) -> list[dict[str, Any]]:
+        return [{"rank": at, "title": f"{_title(str(one.name))} Snail"}
+                for at, one in enumerate(self.source.repo(GamingSnailRankFacts).as_list)]
+
+    def tip_rows(self) -> list[dict[str, Any]]:
+        return [{"number": at, "tip": _said(str(one.text))}
+                for at, one in enumerate(self.source.repo(GamingPaletteTipRepo).as_list, start=1)]

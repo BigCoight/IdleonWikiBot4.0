@@ -1365,7 +1365,18 @@ function KINDS.level_group(value, part, row)
         if drawn and drawn ~= '' then body[#body + 1] = drawn end
     end
     return p.levelGroup({ name = value, maxLevel = option(part.max, row), minLevel = part.least,
-        body = table.concat(body) })
+        digits = part.digits, body = table.concat(body) })
+end
+
+-- A box computing each output at a typed level (p.atLevel), inside a cell: the
+-- value its name, label, least level and outputs ({label, formula, format}).
+function KINDS.at_level(value, part, row)
+    if type(value) ~= 'table' then return nil end
+    local outputs = {}
+    for _, one in ipairs(value.outputs or {}) do
+        outputs[#outputs + 1] = { label = one[1], formula = one[2], format = one[3] }
+    end
+    return p.atLevel({ name = value.name, label = value.label, min = value.least, outputs = outputs })
 end
 
 function KINDS.costs(_, part, row)
