@@ -158,7 +158,12 @@ class _Printer:
         self.node(condition, 2)
         self.write(" ? ")
         self.node(consequence, 1)
-        self.write(" : ")
+        # Drawn, a chain puts each arm on a line of its own, as a reader lists
+        # the bands; the canonical text stays one line, which a refusal quotes.
+        if self.source_order and alternative.kind == "ternary":
+            self.write("\n" + INDENT * (self.depth + 1) + ": ")
+        else:
+            self.write(" : ")
         self.node(alternative, 0)
 
     def _seq(self, node: Canon) -> None:

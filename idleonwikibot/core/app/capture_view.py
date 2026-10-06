@@ -290,6 +290,7 @@ def save_payload(archive: Archive, payload: dict[str, Any], root: Path) -> dict[
         record=offer.record,
         matched=offer.matched,
         branch=body.branch if offer.kind == "chain" and offer.anchor is None else None,
+        holds=offer.holds,
         label=label,
     )
     try:

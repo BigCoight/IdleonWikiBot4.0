@@ -128,6 +128,7 @@ function draw() {
       ${o.anchors.length ? `<p>anchor <select data-k="${k}" class="anchor">${o.anchors.map(([a, n]) =>
         `<option value="${esc(a)}" ${a === o.anchor ? "selected" : ""}>"${esc(a)}" (${n} in the bundle)</option>`).join("")}</select></p>`
         : `<p class="dim">No anchor: declared on the rule's own branch.</p>`}
+      ${o.holds ? `<p class="dim">The chain is the one giving "${esc(o.holds)}" in the function holding the anchor: that string alone is in several chains.</p>` : ""}
       ${o.pieces.map(p => `<pre class="rule">${esc(p)}</pre>`).join("")}
       ${o.kind === "pieces" ? `<table><tr><th>hole</th><th>code</th><th>name</th><th>type</th><th>low</th><th>high</th></tr>
         ${o.holes.map((h, i) => holeRow(o, h, i)).join("")}</table>

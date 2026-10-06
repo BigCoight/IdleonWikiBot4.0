@@ -168,3 +168,22 @@ def test_a_shaped_fact_can_be_a_key() -> None:
     # The published repositories are cached by their fact; a shape holding a
     # dict of holes must still hash, as a reader function does.
     assert {TINY_COG_ROLL: 1}[TINY_COG_ROLL] == 1
+
+
+def test_a_chain_in_two_places_is_told_apart_by_the_code_around_it() -> None:
+    # The Birthday gift's bands give strings other chains give too; the chain
+    # is the one in the function that tests "Gift". Its arms assign, and the
+    # value is what each assigns.
+    raw = (
+        b'function other(){x=4>N?"ResetFrag":"Timecandy1"}'
+        b'function ani(){if("Gift"==this._Ani)c.runLater(450,function(){'
+        b'4>a.engine.getGameAttribute("DummyNumber")?a.engine.gameAttributes.h.DummyText="ResetFrag"'
+        b':a.engine.gameAttributes.h.DummyText="PremiumGem"})}'
+    )
+    root = parse(raw).root_node
+    with pytest.raises(FactNotFound, match="sits in 2 threshold chains"):
+        Chain(anchor=Literal("ResetFrag"))(root, raw)
+    assert Chain(anchor=Literal("Gift"), holds="ResetFrag")(root, raw)["steps"] == [
+        {"below": 4.0, "value": "ResetFrag"},
+        {"below": None, "value": "PremiumGem"},
+    ]

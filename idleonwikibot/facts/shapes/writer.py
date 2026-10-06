@@ -51,6 +51,8 @@ class Capture:
     matched: list[str]
     #: ``(block, key)`` for a chain declared on a rule's branch.
     branch: tuple[str, str] | None = None
+    #: For a chain anchored on its surroundings: a string one of its arms gives.
+    holds: str | None = None
     label: str = ""
 
 
@@ -185,7 +187,8 @@ def _chain_source(capture: Capture) -> str:
         where, read = f"Branch({json.dumps(capture.branch[0])}, {json.dumps(capture.branch[1])})", "Chain()"
         imports = "from idleonwikibot.core.extract.facts import Branch, Fact\n"
     else:
-        where, read = "WHOLE_FILE", f"Chain(anchor=Literal({json.dumps(capture.anchor)}))"
+        holds = f", holds={json.dumps(capture.holds)}" if capture.holds else ""
+        where, read = "WHOLE_FILE", f"Chain(anchor=Literal({json.dumps(capture.anchor)}){holds})"
         imports = (
             "from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact\n"
             "from idleonwikibot.facts.shapes.anchors import Literal\n"

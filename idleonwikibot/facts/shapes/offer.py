@@ -32,7 +32,7 @@ from tree_sitter import Node
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.logic.canonical import Canon
 from idleonwikibot.core.logic.canonical_render import canonical_text
-from idleonwikibot.facts.shapes.anchors import Literal, scopes
+from idleonwikibot.facts.shapes.anchors import Literal, scope_of, scopes
 from idleonwikibot.facts.shapes.chain import Chain, chain_around
 from idleonwikibot.facts.shapes.holes import Chance, HoleType, Int, Number, Text, Words
 from idleonwikibot.facts.shapes.pattern import PatternError
@@ -40,6 +40,9 @@ from idleonwikibot.facts.shapes.pieces import Pieces
 
 #: Literals left written by default: an argument, not a value.
 WRITTEN = frozenset({0.0, 1.0})
+
+#: How many anchors a chain offer tries before refusing.
+TRIED = 12
 
 #: The engine's own functions, which name nothing about a value.
 MATH = frozenset({"floor", "ceil", "round", "min", "max", "pow", "abs", "log", "sqrt"})
@@ -92,6 +95,8 @@ class Offer:
     holes: list[HoleOffer] = field(default_factory=list)
     record: Any = None
     refused: str | None = None
+    #: For a chain anchored on its surroundings: the string one of its arms gives.
+    holds: str | None = None
     #: The code each piece matched, as the bundle writes it: the saved test's
     #: source.
     matched: list[str] = field(default_factory=list)
@@ -208,16 +213,48 @@ def chain_offer(selected: Canon, body: Canon, where: Where, source: bytes) -> Of
         return None
     whole = (chain.start, chain.end) == (body.start, body.end) and where.branch is not None
     anchors = [] if whole else anchors_for([chain], body, source)
-    anchor = anchors[0][0] if anchors else None
-    offer = Offer("chain", anchor, anchors, [canonical_text(chain)], matched=[_code(source, chain)])
-    try:
-        if anchor is not None:
-            offer.record = Chain(anchor=Literal(anchor))(where.root, source)
-        else:
+    offer = Offer("chain", None, anchors, [canonical_text(chain)], matched=[_code(source, chain)])
+    if not anchors:
+        try:
             offer.record = Chain()(where.body, source)
-    except FactNotFound as error:
-        offer.refused = str(error)
+        except FactNotFound as error:
+            offer.refused = str(error)
+        return offer
+    # The rarest string may sit in another chain too; the first that names
+    # this chain alone is the anchor. Where none does, a string of the code
+    # around the chain sets the scope and the chain's rarest string picks it.
+    tries: list[tuple[Literal, str | None]] = [(Literal(one), None) for one, _count in anchors[:TRIED]]
+    tries += [(Literal(one), anchors[0][0]) for one, _count in _around(where, source)[:TRIED]]
+    for scope, holds in tries:
+        try:
+            offer.record = Chain(anchor=scope, holds=holds)(where.root, source)
+        except FactNotFound as error:
+            offer.refused = offer.refused or str(error)
+            continue
+        offer.anchor, offer.holds, offer.refused = scope.value, holds, None
+        break
     return offer
+
+
+def _around(where: Where, source: bytes) -> list[tuple[str, int]]:
+    """The strings of the function around the body, rarest first: the context
+    that tells a chain apart from its copies elsewhere."""
+    outer = scope_of(where.body.parent, where.root) if where.body.parent is not None else where.body
+    found: dict[str, int] = {}
+    at = source.find(b'"', outer.start_byte, outer.end_byte)
+    while at != -1:
+        node = outer.descendant_for_byte_range(at, at + 1)
+        while node is not None and node.start_byte == at and node.type != "string":
+            node = node.parent
+        if node is not None and node.type == "string" and node.start_byte == at:
+            raw = source[node.start_byte : node.end_byte]
+            value = raw[1:-1].decode("utf-8", "replace")
+            if value and not (where.body.start_byte <= at < where.body.end_byte):
+                found[value] = source.count(raw)
+            at = source.find(b'"', node.end_byte, outer.end_byte)
+            continue
+        at = source.find(b'"', at + 1, outer.end_byte)
+    return sorted(found.items(), key=lambda item: (item[1], item[0]))
 
 
 @dataclass(frozen=True)

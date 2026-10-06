@@ -16,6 +16,7 @@ number; a chain that tests two terms refuses, naming them.
 
 from __future__ import annotations
 
+import json
 import math
 from collections import Counter
 from collections.abc import Callable
@@ -30,7 +31,6 @@ from idleonwikibot.core.extract.facts import FactNotFound, Record
 from idleonwikibot.core.logic.canonical import Canon, number_value, text
 from idleonwikibot.core.logic.run_rule import RuleRefused, RuleRunner, term_name
 from idleonwikibot.facts.shapes.anchors import Anchor, Literal, scopes
-from idleonwikibot.facts.shapes.pieces import read_piece
 
 #: The comparisons a step is written with, after canonical order faced them.
 STEPS = frozenset({">", ">="})
@@ -69,14 +69,16 @@ def _default_record(chain: ChainRead) -> Record:
 class Chain:
     """A threshold chain, run over its input. Compared and hashed as itself.
 
-    The chain is, in order of preference: the ``$chain`` hole of the one match
-    of ``piece`` near ``anchor``; the chain around ``anchor`` (a string one of
-    its arms gives, say), which must be one chain; or, with neither, the node
-    the fact is pointed at.
+    With ``holds``, the chain is the one around that string -- a value one of
+    its arms gives -- inside the scopes of ``anchor``: the Birthday gift's
+    chain is the one giving ``"ResetFrag"`` in the function that tests
+    ``"Gift"``, while ``"ResetFrag"`` alone is in two chains. With an anchor
+    alone, the chain around the anchor. With neither, the node the fact is
+    pointed at.
     """
 
     anchor: Anchor | None = None
-    piece: str | None = None
+    holds: str | None = None
     #: The record from the run; None is ``{"reads", "steps"}``.
     record: Callable[[ChainRead], Record] = field(default=_default_record)
 
@@ -84,36 +86,30 @@ class Chain:
         trees = scopes(node, source, self.anchor)
         if not trees:
             raise FactNotFound(f"{self.anchor} is not in this build")
-        if self.piece is not None:
-            chain = _hole_node(self.piece, trees)
-        elif self.anchor is not None:
-            chain = _anchored(self.anchor, trees)
+        if self.holds is not None:
+            chain = chain_holding(self.holds, trees)
+        elif isinstance(self.anchor, Literal):
+            chain = chain_holding(self.anchor.value, trees)
         else:
             chain = trees[0]
         return self.record(run_chain(chain, node, source))
 
 
-class _Whole:
-    """The ``$chain`` hole's type: any code, kept as its node."""
+def chain_holding(value: str, trees: list[Canon]) -> Canon:
+    """The one chain in ``trees`` around the string ``value``.
 
-    def read(self, node: Canon) -> Canon:
-        return node
-
-    def describe(self) -> str:
-        return "the chain"
-
-
-def _anchored(anchor: Anchor, trees: list[Canon]) -> Canon:
-    """The one chain around the anchor's occurrences."""
+    Raises:
+        FactNotFound: If the string sits in no chain, or in two.
+    """
     found: dict[tuple[int, int], Canon] = {}
     for tree in trees:
         for node in tree.walk():
-            if node.kind == "str" and isinstance(anchor, Literal) and node.value == anchor.value:
+            if node.kind == "str" and node.value == value:
                 chain = chain_around(tree, node.start, node.end)
                 if chain is not None:
                     found[(chain.start, chain.end)] = chain
     if len(found) != 1:
-        raise FactNotFound(f"{anchor} sits in {len(found)} threshold chains, not one")
+        raise FactNotFound(f"{json.dumps(value)} sits in {len(found)} threshold chains, not one")
     return next(iter(found.values()))
 
 
@@ -136,13 +132,6 @@ def chain_around(tree: Canon, start: int, end: int) -> Canon | None:
     while at > 0 and path[at - 1].kind == "ternary" and path[at] is not path[at - 1].children[0]:
         at -= 1
     return path[at]
-
-
-def _hole_node(piece: str, trees: list[Canon]) -> Canon:
-    found = read_piece(piece, {"chain": _Whole()}, trees)
-    chain = found.values["chain"]
-    assert isinstance(chain, Canon)
-    return chain
 
 
 def run_chain(chain: Canon, within: Node, source: bytes) -> ChainRead:
