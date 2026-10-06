@@ -6,9 +6,6 @@
 - **Bonuses**: what a stack of 10,000, 100,000 and 1 million adds, from the
   game's ``GoldFoodBonuses`` with no golden food multiplier; a percentage where
   the food's text writes one.
-
-The keys the unconverted ``Module:Beanstalk`` reads (``foods``) are published
-beside the declared tables until nothing reads them.
 """
 
 from __future__ import annotations
@@ -73,11 +70,3 @@ class Beanstalk(Subject):
     def range_join(self, one: Any) -> str:
         """Between the range's ends: the unit after the first, then an arrow."""
         return self.unit(one) + " → "
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:Beanstalk`` reads until its tables are drawn from ``_tables``."""
-        return {"foods": [
-            {"food": self.food(one), "effect": self.effect(one), "percent": AMOUNT + "%" in one.effect,
-             "stacks": one.stacks, "bonuses": one.bonuses}
-            for one in self.source.repo(BeanstalkFoodRepo).as_list
-        ]}

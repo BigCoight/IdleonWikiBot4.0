@@ -5,9 +5,6 @@
 - **Shimmer challenges** (`ShimmerChallengeRepo`): each challenge, the score
   that earns the shimmers it starts at, and the score that earns the most;
   the headings name the shimmers each earns.
-
-The keys the unconverted ``Module:Islands`` reads (``islands``, ``shimmer``)
-are published beside the declared tables until nothing reads them.
 """
 
 from __future__ import annotations
@@ -63,16 +60,3 @@ class Islands(Subject):
 
     def island(self, one: Any) -> str:
         return island(one)
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:Islands`` reads until its tables are drawn from ``_tables``."""
-        return {
-            "islands": [{"name": island(one), "costs": list(one.costs)}
-                        for one in self.source.repo(IslandExpeditionRepo).as_list],
-            "shimmer": [
-                {"challenge": str(one.challenge).replace("_", " "), "threshold": one.threshold,
-                 "shimmers": one.shimmers_at_threshold, "most": one.most_shimmers,
-                 "scoreForMost": one.score_for_most}
-                for one in self.source.repo(ShimmerChallengeRepo).as_list
-            ],
-        }

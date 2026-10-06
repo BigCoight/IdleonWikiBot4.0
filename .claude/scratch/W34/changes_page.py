@@ -1,4 +1,8 @@
-"""Read-only: the Changes page for the declared-tables sandbox pass, written to Changes.wiki.
+"""Read-only: the Changes page for a sandbox pass, written to Changes.wiki.
+
+    python .claude/scratch/W34/changes_page.py [Subject ...]
+
+Without subjects, every declared one.
 
 One table per page: each changed line, removed text red, its replacement green,
 the lines around it grey. Modules are diffed against their live text; the
@@ -51,22 +55,25 @@ def code_diff(live: str, draft: str) -> list[tuple[str, str]]:
     return rows
 
 
+wanted = [one for one in data_pages.declared() if not sys.argv[1:] or one.__name__ in sys.argv[1:]]
+sandboxes = ", ".join(f"[[User:BigCoight/sandbox/{one.wiki_name()}]]" for one in wanted)
 lines = [
     "Every change the declared tables make, page by page. Removed text is red, its replacement "
-    "green, the lines around it grey. The pages are drawn on [[User:BigCoight/sandbox/Divinity]], "
-    "[[User:BigCoight/sandbox/Research]] and [[User:BigCoight/sandbox/ZenithMarket]] through "
-    "[[Module:GameTable/sandbox]]; each table there renders byte for byte as the article's does today.",
+    f"green, the lines around it grey. The tables are drawn on {sandboxes} through "
+    "[[Module:GameTable/sandbox]]; each renders byte for byte as the article's does today.",
     "",
 ]
 for title, local in (("Module:GameTable", "wiki/Module_GameTable.lua"), ("Module:TableNotes", "wiki/Module_TableNotes.lua")):
     rev = w.revisions([title])[title]
+    if rev.text.strip() == Path(local).read_text(encoding="utf-8").strip():
+        continue
     rows = code_diff(rev.text, Path(local).read_text(encoding="utf-8"))
     changed = sum(1 for kind, _ in rows if kind != " ")
     lines += table(f"{title} (rev {rev.revid})", rows, f"{changed} lines changed; drafted at {title}/sandbox.")
 
 source = Source.for_version(Version("1.22", Path("generated/sections")))
 calls = json.load(open(HERE / "live.json", encoding="utf-8"))["invokes"]
-for subject in data_pages.declared():
+for subject in wanted:
     page = subject(source, "1.22").page()
     live = json.loads(w.read(page.title))
     new = json.loads(page.text)
@@ -77,7 +84,7 @@ for subject in data_pages.declared():
     rows = []
     for key, found in calls.items():
         module, function = key.split("|", 1)
-        if module != subject.wiki_name():
+        if module.replace(" ", "") != subject.wiki_name():
             continue
         for article, args in found:
             rows.append(("-", f"{article}: {{{{#invoke:{module}|{function}{args}}}}}"))

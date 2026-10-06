@@ -220,10 +220,6 @@ class Obols(Subject):
             out.append({"stat": row["stat"], "shapes": reroll["shapes"], "chances": chances, "tiers": tiers})
         return out
 
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:Obols`` reads until its tables are drawn from ``_tables``."""
-        return {"slots": obol_slots(self.source), "tiers": self.tiers(), "reroll": obol_reroll(self.source)}
-
 
 def _widest(rows: Any) -> int:
     return max((len(one["slots"]) for one in rows), default=0)

@@ -10,10 +10,6 @@
   nightmare font; the tables split them there.
 - **The bar** (`EquinoxBarRepo`): what the Equinox bar takes to fill, by the
   upgrade levels bought, from the game's ``BarFillReq``.
-
-The keys the unconverted ``Module:Equinox`` reads (``upgrades``,
-``challenges``, ``bar``) are published beside the declared tables until
-nothing reads them.
 """
 
 from __future__ import annotations
@@ -22,19 +18,12 @@ from typing import Any
 
 from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.equinox.equinox_bar_repo import EquinoxBarRepo
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
 from idleonwikibot.repos.equinox.equinox_upgrade_repo import EquinoxUpgradeRepo
 
 #: The first challenge the game draws as a nightmare, counted from 1.
 NIGHTMARES = 37
-
-
-def said(text: object) -> str:
-    """The game's text with its underscores made spaces."""
-    raw = text.raw if isinstance(text, GameText) else str(text)
-    return raw.replace("_", " ")
 
 
 class Equinox(Subject):
@@ -86,21 +75,3 @@ class Equinox(Subject):
 
     def nightmare_challenges(self) -> list[dict[str, Any]]:
         return [one for one in self.challenges() if one["number"] >= NIGHTMARES]
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:Equinox`` reads until its tables are drawn from ``_tables``."""
-        return {
-            "upgrades": [
-                {"name": said(one.name), "text": said(one.upgrade), "maxLevel": one.max_level,
-                 "perLevel": one.bonus_per_level}
-                for one in self.source.repo(EquinoxUpgradeRepo).as_list
-            ],
-            "challenges": [
-                {"text": said(one.challenge), "reward": said(one.reward)}
-                for one in self.source.repo(EquinoxChallengeRepo).as_list
-            ],
-            "bar": [
-                {"upgrades": one.upgrade_levels, "fill": one.fill_required}
-                for one in self.source.repo(EquinoxBarRepo).as_list
-            ],
-        }
