@@ -14,9 +14,9 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.tesseract_rules import read_tesseract_rules
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import grimoire, tesseract
+from idleonwikibot.facts.misc.tesseract_rules import read_tesseract_rules
 from idleonwikibot.repos.version import Version
 
 AT = 'm._customBlock_ArcaneType("ArcaneUpgBonus"'

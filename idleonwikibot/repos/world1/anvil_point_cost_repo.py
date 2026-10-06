@@ -22,7 +22,7 @@ class AnvilPointCostRepo(Repository[AnvilPointCost]):
     """`_customblocks.anvil_point_costs`, one row per step, keyed by position.
 
     The chain is read off the game's code by the extract stage
-    (``core.extract.anvil_points``); a step's range starts where the one before
+    (``facts.world1.anvil_points``); a step's range starts where the one before
     it stops. ``anvil_rules`` gives each step's total and the last step's end.
     """
 

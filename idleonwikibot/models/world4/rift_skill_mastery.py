@@ -10,7 +10,7 @@ class RiftSkillMastery(Model):
     """What a skill's Mastery grants at one total level.
 
     Read off the Rift's own lists and drawing by the extract stage
-    (``core.extract.skill_mastery``): :attr:`bonus` is the text the Rift draws
+    (``facts.world4.skill_mastery``): :attr:`bonus` is the text the Rift draws
     for that skill and line, with the skill's word, its line-1 replacement and
     its card line already applied as the drawing applies them.
     """

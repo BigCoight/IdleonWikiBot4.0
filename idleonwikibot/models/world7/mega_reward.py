@@ -11,7 +11,7 @@ class MegaReward(Model):
 
     Orion's *The Great Mega Reset* gives a Megafeather and Poppy's *Greatest
     Catch* a Megafish, one per reset, in the order of the screen's names list
-    (``core.extract.mega_rewards``). The last one repeats: its description's
+    (``facts.world7.mega_rewards``). The last one repeats: its description's
     ``{`` is ``repeat_first`` when first given and ``repeat_step`` more for each
     reset after.
     """

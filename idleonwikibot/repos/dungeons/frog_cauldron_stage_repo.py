@@ -19,7 +19,7 @@ class FrogCauldronStageRepo(Repository[FrogCauldronStage]):
     """``_customblocks.frog_cauldron``'s stages, keyed by the stage.
 
     A stage's counts are the ones the dungeon sets in the slots the cauldron's
-    summons spend at that stage; see :mod:`core.extract.frog_cauldron`.
+    summons spend at that stage; see :mod:`facts.dungeons.frog_cauldron`.
     """
 
     sections = (FACTS,)

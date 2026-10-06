@@ -18,7 +18,7 @@ class CompanionLegacyOddsRepo(Repository[CompanionLegacyOdds]):
 
     The weights sit on the companion screen's own actor and the multipliers in
     a dispatch branch, so neither is a shipped table and
-    `core.extract.companion_legacy_odds` reads both off the syntax tree.
+    `facts.misc.companion_legacy_odds` reads both off the syntax tree.
 
     A build extracted before that pass existed holds nothing here rather than
     raising, the same as the other odds: **a banner with no odds is a truthful

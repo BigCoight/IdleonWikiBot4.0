@@ -16,7 +16,7 @@ class FarmingCropRepo(Repository[FarmingCrop]):
 
     A seed grows the crops from its first id to its last. For each, the fact
     says how the game computes its chance to evolve, its growing time and its
-    EXP (see :mod:`core.extract.crop_rules`); **the base chance is one value for
+    EXP (see :mod:`facts.world6.crop_rules`); **the base chance is one value for
     every seed**, read where the fact says the game reads it
     (``SeedInfo[0][5]`` on 1.22), not the seed's own column 5.
 

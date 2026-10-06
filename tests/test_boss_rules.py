@@ -12,7 +12,8 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.core.extract.boss_rules import (
+from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.facts.enemy.boss_rules import (
     _emperor_hit,
     _fights,
     _kills,
@@ -20,7 +21,6 @@ from idleonwikibot.core.extract.boss_rules import (
     _round_ends,
     _spawns,
 )
-from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.models.enemy.boss_rules import BossHealth, MeritGate, WorldBossSpawn
 from idleonwikibot.repos.enemy.boss_rules_repo import BossRulesRepo
 from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo

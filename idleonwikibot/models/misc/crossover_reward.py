@@ -22,7 +22,7 @@ class CrossoverDrop(Model):
 class CrossoverReward(Model):
     """What one tier of the Idle Skilling Crossover code hands out.
 
-    Read off the reward branch (``core.extract.crossover_rewards``): each tier's
+    Read off the reward branch (``facts.misc.crossover_rewards``): each tier's
     drops, the ``OptionsListAccount`` slots it raises (74, the arcade's balls)
     and those it sets (121 is set to the days until the next tier can be
     claimed, by the dialogue beside it).

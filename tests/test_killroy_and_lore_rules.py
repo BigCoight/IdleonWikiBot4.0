@@ -14,14 +14,14 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
-from idleonwikibot.core.extract.killroy_room_rules import read_killroy_room
-from idleonwikibot.core.extract.killroy_shop_rules import read_killroy_shop
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.lore_page_read import read_lore_page_read
 from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import killroy
 from idleonwikibot.core.wiki.subjects.spelunking.tables import spelunking_chapter_rows
+from idleonwikibot.facts.misc.killroy_room_rules import read_killroy_room
+from idleonwikibot.facts.misc.killroy_shop_rules import read_killroy_shop
+from idleonwikibot.facts.world7.spelunking.lore_page_read import read_lore_page_read
 from idleonwikibot.models.enums.bonus_reading import BonusReading
 from idleonwikibot.repos.misc.killroy_room_upgrade_repo import KillroyRoomUpgradeRepo
 from idleonwikibot.repos.misc.killroy_skull_shop_repo import KillroySkullShopRepo

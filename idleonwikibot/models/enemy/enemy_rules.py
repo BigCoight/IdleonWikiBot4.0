@@ -139,7 +139,7 @@ class CodeDrop(Model):
 
 
 class EnemyRules(Model):
-    """The five rules ``core.extract.enemy_rules`` reads."""
+    """The five rules ``facts.enemy.enemy_rules`` reads."""
 
     damage: DamageRule
     crystal: CrystalRule

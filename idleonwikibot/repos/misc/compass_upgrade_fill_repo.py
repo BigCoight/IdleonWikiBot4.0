@@ -28,7 +28,7 @@ class CompassUpgradeFillRepo(Repository[CompassUpgradeFill]):
     The bonus is the game's ``CompassBonus`` run at several levels of the
     upgrade, every other upgrade at 0, and fitted
     (:func:`models.common.level_curve.fit_level_curve`). A ``$`` expression from
-    the screen (``core.extract.compass_fills``) is run the same way; one that
+    the screen (``facts.misc.compass_fills``) is run the same way; one that
     reads anything else, or writes words, is the player's state.
     """
 

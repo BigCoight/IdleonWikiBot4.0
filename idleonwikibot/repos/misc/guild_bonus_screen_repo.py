@@ -14,7 +14,7 @@ class GuildBonusScreenRepo(Repository[GuildBonusScreen]):
     """One row per guild bonus, keyed by its place in the game's list.
 
     Read from ``_customblocks.guild_bonus_screen``
-    (`core.extract.guild_bonus_screen`): the second line of a cut text, and the
+    (`facts.misc.guild_bonus_screen`): the second line of a cut text, and the
     numbers the screen's ``}`` and ``]`` fills start from, set only on a bonus
     whose text has that mark.
     """

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.extract.event_minigames import TURN
+from idleonwikibot.facts.misc.event_minigames import TURN
 from idleonwikibot.models.misc.event_minigame_prize import EventMinigamePrize
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_facts import FACTS, code_fact

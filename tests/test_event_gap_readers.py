@@ -11,12 +11,12 @@ from collections.abc import Callable
 
 import pytest
 
-from idleonwikibot.core.extract.crossover_rewards import read_crossover_rewards
-from idleonwikibot.core.extract.daily_dig import read_daily_dig
-from idleonwikibot.core.extract.event_box_drop import read_event_box_drop
-from idleonwikibot.core.extract.event_minigames import read_event_screen
-from idleonwikibot.core.extract.item_uses import read_item_uses
 from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.facts.misc.crossover_rewards import read_crossover_rewards
+from idleonwikibot.facts.misc.daily_dig import read_daily_dig
+from idleonwikibot.facts.misc.event_box_drop import read_event_box_drop
+from idleonwikibot.facts.misc.event_minigames import read_event_screen
+from idleonwikibot.facts.misc.item_uses import read_item_uses
 from idleonwikibot.repos.misc.crossover_reward_repo import CrossoverRewardRepo
 from idleonwikibot.repos.misc.daily_dig_repo import DailyDigRepo
 from idleonwikibot.repos.misc.event_box_drop_repo import EventBoxDropRepo

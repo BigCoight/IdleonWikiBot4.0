@@ -11,7 +11,7 @@ class CookingRibbon(Model):
 
     ``base`` is ``RibbonBonus`` with none of its three extra terms; the others
     add the Emperor set's term, the Equinox dream's, both, and those two with
-    the Jelly Operator bonus too (see :mod:`core.extract.ribbon_rules`). Each
+    the Jelly Operator bonus too (see :mod:`facts.world4.ribbon_rules`). Each
     extra term is 0 until the rank reaches its step. ``rank_ones`` is the rank-1
     ribbons one of this rank merges from: two of a rank make one of the next.
     """

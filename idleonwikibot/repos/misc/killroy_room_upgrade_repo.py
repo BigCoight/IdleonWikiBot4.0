@@ -1,7 +1,7 @@
 """Killroy's room upgrades, run from the game's own code.
 
 The facts pass reads the end-of-run choice and every read of each upgrade's
-slot (``core.extract.killroy_room_rules``). This runs them: the runs an upgrade
+slot (``facts.misc.killroy_room_rules``). This runs them: the runs an upgrade
 needs from the unlock rule, and its numbers from its formula with each other
 term at the value ``overrides/tables/killroy_room_upgrades.toml`` states. The
 names and pictures come from that file too; **the game names none of the

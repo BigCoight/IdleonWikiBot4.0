@@ -13,9 +13,9 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.zenith_market_cost import read_zenith_market_cost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import zenith_market
+from idleonwikibot.facts.world7.zenith_market_cost import read_zenith_market_cost
 from idleonwikibot.models.world7.zenith_market_cost import ZenithMarketCost
 from idleonwikibot.repos.version import Version
 

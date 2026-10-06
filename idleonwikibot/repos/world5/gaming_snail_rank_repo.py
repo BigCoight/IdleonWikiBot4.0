@@ -13,7 +13,7 @@ class GamingSnailRankRepo(Repository[GamingSnailRank]):
     """``_customblocks.snail_ranks``, one row per snail level, keyed by the level.
 
     The names are the gaming screen's own list (see
-    :mod:`core.extract.snail_ranks`), indexed by ``GamingSprout[32][1]``, the
+    :mod:`facts.world5.snail_ranks`), indexed by ``GamingSprout[32][1]``, the
     snail's level; every level the list names is a row.
     """
 

@@ -8,11 +8,11 @@ from __future__ import annotations
 
 import pytest
 
-from idleonwikibot.core.extract.alchemy_rules import read_alchemy_rules
-from idleonwikibot.core.extract.alchemy_shop_rewards import read_shop_rewards
 from idleonwikibot.core.extract.facts import FactNotFound
-from idleonwikibot.core.extract.level_up_gift import read_level_up_gift
 from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.facts.world2.alchemy_rules import read_alchemy_rules
+from idleonwikibot.facts.world2.alchemy_shop_rewards import read_shop_rewards
+from idleonwikibot.facts.world2.level_up_gift import read_level_up_gift
 from idleonwikibot.models.world2.alchemy_rules import AlchemyShopReward
 
 N = 'a.engine.getGameAttribute("DNSM").h.CauldStatDN1'

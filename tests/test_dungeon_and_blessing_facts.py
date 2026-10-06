@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from idleonwikibot.core.extract.divinity_blessings import read_blessings_in
-from idleonwikibot.core.extract.dungeon_passive_caps import read_caps_in
 from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.facts.dungeons.dungeon_passive_caps import read_caps_in
+from idleonwikibot.facts.world5.divinity_blessings import read_blessings_in
 
 DUNG = 'c.asNumber(a.engine.getGameAttribute("DungUpg")[{row}][0|i])'
 

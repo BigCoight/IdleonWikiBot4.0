@@ -3,7 +3,7 @@
 #
 # The game names none of the six. Their names are drawn on their pictures, and
 # no string in the bundle holds them (checked on 1.22, 2026-10-02). So each is
-# named here by what its code does, read by `core.extract.killroy_room_rules`:
+# named here by what its code does, read by `facts.misc.killroy_room_rules`:
 # the slot it raises and the expression that reads it. The wiki's own names
 # ("+1 Second Timer" and the rest) are the wiki's, and live on its notes page.
 #

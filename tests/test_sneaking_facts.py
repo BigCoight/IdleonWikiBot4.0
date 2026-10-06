@@ -12,10 +12,10 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound, block_body
-from idleonwikibot.core.extract.jade_emporium_prices import read_emporium_prices
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.sneaking_mastery_loot import read_mastery_loot
-from idleonwikibot.core.extract.sneaking_mastery_scaling import read_mastery_scaling
+from idleonwikibot.facts.world6.jade_emporium_prices import read_emporium_prices
+from idleonwikibot.facts.world6.sneaking_mastery_loot import read_mastery_loot
+from idleonwikibot.facts.world6.sneaking_mastery_scaling import read_mastery_scaling
 from idleonwikibot.models.world6.sneaking_mastery_scaling import SneakingMasteryScaling
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world6.jade_emporium_order_repo import JadeEmporiumOrderRepo

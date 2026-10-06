@@ -13,9 +13,9 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.windwalker_rules import read_windwalker_rules
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import windwalker
+from idleonwikibot.facts.misc.windwalker_rules import read_windwalker_rules
 from idleonwikibot.repos.version import Version
 
 LISTS = 'a.engine.getGameAttribute("CustomLists").h.'

@@ -13,7 +13,7 @@ class CompanionOddsRepo(Repository[CompanionOdds]):
     """`_customblocks`, the facts the game keeps in its logic rather than a table.
 
     The odds are in no shipped table -- checked as fractions and as the
-    percentages the wiki prints -- so `core.extract.companion_odds` reads the
+    percentages the wiki prints -- so `facts.misc.companion_odds` reads the
     literals off the syntax tree and the extract stage writes them here as a
     named record.
 

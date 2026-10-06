@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import pytest
 
-from idleonwikibot.core.extract.anvil_points import read_anvil_costs
 from idleonwikibot.core.extract.code_literals import (
     behaviour_prototypes,
     place_of,
@@ -17,11 +16,12 @@ from idleonwikibot.core.extract.code_literals import (
     strings_equal_to,
     threshold_chain,
 )
-from idleonwikibot.core.extract.cog_areas import read_cog_areas
-from idleonwikibot.core.extract.coral_unlocks import read_coral_unlocks
-from idleonwikibot.core.extract.dialogue import read_dialogue
 from idleonwikibot.core.extract.facts import FactNotFound, block_body, remembering
 from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.facts.misc.dialogue import read_dialogue
+from idleonwikibot.facts.world1.anvil_points import read_anvil_costs
+from idleonwikibot.facts.world3.cog_areas import read_cog_areas
+from idleonwikibot.facts.world6.coral_unlocks import read_coral_unlocks
 
 
 def behaviour(name: str, variable: str, methods: str) -> str:

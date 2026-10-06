@@ -44,9 +44,6 @@ from typing import Any
 
 from idleonwikibot.core.extract.early_output import normalise
 from idleonwikibot.core.extract.errors import ExtractionError
-from idleonwikibot.core.extract.event_boxes import EVENT_BOXES
-from idleonwikibot.core.extract.event_minigames import EVENT_SCREEN
-from idleonwikibot.core.extract.event_state import EVENT_NAMES, EVENT_STATUS
 from idleonwikibot.core.extract.facts import read_facts
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.sections import Extractor
@@ -54,6 +51,9 @@ from idleonwikibot.core.store import event_prizes, event_shop, limited_specials
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.entry import VersionEntry
 from idleonwikibot.core.store.published import published
+from idleonwikibot.facts.misc.event_boxes import EVENT_BOXES
+from idleonwikibot.facts.misc.event_minigames import EVENT_SCREEN
+from idleonwikibot.facts.misc.event_state import EVENT_NAMES, EVENT_STATUS
 
 #: The folder under ``exported/``.
 FOLDER = "history"

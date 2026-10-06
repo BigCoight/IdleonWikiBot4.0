@@ -13,9 +13,9 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.posty_notes import read_posty_notes
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import research
+from idleonwikibot.facts.world7.posty_notes import read_posty_notes
 from idleonwikibot.repos.version import Version
 
 LEVEL = 'c.asNumber(a.engine.getGameAttribute("Lv0")[20])'

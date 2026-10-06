@@ -12,8 +12,8 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.mega_rewards import read_mega_rewards
-from idleonwikibot.core.extract.orion_poppy_bonuses import read_bonuses
+from idleonwikibot.facts.world7.mega_rewards import read_mega_rewards
+from idleonwikibot.facts.world7.orion_poppy_bonuses import read_bonuses
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world7.mega_reward_repo import MegaRewardRepo
 from idleonwikibot.repos.world7.orion_bonus_repo import OrionBonusRepo

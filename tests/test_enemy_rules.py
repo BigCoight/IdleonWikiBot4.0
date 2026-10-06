@@ -10,14 +10,14 @@ from collections.abc import Callable
 
 import pytest
 
-from idleonwikibot.core.extract.enemy_rules import (
+from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.facts.enemy.enemy_rules import (
     _code_drops,
     _crystal,
     _damage,
     _ninja_hats,
     _player_scaled,
 )
-from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.models.enemy.enemy_rules import DamageRule
 from idleonwikibot.repos.enemy.class_drops_repo import ClassDropsRepo
 from idleonwikibot.repos.enemy.enemy_rules_repo import EnemyRulesRepo

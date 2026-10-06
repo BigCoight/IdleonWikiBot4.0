@@ -22,7 +22,7 @@ class BreedingEggRarityRepo(Repository[BreedingEggRarity]):
     """One row per rarity, keyed by the rarity.
 
     Each column runs one term the facts pass cut out of a larger rule (see
-    :func:`core.extract.table_rules.read_egg_rules`); the terms around it are
+    :func:`facts.world7.table_rules.read_egg_rules`); the terms around it are
     the player's and are not in the table.
     """
 

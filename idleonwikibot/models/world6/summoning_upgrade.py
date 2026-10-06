@@ -28,7 +28,7 @@ class SummoningUpgrade(BonusCurved):
     bonus: DisplayText = column(11)
 
     #: Whether the board draws the bonus as a discount (``1 - 1/(1 + bonus/100)``),
-    #: from the game's code (``core.extract.summoning_discounts``); ``None`` where
+    #: from the game's code (``facts.world6.summoning_discounts``); ``None`` where
     #: the code was not read.
     discount: bool | None = None
 

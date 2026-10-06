@@ -6,8 +6,8 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from idleonwikibot.core.extract.event_boxes import read_event_boxes
 from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.facts.misc.event_boxes import read_event_boxes
 from idleonwikibot.repos.misc.event_box_repo import EventBoxRepo
 from idleonwikibot.repos.version import Version
 

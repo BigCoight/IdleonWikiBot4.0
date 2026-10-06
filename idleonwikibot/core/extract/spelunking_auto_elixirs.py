@@ -1,6 +1,6 @@
 """Which elixir Spelunking's Auto button uses when, read from the cave's code.
 
-One action of Auto (:mod:`core.extract.spelunking_auto_mode`) first walks the
+One action of Auto (:mod:`facts.world7.spelunking.spelunking_auto_mode`) first walks the
 five elixir slots in order and uses the first elixir whose rule holds. Each
 rule is an ``&&`` chain on the slot's elixir (``Spelunk[7][slot]``); a rule
 that waits on a flag is paired here with what raises the flag.

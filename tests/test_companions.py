@@ -112,7 +112,7 @@ class TestFactsHeldInLogic:
     def test_the_odds_are_a_named_record_not_a_bare_list(self) -> None:
         # Reading element two of an unlabelled list is how a build that changes
         # shape shifts an index instead of failing.
-        from idleonwikibot.core.extract.companion_odds import COMPANION_ODDS
+        from idleonwikibot.facts.misc.companion_odds import COMPANION_ODDS
         from idleonwikibot.repos.overrides import load  # noqa: F401
 
         assert COMPANION_ODDS.name == "companion_odds"
@@ -169,7 +169,7 @@ class TestAWeightedBanner:
     """Legacy, which the game prices per companion rather than per band."""
 
     # The game's own numbers, read off the syntax tree by
-    # `core.extract.companion_legacy_odds`. The weights are reciprocals: 350 is
+    # `facts.misc.companion_legacy_odds`. The weights are reciprocals: 350 is
     # "one in 350", and the screen divides.
     WEIGHTS = [350, 100, 40, 40, 9, 9, 9, 6.62, 6.62, 6.62, 6.62]
     MULTIPLIERS = [1, 1.25, 1.6, 2, 3]

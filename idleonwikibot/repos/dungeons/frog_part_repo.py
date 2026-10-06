@@ -12,7 +12,7 @@ FACT = "frog_cauldron"
 class FrogPartRepo(Repository[FrogPart]):
     """``_customblocks.frog_cauldron``'s parts, keyed by the part's item id.
 
-    See :mod:`core.extract.frog_cauldron` for where each column is read.
+    See :mod:`facts.dungeons.frog_cauldron` for where each column is read.
     """
 
     sections = (FACTS,)

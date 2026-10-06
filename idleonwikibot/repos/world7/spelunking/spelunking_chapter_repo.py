@@ -35,7 +35,7 @@ class SpelunkingChapterRepo(Repository[SpelunkingChapter]):
     under the name of the one before it.
 
     **A read raises one bonus, and its chance depends on the stack.** The read
-    (``core.extract.lore_page_read``) tries the bonuses last first, each with
+    (``facts.world7.spelunking.lore_page_read``) tries the bonuses last first, each with
     its own chance and only where the stack holds that bonus's page count, and
     takes the first bonus whenever it gets that far. So a bonus is likelier
     from a stack too small to try the ones after it; the chances are worked

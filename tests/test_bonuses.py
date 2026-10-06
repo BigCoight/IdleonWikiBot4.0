@@ -17,8 +17,8 @@ from idleonwikibot.core.bonuses.resolve import Resolver, Source, Working, bonus_
 from idleonwikibot.core.bonuses.terms import Formulas, Term, code_terms, rule_code
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.star_sign_keys import read_star_sign_keys
-from idleonwikibot.core.extract.stat_formulas import (
+from idleonwikibot.facts.misc.star_sign_keys import read_star_sign_keys
+from idleonwikibot.facts.misc.stat_formulas import (
     STAT_FORMULAS,
     block_rules,
     function_bodies,

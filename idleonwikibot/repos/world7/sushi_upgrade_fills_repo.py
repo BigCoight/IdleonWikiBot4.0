@@ -28,7 +28,7 @@ HELD_AT_NONE = frozenset({"KnowledgeBonusTOT", "FireplaceSparkMulti"})
 class SushiUpgradeFillsRepo(Repository[SushiUpgradeFill]):
     """One row per upgrade the screen fills ``$`` for, keyed by its row.
 
-    Each expression is the screen's text (``core.extract.sushi_upgrade_fills``),
+    Each expression is the screen's text (``facts.world7.sushi_upgrade_fills``),
     run at several levels of the upgrade with the game's own ``SushiStuff``
     branches (the ``sushi_rules`` fact) and fitted to a curve
     (:func:`models.common.level_curve.fit_level_curve`). An expression that
