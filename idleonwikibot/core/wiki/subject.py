@@ -310,7 +310,8 @@ def _row_fields(table: Table | Board) -> list[str]:
         named += list(table.filters)
         if table.range:
             named.append(table.range)
-    named += re.findall(r"\{(\w+)\}", table.caption)
+    # A template in the caption ({{PAGENAME}}) names no field.
+    named += re.findall(r"(?<!\{)\{(\w+)\}(?!\})", table.caption)
     return [one for one in named if one]
 
 

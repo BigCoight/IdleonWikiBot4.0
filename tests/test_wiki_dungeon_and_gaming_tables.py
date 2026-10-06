@@ -9,7 +9,8 @@ from typing import Any
 from idleonwikibot.core.wiki import cost_formula
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import dungeon, dungeons, farming, gaming
+from idleonwikibot.subjects import dungeons, farming, gaming
+from idleonwikibot.subjects.dungeon import Dungeon
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
@@ -59,11 +60,11 @@ def test_the_dungeons_page(extracted: Callable[[str], Version]) -> None:
 
 
 def test_frog_parts_grandfroggers_and_keychains(extracted: Callable[[str], Version]) -> None:
-    page = _page(dungeon.dungeon_data, extracted("1.22"))
-    first = page["frogParts"][0]
+    tables = json.loads(Dungeon(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+    first = tables["frogParts"]["rows"][0]
     assert (first["item"], first["summons"], first["chance"]) == ("Poisoned Leg", "Poisonic Frog", 0.4)
-    assert page["grandfroggers"][0]["ingredients"][0] == {"item": "Poisoned Leg", "count": 15}
-    assert {one["tier"] for one in page["keychains"]} == {1, 2, 3}
+    assert tables["grandfroggers"]["rows"][0]["ingredients"][0] == {"item": "Poisoned Leg", "count": 15}
+    assert {one["tier"] for one in tables["keychains"]["rows"]} == {1, 2, 3}
 
 
 def test_farming_markets(extracted: Callable[[str], Version]) -> None:

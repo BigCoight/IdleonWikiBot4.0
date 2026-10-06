@@ -1445,6 +1445,10 @@ function p.table(frame)
     end
     columns = kept
     local caption = (args.caption and args.caption ~= '') and args.caption or declared.caption
+    -- {{PAGENAME}} in a declared caption is the article's title.
+    if caption then
+        caption = caption:gsub('{{PAGENAME}}', function() return mw.title.getCurrentTitle().text end)
+    end
     -- A caption's {field} is filled from the first row drawn.
     if caption and caption:find('{', 1, true) then
         local first

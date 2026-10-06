@@ -31,7 +31,7 @@ SECTIONS = Path("generated/sections")
 def main() -> None:
     name = sys.argv[1]
     subject = next(one for one in discover(package) if one.__name__ == name)
-    module_name = sys.argv[2] if len(sys.argv) > 2 else subject.wiki_name()
+    module_name = sys.argv[2] if len(sys.argv) > 2 and not sys.argv[2].startswith("--") else subject.wiki_name()
     payload = subject(Source.for_version(Version("1.22", SECTIONS)), "1.22").payload()
     w = Wiki(DEFAULT_API)
     module = Path("wiki/Module_GameTable.lua").read_text(encoding="utf-8")
@@ -47,6 +47,13 @@ def main() -> None:
     out = HERE / "compare" / name
     out.mkdir(parents=True, exist_ok=True)
     calls = json.load(open(HERE / "live.json", encoding="utf-8"))["invokes"]
+    # --call=<function>[|args]@<page>: a call no article makes yet, compared too.
+    for one in sys.argv[3:]:
+        if one.startswith("--call="):
+            function, _, page = one[len("--call="):].partition("@")
+            name_args = function.split("|", 1)
+            key = f"{module_name}|{name_args[0]}"
+            calls.setdefault(key, []).append([page, "|" + name_args[1] if len(name_args) > 1 else ""])
     renamed = getattr(subject, "calls", {})
 
     def parse(text: str, page: str, sandbox: bool) -> str:
