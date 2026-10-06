@@ -1904,7 +1904,8 @@ function p.table(frame)
     local declared = data._tables and data._tables[name]
     if not (declared and declared.after_tables) then return drawn end
     -- Related tables, drawn after this one with the call's own arguments, each
-    -- only where it draws something: also= names which (no for none).
+    -- only where it draws something: also= names which (no for none); after_sep
+    -- stands between them (a blank line).
     local wanted
     if args.also and args.also ~= '' then
         wanted = {}
@@ -1921,7 +1922,7 @@ function p.table(frame)
             if more ~= '' then out[#out + 1] = more end
         end
     end
-    return table.concat(out, '\n\n')
+    return table.concat(out, declared.after_sep or '\n\n')
 end
 
 return p

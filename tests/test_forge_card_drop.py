@@ -143,7 +143,8 @@ def test_build_122_drops_a_card_on_every_tab(extracted: Callable[[str], Version]
 
 
 def test_build_122_page_works_each_tab_s_chances(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(forging.forging_data(Source.for_version(extracted("1.22")), "1.22").text)["cards"]
+    page = forging.Forging(Source.for_version(extracted("1.22")), "1.22")._rule()
+    assert page is not None
     assert [one["card"] for one in page["tabs"]] == [
         "Fire Forge Card",
         "Cinder Forge Card",
@@ -155,3 +156,12 @@ def test_build_122_page_works_each_tab_s_chances(extracted: Callable[[str], Vers
     fewest = page["examples"][0]
     assert fewest["bars"] == 4
     assert [one["chance"] for one in fewest["chances"]][:2] == [0.02, 0.06]
+
+
+def test_build_122_declares_the_three_tables_one_call_draws(extracted: Callable[[str], Version]) -> None:
+    page = json.loads(forging.Forging(Source.for_version(extracted("1.22")), "1.22").page().text)
+    assert page["_tables"]["cards"]["after_tables"] == ["multipliers", "chances"]
+    # The rule's numbers a sentence writes stay published for Module:Forging's value.
+    assert page["cards"]["fewestBars"] == 4
+    certain = page["_tables"]["chances"]["rows"][-1]
+    assert (certain["row_kind"], certain["cells"][0]["kind"]) == ("certain", "bars")

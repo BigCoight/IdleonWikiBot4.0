@@ -154,7 +154,8 @@ class Table:
             columns the named arguments by id, in place of a table.
         after_tables: The subject's tables drawn after this one with the same
             call's arguments, each where it draws something (a box's spawns);
-            the call's ``also=`` names which, ``no`` for none.
+            the call's ``also=`` names which, ``no`` for none; ``after_sep``
+            stands between them (a blank line).
         skip_empty: Draw nothing where the call keeps no row.
         around_sep: What stands between the table and its intro or footer
             (a line break; a blank line for paragraphs of their own).
@@ -201,6 +202,7 @@ class Table:
     sections: Sections | None = None
     template: str | None = None
     after_tables: Sequence[str] = ()
+    after_sep: str | None = None
     skip_empty: bool = False
     around_sep: str | None = None
     row_sep: str | None = None
@@ -222,7 +224,7 @@ class Table:
     PASSED: ClassVar[tuple[str, ...]] = (
         "form", "collapsible", "collapsed", "sortable", "max_level", "min_level", "level", "digits", "footer_form",
         "range",
-        "classes", "class_name", "filters", "caption_anchor", "template", "after_tables", "skip_empty", "around_sep",
+        "classes", "class_name", "filters", "caption_anchor", "template", "after_tables", "after_sep", "skip_empty", "around_sep",
         "row_sep",
         "placeholder", "title", "per_row", "head", "across", "wide", "style", "attrs",
     )
