@@ -1,4 +1,4 @@
-# Write the handler record with every build's export
+# Task 26: Write the handler record with every build's export
 
 **Model:** Opus · **Effort:** `medium` · **Size:** M · **Touches:**
 `idleonwikibot/core/store/update.py`, `idleonwikibot/core/cli/logic.py`

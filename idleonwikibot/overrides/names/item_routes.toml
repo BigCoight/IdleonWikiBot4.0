@@ -470,7 +470,7 @@ sample = 58
 reason = "the Liquid Shop purchase gives this item, by its roll's threshold or as its fixed item (1.22)"
 
 [[route]]
-repository = "AlchemyLevelUpGiftRepo"
+repository = "AlchemyLevelUpGiftFacts"
 verdict = "Source"
 fields = "bands.items, bands.otherwise, also"
 sample = 25
