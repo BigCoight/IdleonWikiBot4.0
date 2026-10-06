@@ -11,9 +11,9 @@ import pytest
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject
+from idleonwikibot.repos.equinox.equinox_upgrade_repo import EquinoxUpgradeRepo
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects import (
-    equinox,
     grimoire,
     guilds,
     tesseract,
@@ -21,10 +21,10 @@ from idleonwikibot.subjects import (
     weekly_battles,
 )
 from idleonwikibot.subjects.bonus_ballot import BonusBallot
+from idleonwikibot.subjects.equinox import Equinox
 from idleonwikibot.subjects.multi_meritocracy import MultiMeritocracy
 
 BUILDERS = [
-    equinox.equinox_data,
     weekly_battles.weekly_battles_data,
     guilds.guilds_data,
     upgrade_vault.upgrade_vault_data,
@@ -38,7 +38,7 @@ def test_each_page_is_listed_once(builder: Callable[..., Any]) -> None:
     assert data_pages.BUILDERS.count(builder) == 1
 
 
-@pytest.mark.parametrize("subject", [BonusBallot, MultiMeritocracy], ids=lambda s: s.__name__)
+@pytest.mark.parametrize("subject", [BonusBallot, MultiMeritocracy, Equinox], ids=lambda s: s.__name__)
 def test_each_declared_subject_is_found_once(subject: type[Subject]) -> None:
     assert data_pages.declared().count(subject) == 1
 
@@ -70,13 +70,16 @@ def test_multi_meritocracy_on_build_122(extracted: Callable[[str], Version]) -> 
 
 
 def test_equinox_on_build_122(extracted: Callable[[str], Version]) -> None:
-    page = _page(equinox.equinox_data, extracted("1.22"))
-    assert (len(page["upgrades"]), len(page["challenges"])) == (14, 77)
+    version = extracted("1.22")
+    rows = {table: _rows(Equinox, table, version) for table in ("upgrades", "dreams", "nightmares")}
+    assert len(rows["upgrades"]) == 14
+    # The game's one list of challenges, drawn as dreams to position 36 and
+    # nightmares from 37.
+    assert (len(rows["dreams"]), len(rows["nightmares"])) == (36, 41)
+    assert (rows["dreams"][-1]["number"], rows["nightmares"][0]["number"]) == (36, 37)
     # Column 2 is the highest level before clouds raise it: Equinox Dreams has 5.
-    assert (page["upgrades"][0]["name"], page["upgrades"][0]["maxLevel"]) == (
-        "Equinox Dreams",
-        5,
-    )
+    first = Source.for_version(version).repo(EquinoxUpgradeRepo).as_list[0]
+    assert (str(first.name), first.max_level) == ("Equinox Dreams", 5)
 
 
 def test_weekly_battles_on_build_122(extracted: Callable[[str], Version]) -> None:
