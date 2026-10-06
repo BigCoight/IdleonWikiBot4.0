@@ -13,7 +13,7 @@ matches every spelling of the same code:
   ``F(..)``; ``Math.floor(..)`` is ``floor(..)``; a random draw is
   ``random.randomFloat()`` whatever its receiver; a call on a module the
   minifier named is ``engine.m(..)``; ``c.asNumber(x)``, ``h.string(x)`` and
-  ``0|x`` are ``x``;
+  ``0|x`` and ``x|0`` are ``x``;
 - **a comparison faces one way**: ``P<5`` is ``5>P`` and ``P<=5`` is ``5>=P``;
   the sides of ``==`` and ``!=`` are sorted;
 - **``*`` is flattened and its operands sorted; ``+`` is too, unless an
@@ -167,6 +167,8 @@ def _resolved(
     if kind == "binary" and label == "|" and _is_number(children[0], 0):
         # `0|x`: the compiler's integer cast of an index.
         return spanning(children[1], start, end)
+    if kind == "binary" and label == "|" and _is_number(children[1], 0):
+        return spanning(children[0], start, end)
     if kind == "unary" and label == "-" and children[0].kind == "num":
         assert isinstance(children[0].value, float)
         return number(-children[0].value, start, end)

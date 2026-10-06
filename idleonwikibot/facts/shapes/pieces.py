@@ -9,6 +9,14 @@ that matches nowhere refuses with the candidate that came closest and the
 holes it lacks; one that matches twice refuses with both places and the holes
 whose values differ. A changed term costs the hole that held it, never the
 fact's other pieces' reasons.
+
+Two pieces say otherwise, and say it in the declaration:
+
+- :class:`Each` matches one or more times and reads each hole as a list, in
+  the code's order: a list the game writes as repeated code
+  (``119==e?JewelDesc[...]:``, one test per jewel);
+- :class:`Same` matches one or more times where every match reads the same
+  values: one formula the game copies into two handlers.
 """
 
 from __future__ import annotations
@@ -40,6 +48,29 @@ class Found:
     values: dict[str, Any]
 
 
+@dataclass(frozen=True, slots=True)
+class Each:
+    """A piece matched one or more times: each hole is the list of its values."""
+
+    pattern: str
+    least: int = 1
+
+
+@dataclass(frozen=True, slots=True)
+class Same:
+    """A piece matched one or more times, every match reading the same values."""
+
+    pattern: str
+
+
+#: One piece of a shape.
+type Piece = str | Each | Same
+
+
+def piece_pattern(piece: Piece) -> str:
+    return piece if isinstance(piece, str) else piece.pattern
+
+
 @dataclass(frozen=True, eq=False)
 class Pieces:
     """Patterns read near an anchor, as one record.
@@ -51,23 +82,24 @@ class Pieces:
         ValueError: At declaration, if a hole has no type or a type no hole.
     """
 
-    pieces: tuple[str, ...]
+    pieces: tuple[Piece, ...]
     holes: Mapping[str, HoleType]
-    #: Where to look; None looks in the node the fact is pointed at.
-    anchor: Anchor | None = None
+    #: Where to look: one anchor, or several whose scopes are searched
+    #: together; None looks in the node the fact is pointed at.
+    anchor: Anchor | tuple[Anchor, ...] | None = None
     #: The record from the holes' values, given in the order ``holes`` lists
     #: them; None is the values themselves.
     record: Callable[[dict[str, Any]], Record] | None = field(default=None)
 
     def __post_init__(self) -> None:
-        named = [name for piece in self.pieces for name in holes_in(pattern(piece))]
+        named = [name for piece in self.pieces for name in holes_in(pattern(piece_pattern(piece)))]
         untyped = sorted(set(named) - set(self.holes))
         unused = sorted(set(self.holes) - set(named))
         if untyped or unused:
             raise ValueError(f"holes without a type: {untyped}; types without a hole: {unused}")
 
     def __call__(self, node: Node, source: bytes) -> Record:
-        values = self.values(scopes(node, source, self.anchor))
+        values = self.values(scopes_of(node, source, self.anchor))
         return self.record(values) if self.record is not None else values
 
     def values(self, trees: list[Canon]) -> dict[str, Any]:
@@ -94,18 +126,39 @@ class Pieces:
         return [read_piece(piece, self.holes, trees, index) for index, piece in enumerate(self.pieces)]
 
 
-def read_piece(piece: str, holes: Mapping[str, HoleType], trees: list[Canon], index: int = 0) -> Found:
-    """The one match of ``piece`` in ``trees``.
+def scopes_of(node: Node, source: bytes, anchor: Anchor | tuple[Anchor, ...] | None) -> list[Canon]:
+    """The scopes of one anchor, or of several together, each once."""
+    if not isinstance(anchor, tuple):
+        return scopes(node, source, anchor)
+    held: dict[tuple[int, int], Canon] = {}
+    for one in anchor:
+        for tree in scopes(node, source, one):
+            held.setdefault((tree.start, tree.end), tree)
+    outer = [span for span in held if not any(o != span and o[0] <= span[0] and span[1] <= o[1] for o in held)]
+    return [held[key] for key in sorted(outer)]
+
+
+def read_piece(piece: Piece, holes: Mapping[str, HoleType], trees: list[Canon], index: int = 0) -> Found:
+    """The one match of ``piece`` in ``trees``; for :class:`Each`, every match.
 
     Raises:
-        FactNotFound: If it matches no node, or more than one, naming the holes.
+        FactNotFound: If it matches no node, or more than one where it may not,
+            naming the holes.
     """
-    p = pattern(piece)
+    p = pattern(piece_pattern(piece))
     found, refused = candidates(p, holes, trees)
+    found.sort(key=lambda one: one.node.start)
+    if isinstance(piece, Each) and len(found) >= piece.least:
+        listed = holes_in(p)
+        return Found(found[0].node, {name: [one.values[name] for one in found] for name in listed})
+    if isinstance(piece, Same) and found and len({repr(one.values) for one in found}) == 1:
+        return found[0]
     if len(found) == 1:
         return found[0]
     names = ", ".join(holes_in(p)) or "none"
     label = f"piece {index + 1} (holes: {names})"
+    if isinstance(piece, Each) and found:
+        raise FactNotFound(f"{label} matches {len(found)} times, fewer than {piece.least}")
     if len(found) > 1:
         raise FactNotFound(f"{label} matches {len(found)} times, at bytes "
                            f"{', '.join(str(one.node.start) for one in found)}{_differing(found)}")

@@ -36,7 +36,7 @@ from idleonwikibot.facts.shapes.anchors import Literal, scope_of, scopes
 from idleonwikibot.facts.shapes.chain import Chain, chain_around
 from idleonwikibot.facts.shapes.holes import Chance, HoleType, Int, Number, Text, Words
 from idleonwikibot.facts.shapes.pattern import PatternError
-from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.pieces import Pieces, scopes_of
 
 #: Literals left written by default: an argument, not a value.
 WRITTEN = frozenset({0.0, 1.0})
@@ -193,7 +193,7 @@ def pieces_offer(
             holes={one.name: one.hole_type() for one in holes if one.hole},
             anchor=Literal(anchor) if anchor is not None else None,
         )
-        trees = scopes(where.root if anchor is not None else where.body, source, shape.anchor)
+        trees = scopes_of(where.root if anchor is not None else where.body, source, shape.anchor)
         found = shape.found(trees)
         offer.record = shape.values(trees)
         offer.matched = [_code(source, one.node) for one in found]

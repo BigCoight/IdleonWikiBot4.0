@@ -90,7 +90,32 @@ def matches(p: Canon, t: Canon) -> list[Binding]:
     unique: dict[tuple[tuple[str, bytes], ...], Binding] = {}
     for one in bindings:
         unique.setdefault(tuple(sorted((k, v.digest) for k, v in one.items())), one)
-    return list(unique.values())
+    written = sorted(
+        {one.label[1:]: one.start for one in p.walk() if is_hole(one) and one.label not in {ANY, REST}}.items(),
+        key=lambda item: item[1],
+    )
+    return _in_code_order(list(unique.values()), [name for name, _at in written])
+
+
+def _in_code_order(bindings: list[Binding], order: list[str]) -> list[Binding]:
+    """Where holes in a sorted sum could bind either way round, the way that
+    reads them in the code's order: ``Dreamstuff("CloudBonus", $first) +
+    Dreamstuff("CloudBonus", $second)`` reads the first-written as ``first``.
+
+    Args:
+        order: The holes in the order the pattern's text writes them.
+    """
+    if len(bindings) < 2:
+        return bindings
+    keys = {name for one in bindings for name in one}
+    if any(set(one) != keys for one in bindings):
+        return bindings
+    same_values = {tuple(sorted(v.digest for v in one.values())) for one in bindings}
+    if len(same_values) != 1:
+        return bindings
+    named = [name for name in order if name in keys]
+    ordered = [one for one in bindings if [one[n].start for n in named] == sorted(one[n].start for n in named)]
+    return ordered[:1] or bindings
 
 
 def _rest(at: Canon) -> Canon:

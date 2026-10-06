@@ -4,11 +4,20 @@ from __future__ import annotations
 
 import pytest
 
-from idleonwikibot.core.extract.facts import FactNotFound
-from idleonwikibot.facts.dungeons.dungeon_passive_caps import read_caps_in
+from idleonwikibot.core.extract.facts import FactNotFound, read_facts
+from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.facts.dungeons.dungeon_passive_caps import DUNGEON_PASSIVE_CAPS
 from idleonwikibot.facts.world5.divinity_blessings import read_blessings_in
 
 DUNG = 'c.asNumber(a.engine.getGameAttribute("DungUpg")[{row}][0|i])'
+
+
+def read_caps_in(code: str) -> object:
+    raw = f"function screen(){{{code}}}".encode()
+    records, refused = read_facts(parse(raw), raw, (DUNGEON_PASSIVE_CAPS,))
+    if refused:
+        raise FactNotFound(refused["dungeon_passive_caps"])
+    return records["dungeon_passive_caps"]
 
 
 def test_each_source_is_bought_under_its_own_cap() -> None:
@@ -18,7 +27,7 @@ def test_each_source_is_bought_under_its_own_cap() -> None:
 
 def test_a_source_with_two_caps_is_refused() -> None:
     code = "100>" + DUNG.format(row=1) + ";99>" + DUNG.format(row=1) + ";50>" + DUNG.format(row=5)
-    with pytest.raises(FactNotFound):
+    with pytest.raises(FactNotFound, match="dungeon"):
         read_caps_in(code)
 
 

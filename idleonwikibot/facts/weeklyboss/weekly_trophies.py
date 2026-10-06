@@ -13,48 +13,48 @@ handler's ``5 > OptionsListAccount[187]`` lets it advance through.
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.facts import (
-    WHOLE_FILE,
-    Fact,
-    FactNotFound,
-    OneRow,
-    Record,
-)
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.holes import Int
+from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.weeklyboss.weekly_trophies import WeeklyTrophies
 
-SLOT = r"c\.asNumber\(a\.engine\.getGameAttribute\(\"OptionsListAccount\"\)\[187\]\)"
-PAY = re.compile(
-    rf"this\._DN2=Math\.floor\((\d+)\+\({SLOT}\+(\d+)\)/(\d+)\+\(m\._customBlock_Dreamstuff\(\"CloudBonus\",(\d+)\)"
-    r"\+m\._customBlock_Dreamstuff\(\"CloudBonus\",(\d+)\)\)\)"
-)
-LAST = re.compile(rf"(\d+)>{SLOT}\)\{{if\(a\.engine\.getGameAttribute\(\"OptionsListAccount\"\)\[186\]")
 
-
-def read_weekly_trophies(root: Node, source: bytes) -> Record:
-    """``{"base", "offset", "per", "clouds", "difficulties"}``.
-
-    Raises:
-        FactNotFound: If the payment or the difficulty bound is not found once.
-    """
-    text = source.decode("utf-8", "replace")
-    pays = set(PAY.findall(text))
-    lasts = set(LAST.findall(text))
-    if len(pays) != 1 or len(lasts) != 1:
-        raise FactNotFound(f"the weekly Trophies are paid {len(pays)} ways and bounded {len(lasts)} ways, not one each")
-    base, offset, per, first_cloud, second_cloud = pays.pop()
-    return {"base": int(base), "offset": int(offset), "per": int(per),
-            "clouds": [int(first_cloud), int(second_cloud)], "difficulties": int(lasts.pop())}
+def _record(holes: dict[str, Any]) -> Record:
+    return {
+        "base": holes["base"],
+        "offset": holes["offset"],
+        "per": holes["per"],
+        "clouds": [holes["first_cloud"], holes["second_cloud"]],
+        "difficulties": holes["difficulties"],
+    }
 
 
 WEEKLY_TROPHIES = Fact(
     name="weekly_trophies",
     at=WHOLE_FILE,
     about="how many Trophies each Weekly Battles difficulty pays",
-    read=read_weekly_trophies,
+    read=Pieces(
+        anchor=Literal("CloudBonus"),
+        pieces=(
+            Same(
+                "this._DN2 = floor($base + (OptionsListAccount[187] + $offset) / $per"
+                ' + (Dreamstuff("CloudBonus", $first_cloud) + Dreamstuff("CloudBonus", $second_cloud)))'
+            ),
+            Same("OptionsListAccount[186] >= $_ && $difficulties > OptionsListAccount[187]"),
+        ),
+        holes={
+            "base": Int(0, 1000),
+            "offset": Int(0, 100),
+            "per": Int(1, 100),
+            "first_cloud": Int(0, 1000),
+            "second_cloud": Int(0, 1000),
+            "difficulties": Int(1, 100),
+        },
+        record=_record,
+    ),
     gives=WeeklyTrophies,
     publish=OneRow("trophies", category="Misc/WeeklyBoss"),
 )

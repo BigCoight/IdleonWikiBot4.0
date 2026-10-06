@@ -87,13 +87,19 @@ def scope_of(node: Node, within: Node) -> Node:
 
 
 def scopes(within: Node, source: bytes, anchor: Anchor | None) -> list[Canon]:
-    """The canonical tree of each scope ``anchor`` has under ``within``, each once.
+    """The canonical tree of each scope ``anchor`` has under ``within``, each once,
+    a scope inside another read as part of it.
 
     No anchor is ``within`` itself: a fact already pointed at its block or branch.
     """
     nodes = [within] if anchor is None else [scope_of(one, within) for one in occurrences(within, source, anchor)]
     unique = {(one.start_byte, one.end_byte): one for one in nodes}
-    return [canonical_of(one) for _span, one in sorted(unique.items())]
+    # A scope inside another is read with it: kept, its code would be matched twice.
+    outer = [
+        span for span in unique
+        if not any(other != span and other[0] <= span[0] and span[1] <= other[1] for other in unique)
+    ]
+    return [canonical_of(unique[span]) for span in sorted(outer)]
 
 
 def canonical_of(node: Node) -> Canon:
