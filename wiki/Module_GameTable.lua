@@ -888,8 +888,18 @@ function p.draw(frame, spec)
         drawn = drawTable(frame, spec, role, title, filled, form == 'numbers')
     end
     local out = { frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/styles.css' }), drawn }
-    -- The GameCalculator gadget loads only on pages in its category.
-    if spec.anyLevel then out[#out + 1] = '[[Category:Pages using gadget GameCalculator]]' end
+    -- The GameCalculator gadget loads only on pages in its category: a table
+    -- with a level box, or a cell holding a calculator field (a tier slider).
+    local fields = spec.anyLevel
+    if not fields then
+        for _, row in ipairs(spec.rows) do
+            for _, cell in pairs(row.cells or {}) do
+                if tostring(cell):find('gtc-field', 1, true) then fields = true break end
+            end
+            if fields then break end
+        end
+    end
+    if fields then out[#out + 1] = '[[Category:Pages using gadget GameCalculator]]' end
     if spec.notes then
         for _, line in ipairs(spec.notes.problems(spec.name)) do out[#out + 1] = line end
     end
@@ -1273,6 +1283,77 @@ function KINDS.perLevel(value, part)
         return PerLevel.text({ kind = 'add', per = value * (part.scale or 1) }, part.form)
     end
     return PerLevel.text(value, part.form)
+end
+
+-- A GameCalculator field (MediaWiki:Gadget-GameCalculator.js): `attrs` its
+-- data-calculator-* attributes, `shown` what it holds before the gadget runs,
+-- `label` its name for a screen reader.
+local function calculatorField(id, attrs, shown, label)
+    local out = { '<span class="gtc-field" id="gtc-field-' .. id .. '"' }
+    if label then out[#out + 1] = ' aria-label="' .. label .. '"' end
+    for _, pair in ipairs(attrs) do
+        out[#out + 1] = ' data-calculator-' .. pair[1] .. '="' .. mw.text.encode(pair[2]) .. '"'
+    end
+    return table.concat(out) .. '>' .. shown .. '</span>'
+end
+
+-- A value as the gadget's game format first writes it: the figure on the
+-- game's ladder, with the full figure on hover only from 1,000 up (1.15 K over
+-- 1,150). A rounded small value gets no hover, which the gadget would empty.
+local function gameShown(value)
+    if math.abs(value) >= 1000 then return p.amount(value) end
+    return Numbers.formatnumber((string.format('%.10f', value):gsub('0+$', ''):gsub('%.$', '')))
+end
+
+-- A slider over the row's tiers (the value, a list), its fields named by
+-- `slider`: the tier's `label` beside it, and under it a line for each of
+-- `picks` ({label, field}: the field at the tier, as written) and of `amounts`
+-- ({label, field, rate field}: the amount at the tier as the game writes it,
+-- and its rate in brackets). An amount no tier gives is left out. Before the
+-- gadget runs the first tier shows.
+function KINDS.tiers(value, part, row)
+    local id = tostring(option(part.slider, row))
+    local tier = id .. 'tier'
+    local tiers = {}
+    for _, one in ipairs(value or {}) do tiers[#tiers + 1] = one end
+    local function column(field)
+        local out = {}
+        for at, one in ipairs(tiers) do out[at] = one[field] end
+        return out
+    end
+    local function pick(name)
+        local choices = column(name)
+        return calculatorField(id .. name, { { 'type', 'plain' }, { 'formula', tier .. '-1' }, { 'format', 'pick' },
+            { 'choices', mw.text.jsonEncode(choices) } }, choices[1])
+    end
+    -- The value at the slider's tier: switch(tier, 1, a, 2, b, ..., last).
+    local function game(name)
+        local values, parts = column(name), { 'switch(' .. tier }
+        for at, one in ipairs(values) do
+            if at < #values then parts[#parts + 1] = at end
+            parts[#parts + 1] = string.format('%.10g', one)
+        end
+        return calculatorField(id .. name, { { 'type', 'plain' }, { 'format', 'game' },
+            { 'formula', table.concat(parts, ',') .. ')' } }, gameShown(values[1]))
+    end
+    local function line(label, text)
+        return '<div class="gt-cost"><span class="gt-label">' .. label .. '</span><span class="gt-value">' ..
+            text .. '</span></div>'
+    end
+    local lines = {}
+    for _, one in ipairs(part.picks or {}) do lines[#lines + 1] = line(one[1], pick(one[2])) end
+    for _, one in ipairs(part.amounts or {}) do
+        local any = false
+        for _, at in ipairs(column(one[2])) do
+            if at > 0 then any = true end
+        end
+        if any then
+            lines[#lines + 1] = line(one[1], game(one[2]) .. '&times;' ..
+                (one[3] and (' (' .. game(one[3]) .. '&times;/h)') or ''))
+        end
+    end
+    return calculatorField(tier, { { 'type', 'range' }, { 'min', '1' }, { 'max', tostring(#tiers) }, { 'step', '1' } },
+        '1', 'Tier') .. ' ' .. pick(part.label) .. '<div class="gt-costs">' .. table.concat(lines) .. '</div>'
 end
 
 -- A level box (p.levelGroup) named by the value, its body the parts inside it,

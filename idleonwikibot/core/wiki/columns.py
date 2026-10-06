@@ -349,6 +349,16 @@ class LevelGroup(Part):
     options = ("max", "least", "body")
 
 
+class Tiers(Part):
+    """A slider over the row's tiers (a list of records), for the calculator gadget:
+    ``slider`` (a ``Field``) names its fields, ``label`` is each tier's name, and
+    each of ``picks`` (``[label, field]``) and ``amounts`` (``[label, field, rate
+    field]``) a line under it at the chosen tier; an amount no tier gives is left out."""
+
+    kind = "tiers"
+    options = ("slider", "label", "picks", "amounts")
+
+
 class Spread(Part):
     """One column per entry of a list field, headed by another list.
 
@@ -406,11 +416,11 @@ plain, name, amount, number, chance, text = Plain, Name, Amount, Number, Chance,
 base = base_fills
 picture, link, tooltip, area, item, coins, bits, price = Picture, Link, Tooltip, Area, Item, Coins, Bits, Price
 template, per_level, costs, note, list_of, spread = Template, PerLevel, Costs, Note, List, Spread
-choose, level_group = Choose, LevelGroup
+choose, level_group, tiers = Choose, LevelGroup, Tiers
 
 __all__ = [
     "Amount", "Area", "Bits", "Chance", "Choose", "Coins", "Costs", "Field", "Item", "LevelGroup", "Link", "List",
     "Name",
     "Note", "Noted", "Number", "Part", "PerLevel", "Picture", "Plain", "Price", "Spread", "Template", "Text",
-    "Tooltip", "UnknownField", "said",
+    "Tiers", "Tooltip", "UnknownField", "said",
 ]

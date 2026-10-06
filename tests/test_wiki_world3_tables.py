@@ -24,12 +24,12 @@ def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
     return result
 
 
-def test_the_trapping_page_is_listed_once() -> None:
-    assert data_pages.BUILDERS.count(trapping.trapping_data) == 1
+def test_trapping_is_declared_once() -> None:
+    assert data_pages.declared().count(trapping.Trapping) == 1
 
 
 def test_each_trap_chooses_the_boxes_up_to_its_own(extracted: Callable[[str], Version]) -> None:
-    page = _page(trapping.trapping_data, extracted("1.22"))
+    page = json.loads(trapping.Trapping(Source.for_version(extracted("1.22")), "1.22").page().text)
     assert [box["name"] for box in page["boxes"]] == [
         "Cardboard Traps", "Silkskin Traps", "Wooden Traps", "Natural Traps", "Steel Traps", "Meaty Traps", "Royal Traps"]
     # Royal and the four after it share the seventh box; Royal owns it.
@@ -37,6 +37,20 @@ def test_each_trap_chooses_the_boxes_up_to_its_own(extracted: Callable[[str], Ve
     assert page["boxes"][6]["owner"] == "TrapBoxSet7"
     # Steel's shiny multipliers are the game's 80 and 160; the wiki wrote 50 and 100.
     assert [tier["shiny"] for tier in page["boxes"][4]["tiers"]][1:3] == [80, 160]
+
+
+def test_a_traps_item_page_shows_its_boxes_its_own_marked(extracted: Callable[[str], Version]) -> None:
+    tables = json.loads(trapping.Trapping(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+    wooden = [one for one in tables["trap"]["rows"] if one["item"] == "TrapBoxSet3"]
+    assert [one["added"] for one in wooden] == [None, None, "Added by this trap"]
+    # A trap sharing Royal's box adds none, and says so.
+    later = [one for one in tables["trap"]["rows"] if one["item"] == "TrapBoxSet9"]
+    assert len(later) == 7 and not any(one["added"] for one in later)
+    assert later[0]["trap_line"] == "This trap chooses the same boxes as '''[[Royal Traps]]'''."
+    # Natural Traps' quantity is 0 on every tier: it multiplies EXP alone.
+    natural = next(one for one in tables["boxes"]["rows"] if one["name"] == "Natural Traps")
+    assert natural["multiplies"] == "EXP"
+    assert trapping.time(20) == "20 Minutes" and trapping.time(480) == "8 Hours" and trapping.time(7200) == "5 Days"
 
 
 def test_the_salt_lick_is_declared_once() -> None:

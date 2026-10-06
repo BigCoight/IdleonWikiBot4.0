@@ -70,7 +70,6 @@ from idleonwikibot.subjects import (
     talent,
     talent_tab,
     tome,
-    trapping,
     worlds,
 )
 from idleonwikibot.subjects.caverns import page as caverns_page
@@ -119,7 +118,6 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     talent_tab.talent_tab_data,
     gemshop.gem_shop_data,
     tome.tome_data,
-    trapping.trapping_data,
     skilling.skilling_data,
     spelunking_page.spelunking_data,
     arcade.arcade_data,
