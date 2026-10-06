@@ -157,8 +157,8 @@ class Subject:
             out["body"] = [part.declaration(reader, rows) for part in table.body]
         else:
             defaults = {one.name: one.default for one in fields(Table) if one.name != "_"}
-            out |= {option: getattr(table, option) for option in Table.PASSED
-                    if getattr(table, option) != defaults[option]}
+            out |= {option: list(value) if isinstance(value, tuple) else value for option in Table.PASSED
+                    if (value := getattr(table, option)) != defaults[option] and value != []}
             notes = self.notes_of(table)
             if notes is not None:
                 out["notes"] = {"page": notes.page, "template": notes.template} | (

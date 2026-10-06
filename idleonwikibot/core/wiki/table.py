@@ -168,7 +168,7 @@ class Table:
     PASSED: ClassVar[tuple[str, ...]] = (
         "form", "collapsible", "collapsed", "sortable", "max_level", "min_level", "level", "digits", "footer_form",
         "range",
-        "classes", "class_name",
+        "classes", "class_name", "filters",
         "placeholder", "title", "per_row", "head", "across", "wide", "style", "attrs",
     )
 

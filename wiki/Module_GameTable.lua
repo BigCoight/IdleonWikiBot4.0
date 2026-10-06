@@ -1284,10 +1284,12 @@ local RESERVED = { caption = true, style = true, collapsed = true, columns = tru
     class = true, from = true, to = true }
 
 -- Whether a row passes the #invoke's filters: <field>=<value>, by the value as
--- text; and, where the table names a range field, from= and to= by number.
-local function kept_row(row, args, range)
+-- text; and, where the table names a range field, from= and to= by number. A
+-- filter the table declares is one even where its name is an option's (class=).
+local function kept_row(row, args, range, filters)
     for name, value in pairs(args) do
-        if type(name) == 'string' and not RESERVED[name] and tostring(row[name]) ~= value then return false end
+        if type(name) == 'string' and (not RESERVED[name] or (filters and filters[name]))
+            and tostring(row[name]) ~= value then return false end
     end
     if range then
         local at = tonumber(row[range])
@@ -1383,6 +1385,8 @@ function p.table(frame)
         table.sort(columns, function(a, b) return place(a) < place(b) end)
     end
     local rows, group = {}, declared.group
+    local filters = {}
+    for _, name in ipairs(declared.filters or {}) do filters[name] = true end
     local notes = declared.notes and p.notes(declared.notes.page,
         declared.notes.template ~= 'TableNote' and declared.notes.template or nil) or nil
     -- A note on a row this call leaves out (a filter, a range) names a row of the
@@ -1410,7 +1414,7 @@ function p.table(frame)
     end
     local last
     for _, row in ipairs(declared.rows) do
-        if kept_row(row, args, declared.range) then
+        if kept_row(row, args, declared.range, filters) then
             if group and row[group.field] ~= last then
                 local head = groupHead(group, row, columns)
                 if head then rows[#rows + 1] = { raw = head } end
@@ -1442,7 +1446,7 @@ function p.table(frame)
     if caption and caption:find('{', 1, true) then
         local first
         for _, row in ipairs(declared.rows) do
-            if kept_row(row, args, declared.range) then first = row break end
+            if kept_row(row, args, declared.range, filters) then first = row break end
         end
         caption = caption:gsub('{([%w_]+)}', function(name) return tostring(first and first[name] or '') end)
     end
@@ -1450,7 +1454,7 @@ function p.table(frame)
     local collapsed = args.collapsed == 'yes'
     -- An article's class= stands for the table's classes, and a declared
     -- class_name for those the options give.
-    local class = (args.class and args.class ~= '') and args.class or declared.class_name or ('wikitable' ..
+    local class = (not filters.class and args.class and args.class ~= '') and args.class or declared.class_name or ('wikitable' ..
         (declared.sortable and ' sortable' or '') ..
         ((declared.collapsible or declared.collapsed or collapsed) and ' mw-collapsible' or '') ..
         ((declared.collapsed or collapsed) and ' mw-collapsed' or '') ..

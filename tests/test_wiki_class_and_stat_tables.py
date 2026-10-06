@@ -9,7 +9,8 @@ from typing import Any
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import classes, mechanics, set_bonuses
+from idleonwikibot.subjects import mechanics, set_bonuses
+from idleonwikibot.subjects.classes import Classes
 from idleonwikibot.subjects.divinity import Divinity
 
 
@@ -19,9 +20,10 @@ def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
 
 
 def test_the_pages_are_listed_once() -> None:
-    for builder in (classes.classes_data, mechanics.mechanics_data, set_bonuses.set_bonuses_data):
+    for builder in (mechanics.mechanics_data, set_bonuses.set_bonuses_data):
         assert data_pages.BUILDERS.count(builder) == 1
     assert data_pages.declared().count(Divinity) == 1
+    assert data_pages.declared().count(Classes) == 1
 
 
 def _divinity(version: Version) -> dict[str, Any]:
@@ -31,16 +33,18 @@ def _divinity(version: Version) -> dict[str, Any]:
 
 
 def test_family_bonuses_follow_the_family_screen(extracted: Callable[[str], Version]) -> None:
-    page = _page(classes.classes_data, extracted("1.22"))
-    family = page["family"]
+    tables = json.loads(Classes(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+    family = tables["family"]["rows"]
     assert [one["class"] for one in family[:4]] == ["Warrior", "Archer", "Mage", "Journeyman"]
     # Fillers and Infinilyte, whose text is only a name, are left out; the Arcane Cultist is in.
     assert "Filler" not in [one["class"] for one in family]
     assert family[-1]["class"] == "Arcane Cultist"
     barbarian = next(one for one in family if one["class"] == "Barbarian")
-    assert (barbarian["form"], barbarian["x1"], barbarian["x2"], barbarian["from"]) == ("decay", 25, 100, 29)
-    assert page["breakpoints"]["Elemental Sorcerer"][0] == {"points": 1, "level": 88}
-    assert page["masters"][0]["master"] == "Death Bringer"
+    assert barbarian["curve"] == {"kind": "decay", "x1": 25, "x2": 100, "offset": -29}
+    assert barbarian["from"] == 29
+    sorcerer = [one for one in tables["breakpoints"]["rows"] if one["class"] == "Elemental Sorcerer"]
+    assert (sorcerer[0]["points"], sorcerer[0]["level"]) == (1, 88)
+    assert tables["masters"]["rows"][0]["master"] == "Death Bringer"
 
 
 def test_sets_keep_the_games_order(extracted: Callable[[str], Version]) -> None:
