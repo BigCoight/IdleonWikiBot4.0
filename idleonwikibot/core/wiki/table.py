@@ -119,6 +119,8 @@ class Table:
             ``small``, or ``lines`` as written (a list).
         range: A field an article keeps rows by with ``from=`` and ``to=`` (``press``).
         classes: Further classes on the table (``Building``).
+        class_name: The table's classes as written, in place of those the
+            options give (a converted table keeping its live order).
         highlight: Each row's attributes, by a field's value (`Highlight`).
         across, wide, style, attrs: As ``T.draw`` takes them.
     """
@@ -150,6 +152,7 @@ class Table:
     footer_form: str = "italic"
     range: str | None = None
     classes: str | None = None
+    class_name: str | None = None
     highlight: Highlight | None = None
     across: int | None = None
     wide: bool = False
@@ -160,7 +163,7 @@ class Table:
     PASSED: ClassVar[tuple[str, ...]] = (
         "form", "collapsible", "collapsed", "sortable", "max_level", "min_level", "level", "digits", "footer_form",
         "range",
-        "classes",
+        "classes", "class_name",
         "placeholder", "title", "per_row", "head", "across", "wide", "style", "attrs",
     )
 

@@ -1129,9 +1129,12 @@ function KINDS.picture(value, part, row)
     return out
 end
 
+-- A link to the page the value names, or to `to`; a row whose declared `to`
+-- is empty draws the value unlinked.
 function KINDS.link(value, part, row)
     if not value or value == '' then return '' end
     local to = option(part.to, row)
+    if part.to ~= nil and (to == nil or to == '') then return tostring(value) end
     return '[[' .. (to and (tostring(to) .. '|') or '') .. tostring(value) .. ']]'
 end
 
@@ -1431,8 +1434,9 @@ function p.table(frame)
     end
     current = {}
     local collapsed = args.collapsed == 'yes'
-    -- An article's class= stands for the table's classes.
-    local class = (args.class and args.class ~= '') and args.class or ('wikitable' ..
+    -- An article's class= stands for the table's classes, and a declared
+    -- class_name for those the options give.
+    local class = (args.class and args.class ~= '') and args.class or declared.class_name or ('wikitable' ..
         (declared.sortable and ' sortable' or '') ..
         ((declared.collapsible or declared.collapsed or collapsed) and ' mw-collapsible' or '') ..
         ((declared.collapsed or collapsed) and ' mw-collapsed' or '') ..

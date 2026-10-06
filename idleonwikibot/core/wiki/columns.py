@@ -140,7 +140,8 @@ class Picture(Part):
 
 
 class Link(Part):
-    """A link to the page the value names; ``to`` a field holding another target."""
+    """A link to the page the value names; ``to`` another target (a ``Field`` or a
+    ``Noted``), the value drawn unlinked where a row's target is empty."""
 
     kind = "link"
     options = ("to",)

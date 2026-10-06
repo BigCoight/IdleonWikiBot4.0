@@ -11,13 +11,13 @@ import pytest
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import breeding, cooking, laboratory, the_rift
+from idleonwikibot.subjects import breeding, cooking, laboratory
+from idleonwikibot.subjects.the_rift import TheRift, task
 
 BUILDERS = [
     cooking.cooking_data,
     laboratory.laboratory_data,
     breeding.breeding_data,
-    the_rift.the_rift_data,
 ]
 
 
@@ -78,17 +78,19 @@ def test_breeding_draws_its_eggs_hearts_shiny_levels_and_arena_waves(extracted: 
 
 
 def test_the_rift_on_build_122(extracted: Callable[[str], Version]) -> None:
-    page = _page(the_rift.the_rift_data, extracted("1.22"))
-    challenges = page["challenges"]
+    tables = json.loads(TheRift(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+    challenges = tables["challenges"]["rows"]
     # Levels 1 to 65 set a task; level 66's task has no progress mark and ends the Rift.
     assert len(challenges) == 66
-    assert "{" not in challenges[-1]["task"] and all("{" in one["task"] for one in challenges[:-1])
     # 5,000,000 at level 1, then 1.112 times that at level 2 (the wiki's 5,560,000).
     assert [round(one["health"]) for one in challenges[:2]] == [5_000_000, 5_560_000]
     assert challenges[0]["monster"] == "Slime"
-    bonuses = page["bonuses"]
+    # The sentence reporting the player's progress is left out; a long count is grouped.
+    assert all("{" not in one["task_text"] and one["task_text"].endswith((".", "!")) for one in challenges)
+    assert task("Kill 200000 monsters. You have killed { so far.") == "Kill 200,000 monsters."
+    bonuses = tables["bonuses"]["rows"]
     # Bonus n opens once Rift[0] reaches 5n: level 5n + 1.
-    assert [one["opensAt"] for one in bonuses[:3]] == [6, 11, 16]
+    assert [one["opens_at"] for one in bonuses[:3]] == [6, 11, 16]
     assert bonuses[2]["name"] == "Skill Mastery" and bonuses[2]["description"] is None
     assert bonuses[0]["description"].startswith("The trapper drone in World 3")
 
