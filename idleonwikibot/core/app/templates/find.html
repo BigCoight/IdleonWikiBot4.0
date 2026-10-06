@@ -20,7 +20,7 @@
   {{ result.total }} hit{{ "" if result.total == 1 else "s" }} in {{ result.elapsed_ms }} ms.
   The index holds {{ result.held.sections }} sections and {{ result.held.repositories }} repositories;
   rules {{ "are" if result.held.rules else "are not" }} in it, handlers {{ "are" if result.held.handlers else "are not" }}{% if not result.held.handlers %}
-  (<code>logic --markdown</code> writes them; <code>export</code> then indexes them){% endif %}.
+  (<code>update</code> or <code>logic --markdown</code> writes them; <code>export</code> then indexes them){% endif %}.
 </p>
 {% endif %}
 

@@ -8,7 +8,7 @@ a directory per build. JSON and TypeScript delta well between builds.
 **It is refreshed as a step of the capture, never by hand.** A folder whose
 freshness is somebody's habit is stale by the next capture.
 
-Three rules, and each one is a thing that goes wrong otherwise:
+Four rules, and each one is a thing that goes wrong otherwise:
 
 * **A real copy. Not a junction, not a symlink.** Tools delete through a link:
   a junction into ``archive/`` followed by ``git worktree remove --force``
@@ -27,6 +27,10 @@ Three rules, and each one is a thing that goes wrong otherwise:
   ``new/index.md`` and ``new.json``
   come across and carry every name, count and size; the pictures stay on the
   machine that took the capture, and the page says so.
+* **Leave the handler export out.** ``logic/handlers/`` and
+  ``logic/_handlers.json`` are 17.6 MB on 1.22 that the archived bundle
+  rebuilds. The rule pages and ``_rules.json`` stay: the rules are what a
+  patch's diff is read for.
 
 Measured on 1.20b: 712 files and 54 MB, 0.6s to copy and 0.17s to clear -- which
 is nothing beside the minutes `update` already takes, and the reason this is not
@@ -45,8 +49,10 @@ LATEST = "latest"
 #: What is not copied. Excluded by name rather than by size: the rule is "these
 #: rebuild from the pak or the export", and a folder that happens to be small
 #: this build is still one of them next build. `find.sqlite` is the search
-#: index the export builds (130 MB on 1.22), never committed.
-EXCLUDED = ("images", "find.sqlite")
+#: index the export builds (130 MB on 1.22), never committed. `handlers` and
+#: `_handlers.json` are the handler pages and their record (9.1 MB and 8.5 MB on
+#: 1.22), which `update` and `logic --markdown` rebuild from the archived bundle.
+EXCLUDED = ("images", "find.sqlite", "handlers", "_handlers.json")
 
 
 def refresh(exported_root: Path, label: str) -> int:

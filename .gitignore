@@ -72,6 +72,8 @@ generated/exported/*
 generated/exported/latest/images/
 generated/exported/latest/find.sqlite
 generated/exported/latest/new/images/
+generated/exported/latest/logic/handlers/
+generated/exported/latest/logic/_handlers.json
 
 # The version archive is COMMITTED, from 2026-08-28 (decision 140). It was local
 # under decision 50, on the reasoning that the package generates all the data.

@@ -37,5 +37,5 @@
 {% else %}<p class="dim">No saved rule reads its sections.</p>{% endif %}
 {% if reads.handlers %}<p><strong>Handlers</strong>, with the columns they read:</p>
 <ul>{% for handler in reads.handlers %}<li>{{ handler }}</li>{% endfor %}</ul>
-{% else %}<p class="dim">No saved handler reads its sections{% if label %} in {{ label }}{% endif %}; handlers are written by <code>logic --markdown</code>.</p>{% endif %}
+{% else %}<p class="dim">No saved handler reads its sections{% if label %} in {{ label }}{% endif %}; handlers are written by <code>update</code> or <code>logic --markdown</code>.</p>{% endif %}
 {% endblock %}
