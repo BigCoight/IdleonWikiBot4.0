@@ -73,7 +73,7 @@ class Divinity(Subject):
         ],
     )
     links = Table(
-        rows="gods", key="name",
+        rows="gods", key="name", wide=True,
         columns=[
             _picture("Name"),
             col.text("Major Link Bonus", "granted_major", id="major"),
@@ -85,7 +85,7 @@ class Divinity(Subject):
         ],
     )
     blessings = Table(
-        rows="gods", key="name", max_level="blessing_max_level",
+        rows="gods", key="name", max_level="blessing_max_level", wide=True,
         columns=[
             _picture("Name"),
             col.text("Blessing (by Blessing Level)", "blessing_bonus", id="blessing",
