@@ -91,11 +91,15 @@ class LevelBox:
 
 @dataclass(frozen=True, slots=True)
 class AtLevel:
-    """A box over a per-level table (``T.atLevel``): a number N, and each output at N."""
+    """A box over a per-level table (``T.atLevel``): a number N, and each output at N.
+
+    ``outputs`` is each output's label and formula, or the name of a subject
+    method returning them (formulas of the build's own numbers; none, no box).
+    """
 
     name: str
     label: str
-    outputs: tuple[tuple[str, str], ...]
+    outputs: tuple[tuple[str, str], ...] | str
     least: int = 1
 
 

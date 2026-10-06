@@ -18,8 +18,10 @@ from pydantic import BaseModel
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import expanded
 from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES, read_jelly_rules
 from idleonwikibot.facts.world7.jelly_screen import JELLY_SCREEN, read_jelly_screen
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world7.jelly_cell_repo import SHAPES, JellyCellRepo
 from idleonwikibot.repos.world7.jelly_obstruction_repo import NAMES, JellyObstructionRepo
@@ -161,11 +163,13 @@ def test_a_cell_past_the_owned_cap_is_kept_and_marked(build: BuildVersion) -> No
 
 @pytest.fixture(scope="module")
 def page(extracted: Callable[[str], Version]) -> dict[str, Any]:
-    version = extracted("1.22")
-    loaded: dict[str, Any] = json.loads(jelly_operator.jelly_operator_data(Source.for_version(version), "1.22").text)
-    if "upgrades" not in loaded:
+    source = Source.for_version(extracted("1.22"))
+    rules = source.repo(published(JELLY_RULES)).row()
+    if rules is None:
         pytest.skip("1.22's sections were extracted before the Jelly facts existed")
-    return loaded
+    return {"upgrades": jelly_operator.upgrade_rows(source, rules),
+            "obstructions": jelly_operator.obstruction_rows(source, rules),
+            "cells": jelly_operator.cell_rows(source, rules), "cellLevels": jelly_operator.cell_level_rows(rules)}
 
 
 def test_build_122_upgrades(page: dict[str, Any]) -> None:
@@ -223,3 +227,16 @@ def test_build_122_cells_and_levels(page: dict[str, Any]) -> None:
     levels = {one["level"]: one for one in page["cellLevels"]}
     assert (levels[0]["expToNext"], levels[1]["expToNext"], levels[1]["expFromZero"]) == (20, 26, 20)
     assert levels[10]["damageBonus"] == 10
+
+
+def test_build_122_declares_each_upgrade_s_levels_under_its_heading(extracted: Callable[[str], Version]) -> None:
+    built = json.loads(jelly_operator.JellyOperator(Source.for_version(extracted("1.22")), "1.22").page().text)
+    if not built["_tables"]["upgrades"]["rows"]:
+        pytest.skip("1.22's sections were extracted before the Jelly facts existed")
+    tiers = built["_tables"]["tiers"]
+    assert tiers["sections"]["field"] == "upgrade"
+    cold = next(one for one in expanded(tiers) if one["key"] == "Feverizer 1")
+    assert (cold["fever_name"], cold["fever_effect"]) == ("COLD", "1.01x DMG every second")
+    # The cell levels' box: the build's own formulas, at any level from 0.
+    box = built["_tables"]["cellLevels"]["atLevel"]
+    assert (box["least"], [one[0] for one in box["outputs"]]) == (0, ["EXP to Next LV", "EXP from LV 0", "Damage Bonus %"])

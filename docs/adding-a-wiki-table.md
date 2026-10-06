@@ -162,7 +162,7 @@ game's files cannot supply; the commands report it without stopping.
 | `group=Group("hand", title="{hand}")` | a heading row before each run of rows sharing a field |
 | `per_row=2` | entries side by side |
 | `head=False` | no heading row |
-| `at_level=AtLevel(...)` | a box over the table computing each output at a typed N |
+| `at_level=AtLevel(...)` | a box over the table (or board) computing each output at a typed N; its outputs a method's name where the formulas hold the build's own numbers |
 | `notes=False`, `notes="Data:Gem shop notes"` | no notes, or another notes page |
 | `caption="Upgrades"`, `"List Of Possible {type_caption} Actions"` | the title; `{field}` from the first row drawn |
 | `filters=["type"]`, `range="press"` | fields an article keeps rows by: `type=ATTACK`, `from=1\|to=100` |

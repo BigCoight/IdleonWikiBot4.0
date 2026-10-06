@@ -26,20 +26,25 @@
   ``DMG * 60 / MainAtkCD``).
 - **Cell levels** (`JellyRulesFacts`): the EXP to leave each level and the EXP
   from level 0, at LV 0 to 10 and every 5 to 50.
+
+Every table is declared. The levels of each upgrade with a few are one table
+per upgrade, each under its heading; ``upgrade=`` (``only=`` before) names
+which. A level's Effect column shows only where the level changes the text,
+its Fever column only for the Feverizer.
 """
 
 from __future__ import annotations
 
-import json
 from fractions import Fraction
 from typing import Any
 
+from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.cost_formula import check
 from idleonwikibot.core.wiki.cost_formula import geometric as cost_geometric
 from idleonwikibot.core.wiki.cost_formula import number as formula_number
 from idleonwikibot.core.wiki.curves import curve, fitted_curve, whole
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import AtLevel, Sections, Subject, Table
 from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world7.jelly_rules import JellyRules
@@ -275,24 +280,176 @@ def cell_damage_formula(rules: JellyRules) -> str:
     return check(f"L * 100 / {formula_number(float(rules.level_damage_divisor))}")
 
 
-def jelly_operator_data(source: Source, version: str) -> DataPage:
-    """The Jelly Operator's upgrades, obstructions and cells."""
-    rules = source.repo(published(JELLY_RULES)).row()
-    payload: dict[str, Any] = {"_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE}}
-    if rules is not None:
-        payload |= {
-            "upgrades": upgrade_rows(source, rules),
-            "obstructions": obstruction_rows(source, rules),
-            "cells": cell_rows(source, rules),
-            "cellLevels": cell_level_rows(rules),
-            # Any level, past the drawn ones: the EXP a cell at level L needs to
-            # reach the next, and its damage bonus.
-            "cellExpFormula": cost_geometric(float(rules.exp_base), float(rules.exp_growth)),
-            "cellDamageFormula": cell_damage_formula(rules),
-        }
-    return DataPage(
-        title="Module:JellyOperator/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="JellyOperator-data.json",
+def cell_exp_formula(rules: JellyRules) -> str:
+    """The EXP a cell at level ``L`` needs to reach the next."""
+    return cost_geometric(float(rules.exp_base), float(rules.exp_growth))
+
+
+def _effect(upgrade: dict[str, Any]) -> str:
+    """The upgrade's text without a line reporting the operation's state where the
+    screen fills its ``$`` from the save ("You currently have $ ...")."""
+    lines = upgrade["text"].split("@")
+    if upgrade.get("dollarReadsSave"):
+        lines = [line for line in lines if not line.strip().startswith("You currently")]
+    return "@".join(lines)
+
+
+def _level_effect(upgrade: dict[str, Any], marks: dict[str, str]) -> str | None:
+    """The lines of the upgrade's text a level changes: those holding a mark the
+    level fills, without the running totals; none where no line does."""
+    kept = [line for line in upgrade["text"].split("@")
+            if not line.strip().lower().startswith(("total bonus", "cost resets in"))
+            and ("{" in line or "}" in line or ("$" in marks and "$" in line))]
+    return "@".join(kept) if kept else None
+
+
+def _centred(head: str | None, field: str, **kw: Any) -> col.Amount:
+    """An amount in a centred cell; a dash where there is none."""
+    return col.amount(head, field, align="center", **kw)
+
+
+class JellyOperator(Subject):
+    """The Jelly Operator's upgrades and their levels, obstructions, cells and cell levels."""
+
+    # Every upgrade in the buying order. Typed a level, its costs from the bot's
+    # formula, before discounts; one capped at 0 cannot be bought.
+    upgrades = Table(
+        "upgrade_table_rows", key="name", caption="Upgrades", max_level="max_level",
+        columns=[
+            _centred("#", "order"),
+            col.picture('colspan="2" | Upgrade', file="JellyUpg{row}.png", id="image", align="center"),
+            col.plain(None, "name", bold=True),
+            _centred("Max LV", "max_level", id="max", empty="No limit"),
+            # { the bonus, } it as a multiplier, $ what the screen fills from
+            # the upgrade's own level; then the cell a Cultivation offers.
+            col.text("Effect", "effect", without_totals=True, fill={
+                "{": col.per_level(field="curve"),
+                "}": col.per_level(field="curve", form="multi"),
+                "$": col.per_level(field="dollarCurve"),
+            }, then=[col.plain(field="offers")]),
+            _centred("Research LV", "researchLevel", id="research"),
+            col.costs("First Cost", formula="cost_formula", max="max_level", note="Before discounts.",
+                      today=col.amount(field="firstCost", empty="Cannot be bought"), id="first", align="center"),
+            _centred("Cost ×/LV", "growth"),
+            _centred("Cost to Max", "costToMax", id="total"),
+        ],
     )
+    # A table of each level for the upgrades with a few, each under a heading.
+    tiers = Table(
+        "tier_rows", key="key", caption="Upgrade Tiers", form="table", filters=("upgrade",),
+        sections=Sections("upgrade", heading=" {value} ", level=4),
+        columns=[
+            _centred("LV", "level"),
+            col.text("Effect", "level_text", id="effect", trim=True, fill={
+                "{": col.plain(field="bonus"), "}": col.plain(field="times"), "$": col.plain(field="dollar"),
+            }),
+            col.plain("Fever Unlocked", "fever_name", id="fever", bold=True, trim=True,
+                      then=[col.plain(field="fever_effect", before="<br>")]),
+            _centred("Cost of LV", "cost"),
+            _centred("Total Cost", "costTotal", id="total"),
+        ],
+    )
+    obstructions = Table(
+        "obstruction_table_rows", key="name", caption="Obstructions",
+        columns=[
+            _centred("#", "number"),
+            col.picture('colspan="2" | Obstruction', file=lambda row: f"JellyOp{row['number'] - 1}.png", id="image",
+                        align="center"),
+            col.plain(None, "name", bold=True),
+            _centred("HP", "hp"),
+            _centred("Time Limit", "seconds", after=" s"),
+            _centred("Critical Condition Kill Every", "killEvery", id="kill", after=" s"),
+            col.text("Bonus for Removing It", "bonus", empty="&mdash;"),
+        ],
+    )
+    cells = Table(
+        "cell_table_rows", key="name", caption="Cells",
+        columns=[
+            col.picture('colspan="2" | Cell', file="JellyUnit{index}.png", id="image", align="center"),
+            col.plain(None, "name", bold=True),
+            col.plain("Unlocked By", "upgrade", empty="&mdash;"),
+            _centred("Slots", "slots"),
+            _centred("Base DMG", "damage"),
+            _centred("Attacks Every", "attackEvery", id="attack", after=" s"),
+            _centred("Base DPS", "dps"),
+            col.text("Passive (All Cells)", "passive", empty="&mdash;"),
+            col.text("Special", "special", empty="&mdash;", screen="Jelly Operator Cells"),
+        ],
+    )
+    # Any level, past the listed ones, from the bot's formulas, in the box over it.
+    cellLevels = Table(  # noqa: N815 - the wiki's name for the table
+        "cell_level_table_rows", key="level", caption="Cell Levels", form="table",
+        at_level=AtLevel("cellLevels", "Cell LV", "cell_level_outputs", least=0),
+        columns=[
+            _centred("LV", "level"),
+            _centred("EXP to Next LV", "expToNext", id="next"),
+            _centred("EXP from LV 0", "expFromZero", id="total"),
+            _centred("Cell DMG Bonus", "damageBonus", id="damage", before="+", after="%"),
+        ],
+    )
+
+    def _rules(self) -> JellyRules | None:
+        return self.source.repo(published(JELLY_RULES)).row()
+
+    def call_for(self, function: str, args: str, page: str | None = None) -> tuple[str, str]:
+        """``only=`` (the upgrades whose levels to draw) is ``upgrade=``."""
+        return function, args.replace("only=", "upgrade=")
+
+    def upgrade_table_rows(self) -> list[dict[str, Any]]:
+        rules = self._rules()
+        if rules is None:
+            return []
+        out = []
+        for one in upgrade_rows(self.source, rules):
+            most = one["maxLevel"]
+            out.append({
+                "name": one["name"], "order": one["order"], "row": one["row"],
+                "max_level": most if most <= NO_LIMIT else None,
+                "effect": _effect(one), "curve": one["curve"], "dollarCurve": one.get("dollarCurve"),
+                "offers": f"<br>Offers the [[#Cells|{one['cell']}]] cell." if one.get("cell") else None,
+                "researchLevel": one["researchLevel"], "firstCost": one["firstCost"],
+                "cost_formula": one["costFormula"] if most > 1 else None,
+                "growth": one["costMultiplier"] if most > 1 else None,
+                "costToMax": one["costToMax"],
+            })
+        return out
+
+    def tier_rows(self) -> list[dict[str, Any]]:
+        rules = self._rules()
+        if rules is None:
+            return []
+        out = []
+        for one in upgrade_rows(self.source, rules):
+            for level in one.get("levels", []):
+                marks, fever = level["marks"], level.get("fever")
+                out.append({
+                    "key": f"{one['name']} {level['level']}", "upgrade": one["name"], "level": level["level"],
+                    "level_text": _level_effect(one, marks),
+                    "bonus": marks["{"], "times": marks["}"], "dollar": marks.get("$"),
+                    "fever_name": fever["name"] if fever else None,
+                    "fever_effect": " ".join(fever["effect"]) if fever else None,
+                    "cost": level["cost"], "costTotal": level["costTotal"],
+                })
+        return out
+
+    def obstruction_table_rows(self) -> list[dict[str, Any]]:
+        rules = self._rules()
+        return obstruction_rows(self.source, rules) if rules is not None else []
+
+    def cell_table_rows(self) -> list[dict[str, Any]]:
+        rules = self._rules()
+        return cell_rows(self.source, rules) if rules is not None else []
+
+    def cell_level_table_rows(self) -> list[dict[str, Any]]:
+        rules = self._rules()
+        return cell_level_rows(rules) if rules is not None else []
+
+    def cell_level_outputs(self) -> tuple[tuple[str, str], ...]:
+        """The box's outputs: a cell's EXP to the next level, from level 0, and its
+        damage bonus, at any level, from the build's own numbers."""
+        rules = self._rules()
+        if rules is None:
+            return ()
+        exp = cell_exp_formula(rules)
+        return (("EXP to Next LV", exp), ("EXP from LV 0", f"sumlevels(0, L, {exp})"),
+                ("Damage Bonus %", cell_damage_formula(rules)))

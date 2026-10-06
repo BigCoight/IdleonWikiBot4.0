@@ -173,6 +173,8 @@ class Subject:
             out["caption"] = table.caption
         if isinstance(table, Board):
             out |= _board(table)
+            if table.at_level and (box := self._at_level(table.at_level)):
+                out["atLevel"] = box
             out["body"] = [part.declaration(reader, rows) for part in table.body]
             if table.notes:
                 out["notes"] = {"page": self.notes_page(), "template": "TableNote"}
@@ -188,10 +190,8 @@ class Subject:
             if table.group:
                 out["group"] = {"field": table.group.field, "title": table.group.title, "heads": table.group.heads} | (
                     {"style": table.group.style} if table.group.style else {})
-            if table.at_level:
-                out["atLevel"] = {"name": table.at_level.name, "label": table.at_level.label,
-                                  "least": table.at_level.least,
-                                  "outputs": [list(one) for one in table.at_level.outputs]}
+            if table.at_level and (box := self._at_level(table.at_level)):
+                out["atLevel"] = box
             if table.last_row:
                 out["last_row"] = _declared(table.last_row, reader, rows)
             if table.tabs:
@@ -222,6 +222,14 @@ class Subject:
         if isinstance(table, Table):
             _publish_once(table, out)
         return out
+
+    def _at_level(self, box: AtLevel) -> dict[str, Any] | None:
+        """A box over a table, its outputs from the subject's method where it names
+        one (formulas of the build's own numbers); none where it gives no output."""
+        outputs = getattr(self, box.outputs)() if isinstance(box.outputs, str) else box.outputs
+        if not outputs:
+            return None
+        return {"name": box.name, "label": box.label, "least": box.least, "outputs": [list(one) for one in outputs]}
 
     def notes_of(self, table: Table) -> Notes | None:
         if table.notes is False:
@@ -446,9 +454,6 @@ def _board(board: Board) -> dict[str, Any]:
     if board.level_box:
         out["levelBox"] = {"name": board.level_box.name, "max": board.level_box.max} | (
             {"parts": board.level_box.parts} if board.level_box.parts else {})
-    if board.at_level:
-        out["atLevel"] = {"name": board.at_level.name, "label": board.at_level.label, "least": board.at_level.least,
-                          "outputs": [list(one) for one in board.at_level.outputs]}
     return out
 
 

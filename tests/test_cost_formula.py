@@ -856,10 +856,9 @@ def test_the_jelly_cell_formulas_are_the_rules(v122: Version) -> None:
     rules = published(JELLY_RULES).load(v122).row()
     if rules is None:
         pytest.skip("1.22's facts predate the jelly rules")
-    data = json.loads(jelly_operator.jelly_operator_data(Source.for_version(v122), "1.22").text)
+    exp, damage = jelly_operator.cell_exp_formula(rules), jelly_operator.cell_damage_formula(rules)
     for level in (0, 13, 77):
-        assert cost_formula.at(data["cellExpFormula"], level) == pytest.approx(rules.exp_to_level(level), rel=1e-12)
-        assert cost_formula.at(data["cellDamageFormula"], level) == pytest.approx(
-            level * 100 / rules.level_damage_divisor, rel=1e-12)
-    for one in data["cellLevels"]:
-        assert cost_formula.total(data["cellExpFormula"], 0, one["level"]) == pytest.approx(one["expFromZero"], abs=0.01)
+        assert cost_formula.at(exp, level) == pytest.approx(rules.exp_to_level(level), rel=1e-12)
+        assert cost_formula.at(damage, level) == pytest.approx(level * 100 / rules.level_damage_divisor, rel=1e-12)
+    for one in jelly_operator.cell_level_rows(rules):
+        assert cost_formula.total(exp, 0, one["level"]) == pytest.approx(one["expFromZero"], abs=0.01)
