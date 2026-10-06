@@ -18,6 +18,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot.core.export.find_index import build_index
 from idleonwikibot.core.export.json_export import export_repository
 from idleonwikibot.core.export.ts_export import export_typescript
 from idleonwikibot.repos.base import Repository
@@ -63,6 +64,9 @@ class ExportSummary:
     #: export records these; any other raises.
     failed: dict[str, str] = field(default_factory=dict)
     files: int = 0
+    #: What the search index took in (:func:`find_index.build_index`); empty
+    #: for an export of one repository, which leaves the index as it was.
+    index: dict[str, Any] = field(default_factory=dict)
 
     @property
     def rows(self) -> int:
@@ -134,6 +138,9 @@ def export_all(
         summary.files += len(export_typescript(built, root))
     _write_sources(root, [type(repo) for repo in built], merge=only is not None)
     summary.files += 1
+    if only is None:
+        summary.index = build_index(version.version, version.directory, root)
+        summary.files += 1
     return summary
 
 

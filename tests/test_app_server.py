@@ -316,3 +316,49 @@ def test_an_unknown_diff_pair_is_a_404(running_server: str) -> None:
     with pytest.raises(HTTPError) as raised:
         urlopen(running_server + "/diff/nope/alsonope.png")
     assert raised.value.code == 404
+
+
+def test_find_and_the_catalogue_serve(running_server: str, tmp_path: Path) -> None:
+    with urlopen(running_server + "/catalogue?q=bonus") as response:
+        assert "StatBonusRepo" in response.read().decode("utf-8")
+    with urlopen(running_server + "/catalogue/StatBonusRepo") as response:
+        assert "Health across the exported builds" in response.read().decode("utf-8")
+    with pytest.raises(HTTPError) as missing:
+        urlopen(running_server + "/catalogue/NoSuchRepo")
+    assert missing.value.code == 404
+    with urlopen(running_server + "/find?q=54") as response:
+        assert "No build has a search index" in response.read().decode("utf-8")
+
+
+def test_find_answers_from_a_builds_index(tmp_path: Path) -> None:
+    from idleonwikibot.core.export.find_index import build_index
+
+    archive = Archive(tmp_path / "archive")
+    (archive.root / "1.19").mkdir(parents=True)
+    (archive.root / "1.19" / Artefact.MANIFEST.filename).write_text(json.dumps(MANIFEST), encoding="utf-8")
+    archive.record(VersionEntry(
+        sha256="aa", captured="2026-08-25 00:00:00", directory="1.19", label="1.19"
+    ))
+    exported = tmp_path / "exported" / "1.19"
+    (exported / "repo" / "Cat").mkdir(parents=True)
+    (exported / "repo" / "Cat" / "Repo.json").write_text(
+        json.dumps({"row": {"name": "Spiritlord_Horn_Chain", "chance": 0.54}}), encoding="utf-8"
+    )
+    build_index("1.19", None, exported)
+    server = ArchiveServer(("127.0.0.1", 0), Handler, archive, exported_root=tmp_path / "exported")
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    base = f"http://127.0.0.1:{server.server_port}"
+    try:
+        with urlopen(f"{base}/find?q=54") as response:
+            page = response.read().decode("utf-8")
+        assert "Cat/Repo" in page and "fraction" in page
+        with urlopen(f"{base}/api/find?q=horn%20chain") as response:
+            payload = json.loads(response.read())
+        assert payload["total"] == 1
+        with urlopen(f"{base}/api/find-row?version=1.19&repo=Cat/Repo&key=row") as response:
+            assert json.loads(response.read()) == {"name": "Spiritlord_Horn_Chain", "chance": 0.54}
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=5)

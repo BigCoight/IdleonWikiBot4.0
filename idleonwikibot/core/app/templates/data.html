@@ -101,6 +101,9 @@ function selectRepo(repo) {
 }
 
 document.getElementById("q").addEventListener("input", renderRows);
+// Arriving from a search hit: the link names the row's key.
+const opened = new URLSearchParams(location.search).get("q");
+if (opened) document.getElementById("q").value = opened;
 
 Promise.all([
   fetch(`/api/data/${encodeURIComponent(LABEL)}`).then(r => r.json()),

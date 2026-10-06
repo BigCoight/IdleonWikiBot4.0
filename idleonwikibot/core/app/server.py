@@ -34,8 +34,17 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from idleonwikibot import paths
-from idleonwikibot.core.app import build_status, commands, handlers_view, runner, views
+from idleonwikibot.core.app import (
+    build_status,
+    catalogue,
+    commands,
+    find,
+    handlers_view,
+    runner,
+    views,
+)
 from idleonwikibot.core.diff import pictures
+from idleonwikibot.core.export.find_index import INDEX_FILE
 from idleonwikibot.core.extract.images import NotAnImage
 from idleonwikibot.core.store.archive import ARCHIVE_ROOT, Archive, MissingArtefact
 from idleonwikibot.core.store.entry import Artefact
@@ -59,6 +68,9 @@ NAV_SECTION = {
     "rederiving.html": "/changelog",
     "rules.html": "/rules",
     "data.html": "/data",
+    "find.html": "/find",
+    "catalogue.html": "/catalogue",
+    "catalogue_entry.html": "/catalogue",
     "review.html": "/review",
     "commands.html": "/commands",
     "command.html": "/commands",
@@ -132,7 +144,7 @@ class Handler(BaseHTTPRequestHandler):
         query = {k: v[0] for k, v in parse_qs(split.query).items()}
         try:
             self._route(split.path, query)
-        except (KeyError, ValueError, MissingArtefact) as error:
+        except (KeyError, ValueError, FileNotFoundError, MissingArtefact) as error:
             self._send(HTTPStatus.NOT_FOUND, "text/plain; charset=utf-8", str(error).encode("utf-8"))
 
     def _route(self, path: str, query: dict[str, str]) -> None:
@@ -160,6 +172,16 @@ class Handler(BaseHTTPRequestHandler):
                 query.get("repo"),
                 query.get("section"),
             )
+        elif parts[0] == "find" and len(parts) == 1:
+            self._find_page(archive, query.get("version"), query.get("q", ""))
+        elif parts[0] == "api" and len(parts) == 2 and parts[1] == "find":
+            self._api_find(archive, query.get("version"), query.get("q", ""))
+        elif parts[0] == "api" and len(parts) == 2 and parts[1] == "find-row":
+            self._api_find_row(query.get("version", ""), query.get("repo", ""), query.get("key", ""))
+        elif parts[0] == "catalogue" and len(parts) == 1:
+            self._catalogue_page(query.get("q", ""))
+        elif parts[0] == "catalogue" and len(parts) == 2:
+            self._catalogue_entry(archive, unquote(parts[1]), query.get("version"))
         elif parts[0] == "api" and len(parts) >= 3 and parts[1] == "rules":
             self._api_rules(archive, parts[2])
         elif parts[0] == "api" and len(parts) >= 3 and parts[1] == "handlers":
@@ -300,6 +322,81 @@ class Handler(BaseHTTPRequestHandler):
             section=section,
             reading_section=views.repositories_for_section(archive, label, section),
             versions=views.picker_versions(archive),
+        )
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+
+    def _indexed(self, archive: Archive, version: str | None) -> tuple[str, list[str]]:
+        """The build a search means, and the builds that have an index."""
+        exported = self.server.exported_root
+        offered = [
+            entry.label
+            for entry in views.picker_versions(archive)
+            if (exported / entry.label / INDEX_FILE).is_file()
+        ]
+        if version:
+            archive.by_label(version)
+            return version, offered
+        if not offered:
+            raise FileNotFoundError(
+                "No build has a search index yet. "
+                "`python -m idleonwikibot export` writes one."
+            )
+        return offered[0], offered
+
+    def _find_page(self, archive: Archive, version: str | None, query: str) -> None:
+        """Find a value anywhere the game keeps one."""
+        try:
+            label, offered = self._indexed(archive, version)
+            result: find.Result | None = (
+                find.search(self.server.exported_root / label, label, query) if query.strip() else None
+            )
+            problem = ""
+        except FileNotFoundError as error:
+            label, offered, result, problem = version or "", [], None, str(error)
+        body = _html(
+            "find.html",
+            label=label,
+            versions=offered,
+            query=query,
+            result=result,
+            problem=problem,
+            forms=find.FORMS,
+            per_group=find.PER_GROUP,
+        )
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+
+    def _api_find(self, archive: Archive, version: str | None, query: str) -> None:
+        label, _ = self._indexed(archive, version)
+        result = find.search(self.server.exported_root / label, label, query)
+        self._send(HTTPStatus.OK, "application/json", _json(find.as_json(result)))
+
+    def _api_find_row(self, label: str, repo: str, key: str) -> None:
+        """A row a search hit names, flattened, for the hit to open in place."""
+        directory = self.server.exported_root / label
+        if not (directory / "repo" / f"{repo}.json").resolve().is_relative_to(directory.resolve()):
+            raise KeyError(repo)
+        self._send(HTTPStatus.OK, "application/json", _json(find.row_of(directory, repo, key)))
+
+    def _catalogue_page(self, query: str) -> None:
+        body = _html(
+            "catalogue.html",
+            query=query,
+            found=catalogue.search(query),
+            total=len(catalogue.entries()),
+        )
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+
+    def _catalogue_entry(self, archive: Archive, name: str, version: str | None) -> None:
+        entry = catalogue.entries()[name]  # KeyError is the 404
+        exported = self.server.exported_root
+        labels = catalogue.builds(exported)
+        label = version if version in labels else (labels[-1] if labels else "")
+        body = _html(
+            "catalogue_entry.html",
+            entry=entry,
+            label=label,
+            health=catalogue.health(exported, name),
+            reads=catalogue.reading_rules(exported, label, entry) if label else {"rules": [], "handlers": []},
         )
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
