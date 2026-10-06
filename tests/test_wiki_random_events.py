@@ -8,16 +8,16 @@ from collections.abc import Callable
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import random_events
+from idleonwikibot.subjects.random_events import RandomEvents
 
 
 def test_the_random_events_page_is_listed_once() -> None:
-    assert data_pages.BUILDERS.count(random_events.random_events_data) == 1
+    assert data_pages.declared().count(RandomEvents) == 1
 
 
 def test_each_event_carries_its_unique_drops(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(random_events.random_events_data(Source.for_version(extracted("1.22")), "1.22").text)
-    events = page["events"]
+    page = json.loads(RandomEvents(Source.for_version(extracted("1.22")), "1.22").page().text)
+    events = page["_tables"]["events"]["rows"]
     assert [one["event"] for one in events] == [1, 2, 3, 4, 5]
     # The Meteorite's two drops: 1 in 80 and 1 in 100.
     assert [(one["item"], one["chance"]) for one in events[0]["rewards"]] == [("Meteorhead", 1 / 80), ("Meteorite Ring", 1 / 100)]

@@ -9,10 +9,10 @@ from typing import Any
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import set_bonuses
 from idleonwikibot.subjects.classes import Classes
 from idleonwikibot.subjects.divinity import Divinity
 from idleonwikibot.subjects.mechanics import Mechanics
+from idleonwikibot.subjects.set_bonuses import SetBonuses
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
@@ -21,7 +21,7 @@ def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
 
 
 def test_the_pages_are_listed_once() -> None:
-    assert data_pages.BUILDERS.count(set_bonuses.set_bonuses_data) == 1
+    assert data_pages.declared().count(SetBonuses) == 1
     assert data_pages.declared().count(Mechanics) == 1
     assert data_pages.declared().count(Divinity) == 1
     assert data_pages.declared().count(Classes) == 1
@@ -49,9 +49,10 @@ def test_family_bonuses_follow_the_family_screen(extracted: Callable[[str], Vers
 
 
 def test_sets_keep_the_games_order(extracted: Callable[[str], Version]) -> None:
-    sets = _page(set_bonuses.set_bonuses_data, extracted("1.22"))["sets"]
+    sets = json.loads(SetBonuses(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]["sets"]["rows"]
     assert sets[0]["name"] == "Copper Set"
-    assert (sets[0]["toolsRequired"], sets[0]["bonus"]) == (1, 60)
+    # One tool of the set's, listed after the armour.
+    assert ([one["head"] for one in sets[0]["needs"] if one["kind"] == "some"], sets[0]["bonus"]) == (["1 tool"], 60)
     assert sets[3]["text"] == "}x Coins Dropped by Monsters"
 
 

@@ -23,9 +23,9 @@ from idleonwikibot.repos.world7.orblet_market_price_repo import OrbletMarketPric
 from idleonwikibot.repos.world7.outpost_command_rank_repo import OutpostCommandRankRepo
 from idleonwikibot.repos.world7.royal_outpost_repo import RoyalOutpostRepo
 from idleonwikibot.repos.world7.royal_statue_repo import RoyalStatueRepo
-from idleonwikibot.subjects import royal_guardian
 from idleonwikibot.subjects.birthday_card import BirthdayCard
 from idleonwikibot.subjects.royal_armory import royal_armory_rows
+from idleonwikibot.subjects.royal_guardian import RoyalGuardian
 
 
 def test_royal_statues_are_named_from_their_pictures_and_priced_by_their_rule(
@@ -102,35 +102,39 @@ def test_the_birthday_card_drops_a_hat_recipe_or_a_spore_cap(extracted: Callable
     assert [one.chance for one in drops] == pytest.approx([1 / 75, 74 / 75])
 
 
-def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
-    result: dict[str, Any] = json.loads(builder(Source.for_version(version), "1.22").text)
+def _tables(version: Version) -> dict[str, Any]:
+    result: dict[str, Any] = json.loads(RoyalGuardian(Source.for_version(version), "1.22").page().text)["_tables"]
     return result
 
 
 def test_the_royal_guardian_page_leaves_out_unwritten_statues(extracted: Callable[[str], Version]) -> None:
-    page = _page(royal_guardian.royal_guardian_data, extracted("1.22"))
-    assert [one["name"] for one in page["statues"]] == [
+    statues = _tables(extracted("1.22"))["statues"]["rows"]
+    assert [one["shown_name"] for one in statues] == [
         "Heracles the Mighty", "Plutus the Prosperous", "Ymir the Frostborne", "Minerva the Resolute",
     ]
     # `}` at level 1 is 1 + 200/100: a curve of 2.85 + 0.15 a level.
-    assert page["statues"][0]["curve"] == {"kind": "add", "per": 0.15, "base": 2.85}
-    assert page["statues"][0]["restoreItem"] == "Leafy Marble"
+    assert statues[0]["curve"] == {"kind": "add", "per": 0.15, "base": 2.85}
+    assert statues[0]["restore_item"] == "Leafy Marble"
 
 
 def test_glorification_is_priced_as_a_purchase_takes_it(extracted: Callable[[str], Version]) -> None:
-    orblets = _page(royal_guardian.royal_guardian_data, extracted("1.22"))["orblets"]
-    glory = next(one for one in orblets if one.get("glorification"))
-    assert (glory["glorification"]["price"], glory["glorification"]["shownPrice"]) == (32, 25)
+    orblets = _tables(extracted("1.22"))["orblets"]["rows"]
+    glory = next(one for one in orblets if one["kind"] == "glory")
+    assert (glory["price"], glory["price_note"]) == (32, "The shop shows 25 before the first; every purchase takes 32.")
     # No level price: the level never rises past the one the purchase sets.
-    assert glory["costFormula"] is None
-    assert all(one["costFormula"] for one in orblets if not one.get("glorification"))
+    assert glory["cost_formula"] is None
+    assert all(one["cost_formula"] for one in orblets if one["kind"] == "upgrade")
 
 
 def test_flairs_and_outposts_are_named_for_the_reader(extracted: Callable[[str], Version]) -> None:
-    page = _page(royal_guardian.royal_guardian_data, extracted("1.22"))
-    assert page["flairs"]["multis"] == [7, 15, 25]
-    assert page["flairs"]["rows"][0] == {"statue": "Power Statue", "marble": "Leafy Marble", "costs": [10, 50, 250]}
-    assert page["outposts"][0] == {"map": "Spore Meadows", "world": "Blunder Hills", "kills": pytest.approx(156.394, abs=1e-3)}
+    tables = _tables(extracted("1.22"))
+    assert tables["flairs"]["columns"][2]["heads"] == ["Tier 1 (7x)", "Tier 2 (15x)", "Tier 3 (25x)"]
+    first = tables["flairs"]["rows"][0]
+    assert (first["statue"], first["marble"], [one["cost"] for one in first["costs"]]) == (
+        "Power Statue", "Leafy Marble", [10, 50, 250])
+    outpost = tables["outposts"]["rows"][0]
+    assert (outpost["map"], outpost["world"]) == ("Spore Meadows", "Blunder Hills")
+    assert outpost["kills"] == pytest.approx(156.394, abs=1e-3)
 
 
 def test_the_command_rank_card_carries_its_units(extracted: Callable[[str], Version]) -> None:
@@ -148,7 +152,7 @@ def test_the_birthday_card_page_names_the_recipe_by_its_item(extracted: Callable
 
 
 def test_an_unwritten_map_name_is_left_out_of_the_outposts(extracted: Callable[[str], Version]) -> None:
-    outposts = _page(royal_guardian.royal_guardian_data, extracted("1.22"))["outposts"]
+    outposts = _tables(extracted("1.22"))["outposts"]["rows"]
     # Map 324 is named `fillername` by the game: an outpost the rule allows, with no name.
     assert "fillername" not in {one["map"].lower() for one in outposts}
 
@@ -159,9 +163,9 @@ def test_only_the_worlds_the_armory_can_reach_are_drawn(extracted: Callable[[str
     # outposts, so Toasty, Wispy and Briny are not obtainable.
     repo = RoyalOutpostRepo.load(extracted("1.22")).as_list
     assert {one.world for one in repo if one.world_reached} == {0, 1, 2, 3}
-    page = _page(royal_guardian.royal_guardian_data, extracted("1.22"))
-    assert len(page["outposts"]) == 67
-    assert {one["marble"] for one in page["flairs"]["rows"]} == {
+    tables = _tables(extracted("1.22"))
+    assert len(tables["outposts"]["rows"]) == 67
+    assert {one["marble"] for one in tables["flairs"]["rows"]} == {
         "Leafy Marble", "Sandy Marble", "Frosty Marble", "Sparkly Marble",
     }
-    assert len(page["flairs"]["rows"]) == 24
+    assert len(tables["flairs"]["rows"]) == 24
