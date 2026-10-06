@@ -136,10 +136,10 @@ def residue(text: str, drop_first_call: bool = True) -> str:
             _name, _call, at, end = found
             rest = rest[:at] + rest[end:]
     while True:
-        found = REGENERATED.search(rest)
-        if not found:
+        block = REGENERATED.search(rest)
+        if not block:
             break
-        rest = rest[: found.start()] + rest[closes_at(rest, found.start()) :]
+        rest = rest[: block.start()] + rest[closes_at(rest, block.start()) :]
     for pattern in (r"^\s*\|\}\s*$", r"^\s*\|\+[^\n]*$", r"^\s*![^\n]*$"):
         rest = re.sub(pattern, "", rest, flags=re.M)
     rest = re.sub(r"\{\|\s*class=\"wikitable[^\n]*\n", "", rest)
@@ -169,7 +169,8 @@ def existing_written(text: str) -> str:
     calls are stripped with the rest of the regenerated blocks, and a rebuild
     that is not transcribing has nothing to put back.
     """
-    out, at = [], 0
+    out: list[str] = []
+    at = 0
     while True:
         at = text.find(WRITTEN_SOURCE, at)
         if at < 0:

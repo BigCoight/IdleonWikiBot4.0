@@ -199,7 +199,8 @@ def _titles(wiki: Wiki, given: Path | None) -> list[str]:
     return sorted(set(found))
 
 
-def _check(title: str, current: str | None, items, written=None, create=False
+def _check(title: str, current: str | None, items: dict[str, list[dict[str, str]]],
+           written: dict[str, list[written_source.Written]] | None = None, create: bool = False
            ) -> tuple[str | None, str]:
     """One page's new text, or None and why it is being left alone."""
     if current is None:

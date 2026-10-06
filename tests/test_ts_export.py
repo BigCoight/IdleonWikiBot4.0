@@ -300,9 +300,12 @@ def test_no_column_reaches_the_typescript_as_a_position() -> None:
     # game does with it, or, where the game never reads it, that it is unread.
     # A curve's two arguments are the one exception: their meaning depends on
     # the function beside them, and `x1` / `x2` are the names the wiki uses.
+    # That holds for the game's `Scaling` and for `LevelCurve`, which states a
+    # number as the curve it lies on with the same arguments by its `kind`.
     from idleonwikibot.core.export.ts_export import _referenced_types, interface
     from idleonwikibot.core.tools.reports.unnamed_columns import row_models
     from idleonwikibot.models.base import Model
+    from idleonwikibot.models.common.level_curve import LevelCurve
     from idleonwikibot.models.common.scaling import Scaling
     from idleonwikibot.repos.registry import all_repositories
 
@@ -321,7 +324,7 @@ def test_no_column_reaches_the_typescript_as_a_position() -> None:
     found = {
         f"{name}.{field}"
         for name, model in seen.items()
-        if model is not Scaling
+        if model not in (Scaling, LevelCurve)
         for field in placeholder.findall(interface(model)[0])
     }
     assert not found, f"placeholder fields in the TypeScript: {sorted(found)}"
