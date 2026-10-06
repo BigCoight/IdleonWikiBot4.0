@@ -11,10 +11,6 @@
   turn, each with its amount per turn.
 - **Megafeathers** (`MegaRewardRepo`): what the final reset gives, the last
   with what its `{` is when first given.
-
-The keys the unconverted ``Module:Orion`` reads (bonuses, megas,
-discountPerLevel, restartBase, upgrades) are published beside the declared
-tables until nothing reads them.
 """
 
 from __future__ import annotations
@@ -23,7 +19,6 @@ from typing import Any
 
 from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.cost_formula import check, geometric, number
-from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.world7.mega_reward_repo import MegaRewardRepo
@@ -56,25 +51,6 @@ def said(text: object) -> str:
     """The game's text with its underscores made spaces."""
     raw = text.raw if isinstance(text, GameText) else str(text)
     return raw.replace("_", " ")
-
-
-def bonuses(source: Source) -> list[dict[str, object]]:
-    """Each bonus: the label the game draws and what its ``{`` is per turn."""
-    return [{"text": said(one.bonus), "amount": one.amount} for one in source.repo(OrionBonusRepo).as_list]
-
-
-def megas(source: Source) -> list[dict[str, object]]:
-    """Each reward the final reset gives, in order."""
-    return [
-        {
-            "name": said(one.name),
-            "text": said(one.description),
-            "repeatFirst": one.repeat_first,
-            "repeatStep": one.repeat_step,
-        }
-        for one in source.repo(MegaRewardRepo).as_list
-        if one.owner == "orion"
-    ]
 
 
 class Orion(Subject):
@@ -130,28 +106,3 @@ class Orion(Subject):
 
     def mega_rows(self) -> list[Any]:
         return [one for one in self.source.repo(MegaRewardRepo).as_list if one.owner == "orion"]
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:Orion`` reads until its tables are drawn from ``_tables``."""
-        source = self.source
-        fills = source.repo(OrionFillsRepo).by_key.get("orion")
-        return {
-            "bonuses": bonuses(source),
-            "megas": megas(source),
-            "discountPerLevel": fills.discount_per_level if fills else None,
-            "restartBase": fills.restart_base if fills else None,
-            "upgrades": [
-                {
-                    "key": key,
-                    "name": said(one.name),
-                    "text": said(one.description),
-                    "perLevel": one.bonus_per_level,
-                    "fillPerLevel": fills.per_level[int(key)] if fills and int(key) < len(fills.per_level) else None,
-                    "cost": one.cost,
-                    "costExponent": one.cost_exponent,
-                    "costFormula": cost_formula(int(key), float(one.cost), float(one.cost_exponent)),
-                    "unlock": one.unlock,
-                }
-                for key, one in source.repo(OrionUpgradeRepo).items()
-            ],
-        }

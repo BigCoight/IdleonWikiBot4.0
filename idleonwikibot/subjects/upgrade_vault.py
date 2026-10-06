@@ -11,8 +11,7 @@
   is doubled by the Glimbo VIP Pass (``bogo``).
 
 Each upgrade's row is highlighted in the colour of the Vault Mastery that
-boosts it. The keys the unconverted ``Module:UpgradeVault`` reads (upgrades,
-glimbo) are published beside the declared tables until nothing reads them.
+boosts it.
 """
 
 from __future__ import annotations
@@ -157,32 +156,6 @@ class UpgradeVault(Subject):
         """Glimbo's trades: the material each takes, the vault upgrade it raises, and
         whether the Glimbo VIP Pass doubles that raise (the BOGO offer)."""
         return [{**one, "bogo": "Yes" if one["bogo"] else "No"} for one in _glimbo(self.source)]
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:UpgradeVault`` reads until its tables are drawn from ``_tables``."""
-        source = self.source
-        return {
-            "upgrades": [
-                {
-                    "name": said(one.name),
-                    "text": said(one.description),
-                    "text2": said(one.description_2) if one.description_2 is not None else "",
-                    "perLevel": one.value,
-                    "maxLevel": one.max_level,
-                    "requires": one.unlock_requirement,
-                    "baseCost": one.base_cost,
-                    "costScaling": one.cost_scaling,
-                    "costFormula": cost_formula(one),
-                    "totalCost": total_cost(one),
-                    "mastery": one.mastery,
-                    "extraLevels": one.extra_levels,
-                    "everyLevels": one.every_levels,
-                }
-                for one in source.repo(VaultUpgradeRepo).as_list
-                if isinstance(one, VaultUpgrade)
-            ],
-            "glimbo": _glimbo(source),
-        }
 
 
 def _glimbo(source: Source) -> list[dict[str, Any]]:

@@ -3,9 +3,6 @@
 - **Slot grades** (`GallerySlotGradeRepo`): each grade's trophy multiplier and
   the podium level that gives it, where one does.
 - **Nametags** (`NametagDepositRepo`): the multiplier by nametags deposited.
-
-The keys the unconverted ``Module:Gallery`` reads (grades, nametags) are
-published beside the declared tables until nothing reads them.
 """
 
 from __future__ import annotations
@@ -44,16 +41,3 @@ class Gallery(Subject):
 
     def nametag_rows(self) -> list[Any]:
         return list(self.source.repo(NametagDepositRepo).as_list)
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:Gallery`` reads until its tables are drawn from ``_tables``."""
-        return {
-            "grades": [
-                {"grade": one.grade, "podium": one.podium_level, "multiplier": one.multiplier}
-                for one in self.source.repo(GallerySlotGradeRepo).as_list
-            ],
-            "nametags": [
-                {"deposited": one.deposited, "multiplier": one.multiplier}
-                for one in self.source.repo(NametagDepositRepo).as_list
-            ],
-        }

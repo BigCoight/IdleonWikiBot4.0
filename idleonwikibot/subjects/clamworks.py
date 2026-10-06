@@ -13,9 +13,6 @@
   for the first upgrade and ``Clam_PearlUpgReq ÷ 5 × growth^L + 2L + L^1.5``
   for the rest, where ``Clam_PearlUpgReq`` is ``20 × (10 + 3 ×
   promotion)^(position − 1)``.
-
-The keys the unconverted ``Module:Clamworks`` reads (promotions, classExp,
-upgrades) are published beside the declared tables until nothing reads them.
 """
 
 from __future__ import annotations
@@ -142,20 +139,3 @@ class Clamworks(Subject):
     def shown_name(self, row: dict[str, Any]) -> str:
         """An upgrade's name as its row is keyed: as the table draws it."""
         return shown_name(row["name"])
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:Clamworks`` reads until its tables are drawn from ``_tables``."""
-        source = self.source
-        rule = source.repo(ClamworksClassExpRepo).get("clamworks")
-        return {
-            "promotions": [
-                {"level": one.index + 1, "text": said(one.bonus)}
-                for _key, one in source.repo(ClamworksPromotionRepo).items()
-            ],
-            "classExp": {"per": rule.per, "above": rule.above} if rule is not None else None,
-            "upgrades": [
-                {"index": one.index, "name": said(one.name) if one.name else None, "text": said(one.description),
-                 "perLevel": one.bonus_per_level, "costFormula": cost_formula(int(one.index), float(one.cost_growth))}
-                for _key, one in source.repo(ClamworksUpgradeRepo).items()
-            ],
-        }

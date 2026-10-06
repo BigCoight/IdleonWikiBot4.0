@@ -12,9 +12,7 @@
 The table draws each upgrade's picture, name, bonus (the game's text without
 its running totals, its ``$`` filled from the code's rules where the screen
 fills it from a rule of its own), the tachyon it costs, the upgrade it needs
-first and its highest level. The keys the unconverted ``Module:Tesseract``
-reads (upgrades, rules) are published beside the declared table until nothing
-reads them.
+first and its highest level.
 """
 
 from __future__ import annotations
@@ -174,7 +172,3 @@ class Tesseract(Subject):
                 **_dollar(one["index"], rule),
             })
         return out
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:Tesseract`` reads until its table is drawn from ``_tables``."""
-        return {"upgrades": _upgrades(self.source), "rules": rules(self.source)}

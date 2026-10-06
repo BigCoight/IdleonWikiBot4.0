@@ -10,8 +10,7 @@
 
 The table draws each upgrade's picture, name, bonus (the game's text without
 its running totals), the bone it costs, the upgrade it needs first and its
-highest level. The keys the unconverted ``Module:Grimoire`` reads (upgrades)
-are published beside the declared table until nothing reads them.
+highest level.
 """
 
 from __future__ import annotations
@@ -114,7 +113,3 @@ class Grimoire(Subject):
                 "cost_icon": one["cost"]["id"].lower(), "cost_name": one["cost"]["name"],
             })
         return out
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:Grimoire`` reads until its table is drawn from ``_tables``."""
-        return {"upgrades": _upgrades(self.source)}

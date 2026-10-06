@@ -15,9 +15,7 @@ and `Module:GameTable` anchors the n-th as ``research-grid-<n>``.
 
 The table draws each talent's picture, name, the game's text with the wiki's
 links put in and, for a raised talent, the square that raises it, and its
-most levels with the square's extra on hover. The keys the unconverted
-``Module:LegendTalents`` reads (talents) are published beside the declared
-table until nothing reads them.
+most levels with the square's extra on hover.
 """
 
 from __future__ import annotations
@@ -163,7 +161,3 @@ class LegendTalents(Subject):
                 }
             out.append(row)
         return out
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:LegendTalents`` reads until its table is drawn from ``_tables``."""
-        return {"talents": _talents(self.source)}

@@ -11,9 +11,6 @@
   turn, each with its amount per turn.
 - **Megafish** (`MegaRewardRepo`): what the final reset gives, the last with
   what its `{` is when first given.
-
-The keys the unconverted ``Module:Poppy`` reads (bonuses, megas, upgrades,
-tarUpgrades) are published beside the declared tables until nothing reads them.
 """
 
 from __future__ import annotations
@@ -22,7 +19,6 @@ from typing import Any
 
 from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.cost_formula import check, geometric, number
-from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.world7.mega_reward_repo import MegaRewardRepo
@@ -59,25 +55,6 @@ def said(text: object) -> str:
     """The game's text with its underscores made spaces."""
     raw = text.raw if isinstance(text, GameText) else str(text)
     return raw.replace("_", " ")
-
-
-def bonuses(source: Source) -> list[dict[str, object]]:
-    """Each bonus: the label the game draws and what its ``{`` is per turn."""
-    return [{"text": said(one.bonus), "amount": one.amount} for one in source.repo(PoppyBonusRepo).as_list]
-
-
-def megas(source: Source) -> list[dict[str, object]]:
-    """Each reward the final reset gives, in order."""
-    return [
-        {
-            "name": said(one.name),
-            "text": said(one.description),
-            "repeatFirst": one.repeat_first,
-            "repeatStep": one.repeat_step,
-        }
-        for one in source.repo(MegaRewardRepo).as_list
-        if one.owner == "poppy"
-    ]
 
 
 def _upgrade_columns(picture: str) -> list[Any]:
@@ -135,26 +112,3 @@ class Poppy(Subject):
 
     def mega_rows(self) -> list[Any]:
         return [one for one in self.source.repo(MegaRewardRepo).as_list if one.owner == "poppy"]
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:Poppy`` reads until its tables are drawn from ``_tables``."""
-        source = self.source
-        rows: list[dict[str, Any]] = [
-            {
-                "key": key,
-                "name": said(one.name),
-                "text": said(one.description),
-                "perLevel": one.bonus_per_level,
-                "cost": one.cost,
-                "costExponent": one.cost_exponent,
-                "costFormula": cost_formula(int(key), float(one.cost), float(one.cost_exponent)),
-                "unlock": one.unlock,
-            }
-            for key, one in source.repo(PoppyUpgradeRepo).items()
-        ]
-        return {
-            "bonuses": bonuses(source),
-            "megas": megas(source),
-            "upgrades": rows[:POND_UPGRADES],
-            "tarUpgrades": rows[POND_UPGRADES:],
-        }

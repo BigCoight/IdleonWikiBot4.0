@@ -7,8 +7,7 @@ curve (`BigFishBonus.bonus_curve`, the game's ``Spelunk("BigFishBonuses")``,
 applies as ``1 + bonus / 100``.
 
 The table draws each piece's name and the game's text, its marks filled from
-its curve with a level box. The keys the unconverted ``Module:BigFish`` reads
-(half, advice) are published beside the declared table until nothing reads them.
+its curve with a level box.
 """
 
 from __future__ import annotations
@@ -76,7 +75,3 @@ class BigFish(Subject):
                 "multi_text": None if curve else f"{{1 + {_plain(most / 100)} × level ÷ ({half} + level)}}",
             })
         return out
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:BigFish`` reads until its table is drawn from ``_tables``."""
-        return {"half": HALF, "advice": _advice(self.source)}

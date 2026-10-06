@@ -13,9 +13,6 @@
   level.
 - **Megaflesh** (`BubbaMegafleshRepo`): picture, name and the game's text
   without the line reporting the player's current bonus.
-
-The keys the unconverted ``Module:Bubba`` reads (upgrades, gifts, bonuses,
-megaflesh, fills) are published beside the declared tables until nothing reads them.
 """
 
 from __future__ import annotations
@@ -163,27 +160,3 @@ class Bubba(Subject):
 
     def megaflesh_fill(self, one: Any) -> str | None:
         return MEGAFLESH_FILLS.get(int(one.index))
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:Bubba`` reads until its tables are drawn from ``_tables``."""
-        source = self.source
-        return {
-            "upgrades": [
-                {"index": at, "name": name, "text": said(one.description), "bonus": one.bonus,
-                 "maxLevel": one.max_level, "costFormula": cost_formula(at, one)}
-                for at, (name, one) in enumerate(source.repo(BubbaUpgradeRepo).items())
-            ],
-            "gifts": [
-                {"index": one.index, "name": said(one.name), "text": said(one.description), "bonus": one.bonus}
-                for _key, one in source.repo(BubbaGiftRepo).items()
-            ],
-            "bonuses": [
-                {"index": one.index, "text": said(one.bonus), "perLevel": one.bonus_per_level}
-                for _key, one in source.repo(BubbaBonusRepo).items()
-            ],
-            "megaflesh": [
-                {"index": one.index, "name": said(one.name), "text": said(one.description)}
-                for _key, one in source.repo(BubbaMegafleshRepo).items()
-            ],
-            "fills": fills(source),
-        }

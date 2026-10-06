@@ -10,8 +10,9 @@ that summed over every level.
 
 The table draws each upgrade's text, its material, the cost of every level
 (or, typed a level, what it costs), its bonus a level and at the most, and
-its most levels. The keys the unconverted ``Module:SaltLick`` reads
-(upgrades) are published beside the declared table until nothing reads them.
+its most levels. ``upgrades``, each upgrade's text and total cost, is
+published beside it for ``Module:ItemUsedIn``, which writes a material's
+quantity on every item page from it.
 """
 
 from __future__ import annotations
@@ -76,5 +77,5 @@ class SaltLick(Subject):
         return out
 
     def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:SaltLick`` reads until its table is drawn from ``_tables``."""
+        """The keys ``Module:ItemUsedIn`` reads: each upgrade's text and total cost, by the game's text."""
         return {"upgrades": _upgrades(self.source)}

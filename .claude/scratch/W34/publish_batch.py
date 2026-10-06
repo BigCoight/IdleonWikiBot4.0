@@ -40,7 +40,12 @@ source = Source.for_version(Version("1.22", Path("generated/sections")))
 subjects = [one for one in discover(package) if one.__name__ in names]
 assert len(subjects) == len(names), f"not all declared: {names}"
 calls = json.load(open(HERE / "live.json", encoding="utf-8"))["invokes"]
-BEFORE = HERE / f"before_{'_'.join(names)}.json"
+# --before=<file> names the baseline of a run that held more subjects than this one.
+BEFORE = next((Path(one.split("=", 1)[1]) for one in sys.argv if one.startswith("--before=")),
+              HERE / f"before_{'_'.join(names)}.json")
+#: The edit summary of Module:GameTable's save, naming what the draft adds.
+SUMMARY = ("Declared tables: a number box above a table, row highlights, cell attributes, a tooltip kind, "
+           "footers from the subject drawn small, per-row cost notes, a coins format")
 
 
 def html(title: str) -> str:
@@ -105,26 +110,34 @@ if phase == "switch":
     else:
         saved = {article: html(article) for article in plan}
         BEFORE.write_text(json.dumps(saved), encoding="utf-8")
-    send_data(include_lost=False)
+    # --articles resumes a run whose data pages are saved: the step is skipped.
+    if "--articles" not in sys.argv:
+        send_data(include_lost=False)
     module = w.revisions(["Module:GameTable"])["Module:GameTable"]
     draft = Path("wiki/Module_GameTable.lua").read_text(encoding="utf-8")
     if module.text.strip() != draft.strip():
         guarded("Module:GameTable", module.revid, draft,
-                "Declared tables: parts drawn after a value, record entries, a kind chosen per row, filters and a footer")
+                SUMMARY)
     for article, found in plan.items():
         live = w.revisions([article])[article]
         text = live.text
         for module_name, function, args in found:
             old = "{{#invoke:" + module_name + "|" + function + args + "}}"
+            new = "{{#invoke:GameTable|table|" + module_name.replace(" ", "") + "|" + function + args + "}}"
+            # A page a stopped run already switched is left as it is.
+            if text.count(old) == 0 and text.count(new) == 1:
+                continue
             assert text.count(old) == 1, (article, old, text.count(old))
-            text = text.replace(old, "{{#invoke:GameTable|table|" + module_name.replace(" ", "") + "|" + function +
-                                args + "}}")
+            text = text.replace(old, new)
+        if text == live.text:
+            print(f"  {article}: already switched")
+            continue
         data = ", ".join(sorted({f"Module:{one[0].replace(' ', '')}/data.json" for one in found}))
         guarded(article, live.revid, text, f"Tables drawn by Module:GameTable from {data}")
     if go:
         compare(saved)
 elif phase == "finish":
-    saved = json.loads(BEFORE.read_text(encoding="utf-8"))
+    saved = {article: html for article, html in json.loads(BEFORE.read_text(encoding="utf-8")).items() if article in plan}
     send_data(include_lost=True)
     for subject in subjects:
         title = f"Module:{subject.wiki_name()}"
