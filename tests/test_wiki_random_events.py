@@ -24,11 +24,12 @@ def test_each_event_carries_its_unique_drops(extracted: Callable[[str], Version]
 
 
 def test_the_big_fish_sells_seven_pieces_of_advice(extracted: Callable[[str], Version]) -> None:
-    from idleonwikibot.subjects import big_fish
+    from idleonwikibot.subjects.big_fish import BigFish
 
-    assert data_pages.BUILDERS.count(big_fish.big_fish_data) == 1
-    page = json.loads(big_fish.big_fish_data(Source.for_version(extracted("1.22")), "1.22").text)
-    assert [one["name"] for one in page["advice"]][:2] == ["Advice on Life and Death", "Advice on Being Tired"]
-    assert page["advice"][4]["text"] == "Use 100% of your brain. @ }x Class EXP Gain"
+    assert data_pages.declared().count(BigFish) == 1
+    page = json.loads(BigFish(Source.for_version(extracted("1.22")), "1.22").page().text)
+    advice = page["_tables"]["advice"]["rows"]
+    assert [one["name"] for one in advice][:2] == ["Advice on Life and Death", "Advice on Being Tired"]
+    assert advice[4]["text"] == "Use 100% of your brain. @ }x Class EXP Gain"
     # Each one's bonus by level, the repository's curve: max × level ÷ (100 + level).
-    assert all(one["curve"] == {"kind": "decay", "x1": one["max"], "x2": 100} for one in page["advice"])
+    assert all((one["fill"], one["curve"]["kind"], one["curve"]["x2"]) == ("curve", "decay", 100) for one in advice)
