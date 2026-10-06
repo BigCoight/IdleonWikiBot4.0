@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Find {{ query }}{% endblock %}
+{% block content %}
+<h1>Find a value{% if label %} -- {{ label }}{% endif %}</h1>
+
+<form method="get" action="/find" class="toolbar">
+  <input type="search" name="q" value="{{ query }}" placeholder="a number, a string or an item name" autofocus>
+  <label class="dim">version <select name="version" style="width:auto">
+    {% for v in versions %}<option value="{{ v }}" {% if v == label %}selected{% endif %}>{{ v }}</option>{% endfor %}
+  </select></label>
+  <button type="submit">Find</button>
+</form>
+
+{% if problem %}
+<div class="note"><p>{{ problem }}</p></div>
+{% endif %}
+
+{% if result %}
+<p class="dim">
+  {{ result.total }} hit{{ "" if result.total == 1 else "s" }} in {{ result.elapsed_ms }} ms.
+  The index holds {{ result.held.sections }} sections and {{ result.held.repositories }} repositories;
+  rules {{ "are" if result.held.rules else "are not" }} in it, handlers {{ "are" if result.held.handlers else "are not" }}{% if not result.held.handlers %}
+  (<code>logic --markdown</code> writes them; <code>export</code> then indexes them){% endif %}.
+</p>
+{% endif %}
+
+<details {% if result and result.kind == "number" %}open{% endif %}>
+  <summary>How a number is read</summary>
+  <p>A number is looked for as it is stored and as the game would show it from a
+    stored value. Every hit names the form that found it, and a hit is listed once, under the first form that finds it.
+    A value <em>reads as</em> x when rounding or truncating it to the digits typed gives x.</p>
+  <table>
+    <tr><th>form</th><th>what is looked for</th>{% if result and result.kind == "number" %}<th>hits</th>{% endif %}</tr>
+    {% for name, says in forms %}
+    <tr><td class="mono">{{ name }}</td><td>{{ says }}</td>
+      {% if result and result.kind == "number" %}<td>{{ result.groups|selectattr("form", "equalto", name)|sum(attribute="total") }}</td>{% endif %}</tr>
+    {% endfor %}
+  </table>
+</details>
+
+{% if result %}
+{% if not result.groups %}<div class="empty"><p><strong>Nothing holds that value in {{ label }}.</strong></p></div>{% endif %}
+{% set ns = namespace(form="") %}
+{% for group in result.groups %}
+  {% if group.form != ns.form %}
+    {% set ns.form = group.form %}
+    <h2>{{ group.form }}</h2>
+  {% endif %}
+  <details>
+    <summary><span class="mono">{{ group.kind }}</span> <strong>{{ group.owner }}</strong> -- {{ group.total }}</summary>
+    <table>
+      {% for hit in group.hits %}
+      <tr>
+        <td class="mono"><a href="{{ hit.link }}">{{ hit.path }}</a></td>
+        <td>{{ hit.shown }}{% if hit.line %}<br><code>{{ hit.line }}</code>{% endif %}
+          {% if group.kind == "repo" %}
+          <details class="row" data-repo="{{ group.owner }}" data-key="{{ hit.path.split('/')[0] }}">
+            <summary class="dim">the row</summary><div class="fields"></div>
+          </details>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% if group.total > group.hits|length %}<p class="dim">{{ group.total - group.hits|length }} more not listed.</p>{% endif %}
+  </details>
+{% endfor %}
+{% endif %}
+
+<script>
+const LABEL = {{ label|tojson }};
+document.querySelectorAll("details.row").forEach(d => d.addEventListener("toggle", async () => {
+  const box = d.querySelector(".fields");
+  if (!d.open || box.dataset.loaded) return;
+  box.dataset.loaded = "1";
+  const url = `/api/find-row?version=${encodeURIComponent(LABEL)}&repo=${encodeURIComponent(d.dataset.repo)}&key=${encodeURIComponent(d.dataset.key)}`;
+  const fields = await fetch(url).then(r => r.json());
+  const rows = Object.entries(fields).map(([k, v]) => {
+    const td = (t) => { const e = document.createElement("td"); e.textContent = t; return e; };
+    const tr = document.createElement("tr");
+    tr.append(td(k), td(v === null ? "" : String(v)));
+    return tr;
+  });
+  const table = document.createElement("table");
+  table.append(...rows);
+  box.append(table);
+}));
+</script>
+{% endblock %}

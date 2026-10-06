@@ -112,6 +112,14 @@ def run_export(args: argparse.Namespace) -> int:
     bar.finish()
     print()
     print(f"{len(summary.built)} repositories -> {root}  ({summary.files} files)")
+    if summary.index:
+        print(
+            f"search index: {summary.index['hits']} values "
+            f"({summary.index['sections']} sections, "
+            f"{summary.index['repositories']} repositories, "
+            f"rules {'in' if summary.index['rules'] else 'not yet written'}, "
+            f"handlers {'in' if summary.index['handlers'] else 'not yet written'})"
+        )
     if summary.failed:
         print(f"{len(summary.failed)} failed on {args.version}:")
         for name, reason in sorted(summary.failed.items()):
