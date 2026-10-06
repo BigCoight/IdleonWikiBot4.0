@@ -9,7 +9,9 @@ from typing import Any
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import cooking, equinox, gallery, islands, sailing
+from idleonwikibot.subjects import cooking, gallery, sailing
+from idleonwikibot.subjects.equinox import Equinox
+from idleonwikibot.subjects.islands import Islands
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
@@ -18,21 +20,31 @@ def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
 
 
 def test_the_new_pages_are_listed_once() -> None:
-    for builder in (islands.islands_data, gallery.gallery_data):
-        assert data_pages.BUILDERS.count(builder) == 1
+    assert data_pages.BUILDERS.count(gallery.gallery_data) == 1
+    assert data_pages.declared().count(Islands) == 1
+
+
+def _tables(subject: Any, version: Version) -> dict[str, Any]:
+    tables: dict[str, Any] = json.loads(subject(Source.for_version(version), "1.22").page().text)["_tables"]
+    return tables
 
 
 def test_the_equinox_bar(extracted: Callable[[str], Version]) -> None:
-    bar = _page(equinox.equinox_data, extracted("1.22"))["bar"]
-    assert [one["upgrades"] for one in bar] == list(range(1, 11))
-    assert round(bar[0]["fill"], 6) == 163.2
+    bar = _tables(Equinox, extracted("1.22"))["bar"]["rows"]
+    assert [one["upgrade_levels"] for one in bar] == list(range(1, 11))
+    assert round(bar[0]["fill_required"], 6) == 163.2
 
 
 def test_islands_and_shimmer(extracted: Callable[[str], Version]) -> None:
-    page = _page(islands.islands_data, extracted("1.22"))
-    assert page["islands"][0] == {"name": "Trash Island", "costs": [10, 25, 55, 110, 210, 510]}
+    tables = _tables(Islands, extracted("1.22"))
+    first = tables["costs"]["rows"][0]
+    assert (first["island"], first["costs"]) == ("Trash Island", [10, 25, 55, 110, 210, 510])
+    assert tables["costs"]["columns"][1]["heads"] == ["Base", "1", "2", "3", "4", "5"]
     # The game's ceiling gives 760,501 for the most shimmers, where the wiki has 800,000.
-    assert (page["shimmer"][0]["threshold"], page["shimmer"][0]["scoreForMost"]) == (50000, 760501)
+    shimmer = tables["shimmer"]["rows"][0]
+    assert (shimmer["threshold"], shimmer["score_for_most"]) == (50000, 760501)
+    assert [one["head"] for one in tables["shimmer"]["columns"][1:]] == [
+        "Required For 10 Shimmers", "For Max. 40 Shimmers"]
 
 
 def test_gallery(extracted: Callable[[str], Version]) -> None:
