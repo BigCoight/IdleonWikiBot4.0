@@ -106,3 +106,9 @@ def test_drawn_spans_nest_and_the_innermost_is_the_leaf() -> None:
         key=lambda span: span[1] - span[0],
     )
     assert innermost[2].label == "P"
+
+
+def test_a_sum_on_a_concatenations_right_stays_a_sum() -> None:
+    # `"" + (400 + x)` is the text of a number; flattened it would be "400"
+    # followed by x, and a pattern for the first would match the second.
+    assert not same('""+(400+x)', '""+400+x')

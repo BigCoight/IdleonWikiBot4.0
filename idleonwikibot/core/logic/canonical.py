@@ -18,7 +18,8 @@ matches every spelling of the same code:
   the sides of ``==`` and ``!=`` are sorted;
 - **``*`` is flattened and its operands sorted; ``+`` is too, unless an
   operand is a string** -- ``+`` is also concatenation, where order is the
-  meaning; ``&&`` and ``||`` are flattened and keep their order;
+  meaning, and a sum on a concatenation's right stays a group; ``&&`` and
+  ``||`` are flattened and keep their order;
 - **parentheses and temporaries are gone**: an alias of the engine or of a
   table (``s=a.engine``, ``e=CL.NinjaInfo[13]``) is replaced by what it names,
   and a value assigned to a local and read once, in the next statement, is
@@ -184,6 +185,9 @@ def _resolved_member(owner: Canon, prop: str, start: int, end: int) -> Canon | N
         return _node("name", "attributes", (), start, end, None)
     if owner.kind == "name" and owner.label == "attributes":
         return _node("attr", prop, (), start, end, None)
+    if owner.kind == "name" and owner.label == "server":
+        # A pattern writes a server variable as the rule runner names it.
+        return _node("attr", f"server.{prop}", (), start, end, None)
     return None
 
 
@@ -218,9 +222,13 @@ def _ordered(kind: str, label: str, children: tuple[Canon, ...]) -> tuple[str, s
         return kind, label, tuple(sorted(children, key=lambda one: one.sort_key))
     if label not in FLATTENED:
         return kind, label, children
+    # A concatenation's right operand is grouped: `"" + (400 + x)` is "" and a
+    # number, while `"" + 400 + x` is three pieces of text.
+    concatenation = label == "+" and stringy(children)
     flat: list[Canon] = []
-    for child in children:
-        flat.extend(child.children if child.kind == "binary" and child.label == label else (child,))
+    for position, child in enumerate(children):
+        merged = child.kind == "binary" and child.label == label and (position == 0 or not concatenation)
+        flat.extend(child.children if merged else (child,))
     # A pattern's hole may stand for a string, so a sum holding one keeps its
     # written order; matching follows the code, which sorts a numeric sum.
     holed = any(one.kind == "name" and one.label.startswith("$") for one in flat)

@@ -15,7 +15,7 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import windwalker
-from idleonwikibot.facts.misc.windwalker_rules import read_windwalker_rules
+from idleonwikibot.facts.misc.windwalker_rules import WINDWALKER_RULES
 from idleonwikibot.repos.version import Version
 
 LISTS = 'a.engine.getGameAttribute("CustomLists").h.'
@@ -41,7 +41,7 @@ def code(growth: str) -> bytes:
 
 def test_the_rules_are_read() -> None:
     source = code("2.4")
-    record = read_windwalker_rules(parse(source).root_node, source)
+    record = WINDWALKER_RULES.read(parse(source).root_node, source)
     assert (record["hp_base"], record["hp_constant"], record["hp_growth"]) == (400.0, 123.0, 2.4)
     assert record["weakness_below"] == [
         {"below": 50.0, "element": 0}, {"below": 100.0, "element": 3},
@@ -56,7 +56,7 @@ def test_the_rules_are_read() -> None:
 def test_a_rule_of_another_shape_is_refused() -> None:
     source = code("_")
     with pytest.raises(FactNotFound):
-        read_windwalker_rules(parse(source).root_node, source)
+        WINDWALKER_RULES.read(parse(source).root_node, source)
 
 
 def test_build_122_draws_the_abominations_and_compass(extracted: Callable[[str], Version]) -> None:
