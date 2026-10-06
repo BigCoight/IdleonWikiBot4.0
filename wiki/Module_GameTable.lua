@@ -1567,8 +1567,14 @@ local function drawDeclared(frame, args, name, declared, only)
         end
     end
     local keys = declared.notes and declared.notes.keys
+    -- Counted with ipairs: `#` on a mw.loadJsonData table is 0.
+    local keyCount
+    if keys then
+        keyCount = 0
+        for _ in ipairs(keys) do keyCount = keyCount + 1 end
+    end
     local notes = declared.notes and p.notes(declared.notes.page,
-        declared.notes.template ~= 'TableNote' and declared.notes.template or nil, keys and #keys or nil) or nil
+        declared.notes.template ~= 'TableNote' and declared.notes.template or nil, keyCount) or nil
     -- A row's note is named by its key, or by the fields the notes name it by.
     local function noteKey(row)
         if not keys then return row[declared.key] end
