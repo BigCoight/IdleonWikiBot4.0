@@ -1617,14 +1617,30 @@ local function drawDeclared(frame, args, name, declared, only)
         perRow = declared.per_row, across = declared.across, wide = declared.wide, style = declared.style,
         attrs = declared.attrs, level = declared.level, notes = notes, rows = rows, columns = columns })
     -- Wikitext around the table: an intro before it, a footer after it in
-    -- italics, small, or as its lines stand (a list).
-    if declared.footer then
+    -- italics, small, or as its lines stand (a list). A {field} in either is
+    -- filled from the first row drawn, and a line whose fields are all empty is
+    -- left out.
+    local function around(text)
+        if not text then return nil end
+        local fields, empty = 0, 0
+        local filled = text:gsub('{{', '\1'):gsub('}}', '\2'):gsub('{([%w_]+)}', function(field)
+            fields = fields + 1
+            local value = first and first[field]
+            if value == nil or value == '' then empty = empty + 1 return '' end
+            return tostring(value)
+        end):gsub('\1', '{{'):gsub('\2', '}}')
+        if fields > 0 and empty == fields then return nil end
+        return filled
+    end
+    local footer = around(declared.footer)
+    if footer then
         local form = declared.footer_form or 'italic'
-        local footer = form == 'small' and ('<small>' .. declared.footer .. '</small>') or
-            (form == 'lines' and declared.footer or ("''" .. declared.footer .. "''"))
+        footer = form == 'small' and ('<small>' .. footer .. '</small>') or
+            (form == 'lines' and footer or ("''" .. footer .. "''"))
         drawn = drawn .. '\n' .. frame:preprocess(footer)
     end
-    if declared.intro then drawn = frame:preprocess(declared.intro) .. '\n' .. drawn end
+    local intro = around(declared.intro)
+    if intro then drawn = frame:preprocess(intro) .. '\n' .. drawn end
     if declared.atLevel then
         local box = declared.atLevel
         local outputs = {}

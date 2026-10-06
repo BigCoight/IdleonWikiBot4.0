@@ -348,6 +348,10 @@ def _row_fields(table: Table | Board) -> list[str]:
                 named += re.findall(r"(?<!\{)\{(\w+)\}(?!\})", part.head)
     # A template in the caption ({{PAGENAME}}) names no field.
     named += re.findall(r"(?<!\{)\{(\w+)\}(?!\})", table.caption)
+    # An intro's or footer's {field} is filled from the first row drawn.
+    for line in (getattr(table, "intro", None), getattr(table, "footer", None)):
+        if isinstance(line, str):
+            named += re.findall(r"(?<!\{)\{(\w+)\}(?!\})", line)
     return [one for one in named if one]
 
 

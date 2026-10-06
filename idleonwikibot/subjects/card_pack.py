@@ -17,19 +17,24 @@ behind a draw range the game can never hit (Galaxy's boss roll gives nine cards
 ``randomInt(64,133) < 2``). A card the game gives no name (``CardsF1``) is a
 placeholder and left out. Each distribution names what its odds depend on:
 the boss cards whose level a test reads, and any account slot.
+
+The odds, the sets' shares and the boss cards' are declared tables; an
+article's ``pass=`` and ``packs=`` are mapped to the roll and the pack
+columns. The keys the unconverted ``Module:CardPack`` reads are published
+beside them until nothing reads them.
 """
 
 from __future__ import annotations
 
-import json
 import math
 import re
 from collections import defaultdict
 from typing import Any
 
 from idleonwikibot.core.logic.run_rule import run_rule
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Board, Notes, Subject, Table
 from idleonwikibot.models.misc.roll_outcome import RollOutcome
 from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.misc.card_pack_facts import CardPackFacts
@@ -237,11 +242,9 @@ def pack_summary(source: Source, pack: str) -> str | None:
     return " ".join(sentence)
 
 
-def card_pack_data(source: Source, version: str) -> DataPage:
-    """Every card pack's odds per card, per pass."""
+def _payload(source: Source) -> dict[str, Any]:
     packs = _packs(source)
-    payload = {
-        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
+    return {
         # The card album's sets, in its order.
         "sets": list(dict.fromkeys(one.category for one in source.repo(CardRepo).as_list if one.category)),
         "packs": [
@@ -250,10 +253,145 @@ def card_pack_data(source: Source, version: str) -> DataPage:
             for pack, (outcomes, passes) in sorted(packs.items())
         ],
     }
-    return DataPage(
-        title="Module:CardPack/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="CardPack-data.json",
+
+
+def chance_text(value: float | None) -> str:
+    """A chance as a table draws it: ``{{Chancedisplay}}`` of its figure, a dash for none."""
+    if value is None or value <= 0:
+        return "&mdash;"
+    found = re.match(r"^(\d)\.(\d+)e([-+]\d+)$", f"{value:.14e}")
+    assert found is not None
+    lead, rest, exponent = found.group(1), found.group(2), int(found.group(3))
+    if exponent >= 0:
+        text = re.sub(r"\.$", "", f"{value:.15f}".rstrip("0"))
+    else:
+        text = ("0." + "0" * (-exponent - 1) + lead + rest).rstrip("0")
+    return "{{Chancedisplay|" + text + "}}"
+
+
+def _listed(items: list[str]) -> str:
+    """``a``, ``a and b``, ``a, b and c``."""
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1] if items else ""
+
+
+#: The heading of a pull's amounts: what a pull gives, and the shares (filled
+#: from the drawn rows).
+GIVEN_HEAD = ("{{Tooltip|A pull gives one of these amounts of the card, as often as the shares say. The larger "
+              "amounts are whole star tiers.|Cards given ({shares})|symbol=?|nocolor=y}}")
+
+
+class CardPack(Subject):
+    """Each card pack's odds per card, each card set's share and each boss card's."""
+
+    # One pack's pass (pack=, and pass= mapped to the roll covering it): each
+    # card it can give a new account, its chance and the amounts a pull gives.
+    # A note is named by the pack and its roll's first pass (CardPack3:3).
+    odds = Table(
+        "odds_rows", key="card", caption="Card Odds", collapsed=True, filters=("pack", "roll"),
+        notes=Notes(page="Data:Card Pack Notes", keys=("note_list", "card")),
+        footer="Rates for a new account; they change with {depends}.", footer_form="small",
+        columns=[
+            col.item("Card", "card"),
+            col.chance("Rate", "chance", id="rate"),
+            col.list_of(GIVEN_HEAD, "given", col.amount(field="cards", empty="&mdash;"), id="given", sep=" / "),
+            col.note("Notes"),
+        ],
+    )
+    # Each card set's share of each pack's first pulls; an article's packs=
+    # chooses the packs and their order.
+    sets = Table(
+        "set_rows", key="set",
+        columns=[
+            col.picture("Img", file="{set} Cardset.png", params="alt=|frameless", link=False, id="image"),
+            col.plain("Card Set", "set_name", id="set"),
+            col.spread("shares", heads=lambda _rows: [], id="pack", each=col.chance(field="chance")),
+        ],
+    )
+    # Each boss card's share of each pack's boss pulls (its last roll where the
+    # last card is a roll of its own, else its first); a pack's heading gives
+    # how often a pull is a boss card at all.
+    bosses = Table(
+        "boss_rows", key="card",
+        columns=[
+            col.item("Card", "card"),
+            col.spread("shares", heads=lambda _rows: [], id="pack", each=col.chance(field="chance")),
+        ],
     )
 
+    def _packs(self) -> list[dict[str, Any]]:
+        return list(_payload(self.source)["packs"])
+
+    def call_for(self, function: str, args: str) -> tuple[str, str]:
+        """``pass=`` is the roll covering that pass, a call without ``notes=`` has no
+        notes column, and ``packs=`` chooses the pack columns in its order."""
+        packs = self._packs()
+        named = dict(one.split("=", 1) for one in args.strip("|").split("|") if "=" in one)
+        if function == "odds":
+            pack = next(one for one in packs if one["pack"] == named.get("pack"))
+            at = int(named.pop("pass", "0") or 0)
+            roll = next(rolled for rolled in pack["rolls"] if at in rolled["passes"])
+            # A call without notes= leaves the notes column out.
+            columns = {} if named.pop("notes", "") else {"columns": "card,rate,given"}
+            ordered = {"pack": named.pop("pack"), "roll": str(roll["passes"][0])} | columns | named
+            return function, "".join(f"|{key}={value}" for key, value in ordered.items())
+        if function in ("sets", "bosses") and "packs" in named:
+            ids = [one["pack"] for one in packs]
+            chosen = [f"pack{ids.index(one.strip()) + 1}" for one in named.pop("packs").split(",")]
+            lead = ["image", "set"] if function == "sets" else ["card"]
+            return function, f"|columns={','.join(lead + chosen)}" + "".join(
+                f"|{key}={value}" for key, value in named.items())
+        return function, args
+
+    def odds_rows(self) -> list[dict[str, Any]]:
+        out = []
+        for pack in self._packs():
+            for rolled in pack["rolls"]:
+                first = rolled["cards"][0] if rolled["cards"] else None
+                shares = " / ".join(f"{one['share'] * 100:.0f}%" for one in first["given"]) if first else ""
+                out += [{"pack": pack["pack"], "roll": rolled["passes"][0], "card": card["card"],
+                         "chance": card["chance"], "given": [{"cards": one["cards"]} for one in card["given"]],
+                         "shares": shares, "note_list": f"{pack['pack']}:{rolled['passes'][0]}",
+                         "depends": _listed(rolled["dependsOn"])}
+                        for card in rolled["cards"]]
+        return out
+
+    def set_rows(self) -> list[dict[str, Any]]:
+        payload = _payload(self.source)
+        share = []
+        for pack in payload["packs"]:
+            found: dict[str, float] = defaultdict(float)
+            for card in pack["rolls"][0]["cards"]:
+                found[card["set"]] += card["chance"]
+            share.append(found)
+        return [{"set": name, "set_name": f"{name} Cards",
+                 "shares": [{"chance": found.get(name)} for found in share]}
+                for name in payload["sets"] if any(found.get(name) for found in share)]
+
+    def boss_rows(self) -> list[dict[str, Any]]:
+        packs = self._packs()
+        shares, order = [], []
+        for pack in packs:
+            last = pack["rolls"][-1]["cards"]
+            total = sum(card["chance"] for card in last if card["set"] == BOSS_SET)
+            found = {card["card"]: card["chance"] / total for card in last if card["set"] == BOSS_SET and total > 0}
+            order += [name for name in found if name not in order]
+            shares.append(found)
+        return [{"card": name, "shares": [{"chance": found.get(name)} for found in shares]} for name in order]
+
+    def declare(self, name: str, table: Table | Board) -> dict[str, Any]:
+        out = super().declare(name, table)
+        packs = self._packs()
+        if name == "sets":
+            out["columns"][2]["heads"] = [one["name"] for one in packs]
+        elif name == "bosses":
+            heads = []
+            for pack in packs:
+                bosses = sum(card["chance"] for card in pack["rolls"][0]["cards"] if card["set"] == BOSS_SET)
+                heads.append(pack["name"] + (f"<br><small>a boss card: {chance_text(bosses)}</small>"
+                                             if bosses > 0 else ""))
+            out["columns"][1]["heads"] = heads
+        return out
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys ``Module:CardPack`` reads until its tables are drawn from ``_tables``."""
+        return _payload(self.source)

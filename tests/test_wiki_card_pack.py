@@ -15,11 +15,11 @@ from idleonwikibot.subjects import card_pack, gemshop
 
 
 def test_the_page_is_listed_once() -> None:
-    assert data_pages.BUILDERS.count(card_pack.card_pack_data) == 1
+    assert data_pages.declared().count(card_pack.CardPack) == 1
 
 
 def test_a_new_accounts_odds_per_pass(extracted: Callable[[str], Version]) -> None:
-    page: dict[str, Any] = json.loads(card_pack.card_pack_data(Source.for_version(extracted("1.22")), "1.22").text)
+    page: dict[str, Any] = json.loads(card_pack.CardPack(Source.for_version(extracted("1.22")), "1.22").page().text)
     packs = {one["name"]: one for one in page["packs"]}
     newbie = {c["card"]: c["chance"] for c in packs["Newbie Card Pack"]["rolls"][0]["cards"]}
     # 95% of picks are a Blunder Hills card when the draw is under 60 of 100:
@@ -35,7 +35,7 @@ def test_a_new_accounts_odds_per_pass(extracted: Callable[[str], Version]) -> No
 
 
 def test_a_pull_gives_one_card_or_a_tiers_worth(extracted: Callable[[str], Version]) -> None:
-    page: dict[str, Any] = json.loads(card_pack.card_pack_data(Source.for_version(extracted("1.22")), "1.22").text)
+    page: dict[str, Any] = json.loads(card_pack.CardPack(Source.for_version(extracted("1.22")), "1.22").page().text)
     packs = {one["name"]: one for one in page["packs"]}
     green = next(c for c in packs["Newbie Card Pack"]["rolls"][0]["cards"] if c["card"] == "Green Mushroom Card")
     # Its first star asks for 5: a pull gives 1, 5*1+1 or 5*4+1, half, 35% and 15% of the time.
@@ -62,3 +62,19 @@ def test_the_gem_shop_carries_each_packs_summary(extracted: Callable[[str], Vers
     assert rows["Newbie Card Pack"].startswith("Contains 3 cards from .")
     assert "<br>" + gemshop.FROM_CODE in rows["Newbie Card Pack"]
     assert gemshop.FROM_CODE not in rows["Smol Arcade Balls"]
+
+
+def test_an_articles_pass_is_the_roll_covering_it(extracted: Callable[[str], Version]) -> None:
+    packs = card_pack.CardPack(Source.for_version(extracted("1.22")), "1.22")
+    # Eternal's fourth card is a roll of its own; its first three share one.
+    assert packs.call_for("odds", "|pack=CardPack3|pass=2|caption=First|notes=yes") == (
+        "odds", "|pack=CardPack3|roll=0|caption=First")
+    assert packs.call_for("odds", "|pack=CardPack3|pass=3") == ("odds", "|pack=CardPack3|roll=3|columns=card,rate,given")
+    assert packs.call_for("bosses", "|packs=CardPack2,CardPack1|caption=Boss") == (
+        "bosses", "|columns=card,pack2,pack1|caption=Boss")
+
+
+def test_a_chance_is_written_as_the_table_writes_it() -> None:
+    assert card_pack.chance_text(0.25) == "{{Chancedisplay|0.25}}"
+    assert card_pack.chance_text(1.5e-05) == "{{Chancedisplay|0.000015}}"
+    assert card_pack.chance_text(0) == "&mdash;"
