@@ -147,7 +147,7 @@ def export_all(
     if only is None:
         _write_problems(root, version)
         summary.index = build_index(version.version, version.directory, root)
-        summary.files += 1
+        summary.files += 2
     return summary
 
 
