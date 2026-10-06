@@ -57,6 +57,18 @@ def _fill(one: Any) -> dict[str, Any]:
     return {"fill": drawn}
 
 
+#: The {{Boxdata}} arguments a shipment's bonuses fill: each bonus's text, curve
+#: and its curve's two figures on its own axis, and the boxes the second and
+#: third count from.
+CALCULATOR_FIELDS = ("textArr1", "form1", "x1", "x2", "textArr2", "form2", "y1", "y2", "offset2",
+                     "textArr3", "form3", "z1", "z2", "offset3")
+
+
+def _figure(value: float | None) -> str | None:
+    """A number as a calculator box takes it, to ten significant figures."""
+    return None if value is None else f"{value:.10g}"
+
+
 def _boxes(source: Source) -> list[dict[str, Any]]:
     """Every shipment in the game's order, its bonuses' curves and values at its cap."""
     caps = source.repo(PostOfficeBoxCapRepo)
@@ -175,6 +187,18 @@ class PostOffice(Subject):
         ],
     )
 
+    # One {{Boxdata}} calculator a shipment (from= to=, by its place), its
+    # bonuses' curves for the gadget; its picture is the boxes' note picture=.
+    calculator = Table(
+        "calculator_rows", key="name", range="number", template="Boxdata", row_sep="\n\n",
+        columns=[
+            col.plain(None, "name"),
+            col.plain(None, "no_file", id="fileName", noted=Noted("picture", table="boxes", key="name"), empty=""),
+            col.plain(None, "max"),
+            *[col.plain(None, field) for field in CALCULATOR_FIELDS],
+        ],
+    )
+
     def call_for(self, function: str, args: str, page: str | None = None) -> tuple[str, str]:
         """``streaks|from=<a>|to=<b>`` draws those streaks' columns, the first call
         (from the first streak) with the box computing any streak."""
@@ -205,6 +229,22 @@ class PostOffice(Subject):
                 })
             out.append({"number": number, "name": box["name"], "most": box["most"], "bonuses": bonuses,
                         "calculator": f"Post Office/calculator#{box['name']}"})
+        return out
+
+    def calculator_rows(self) -> list[dict[str, Any]]:
+        out = []
+        for number, box in enumerate(_boxes(self.source), 1):
+            row: dict[str, Any] = {"number": number, "name": box["name"], "no_file": None,
+                                   "max": _figure(box["most"])} | dict.fromkeys(CALCULATOR_FIELDS)
+            for which, bonus in enumerate(box["bonuses"], 1):
+                axis = "xyz"[which - 1]
+                row |= {f"textArr{which}": bonus["text"], f"form{which}": bonus["curve"],
+                        f"{axis}1": _figure(bonus["x1"]), f"{axis}2": _figure(bonus["x2"])}
+                # BonusAmount rounds the boxes past the threshold (24.9), so a
+                # whole count of boxes starts counting at 25.
+                if which > 1:
+                    row[f"offset{which}"] = _figure(math.floor(bonus["after"] + 0.5))
+            out.append(row)
         return out
 
     def order_rows(self) -> list[dict[str, Any]]:

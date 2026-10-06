@@ -158,6 +158,7 @@ class Table:
         skip_empty: Draw nothing where the call keeps no row.
         around_sep: What stands between the table and its intro or footer
             (a line break; a blank line for paragraphs of their own).
+        row_sep: What stands between the template form's calls (a line break).
         at_level: A box over the table computing each output at a typed N.
         page_input: A number box over the table its cost formulas read (``promotion``).
         intro, footer: Wikitext drawn before or after the table: text, the
@@ -202,6 +203,7 @@ class Table:
     after_tables: Sequence[str] = ()
     skip_empty: bool = False
     around_sep: str | None = None
+    row_sep: str | None = None
     at_level: AtLevel | None = None
     page_input: PageInput | None = None
     intro: str | Callable[[Sequence[Any]], str] | None = None
@@ -221,6 +223,7 @@ class Table:
         "form", "collapsible", "collapsed", "sortable", "max_level", "min_level", "level", "digits", "footer_form",
         "range",
         "classes", "class_name", "filters", "caption_anchor", "template", "after_tables", "skip_empty", "around_sep",
+        "row_sep",
         "placeholder", "title", "per_row", "head", "across", "wide", "style", "attrs",
     )
 

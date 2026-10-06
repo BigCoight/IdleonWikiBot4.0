@@ -1585,9 +1585,10 @@ local function drawDeclared(frame, args, name, declared, only)
         end
     end
     -- Each row a call of the declared template, its columns the named arguments:
-    -- one that draws nothing is left out, and a note's argument of the same name
-    -- replaces it. A level box inside a template's box loses its category, so
-    -- the gadget's is added once.
+    -- one that draws nothing is left out (but one declaring empty=), and a note's
+    -- argument of the same name replaces it. A level box inside a template's box
+    -- loses its category, so the gadget's is added once. Rows are joined by
+    -- row_sep (a line break by default).
     -- A table that asks to be left out where the call keeps no row draws nothing.
     if declared.skip_empty then
         local any = false
@@ -1621,7 +1622,7 @@ local function drawDeclared(frame, args, name, declared, only)
                     local id = column.id or column.field
                     local value = note[id]
                     if value == nil or value == '' then value = drawPart(column, row, nil, true) end
-                    if value and value ~= '' then call[#call + 1] = id .. '=' .. value end
+                    if value and (value ~= '' or column.empty ~= nil) then call[#call + 1] = id .. '=' .. value end
                 end
                 lines[#lines + 1] = table.concat(call, '|') .. '}}'
             end
@@ -1630,7 +1631,7 @@ local function drawDeclared(frame, args, name, declared, only)
         if notes then
             for _, line in ipairs(notes.problems(name)) do lines[#lines + 1] = line end
         end
-        local text = table.concat(lines, '\n')
+        local text = table.concat(lines, declared.row_sep or '\n')
         if text:find('data-gt-level', 1, true) then text = text .. '\n[[Category:Pages using gadget GameCalculator]]' end
         return frame:preprocess(text)
     end
