@@ -49,8 +49,8 @@ BEFORE = next((Path(one.split("=", 1)[1]) for one in sys.argv if one.startswith(
 #: --also=A,B: subjects already switched whose data pages this run sends too (a renamed option).
 ALSO = next((one.split("=", 1)[1].split(",") for one in sys.argv if one.startswith("--also=")), [])
 #: The edit summary of Module:GameTable's save, naming what the draft adds.
-SUMMARY = ("Declared tables: a number box above a table, row highlights, cell attributes, a tooltip kind, "
-           "footers from the subject drawn small, per-row cost notes, a coins format")
+SUMMARY = ("Declared tables: values read from a row's note, lines before and after a table, rows kept by a range, "
+           "an article's class=, pictures drawn only where their file exists")
 
 
 def html(title: str) -> str:
@@ -87,10 +87,13 @@ def guarded(title: str, base: int, text: str, summary: str, built_on_live: bool 
 
 
 def send_data(include_lost: bool) -> None:
-    for subject in subjects + [one for one in discover(package) if one.__name__ in ALSO]:
+    also = [one for one in discover(package) if one.__name__ in ALSO]
+    for subject in subjects + also:
         page = subject(source, "1.22").page()
         live = w.revisions([page.title])[page.title]
-        entry = update_plan.classify(page, live, "1.22", w.account, (), (), (page.title,) if include_lost else ())
+        # An --also subject is switched already: its old keys go with it.
+        lost = include_lost or subject in also
+        entry = update_plan.classify(page, live, "1.22", w.account, (), (), (page.title,) if lost else ())
         print(f"{page.title}: {entry.state.value} -- {entry.note}")
         if entry.state is State.UNCHANGED:
             continue
