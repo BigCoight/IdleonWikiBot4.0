@@ -4,6 +4,12 @@
 
 **Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first.**
 
+
+**Starts after W34 merges** (the maintainer, 2026-10-06): a subject this task
+writes or changes uses W34's declared form (`Subject`, `Table`, the column
+kinds) in `idleonwikibot/subjects/`, drawn by `Module:GameTable`'s generic
+entry where no layout of its own is needed. Merge `main` first.
+
 ## Source
 
 GitHub issue #4 on `BigCoight/IdleonWikiBot4.0`, "Claude To-Do List (Part 3)",
