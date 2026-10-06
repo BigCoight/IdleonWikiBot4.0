@@ -13,7 +13,6 @@
 	"Breeding|mobs": "Unlockable Mobs",
 	"Breeding|shinyLevels": "Shiny Mobs",
 	"Breeding|upgrades": "Upgrades",
-	"Button|presses": "Button Presses",
 	"CardPack|CardPack*": "Card Odds",
 	"Classes|family": "Family Bonuses",
 	"Colosseum|chests": "Point Thresholds",
@@ -21,9 +20,6 @@
 	"Cooking|meals": "Meals",
 	"Cooking|recipes": "Unlocking Recipes",
 	"CoralReef|corals": "Corals",
-	"CoralReef|dancing": "Upgrades",
-	"CoralReef|fish": "Fish",
-	"CoralReef|kid": "Coral Kid Upgrades",
 	"Dungeons|enhancers": "Equipment Enhancers",
 	"Dungeons|gear": "Equipment",
 	"Dungeons|keychains": "Keychains",
@@ -87,9 +83,7 @@
 	"Tasks|tabs": "Unlocks Required for Tabs",
 	"Tasks|trophies": "Task Trophies Required for Unlocks",
 	"Tasks|unlocks": "Unlockables",
-	"TheRift|challenges": "Rift Challenges",
 	"Tome|bonuses": "Tome Bonuses",
-	"WeeklyBattles|trophies": "Weekly Bosses",
 	"Worship|ranks": "Enemy Rank",
 	"Worship|sizes": "Enemy Size"
 }

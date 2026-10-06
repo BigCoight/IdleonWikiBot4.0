@@ -10,8 +10,6 @@ it through ``CommaNotation`` or ``NotateNumber``, which both round, so
 
 The table draws each press, its task with the requirement filled in, and the
 bonus it adds; an article keeps a hundred presses with ``from=`` and ``to=``.
-The keys the unconverted ``Module:Button`` reads (tasks, bonuses, presses) are
-published beside the declared table until nothing reads them.
 """
 
 from __future__ import annotations
@@ -101,7 +99,3 @@ class Button(Subject):
                 "head_before": shown_head[0], "head_after": shown_head[1], "bonus_name": name,
             })
         return out
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:Button`` reads until its table is drawn from ``_tables``."""
-        return {"tasks": _tasks(self.source), "bonuses": _bonuses(self.source), "presses": _presses(self.source)}

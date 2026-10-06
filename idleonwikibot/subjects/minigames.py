@@ -17,9 +17,7 @@ it stops scoring (`DartsRingRepo`); ``streaks``, what bullseyes in a row pay
 (`DartsStreakRepo`). The rings' colours are the wiki's words, on the notes page.
 
 The wind table is introduced by how often the wind changes; the rings table is
-followed by what bullseyes in a row pay. The keys the unconverted
-``Module:Minigames`` reads (hoops, darts, dartsPlay) are published beside the
-declared tables until nothing reads them.
+followed by what bullseyes in a row pay.
 """
 
 from __future__ import annotations
@@ -50,15 +48,6 @@ def cost_formula(minigame: str, index: int) -> str:
     prices = PRICES[minigame]
     start, per = prices.get(index, prices[None])
     return check(f"floor({number(start)} + L / {number(per)})")
-
-
-def _upgrades(source: Source, minigame: str) -> list[dict[str, Any]]:
-    return [
-        {"index": int(one.index), "text": str(one.text).replace("_", " "),
-         "costFormula": cost_formula(minigame, int(one.index))}
-        for _key, one in source.repo(MinigameUpgradeRepo).items()
-        if one.minigame == minigame
-    ]
 
 
 #: The scoring hits the wind table shows: each change to 60, then wider steps
@@ -208,11 +197,3 @@ class Minigames(Subject):
         return (f"The wind changes after every {ordinal(int(play['windEvery']))} scoring hit. While it blows, a change "
                 f"brings new wind {_figure(float(play['newWindChance']) * 100)}% of the time and calm otherwise; "
                 "a calm always gives way to new wind.")
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:Minigames`` reads until its tables are drawn from ``_tables``."""
-        return {
-            "hoops": _upgrades(self.source, "Hoops"),
-            "darts": _upgrades(self.source, "Darts"),
-            "dartsPlay": _darts(self.source),
-        }

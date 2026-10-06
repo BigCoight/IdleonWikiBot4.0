@@ -17,8 +17,7 @@
 
 The tasks, actions, Trophies and shop items are declared tables; the bosses'
 boxes and the UI skins' rows stay drawn by ``Module:WeeklyBattles``, which
-reads ``bosses`` and ``shop``. The keys the unconverted module reads are
-published beside the declared tables until nothing reads them.
+reads ``bosses`` and ``shop``, published beside the declared tables.
 """
 
 from __future__ import annotations
@@ -209,17 +208,5 @@ class WeeklyBattles(Subject):
         return out
 
     def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:WeeklyBattles`` reads until its tables are drawn from ``_tables``."""
-        source = self.source
-        return {
-            "tasks": _tasks(source),
-            "actions": [
-                {"type": one.action_type.value, "text": said(one.description), "base": one.max,
-                 "power": one.scaling}
-                for one in source.repo(WeeklyBossActionRepo).as_list
-            ],
-            "bosses": _bosses(source),
-            "shop": _shop(source),
-            "picks": _picks(source),
-            "trophies": _trophies(source),
-        }
+        """The keys ``Module:WeeklyBattles``'s boss boxes and UI rows read."""
+        return {"bosses": _bosses(self.source), "shop": _shop(self.source)}

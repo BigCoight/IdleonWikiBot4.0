@@ -18,8 +18,7 @@
 
 The fish, Coral Kid and Dancing Coral tables are declared; the corals, each
 with its level list folded inside its bonus, stay drawn by ``Module:CoralReef``,
-which reads ``corals``. The keys the unconverted module reads are published
-beside the declared tables until nothing reads them.
+which reads ``corals``, published beside the declared tables.
 """
 
 from __future__ import annotations
@@ -257,6 +256,5 @@ class CoralReef(Subject):
         return out
 
     def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:CoralReef`` reads until its tables are drawn from ``_tables``."""
-        source = self.source
-        return {"fish": _fish(source), "kid": _kid(source), "dancing": _dancing(source), "corals": _corals(source)}
+        """The key ``Module:CoralReef``'s corals table reads."""
+        return {"corals": _corals(self.source)}

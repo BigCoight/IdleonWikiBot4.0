@@ -82,20 +82,27 @@ Each column is a kind: a heading, the field it reads, and options.
 | `col.chance` | a probability, as `{{Chancedisplay}}` draws it | `col.chance("Drop Rate", "chance")` |
 | `col.text` | the game's text: marks filled, `@` a line break, glyphs | `col.text("Effect", "description")` |
 | `col.picture` | a picture named by a rule on the row | `col.picture("Icon", file="Gem {index}.png", size=40)` |
-| `col.link` | a link to the page the value names | `col.link("Boss", "boss")` |
+| `col.link` | a link to the page the value names, or to `to=`; unlinked where a row's `to` is empty | `col.link("Boss", "boss")` |
+| `col.tooltip` | a value with text shown on hover, linked to `to=` | `col.tooltip(field="extra", hover=Field("hover"))` |
 | `col.area` | a map, as `{{Area}}` draws it | `col.area("Found", "map")` |
 | `col.item` | an item, as `{{ItemDisplay}}` draws it | `col.item("Ore", "ore", quantity=col.amount(field="ores"))` |
-| `col.coins`, `col.bits` | a price in coins or bits | `col.coins("Cost", "cost")` |
+| `col.coins`, `col.bits` | a price in coins or bits; coins take `format="%.0f"` | `col.coins("Cost", "cost")` |
 | `col.price` | a price in the currency the row names | `col.price("Cost", "cost", currency=Field("currency"))` |
-| `col.template` | any template, its arguments from fields | `col.template("Class", "ClassIcon", "{class}", size=38)` |
+| `col.template` | any template, its arguments from fields; `field=` one it is drawn only where set | `col.template("Class", "ClassIcon", "{class}", size=38)` |
 | `col.per_level` | a value growing with a level (`Module:PerLevel`) | `col.per_level("Bonus", "bonus_curve")` |
 | `col.costs` | cost lines a level box drives | `col.costs("Cost to Max", formula="cost_formula", max="max_level")` |
 | `col.list_of` | every entry of a list, each drawn by a kind | `col.list_of("Recipe", "costs", col.item(field="item"))` |
 | `col.spread` | one column per entry of a list | `col.spread("costs", heads="odds", head=lambda o: f"{o * 100:g}%", each=col.amount)` |
+| `col.choose` | the kind the row names, from `kinds=` | `col.choose(by=Field("dollar"), kinds={"pats": col.plain(field="pats")})` |
 | `col.note` | an empty column the notes page fills | `col.note("Notes")` |
 
 Every kind also takes `before=` and `after=` (words on either side),
-`bold=`, `italic=`, `small=`, and `empty=` (what a cell with no value draws).
+`bold=`, `italic=`, `small=`, `empty=` (what a cell with no value draws,
+`""` for nothing), `align=` and `cell=` (attributes on each of the column's
+cells), `then=[...]` (parts drawn straight after it) and `under=[...]` (parts on
+lines below it; one starting with `{` starts a line of its own). A column with
+no heading (`None`) sits under the heading before it, which spans it
+(`'colspan="2" | Upgrade'`).
 
 ### A value worked out in Python
 
@@ -111,6 +118,12 @@ The data page carries the method's result under its name, and the method sees
 the whole build through `self.source`. `value=lambda row: ...` does the same
 inline. An option can be read per row too: `unit=Field("cost_unit")`.
 
+A value only the wiki knows, a name the game lacks or a link's target, is read
+from the row's note with `Noted("coralName")`: as an option
+(`to=Noted("link")`) or as the part's value where the note sets it
+(`noted=Noted("name", table="bonuses", key="bonus")`, another table's note by a
+field of the row). A game fact never is; it is a field.
+
 ### A cell holding two things
 
 The second thing is an option of the first: an item's `quantity=`, a text's
@@ -122,7 +135,9 @@ and `costs=` (its cost lines), a picture's `name=` and `link=`.
 `file=` is a rule over the row's fields (`{position}` is the row's place, from
 1) or a function of the row. The bot publishes each row's file name, and
 `wiki-preview` and `new-subject` stop on any file the wiki does not have, naming
-it for upload.
+it for upload. `if_exists=True` draws a picture only where its file is on the
+wiki, checked as the page renders, for a picture the wiki has not got and the
+game's files cannot supply; the commands report it without stopping.
 
 ## Table options
 
@@ -138,6 +153,14 @@ it for upload.
 | `head=False` | no heading row |
 | `at_level=AtLevel(...)` | a box over the table computing each output at a typed N |
 | `notes=False`, `notes="Data:Gem shop notes"` | no notes, or another notes page |
+| `caption="Upgrades"`, `"List Of Possible {type_caption} Actions"` | the title; `{field}` from the first row drawn |
+| `filters=["type"]`, `range="press"` | fields an article keeps rows by: `type=ATTACK`, `from=1\|to=100` |
+| `intro=`, `footer=` | wikitext before or after the table: text, or a subject method given the rows; templates expand |
+| `footer_form="small"`, `"lines"` | the footer small, or as its lines stand (a list), not in italics |
+| `page_input=PageInput("promotion", "Promotion")` | a number box over the table the cost formulas read |
+| `highlight=Highlight("mastery", {32: " style='...'"})` | each row's attributes, by a field's value |
+| `classes="Building"`, `class_name="mw-collapsible wikitable"` | further classes, or the classes as written |
+| `style=`, `wide=True` | as `T.draw` takes them |
 
 A game's board is a `Board`: each row a card at its `row` and `column`, its
 `body` a list of kinds drawn one per line, with `level_box=LevelBox(...)` for a
@@ -167,6 +190,8 @@ its own (`{{TalentNote|...}}`) declares it: `Notes(page=..., template="TalentNot
 | `level=no` | no level boxes |
 | `columns=style,text` | those columns, in that order |
 | `<field>=<value>` | only the rows whose field holds that value |
+| `from=`, `to=` | only the rows whose range field lies between them |
+| `class=` | the table's classes, over the subject's |
 
 ## Checking
 

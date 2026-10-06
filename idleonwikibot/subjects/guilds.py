@@ -17,8 +17,7 @@
 
 The bonuses' summary, the tasks and the Giftbox are declared tables; each
 bonus's calculator box stays drawn by ``Module:Guilds``, which reads
-``bonuses``. The keys the unconverted module reads are published beside the
-declared tables until nothing reads them.
+``bonuses``, published beside the declared tables.
 """
 
 from __future__ import annotations
@@ -194,5 +193,5 @@ class Guilds(Subject):
         return [one | {"quantity_kind": "one" if one["quantity"] else "range"} for one in _giftbox(self.source)]
 
     def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:Guilds`` reads until its tables are drawn from ``_tables``."""
-        return {"bonuses": _bonuses(self.source), "tasks": _tasks(self.source), "giftbox": _giftbox(self.source)}
+        """The key ``Module:Guilds``'s calculator boxes read."""
+        return {"bonuses": _bonuses(self.source)}

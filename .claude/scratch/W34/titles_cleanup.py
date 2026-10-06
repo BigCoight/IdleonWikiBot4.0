@@ -22,8 +22,19 @@ from idleonwikibot.core.wiki.subject import discover  # noqa: E402
 TITLE, LOCAL, ACCOUNT = "Module:GameTable/titles.json", Path("wiki/Module_GameTable_titles.json"), "BigCoight"
 names = [one for one in sys.argv[1:] if not one.startswith("--")]
 go = "--go" in sys.argv
-modules = {one.wiki_name() for one in discover(package) if one.__name__ in names}
-assert len(modules) == len(names), f"not all declared: {names}"
+found = [one for one in discover(package) if one.__name__ in names]
+assert len(found) == len(names), f"not all declared: {names}"
+modules = {one.wiki_name() for one in found}
+#: A module keeping functions of its own keeps their titles: only its declared tables' go.
+HERE = Path(__file__).parent
+keeps = {one.wiki_name(): set(one.tables()) for one in found if (HERE / f"kept_{one.wiki_name()}.lua").exists()}
+
+
+def converted(key: str) -> bool:
+    module, _, table = key.partition("|")
+    return module in modules and (module not in keeps or table in keeps[module])
+
+
 w = Wiki(DEFAULT_API)
 live = w.revisions([TITLE])[TITLE]
 if live.user != ACCOUNT:
@@ -31,8 +42,8 @@ if live.user != ACCOUNT:
 lines = live.text.split("\n")
 kept, removed = [], []
 for line in lines:
-    found = re.match(r'\s*"([^"|]+)\|', line)
-    if found and found.group(1) in modules:
+    key = re.match(r'\s*"([^"]+)":', line)
+    if key and converted(key.group(1)):
         removed.append(line.strip())
     else:
         kept.append(line)
@@ -45,7 +56,7 @@ for at in range(len(kept) - 1, -1, -1):
         kept[before] = kept[before].rstrip().rstrip(",")
         break
 text = "\n".join(kept)
-assert json.loads(text) == {k: v for k, v in json.loads(live.text).items() if k.split("|")[0] not in modules}
+assert json.loads(text) == {k: v for k, v in json.loads(live.text).items() if not converted(k)}
 print(f"{TITLE} rev {live.revid}: {len(removed)} entries removed")
 for one in removed:
     print("  -", one)

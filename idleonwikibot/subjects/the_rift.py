@@ -6,9 +6,6 @@
 - **Bonuses** (`RiftBonusDetailRepo`): each bonus, in the game's order, the level
   it opens at and the Rift screen's description of it, none for a bonus whose
   screen shows only the player's progress.
-
-The keys the unconverted ``Module:TheRift`` reads (challenges, bonuses) are
-published beside the declared tables until nothing reads them.
 """
 
 from __future__ import annotations
@@ -92,7 +89,3 @@ class TheRift(Subject):
 
     def bonus_rows(self) -> list[dict[str, Any]]:
         return [one | {"opens_at": one["opensAt"]} for one in _bonuses(self.source)]
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:TheRift`` reads until its tables are drawn from ``_tables``."""
-        return {"challenges": _challenges(self.source), "bonuses": _bonuses(self.source)}

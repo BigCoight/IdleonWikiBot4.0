@@ -19,6 +19,7 @@ last editor is not the bot's account, and the run stops at the first failure.
 import json
 import re
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, ".")
@@ -107,6 +108,12 @@ def compare(saved: dict[str, str]) -> None:
     print("purged", w.purge(list(saved)))
     for article, before in saved.items():
         after = html(article)
+        # A parse just after a purge can still be the page's old render: asked again a little later.
+        for _ in range(3):
+            if after == before:
+                break
+            time.sleep(30)
+            after = html(article)
         errors = len(re.findall(r'<[a-z]+[^>]*class="error"|scribunto-error', after))
         print(f"  {article}: {'same HTML' if after == before else 'HTML DIFFERS'}; errors {errors}")
 
