@@ -7,6 +7,7 @@ from collections.abc import Callable
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import expanded
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects import (
     skilling,
@@ -32,17 +33,17 @@ def test_constellations(extracted: Callable[[str], Version]) -> None:
 
 def test_lenses_and_slots(extracted: Callable[[str], Version]) -> None:
     page = json.loads(Research(Source.for_version(extracted("1.22")), "1.22").page().text)
-    lenses = page["_tables"]["lenses"]["rows"]
+    lenses = expanded(page["_tables"]["lenses"])
     assert [one["name"] for one in lenses] == ["Magnifying Glass", "Optical Monocle", "Kaleidoscope"]
     # The Kaleidoscope's { is the rule's base, 30%, with other systems' shares at none.
     assert [one["lens_fill"] for one in lenses] == [None, None, 30]
-    rows = json.loads(Mechanics(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]["slots"]["rows"]
-    assert [one["value"] for one in rows[0]["levels"]][:11] == [0, 8, 30, 70, 150, 300, 500, 750, 1100, 1500, 5000]
+    rows = expanded(json.loads(Mechanics(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]["slots"])
+    assert rows[0]["levels"][:11] == [0, 8, 30, 70, 150, 300, 500, 750, 1100, 1500, 5000]
 
 
 def test_clamworks_upgrades_carry_their_amount_per_level(extracted: Callable[[str], Version]) -> None:
     page = json.loads(Clamworks(Source.for_version(extracted("1.22")), "1.22").page().text)
-    upgrades = page["_tables"]["upgrades"]["rows"]
+    upgrades = expanded(page["_tables"]["upgrades"])
     assert all(one["per_level"]["kind"] == "add" for one in upgrades)
 
 

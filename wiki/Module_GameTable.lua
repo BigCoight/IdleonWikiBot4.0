@@ -1526,9 +1526,36 @@ local function drawBoard(frame, name, declared)
         caption = (caption and caption ~= '') and caption or declared.caption })
 end
 
+-- A declared table's rows, each with the fields its data page publishes once
+-- filled back in: those the same on every row (constant), and those the same on
+-- every row sharing the table's filter values (shared, by the values as Lua
+-- writes them, joined by | after an =, so no key reads as a number). A row's
+-- own value comes first.
+local function expandedRows(declared)
+    local constant, shared = declared.constant, declared.shared
+    if not constant and not shared then return declared.rows end
+    local out = {}
+    for at, raw in ipairs(declared.rows) do
+        local group
+        if shared then
+            local parts = {}
+            for i, field in ipairs(shared.by) do parts[i] = tostring(raw[field]) end
+            group = shared.values['=' .. table.concat(parts, '|')]
+        end
+        out[at] = setmetatable({}, { __index = function(_, key)
+            local value = raw[key]
+            if value == nil and group then value = group[key] end
+            if value == nil and constant then value = constant[key] end
+            return value
+        end })
+    end
+    return out
+end
+
 -- A declared table drawn from the rows the call keeps; `only` keeps those whose
 -- field `only.field` holds `only.value` too (one tab or section of the table).
 local function drawDeclared(frame, args, name, declared, only)
+    local allRows = expandedRows(declared)
     local function keep(row, filters)
         return kept_row(row, args, declared.range, filters) and (not only or row[only.field] == only.value)
     end
@@ -1549,12 +1576,12 @@ local function drawDeclared(frame, args, name, declared, only)
     for _, name in ipairs(declared.filters or {}) do filters[name] = true end
     -- A filter given a list keeps its rows in the list's order, rows of one value
     -- in the data's.
-    local source = declared.rows
+    local source = allRows
     for field, value in pairs(args) do
         if type(field) == 'string' and filters[field] and value:find(',', 1, true) then
             local place, ordered = {}, {}
             for at, one in ipairs(mw.text.split(value, '%s*,%s*')) do place[one] = place[one] or at end
-            for at, row in ipairs(declared.rows) do ordered[#ordered + 1] = { row = row, at = at } end
+            for at, row in ipairs(allRows) do ordered[#ordered + 1] = { row = row, at = at } end
             table.sort(ordered, function(a, b)
                 local pa = place[tostring(a.row[field])] or math.huge
                 local pb = place[tostring(b.row[field])] or math.huge
@@ -1585,7 +1612,7 @@ local function drawDeclared(frame, args, name, declared, only)
     -- A note on a row this call leaves out (a filter, a range) names a row of the
     -- table all the same, and is not reported as matching none.
     if notes then
-        for _, row in ipairs(declared.rows) do
+        for _, row in ipairs(allRows) do
             notes.mark(name, noteKey(row))
             notes.mark(name, 'before ' .. tostring(row[declared.key]))
         end
@@ -1810,7 +1837,7 @@ local function drawCalled(frame)
     local filters = {}
     for _, field in ipairs(declared.filters or {}) do filters[field] = true end
     local firsts, seen = {}, {}
-    for _, row in ipairs(declared.rows) do
+    for _, row in ipairs(expandedRows(declared)) do
         local value = row[split.field]
         if value ~= nil and not seen[tostring(value)] and kept_row(row, args, declared.range, filters) then
             seen[tostring(value)] = true

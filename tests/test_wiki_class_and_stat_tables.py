@@ -8,6 +8,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import expanded
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.classes import Classes
 from idleonwikibot.subjects.divinity import Divinity
@@ -35,7 +36,7 @@ def _divinity(version: Version) -> dict[str, Any]:
 
 def test_family_bonuses_follow_the_family_screen(extracted: Callable[[str], Version]) -> None:
     tables = json.loads(Classes(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
-    family = tables["family"]["rows"]
+    family = expanded(tables["family"])
     assert [one["class"] for one in family[:4]] == ["Warrior", "Archer", "Mage", "Journeyman"]
     # Fillers and Infinilyte, whose text is only a name, are left out; the Arcane Cultist is in.
     assert "Filler" not in [one["class"] for one in family]
@@ -43,9 +44,9 @@ def test_family_bonuses_follow_the_family_screen(extracted: Callable[[str], Vers
     barbarian = next(one for one in family if one["class"] == "Barbarian")
     assert barbarian["curve"] == {"kind": "decay", "x1": 25, "x2": 100, "offset": -29}
     assert barbarian["from"] == 29
-    sorcerer = [one for one in tables["breakpoints"]["rows"] if one["class"] == "Elemental Sorcerer"]
+    sorcerer = [one for one in expanded(tables["breakpoints"]) if one["class"] == "Elemental Sorcerer"]
     assert (sorcerer[0]["points"], sorcerer[0]["level"]) == (1, 88)
-    assert tables["masters"]["rows"][0]["master"] == "Death Bringer"
+    assert expanded(tables["masters"])[0]["master"] == "Death Bringer"
 
 
 def test_sets_keep_the_games_order(extracted: Callable[[str], Version]) -> None:
@@ -58,23 +59,24 @@ def test_sets_keep_the_games_order(extracted: Callable[[str], Version]) -> None:
 
 def test_general_rules(extracted: Callable[[str], Version]) -> None:
     tables = json.loads(Mechanics(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
-    assert tables["giants"]["rows"][0] == {"spawned": 0, "chance": 1 / 150}
-    assert tables["library"]["rows"][0] == {"talent": "Tiptoe Quickness", "membership": 1}
+    assert expanded(tables["giants"])[0] == {"spawned": 0, "chance": 1 / 150}
+    assert expanded(tables["library"])[0] == {"talent": "Tiptoe Quickness", "membership": 1}
     # A 50% drop gives one a kill at most until the drop rate reaches 5.
-    four = next(one for one in tables["drops"]["rows"] if one["drop_rate"] == 4)
+    four = next(one for one in expanded(tables["drops"]) if one["drop_rate"] == 4)
     assert (four["rate"], four["half"]) == ("4.00", 1)
     # A character slot's average level is its family level shared by the characters before it.
-    total, average = tables["slots"]["rows"]
-    assert (total["levels"][1]["value"], average["levels"][0]["value"]) == (8, None)
+    total, average = expanded(tables["slots"])
+    # A value the game leaves empty stays a record: a null would cut a Lua list short.
+    assert (total["levels"][1], average["levels"][0]) == (8, {"value": None})
 
 
 def test_divinity_offerings_and_styles(extracted: Callable[[str], Version]) -> None:
     tables = _divinity(extracted("1.22"))
     # The game's first row is 49 and 97 at 50% and 100%, not the wiki's 50 and 100.
-    assert tables["offerings"]["rows"][0]["costs"] == [1, 5, 10, 25, 49, 97]
+    assert expanded(tables["offerings"])[0]["costs"] == [1, 5, 10, 25, 49, 97]
     # One column per offering, headed by its odds.
     assert tables["offerings"]["columns"][1]["heads"] == ["1%", "5%", "10%", "25%", "50%", "100%"]
-    assert [one["name"] for one in tables["styles"]["rows"]][:2] == ["Kinesis", "Chakra"]
+    assert [one["name"] for one in expanded(tables["styles"])][:2] == ["Kinesis", "Chakra"]
 
 
 def test_divinity_styles_open_at_the_games_levels(extracted: Callable[[str], Version]) -> None:
@@ -84,7 +86,7 @@ def test_divinity_styles_open_at_the_games_levels(extracted: Callable[[str], Ver
 
 def test_divinity_gods_grant_what_their_bonus_index_names(extracted: Callable[[str], Version]) -> None:
     tables = _divinity(extracted("1.22"))
-    gods = {one["name"]: one for one in tables["links"]["rows"]}
+    gods = {one["name"]: one for one in expanded(tables["links"])}
     # Arctis grants the Lab link written on Nobisect's row, and Flutterbis the
     # skill EXP written on Arctis's (GodsInfo[g][13]).
     assert gods["Arctis"]["granted_major"].startswith("This character is always active within the Lab Mainframe")
@@ -92,7 +94,7 @@ def test_divinity_gods_grant_what_their_bonus_index_names(extracted: Callable[[s
     assert gods["Flutterbis"]["passive_curve"] == {"kind": "decay", "x1": 150, "x2": 60}
     # A blessing is priced base × increment^level in its god's currency, up to level 100:
     # Arctis's every level to 100 is 10 × (1.15^100 − 1) ÷ 0.15 Treasure.
-    blessings = {one["name"]: one for one in tables["blessings"]["rows"]}
+    blessings = {one["name"]: one for one in expanded(tables["blessings"])}
     arctis = blessings["Arctis"]
     assert (arctis["blessing_currency"], arctis["blessing_max_level"], round(arctis["total_cost"])) == (
         "Treasure", 100, 78287497)

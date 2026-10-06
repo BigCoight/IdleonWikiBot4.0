@@ -14,6 +14,7 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import expanded
 from idleonwikibot.facts.misc.windwalker_rules import read_windwalker_rules
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects import windwalker
@@ -86,12 +87,12 @@ def test_build_122_reads_the_tempest_drops(extracted: Callable[[str], Version]) 
 def test_build_122_declares_each_compass_tab_its_path_first(extracted: Callable[[str], Version]) -> None:
     compass = json.loads(windwalker.WindWalker(Source.for_version(extracted("1.22")), "1.22").page().text)[
         "_tables"]["compass"]
-    elemental = [one for one in compass["rows"] if one["group"] == "Elemental"]
+    elemental = [one for one in expanded(compass) if one["group"] == "Elemental"]
     assert (elemental[0]["name"], elemental[0]["tab_caption"], elemental[0]["level_max"]) == (
         "Elemental Path", "Elemental Path", 24)
     # The wiki has no Abomination Slayer pictures; a shared picture is drawn where its file exists.
-    slayer = next(one for one in compass["rows"] if one["group"] == "Abomination")
+    slayer = next(one for one in expanded(compass) if one["group"] == "Abomination")
     assert slayer["picture_file"] is None
-    assert {one["picture_check"] for one in compass["rows"]} == {"yes", "no"}
+    assert {one["picture_check"] for one in expanded(compass)} == {"yes", "no"}
     # A one-level purchase keeps its price: no formula to price its levels by.
-    assert all(one["cost_formula"] is None for one in compass["rows"] if one["max_shown"] == 1)
+    assert all(one["cost_formula"] is None for one in expanded(compass) if one["max_shown"] == 1)

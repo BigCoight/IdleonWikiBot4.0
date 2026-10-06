@@ -13,6 +13,7 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import expanded
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.breeding import Breeding
 from idleonwikibot.subjects.breeding_tables import mobs, upgrades
@@ -55,11 +56,11 @@ def test_an_upgrades_formula_fills_its_text(source: Source) -> None:
 def test_the_mobs_are_a_tab_per_world_and_the_upgrades_leave_slot_zero_out(source: Source) -> None:
     tables = json.loads(Breeding(source, "1.22").page().text)["_tables"]
     assert tables["mobs"]["tabs"] == {"field": "world", "title": "World {value}"}
-    squirrel = tables["mobs"]["rows"][1]
+    squirrel = expanded(tables["mobs"])[1]
     # The shiny bonus split as the page splits it: the amount, then what.
     assert (squirrel["shiny_amount"], squirrel["shiny_what"], squirrel["from"]) == (
         "+{", "Infinite Star Signs", "Green Mushroom")
-    rows = tables["upgrades"]["rows"]
+    rows = expanded(tables["upgrades"])
     assert rows[0]["name"] == "Gene Splicing"
     assert (rows[0]["name_file"], rows[0]["meal_unit"]) == ("Genetic Splicing Icon.png", "x Turkey of Thank")
     egg = next(one for one in rows if one["name"] == "Rarity of the Egg")
@@ -94,7 +95,7 @@ def test_palette_rows_alternate_seven_and_eight(source: Source) -> None:
 
 
 def test_dungeon_ranks_run_to_the_last_icon(source: Source) -> None:
-    rows = json.loads(Dungeons(source, "1.22").page().text)["_tables"]["ranks"]["rows"]
+    rows = expanded(json.loads(Dungeons(source, "1.22").page().text)["_tables"]["ranks"])
     icons = [one["icon"] for row in rows for one in row["icons"]]
     # Ten to a row from rank 0, which has none; ranks 72 to 79 share rank 71's picture.
     assert (icons[0], icons[1], icons[90], icons[75]) == (None, "Dung Rank1", "Dung Rank90", "Dung Rank71")
@@ -104,7 +105,7 @@ def test_dungeon_ranks_run_to_the_last_icon(source: Source) -> None:
 def test_dungeon_passives_reach_their_most_level(source: Source) -> None:
     # The game buys a Dungeon passive level under 100 and a Flurbo one under 50
     # (`dungeon_passive_caps`); at the most level the values are the screen's.
-    rows = json.loads(Dungeons(source, "1.22").page().text)["_tables"]["passives"]["rows"]
+    rows = expanded(json.loads(Dungeons(source, "1.22").page().text)["_tables"]["passives"])
     dungeon = [one for one in rows if one["source"] == "Dungeon"]
     flurbo = [one for one in rows if one["source"] == "Flurbo"]
     assert (dungeon[0]["max_level"], flurbo[0]["max_level"]) == (100, 50)

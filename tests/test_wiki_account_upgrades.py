@@ -9,6 +9,7 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import expanded
 from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
 from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
 from idleonwikibot.repos.version import Version
@@ -55,7 +56,7 @@ def test_arcade_buckets_carry_each_rewards_grant(extracted: Callable[[str], Vers
 
 
 def test_guild_tasks_split_daily_from_weekly_by_their_points(extracted: Callable[[str], Version]) -> None:
-    tasks = json.loads(Guilds(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]["tasks"]["rows"]
+    tasks = expanded(json.loads(Guilds(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]["tasks"])
     kinds = [one["kind"] for one in tasks]
     assert (kinds.count("daily"), kinds.count("weekly")) == (13, 7)
     assert all(one["name"] != "Filler" for one in tasks)
@@ -74,7 +75,7 @@ def test_weekly_bosses_and_shop(extracted: Callable[[str], Version]) -> None:
 
 def test_glimbos_trades(extracted: Callable[[str], Version]) -> None:
     page = json.loads(UpgradeVault(Source.for_version(extracted("1.22")), "1.22").page().text)
-    trades = page["_tables"]["glimbo"]["rows"]
+    trades = expanded(page["_tables"]["glimbo"])
     assert len(trades) == 22
     assert trades[0] == {"item": "Char Coral", "vault": "Monster Tax", "bogo": "Yes"}
     assert trades[2]["bogo"] == "No"
@@ -112,7 +113,7 @@ def test_weekly_trophies_per_difficulty(extracted: Callable[[str], Version]) -> 
     trophies = json.loads(WeeklyBattles(Source.for_version(extracted("1.22")), "1.22").page().text)[
         "_tables"]["trophies"]
     # floor(6 + (difficulty + 1) / 3): the wiki's row, a column per difficulty.
-    assert trophies["rows"][0]["pays"] == [6, 7, 7, 7, 8]
+    assert expanded(trophies)[0]["pays"] == [6, 7, 7, 7, 8]
     assert trophies["columns"][0]["heads"] == ["1st", "2nd", "3rd", "4th", "5th"]
     # Two Equinox clouds add to every payment.
     assert trophies["footer"].count("; ") == 1

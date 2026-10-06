@@ -15,6 +15,7 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import expanded
 from idleonwikibot.repos.item.birthday_card_repo import BirthdayCardRepo
 from idleonwikibot.repos.item.statue_flair_repo import StatueFlairRepo
 from idleonwikibot.repos.version import Version
@@ -129,10 +130,10 @@ def test_glorification_is_priced_as_a_purchase_takes_it(extracted: Callable[[str
 def test_flairs_and_outposts_are_named_for_the_reader(extracted: Callable[[str], Version]) -> None:
     tables = _tables(extracted("1.22"))
     assert tables["flairs"]["columns"][2]["heads"] == ["Tier 1 (7x)", "Tier 2 (15x)", "Tier 3 (25x)"]
-    first = tables["flairs"]["rows"][0]
-    assert (first["statue"], first["marble"], [one["cost"] for one in first["costs"]]) == (
+    first = expanded(tables["flairs"])[0]
+    assert (first["statue"], first["marble"], first["costs"]) == (
         "Power Statue", "Leafy Marble", [10, 50, 250])
-    outpost = tables["outposts"]["rows"][0]
+    outpost = expanded(tables["outposts"])[0]
     assert (outpost["map"], outpost["world"]) == ("Spore Meadows", "Blunder Hills")
     assert outpost["kills"] == pytest.approx(156.394, abs=1e-3)
 
@@ -147,7 +148,7 @@ def test_the_command_rank_card_carries_its_units(extracted: Callable[[str], Vers
 
 def test_the_birthday_card_page_names_the_recipe_by_its_item(extracted: Callable[[str], Version]) -> None:
     page = json.loads(BirthdayCard(Source.for_version(extracted("1.22")), "1.22").page().text)
-    drops = page["_tables"]["drops"]["rows"]
+    drops = expanded(page["_tables"]["drops"])
     assert [(one["item"], one["drop_kind"]) for one in drops] == [("Birthday Hat", "recipe"), ("Spore Cap", "item")]
 
 
@@ -164,8 +165,8 @@ def test_only_the_worlds_the_armory_can_reach_are_drawn(extracted: Callable[[str
     repo = RoyalOutpostRepo.load(extracted("1.22")).as_list
     assert {one.world for one in repo if one.world_reached} == {0, 1, 2, 3}
     tables = _tables(extracted("1.22"))
-    assert len(tables["outposts"]["rows"]) == 67
-    assert {one["marble"] for one in tables["flairs"]["rows"]} == {
+    assert len(expanded(tables["outposts"])) == 67
+    assert {one["marble"] for one in expanded(tables["flairs"])} == {
         "Leafy Marble", "Sandy Marble", "Frosty Marble", "Sparkly Marble",
     }
-    assert len(tables["flairs"]["rows"]) == 24
+    assert len(expanded(tables["flairs"])) == 24

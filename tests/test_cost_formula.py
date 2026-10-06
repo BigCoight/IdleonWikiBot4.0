@@ -16,6 +16,7 @@ import pytest
 
 from idleonwikibot.core.wiki import cost_formula
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import expanded
 from idleonwikibot.facts.registry import fact_named
 from idleonwikibot.facts.rules import GameRule
 from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
@@ -172,7 +173,7 @@ def test_every_arcade_cost_formula_is_the_games_rule(v122: Version) -> None:
 def test_the_showdown_formulas_give_the_listed_rows(v122: Version) -> None:
     payload = json.loads(boss.boss_data(Source.for_version(v122), "1.22").text)
     showdowns = payload["showdowns"]
-    rows = showdowns["rows"]
+    rows = expanded(showdowns)
     for row in (rows[0], rows[47], rows[95]):
         at = row["showdown"]
         assert cost_formula.at(showdowns["healthFormula"], at) == pytest.approx(row["health"], rel=1e-12)
@@ -681,7 +682,7 @@ def test_every_coral_cost_formula_is_the_games_rule(v122: Version) -> None:
     # The corals are drawn by the module from `corals`; Coral Kid's rows are declared.
     data = json.loads(coral_reef.CoralReef(Source.for_version(v122), "1.22").page().text)
     data["kid"] = [{"index": one["number"] - 1, "costFormula": one["cost_formula"]}
-                   for one in data["_tables"]["kid"]["rows"] if one["cost_formula"]]
+                   for one in expanded(data["_tables"]["kid"]) if one["cost_formula"]]
     assert data["corals"] and data["kid"]
     for one in data["corals"]:
         at = one["index"]
@@ -770,7 +771,7 @@ def test_every_compass_cost_formula_is_the_games_rule(v122: Version) -> None:
     if rules is None:
         pytest.skip("1.22's facts predate compass_cost_rule: extract --facts-only --version 1.22")
     source = Source.for_version(v122)
-    rows = {one["index"]: one for one in json.loads(windwalker.WindWalker(source, "1.22").page().text)["compass"]}
+    rows = {one["index"]: one for one in windwalker._lists(source)["compass"]}
     lists = {at: [str(x) for x in one.elements] for at, one in enumerate(RandoListRepo.load(v122).as_list)}
     upgrades = list(repo.as_list)
     assert len(rows) > 100

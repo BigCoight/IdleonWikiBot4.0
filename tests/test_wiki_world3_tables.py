@@ -11,6 +11,7 @@ import pytest
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import expanded
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects import trapping, worship
 from idleonwikibot.subjects.atom_collider import AtomCollider
@@ -41,14 +42,14 @@ def test_each_trap_chooses_the_boxes_up_to_its_own(extracted: Callable[[str], Ve
 
 def test_a_traps_item_page_shows_its_boxes_its_own_marked(extracted: Callable[[str], Version]) -> None:
     tables = json.loads(trapping.Trapping(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
-    wooden = [one for one in tables["trap"]["rows"] if one["item"] == "TrapBoxSet3"]
+    wooden = [one for one in expanded(tables["trap"]) if one["item"] == "TrapBoxSet3"]
     assert [one["added"] for one in wooden] == [None, None, "Added by this trap"]
     # A trap sharing Royal's box adds none, and says so.
-    later = [one for one in tables["trap"]["rows"] if one["item"] == "TrapBoxSet9"]
+    later = [one for one in expanded(tables["trap"]) if one["item"] == "TrapBoxSet9"]
     assert len(later) == 7 and not any(one["added"] for one in later)
     assert later[0]["trap_line"] == "This trap chooses the same boxes as '''[[Royal Traps]]'''."
     # Natural Traps' quantity is 0 on every tier: it multiplies EXP alone.
-    natural = next(one for one in tables["boxes"]["rows"] if one["name"] == "Natural Traps")
+    natural = next(one for one in expanded(tables["boxes"]) if one["name"] == "Natural Traps")
     assert natural["multiplies"] == "EXP"
     assert trapping.time(20) == "20 Minutes" and trapping.time(480) == "8 Hours" and trapping.time(7200) == "5 Days"
 
@@ -59,7 +60,7 @@ def test_the_salt_lick_is_declared_once() -> None:
 
 def test_the_salt_lick_costs_every_level_by_the_game_rule(extracted: Callable[[str], Version]) -> None:
     page = json.loads(SaltLick(Source.for_version(extracted("1.22")), "1.22").page().text)
-    upgrades = page["_tables"]["upgrades"]["rows"]
+    upgrades = expanded(page["_tables"]["upgrades"])
     assert len(upgrades) == 11
     # A level costs floor(base * growth ** level); the first upgrade's twenty levels sum to the wiki's 33234.
     assert upgrades[0]["material"] == "Redox Salts"
@@ -76,7 +77,7 @@ def test_the_atom_collider_and_construction_pages_are_listed_once() -> None:
 
 def test_the_atoms_cost_to_the_cap_the_game_computes(extracted: Callable[[str], Version]) -> None:
     atoms = json.loads(AtomCollider(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]["atoms"]
-    rows = atoms["rows"]
+    rows = expanded(atoms)
     # 20, +10 from a superbit, +20 from the Compass's Atomic Potential, +20 from an event-shop item.
     assert rows[0]["max_level"] == 70
     # The first 11 are open from the start; a heading before the rest names what opens each, in turn.
@@ -104,8 +105,8 @@ def _construction(version: Version) -> dict[str, Any]:
 
 def test_the_flag_board_is_the_game_s(extracted: Callable[[str], Version]) -> None:
     tables = _construction(extracted("1.22"))
-    flags = [one["slots"] for one in tables["flags"]["rows"]]
-    tiny = [one["slots"] for one in tables["tinyFlags"]["rows"]]
+    flags = [one["slots"] for one in expanded(tables["flags"])]
+    tiny = [one["slots"] for one in expanded(tables["tinyFlags"])]
     assert [len(row) for row in flags] == [12] * 8
     assert [len(row) for row in tiny] == [2] * 12
     # The corner shows 250M, 25 times the stored 10M; the centre starts open.
@@ -134,16 +135,16 @@ def test_worship_draws_its_totems_towers_ranks_and_sizes(extracted: Callable[[st
 
 def test_a_prayer_grows_a_tenth_of_its_first_level_value_each_level(extracted: Callable[[str], Version]) -> None:
     tables = json.loads(Worship(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
-    brain = tables["prayers"]["rows"][0]
+    brain = expanded(tables["prayers"])[0]
     assert brain["bonus_curve"] == {"kind": "add", "per": 3, "base": 30, "offset": -1}
     assert (brain["bonus_range"], brain["max_level"]) == ("30 - 177", 50)
     # A totem is named by its note: the game names it only in its picture.
-    assert tables["totems"]["rows"][0]["default_name"] == "Totem 1"
+    assert expanded(tables["totems"])[0]["default_name"] == "Totem 1"
 
 
 def test_a_new_tiny_cog_halves_its_chance_each_tier(extracted: Callable[[str], Version]) -> None:
     tiny = _construction(extracted("1.22"))["tinyCogs"]
-    tiers = tiny["rows"]
+    tiers = expanded(tiny)
     # Nine climbs of one in two from T1, stopping at the first miss; T10 keeps what climbs all nine.
     assert len(tiny["columns"][2]["heads"]) == 3
     assert [one["chance"] for one in tiers] == [0.5**t for t in range(1, 10)] + [0.5**9]
@@ -164,16 +165,16 @@ def test_a_new_jewel_cog_climbs_at_35_percent_and_rolls_its_boost(extracted: Cal
 
 def test_boost_cogs_and_the_refinery(extracted: Callable[[str], Version]) -> None:
     tables = _construction(extracted("1.22"))
-    areas = tables["boostCogs"]["rows"]
+    areas = expanded(tables["boostCogs"])
     # Each tier headed by its chance of a boost; a cell, an area's chance given one.
     assert tables["boostCogs"]["columns"][1]["heads"] == ["Nooby (10%)", "Decent (25%)", "Superb (10%)", "Ultimate (10%)"]
     decent = {one["type"].split(" (")[0]: one["tiers"][1]["pct"] for one in areas}
     assert (decent["Adjay"], decent["Diggle"]) == (40, 40)
-    stats = {one["label"]: {tier["tier"]: tier["pct"] for tier in one["chances"]} for one in tables["boostBonuses"]["rows"]}
+    stats = {one["label"]: {tier["tier"]: tier["pct"] for tier in one["chances"]} for one in expanded(tables["boostBonuses"])}
     assert (stats["% Build Rate"]["Decent"], stats["% Flaggy Rate"]["Decent"]) == (70, 30)
-    third = tables["refineryRanks"]["rows"][2]
+    third = expanded(tables["refineryRanks"])[2]
     assert (third["rank"], third["cost_multi"], third["per_cycle"], third["cap"]) == (3, 5, 4, 800)
-    salts = tables["salts"]["rows"]
+    salts = expanded(tables["salts"])
     # Unlock costs from the refinery screen's list; Refinery9 asks for the game's filler material and is left out.
     assert [one["unlock"] for one in salts] == [None, 40, 150, 300, 500, 750, 10000, 100000]
     assert salts[1]["unlock_salt"] == "Redox Salts"
@@ -181,7 +182,7 @@ def test_boost_cogs_and_the_refinery(extracted: Callable[[str], Version]) -> Non
 
 def test_each_tiny_cog_kind_multiplies_by_tier(extracted: Callable[[str], Version]) -> None:
     tiny = _construction(extracted("1.22"))["tinyCogs"]
-    tiers = tiny["rows"]
+    tiers = expanded(tiny)
     assert tiny["columns"][2]["heads"] == ["Total Flaggy Rate", "Total Build Rate", "Total Construction XP"]
     # SmallCogBonus: 2, 4 and 1 times (25 + 25 * tier^2) * (1 + tier / 5), shown as 1 + bonus / 100.
     assert tiers[0]["multipliers"] == ["1.5x", "2x", "1.25x"]

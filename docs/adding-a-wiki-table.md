@@ -193,6 +193,12 @@ A game's board is a `Board`: each row a card at its `row` and `column`, its
 `body` a list of kinds drawn one per line, with `level_box=LevelBox(...)` for a
 level box over the card.
 
+The data page carries each row's values once: a field the same on every row
+is published under the table's `constant`, one the same on every row a call
+draws together (the rows sharing the table's filter values) under `shared`,
+and a list or spread entry holding one value as that value. The generic table
+fills them back in; in Python, `expanded(declared)` reads the rows that way.
+
 ## Notes
 
 A table reads its notes from `Data:<Subject> Notes` by default: one

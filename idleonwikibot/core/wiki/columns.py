@@ -317,12 +317,25 @@ class List(Part):
                 continue
             record: dict[str, Any] = {}
             self.each.publish(entry_reader, entry, record)
-            published.append(record)
+            published.append(_entry(self.each, record))
         into[self.field or ""] = published
         # The list's own options read per row (its sep, its before) are the row's,
         # not an entry's.
         self.publish_fields(read, row, into)
         self.publish_nested(read, row, into)
+
+
+def _entry(each: Part, record: dict[str, Any]) -> Any:
+    """An entry of a list or spread as the data page carries it: its value alone
+    where ``each`` draws only its own field, with nothing inside it, the record
+    otherwise. A template or a picture reads its arguments or its file's name
+    from the record, and an empty value stays a record: a JSON null in a list
+    cuts it short in Lua."""
+    if (each.field and set(record) == {each.field} and record[each.field] is not None
+            and each.kind not in ("template", "picture")
+            and not list(each.parts()) and each.common.get("noted") is None):
+        return record[each.field]
+    return record
 
 
 def reads_fields(part: Part) -> bool:
@@ -390,7 +403,7 @@ class Spread(Part):
             for entry in found or []:
                 record: dict[str, Any] = {}
                 self.each.publish(entry_reader, entry, record)
-                records.append(record)
+                records.append(_entry(self.each, record))
             into[self.field or ""] = records
         else:
             into[self.field or ""] = [self.each.prepare(one) for one in found or []]

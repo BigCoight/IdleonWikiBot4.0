@@ -17,7 +17,14 @@ import pytest
 from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.columns import Field, Noted
 from idleonwikibot.core.wiki.part import Part, UnknownField, said, shown_name
-from idleonwikibot.core.wiki.subject import Board, LevelBox, Subject, Table, discover
+from idleonwikibot.core.wiki.subject import (
+    Board,
+    LevelBox,
+    Subject,
+    Table,
+    discover,
+    expanded,
+)
 
 ROWS = [
     {"name": "Kinesis", "level": 0, "text": "Gives_1_Divinity", "odds": [0.01, 0.5], "costs": [1.0, 49.0],
@@ -276,3 +283,35 @@ def test_discovery_finds_each_subject_once_in_its_own_module(tmp_path: Path, mon
     assert found[1].notes_page() == "Data:Beta notes"
     for name in ("declared_here", "declared_here.alpha", "declared_here.beta"):
         sys.modules.pop(name, None)
+
+
+class Tiers(Subject):
+    """Two worlds' tiers: the world's name the same on every row of a world, the
+    unit on every row, and each tier's costs a list of single values."""
+
+    tiers = Table(
+        "tier_rows", key="tier", filters=("world",),
+        columns=[
+            col.plain("World", "world_name"),
+            col.plain("Unit", "unit"),
+            col.spread("costs", heads=["1", "2"], each=col.amount(field="cost"), id="c"),
+            col.spread("icons", heads=["1", "2"], each=col.template(None, "Icons", "{icon}", field="icon"), id="i"),
+        ],
+    )
+
+    def tier_rows(self) -> list[dict[str, Any]]:
+        return [{"tier": f"{world}-{at}", "world": world, "world_name": f"World {world}", "unit": "Gems",
+                 "costs": [{"cost": at}, {"cost": None}], "icons": [{"icon": "Gem"}]}
+                for world in (1, 2) for at in (1, 2)]
+
+
+def test_fields_the_same_on_every_row_or_a_calls_rows_are_published_once() -> None:
+    declared = _payload(Tiers)["_tables"]["tiers"]
+    assert declared["constant"] == {"unit": "Gems", "icons": [{"icon": "Gem"}]}
+    # Keyed after an =: a key that read as a number would load in Lua as a list.
+    assert declared["shared"] == {"by": ["world"], "values": {"=1": {"world_name": "World 1"},
+                                                               "=2": {"world_name": "World 2"}}}
+    assert declared["rows"][0] == {"tier": "1-1", "world": 1, "costs": [1, {"cost": None}]}
+    # Read back as Module:GameTable reads them; a template reads its arguments from the record.
+    assert expanded(declared)[3] == {"tier": "2-2", "world": 2, "world_name": "World 2", "unit": "Gems",
+                                     "costs": [2, {"cost": None}], "icons": [{"icon": "Gem"}]}

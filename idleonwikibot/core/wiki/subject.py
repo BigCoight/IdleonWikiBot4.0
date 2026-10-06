@@ -20,6 +20,12 @@ through ``self.source``.
 Lua kinds of the same names; the subject decides what each value is, the Lua
 how it looks.
 
+**A value repeated on rows is published once.** A field the same on every row
+of a table goes under ``constant``, one the same on every row a call draws
+together (the rows sharing the table's filter values) under ``shared``, and a
+list entry that is one value is written as that value; Module:GameTable fills
+them back in, and `expanded` reads a declared table's rows as it does.
+
 **Rows sit beside their declaration.** ``_tables.<table>.rows`` cannot clash
 with a key an unconverted module still reads from the same page, so a subject's
 keys a module of its own still reads (``module_keys``) stay published beside
@@ -34,7 +40,7 @@ import importlib
 import json
 import pkgutil
 import re
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Sequence
 from dataclasses import fields
 from types import ModuleType
 from typing import Any, ClassVar
@@ -211,6 +217,8 @@ class Subject:
                     out[name] = drawn
             out["columns"] = [part.declaration(reader, rows) for part in table.columns]
         out["rows"] = [self.publish_row(table, row, at) for at, row in enumerate(rows, 1)]
+        if isinstance(table, Table):
+            _publish_once(table, out)
         return out
 
     def notes_of(self, table: Table) -> Notes | None:
@@ -251,7 +259,7 @@ class Subject:
         for name, table in self.tables().items():
             fields = {part.field for part in _every_part(table.parts()) if isinstance(part, Picture) and part.field
                       and bool(part.settings.get("if_exists")) == optional}
-            for row in self.declare(name, table)["rows"]:
+            for row in expanded(self.declare(name, table)):
                 _collect(row, fields, found)
         return list(found)
 
@@ -266,7 +274,8 @@ class Subject:
             if isinstance(table, Table):
                 notes = self.notes_of(table)
                 if notes is not None and notes.template == "TableNote":
-                    by_page.setdefault(notes.page, {})[name] = self.declare(name, table)
+                    declared = self.declare(name, table)
+                    by_page.setdefault(notes.page, {})[name] = declared | {"rows": expanded(declared)}
         found: list[str] = []
         for page, tables in by_page.items():
             text = read_page(page)
@@ -359,6 +368,72 @@ def _row_fields(table: Table | Board) -> list[str]:
     return [one for one in named if one]
 
 
+def _lua_text(value: Any) -> str:
+    """A value as Lua's ``tostring`` writes it: a shared group's key, matched in Module:GameTable."""
+    if value is None:
+        return "nil"
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, float):
+        return f"{value:.14g}"
+    return str(value)
+
+
+def _group_key(row: dict[str, Any], by: Sequence[str]) -> str:
+    """A shared group's key: the row's values of ``by`` as Lua writes them, joined
+    by ``|`` after an ``=``, so that no key reads back as a number (a JSON object
+    keyed 0 to 6 would load in Lua as a list counted from 1)."""
+    return "=" + "|".join(_lua_text(row.get(one)) for one in by)
+
+
+def _same(one: Any, other: Any) -> bool:
+    return json.dumps(one, sort_keys=True) == json.dumps(other, sort_keys=True)
+
+
+def _publish_once(table: Table, out: dict[str, Any]) -> None:
+    """Fields published once, out of the rows: those the same on every row
+    (``constant``), and those the same on every row sharing the table's filter
+    values, the rows one call draws together (``shared``, keyed by `_group_key`);
+    a group's fields move where the groups hold
+    two rows on average. The key, the filters and the range stay on each row.
+    Module:GameTable fills them back in as it draws."""
+    rows = out["rows"]
+    if len(rows) < 2:
+        return
+    kept = {table.key, *table.filters, table.range} - {None}
+    fields = [one for one in rows[0] if one not in kept and all(one in row for row in rows)]
+    constant = {one: rows[0][one] for one in fields if all(_same(row[one], rows[0][one]) for row in rows)}
+    shared: dict[str, dict[str, Any]] = {}
+    if table.filters:
+        groups: dict[str, list[dict[str, Any]]] = {}
+        for row in rows:
+            groups.setdefault(_group_key(row, table.filters), []).append(row)
+        if len(rows) >= 2 * len(groups):
+            moving = [one for one in fields if one not in constant
+                      and all(_same(row[one], group[0][one]) for group in groups.values() for row in group)]
+            if moving:
+                shared = {key: {one: group[0][one] for one in moving} for key, group in groups.items()}
+    moved = set(constant) | {one for values in shared.values() for one in values}
+    if not moved:
+        return
+    if constant:
+        out["constant"] = constant
+    if shared:
+        out["shared"] = {"by": list(table.filters), "values": shared}
+    out["rows"] = [{key: value for key, value in row.items() if key not in moved} for row in rows]
+
+
+def expanded(declared: dict[str, Any]) -> list[dict[str, Any]]:
+    """A declared table's rows with the fields published once filled back in, as
+    Module:GameTable reads them."""
+    constant, shared = declared.get("constant", {}), declared.get("shared")
+    out = []
+    for row in declared["rows"]:
+        group = shared["values"].get(_group_key(row, shared["by"]), {}) if shared else {}
+        out.append(constant | group | row)
+    return out
+
+
 def _board(board: Board) -> dict[str, Any]:
     out: dict[str, Any] = {"board": True, "id": board.id, "row": board.row, "column": board.column}
     for name in ("half", "label", "style", "columns"):
@@ -389,4 +464,4 @@ def discover(package: ModuleType) -> list[type[Subject]]:
 
 
 __all__ = ["AtLevel", "Board", "Group", "Highlight", "LevelBox", "Notes", "PageInput", "Sections", "Subject", "Table",
-           "Tabs", "discover"]
+           "Tabs", "discover", "expanded"]
