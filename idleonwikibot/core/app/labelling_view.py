@@ -15,6 +15,7 @@ runner, and like it the app binds to localhost only.
 from __future__ import annotations
 
 import json
+from contextlib import suppress
 from dataclasses import asdict, dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -137,10 +138,8 @@ def page_context(roots: Roots, label: str, section: str | None, repo: str | None
     if opened is None and len(read_by) == 1:
         # One repository reads the section: open it, so a save edits it rather
         # than writing a second repository over the same table.
-        try:
+        with suppress(ValueError):
             opened = open_repository(by_name(read_by[0]))
-        except ValueError:
-            pass
     rows = section_data(roots, label, section)
     found = section_evidence(roots, label, section)
     if opened is not None:
