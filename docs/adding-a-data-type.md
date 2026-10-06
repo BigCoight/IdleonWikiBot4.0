@@ -414,31 +414,48 @@ for (d = 0; 9 > d && .5 > Math.random(); d++) tier += 1
 CogOrder[slot] = "CogSm" + Number2Letter[randomInt(0, 2)] + Math.max(0, Math.min(9, tier))
 ```
 
-**2. Declare it**, in `idleonwikibot/facts/world3/tiny_cog_roll.py`:
+**2. Capture it.** Open the code in the app (`python -m idleonwikibot app`):
+the handler's **capture** link on `/handlers`, or `/capture?find=CogSm` for code
+in no list. Click the three pieces -- the first draw, the loop, the cog's name
+-- with **Add another piece** between them; the view offers them as one shape,
+its numbers holes named from the strings beside them, and shows what they read
+on the newest build. **Save** writes the declaration and a test. Edited into
+the record the repository exports, `idleonwikibot/facts/world3/tiny_cog_roll.py`
+is:
 
 ```python
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, OneRow, Record
+from typing import Any
+
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.holes import Chance, Int
+from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.world3.tiny_cog_roll import TinyCogRoll
 
-ROLL = re.compile(...)   # the statements above, with their numbers captured
 
-
-def read_tiny_cog_roll(root: Node, source: bytes) -> Record:
-    """Raises FactNotFound if the roll is not found exactly once."""
-    found = set(ROLL.findall(source.decode("utf-8", "replace")))
-    if len(found) != 1:
-        raise FactNotFound(f"the Tiny Cog roll is written {len(found)} ways, not one")
-    start_cap, grid, jelly, climbs, chance, last_kind, tier_cap = found.pop()
-    return {"startCap": int(start_cap), "gridBonus": int(grid), "jellyBonus": int(jelly),
-            "climbs": int(climbs), "climbChance": float(chance), "kinds": int(last_kind) + 1,
-            "tierCap": int(tier_cap)}
+def _record(holes: dict[str, Any]) -> Record:
+    """The holes as the row: the last kind's index is one less than the kinds."""
+    kept = {name: value for name, value in holes.items() if name not in {"lastKind", "tierCap"}}
+    return {**kept, "kinds": holes["lastKind"] + 1, "tierCap": holes["tierCap"]}
 
 
 TINY_COG_ROLL = Fact(
     name="tiny_cog_roll",
     at=WHOLE_FILE,
     about="how a new Tiny Cog's tier and kind are rolled",
-    read=read_tiny_cog_roll,
+    read=Pieces(
+        anchor=Literal("CogSm"),
+        pieces=(
+            "floor(min($startCap, random.randomFloat() + (ResearchStuff(\"Grid_Bonus\", $gridBonus, 0)"
+            " + JellyOperation(\"RoG_BonusQTY\", $jellyBonus, 0)) / 100))",
+            "for ($_; $climbs > $_ && $climbChance > random.randomFloat(); $_)"
+            " DummyNumber2 = round(DummyNumber2 + 1)",
+            "\"CogSm\" + Number2Letter[random.randomInt(0, $lastKind)] + max(0, min($tierCap, $_))",
+        ),
+        holes={"startCap": Int(1, 9), "gridBonus": Int(0, 999), "jellyBonus": Int(0, 999),
+               "climbs": Int(1, 20), "climbChance": Chance(), "lastKind": Int(0, 25), "tierCap": Int(1, 20)},
+        record=_record,
+    ),
     gives=TinyCogRoll,
     publish=OneRow("tiny_cogs", category="Worlds/3"),
 )
@@ -454,6 +471,8 @@ TINY_COG_ROLL = Fact(
   against it and refuses, by name, one that does not fit.
 - `publish` makes the fact a repository of one row. Leave it out where a
   repository builds rows from the record.
+- `read` is a shape (below) or, where no shape fits, a function of the pointed
+  node and the bundle that returns the record. Both are the same declaration.
 
 **3. Try it, in seconds:**
 
@@ -523,6 +542,43 @@ mypy checks `roll.kinds` against the model. `sections` is not written: a
 repository whose methods name a declaration reads the facts section, and the
 base class lists it. A repository that is whole without its facts, on a build
 extracted before they existed, says `facts_optional = True`.
+
+### Shapes: reading a fact so a rebuild does not break it
+
+A shape reads the **canonical tree** (`core/logic/canonical.py`): the code
+with the minifier's spelling taken out. Aliases are resolved in the rule
+runner's names (`a.engine.getGameAttribute("X")` is `X`, `m._customBlock_F(..)`
+is `F(..)`, `Math.floor` is `floor`, a random draw `random.randomFloat()`),
+comparisons face one way (`P<5` is `5>P`), the operands of `*` and of a
+numeric `+` are sorted, a statement's body is always a block, and engine
+aliases and values read once on the next line are gone. A pattern is written
+in the same names and canonicalised the same way, so a rename, a reordering or
+a temporary costs nothing.
+
+- **`Pieces(pieces, holes, anchor, record)`** matches small patterns near an
+  anchor: a string literal (`Literal("CogSm")`) or a name the compiler keeps
+  (`Name("_UIinventory14")`), whose innermost function is the scope; several
+  anchors are searched together. `$name` is a hole, `$_` anything, `$$$` any
+  number of arguments, operands or statements. **Each piece must match exactly
+  once**, and a hole two pieces name must read one value. `Each(pattern)` reads
+  every match as lists, in the code's order; `Same(pattern)` accepts copies of
+  one code that read the same values.
+- **Holes are typed and range-checked**: `Int(low, high)`, `Number`, `Chance`
+  (0 to 1, exclusive), `Text`, `Words(separator)` for a packed list, `Named`,
+  `Code`, `Raw` (the bundle's own text, for a rule stored to be run),
+  `Calls(block, key)` for a sum of keyed calls, `Opening` for a text with or
+  without more joined on. Code out of range is a refusal naming the hole.
+- **`Chain(anchor, holds, record)`** reads a threshold chain by running it
+  through the rule runner at each number it tests, so any rewrite with the same
+  behaviour reads the same. `holds` names a literal an arm gives or tests
+  (`1e-8`, `"ResetFrag"`) where the anchor's scope holds several chains.
+- **A refusal says what moved.** Nothing matched: the nearest candidate, how
+  alike it is, what differs, and which holes it lacks. Two matches: both places
+  and the holes whose values differ.
+
+`python -m idleonwikibot facts-history --only <name>` runs a declaration over
+every archived build and lists builds it refuses after reading and builds whose
+value changed; `/facts` in the app shows it.
 
 ### The rules for a fact
 

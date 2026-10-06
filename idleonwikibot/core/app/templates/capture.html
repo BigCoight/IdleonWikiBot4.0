@@ -8,7 +8,10 @@
   .capture-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(18rem, 2fr); gap: var(--s-3, 1rem); align-items: start; }
   .capture-grid pre { max-height: 75vh; overflow: auto; }
   #side { position: sticky; top: 0.5rem; }
-  #side input[type=text], #side input[type=number] { width: 100%; }
+  #side input[type=text] { width: 100%; min-width: 7rem; }
+  #side input[type=number] { width: 4.5rem; }
+  #side .holes td { padding: 2px 4px; }
+  #side .holes th { position: static; }
   @media (max-width: 900px) { .capture-grid { grid-template-columns: 1fr; } }
 </style>
 <h1>Capture a fact{% if context.title %} <span class="dim">-- {{ context.title }}</span>{% endif %}</h1>
@@ -112,8 +115,8 @@ function holeRow(offer, h, i) {
     <td class="mono">${esc(h.code)}</td>
     <td><input type="text" data-i="${i}" data-f="name" value="${esc(h.name)}"></td>
     <td><select data-i="${i}" data-f="type">${types.map(t => `<option ${t === h.type ? "selected" : ""}>${t}</option>`).join("")}</select></td>
-    <td><input type="number" step="any" data-i="${i}" data-f="low" value="${h.low ?? ""}" style="width:5rem"></td>
-    <td><input type="number" step="any" data-i="${i}" data-f="high" value="${h.high ?? ""}" style="width:5rem"></td>
+    <td><input type="number" step="any" data-i="${i}" data-f="low" value="${h.low ?? ""}"></td>
+    <td><input type="number" step="any" data-i="${i}" data-f="high" value="${h.high ?? ""}"></td>
   </tr>`;
 }
 
@@ -130,8 +133,8 @@ function draw() {
         : `<p class="dim">No anchor: declared on the rule's own branch.</p>`}
       ${o.holds ? `<p class="dim">The chain is the one giving "${esc(o.holds)}" in the function holding the anchor: that string alone is in several chains.</p>` : ""}
       ${o.pieces.map(p => `<pre class="rule">${esc(p)}</pre>`).join("")}
-      ${o.kind === "pieces" ? `<table><tr><th>hole</th><th>code</th><th>name</th><th>type</th><th>low</th><th>high</th></tr>
-        ${o.holes.map((h, i) => holeRow(o, h, i)).join("")}</table>
+      ${o.kind === "pieces" ? `<div class="scrolls"><table class="holes"><tr><th>hole</th><th>code</th><th>name</th><th>type</th><th>low</th><th>high</th></tr>
+        ${o.holes.map((h, i) => holeRow(o, h, i)).join("")}</table></div>
         <p><button type="button" onclick="repreview(${k})">Preview with these holes</button></p>` : ""}
       ${o.refused ? `<p class="warn">Refuses on ${esc(LABEL)}: ${esc(o.refused)}</p>`
         : `<p>Reads on ${esc(LABEL)} &mdash; the record <code>_customblocks.json</code> would hold:</p><pre>${esc(JSON.stringify(o.record, null, 1))}</pre>
