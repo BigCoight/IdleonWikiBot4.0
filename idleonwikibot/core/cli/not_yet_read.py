@@ -6,7 +6,7 @@ capture; this writes it for a build already captured, or again after the
 repositories or facts changed.
 
 It needs the build's sections, its export's ``logic/_rules.json`` and
-``logic/_handlers.json`` (``logic --markdown`` writes both), and its bundle in
+``logic/_handlers.json`` (``update`` and ``logic --markdown`` write both), and its bundle in
 the archive. It takes minutes: a parse of the bundle, a pass of every fact and
 a build of every repository.
 """
