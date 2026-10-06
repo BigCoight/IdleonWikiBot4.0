@@ -78,7 +78,8 @@ class Chain:
     """
 
     anchor: Anchor | None = None
-    holds: str | None = None
+    #: A string one of its arms gives, or a number it tests or gives.
+    holds: str | float | None = None
     #: The record from the run; None is ``{"reads", "steps"}``.
     record: Callable[[ChainRead], Record] = field(default=_default_record)
 
@@ -95,8 +96,9 @@ class Chain:
         return self.record(run_chain(chain, node, source))
 
 
-def chain_holding(value: str, trees: list[Canon]) -> Canon:
-    """The one chain in ``trees`` around the string ``value``.
+def chain_holding(value: str | float, trees: list[Canon]) -> Canon:
+    """The one chain in ``trees`` around the literal ``value``: a string, or a
+    number (``1e-8``, a chain's first threshold).
 
     Raises:
         FactNotFound: If the string sits in no chain, or in two.
@@ -104,7 +106,7 @@ def chain_holding(value: str, trees: list[Canon]) -> Canon:
     found: dict[tuple[int, int], Canon] = {}
     for tree in trees:
         for node in tree.walk():
-            if node.kind == "str" and node.value == value:
+            if node.kind in {"str", "num"} and node.value == value:
                 chain = chain_around(tree, node.start, node.end)
                 if chain is not None:
                     found[(chain.start, chain.end)] = chain
