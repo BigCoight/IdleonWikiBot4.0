@@ -242,8 +242,10 @@ end
 --- lines for unreadable calls and for notes on `table` that matched no row.
 --- `template`, where given, is a note template of a subject's own
 --- ({{TalentNote|<row>|...}}): its first argument is the row, for every table.
-function p.notes(page, template)
-    local own = template and template ~= 'TableNote'
+function p.notes(page, template, tableLayout)
+    -- A template of the subject's own keys its notes by the row alone, unless it
+    -- is laid out as TableNote is (list, row, arguments).
+    local own = template and template ~= 'TableNote' and not tableLayout
     local read = Notes.read(page, template or 'TableNote')
     local by, used = {}, {}
     for _, one in ipairs(read.notes) do
@@ -1010,11 +1012,13 @@ local function notedValue(spec, row)
     -- Another subject's notes page where the declaration names one.
     local notes = current.notes
     if spec.page then
-        pageNotes[spec.page] = pageNotes[spec.page] or p.notes(spec.page)
-        notes = pageNotes[spec.page]
+        local at = spec.page .. '|' .. (spec.template or '')
+        pageNotes[at] = pageNotes[at] or p.notes(spec.page, spec.template, spec.template ~= nil)
+        notes = pageNotes[at]
     end
     if not notes then return nil end
-    local key = spec.key and row[spec.key] or current.key
+    -- A row named outright (a note under the table), or by a field of the row.
+    local key = spec.row or (spec.key and row[spec.key]) or current.key
     local note = notes.get(spec.table or current.name, key)
     local value = note and note[spec.note]
     if value == nil or value == '' then return nil end
@@ -1093,7 +1097,11 @@ end
 
 function KINDS.plain(value) return tostring(value or '') end
 function KINDS.name(value) return p.name(value) end
-function KINDS.amount(value) return p.amount(value) end
+function KINDS.amount(value, part)
+    -- Whole: the figure rounded to a whole number first, as a table of counts writes it.
+    if part.whole and value ~= nil then return Numbers.formatnumberwithtootip(string.format('%.0f', value)) end
+    return p.amount(value)
+end
 function KINDS.chance(value, part)
     if value == 0 and part.zero then return part.zero end
     return p.chance(value)
@@ -1260,9 +1268,11 @@ local function declaredColumns(declared, wanted)
     local columns, makers = {}, {}
     for _, column in ipairs(declared.columns) do
         if column.kind == 'spread' then
+            -- Known by the field it reads where its id is that field.
+            local base = column.id or column.field
             for at, head in ipairs(column.heads) do
-                local id = column.id .. at
-                if not wanted or wanted[column.id] or wanted[id] then
+                local id = base .. at
+                if not wanted or wanted[base] or wanted[id] then
                     columns[#columns + 1] = { id = id, head = head, align = column.align, role = column.role,
                         chip = column.chip, trim = column.trim, cell = column.cell }
                     makers[#makers + 1] = { id = id, draw = function(row)
@@ -1446,6 +1456,12 @@ function p.table(frame)
                 minLevel = type(declared.min_level) == 'string' and row[declared.min_level] or declared.min_level,
                 digits = declared.digits, placeholder = declared.placeholder }
         end
+    end
+    -- A row under the table's rows, written from a note's argument.
+    if declared.last_row then
+        current = { notes = notes, name = name }
+        local text = notedValue(declared.last_row, {})
+        if text then rows[#rows + 1] = { raw = "|colspan='100%'|" .. text } end
     end
     -- A spread's columns that no drawn row fills are left out where it asks (trim).
     local kept = {}

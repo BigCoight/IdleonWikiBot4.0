@@ -9,10 +9,11 @@ from typing import Any
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import cooking, sailing
+from idleonwikibot.subjects import cooking
 from idleonwikibot.subjects.equinox import Equinox
 from idleonwikibot.subjects.gallery import Gallery
 from idleonwikibot.subjects.islands import Islands
+from idleonwikibot.subjects.sailing import SailingShips
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
@@ -62,8 +63,9 @@ def test_kitchens(extracted: Callable[[str], Version]) -> None:
 
 
 def test_sailing_slots_frames_and_chests(extracted: Callable[[str], Version]) -> None:
-    page = _page(sailing.sailing_ships_data, extracted("1.22"))
-    assert page["slots"][0] == {"slot": 2, "captain": 69, "ship": 117}
-    assert [one["from"] for one in page["frames"]] == [0, 25, 50, 100, 200, 300, 400]
-    assert page["frames"][-1]["gridSquare"] is True
-    assert [one["tier"] for one in page["chests"]] == list(range(6))
+    tables = _tables(SailingShips, extracted("1.22"))
+    captain, ship = tables["slots"]["rows"]
+    assert (captain["slots"][0], ship["slots"][0], tables["slots"]["columns"][1]["heads"][0]) == (
+        {"value": 69}, {"value": 117}, "2")
+    assert tables["frames"]["columns"][1]["heads"] == ["1", "25", "50", "100", "200", "300", "400 (with its grid square)"]
+    assert [one["tier"] for one in tables["chests"]["rows"]] == list(range(6))

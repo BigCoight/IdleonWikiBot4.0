@@ -29,16 +29,22 @@ bonuses on the values. What is published is the ship on its own.
 
 The cost of upgrade *n* is the cost at level *n - 1*: the price paid to reach
 it. Upgrade 0 is where a ship starts and costs nothing, so it has no cost.
+
+An article's ``table|upgrade=<loot or speed>`` draws that kind's table. The
+keys the unconverted ``Module:SailingShips`` reads are published beside the
+declared tables until nothing reads them.
 """
 
 from __future__ import annotations
 
-import json
 import math
+import re
 from typing import Any
 
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki import columns as col
+from idleonwikibot.core.wiki.columns import Noted
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Group, Subject, Table
 from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
 from idleonwikibot.repos.world5.sailing_captain_bonus_repo import SailingCaptainBonusRepo
 from idleonwikibot.repos.world5.sailing_chest_tier_repo import SailingChestTierRepo
@@ -212,37 +218,225 @@ def captains(source: Source) -> list[dict[str, Any]]:
     return out
 
 
-def sailing_ships_data(source: Source, version: str) -> DataPage:
-    """The islands, artifacts and captains, and the loot and speed upgrade tables."""
-    payload = {
-        "_generated": {
-            "by": "IdleonWikiBot",
-            "from": version,
-            "notice": NOTICE,
-            "ships": SHIPS,
-            "upgrades": UPGRADES,
-        },
-        "islands": islands(source),
-        "artifacts": artifacts(source),
-        "captains": captains(source),
-        "loot": upgrade_table(LOOT),
-        "speed": upgrade_table(SPEED),
-        "slots": [
-            {"slot": one.slot, "captain": one.captain_cost, "ship": one.ship_cost}
-            for one in source.repo(SailingSlotCostRepo).as_list
+#: The wiki's notes on the islands, artifacts and captains: one SailingNote call
+#: per note (list, row, display= and note=), read through Module:Notes.
+NOTES_PAGE, NOTE_TEMPLATE = "Data:Sailing Notes", "SailingNote"
+
+#: Where an artifact's icon is filed under another name than its own.
+ARTIFACT_ICON = {"Genie Lamp": "Genie Lamp (Sailing)"}
+
+#: The forms' headings.
+FORM_HEADS = ("Ancient", "Eldritch", "Sovereign", "Omnipotent", "Transcendent")
+
+
+def _sailing(arg: str, list_: str, key: str | None = None, row: str | None = None) -> Noted:
+    return Noted(arg, table=list_, key=key, row=row, page=NOTES_PAGE, template=NOTE_TEMPLATE)
+
+
+def game_text(text: str, amount: Any = None) -> str:
+    """The game's text as drawn: ``{`` is the artifact's amount, a value the game
+    fills from a save (``}`` or ``$``) is X, and ``@`` is a line break; its
+    running total ("Total Bonus: +}% coins") is left out."""
+    text = re.sub(r"\s*Total[ _]Bonus:[^@]*", "", text)
+    text = text.replace("{", f"{amount:.14g}" if isinstance(amount, (int, float)) else (str(amount) if amount else "X"))
+    text = re.sub(r"[}$]", "X", text)
+    text = re.sub(r"\s*@\s*", "<br>", text)
+    text = re.sub(r"<br>(<br>)+", "<br>", text)
+    return re.sub(r"<br>$", "", re.sub(r"^<br>", "", text))
+
+
+def _upgrade_table(kind: str) -> Table:
+    """A ship upgrade kind's costs, read down by upgrade: it stays a table, under two
+    heading rows, each ship over the treasure it is paid in."""
+    return Table(
+        f"{kind}_rows", key="upgrade", form="table", head=False, notes=False,
+        class_name="wikitable alterrows mw-collapsible mw-collapsed", head_rows=f"{kind}_heading",
+        columns=[
+            col.plain(None, "upgrade_shown", id="upgrade"),
+            col.spread("costs", heads=lambda rows: [""] * len(rows[0]["costs"]) if rows else [], id="ship",
+                       each=col.amount(field="cost", whole=True)),
+            col.amount(None, "value", whole=True),
         ],
-        "frames": [
-            {"frame": one.frame, "from": one.level_from, "gridSquare": one.needs_grid_square}
-            for one in source.repo(SailingShipFrameRepo).as_list
-        ],
-        "chests": sorted(
-            ({"tier": one.tier, "chance": one.base_chance} for one in source.repo(SailingChestTierRepo).as_list),
-            key=lambda one: one["tier"],
-        ),
-    }
-    return DataPage(
-        title="Module:SailingShips/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="SailingShips-data.json",
     )
+
+
+class SailingShips(Subject):
+    """The islands, artifacts and captains, the loot and speed upgrade tables, slots, frames and chests."""
+
+    loot = _upgrade_table("loot")
+    speed = _upgrade_table("speed")
+    # Every island: its treasures, route distance, cloud unlock, captain EXP and
+    # the artifacts it can turn up. A note's display= stands for its name.
+    islands = Table(
+        "island_rows", key="name", caption="Islands", title="name", collapsible=True, notes=False,
+        columns=[
+            col.plain("#", "number", id="index"),
+            col.plain("Name", "name", noted=_sailing("display", "Islands", key="name")),
+            col.template("Normal<br/>Treasure", "Icons", "Sailing Treasure {normal}", id="normal"),
+            col.template("Rare<br/>Treasure", "Icons", "Sailing Treasure {rare}", id="rare"),
+            col.amount("Route Distance<br/>Value", "distance", whole=True),
+            col.amount("Cloud Unlock<br/>Value", "cloud", whole=True),
+            col.amount("Captain EXP<br/>Gained", "exp", whole=True),
+            col.list_of("Possible Relics", "relics", col.template(None, "Icons", "{icon}", text="{name}"),
+                        id="relics", sep=", "),
+        ],
+    )
+    # Every artifact under its island: the main bonus, and each form's. A note's
+    # display= stands for the main bonus, its note= follows it.
+    artifacts = Table(
+        "artifact_rows", key="name", caption="Artifacts", title="name", notes=False,
+        group=Group("island", title="{island_heading}", style="text-align:center"),
+        columns=[
+            col.template("Name", "Icons", "{icon}", id="name", text="{name}"),
+            col.plain("Main Effect", "main", noted=_sailing("display", "Artifacts", key="name"),
+                      then=[col.plain(noted=_sailing("note", "Artifacts", key="name"), before=" ")]),
+            col.spread("forms", heads=list(FORM_HEADS), id="form", each=col.plain),
+        ],
+    )
+    # Each captain bonus: the least it rolls and the most at each tier, under two
+    # heading rows; a note's display= stands for a bonus's effect, and the
+    # after note is a row under the table. Effects compared across tiers: it
+    # stays a table.
+    captains = Table(
+        "captain_rows", key="index", caption="Captains", form="table", head=False, notes=False,
+        head_rows="captain_heading", last_row=_sailing("display", "Captains", row="after"),
+        columns=[
+            col.template(None, "Icons", "Captain Effect {index}", id="icon"),
+            col.plain(None, "effect", noted=_sailing("display", "Captains", key="index")),
+            col.amount(None, "least", whole=True),
+            col.spread("most", heads=lambda rows: [""] * len(rows[0]["most"]) if rows else [], id="most",
+                       each=col.amount(field="value", whole=True)),
+        ],
+    )
+    slots = Table(
+        "slot_rows", key="key", caption="Slot Unlock Costs", form="table", notes=False,
+        columns=[
+            col.plain("Slot:", "what"),
+            col.spread("slots", heads=lambda rows: rows[0]["slot_heads"] if rows else [], id="s",
+                       each=col.amount(field="value")),
+        ],
+    )
+    frames = Table(
+        "frame_rows", key="key", caption="Ships", form="table", notes=False,
+        columns=[
+            col.plain("Level", "what"),
+            col.spread("frames", heads=lambda rows: rows[0]["frame_heads"] if rows else [], id="f",
+                       each=col.template(None, "Icons", "Sailing Ship Tier {tier}")),
+        ],
+    )
+    chests = Table(
+        "chest_rows", key="tier", caption="Chests", form="table", notes=False,
+        columns=[
+            col.picture("", file="Sail Chest {tier}.png", id="chest"),
+            col.picture("Name", file="Sail Chest {tier} - Name.png", id="name"),
+            col.chance("Base Chance", "chance"),
+        ],
+    )
+
+    def call_for(self, function: str, args: str) -> tuple[str, str]:
+        """``table|upgrade=<loot or speed>`` draws that kind's table."""
+        found = re.match(r"^\|upgrade=(loot|speed)(.*)$", args) if function == "table" else None
+        return (found.group(1), found.group(2)) if found else (function, args)
+
+    def _upgrades(self, kind: int) -> list[dict[str, Any]]:
+        table = upgrade_table(kind)
+        return [
+            {"upgrade": row["upgrade"], "upgrade_shown": str(row["upgrade"]), "value": row["value"],
+             "costs": [{"cost": cost} for cost in row["costs"]] if row["costs"] else
+             [{"cost": None} for _ in table["costTypes"]], "cost_types": table["costTypes"]}
+            for row in table["rows"]
+        ]
+
+    def _heading(self, rows: list[dict[str, Any]]) -> list[str]:
+        if not rows:
+            return []
+        types = rows[0]["cost_types"]
+        ships = "!!".join(str(at) for at in range(1, len(types) + 1))
+        icons = "!!".join(f"[[File:Sailing Treasure {kind}.png|36px|link=]]" for kind in types)
+        return [f"! Ship !!{ships}!!rowspan=2|Resulting<br/>Value", f"!Upg#\n!{icons}"]
+
+    def loot_rows(self) -> list[dict[str, Any]]:
+        return self._upgrades(LOOT)
+
+    def speed_rows(self) -> list[dict[str, Any]]:
+        return self._upgrades(SPEED)
+
+    def loot_heading(self, rows: list[dict[str, Any]]) -> list[str]:
+        return self._heading(rows)
+
+    def speed_heading(self, rows: list[dict[str, Any]]) -> list[str]:
+        return self._heading(rows)
+
+    def island_rows(self) -> list[dict[str, Any]]:
+        return [
+            {"name": one["name"], "number": str(one["index"] + 1), "normal": one["treasures"][0],
+             "rare": one["treasures"][1], "distance": one["distance"], "cloud": one["cloudUnlock"],
+             "exp": one["captainExp"],
+             "relics": [{"icon": ARTIFACT_ICON.get(name, name), "name": name} for name in one["artifacts"]]}
+            for one in islands(self.source)
+        ]
+
+    def artifact_rows(self) -> list[dict[str, Any]]:
+        by_name = {one["name"]: one for one in artifacts(self.source)}
+        out = []
+        for island in islands(self.source):
+            heading = (f"[[File:Sailing Treasure {island['treasures'][0]}.png|30px|link=]] {island['name']} "
+                       f"(#{island['index'] + 1})")
+            for name in island["artifacts"]:
+                one = by_name[name]
+                out.append({
+                    "name": name, "icon": ARTIFACT_ICON.get(name, name), "island": island["name"],
+                    "island_heading": heading, "main": game_text(one["bonus"], one["bonusQty"]),
+                    "forms": [game_text(form) if form else "&mdash;" for form in one["forms"]],
+                })
+        return out
+
+    def captain_rows(self) -> list[dict[str, Any]]:
+        return [
+            {"index": one["index"], "effect": re.sub(r"^\+?\{", "", one["bonus"]), "least": one["least"],
+             "most": [{"value": value} for value in one["most"]]}
+            for one in captains(self.source)
+        ]
+
+    def captain_heading(self, rows: list[dict[str, Any]]) -> list[str]:
+        tiers = len(rows[0]["most"]) if rows else 0
+        heads = "!!".join(str(tier) for tier in range(tiers))
+        return [f"! rowspan=2| Icon !! rowspan=2| Effect !! rowspan=2| Min\n! colspan={tiers}| Max Effect*", f"!{heads}"]
+
+    def slot_rows(self) -> list[dict[str, Any]]:
+        slots = [{"slot": one.slot, "captain": one.captain_cost, "ship": one.ship_cost}
+                 for one in self.source.repo(SailingSlotCostRepo).as_list]
+        heads = [f"{int(one['slot'])}" for one in slots]
+        return [
+            {"key": "captain", "what": "Captain Slots", "slot_heads": heads,
+             "slots": [{"value": one["captain"]} for one in slots]},
+            {"key": "ship", "what": "Ship Slots", "slot_heads": heads,
+             "slots": [{"value": one["ship"]} for one in slots]},
+        ]
+
+    def frame_rows(self) -> list[dict[str, Any]]:
+        frames = list(self.source.repo(SailingShipFrameRepo).as_list)
+        heads = [f"{max(1, int(one.level_from))}" + (" (with its grid square)" if one.needs_grid_square else "")
+                 for one in frames]
+        return [{"key": "image", "what": "Image", "frame_heads": heads,
+                 "frames": [{"tier": int(one.frame) + 1} for one in frames]}]
+
+    def chest_rows(self) -> list[dict[str, Any]]:
+        return sorted(({"tier": one.tier, "chance": one.base_chance}
+                       for one in self.source.repo(SailingChestTierRepo).as_list), key=lambda one: one["tier"])
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys ``Module:SailingShips`` reads until its tables are drawn from ``_tables``."""
+        source = self.source
+        return {
+            "islands": islands(source),
+            "artifacts": artifacts(source),
+            "captains": captains(source),
+            "loot": upgrade_table(LOOT),
+            "speed": upgrade_table(SPEED),
+            "slots": [{"slot": one.slot, "captain": one.captain_cost, "ship": one.ship_cost}
+                      for one in source.repo(SailingSlotCostRepo).as_list],
+            "frames": [{"frame": one.frame, "from": one.level_from, "gridSquare": one.needs_grid_square}
+                       for one in source.repo(SailingShipFrameRepo).as_list],
+            "chests": self.chest_rows(),
+        }

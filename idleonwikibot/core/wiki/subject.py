@@ -42,7 +42,7 @@ from typing import Any, ClassVar
 from idleonwikibot.core.wiki.columns import Picture
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.notes import audit, note_calls
-from idleonwikibot.core.wiki.part import Part, Reader, UnknownField, said
+from idleonwikibot.core.wiki.part import Part, Reader, UnknownField, _declared, said
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.table import (
     AtLevel,
@@ -177,6 +177,8 @@ class Subject:
                 out["atLevel"] = {"name": table.at_level.name, "label": table.at_level.label,
                                   "least": table.at_level.least,
                                   "outputs": [list(one) for one in table.at_level.outputs]}
+            if table.last_row:
+                out["last_row"] = _declared(table.last_row, reader, rows)
             if table.head_rows:
                 heads = table.head_rows
                 out["head_rows"] = list(getattr(self, heads)(rows) if isinstance(heads, str) else heads)

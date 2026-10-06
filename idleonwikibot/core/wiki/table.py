@@ -13,7 +13,7 @@ from collections.abc import Callable, Iterator, Mapping, Sequence
 from dataclasses import KW_ONLY, dataclass
 from typing import Any, ClassVar
 
-from idleonwikibot.core.wiki.part import Part
+from idleonwikibot.core.wiki.part import Noted, Part
 
 
 @dataclass(frozen=True, slots=True)
@@ -116,6 +116,8 @@ class Table:
         head_rows: Rows written as they stand above the data rows (a heading of
             two rows, with ``head=False``), or the name of a subject method
             given the rows that returns them.
+        last_row: A row under the data rows written from a note's argument
+            (``Noted("display", row="after")``), where the note sets it.
         at_level: A box over the table computing each output at a typed N.
         page_input: A number box over the table its cost formulas read (``promotion``).
         intro, footer: Wikitext drawn before or after the table: text, the
@@ -153,6 +155,7 @@ class Table:
     group: Group | None = None
     head: bool = True
     head_rows: Sequence[str] | str = ()
+    last_row: Noted | None = None
     at_level: AtLevel | None = None
     page_input: PageInput | None = None
     intro: str | Callable[[Sequence[Any]], str] | None = None

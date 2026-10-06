@@ -43,9 +43,11 @@ class Name(Part):
 
 
 class Amount(Part):
-    """An amount, as ``{{Numdisplay}}`` draws it: the game's notation, the figure on hover."""
+    """An amount, as ``{{Numdisplay}}`` draws it: the game's notation, the figure on hover;
+    ``whole=True`` rounds it to a whole number first, as a table of counts writes it."""
 
     kind = "amount"
+    options = ("whole",)
 
 
 class Number(Part):

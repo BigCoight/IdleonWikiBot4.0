@@ -236,13 +236,17 @@ class Noted:
     note: ``Noted("coralName")``. ``table`` and ``key`` read another table's note,
     keyed by a field of the row (``Noted("name", table="bonuses", key="bonus")``);
     ``format`` writes the argument into words, ``{}`` standing for it
-    (``"{} Spice.png"``); ``page`` reads another subject's notes page."""
+    (``"{} Spice.png"``); ``page`` reads another subject's notes page, written
+    with ``template`` where it is a note template laid out as TableNote is
+    (``SailingNote``); ``row`` names the note's row outright (``after``)."""
 
     arg: str
     table: str | None = None
     key: str | None = None
     format: str | None = None
     page: str | None = None
+    template: str | None = None
+    row: str | None = None
 
 
 Reader = Callable[[Any, str], Any]
@@ -280,7 +284,8 @@ def _declared(one: Any, read: Reader, rows: Sequence[Any]) -> Any:
     if isinstance(one, Field):
         return {"field": one.name}
     if isinstance(one, Noted):
-        return {"note": one.arg} | {name: getattr(one, name) for name in ("table", "key", "format", "page") if getattr(one, name)}
+        return {"note": one.arg} | {name: getattr(one, name) for name in ("table", "key", "format", "page", "template", "row")
+                                     if getattr(one, name)}
     if isinstance(one, Mapping):
         return {str(key): _declared(each, read, rows) for key, each in one.items()}
     if isinstance(one, (list, tuple)):
