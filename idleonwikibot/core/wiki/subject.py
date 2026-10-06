@@ -169,7 +169,8 @@ class Subject:
             notes = self.notes_of(table)
             if notes is not None:
                 out["notes"] = {"page": notes.page, "template": notes.template} | (
-                    {"table": notes.table, "key": notes.key} if notes.table else {})
+                    {"table": notes.table, "key": notes.key} if notes.table else {}) | (
+                    {"keys": list(notes.keys)} if notes.keys else {})
             if table.group:
                 out["group"] = {"field": table.group.field, "title": table.group.title, "heads": table.group.heads} | (
                     {"style": table.group.style} if table.group.style else {})
@@ -208,9 +209,13 @@ class Subject:
         return Notes(page=table.notes if isinstance(table.notes, str) else self.notes_page())
 
     def reader_at(self, position: int) -> Reader:
-        """`read`, with ``position`` the row's place in its table, from 1 (a picture's number)."""
+        """`read`, with ``position`` the row's place in its table, from 1 (a picture's
+        number), where the row has no field of that name."""
         def read(one: Any, name: str) -> Any:
-            return position if name == "position" else self.read(one, name)
+            if name == "position" and not (one.get("position") is not None if isinstance(one, dict)
+                                           else hasattr(one, "position")):
+                return position
+            return self.read(one, name)
 
         return read
 
@@ -319,6 +324,8 @@ def _row_fields(table: Table | Board) -> list[str]:
         if table.highlight:
             named.append(table.highlight.field)
         named += list(table.filters)
+        if isinstance(table.notes, Notes):
+            named += list(table.notes.keys)
         if table.range:
             named.append(table.range)
         # A column heading's {field} is filled from the first row drawn.

@@ -14,6 +14,7 @@ from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
 from idleonwikibot.repos.misc.task_unlock_repo import TaskUnlockRepo
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects import tasks
+from idleonwikibot.subjects.tasks import Tasks
 
 
 class _Repo:
@@ -110,12 +111,12 @@ def test_a_gem_unlock_carries_its_amount() -> None:
     assert tasks.unlocks(source)[0]["tiers"][0]["opens"] == [{"item": "Name of Axe"}, {"gems": 30}]
 
 
-def test_the_page_is_listed_once() -> None:
-    assert data_pages.BUILDERS.count(tasks.tasks_data) == 1
+def test_the_subject_is_declared_once() -> None:
+    assert data_pages.declared().count(Tasks) == 1
 
 
 def test_build_122_has_the_board_the_wiki_shows(extracted: Callable[[str], Version]) -> None:
-    payload = json.loads(tasks.tasks_data(Source.for_version(extracted("1.22")), "1.22").text)
+    payload = json.loads(Tasks(Source.for_version(extracted("1.22")), "1.22").page().text)
     first = payload["worlds"][0]
     assert [task["name"] for task in first["tasks"]][0] == "Faceless Deathmachine"
     assert [tier["points"] for tier in first["tasks"][0]["tiers"]] == list(range(5, 15))
@@ -124,3 +125,16 @@ def test_build_122_has_the_board_the_wiki_shows(extracted: Callable[[str], Versi
     assert [tier["points"] for tier in hunter["tiers"]] == list(range(2, 11))
     assert len(first["dailies"]) == 28
     assert [tab["unlocks"] for tab in payload["tabs"]] == [7, 22, 60, 90, 106, 119]
+
+
+def test_a_tasks_notes_are_named_by_world_task_and_tier(extracted: Callable[[str], Version]) -> None:
+    tables = json.loads(Tasks(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+    assert tables["task"]["notes"] == {"page": "Data:Tasks Notes", "template": "TasksNote",
+                                       "keys": ["world_name", "list", "row"]}
+    first = tables["task"]["rows"][0]
+    assert (first["world_name"], first["list"], first["row"], first["position"]) == (
+        "Blunder Hills", "Faceless Deathmachine", 1, 0)
+    # A daily task is its note's tier 1; a purchase is named by its place in the shop.
+    assert tables["dailies"]["rows"][0]["row"] == 1
+    bag = tables["shop"]["rows"][0]
+    assert (bag["list"], bag["row"], bag["fills"]) == ("Merit Shop", 1, "B / C / E / F / H")

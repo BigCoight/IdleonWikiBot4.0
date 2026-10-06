@@ -96,7 +96,8 @@ class Text(Part):
         screen: The screen that writes the text, whose glyphs are drawn.
         marks: Further characters the screen fills, beyond the usual ``{}$~^#]``.
         bold_fills: Each fill in bold, as a board's text draws them.
-        autolink: Link the terms ``Module:Autolink`` knows.
+        autolink: Link the terms ``Module:Autolink`` knows; ``"before"`` links the
+            game's own words before the fills go in, so no fill is linked.
     """
 
     kind = "text"
@@ -109,7 +110,8 @@ class Picture(Part):
     Args:
         file: The file name, a format string over the row's fields
             (``"Divinity Style {name}.png"``; ``{position}`` is the row's place,
-            from 1) or a function of the row. Published as ``<id>_file``.
+            from 1) or a function of the row, None where the row has no
+            picture. Published as ``<id>_file``.
         size: Its width in pixels.
         link: Where the picture links: a page, or "" for nowhere (the default).
             ``Field("name")`` links each to the row's own page.
@@ -124,7 +126,7 @@ class Picture(Part):
     kind = "picture"
     options = ("size", "link", "name", "sep", "name_link", "params", "if_exists")
 
-    def __init__(self, head: str | None = None, file: str | Callable[[Any], str] = "", **kw: Any) -> None:
+    def __init__(self, head: str | None = None, file: str | Callable[[Any], str | None] = "", **kw: Any) -> None:
         if not file:
             raise TypeError("a picture needs file=, the rule naming its file")
         super().__init__(head, None, **kw)

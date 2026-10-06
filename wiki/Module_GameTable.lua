@@ -242,20 +242,33 @@ end
 --- lines for unreadable calls and for notes on `table` that matched no row.
 --- `template`, where given, is a note template of a subject's own
 --- ({{TalentNote|<row>|...}}): its first argument is the row, for every table.
-function p.notes(page, template, tableLayout)
+function p.notes(page, template, layout)
     -- A template of the subject's own keys its notes by the row alone, unless it
-    -- is laid out as TableNote is (list, row, arguments).
-    local own = template and template ~= 'TableNote' and not tableLayout
+    -- is laid out as TableNote is (list, row, arguments). A number of arguments
+    -- (`layout`) names a note by that many of the row's fields, in order.
+    local count = type(layout) == 'number' and layout or nil
+    local own = count or (template and template ~= 'TableNote' and not layout)
     local read = Notes.read(page, template or 'TableNote')
-    local by, used = {}, {}
+    local by, used, asked = {}, {}, {}
     for _, one in ipairs(read.notes) do
-        local key = own and ('*|' .. (one.args[1] or '')) or ((one.args[1] or '') .. '|' .. (one.args[2] or ''))
+        local key
+        if count then
+            local parts = {}
+            for at = 1, count do parts[at] = one.args[at] or '' end
+            key = '*|' .. table.concat(parts, '|')
+        else
+            key = own and ('*|' .. (one.args[1] or '')) or ((one.args[1] or '') .. '|' .. (one.args[2] or ''))
+        end
         by[key] = one.args
     end
     local reader = {}
+    local function keyOf(tableName, row) return (own and '*' or tableName) .. '|' .. tostring(row) end
+    -- A note on a row the call leaves out is marked read and no more.
+    function reader.mark(tableName, row) used[keyOf(tableName, row)] = true end
     function reader.get(tableName, row)
-        local key = (own and '*' or tableName) .. '|' .. tostring(row)
+        local key = keyOf(tableName, row)
         used[key] = true
+        if count then asked[key:match('^(.*)|[^|]*$') or key] = true end
         return by[key]
     end
     function reader.problems(tableName)
@@ -264,16 +277,20 @@ function p.notes(page, template, tableLayout)
             out[#out + 1] = '<span class="error">' .. page .. ', ' .. problem .. '</span>'
         end
         -- A note template of the subject's own serves several tables: a note one
-        -- table does not draw may be another's.
-        if own then return out end
-        local prefix, stray = tableName .. '|', {}
+        -- table does not draw may be another's. One named by several fields is
+        -- reported where the rows drawn share all but its last.
+        if own and not count then return out end
+        local stray = {}
         for key, _ in pairs(by) do
-            if key:sub(1, #prefix) == prefix and not used[key] then stray[#stray + 1] = key end
+            local mine
+            if count then mine = asked[key:match('^(.*)|[^|]*$') or key] else
+                mine = key:sub(1, #tableName + 1) == tableName .. '|' end
+            if mine and not used[key] then stray[#stray + 1] = key end
         end
         table.sort(stray)
         for _, key in ipairs(stray) do
-            out[#out + 1] = '<span class="error">' .. page .. ': TableNote ' .. mw.text.nowiki(key) ..
-                ' matches no row</span>'
+            out[#out + 1] = '<span class="error">' .. page .. ': ' .. (count and template or 'TableNote') .. ' ' ..
+                mw.text.nowiki(count and key:sub(3) or key) .. ' matches no row</span>'
         end
         return out
     end
@@ -341,7 +358,7 @@ end
 
 -- A row's cells with the editors' notes applied, and the note itself.
 local function noted(spec, row)
-    local note = spec.notes and spec.notes.get(spec.name, row.key) or nil
+    local note = spec.notes and spec.notes.get(spec.name, row.noteKey or row.key) or nil
     if not note then return row.cells, nil end
     local cells = {}
     for _, column in ipairs(spec.columns) do
@@ -1126,8 +1143,23 @@ function KINDS.text(value, part, row)
         local drawn = type(sub) == 'string' and sub or drawPart(sub, row, nil, true)
         if drawn ~= nil then fill[mark] = part.bold_fills and ("'''" .. drawn .. "'''") or drawn end
     end
+    -- Autolink 'before': the game's own words linked before the fills go in,
+    -- so a fill is never linked; each fill stands in as a token meanwhile.
+    local tokens
+    if part.autolink == 'before' then
+        tokens = {}
+        for mark, drawn in pairs(fill) do
+            tokens[#tokens + 1] = drawn
+            fill[mark] = '\127' .. #tokens .. '\127'
+        end
+    end
     local out = p.text(text, fill, part.screen, part.marks)
-    if part.autolink then out = '{{Autolink|1=' .. out .. '}}' end
+    if tokens then
+        out = require('Module:Autolink').text({ args = { out } })
+        out = out:gsub('\127(%d+)\127', function(at) return tokens[tonumber(at)] end)
+    elseif part.autolink then
+        out = '{{Autolink|1=' .. out .. '}}'
+    end
     if part.costs then out = out .. (drawPart(part.costs, row, nil, true) or '') end
     return out
 end
@@ -1407,14 +1439,22 @@ function p.table(frame)
     local rows, group = {}, declared.group
     local filters = {}
     for _, name in ipairs(declared.filters or {}) do filters[name] = true end
+    local keys = declared.notes and declared.notes.keys
     local notes = declared.notes and p.notes(declared.notes.page,
-        declared.notes.template ~= 'TableNote' and declared.notes.template or nil) or nil
+        declared.notes.template ~= 'TableNote' and declared.notes.template or nil, keys and #keys or nil) or nil
+    -- A row's note is named by its key, or by the fields the notes name it by.
+    local function noteKey(row)
+        if not keys then return row[declared.key] end
+        local parts = {}
+        for at, field in ipairs(keys) do parts[at] = tostring(row[field] or '') end
+        return table.concat(parts, '|')
+    end
     -- A note on a row this call leaves out (a filter, a range) names a row of the
     -- table all the same, and is not reported as matching none.
     if notes then
         for _, row in ipairs(declared.rows) do
-            notes.get(name, row[declared.key])
-            notes.get(name, 'before ' .. tostring(row[declared.key]))
+            notes.mark(name, noteKey(row))
+            notes.mark(name, 'before ' .. tostring(row[declared.key]))
         end
     end
     -- Each column's own cell attributes (cell=), on every row, read per row where
@@ -1447,10 +1487,11 @@ function p.table(frame)
                 if head then rows[#rows + 1] = { raw = head } end
                 last = row[group.field]
             end
-            current = { notes = notes, name = name, key = row[declared.key] }
+            current = { notes = notes, name = name, key = noteKey(row) }
             local cells = {}
             for _, maker in ipairs(makers) do cells[maker.id] = maker.draw(row) end
-            rows[#rows + 1] = { key = row[declared.key], cells = cells, attrs = attrsOf(row),
+            rows[#rows + 1] = { key = row[declared.key], noteKey = keys and noteKey(row) or nil, cells = cells,
+                attrs = attrsOf(row),
                 line = highlighted(row),
                 maxLevel = declared.max_level and row[declared.max_level] or nil,
                 minLevel = type(declared.min_level) == 'string' and row[declared.min_level] or declared.min_level,

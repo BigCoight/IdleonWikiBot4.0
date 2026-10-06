@@ -91,6 +91,19 @@ def test_a_picture_is_named_by_its_rule_beside_the_rows_fields() -> None:
     assert [one["name"] for one in rows] == ["Kinesis", "Chakra"]
 
 
+def test_a_rows_own_position_field_is_read_before_its_place() -> None:
+    # An article's position= filter reads the row's field; a row with none is numbered by its place.
+    class Placed(Subject):
+        placed = Table("placed_rows", key="name", filters=("position",),
+                       columns=[col.picture("Style", file="Style {position}.png")])
+
+        def placed_rows(self) -> list[dict[str, Any]]:
+            return [{"name": "Kinesis", "position": 0}, {"name": "Chakra", "position": 7}]
+
+    rows = _payload(Placed)["_tables"]["placed"]["rows"]
+    assert [(one["position"], one["style_file"]) for one in rows] == [(0, "Style 0.png"), (7, "Style 7.png")]
+
+
 def test_game_text_is_published_with_its_underscores_made_spaces() -> None:
     rows = _payload(Styles)["_tables"]["styles"]["rows"]
     assert rows[0]["text"] == "Gives 1 Divinity"

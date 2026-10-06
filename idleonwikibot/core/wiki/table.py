@@ -38,13 +38,17 @@ class Notes:
 
     A Cargo-stored note template (``TalentNote``) is declared as it stands,
     with ``template``, ``table`` and ``key``: editors keep writing what they
-    write, and the readers of its Cargo table keep reading it.
+    write, and the readers of its Cargo table keep reading it. A template of
+    the subject's own whose first arguments name a row by several of its
+    fields (``TasksNote|<world>|<task>|<tier>``) gives those fields, in order,
+    as ``keys``.
     """
 
     page: str
     template: str = "TableNote"
     table: str | None = None
     key: str | None = None
+    keys: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
