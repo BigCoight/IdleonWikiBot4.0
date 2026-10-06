@@ -369,17 +369,3 @@ class Construction(Subject):
                        for part in one["costs"]]}
             for one in _salts(self.source)
         ]
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:Construction`` reads until its tables are drawn from ``_tables``."""
-        source = self.source
-        return {
-            "flags": _board(source, "main"),
-            "tinyFlags": _board(source, "tiny"),
-            "tinyCogs": _tiny_cogs(source),
-            "jewelCogs": _jewel_cogs(source),
-            "boostCogs": _boost_cogs(source),
-            "basicCogs": _basic_cogs(source),
-            "refineryRanks": _refinery_ranks(source),
-            "salts": _salts(source),
-        }

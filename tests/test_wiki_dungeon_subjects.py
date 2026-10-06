@@ -5,12 +5,11 @@ from __future__ import annotations
 import collections
 import json
 from collections.abc import Callable
-from typing import Any
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects.dungeon_items import DungeonItems
+from idleonwikibot.subjects.dungeon_items import DungeonItems, _items
 
 
 def test_the_subject_is_declared_once() -> None:
@@ -18,9 +17,8 @@ def test_the_subject_is_declared_once() -> None:
 
 
 def test_dungeon_items_on_build_122(extracted: Callable[[str], Version]) -> None:
-    page: dict[str, Any] = json.loads(DungeonItems(Source.for_version(extracted("1.22")), "1.22").page().text)
     # One wiki page per rarity: Grey 20, Green 12, Blue 8, Purple 5, Orange 3.
-    counts = collections.Counter(one["rarity"] for one in page["items"])
+    counts = collections.Counter(one["rarity"] for one in _items(Source.for_version(extracted("1.22"))))
     assert [counts[r] for r in ("Common", "Uncommon", "Rare", "Epic", "Legendary")] == [
         20,
         12,

@@ -57,9 +57,7 @@ def _artifact(name: str, qty: int = 1) -> tuple[str, SimpleNamespace]:
 
 
 def _table(kind: str) -> dict[str, object]:
-    page = SailingShips(EMPTY, "1.22").page()
-    table: dict[str, object] = json.loads(page.text)[kind]
-    return table
+    return sailing.upgrade_table(sailing.LOOT if kind == "loot" else sailing.SPEED)
 
 
 def _cost(kind: str, upgrade: int, ship: int) -> int:

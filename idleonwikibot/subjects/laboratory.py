@@ -259,5 +259,5 @@ class Laboratory(Subject):
         return [self._priced(one) | {"text": one["text"], "value": one["value"]} for one in _chips(self.source)]
 
     def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:Laboratory`` reads until its tables are drawn from ``_tables``."""
-        return _payload(self.source)
+        """The board, which ``Module:Laboratory`` keeps drawing."""
+        return {"board": _payload(self.source)["board"]}

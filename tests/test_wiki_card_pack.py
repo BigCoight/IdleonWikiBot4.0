@@ -2,9 +2,7 @@
 
 from __future__ import annotations
 
-import json
 from collections.abc import Callable
-from typing import Any
 
 import pytest
 
@@ -19,8 +17,7 @@ def test_the_page_is_listed_once() -> None:
 
 
 def test_a_new_accounts_odds_per_pass(extracted: Callable[[str], Version]) -> None:
-    page: dict[str, Any] = json.loads(card_pack.CardPack(Source.for_version(extracted("1.22")), "1.22").page().text)
-    packs = {one["name"]: one for one in page["packs"]}
+    packs = {one["name"]: one for one in card_pack._payload(Source.for_version(extracted("1.22")))["packs"]}
     newbie = {c["card"]: c["chance"] for c in packs["Newbie Card Pack"]["rolls"][0]["cards"]}
     # 95% of picks are a Blunder Hills card when the draw is under 60 of 100:
     # 59 values, shared by 16 cards. The wiki's table used 60.
@@ -35,8 +32,7 @@ def test_a_new_accounts_odds_per_pass(extracted: Callable[[str], Version]) -> No
 
 
 def test_a_pull_gives_one_card_or_a_tiers_worth(extracted: Callable[[str], Version]) -> None:
-    page: dict[str, Any] = json.loads(card_pack.CardPack(Source.for_version(extracted("1.22")), "1.22").page().text)
-    packs = {one["name"]: one for one in page["packs"]}
+    packs = {one["name"]: one for one in card_pack._payload(Source.for_version(extracted("1.22")))["packs"]}
     green = next(c for c in packs["Newbie Card Pack"]["rolls"][0]["cards"] if c["card"] == "Green Mushroom Card")
     # Its first star asks for 5: a pull gives 1, 5*1+1 or 5*4+1, half, 35% and 15% of the time.
     assert [(one["cards"], round(one["share"], 4)) for one in green["given"]] == [(1, 0.5), (6, 0.35), (21, 0.15)]

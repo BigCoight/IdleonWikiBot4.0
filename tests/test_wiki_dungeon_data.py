@@ -9,7 +9,7 @@ from typing import Any
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects.dungeon import Dungeon, goal
+from idleonwikibot.subjects.dungeon import Dungeon, _enemies, goal
 
 
 def test_the_subject_is_declared_once() -> None:
@@ -20,7 +20,7 @@ def test_the_page_holds_the_dungeons_rows(extracted: Callable[[str], Version]) -
     page: dict[str, Any] = json.loads(Dungeon(Source.for_version(extracted("1.22")), "1.22").page().text)
     tables = page["_tables"]
     assert (len(tables["rooms"]["rows"]), len(tables["jobs"]["rows"])) == (42, 18)
-    enemies = {one["name"]: one for one in page["enemies"]}
+    enemies = {one["name"]: one for one in _enemies(Source.for_version(extracted("1.22")))}
     # The wiki's Mafioso infobox: 105 HP, 2 damage, 1.5% and 0.18% credits, 16 coins.
     assert {k: enemies["Mafioso"][k] for k in ("health", "damage", "credits", "flurboCredits", "coins")} == {
         "health": 105, "damage": 2, "credits": 0.015, "flurboCredits": 0.0018, "coins": 16}

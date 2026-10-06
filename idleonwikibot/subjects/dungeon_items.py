@@ -89,7 +89,3 @@ class DungeonItems(Subject):
              "increment": re.sub(r"^\s*Next Lv:\s*", "", one["levelText"])}
             for one in _items(self.source)
         ]
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:DungeonItems`` reads until its boxes are drawn from ``_tables``."""
-        return {"items": _items(self.source)}

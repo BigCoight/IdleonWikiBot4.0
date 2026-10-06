@@ -48,7 +48,3 @@ class BirthdayCard(Subject):
 
     def drop_rows(self) -> list[dict[str, Any]]:
         return [one | {"drop_kind": "recipe" if one["recipe"] else "item"} for one in _drops(self.source)]
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:BirthdayCard`` reads until its table is drawn from ``_tables``."""
-        return {"drops": _drops(self.source)}

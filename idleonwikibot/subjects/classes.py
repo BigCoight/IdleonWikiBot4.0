@@ -168,17 +168,3 @@ class Classes(Subject):
 
     def master_rows(self) -> list[dict[str, Any]]:
         return [one | {"master": one["master"] or one["class"]} for one in _masters(self.source)]
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:Classes`` reads until its tables are drawn from ``_tables``."""
-        family = _family(self.source)
-        return {
-            "family": family,
-            "breakpoints": _breakpoints(self.source, family),
-            "arcaneCrystal": [
-                {"multiplier": one.multiplier, "kills": one.kills_required}
-                for one in self.source.repo(ArcaneCrystalStepFacts).as_list
-            ],
-            "arcaneCrystalFormula": ARCANE_CRYSTAL_FORMULA,
-            "masters": _masters(self.source),
-        }

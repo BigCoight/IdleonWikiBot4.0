@@ -266,9 +266,3 @@ class RoyalGuardian(Subject):
 
     def outpost_rows(self) -> list[dict[str, Any]]:
         return _outposts(self.source)
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:RoyalGuardian`` reads until its tables are drawn from ``_tables``."""
-        source = self.source
-        return {"statues": _statues(source), "orblets": _orblets(source), "flairs": _flairs(source),
-                "outposts": _outposts(source)}

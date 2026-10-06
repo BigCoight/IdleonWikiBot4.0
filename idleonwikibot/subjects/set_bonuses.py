@@ -69,7 +69,3 @@ class SetBonuses(Subject):
                                           _some(one["weaponsRequired"], one["weapons"], "weapon")) if found]
             out.append({"name": one["name"], "text": one["text"], "bonus": one["bonus"], "needs": needs})
         return out
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:SetBonuses`` reads until its table is drawn from ``_tables``."""
-        return {"sets": _sets(self.source)}

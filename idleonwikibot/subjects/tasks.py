@@ -354,14 +354,3 @@ class Tasks(Subject):
 
     def tab_rows(self) -> list[dict[str, Any]]:
         return [{"tab": at + 2, "unlocks": need} for at, need in enumerate(UNLOCKS_FOR_TABS)]
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:Tasks`` reads until its tables are drawn from ``_tables``."""
-        unlock_tiers = unlocks(self.source)
-        total = sum(len(world["tiers"]) for world in unlock_tiers)
-        return {
-            "worlds": self._worlds(),
-            "unlocks": unlock_tiers,
-            "trophies": [{"unlock": t, "trophies": trophies(t)} for t in range(1, total + 1)],
-            "tabs": [{"tab": at + 2, "unlocks": need} for at, need in enumerate(UNLOCKS_FOR_TABS)],
-        }

@@ -223,9 +223,8 @@ class WindWalker(Subject):
         return out
 
     def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:WindWalker`` reads: the drops and medallion it keeps
-        drawing, and the tables until they are drawn from ``_tables``."""
-        return _lists(self.source)
+        """The Tempest drops, which ``Module:WindWalker`` keeps drawing as tiles."""
+        return {"drops": _lists(self.source)["drops"]}
 
 
 def compass_cost_formula(rules: Any, first: float, growth: float, surplus: bool) -> str:

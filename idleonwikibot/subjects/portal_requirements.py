@@ -173,7 +173,3 @@ class PortalRequirements(Subject):
                     "leads": [way["to"] or "NULL" for way in one["exits"]],
                 })
         return out
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:PortalRequirements`` reads until its tables are drawn from ``_tables``."""
-        return {"areas": _walked(_areas(self.source))}

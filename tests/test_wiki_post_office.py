@@ -9,7 +9,7 @@ from typing import Any
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects.post_office import PostOffice
+from idleonwikibot.subjects.post_office import PostOffice, _boxes
 
 
 def test_the_subject_is_declared_once() -> None:
@@ -27,7 +27,7 @@ def test_the_page_holds_every_row_the_tables_draw(extracted: Callable[[str], Ver
     assert [sum(1 for one in orders if one["company"] == name) for name in companies] == [23, 31, 26, 8, 14, 16]
     assert [sum(1 for one in rewards if one["company"] == name) for name in companies] == [12, 15, 14, 17, 21, 9]
     # The calculator's curves, which its boxes read: add 1/0, decay 13/200 past 24.9 boxes.
-    civil = page["boxes"][0]
+    civil = _boxes(Source.for_version(extracted("1.22")))[0]
     assert [(one["curve"], one["x1"], one["x2"], one["after"]) for one in civil["bonuses"]][:2] == [
         ("add", 1, 0, 0), ("decay", 13, 200, 24.9)]
     # The table counts a bonus from the boxes past its threshold, rounded up.

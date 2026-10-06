@@ -201,7 +201,3 @@ class LimitedSpecials(Subject):
                     "cost_formula": offer.get("costFormula"), "today": _costs(offer),
                 })
         return out
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:LimitedSpecials`` reads until its tables are drawn from ``_tables``."""
-        return {"periods": _periods(self.source)}

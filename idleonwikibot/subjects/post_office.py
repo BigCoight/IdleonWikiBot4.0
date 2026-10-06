@@ -253,8 +253,3 @@ class PostOffice(Subject):
     def reward_rows(self) -> list[dict[str, Any]]:
         return [one | {"company": company["name"], "least": one["leastShipments"]}
                 for company in _companies(self.source) for one in company["rewards"]]
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:PostOffice`` reads until its tables are drawn from ``_tables``."""
-        return {"streaks": _streaks(self.source), "streakFormula": STREAK_FORMULA, "boxes": _boxes(self.source),
-                "companies": _companies(self.source)}

@@ -10,7 +10,7 @@ from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects import star_signs
-from idleonwikibot.subjects.worship import Worship
+from idleonwikibot.subjects.worship import Worship, _prayers
 
 
 def test_the_page_is_listed_once() -> None:
@@ -33,8 +33,7 @@ def test_star_signs_on_build_122(extracted: Callable[[str], Version]) -> None:
 
 
 def test_worship_on_build_122(extracted: Callable[[str], Version]) -> None:
-    page: dict[str, Any] = json.loads(Worship(Source.for_version(extracted("1.22")), "1.22").page().text)
-    prayers = page["prayers"]
+    prayers = _prayers(Source.for_version(extracted("1.22")))
     # 25 in the game, less its 6 placeholders.
     assert len(prayers) == 19
     assert (prayers[0]["name"], prayers[0]["soul"], prayers[0]["wave"]) == (

@@ -424,19 +424,3 @@ class SailingShips(Subject):
     def chest_rows(self) -> list[dict[str, Any]]:
         return sorted(({"tier": one.tier, "chance": one.base_chance}
                        for one in self.source.repo(SailingChestTierFacts).as_list), key=lambda one: one["tier"])
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:SailingShips`` reads until its tables are drawn from ``_tables``."""
-        source = self.source
-        return {
-            "islands": islands(source),
-            "artifacts": artifacts(source),
-            "captains": captains(source),
-            "loot": upgrade_table(LOOT),
-            "speed": upgrade_table(SPEED),
-            "slots": [{"slot": one.slot, "captain": one.captain_cost, "ship": one.ship_cost}
-                      for one in source.repo(SailingSlotCostFacts).as_list],
-            "frames": [{"frame": one.frame, "from": one.level_from, "gridSquare": one.needs_grid_square}
-                       for one in source.repo(SailingShipFrameFacts).as_list],
-            "chests": self.chest_rows(),
-        }

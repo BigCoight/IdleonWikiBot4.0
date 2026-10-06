@@ -221,7 +221,5 @@ class Worship(Subject):
         return _enemies(self.source, "size")
 
     def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:Worship`` reads until its tables are drawn from ``_tables``."""
-        source = self.source
-        return {"prayers": _prayers(source), "totems": _totems(source, _soul(source)), "towers": _towers(source),
-                "ranks": _enemies(source, "rank"), "sizes": _enemies(source, "size")}
+        """The totems, which ``Module:Worlds`` names by their areas."""
+        return {"totems": _totems(self.source, _soul(self.source))}

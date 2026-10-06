@@ -116,15 +116,15 @@ def test_the_subject_is_declared_once() -> None:
 
 
 def test_build_122_has_the_board_the_wiki_shows(extracted: Callable[[str], Version]) -> None:
-    payload = json.loads(Tasks(Source.for_version(extracted("1.22")), "1.22").page().text)
-    first = payload["worlds"][0]
+    first = Tasks(Source.for_version(extracted("1.22")), "1.22")._worlds()[0]
     assert [task["name"] for task in first["tasks"]][0] == "Faceless Deathmachine"
     assert [tier["points"] for tier in first["tasks"][0]["tiers"]] == list(range(5, 15))
     hunter = first["tasks"][7]
     assert hunter["name"] == "Achievement Hunter"
     assert [tier["points"] for tier in hunter["tiers"]] == list(range(2, 11))
     assert len(first["dailies"]) == 28
-    assert [tab["unlocks"] for tab in payload["tabs"]] == [7, 22, 60, 90, 106, 119]
+    tabs = json.loads(Tasks(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]["tabs"]
+    assert [tab["unlocks"] for tab in tabs["rows"]] == [7, 22, 60, 90, 106, 119]
 
 
 def test_a_tasks_notes_are_named_by_world_task_and_tier(extracted: Callable[[str], Version]) -> None:

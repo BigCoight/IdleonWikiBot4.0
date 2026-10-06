@@ -114,7 +114,3 @@ class Mechanics(Subject):
              "levels": [{"value": math.ceil(level / (slot - 1)) if level is not None and slot > 1 else None}
                         for slot, level in enumerate(levels, 1)]},
         ]
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:Mechanics`` reads until its tables are drawn from ``_tables``."""
-        return _payload(self.source)

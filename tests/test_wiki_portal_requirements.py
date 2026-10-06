@@ -16,9 +16,9 @@ def test_the_portal_requirements_page_is_listed_once() -> None:
 
 
 def test_blunder_hills_in_walking_order(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(portal_requirements.PortalRequirements(Source.for_version(extracted("1.22")), "1.22").page().text)
-    areas = {one["name"]: one for one in page["areas"]}
-    fighting = [one["name"] for one in page["areas"] if one["world"] == "Blunder Hills" and one["kind"] == "FIGHTING"]
+    walked = portal_requirements._walked(portal_requirements._areas(Source.for_version(extracted("1.22"))))
+    areas = {one["name"]: one for one in walked}
+    fighting = [one["name"] for one in walked if one["world"] == "Blunder Hills" and one["kind"] == "FIGHTING"]
     # A side branch before the way on: Birch Enclave before Jungle Perimeter, The Roots before Hollowed Trunk.
     assert fighting[:9] == ["Spore Meadows", "Froggy Fields", "Valley Of The Beans", "Birch Enclave", "Jungle Perimeter",
                             "The Base Of The Bark", "The Roots", "Hollowed Trunk", "Where the Branches End"]

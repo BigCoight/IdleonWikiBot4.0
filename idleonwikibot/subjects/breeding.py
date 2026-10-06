@@ -339,5 +339,5 @@ class Breeding(Subject):
         return [one | {"enemy_names": ", ".join(one["enemies"])} for one in _payload(self.source)["arenaWaves"]]
 
     def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:Breeding`` reads until its tables are drawn from ``_tables``."""
-        return _payload(self.source)
+        """The territories, which ``Module:Alchemy`` reads."""
+        return {"territories": _payload(self.source)["territories"]}

@@ -120,7 +120,3 @@ class EventShop(Subject):
 
     def upgrade_rows(self) -> list[dict[str, Any]]:
         return [one | {"past": _earlier(one), "sources": _sources(one)} for one in _upgrades(self.source)]
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:EventShop`` reads until its table is drawn from ``_tables``."""
-        return {"upgrades": _upgrades(self.source)}

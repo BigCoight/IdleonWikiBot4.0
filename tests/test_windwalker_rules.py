@@ -60,7 +60,7 @@ def test_a_rule_of_another_shape_is_refused() -> None:
 
 
 def test_build_122_draws_the_abominations_and_compass(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(windwalker.WindWalker(Source.for_version(extracted("1.22")), "1.22").page().text)
+    page = windwalker._lists(Source.for_version(extracted("1.22")))
     first = page["abominations"][0]
     assert (first["name"], first["area"], first["hp"], first["weakness"], first["dust"]) == (
         "Mushgloom", "Spore Meadows", 523.0, "Fire", "Stardust")

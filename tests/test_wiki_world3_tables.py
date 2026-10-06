@@ -12,7 +12,7 @@ import pytest
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import trapping
+from idleonwikibot.subjects import trapping, worship
 from idleonwikibot.subjects.atom_collider import AtomCollider
 from idleonwikibot.subjects.construction import Construction
 from idleonwikibot.subjects.salt_lick import SaltLick
@@ -29,7 +29,7 @@ def test_trapping_is_declared_once() -> None:
 
 
 def test_each_trap_chooses_the_boxes_up_to_its_own(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(trapping.Trapping(Source.for_version(extracted("1.22")), "1.22").page().text)
+    page = trapping._payload(Source.for_version(extracted("1.22")))
     assert [box["name"] for box in page["boxes"]] == [
         "Cardboard Traps", "Silkskin Traps", "Wooden Traps", "Natural Traps", "Steel Traps", "Meaty Traps", "Royal Traps"]
     # Royal and the four after it share the seventh box; Royal owns it.
@@ -117,7 +117,9 @@ def test_the_flag_board_is_the_game_s(extracted: Callable[[str], Version]) -> No
 
 
 def test_worship_draws_its_totems_towers_ranks_and_sizes(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(Worship(Source.for_version(extracted("1.22")), "1.22").page().text)
+    source = Source.for_version(extracted("1.22"))
+    page = {"totems": worship._totems(source, worship._soul(source)), "towers": worship._towers(source),
+            "ranks": worship._enemies(source, "rank"), "sizes": worship._enemies(source, "size")}
     assert [one["soul"] for one in page["totems"]][:2] == ["Forest Soul", "Dune Soul"]
     assert page["totems"][0] == {"area": "Forest Outskirts", "level": 1, "charge": 25, "soul": "Forest Soul"}
     assert page["towers"][0]["name"] == "Pulse Mage"

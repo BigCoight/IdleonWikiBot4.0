@@ -239,7 +239,3 @@ class Dungeons(Subject):
              "most_head": f"At Level {int(one['maxLevel'])}" if one["maxLevel"] else "Max Value"}
             for one in _payload(self.source)["passives"] for passive in one["passives"]
         ]
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:Dungeons`` reads until its tables are drawn from ``_tables``."""
-        return _payload(self.source)

@@ -149,5 +149,5 @@ class Trapping(Subject):
         return function, args
 
     def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:Trapping`` reads: the traps it names an item page's table for."""
-        return _payload(self.source)
+        """The traps ``Module:Trapping`` names an item page's table for."""
+        return {"traps": _payload(self.source)["traps"]}

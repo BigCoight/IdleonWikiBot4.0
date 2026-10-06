@@ -53,7 +53,3 @@ class RandomEvents(Subject):
 
     def event_rows(self) -> list[dict[str, Any]]:
         return _events(self.source)
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:RandomEvents`` reads until its table is drawn from ``_tables``."""
-        return {"events": _events(self.source)}

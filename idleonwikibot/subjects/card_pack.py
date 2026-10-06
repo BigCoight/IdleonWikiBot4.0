@@ -378,7 +378,3 @@ class CardPack(Subject):
                                              if bosses > 0 else ""))
             out["columns"][1]["heads"] = heads
         return out
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:CardPack`` reads until its tables are drawn from ``_tables``."""
-        return _payload(self.source)

@@ -252,7 +252,3 @@ class Dungeon(Subject):
              "high": bonus["levels"][2]}
             for one in _payload(self.source)["keychains"] for bonus in one["bonuses"]
         ]
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:Dungeon`` reads until its tables are drawn from ``_tables``."""
-        return _payload(self.source)

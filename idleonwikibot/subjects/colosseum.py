@@ -125,7 +125,3 @@ class Colosseum(Subject):
                     "ordinal": ORDINALS[order] if order < len(ORDINALS) else str(order + 1),
                 })
         return out
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:Colosseum`` reads until its tables are drawn from ``_tables``."""
-        return {"colosseums": _colosseums(self.source)}

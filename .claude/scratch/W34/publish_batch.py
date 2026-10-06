@@ -50,8 +50,8 @@ BEFORE = next((Path(one.split("=", 1)[1]) for one in sys.argv if one.startswith(
 #: --also=A,B: subjects already switched whose data pages this run sends too (a renamed option).
 ALSO = next((one.split("=", 1)[1].split(",") for one in sys.argv if one.startswith("--also=")), [])
 #: The edit summary of Module:GameTable's save, naming what the draft adds.
-SUMMARY = ("Declared tables: values read from a row's note, lines before and after a table, rows kept by a range, "
-           "an article's class=, pictures drawn only where their file exists")
+SUMMARY = ("Declared tables: tabs and sections, a template a row and paragraph rows, tables drawn after another, "
+           "list filters, a tier slider, notes named by several fields, links only to existing pages")
 
 
 def html(title: str) -> str:
@@ -161,7 +161,8 @@ if phase == "switch":
             print(f"  {article}: already switched")
             continue
         data = ", ".join(sorted({f"Module:{one[0].replace(' ', '')}/data.json" for one in found}))
-        guarded(article, live.revid, text, f"Tables drawn by Module:GameTable from {data}")
+        # The call is replaced in the live text just read: another editor's last edit stays.
+        guarded(article, live.revid, text, f"Tables drawn by Module:GameTable from {data}", built_on_live=True)
     if go:
         compare(saved)
 elif phase == "finish":

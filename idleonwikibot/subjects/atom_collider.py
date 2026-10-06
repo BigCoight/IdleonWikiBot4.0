@@ -149,15 +149,3 @@ class AtomCollider(Subject):
                 "opened": "later" if later else "first", "opens_heading": heading if later else "",
             })
         return out
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:AtomCollider`` reads until its table is drawn from ``_tables``."""
-        rules = self.source.repo(AtomRulesFacts).get(ONLY)
-        assert rules is not None, "the atom_rules code fact is missing: run extract --facts-only"
-        return {
-            "baseLevel": rules.max_base,
-            "maxLevel": _cap(self.source),
-            "available": rules.available,
-            "opens": [_opens(self.source, one) for one in rules.opens],
-            "atoms": _atoms(self.source),
-        }
