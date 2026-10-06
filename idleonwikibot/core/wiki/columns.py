@@ -23,6 +23,7 @@ from idleonwikibot.core.wiki.part import (
     RowFields,
     UnknownField,
     entry_reader,
+    fields_in,
     named_in,
     said,
 )
@@ -50,11 +51,25 @@ class Number(Part):
     """A number written in full: ``format`` a Lua format (``%.2f``), ``commas`` for an exact price.
 
     Plain digits by default (``0, 1, 2``); ``commas=True`` writes ``261,725``,
-    as the guide asks of a price the reader pays.
+    as the guide asks of a price the reader pays. ``scale`` and ``offset``
+    write ``value × scale + offset`` (a bonus as its multiplier, ``1 + value/100``).
     """
 
     kind = "number"
-    options = ("format", "commas")
+    options = ("format", "commas", "scale", "offset")
+
+
+def base_fills(field: str) -> dict[str, Part | str]:
+    """The fills a game screen writes for a bonus before the player's own multipliers.
+
+    ``{`` the value, ``}`` the value as a multiplier (``1 + value / 100``), ``#``
+    nothing: ``Module:GameTable``'s ``p.base``, as a text's ``fill=``.
+    """
+    return {
+        "{": Number(field=field, format="%.10g"),
+        "}": Number(field=field, format="%.10g", scale=0.01, offset=1),
+        "#": "",
+    }
 
 
 class Chance(Part):
@@ -111,11 +126,12 @@ class Picture(Part):
     def publish(self, read: Reader, row: Any, into: dict[str, Any]) -> None:
         name = self.rule(row) if callable(self.rule) else self.rule.format_map(RowFields(read, row))
         into[self.field or ""] = name
-        for name_, one in self.settings.items():
-            if isinstance(one, Field):
-                into[one.name] = said(read(row, one.name))
-            elif name_ == "name" and isinstance(one, str):
-                into[one] = said(read(row, one))
+        for one in [*self.settings.values(), *self.common.values()]:
+            for found in fields_in(one):
+                into[found.name] = said(read(row, found.name))
+        named = self.settings.get("name")
+        if isinstance(named, str):
+            into[named] = said(read(row, named))
 
 
 class Link(Part):
@@ -282,14 +298,16 @@ class Spread(Part):
 
     ``Spread("costs", heads="odds", head=lambda odds: f"{odds * 100:g}%", each=Amount())``:
     the heads are read from the first row's ``odds`` and written by ``head``;
-    a fixed list of heads is given as ``heads=[...]``. Column ids are the
+    a fixed list of heads is given as ``heads=[...]``, and heads worked out
+    from every row (the longest list's) as a function of the rows. Column ids are the
     spread's id with the entry's number (``c1``, ``c2``).
     """
 
     kind = "spread"
     options = ("each",)
 
-    def __init__(self, field: str, *, heads: str | Sequence[str], each: Part | type[Part],
+    def __init__(self, field: str, *, heads: str | Sequence[Any] | Callable[[Sequence[Any]], Sequence[Any]],
+                 each: Part | type[Part],
                  head: Callable[[Any], str] = str, id: str | None = None, **kw: Any) -> None:  # noqa: A002
         each = each() if isinstance(each, type) else each
         super().__init__("", field, id=id or field, each=each, **kw)
@@ -303,14 +321,17 @@ class Spread(Part):
         out = super().declaration(read, rows)
         if isinstance(self.heads, str):
             listed = list(read(rows[0], self.heads) or []) if rows else []
-            out["heads"] = [self.head_of(one) for one in listed]
+        elif callable(self.heads):
+            listed = list(self.heads(rows))
         else:
-            out["heads"] = [self.head_of(one) for one in self.heads]
+            listed = list(self.heads)
+        out["heads"] = [self.head_of(one) for one in listed]
         return out
 
 
 #: The kinds by the names a subject writes them: ``col.amount("Max Level", "max_level")``.
 plain, name, amount, number, chance, text = Plain, Name, Amount, Number, Chance, Text
+base = base_fills
 picture, link, area, item, coins, bits, price = Picture, Link, Area, Item, Coins, Bits, Price
 template, per_level, costs, note, list_of, spread = Template, PerLevel, Costs, Note, List, Spread
 

@@ -1006,9 +1006,9 @@ end
 
 -- Text on either side of a part, and its bold, italic or small type. A part
 -- with nothing to show draws nothing, its words and type included.
-local function dressed(part, text)
+local function dressed(part, text, row)
     if text == '' then return '' end
-    text = (part.before or '') .. text .. (part.after or '')
+    text = tostring(option(part.before, row) or '') .. text .. tostring(option(part.after, row) or '')
     if part.bold then text = "'''" .. text .. "'''" end
     if part.italic then text = "''" .. text .. "''" end
     if part.small then text = '<small>' .. text .. '</small>' end
@@ -1031,7 +1031,7 @@ local function drawPart(part, row, value, nested)
     end
     local drawn = kind(value, part, row)
     if drawn == nil then return nil end
-    return dressed(part, drawn)
+    return dressed(part, drawn, row)
 end
 p.drawPart = drawPart
 
@@ -1058,6 +1058,7 @@ function KINDS.note() return '' end
 
 function KINDS.number(value, part)
     if value == nil then return '&mdash;' end
+    value = value * (part.scale or 1) + (part.offset or 0)
     if part.format then return string.format(part.format, value) end
     if part.commas then return commas(value) end
     return figure(value)
@@ -1068,7 +1069,8 @@ function KINDS.text(value, part, row)
     if part.without_totals then text = p.withoutTotals(text) end
     local fill = {}
     for mark, sub in pairs(part.fill or {}) do
-        local drawn = drawPart(sub, row, nil, true)
+        -- A fill written once (`#` = '') is the text itself.
+        local drawn = type(sub) == 'string' and sub or drawPart(sub, row, nil, true)
         if drawn ~= nil then fill[mark] = part.bold_fills and ("'''" .. drawn .. "'''") or drawn end
     end
     local out = p.text(text, fill, part.screen, part.marks)
@@ -1165,14 +1167,14 @@ function KINDS.costs(_, part, row)
         lines = part.lines, from = option(part.least, row) })
 end
 
-function KINDS.list(value, part)
+function KINDS.list(value, part, row)
     local out = {}
     for _, entry in ipairs(value or {}) do
         local isRecord = type(entry) == 'table'
         local drawn = drawPart(part.each, isRecord and entry or {}, (not isRecord) and entry or nil, true)
         if drawn and drawn ~= '' then out[#out + 1] = drawn end
     end
-    return table.concat(out, part.sep or '<br>')
+    return table.concat(out, option(part.sep, row) or '<br>')
 end
 
 -- The columns a declaration draws, a spread made one column per head, cut to

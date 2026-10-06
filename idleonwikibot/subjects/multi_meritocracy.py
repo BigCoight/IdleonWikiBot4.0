@@ -1,16 +1,20 @@
 """``Module:MultiMeritocracy/data.json``: Multi Meritocracy's bonuses.
 
-- **Bonuses** (`MeritocracyBonusRepo`): each bonus with its text and value.
-  Entry 0 ("Multiplies everything in the game by 1.00x", value 0) is the list's
-  placeholder and is left out.
+- **Bonuses** (`MeritocracyBonusRepo`): each bonus, with its text and value; its
+  ``{`` is the value and its ``}`` the value as a multiplier, as the game's
+  screen fills them before the player's own multipliers. Entry 0 ("Multiplies everything in the game by 1.00x", value 0) is the
+  list's placeholder and is left out.
+
+The keys the unconverted ``Module:MultiMeritocracy`` reads (``bonuses``) are published
+beside the declared table until nothing reads them.
 """
 
 from __future__ import annotations
 
-import json
+from typing import Any
 
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
-from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki import columns as col
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.misc.meritocracy_bonus_repo import MeritocracyBonusRepo
 
@@ -24,19 +28,27 @@ def said(text: object) -> str:
     return raw.replace("_", " ")
 
 
-def multi_meritocracy_data(source: Source, version: str) -> DataPage:
+class MultiMeritocracy(Subject):
     """Multi Meritocracy's bonuses."""
-    payload = {
-        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
-        "bonuses": [
-            {"index": one.index, "text": said(one.description), "value": one.bonus}
-            for one in source.repo(MeritocracyBonusRepo).as_list
-            if one.index >= FIRST_BONUS
+
+    bonuses = Table(
+        "offered", key="number", caption="Bonuses",
+        columns=[
+            col.picture("Image", file="Meritocracy Bonus {number}.png", id="image"),
+            col.text("Buff", "description", id="buff", fill=col.base("bonus")),
         ],
-    }
-    return DataPage(
-        title="Module:MultiMeritocracy/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="MultiMeritocracy-data.json",
     )
+
+    def offered(self) -> list[Any]:
+        """Every bonus, the placeholder entry 0 left out."""
+        return [one for one in self.source.repo(MeritocracyBonusRepo).as_list if one.index >= FIRST_BONUS]
+
+    def number(self, one: Any) -> int:
+        """The bonus's number, as its picture is named."""
+        return int(one.index)
+
+    def legacy(self) -> dict[str, Any]:
+        """The keys ``Module:MultiMeritocracy`` reads until its table is drawn from ``_tables``."""
+        return {"bonuses": [
+            {"index": one.index, "text": said(one.description), "value": one.bonus} for one in self.offered()
+        ]}

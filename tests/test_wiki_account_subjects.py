@@ -10,21 +10,20 @@ import pytest
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects import (
-    bonus_ballot,
     equinox,
     grimoire,
     guilds,
-    multi_meritocracy,
     tesseract,
     upgrade_vault,
     weekly_battles,
 )
+from idleonwikibot.subjects.bonus_ballot import BonusBallot
+from idleonwikibot.subjects.multi_meritocracy import MultiMeritocracy
 
 BUILDERS = [
-    bonus_ballot.bonus_ballot_data,
-    multi_meritocracy.multi_meritocracy_data,
     equinox.equinox_data,
     weekly_battles.weekly_battles_data,
     guilds.guilds_data,
@@ -39,6 +38,17 @@ def test_each_page_is_listed_once(builder: Callable[..., Any]) -> None:
     assert data_pages.BUILDERS.count(builder) == 1
 
 
+@pytest.mark.parametrize("subject", [BonusBallot, MultiMeritocracy], ids=lambda s: s.__name__)
+def test_each_declared_subject_is_found_once(subject: type[Subject]) -> None:
+    assert data_pages.declared().count(subject) == 1
+
+
+def _rows(subject: type[Subject], table: str, version: Version) -> list[dict[str, Any]]:
+    payload = json.loads(subject(Source.for_version(version), "1.22").page().text)
+    rows: list[dict[str, Any]] = payload["_tables"][table]["rows"]
+    return rows
+
+
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
     payload: dict[str, Any] = json.loads(
         builder(Source.for_version(version), "1.22").text
@@ -47,18 +57,16 @@ def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
 
 
 def test_bonus_ballot_on_build_122(extracted: Callable[[str], Version]) -> None:
-    bonuses = _page(bonus_ballot.bonus_ballot_data, extracted("1.22"))["bonuses"]
+    bonuses = _rows(BonusBallot, "bonuses", extracted("1.22"))
     # Entry 0 is a copy of entry 1 the ballot never offers.
-    assert [one["index"] for one in bonuses][:2] == [1, 2]
+    assert [one["number"] for one in bonuses][:2] == [1, 2]
     assert len(bonuses) == 34
 
 
 def test_multi_meritocracy_on_build_122(extracted: Callable[[str], Version]) -> None:
-    bonuses = _page(multi_meritocracy.multi_meritocracy_data, extracted("1.22"))[
-        "bonuses"
-    ]
+    bonuses = _rows(MultiMeritocracy, "bonuses", extracted("1.22"))
     assert len(bonuses) == 27
-    assert (bonuses[0]["index"], bonuses[0]["value"]) == (1, 700.0)
+    assert (bonuses[0]["number"], bonuses[0]["bonus"]) == (1, 700)
 
 
 def test_equinox_on_build_122(extracted: Callable[[str], Version]) -> None:

@@ -94,14 +94,17 @@ class Part:
 
     Args:
         head: The column's heading. Empty for a part inside another, and for a
-            column sitting under the heading before it.
+            column sitting under the heading before it. A function of the
+            table's rows where the heading says something the data holds
+            (``Required For 10 Shimmers``).
         field: The value read: a method of the subject (called with the row)
             or an attribute of the row. Published under this name.
         id: The column's id, which notes name (``{{TableNote|table|row|<id>=}}``).
             Defaults to ``field``; a converted table keeps its live ids.
         value: A function of the row whose result is published, in place of
             reading ``field``.
-        before, after: Text written on either side of the drawn value.
+        before, after: Text written on either side of the drawn value; a
+            ``Field`` where it differs by row (a unit).
         bold, italic, small: Wrap the drawn value, ``before`` and ``after`` included.
         empty: What the cell draws when the value is missing; the kind's own
             (a dash for an amount) when left out.
@@ -125,13 +128,13 @@ class Part:
 
     def __init__(
         self,
-        head: str = "",
+        head: str | Callable[[Sequence[Any]], str] = "",
         field: str | None = None,
         *,
         id: str | None = None,  # noqa: A002 -- the name T.draw and the notes use
         value: Callable[[Any], Any] | None = None,
-        before: str = "",
-        after: str = "",
+        before: str | Field = "",
+        after: str | Field = "",
         bold: bool = False,
         italic: bool = False,
         small: bool = False,
@@ -148,7 +151,7 @@ class Part:
             raise TypeError(f"{type(self).__name__}: a value= needs a field= or id= to be published under")
         self.head = head
         self.field = field or (id if value is not None else None)
-        self.id = id or field or _ident(head)
+        self.id = id or field or (_ident(head) if isinstance(head, str) else None)
         self.value = value
         self.common = {
             "before": before, "after": after, "bold": bold, "italic": italic, "small": small,
@@ -166,10 +169,10 @@ class Part:
         if self.field:
             found = self.value(row) if self.value is not None else read(row, self.field)
             into[self.field] = self.prepare(found)
-        for name, one in self.settings.items():
-            if isinstance(one, Field):
-                into[one.name] = said(read(row, one.name))
-            elif name not in self.nested_rows:
+        for name, one in [*self.settings.items(), *self.common.items()]:
+            for found in fields_in(one):
+                into[found.name] = said(read(row, found.name))
+            if name not in self.nested_rows:
                 for part in _parts_in(one):
                     part.publish(read, row, into)
 
@@ -184,12 +187,13 @@ class Part:
         """The part as the data page declares it, for the Lua kind to read."""
         out: dict[str, Any] = {"kind": self.kind}
         if self.head:
-            out["head"] = self.head
+            out["head"] = self.head(rows) if callable(self.head) else self.head
         if self.id and (self.head or self.id != self.field):
             out["id"] = self.id
         if self.field:
             out["field"] = self.field
-        out |= {name: value for name, value in self.common.items() if value not in (None, "", False)}
+        out |= {name: _declared(value, read, rows) for name, value in self.common.items()
+                if value not in (None, "", False)}
         for name, one in self.settings.items():
             out[name] = _declared(one, read, rows)
         return out
@@ -203,6 +207,18 @@ def _ident(head: str) -> str | None:
 
 #: A reader of a row's fields: a subject method or the row's own attribute.
 Reader = Callable[[Any, str], Any]
+
+
+def fields_in(one: Any) -> Iterator[Field]:
+    """The options read per row anywhere in an option's value, a part's own excluded."""
+    if isinstance(one, Field):
+        yield one
+    elif isinstance(one, Mapping):
+        for each in one.values():
+            yield from fields_in(each)
+    elif isinstance(one, (list, tuple)):
+        for each in one:
+            yield from fields_in(each)
 
 
 def _parts_in(one: Any) -> Iterator[Part]:
