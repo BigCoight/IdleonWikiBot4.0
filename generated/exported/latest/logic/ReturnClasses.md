@@ -24,10 +24,9 @@ if e < 6:
     for index in range(e):
         cache.DNSM.AllClassDList.push(index + 1)
 else:
-    push_value = cache.DNSM.AllClassDList.push(6 + 12 * floor((e - 6) / 12))
     cache.DNSM.AllClassDN = e - 6 - 12 * floor((e - 6) / 12)
     if cache.DNSM.AllClassDN > 7:
-        push_value
+        cache.DNSM.AllClassDList.push(6 + 12 * floor((e - 6) / 12))
         cache.DNSM.AllClassDList.push(
             6 + 12 * floor((e - 6) / 12)
             + ceil(cache.DNSM.AllClassDN / 12)
@@ -41,7 +40,7 @@ else:
             + (cache.DNSM.AllClassDN - 4) + 6
         )
     elif cache.DNSM.AllClassDN > 3:
-        push_value
+        cache.DNSM.AllClassDList.push(6 + 12 * floor((e - 6) / 12))
         cache.DNSM.AllClassDList.push(
             6 + 12 * floor((e - 6) / 12)
             + ceil(cache.DNSM.AllClassDN / 12)
@@ -51,13 +50,13 @@ else:
             + ceil((cache.DNSM.AllClassDN - 1) / 2)
         )
     elif cache.DNSM.AllClassDN > 1:
-        push_value
+        cache.DNSM.AllClassDList.push(6 + 12 * floor((e - 6) / 12))
         cache.DNSM.AllClassDList.push(
             6 + 12 * floor((e - 6) / 12)
             + ceil(cache.DNSM.AllClassDN / 12)
         )
     elif cache.DNSM.AllClassDN > 0:
-        push_value
+        cache.DNSM.AllClassDList.push(6 + 12 * floor((e - 6) / 12))
     cache.DNSM.AllClassDList.push(e)
 return cache.DNSM.AllClassDList
 ```

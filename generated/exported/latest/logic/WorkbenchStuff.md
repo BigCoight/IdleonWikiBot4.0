@@ -368,15 +368,19 @@ else:
 **Inputs:** `t`
 
 ```python
-(
-    if MainframeBonus(1) == 2 then (s = "Laboratory" == save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].AFKtarget or Divinity("Bonus_MAJOR", t, 2) == 1) else s = false,
-    if s then if Divinity("Bonus_MAJOR", t, 3) == 1 then 6
-    * WorkbenchStuff("AdditionExtraPrinting", 0, 0) else 2
-    * WorkbenchStuff("AdditionExtraPrinting", 0, 0)
-    else if Divinity("Bonus_MAJOR", t, 3) == 1 then 3
-    * WorkbenchStuff("AdditionExtraPrinting", 0, 0)
-    else WorkbenchStuff("AdditionExtraPrinting", 0, 0)
-)
+if MainframeBonus(1) == 2:
+    s = "Laboratory" == save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].AFKtarget
+        or Divinity("Bonus_MAJOR", t, 2) == 1
+else:
+    s = false
+if s:
+    return if Divinity("Bonus_MAJOR", t, 3) == 1 then 6
+        * WorkbenchStuff("AdditionExtraPrinting", 0, 0) else 2
+        * WorkbenchStuff("AdditionExtraPrinting", 0, 0)
+elif Divinity("Bonus_MAJOR", t, 3) == 1:
+    return 3 * WorkbenchStuff("AdditionExtraPrinting", 0, 0)
+else:
+    return WorkbenchStuff("AdditionExtraPrinting", 0, 0)
 ```
 
 **Uses:** `Divinity`, `MainframeBonus`, `WorkbenchStuff`  
@@ -535,41 +539,40 @@ s = []
 cache.DNSM.OKqtyZZ = s
 e = 0
 while e < 8:
-    if i = e++ == 7:
-        Engine.engine.gameAttributes.DummyNumber5 = 0
+    i = e
+    e += 1
+    if i == 7:
+        save.DummyNumber5 = 0
         for s in range(len(CustomLists.NinjaInfo[30 = OverkillQTY])):
-            r = Engine.engine
-            r.gameAttributes.DummyNumber4 = save.Ninja[105][s]
+            save.DummyNumber4 = save.Ninja[105][s]
             s = Engine.engine
-            s.gameAttributes.DummyNumber5 = save.DummyNumber5 + WorkbenchStuff(
+            save.DummyNumber5 += WorkbenchStuff(
                 "DeathNoteRank",
                 save.DummyNumber4, 7842
             )
     else:
         cache.DNSM.OKqtyZZdn1 = i
-        Engine.engine.gameAttributes.DummyNumber5 = 0
-        for index in range(len(CustomLists.DeathNoteMobs[floor(cache.DNSM.OKqtyZZdn1)])):
-            s = Engine.engine
-            temp = CustomLists.MapAFKtarget.indexOf(CustomLists.DeathNoteMobs[floor(cache.DNSM.OKqtyZZdn1)][index])
-            s.gameAttributes.DummyNumber3 = temp
-            Engine.engine.gameAttributes.DummyNumber4 = 0
+        save.DummyNumber5 = 0
+        for r in range(len(CustomLists.DeathNoteMobs[floor(cache.DNSM.OKqtyZZdn1)])):
+            temp = CustomLists.MapAFKtarget.indexOf(CustomLists.DeathNoteMobs[floor(cache.DNSM.OKqtyZZdn1)][r])
+            save.DummyNumber3 = temp
+            save.DummyNumber4 = 0
             if save.DummyNumber3 >= 0:
-                s = Engine.engine
-                s.gameAttributes.DummyNumber4 = CustomLists.MapDetails[floor(save.DummyNumber3)][0][0]
+                save.DummyNumber4 = CustomLists.MapDetails[floor(save.DummyNumber3)][0][0]
                   - save.KillsLeft2Advance[floor(save.DummyNumber3)][0]
                 s = save.PlayerDATABASE
-                temp = len(index = keys(s))
+                r = keys(s)
+                temp = len(r)
                 o = 0
                 while o < temp:
-                    s = index[o++]
+                    s = r[o++]
                     if save.UserInfo[0] != s:
-                        Engine.engine.gameAttributes.DummyNumber4 = save.DummyNumber4
-                          + (
+                        save.DummyNumber4 += (
                             CustomLists.MapDetails[floor(save.DummyNumber3)][0][0]
                             - save.PlayerDATABASE[str(s)].KillsLeft2Advance[floor(save.DummyNumber3)][0]
                         )
             s = Engine.engine
-            s.gameAttributes.DummyNumber5 = save.DummyNumber5 + WorkbenchStuff(
+            save.DummyNumber5 += WorkbenchStuff(
                 "DeathNoteRank",
                 save.DummyNumber4, 0
             )

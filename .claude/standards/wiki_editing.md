@@ -496,6 +496,11 @@ applied to every table of its kind.
 
 ## Where the work is
 
+- **Finding data**: the app (`python -m idleonwikibot app`) has `/find` (a
+  value, wherever the export holds it), `/catalogue` (every repository and
+  its source), and `/not-yet-read/tables` and `/not-yet-read/code` (what no
+  repository reads yet). Use them before reading the bundle by hand.
+
 - **A worker merges `main` into its own branch** whenever `main` moves, and
   before adding code on top of it. It never merges its branch into `main`;
   the architect does.

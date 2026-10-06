@@ -14,7 +14,9 @@ class DivinityStyle(Model):
     """
 
     name: DisplayText = column(0)
-    desc: DisplayText = column(1)
+    #: The style's text: a line of flavour, then `@`, then what the style gives per hour,
+    #: drawn by ActorEvents_577._event_5.
+    description: DisplayText = column(1)
     level_required: Count | None = None
 
     class Meta:

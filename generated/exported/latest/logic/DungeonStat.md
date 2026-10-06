@@ -126,18 +126,18 @@ pow(max(DungeonStat("PartySize") / 0.88, 1), 0.58)
 ### CRITCHANCE
 
 ```python
-(
-    cache.DNSM.DungCRTch = 0, cache.DNSM.DungeonStats.sneakCR > 0.5
-    and i = min(
+cache.DNSM.DungCRTch = 0
+if cache.DNSM.DungeonStats.sneakCR > 0.5:
+    cache.DNSM.DungCRTch = min(
         cache.DNSM.sneakCRVAL
         * cache.DNSM.DungeonStats.sneakCR, 30
-    ), cache.DNSM.DungCRTch = i, 5
-    + cache.DNSM.DungCRTch
-    + 15 * floor(cache.DNSM.DungeonStats.critGodU / 599)
-    + cache.DNSM.DungeonStats.critChance
-    + cache.DNSM.DungeonStats.dmgCritSpdU * len(cache.DNSM.dmgCritSpdUVAL)
-    + EtcBonus("31" = % CRIT CHANCE)
-)
+    )
+return 5 + cache.DNSM.DungCRTch + 15
+    * floor(cache.DNSM.DungeonStats.critGodU
+      / 599) + (cache.DNSM.DungeonStats.critChance
+      + (cache.DNSM.DungeonStats.dmgCritSpdU
+      * len(cache.DNSM.dmgCritSpdUVAL)
+      + EtcBonus("31" = % CRIT CHANCE)))
 ```
 
 **Uses:** `EtcBonus`  
@@ -206,7 +206,7 @@ if GetBuffBonuses(615, 1) == 1 then 1
             )
         )
         + pow(DungeonStat("Weapon_Power")
-          / 3, 2), t.DungDMG = i, i = [], t = cache.DNSM.DungDMGlist = i, cache.DNSM.DungDMGlist.push((1
+          / 3, 2), t.DungDMG = i, i = [], (t = cache.DNSM).DungDMGlist = i, cache.DNSM.DungDMGlist.push((1
           + EtcBonus("32" = % TOTAL DAMAGE)
           / 100) * (1 + (cache.DNSM.DungeonStats.pctDmg
           + cache.DNSM.DungeonStats.fullMpDmg
@@ -305,20 +305,16 @@ min(0.9, 0.25 + EtcBonus("34" = % MASTERY) / 100)
 ### MP
 
 ```python
-(
-    i = 10
-    + CardBonus(61 = +{ Base Dungeon MP)
-    + 3 * DungeonCalc(
-        "TraitBonus", 8
-    ) * cache.DNSM.DungeonStats.QTYofItemRAR2
-    + 5 * DungeonCalc("TraitBonus", 2)
-    + TotalStats("WIS")
-    + (cache.DNSM.DungeonStats.maxMp
-      + cache.DNSM.DungeonStats.hpMpBloU), cache.DNSM.PlayerMPmaxDN = i, if DungeonCalc("TraitBonus", 26) == 1 then 1
+cache.DNSM.PlayerMPmaxDN = 10 + CardBonus(61 = +{ Base Dungeon MP) + 3
+    * DungeonCalc("TraitBonus", 8)
+    * cache.DNSM.DungeonStats.QTYofItemRAR2 + 5
+    * DungeonCalc("TraitBonus", 2)
+      + TotalStats("WIS") + (cache.DNSM.DungeonStats.maxMp
+      + cache.DNSM.DungeonStats.hpMpBloU)
+return if DungeonCalc("TraitBonus", 26) == 1 then 1
     else (1 + EtcBonus("38" = % TOTAL MP) / 100)
-      * (1 + 100 * floor(cache.DNSM.DungeonStats.manaGodU / 1.9) / 100)
-      * cache.DNSM.PlayerMPmaxDN
-)
+    * (1 + 100 * floor(cache.DNSM.DungeonStats.manaGodU / 1.9) / 100)
+    * cache.DNSM.PlayerMPmaxDN
 ```
 
 **Uses:** `CardBonus`, `DungeonCalc`, `EtcBonus`, `TotalStats`  

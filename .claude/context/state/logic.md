@@ -846,3 +846,30 @@ is the maintainer's decision.
   purchase check, `ActorEvents_312._event_`, read through `this._DummyList`),
   `WorshipBASEinfos[*][6]` (`ActorEvents_340._event_3`, the trial's start),
   `CompanionDB[*][5]` (`ActorEvents_577._customEvent_CompStuff`, the sprite).
+
+## What the handler record costs (Task 26, 2026-10-06, on 1.21)
+
+| Step | Time |
+| --- | ---: |
+| Bundle loaded from the archive | 0.1 s |
+| `Decipherer` (parse and rule corpus) | 27.2 s |
+| `find_handlers` (458 handlers) | 11.7 s |
+| `decipher_handler` × 458 | 341.1 s |
+| Handler pages and `_handlers.json` | 10.0 s |
+
+`logic --markdown` on 1.22 is 7 min 22 s in total, so the rule pages are
+about a minute. Under cProfile the decipher is 636 s: `simplify_counted`
+370 s, `name_repeated_values` 272 s, `rewrite` 251 s (overlapping).
+`tables`, the field the labelling screen reads, is `tables_read` over the
+syntax tree and needs none of the rewrite.
+
+On 1.22: `_handlers.json` 8.5 MB, `logic/handlers/` 70 pages and 9.1 MB.
+
+The record after the backfill, `generated/exported/<label>/logic/_handlers.json`:
+
+| Build | Handlers | Distinct `Section[column]` reads | `logic --markdown` |
+| --- | ---: | ---: | ---: |
+| 1.20a | 458 | 1,473 | 306 s |
+| 1.20d | 458 | 1,473 | 374 s |
+| 1.21 | 458 | 1,473 | 343 s |
+| 1.22 | 462 | 1,486 | (7 min 22 s, Task 23) |

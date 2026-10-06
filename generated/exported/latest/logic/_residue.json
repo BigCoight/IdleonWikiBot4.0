@@ -19,7 +19,6 @@
  ],
  "AFKfoodsTimeRedux.AFKfoodsTimeRedux": [
   "engine-behavior",
-  "post-increment",
   "uncounted-loop"
  ],
  "AFKgainrates.Fighting": [
@@ -67,7 +66,6 @@
   "engine-behavior"
  ],
  "ActionBlock.AutoUseAllEggies": [
-  "post-increment",
   "uncounted-loop"
  ],
  "ActionBlock.GiveAllEZaccessFR": [
@@ -184,7 +182,6 @@
   "engine-behavior"
  ],
  "CommaNotation.CommaNotation": [
-  "post-increment",
   "uncounted-loop"
  ],
  "CookingR.CookingFireREQlv": [
@@ -555,7 +552,6 @@
   "engine-behavior"
  ],
  "PetStuff.TotalTrekkingHR": [
-  "post-increment",
   "uncounted-loop"
  ],
  "PetStuff.Xoffset_PetDisplay": [

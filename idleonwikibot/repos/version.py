@@ -60,6 +60,7 @@ class Version:
         #: Code facts already validated against their models, by name.
         self.facts_read: dict[str, Any] = {}
         self._warnings: list[str] = []
+        self._problems: dict[str, list[str]] = {}
 
     def __repr__(self) -> str:
         mode = "strict" if self.strict else "lenient"
@@ -123,10 +124,22 @@ class Version:
         if self.strict:
             raise ValueError(f"[{self.version}] {message}")
         self._warnings.append(message)
+        loader = getattr(self, "_loader", None)
+        building: list[str] = getattr(loader, "building", [])
+        self._problems.setdefault(building[-1] if building else "", []).append(message)
 
     @property
     def warnings(self) -> list[str]:
         return list(self._warnings)
+
+    def problems_by_repository(self) -> dict[str, list[str]]:
+        """Every problem recorded, under the repository that was building.
+
+        A problem is credited to the innermost repository on the loader's
+        stack, so a dependency's problem is its own and not its dependent's.
+        One recorded outside any build is filed under the empty name.
+        """
+        return {name: list(found) for name, found in sorted(self._problems.items())}
 
     def warning_summary(self) -> str:
         if not self._warnings:

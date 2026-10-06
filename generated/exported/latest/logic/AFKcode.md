@@ -24,24 +24,25 @@ for index in range(len(save.AnvilPAselect)):
     AnvilPAselect_entry = floor(save.AnvilPAselect[index])
     AnvilProductionInfo_entry = CustomLists.AnvilProductionInfo[AnvilPAselect_entry][1]
     if save.AnvilPAselect[index] != -1
-        and save.AnvilPA[AnvilPAselect_entry][0] < AnvilProduceStats("Cap")
-        and (save.AnvilPA[AnvilPAselect_entry][2] = save.AnvilPA[AnvilPAselect_entry][2] + AnvilProduceStats("ProductionSpeed") * t, save.AnvilPA[AnvilPAselect_entry][2] >= AnvilProductionInfo_entry):
-        cache.DNSM.AFKgetDN1 = min(
-            AnvilProduceStats("Cap")
-            - save.AnvilPA[AnvilPAselect_entry][0],
-            floor(save.AnvilPA[AnvilPAselect_entry][2] / AnvilProductionInfo_entry)
-        )
-        save.AnvilPA[AnvilPAselect_entry][2] = min(save.AnvilPA[AnvilPAselect_entry][2]
-          - AnvilProductionInfo_entry
-          * cache.DNSM.AFKgetDN1, AnvilProductionInfo_entry)
-        save.AnvilPA[AnvilPAselect_entry][0] += cache.DNSM.AFKgetDN1
-        save.AnvilPA[AnvilPAselect_entry][1] += cache.DNSM.AFKgetDN1
-            * AnvilProduceStats("ProdExpBonus")
-            * CustomLists.AnvilProductionInfo[AnvilPAselect_entry][3]
-        save.AnvilPA[AnvilPAselect_entry][3] += cache.DNSM.AFKgetDN1
-        if save.MenuType2 == 17
-            and save.PixelHelperActor[3].ActorEvents_201._UIinventoryOn4[0] == 1:
-            save.PixelHelperActor[3].ActorEvents_201._GenINFO[5] = 1
+        and save.AnvilPA[AnvilPAselect_entry][0] < AnvilProduceStats("Cap"):
+        save.AnvilPA[AnvilPAselect_entry][2] += AnvilProduceStats("ProductionSpeed") * t
+        if save.AnvilPA[AnvilPAselect_entry][2] >= AnvilProductionInfo_entry:
+            cache.DNSM.AFKgetDN1 = min(
+                AnvilProduceStats("Cap")
+                - save.AnvilPA[AnvilPAselect_entry][0],
+                floor(save.AnvilPA[AnvilPAselect_entry][2] / AnvilProductionInfo_entry)
+            )
+            save.AnvilPA[AnvilPAselect_entry][2] = min(save.AnvilPA[AnvilPAselect_entry][2]
+              - AnvilProductionInfo_entry
+              * cache.DNSM.AFKgetDN1, AnvilProductionInfo_entry)
+            save.AnvilPA[AnvilPAselect_entry][0] += cache.DNSM.AFKgetDN1
+            save.AnvilPA[AnvilPAselect_entry][1] += cache.DNSM.AFKgetDN1
+                * AnvilProduceStats("ProdExpBonus")
+                * CustomLists.AnvilProductionInfo[AnvilPAselect_entry][3]
+            save.AnvilPA[AnvilPAselect_entry][3] += cache.DNSM.AFKgetDN1
+            if save.MenuType2 == 17
+                and save.PixelHelperActor[3].ActorEvents_201._UIinventoryOn4[0] == 1:
+                save.PixelHelperActor[3].ActorEvents_201._GenINFO[5] = 1
 ```
 
 **Uses:** `AnvilProduceStats`  
@@ -56,8 +57,8 @@ for index in range(len(save.AnvilPAselect)):
 **Inputs:** `t`
 
 ```python
-save.PixelHelperActor[5].ActorEvents_232._GenINFO[49] = save.PixelHelperActor[5].ActorEvents_232._GenINFO[49]
-  + t
+save.PixelHelperActor[5].ActorEvents_232._GenINFO[49] += t
+return save.PixelHelperActor[5].ActorEvents_232._GenINFO[49]
 ```
 
 **Reads:** `PixelHelperActor`  
@@ -69,8 +70,8 @@ save.PixelHelperActor[5].ActorEvents_232._GenINFO[49] = save.PixelHelperActor[5]
 **Inputs:** `t`
 
 ```python
-save.PixelHelperActor[8].ActorEvents_481._GenINFO[19] = save.PixelHelperActor[8].ActorEvents_481._GenINFO[19]
-  + t
+save.PixelHelperActor[8].ActorEvents_481._GenINFO[19] += t
+return save.PixelHelperActor[8].ActorEvents_481._GenINFO[19]
 ```
 
 **Reads:** `PixelHelperActor`  
@@ -82,8 +83,8 @@ save.PixelHelperActor[8].ActorEvents_481._GenINFO[19] = save.PixelHelperActor[8]
 **Inputs:** `t`
 
 ```python
-save.PixelHelperActor[21].ActorEvents_510._GenINFO[70] = save.PixelHelperActor[21].ActorEvents_510._GenINFO[70]
-  + t
+save.PixelHelperActor[21].ActorEvents_510._GenINFO[70] += t
+return save.PixelHelperActor[21].ActorEvents_510._GenINFO[70]
 ```
 
 **Reads:** `PixelHelperActor`  
@@ -330,8 +331,8 @@ for s in range(16):
 **Inputs:** `t`
 
 ```python
-save.PixelHelperActor[22].ActorEvents_548._GenINFO[35] = save.PixelHelperActor[22].ActorEvents_548._GenINFO[35]
-  + t
+save.PixelHelperActor[22].ActorEvents_548._GenINFO[35] += t
+return save.PixelHelperActor[22].ActorEvents_548._GenINFO[35]
 ```
 
 **Reads:** `PixelHelperActor`  

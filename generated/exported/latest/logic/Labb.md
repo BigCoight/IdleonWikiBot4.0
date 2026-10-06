@@ -112,10 +112,9 @@ else:
 **Inputs:** `t` (read, then reused as a counter), `i`
 
 ```python
-Labb_value = Labb("BonusLineWidth", "0", i, 0) + Breeding("ShinyBonusS", "Nah", 19, -1)
 MealBonus_value = MealBonus("PxLine")
   + min(2 * RunCodeOfTypeXforThingY("CardLv", "Crystal3"), 50)
-Breeding_value = 20 * Breeding("PetArenaBonus", "0", 13, 0) + Labb_value
+Breeding_value = 20 * Breeding("PetArenaBonus", "0", 13, 0)
 if "Gem" == t:
     return if i == 9 or i == 19 then 80 else if i == 21 or i == 22 or i == 23 then 100
         else floor(
@@ -166,6 +165,8 @@ if save.UserInfo[0] == save.GetPlayersUsernames[floor(i)]:
                 Labb("BubonicPurple", "0", i, 0)
                 + MealBonus("LinePct")
                 + chipBonuses("linewidth") + Breeding_value
+                + Labb("BonusLineWidth", "0", i, 0)
+                + Breeding("ShinyBonusS", "Nah", 19, -1)
             ) / 100
         )
     )
@@ -184,6 +185,8 @@ if 6 in save.Lab[floor(1 + i)]:
                 + MealBonus("LinePct")
                 + cache.DNSM.LabzzDist2 * CustomLists.ChipDesc[6 = Dist][11]
                   + Breeding_value
+                + Labb("BonusLineWidth", "0", i, 0)
+                + Breeding("ShinyBonusS", "Nah", 19, -1)
             ) / 100
         )
     )
@@ -194,6 +197,8 @@ return floor(
         + (
             Labb("BubonicPurple", "0", i, 0)
             + MealBonus("LinePct") + Breeding_value
+            + Labb("BonusLineWidth", "0", i, 0)
+            + Breeding("ShinyBonusS", "Nah", 19, -1)
         ) / 100
     )
 )

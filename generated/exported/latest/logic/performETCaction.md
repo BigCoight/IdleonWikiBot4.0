@@ -47,7 +47,7 @@ if save.PlayerAutoMoveTOGGLE == 1:
         i = UserInfo_entry
         temp = UserInfo_entry
         t[i] = save.OtherPlayers[temp].ActorEvents_20._PlayerNode
-        Engine.engine.gameAttributes.PlayerAutoMoveTOGGLE = 0
+        save.PlayerAutoMoveTOGGLE = 0
         if save.PixelHelperActor[1].ActorEvents_116._GeneralINFO[4] == 0:
             t = save.OtherPlayers
             t[UserInfo_entry].ActorEvents_20._TargetEnemy = null
@@ -62,29 +62,31 @@ if save.PlayerAutoMoveTOGGLE == 1:
 
 ```python
 if len(save.Tasks) != 0:
-    r = Engine.engine
-    r.gameAttributes.MonsterDefinitionsGET = MonsterDefinitions.get()
-    r = Engine.engine
-    r.gameAttributes.MonsterDefinitionsGET = FirebaseStorage.deepCopyMap(save.MonsterDefinitionsGET)
+    save.MonsterDefinitionsGET = MonsterDefinitions.get()
+    save.MonsterDefinitionsGET = FirebaseStorage.deepCopyMap(save.MonsterDefinitionsGET)
     if Language() >= 0:
         t = CustomLists
         if "MobNamesLANG" not in t:
             t = CustomLists
             t.MobNamesLANG = LanguageLists2.MobNamesLANG()
-        s = len(e = keys(save.MonsterDefinitionsGET))
+        e = save.MonsterDefinitionsGET
+        e = keys(e)
+        s = len(e)
         o = 0
         while o < s:
-            g = save.MonsterDefinitionsGET[o++]
+            g = e[o++]
             t = cache.DNSM
             t.ItemLangNameDN = CustomLists.MobNamesLANG[0 = performETCaction].indexOf(save.MonsterDefinitionsGET[str(g)].Name)
             if cache.DNSM.ItemLangNameDN >= 0:
                 r = save.MonsterDefinitionsGET[str(g)]
                 r.Name = CustomLists.MobNamesLANG[floor(Language()
                   + 1)][floor(cache.DNSM.ItemLangNameDN)]
-    s = len(e = keys(save.MonsterDefinitionsGET))
+    e = save.MonsterDefinitionsGET
+    e = keys(e)
+    s = len(e)
     o = 0
     while o < s:
-        g = save.MonsterDefinitionsGET[o++]
+        g = e[o++]
         if g in CustomLists.RANDOlist[0]:
             t = save.MonsterDefinitionsGET[str(g)]
             t.RespawnTime = save.MonsterDefinitionsGET[str(g)].RespawnTime

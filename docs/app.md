@@ -171,6 +171,43 @@ of a minute, so the first request for a label is slow and every later one is
 not. A bundle for a label cannot change, so keeping the built table is keeping
 a fact rather than caching a guess.
 
+### The update report — `/report`
+
+What the last `update` of a build found, from `update_report.json` beside its
+export: **what broke** (every fact that refused, every repository that failed to
+build, every repository with a problem the previous build did not record),
+**what's new** (how many entries of each "Not yet read" list are new in this
+build, linked to them filtered), and **what changed** (one line per comparison
+of the changelog, linked to the whole of it). An update is: run one command,
+read this page, work down it.
+
+### Not yet read — `/not-yet-read/tables` and `/not-yet-read/code`
+
+What a build holds that the bot does not read, from `not_yet_read.json` beside
+its export. `update` writes it; `not-yet-read --version <label>` writes it again
+after a repository or fact is added. `?new=1` keeps only what is new against
+the build before.
+
+- **Tables**: sections no repository reads; columns the game's handlers read in
+  a section a repository reads, where no repository reads that column; and
+  exported columns whose name is still a proposal. A repository's reads are
+  recorded while it builds, so a column read in code counts as much as one
+  declared on a model.
+- **Code**: literal data in rules and handlers that no fact reads -- arrays,
+  packed number strings, threshold chains, constant rules, runs of strings --
+  most literals first. A fact has read a structure when its reader sliced the
+  literals and its record keeps their values; lists of screen positions are set
+  aside and counted.
+
+Each entry links to its section on `/data` and its readers on `/handlers` and
+`/rules`, which open already searching for the name.
+
+On 1.22, against 1.21: 115 tables, 15 columns, 25 unnamed columns and 179
+code entries, 37 of them new; 93 structures read by a fact and 23 lists of
+screen positions set aside. Of the code list's top 20, 5 are not data
+(a tutorial's text, sprite names, a skill-name mapping, dialogue, a
+character-creation grade).
+
 ### Commands — `/commands`
 
 Every command the CLI has, with a form per command generated from the argument
@@ -194,21 +231,59 @@ The rest are tiered by worst-case cost — `reads`, `writes-generated`,
 that prints and one that touches `archive/` is the one distinction on that page
 that matters.
 
+### The labelling screen — `/label`
+
+A game table into a repository, by clicking. `/label` lists every row-shaped
+section of a build and which repositories read each, the ones nothing reads
+first; `?section=` opens one as a grid, `?repo=` opens an existing repository
+already labelled. It reads `generated/sections/<label>/`, which a capture does
+not hold, so a build has to be extracted for the screen to open it.
+
+Under each column: its values and their counts, a **suggested type with its
+evidence** (*"all 18 values are whole numbers, 4 to 65"*), the repositories
+whose keys its values are, and the game's handlers that read it. A suggestion
+is applied only by its button. Where nothing settles a type the screen says
+why, and the column is marked *asked* for the developer's question list. Links
+are suggested only from repositories keyed by names: a column of small numbers
+is 100% keys of every repository keyed by position, so those are listed with
+their share and not suggested. The handlers come from
+`exported/<label>/logic/_handlers.json`, which `logic --markdown` writes.
+
+**Preview** shows every file the save would change as a diff, the rows it
+would export and the TypeScript interface. **Save** writes the model, the
+repository and a test for a new table; for an existing one it rewrites only
+the field lines that changed and keeps a hand-written `build()` as written. A
+rename is recorded in `overrides/names/renamed.toml` and follows the field's
+`bonus_fields.toml` path; code elsewhere that reads the old name is listed, not
+rewritten. Then it checks what it wrote, each step in its own process:
+`ruff`, `mypy` over the written files and those readers, the new test, an
+`export --only` of the repository, and the wiki data pages of any subject that
+reads it.
+
 ## Every route it answers
 
-Nine names, and everything under them.
+Twelve names, and everything under them.
 
 | Route | Method | What it is |
 | --- | --- | --- |
 | `/` | GET | The front page. |
 | `/changelog` | GET | One patch, as four comparisons. `?old=` and `?new=`. |
 | `/changelog/<kind>/<slug>` | GET | One repository's or one function's page of that patch. |
-| `/rules` | GET | The rule browser. `?version=` |
-| `/handlers` | GET | The handler browser. `?version=` |
+| `/rules` | GET | The rule browser. `?version=`, `?q=` to open it searching |
+| `/handlers` | GET | The handler browser. `?version=`, `?q=` to open it searching |
 | `/data` | GET | The data browser. `?version=`, `?repo=`, `?section=` |
+| `/label` | GET | The labelling screen. `?version=`, and `?section=` or `?repo=`; neither lists the sections. |
 | `/review` | GET | The review queue. `?version=` |
+| `/find` | GET | Find a value anywhere the game keeps one: section cells, rule and handler literals, exported rows, matched also as the game displays it. `?q=`, `?version=` (builds with a search index) |
+| `/catalogue` | GET | Every repository and fact, searchable by name and description. `?q=` |
+| `/catalogue/<name>` | GET | One repository's page: its source, columns and the code that reads each, its health across builds, the wiki pages that read it, its files. `?version=` |
+| `/report` | GET | What the last `update` of a build found: what broke, what is new, what changed. `?version=` |
+| `/not-yet-read/tables` | GET | Tables no repository reads, columns the game reads that no repository exports, and exported columns still unnamed. `?version=`, `?new=1` for this build's new entries only |
+| `/not-yet-read/code` | GET | Literal data in the game's rules and handlers that no fact reads. `?version=`, `?new=1` |
 | `/commands` | GET | Every command. |
 | `/commands/<name>...` | GET | One command's form. |
+| `/api/find` | GET | A search's hits, as JSON. `?q=`, `?version=` |
+| `/api/find-row` | GET | The exported row a search hit names, flattened. `?version=`, `?repo=`, `?key=` |
 | `/api/rules/<label>` | GET | That capture's rules, as JSON, for the rule browser's own search. |
 | `/api/handlers/<label>` | GET | That capture's handlers, as JSON, from its export; none where they were never written. |
 | `/api/data/<label>` | GET | That capture's exported rows, as JSON. |
@@ -218,6 +293,8 @@ Nine names, and everything under them.
 | `/diff/<old>/<new>.png` | GET | The third pane: the newer picture with every changed pixel painted. 409 for a pair that cannot be aligned. |
 | `/run` | POST | Start a command. |
 | `/review/decide` | POST | Confirm or reject one name. |
+| `/label/preview` | POST | What saving these labels would write, as JSON; or every reason it cannot. |
+| `/label/save` | POST | Write the labelled table's files, then check them. |
 
 `GET` is everything except those two, because everything else reads.
 

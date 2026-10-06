@@ -41,24 +41,21 @@ if cache.DNSM.EclipseSk is not set:
     cache.DNSM.EclipseSk = 0
     for index in range(6):
         cache.DNSM["5secDN"] = index
-        for temp in range(len(CustomLists.DeathNoteMobs[floor(cache.DNSM["5secDN"])])):
-            i = Engine.engine
-            o = CustomLists.MapAFKtarget.indexOf(CustomLists.DeathNoteMobs[floor(cache.DNSM["5secDN"])][temp])
-            i.gameAttributes.DummyNumber3 = o
-            Engine.engine.gameAttributes.DummyNumber4 = 0
+        for index2 in range(len(CustomLists.DeathNoteMobs[floor(cache.DNSM["5secDN"])])):
+            o = CustomLists.MapAFKtarget.indexOf(CustomLists.DeathNoteMobs[floor(cache.DNSM["5secDN"])][index2])
+            save.DummyNumber3 = o
+            save.DummyNumber4 = 0
             if save.DummyNumber3 >= 0:
-                i = Engine.engine
-                o = CustomLists.MapDetails[floor(save.DummyNumber3)][0][0]
+                save.DummyNumber4 = CustomLists.MapDetails[floor(save.DummyNumber3)][0][0]
                   - save.KillsLeft2Advance[floor(save.DummyNumber3)][0]
-                i.gameAttributes.DummyNumber4 = o
                 i = save.PlayerDATABASE
-                u = len(o = keys(i))
+                o = keys(i)
+                u = len(o)
                 r = 0
                 while r < u:
                     i = o[r++]
                     if save.UserInfo[0] != i:
-                        temp = Engine.engine
-                        temp.gameAttributes.DummyNumber4 = save.DummyNumber4 + (
+                        save.DummyNumber4 += (
                             CustomLists.MapDetails[floor(save.DummyNumber3)][0][0]
                             - save.PlayerDATABASE[str(i)].KillsLeft2Advance[floor(save.DummyNumber3)][0]
                         )
@@ -110,7 +107,7 @@ if save.PixelHelperActor[21].ActorEvents_510._GenINFO[99] < 40 then 0 else 6
 if cache.DNSM.KilRoDmg is not set:
     cache.DNSM.KilRoDmg = 0
     for index in range(len(CustomLists.DeathNoteMobs)):
-        Engine.engine.gameAttributes.DummyNumber3 = index
+        save.DummyNumber3 = index
         for index2 in range(len(CustomLists.DeathNoteMobs[floor(save.DummyNumber3)])):
             o = cache.DNSM.KilRoDmg
             o += save.KRbest[str(CustomLists.DeathNoteMobs[floor(save.DummyNumber3)][index2])]

@@ -1,0 +1,202 @@
+"""The one page an update ends on: what broke, what is new, what changed.
+
+``update`` takes minutes and touches every stage, and its outcome is spread over
+the extraction manifest, the export, the changelog and the "Not yet read" lists.
+This gathers the three questions a maintainer asks after it into one record,
+``update_report.json`` beside the build's export, which the app renders at
+``/report``:
+
+- **what broke**: every fact that refused, every repository that failed to
+  build, and every repository with a problem the previous build did not have;
+- **what is new**: the entries of both "Not yet read" lists that are new in
+  this build;
+- **what changed**: one line per comparison of the changelog.
+
+**Problems are compared by message.** A repository whose problems are the
+previous build's, word for word, has nothing new to say; one with any message
+the previous build did not record is listed with those messages only. Where the
+previous build's export holds no ``problems.json``, nothing can be called new
+and every problem is listed, which :attr:`UpdateReport.problems_compared` says.
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from typing import Any
+
+from idleonwikibot.core.coverage.not_yet_read import NotYetRead
+from idleonwikibot.core.diff.assets import AssetDiff
+from idleonwikibot.core.diff.data import ExportDiff
+from idleonwikibot.core.diff.logic import LogicDiff
+from idleonwikibot.core.diff.sections import SectionDiff
+from idleonwikibot.core.export.run import PROBLEMS
+from idleonwikibot.core.extract.facts import FACTS_SECTION
+from idleonwikibot.core.store.report import Changelog
+from idleonwikibot.repos.version import Version
+
+#: Written beside a build's export, read by the app's report page.
+REPORT_FILE = "update_report.json"
+
+
+@dataclass(frozen=True, slots=True)
+class Change:
+    """One comparison of the changelog, in a line."""
+
+    title: str
+    summary: str
+    needs_attention: bool
+
+
+@dataclass
+class UpdateReport:
+    """What one update found."""
+
+    label: str
+    previous: str | None
+    #: Facts that refused, by name, and why.
+    refused_facts: dict[str, str] = field(default_factory=dict)
+    #: Repositories that raised while exporting, and the error.
+    failed_repositories: dict[str, str] = field(default_factory=dict)
+    #: Repositories with problems the previous build did not record, and those.
+    new_problems: dict[str, list[str]] = field(default_factory=dict)
+    #: Whether the previous build's problems were there to compare against.
+    problems_compared: bool = False
+    #: The "Not yet read" entries new in this build, by list, and the totals.
+    new_sections: list[str] = field(default_factory=list)
+    new_columns: list[str] = field(default_factory=list)
+    new_unnamed: list[str] = field(default_factory=list)
+    new_code: list[str] = field(default_factory=list)
+    totals: dict[str, int] = field(default_factory=dict)
+    #: Which "new" comparisons the lists could make.
+    compared: list[str] = field(default_factory=list)
+    changes: list[Change] = field(default_factory=list)
+    #: Why there is no changelog, when there is none.
+    no_changelog: str | None = None
+
+    @property
+    def broke(self) -> int:
+        return len(self.refused_facts) + len(self.failed_repositories) + len(self.new_problems)
+
+    def to_json(self) -> dict[str, Any]:
+        return asdict(self)
+
+    @classmethod
+    def from_json(cls, payload: dict[str, Any]) -> UpdateReport:
+        held = dict(payload)
+        held["changes"] = [Change(**one) for one in held.get("changes", [])]
+        return cls(**held)
+
+
+def build_report(
+    label: str,
+    sections_root: Path,
+    exported_root: Path,
+    lists: NotYetRead,
+    failed_repositories: dict[str, str],
+    changelog: Changelog | None,
+    no_changelog: str | None = None,
+) -> UpdateReport:
+    """The report for ``label``, from what the update has just written."""
+    report = UpdateReport(
+        label=label,
+        previous=lists.previous,
+        failed_repositories=dict(failed_repositories),
+        no_changelog=no_changelog,
+    )
+    report.refused_facts = refused_facts(Version(label, sections_root))
+    report.refused_facts.update(
+        {name: why for name, why in lists.refused.items() if name not in report.refused_facts}
+    )
+    current = _problems(exported_root / label)
+    held = _problems(exported_root / lists.previous) if lists.previous else None
+    report.problems_compared = held is not None
+    for name, messages in (current or {}).items():
+        before = set((held or {}).get(name, []))
+        fresh = [one for one in messages if one not in before]
+        if fresh:
+            report.new_problems[name] = fresh
+    report.new_sections = [one.name for one in lists.sections if one.new]
+    report.new_columns = [one.spelling for one in lists.columns if one.new]
+    report.new_unnamed = [f"{one.repository}.{one.field}" for one in lists.unnamed if one.new]
+    report.new_code = [
+        f"{one.kind} of {one.literals} in {', '.join([*one.rules, *one.handlers][:3])}"
+        for one in lists.code
+        if one.new
+    ]
+    report.totals = {
+        "sections": len(lists.sections),
+        "columns": len(lists.columns),
+        "unnamed": len(lists.unnamed),
+        "code": len(lists.code),
+    }
+    report.compared = list(lists.compared)
+    if changelog is not None:
+        report.changes = [
+            Change(one.title, summarise(one.result) if one.made else "not made", one.needs_attention)
+            for one in changelog.comparisons
+        ]
+    return report
+
+
+def refused_facts(version: Version) -> dict[str, str]:
+    """Every fact the extraction recorded as failed, by name, and why."""
+    prefix = f"{FACTS_SECTION}."
+    return {
+        str(one["name"]).removeprefix(prefix): str(one.get("error") or "")
+        for one in version.manifest().get("sections", [])
+        if str(one.get("name", "")).startswith(prefix) and one.get("status") == "failed"
+    }
+
+
+def summarise(result: object) -> str:
+    """One comparison's outcome as counts."""
+    if isinstance(result, SectionDiff):
+        return (
+            f"{len(result.added)} new sections, {len(result.removed)} removed, "
+            f"{len(result.newly_failing)} newly failing"
+        )
+    if isinstance(result, ExportDiff):
+        return f"{len(result.touched)} repositories changed"
+    if isinstance(result, LogicDiff):
+        return (
+            f"{len(result.added)} rules added, {len(result.removed)} removed, "
+            f"{len(result.changed)} changed"
+        )
+    if isinstance(result, AssetDiff):
+        return (
+            f"{len(result.added)} pictures added, {len(result.removed)} removed, "
+            f"{len(result.redrawn)} redrawn"
+        )
+    return "see the changelog"
+
+
+def write_report(report: UpdateReport, exported_root: Path) -> Path:
+    path = exported_root / report.label / REPORT_FILE
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(report.to_json(), indent=1, ensure_ascii=False)
+    path.write_text(f"{text}\n", encoding="utf-8")
+    return path
+
+
+def load_report(label: str, exported_root: Path) -> UpdateReport:
+    """The report ``update`` wrote for ``label``.
+
+    Raises:
+        FileNotFoundError: If ``update`` never wrote one for that build.
+    """
+    path = exported_root / label / REPORT_FILE
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"No update report for {label}: `update` writes one when it captures a build."
+        )
+    return UpdateReport.from_json(json.loads(path.read_text(encoding="utf-8")))
+
+
+def _problems(directory: Path) -> dict[str, list[str]] | None:
+    path = directory / PROBLEMS
+    if not path.is_file():
+        return None
+    found: dict[str, list[str]] = json.loads(path.read_text(encoding="utf-8"))
+    return found

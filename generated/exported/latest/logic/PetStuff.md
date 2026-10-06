@@ -238,7 +238,7 @@ for temp in range(6):
             cache.DNSM.PetszzDN1 = 1.4 * cache.DNSM.PetszzDN1
 e = 0
 while e < 2:
-    if not (i - 1 + 2 * temp = e++ < 0
+    if not (i - 1 + 2 * (temp = e++) < 0
         or i - 1 + 2 * temp > 5
         or save.PixelHelperActor[22].ActorEvents_548._GenINFO[22][floor(i - 1 + 2 * temp)] == -1
         or save.PetsStored[floor(save.PixelHelperActor[22].ActorEvents_548._GenINFO[22][floor(i - 1 + 2 * temp)])][1] != 12):
@@ -392,26 +392,23 @@ return cache.DNSM.PetszzDN1
 ```python
 cache.DNSM.PetszzDN3 = 0
 if save.Breeding[2][6] > 0:
+    Breeding_value = Breeding("PetUpgBONUS", "0", 6, 0) / 100
     cache.DNSM.PetszzDN3 += PetStuff(
         "Trekking", "0", 0,
         Breeding("TerritoryID", "0", i, 42)
-    )
-        * (Breeding("PetUpgBONUS", "0", 6, 0) / 100)
+    ) * Breeding_value
     cache.DNSM.PetszzDN3 += PetStuff(
         "Trekking", "0", 1,
         Breeding("TerritoryID", "0", i, 42)
-    )
-        * (Breeding("PetUpgBONUS", "0", 6, 0) / 100)
+    ) * Breeding_value
     cache.DNSM.PetszzDN3 += PetStuff(
         "Trekking", "0", 2,
         Breeding("TerritoryID", "0", i, 42)
-    )
-        * (Breeding("PetUpgBONUS", "0", 6, 0) / 100)
+    ) * Breeding_value
     cache.DNSM.PetszzDN3 += PetStuff(
         "Trekking", "0", 3,
         Breeding("TerritoryID", "0", i, 42)
-    )
-        * (Breeding("PetUpgBONUS", "0", 6, 0) / 100)
+    ) * Breeding_value
 for temp in range(4):
     if "none" != save.Pets[floor(temp + (27 + 4 * Breeding("TerritoryID", "0", i, 42)))]:
         cache.DNSM.PetszzDN3 += PetStuff(
@@ -461,7 +458,9 @@ for temp in range(4):
 e = 0
 while e < 12:
     Breeding_value = 4 * (Breeding("TerritoryID", "0", i, 42) - 1)
-    if temp = e++ + Breeding_value >= 0
+    temp = e
+    e += 1
+    if temp + Breeding_value >= 0
         and save.Pets[floor(27 + (temp + Breeding_value))] != -1
         and save.Pets[floor(temp + (27 + Breeding_value))][1] == 18:
         r = cache.DNSM
@@ -506,7 +505,7 @@ return cache.DNSM.PetszzDN2
 **Uses:** `Breeding`, `PetStuff`, `Summoning`, `push`  
 **Reads:** `CustomLists`, `DNSM`, `Pets`  
 
-**Engine residue:** `post-increment`, `uncounted-loop`
+**Engine residue:** `uncounted-loop`
 
 ### TotalTrekkingREQ
 

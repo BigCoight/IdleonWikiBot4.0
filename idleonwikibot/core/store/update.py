@@ -24,6 +24,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from idleonwikibot.core.coverage import not_yet_read
 from idleonwikibot.core.export.run import ExportSummary, export_all
 from idleonwikibot.core.extract.pak import Pak, PakError, load_pak
 from idleonwikibot.core.extract.runner import ExtractionReport, extract_bundle
@@ -50,6 +51,11 @@ from idleonwikibot.core.store.report import (
     write_markdown,
 )
 from idleonwikibot.core.store.stated_version import stated_version_of
+from idleonwikibot.core.store.update_report import (
+    UpdateReport,
+    build_report,
+    write_report,
+)
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.trees import Tree, folder_of
@@ -96,6 +102,10 @@ class UpdateResult:
     #: How this build got its name, when it was not given one. Reported, because
     #: a name nobody typed is a name nobody has checked.
     named: Name | None = None
+    #: What broke, what is new and what changed, as the app's report page shows
+    #: it, and where it was written.
+    report_page: UpdateReport | None = None
+    report_path: Path | None = None
 
 
 def run_update(
@@ -166,7 +176,7 @@ def run_update(
     )
 
     progress("deciphering logic")
-    decipherer = Decipherer(label, source.data)
+    decipherer = Decipherer(label, source.data, sections_root=sections_root)
     written = write_all(label, exported_root / label / "logic", decipherer)
     result.rules = len(written)
     progress("rendering the handlers that read the game's tables")
@@ -189,8 +199,23 @@ def run_update(
         archive, label, sections_root, exported_root, result, at_the_time, progress
     )
 
-    # After the comparison, so the committed folder carries this build's own
-    # changelog beside its data and one `git diff` is the whole patch.
+    progress("listing what this build holds that nothing reads")
+    lists = not_yet_read.gather(label, archive, sections_root, exported_root, decipherer)
+    not_yet_read.write(lists, exported_root)
+    result.report_page = build_report(
+        label,
+        sections_root,
+        exported_root,
+        lists,
+        failed_repositories=result.export.failed,
+        changelog=result.changelog,
+        no_changelog=result.no_changelog,
+    )
+    result.report_path = write_report(result.report_page, exported_root)
+
+    # After the comparison and the report, so the committed folder carries this
+    # build's own changelog and report beside its data and one `git diff` is
+    # the whole patch.
     progress("refreshing latest")
     result.mirrored = refresh(exported_root, label)
     return result

@@ -809,7 +809,8 @@
   <nav>
     {% for href, name in [("/changelog", "Changelog"), ("/rules", "Rules"),
                           ("/handlers", "Handlers"),
-                          ("/data", "Data"), ("/review", "Review"),
+                          ("/data", "Data"), ("/label", "Label"), ("/find", "Find"), ("/catalogue", "Catalogue"),
+                          ("/review", "Review"),
                           ("/commands", "Commands")] %}
     <a href="{{ href }}"
        {% if nav_section == href %}aria-current="page"{% endif %}>{{ name }}</a>

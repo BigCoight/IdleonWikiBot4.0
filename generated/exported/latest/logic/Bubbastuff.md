@@ -52,23 +52,18 @@
 **Inputs:** `t`
 
 ```python
-(
-    i = 20
+cache.DNSM.Bubba_RoG_all = 20
     * Bubbastuff("MegafleshOwned", 1, 0)
-    + (
-        20 * Bubbastuff("MegafleshOwned", 3, 0)
-        + 20 * Bubbastuff("MegafleshOwned", 6, 0)
-        + 20 * Bubbastuff("MegafleshOwned", 9, 0)
-        + 20 * Bubbastuff("MegafleshOwned", 11, 0)
-    ),
-    cache.DNSM.Bubba_RoG_all = i,
-    max(
-        0,
-        (1 + cache.DNSM.Bubba_RoG_all / 100)
-        * (1 + Companions(51 = Santas Little Helper))
-        * CustomLists.Spelunky[33 = Bubbastuff][round(t)]
-        * ceil((save.Bubba[1][3] - (t - 1)) / 7)
-    )
+      + (20 * Bubbastuff("MegafleshOwned", 3, 0)
+      + (20 * Bubbastuff("MegafleshOwned", 6, 0)
+      + (20 * Bubbastuff("MegafleshOwned", 9, 0)
+      + 20 * Bubbastuff("MegafleshOwned", 11, 0))))
+return max(
+    0,
+    (1 + cache.DNSM.Bubba_RoG_all / 100)
+    * (1 + Companions(51 = Santas Little Helper))
+    * CustomLists.Spelunky[33 = Bubbastuff][round(t)]
+    * ceil((save.Bubba[1][3] - (t - 1)) / 7)
 )
 ```
 
@@ -442,16 +437,15 @@ Bubbastuff("TotUpgBonus", 21, 0) / 100
 ### SpareCoins_FoundOne
 
 ```python
-(
-    if randomFloat() < 0.001 * (1
-      + Bubbastuff("MegafleshOwned", 10, 0)) then save.Bubba[0][12 = Spare coins 4] = save.Bubba[0][12 = Spare coins 4]
-    + Bubbastuff("SpareCoins_QTYfound", 0, 0) else if randomFloat() < 0.02
-      * (1 + Bubbastuff("MegafleshOwned", 10, 0)) then save.Bubba[0][11 = Spare coins 3] = save.Bubba[0][11 = Spare coins 3]
-    + Bubbastuff("SpareCoins_QTYfound", 0, 0) else if randomFloat() < 0.25
-      * (1 + Bubbastuff("MegafleshOwned", 10, 0)) then save.Bubba[0][10 = Spare coins 2] = save.Bubba[0][10 = Spare coins 2]
-    + Bubbastuff("SpareCoins_QTYfound", 0, 0) else save.Bubba[0][9 = Spare coins 1] = save.Bubba[0][9 = Spare coins 1]
-    + Bubbastuff("SpareCoins_QTYfound", 0, 0), 0
-)
+if randomFloat() < 0.001 * (1 + Bubbastuff("MegafleshOwned", 10, 0)):
+    save.Bubba[0][12 = Spare coins 4] += Bubbastuff("SpareCoins_QTYfound", 0, 0)
+elif randomFloat() < 0.02 * (1 + Bubbastuff("MegafleshOwned", 10, 0)):
+    save.Bubba[0][11 = Spare coins 3] += Bubbastuff("SpareCoins_QTYfound", 0, 0)
+elif randomFloat() < 0.25 * (1 + Bubbastuff("MegafleshOwned", 10, 0)):
+    save.Bubba[0][10 = Spare coins 2] += Bubbastuff("SpareCoins_QTYfound", 0, 0)
+else:
+    save.Bubba[0][9 = Spare coins 1] += Bubbastuff("SpareCoins_QTYfound", 0, 0)
+return 0
 ```
 
 **Uses:** `Bubbastuff`  

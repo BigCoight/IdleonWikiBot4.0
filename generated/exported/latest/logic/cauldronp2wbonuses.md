@@ -19,27 +19,27 @@
 **Inputs:** `t`, `i`, `s`
 
 ```python
-(
-    if t < 2 then r = cache.DNSM,
+if t < 2:
     temp = CustomLists.CauldronP2Wbonuses[floor(t)][floor(s)]
-    else r = cache.DNSM,
-    temp = CustomLists.CauldronP2Wbonuses[floor(t)][floor(i)], r.Cauldp2wDL1 = temp,
-    if t == 0 then r = cache.DNSM,
-    temp = save.CauldronP2W[0][floor(s + 3 * i)] else if t == 1
-    then r = cache.DNSM,
-    temp = save.CauldronP2W[1][floor(s + 2 * i)] else if t == 2
-    then r = cache.DNSM,
+else:
+    temp = CustomLists.CauldronP2Wbonuses[floor(t)][floor(i)]
+cache.DNSM.Cauldp2wDL1 = temp
+if t == 0:
+    temp = save.CauldronP2W[0][floor(s + 3 * i)]
+elif t == 1:
+    temp = save.CauldronP2W[1][floor(s + 2 * i)]
+elif t == 2:
     temp = save.CauldronP2W[2][floor(i)]
-    else r = cache.DNSM,
-    temp = save.CauldronP2W[3][floor(i)], r.Cauldp2wDN1 = temp,
-    max(
-        0,
-        ArbitraryCode5Inputs(
-            str(cache.DNSM.Cauldp2wDL1[2]),
-            cache.DNSM.Cauldp2wDL1[0],
-            cache.DNSM.Cauldp2wDL1[1],
-            cache.DNSM.Cauldp2wDN1, 0, 0
-        )
+else:
+    temp = save.CauldronP2W[3][floor(i)]
+cache.DNSM.Cauldp2wDN1 = temp
+return max(
+    0,
+    ArbitraryCode5Inputs(
+        str(cache.DNSM.Cauldp2wDL1[2]),
+        cache.DNSM.Cauldp2wDL1[0],
+        cache.DNSM.Cauldp2wDL1[1],
+        cache.DNSM.Cauldp2wDN1, 0, 0
     )
 )
 ```
@@ -85,17 +85,23 @@ return if t == 0 then if s == 0 then round(2500
 **Inputs:** `t`, `i`, `s`
 
 ```python
-(
-    if t == 0 then if s == 0
-    then cache.DNSM.Cauldp2wDN1 = 150 else if s == 1
-    then cache.DNSM.Cauldp2wDN1 = 125
-    else cache.DNSM.Cauldp2wDN1 = 100 else if t == 1 then if s == 0
-    then cache.DNSM.Cauldp2wDN1 = 100
-    else cache.DNSM.Cauldp2wDN1 = 80 else if t == 2
-    then cache.DNSM.Cauldp2wDN1 = if i == 0 then 15 else 45
-    else cache.DNSM.Cauldp2wDN1 = save.PixelHelperActor[5].ActorEvents_232._GenINFO[86],
-    cache.DNSM.Cauldp2wDN1
-)
+if t == 0:
+    if s == 0:
+        cache.DNSM.Cauldp2wDN1 = 150
+    elif s == 1:
+        cache.DNSM.Cauldp2wDN1 = 125
+    else:
+        cache.DNSM.Cauldp2wDN1 = 100
+elif t == 1:
+    if s == 0:
+        cache.DNSM.Cauldp2wDN1 = 100
+    else:
+        cache.DNSM.Cauldp2wDN1 = 80
+elif t == 2:
+    cache.DNSM.Cauldp2wDN1 = if i == 0 then 15 else 45
+else:
+    cache.DNSM.Cauldp2wDN1 = save.PixelHelperActor[5].ActorEvents_232._GenINFO[86]
+return cache.DNSM.Cauldp2wDN1
 ```
 
 **Reads:** `DNSM`, `PixelHelperActor`  

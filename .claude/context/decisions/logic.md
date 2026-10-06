@@ -1102,3 +1102,28 @@ are bugs on either corpus and are fixed for both.
 **The changelog does not compare handlers.** How many changed between 1.21 and
 1.22 is measured and reported; comparing them is the maintainer's separate
 decision.
+
+## Where the handler record comes from, and what latest/ keeps of it (Task 26, 2026-10-06)
+
+**`update` writes the record; nothing new is added to write it.**
+`run_update` has called `write_handler_export` for every new build since
+Task 11, so each build captured from here on carries `logic/_handlers.json`
+and `logic/handlers/`. The builds exported before that (1.20a, 1.20d, 1.21)
+are written once with the existing `logic --markdown --version <label>`. A
+handlers-only flag would save the rule pages' ~1 minute of ~7 and is not
+worth a second path; a cheap tables-only record (~40 s) would serve the
+labelling screen but not the handler browser, and adds a second file shape.
+
+**The parse is not the cost, so sharing it buys nothing.** On 1.21 the
+bundle's parse is 27 s of ~7 minutes; deciphering the 458 handlers is 341 s,
+in the rewriter (`simplify_counted`, `name_repeated_values`).
+
+**The labelling screen keeps its text hint.** It names the right command,
+and after the backfill appears only for a build exported outside `update`.
+A link into the command runner needs prefill the command page does not have.
+
+**`exported/latest/` leaves the handler export out.** `logic/handlers/` and
+`logic/_handlers.json` are 17.6 MB on 1.22 that the archived bundle
+rebuilds; they join `images` and `find.sqlite` in `latest.EXCLUDED` and the
+`.gitignore`, and the copies committed in `5258d710` are untracked. The rule
+pages and `_rules.json` stay committed.

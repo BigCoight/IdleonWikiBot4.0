@@ -738,9 +738,9 @@ return cache.DNSM.CosSchBlt
 ```python
 save.PixelHelperActor[25].ActorEvents_670._TRIGGEREDtext = "d"
 save.PixelHelperActor[25].shout("_customEvent_CavernStuffz")
-Engine.engine.gameAttributes.PopupType = 0
-Engine.engine.gameAttributes.DummyText2 = "OpalFound"
-Engine.engine.gameAttributes.DummyNumber2 = 0
+save.PopupType = 0
+save.DummyText2 = "OpalFound"
+save.DummyNumber2 = 0
 createRecycledActor(
     getActorType(262), t, i, 0
 )
@@ -748,7 +748,7 @@ return 0
 ```
 
 **Uses:** `shout`  
-**Reads:** `PixelHelperActor`  
+**Reads:** `DummyNumber2`, `DummyText2`, `PixelHelperActor`, `PopupType`  
 
 **Engine residue:** `engine-behavior`
 

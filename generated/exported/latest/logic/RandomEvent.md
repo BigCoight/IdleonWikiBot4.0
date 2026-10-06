@@ -177,29 +177,36 @@ round(
 
 ```python
 if t == 0:
-    return 1 + save.OptionsListAccount[228 = Killroy artifact-find podiums]
-        / (300 + save.OptionsListAccount[228 = Killroy artifact-find podiums])
+    return 1 + save.OptionsListAccount[228 = Killroy Skull Shop purchases, Artifact Find]
+        / (300 + save.OptionsListAccount[228 = Killroy Skull Shop purchases, Artifact Find])
 elif t == 1:
-    return 1 + save.OptionsListAccount[229 = Killroy farming-evolution podiums]
-        / (300 + save.OptionsListAccount[229 = Killroy farming-evolution podiums]) * 9
+    return 1 + save.OptionsListAccount[229 = Killroy Skull Shop purchases, Crop Evolution]
+        / (300 + save.OptionsListAccount[229 = Killroy Skull Shop purchases, Crop Evolution])
+          * 9
 elif t == 2:
-    return 1 + save.OptionsListAccount[230]
-        / (300 + save.OptionsListAccount[230]) * 2
+    return 1 + save.OptionsListAccount[230 = Killroy Skull Shop purchases, Jade Gain]
+        / (300 + save.OptionsListAccount[230 = Killroy Skull Shop purchases, Jade Gain])
+          * 2
 elif t == 3:
-    return save.OptionsListAccount[467 = Killroy podiums, tier 2]
-        / (200 + save.OptionsListAccount[467 = Killroy podiums, tier 2]) * 10
+    return save.OptionsListAccount[467 = Killroy Skull Shop purchases, Gallery]
+        / (200 + save.OptionsListAccount[467 = Killroy Skull Shop purchases, Gallery])
+          * 10
 elif t == 4:
-    return 1 + save.OptionsListAccount[468 = Killroy master-class podiums]
-        / (200 + save.OptionsListAccount[468 = Killroy master-class podiums]) * 1.3
+    return 1 + save.OptionsListAccount[468 = Killroy Skull Shop purchases, Masterclass drops]
+        / (200 + save.OptionsListAccount[468 = Killroy Skull Shop purchases, Masterclass drops])
+          * 1.3
 elif t == 5:
-    return 1 + save.OptionsListAccount[469 = Killroy spelunking-exp podiums]
-        / (150 + save.OptionsListAccount[469 = Killroy spelunking-exp podiums]) * 0.8
+    return 1 + save.OptionsListAccount[469 = Killroy Skull Shop purchases, World 7 skill EXP]
+        / (150 + save.OptionsListAccount[469 = Killroy Skull Shop purchases, World 7 skill EXP])
+          * 0.8
 elif t == 6:
-    return save.OptionsListAccount[470 = Killroy coral-reef podiums]
-        / (250 + save.OptionsListAccount[470 = Killroy coral-reef podiums]) * 25
+    return save.OptionsListAccount[470 = Killroy Skull Shop purchases, daily coral]
+        / (250 + save.OptionsListAccount[470 = Killroy Skull Shop purchases, daily coral])
+          * 25
 elif t == 7:
-    return 1 + save.OptionsListAccount[471 = Killroy next-update podiums]
-        / (200 + save.OptionsListAccount[471 = Killroy next-update podiums]) * 2
+    return 1 + save.OptionsListAccount[471 = Killroy Skull Shop purchases, last offer]
+        / (200 + save.OptionsListAccount[471 = Killroy Skull Shop purchases, last offer])
+          * 2
 else:
     return 1
 ```

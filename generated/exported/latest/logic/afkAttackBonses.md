@@ -28,24 +28,26 @@ if null != save.AttackLoadout:
                 and "null" != save.AttackLoadout[floor(cache.DNSM.SuffixDN1)][temp]:
                 o = save.AttackMoveGET
                 m = str(CustomLists.TalentIconNames[floor(save.AttackLoadout[floor(cache.DNSM.SuffixDN1)][temp])])
-                if t == o[m].AFKactivity
-                    and (o = save.AttackMoveGET, m = str(CustomLists.TalentIconNames[floor(save.AttackLoadout[floor(cache.DNSM.SuffixDN1)][temp])]), o[m][e] != 1):
-                    o = cache.DNSM
-                    m = cache.DNSM.SuffixDN2
-                    temp = m
-                        * save.AttackMoveGET[str(CustomLists.TalentIconNames[floor(save.AttackLoadout[floor(cache.DNSM.SuffixDN1)][temp])])][e]
-                        * (
-                            1
-                            + min(
-                                1,
-                                save.SkillLevels[floor(save.AttackLoadout[floor(cache.DNSM.SuffixDN1)][temp])]
-                                / (
+                if t == o[m].AFKactivity:
+                    o = save.AttackMoveGET
+                    m = str(CustomLists.TalentIconNames[floor(save.AttackLoadout[floor(cache.DNSM.SuffixDN1)][temp])])
+                    if o[m][e] != 1:
+                        o = cache.DNSM
+                        m = cache.DNSM.SuffixDN2
+                        temp = m
+                            * save.AttackMoveGET[str(CustomLists.TalentIconNames[floor(save.AttackLoadout[floor(cache.DNSM.SuffixDN1)][temp])])][e]
+                            * (
+                                1
+                                + min(
+                                    1,
                                     save.SkillLevels[floor(save.AttackLoadout[floor(cache.DNSM.SuffixDN1)][temp])]
-                                      + 100
+                                    / (
+                                        save.SkillLevels[floor(save.AttackLoadout[floor(cache.DNSM.SuffixDN1)][temp])]
+                                          + 100
+                                    )
                                 )
                             )
-                        )
-                    o.SuffixDN2 = temp
+                        o.SuffixDN2 = temp
     return if "D" == e then if t == 0 then cache.DNSM.SuffixDN2
         * (
             1

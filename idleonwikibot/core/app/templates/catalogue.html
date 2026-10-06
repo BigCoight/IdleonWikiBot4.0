@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Catalogue{% endblock %}
+{% block content %}
+<h1>Data catalogue</h1>
+<p class="dim">{{ total }} repositories, read from their declarations: nothing here is written by hand.</p>
+
+<form method="get" action="/catalogue" class="toolbar">
+  <input type="search" name="q" value="{{ query }}" placeholder="search names and descriptions: bonus, keychain, drop..." autofocus>
+  <button type="submit">Search</button>
+  <span class="count">{{ found|length }} found</span>
+</form>
+
+<table>
+  <tr><th>repository</th><th>source</th><th>category</th><th>read by the wiki</th><th>what it is</th></tr>
+  {% for entry in found %}
+  <tr>
+    <td><a href="/catalogue/{{ entry.name }}"><strong>{{ entry.name }}</strong></a></td>
+    <td class="mono">{{ entry.source }}</td>
+    <td>{{ entry.category }}</td>
+    <td>{{ entry.readers }}</td>
+    <td>{{ entry.about[:200] }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

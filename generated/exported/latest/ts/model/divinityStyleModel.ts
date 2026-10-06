@@ -2,6 +2,6 @@ import { GameText } from './gameText';
 
 export interface DivinityStyleModel {
     name: GameText,
-    desc: GameText,
+    description: GameText,
     levelRequired?: number
 }

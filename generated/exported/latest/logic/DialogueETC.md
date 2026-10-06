@@ -17,34 +17,27 @@
 **Inputs:** `e` (read, then reused as a counter), `t` (read, then reused as a counter), `i`, `n`
 
 ```python
-s = Engine.engine
-s.gameAttributes.dummyActor = []
+save.dummyActor = []
 save.dummyActor.push(e)
-Engine.engine.gameAttributes.DummyText = t
-Engine.engine.gameAttributes.DummyText2 = ""
-s = Engine.engine
-s.gameAttributes.DummyList2 = save.DummyText.split("temp")
+save.DummyText = t
+save.DummyText2 = ""
+save.DummyList2 = save.DummyText.split("temp")
 if Language() >= 2:
     if Language() == 2:
         for index in range(len(save.DummyList2)):
             if getFont(616).getTextWidth(str(save.DummyText2) + save.DummyList2[index]) / Engine.SCALE < 220:
                 if "@" == save.DummyList2[index]:
                     save.dummyActor.push(save.DummyText2)
-                    Engine.engine.gameAttributes.DummyText2 = ""
+                    save.DummyText2 = ""
                 else:
-                    s = Engine.engine
-                    s.gameAttributes.DummyText2 = save.DummyText2 + (
-                        save.DummyList2[index] + "index"
-                    )
+                    save.DummyText2 += (save.DummyList2[index] + "index")
                     if index + 1 == len(save.DummyList2):
                         save.dummyActor.push(save.DummyText2)
             else:
                 save.dummyActor.push(save.DummyText2)
-                Engine.engine.gameAttributes.DummyText2 = ""
+                save.DummyText2 = ""
                 s = Engine.engine
-                s.gameAttributes.DummyText2 = save.DummyText2 + (
-                    save.DummyList2[index] + "index"
-                )
+                save.DummyText2 += (save.DummyList2[index] + "index")
                 if index + 1 == len(save.DummyList2):
                     save.dummyActor.push(save.DummyText2)
     else:
@@ -52,82 +45,73 @@ if Language() >= 2:
             if LANGUAGEfont().getTextWidth(save.DummyText2 + save.DummyText.charAt(index2)) / Engine.SCALE < 220:
                 if "@" == save.DummyText.charAt(index2):
                     save.dummyActor.push(save.DummyText2)
-                    Engine.engine.gameAttributes.DummyText2 = ""
+                    save.DummyText2 = ""
                 else:
-                    s = Engine.engine
-                    s.gameAttributes.DummyText2 = save.DummyText2
-                      + save.DummyText.charAt(index2)
+                    save.DummyText2 += save.DummyText.charAt(index2)
                     if index2 + 1 == len(save.DummyText):
                         save.dummyActor.push(save.DummyText2)
             else:
                 save.dummyActor.push(save.DummyText2)
-                Engine.engine.gameAttributes.DummyText2 = ""
+                save.DummyText2 = ""
                 s = Engine.engine
-                s.gameAttributes.DummyText2 = save.DummyText2
-                  + save.DummyText.charAt(index2)
+                save.DummyText2 += save.DummyText.charAt(index2)
                 if index2 + 1 == len(save.DummyText):
                     save.dummyActor.push(save.DummyText2)
 else:
     for index3 in range(len(save.DummyList2)):
-        DummyText2_value = getFont(75).getTextWidth(save.DummyText2) / Engine.SCALE
-        DummyList2_entry = str(save.DummyList2[index3])
-        if DummyText2_value < 216:
-            s = Engine.engine
-            s.gameAttributes.DummyNumber4 = floor((216 - DummyText2_value) / 6.6)
+        if getFont(75).getTextWidth(save.DummyText2) / Engine.SCALE < 216:
+            save.DummyNumber4 = floor(
+                (
+                    216
+                    - getFont(75).getTextWidth(save.DummyText2) / Engine.SCALE
+                ) / 6.6
+            )
             if "@" == save.DummyList2[index3]:
                 save.dummyActor.push(save.DummyText2)
-                Engine.engine.gameAttributes.DummyText2 = ""
+                save.DummyText2 = ""
             else:
-                if DummyText2_value + getFont(75).getTextWidth(DummyList2_entry) / Engine.SCALE < 220:
+                if getFont(75).getTextWidth(save.DummyText2) / Engine.SCALE + getFont(75).getTextWidth(str(save.DummyList2[index3])) / Engine.SCALE < 220:
                     s = Engine.engine
-                    s.gameAttributes.DummyText2 = save.DummyText2 + (
-                        save.DummyList2[index3] + "index3"
-                    )
-                elif DummyText2_value + getFont(75).getTextWidth(DummyList2_entry.substring(0, floor(save.DummyNumber4))) / Engine.SCALE < 216
-                    and len(DummyList2_entry) > 8
+                    save.DummyText2 += (save.DummyList2[index3] + "index3")
+                elif getFont(75).getTextWidth(save.DummyText2) / Engine.SCALE + getFont(75).getTextWidth(str(save.DummyList2[index3]).substring(0, floor(save.DummyNumber4))) / Engine.SCALE < 216
+                    and len(str(save.DummyList2[index3])) > 8
                     and save.DummyNumber4 > 4
-                    and len(DummyList2_entry) - save.DummyNumber4 > 3:
-                    s = Engine.engine
-                    s.gameAttributes.DummyText2 = save.DummyText2 + (
-                        DummyList2_entry.substring(0, floor(save.DummyNumber4)) + "-"
+                    and len(str(save.DummyList2[index3])) - save.DummyNumber4 > 3:
+                    save.DummyText2 += (
+                        str(save.DummyList2[index3]).substring(0, floor(save.DummyNumber4))
+                          + "-"
                     )
                     save.dummyActor.push(save.DummyText2)
-                    Engine.engine.gameAttributes.DummyText2 = ""
+                    save.DummyText2 = ""
                     s = Engine.engine
-                    s.gameAttributes.DummyText2 = save.DummyText2 + (
-                        DummyList2_entry.substring(floor(save.DummyNumber4), len(DummyList2_entry))
+                    save.DummyText2 += (
+                        str(save.DummyList2[index3]).substring(floor(save.DummyNumber4), len(str(save.DummyList2[index3])))
                           + "index3"
                     )
                 else:
                     save.dummyActor.push(save.DummyText2)
-                    Engine.engine.gameAttributes.DummyText2 = ""
+                    save.DummyText2 = ""
                     s = Engine.engine
-                    s.gameAttributes.DummyText2 = save.DummyText2 + (
-                        save.DummyList2[index3] + "index3"
-                    )
+                    save.DummyText2 += (save.DummyList2[index3] + "index3")
                 if index3 + 1 == len(save.DummyList2):
                     save.dummyActor.push(save.DummyText2)
         else:
             save.dummyActor.push(save.DummyText2)
-            Engine.engine.gameAttributes.DummyText2 = ""
+            save.DummyText2 = ""
             s = Engine.engine
-            s.gameAttributes.DummyText2 = save.DummyText2 + (
-                save.DummyList2[index3] + "index3"
-            )
+            save.DummyText2 += (save.DummyList2[index3] + "index3")
             if index3 + 1 == len(save.DummyList2):
                 save.dummyActor.push(save.DummyText2)
-r = []
-s = Engine.engine
-Engine.engine.gameAttributes.DummyList3 = r
+save.DummyList3 = []
 save.DummyList3.push(i)
 save.DummyList3.push(
     n
     - (16 * (len(save.dummyActor) - 2) + 50 + 10)
 )
 if "KillDialogueOnClick" == save.DummyText3:
-    Engine.engine.gameAttributes.DummyPixelType = 6.03
+    save.DummyPixelType = 6.03
 else:
-    Engine.engine.gameAttributes.DummyPixelType = 6.02
+    save.DummyPixelType = 6.02
 createRecycledActor(
     getActorType(38),
     save.DummyList3[0],
@@ -137,4 +121,4 @@ return "done"
 ```
 
 **Uses:** `LANGUAGEfont`, `Language`, `charAt`, `getTextWidth`, `push`, `split`, `substring`  
-**Reads:** `DummyList2`, `DummyList3`, `DummyNumber4`, `DummyText`, `DummyText2`, `DummyText3`, `dummyActor`  
+**Reads:** `DummyList2`, `DummyList3`, `DummyNumber4`, `DummyPixelType`, `DummyText`, `DummyText2`, `DummyText3`, `dummyActor`  

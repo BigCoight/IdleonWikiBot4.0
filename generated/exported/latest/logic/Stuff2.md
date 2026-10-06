@@ -54,13 +54,21 @@ return cache.DNSM.UnqCardzCol
 **Inputs:** `t`
 
 ```python
-FirebaseStorage.makeRandom(round(t)), n = r, round(cache.DNSM.Stf2_DN)
-cache.DNSM, r = r, round(cache.DNSM.Stf2_DN)
-FirebaseStorage.getRandom(), n.Stf2_DN = r, round(cache.DNSM.Stf2_DN)
-r, n = r, round(cache.DNSM.Stf2_DN)
-cache.DNSM, r = r, round(cache.DNSM.Stf2_DN)
-min(500, min(150, max(10, 10 + (floor(130 * pow(cache.DNSM.Stf2_DN, 10)) + 10 * cache.DNSM.Stf2_DN)))
-  * FirebaseStorage.getServerVarLoad("GemPM_x")), n.Stf2_DN = r, round(cache.DNSM.Stf2_DN)
+FirebaseStorage.makeRandom(round(t))
+cache.DNSM.Stf2_DN = FirebaseStorage.getRandom()
+cache.DNSM.Stf2_DN = min(
+    500,
+    min(
+        150,
+        max(
+            10, 10
+            + floor(130 * pow(cache.DNSM.Stf2_DN, 10))
+            + 10 * cache.DNSM.Stf2_DN
+        )
+    )
+    * FirebaseStorage.getServerVarLoad("GemPM_x")
+)
+return round(cache.DNSM.Stf2_DN)
 ```
 
 **Reads:** `DNSM`  

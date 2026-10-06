@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Label {{ label }}{% endblock %}
+{% block content %}
+<h1>Label a table -- {{ label }}</h1>
+
+<form method="get" action="/label" class="toolbar">
+  <label class="dim">version <select name="version" style="width:auto"
+    onchange="this.form.submit()">
+    {% for v in versions %}<option value="{{ v.label }}" {% if v.label == label %}selected{% endif %}>{{ v.label }}</option>{% endfor %}
+  </select></label>
+  <input type="search" id="q" placeholder="filter sections...">
+  <label class="dim"><input type="checkbox" id="unread" checked> only tables nothing reads</label>
+  <span id="count" class="count"></span>
+</form>
+
+<p class="dim">Every row-shaped section of {{ label }}. Open one to name its columns
+  and save it as a repository; open a repository to relabel it.</p>
+
+<div class="scrolls">
+<table id="sections">
+  <thead><tr><th>Section</th><th>Rows</th><th>Width</th><th>Read by</th></tr></thead>
+  <tbody>
+  {% for one in sections %}
+  <tr data-name="{{ one.name|lower }}" data-read="{{ 1 if one.read_by else 0 }}">
+    <td><a href="/label?version={{ label|urlencode }}&section={{ one.name|urlencode }}"><code>{{ one.name }}</code></a></td>
+    <td>{{ one.rows }}</td>
+    <td>{{ one.width }}</td>
+    <td>{% for repo in one.read_by %}<a href="/label?version={{ label|urlencode }}&repo={{ repo|urlencode }}"><code>{{ repo }}</code></a>{{ ", " if not loop.last }}{% else %}<span class="dim">nothing</span>{% endfor %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<script>
+function filter() {
+  const q = document.getElementById("q").value.toLowerCase();
+  const unread = document.getElementById("unread").checked;
+  let shown = 0;
+  for (const row of document.querySelectorAll("#sections tbody tr")) {
+    const visible = row.dataset.name.includes(q) && (!unread || row.dataset.read === "0");
+    row.style.display = visible ? "" : "none";
+    if (visible) shown += 1;
+  }
+  document.getElementById("count").textContent = `${shown} shown`;
+}
+document.getElementById("q").addEventListener("input", filter);
+document.getElementById("unread").addEventListener("change", filter);
+filter();
+</script>
+{% endblock %}

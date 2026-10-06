@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% import "_coverage.html" as c %}
+{% block title %}Not yet read: tables{% endblock %}
+{% block content %}
+<h1>Not yet read: tables{% if page.label %} -- {{ page.label }}{% endif %}</h1>
+{{ c.picker("/not-yet-read/tables", page) }}
+{% if page.missing %}{{ c.missing(page) }}{% else %}
+{% set L = page.lists %}
+{% set sections = L.sections|selectattr("new")|list if page.new_only else L.sections %}
+{% set columns = L.columns|selectattr("new")|list if page.new_only else L.columns %}
+{% set unnamed = L.unnamed|selectattr("new")|list if page.new_only else L.unnamed %}
+{{ c.against(L) }}
+<p><a href="/not-yet-read/code?version={{ page.label|urlencode }}{{ '&new=1' if page.new_only }}">Not yet read: code</a>
+  &middot; <a href="/report?version={{ page.label|urlencode }}">update report</a></p>
+
+<h2>Tables no repository reads <span class="count">{{ sections|length }} of {{ L.sections|length }}</span></h2>
+<p class="dim">The game ships these and no repository builds from them. The tables the
+game's code reads most come first; one nothing reads is often interface scaffolding.</p>
+<table>
+  <tr><th>Section</th><th>Rows</th><th>Width</th><th>Read by handlers</th><th>Read by rules</th></tr>
+  {% for s in sections %}
+  <tr><td>{{ c.section_link(page.label, s.name) }} {{ c.new_tag(s) }}</td>
+      <td class="mono">{{ s.rows }}</td><td class="mono">{{ s.width if s.width is not none else "--" }}</td>
+      <td>{{ c.handler_links(page.label, s.handlers) }}</td><td>{{ c.rule_links(page.label, s.rules) }}</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Columns the game reads that no repository exports <span class="count">{{ columns|length }} of {{ L.columns|length }}</span></h2>
+<p class="dim">In tables a repository already reads. <code>[*]</code> is a row the game
+picks at run time; the last index is the column.</p>
+<table>
+  <tr><th>Column</th><th>Rows</th><th>Read by handlers</th><th>Repositories reading the table</th></tr>
+  {% for col in columns %}
+  <tr><td>{{ c.section_link(page.label, col.section) }}<span class="mono">{{ col.spelling[col.section|length:] }}</span> {{ c.new_tag(col) }}</td>
+      <td class="mono">{{ col.rows }}</td><td>{{ c.handler_links(page.label, col.handlers) }}</td>
+      <td class="mono">{{ col.repositories|join(", ") }}</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Exported columns still unnamed <span class="count">{{ unnamed|length }} of {{ L.unnamed|length }}</span></h2>
+<p class="dim">Nothing the game does with these settles what they are, so the field's
+name is a proposal.</p>
+<table>
+  <tr><th>Repository</th><th>Field</th><th>Column</th><th>Rows</th><th>Tables</th></tr>
+  {% for u in unnamed %}
+  <tr><td class="mono"><a href="/data?version={{ page.label|urlencode }}&amp;repo={{ u.repository|urlencode }}">{{ u.repository }}</a> {{ c.new_tag(u) }}</td>
+      <td class="mono">{{ u.field }}</td><td class="mono">{{ u.index if u.index is not none else "--" }}</td>
+      <td class="mono">{{ u.rows }}</td>
+      <td>{% for s in u.sections %}{{ c.section_link(page.label, s) }}{{ ", " if not loop.last }}{% endfor %}</td></tr>
+  {% endfor %}
+</table>
+{% if L.failed %}
+<p class="warn">{{ L.failed|length }} repositor{{ "y" if L.failed|length == 1 else "ies" }} raised while
+their reads were recorded, so their columns count as unread: {{ L.failed|list|join(", ") }}.</p>
+{% endif %}
+{% endif %}
+{% endblock %}

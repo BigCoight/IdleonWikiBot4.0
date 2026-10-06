@@ -2,7 +2,8 @@
 
 The same page as the rule browser, reading a different record set. Handlers are
 not archived: the archive keeps what cannot be fetched again, and a handler is
-re-derived from the archived bundle by ``logic --markdown``. So this reads the
+re-derived from the archived bundle by ``update`` or ``logic --markdown``. So
+this reads the
 export, ``generated/exported/<label>/logic/_handlers.json``, and offers the
 captures that have one.
 """

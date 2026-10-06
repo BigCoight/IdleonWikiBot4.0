@@ -17,17 +17,14 @@
 **Inputs:** `e`, `t`
 
 ```python
-i = Engine.engine
-i.gameAttributes.DummyList = []
-i = Engine.engine
-i.gameAttributes.DummyList3 = save.DialogueDefGET[t][1][floor(e)]
+save.DummyList = []
+save.DummyList3 = save.DialogueDefGET[t][1][floor(e)]
 for r in range(len(save.QuestHelperMenu)):
     save.DummyList.push(save.QuestHelperMenu[r][0])
 if save.DummyList3[8] not in save.DummyList:
     if save.DummyList3[0] == 4:
-        i = Engine.engine
-        i.gameAttributes.DummyList2 = save.DummyList3[3]
-        Engine.engine.gameAttributes.DummyList3 = []
+        save.DummyList2 = save.DummyList3[3]
+        save.DummyList3 = []
         save.DummyList3.push(save.DialogueDefGET[t][1][floor(e)][8])
         for index in range(len(save.DummyList2)):
             save.DummyList3.push(save.DummyList2[index][0])
@@ -35,9 +32,8 @@ if save.DummyList3[8] not in save.DummyList:
             save.DummyList3.push(o[str(save.DummyList3[0])][index])
             save.DummyList3.push(save.DummyList2[index][1])
     elif save.DummyList3[0] == 1:
-        i = Engine.engine
-        i.gameAttributes.DummyList2 = save.DummyList3[2]
-        Engine.engine.gameAttributes.DummyList3 = []
+        save.DummyList2 = save.DummyList3[2]
+        save.DummyList3 = []
         save.DummyList3.push(save.DialogueDefGET[t][1][floor(e)][8])
         for index2 in range(len(save.DummyList2)):
             save.DummyList3.push(save.DummyList2[index2])

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ entry.name }}{% endblock %}
+{% block content %}
+<h1>{{ entry.name }}</h1>
+<p><a href="/catalogue">catalogue</a> · <a href="/find?q={{ entry.name }}">find in the data</a></p>
+
+<table>
+  <tr><th>source</th><td class="mono">{{ entry.source }}</td></tr>
+  <tr><th>category</th><td>{{ entry.category }}</td></tr>
+  <tr><th>sections</th><td class="mono">{{ entry.sections|join(", ") or "none" }}</td></tr>
+  {% if entry.declared_as %}<tr><th>declared as</th><td class="mono">{{ entry.declared_as }}</td></tr>{% endif %}
+  <tr><th>files</th><td>{% for file in entry.files %}<code>{{ file }}</code>{{ "<br>"|safe if not loop.last }}{% endfor %}</td></tr>
+</table>
+
+<h2>What it is</h2>
+<pre class="doc">{{ entry.description }}</pre>
+
+<h2>Health across the exported builds</h2>
+<table>
+  <tr>{% for one in health %}<th>{{ one.label }}</th>{% endfor %}</tr>
+  <tr>{% for one in health %}<td>{{ one.rows if one.rows is not none else "absent" }}</td>{% endfor %}</tr>
+</table>
+
+<h2>Fields</h2>
+<table>
+  <tr><th>field</th><th>type</th></tr>
+  {% for field in entry.fields %}<tr><td class="mono">{{ field.name }}</td><td class="mono">{{ field.type }}</td></tr>{% endfor %}
+</table>
+
+<h2>Read by the wiki</h2>
+{% if entry.wiki %}<ul>{% for file in entry.wiki %}<li><code>{{ file }}</code></li>{% endfor %}</ul>
+{% else %}<p class="dim">No wiki code names it.</p>{% endif %}
+
+<h2>Read by rules and handlers{% if label %} ({{ label }}){% endif %}</h2>
+{% if reads.rules %}<p><strong>Rules</strong> that read one of its sections:</p>
+<ul>{% for rule in reads.rules %}<li><a href="/rules?version={{ label }}&q={{ rule }}">{{ rule }}</a></li>{% endfor %}</ul>
+{% else %}<p class="dim">No saved rule reads its sections.</p>{% endif %}
+{% if reads.handlers %}<p><strong>Handlers</strong>, with the columns they read:</p>
+<ul>{% for handler in reads.handlers %}<li>{{ handler }}</li>{% endfor %}</ul>
+{% else %}<p class="dim">No saved handler reads its sections{% if label %} in {{ label }}{% endif %}; handlers are written by <code>update</code> or <code>logic --markdown</code>.</p>{% endif %}
+{% endblock %}

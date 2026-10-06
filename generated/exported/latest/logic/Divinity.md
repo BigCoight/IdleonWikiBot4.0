@@ -311,16 +311,22 @@ return 0
 
 ```python
 Divinity_entry = save.Divinity[floor(t)]
-return (
-    cache.DNSM.DivPerHr = 0,
-    if Divinity_entry == 0 then cache.DNSM.DivPerHr = 1 else if Divinity_entry == 1 then cache.DNSM.DivPerHr = 2 else if Divinity_entry == 2
-    or Divinity_entry == 3
-    then cache.DNSM.DivPerHr = 1 else if Divinity_entry == 4
-    then cache.DNSM.DivPerHr = 7 else if Divinity_entry == 5
-    then cache.DNSM.DivPerHr = 3 else if Divinity_entry == 6
-    then cache.DNSM.DivPerHr = 8 else Divinity_entry == 7
-    and cache.DNSM.DivPerHr = 10,
-    cache.DNSM.DivPerHr
+cache.DNSM.DivPerHr = 0
+if Divinity_entry == 0:
+    cache.DNSM.DivPerHr = 1
+elif Divinity_entry == 1:
+    cache.DNSM.DivPerHr = 2
+elif Divinity_entry == 2 or Divinity_entry == 3:
+    cache.DNSM.DivPerHr = 1
+elif Divinity_entry == 4:
+    cache.DNSM.DivPerHr = 7
+elif Divinity_entry == 5:
+    cache.DNSM.DivPerHr = 3
+elif Divinity_entry == 6:
+    cache.DNSM.DivPerHr = 8
+elif Divinity_entry == 7:
+    cache.DNSM.DivPerHr = 10
+return cache.DNSM.DivPerHr
     * (1 + save.GemItemsPurchased[130] / 4)
     * (1 + Thingies("LegendPTS_bonus", 15, 0) / 100)
     * SkillStats("AllSkillxpMULTI")
@@ -352,7 +358,6 @@ return (
             + Summoning("VaultUpgBonus", 72, 0)
         ) / 100
     )
-)
 ```
 
 **Uses:** `ArbitraryCode`, `ArcadeBonus`, `Companions`, `Divinity`, `EtcBonus`, `GetSetBonus`, `GuildBonuses`, `Labb`, `MealBonus`, `RiftStuff`, `RunCodeOfTypeXforThingY`, `SkillStats`, `StampBonus`, `Summoning`, `Talent`, `Thingies`, `getbonus2`  
@@ -366,18 +371,24 @@ return (
 
 ```python
 Divinity_entry = save.Divinity[floor(t)]
-return (
-    cache.DNSM.DivPerHr = 0,
-    if Divinity_entry == 0
-    then cache.DNSM.DivPerHr = 1 else if Divinity_entry == 1
-    then cache.DNSM.DivPerHr = 2 else if Divinity_entry == 2
-    then cache.DNSM.DivPerHr = 4 else if Divinity_entry == 3
-    then cache.DNSM.DivPerHr = 0 else if Divinity_entry == 4
-    then cache.DNSM.DivPerHr = 2 else if Divinity_entry == 5
-    then cache.DNSM.DivPerHr = 0 else if Divinity_entry == 6
-    then cache.DNSM.DivPerHr = 8 else Divinity_entry == 7
-    and cache.DNSM.DivPerHr = 15,
-    if i == 999 then cache.DNSM.DivPerHr
+cache.DNSM.DivPerHr = 0
+if Divinity_entry == 0:
+    cache.DNSM.DivPerHr = 1
+elif Divinity_entry == 1:
+    cache.DNSM.DivPerHr = 2
+elif Divinity_entry == 2:
+    cache.DNSM.DivPerHr = 4
+elif Divinity_entry == 3:
+    cache.DNSM.DivPerHr = 0
+elif Divinity_entry == 4:
+    cache.DNSM.DivPerHr = 2
+elif Divinity_entry == 5:
+    cache.DNSM.DivPerHr = 0
+elif Divinity_entry == 6:
+    cache.DNSM.DivPerHr = 8
+elif Divinity_entry == 7:
+    cache.DNSM.DivPerHr = 15
+return if i == 999 then cache.DNSM.DivPerHr
     * (1 + save.GemItemsPurchased[130] / 4)
     * (1 + 0.25 * CompLV2(0))
     * (1 + SushiStuff("RoG_BonusQTY", 46, 0) / 100)
@@ -442,7 +453,6 @@ return (
             + Summoning("VaultUpgBonus", 71, 0)
         ) / 100
     )
-)
 ```
 
 **Uses:** `AchieveStatus`, `CompLV2`, `Divinity`, `GetBribeBonus`, `Holes`, `RiftStuff`, `Summoning`, `SushiStuff`, `Thingies`, `getbonus2`  
@@ -453,26 +463,21 @@ return (
 **Inputs:** `t`
 
 ```python
-(
-    e = cache.DNSM,
-    s = (
-        20
-        * pow(save.Divinity[25] + 1.3, 2.3)
-        * pow(2.2, save.Divinity[25]) + 60
+cache.DNSM.DivOffzCost = (
+    20
+    * pow(save.Divinity[25] + 1.3, 2.3)
+    * pow(2.2, save.Divinity[25]) + 60
+)
+    * Divinity("OfferingOdds", t, 0)
+if save.Divinity[25] > 2:
+    cache.DNSM.DivOffzCost *= pow(
+        min(1.8, max(1, 1 + FirebaseStorage.getServerVarLoad("DivCostAfter3") / 100)),
+        save.Divinity[25] - 2
     )
-    * Divinity("OfferingOdds", t, 0), e.DivOffzCost = s,
-    save.Divinity[25] > 2
-    and (
-        e = cache.DNSM,
-        s = cache.DNSM.DivOffzCost
-        * pow(min(1.8, max(1, 1 + FirebaseStorage.getServerVarLoad("DivCostAfter3")
-          / 100)), save.Divinity[25] - 2), e.DivOffzCost = s
-    ),
-    if cache.DNSM.DivOffzCost < 1 then 1
+return if cache.DNSM.DivOffzCost < 1 then 1
     else if cache.DNSM.DivOffzCost < 1000000
     then ceil(cache.DNSM.DivOffzCost)
     else cache.DNSM.DivOffzCost
-)
 ```
 
 **Uses:** `Divinity`  

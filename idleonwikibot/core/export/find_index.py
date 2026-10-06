@@ -1,0 +1,214 @@
+"""The search index of one build: every literal the game keeps, found by value.
+
+``find.sqlite`` sits beside ``sources.json`` in a build's export directory. It
+lists, for the build:
+
+* **section cells**: every number and string of every extracted section;
+* **repository rows**: every number and string of every exported repository;
+* **rule and handler literals**: every number and string literal of the
+  rendered rules (``logic/_rules.json``) and handlers (``logic/_handlers.json``),
+  by line.
+
+A hit is one ``(kind, owner, path)``; ``num`` and ``txt`` map a value to its
+hits. Numbers are stored as they are, never in a displayed form: the forms a
+displayed number can take are worked out from the query (:mod:`core.app.find`),
+so a new rule needs no rebuild.
+
+Strings are stored lower-cased with ``_`` read as a space, because the game
+writes item names as ``Spiritlord_Horn_Chain``. Booleans, nulls and empty
+strings are not indexed, and a string over :data:`LONGEST` characters is cut.
+
+The sections and the logic files are optional: a build exported without them
+indexes what it has, and ``meta`` says what it held.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sqlite3
+from collections.abc import Iterator
+from pathlib import Path
+from typing import Any
+
+#: The index file's name, in a build's export directory.
+INDEX_FILE = "find.sqlite"
+
+#: A string past this length is cut; the beginning is what a search names.
+LONGEST = 300
+
+#: A hit's shown value past this length is cut.
+SHOWN = 160
+
+SECTION, REPO, RULE, HANDLER = "section", "repo", "rule", "handler"
+
+#: Where the rule and handler records are, under a build's export directory.
+RULES_FILE = Path("logic") / "_rules.json"
+HANDLERS_FILE = Path("logic") / "_handlers.json"
+
+_SCHEMA = """
+CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE hit (
+    id INTEGER PRIMARY KEY, kind TEXT, owner TEXT, path TEXT, shown TEXT, line TEXT);
+CREATE TABLE num (value REAL, hit INTEGER);
+CREATE TABLE txt (value TEXT, hit INTEGER);
+CREATE TABLE repo (name TEXT PRIMARY KEY, rows INTEGER);
+"""
+
+_STRING = re.compile(r"""("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')""")
+_NUMBER = re.compile(r"(?<![\w.])\d+(?:\.\d+)?(?:[eE][+-]?\d+)?")
+
+
+def normal(text: str) -> str:
+    """A string as it is indexed and searched: lower case, ``_`` as a space."""
+    return text.replace("_", " ").lower()[:LONGEST]
+
+
+def _cells(value: Any, path: tuple[str, ...]) -> Iterator[tuple[tuple[str, ...], int | float | str]]:
+    """Every indexable leaf of a JSON value, with the keys that lead to it."""
+    if isinstance(value, bool) or value is None:
+        return
+    if isinstance(value, dict):
+        for key, one in value.items():
+            yield from _cells(one, (*path, str(key)))
+    elif isinstance(value, list):
+        for index, one in enumerate(value):
+            yield from _cells(one, (*path, str(index)))
+    elif isinstance(value, str):
+        if value:
+            yield path, value
+    else:
+        yield path, value
+
+
+class _Writer:
+    """Adds hits and their values to one open database."""
+
+    def __init__(self, db: sqlite3.Connection) -> None:
+        self.db = db
+        self.next = 1
+
+    def add(
+        self, kind: str, owner: str, path: str, value: int | float | str, line: str | None = None
+    ) -> None:
+        shown = str(value)[:SHOWN]
+        self.db.execute(
+            "INSERT INTO hit VALUES (?,?,?,?,?,?)",
+            (self.next, kind, owner, path, shown, line),
+        )
+        if isinstance(value, str):
+            self.db.execute("INSERT INTO txt VALUES (?,?)", (normal(value), self.next))
+            number = _as_number(value)
+            if number is not None:
+                self.db.execute("INSERT INTO num VALUES (?,?)", (number, self.next))
+        else:
+            self.db.execute("INSERT INTO num VALUES (?,?)", (float(value), self.next))
+        self.next += 1
+
+    def tree(self, kind: str, owner: str, data: Any) -> None:
+        for path, value in _cells(data, ()):
+            self.add(kind, owner, "/".join(path), value)
+
+
+def _as_number(text: str) -> float | None:
+    """A string that is a number, as the game writes them (``"54"``, ``"12%"``)."""
+    try:
+        return float(text.strip().removesuffix("%"))
+    except ValueError:
+        return None
+
+
+def _literals(formula: str) -> Iterator[tuple[int, str, int | float | str]]:
+    """``(line, text of the line, literal)`` for every literal of a formula."""
+    for number, line in enumerate(formula.splitlines(), start=1):
+        text = line.strip()
+        for quoted in _STRING.findall(line):
+            if len(quoted) > 2:
+                yield number, text, quoted[1:-1]
+        for found in _NUMBER.findall(_STRING.sub('""', line)):
+            yield number, text, float(found)
+
+
+def _logic(writer: _Writer, path: Path, kind: str) -> bool:
+    if not path.is_file():
+        return False
+    records = json.loads(path.read_text(encoding="utf-8"))
+    for name, record in records.items():
+        formula = record if isinstance(record, str) else record.get("formula", "")
+        for number, text, literal in _literals(formula):
+            writer.add(kind, name, f"L{number}", literal, text[:SHOWN * 2])
+    return True
+
+
+def _repository_files(root: Path) -> Iterator[tuple[str, Path]]:
+    """``(Category/Name, file)``: the name the data browser lists a repository by."""
+    base = root / "repo"
+    for path in sorted(base.rglob("*.json")):
+        yield path.relative_to(base).with_suffix("").as_posix(), path
+
+
+def build_index(label: str, sections: Path | None, exported: Path) -> dict[str, Any]:
+    """Write ``find.sqlite`` for one build.
+
+    Args:
+        label: The build's label.
+        sections: The build's extracted sections directory, or None when it
+            has none; its cells are then not indexed.
+        exported: The build's export directory, written to.
+
+    Returns:
+        What went in: ``{"sections": n, "repositories": n, "rules": bool,
+        "handlers": bool, "hits": n}``.
+    """
+    target = exported / INDEX_FILE
+    partial = target.with_suffix(".building")
+    partial.unlink(missing_ok=True)
+    db = sqlite3.connect(partial)
+    db.executescript(_SCHEMA)
+    writer = _Writer(db)
+
+    held = 0
+    if sections is not None and sections.is_dir():
+        for path in sorted(sections.glob("*.json")):
+            if path.stem.startswith("_"):
+                continue
+            writer.tree(SECTION, path.stem, json.loads(path.read_text(encoding="utf-8")))
+            held += 1
+
+    repositories = 0
+    for name, path in _repository_files(exported):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        writer.tree(REPO, name, data)
+        db.execute("INSERT OR REPLACE INTO repo VALUES (?,?)", (path.stem, len(data)))
+        repositories += 1
+
+    rules = _logic(writer, exported / RULES_FILE, RULE)
+    handlers = _logic(writer, exported / HANDLERS_FILE, HANDLER)
+
+    db.execute("CREATE INDEX num_value ON num (value)")
+    db.execute("CREATE INDEX txt_value ON txt (value)")
+    summary = {
+        "label": label,
+        "sections": held,
+        "repositories": repositories,
+        "rules": rules,
+        "handlers": handlers,
+        "hits": writer.next - 1,
+    }
+    db.executemany("INSERT INTO meta VALUES (?,?)", [(k, json.dumps(v)) for k, v in summary.items()])
+    db.commit()
+    db.close()
+    partial.replace(target)
+    return summary
+
+
+def stale(exported: Path) -> bool:
+    """Whether the index is missing, or older than a logic file it indexes."""
+    target = exported / INDEX_FILE
+    if not target.is_file():
+        return True
+    made = target.stat().st_mtime
+    return any(
+        (exported / name).is_file() and (exported / name).stat().st_mtime > made
+        for name in (RULES_FILE, HANDLERS_FILE)
+    )

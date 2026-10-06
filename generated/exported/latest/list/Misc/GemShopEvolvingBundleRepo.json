@@ -1,0 +1,146 @@
+[
+  {
+    "shopItem": 52,
+    "lowerNumber": 2500,
+    "upperNumber": 800,
+    "priceDollars": 7,
+    "code": "bin_a",
+    "name": "JELLY JOY PACK:"
+  },
+  {
+    "shopItem": 53,
+    "lowerNumber": 3400,
+    "upperNumber": 1350,
+    "priceDollars": 13,
+    "code": "bin_b",
+    "name": "KOISOME PACK:"
+  },
+  {
+    "shopItem": 54,
+    "lowerNumber": 4200,
+    "upperNumber": 2100,
+    "priceDollars": 20,
+    "code": "bin_c",
+    "name": "NEONSCALE PACK"
+  },
+  {
+    "shopItem": 55,
+    "lowerNumber": 5500,
+    "upperNumber": 3100,
+    "priceDollars": 30,
+    "code": "bin_d",
+    "name": "PIRATE PACK"
+  },
+  {
+    "shopItem": 56,
+    "lowerNumber": 8200,
+    "upperNumber": 4500,
+    "priceDollars": 40,
+    "code": "bin_e",
+    "name": "MAGNIFISH PACK"
+  },
+  {
+    "shopItem": 57,
+    "lowerNumber": 10000,
+    "upperNumber": 5500,
+    "priceDollars": 50,
+    "code": "bin_f",
+    "name": "DREADNAUGHT PACK"
+  },
+  {
+    "shopItem": 58,
+    "lowerNumber": 12500,
+    "upperNumber": 7200,
+    "priceDollars": 65,
+    "code": "bin_g",
+    "name": "SUPADUPA BUBBA"
+  },
+  {
+    "shopItem": 153,
+    "lowerNumber": 6600,
+    "upperNumber": 3600,
+    "priceDollars": 35,
+    "code": "bin_h",
+    "name": "NIGHTMARE PACK"
+  },
+  {
+    "shopItem": 88,
+    "lowerNumber": 4700,
+    "upperNumber": 2500,
+    "priceDollars": 23,
+    "code": "bin_i",
+    "name": "HIVEMIND PACK"
+  },
+  {
+    "shopItem": 99,
+    "lowerNumber": 1000,
+    "upperNumber": 500,
+    "priceDollars": 4,
+    "code": "bin_j",
+    "name": "CRYOLOGY PACK"
+  },
+  {
+    "shopItem": 157,
+    "lowerNumber": 1450,
+    "upperNumber": 700,
+    "priceDollars": 6,
+    "code": "bin_k",
+    "name": "MECHANIC PACK"
+  },
+  {
+    "shopItem": 147,
+    "lowerNumber": 4100,
+    "upperNumber": 2000,
+    "priceDollars": 19,
+    "code": "bin_l",
+    "name": "MANTA RAY PACK"
+  },
+  {
+    "shopItem": 128,
+    "lowerNumber": 2600,
+    "upperNumber": 1100,
+    "priceDollars": 10,
+    "code": "bin_m",
+    "name": "BABY TROLL PACK"
+  },
+  {
+    "shopItem": 0,
+    "lowerNumber": 2500,
+    "upperNumber": 1000,
+    "priceDollars": 10,
+    "code": "bin_n",
+    "name": "KING DOOT PACK"
+  },
+  {
+    "shopItem": 111,
+    "lowerNumber": 1250,
+    "upperNumber": 750,
+    "priceDollars": 5,
+    "code": "bin_o",
+    "name": "CLAMMIE PACK"
+  },
+  {
+    "shopItem": 132,
+    "lowerNumber": 5250,
+    "upperNumber": 2650,
+    "priceDollars": 25,
+    "code": "bin_p",
+    "name": "MAMA TROLL PACK"
+  },
+  {
+    "shopItem": 148,
+    "lowerNumber": 5300,
+    "upperNumber": 2500,
+    "priceDollars": 27,
+    "code": "bin_q",
+    "name": "GLOWING PACK"
+  },
+  {
+    "shopItem": 149,
+    "lowerNumber": 5250,
+    "upperNumber": 3000,
+    "priceDollars": 34,
+    "code": "bin_r",
+    "name": "ANCIENT PACK"
+  }
+]

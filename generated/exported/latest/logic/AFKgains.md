@@ -24,30 +24,25 @@
 ```python
 i.AFKrewMapz = s
 s = []
-i = s
+GlobalTime_value = save.TimeAway.GlobalTime - save.TimeAway.Player
+i = cache.DNSM
 cache.DNSM.AFKrewDL1 = s
 cache.DNSM.AFKrewDN1 = 0
-save.TimeAway.Player < 10000 and save.TimeAway.Player = save.TimeAway.GlobalTime
-save.TimeAway.GlobalTime - save.TimeAway.Player > 200000000 and save.TimeAway.Player = save.TimeAway.GlobalTime
-save.TimeAway.GlobalTime - save.TimeAway.Player > 120
-    and (
-        AFKcode(
-            "AnvilPA",
-            save.TimeAway.GlobalTime
-            - save.TimeAway.Player
-        ),
-        save.PixelHelperActor[23].ActorEvents_577._GenINFO[86] == 0
-        and save.PlayerStuff[0] = min(save.PlayerStuff[0]
+if save.TimeAway.Player < 10000:
+    i = save.TimeAway
+    i.Player = save.TimeAway.GlobalTime
+if GlobalTime_value > 200000000:
+    i = save.TimeAway
+    i.Player = save.TimeAway.GlobalTime
+if GlobalTime_value > 120:
+    AFKcode("AnvilPA", GlobalTime_value)
+    if save.PixelHelperActor[23].ActorEvents_577._GenINFO[86] == 0:
+        save.PlayerStuff[0] = min(save.PlayerStuff[0]
           + SkillStats("WorshipSpeed")
-          * ((save.TimeAway.GlobalTime - save.TimeAway.Player)
-          / 3600), SkillStats("WorshipChargeMax"))
-    )
-if save.TimeAway.GlobalTime - save.TimeAway.Player > 120:
+          * (GlobalTime_value / 3600), SkillStats("WorshipChargeMax"))
+if GlobalTime_value > 120:
     i = cache.DNSM.AFKrewMapz
-    i.Time = round(
-        save.TimeAway.GlobalTime
-        - save.TimeAway.Player
-    )
+    i.Time = round(GlobalTime_value)
     if prayersReal(2, 1) > 2:
         i = cache.DNSM.AFKrewMapz
         i.Time = min(cache.DNSM.AFKrewMapz.Time, 36000)
@@ -126,30 +121,25 @@ if save.TimeAway.GlobalTime - save.TimeAway.Player > 120:
 ```python
 i.AFKrewMapz = s
 s = []
-i = s
+GlobalTime_value = save.TimeAway.GlobalTime - save.TimeAway.Player
+i = cache.DNSM
 cache.DNSM.AFKrewDL1 = s
 cache.DNSM.AFKrewDN1 = 0
-save.TimeAway.Player < 10000 and save.TimeAway.Player = save.TimeAway.GlobalTime
-save.TimeAway.GlobalTime - save.TimeAway.Player > 200000000 and save.TimeAway.Player = save.TimeAway.GlobalTime
-save.TimeAway.GlobalTime - save.TimeAway.Player > 120
-    and (
-        AFKcode(
-            "AnvilPA",
-            save.TimeAway.GlobalTime
-            - save.TimeAway.Player
-        ),
-        save.PixelHelperActor[23].ActorEvents_577._GenINFO[86] == 0
-        and save.PlayerStuff[0] = min(save.PlayerStuff[0]
+if save.TimeAway.Player < 10000:
+    i = save.TimeAway
+    i.Player = save.TimeAway.GlobalTime
+if GlobalTime_value > 200000000:
+    i = save.TimeAway
+    i.Player = save.TimeAway.GlobalTime
+if GlobalTime_value > 120:
+    AFKcode("AnvilPA", GlobalTime_value)
+    if save.PixelHelperActor[23].ActorEvents_577._GenINFO[86] == 0:
+        save.PlayerStuff[0] = min(save.PlayerStuff[0]
           + SkillStats("WorshipSpeed")
-          * ((save.TimeAway.GlobalTime - save.TimeAway.Player)
-          / 3600), SkillStats("WorshipChargeMax"))
-    )
-if save.TimeAway.GlobalTime - save.TimeAway.Player > 120:
+          * (GlobalTime_value / 3600), SkillStats("WorshipChargeMax"))
+if GlobalTime_value > 120:
     i = cache.DNSM.AFKrewMapz
-    i.Time = round(
-        save.TimeAway.GlobalTime
-        - save.TimeAway.Player
-    )
+    i.Time = round(GlobalTime_value)
     if prayersReal(2, 1) > 2:
         i = cache.DNSM.AFKrewMapz
         i.Time = min(cache.DNSM.AFKrewMapz.Time, 36000)
@@ -228,30 +218,25 @@ if save.TimeAway.GlobalTime - save.TimeAway.Player > 120:
 ```python
 i.AFKrewMapz = s
 s = []
-i = s
+GlobalTime_value = save.TimeAway.GlobalTime - save.TimeAway.Player
+i = cache.DNSM
 cache.DNSM.AFKrewDL1 = s
 cache.DNSM.AFKrewDN1 = 0
-save.TimeAway.Player < 10000 and save.TimeAway.Player = save.TimeAway.GlobalTime
-save.TimeAway.GlobalTime - save.TimeAway.Player > 200000000 and save.TimeAway.Player = save.TimeAway.GlobalTime
-save.TimeAway.GlobalTime - save.TimeAway.Player > 120
-    and (
-        AFKcode(
-            "AnvilPA",
-            save.TimeAway.GlobalTime
-            - save.TimeAway.Player
-        ),
-        save.PixelHelperActor[23].ActorEvents_577._GenINFO[86] == 0
-        and save.PlayerStuff[0] = min(save.PlayerStuff[0]
+if save.TimeAway.Player < 10000:
+    i = save.TimeAway
+    i.Player = save.TimeAway.GlobalTime
+if GlobalTime_value > 200000000:
+    i = save.TimeAway
+    i.Player = save.TimeAway.GlobalTime
+if GlobalTime_value > 120:
+    AFKcode("AnvilPA", GlobalTime_value)
+    if save.PixelHelperActor[23].ActorEvents_577._GenINFO[86] == 0:
+        save.PlayerStuff[0] = min(save.PlayerStuff[0]
           + SkillStats("WorshipSpeed")
-          * ((save.TimeAway.GlobalTime - save.TimeAway.Player)
-          / 3600), SkillStats("WorshipChargeMax"))
-    )
-if save.TimeAway.GlobalTime - save.TimeAway.Player > 120:
+          * (GlobalTime_value / 3600), SkillStats("WorshipChargeMax"))
+if GlobalTime_value > 120:
     i = cache.DNSM.AFKrewMapz
-    s = round(
-        save.TimeAway.GlobalTime
-        - save.TimeAway.Player
-    )
+    s = round(GlobalTime_value)
     i.Time = s
     if prayersReal(2, 1) > 2:
         i = cache.DNSM.AFKrewMapz
@@ -316,30 +301,25 @@ if save.TimeAway.GlobalTime - save.TimeAway.Player > 120:
 ```python
 i.AFKrewMapz = s
 s = []
-i = s
+GlobalTime_value = save.TimeAway.GlobalTime - save.TimeAway.Player
+i = cache.DNSM
 cache.DNSM.AFKrewDL1 = s
 cache.DNSM.AFKrewDN1 = 0
-save.TimeAway.Player < 10000 and save.TimeAway.Player = save.TimeAway.GlobalTime
-save.TimeAway.GlobalTime - save.TimeAway.Player > 200000000 and save.TimeAway.Player = save.TimeAway.GlobalTime
-save.TimeAway.GlobalTime - save.TimeAway.Player > 120
-    and (
-        AFKcode(
-            "AnvilPA",
-            save.TimeAway.GlobalTime
-            - save.TimeAway.Player
-        ),
-        save.PixelHelperActor[23].ActorEvents_577._GenINFO[86] == 0
-        and save.PlayerStuff[0] = min(save.PlayerStuff[0]
+if save.TimeAway.Player < 10000:
+    i = save.TimeAway
+    i.Player = save.TimeAway.GlobalTime
+if GlobalTime_value > 200000000:
+    i = save.TimeAway
+    i.Player = save.TimeAway.GlobalTime
+if GlobalTime_value > 120:
+    AFKcode("AnvilPA", GlobalTime_value)
+    if save.PixelHelperActor[23].ActorEvents_577._GenINFO[86] == 0:
+        save.PlayerStuff[0] = min(save.PlayerStuff[0]
           + SkillStats("WorshipSpeed")
-          * ((save.TimeAway.GlobalTime - save.TimeAway.Player)
-          / 3600), SkillStats("WorshipChargeMax"))
-    )
-if save.TimeAway.GlobalTime - save.TimeAway.Player > 120:
+          * (GlobalTime_value / 3600), SkillStats("WorshipChargeMax"))
+if GlobalTime_value > 120:
     i = cache.DNSM.AFKrewMapz
-    i.Time = round(
-        save.TimeAway.GlobalTime
-        - save.TimeAway.Player
-    )
+    i.Time = round(GlobalTime_value)
     if prayersReal(2, 1) > 2:
         i = cache.DNSM.AFKrewMapz
         i.Time = min(cache.DNSM.AFKrewMapz.Time, 36000)
@@ -371,30 +351,25 @@ if save.TimeAway.GlobalTime - save.TimeAway.Player > 120:
 ```python
 i.AFKrewMapz = s
 s = []
-i = s
+GlobalTime_value = save.TimeAway.GlobalTime - save.TimeAway.Player
+i = cache.DNSM
 cache.DNSM.AFKrewDL1 = s
 cache.DNSM.AFKrewDN1 = 0
-save.TimeAway.Player < 10000 and save.TimeAway.Player = save.TimeAway.GlobalTime
-save.TimeAway.GlobalTime - save.TimeAway.Player > 200000000 and save.TimeAway.Player = save.TimeAway.GlobalTime
-save.TimeAway.GlobalTime - save.TimeAway.Player > 120
-    and (
-        AFKcode(
-            "AnvilPA",
-            save.TimeAway.GlobalTime
-            - save.TimeAway.Player
-        ),
-        save.PixelHelperActor[23].ActorEvents_577._GenINFO[86] == 0
-        and save.PlayerStuff[0] = min(save.PlayerStuff[0]
+if save.TimeAway.Player < 10000:
+    i = save.TimeAway
+    i.Player = save.TimeAway.GlobalTime
+if GlobalTime_value > 200000000:
+    i = save.TimeAway
+    i.Player = save.TimeAway.GlobalTime
+if GlobalTime_value > 120:
+    AFKcode("AnvilPA", GlobalTime_value)
+    if save.PixelHelperActor[23].ActorEvents_577._GenINFO[86] == 0:
+        save.PlayerStuff[0] = min(save.PlayerStuff[0]
           + SkillStats("WorshipSpeed")
-          * ((save.TimeAway.GlobalTime - save.TimeAway.Player)
-          / 3600), SkillStats("WorshipChargeMax"))
-    )
-if save.TimeAway.GlobalTime - save.TimeAway.Player > 120:
+          * (GlobalTime_value / 3600), SkillStats("WorshipChargeMax"))
+if GlobalTime_value > 120:
     i = cache.DNSM.AFKrewMapz
-    i.Time = round(
-        save.TimeAway.GlobalTime
-        - save.TimeAway.Player
-    )
+    i.Time = round(GlobalTime_value)
     if prayersReal(2, 1) > 2:
         i = cache.DNSM.AFKrewMapz
         i.Time = min(cache.DNSM.AFKrewMapz.Time, 36000)
@@ -461,70 +436,27 @@ if save.TimeAway.GlobalTime - save.TimeAway.Player > 120:
         e += 1
         cache.DNSM.AFKrewMapz[str(t[0])] = t[1]
     if save.PixelHelperActor[23].ActorEvents_577._GenINFO[86] == 0:
-        GlobalTime_value = save.TimeAway.GlobalTime - save.TimeAway.Player > 3599
         if save.CharacterClass == 14
             and save.OptionsListAccount[367] == 1
-            and GlobalTime_value:
+            and GlobalTime_value > 3599:
             i = cache.DNSM.AFKrewMapz
-            i.Quest97 = floor(
-                (
-                    save.TimeAway.GlobalTime
-                    - save.TimeAway.Player
-                ) / 3600
-                + max(
-                    0,
-                    Summoning2("MeritocBonusz", 19, 0) / 100
-                    * min(
-                        48,
-                        (
-                            save.TimeAway.GlobalTime
-                            - save.TimeAway.Player
-                        ) / 3600
-                    )
-                )
-            )
+            i.Quest97 = floor(GlobalTime_value
+              / 3600 + max(0, Summoning2("MeritocBonusz", 19, 0)
+              / 100 * min(48, GlobalTime_value / 3600)))
         if save.CharacterClass == 29
             and save.OptionsListAccount[401] == 1
-            and GlobalTime_value:
+            and GlobalTime_value > 3599:
             i = cache.DNSM.AFKrewMapz
-            i.Quest96 = floor(
-                (
-                    save.TimeAway.GlobalTime
-                    - save.TimeAway.Player
-                ) / 3600
-                + max(
-                    0,
-                    Summoning2("MeritocBonusz", 19, 0) / 100
-                    * min(
-                        48,
-                        (
-                            save.TimeAway.GlobalTime
-                            - save.TimeAway.Player
-                        ) / 3600
-                    )
-                )
-            )
+            i.Quest96 = floor(GlobalTime_value
+              / 3600 + max(0, Summoning2("MeritocBonusz", 19, 0)
+              / 100 * min(48, GlobalTime_value / 3600)))
         if save.CharacterClass == 40
             and save.OptionsListAccount[452] == 1
-            and GlobalTime_value:
+            and GlobalTime_value > 3599:
             i = cache.DNSM.AFKrewMapz
-            i.Quest101 = floor(
-                (
-                    save.TimeAway.GlobalTime
-                    - save.TimeAway.Player
-                ) / 3600
-                + max(
-                    0,
-                    Summoning2("MeritocBonusz", 19, 0) / 100
-                    * min(
-                        48,
-                        (
-                            save.TimeAway.GlobalTime
-                            - save.TimeAway.Player
-                        ) / 3600
-                    )
-                )
-            )
+            i.Quest101 = floor(GlobalTime_value
+              / 3600 + max(0, Summoning2("MeritocBonusz", 19, 0)
+              / 100 * min(48, GlobalTime_value / 3600)))
     cache.DNSM["%_Chance_for_a_Card"] = 777
 ```
 
@@ -540,30 +472,25 @@ if save.TimeAway.GlobalTime - save.TimeAway.Player > 120:
 ```python
 i.AFKrewMapz = s
 s = []
-i = s
+GlobalTime_value = save.TimeAway.GlobalTime - save.TimeAway.Player
+i = cache.DNSM
 cache.DNSM.AFKrewDL1 = s
 cache.DNSM.AFKrewDN1 = 0
-save.TimeAway.Player < 10000 and save.TimeAway.Player = save.TimeAway.GlobalTime
-save.TimeAway.GlobalTime - save.TimeAway.Player > 200000000 and save.TimeAway.Player = save.TimeAway.GlobalTime
-save.TimeAway.GlobalTime - save.TimeAway.Player > 120
-    and (
-        AFKcode(
-            "AnvilPA",
-            save.TimeAway.GlobalTime
-            - save.TimeAway.Player
-        ),
-        save.PixelHelperActor[23].ActorEvents_577._GenINFO[86] == 0
-        and save.PlayerStuff[0] = min(save.PlayerStuff[0]
+if save.TimeAway.Player < 10000:
+    i = save.TimeAway
+    i.Player = save.TimeAway.GlobalTime
+if GlobalTime_value > 200000000:
+    i = save.TimeAway
+    i.Player = save.TimeAway.GlobalTime
+if GlobalTime_value > 120:
+    AFKcode("AnvilPA", GlobalTime_value)
+    if save.PixelHelperActor[23].ActorEvents_577._GenINFO[86] == 0:
+        save.PlayerStuff[0] = min(save.PlayerStuff[0]
           + SkillStats("WorshipSpeed")
-          * ((save.TimeAway.GlobalTime - save.TimeAway.Player)
-          / 3600), SkillStats("WorshipChargeMax"))
-    )
-if save.TimeAway.GlobalTime - save.TimeAway.Player > 120:
+          * (GlobalTime_value / 3600), SkillStats("WorshipChargeMax"))
+if GlobalTime_value > 120:
     i = cache.DNSM.AFKrewMapz
-    i.Time = round(
-        save.TimeAway.GlobalTime
-        - save.TimeAway.Player
-    )
+    i.Time = round(GlobalTime_value)
     if prayersReal(2, 1) > 2:
         i = cache.DNSM.AFKrewMapz
         i.Time = min(cache.DNSM.AFKrewMapz.Time, 36000)
@@ -650,30 +577,25 @@ if save.TimeAway.GlobalTime - save.TimeAway.Player > 120:
 ```python
 i.AFKrewMapz = s
 s = []
-i = s
+GlobalTime_value = save.TimeAway.GlobalTime - save.TimeAway.Player
+i = cache.DNSM
 cache.DNSM.AFKrewDL1 = s
 cache.DNSM.AFKrewDN1 = 0
-save.TimeAway.Player < 10000 and save.TimeAway.Player = save.TimeAway.GlobalTime
-save.TimeAway.GlobalTime - save.TimeAway.Player > 200000000 and save.TimeAway.Player = save.TimeAway.GlobalTime
-save.TimeAway.GlobalTime - save.TimeAway.Player > 120
-    and (
-        AFKcode(
-            "AnvilPA",
-            save.TimeAway.GlobalTime
-            - save.TimeAway.Player
-        ),
-        save.PixelHelperActor[23].ActorEvents_577._GenINFO[86] == 0
-        and save.PlayerStuff[0] = min(save.PlayerStuff[0]
+if save.TimeAway.Player < 10000:
+    i = save.TimeAway
+    i.Player = save.TimeAway.GlobalTime
+if GlobalTime_value > 200000000:
+    i = save.TimeAway
+    i.Player = save.TimeAway.GlobalTime
+if GlobalTime_value > 120:
+    AFKcode("AnvilPA", GlobalTime_value)
+    if save.PixelHelperActor[23].ActorEvents_577._GenINFO[86] == 0:
+        save.PlayerStuff[0] = min(save.PlayerStuff[0]
           + SkillStats("WorshipSpeed")
-          * ((save.TimeAway.GlobalTime - save.TimeAway.Player)
-          / 3600), SkillStats("WorshipChargeMax"))
-    )
-if save.TimeAway.GlobalTime - save.TimeAway.Player > 120:
+          * (GlobalTime_value / 3600), SkillStats("WorshipChargeMax"))
+if GlobalTime_value > 120:
     i = cache.DNSM.AFKrewMapz
-    i.Time = round(
-        save.TimeAway.GlobalTime
-        - save.TimeAway.Player
-    )
+    i.Time = round(GlobalTime_value)
     if prayersReal(2, 1) > 2:
         i = cache.DNSM.AFKrewMapz
         i.Time = min(cache.DNSM.AFKrewMapz.Time, 36000)
@@ -714,30 +636,25 @@ if save.TimeAway.GlobalTime - save.TimeAway.Player > 120:
 ```python
 i.AFKrewMapz = s
 s = []
-i = s
+GlobalTime_value = save.TimeAway.GlobalTime - save.TimeAway.Player
+i = cache.DNSM
 cache.DNSM.AFKrewDL1 = s
 cache.DNSM.AFKrewDN1 = 0
-save.TimeAway.Player < 10000 and save.TimeAway.Player = save.TimeAway.GlobalTime
-save.TimeAway.GlobalTime - save.TimeAway.Player > 200000000 and save.TimeAway.Player = save.TimeAway.GlobalTime
-save.TimeAway.GlobalTime - save.TimeAway.Player > 120
-    and (
-        AFKcode(
-            "AnvilPA",
-            save.TimeAway.GlobalTime
-            - save.TimeAway.Player
-        ),
-        save.PixelHelperActor[23].ActorEvents_577._GenINFO[86] == 0
-        and save.PlayerStuff[0] = min(save.PlayerStuff[0]
+if save.TimeAway.Player < 10000:
+    i = save.TimeAway
+    i.Player = save.TimeAway.GlobalTime
+if GlobalTime_value > 200000000:
+    i = save.TimeAway
+    i.Player = save.TimeAway.GlobalTime
+if GlobalTime_value > 120:
+    AFKcode("AnvilPA", GlobalTime_value)
+    if save.PixelHelperActor[23].ActorEvents_577._GenINFO[86] == 0:
+        save.PlayerStuff[0] = min(save.PlayerStuff[0]
           + SkillStats("WorshipSpeed")
-          * ((save.TimeAway.GlobalTime - save.TimeAway.Player)
-          / 3600), SkillStats("WorshipChargeMax"))
-    )
-if save.TimeAway.GlobalTime - save.TimeAway.Player > 120:
+          * (GlobalTime_value / 3600), SkillStats("WorshipChargeMax"))
+if GlobalTime_value > 120:
     i = cache.DNSM.AFKrewMapz
-    i.Time = round(
-        save.TimeAway.GlobalTime
-        - save.TimeAway.Player
-    )
+    i.Time = round(GlobalTime_value)
     if prayersReal(2, 1) > 2:
         i = cache.DNSM.AFKrewMapz
         i.Time = min(cache.DNSM.AFKrewMapz.Time, 36000)
@@ -816,37 +733,29 @@ if save.TimeAway.GlobalTime - save.TimeAway.Player > 120:
 ```python
 i.AFKrewMapz = s
 s = []
-i = s
+GlobalTime_value = save.TimeAway.GlobalTime - save.TimeAway.Player
+i = cache.DNSM
 cache.DNSM.AFKrewDL1 = s
 cache.DNSM.AFKrewDN1 = 0
-save.TimeAway.Player < 10000 and save.TimeAway.Player = save.TimeAway.GlobalTime
-save.TimeAway.GlobalTime - save.TimeAway.Player > 200000000 and save.TimeAway.Player = save.TimeAway.GlobalTime
-GlobalTime_value = (
-    save.TimeAway.GlobalTime
-    - save.TimeAway.Player
-) / 3600
-save.TimeAway.GlobalTime - save.TimeAway.Player > 120
-    and (
-        AFKcode(
-            "AnvilPA",
-            save.TimeAway.GlobalTime
-            - save.TimeAway.Player
-        ),
-        save.PixelHelperActor[23].ActorEvents_577._GenINFO[86] == 0
-        and save.PlayerStuff[0] = min(save.PlayerStuff[0]
+if save.TimeAway.Player < 10000:
+    i = save.TimeAway
+    i.Player = save.TimeAway.GlobalTime
+if GlobalTime_value > 200000000:
+    i = save.TimeAway
+    i.Player = save.TimeAway.GlobalTime
+if GlobalTime_value > 120:
+    AFKcode("AnvilPA", GlobalTime_value)
+    if save.PixelHelperActor[23].ActorEvents_577._GenINFO[86] == 0:
+        save.PlayerStuff[0] = min(save.PlayerStuff[0]
           + SkillStats("WorshipSpeed")
-          * GlobalTime_value, SkillStats("WorshipChargeMax"))
-    )
+          * (GlobalTime_value / 3600), SkillStats("WorshipChargeMax"))
 if (save.CurrentMap == 72 or save.OptionsListAccount[184] > 0.5)
-    and save.TimeAway.GlobalTime - save.TimeAway.Player > 3599:
+    and GlobalTime_value > 3599:
     i = cache.DNSM.AFKrewMapz
-    i.Time = round(
-        save.TimeAway.GlobalTime
-        - save.TimeAway.Player
-    )
+    i.Time = round(GlobalTime_value)
     i = cache.DNSM.AFKrewMapz
-    i.Nothing_Hrs = floor(GlobalTime_value)
-    if randomFloat() < floor(GlobalTime_value) / 100000:
+    i.Nothing_Hrs = floor(GlobalTime_value / 3600)
+    if randomFloat() < floor(GlobalTime_value / 3600) / 100000:
         cache.DNSM.AFKrewMapz.Trophy18 = 1
 ```
 
@@ -860,36 +769,28 @@ if (save.CurrentMap == 72 or save.OptionsListAccount[184] > 0.5)
 ```python
 i.AFKrewMapz = s
 s = []
-i = s
+GlobalTime_value = save.TimeAway.GlobalTime - save.TimeAway.Player
+i = cache.DNSM
 cache.DNSM.AFKrewDL1 = s
 cache.DNSM.AFKrewDN1 = 0
-save.TimeAway.Player < 10000 and save.TimeAway.Player = save.TimeAway.GlobalTime
-save.TimeAway.GlobalTime - save.TimeAway.Player > 200000000 and save.TimeAway.Player = save.TimeAway.GlobalTime
-save.TimeAway.GlobalTime - save.TimeAway.Player > 120
-    and (
-        AFKcode(
-            "AnvilPA",
-            save.TimeAway.GlobalTime
-            - save.TimeAway.Player
-        ),
-        save.PixelHelperActor[23].ActorEvents_577._GenINFO[86] == 0
-        and save.PlayerStuff[0] = min(save.PlayerStuff[0]
+if save.TimeAway.Player < 10000:
+    i = save.TimeAway
+    i.Player = save.TimeAway.GlobalTime
+if GlobalTime_value > 200000000:
+    i = save.TimeAway
+    i.Player = save.TimeAway.GlobalTime
+if GlobalTime_value > 120:
+    AFKcode("AnvilPA", GlobalTime_value)
+    if save.PixelHelperActor[23].ActorEvents_577._GenINFO[86] == 0:
+        save.PlayerStuff[0] = min(save.PlayerStuff[0]
           + SkillStats("WorshipSpeed")
-          * ((save.TimeAway.GlobalTime - save.TimeAway.Player)
-          / 3600), SkillStats("WorshipChargeMax"))
-    )
-if save.TimeAway.GlobalTime - save.TimeAway.Player > 3599:
+          * (GlobalTime_value / 3600), SkillStats("WorshipChargeMax"))
+if GlobalTime_value > 3599:
     i = cache.DNSM.AFKrewMapz
-    i.Time = round(
-        save.TimeAway.GlobalTime
-        - save.TimeAway.Player
-    )
+    i.Time = round(GlobalTime_value)
     i = cache.DNSM.AFKrewMapz
     i.Monument_Hrs = floor(
-        (
-            save.TimeAway.GlobalTime
-            - save.TimeAway.Player
-        ) / 3600
+        GlobalTime_value / 3600
         * (1 + Holes("MonumentHRbonusPCT", 0, 0) / 100)
         * Holes("MonumentHRbonusMULTI", 0, 0)
     )

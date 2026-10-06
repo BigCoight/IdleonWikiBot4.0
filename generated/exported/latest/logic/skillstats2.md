@@ -77,8 +77,7 @@ max(
 ### CookingEfficiency
 
 ```python
-(
-    i = SkillStats("AllEfficiencies")
+cache.DNSM.TotStatSkMAP[e] = SkillStats("AllEfficiencies")
     * (
         1
         + (
@@ -97,10 +96,8 @@ max(
             + cache.DNSM.BoxRewards["19a"]
         )
         + SkillStats("AllBaseSkillEff")
-    ),
-    cache.DNSM.TotStatSkMAP[e] = i,
-    cache.DNSM.TotStatSkMAP[e]
-)
+    )
+return cache.DNSM.TotStatSkMAP[e]
 ```
 
 **Uses:** `EtcBonus`, `RiftStuff`, `SkillStats`, `StampBonus`, `Talent`, `TalentCalc`, `TotalStats`  
@@ -363,20 +360,14 @@ if pow(
 ```python
 cache.DNSM.SkillStatsDN = 0
 cache.DNSM.SkillageDN = 0
-return (
-    i = (
-        10
-        + (
-            pow(cache.DNSM.SkillStatsDN, 1.3)
-            + pow(TotalStats("AGI") + 1, 0.6)
-              * (1 + Talent(1, 367 = SKILL AMBIDEXTERITY) / 100)
-            + StampBonus("TrappingEff")
-            + SkillStats("AllBaseSkillEff")
-        )
-        * (1 + save.Lv0[7] / 100)
-        * (1 + cache.DNSM.CalcTalentMAP[43][6] / 100)
-        * SkillStats("AllEfficiencies")
-    )
+cache.DNSM.TotStatSkMAP[e] = (10
+  + (pow(cache.DNSM.SkillStatsDN, 1.3)
+  + (pow(TotalStats("AGI") + 1, 0.6)
+  * (1 + Talent(1, 367 = SKILL AMBIDEXTERITY) / 100)
+  + (StampBonus("TrappingEff") + SkillStats("AllBaseSkillEff"))))
+  * (1 + save.Lv0[7] / 100) * (1
+  + cache.DNSM.CalcTalentMAP[43][6]
+  / 100) * SkillStats("AllEfficiencies"))
     * (
         1
         + (
@@ -402,10 +393,8 @@ return (
             + TrappingStuffs("TrapMGbonus", 1)
             + TrappingStuffs("TrapMGbonus", 6)
         ) / 100
-    ),
-    cache.DNSM.TotStatSkMAP[e] = i,
-    cache.DNSM.TotStatSkMAP[e]
-)
+    )
+return cache.DNSM.TotStatSkMAP[e]
 ```
 
 **Uses:** `AtomCollider`, `CardBonus`, `RiftStuff`, `SkillStats`, `StampBonus`, `Talent`, `TotalStats`, `TrappingStuffs`, `getLOG`  
@@ -508,18 +497,11 @@ return 1
 ### WorshipChargeMax
 
 ```python
-(
-    i = GetBuffBonuses(475, 2)
-    + (
-        StampBonus("WorshipMax")
-        + cache.DNSM.AlchBubbles.maxCharge
-        * floor(save.Lv0[9] / 10)
-    ),
-    floor(max(50, (CardBonus(52 = +{% Max Charge)
-      + cache.DNSM.BoxRewards["18b"])
-      + (i + round(save.ItemDefinitionsGET[str(save.EquipmentOrder[1][5])].lvReqToCraft)
-      * max(cache.DNSM.AlchBubbles.worshipACTIVE, 1))))
-)
+floor(max(50, (CardBonus(52 = +{% Max Charge)
+  + cache.DNSM.BoxRewards["18b"])
+  + ((GetBuffBonuses(475, 2) + (StampBonus("WorshipMax") + cache.DNSM.AlchBubbles.maxCharge * floor(save.Lv0[9] / 10)))
+  + round(save.ItemDefinitionsGET[str(save.EquipmentOrder[1][5])].lvReqToCraft)
+  * max(cache.DNSM.AlchBubbles.worshipACTIVE, 1))))
 ```
 
 **Uses:** `CardBonus`, `GetBuffBonuses`, `StampBonus`  
@@ -528,14 +510,11 @@ return 1
 ### WorshipEfficiency
 
 ```python
-(
-    i = 10
-    + (
-        pow(cache.DNSM.SkillStatsDN, 1.3)
-        + pow(TotalStats("WIS") + 1, 0.6) * (1 + Talent(1, 532 = SKILL WIZ) / 100)
-        + StampBonus("WorshipEff")
-        + SkillStats("AllBaseSkillEff")
-    )
+cache.DNSM.TotStatSkMAP[e] = 10
+  + (pow(cache.DNSM.SkillStatsDN, 1.3)
+  + (pow(TotalStats("WIS") + 1, 0.6)
+  * (1 + Talent(1, 532 = SKILL WIZ) / 100)
+  + (StampBonus("WorshipEff") + SkillStats("AllBaseSkillEff"))))
     * (1 + save.Lv0[9] / 200)
     * (
         1
@@ -554,10 +533,8 @@ return 1
             AtomCollider("AtomBonuses", 1, 0)
             + getLOG(save.PixelHelperActor[5].ActorEvents_232._ItemsAndStorageOWNED.Soul1)
         ) / 100
-    ),
-    cache.DNSM.TotStatSkMAP[e] = i,
-    cache.DNSM.TotStatSkMAP[e]
-)
+    )
+return cache.DNSM.TotStatSkMAP[e]
 ```
 
 **Uses:** `AtomCollider`, `RiftStuff`, `SkillStats`, `StampBonus`, `Talent`, `TotalStats`, `getLOG`  
@@ -630,20 +607,57 @@ max(
 ### WorshipSpeed
 
 ```python
-(
-    t = save.ItemDefinitionsGET,
-    r = str(save.EquipmentOrder[1][5]),
-    if t[r].Speed < 3 then (t = cache.DNSM.TotStatSkMAP, s = save.ItemDefinitionsGET, r = str(save.EquipmentOrder[1][5]), i = 6
-      / max(5.7 + pow(4 - s[r].Speed, 2.2) - (0.9 * pow(save.Lv0[9], 0.5) / (pow(save.Lv0[9], 0.5) + 250) + 0.6 * save.Lv0[9] / (save.Lv0[9] + 40)), 0.57)
-      * max(cache.DNSM.AlchBubbles.worshipACTIVE, 1)
-      * (1 + (CardBonus(54 = +{% Charge Rate) + StampBonus("WorshipCharge")) / 100)
-      * max(Talent(1, 478 = NEARBY OUTLET), 1)) else (t = cache.DNSM.TotStatSkMAP, s = save.ItemDefinitionsGET, r = str(save.EquipmentOrder[1][5]), i = 6
-      / max(5.7 - (0.2 * pow(s[r].Speed, 1.3) + (0.9 * pow(save.Lv0[9], 0.5) / (pow(save.Lv0[9], 0.5) + 250) + 0.6 * save.Lv0[9] / (save.Lv0[9] + 40))), 0.57)
-      * max(cache.DNSM.AlchBubbles.worshipACTIVE, 1)
-      * (1 + (CardBonus(54 = +{% Charge Rate) + StampBonus("WorshipCharge")) / 100)
-      * max(Talent(1, 478 = NEARBY OUTLET), 1)), t[e] = i,
-    cache.DNSM.TotStatSkMAP[e]
-)
+t = save.ItemDefinitionsGET
+if t[str(save.EquipmentOrder[1][5])].Speed < 3:
+    t = cache.DNSM.TotStatSkMAP
+    i = 6
+        / max(
+            5.7
+            + pow(
+                4
+                - save.ItemDefinitionsGET[str(save.EquipmentOrder[1][5])].Speed, 2.2
+            )
+            - (
+                0.9
+                * pow(save.Lv0[9], 0.5)
+                / (pow(save.Lv0[9], 0.5) + 250) + 0.6
+                * save.Lv0[9]
+                / (save.Lv0[9] + 40)
+            ), 0.57
+        )
+        * max(cache.DNSM.AlchBubbles.worshipACTIVE, 1)
+        * (
+            1
+            + (
+                CardBonus(54 = +{% Charge Rate)
+                + StampBonus("WorshipCharge")
+            ) / 100
+        )
+        * max(Talent(1, 478 = NEARBY OUTLET), 1)
+else:
+    t = cache.DNSM.TotStatSkMAP
+    i = 6
+        / max(
+            5.7
+            - (
+                0.2 * pow(
+                    save.ItemDefinitionsGET[str(save.EquipmentOrder[1][5])].Speed, 1.3
+                )
+                + 0.9 * pow(save.Lv0[9], 0.5) / (pow(save.Lv0[9], 0.5) + 250)
+                + 0.6 * save.Lv0[9] / (save.Lv0[9] + 40)
+            ), 0.57
+        )
+        * max(cache.DNSM.AlchBubbles.worshipACTIVE, 1)
+        * (
+            1
+            + (
+                CardBonus(54 = +{% Charge Rate)
+                + StampBonus("WorshipCharge")
+            ) / 100
+        )
+        * max(Talent(1, 478 = NEARBY OUTLET), 1)
+t[e] = i
+return cache.DNSM.TotStatSkMAP[e]
 ```
 
 **Uses:** `CardBonus`, `StampBonus`, `Talent`  

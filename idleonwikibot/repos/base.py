@@ -40,6 +40,7 @@ from idleonwikibot.core.extract.facts import FACTS_SECTION, Fact
 from idleonwikibot.facts.rules import GameRule, Rules
 from idleonwikibot.models.base import Model
 from idleonwikibot.repos.names import NameSource
+from idleonwikibot.repos.never_shown import NeverShown
 from idleonwikibot.repos.overrides import is_placeholder
 from idleonwikibot.repos.version import Version
 
@@ -142,6 +143,10 @@ class Repository[T: Model](ABC):
     #: the facts pass existed; a repository that is whole without its code facts
     #: says so here, and the facts section is then not one it needs.
     facts_optional: typing.ClassVar[bool] = False
+
+    #: Rows the game ships and never shows a player, each a condition on a
+    #: field with its reason. Such a row is left out of both views.
+    never_shown: typing.ClassVar[tuple[NeverShown, ...]] = ()
 
     def __init_subclass__(cls, **kwargs: Any) -> None:
         """Add the facts section to ``sections`` for a repository that reads a fact.
@@ -318,6 +323,8 @@ class Repository[T: Model](ABC):
         them serves nothing, and several rows sharing the name ``FILLER`` would
         collide with each other.
         """
+        if self._never_shown(value):
+            return
         self._resolve_name(key, value)
         # Both of the skip cases below still append: the ordered view has to hold
         # every row the game shipped, or indexes into it stop lining up.
@@ -336,6 +343,8 @@ class Repository[T: Model](ABC):
 
     def append(self, value: T) -> None:
         """Record a model that has no meaningful key."""
+        if self._never_shown(value):
+            return
         self._items.append(value)
 
     def append_named(self, key: str, value: T) -> None:
@@ -346,8 +355,14 @@ class Repository[T: Model](ABC):
         holds. Without this it would be the same monster, named in the keyed
         export and unnamed in the ordered one.
         """
+        if self._never_shown(value):
+            return
         self._resolve_name(key, value)
         self._items.append(value)
+
+    def _never_shown(self, value: T) -> bool:
+        """Whether a declaration in :attr:`never_shown` leaves this row out."""
+        return any(one.matches(value) for one in self.never_shown)
 
     def _resolve_name(self, key: str, value: T) -> None:
         """Fill in ``display_name`` from the game's own tables, if opted in.
@@ -639,3 +654,8 @@ class Loader:
     def built(self) -> list[Repository[Any]]:
         """Everything built so far, in the order it finished building."""
         return list(self._built.values())
+
+    @property
+    def building(self) -> list[str]:
+        """The repositories being built now, outermost first, by class name."""
+        return list(self._building)

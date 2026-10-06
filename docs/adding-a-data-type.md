@@ -21,6 +21,19 @@ logic rewriter, the archive, the app, the CLI -- runs without you touching it.
 Repositories are **discovered** by walking `repos/`, so nothing is registered by
 hand and adding a file is the whole of adding a data type.
 
+## Or label it in the app
+
+`python -m idleonwikibot app`, then **Label**: every row-shaped section of a
+build, the ones nothing reads first. Open one and each column shows its values,
+a suggested type with the evidence for it, the repositories whose keys its
+values are, and the game's handlers that read it. Name the columns, apply a
+suggestion by its button, mark what nothing settles `asked`, and **Save** writes
+the model, the repository, a test and a change fragment, then runs `ruff`,
+`mypy`, the test and an export of the one repository. An existing repository
+opens from the same page already labelled; a save rewrites only the field lines
+that changed, keeps a hand-written `build()`, and records a rename in
+`renamed.toml`. [app.md](app.md) has the details.
+
 ## Or let the command write the first draft
 
 ```bash
@@ -140,6 +153,10 @@ Points worth knowing:
   automatically (`cost_multiplier` → `costMultiplier`).
 - **`DisplayText`** turns `Quick_Ref_Access` into `Quick Ref Access`. Use plain
   `str` for internal identifiers that should stay as the game wrote them.
+- **`column(n, refers="SpecificItemRepo")`** says the column holds keys of that
+  repository. The export reports every value that is not one; the exported value
+  is unchanged. A column of item ids also needs its repository's entry in
+  `overrides/names/item_routes.toml`.
 
 ### Field types
 
@@ -192,6 +209,10 @@ class JadeEmporiumUpgradeRepo(Repository[JadeEmporiumUpgrade]):
 - `self.version.problem(...)` reports a bad row. Under `--strict` it raises; by
   default it records a warning and carries on, so one malformed row does not block
   a patch-day run.
+- **A row the game never shows** is declared on the repository as a condition on a
+  field, with its reason, and the base class leaves it out of both views:
+  `never_shown = (NeverShown("name", "BRuh", "why no screen reaches it"),)`.
+  Never a list of row indices: the condition holds wherever the row moves.
 
 That is the whole thing. Use it:
 

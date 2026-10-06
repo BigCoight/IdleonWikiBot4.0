@@ -17,7 +17,7 @@
 ```python
 t = e
 a = 0
-while a < len(t = keys(t)):
+while a < len((t = keys(t))):
     s = t[a++]
     i.push(s)
 ```

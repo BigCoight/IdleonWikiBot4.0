@@ -268,30 +268,21 @@ save.OptionsListAccount[round(630 + t)]
 **Inputs:** `t`
 
 ```python
-(
-    temp = cache.DNSM,
-    r = (
-        pow(
-            CustomLists.RandoListo2[14][floor(t)],
-            save.OptionsListAccount[round(630 + t)]
-        )
-        + save.OptionsListAccount[round(630 + t)]
+cache.DNSM.Cglunko_upgCost = (
+    pow(
+        CustomLists.RandoListo2[14][floor(t)],
+        save.OptionsListAccount[round(630 + t)]
     )
-    * (1 / (1 + Holes2("Cglunko_upgBon", 7, 0)
-      / 100)), temp.Cglunko_upgCost = r, t % 2 == 1
-    and (
-        temp = cache.DNSM, r = 5
-        * cache.DNSM.Cglunko_upgCost, temp.Cglunko_upgCost = r
-    ),
-    round(save.OptionsListAccount[604]) < Holes("StudyBolaiaBonuses", 17, 0)
-    and (
-        temp = cache.DNSM, r = 0.85
-        * cache.DNSM.Cglunko_upgCost, temp.Cglunko_upgCost = r
-    ),
-    if cache.DNSM.Cglunko_upgCost < 1000000
+    + save.OptionsListAccount[round(630 + t)]
+)
+    * (1 / (1 + Holes2("Cglunko_upgBon", 7, 0) / 100))
+if t % 2 == 1:
+    cache.DNSM.Cglunko_upgCost = 5 * cache.DNSM.Cglunko_upgCost
+if round(save.OptionsListAccount[604]) < Holes("StudyBolaiaBonuses", 17, 0):
+    cache.DNSM.Cglunko_upgCost = 0.85 * cache.DNSM.Cglunko_upgCost
+return if cache.DNSM.Cglunko_upgCost < 1000000
     then floor(max(1, cache.DNSM.Cglunko_upgCost))
     else cache.DNSM.Cglunko_upgCost
-)
 ```
 
 **Uses:** `Holes`, `Holes2`  

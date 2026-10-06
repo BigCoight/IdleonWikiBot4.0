@@ -55,7 +55,7 @@ class Divinity(Subject):
         columns=[
             col.picture("Style", file="Divinity Style {name}.png", size=57),
             col.amount("Level Requirement", "level_required", id="level"),
-            col.text("Description", "desc", id="text"),
+            col.text("Description", "description", id="text"),
         ],
     )
     offerings = Table(

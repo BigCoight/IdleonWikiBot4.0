@@ -15,14 +15,24 @@
 **Inputs:** `e`, `t` (read, then reused as a counter)
 
 ```python
-ArcUnclaim_value = i = save.ArcUnclaim, if e in i
-    then i = save.ArcUnclaim, t = round(save.ArcUnclaim[e] + t), i[e] = t
-    else save.ArcUnclaim[e] = t
-return if "Blank" in save.InventoryOrder then if e in save.InventoryOrder then save.ItemQuantity[save.InventoryOrder.indexOf(e)] = e else ArcUnclaim_value
-round(save.ItemQuantity[save.InventoryOrder.indexOf(e)]
-  + t) else save.ItemQuantity[save.InventoryOrder.indexOf("Blank")] = e else ArcUnclaim_value
-t, save.ItemMap[save.InventoryOrder.indexOf("Blank")] = e else ArcUnclaim_value
-new StringMap(), save.InventoryOrder[save.InventoryOrder.indexOf("Blank")] = e else ArcUnclaim_value
+if "Blank" in save.InventoryOrder
+    then if e in save.InventoryOrder
+    then (save.ItemQuantity[save.InventoryOrder.indexOf(e)] = round(save.ItemQuantity[save.InventoryOrder.indexOf(e)]
+      + t))
+    else (
+        save.ItemQuantity[save.InventoryOrder.indexOf("Blank")] = t,
+        save.ItemMap[save.InventoryOrder.indexOf("Blank")] = new StringMap(),
+        save.InventoryOrder[save.InventoryOrder.indexOf("Blank")] = e
+    )
+    else (
+        i = save.ArcUnclaim,
+        if e in i
+        then (
+            i = save.ArcUnclaim,
+            t = round(save.ArcUnclaim[e] + t), i[e] = t
+        )
+        else (save.ArcUnclaim[e] = t)
+    )
 ```
 
 **Uses:** `indexOf`  

@@ -24,10 +24,10 @@ def test_a_draft_has_a_column_per_field_with_row_0_beside_it(extracted: Callable
     drafted = new_subject._draft("Divinity", DivinityStyleRepo, Source.for_version(extracted("1.22")))
     assert (drafted.name, drafted.key) == ("style", "name")
     # The key first: it names the row.
-    assert [one.field for one in drafted.columns] == ["name", "desc", "level_required"]
+    assert [one.field for one in drafted.columns] == ["name", "description", "level_required"]
     text = new_subject._subject_module("Divinity", [drafted], "1.22")
     assert "# Row 0: 'Kinesis'" in text
-    assert 'col.text("Desc", "desc")' in text
+    assert 'col.text("Description", "description")' in text
     assert 'col.amount("Level Required", "level_required")' in text
     compile(text, "divinity.py", "exec")
 

@@ -12,6 +12,10 @@ run view. It computes nothing either -- :mod:`app.commands` reads the parser and
 :mod:`app.runner` starts a subprocess, so what the app runs is the command line
 it shows you.
 
+The labelling screen (:mod:`app.labelling_view`) turns a game table into a
+repository: it reads a build's sections, and its save writes the model, the
+repository, a test and the side lists into this checkout.
+
 Binds to localhost only. This is a single-user tool over a developer's own
 archive, not a service anyone else reaches, so there is no authentication and
 no option to bind wider. That was a small claim while the app only read; it is
@@ -34,8 +38,19 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from idleonwikibot import paths
-from idleonwikibot.core.app import build_status, commands, handlers_view, runner, views
+from idleonwikibot.core.app import (
+    build_status,
+    catalogue,
+    commands,
+    coverage_view,
+    find,
+    handlers_view,
+    labelling_view,
+    runner,
+    views,
+)
 from idleonwikibot.core.diff import pictures
+from idleonwikibot.core.export.find_index import INDEX_FILE
 from idleonwikibot.core.extract.images import NotAnImage
 from idleonwikibot.core.store.archive import ARCHIVE_ROOT, Archive, MissingArtefact
 from idleonwikibot.core.store.entry import Artefact
@@ -59,9 +74,17 @@ NAV_SECTION = {
     "rederiving.html": "/changelog",
     "rules.html": "/rules",
     "data.html": "/data",
+    "find.html": "/find",
+    "catalogue.html": "/catalogue",
+    "catalogue_entry.html": "/catalogue",
     "review.html": "/review",
     "commands.html": "/commands",
     "command.html": "/commands",
+    "not_yet_read_tables.html": "/report",
+    "not_yet_read_code.html": "/report",
+    "report.html": "/report",
+    "label.html": "/label",
+    "label_list.html": "/label",
 }
 
 
@@ -97,12 +120,20 @@ class ArchiveServer(ThreadingHTTPServer):
         handler: type[BaseHTTPRequestHandler],
         archive: Archive,
         exported_root: Path = paths.EXPORTED_ROOT,
+        sections_root: Path = paths.SECTIONS_ROOT,
     ) -> None:
         super().__init__(address, handler)
         self.archive = archive
         #: Where the handler page reads from: handlers are re-derived from the
         #: archived bundle, not archived themselves.
         self.exported_root = exported_root
+        #: Where the labelling screen reads a build's sections, which a capture
+        #: does not hold.
+        self.sections_root = sections_root
+
+    @property
+    def roots(self) -> labelling_view.Roots:
+        return labelling_view.Roots(self.sections_root, self.exported_root, self.archive.root)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -132,7 +163,7 @@ class Handler(BaseHTTPRequestHandler):
         query = {k: v[0] for k, v in parse_qs(split.query).items()}
         try:
             self._route(split.path, query)
-        except (KeyError, ValueError, MissingArtefact) as error:
+        except (KeyError, ValueError, FileNotFoundError, MissingArtefact) as error:
             self._send(HTTPStatus.NOT_FOUND, "text/plain; charset=utf-8", str(error).encode("utf-8"))
 
     def _route(self, path: str, query: dict[str, str]) -> None:
@@ -151,6 +182,12 @@ class Handler(BaseHTTPRequestHandler):
             self._rules_page(archive, query.get("version"))
         elif parts[0] == "handlers" and len(parts) == 1:
             self._handlers_page(archive, query.get("version"))
+        elif parts[0] == "report" and len(parts) == 1:
+            self._report_page(archive, query.get("version"))
+        elif parts[0] == "not-yet-read" and len(parts) == 2 and parts[1] in ("tables", "code"):
+            self._not_yet_read_page(
+                archive, parts[1], query.get("version"), query.get("new") == "1"
+            )
         elif parts[0] == "review" and len(parts) == 1:
             self._review_page(archive, query.get("version"))
         elif parts[0] == "data" and len(parts) == 1:
@@ -160,6 +197,16 @@ class Handler(BaseHTTPRequestHandler):
                 query.get("repo"),
                 query.get("section"),
             )
+        elif parts[0] == "find" and len(parts) == 1:
+            self._find_page(archive, query.get("version"), query.get("q", ""))
+        elif parts[0] == "api" and len(parts) == 2 and parts[1] == "find":
+            self._api_find(archive, query.get("version"), query.get("q", ""))
+        elif parts[0] == "api" and len(parts) == 2 and parts[1] == "find-row":
+            self._api_find_row(query.get("version", ""), query.get("repo", ""), query.get("key", ""))
+        elif parts[0] == "catalogue" and len(parts) == 1:
+            self._catalogue_page(query.get("q", ""))
+        elif parts[0] == "catalogue" and len(parts) == 2:
+            self._catalogue_entry(archive, unquote(parts[1]), query.get("version"))
         elif parts[0] == "api" and len(parts) >= 3 and parts[1] == "rules":
             self._api_rules(archive, parts[2])
         elif parts[0] == "api" and len(parts) >= 3 and parts[1] == "handlers":
@@ -170,6 +217,10 @@ class Handler(BaseHTTPRequestHandler):
             self._api_data(archive, parts[2])
         elif parts[0] == "api" and len(parts) == 2 and parts[1] == "running":
             self._api_running()
+        elif parts[0] == "label" and len(parts) == 1:
+            self._label_page(
+                archive, query.get("version"), query.get("section"), query.get("repo")
+            )
         elif parts[0] == "commands" and len(parts) == 1:
             self._commands_page()
         elif parts[0] == "commands":
@@ -278,6 +329,19 @@ class Handler(BaseHTTPRequestHandler):
         )
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
+    def _report_page(self, archive: Archive, version: str | None) -> None:
+        """What the last update of a build found: what broke, what is new, what changed."""
+        page = coverage_view.report_page(archive, self.server.exported_root, version)
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", _html("report.html", page=page))
+
+    def _not_yet_read_page(
+        self, archive: Archive, which: str, version: str | None, new_only: bool
+    ) -> None:
+        """One of the two "Not yet read" lists, optionally only what is new."""
+        page = coverage_view.lists_page(archive, self.server.exported_root, version, new_only)
+        body = _html(f"not_yet_read_{which}.html", page=page)
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+
     def _data_page(
         self,
         archive: Archive,
@@ -301,6 +365,108 @@ class Handler(BaseHTTPRequestHandler):
             reading_section=views.repositories_for_section(archive, label, section),
             versions=views.picker_versions(archive),
         )
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+
+    def _indexed(self, archive: Archive, version: str | None) -> tuple[str, list[str]]:
+        """The build a search means, and the builds that have an index."""
+        exported = self.server.exported_root
+        offered = [
+            entry.label
+            for entry in views.picker_versions(archive)
+            if (exported / entry.label / INDEX_FILE).is_file()
+        ]
+        if version:
+            archive.by_label(version)
+            return version, offered
+        if not offered:
+            raise FileNotFoundError(
+                "No build has a search index yet. "
+                "`python -m idleonwikibot export` writes one."
+            )
+        return offered[0], offered
+
+    def _find_page(self, archive: Archive, version: str | None, query: str) -> None:
+        """Find a value anywhere the game keeps one."""
+        try:
+            label, offered = self._indexed(archive, version)
+            result: find.Result | None = (
+                find.search(self.server.exported_root / label, label, query) if query.strip() else None
+            )
+            problem = ""
+        except FileNotFoundError as error:
+            label, offered, result, problem = version or "", [], None, str(error)
+        body = _html(
+            "find.html",
+            label=label,
+            versions=offered,
+            query=query,
+            result=result,
+            problem=problem,
+            forms=find.FORMS,
+            per_group=find.PER_GROUP,
+        )
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+
+    def _api_find(self, archive: Archive, version: str | None, query: str) -> None:
+        label, _ = self._indexed(archive, version)
+        result = find.search(self.server.exported_root / label, label, query)
+        self._send(HTTPStatus.OK, "application/json", _json(find.as_json(result)))
+
+    def _api_find_row(self, label: str, repo: str, key: str) -> None:
+        """A row a search hit names, flattened, for the hit to open in place."""
+        directory = self.server.exported_root / label
+        if not (directory / "repo" / f"{repo}.json").resolve().is_relative_to(directory.resolve()):
+            raise KeyError(repo)
+        self._send(HTTPStatus.OK, "application/json", _json(find.row_of(directory, repo, key)))
+
+    def _catalogue_page(self, query: str) -> None:
+        body = _html(
+            "catalogue.html",
+            query=query,
+            found=catalogue.search(query),
+            total=len(catalogue.entries()),
+        )
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+
+    def _catalogue_entry(self, archive: Archive, name: str, version: str | None) -> None:
+        entry = catalogue.entries()[name]  # KeyError is the 404
+        exported = self.server.exported_root
+        labels = catalogue.builds(exported)
+        label = version if version in labels else (labels[-1] if labels else "")
+        body = _html(
+            "catalogue_entry.html",
+            entry=entry,
+            label=label,
+            health=catalogue.health(exported, name),
+            reads=catalogue.reading_rules(exported, label, entry) if label else {"rules": [], "handlers": []},
+        )
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+
+    def _label_page(
+        self,
+        archive: Archive,
+        version: str | None,
+        section: str | None,
+        repo: str | None,
+    ) -> None:
+        """The labelling screen on one section or repository, or the list of sections."""
+        label = views.resolve_label(archive, version, Artefact.DATA)
+        versions = views.picker_versions(archive)
+        roots = self.server.roots
+        if not section and not repo:
+            body = _html(
+                "label_list.html",
+                label=label,
+                versions=versions,
+                sections=labelling_view.section_rows(roots, label),
+            )
+        else:
+            body = _html(
+                "label.html",
+                label=label,
+                versions=versions,
+                context=labelling_view.page_context(roots, label, section, repo),
+            )
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
     # ------------------------------------------------------------------
@@ -386,24 +552,46 @@ class Handler(BaseHTTPRequestHandler):
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
     def do_POST(self) -> None:
-        """Run a command. The only POST this app answers.
+        """Run a command, record a review decision, or preview or save labels.
 
-        GET is every other route because the rest of the app reads. This one
-        starts a subprocess, so it is a POST and it is the one place in the
-        server where the request can change something on disk.
+        GET is every other route because the rest of the app reads. These
+        change something on disk -- a subprocess, an override entry, the
+        labelled table's files -- so they are POSTs, and they are the only
+        places in the server a request can.
         """
         split = urlsplit(self.path)
         path = split.path.rstrip("/")
-        if path not in ("/run", "/review/decide"):
+        if path not in ("/run", "/review/decide", "/label/preview", "/label/save"):
             self._send(HTTPStatus.NOT_FOUND, "text/plain; charset=utf-8", b"Not found.")
             return
         length = int(self.headers.get("Content-Length") or 0)
         body = self.rfile.read(length).decode("utf-8")
+        if path.startswith("/label/"):
+            self._label(path, body)
+            return
         values = {k: v[0] for k, v in parse_qs(body, keep_blank_values=True).items()}
         if path == "/review/decide":
             self._decide(values)
             return
         self._run(values)
+
+    def _label(self, path: str, body: str) -> None:
+        """Preview or save the labels a labelling page posted, as JSON.
+
+        A refusal -- labels with problems, a file in the way -- is an answer,
+        not an error: it comes back with every reason, for the page to show.
+        """
+        try:
+            payload = json.loads(body)
+            roots = self.server.roots
+            if path == "/label/preview":
+                answer = labelling_view.preview_payload(roots, payload)
+            else:
+                answer = labelling_view.save_payload(roots, payload)
+        except (KeyError, ValueError) as error:
+            self._send(HTTPStatus.BAD_REQUEST, "text/plain; charset=utf-8", _text(error))
+            return
+        self._send(HTTPStatus.OK, "application/json", _json(answer))
 
     def _decide(self, values: dict[str, str]) -> None:
         """Confirm or reject **one** proposal.

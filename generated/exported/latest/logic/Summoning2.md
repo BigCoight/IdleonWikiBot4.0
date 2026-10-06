@@ -303,55 +303,50 @@ if save.PixelHelperActor[24].ActorEvents_623._GenINFO[146] == 9
 **Inputs:** `t`
 
 ```python
-(
-    if t != -1 then (r = cache.DNSM, e = "OwlBonus" not in r) else e = true, e
-    and (
-        temp = [],
-        r = cache.DNSM.OwlBonus = temp,
-        cache.DNSM.OwlBonus.push(0),
-        cache.DNSM.OwlBonus.push(0),
-        cache.DNSM.OwlBonus.push(0),
-        cache.DNSM.OwlBonus.push(0),
-        cache.DNSM.OwlBonus.push(0),
-        cache.DNSM.OwlBonus.push(0),
-        r = cache.DNSM, temp = 100
+if t != -1:
+    e = cache.DNSM.OwlBonus is not set
+else:
+    e = true
+if e:
+    Thingies_value = 1 + Thingies("LegendPTS_bonus", 26, 0) / 100
+    cache.DNSM.OwlBonus = []
+    cache.DNSM.OwlBonus.push(0)
+    cache.DNSM.OwlBonus.push(0)
+    cache.DNSM.OwlBonus.push(0)
+    cache.DNSM.OwlBonus.push(0)
+    cache.DNSM.OwlBonus.push(0)
+    cache.DNSM.OwlBonus.push(0)
+    cache.DNSM.OwlBonusAll = 100
         * Summoning("OwlMegafeather", 1, 0)
-        + (100 * Summoning("OwlMegafeather", 3, 0)
+          + (100 * Summoning("OwlMegafeather", 3, 0)
           + (100 * Summoning("OwlMegafeather", 5, 0)
           + (100 * Summoning("OwlMegafeather", 7, 0)
-          + (100 * min(1, Summoning("OwlMegafeather", 9, 0)) + 50 * max(0, Summoning("OwlMegafeather", 9, 0) - 1))))), r.OwlBonusAll = temp,
-        cache.DNSM.OwlBonus[0] = 5
-        * (1 + Thingies("LegendPTS_bonus", 26, 0) / 100)
+          + (100 * min(1, Summoning("OwlMegafeather", 9, 0)) + 50 * max(0, Summoning("OwlMegafeather", 9, 0) - 1)))))
+    cache.DNSM.OwlBonus[0] = 5 * Thingies_value
         * (1 + Companions(51 = Santas Little Helper))
         * (1 + cache.DNSM.OwlBonusAll / 100)
-        * max(0, ceil(save.OptionsListAccount[255] / 6)),
-        cache.DNSM.OwlBonus[1] = 10
-        * (1 + Thingies("LegendPTS_bonus", 26, 0) / 100)
+        * max(0, ceil(save.OptionsListAccount[255] / 6))
+    cache.DNSM.OwlBonus[1] = 10 * Thingies_value
         * (1 + Companions(51 = Santas Little Helper))
         * (1 + cache.DNSM.OwlBonusAll / 100)
-        * max(0, ceil((save.OptionsListAccount[255] - 1) / 6)),
-        cache.DNSM.OwlBonus[2] = 2
-        * (1 + Thingies("LegendPTS_bonus", 26, 0) / 100)
+        * max(0, ceil((save.OptionsListAccount[255] - 1) / 6))
+    cache.DNSM.OwlBonus[2] = 2 * Thingies_value
         * (1 + Companions(51 = Santas Little Helper))
         * (1 + cache.DNSM.OwlBonusAll / 100)
-        * max(0, ceil((save.OptionsListAccount[255] - 2) / 6)),
-        cache.DNSM.OwlBonus[3] = 4
-        * (1 + Thingies("LegendPTS_bonus", 26, 0) / 100)
+        * max(0, ceil((save.OptionsListAccount[255] - 2) / 6))
+    cache.DNSM.OwlBonus[3] = 4 * Thingies_value
         * (1 + Companions(51 = Santas Little Helper))
         * (1 + cache.DNSM.OwlBonusAll / 100)
-        * max(0, ceil((save.OptionsListAccount[255] - 3) / 6)),
-        cache.DNSM.OwlBonus[4] = (1 + Thingies("LegendPTS_bonus", 26, 0) / 100)
+        * max(0, ceil((save.OptionsListAccount[255] - 3) / 6))
+    cache.DNSM.OwlBonus[4] = Thingies_value
         * (1 + Companions(51 = Santas Little Helper))
         * (1 + cache.DNSM.OwlBonusAll / 100)
-        * max(0, ceil((save.OptionsListAccount[255] - 4) / 6)),
-        cache.DNSM.OwlBonus[5] = 2
-        * (1 + Thingies("LegendPTS_bonus", 26, 0) / 100)
+        * max(0, ceil((save.OptionsListAccount[255] - 4) / 6))
+    cache.DNSM.OwlBonus[5] = 2 * Thingies_value
         * (1 + Companions(51 = Santas Little Helper))
         * (1 + cache.DNSM.OwlBonusAll / 100)
         * max(0, ceil((save.OptionsListAccount[255] - 5) / 6))
-    ),
-    if t == -1 then 0 else cache.DNSM.OwlBonus[floor(t)]
-)
+return if t == -1 then 0 else cache.DNSM.OwlBonus[floor(t)]
 ```
 
 **Uses:** `Companions`, `Summoning`, `Thingies`, `push`  
@@ -392,17 +387,10 @@ if save.PixelHelperActor[24].ActorEvents_623._GenINFO[146] == 9
 **Inputs:** `t`
 
 ```python
-(
-    save.OptionsListAccount[260] > 0 and randomFloat()
-    * (
-        pow(1.1, save.OptionsListAccount[264 = Orion shiny feathers owned])
-        / max(1, Summoning("OwlFeatherRate", 0, 0) * t)
-    ) < 0.000001
-    and (
-        save.OptionsListAccount[264 = Orion shiny feathers owned] = save.OptionsListAccount[264 = Orion shiny feathers owned]
-          + 1
-    ), 0
-)
+if save.OptionsListAccount[260] > 0
+    and randomFloat() * (pow(1.1, save.OptionsListAccount[264 = Orion shiny feathers owned]) / max(1, Summoning("OwlFeatherRate", 0, 0) * t)) < 0.000001:
+    save.OptionsListAccount[264 = Orion shiny feathers owned] += 1
+return 0
 ```
 
 **Uses:** `Summoning`  
@@ -500,8 +488,15 @@ return max(
 **Inputs:** `t`
 
 ```python
-(
-    temp = (1 + Summoning("WinBonus", 5, 0) / 100)
+StampBonus_value = 1 + (
+    StampBonus("123Ess")
+    + Summoning("VaultUpgBonus", 87, 0)
+) / 100
+StampBonus_value2 = 1 + (
+    StampBonus("456Ess")
+    + Summoning("VaultUpgBonus", 87, 0)
+) / 100
+cache.DNSM.SumAllEss = (1 + Summoning("WinBonus", 5, 0) / 100)
     * (1 + Holes("LampBonuses", 2, 2) / 100)
     * (1 + Holes("GambitBonuses", 5, 0) / 100)
     * pow(1.4, save.GemItemsPurchased[137])
@@ -531,162 +526,136 @@ return max(
             * AchieveStatus(374 = This is Summoning!)
         ) / 100
     )
-    * (1 + Summoning("VotingBonusz", 28, 0) / 100),
-    cache.DNSM.SumAllEss = temp,
-    if Summoning("SummRockUnlocked", t, 0) == 0 then 0 else if t == 0 then 10
-    * cache.DNSM.SumAllEss
-    * (
-        1
-        + Summoning("SummUpgBonus", 65, 0)
-        * save.Lv0[18] / 100
-    )
-    * (
-        1
-        + Summoning("SummVictories", 0, 0)
-        * Summoning("SummUpgBonus", 0, 0) / 100
-    )
-    * (
-        1
-        + (
-            cache.DNSM.AlchVials["6WhiteEss"]
-            + ArbitraryCode("StatueBonusGiven27")
-            + ArcadeBonus(34 = +{% W Ess gain)
-            + Summoning("VaultUpgBonus", 83, 0)
-        ) / 100
-    )
-    * (1 + StampBonus("WhiteEss") / 100) else if t == 1 then 10
-    * cache.DNSM.SumAllEss
-    * (
-        1
-        + Summoning("SummUpgBonus", 66, 0)
-        * save.Lv0[18] / 100
-    )
-    * (1 + cache.DNSM.AlchBubbles.A7AllCharz / 100)
-    * (
-        1
-        + Summoning("SummVictories", 1, 0)
-        * Summoning("SummUpgBonus", 11, 0) / 100
-    )
-    * (1 + Summoning("SummUpgBonus", 4, 0) / 100)
-    * (
-        1
-        + (
-            StampBonus("123Ess")
-            + Summoning("VaultUpgBonus", 87, 0)
-        ) / 100
-    ) else if t == 2 then 10
-    * cache.DNSM.SumAllEss
-    * (
-        1
-        + Summoning("SummUpgBonus", 67, 0)
-        * save.Lv0[18] / 100
-    )
-    * (1 + cache.DNSM.AlchBubbles.Y7 / 100)
-    * (
-        1
-        + Summoning("SummVictories", 2, 0)
-        * Summoning("SummUpgBonus", 18, 0) / 100
-    )
-    * (1 + Summoning("SummUpgBonus", 13, 0) / 100)
-    * (
-        1
-        + (
-            StampBonus("123Ess")
-            + Summoning("VaultUpgBonus", 87, 0)
-        ) / 100
-    ) else if t == 3 then 10
-    * cache.DNSM.SumAllEss
-    * (
-        1
-        + Summoning("SummUpgBonus", 30, 0)
-        * save.Lv0[18] / 100
-    )
-    * (
-        1
-        + Summoning("SummVictories", 3, 0)
-        * Summoning("SummUpgBonus", 27, 0) / 100
-    )
-    * (1 + Summoning("SummUpgBonus", 23, 0) / 100)
-    * (
-        1
-        + (
-            StampBonus("123Ess")
-            + Summoning("VaultUpgBonus", 87, 0)
-        ) / 100
-    ) else if t == 4 then 10
-    * cache.DNSM.SumAllEss
-    * (
-        1
-        + Summoning("SummUpgBonus", 40, 0)
-        * save.Lv0[18] / 100
-    )
-    * (1 + cache.DNSM.AlchBubbles.M8AllCharz / 100)
-    * (
-        1
-        + Summoning("SummVictories", 4, 0)
-        * Summoning("SummUpgBonus", 38, 0) / 100
-    )
-    * (1 + Summoning("SummUpgBonus", 33, 0) / 100)
-    * (
-        1
-        + (
-            StampBonus("456Ess")
-            + Summoning("VaultUpgBonus", 87, 0)
-        ) / 100
-    ) else if t == 5 then 10
-    * cache.DNSM.SumAllEss
-    * (
-        1
-        + Summoning("SummUpgBonus", 52, 0)
-        * save.Lv0[18] / 100
-    )
-    * (1 + cache.DNSM.AlchBubbles.W9AllCharz / 100)
-    * (
-        1
-        + Summoning("SummVictories", 5, 0)
-        * Summoning("SummUpgBonus", 46, 0) / 100
-    )
-    * (1 + Summoning("SummUpgBonus", 44, 0) / 100)
-    * (
-        1
-        + (
-            StampBonus("456Ess")
-            + Summoning("VaultUpgBonus", 87, 0)
-        ) / 100
-    ) else if t == 6 then 10
-    * cache.DNSM.SumAllEss
-    * (
-        1
-        + Summoning("SummUpgBonus", 58, 0)
-        * save.Lv0[18] / 100
-    )
-    * (
-        1
-        + Summoning("SummVictories", 6, 0)
-        * Summoning("SummUpgBonus", 54, 0) / 100
-    )
-    * (1 + Summoning("SummUpgBonus", 53, 0) / 100)
-    * (
-        1
-        + (
-            StampBonus("456Ess")
-            + Summoning("VaultUpgBonus", 87, 0)
-        ) / 100
-    ) else if t == 7
-    and Spelunk("DoWeHaveLoreN1", 4, 0) == 1 then 10
-    * cache.DNSM.SumAllEss
-    * (
-        1
-        + Summoning("SummUpgBonus", 80, 0)
-        * save.Lv0[18] / 100
-    )
-    * (
-        1
-        + Summoning("SummVictories", 7, 0)
-        * Summoning("SummUpgBonus", 73, 0) / 100
-    )
-    * (1 + Summoning("VaultUpgBonus", 87, 0) / 100) else 0
-)
+    * (1 + Summoning("VotingBonusz", 28, 0) / 100)
+if Summoning("SummRockUnlocked", t, 0) == 0:
+    return 0
+elif t == 0:
+    return 10
+        * cache.DNSM.SumAllEss
+        * (
+            1
+            + Summoning("SummUpgBonus", 65, 0)
+            * save.Lv0[18] / 100
+        )
+        * (
+            1
+            + Summoning("SummVictories", 0, 0)
+            * Summoning("SummUpgBonus", 0, 0) / 100
+        )
+        * (
+            1
+            + (
+                cache.DNSM.AlchVials["6WhiteEss"]
+                + ArbitraryCode("StatueBonusGiven27")
+                + ArcadeBonus(34 = +{% W Ess gain)
+                + Summoning("VaultUpgBonus", 83, 0)
+            ) / 100
+        )
+        * (1 + StampBonus("WhiteEss") / 100)
+elif t == 1:
+    return 10
+        * cache.DNSM.SumAllEss
+        * (
+            1
+            + Summoning("SummUpgBonus", 66, 0)
+            * save.Lv0[18] / 100
+        )
+        * (1 + cache.DNSM.AlchBubbles.A7AllCharz / 100)
+        * (
+            1
+            + Summoning("SummVictories", 1, 0)
+            * Summoning("SummUpgBonus", 11, 0) / 100
+        )
+        * (1 + Summoning("SummUpgBonus", 4, 0) / 100) * StampBonus_value
+elif t == 2:
+    return 10
+        * cache.DNSM.SumAllEss
+        * (
+            1
+            + Summoning("SummUpgBonus", 67, 0)
+            * save.Lv0[18] / 100
+        )
+        * (1 + cache.DNSM.AlchBubbles.Y7 / 100)
+        * (
+            1
+            + Summoning("SummVictories", 2, 0)
+            * Summoning("SummUpgBonus", 18, 0) / 100
+        )
+        * (1 + Summoning("SummUpgBonus", 13, 0) / 100) * StampBonus_value
+elif t == 3:
+    return 10
+        * cache.DNSM.SumAllEss
+        * (
+            1
+            + Summoning("SummUpgBonus", 30, 0)
+            * save.Lv0[18] / 100
+        )
+        * (
+            1
+            + Summoning("SummVictories", 3, 0)
+            * Summoning("SummUpgBonus", 27, 0) / 100
+        )
+        * (1 + Summoning("SummUpgBonus", 23, 0) / 100) * StampBonus_value
+elif t == 4:
+    return 10
+        * cache.DNSM.SumAllEss
+        * (
+            1
+            + Summoning("SummUpgBonus", 40, 0)
+            * save.Lv0[18] / 100
+        )
+        * (1 + cache.DNSM.AlchBubbles.M8AllCharz / 100)
+        * (
+            1
+            + Summoning("SummVictories", 4, 0)
+            * Summoning("SummUpgBonus", 38, 0) / 100
+        )
+        * (1 + Summoning("SummUpgBonus", 33, 0) / 100) * StampBonus_value2
+elif t == 5:
+    return 10
+        * cache.DNSM.SumAllEss
+        * (
+            1
+            + Summoning("SummUpgBonus", 52, 0)
+            * save.Lv0[18] / 100
+        )
+        * (1 + cache.DNSM.AlchBubbles.W9AllCharz / 100)
+        * (
+            1
+            + Summoning("SummVictories", 5, 0)
+            * Summoning("SummUpgBonus", 46, 0) / 100
+        )
+        * (1 + Summoning("SummUpgBonus", 44, 0) / 100) * StampBonus_value2
+elif t == 6:
+    return 10
+        * cache.DNSM.SumAllEss
+        * (
+            1
+            + Summoning("SummUpgBonus", 58, 0)
+            * save.Lv0[18] / 100
+        )
+        * (
+            1
+            + Summoning("SummVictories", 6, 0)
+            * Summoning("SummUpgBonus", 54, 0) / 100
+        )
+        * (1 + Summoning("SummUpgBonus", 53, 0) / 100) * StampBonus_value2
+elif t == 7 and Spelunk("DoWeHaveLoreN1", 4, 0) == 1:
+    return 10
+        * cache.DNSM.SumAllEss
+        * (
+            1
+            + Summoning("SummUpgBonus", 80, 0)
+            * save.Lv0[18] / 100
+        )
+        * (
+            1
+            + Summoning("SummVictories", 7, 0)
+            * Summoning("SummUpgBonus", 73, 0) / 100
+        )
+        * (1 + Summoning("VaultUpgBonus", 87, 0) / 100)
+else:
+    return 0
 ```
 
 **Uses:** `AchieveStatus`, `ArbitraryCode`, `ArcadeBonus`, `GamingStatType`, `Holes`, `Holes2`, `MealBonus`, `Ninja`, `RiftStuff`, `Sailing`, `Spelunk`, `StampBonus`, `Summoning`  
@@ -736,12 +705,12 @@ if randomFloat() < 0.07
 ```python
 if "GemShop" == getCurrentSceneName() then 0 else if t == 1
     then if save.PixelHelperActor[25].ActorEvents_670._GenINFO[36] == 1
-    or save.PixelHelperActor[3].ActorEvents_201._GenINFO[58] < CustomLists.NinjaInfo[38][round(2
+    or save.PixelHelperActor[3].ActorEvents_201._GenINFO[58] < CustomLists.NinjaInfo[38 = VotingBonusz][round(2
       + 3 * max(1, save.PixelHelperActor[25].ActorEvents_670._GenINFO[36]))]
-    then CustomLists.NinjaInfo[38][round(1 + 3 * t)]
+    then CustomLists.NinjaInfo[38 = VotingBonusz][round(1 + 3 * t)]
     * Summoning("VotingBonuszMulti", 0, 0) else 0
     else if t == save.PixelHelperActor[25].ActorEvents_670._GenINFO[36]
-    then CustomLists.NinjaInfo[38][round(1 + 3 * t)]
+    then CustomLists.NinjaInfo[38 = VotingBonusz][round(1 + 3 * t)]
     * Summoning("VotingBonuszMulti", 0, 0) else 0
 ```
 

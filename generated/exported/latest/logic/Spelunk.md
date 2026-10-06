@@ -646,7 +646,8 @@ floor(min(3, 1 + (randomFloat()
 ```python
 cache.DNSM.SpelunkyDN = 0
 e = save.PlayerDATABASE
-o = len(s = keys(e))
+s = keys(e)
+o = len(s)
 i = 0
 while i < o:
     temp = s[i++]

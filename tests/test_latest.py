@@ -48,6 +48,24 @@ def test_the_pictures_are_left_out(tmp_path: Path) -> None:
     assert not (tmp_path / LATEST / "images").exists()
 
 
+
+def test_the_handler_export_is_left_out(tmp_path: Path) -> None:
+    # 17.6 MB on 1.22 that the archived bundle rebuilds; gitignored inside
+    # `latest/`. The rules beside it are mirrored.
+    _capture(
+        tmp_path,
+        "1.22",
+        {
+            "logic/_rules.json": "{}",
+            "logic/_handlers.json": "{}",
+            "logic/handlers/README.md": "x",
+        },
+    )
+    assert refresh(tmp_path, "1.22") == 1
+    assert (tmp_path / LATEST / "logic/_rules.json").exists()
+    assert not (tmp_path / LATEST / "logic/_handlers.json").exists()
+    assert not (tmp_path / LATEST / "logic/handlers").exists()
+
 def test_it_is_a_copy_and_not_a_link(tmp_path: Path) -> None:
     # A junction into `archive/` was followed by `git worktree remove --force`
     # on 2026-08-28 and took seven captures with it. Nothing here links.

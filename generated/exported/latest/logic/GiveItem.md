@@ -23,31 +23,28 @@ if "Experience" == e.substring(0, 10):
         * ArbitraryCode("QuestEXP")
     )
 else:
-    Engine.engine.gameAttributes.dummyDamageDealt = t
+    save.dummyDamageDealt = t
     if not ("SmithingRecipes" not in save.dummyDisplayPopup
         and "TalentBook" not in save.dummyDisplayPopup):
-        Engine.engine.gameAttributes.dummyDamageDealt = 1
-    i = Engine.engine
-    i.gameAttributes.dummyDisplayPopup = str(save.ItemDefinitionsGET[e].displayName)
+        save.dummyDamageDealt = 1
+    save.dummyDisplayPopup = str(save.ItemDefinitionsGET[e].displayName)
     if "YESputInChest8910nocap" != save.DummyText2:
         createRecycledActor(
             getActorType(34), 8, 457, 0
         )
     if "COIN" == e:
-        i = Engine.engine
-        i.gameAttributes.Money = save.Money + t
+        save.Money += t
     elif "Obol" == e.substring(0, 4):
-        Engine.engine.gameAttributes.dummyDamageDealt = 1
+        save.dummyDamageDealt = 1
         if "aObolCircle" == save.ItemDefinitionsGET[e].typeGen:
-            Engine.engine.gameAttributes.DummyNumber2 = 0
+            save.DummyNumber2 = 0
         elif "aObolSquare" == save.ItemDefinitionsGET[e].typeGen:
-            Engine.engine.gameAttributes.DummyNumber2 = 1
+            save.DummyNumber2 = 1
         elif "aObolHexagon" == save.ItemDefinitionsGET[e].typeGen:
-            Engine.engine.gameAttributes.DummyNumber2 = 2
+            save.DummyNumber2 = 2
         else:
-            Engine.engine.gameAttributes.DummyNumber2 = 3
-        i = Engine.engine
-        i.gameAttributes.dummyDisplayPopup = str(save.ItemDefinitionsGET[e].displayName)
+            save.DummyNumber2 = 3
+        save.dummyDisplayPopup = str(save.ItemDefinitionsGET[e].displayName)
         for index in range(floor(4 * save.ObolInventorySlotsOwned[floor(save.DummyNumber2)])):
             if "Blank" == save.ObolInventoryOrder[floor(save.DummyNumber2)][index]:
                 save.ObolInventoryOrder[floor(save.DummyNumber2)][index] = e
@@ -210,7 +207,7 @@ return "ok"
 ```
 
 **Uses:** `ArbitraryCode`, `MaxCapacity`, `charAt`, `giveEXP`, `substring`  
-**Reads:** `ChestMap`, `ChestOrder`, `ChestQuantity`, `ChestSlotsOwned`, `CustomLists`, `DummyNumber2`, `DummyNumbersStatManager`, `DummyText2`, `InventoryOrder`, `InventorySlotsOwned`, `ItemDefinitionsGET`, `ItemMap`, `ItemQuantity`, `MenuType2`, `Money`, `ObolInventoryMap`, `ObolInventoryOrder`, `ObolInventorySlotsOwned`, `PixelHelperActor`, `dummyDisplayPopup`  
+**Reads:** `ChestMap`, `ChestOrder`, `ChestQuantity`, `ChestSlotsOwned`, `CustomLists`, `DummyNumber2`, `DummyNumbersStatManager`, `DummyText2`, `InventoryOrder`, `InventorySlotsOwned`, `ItemDefinitionsGET`, `ItemMap`, `ItemQuantity`, `MenuType2`, `Money`, `ObolInventoryMap`, `ObolInventoryOrder`, `ObolInventorySlotsOwned`, `PixelHelperActor`, `dummyDamageDealt`, `dummyDisplayPopup`  
 
 **Follows on to:** [QuestEXP](ArbitraryCode.md#questexp)
 

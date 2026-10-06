@@ -267,6 +267,9 @@ x3 = "mapY"
 x4 = "circleShaped"
 x5 = "path"
 
+[fields.DivinityStyleRepo]
+desc = "description"
+
 [fields.DungeonJobRepo]
 x1 = "unreadColumn2"
 

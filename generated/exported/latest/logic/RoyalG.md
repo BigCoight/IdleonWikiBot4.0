@@ -610,16 +610,16 @@ floor(min(999, 80 + Thingies("OrbletMarketBonus", 8, 0)
 
 ```python
 if save.RoyalG[3][2] == t:
-    RoyalG_value = 1 + max(1, RoyalG("TotalStatz", 4, 0) - 6)
+    RoyalG_value = max(1, RoyalG("TotalStatz", 4, 0) - 6)
         / (40 + max(1, RoyalG("TotalStatz", 4, 0) - 6))
     if t == 0:
-        return RoyalG_value * 10
+        return 1 + RoyalG_value * 10
     elif t == 1:
-        return RoyalG_value * 2
+        return 1 + RoyalG_value * 2
     elif t == 2:
-        return RoyalG_value
+        return 1 + RoyalG_value
     elif t == 3:
-        return RoyalG_value * 4
+        return 1 + RoyalG_value * 4
     else:
         return 1
 else:

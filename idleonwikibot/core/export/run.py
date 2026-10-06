@@ -18,7 +18,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot.core.export.find_index import build_index
 from idleonwikibot.core.export.json_export import export_repository
+from idleonwikibot.core.export.references import check_references
 from idleonwikibot.core.export.ts_export import export_typescript
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.registry import all_repositories, by_name
@@ -35,13 +37,19 @@ class RepoExport:
 
 
 #: The folders of a version's directory that an export writes, and so the ones a
-#: full export replaces; it writes :data:`SOURCES` beside them. `changelog/`,
+#: full export replaces; it writes :data:`SOURCES` and :data:`PROBLEMS` beside
+#: them. `changelog/`,
 #: `logic/`, `new/`, `wiki/`, `wikitext/` and `images/` beside them are written
 #: by other commands and are left alone.
 REPLACED = ("repo", "list", "ts")
 
 #: The file beside those folders saying where each repository's rows come from.
 SOURCES = "sources.json"
+
+#: The file beside those folders holding each repository's problems, by name.
+#: Written on every full export, empty included, so a build with none says so
+#: rather than looking like one exported before the file existed.
+PROBLEMS = "problems.json"
 
 #: Called with how many repositories are done, how many there are, and the name
 #: of the one just finished.
@@ -63,6 +71,9 @@ class ExportSummary:
     #: export records these; any other raises.
     failed: dict[str, str] = field(default_factory=dict)
     files: int = 0
+    #: What the search index took in (:func:`find_index.build_index`); empty
+    #: for an export of one repository, which leaves the index as it was.
+    index: dict[str, Any] = field(default_factory=dict)
 
     @property
     def rows(self) -> int:
@@ -130,11 +141,23 @@ def export_all(
             done = len(summary.built) + len(summary.absent) + len(summary.failed)
             progress(done, total, repo_class.__name__)
 
+    check_references(built)
     if typescript:
         summary.files += len(export_typescript(built, root))
     _write_sources(root, [type(repo) for repo in built], merge=only is not None)
     summary.files += 1
+    if only is None:
+        _write_problems(root, version)
+        summary.index = build_index(version.version, version.directory, root)
+        summary.files += 2
     return summary
+
+
+def _write_problems(root: Path, version: Version) -> None:
+    """Write ``problems.json``: each repository's recorded problems, by name."""
+    text = json.dumps(version.problems_by_repository(), indent=1, ensure_ascii=False)
+    root.mkdir(parents=True, exist_ok=True)
+    (root / PROBLEMS).write_text(f"{text}\n", encoding="utf-8")
 
 
 def _write_sources(root: Path, classes: list[type[Repository[Any]]], merge: bool) -> None:

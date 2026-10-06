@@ -107,14 +107,14 @@ if JellyOperation("UpgradeQTY", 10, 0) >= 1 then 1 else 0
 **Inputs:** `t`
 
 ```python
-Research_entry = floor(CustomLists.Research[44][floor(t)])
+JellyUpgradeOrder_entry = floor(CustomLists.Research[44 = JellyUpgradeOrder][floor(t)])
 return if (
-    save.Research[17][floor(CustomLists.Research[44][floor(max(0, round(t - 1)))])] >= 1 or t == 0
+    save.Research[17][floor(CustomLists.Research[44 = JellyUpgradeOrder][floor(max(0, round(t - 1)))])] >= 1 or t == 0
 )
     and save.Research[7][11] >= JellyOperation("UpgCost", t, 0)
     and (
-        save.Research[17][Research_entry] < CustomLists.JellyUPG[Research_entry][1]
-        or CustomLists.JellyUPG[Research_entry][1] > 998
+        save.Research[17][JellyUpgradeOrder_entry] < CustomLists.JellyUPG[JellyUpgradeOrder_entry][1]
+        or CustomLists.JellyUPG[JellyUpgradeOrder_entry][1] > 998
     ) then 1 else 0
 ```
 
@@ -386,7 +386,7 @@ JellyOperation("UpgradeQTY", 35, 0)
 
 ```python
 if save.Research[7][9] > t or i == 99
-    then CustomLists.Research[47][floor(t)] else 0
+    then CustomLists.Research[47 = RoG_BonusQTY][floor(t)] else 0
 ```
 
 **Reads:** `CustomLists`, `Research`  
@@ -433,13 +433,13 @@ i = cache.DNSM
 if cache.DNSM.JellySlotz is not set:
     s = []
     cache.DNSM.JellySlotz = s
-    for s in range(len(CustomLists.Research[50])):
+    for s in range(len(CustomLists.Research[50 = SlotUnlocked])):
         cache.DNSM.JellyDN1 = s
         if s in save.Research[18]:
-            for index in range(floor(str(CustomLists.Research[50][floor(cache.DNSM.JellyDN1)]).split(",")[2])):
+            for index in range(floor(str(CustomLists.Research[50 = SlotUnlocked][floor(cache.DNSM.JellyDN1)]).split(",")[2])):
                 cache.DNSM.JellyDN2 = index
-                for index2 in range(floor(str(CustomLists.Research[50][floor(cache.DNSM.JellyDN1)]).split(",")[1])):
-                    cache.DNSM.JellySlotz.push(round(str(CustomLists.Research[50][floor(cache.DNSM.JellyDN1)]).split(",")[0]
+                for index2 in range(floor(str(CustomLists.Research[50 = SlotUnlocked][floor(cache.DNSM.JellyDN1)]).split(",")[1])):
+                    cache.DNSM.JellySlotz.push(round(str(CustomLists.Research[50 = SlotUnlocked][floor(cache.DNSM.JellyDN1)]).split(",")[0]
                       + index2 + 18 * cache.DNSM.JellyDN2))
     cache.DNSM.JellySlotz.push(77)
     cache.DNSM.JellySlotz.push(95)
@@ -534,18 +534,18 @@ if t < 3 then 0 else if t < 7 then 1 else 2
 **Inputs:** `t`
 
 ```python
-Research_entry = floor(CustomLists.Research[44][floor(t)])
+JellyUpgradeOrder_entry = floor(CustomLists.Research[44 = JellyUpgradeOrder][floor(t)])
 cache.DNSM.JellzUpgCostDN = 1
-if CustomLists.JellyUPG[Research_entry][4] != 0:
-    cache.DNSM.JellzUpgCostDN = CustomLists.JellyUPG[Research_entry][4]
+if CustomLists.JellyUPG[JellyUpgradeOrder_entry][4] != 0:
+    cache.DNSM.JellzUpgCostDN = CustomLists.JellyUPG[JellyUpgradeOrder_entry][4]
 return if t == 0 then 0 else max(0.1, cache.DNSM.JellzUpgCostDN)
   * (1 + t / 7) * (6 + 5 * t + pow(max(0, t), 2))
   * pow(1.4 + max(0, t - 3) / 30, max(0, t - 4))
   * pow(1.3, max(0, t - 20))
     * (1 / (1 + JellyOperation("UpgradeQTY", 34, 0) / 100))
     * pow(
-        CustomLists.JellyUPG[Research_entry][2],
-        save.Research[17][Research_entry]
+        CustomLists.JellyUPG[JellyUpgradeOrder_entry][2],
+        save.Research[17][JellyUpgradeOrder_entry]
     )
 ```
 

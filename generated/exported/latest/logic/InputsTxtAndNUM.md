@@ -20,7 +20,7 @@
 cache.DNSM.InputTXTreturn = 0
 e = 0
 while e < 100:
-    if not (t >= 100 * (i = e++ + 1) * pow(1.21, i)):
+    if not (t >= 100 * ((i = e++) + 1) * pow(1.21, i)):
         cache.DNSM.InputTXTreturn = 100 * (i + 1) * pow(1.21, i)
         break
 ```
@@ -37,7 +37,7 @@ while e < 100:
 cache.DNSM.InputTXTreturn = 0
 e = 0
 while e < 100:
-    if not (t >= 100 * (i = e++ + 1) * pow(1.21, i)):
+    if not (t >= 100 * ((i = e++) + 1) * pow(1.21, i)):
         cache.DNSM.InputTXTreturn = 100 * i * pow(1.21, i - 1)
         break
 ```

@@ -41,10 +41,10 @@
 **Inputs:** `t`
 
 ```python
-(
-    save.Holes[11][27] = save.Holes[11][27]
-    + t * Holes("XtraMushKillz", 0, 0), save.Holes[11][28] = save.Holes[11][28]
-    + t * Holes("XtraMushKillz", 0, 0)
+save.Holes[11][27] += t * Holes("XtraMushKillz", 0, 0)
+return (
+    save.Holes[11][28] = save.Holes[11][28] + t
+    * Holes("XtraMushKillz", 0, 0)
 )
 ```
 
@@ -56,7 +56,8 @@
 **Inputs:** `t`
 
 ```python
-save.Holes[11][63] = save.Holes[11][63] + t
+save.Holes[11][63] += t
+return save.Holes[11][63]
 ```
 
 **Reads:** `Holes`  
