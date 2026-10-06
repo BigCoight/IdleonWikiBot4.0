@@ -1039,6 +1039,8 @@ local function notedValue(spec, row)
     local note = notes.get(spec.table or current.name, key)
     local value = note and note[spec.note]
     if value == nil or value == '' then return nil end
+    -- A note that is a template call takes the declaration's further arguments.
+    if spec.args then value = value:gsub('}}$', function() return spec.args .. '}}' end) end
     -- Written into a format where the declaration gives one: {} stands for it.
     if spec.format then return (spec.format:gsub('{}', function() return value end)) end
     return value
@@ -1409,21 +1411,12 @@ local function drawBoard(frame, name, declared)
         caption = (caption and caption ~= '') and caption or declared.caption })
 end
 
---- {{#invoke:GameTable|table|<Subject>|<table>}}: a table a subject declares
---- on its data page. Options: caption=, style= (table, upgrade or numbers),
---- collapsed=yes, level=no, columns= (column ids, comma-separated: those
---- columns, in that order), and <field>=<value> to keep only the rows whose
---- field holds that value (world=3).
-function p.table(frame)
-    local args = frame.args
-    local subject, name = mw.text.trim(args[1] or ''), mw.text.trim(args[2] or '')
-    local data = mw.loadJsonData('Module:' .. subject .. '/data.json')
-    local declared = data._tables and data._tables[name]
-    if not declared then
-        return '<strong class="error">Module:GameTable: Module:' .. mw.text.nowiki(subject) ..
-            '/data.json declares no table ' .. mw.text.nowiki(name) .. '</strong>'
+-- A declared table drawn from the rows the call keeps; `only` keeps those whose
+-- field `only.field` holds `only.value` too (one tab or section of the table).
+local function drawDeclared(frame, args, name, declared, only)
+    local function keep(row, filters)
+        return kept_row(row, args, declared.range, filters) and (not only or row[only.field] == only.value)
     end
-    if declared.board then return drawBoard(frame, name, declared) end
     local wanted
     if args.columns and args.columns ~= '' then
         wanted = {}
@@ -1481,7 +1474,7 @@ function p.table(frame)
     end
     local last
     for _, row in ipairs(declared.rows) do
-        if kept_row(row, args, declared.range, filters) then
+        if keep(row, filters) then
             if group and row[group.field] ~= last then
                 local head = groupHead(group, row, columns)
                 if head then rows[#rows + 1] = { raw = head } end
@@ -1518,7 +1511,7 @@ function p.table(frame)
     -- The first row drawn fills a heading's {field}, as it does a caption's.
     local first
     for _, row in ipairs(declared.rows) do
-        if kept_row(row, args, declared.range, filters) then first = row break end
+        if keep(row, filters) then first = row break end
     end
     for _, column in ipairs(columns) do
         if type(column.head) == 'string' and column.head:find('{', 1, true) then
@@ -1574,6 +1567,72 @@ function p.table(frame)
         drawn = p.pageInput({ name = input.name, label = input.label, min = input.least, max = input.most }) .. drawn
     end
     return drawn
+end
+
+-- A field's value in a line written once per tab or section: {value} is the
+-- value, {field} any field of the first row with it.
+local function filledLine(text, row, field)
+    return (tostring(text):gsub('{([%w_]+)}', function(name)
+        local value = name == 'value' and row[field] or row[name]
+        return value == nil and '' or tostring(value)
+    end))
+end
+
+--- {{#invoke:GameTable|table|<Subject>|<table>}}: a table a subject declares
+--- on its data page. Options: caption=, style= (table, upgrade or numbers),
+--- collapsed=yes, level=no, columns= (column ids, comma-separated: those
+--- columns, in that order), and <field>=<value> to keep only the rows whose
+--- field holds that value (world=3). A table split by a field (tabs, sections)
+--- is one table per value, in the rows' order: tabs in a tabber, titled;
+--- sections each under a heading, with an intro line left out where its
+--- fields are empty.
+function p.table(frame)
+    local args = frame.args
+    local subject, name = mw.text.trim(args[1] or ''), mw.text.trim(args[2] or '')
+    local data = mw.loadJsonData('Module:' .. subject .. '/data.json')
+    local declared = data._tables and data._tables[name]
+    if not declared then
+        return '<strong class="error">Module:GameTable: Module:' .. mw.text.nowiki(subject) ..
+            '/data.json declares no table ' .. mw.text.nowiki(name) .. '</strong>'
+    end
+    if declared.board then return drawBoard(frame, name, declared) end
+    local split = declared.tabs or declared.sections
+    if not split then return drawDeclared(frame, args, name, declared) end
+    local filters = {}
+    for _, field in ipairs(declared.filters or {}) do filters[field] = true end
+    local firsts, seen = {}, {}
+    for _, row in ipairs(declared.rows) do
+        local value = row[split.field]
+        if value ~= nil and not seen[tostring(value)] and kept_row(row, args, declared.range, filters) then
+            seen[tostring(value)] = true
+            firsts[#firsts + 1] = row
+        end
+    end
+    local out = {}
+    for _, first in ipairs(firsts) do
+        local drawn = drawDeclared(frame, args, name, declared, { field = split.field, value = first[split.field] })
+        if declared.tabs then
+            out[#out + 1] = filledLine(split.title or '{value}', first, split.field) .. '=' .. drawn
+        else
+            local marks = string.rep('=', split.level or 2)
+            local lines = { marks .. filledLine(split.heading or '{value}', first, split.field) .. marks }
+            if split.intro then
+                local fields, empty = 0, 0
+                for field in split.intro:gmatch('{([%w_]+)}') do
+                    fields = fields + 1
+                    local value = field == 'value' and first[split.field] or first[field]
+                    if value == nil or value == '' then empty = empty + 1 end
+                end
+                if fields == 0 or empty < fields then
+                    lines[#lines + 1] = filledLine(split.intro, first, split.field)
+                end
+            end
+            lines[#lines + 1] = drawn
+            out[#out + 1] = table.concat(lines, '\n')
+        end
+    end
+    if declared.tabs then return frame:extensionTag('tabber', table.concat(out, '\n|-|\n')) end
+    return table.concat(out, '\n\n')
 end
 
 return p

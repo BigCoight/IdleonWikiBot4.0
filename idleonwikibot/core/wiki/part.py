@@ -243,7 +243,9 @@ class Noted:
     ``format`` writes the argument into words, ``{}`` standing for it
     (``"{} Spice.png"``); ``page`` reads another subject's notes page, written
     with ``template`` where it is a note template laid out as TableNote is
-    (``SailingNote``); ``row`` names the note's row outright (``after``)."""
+    (``SailingNote``); ``row`` names the note's row outright (``after``);
+    ``args`` are further arguments for a note that is a template call
+    (``"|32|Cooking#Meals"`` sizes a meal's ``{{Icons}}`` and links it)."""
 
     arg: str
     table: str | None = None
@@ -252,6 +254,7 @@ class Noted:
     page: str | None = None
     template: str | None = None
     row: str | None = None
+    args: str | None = None
 
 
 Reader = Callable[[Any, str], Any]
@@ -289,7 +292,8 @@ def _declared(one: Any, read: Reader, rows: Sequence[Any]) -> Any:
     if isinstance(one, Field):
         return {"field": one.name}
     if isinstance(one, Noted):
-        return {"note": one.arg} | {name: getattr(one, name) for name in ("table", "key", "format", "page", "template", "row")
+        return {"note": one.arg} | {name: getattr(one, name) for name in ("table", "key", "format", "page", "template", "row",
+                                                                   "args")
                                      if getattr(one, name)}
     if isinstance(one, Mapping):
         return {str(key): _declared(each, read, rows) for key, each in one.items()}

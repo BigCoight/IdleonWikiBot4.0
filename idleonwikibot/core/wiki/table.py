@@ -33,6 +33,27 @@ class Group:
 
 
 @dataclass(frozen=True, slots=True)
+class Tabs:
+    """One table per value of ``field``, in a tabber: each tab titled by ``title``
+    (``{value}`` the value, ``{field}`` a field of the tab's first row)."""
+
+    field: str
+    title: str = "{value}"
+
+
+@dataclass(frozen=True, slots=True)
+class Sections:
+    """One table per value of ``field``, each under a heading of ``level``
+    (``heading`` filled as a tab's title), with an ``intro`` line between, left
+    out where every field it names is empty (a period's banner)."""
+
+    field: str
+    heading: str = "{value}"
+    intro: str | None = None
+    level: int = 2
+
+
+@dataclass(frozen=True, slots=True)
 class Notes:
     """Where a table's notes come from: a page of ``{{TableNote}}`` calls, by default.
 
@@ -122,6 +143,8 @@ class Table:
             given the rows that returns them.
         last_row: A row under the data rows written from a note's argument
             (``Noted("display", row="after")``), where the note sets it.
+        tabs, sections: One table per value of a field, in a tabber or under
+            headings (``Tabs``, ``Sections``): one call, several tables.
         at_level: A box over the table computing each output at a typed N.
         page_input: A number box over the table its cost formulas read (``promotion``).
         intro, footer: Wikitext drawn before or after the table: text, the
@@ -160,6 +183,8 @@ class Table:
     head: bool = True
     head_rows: Sequence[str] | str = ()
     last_row: Noted | None = None
+    tabs: Tabs | None = None
+    sections: Sections | None = None
     at_level: AtLevel | None = None
     page_input: PageInput | None = None
     intro: str | Callable[[Sequence[Any]], str] | None = None
@@ -223,4 +248,4 @@ class Board:
         yield from self.body
 
 
-__all__ = ["AtLevel", "Board", "Group", "LevelBox", "Notes", "Table"]
+__all__ = ["AtLevel", "Board", "Group", "LevelBox", "Notes", "Sections", "Table", "Tabs"]

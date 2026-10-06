@@ -52,7 +52,9 @@ from idleonwikibot.core.wiki.table import (
     LevelBox,
     Notes,
     PageInput,
+    Sections,
     Table,
+    Tabs,
 )
 
 
@@ -180,6 +182,12 @@ class Subject:
                                   "outputs": [list(one) for one in table.at_level.outputs]}
             if table.last_row:
                 out["last_row"] = _declared(table.last_row, reader, rows)
+            if table.tabs:
+                out["tabs"] = {"field": table.tabs.field, "title": table.tabs.title}
+            if table.sections:
+                sections = table.sections
+                out["sections"] = {"field": sections.field, "heading": sections.heading, "level": sections.level} | (
+                    {"intro": sections.intro} if sections.intro else {})
             if table.head_rows:
                 heads = table.head_rows
                 out["head_rows"] = list(getattr(self, heads)(rows) if isinstance(heads, str) else heads)
@@ -326,6 +334,12 @@ def _row_fields(table: Table | Board) -> list[str]:
         named += list(table.filters)
         if isinstance(table.notes, Notes):
             named += list(table.notes.keys)
+        for split in (table.tabs, table.sections):
+            if split is not None:
+                named.append(split.field)
+                for line in (getattr(split, "title", None), getattr(split, "heading", None),
+                             getattr(split, "intro", None)):
+                    named += re.findall(r"(?<!\{)\{(\w+)\}(?!\})", (line or "").replace("{value}", ""))
         if table.range:
             named.append(table.range)
         # A column heading's {field} is filled from the first row drawn.
@@ -366,4 +380,5 @@ def discover(package: ModuleType) -> list[type[Subject]]:
     return found
 
 
-__all__ = ["AtLevel", "Board", "Group", "Highlight", "LevelBox", "Notes", "PageInput", "Subject", "Table", "discover"]
+__all__ = ["AtLevel", "Board", "Group", "Highlight", "LevelBox", "Notes", "PageInput", "Sections", "Subject", "Table",
+           "Tabs", "discover"]

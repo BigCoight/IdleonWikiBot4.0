@@ -18,20 +18,21 @@
   repeats, their enemies by name and their health summed for each of the first
   four cycles.
 
-The Unlockable Mobs (a tab per world) and the Upgrade Tab stay drawn by
-``Module:Breeding``. The keys the unconverted module reads are published
-beside the declared tables until nothing reads them.
+Every table is declared; the Unlockable Mobs are a tab per world. The keys
+the unconverted ``Module:Breeding`` reads are published beside the declared
+tables until nothing reads them.
 """
 
 from __future__ import annotations
 
 import math
+import re
 from typing import Any
 
 from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Noted
+from idleonwikibot.core.wiki.columns import Field, Noted
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.subject import Subject, Table, Tabs
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.world4.breeding_arena_bonus_repo import BreedingArenaBonusRepo
@@ -121,9 +122,24 @@ def times(value: float) -> str:
     return f"{value:.2f}".rstrip("0").rstrip(".") + "x"
 
 
+#: Each upgrade's picture, by the game's sprite: the wiki's own files, found by
+#: the sprite's SHA-1 (Grand Martial's is an editor's crop of PetUpg11).
+UPGRADE_PICTURES = {
+    "PetUpg0": "Genetic Splicing Icon.png", "PetUpg1": "Egg Capacity Icon.png",
+    "PetUpg2": "Breedability Pulse Icon.png", "PetUpg3": "Fence Extension Icon.png",
+    "PetUpg4": "Rarity of the Egg Icon.png", "PetUpg5": "Blooming Axe Icon.png",
+    "PetUpg6": "Pastpresent Brood Icon.png", "PetUpg7": "Paint Bucket Icon.png",
+    "PetUpg8": "Overwhelmed Golden Egg Icon.png", "PetUpg9": "Failsafe Restitution Cloud Icon.png",
+    "PetUpg10": "Shattershell Iteration Icon.png", "PetUpg11": "Grand Martial of Shinytown Icon.png",
+}
+
+#: A shiny bonus split as the page splits it: the amount (the word holding the
+#: game's mark), then what it is.
+SHINY = re.compile(r"^(\S*[{}]\S*)\s+(.*)$")
+
+
 class Breeding(Subject):
-    """Breeding's genetics, territories, arena, eggs, hearts and shiny levels; the mobs and upgrades stay
-    drawn by ``Module:Breeding``."""
+    """Breeding's genetics, territories, arena, mobs, upgrades, eggs, hearts and shiny levels."""
 
     genetics = Table(
         "gene_rows", key="name", caption="Genetics", sortable=True, collapsible=True,
@@ -202,6 +218,93 @@ class Breeding(Subject):
             col.spread("health", heads=["+0", "+50", "+100", "+150"], each=col.amount, id="hp"),
         ],
     )
+
+    # The Unlockable Mobs, a tab per world. A world's mobs unlock in order, each
+    # bred once the one before it is found: Unlocked From is that mob, by its
+    # note's name= where the wiki renames it; a world's first is its note's from=.
+    mobs = Table(
+        "mob_rows", key="name", caption="Unlockable Mobs", collapsible=True, tabs=Tabs("world", "World {value}"),
+        columns=[
+            col.plain("Name", "name"),
+            col.picture("Normal", file="{name} Walking.gif", size=48, link=False, id="normal"),
+            col.picture("Shiny", file="{name} Shiny.gif", size=48, link=False, id="shiny"),
+            col.template("Genetic", "Icons", "{gene} Genetics", id="gene", field="gene", text="{gene}"),
+            col.text('colspan="2"|Shiny Effect', "shiny_amount", id="amount",
+                     fill={"{": col.per_level(field="shiny_per_level")}),
+            col.choose(None, by=Field("shiny_kind"), id="what", kinds={
+                "split": col.plain(field="shiny_what"), "whole": col.text(field="shiny_what")}),
+            col.plain("Unlocked From", "from", noted=Noted("name", key="from"), empty=""),
+        ],
+    )
+    # The Upgrade Tab: the Breeding level each upgrade opens at, what all its
+    # levels cost (typed a level, each currency's cost from it: the bot's
+    # formulas), and its bonus: the game's } filled from the bot's curve, so the
+    # level box computes it, with the bonus at its max level; a bonus with no
+    # curve keeps its notation and gains a line at the typed level.
+    upgrades = Table(
+        "upgrade_rows", key="name", caption="Upgrades", max_level="max",
+        columns=[
+            col.amount("Level<br/>Unlocked", "unlock", id="level"),
+            col.picture("Upgrade", file=lambda row: UPGRADE_PICTURES.get(row["sprite"] or ""), size=48, id="name",
+                        after=" ", then=[col.plain(field="name")]),
+            col.amount("Max Level", "max"),
+            col.costs("Total Upgrade Costs", formula="dna_formula", max="max", unit="x Dead DNA", id="costs",
+                      today=col.amount(field="dna", after="x [[File:PetDeadCell.png|32px|link=]] Dead DNA", then=[
+                          col.amount(field="meal_cost", before="<br/>", after="x ", then=[
+                              col.template(None, "Icons", "{meal}", "32", "Cooking#Meals", text="{meal}",
+                                           noted=Noted("name", table="meals", key="meal", page="Data:Cooking Notes",
+                                                       args="|32|Cooking#Meals"))])]),
+                      then=[col.costs(formula="meal_formula", max="max", unit=Field("meal_unit"))]),
+            col.text("Description", "description", then=[
+                col.choose(by=Field("bonus_kind"), before="<br/>'''(", after=") Max: ", kinds={
+                    "curve": col.text(field="effect", fill={"}": col.per_level(field="curve")}),
+                    "plain": col.plain(field="effect")},
+                    then=[col.amount(field="at_max", after="'''")]),
+                col.costs(formula="bonus_formula", lines=[["Bonus", "next"]], unit=Field("bonus_unit")),
+                col.amount(field="achievement_times", before="<br/>''", after=Field("achievement_after"),
+                           then=[col.amount(field="achievement_max", after="''")]),
+                col.plain(field="minehead_line"),
+            ]),
+        ],
+    )
+
+    def mob_rows(self) -> list[dict[str, Any]]:
+        out = []
+        for one in _payload(self.source)["mobs"]:
+            shiny = one.get("shiny")
+            split = SHINY.match(shiny) if shiny is not None else None
+            out.append({
+                "world": one["world"], "name": one["name"], "gene": one.get("gene"), "from": one.get("from"),
+                "shiny_amount": split.group(1) if split else None, "shiny_per_level": one.get("shinyPerLevel"),
+                "shiny_kind": None if shiny is None else ("split" if split else "whole"),
+                "shiny_what": split.group(2) if split else shiny,
+            })
+        return out
+
+    def upgrade_rows(self) -> list[dict[str, Any]]:
+        out = []
+        # Slot 0 is the game's "No Upgrade Selected", not an upgrade.
+        for one in _payload(self.source)["upgrades"][1:]:
+            curved = bool(one.get("curve") and one.get("effectText"))
+            bonus = one["effectText"] if curved else one["effect"]
+            unit = re.search(r"}(.*)$", one.get("effectText") or "")
+            achievement = one.get("achievement")
+            out.append({
+                "name": one["name"], "sprite": one.get("sprite"), "unlock": one["unlock"], "max": one["max"],
+                "dna": one["dna"], "dna_formula": one.get("dnaCostFormula"),
+                "meal": one.get("meal"), "meal_cost": one.get("mealCost") if one.get("meal") else None,
+                "meal_formula": one.get("mealCostFormula") if one.get("meal") else None,
+                "meal_unit": f"x {one['meal']}" if one.get("meal") else None,
+                "description": one["description"],
+                "bonus_kind": None if bonus == "" else ("curve" if curved else "plain"), "effect": bonus,
+                "curve": one.get("curve"), "at_max": one["atMax"],
+                "bonus_formula": one.get("bonusFormula"), "bonus_unit": unit.group(1) if unit else None,
+                "achievement_times": achievement["times"] if achievement else None,
+                "achievement_after": f"x with the {achievement['name']} achievement: Max " if achievement else None,
+                "achievement_max": achievement["atMax"] if achievement else None,
+                "minehead_line": "<br/>''Max level raised by a Minehead bonus.''" if one.get("mineheadMax") else None,
+            })
+        return out
 
     def gene_rows(self) -> list[dict[str, Any]]:
         return [one | {"type_shown": TYPES.get(one["type"], one["type"])} for one in _payload(self.source)["genes"]]

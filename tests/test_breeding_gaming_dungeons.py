@@ -14,6 +14,7 @@ import pytest
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects.breeding import Breeding
 from idleonwikibot.subjects.breeding_tables import mobs, upgrades
 from idleonwikibot.subjects.dungeons import Dungeons
 from idleonwikibot.subjects.gaming import palette, superbit_text, superbits
@@ -49,6 +50,20 @@ def test_an_upgrades_formula_fills_its_text(source: Source) -> None:
     assert egg["atMax"] == 3.5
     assert egg["achievement"]["name"] == "Gilded Shells"
     assert egg["achievement"]["atMax"] == pytest.approx(3.85)
+
+
+def test_the_mobs_are_a_tab_per_world_and_the_upgrades_leave_slot_zero_out(source: Source) -> None:
+    tables = json.loads(Breeding(source, "1.22").page().text)["_tables"]
+    assert tables["mobs"]["tabs"] == {"field": "world", "title": "World {value}"}
+    squirrel = tables["mobs"]["rows"][1]
+    # The shiny bonus split as the page splits it: the amount, then what.
+    assert (squirrel["shiny_amount"], squirrel["shiny_what"], squirrel["from"]) == (
+        "+{", "Infinite Star Signs", "Green Mushroom")
+    rows = tables["upgrades"]["rows"]
+    assert rows[0]["name"] == "Gene Splicing"
+    assert (rows[0]["name_file"], rows[0]["meal_unit"]) == ("Genetic Splicing Icon.png", "x Turkey of Thank")
+    egg = next(one for one in rows if one["name"] == "Rarity of the Egg")
+    assert egg["achievement_after"] == "x with the Gilded Shells achievement: Max "
 
 
 def test_superbits_sit_in_pages_of_24_rows_of_6(source: Source) -> None:
