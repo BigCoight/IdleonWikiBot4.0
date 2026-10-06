@@ -18,16 +18,14 @@ from idleonwikibot.subjects import (
     coral_reef,
     legend_talents,
     minehead,
-    orion,
-    poppy,
 )
 from idleonwikibot.subjects.bubba import Bubba
+from idleonwikibot.subjects.orion import Orion
+from idleonwikibot.subjects.poppy import Poppy
 from idleonwikibot.subjects.research import Research
 from idleonwikibot.subjects.zenith_market import ZenithMarket
 
 BUILDERS = [
-    poppy.poppy_data,
-    orion.orion_data,
     minehead.minehead_data,
     button.button_data,
     coral_reef.coral_reef_data,
@@ -36,7 +34,7 @@ BUILDERS = [
 ]
 
 #: World 7's subjects declared as classes, found by discovery rather than listed.
-DECLARED = [ZenithMarket, Research, Bubba]
+DECLARED = [ZenithMarket, Research, Bubba, Orion, Poppy]
 
 
 @pytest.mark.parametrize("builder", BUILDERS, ids=lambda b: b.__name__)
@@ -66,20 +64,21 @@ def test_build_122_holds_the_rows_the_wiki_tables_draw(extracted: Callable[[str]
     # The upgrades the screen draws a discount for, from the game's code.
     upgrades = seal["upgrades"]["rows"]
     assert [at for at, one in enumerate(upgrades) if one.get("dollar") == "discount"] == [4, 18, 26]
-    pond = _page(poppy.poppy_data, version)
-    assert (len(pond["upgrades"]), len(pond["tarUpgrades"])) == (12, 8)
-    owl = _page(orion.orion_data, version)
-    assert len(owl["upgrades"]) == 9
-    # The screen's own per-level fills, and its restart base.
-    assert [one["fillPerLevel"] for one in owl["upgrades"][:4]] == [1, 0, 5, 10]
-    assert (owl["discountPerLevel"], owl["restartBase"]) == (10, 3)
+    pond = _declared(Poppy, version)["_tables"]
+    assert (len(pond["upgrades"]["rows"]), len(pond["tarUpgrades"]["rows"])) == (12, 8)
+    owl = _declared(Orion, version)["_tables"]
+    upgrades = owl["upgrades"]["rows"]
+    assert len(upgrades) == 9
+    # The screen's own per-level fills, its discount and its restart multiplier.
+    assert [one["fill_per_level"] for one in upgrades[:4]] == [1, 0, 5, 10]
+    assert (upgrades[0]["discount_per_level"], upgrades[0]["restart"]) == (10, "{3^(resets + 1)}")
     # The bonuses and the rewards are the code's: the live tables' figures.
-    assert [(one["text"], one["amount"]) for one in owl["bonuses"]][:2] == [("+{% Class XP", 5), ("+{ Base DMG", 10)]
-    assert [one["amount"] for one in pond["bonuses"]] == [3, 3, 5, 2, 2, 0.5, 3]
-    assert (len(owl["megas"]), len(pond["megas"])) == (10, 12)
-    assert owl["megas"][0]["name"] == "Maple Megafeather"
-    assert (owl["megas"][-1]["repeatFirst"], owl["megas"][-1]["repeatStep"]) == (6, 0.5)
-    assert (pond["megas"][-1]["repeatFirst"], pond["megas"][-1]["repeatStep"]) == (3.5, 0.25)
+    bonuses = owl["bonuses"]["rows"]
+    assert [(one["bonus"], one["amount"]) for one in bonuses][:2] == [("+{% Class XP", 5), ("+{ Base DMG", 10)]
+    assert [one["amount"] for one in pond["bonuses"]["rows"]] == [3, 3, 5, 2, 2, 0.5, 3]
+    assert (len(owl["megas"]["rows"]), len(pond["megas"]["rows"])) == (10, 12)
+    assert owl["megas"]["rows"][0]["name"] == "Maple Megafeather"
+    assert (owl["megas"]["rows"][-1]["repeat_first"], pond["megas"]["rows"][-1]["repeat_first"]) == (6, 3.5)
     mine = _page(minehead.minehead_data, version)["upgrades"]
     assert len(mine) == 30
     # The Research level each upgrade needs is the game's UpgLvREQ.

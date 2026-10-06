@@ -1,26 +1,29 @@
-"""``Module:Poppy/data.json``: Poppy's fish pond upgrades and her Tar Pit's.
+"""``Module:Poppy/data.json``: Poppy's fish pond upgrades, her Tar Pit's, her bonuses and her Megafish.
 
-`PoppyUpgradeRepo` holds twenty upgrades in the order the game lists them: the
-pond's twelve, then the Tar Pit's eight. Each keeps the game's text, marks and
-all, the amount per level its `{` stands for, and the cost of a level as a
-formula on ``L`` (``costFormula``, in the calculator gadget's language), before
-the player's discounts: the pond's ``RooCost``, ``cost × growth^L`` and for its
-first upgrade ``(1 + L) × cost × growth^L``; the Tar Pit's ``RooCost_T``,
-``L + cost × growth^L``.
+- **Upgrades** and **Tar Fish Upgrades** (`PoppyUpgradeRepo`): twenty upgrades
+  in the order the game lists them, the pond's twelve then the Tar Pit's
+  eight, each with its picture, the game's text with its `{`, `]` and `~`
+  filled from the amount per level, and the cost of a level as a formula on
+  ``L`` in the calculator gadget's language, before the player's discounts:
+  the pond's ``RooCost``, ``cost × growth^L`` and for its first upgrade ``(1 +
+  L) × cost × growth^L``; the Tar Pit's ``RooCost_T``, ``L + cost × growth^L``.
+- **Bonuses** (`PoppyBonusRepo`): the bonuses the Bonuses upgrade grants in
+  turn, each with its amount per turn.
+- **Megafish** (`MegaRewardRepo`): what the final reset gives, the last with
+  what its `{` is when first given.
 
-`PoppyBonusRepo` holds the bonuses the Bonuses upgrade grants in turn, each with its
-amount per turn; `MegaRewardRepo` the Megafish the final reset gives, the
-last with what its `{` is when first given and how much each reset after adds.
+The keys the unconverted ``Module:Poppy`` reads (bonuses, megas, upgrades,
+tarUpgrades) are published beside the declared tables until nothing reads them.
 """
 
 from __future__ import annotations
 
-import json
 from typing import Any
 
+from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.cost_formula import check, geometric, number
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.world7.mega_reward_repo import MegaRewardRepo
 from idleonwikibot.repos.world7.poppy_bonus_repo import PoppyBonusRepo
@@ -77,31 +80,81 @@ def megas(source: Source) -> list[dict[str, object]]:
     ]
 
 
-def poppy_data(source: Source, version: str) -> DataPage:
-    """Poppy's upgrades: the pond's and the Tar Pit's."""
-    rows: list[dict[str, Any]] = [
-        {
-            "key": key,
-            "name": said(one.name),
-            "text": said(one.description),
-            "perLevel": one.bonus_per_level,
-            "cost": one.cost,
-            "costExponent": one.cost_exponent,
-            "costFormula": cost_formula(int(key), float(one.cost), float(one.cost_exponent)),
-            "unlock": one.unlock,
-        }
-        for key, one in source.repo(PoppyUpgradeRepo).items()
+def _upgrade_columns(picture: str) -> list[Any]:
+    """An upgrade table's columns, its pictures named ``<picture><position>.png``."""
+    return [
+        col.picture('colspan="2" | Upgrade', file=picture + "{position}.png", id="image"),
+        col.plain(None, "name"),
+        # { is the bonus, ] 1 plus it in hundredths, ~ it as a discount.
+        col.text("Effect", "text", id="effect", fill={
+            "{": col.per_level(field="per_level"),
+            "]": col.per_level(field="per_level", scale=0.01, before="(1 + ", after=")"),
+            "~": col.per_level(field="per_level", before="100 × (1 − 1 ÷ (1 + ", after=" ÷ 100))"),
+        }, costs=col.costs(formula="cost_formula", note="Before discounts.")),
     ]
-    payload = {
-        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
-        "bonuses": bonuses(source),
-        "megas": megas(source),
-        "upgrades": rows[:POND_UPGRADES],
-        "tarUpgrades": rows[POND_UPGRADES:],
-    }
-    return DataPage(
-        title="Module:Poppy/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Poppy-data.json",
+
+
+class Poppy(Subject):
+    """Poppy's fish pond upgrades, her Tar Pit's, her bonuses and her Megafish."""
+
+    upgrades = Table("pond_rows", key="name", caption="Upgrades", columns=_upgrade_columns("Poppy_Upgrade_"))
+    tarUpgrades = Table("tar_rows", key="name", caption="Tar Fish Upgrades",
+                        columns=_upgrade_columns("Poppy_Tar Upgrade_"))
+    bonuses = Table(
+        PoppyBonusRepo, key="position", caption="Bonuses from Poppy",
+        columns=[
+            col.picture("Image", file="Poppy_Bonus_{position}.png", id="image"),
+            col.text("Bonus per Level", "bonus", fill={"{": col.amount(field="amount")}),
+        ],
     )
+    megas = Table(
+        "mega_rows", key="name", caption="Megafish",
+        columns=[
+            col.picture('colspan="2" | Megafish', file="Poppy Megafish {position}.png", id="image"),
+            col.plain(None, "name"),
+            # The last Megafish repeats: its { is what it gives when first given.
+            col.text("Description", "description", id="effect", fill={"{": col.amount(field="repeat_first")}),
+        ],
+    )
+
+    def upgrade_rows(self) -> list[dict[str, Any]]:
+        """Every upgrade, the pond's then the Tar Pit's; one without a bonus fills no mark."""
+        return [
+            {
+                "name": said(one.name), "text": said(one.description), "per_level": one.bonus_per_level or None,
+                "cost_formula": cost_formula(int(key), float(one.cost), float(one.cost_exponent)),
+            }
+            for key, one in self.source.repo(PoppyUpgradeRepo).items()
+        ]
+
+    def pond_rows(self) -> list[dict[str, Any]]:
+        return self.upgrade_rows()[:POND_UPGRADES]
+
+    def tar_rows(self) -> list[dict[str, Any]]:
+        return self.upgrade_rows()[POND_UPGRADES:]
+
+    def mega_rows(self) -> list[Any]:
+        return [one for one in self.source.repo(MegaRewardRepo).as_list if one.owner == "poppy"]
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys ``Module:Poppy`` reads until its tables are drawn from ``_tables``."""
+        source = self.source
+        rows: list[dict[str, Any]] = [
+            {
+                "key": key,
+                "name": said(one.name),
+                "text": said(one.description),
+                "perLevel": one.bonus_per_level,
+                "cost": one.cost,
+                "costExponent": one.cost_exponent,
+                "costFormula": cost_formula(int(key), float(one.cost), float(one.cost_exponent)),
+                "unlock": one.unlock,
+            }
+            for key, one in source.repo(PoppyUpgradeRepo).items()
+        ]
+        return {
+            "bonuses": bonuses(source),
+            "megas": megas(source),
+            "upgrades": rows[:POND_UPGRADES],
+            "tarUpgrades": rows[POND_UPGRADES:],
+        }
