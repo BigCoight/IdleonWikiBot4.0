@@ -1,0 +1,33 @@
+"""Gem Shop/Limited Specials as its declared table draws it: a section a period, newest first."""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable
+
+from idleonwikibot.core.wiki import data_pages
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects import limited_specials
+from idleonwikibot.subjects.limited_specials import LimitedSpecials
+
+
+def test_the_subject_is_declared_once() -> None:
+    assert data_pages.declared().count(LimitedSpecials) == 1
+
+
+def test_a_period_is_dated_and_its_text_broken_as_the_page_writes_it() -> None:
+    assert limited_specials.day("2026-09-08") == "September 8, 2026"
+    assert limited_specials.lines("@ One @@ two @") == "One<br>two"
+    offer = {"cost": 1500, "increment": 250, "final": 2750, "total": 12750}
+    assert limited_specials._costs(offer) == (
+        "'''Base:''' 1,500<br/>'''Increment:''' 250<br/>'''Final:''' 2,750<br/>'''Total:''' 12,750")
+
+
+def test_each_period_is_a_section_under_its_heading(extracted: Callable[[str], Version]) -> None:
+    periods = json.loads(LimitedSpecials(Source.for_version(extracted("1.22")), "1.22").page().text)[
+        "_tables"]["periods"]
+    assert periods["sections"]["field"] == "period"
+    newest = periods["rows"][0]
+    assert newest["heading"].endswith("&ndash; Current")
+    assert newest["banner"] == limited_specials.BANNERS["1.22"]
