@@ -2076,6 +2076,16 @@ function p.subject(subject, layouts, settings)
     return module
 end
 
+--- The values a subject's table publishes once (its data page's `values`: a
+--- formula of the build's numbers, a text the game writes), for a subject
+--- module to build its layout from. A layout may also name one in place as
+--- { value = 'name' }.
+function p.values(subject, name)
+    local data = mw.loadJsonData('Module:' .. subject .. '/data.json')
+    local declared = data._tables and data._tables[name]
+    return declared and declared.values or {}
+end
+
 --- The rows of a subject's table a call keeps, for a table a subject module
 --- draws itself: every row the data page holds, with the fields it publishes
 --- once filled in, kept by the call's filters (`args`, a frame's args) where
