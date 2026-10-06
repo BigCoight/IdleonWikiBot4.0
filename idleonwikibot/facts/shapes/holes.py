@@ -167,3 +167,35 @@ class Raw:
 
     def describe(self) -> str:
         return "code, as written"
+
+
+@dataclass(frozen=True, slots=True)
+class Calls:
+    """Every call of ``block`` keyed ``key`` in the code, read as the numbers they
+    pass after the key, in the code's order: a sum of upgrades the game writes
+    one call per upgrade (``UpgradeQTY 4 + UpgradeQTY 5 + ...``)."""
+
+    block: str
+    key: str
+
+    def read(self, node: Canon) -> list[int]:
+        calls = sorted(
+            (
+                one for one in node.walk()
+                if one.kind == "call" and one.label == self.block and len(one.children) > 1
+                and one.children[0].kind == "str" and one.children[0].value == self.key
+            ),
+            key=lambda one: one.start,
+        )
+        values = []
+        for one in calls:
+            argument = one.children[1]
+            if argument.kind != "num" or not isinstance(argument.value, float) or not argument.value.is_integer():
+                raise HoleRefused(f"{self.block}({self.key!r}, `{text(argument)[:40]}`) passes no whole number")
+            values.append(int(argument.value))
+        if not values:
+            raise HoleRefused(f"`{text(node)[:60]}` calls no {self.block}({self.key!r})")
+        return values
+
+    def describe(self) -> str:
+        return f"the {self.block}({self.key!r}) calls"

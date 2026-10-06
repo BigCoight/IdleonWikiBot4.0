@@ -128,7 +128,14 @@ class Pieces:
         """
         if not trees:
             raise FactNotFound(f"{self.anchor} is not in this build")
-        return [read_piece(piece, self.holes, trees, index, source) for index, piece in enumerate(self.pieces)]
+        found: list[Found] = []
+        known: dict[str, Any] = {}
+        for index, piece in enumerate(self.pieces):
+            one = read_piece(piece, self.holes, trees, index, source, known)
+            if not isinstance(piece, Each):
+                known.update(one.values)
+            found.append(one)
+        return found
 
 
 def scopes_of(node: Node, source: bytes, anchor: Anchor | tuple[Anchor, ...] | None) -> list[Canon]:
@@ -144,9 +151,16 @@ def scopes_of(node: Node, source: bytes, anchor: Anchor | tuple[Anchor, ...] | N
 
 
 def read_piece(
-    piece: Piece, holes: Mapping[str, HoleType], trees: list[Canon], index: int = 0, source: bytes = b""
+    piece: Piece,
+    holes: Mapping[str, HoleType],
+    trees: list[Canon],
+    index: int = 0,
+    source: bytes = b"",
+    known: Mapping[str, Any] | None = None,
 ) -> Found:
     """The one match of ``piece`` in ``trees``; for :class:`Each`, every match.
+    A match whose holes disagree with ``known`` -- what earlier pieces read
+    into holes of the same name -- is not a match.
 
     Raises:
         FactNotFound: If it matches no node, or more than one where it may not,
@@ -154,6 +168,9 @@ def read_piece(
     """
     p = pattern(piece_pattern(piece))
     found, refused = candidates(p, holes, trees, source)
+    if known and not isinstance(piece, Each):
+        # A hole an earlier piece read is that code here too.
+        found = [one for one in found if all(one.values[k] == v for k, v in known.items() if k in one.values)]
     found.sort(key=lambda one: one.node.start)
     if isinstance(piece, Each) and len(found) >= piece.least:
         listed = holes_in(p)

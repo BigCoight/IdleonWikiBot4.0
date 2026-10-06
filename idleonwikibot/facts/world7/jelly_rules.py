@@ -31,157 +31,110 @@ a frame, and the cell screen reports ``DMG * 60 / MainAtkCD`` as the cell's DPS.
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, OneRow, Record
+from idleonwikibot.facts.shapes.holes import Calls, Code, Int, Number, Words
+from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.world7.jelly_rules import JellyRules
 
-NUMBER = r"(\d+(?:\.\d+)?(?:e\d+)?|\.\d+)"
-QTY = r'q\._customBlock_JellyOperation\("UpgradeQTY",(\d+),0\)'
-DNSM = r'a\.engine\.getGameAttribute\("DNSM"\)'
-LIST = r'"([\d. ]+)"\.split\(" "\)\[0\|t\]'
+#: An upgrade's level, the number of the upgrade asked about, and the
+#: operation's input (an upgrade, a level, a cell).
+QTY = 'JellyOperation("UpgradeQTY", ${}, 0)'
+T = "$t"
+
+def branch(key: str, value: str) -> str:
+    """A piece that is the value ``JellyOperation`` returns for ``key``."""
+    return f'if ($_ == "{key}") {{ return {value} }}'
 
 
-def _one(pattern: str, text: str, what: str) -> tuple[str, ...]:
-    found = set(re.findall(pattern, text))
-    if len(found) != 1:
-        raise FactNotFound(f"JellyOperation {what}: {len(found)} different matches of its rule")
-    one = found.pop()
-    return one if isinstance(one, tuple) else (one,)
+#: The record's numbers read as they are written: these are counts and indexes.
+WHOLE = frozenset({
+    "discount_upgrade", "level_damage_upgrade", "cells_most", "fever_upgrade", "viruses_upgrade",
+    "steroid_upgrade",
+})  # fmt: skip
 
 
-def _numbers(listed: str) -> list[float]:
-    return [float(one) for one in listed.split(" ")]
-
-
-def read_jelly_rules(root: Node, source: bytes) -> Record:
-    """The constants above, named.
+def _record(holes: dict[str, Any]) -> Record:
+    """The holes as the record.
 
     Raises:
-        FactNotFound: If a rule is missing or not the shape above.
+        FactNotFound: If the boss's listed health is not as long as its first
+            levels, or the cells' cooldowns and damages differ in count.
     """
-    text = text_of(root, source)
-    research = _one(
-        rf'"UpgLvREQ"==e\)return {NUMBER}\+\({NUMBER}\*t\+\(Math\.floor\(t/{NUMBER}\)'
-        rf"\+-1\*Math\.floor\(t/{NUMBER}\)\)\)",
-        text,
-        "UpgLvREQ",
-    )
-    cost = _one(
-        rf"0==t\?0:Math\.max\({NUMBER},c\.asNumber\({DNSM}\.h\.JellzUpgCostDN\)\)"
-        rf"\*\(1\+t/{NUMBER}\)\*\({NUMBER}\+{NUMBER}\*t\+Math\.pow\(Math\.max\(0,t\),2\)\)"
-        rf"\*Math\.pow\({NUMBER}\+Math\.max\(0,t-{NUMBER}\)/{NUMBER},Math\.max\(0,t-{NUMBER}\)\)"
-        rf"\*Math\.pow\({NUMBER},Math\.max\(0,t-{NUMBER}\)\)\*\(1/\(1\+{QTY}/100\)\)",
-        text,
-        "UpgCost",
-    )
-    exp = _one(
-        rf'"CellExpREQ"==e\)return {NUMBER}\*Math\.pow\({NUMBER},'
-        r'c\.asNumber\(a\.engine\.getGameAttribute\("Research"\)\[16\]\[0\|t\]\)\)',
-        text,
-        "CellExpREQ",
-    )
-    hp = _one(
-        rf'"BossHP"==e\)return {NUMBER}>t\?c\.asNumber\({LIST}\):{NUMBER}\*Math\.pow\({NUMBER},t-{NUMBER}\)'
-        rf"\*\(1\+{NUMBER}\*Math\.floor\(\(t\+-{NUMBER}\)/{NUMBER}\)\)",
-        text,
-        "BossHP",
-    )
-    time = _one(
-        rf'"BossTime"==e\)return {NUMBER}\+{NUMBER}\*Math\.floor\(t/{NUMBER}\)', text, "BossTime"
-    )
-    attack = _one(
-        rf'"BossAtkCD"==e\)return Math\.max\({NUMBER},{NUMBER}-{NUMBER}\*Math\.floor\(t/{NUMBER}\)\)',
-        text,
-        "BossAtkCD",
-    )
-    cooldown = _one(
-        rf'"MainAtkCD"==e\)return i={DNSM},s={NUMBER}\*c\.asNumber\({LIST}\),i\.h\.JelBaseCD=s',
-        text,
-        "MainAtkCD",
-    )
-    damage = _one(
-        rf'"MainAtkDMG"==e\)return i={DNSM},s=c\.asNumber\({LIST}\),i\.h\.JelBaseCD=s,{NUMBER}\*',
-        text,
-        "MainAtkDMG",
-    )
-    level_damage = _one(
-        r'\(1\+c\.asNumber\(a\.engine\.getGameAttribute\("Research"\)\[16\]\[0\|t\]\)'
-        rf"\*\(1\+{QTY}\)/{NUMBER}\)",
-        text,
-        "MainAtkDMG's level term",
-    )
-    owned = _one(rf'"UnitsOwned"==e\)return Math\.round\(Math\.min\({NUMBER},([^;]*?)\);', text, "UnitsOwned")
-    cultivations = [int(one) for one in re.findall(QTY, owned[1])]
-    fever = _one(rf'"FEVERunlocked"==e\)return 1<={QTY}\?1:0', text, "FEVERunlocked")
-    organelle = _one(rf"99==i\?{NUMBER}\+Math\.min\({NUMBER},", text, "OrganelleSPD")
-    viruses = _one(rf'"VirusesAllowed"==e\)return Math\.round\({NUMBER}\+{QTY}\)', text, "VirusesAllowed")
-    roid = _one(rf'"RoidMulti"==e\)return 1\+\({NUMBER}\+{QTY}\)/100', text, "RoidMulti")
-    listed = _numbers(hp[1])
-    if len(listed) != int(float(hp[0])):
-        raise FactNotFound(f"JellyOperation BossHP lists {len(listed)} values for the first {hp[0]}")
-    cooldowns, damages = _numbers(cooldown[1]), _numbers(damage[0])
+    listed = [float(one) for one in holes["hp_listed"]]
+    if len(listed) != holes["hp_count"]:
+        raise FactNotFound(f"JellyOperation BossHP lists {len(listed)} values for the first {holes['hp_count']}")
+    cooldowns = [float(one) for one in holes["cooldowns"]]
+    damages = [float(one) for one in holes["damages"]]
     if len(cooldowns) != len(damages):
-        raise FactNotFound(
-            f"JellyOperation lists {len(cooldowns)} cell cooldowns and {len(damages)} cell damages"
-        )
-    return {
-        "research_base": float(research[0]),
-        "research_step": float(research[1]),
-        "research_every": float(research[2]),
-        "research_less_every": float(research[3]),
-        "cost_floor": float(cost[0]),
-        "cost_position_divisor": float(cost[1]),
-        "cost_constant": float(cost[2]),
-        "cost_linear": float(cost[3]),
-        "cost_growth_base": float(cost[4]),
-        "cost_growth_after": float(cost[5]),
-        "cost_growth_divisor": float(cost[6]),
-        "cost_growth_from": float(cost[7]),
-        "cost_late_growth": float(cost[8]),
-        "cost_late_from": float(cost[9]),
-        "discount_upgrade": int(cost[10]),
-        "exp_base": float(exp[0]),
-        "exp_growth": float(exp[1]),
-        "hp_listed": listed,
-        "hp_base": float(hp[2]),
-        "hp_growth": float(hp[3]),
-        "hp_after": float(hp[4]),
-        "hp_tier_step": float(hp[5]),
-        "hp_tier_after": float(hp[6]),
-        "hp_tier_every": float(hp[7]),
-        "time_base": float(time[0]),
-        "time_step": float(time[1]),
-        "time_every": float(time[2]),
-        "attack_least": float(attack[0]),
-        "attack_base": float(attack[1]),
-        "attack_step": float(attack[2]),
-        "attack_every": float(attack[3]),
-        "cooldown_scale": float(cooldown[0]),
-        "cooldowns": cooldowns,
-        "damage_scale": float(damage[1]),
-        "damages": damages,
-        "level_damage_upgrade": int(level_damage[0]),
-        "level_damage_divisor": float(level_damage[1]),
-        "cells_most": int(float(owned[0])),
-        "cultivation_upgrades": cultivations,
-        "fever_upgrade": int(fever[0]),
-        "organelle_speed": float(organelle[0]),
-        "viruses_base": float(viruses[0]),
-        "viruses_upgrade": int(viruses[1]),
-        "steroid_base": float(roid[0]),
-        "steroid_upgrade": int(roid[1]),
-    }
+        raise FactNotFound(f"JellyOperation lists {len(cooldowns)} cell cooldowns and {len(damages)} cell damages")
+    held = {**holes, "hp_listed": listed, "hp_tier_after": -holes["hp_tier_after"], "cooldowns": cooldowns,
+            "damages": damages, "cultivation_upgrades": holes["cultivation_upgrades"]}
+    order = (
+        "research_base", "research_step", "research_every", "research_less_every", "cost_floor",
+        "cost_position_divisor", "cost_constant", "cost_linear", "cost_growth_base", "cost_growth_after",
+        "cost_growth_divisor", "cost_growth_from", "cost_late_growth", "cost_late_from", "discount_upgrade",
+        "exp_base", "exp_growth", "hp_listed", "hp_base", "hp_growth", "hp_after", "hp_tier_step",
+        "hp_tier_after", "hp_tier_every", "time_base", "time_step", "time_every", "attack_least",
+        "attack_base", "attack_step", "attack_every", "cooldown_scale", "cooldowns", "damage_scale",
+        "damages", "level_damage_upgrade", "level_damage_divisor", "cells_most", "cultivation_upgrades",
+        "fever_upgrade", "organelle_speed", "viruses_base", "viruses_upgrade", "steroid_base",
+        "steroid_upgrade",
+    )
+    return {name: held[name] for name in order}
 
 
 JELLY_RULES = Fact(
     name="jelly_rules",
     at=Block("JellyOperation"),
     about="the Jelly Operator's upgrade costs, obstructions, cell stats and level scaling",
-    read=read_jelly_rules,
+    read=Pieces(
+        pieces=(
+            f"$research_base + ($research_step * {T} + (floor({T} / $research_every)"
+            f" + -1 * floor({T} / $research_less_every)))",
+            f"{T} == 0 ? 0 : max($cost_floor, DNSM.h.JellzUpgCostDN) * (1 + {T} / $cost_position_divisor)"
+            f" * ($cost_constant + $cost_linear * {T} + pow(max(0, {T}), 2))"
+            f" * pow($cost_growth_base + max(0, {T} - $cost_growth_after) / $cost_growth_divisor,"
+            f" max(0, {T} - $cost_growth_from)) * pow($cost_late_growth, max(0, {T} - $cost_late_from))"
+            f" * (1 / (1 + {QTY.format('discount_upgrade')} / 100)) * $$$",
+            f"pow($exp_growth, Research[16][{T}]) * $exp_base",
+            f'$hp_count > {T} ? $hp_listed.split(" ")[{T}] : (1 + $hp_tier_step * floor(({T} + $hp_tier_after)'
+            f" / $hp_tier_every)) * pow($hp_growth, {T} - $hp_after) * $hp_base",
+            f"$time_base + $time_step * floor({T} / $time_every)",
+            f"max($attack_least, $attack_base - $attack_step * floor({T} / $attack_every))",
+            f'DNSM.h.JelBaseCD = $cooldowns.split(" ")[{T}] * $cooldown_scale',
+            f'DNSM.h.JelBaseCD = $damages.split(" ")[{T}]',
+            "DNSM.h.JelBaseCD * $damage_scale * $$$",
+            f"1 + Research[16][{T}] * (1 + {QTY.format('level_damage_upgrade')}) / $level_damage_divisor",
+            branch("UnitsOwned", "round(min($cells_most, $cultivation_upgrades))"),
+            branch("FEVERunlocked", f"{QTY.format('fever_upgrade')} >= 1 ? 1 : 0"),
+            "($$$ || $_ == 99) ? $organelle_speed + min($_, $_) : $_",
+            branch("VirusesAllowed", f"round($viruses_base + {QTY.format('viruses_upgrade')})"),
+            branch("RoidMulti", f"1 + ($steroid_base + {QTY.format('steroid_upgrade')}) / 100"),
+        ),
+        holes={
+            "research_base": Number(0, 1e6), "research_step": Number(0, 1e6), "research_every": Number(0, 1e6),
+            "research_less_every": Number(0, 1e6), "cost_floor": Number(0, 1e6),
+            "cost_position_divisor": Number(0, 1e6), "cost_constant": Number(0, 1e6),
+            "cost_linear": Number(0, 1e6), "cost_growth_base": Number(0, 1e6),
+            "cost_growth_after": Number(0, 1e6), "cost_growth_divisor": Number(0, 1e6),
+            "cost_growth_from": Number(0, 1e6), "cost_late_growth": Number(0, 1e6),
+            "cost_late_from": Number(0, 1e6), "discount_upgrade": Int(0, 1000), "exp_base": Number(0, 1e9),
+            "exp_growth": Number(0, 100), "hp_count": Int(1, 1000), "hp_listed": Words(" "),
+            "hp_base": Number(0, 1e15), "hp_growth": Number(0, 100), "hp_after": Number(0, 1e6),
+            "hp_tier_step": Number(0, 1e6), "hp_tier_after": Number(-1e6, 0), "hp_tier_every": Number(0, 1e6),
+            "time_base": Number(0, 1e6), "time_step": Number(0, 1e6), "time_every": Number(0, 1e6),
+            "attack_least": Number(0, 1e6), "attack_base": Number(0, 1e6), "attack_step": Number(0, 1e6),
+            "attack_every": Number(0, 1e6), "cooldown_scale": Number(0, 1e6), "cooldowns": Words(" "),
+            "damage_scale": Number(0, 1e6), "damages": Words(" "), "level_damage_upgrade": Int(0, 1000),
+            "level_damage_divisor": Number(0, 1e6), "cells_most": Int(1, 1000),
+            "cultivation_upgrades": Calls("JellyOperation", "UpgradeQTY"), "fever_upgrade": Int(0, 1000),
+            "organelle_speed": Number(0, 1e6), "viruses_base": Number(0, 1e6), "viruses_upgrade": Int(0, 1000),
+            "steroid_base": Number(0, 1e6), "steroid_upgrade": Int(0, 1000), "t": Code(),
+        },
+        record=_record,
+    ),
     gives=JellyRules,
     publish=OneRow("jelly", category="Worlds/7"),
 )
