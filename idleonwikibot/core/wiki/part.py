@@ -204,8 +204,9 @@ class Part:
             out["id"] = self.id
         if self.field:
             out["field"] = self.field
+        # An empty cell drawn as nothing is said with empty="".
         out |= {name: _declared(value, read, rows) for name, value in self.common.items()
-                if value not in (None, "", False)}
+                if value not in (None, "", False) or (name == "empty" and value == "")}
         for name, one in [*self.settings.items(), ("then", self.then), ("under", self.under)]:
             if one or name in self.settings:
                 out[name] = _declared(one, read, rows)

@@ -18,6 +18,7 @@ from idleonwikibot.core.extract.tesseract_rules import read_tesseract_rules
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects import grimoire, tesseract
+from idleonwikibot.subjects.tesseract import Tesseract
 
 AT = 'm._customBlock_ArcaneType("ArcaneUpgBonus"'
 
@@ -63,11 +64,12 @@ def test_a_charge_rule_of_another_shape_is_refused() -> None:
 
 def test_build_122_names_each_upgrades_currency(extracted: Callable[[str], Version]) -> None:
     source = Source.for_version(extracted("1.22"))
-    arcane_page = json.loads(tesseract.tesseract_data(source, "1.22").text)
-    assert arcane_page["upgrades"][0]["cost"] == {"id": "Tach0", "name": "Singulon"}
-    # Slots the game holds for unwritten upgrades are left out; the rest keep their index.
-    assert all(one["text"] != tesseract.PLACEHOLDER for one in arcane_page["upgrades"])
-    assert [one["index"] for one in arcane_page["upgrades"]] == list(range(len(arcane_page["upgrades"])))
-    assert arcane_page["rules"]["tenteyecleTalent"] == "Tenteyecle"
+    arcane = json.loads(Tesseract(source, "1.22").page().text)["_tables"]["upgrades"]["rows"]
+    assert arcane[0]["cost_name"] == "Singulon"
+    # Slots the game holds for unwritten upgrades are left out; the rest keep their
+    # index, their picture's number.
+    assert all(one["text"] != tesseract.PLACEHOLDER for one in arcane)
+    assert [one["image_file"] for one in arcane] == [f"ArcaneUpg{at}.png" for at in range(len(arcane))]
+    assert arcane[7]["dollar_after"] == " (at most the Tenteyecle talent's chance)"
     bones = json.loads(grimoire.grimoire_data(source, "1.22").text)
     assert {one["cost"]["name"] for one in bones["upgrades"]} == {"Femur", "Ribcage", "Cranium", "Bovinae"}
