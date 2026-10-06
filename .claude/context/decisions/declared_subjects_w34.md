@@ -95,3 +95,25 @@ chosen on.
 22. **Captions and column ids of a converted table are the live ones**
     ("Styles", "Sacrifice Costs"; `id="level"`), so the render and every
     notes line naming a column keep working.
+
+## Batch 2 (asked 2026-10-06)
+
+23. **Batch 2's twelve byte-identical subjects go straight to live** as batch
+    1 did (Bubba, Orion, Poppy, Minehead, Clamworks, Salt Lick, Tesseract,
+    Upgrade Vault, Big Fish, Legend Talents, Grimoire, Gallery), and every
+    converted table's `titles.json` entry is removed, batch 1's included.
+    Accepted differences: Minehead's `image=` note for opponent 22 is no
+    longer read (a rule names the same file); a Legend Talents description
+    note on a raised talent replaces the Research Grid line too; Clamworks'
+    unused `upto=` argument goes.
+24. **A note read as data inside a cell is looked for in the game's code
+    first**; what the code holds becomes a repository field or code fact,
+    and only what it does not becomes a note-argument part (a part drawing a
+    named argument of the row's note), so the page renders as today.
+25. **Output that is not a table row keeps its Lua**: Weekly Battles' boss
+    tabber and UI rows, Guilds' bonus boxes, Coral Reef's nested level lists,
+    and the Cargo stores of Sushi Station and Royal Armory (those two modules
+    are left as they are). Each kept function says why in its module.
+26. **Prose around a table is an intro or footer line**: table options
+    `intro=` and `footer=` (text, or a subject method of the rows) drawn as
+    wikitext and preprocessed; the words and numbers are written in Python.
