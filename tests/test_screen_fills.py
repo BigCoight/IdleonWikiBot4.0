@@ -184,16 +184,19 @@ def test_build_122_fits_the_fountains_own_share(extracted: Callable[[str], Versi
 
 
 def test_the_guild_screen_reads_its_marks_and_second_lines() -> None:
-    from idleonwikibot.facts.misc.guild_bonus_screen import _read
+    from idleonwikibot.core.extract.locate import parse
+    from idleonwikibot.facts.misc.guild_bonus_screen import GUILD_BONUS_SCREEN
 
     code = (
-        'y.replace(this._DummyText,"}",""+w._customBlock_FormatBonuses(100-x._customBlock_ArbitraryCode5Inputs(a,b,c)),'
-        'this._DummyText=y.replace(this._DummyText,"]",""+Math.round(c.asNumber(this._GenINFO[59][0|c.asNumber(this._GenINFO[64])])+10)),'
-        '0==this._GenINFO[64]?0<w._customBlock_SinTime(.6)&&(this._DummyText="...Storage_Chest_every_week._Next_in_"+w.t()):'
-        '9==this._GenINFO[64]?0<w._customBlock_SinTime(.5)&&(this._DummyText="...Upgrading_this_DECREASES_the_bonus_%@GP,_but_raises_the_Cap"):0'
+        # The screen is found by its bonus row, `_DummyList3`, as on 1.22.
+        b'function f(){x=this._DummyList3;'
+        b'y.replace(this._DummyText,"}",""+w._customBlock_FormatBonuses(100-x._customBlock_ArbitraryCode5Inputs(a,b,c)),'
+        b'this._DummyText=y.replace(this._DummyText,"]",""+Math.round(c.asNumber(this._GenINFO[59][0|c.asNumber(this._GenINFO[64])])+10)),'
+        b'0==this._GenINFO[64]?0<w._customBlock_SinTime(.6)&&(this._DummyText="...Storage_Chest_every_week._Next_in_"+w.t()):'
+        b'9==this._GenINFO[64]?0<w._customBlock_SinTime(.5)&&(this._DummyText="...Upgrading_this_DECREASES_the_bonus_%@GP,_but_raises_the_Cap"):0}'
     )
     # A line running into a readout (a timer) ends at its last sentence.
-    assert _read(code) == {"inverseOf": 100, "membersFrom": 10, "continued": {
+    assert GUILD_BONUS_SCREEN.read(parse(code).root_node, code) == {"inverseOf": 100, "membersFrom": 10, "continued": {
         "0": "...Storage Chest every week.",
         "9": "...Upgrading this DECREASES the bonus % GP, but raises the Cap"}}
 

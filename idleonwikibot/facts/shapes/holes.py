@@ -199,3 +199,20 @@ class Calls:
 
     def describe(self) -> str:
         return f"the {self.block}({self.key!r}) calls"
+
+
+@dataclass(frozen=True, slots=True)
+class Opening:
+    """A text the code writes as a string, or as a string with more joined on:
+    ``[the string, whether more follows]``. A line the screen finishes with a
+    readout (``"...Next_in_" + TimerDisplay(...)``) is the first kind with more."""
+
+    def read(self, node: Canon) -> list[Any]:
+        if node.kind == "str" and isinstance(node.value, str):
+            return [node.value, False]
+        if node.kind == "binary" and node.label == "+" and node.children and node.children[0].kind == "str":
+            return [str(node.children[0].value), True]
+        raise HoleRefused(f"`{text(node)[:60]}` is no text")
+
+    def describe(self) -> str:
+        return "a text, and whether more is joined on"
