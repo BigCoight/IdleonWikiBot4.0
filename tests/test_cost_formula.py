@@ -769,7 +769,7 @@ def test_every_compass_cost_formula_is_the_games_rule(v122: Version) -> None:
     if rules is None:
         pytest.skip("1.22's facts predate compass_cost_rule: extract --facts-only --version 1.22")
     source = Source.for_version(v122)
-    rows = {one["index"]: one for one in json.loads(windwalker.windwalker_data(source, "1.22").text)["compass"]}
+    rows = {one["index"]: one for one in json.loads(windwalker.WindWalker(source, "1.22").page().text)["compass"]}
     lists = {at: [str(x) for x in one.elements] for at, one in enumerate(RandoListRepo.load(v122).as_list)}
     upgrades = list(repo.as_list)
     assert len(rows) > 100

@@ -76,7 +76,6 @@ from idleonwikibot.subjects import (
     talent_tab,
     tome,
     trapping,
-    windwalker,
     worlds,
     worship,
 )
@@ -156,7 +155,6 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     star_signs.star_signs_data,
     worship.worship_data,
     alchemy.alchemy_data,
-    windwalker.windwalker_data,
     area.area_data,
     worlds.worlds_data,
     events_page.events_data,

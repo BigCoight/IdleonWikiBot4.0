@@ -18,17 +18,25 @@
   weakness, and the medallion chance on its map; with the drop chances every
   monster shares, before the player's own bonuses. A fighting monster on no
   map (a boss, a miniboss) is under ``unplaced``, with no area or medallion.
+
+The abominations and each Compass tab are declared tables; an article's
+``group=`` chooses the tab. ``Module:WindWalker`` keeps the drops tiles and the
+medallion line, which are not table rows, and reads the keys published beside
+the declared tables.
 """
 
 from __future__ import annotations
 
-import json
+import re
 from typing import Any
 
+from idleonwikibot.core.wiki import columns as col
+from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.cost_formula import check, geometric, number
 from idleonwikibot.core.wiki.curves import fitted_curve
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.part import Part
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.misc.compass_upgrade_fill import CompassUpgradeFill
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
@@ -60,8 +68,8 @@ def dust_name(items: ItemRepo, kind: int) -> str:
     return said(item.display_name) if item is not None else f"Dust{kind}"
 
 
-def windwalker_data(source: Source, version: str) -> DataPage:
-    """The abominations and the Compass."""
+def _lists(source: Source) -> dict[str, Any]:
+    """The abominations, the Compass and the Tempest drops, as the module reads them."""
     rules = source.repo(WindwalkerRulesRepo).get("windwalker")
     items = source.repo(ItemRepo)
     maps = source.repo(MapNameRepo).as_list
@@ -103,19 +111,120 @@ def windwalker_data(source: Source, version: str) -> DataPage:
     fills = {int(one.index): one for one in source.repo(CompassUpgradeFillRepo).as_list}
     for row in compass:
         row.update(_compass_fill(fills.get(int(row["index"]))))
+    return {"abominations": abominations, "compass": compass, "drops": _drops(source, rules, items)}
 
-    payload = {
-        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
-        "abominations": abominations,
-        "compass": compass,
-        "drops": _drops(source, rules, items),
-    }
-    return DataPage(
-        title="Module:WindWalker/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="WindWalker-data.json",
+
+#: Each Compass tab's caption, by the game's group. The upgrades in no group
+#: are Misc, except each "<group> Path", which opens its group's tab.
+CAPTIONS = {"Misc": "Misc.", "Elemental": "Elemental Path", "Fighter": "Fighter Path",
+            "Survival": "Survival Path", "Nomadic": "Nomadic Path", "Abomination": "Abominations"}
+
+#: The upgrades the game draws with their own picture: editors have uploaded
+#: every one (the pictures are embargoed, IdleOn:Embargoes/Wind Walker). One
+#: past them, drawn with a shared picture, is drawn where the wiki has its file;
+#: the wiki has none for the Abomination Slayer upgrades.
+OWN_PICTURES = 106
+
+
+def _compass_picture(row: dict[str, Any]) -> str | None:
+    return None if row["group"] == SLAYERS else f"Compass {row['name']}.png"
+
+#: A sentence of an upgrade's text that only reports the player's state, where
+#: its `$` reads the save.
+SAVE_SENTENCES = (re.compile(r"\s*Your current [^.!@]*?is \$[.!]?"), re.compile(r"[^@]*?is giving you \$ DMG!"))
+
+
+def tab_of(one: dict[str, Any]) -> str:
+    """An upgrade's Compass tab: its group, its Path's group, or Misc."""
+    if one["group"]:
+        return str(one["group"])
+    path = re.match(r"^([A-Za-z]+) Path$", one["name"])
+    return path.group(1) if path and path.group(1) in CAPTIONS else "Misc"
+
+
+def _dust(head: str | None = None, **kw: Any) -> Part:
+    """A dust as the wiki shows it: its picture and name."""
+    return col.picture(head, file=lambda row: f"{row['dust']}.png" if row["dust"] else None, size=27, name="dust",
+                       **kw)
+
+
+class WindWalker(Subject):
+    """The Wind Walker's abominations and Compass upgrades."""
+
+    notes = "Data:Wind Walker Notes"
+
+    abominations = Table(
+        "abomination_rows", key="name", caption="Abominations", collapsible=True,
+        columns=[
+            col.area("Area", "area"),
+            col.plain("Name", "name"),
+            col.amount("HP", "hp"),
+            col.picture("Weakness", file="Weakness {weakness}.png", name="weakness", id="weakness"),
+            col.text("Upgrade", "bonus", id="bonus", fill={"{": col.number(field="value", format="%.10g")}),
+            _dust("Upgrade cost", id="dust"),
+        ],
     )
+    # One tab of upgrades: group= chooses it, a group's Path upgrade first. A
+    # typed level prices each level by the bot's formula, at the least dust
+    # price, before the reductions a save gives; a one-level purchase keeps its price.
+    compass = Table(
+        "compass_rows", key="name", caption="{tab_caption}", filters=("group",), max_level="level_max",
+        class_name="wikitable sortable mw-collapsible mw-collapsed",
+        columns=[
+            col.choose("Name", by=Field("picture_check"), id="name", kinds={
+                "no": col.picture(file=_compass_picture, after="<br>", id="picture"),
+                "yes": col.picture(file=_compass_picture, after="<br>", if_exists=True, id="shared_picture"),
+            }, then=[col.plain(field="name")]),
+            col.text("Description", "text", without_totals=True, fill={
+                "{": col.per_level(field="curve"), "}": col.per_level(field="multi_curve", form="multi"),
+                "$": col.per_level(field="dollar_curve")}),
+            _dust("Cost", id="cost", then=[col.costs(
+                formula="cost_formula", max="level_max", note="At the least dust price, before reductions.",
+                today=col.amount(field="cost", before="<br>'''Base Cost: '''", then=[
+                    col.number(field="growth", format="%.10g", before="<br>'''Increment: '''",
+                               after="&times;<br>'''Total Cost: '''"),
+                    col.amount(field="cost_to_max", empty="&mdash;")]))]),
+            col.amount("Max Lv.", "max_shown", id="max"),
+        ],
+    )
+
+    def abomination_rows(self) -> list[dict[str, Any]]:
+        return [one | {"value": one["value"] or 0} for one in _lists(self.source)["abominations"]]
+
+    def compass_rows(self) -> list[dict[str, Any]]:
+        out: list[dict[str, Any]] = []
+        upgrades = _lists(self.source)["compass"]
+        for tab in CAPTIONS:
+            rows: list[dict[str, Any]] = []
+            opening: list[dict[str, Any]] = []
+            for one in upgrades:
+                if tab_of(one) != tab:
+                    continue
+                text = one["text"]
+                if one.get("dollarReadsSave"):
+                    for sentence in SAVE_SENTENCES:
+                        text = sentence.sub("", text)
+                bounded = one["costToMax"] is not None
+                curve = one.get("curve")
+                row = {
+                    "name": one["name"], "group": tab, "tab_caption": CAPTIONS[tab], "text": text,
+                    "picture_check": "yes" if one["index"] >= OWN_PICTURES else "no",
+                    "curve": curve or {"kind": "add", "per": one["value"]},
+                    "multi_curve": curve, "dollar_curve": one.get("dollarCurve"),
+                    "dust": one["dust"], "cost": one["cost"], "growth": one["growth"], "cost_to_max": one["costToMax"],
+                    "cost_formula": one["costFormula"] if one["maxLevel"] != 1 else None,
+                    "level_max": one["maxLevel"] if bounded else None,
+                    "max_shown": one["maxLevel"] if bounded else None,
+                }
+                # A group's Path upgrade opens its tab.
+                (opening if one["group"] == "" and tab != "Misc" else rows).append(row)
+            out += opening + rows
+        return out
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys ``Module:WindWalker`` reads: the drops and medallion it keeps
+        drawing, and the tables until they are drawn from ``_tables``."""
+        return _lists(self.source)
 
 
 def compass_cost_formula(rules: Any, first: float, growth: float, surplus: bool) -> str:

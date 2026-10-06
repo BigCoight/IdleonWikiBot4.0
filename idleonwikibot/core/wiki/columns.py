@@ -24,7 +24,6 @@ from idleonwikibot.core.wiki.part import (
     RowFields,
     UnknownField,
     entry_reader,
-    fields_in,
     named_in,
     said,
 )
@@ -138,12 +137,11 @@ class Picture(Part):
     def publish(self, read: Reader, row: Any, into: dict[str, Any]) -> None:
         name = self.rule(row) if callable(self.rule) else self.rule.format_map(RowFields(read, row))
         into[self.field or ""] = name
-        for one in [*self.settings.values(), *self.common.values()]:
-            for found in fields_in(one):
-                into[found.name] = said(read(row, found.name))
+        self.publish_fields(read, row, into)
         named = self.settings.get("name")
         if isinstance(named, str):
             into[named] = said(read(row, named))
+        self.publish_nested(read, row, into)
 
 
 class Link(Part):
@@ -222,6 +220,7 @@ class Template(Part):
         if self.field:
             into[self.field] = said(read(row, self.field))
         self.publish_fields(read, row, into)
+        self.publish_nested(read, row, into)
 
     def declaration(self, read: Reader, rows: Sequence[Any]) -> dict[str, Any]:
         return super().declaration(read, rows) | {"template": self.template, "args": self.args, "named": self.named}
@@ -321,6 +320,7 @@ class List(Part):
         into[self.field or ""] = published
         # The list's own options read per row (its sep) are the row's, not an entry's.
         self.publish_fields(read, row, into, ("sep",))
+        self.publish_nested(read, row, into)
 
 
 def reads_fields(part: Part) -> bool:
@@ -353,6 +353,7 @@ class Spread(Part):
 
     kind = "spread"
     options = ("each",)
+    nested_rows = ("each",)
 
     def __init__(self, field: str, *, heads: str | Sequence[Any] | Callable[[Sequence[Any]], Sequence[Any]],
                  each: Part | type[Part],
@@ -376,6 +377,7 @@ class Spread(Part):
             # Each entry is drawn with the row's options (a unit after it).
             self.each.publish_fields(read, row, into)
         self.publish_fields(read, row, into)
+        self.publish_nested(read, row, into)
 
     def declaration(self, read: Reader, rows: Sequence[Any]) -> dict[str, Any]:
         out = super().declaration(read, rows)

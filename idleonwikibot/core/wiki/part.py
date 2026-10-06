@@ -185,6 +185,11 @@ class Part:
             found = self.value(row) if self.value is not None else read(row, self.field)
             into[self.field] = self.prepare(found)
         self.publish_fields(read, row, into)
+        self.publish_nested(read, row, into)
+
+    def publish_nested(self, read: Reader, row: Any, into: dict[str, Any]) -> None:
+        """Write the values the parts inside this one read from the row (its
+        options' parts, ``then`` and ``under``; not a list's entries)."""
         for name, one in [*self.settings.items(), ("then", self.then), ("under", self.under)]:
             if name not in self.nested_rows:
                 for part in _parts_in(one):
