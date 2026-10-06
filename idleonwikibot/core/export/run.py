@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.core.export.json_export import export_repository
+from idleonwikibot.core.export.references import check_references
 from idleonwikibot.core.export.ts_export import export_typescript
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.registry import all_repositories, by_name
@@ -130,6 +131,7 @@ def export_all(
             done = len(summary.built) + len(summary.absent) + len(summary.failed)
             progress(done, total, repo_class.__name__)
 
+    check_references(built)
     if typescript:
         summary.files += len(export_typescript(built, root))
     _write_sources(root, [type(repo) for repo in built], merge=only is not None)

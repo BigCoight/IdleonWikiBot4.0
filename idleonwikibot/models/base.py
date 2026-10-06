@@ -61,6 +61,10 @@ LATE_KEY = "late"
 #: on the developer's question list under its section and position.
 ASKED_KEY = "asked"
 
+#: Marks a column whose values are keys of another repository, by its class
+#: name. The export reports every value that is not one.
+REFERS_KEY = "refers"
+
 #: Everything a model's optional ``Meta`` block may declare.
 #:
 #: **There is no key meaning "render me as one value".** A model says itself in
@@ -106,7 +110,13 @@ META_KEYS = frozenset(
 )
 
 
-def column(index: int, late: bool = False, asked: bool = False, **kwargs: Any) -> Any:
+def column(
+    index: int,
+    late: bool = False,
+    asked: bool = False,
+    refers: str | None = None,
+    **kwargs: Any,
+) -> Any:
     """Bind a field to a position in a space-separated game row.
 
     The game stores most of its data as ``"Quick_Ref_Access 500 1 0 ...".split(" ")``.
@@ -124,6 +134,9 @@ def column(index: int, late: bool = False, asked: bool = False, **kwargs: Any) -
             catch, and a blanket minimum could not tell the two apart.
         asked: True where nothing the game does with the column settles what it
             is. The name is then a proposal, and the column is asked about.
+        refers: The class name of the repository whose keys this column
+            holds, e.g. ``"SpecificItemRepo"``. Checked at export; the
+            exported value is unchanged.
         **kwargs: Passed through to ``pydantic.Field``.
 
     Raises:
@@ -136,6 +149,8 @@ def column(index: int, late: bool = False, asked: bool = False, **kwargs: Any) -
     extra[COLUMN_KEY] = index
     if asked:
         extra[ASKED_KEY] = True
+    if refers is not None:
+        extra[REFERS_KEY] = refers
     if late:
         extra[LATE_KEY] = True
         # A column that may be absent is a field that may be absent, so the two
