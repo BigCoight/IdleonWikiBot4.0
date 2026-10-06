@@ -7,16 +7,22 @@ cost growth, its bonus per level and its most levels. **A level costs
 inline rather than in a code block, so no rules fact runs it): ``costFormula``
 writes it on ``L`` in the calculator gadget's language, and ``totalCost`` is
 that summed over every level.
+
+The table draws each upgrade's text, its material, the cost of every level
+(or, typed a level, what it costs), its bonus a level and at the most, and
+its most levels. The keys the unconverted ``Module:SaltLick`` reads
+(upgrades) are published beside the declared table until nothing reads them.
 """
 
 from __future__ import annotations
 
-import json
 from typing import Any
 
+from idleonwikibot.core.wiki import columns as col
+from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.cost_formula import check, number, total
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.world3.salt_lick_repo import SaltLickRepo
 
 
@@ -38,15 +44,37 @@ def _upgrades(source: Source) -> list[dict[str, Any]]:
     return out
 
 
-def salt_lick_data(source: Source, version: str) -> DataPage:
+class SaltLick(Subject):
     """The Salt Lick's upgrades, in the game's order."""
-    payload = {
-        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
-        "upgrades": _upgrades(source),
-    }
-    return DataPage(
-        title="Module:SaltLick/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="SaltLick-data.json",
+
+    upgrades = Table(
+        "upgrade_rows", key="position", caption="Salt Lick Upgrades", max_level="max_level", classes="Building",
+        columns=[
+            col.text("Description", "text", fill={"{": col.per_level(field="per_level")}),
+            col.item("Material", "material"),
+            # Typed a level, the salt it costs: the formula; else the cost of every level.
+            col.costs("Total Cost", id="cost", formula="cost_formula", max="max_level", unit=Field("cost_unit"),
+                      today=col.amount(field="total_cost")),
+            # The bonus's unit is the game's text's: "+{%" is a percentage.
+            col.per_level("Bonus", "per_level", id="bonus", before="+", after=Field("unit"), under=[
+                col.number(field="max_bonus", format="%.10g", before="+", after=Field("max_after")),
+            ]),
+            col.amount("Max Level", "max_level", id="max"),
+        ],
     )
+
+    def upgrade_rows(self) -> list[dict[str, Any]]:
+        out = []
+        for one in _upgrades(self.source):
+            unit = "%" if "{%" in one["text"] else ""
+            out.append({
+                "text": one["text"], "material": one["material"], "per_level": one["perLevel"],
+                "max_level": one["maxLevel"], "cost_formula": one["costFormula"], "total_cost": one["totalCost"],
+                "cost_unit": "x " + one["material"], "unit": unit,
+                "max_bonus": float(one["perLevel"]) * one["maxLevel"], "max_after": unit + " Max",
+            })
+        return out
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys ``Module:SaltLick`` reads until its table is drawn from ``_tables``."""
+        return {"upgrades": _upgrades(self.source)}

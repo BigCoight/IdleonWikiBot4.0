@@ -108,6 +108,7 @@ class Table:
             subject method, or a function, either given the rows (``Tier:
             Bronze 0, Silver 1.``).
         footer_small: The footer drawn small rather than in italics.
+        classes: Further classes on the table (``Building``).
         across, wide, style, attrs: As ``T.draw`` takes them.
     """
 
@@ -135,6 +136,7 @@ class Table:
     page_input: PageInput | None = None
     footer: str | Callable[[Sequence[Any]], str] | None = None
     footer_small: bool = False
+    classes: str | None = None
     across: int | None = None
     wide: bool = False
     style: str | None = None
@@ -143,6 +145,7 @@ class Table:
     #: The options passed to the Lua as they are, when set.
     PASSED: ClassVar[tuple[str, ...]] = (
         "form", "collapsible", "collapsed", "sortable", "max_level", "min_level", "level", "digits", "footer_small",
+        "classes",
         "placeholder", "title", "per_row", "head", "across", "wide", "style", "attrs",
     )
 

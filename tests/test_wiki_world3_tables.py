@@ -15,10 +15,10 @@ from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects import (
     atom_collider,
     construction,
-    salt_lick,
     trapping,
     worship,
 )
+from idleonwikibot.subjects.salt_lick import SaltLick
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
@@ -41,16 +41,17 @@ def test_each_trap_chooses_the_boxes_up_to_its_own(extracted: Callable[[str], Ve
     assert [tier["shiny"] for tier in page["boxes"][4]["tiers"]][1:3] == [80, 160]
 
 
-def test_the_salt_lick_page_is_listed_once() -> None:
-    assert data_pages.BUILDERS.count(salt_lick.salt_lick_data) == 1
+def test_the_salt_lick_is_declared_once() -> None:
+    assert data_pages.declared().count(SaltLick) == 1
 
 
 def test_the_salt_lick_costs_every_level_by_the_game_rule(extracted: Callable[[str], Version]) -> None:
-    upgrades = _page(salt_lick.salt_lick_data, extracted("1.22"))["upgrades"]
+    page = json.loads(SaltLick(Source.for_version(extracted("1.22")), "1.22").page().text)
+    upgrades = page["_tables"]["upgrades"]["rows"]
     assert len(upgrades) == 11
     # A level costs floor(base * growth ** level); the first upgrade's twenty levels sum to the wiki's 33234.
     assert upgrades[0]["material"] == "Redox Salts"
-    assert upgrades[0]["totalCost"] == 33234
+    assert upgrades[0]["total_cost"] == 33234
     # The material is the game's: two upgrades to each refinery salt, not the wiki's Froge.
     assert [one["material"] for one in upgrades[:2]] == ["Redox Salts", "Redox Salts"]
     assert upgrades[10]["material"] == "Nullo Salt"

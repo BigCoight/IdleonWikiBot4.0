@@ -1365,7 +1365,8 @@ function p.table(frame)
     local collapsed = args.collapsed == 'yes'
     local class = 'wikitable' .. (declared.sortable and ' sortable' or '') ..
         ((declared.collapsible or declared.collapsed or collapsed) and ' mw-collapsible' or '') ..
-        ((declared.collapsed or collapsed) and ' mw-collapsed' or '')
+        ((declared.collapsed or collapsed) and ' mw-collapsed' or '') ..
+        (declared.classes and (' ' .. declared.classes) or '')
     local notes = declared.notes and p.notes(declared.notes.page,
         declared.notes.template ~= 'TableNote' and declared.notes.template or nil) or nil
     local drawn = p.draw(frame, { name = name, caption = caption, class = class, form = declared.form, title = declared.title, head = declared.head,
