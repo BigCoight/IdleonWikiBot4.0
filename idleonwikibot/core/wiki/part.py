@@ -169,12 +169,19 @@ class Part:
         if self.field:
             found = self.value(row) if self.value is not None else read(row, self.field)
             into[self.field] = self.prepare(found)
-        for name, one in [*self.settings.items(), *self.common.items()]:
-            for found in fields_in(one):
-                into[found.name] = said(read(row, found.name))
+        self.publish_fields(read, row, into)
+        for name, one in self.settings.items():
             if name not in self.nested_rows:
                 for part in _parts_in(one):
                     part.publish(read, row, into)
+
+    def publish_fields(self, read: Reader, row: Any, into: dict[str, Any],
+                       only: tuple[str, ...] | None = None) -> None:
+        """Write the options this part reads per row (``Field``), its own only."""
+        for name, one in [*self.settings.items(), *self.common.items()]:
+            if only is None or name in only:
+                for found in fields_in(one):
+                    into[found.name] = said(read(row, found.name))
 
     #: Options whose parts read the elements of a list, not the row (a list's ``each``).
     nested_rows: ClassVar[tuple[str, ...]] = ()

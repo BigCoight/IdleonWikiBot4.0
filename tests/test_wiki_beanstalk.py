@@ -8,19 +8,23 @@ from collections.abc import Callable
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import beanstalk
+from idleonwikibot.subjects.beanstalk import Beanstalk
 
 
 def test_beanstalk_foods_and_stacks(extracted: Callable[[str], Version]) -> None:
-    foods = json.loads(beanstalk.beanstalk_data(Source.for_version(extracted("1.22")), "1.22").text)["foods"]
+    tables = json.loads(Beanstalk(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+    foods, bonuses = tables["foods"]["rows"], tables["bonuses"]["rows"]
     assert len(foods) == 17
     assert [one["food"] for one in foods[:3]] == ["Golden Peanut", "Butter Bar", "Golden Jam"]
+    assert [one["position"] for one in foods[:3]] == [1, 2, 3]
     peanut = foods[0]
-    assert (peanut["effect"], peanut["percent"], peanut["stacks"]) == (
-        "Increases Mining Efficiency by [%.", True, [10000, 100000, 1000000])
+    assert (peanut["effect"], peanut["range_join"]) == ("Increases Mining Efficiency by [%.", "% → ")
+    assert tables["bonuses"]["columns"][1]["heads"] == ["10K Stack", "100K Stack", "1M Stack"]
     # 30 * .05 * L * (1 + L / 2.14), L the game's getLOG(1 + 1e3 * 10^tier).
     log = math.log(10001) / 2.30259
-    assert math.isclose(peanut["bonuses"][0], 30 * 0.05 * log * (1 + log / 2.14), rel_tol=1e-12)
-    assert foods[1]["percent"] is False
+    assert math.isclose(bonuses[0]["bonuses"][0], 30 * 0.05 * log * (1 + log / 2.14), rel_tol=1e-12)
+    assert peanut["bonus_range"] == [bonuses[0]["bonuses"][0], bonuses[0]["bonuses"][-1]]
+    # The bonus is a percentage where the food's text writes one.
+    assert (bonuses[0]["unit"], bonuses[1]["unit"]) == ("%", "")
     cheese = next(one for one in foods if one["food"] == "Golden Cheese")
-    assert (cheese["effect"], cheese["percent"]) == ("Claiming AFK gains levels up shrines [% faster.", True)
+    assert cheese["effect"] == "Claiming AFK gains levels up shrines [% faster."

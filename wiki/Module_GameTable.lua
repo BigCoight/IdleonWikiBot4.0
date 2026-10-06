@@ -1186,7 +1186,8 @@ local function declaredColumns(declared, wanted)
             for at, head in ipairs(column.heads) do
                 local id = column.id .. at
                 if not wanted or wanted[column.id] or wanted[id] then
-                    columns[#columns + 1] = { id = id, head = head }
+                    columns[#columns + 1] = { id = id, head = head, align = column.align, role = column.role,
+                        chip = column.chip }
                     makers[#makers + 1] = { id = id, draw = function(row)
                         local list = row[column.field]
                         return drawPart(column.each, row, list and list[at]) or ''

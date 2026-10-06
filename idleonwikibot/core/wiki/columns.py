@@ -274,7 +274,7 @@ class List(Part):
     options = ("each", "sep")
     nested_rows = ("each",)
 
-    def __init__(self, head: str, field: str, each: Part | type[Part], *, sep: str = "<br>",
+    def __init__(self, head: str, field: str, each: Part | type[Part], *, sep: str | Field = "<br>",
                  **kw: Any) -> None:
         each = each() if isinstance(each, type) else each
         super().__init__(head, field, each=each, sep=sep, **kw)
@@ -291,6 +291,8 @@ class List(Part):
             self.each.publish(entry_reader, entry, record)
             published.append(record)
         into[self.field or ""] = published
+        # The list's own options read per row (its sep) are the row's, not an entry's.
+        self.publish_fields(read, row, into, ("sep",))
 
 
 class Spread(Part):
@@ -316,6 +318,9 @@ class Spread(Part):
     def publish(self, read: Reader, row: Any, into: dict[str, Any]) -> None:
         found = self.value(row) if self.value is not None else read(row, self.field or "")
         into[self.field or ""] = [self.each.prepare(one) for one in found or []]
+        # Each entry is drawn with the row's options (a unit after it).
+        self.publish_fields(read, row, into)
+        self.each.publish_fields(read, row, into)
 
     def declaration(self, read: Reader, rows: Sequence[Any]) -> dict[str, Any]:
         out = super().declaration(read, rows)
