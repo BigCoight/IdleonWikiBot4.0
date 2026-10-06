@@ -2,10 +2,10 @@
 
 Two kinds of temporary are removed, and only these two:
 
-- **An alias of the engine or of a table** -- ``s=a.engine``,
-  ``e=CL.NinjaInfo[13]``, a chain of member and literal-index reads ending in
-  something that is not a value of the player's -- is replaced at every read
-  until it is assigned again, and its assignment is dropped. Such a chain
+- **An alias of the engine, a game attribute or a table** -- ``s=a.engine``,
+  ``e=DNSM``, ``e=CL.NinjaInfo[13]``, a chain of member and literal-index reads
+  -- is replaced at every read until it is assigned again, and its assignment
+  is dropped. Such a chain
   names a place, so moving it does not move a read past a write.
 - **A local assigned and then read exactly once, in the very next statement**,
   with no read after that before it is assigned again, is moved into that
@@ -96,6 +96,10 @@ def _is_place(node: Canon) -> bool:
     index of something that is not itself a plain local or a game value."""
     if node.kind == "name":
         return node.label in {"engine", "attributes"}
+    if node.kind == "attr":
+        # A game attribute is an object the engine holds: `e=DNSM, e.h.X=v`
+        # writes into DNSM.
+        return True
     if node.kind not in {"member", "index"}:
         return False
     if node.kind == "index" and node.children[1].kind not in {"num", "str"}:

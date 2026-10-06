@@ -232,12 +232,13 @@ def test_the_jar_collectibles_first_page_holds_the_rolls_shorter_list() -> None:
 
 
 def test_the_lamps_curved_wish_costs_are_read_with_their_limit() -> None:
-    from idleonwikibot.facts.world5.hole.lamp_wish_costs import _read
+    from idleonwikibot.core.extract.locate import parse
+    from idleonwikibot.facts.world5.hole.lamp_wish_costs import LAMP_WISH_COSTS
 
     level = 'c.asNumber(a.engine.getGameAttribute("Holes")[21][0|t])'
-    code = (f'"LampWishCost"==e)return 0==t?11>{level}?Math.floor(1+(2*{level}+Math.pow({level},2))):999999'
-            f':2==t?Math.floor(1+(2*{level}+Math.pow({level},1.7)))')
-    assert _read(code) == {
+    code = (f'function f(e,t){{if("LampWishCost"==e)return 0==t?11>{level}?Math.floor(1+(2*{level}+Math.pow({level},2))):999999'
+            f':2==t?Math.floor(1+(2*{level}+Math.pow({level},1.7))):0}}').encode()
+    assert LAMP_WISH_COSTS.read(parse(code).root_node, code) == {
         "0": {"base": 1.0, "per": 2.0, "power": 2.0, "below": 11},
         "2": {"base": 1.0, "per": 2.0, "power": 1.7},
     }

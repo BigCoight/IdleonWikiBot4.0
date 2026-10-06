@@ -111,7 +111,12 @@ class Pieces:
         """
         values: dict[str, Any] = {}
         for found in self.found(trees):
-            values.update(found.values)
+            for name, value in found.values.items():
+                # A hole two pieces name is one value read twice: the screen
+                # that shows a rule must show the rule's own numbers.
+                if name in values and values[name] != value:
+                    raise FactNotFound(f"hole {name} reads {values[name]!r} in one piece and {value!r} in another")
+                values[name] = value
         # In the order the holes are declared: the record is written as read.
         return {name: values[name] for name in self.holes}
 

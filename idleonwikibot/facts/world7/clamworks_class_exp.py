@@ -12,53 +12,26 @@ multiplier to two decimals.
 
 from __future__ import annotations
 
-import re
-
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import (
-    WHOLE_FILE,
-    Fact,
-    FactNotFound,
-    OneRow,
-    Record,
-)
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.holes import Number
+from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.world7.clamworks_class_exp import ClamworksClassExp
 
-NUMBER = r"(\d+(?:\.\d+)?)"
-WON = r'c\.asNumber\(a\.engine\.getGameAttribute\("OptionsListAccount"\)\[464\]\)'
-
-
-def _one(pattern: str, text: str, what: str) -> tuple[str, ...]:
-    found = set(re.findall(pattern, text))
-    if len(found) != 1:
-        raise FactNotFound(f"{what}: {len(found)} different matches of its rule")
-    one = found.pop()
-    return one if isinstance(one, tuple) else (one,)
-
-
-def read_clamworks_class_exp(root: Node, source: bytes) -> Record:
-    """The rule above.
-
-    Raises:
-        FactNotFound: If the rule is missing, or the screen shows another one.
-    """
-    text = text_of(root, source)
-    per, above = _one(r"\(1\+Math\.max\(0," + NUMBER + r"\*\(" + WON + "-" + NUMBER + r"\)\)/100\)", text,
-                      "the class EXP multiplier")
-    shown = _one(r'Spelunky\[30\]\[i\]\),"\}",""\+Math\.round\(100\*\(1\+' + NUMBER + r"\*\(" + WON + "-" + NUMBER
-                 + r"\)/100\)\)/100\)", text, "the promotions screen's multiplier")
-    if (float(shown[0]), float(shown[1])) != (float(per), float(above)):
-        raise FactNotFound(f"the screen shows {shown} but class EXP counts {(per, above)}")
-    return {"per": float(per), "above": float(above)}
-
-
+#: The rule is in the class EXP total; the promotions screen shows the same
+#: rule, and the two must agree.
 CLAMWORKS_CLASS_EXP = Fact(
     name="clamworks_class_exp",
     at=WHOLE_FILE,
     about="the class EXP multiplier each Clamworks promotion past the eighth adds",
-    read=read_clamworks_class_exp,
+    read=Pieces(
+        anchor=(Literal("classxp"), Literal("NEXT_LV")),
+        pieces=(
+            Same("1 + max(0, $per * (OptionsListAccount[464] - $above)) / 100"),
+            Same("round(100 * (1 + $per * (OptionsListAccount[464] - $above) / 100)) / 100"),
+        ),
+        holes={"per": Number(0, 1000), "above": Number(0, 1000)},
+    ),
     gives=ClamworksClassExp,
     publish=OneRow("clamworks", category="Worlds/7"),
 )
