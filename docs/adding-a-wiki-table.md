@@ -95,6 +95,8 @@ Each column is a kind: a heading, the field it reads, and options.
 | `col.spread` | one column per entry of a list | `col.spread("costs", heads="odds", head=lambda o: f"{o * 100:g}%", each=col.amount)` |
 | `col.choose` | the kind the row names, from `kinds=` | `col.choose(by=Field("dollar"), kinds={"pats": col.plain(field="pats")})` |
 | `col.note` | an empty column the notes page fills | `col.note("Notes")` |
+| `col.level_group` | a level box named by the value, driving the parts in `body=` | `col.level_group(None, "name", max=Field("max_level"), body=[...])` |
+| `col.tiers` | a slider over the row's tiers for the calculator gadget, a line each of `picks=` and `amounts=` | `col.tiers("Tiers", "tiers", slider=Field("slider"), label="tierName", picks=[["Time", "time"]])` |
 
 Every kind also takes `before=` and `after=` (words on either side),
 `bold=`, `italic=`, `small=`, `empty=` (what a cell with no value draws,
@@ -103,6 +105,12 @@ cells), `then=[...]` (parts drawn straight after it) and `under=[...]` (parts on
 lines below it; one starting with `{` starts a line of its own). A column with
 no heading (`None`) sits under the heading before it, which spans it
 (`'colspan="2" | Upgrade'`).
+
+A few kinds take more: `col.amount(..., whole=True)` rounds to a whole number
+first; `col.text(..., autolink=True)` links the terms `Module:Autolink` knows,
+`autolink="before"` only the game's own words, before the fills go in;
+`col.link(..., if_exists=True)` names a page the wiki has not got without
+linking it.
 
 ### A value worked out in Python
 
@@ -122,7 +130,10 @@ A value only the wiki knows, a name the game lacks or a link's target, is read
 from the row's note with `Noted("coralName")`: as an option
 (`to=Noted("link")`) or as the part's value where the note sets it
 (`noted=Noted("name", table="bonuses", key="bonus")`, another table's note by a
-field of the row). A game fact never is; it is a field.
+field of the row). `page=` reads another subject's notes page, `template=` a
+note template laid out as `TableNote` is, `row=` names the note's row outright,
+and `args=` adds arguments to a note that is a template call. A game fact never
+is; it is a field.
 
 ### A cell holding two things
 
@@ -161,6 +172,22 @@ game's files cannot supply; the commands report it without stopping.
 | `highlight=Highlight("mastery", {32: " style='...'"})` | each row's attributes, by a field's value |
 | `classes="Building"`, `class_name="mw-collapsible wikitable"` | further classes, or the classes as written |
 | `style=`, `wide=True` | as `T.draw` takes them |
+| `title=False`, `title="name"` | no card title, or the column that titles a card |
+| `head_rows=[...]`, `head_rows="method"` | heading rows written as they stand (two-row headings), with `head=False` |
+| `last_row=Noted("display", row="after")` | a row under the data rows, written from a note |
+| `caption_anchor=True` | an article's caption is also an anchor |
+| `tabs=Tabs("world", "World {value}")` | one table per value of a field, in a tabber |
+| `sections=Sections("period", heading="{heading}", intro=..., outro=...)` | one table per value, each under a heading; `{@name}` in a line is the call's argument |
+| `template="RNGItem"` | each row a call of that template, its columns the named arguments; `row_sep=` between calls |
+| `form="text"` | each row its columns' text, a paragraph each |
+| `after_tables=("rare", "drops")` | the subject's tables drawn after this one with the same arguments |
+| `skip_empty=True` | nothing where the call keeps no row |
+| `around_sep="
+
+"` | what stands between the table and its intro or footer |
+
+An intro's or footer's `{field}` is filled from the first row drawn, and a line
+whose fields are all empty is left out.
 
 A game's board is a `Board`: each row a card at its `row` and `column`, its
 `body` a list of kinds drawn one per line, with `level_box=LevelBox(...)` for a
@@ -173,6 +200,8 @@ A table reads its notes from `Data:<Subject> Notes` by default: one
 editor's text in that cell. A note holds only what the game does not say: a
 link, a remark, a name the game lacks. A subject whose notes are a template of
 its own (`{{TalentNote|...}}`) declares it: `Notes(page=..., template="TalentNote")`.
+A note named by several of a row's fields (`{{TasksNote|<world>|<task>|<tier>}}`)
+gives them in order: `Notes(page=..., template="TasksNote", keys=("world", "task", "tier"))`.
 
 ## The article's call
 
@@ -192,6 +221,14 @@ its own (`{{TalentNote|...}}`) declares it: `Notes(page=..., template="TalentNot
 | `<field>=<value>` | only the rows whose field holds that value |
 | `from=`, `to=` | only the rows whose range field lies between them |
 | `class=` | the table's classes, over the subject's |
+| `<field>=a,b,c` | for a declared filter: the rows holding any of them, in that order |
+| `also=rare,drops` | which of the table's `after_tables` to draw (`no` for none) |
+
+A subject converted from a module whose calls took other arguments maps each
+article's call to its table and arguments in `call_for(function, args, page)`
+(the page for a module that read its title). A subject read from builds a
+checkout may not hold sets `on_request = True`: a run builds it only when
+`--only` names its page.
 
 ## Checking
 
