@@ -23,7 +23,8 @@ from idleonwikibot.repos.world7.orblet_market_price_repo import OrbletMarketPric
 from idleonwikibot.repos.world7.outpost_command_rank_repo import OutpostCommandRankRepo
 from idleonwikibot.repos.world7.royal_outpost_repo import RoyalOutpostRepo
 from idleonwikibot.repos.world7.royal_statue_repo import RoyalStatueRepo
-from idleonwikibot.subjects import birthday_card, royal_guardian
+from idleonwikibot.subjects import royal_guardian
+from idleonwikibot.subjects.birthday_card import BirthdayCard
 from idleonwikibot.subjects.royal_armory import royal_armory_rows
 
 
@@ -141,8 +142,9 @@ def test_the_command_rank_card_carries_its_units(extracted: Callable[[str], Vers
 
 
 def test_the_birthday_card_page_names_the_recipe_by_its_item(extracted: Callable[[str], Version]) -> None:
-    drops = _page(birthday_card.birthday_card_data, extracted("1.22"))["drops"]
-    assert [(one["item"], one["recipe"]) for one in drops] == [("Birthday Hat", True), ("Spore Cap", False)]
+    page = json.loads(BirthdayCard(Source.for_version(extracted("1.22")), "1.22").page().text)
+    drops = page["_tables"]["drops"]["rows"]
+    assert [(one["item"], one["drop_kind"]) for one in drops] == [("Birthday Hat", "recipe"), ("Spore Cap", "item")]
 
 
 def test_an_unwritten_map_name_is_left_out_of_the_outposts(extracted: Callable[[str], Version]) -> None:
