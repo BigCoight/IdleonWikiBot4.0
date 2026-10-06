@@ -34,6 +34,13 @@ game bonuses the stat-formula tracing missed.
   bonus notes pages (Skilling Bonus 213, Drop Rate 23, 3D Printer 5, Crystal
   Monster 2, Coins 1) that the stat-formula tracing did not find; many are
   merits, Gem Shop items, pets and other game bonuses.
+- **Notes read as values by declared tables** (W34, 2026-10-06): `Data:Button
+  Notes` bonuses `name=` and tasks `text=`; `Data:Coral Reef Notes` fish
+  `coralName=` and kid `after=`; `Data:The Rift Notes` bonuses `link=` and
+  `after=`; `Data:Weekly Battles Notes` items `also=`. Of these, only Coral
+  Kid's King Doot line is in the game's code (the screen swaps the upgrade text
+  to Ballthezar's when companion 0 is owned); the maintainer left it to this
+  task.
 - **The audit**: `.claude/scratch/notes_audit.py` compares each note with the
   cell its module draws with the notes page emptied (empty, links, differs,
   editors).
