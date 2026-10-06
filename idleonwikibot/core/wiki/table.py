@@ -113,7 +113,8 @@ class Table:
         group: Heading rows (`Group`).
         head: False leaves out the heading row.
         head_rows: Rows written as they stand above the data rows (a heading of
-            two rows, with ``head=False``).
+            two rows, with ``head=False``), or the name of a subject method
+            given the rows that returns them.
         at_level: A box over the table computing each output at a typed N.
         page_input: A number box over the table its cost formulas read (``promotion``).
         intro, footer: Wikitext drawn before or after the table: text, the
@@ -149,7 +150,7 @@ class Table:
     per_row: int | None = None
     group: Group | None = None
     head: bool = True
-    head_rows: Sequence[str] = ()
+    head_rows: Sequence[str] | str = ()
     at_level: AtLevel | None = None
     page_input: PageInput | None = None
     intro: str | Callable[[Sequence[Any]], str] | None = None

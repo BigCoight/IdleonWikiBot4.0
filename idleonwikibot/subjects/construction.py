@@ -25,15 +25,21 @@ left out.
 ``basicCogs`` (`BasicCogTierRepo`, `BasicCogBodyRepo`) gives each cog tier's
 name, the Construction level it starts at and its highest body suffix, and each
 body's code and name (the broken one first, then one stat, then more).
+
+The keys the unconverted ``Module:Construction`` reads are published beside
+the declared tables until nothing reads them.
 """
 
 from __future__ import annotations
 
-import json
+import math
+import re
 from typing import Any
 
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki import columns as col
+from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.world3.basic_cog_repo import BasicCogBodyRepo, BasicCogTierRepo
 from idleonwikibot.repos.world3.boost_cog_tier_repo import BoostCogTierRepo
 from idleonwikibot.repos.world3.construction_flag_slot_repo import (
@@ -119,25 +125,260 @@ def _salts(source: Source) -> list[dict[str, Any]]:
     return out
 
 
-def construction_data(source: Source, version: str) -> DataPage:
-    """The main board's and the tiny columns' flag requirements, and the Tiny and Jewel Cog tiers."""
-    payload = {
-        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
-        "flags": _board(source, "main"),
-        "tinyFlags": _board(source, "tiny"),
-        "tinyCogs": _tiny_cogs(source),
-        "jewelCogs": _jewel_cogs(source),
-        "boostCogs": _boost_cogs(source),
-        "basicCogs": _basic_cogs(source),
-        "refineryRanks": [
-            {"rank": one.rank, "costMulti": one.cost_multiplier, "perCycle": one.power_per_cycle, "cap": one.power_cap}
-            for one in source.repo(RefinerySaltRankRepo).as_list
-        ],
-        "salts": _salts(source),
-    }
-    return DataPage(
-        title="Module:Construction/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Construction-data.json",
+def _refinery_ranks(source: Source) -> list[dict[str, Any]]:
+    return [
+        {"rank": one.rank, "costMulti": one.cost_multiplier, "perCycle": one.power_per_cycle, "cap": one.power_cap}
+        for one in source.repo(RefinerySaltRankRepo).as_list
+    ]
+
+
+#: The cog pictures' words for a tier and an area, where they are not the game's.
+TIER_FILE = {"Ulti": "Ultimate"}
+AREA_FILE = {"corners": "Corner"}
+
+#: The pictures' word for a body, where it is not the game's: the broken body
+#: is the plain word, and A0 and A4 are the word with B.
+BODY_FILE = {"A00": "Cog", "A0": "CogB", "A4": "DeckeredB"}
+
+
+def _tier(name: str) -> str:
+    return TIER_FILE.get(name, name)
+
+
+def _area(area: str) -> str:
+    return AREA_FILE.get(area, area[:1].upper() + area[1:])
+
+
+def _percent(value: float) -> float:
+    """A share as the tables write it: a percentage to two places."""
+    return math.floor(float(value) * 10000 + 0.5) / 100
+
+
+def _slot(one: dict[str, Any]) -> dict[str, Any]:
+    """A flag slot: X where a new account starts with it open, else its requirement."""
+    return {"kind": "open" if one.get("open") else "requirement", "requirement": one.get("requirement")}
+
+
+#: A flag slot's cell.
+SLOT = col.choose(by=Field("kind"), kinds={"open": col.plain(value=lambda one: "X", field="x_mark"),
+                                           "requirement": col.amount(field="requirement")})
+
+
+def _with_picture(**picture: Any) -> Any:
+    """A tier's cell: so much and the cog's picture, or Not Available."""
+    return col.choose(by=Field("kind"), kinds={
+        "cog": col.picture(file=lambda entry: entry.get("cog_file") or "", id="cog", **picture),
+        "none": col.plain(field="text"),
+    })
+
+
+class Construction(Subject):
+    """The flag boards, the Tiny, Jewel, Basic and Boost Cogs, and the Refinery."""
+
+    flags = Table(
+        "flag_rows", key="row", caption="Flags", head=False, style="text-align:center;", notes=False,
+        head_rows="flag_heading",
+        columns=[col.spread("slots", heads=lambda rows: [""] * len(rows[0]["slots"]) if rows else [], each=SLOT, id="c")],
     )
+    tinyFlags = Table(
+        "tiny_flag_rows", key="row", caption="Tiny Flags", head=False, style="text-align:center;", notes=False,
+        head_rows="tiny_flag_heading",
+        columns=[col.spread("slots", heads=lambda rows: [""] * len(rows[0]["slots"]) if rows else [], each=SLOT, id="c")],
+    )
+    # Each tier: the chance a new Tiny Cog is it, and what each kind of cog gives
+    # at it, as the board writes it: a multiplier, its label the board's.
+    tinyCogs = Table(
+        "tiny_cog_rows", key="tier", caption="Tiny Cog Tiers", form="table", style="text-align:center;", notes=False,
+        columns=[
+            col.plain("Tier", "tier_shown", id="tier"),
+            col.chance("Chance", "chance"),
+            col.spread("multipliers", heads=lambda rows: rows[0]["kind_heads"] if rows else [], each=col.plain, id="k"),
+        ],
+    )
+    jewelCogs = Table(
+        "jewel_rows", key="name", caption="Jewel Cogs", notes=False,
+        columns=[
+            col.picture("Type", file="{name}.png", id="type", name="name"),
+            col.chance("Chance", "chance"),
+            col.chance("Chance or Better", "chance_or_better", id="better"),
+            # A boost range, low to high percent, or a dash for a tier that rolls none.
+            col.choose("Boost Bonus", by=Field("boost_kind"), id="boost", kinds={
+                "range": col.amount(field="boost_low", then=[col.amount(field="boost_high", before="–", after="%")]),
+                "none": col.plain(field="boost_none"),
+            }),
+        ],
+    )
+    # A tier rolls a body of rank 0 to its most; the broken body on every tier.
+    # The first tier is given below every threshold, from level 1.
+    basicCogs = Table(
+        "basic_rows", key="code", caption="Basic Cogs", form="table", collapsible=True,
+        style="text-align: center; width:100%;",
+        columns=[
+            col.plain("Type", "type"),
+            col.spread("tiers", heads=lambda rows: rows[0]["tier_heads"] if rows else [], id="t",
+                       each=_with_picture(size=45, link=False)),
+        ],
+    )
+    boostCogs = Table(
+        "boost_rows", key="area", caption="Boost Cogs", form="table", collapsible=True,
+        style="text-align: center; width:100%;",
+        columns=[
+            col.plain("Type", "type"),
+            col.spread("tiers", heads=lambda rows: rows[0]["tier_heads"] if rows else [], id="t",
+                       each=col.choose(by=Field("kind"), kinds={
+                           "cog": col.amount(field="pct", after="%", then=[
+                               col.picture(file=lambda entry: entry.get("cog_file") or "", id="cog", size=45,
+                                           link=False, before=" ")]),
+                           "none": col.plain(field="text"),
+                       })),
+            col.picture("Boost Area", file="{boost_file}", id="area", link=False),
+        ],
+    )
+    # A stat's type cell is the wiki's description of it: a note's type=.
+    boostBonuses = Table(
+        "bonus_rows", key="label", caption="Boost Bonuses", form="table", collapsible=True,
+        columns=[
+            col.plain("Type", "label", id="type"),
+            col.list_of("Chance", "chances", col.plain(field="tier", after=": ", then=[
+                col.amount(field="pct", after="%")]), id="chance", sep="<br />"),
+            col.list_of("Strength", "ranges", col.plain(field="tier", after=": ", then=[
+                col.amount(field="low", after="-"), col.amount(field="high", after="%")]), id="strength", sep="<br />"),
+        ],
+    )
+    refineryRanks = Table(
+        "rank_rows", key="rank", caption="Refinery Salt Production", form="table", collapsible=True,
+        style="text-align:center;", notes=False,
+        columns=[
+            col.number("Rank", "rank", format="%d★"),
+            col.amount("Cost Multi.", "cost_multi", id="cost", after="x"),
+            col.amount("Power/Cycle", "per_cycle", id="cycle", after="x"),
+            col.amount("Power Cap", "cap"),
+            col.amount("Cycles to Rank", "cycles"),
+            col.amount("Efficiency", "efficiency", after="%"),
+        ],
+    )
+    salts = Table(
+        "salt_rows", key="salt", caption="Refinery", form="upgrade", sortable=True, collapsible=True,
+        style="clear:left; width:100%;", notes=False,
+        columns=[
+            col.item("Salt Tier", "salt"),
+            col.spread("costs", heads=lambda rows: [f"Resource {at}" for at in range(1, max(
+                (len(one["costs"]) for one in rows), default=0) + 1)], id="r", each=col.amount(
+                field="quantity", then=[col.picture(file=lambda entry: entry.get("item_file") or "", id="item",
+                                                    size=50, link=Field("item"), before=" ")])),
+            col.amount("Unlock Cost", "unlock", empty="", then=[
+                col.picture(file="{unlock_file}", id="unlock_salt", size=50, link=Field("unlock_salt"), before=" ")]),
+        ],
+    )
+
+    def flag_rows(self) -> list[dict[str, Any]]:
+        return [{"row": at, "slots": [_slot(one) for one in slots]}
+                for at, slots in enumerate(_board(self.source, "main"), 1)]
+
+    def flag_heading(self, rows: list[dict[str, Any]]) -> list[str]:
+        return [f'! colspan="{len(rows[0]["slots"])}" | Main Board Flag Requirements'] if rows else []
+
+    def tiny_flag_rows(self) -> list[dict[str, Any]]:
+        return [{"row": at, "slots": [_slot(one) for one in slots]}
+                for at, slots in enumerate(_board(self.source, "tiny"), 1)]
+
+    def tiny_flag_heading(self, rows: list[dict[str, Any]]) -> list[str]:
+        if not rows:
+            return []
+        width = len(rows[0]["slots"])
+        return [f'! colspan="{width}" | Tiny Cogs', "! " + " !! ".join(f"Column {at}" for at in range(1, width + 1))]
+
+    def tiny_cog_rows(self) -> list[dict[str, Any]]:
+        cogs = _tiny_cogs(self.source)
+        kinds = cogs["bonuses"]
+        heads = [re.sub(r"^x\s*", "", one["label"]).strip() for one in kinds]
+        out = []
+        for at, one in enumerate(cogs["tiers"]):
+            multipliers = [kind["multipliers"][at] if at < len(kind["multipliers"]) else None for kind in kinds]
+            out.append({"tier": one["tier"], "tier_shown": f"T{int(one['tier'])}", "chance": one["chance"],
+                        "kind_heads": heads,
+                        "multipliers": [f"{float(multi):.10g}x" if multi is not None else "&mdash;"
+                                        for multi in multipliers]})
+        return out
+
+    def jewel_rows(self) -> list[dict[str, Any]]:
+        return [
+            {"name": one["name"], "chance": one["chance"], "chance_or_better": one["chanceOrBetter"],
+             "boost_kind": "range" if one["boost"] else "none",
+             "boost_low": one["boost"][0] if one["boost"] else None,
+             "boost_high": one["boost"][1] if one["boost"] else None, "boost_none": None if one["boost"] else "—"}
+            for one in _jewel_cogs(self.source)
+        ]
+
+    def basic_rows(self) -> list[dict[str, Any]]:
+        cogs = _basic_cogs(self.source)
+        heads = [f"{_tier(tier['name'])} (Lvl {int(tier['fromLevel'] or 1)}+)" for tier in cogs["tiers"]]
+        out = []
+        for body in cogs["bodies"]:
+            cells = []
+            for tier in cogs["tiers"]:
+                if body["rank"] is None or body["rank"] <= tier["most"]:
+                    file = f"{BODY_FILE.get(body['code'], body['name'])}_{_tier(tier['name'])}.png"
+                    cells.append({"kind": "cog", "cog_file": file, "text": None})
+                else:
+                    cells.append({"kind": "none", "cog_file": None, "text": "Not Available"})
+            out.append({"code": body["code"], "tier_heads": heads, "tiers": cells,
+                        "type": body["name"] if body["rank"] is not None else f"{body['name']} (Broken)"})
+        return out
+
+    def boost_rows(self) -> list[dict[str, Any]]:
+        tiers = _boost_cogs(self.source)
+        heads = [f"{_tier(tier['name'])} ({_percent(tier['boostChance']):g}%)" for tier in tiers]
+        order: dict[str, dict[str, Any]] = {}
+        for at, tier in enumerate(tiers):
+            for one in tier["areas"]:
+                found = order.setdefault(one["area"], {"name": one["name"], "cells": {}})
+                found["cells"][at] = {"kind": "cog", "pct": _percent(one["chance"]), "text": None,
+                                      "cog_file": f"{_area(one['area'])}_{_tier(tier['name'])}.png"}
+        none = {"kind": "none", "pct": None, "text": "Not Available", "cog_file": None}
+        return [
+            {"area": area, "type": f"{found['name']} ({_area(area)})", "tier_heads": heads,
+             "boost_file": f"{found['name']} Boost.png",
+             "tiers": [found["cells"].get(at, none) for at in range(len(tiers))]}
+            for area, found in order.items()
+        ]
+
+    def bonus_rows(self) -> list[dict[str, Any]]:
+        order: dict[str, dict[str, Any]] = {}
+        for tier in _boost_cogs(self.source):
+            for one in tier["stats"]:
+                found = order.setdefault(one["label"], {"label": one["label"], "chances": [], "ranges": []})
+                found["chances"].append({"tier": tier["name"], "pct": _percent(one["chance"])})
+                found["ranges"].append({"tier": tier["name"], "low": one["range"][0], "high": one["range"][1]})
+        return list(order.values())
+
+    def rank_rows(self) -> list[dict[str, Any]]:
+        return [
+            {"rank": one["rank"], "cost_multi": one["costMulti"], "per_cycle": one["perCycle"], "cap": one["cap"],
+             "cycles": math.floor(float(one["cap"]) / float(one["perCycle"])),
+             "efficiency": _percent(float(one["perCycle"]) / float(one["costMulti"]))}
+            for one in _refinery_ranks(self.source)
+        ]
+
+    def salt_rows(self) -> list[dict[str, Any]]:
+        return [
+            {"salt": one["salt"], "unlock": one["unlock"], "unlock_salt": one["unlockSalt"],
+             "unlock_file": f"{one['unlockSalt']}.png" if one["unlockSalt"] else "",
+             "costs": [{"quantity": part["quantity"], "item": part["item"], "item_file": f"{part['item']}.png"}
+                       for part in one["costs"]]}
+            for one in _salts(self.source)
+        ]
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys ``Module:Construction`` reads until its tables are drawn from ``_tables``."""
+        source = self.source
+        return {
+            "flags": _board(source, "main"),
+            "tinyFlags": _board(source, "tiny"),
+            "tinyCogs": _tiny_cogs(source),
+            "jewelCogs": _jewel_cogs(source),
+            "boostCogs": _boost_cogs(source),
+            "basicCogs": _basic_cogs(source),
+            "refineryRanks": _refinery_ranks(source),
+            "salts": _salts(source),
+        }

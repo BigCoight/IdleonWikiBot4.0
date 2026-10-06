@@ -13,11 +13,11 @@ from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects import (
-    construction,
     trapping,
     worship,
 )
 from idleonwikibot.subjects.atom_collider import AtomCollider
+from idleonwikibot.subjects.construction import Construction
 from idleonwikibot.subjects.salt_lick import SaltLick
 
 
@@ -59,7 +59,7 @@ def test_the_salt_lick_costs_every_level_by_the_game_rule(extracted: Callable[[s
 
 def test_the_atom_collider_and_construction_pages_are_listed_once() -> None:
     assert data_pages.declared().count(AtomCollider) == 1
-    assert data_pages.BUILDERS.count(construction.construction_data) == 1
+    assert data_pages.declared().count(Construction) == 1
 
 
 def test_the_atoms_cost_to_the_cap_the_game_computes(extracted: Callable[[str], Version]) -> None:
@@ -85,16 +85,23 @@ def test_the_atoms_cost_to_the_cap_the_game_computes(extracted: Callable[[str], 
     assert int(sum((2 + level) * 1.35**level for level in range(50))) == 452014374
 
 
+def _construction(version: Version) -> dict[str, Any]:
+    tables: dict[str, Any] = json.loads(Construction(Source.for_version(version), "1.22").page().text)["_tables"]
+    return tables
+
+
 def test_the_flag_board_is_the_game_s(extracted: Callable[[str], Version]) -> None:
-    page = _page(construction.construction_data, extracted("1.22"))
-    assert [len(row) for row in page["flags"]] == [12] * 8
-    assert [len(row) for row in page["tinyFlags"]] == [2] * 12
+    tables = _construction(extracted("1.22"))
+    flags = [one["slots"] for one in tables["flags"]["rows"]]
+    tiny = [one["slots"] for one in tables["tinyFlags"]["rows"]]
+    assert [len(row) for row in flags] == [12] * 8
+    assert [len(row) for row in tiny] == [2] * 12
     # The corner shows 250M, 25 times the stored 10M; the centre starts open.
-    assert page["flags"][0][0] == {"requirement": 250_000_000}
-    assert page["flags"][2][4] == {"open": True}
+    assert (flags[0][0]["kind"], flags[0][0]["requirement"]) == ("requirement", 250_000_000)
+    assert flags[2][4]["kind"] == "open"
     # Tiny slot 96 is 5M, slot 97 (the left column's second) 200M, slot 108 (the right column's first) about 1e16.
-    assert [page["tinyFlags"][0][0], page["tinyFlags"][1][0]] == [{"requirement": 5e6}, {"requirement": 2e8}]
-    assert page["tinyFlags"][0][1] == {"requirement": 10066329600000000}
+    assert [tiny[0][0]["requirement"], tiny[1][0]["requirement"]] == [5e6, 2e8]
+    assert tiny[0][1]["requirement"] == 10066329600000000
 
 
 def test_worship_draws_its_totems_towers_ranks_and_sizes(extracted: Callable[[str], Version]) -> None:
@@ -112,42 +119,47 @@ def test_worship_draws_its_totems_towers_ranks_and_sizes(extracted: Callable[[st
 
 
 def test_a_new_tiny_cog_halves_its_chance_each_tier(extracted: Callable[[str], Version]) -> None:
-    tiny = _page(construction.construction_data, extracted("1.22"))["tinyCogs"]
+    tiny = _construction(extracted("1.22"))["tinyCogs"]
+    tiers = tiny["rows"]
     # Nine climbs of one in two from T1, stopping at the first miss; T10 keeps what climbs all nine.
-    assert tiny["kinds"] == 3
-    assert [one["chance"] for one in tiny["tiers"]] == [0.5**t for t in range(1, 10)] + [0.5**9]
-    assert [one["tier"] for one in tiny["tiers"]] == list(range(1, 11))
+    assert len(tiny["columns"][2]["heads"]) == 3
+    assert [one["chance"] for one in tiers] == [0.5**t for t in range(1, 10)] + [0.5**9]
+    assert [one["tier"] for one in tiers] == list(range(1, 11))
 
 
 def test_a_new_jewel_cog_climbs_at_35_percent_and_rolls_its_boost(extracted: Callable[[str], Version]) -> None:
-    jewels = _page(construction.construction_data, extracted("1.22"))["jewelCogs"]
+    jewels = _construction(extracted("1.22"))["jewelCogs"]["rows"]
     assert [one["name"] for one in jewels] == [
         "Topaz Cog", "Ruby Cog", "Amethyst Cog", "Garnet Cog", "Emerald Cog", "Bluegem Cog"]
     # Stops at each tier with .35 ** tier * .65; Bluegem keeps every fifth climb.
     assert [round(one["chance"], 10) for one in jewels] == [round(0.35**t * 0.65, 10) for t in range(5)] + [round(0.35**5, 10)]
-    assert [round(one["chanceOrBetter"], 10) for one in jewels] == [round(0.35**t, 10) for t in range(6)]
+    assert [round(one["chance_or_better"], 10) for one in jewels] == [round(0.35**t, 10) for t in range(6)]
     # randomInt(30, 40) + 23 per tier; Topaz is never climbed to and rolls none.
-    assert [one["boost"] for one in jewels] == [None, [53, 63], [76, 86], [99, 109], [122, 132], [145, 155]]
+    assert [(one["boost_low"], one["boost_high"]) for one in jewels] == [
+        (None, None), (53, 63), (76, 86), (99, 109), (122, 132), (145, 155)]
 
 
 def test_boost_cogs_and_the_refinery(extracted: Callable[[str], Version]) -> None:
-    page = _page(construction.construction_data, extracted("1.22"))
-    tiers = page["boostCogs"]
-    assert [one["name"] for one in tiers] == ["Nooby", "Decent", "Superb", "Ulti"]
-    assert [one["boostChance"] for one in tiers] == [0.1, 0.25, 0.1, 0.1]
-    decent = {one["name"]: round(one["chance"], 4) for one in tiers[1]["areas"]}
-    assert (decent["Adjay"], decent["Diggle"]) == (0.4, 0.4)
-    assert {one["label"]: round(one["chance"], 4) for one in tiers[1]["stats"]} == {"% Build Rate": 0.7, "% Flaggy Rate": 0.3}
-    assert page["refineryRanks"][2] == {"rank": 3, "costMulti": 5, "perCycle": 4, "cap": 800}
-    salts = page["salts"]
+    tables = _construction(extracted("1.22"))
+    areas = tables["boostCogs"]["rows"]
+    # Each tier headed by its chance of a boost; a cell, an area's chance given one.
+    assert tables["boostCogs"]["columns"][1]["heads"] == ["Nooby (10%)", "Decent (25%)", "Superb (10%)", "Ultimate (10%)"]
+    decent = {one["type"].split(" (")[0]: one["tiers"][1]["pct"] for one in areas}
+    assert (decent["Adjay"], decent["Diggle"]) == (40, 40)
+    stats = {one["label"]: {tier["tier"]: tier["pct"] for tier in one["chances"]} for one in tables["boostBonuses"]["rows"]}
+    assert (stats["% Build Rate"]["Decent"], stats["% Flaggy Rate"]["Decent"]) == (70, 30)
+    third = tables["refineryRanks"]["rows"][2]
+    assert (third["rank"], third["cost_multi"], third["per_cycle"], third["cap"]) == (3, 5, 4, 800)
+    salts = tables["salts"]["rows"]
     # Unlock costs from the refinery screen's list; Refinery9 asks for the game's filler material and is left out.
     assert [one["unlock"] for one in salts] == [None, 40, 150, 300, 500, 750, 10000, 100000]
-    assert salts[1]["unlockSalt"] == "Redox Salts"
+    assert salts[1]["unlock_salt"] == "Redox Salts"
 
 
 def test_each_tiny_cog_kind_multiplies_by_tier(extracted: Callable[[str], Version]) -> None:
-    bonuses = _page(construction.construction_data, extracted("1.22"))["tinyCogs"]["bonuses"]
-    assert [one["label"] for one in bonuses] == ["x Total Flaggy Rate", "x Total Build Rate", "x Total Construction XP"]
+    tiny = _construction(extracted("1.22"))["tinyCogs"]
+    tiers = tiny["rows"]
+    assert tiny["columns"][2]["heads"] == ["Total Flaggy Rate", "Total Build Rate", "Total Construction XP"]
     # SmallCogBonus: 2, 4 and 1 times (25 + 25 * tier^2) * (1 + tier / 5), shown as 1 + bonus / 100.
-    assert [round(one["multipliers"][0], 4) for one in bonuses] == [1.5, 2.0, 1.25]
-    assert [round(one["multipliers"][9], 4) for one in bonuses] == [115.8, 230.6, 58.4]
+    assert tiers[0]["multipliers"] == ["1.5x", "2x", "1.25x"]
+    assert tiers[9]["multipliers"] == ["115.8x", "230.6x", "58.4x"]

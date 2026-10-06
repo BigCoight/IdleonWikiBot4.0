@@ -171,7 +171,8 @@ class Subject:
                                   "least": table.at_level.least,
                                   "outputs": [list(one) for one in table.at_level.outputs]}
             if table.head_rows:
-                out["head_rows"] = list(table.head_rows)
+                heads = table.head_rows
+                out["head_rows"] = list(getattr(self, heads)(rows) if isinstance(heads, str) else heads)
             if table.highlight:
                 out["highlight"] = {"field": table.highlight.field,
                                     "styles": {str(said(key)): style for key, style in table.highlight.styles.items()}}
