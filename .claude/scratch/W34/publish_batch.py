@@ -31,6 +31,9 @@ from idleonwikibot.core.wiki.subject import discover  # noqa: E402
 from idleonwikibot.core.wiki.update_plan import SENDS, State  # noqa: E402
 from idleonwikibot.repos.version import Version  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).parent))
+from check_live_declared import differing  # noqa: E402
+
 HERE = Path(__file__).parent
 ACCOUNT = "BigCoight"
 phase, names = sys.argv[1], [one for one in sys.argv[2:] if not one.startswith("--")]
@@ -43,6 +46,8 @@ calls = json.load(open(HERE / "live.json", encoding="utf-8"))["invokes"]
 # --before=<file> names the baseline of a run that held more subjects than this one.
 BEFORE = next((Path(one.split("=", 1)[1]) for one in sys.argv if one.startswith("--before=")),
               HERE / f"before_{'_'.join(names)}.json")
+#: --also=A,B: subjects already switched whose data pages this run sends too (a renamed option).
+ALSO = next((one.split("=", 1)[1].split(",") for one in sys.argv if one.startswith("--also=")), [])
 #: The edit summary of Module:GameTable's save, naming what the draft adds.
 SUMMARY = ("Declared tables: a number box above a table, row highlights, cell attributes, a tooltip kind, "
            "footers from the subject drawn small, per-row cost notes, a coins format")
@@ -79,7 +84,7 @@ def guarded(title: str, base: int, text: str, summary: str) -> None:
 
 
 def send_data(include_lost: bool) -> None:
-    for subject in subjects:
+    for subject in subjects + [one for one in discover(package) if one.__name__ in ALSO]:
         page = subject(source, "1.22").page()
         live = w.revisions([page.title])[page.title]
         entry = update_plan.classify(page, live, "1.22", w.account, (), (), (page.title,) if include_lost else ())
@@ -116,6 +121,13 @@ if phase == "switch":
     module = w.revisions(["Module:GameTable"])["Module:GameTable"]
     draft = Path("wiki/Module_GameTable.lua").read_text(encoding="utf-8")
     if module.text.strip() != draft.strip():
+        # Every table already drawn by the generic call must draw the same with the
+        # draft, but this run's subjects, whose data pages it has just sent.
+        changed = differing(w, draft, allowed={one.wiki_name() for one in subjects} | set(ALSO))
+        if changed:
+            raise SystemExit("STOPPED: the draft draws these live tables differently:
+  " + "
+  ".join(changed))
         guarded("Module:GameTable", module.revid, draft,
                 SUMMARY)
     for article, found in plan.items():

@@ -1154,7 +1154,7 @@ end
 
 function KINDS.coins(value, part)
     if value == nil then return '&mdash;' end
-    return '{{Coindisplay|' .. string.format(part.format or '%.17g', value) .. '}}'
+    return '{{Coindisplay|' .. string.format((part and part.format) or '%.17g', value) .. '}}'
 end
 
 function KINDS.bits(value)
