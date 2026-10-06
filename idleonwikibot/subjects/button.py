@@ -7,16 +7,23 @@ and the bonus it raises, all run from the game's own rules.
 **A requirement is published as the Button's panel shows it**: the panel draws
 it through ``CommaNotation`` or ``NotateNumber``, which both round, so
 104,217.09 Tachyons is shown, and published, as 104,217.
+
+The table draws each press, its task with the requirement filled in, and the
+bonus it adds; an article keeps a hundred presses with ``from=`` and ``to=``.
+The keys the unconverted ``Module:Button`` reads (tasks, bonuses, presses) are
+published beside the declared table until nothing reads them.
 """
 
 from __future__ import annotations
 
-import json
 import math
 import re
+from typing import Any
 
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki import columns as col
+from idleonwikibot.core.wiki.columns import Field, Noted
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.world7.button_bonus_repo import ButtonBonusRepo
 from idleonwikibot.repos.world7.button_press_repo import ButtonPressRepo
@@ -43,28 +50,58 @@ def shown(value: float) -> float:
     return float(math.floor(value + 0.5))
 
 
-def button_data(source: Source, version: str) -> DataPage:
-    """The Button's tasks, its bonuses, and every press the table draws."""
-    payload = {
-        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
-        "tasks": [{"text": said(one.description)} for one in source.repo(ButtonTaskRepo).as_list],
-        "bonuses": [
-            {"label": label(one.label), "perPress": one.per_press}
-            for one in source.repo(ButtonBonusRepo).as_list
+def _tasks(source: Source) -> list[dict[str, Any]]:
+    return [{"text": said(one.description)} for one in source.repo(ButtonTaskRepo).as_list]
+
+
+def _bonuses(source: Source) -> list[dict[str, Any]]:
+    return [{"label": label(one.label), "perPress": one.per_press} for one in source.repo(ButtonBonusRepo).as_list]
+
+
+def _presses(source: Source) -> list[dict[str, Any]]:
+    return [
+        {"press": one.press, "task": one.task, "requirement": shown(one.requirement), "bonus": one.bonus}
+        for one in source.repo(ButtonPressRepo).as_list
+    ]
+
+
+class Button(Subject):
+    """The Button's presses: each one's task and the bonus it adds."""
+
+    # An article draws a hundred presses at a time (from=, to=). The wiki's words
+    # are notes: a task's text where it corrects the game's, a bonus's name.
+    presses = Table(
+        "press_rows", key="press", caption="Button Presses", range="press", collapsible=True,
+        style="text-align:center",
+        columns=[
+            col.plain("Button Press #", "press"),
+            col.text("Description", "task_text", id="task", noted=Noted("text", table="tasks", key="task"),
+                     fill={"{": col.amount(field="requirement")}),
+            # What one press adds: a multiplier written +0.02×, a sum +5%.
+            col.amount("Bonus", "per_press", id="bonus", before=Field("head_before"), after=Field("head_after"),
+                       then=[col.plain(field="bonus_name", noted=Noted("name", table="bonuses", key="bonus"),
+                                       before=" ")]),
         ],
-        "presses": [
-            {
-                "press": one.press,
-                "task": one.task,
-                "requirement": shown(one.requirement),
-                "bonus": one.bonus,
-            }
-            for one in source.repo(ButtonPressRepo).as_list
-        ],
-    }
-    return DataPage(
-        title="Module:Button/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Button-data.json",
     )
+
+    def press_rows(self) -> list[dict[str, Any]]:
+        tasks, bonuses = _tasks(self.source), _bonuses(self.source)
+        out = []
+        for one in _presses(self.source):
+            bonus = bonuses[one["bonus"]]
+            head, _, name = bonus["label"].partition(" ")
+            if "}" in head:
+                shown_head, per_press = ("+", "×"), float(bonus["perPress"]) / 100
+            else:
+                before, _, after = head.partition("{")
+                shown_head, per_press = (before, after), bonus["perPress"]
+            out.append({
+                "press": one["press"], "task": one["task"], "task_text": tasks[one["task"]]["text"],
+                "requirement": one["requirement"], "bonus": one["bonus"], "per_press": per_press,
+                "head_before": shown_head[0], "head_after": shown_head[1], "bonus_name": name,
+            })
+        return out
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys ``Module:Button`` reads until its table is drawn from ``_tables``."""
+        return {"tasks": _tasks(self.source), "bonuses": _bonuses(self.source), "presses": _presses(self.source)}

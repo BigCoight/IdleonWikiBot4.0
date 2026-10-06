@@ -13,10 +13,10 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects import (
-    button,
     coral_reef,
 )
 from idleonwikibot.subjects.bubba import Bubba
+from idleonwikibot.subjects.button import Button
 from idleonwikibot.subjects.clamworks import Clamworks
 from idleonwikibot.subjects.legend_talents import LegendTalents
 from idleonwikibot.subjects.minehead import Minehead
@@ -26,12 +26,11 @@ from idleonwikibot.subjects.research import Research
 from idleonwikibot.subjects.zenith_market import ZenithMarket
 
 BUILDERS = [
-    button.button_data,
     coral_reef.coral_reef_data,
 ]
 
 #: World 7's subjects declared as classes, found by discovery rather than listed.
-DECLARED = [ZenithMarket, Research, Bubba, Orion, Poppy, Minehead, Clamworks, LegendTalents]
+DECLARED = [ZenithMarket, Research, Bubba, Orion, Poppy, Minehead, Clamworks, LegendTalents, Button]
 
 
 @pytest.mark.parametrize("builder", BUILDERS, ids=lambda b: b.__name__)
@@ -130,14 +129,16 @@ def test_world_7s_hand_written_tables_are_drawn_from_the_game(extracted: Callabl
 
 
 def test_the_buttons_page_holds_every_press(extracted: Callable[[str], Version]) -> None:
-    page = _page(button.button_data, extracted("1.22"))
-    assert [len(page[k]) for k in ("tasks", "bonuses", "presses")] == [57, 9, 500]
+    presses = _declared(Button, extracted("1.22"))["_tables"]["presses"]["rows"]
+    assert len(presses) == 500
     # The requirement as the panel rounds it, which the wiki's press 42 shows.
-    assert page["presses"][41]["requirement"] == 104_217
-    # The glyphs and line breaks of the panel's names are not a table's.
-    assert [one["label"] for one in page["bonuses"][:4]] == [
-        "}x Res. XP", "}x Minehead", "}x Sushi", "}x Arti. Odds",
-    ]
+    assert presses[41]["requirement"] == 104_217
+    # The glyphs and line breaks of the panel's names are not a table's; a
+    # multiplier's head is drawn +N×, a sum's around its figure.
+    by_bonus = {one["bonus"]: one for one in presses}
+    assert [by_bonus[at]["bonus_name"] for at in range(4)] == ["Res. XP", "Minehead", "Sushi", "Arti. Odds"]
+    assert (by_bonus[0]["head_before"], by_bonus[0]["head_after"]) == ("+", "×")
+    assert (by_bonus[8]["head_before"], by_bonus[8]["head_after"]) == ("+", "%")
 
 
 def test_build_122_fills_each_corals_marks_as_curves(extracted: Callable[[str], Version]) -> None:
