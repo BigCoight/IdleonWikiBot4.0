@@ -1,11 +1,14 @@
 import { GameText } from './gameText';
+import { LevelCurveModel } from './levelCurveModel';
 import { ScalingModel } from './scalingModel';
 
 export interface TalentDetailModel {
+    bonusCurve?: LevelCurveModel,
     id: number,
     name: string,
     description?: GameText,
     bonus?: GameText,
     first?: ScalingModel,
-    second?: ScalingModel
+    second?: ScalingModel,
+    secondCurve?: LevelCurveModel
 }

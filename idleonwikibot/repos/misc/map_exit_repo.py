@@ -4,13 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.facts.misc.scene_portals import SCENE_PORTALS
 from idleonwikibot.models.misc.map_exit import MapExit
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 from idleonwikibot.repos.misc.map_layout_repo import MapLayoutRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
-
-FACT = "scene_portals"
 
 #: How far a portal may stand from the exit it serves: the scene makes it a few
 #: pixels off the place `_PortalsXY` lists.
@@ -42,24 +40,22 @@ class MapExitRepo(Repository[MapExit]):
     (Jungle Perimeter's way into The Base of the Bark). Where more than one of
     either is left, the requirements are reported, not guessed onto an exit.
     """
-
-    sections = (FACTS,)
     category = "Misc"
 
     maps: MapRepo
     layouts: MapLayoutRepo
 
     def build(self) -> None:
-        fact = code_fact(self, FACT)
+        fact = self.fact(SCENE_PORTALS)
         if fact is None:
             return
         scene_of = {str(one.name): str(int(one.id)) for one in self.layouts.as_list}
         map_of = {str(one.internal_name): int(one.id) for one in self.maps.as_list}
         for one in self.maps.as_list:
-            scene = fact["scenes"].get(scene_of.get(str(one.internal_name), ""))
+            scene = fact.scenes.get(scene_of.get(str(one.internal_name), ""))
             if scene is None:
                 continue
-            exits, portals = scene["exits"], scene["portals"]
+            exits, portals = scene.exits, scene.portals
             requirements = list(one.portal_requirements)
             placed: set[int] = set()
             rows: list[dict[str, Any]] = []

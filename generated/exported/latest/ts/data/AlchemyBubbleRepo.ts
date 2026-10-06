@@ -2,6 +2,7 @@ import { ComponentKindEnum } from '../enum/componentKindEnum';
 import { AlchemyBubbleModel } from '../model/alchemyBubbleModel';
 import { ComponentModel } from '../model/componentModel';
 import { GameText } from '../model/gameText';
+import { LevelCurveModel } from '../model/levelCurveModel';
 import { ScalingModel } from '../model/scalingModel';
 
 export class AlchemyBubbleBase { constructor(public index: number, public data: AlchemyBubbleModel) { } }
@@ -11,6 +12,15 @@ export class AlchemyBubbleBase { constructor(public index: number, public data: 
 export const initAlchemyBubbleRepo = () => {
     return [    
         new AlchemyBubbleBase(0, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "addDecay",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 0,
             "name": new GameText("ROID_RAGIN"),
@@ -37,6 +47,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(1, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decayMulti",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 2,
+                "x2": 50,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 1,
             "name": new GameText("WARRIORS_RULE"),
@@ -63,6 +82,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(2, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 50,
+                "x2": 100,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 2,
             "name": new GameText("HEARTY_DIGGY"),
@@ -89,6 +117,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(3, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1.5,
+                "base": 23.5,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 3,
             "name": new GameText("WYOMING_BLOOD"),
@@ -115,6 +152,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(4, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 100,
+                "x2": 80,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 4,
             "name": new GameText("REELY_SMART"),
@@ -141,6 +187,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(5, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "addDecay",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 5,
             "name": new GameText("BIG_MEATY_CLAWS"),
@@ -167,6 +222,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(6, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1.5,
+                "base": 23.5,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 6,
             "name": new GameText("SPLOOSH_SPLOOSH"),
@@ -193,6 +257,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(7, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 65,
+                "x2": 70,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 7,
             "name": new GameText("STRONK_TOOLS"),
@@ -219,6 +292,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(8, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "addDecay",
+                "per": 0.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 8,
             "name": new GameText("FMJ"),
@@ -245,6 +327,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(9, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 35,
+                "x2": 100,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 9,
             "name": new GameText("BAPPITY_BOOPITY"),
@@ -271,6 +362,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(10, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 40,
+                "x2": 50,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 10,
             "name": new GameText("BRITTLEY_SPEARS"),
@@ -297,6 +397,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(11, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2.5,
+                "base": 25,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 11,
             "name": new GameText("CALL_ME_BOB"),
@@ -323,6 +432,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(12, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 5,
+                "x2": 50,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 12,
             "name": new GameText("CARPENTER"),
@@ -349,6 +467,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(13, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 5,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 13,
             "name": new GameText("BUFF_BOI_TALENT"),
@@ -375,6 +502,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(14, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 40,
+                "x2": 12,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 14,
             "name": new GameText("ORANGE_BARGAIN"),
@@ -401,6 +537,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(15, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 18,
+                "x2": 30,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 15,
             "name": new GameText("PENNY_OF_STRENGTH"),
@@ -427,6 +572,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(16, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decayMulti",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 1.4,
+                "x2": 30,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 16,
             "name": new GameText("MULTORANGE"),
@@ -453,6 +607,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(17, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 12,
+                "x2": 30,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 17,
             "name": new GameText("DREAM_OF_IRONFISH"),
@@ -479,6 +642,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(18, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 80,
+                "x2": 40,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 18,
             "name": new GameText("SHIMMERON"),
@@ -505,6 +677,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(19, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 50,
+                "x2": 40,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 19,
             "name": new GameText("BITE_BUT_NOT_CHEW"),
@@ -531,6 +712,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(20, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 40,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 20,
             "name": new GameText("SPEAR_POWAH"),
@@ -557,6 +747,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(21, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 3,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 21,
             "name": new GameText("SLABI_OREFISH"),
@@ -583,6 +782,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(22, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 20,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 22,
             "name": new GameText("GAMER_AT_HEART"),
@@ -609,6 +817,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(23, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 25,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 23,
             "name": new GameText("SLABI_STRENGTH"),
@@ -635,6 +852,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(24, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 23,
+                "x2": 50,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 24,
             "name": new GameText("POWER_TRIONE"),
@@ -661,6 +887,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(25, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 30,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 25,
             "name": new GameText("FARQUAD_FORCE"),
@@ -687,6 +922,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(26, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 3,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 26,
             "name": new GameText("ENDGAME_EFF_I"),
@@ -713,6 +957,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(27, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 2.5,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 27,
             "name": new GameText("TOME_STRENGTH"),
@@ -739,6 +992,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(28, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 50,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 28,
             "name": new GameText("ESSENCE_BOOST"),
@@ -765,6 +1027,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(29, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 12,
+                "x2": 50,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 29,
             "name": new GameText("CROP_CHAPTER"),
@@ -791,6 +1062,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(30, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 30,
+                "x2": 130,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 30,
             "name": new GameText("DOUBLE_PAGEY"),
@@ -817,6 +1097,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(31, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 4000,
+                "x2": 300,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 31,
             "name": new GameText("DMG_OF_THE_SUN"),
@@ -843,6 +1132,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(32, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 200,
+                "x2": 500,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 32,
             "name": new GameText("BONE_BUBBLE"),
@@ -869,6 +1167,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(33, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 20,
+                "x2": 40,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 33,
             "name": new GameText("ROYAL_RICHES"),
@@ -895,6 +1202,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(34, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 99,
+                "x2": 40,
+                "round": ""
+            },
             "cauldron": "Power Cauldron",
             "index": 34,
             "name": new GameText("BUBBLE"),
@@ -921,6 +1237,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(35, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "addDecay",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 0,
             "name": new GameText("SWIFT_STEPPIN"),
@@ -947,6 +1272,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(36, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decayMulti",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 2,
+                "x2": 50,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 1,
             "name": new GameText("ARCHER_OR_BUST"),
@@ -973,6 +1307,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(37, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 23,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 2,
             "name": new GameText("HAMMER_HAMMER"),
@@ -999,6 +1342,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(38, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 20,
+                "x2": 100,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 3,
             "name": new GameText("LIL_BIG_DAMAGE"),
@@ -1025,6 +1377,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(39, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 40,
+                "x2": 100,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 4,
             "name": new GameText("ANVILNOMICS"),
@@ -1051,6 +1412,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(40, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "addDecay",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 5,
             "name": new GameText("QUICK_SLAP"),
@@ -1077,6 +1447,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(41, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 65,
+                "x2": 70,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 6,
             "name": new GameText("SANIC_TOOLS"),
@@ -1103,6 +1482,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(42, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1.5,
+                "base": 23.5,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 7,
             "name": new GameText("BUG]"),
@@ -1129,6 +1517,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(43, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "addDecay",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 8,
             "name": new GameText("SHAQURACY"),
@@ -1155,6 +1552,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(44, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 7,
+                "x2": 100,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 9,
             "name": new GameText("CHEAP_SHOT"),
@@ -1181,6 +1587,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(45, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 40,
+                "x2": 50,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 10,
             "name": new GameText("BOW_JACK"),
@@ -1207,6 +1622,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(46, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 25,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 11,
             "name": new GameText("CALL_ME_ASH"),
@@ -1233,6 +1657,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(47, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decayMulti",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 3,
+                "x2": 100,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 12,
             "name": new GameText("CUZ_I_CATCH_EM_ALL"),
@@ -1259,6 +1692,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(48, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 5,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 13,
             "name": new GameText("FAST_BOI_TALENT"),
@@ -1285,6 +1727,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(49, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 40,
+                "x2": 12,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 14,
             "name": new GameText("GREEN_BARGAIN"),
@@ -1311,6 +1762,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(50, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 18,
+                "x2": 30,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 15,
             "name": new GameText("DOLLAR_OF_AGILITY"),
@@ -1337,6 +1797,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(51, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decayMulti",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 1.4,
+                "x2": 30,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 16,
             "name": new GameText("PREMIGREEN"),
@@ -1363,6 +1832,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(52, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 12,
+                "x2": 40,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 17,
             "name": new GameText("FLY_IN_MIND"),
@@ -1389,6 +1867,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(53, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 70,
+                "x2": 40,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 18,
             "name": new GameText("KILL_PER_KILL"),
@@ -1415,6 +1902,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(54, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 40,
+                "x2": 40,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 19,
             "name": new GameText("AFK_EXPEXP"),
@@ -1441,6 +1937,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(55, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 40,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 20,
             "name": new GameText("BOW_POWER"),
@@ -1467,6 +1972,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(56, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 3,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 21,
             "name": new GameText("SLABO_CRITTERBUG"),
@@ -1493,6 +2007,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(57, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 16,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 22,
             "name": new GameText("SAILOR_AT_HEART"),
@@ -1519,6 +2042,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(58, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 25,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 23,
             "name": new GameText("SLABO_AGILITY"),
@@ -1545,6 +2077,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(59, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 23,
+                "x2": 50,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 24,
             "name": new GameText("POWER_TRITWO"),
@@ -1571,6 +2112,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(60, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 40,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 25,
             "name": new GameText("QUICKDRAW_QUIVER"),
@@ -1597,6 +2147,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(61, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 50,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 26,
             "name": new GameText("ESSENCE_BOOST"),
@@ -1623,6 +2182,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(62, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 3,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 27,
             "name": new GameText("ENDGAME_EFF_II"),
@@ -1649,6 +2217,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(63, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 2.5,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 28,
             "name": new GameText("TOME_AGILITY"),
@@ -1675,6 +2252,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(64, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 10,
+                "x2": 50,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 29,
             "name": new GameText("STEALTH_CHAPTER"),
@@ -1701,6 +2287,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(65, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 400,
+                "x2": 150,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 30,
             "name": new GameText("SPAPUNKIE"),
@@ -1727,6 +2322,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(66, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 4000,
+                "x2": 300,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 31,
             "name": new GameText("DMG_OF_THE_MOON"),
@@ -1753,6 +2357,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(67, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 200,
+                "x2": 500,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 32,
             "name": new GameText("DUST_BUBBLE"),
@@ -1779,6 +2392,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(68, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 99,
+                "x2": 40,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 33,
             "name": new GameText("BUBBLE"),
@@ -1805,6 +2427,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(69, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 99,
+                "x2": 40,
+                "round": ""
+            },
             "cauldron": "Quicc Cauldron",
             "index": 34,
             "name": new GameText("BUBBLE"),
@@ -1831,6 +2462,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(70, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "addDecay",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 0,
             "name": new GameText("STABLE_JENIUS"),
@@ -1857,6 +2497,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(71, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decayMulti",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 2,
+                "x2": 50,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 1,
             "name": new GameText("MAGE_IS_BEST"),
@@ -1883,6 +2532,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(72, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 50,
+                "x2": 100,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 2,
             "name": new GameText("HOCUS_CHOPPUS"),
@@ -1909,6 +2567,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(73, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1.5,
+                "base": 23.5,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 3,
             "name": new GameText("MOLTO_LOGGO"),
@@ -1935,6 +2602,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(74, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 100,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 4,
             "name": new GameText("NOODUBBLE"),
@@ -1961,6 +2637,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(75, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "addDecay",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 5,
             "name": new GameText("NAME_I_GUESS"),
@@ -1987,6 +2672,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(76, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 65,
+                "x2": 70,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 6,
             "name": new GameText("LE_BRAIN_TOOLS"),
@@ -2013,6 +2707,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(77, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 120,
+                "x2": 70,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 7,
             "name": new GameText("COOKIN_ROADKILL"),
@@ -2039,6 +2742,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(78, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 50,
+                "x2": 100,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 8,
             "name": new GameText("BREWSTACHIO"),
@@ -2065,6 +2777,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(79, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 40,
+                "x2": 100,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 9,
             "name": new GameText("ALL_FOR_KILL"),
@@ -2091,6 +2812,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(80, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 40,
+                "x2": 50,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 10,
             "name": new GameText("MATTY_STAFFORD"),
@@ -2117,6 +2847,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(81, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decayMulti",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 2.4,
+                "x2": 70,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 11,
             "name": new GameText("CALL_ME_POPE"),
@@ -2143,6 +2882,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(82, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 60,
+                "x2": 30,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 12,
             "name": new GameText("GOSPEL_LEADER"),
@@ -2169,6 +2917,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(83, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 5,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 13,
             "name": new GameText("SMART_BOI_TALENT"),
@@ -2195,6 +2952,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(84, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 40,
+                "x2": 12,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 14,
             "name": new GameText("PURPLE_BARGAIN"),
@@ -2221,6 +2987,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(85, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 18,
+                "x2": 30,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 15,
             "name": new GameText("NICKEL_OF_WISDOM"),
@@ -2247,6 +3022,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(86, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decayMulti",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 1.4,
+                "x2": 30,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 16,
             "name": new GameText("SEVERAPURPLE"),
@@ -2273,6 +3057,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(87, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 12,
+                "x2": 40,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 17,
             "name": new GameText("TREE_SLEEPER"),
@@ -2299,6 +3092,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(88, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 30,
+                "x2": 30,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 18,
             "name": new GameText("HYPERSWIFT"),
@@ -2325,6 +3127,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(89, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 60,
+                "x2": 40,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 19,
             "name": new GameText("MATRIX_EVOLVED"),
@@ -2351,6 +3162,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(90, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 40,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 20,
             "name": new GameText("WAND_PAWUR"),
@@ -2377,6 +3197,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(91, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 3,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 21,
             "name": new GameText("SLABE_LOGSOUL"),
@@ -2403,6 +3232,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(92, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 300,
+                "x2": 100,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 22,
             "name": new GameText("PIOUS_AT_HEART"),
@@ -2429,6 +3267,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(93, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 25,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 23,
             "name": new GameText("SLABE_WISDOM"),
@@ -2455,6 +3302,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(94, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 23,
+                "x2": 50,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 24,
             "name": new GameText("POWER_TRITHREE"),
@@ -2481,6 +3337,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(95, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 25,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 25,
             "name": new GameText("SMARTER_SPELLS"),
@@ -2507,6 +3372,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(96, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 3,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 26,
             "name": new GameText("ENDGAME_EFF_III"),
@@ -2533,6 +3407,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(97, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 50,
+                "x2": 100,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 27,
             "name": new GameText("ESSENCE_BOOST"),
@@ -2559,6 +3442,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(98, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 2.5,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 28,
             "name": new GameText("TOME_WISDOM"),
@@ -2585,6 +3477,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(99, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 15,
+                "x2": 50,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 29,
             "name": new GameText("ESSENCE_CHAPTER"),
@@ -2611,6 +3512,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(100, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 8,
+                "x2": 200,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 30,
             "name": new GameText("DEEP_DEPTH"),
@@ -2637,6 +3547,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(101, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 4000,
+                "x2": 300,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 31,
             "name": new GameText("DMG_OF_THE_SOUL"),
@@ -2663,6 +3582,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(102, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 250,
+                "x2": 500,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 32,
             "name": new GameText("TACHYON_BUBBLE"),
@@ -2689,6 +3617,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(103, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 99,
+                "x2": 40,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 33,
             "name": new GameText("BUBBLE"),
@@ -2715,6 +3652,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(104, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 99,
+                "x2": 40,
+                "round": ""
+            },
             "cauldron": "High-IQ Cauldron",
             "index": 34,
             "name": new GameText("BUBBLE"),
@@ -2741,6 +3687,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(105, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "addDecay",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 0,
             "name": new GameText("LOTTO_SKILLS"),
@@ -2767,6 +3722,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(106, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 40,
+                "x2": 70,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 1,
             "name": new GameText("DROPPIN_LOADS"),
@@ -2793,6 +3757,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(107, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 25,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 2,
             "name": new GameText("STARTUE_EXP"),
@@ -2819,6 +3792,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(108, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 100,
+                "x2": 30,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 3,
             "name": new GameText("LEVEL_UP_GIFT"),
@@ -2845,6 +3827,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(109, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decayMulti",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 1.5,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 4,
             "name": new GameText("PROWESESSARY"),
@@ -2871,6 +3862,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(110, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "addDecay",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 5,
             "name": new GameText("STAMP_TRAMP"),
@@ -2897,6 +3897,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(111, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 40,
+                "x2": 70,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 6,
             "name": new GameText("UNDEVELOPED_COSTS"),
@@ -2923,6 +3932,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(112, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 30,
+                "x2": 100,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 7,
             "name": new GameText("DA_DAILY_DRIP"),
@@ -2949,6 +3967,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(113, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.3,
+                "base": 9.7,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 8,
             "name": new GameText("GRIND_TIME"),
@@ -2975,6 +4002,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(114, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 120,
+                "x2": 100,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 9,
             "name": new GameText("LAAARRRRYYYY"),
@@ -3001,6 +4037,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(115, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "addDecay",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 10,
             "name": new GameText("COGS_FOR_HANDS"),
@@ -3027,6 +4072,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(116, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 12,
+                "x2": 40,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 11,
             "name": new GameText("SAMPLE_IT"),
@@ -3053,6 +4107,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(117, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 60,
+                "x2": 30,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 12,
             "name": new GameText("BIG_GAME_HUNTER"),
@@ -3079,6 +4142,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(118, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 100,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 13,
             "name": new GameText("IGNORE_OVERDUES"),
@@ -3105,6 +4177,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(119, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 40,
+                "x2": 12,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 14,
             "name": new GameText("YELLOW_BARGAIN"),
@@ -3131,6 +4212,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(120, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 90,
+                "x2": 50,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 15,
             "name": new GameText("MR_MASSACRE"),
@@ -3157,6 +4247,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(121, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 40,
+                "x2": 40,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 16,
             "name": new GameText("EGG_INK"),
@@ -3183,6 +4282,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(122, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decayMulti",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 0.3,
+                "x2": 13,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 17,
             "name": new GameText("DIAMOND_CHEF"),
@@ -3209,6 +4317,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(123, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 100,
+                "x2": 40,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 18,
             "name": new GameText("CARD_CHAMP"),
@@ -3235,6 +4352,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(124, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 15,
+                "x2": 50,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 19,
             "name": new GameText("PETTING_THE_RIFT"),
@@ -3261,6 +4387,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(125, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 135,
+                "x2": 70,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 20,
             "name": new GameText("BOATY_BUBBLE"),
@@ -3287,6 +4422,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(126, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decayMulti",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 0.5,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 21,
             "name": new GameText("BIG_P"),
@@ -3313,6 +4457,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(127, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 50,
+                "x2": 70,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 22,
             "name": new GameText("BIT_BY_BIT"),
@@ -3339,6 +4492,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(128, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 40,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 23,
             "name": new GameText("GIFTS_ABOUND"),
@@ -3365,6 +4527,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(129, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 14,
+                "x2": 40,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 24,
             "name": new GameText("ATOM_SPLIT"),
@@ -3391,6 +4562,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(130, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 5,
+                "x2": 70,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 25,
             "name": new GameText("CROPIUS_MAPPER"),
@@ -3417,6 +4597,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(131, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 50,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 26,
             "name": new GameText("ESSENCE_BOOST"),
@@ -3443,6 +4632,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(132, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 100,
+                "x2": 70,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 27,
             "name": new GameText("HINGE_BUSTER"),
@@ -3469,6 +4667,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(133, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decayMulti",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 0.3,
+                "x2": 60,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 28,
             "name": new GameText("NINJA_LOOTER"),
@@ -3495,6 +4702,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(134, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 99,
+                "x2": 40,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 29,
             "name": new GameText("LO_COST_MO_JADE"),
@@ -3521,6 +4737,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(135, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 20,
+                "x2": 100,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 30,
             "name": new GameText("FASTER_NRG"),
@@ -3547,6 +4772,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(136, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 40,
+                "x2": 300,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 31,
             "name": new GameText("KATTLE_DA_GOAT"),
@@ -3573,6 +4807,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(137, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 5,
+                "x2": 500,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 32,
             "name": new GameText("CODFREY_RULZ_OK"),
@@ -3599,6 +4842,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(138, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 99,
+                "x2": 40,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 33,
             "name": new GameText("BUBBLE"),
@@ -3625,6 +4877,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(139, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 99,
+                "x2": 40,
+                "round": ""
+            },
             "cauldron": "Kazam Cauldron",
             "index": 34,
             "name": new GameText("BUBBLE"),
@@ -3651,6 +4912,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(140, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 0,
             "name": new GameText("COPPER_CORONA"),
@@ -3677,6 +4947,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(141, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 1,
             "name": new GameText("SIPPY_SPLINTERS"),
@@ -3703,6 +4982,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(142, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 2,
             "name": new GameText("MUSHROOM_SOUP"),
@@ -3729,6 +5017,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(143, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 3,
             "name": new GameText("SPOOL_SPRITE"),
@@ -3755,6 +5052,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(144, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 4,
             "name": new GameText("BARIUM_MIXTURE"),
@@ -3781,6 +5087,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(145, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 5,
             "name": new GameText("DIETER_DRINK"),
@@ -3807,6 +5122,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(146, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 6,
             "name": new GameText("SKINNY_0_CAL"),
@@ -3833,6 +5157,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(147, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 7,
             "name": new GameText("THUMB_POW"),
@@ -3859,6 +5192,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(148, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 8,
             "name": new GameText("JUNGLE_JUICE"),
@@ -3885,6 +5227,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(149, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 9,
             "name": new GameText("BARLEY_BREW"),
@@ -3911,6 +5262,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(150, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 10,
             "name": new GameText("ANEARFUL"),
@@ -3937,6 +5297,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(151, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 11,
             "name": new GameText("TEA_WITH_PEA"),
@@ -3963,6 +5332,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(152, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 12,
             "name": new GameText("GOLD_GUZZLE"),
@@ -3989,6 +5367,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(153, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 13,
             "name": new GameText("RAMIFICOCTION"),
@@ -4015,6 +5402,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(154, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 14,
             "name": new GameText("SEAWATER"),
@@ -4041,6 +5437,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(155, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 15,
             "name": new GameText("TAIL_TIME"),
@@ -4067,6 +5472,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(156, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 16,
             "name": new GameText("FLY_IN_MY_DRINK"),
@@ -4093,6 +5507,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(157, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 17,
             "name": new GameText("MIMICRAUGHT"),
@@ -4119,6 +5542,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(158, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 30,
+                "x2": 7,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 18,
             "name": new GameText("BLUE_FLAV"),
@@ -4145,6 +5577,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(159, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 19,
             "name": new GameText("SLUG_SLURP"),
@@ -4171,6 +5612,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(160, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 50,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 20,
             "name": new GameText("PICKLE_JAR"),
@@ -4197,6 +5647,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(161, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 21,
             "name": new GameText("FUR_REFRESHER"),
@@ -4223,6 +5682,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(162, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 22,
             "name": new GameText("SIPPY_SOUL"),
@@ -4249,6 +5717,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(163, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 23,
             "name": new GameText("CRAB_JUICE"),
@@ -4275,6 +5752,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(164, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 24,
             "name": new GameText("VOID_VIAL"),
@@ -4301,6 +5787,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(165, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 25,
             "name": new GameText("RED_MALT"),
@@ -4327,6 +5822,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(166, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 26,
             "name": new GameText("EW_GROSS_GROSS"),
@@ -4353,6 +5857,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(167, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 27,
             "name": new GameText("THE_SPANISH_SAHARA"),
@@ -4379,6 +5892,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(168, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 28,
             "name": new GameText("POISON_TINCTURE"),
@@ -4405,6 +5927,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(169, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 29,
             "name": new GameText("ETRUSCAN_LAGER"),
@@ -4431,6 +5962,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(170, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 30,
             "name": new GameText("CHONKER_CHUG"),
@@ -4457,6 +5997,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(171, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 31,
             "name": new GameText("BUBONIC_BURP"),
@@ -4483,6 +6032,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(172, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 32,
             "name": new GameText("VISIBLE_INK"),
@@ -4509,6 +6067,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(173, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 33,
             "name": new GameText("ORANGE_MALT"),
@@ -4535,6 +6102,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(174, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 34,
             "name": new GameText("SNOW_SLURRY"),
@@ -4561,6 +6137,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(175, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 35,
             "name": new GameText("SLOWERGY_DRINK"),
@@ -4587,6 +6172,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(176, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 36,
             "name": new GameText("SIPPY_CUP"),
@@ -4613,6 +6207,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(177, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 37,
             "name": new GameText("BUNNY_BREW"),
@@ -4639,6 +6242,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(178, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 38,
             "name": new GameText("40-40_PURITY"),
@@ -4665,6 +6277,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(179, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 39,
             "name": new GameText("SHAVED_ICE"),
@@ -4691,6 +6312,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(180, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 40,
             "name": new GameText("GOOSEY_GLUG"),
@@ -4717,6 +6347,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(181, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 25,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 41,
             "name": new GameText("BALL_PICKLE_JAR"),
@@ -4743,6 +6382,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(182, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 42,
             "name": new GameText("CAPACHINO"),
@@ -4769,6 +6417,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(183, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 43,
             "name": new GameText("DONUT_DRINK"),
@@ -4795,6 +6452,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(184, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 44,
             "name": new GameText("LONG_ISLAND_TEA"),
@@ -4821,6 +6487,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(185, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 45,
             "name": new GameText("SPOOK_PINT"),
@@ -4847,6 +6522,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(186, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 11,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 46,
             "name": new GameText("CALCIUM_CARBONATE"),
@@ -4873,6 +6557,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(187, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 47,
             "name": new GameText("BLOAT_DRAFT"),
@@ -4899,6 +6592,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(188, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 50,
+                "x2": 7,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 48,
             "name": new GameText("CHOCO_MILKSHAKE"),
@@ -4925,6 +6627,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(189, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 49,
             "name": new GameText("PEARL_SELTZER"),
@@ -4951,6 +6662,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(190, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 50,
             "name": new GameText("KRAKENADE"),
@@ -4977,6 +6697,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(191, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 51,
             "name": new GameText("ELECTROLYTE"),
@@ -5003,6 +6732,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(192, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 52,
             "name": new GameText("ASH_AGUA"),
@@ -5029,6 +6767,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(193, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 53,
             "name": new GameText("MAPLE_SYRUP"),
@@ -5055,6 +6802,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(194, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 54,
             "name": new GameText("HAMPTER_DRIPPY"),
@@ -5081,6 +6837,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(195, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 55,
             "name": new GameText("DREADNOG"),
@@ -5107,6 +6872,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(196, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 56,
             "name": new GameText("DUSTED_DRINK"),
@@ -5133,6 +6907,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(197, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 57,
             "name": new GameText("OJ_JOOCE"),
@@ -5159,6 +6942,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(198, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 58,
             "name": new GameText("OOZIE_OOBLEK"),
@@ -5185,6 +6977,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(199, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 59,
             "name": new GameText("VENISON_MALT"),
@@ -5211,6 +7012,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(200, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 60,
             "name": new GameText("MARBLE_MOCHA"),
@@ -5237,6 +7047,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(201, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 61,
             "name": new GameText("WILLOW_SIPPY"),
@@ -5263,6 +7082,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(202, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 7,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 62,
             "name": new GameText("SHINYFIN_STEW"),
@@ -5289,6 +7117,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(203, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 63,
             "name": new GameText("DREAMY_DRINK"),
@@ -5315,6 +7152,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(204, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 64,
             "name": new GameText("RICECAKORADE"),
@@ -5341,6 +7187,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(205, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 65,
             "name": new GameText("LADYBUG_SERUM"),
@@ -5367,6 +7222,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(206, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 7,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 66,
             "name": new GameText("FLAVORGIL"),
@@ -5393,6 +7257,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(207, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 67,
             "name": new GameText("GREENLEAF_TEA"),
@@ -5419,6 +7292,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(208, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 68,
             "name": new GameText("FIREFLY_GROG"),
@@ -5445,6 +7327,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(209, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 69,
             "name": new GameText("DABAR_SPECIAL"),
@@ -5471,6 +7362,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(210, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 70,
             "name": new GameText("REFRESHMENT"),
@@ -5497,6 +7397,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(211, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 71,
             "name": new GameText("GIBBED_DRINK"),
@@ -5523,6 +7432,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(212, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 72,
             "name": new GameText("DED_SAP"),
@@ -5549,6 +7467,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(213, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 73,
             "name": new GameText("ROYALE_COLA"),
@@ -5575,6 +7502,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(214, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 74,
             "name": new GameText("TURTLE_TISANE"),
@@ -5601,6 +7537,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(215, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 75,
             "name": new GameText("CHAPTER_CHUG"),
@@ -5627,6 +7572,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(216, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 76,
             "name": new GameText("SIPPY_SEAWEED"),
@@ -5653,6 +7607,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(217, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 77,
             "name": new GameText("WRIGGLE_WATER"),
@@ -5679,6 +7642,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(218, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 78,
             "name": new GameText("ROCKY_BOBA"),
@@ -5705,6 +7677,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(219, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 79,
             "name": new GameText("OCTOSODA"),
@@ -5731,6 +7712,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(220, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 80,
             "name": new GameText("PAPER_PINT"),
@@ -5757,6 +7747,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(221, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 81,
             "name": new GameText("SCALE_ON_ICE"),
@@ -5783,6 +7782,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(222, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 82,
             "name": new GameText("TRASH_DRANK"),
@@ -5809,6 +7817,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(223, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 83,
             "name": new GameText("CRABOMAYSE"),
@@ -5835,6 +7852,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(224, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 84,
             "name": new GameText("SHIPINABOTTLE"),
@@ -5861,6 +7887,15 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(225, <AlchemyBubbleModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "cauldron": "Vials",
             "index": 85,
             "name": new GameText("CANTEEN_READ"),
@@ -5887,6 +7922,7 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": undefined
         }),
         new AlchemyBubbleBase(226, <AlchemyBubbleModel>{
+            "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 0,
             "name": new GameText("MEDIOCRE_OBOLS"),
@@ -5908,6 +7944,7 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": 2.2
         }),
         new AlchemyBubbleBase(227, <AlchemyBubbleModel>{
+            "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 1,
             "name": new GameText("WEAK_UPG_STONE"),
@@ -5929,6 +7966,7 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": 2.1
         }),
         new AlchemyBubbleBase(228, <AlchemyBubbleModel>{
+            "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 2,
             "name": new GameText("DISTILLED_WATER"),
@@ -5950,6 +7988,7 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": 1.37
         }),
         new AlchemyBubbleBase(229, <AlchemyBubbleModel>{
+            "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 3,
             "name": new GameText("ONE_MEASLY_GEM"),
@@ -5971,6 +8010,7 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": 7.5
         }),
         new AlchemyBubbleBase(230, <AlchemyBubbleModel>{
+            "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 4,
             "name": new GameText("STAR_BOOK"),
@@ -5992,6 +8032,7 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": 1.3
         }),
         new AlchemyBubbleBase(231, <AlchemyBubbleModel>{
+            "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 5,
             "name": new GameText("EXP_BALLOON"),
@@ -6013,6 +8054,7 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": 2.8
         }),
         new AlchemyBubbleBase(232, <AlchemyBubbleModel>{
+            "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 6,
             "name": new GameText("SMALL_DONATION"),
@@ -6034,6 +8076,7 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": 2
         }),
         new AlchemyBubbleBase(233, <AlchemyBubbleModel>{
+            "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 7,
             "name": new GameText("DECENT_OBOLS"),
@@ -6060,6 +8103,7 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": 2.5
         }),
         new AlchemyBubbleBase(234, <AlchemyBubbleModel>{
+            "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 8,
             "name": new GameText("TALENT_POINT"),
@@ -6086,6 +8130,7 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": 1.3
         }),
         new AlchemyBubbleBase(235, <AlchemyBubbleModel>{
+            "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 9,
             "name": new GameText("GRAND_OBOLS"),
@@ -6112,6 +8157,7 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": 2.2
         }),
         new AlchemyBubbleBase(236, <AlchemyBubbleModel>{
+            "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 10,
             "name": new GameText("BARGAIN_TAG"),
@@ -6138,6 +8184,7 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": 1.19
         }),
         new AlchemyBubbleBase(237, <AlchemyBubbleModel>{
+            "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 11,
             "name": new GameText("DENSE_WATER"),
@@ -6159,6 +8206,7 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": 1.37
         }),
         new AlchemyBubbleBase(238, <AlchemyBubbleModel>{
+            "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 12,
             "name": new GameText("A_PAIR_OF_GEMS"),
@@ -6180,6 +8228,7 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": 8.5
         }),
         new AlchemyBubbleBase(239, <AlchemyBubbleModel>{
+            "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 13,
             "name": new GameText("EMPTY_SPACE"),
@@ -6201,6 +8250,7 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": 1
         }),
         new AlchemyBubbleBase(240, <AlchemyBubbleModel>{
+            "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 14,
             "name": new GameText("EMPTY_SPACE"),
@@ -6222,6 +8272,7 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": 1
         }),
         new AlchemyBubbleBase(241, <AlchemyBubbleModel>{
+            "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 15,
             "name": new GameText("EMPTY_SPACE"),
@@ -6243,6 +8294,7 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": 1
         }),
         new AlchemyBubbleBase(242, <AlchemyBubbleModel>{
+            "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 16,
             "name": new GameText("EMPTY_SPACE"),
@@ -6264,6 +8316,7 @@ export const initAlchemyBubbleRepo = () => {
             "costGrowth": 1
         }),
         new AlchemyBubbleBase(243, <AlchemyBubbleModel>{
+            "bonusCurve": undefined,
             "cauldron": "Liquid Shop",
             "index": 17,
             "name": new GameText("TALENT_POINT"),

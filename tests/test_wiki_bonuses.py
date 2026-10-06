@@ -36,7 +36,7 @@ def test_the_games_capitals_read_as_the_wiki_writes_a_name() -> None:
 
 
 def test_a_name_is_written_from_the_rows_fields() -> None:
-    system = System("RiftSkillMasteryRepo", "Skill Mastery",
+    system = System("RiftSkillMasteryFacts", "Skill Mastery",
                     name="Skill Mastery: {skillWord} {levelRequired}", case="title")
     assert _named(system, {"skillWord": "MINING", "levelRequired": 200}, "0:1") == (
         "Skill Mastery: Mining 200")

@@ -13,6 +13,14 @@ writes or changes uses W34's declared form (`Subject`, `Table`, the column
 kinds) in `idleonwikibot/subjects/`, drawn by `Module:GameTable`'s generic
 entry where no layout of its own is needed. Merge `main` first.
 
+**Facts and repositories use Task 21's pattern** (merged 2026-10-06): a new
+fact is one declaration in `idleonwikibot/facts/<system>/` (`name`, `at=`,
+`read=`, `gives=`), found automatically; a repository reads it with
+`self.fact(DECL)`, `self.rule(DECL, key)` or `self.rules(DECL)`; a class built
+only from facts and rules is named `…Facts` (`renamed.toml` records a rename).
+`docs/adding-a-data-type.md` has the worked example; try one fact with
+`extract --version 1.22 --facts-only --only <fact>`.
+
 ## What the maintainer asked
 
 > Trace them properly. I want as much that is note bound to be from the code,

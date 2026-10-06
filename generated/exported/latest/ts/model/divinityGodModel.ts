@@ -1,6 +1,8 @@
 import { GameText } from './gameText';
+import { LevelCurveModel } from './levelCurveModel';
 
 export interface DivinityGodModel {
+    bonusCurve?: LevelCurveModel,
     name: GameText,
     majorBonus: GameText,
     passiveBonus: GameText,
@@ -15,5 +17,12 @@ export interface DivinityGodModel {
     linkY: number,
     hueAdjust: number,
     bonusIndex: number,
-    blessingPerLevel: number
+    blessingPerLevel: number,
+    grantedMajor?: string,
+    grantedPassive?: string,
+    grantedPassiveMax?: number,
+    passiveCurve?: LevelCurveModel,
+    blessingCurve?: LevelCurveModel,
+    blessingCurrency?: string,
+    blessingMaxLevel?: number
 }

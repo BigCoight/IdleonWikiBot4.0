@@ -7,7 +7,7 @@ from idleonwikibot.models.types import Numeric
 
 
 class ClamworksClassExp(Model):
-    """The game's rule (``core.extract.clamworks_class_exp``).
+    """The game's rule (``facts.world7.clamworks_class_exp``).
 
     With ``P`` promotions won, class EXP is multiplied by
     ``1 + max(0, per * (P - above)) / 100``.

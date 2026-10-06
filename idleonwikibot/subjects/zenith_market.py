@@ -3,7 +3,7 @@
 `ZenithMarketUpgradeRepo` holds the market's purchases in the game's order: name, the
 cost to unlock, the most levels, the bonus per level and the game's text,
 marks and all. A `}` in the text is a multiplier: 1 plus the bonus per level
-in hundredths, per level. `ZenithMarketCostRepo` prices every level from the
+in hundredths, per level. `ZenithMarketCostFacts` prices every level from the
 game's rule: ``cost_to_max`` is each level's cost, from none to the most,
 summed, and ``cost_formula`` a level's cost at level ``L`` in the calculator
 gadget's language, written from the same rule.
@@ -15,10 +15,11 @@ from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.cost_formula import floored_below, number
 from idleonwikibot.core.wiki.part import shown_name
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.facts.world7.zenith_market_cost import ZENITH_MARKET_COST
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world7.zenith_market_cost import ZenithMarketCost
 from idleonwikibot.models.world7.zenith_market_upgrade import ZenithMarketUpgrade
-from idleonwikibot.repos.world7.zenith_market_cost_repo import ZenithMarketCostRepo
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world7.zenith_market_upgrade_repo import ZenithMarketUpgradeRepo
 
 
@@ -57,7 +58,7 @@ class ZenithMarket(Subject):
 
     def rule(self) -> ZenithMarketCost | None:
         """The market's pricing rule; None on a build that has none."""
-        return self.source.repo(ZenithMarketCostRepo).get("zenith")
+        return self.source.repo(published(ZENITH_MARKET_COST)).row()
 
     def cost_formula(self, one: ZenithMarketUpgrade) -> str | None:
         found = self.rule()

@@ -1,5 +1,6 @@
 {
   "Olive Green": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "red": 128,
     "green": 150,
     "blue": 0,
@@ -13,6 +14,7 @@
     "bonus": "Nothing yet..."
   },
   "Mossy Green": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 3, "x2": 25, "round": ""},
     "red": 147,
     "green": 200,
     "blue": 0,
@@ -26,6 +28,7 @@
     "bonus": "+{% all Cell DMG in Jelly Operator"
   },
   "Lime Green": {
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "red": 145,
     "green": 255,
     "blue": 65,
@@ -39,6 +42,7 @@
     "bonus": "}x New Collectible Chance from Jars in Cavern 11"
   },
   "Neon Tree": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 80, "x2": 25, "round": ""},
     "red": 46,
     "green": 255,
     "blue": 85,
@@ -52,6 +56,7 @@
     "bonus": "+{% Palette Luck"
   },
   "Bold Teal": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "red": 0,
     "green": 227,
     "blue": 156,
@@ -65,6 +70,7 @@
     "bonus": "+{% Extra Dust for Windwalkers"
   },
   "Bright Cyan": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 300, "x2": 25, "round": ""},
     "red": 0,
     "green": 248,
     "blue": 255,
@@ -78,6 +84,7 @@
     "bonus": "}x Artifact Find chance"
   },
   "Sky Blue": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "red": 29,
     "green": 189,
     "blue": 255,
@@ -91,6 +98,7 @@
     "bonus": "Nothing yet..."
   },
   "DJ Musto": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "red": 190,
     "green": 190,
     "blue": 0,
@@ -104,6 +112,7 @@
     "bonus": "}x extra Bits gained from all Sprouts"
   },
   "Chartreuse": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "red": 213,
     "green": 227,
     "blue": 0,
@@ -117,6 +126,7 @@
     "bonus": "}x Sprout Growth speed"
   },
   "Zesty Green": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 25, "round": ""},
     "red": 203,
     "green": 255,
     "blue": 72,
@@ -130,6 +140,7 @@
     "bonus": "+{% higher chance for a Free Log Game"
   },
   "Pair Green": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "red": 177,
     "green": 255,
     "blue": 131,
@@ -143,6 +154,7 @@
     "bonus": "+{% All Skill Efficiency"
   },
   "Minty Blue": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "red": 153,
     "green": 255,
     "blue": 196,
@@ -156,6 +168,7 @@
     "bonus": "}x Sprout Growth speed"
   },
   "Babby Blue": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "red": 127,
     "green": 246,
     "blue": 255,
@@ -169,6 +182,7 @@
     "bonus": "+{% Critters when collecting from Trapping Drone"
   },
   "Ocean Blue": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 200, "x2": 25, "round": ""},
     "red": 102,
     "green": 203,
     "blue": 255,
@@ -182,6 +196,7 @@
     "bonus": "}x Total Spelunking POW"
   },
   "Bleu Royale": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "red": 65,
     "green": 108,
     "blue": 255,
@@ -195,6 +210,7 @@
     "bonus": "Nothing yet..."
   },
   "Golden Yellow": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 25, "round": ""},
     "red": 255,
     "green": 202,
     "blue": 24,
@@ -208,6 +224,7 @@
     "bonus": "+#% Gold Ball gain from Arcade"
   },
   "Lemon Yellow": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 25, "round": ""},
     "red": 255,
     "green": 232,
     "blue": 56,
@@ -221,6 +238,7 @@
     "bonus": "Gold Sprinkler has +#% chance to not use up charge"
   },
   "Pastel Yellow": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 25, "round": ""},
     "red": 252,
     "green": 255,
     "blue": 171,
@@ -234,6 +252,7 @@
     "bonus": "+{% chance for Double Snail Mail"
   },
   "Offwhite": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "red": 234,
     "green": 234,
     "blue": 234,
@@ -247,6 +266,7 @@
     "bonus": "}x extra Bits gained from all Sprouts"
   },
   "Light Cyan": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 25, "round": ""},
     "red": 212,
     "green": 245,
     "blue": 255,
@@ -260,6 +280,7 @@
     "bonus": "+#% chance for monsters to drop double Statues"
   },
   "Periwinkle": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 150, "x2": 25, "round": ""},
     "red": 167,
     "green": 184,
     "blue": 255,
@@ -273,6 +294,7 @@
     "bonus": "}x Sigil EXP gain"
   },
   "Lavendar": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "red": 155,
     "green": 132,
     "blue": 255,
@@ -286,6 +308,7 @@
     "bonus": "Nothing yet..."
   },
   "Toasty Orange": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "red": 227,
     "green": 140,
     "blue": 0,
@@ -299,6 +322,7 @@
     "bonus": "+{% extra Bones for Deathbringers"
   },
   "Honey Yellow": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 8, "x2": 25, "round": ""},
     "red": 255,
     "green": 202,
     "blue": 77,
@@ -312,6 +336,7 @@
     "bonus": "+#% higher Exalted Stamp bonus"
   },
   "Creamy Orange": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 25, "round": ""},
     "red": 255,
     "green": 210,
     "blue": 146,
@@ -325,6 +350,7 @@
     "bonus": "+#% chance for monsters to drop double Gold Food"
   },
   "Peachy Pink": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "red": 255,
     "green": 219,
     "blue": 216,
@@ -338,6 +364,7 @@
     "bonus": "}x higher Construction Build Rate"
   },
   "Lilac Purple": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "red": 236,
     "green": 220,
     "blue": 255,
@@ -351,6 +378,7 @@
     "bonus": "}x Mob Damage in Breeding fights"
   },
   "Heather Purple": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "red": 217,
     "green": 178,
     "blue": 255,
@@ -364,6 +392,7 @@
     "bonus": "+{% Laboratory EXP gain"
   },
   "Violet": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 6, "x2": 25, "round": ""},
     "red": 214,
     "green": 122,
     "blue": 255,
@@ -377,6 +406,7 @@
     "bonus": "+#% higher Prisma Bubble bonus"
   },
   "Fuchsia": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "red": 210,
     "green": 71,
     "blue": 255,
@@ -390,6 +420,7 @@
     "bonus": "+{% extra Tachyons for Arcane Cultists"
   },
   "Burnt Sienna": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "red": 232,
     "green": 93,
     "blue": 0,
@@ -403,6 +434,7 @@
     "bonus": "+{ Max Charm LV in Sneaking"
   },
   "Red Orange": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 15, "x2": 25, "round": ""},
     "red": 255,
     "green": 118,
     "blue": 50,
@@ -416,6 +448,7 @@
     "bonus": "+#% chance for a Mega Nut from Squirrel worth 50x"
   },
   "Orange Red": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 25, "round": ""},
     "red": 255,
     "green": 156,
     "blue": 135,
@@ -429,6 +462,7 @@
     "bonus": "+#% Bonus Ballot multiplier"
   },
   "Balmy Red": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 25, "round": ""},
     "red": 255,
     "green": 117,
     "blue": 104,
@@ -442,6 +476,7 @@
     "bonus": "+{% chance to get an extra Ribbon each day"
   },
   "Maroon Four": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 25, "round": ""},
     "red": 255,
     "green": 32,
     "blue": 63,
@@ -455,6 +490,7 @@
     "bonus": "}x total Damage for all players"
   },
   "Hot Pink": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 80, "x2": 25, "round": ""},
     "red": 255,
     "green": 32,
     "blue": 173,
@@ -468,6 +504,7 @@
     "bonus": "{% cheaper Atom costs at the Atom Collider"
   },
   "Magenta": {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 25, "round": ""},
     "red": 203,
     "green": 0,
     "blue": 192,

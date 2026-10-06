@@ -1,8 +1,8 @@
 """``Module:Dungeons/data.json``: the Dungeon ranks, party sizes, traits, Flurbo shop and enhancers.
 
-- **Ranks** (`DungeonRankRepo`): every rank the game ships an icon for, 1 to
+- **Ranks** (`DungeonRankFacts`): every rank the game ships an icon for, 1 to
   the highest, with the icon's asset name. The game holds no table of ranks.
-- **Party** (`DungeonPartyDropRepo`): the drop rate multiplier per member by
+- **Party** (`DungeonPartyDropFacts`): the drop rate multiplier per member by
   party size, from the game's ``DropRate_Adjust``.
 - **Traits** (`DungeonTraitRepo`): each trait set, the rank it opens at and its
   traits.
@@ -35,9 +35,9 @@ from idleonwikibot.models.dungeons.dungeon_passive import (
 )
 from idleonwikibot.repos.dungeons.dungeon_enhancement_repo import DungeonEnhancementRepo
 from idleonwikibot.repos.dungeons.dungeon_flurbo_shop_repo import DungeonFlurboShopRepo
-from idleonwikibot.repos.dungeons.dungeon_party_drop_repo import DungeonPartyDropRepo
+from idleonwikibot.repos.dungeons.dungeon_party_drop_facts import DungeonPartyDropFacts
 from idleonwikibot.repos.dungeons.dungeon_passive_repo import DungeonPassiveRepo
-from idleonwikibot.repos.dungeons.dungeon_rank_repo import DungeonRankRepo
+from idleonwikibot.repos.dungeons.dungeon_rank_facts import DungeonRankFacts
 from idleonwikibot.repos.dungeons.dungeon_trait_repo import DungeonTraitRepo
 
 
@@ -64,10 +64,10 @@ def _passives(source: Source) -> list[dict[str, Any]]:
 
 def _payload(source: Source) -> dict[str, Any]:
     return {
-        "ranks": [{"rank": one.rank, "icon": one.icon} for one in source.repo(DungeonRankRepo).as_list],
+        "ranks": [{"rank": one.rank, "icon": one.icon} for one in source.repo(DungeonRankFacts).as_list],
         "party": [
             {"size": one.size, "multiplier": one.drop_rate_multiplier}
-            for one in source.repo(DungeonPartyDropRepo).as_list
+            for one in source.repo(DungeonPartyDropFacts).as_list
         ],
         "traits": [
             {"set": str(one.name), "rank": one.rank, "traits": [str(trait) for trait in one.traits]}

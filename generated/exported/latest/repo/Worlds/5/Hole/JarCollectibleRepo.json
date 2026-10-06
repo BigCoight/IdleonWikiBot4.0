@@ -1,5 +1,6 @@
 {
   "0": {
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 0,
     "name": "ABNORMAL RUPIE",
     "bonusPerLevel": 20,
@@ -7,6 +8,7 @@
     "description": "Rupies found are worth +{% more. @ Current Rupie Value:$"
   },
   "1": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 1,
     "name": "SAPPHIRE DROPLET",
     "bonusPerLevel": 10,
@@ -14,6 +16,7 @@
     "description": "Jar production rate is +{% faster."
   },
   "2": {
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 2,
     "name": "EFFERVESCENT DIAMOND",
     "bonusPerLevel": 20,
@@ -21,6 +24,7 @@
     "description": "}x higher chance to find Opals in Tall Jars."
   },
   "3": {
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 3,
     "name": "TORTOLE ROCK",
     "bonusPerLevel": 25,
@@ -28,6 +32,7 @@
     "description": "All rupies found are worth a whopping }x more!"
   },
   "4": {
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 4,
     "name": "NATURAL PEARL",
     "bonusPerLevel": 15,
@@ -35,6 +40,7 @@
     "description": "All villagers gain +{% more EXP."
   },
   "5": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 5,
     "name": "AMETHYST HEARTSTONE",
     "bonusPerLevel": 10,
@@ -42,6 +48,7 @@
     "description": "All skilling caverns require {% less Resources to get opals!"
   },
   "6": {
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 6,
     "name": "AMBER SQUARE",
     "bonusPerLevel": 25,
@@ -49,6 +56,7 @@
     "description": "Rupies found are worth +{% more."
   },
   "7": {
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 7,
     "name": "VERDANT THORNS",
     "bonusPerLevel": 25,
@@ -56,6 +64,7 @@
     "description": "}x higher chance to find new Collectibles."
   },
   "8": {
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 8,
     "name": "VIOLENT VIOLETS",
     "bonusPerLevel": 20,
@@ -63,6 +72,7 @@
     "description": "All buckets get }x Bucket Fill Rate!"
   },
   "9": {
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 9,
     "name": "BLUE FABERGE EGG",
     "bonusPerLevel": 15,
@@ -70,6 +80,7 @@
     "description": "}x higher chance to enchant a Collectible"
   },
   "10": {
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 10,
     "name": "SHADOW PRISM",
     "bonusPerLevel": 20,
@@ -77,6 +88,7 @@
     "description": "All villagers gain +{% more EXP."
   },
   "11": {
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 11,
     "name": "BIG BEEF ROCK",
     "bonusPerLevel": 25,
@@ -84,6 +96,7 @@
     "description": "}x faster Bell Ring Rate!"
   },
   "12": {
+    "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 12,
     "name": "EMERALD ORE",
     "bonusPerLevel": 30,
@@ -91,6 +104,7 @@
     "description": "All villagers gain +{% more EXP."
   },
   "13": {
+    "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 13,
     "name": "DAWN PRISM",
     "bonusPerLevel": 30,
@@ -98,6 +112,7 @@
     "description": "Rupies found are worth +{% more."
   },
   "14": {
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 14,
     "name": "SWAMPSTONE",
     "bonusPerLevel": 25,
@@ -105,6 +120,7 @@
     "description": "}x higher chance to find Opals in Tall Jars."
   },
   "15": {
+    "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 15,
     "name": "FROST SPIRESTONE",
     "bonusPerLevel": 12,
@@ -112,6 +128,7 @@
     "description": "Jar production rate is +{% faster."
   },
   "16": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 16,
     "name": "ROSEMERALD",
     "bonusPerLevel": 10,
@@ -119,6 +136,7 @@
     "description": "}x Faster study rate for villager Bolaia"
   },
   "17": {
+    "bonusCurve": {"kind": "add", "per": 40, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 17,
     "name": "BLOOD GLASS",
     "bonusPerLevel": 40,
@@ -126,6 +144,7 @@
     "description": "All rupies found are worth a whopping }x more!"
   },
   "18": {
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 18,
     "name": "SUNRISE DIAMOND",
     "bonusPerLevel": 25,
@@ -133,6 +152,7 @@
     "description": "}x higher chance to enchant a Collectible"
   },
   "19": {
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 19,
     "name": "MINCERAFT GEM",
     "bonusPerLevel": 20,
@@ -140,6 +160,7 @@
     "description": "+{% Monument AFK Gain rate."
   },
   "20": {
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 20,
     "name": "CRIMSON SPADE",
     "bonusPerLevel": 20,
@@ -147,6 +168,7 @@
     "description": "The harp produces }x more Notes!"
   },
   "21": {
+    "bonusCurve": {"kind": "add", "per": 35, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 21,
     "name": "STAINED GLASSDROP",
     "bonusPerLevel": 35,
@@ -154,6 +176,7 @@
     "description": "Rupies found are worth +{% more."
   },
   "22": {
+    "bonusCurve": {"kind": "add", "per": 32, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 22,
     "name": "TABULA RASASTONE",
     "bonusPerLevel": 32,
@@ -161,6 +184,7 @@
     "description": "All villagers gain +{% more EXP."
   },
   "23": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 23,
     "name": "DEEP BLUE SQUARE",
     "bonusPerLevel": 1,
@@ -168,6 +192,7 @@
     "description": "+{% Gambit PTS"
   },
   "24": {
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 24,
     "name": "EARTHBOUND GEODE",
     "bonusPerLevel": 15,
@@ -175,6 +200,7 @@
     "description": "Jar production rate is +{% faster."
   },
   "25": {
+    "bonusCurve": {"kind": "add", "per": 40, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 25,
     "name": "INFERNO DROPLET",
     "bonusPerLevel": 40,
@@ -182,6 +208,7 @@
     "description": "}x higher chance to find new Collectibles."
   },
   "26": {
+    "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 26,
     "name": "OCTOGONAL GEM",
     "bonusPerLevel": 30,
@@ -189,6 +216,7 @@
     "description": "}x higher chance to enchant a Collectible"
   },
   "27": {
+    "bonusCurve": {"kind": "add", "per": 32, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 27,
     "name": "SOLARFANG",
     "bonusPerLevel": 32,
@@ -196,6 +224,7 @@
     "description": "}x higher chance to find Opals in Tall Jars."
   },
   "28": {
+    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 28,
     "name": "MYSTIC ORE",
     "bonusPerLevel": 50,
@@ -203,6 +232,7 @@
     "description": "All rupies found are worth a whopping }x more!"
   },
   "29": {
+    "bonusCurve": {"kind": "add", "per": 38, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 29,
     "name": "ARCANE PRISM",
     "bonusPerLevel": 38,
@@ -210,6 +240,7 @@
     "description": "All villagers gain +{% more EXP."
   },
   "30": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 30,
     "name": "MURKY FABREGE EGG",
     "bonusPerLevel": 1,
@@ -217,6 +248,7 @@
     "description": "+{% Gambit PTS"
   },
   "31": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 31,
     "name": "CORPORE ROCK",
     "bonusPerLevel": 1,
@@ -224,6 +256,7 @@
     "description": "Boosts a future cavern... futuuure..!"
   },
   "32": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 32,
     "name": "TWILIGHT PRISM",
     "bonusPerLevel": 1,
@@ -231,6 +264,7 @@
     "description": "Boosts a future cavern... futuuure..!"
   },
   "33": {
+    "bonusCurve": {"kind": "add", "per": 40, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 33,
     "name": "TEWBALL ORBSTONE",
     "bonusPerLevel": 40,
@@ -238,6 +272,7 @@
     "description": "Rupies found are worth +{% more."
   },
   "34": {
+    "bonusCurve": {"kind": "add", "per": 40, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 34,
     "name": "MAD MUSCLE ROCK",
     "bonusPerLevel": 40,
@@ -245,6 +280,7 @@
     "description": "}x higher chance to enchant a Collectible"
   },
   "35": {
+    "bonusCurve": {"kind": "add", "per": 40, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 35,
     "name": "SUNROOT SPLINTERS",
     "bonusPerLevel": 40,
@@ -252,6 +288,7 @@
     "description": "All villagers gain +{% more EXP."
   },
   "36": {
+    "bonusCurve": {"kind": "add", "per": 75, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 36,
     "name": "TWISTED RUPIE",
     "bonusPerLevel": 75,
@@ -259,6 +296,7 @@
     "description": "}x faster Bell Ring Rate!"
   },
   "37": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 37,
     "name": "OVERLOADED RELIC",
     "bonusPerLevel": 1,
@@ -266,6 +304,7 @@
     "description": "Boosts a future cavern... futuuure..!"
   },
   "38": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 38,
     "name": "SUNBURST PEARL",
     "bonusPerLevel": 1,
@@ -273,6 +312,7 @@
     "description": "Boosts a future cavern... futuuure..!"
   },
   "39": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 39,
     "name": "BLOODFANG SPIRES",
     "bonusPerLevel": 1,

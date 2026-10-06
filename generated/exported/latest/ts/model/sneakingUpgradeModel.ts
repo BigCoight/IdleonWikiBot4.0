@@ -1,6 +1,8 @@
 import { GameText } from './gameText';
+import { LevelCurveModel } from './levelCurveModel';
 
 export interface SneakingUpgradeModel {
+    bonusCurve?: LevelCurveModel,
     screenX: number,
     screenY: number,
     width: number,

@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
+from idleonwikibot.facts.world7.jelly_screen import JELLY_SCREEN
 from idleonwikibot.models.world7.jelly_cell import JellyCell
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import code_fact
 
 #: The entry of `Research` holding each cell's shape: its slots as offsets from
 #: its core on a grid 18 slots wide, comma-joined.
@@ -28,38 +29,38 @@ class JellyCellRepo(Repository[JellyCell]):
     A build extracted before the facts existed holds nothing here.
     """
 
-    sections = ("_customblocks", "Research")
+    sections = ("Research",)
     category = "Worlds/7"
 
     def build(self) -> None:
-        screen = code_fact(self, "jelly_screen")
-        rules = code_fact(self, "jelly_rules")
+        screen = self.fact(JELLY_SCREEN)
+        rules = self.fact(JELLY_RULES)
         if screen is None or rules is None:
             return
         research = self.section("Research")
         if len(research) <= SHAPES:
             self.version.problem(f"Research has {len(research)} entries; the Jelly cell shapes are at {SHAPES}")
             return
-        names: list[str] = screen["cell_names"]
+        names: list[str] = screen.cell_names
         shapes = research[SHAPES]
-        reach = min(len(names), len(rules["damages"]), len(rules["cooldowns"]), len(shapes))
+        reach = min(len(names), len(rules.damages), len(rules.cooldowns), len(shapes))
         if reach < len(names):
             self.version.problem(
                 f"the Jelly screen names {len(names)} cells, and the damages, intervals and "
                 f"Research[{SHAPES}] shapes reach {reach}; only those are read"
             )
-        passives: list[str] = screen["cell_passives"]
+        passives: list[str] = screen.cell_passives
         for index in range(reach):
             try:
                 cell = JellyCell(
                     index=index,
                     name=names[index],
-                    damage=rules["damage_scale"] * rules["damages"][index],
-                    attack_frames=rules["cooldown_scale"] * rules["cooldowns"][index],
+                    damage=rules.damage_scale * rules.damages[index],
+                    attack_frames=rules.cooldown_scale * rules.cooldowns[index],
                     passive=passives[index] if index < len(passives) else "",
-                    special="" if screen["cell_specials"][index] == NO_SPECIAL else screen["cell_specials"][index],
+                    special="" if screen.cell_specials[index] == NO_SPECIAL else screen.cell_specials[index],
                     shape=[int(one) for one in str(shapes[index]).split(",")],
-                    obtainable=index < rules["cells_most"],
+                    obtainable=index < rules.cells_most,
                 )
             except (ValueError, IndexError) as error:
                 self.version.problem(f"Jelly cell {index}: {error}")

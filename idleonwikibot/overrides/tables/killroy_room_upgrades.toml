@@ -3,14 +3,14 @@
 #
 # The game names none of the six. Their names are drawn on their pictures, and
 # no string in the bundle holds them (checked on 1.22, 2026-10-02). So each is
-# named here by what its code does, read by `core.extract.killroy_room_rules`:
+# named here by what its code does, read by `facts.misc.killroy_room_rules`:
 # the slot it raises and the expression that reads it. The wiki's own names
 # ("+1 Second Timer" and the rest) are the wiki's, and live on its notes page.
 #
 # ## [[upgrade]]
 #
 #   slot     the OptionsListAccount slot that holds the upgrade's level.
-#            `KillroyRoomUpgradeRepo` refuses a slot the code does not read,
+#            `KillroyRoomUpgradeFacts` refuses a slot the code does not read,
 #            and lists a read slot with no entry here as a problem.
 #   name     what the code does with the level, in a few words.
 #   picture  the wiki's file for it, as the article shows it. A file that is

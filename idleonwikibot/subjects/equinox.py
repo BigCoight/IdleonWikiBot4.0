@@ -8,7 +8,7 @@
   challenge, in the game's order, with its reward. The game keeps dreams and
   nightmares in one list and draws the challenges from position 37 on in its
   nightmare font; the tables split them there.
-- **The bar** (`EquinoxBarRepo`): what the Equinox bar takes to fill, by the
+- **The bar** (`EquinoxBarFacts`): what the Equinox bar takes to fill, by the
   upgrade levels bought, from the game's ``BarFillReq``.
 """
 
@@ -18,7 +18,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.repos.equinox.equinox_bar_repo import EquinoxBarRepo
+from idleonwikibot.repos.equinox.equinox_bar_facts import EquinoxBarFacts
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
 from idleonwikibot.repos.equinox.equinox_upgrade_repo import EquinoxUpgradeRepo
 
@@ -54,7 +54,7 @@ class Equinox(Subject):
         ],
     )
     bar = Table(
-        EquinoxBarRepo, key="upgrade_levels",
+        EquinoxBarFacts, key="upgrade_levels",
         columns=[
             col.number("Upgrade Number", "upgrade_levels", id="upgrade"),
             col.amount("Requirement", "fill_required", id="fill"),

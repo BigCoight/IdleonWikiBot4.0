@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.misc.dialogue import DIALOGUE_LINES, Part
 from idleonwikibot.models.misc.dialogue_line import DialogueLine
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import code_fact
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 
 #: The Massive Troll's three line lists, by their names in
@@ -13,8 +13,6 @@ TROLL_LINES = ("troll_boss_openers", "troll_minigames", "troll_dying")
 #: The speaker the game passes to its dialogue box for those lines.
 TROLL = "Massive_Troll"
 
-#: The record the facts pass writes the code's own lines under.
-FACT = "dialogue"
 
 #: The terms a spliced line may be built round, and what its text writes for
 #: each: the character's name, as the game writes it into the line. A line
@@ -37,6 +35,7 @@ class DialogueLineRepo(Repository[DialogueLine]):
 
     sections = ()
     category = "Misc"
+    facts_optional = True
 
     randolist: RandoListRepo
 
@@ -53,21 +52,21 @@ class DialogueLineRepo(Repository[DialogueLine]):
             for index, text in enumerate(lines):
                 if text:
                     self._line(TROLL, group, index, text)
-        found = code_fact(self, FACT)
+        found = self.fact(DIALOGUE_LINES)
         positions: dict[tuple[str, str], int] = {}
-        for line in found["lines"] if found is not None else []:
-            where = (line["speaker"], line["group"])
+        for line in found.lines if found is not None else []:
+            where = (line.speaker, line.group)
             index = positions.get(where, 0)
             positions[where] = index + 1
-            self._line(line["speaker"], line["group"], index, line["text"])
-        for line in found.get("spliced", []) if found is not None else []:
-            joined = _named(line["parts"])
+            self._line(line.speaker, line.group, index, line.text)
+        for spliced in (found.spliced or []) if found is not None else []:
+            joined = _named(spliced.parts)
             if joined is None:
                 continue
-            where = (line["speaker"], line["group"])
+            where = (spliced.speaker, spliced.group)
             index = positions.get(where, 0)
             positions[where] = index + 1
-            self._line(line["speaker"], line["group"], index, joined)
+            self._line(spliced.speaker, spliced.group, index, joined)
 
     def _line(self, speaker: str, group: str, index: int, text: str) -> None:
         try:
@@ -78,14 +77,14 @@ class DialogueLineRepo(Repository[DialogueLine]):
         self.add(f"{speaker}:{group}:{index}", line)
 
 
-def _named(parts: list[object]) -> str | None:
+def _named(parts: list[str | Part]) -> str | None:
     """A spliced line's text with each term written as `NAMED_TERMS` says, or None."""
     out = []
     for part in parts:
         if isinstance(part, str):
             out.append(part)
-        elif isinstance(part, dict) and part.get("term") in NAMED_TERMS:
-            out.append(NAMED_TERMS[str(part["term"])])
+        elif part.term in NAMED_TERMS:
+            out.append(NAMED_TERMS[part.term])
         else:
             return None
     return "".join(out)

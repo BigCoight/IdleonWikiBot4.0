@@ -1,5 +1,6 @@
 [
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 700, "x2": 100, "round": ""},
     "name": "Guild Gifts",
     "xPos": 194,
     "yPos": 401,
@@ -12,6 +13,7 @@
     "gpIncrease": 40
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 50, "round": ""},
     "name": "Stat Runes",
     "xPos": 110,
     "yPos": 395,
@@ -24,6 +26,7 @@
     "gpIncrease": 60
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 70, "x2": 50, "round": ""},
     "name": "Rucksack",
     "xPos": 115,
     "yPos": 329,
@@ -36,6 +39,7 @@
     "gpIncrease": 70
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 50, "round": ""},
     "name": "Power of Pow",
     "xPos": 90,
     "yPos": 265,
@@ -48,6 +52,7 @@
     "gpIncrease": 80
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 50, "round": ""},
     "name": "REM Fighting",
     "xPos": 98,
     "yPos": 201,
@@ -60,6 +65,7 @@
     "gpIncrease": 90
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 50, "round": ""},
     "name": "Make or Break",
     "xPos": 98,
     "yPos": 137,
@@ -72,6 +78,7 @@
     "gpIncrease": 100
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 50, "round": ""},
     "name": "Multi Tool",
     "xPos": 160,
     "yPos": 265,
@@ -84,6 +91,7 @@
     "gpIncrease": 80
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 50, "round": ""},
     "name": "Sleepy Skiller",
     "xPos": 167,
     "yPos": 201,
@@ -96,6 +104,7 @@
     "gpIncrease": 90
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 20, "round": ""},
     "name": "Coin Supercharger",
     "xPos": 167,
     "yPos": 137,
@@ -108,6 +117,7 @@
     "gpIncrease": 120
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 200, "x2": 50, "round": ""},
     "name": "Bonus GP for small guilds",
     "xPos": 194,
     "yPos": 335,
@@ -120,6 +130,7 @@
     "gpIncrease": 10
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 50, "round": ""},
     "name": "Gold Charm",
     "xPos": 284,
     "yPos": 395,
@@ -132,6 +143,7 @@
     "gpIncrease": 60
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 120, "x2": 50, "round": ""},
     "name": "Star Dazzle",
     "xPos": 270,
     "yPos": 329,
@@ -144,6 +156,7 @@
     "gpIncrease": 70
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 60, "x2": 50, "round": ""},
     "name": "C2 Card Spotter",
     "xPos": 238,
     "yPos": 265,
@@ -156,6 +169,7 @@
     "gpIncrease": 80
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 16, "x2": 50, "round": ""},
     "name": "Bestone",
     "xPos": 232,
     "yPos": 201,
@@ -168,6 +182,7 @@
     "gpIncrease": 90
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 120, "round": ""},
     "name": "Skilley Skillet",
     "xPos": 232,
     "yPos": 137,
@@ -180,6 +195,7 @@
     "gpIncrease": 150
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 28, "x2": 50, "round": ""},
     "name": "Craps",
     "xPos": 305,
     "yPos": 265,
@@ -192,6 +208,7 @@
     "gpIncrease": 80
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 26, "x2": 50, "round": ""},
     "name": "Anotha One",
     "xPos": 296,
     "yPos": 201,
@@ -204,6 +221,7 @@
     "gpIncrease": 90
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Wait A Minute",
     "xPos": 296,
     "yPos": 137,

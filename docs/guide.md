@@ -117,7 +117,8 @@ Reads a bundle and writes one JSON file per data section under
 - `--facts-only` -- re-read only the facts the game keeps in its code rather
   than in a table (`_customblocks.json`) into an existing extraction, leaving
   every other section as it is. Reach for it after a change to how those facts
-  are read, instead of a whole re-extraction.
+  are read, instead of a whole re-extraction. With `--only <fact>` it rereads
+  that one fact and merges it into the file, in seconds.
 - `--bundle PATH` / `--pak PATH` -- read an explicit file rather than the one the
   archive or the install holds.
 

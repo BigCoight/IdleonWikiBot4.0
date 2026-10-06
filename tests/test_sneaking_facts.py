@@ -12,17 +12,17 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound, block_body
-from idleonwikibot.core.extract.jade_emporium_prices import read_emporium_prices
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.sneaking_mastery_loot import read_mastery_loot
-from idleonwikibot.core.extract.sneaking_mastery_scaling import read_mastery_scaling
+from idleonwikibot.facts.world6.jade_emporium_prices import read_emporium_prices
+from idleonwikibot.facts.world6.sneaking_mastery_loot import read_mastery_loot
+from idleonwikibot.facts.world6.sneaking_mastery_scaling import read_mastery_scaling
 from idleonwikibot.models.world6.sneaking_mastery_scaling import SneakingMasteryScaling
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world6.jade_emporium_order_repo import JadeEmporiumOrderRepo
 from idleonwikibot.repos.world6.sneaking_floor_repo import SneakingFloorRepo
 from idleonwikibot.repos.world6.sneaking_mastery_loot_repo import SneakingMasteryLootRepo
-from idleonwikibot.repos.world6.sneaking_mastery_scaling_repo import (
-    SneakingMasteryScalingRepo,
+from idleonwikibot.repos.world6.sneaking_mastery_scaling_facts import (
+    SneakingMasteryScalingFacts,
 )
 
 RANK = 'c.asNumber(a.engine.getGameAttribute("OptionsListAccount")[231])'
@@ -106,7 +106,7 @@ def test_build_122_mastery_loot_and_scaling(extracted: Callable[[str], Version])
         0.08,
         "WIND WALKER",
     )
-    rules = {one.figure: one for one in SneakingMasteryScalingRepo.load(version).as_list}
+    rules = {one.figure: one for one in SneakingMasteryScalingFacts.load(version).as_list}
     assert set(rules) == {"door_hp", "detection", "coins", "exp"}
     floors = SneakingFloorRepo.load(version).as_list
     doors = rules["door_hp"].rescaled([one.door_hp for one in floors], 1)

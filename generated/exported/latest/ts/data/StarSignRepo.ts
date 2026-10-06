@@ -14,6 +14,10 @@ export const initStarSignRepo = () => {
                 new GameText("+1%_Total_Damage"),
                 new GameText("+3_STR")
             ],
+            "keys": [
+                "PctDmg",
+                "STR"
+            ],
             "x": 48,
             "y": 82,
             "interfaceRow": 0,
@@ -26,6 +30,10 @@ export const initStarSignRepo = () => {
             "bonuses": [
                 new GameText("+2%_Movement_Speed"),
                 new GameText("+3_AGI")
+            ],
+            "keys": [
+                "MoveSpd",
+                "AGI"
             ],
             "x": 177,
             "y": 114,
@@ -40,6 +48,10 @@ export const initStarSignRepo = () => {
                 new GameText("+1%_Class_EXP_Gain"),
                 new GameText("+3_WIS")
             ],
+            "keys": [
+                "MainXP",
+                "WIS"
+            ],
             "x": 56,
             "y": 162,
             "interfaceRow": 2,
@@ -52,6 +64,10 @@ export const initStarSignRepo = () => {
             "bonuses": [
                 new GameText("+3_Talent_Points"),
                 new GameText("+3_LUK")
+            ],
+            "keys": [
+                "TalPts1",
+                "LUK"
             ],
             "x": 135,
             "y": 161,
@@ -66,6 +82,10 @@ export const initStarSignRepo = () => {
                 new GameText("+5%_Mining_Efficency"),
                 new GameText("+20%_Multi-Ore_Chance")
             ],
+            "keys": [
+                "MiningEff",
+                "MultiOre"
+            ],
             "x": 289,
             "y": 155,
             "interfaceRow": 4,
@@ -78,6 +98,10 @@ export const initStarSignRepo = () => {
             "bonuses": [
                 new GameText("+5%_Chop_Efficiency"),
                 new GameText("+20%_Multi-Log_Chance")
+            ],
+            "keys": [
+                "ChopEff",
+                "MultiLog"
             ],
             "x": 413,
             "y": 104,
@@ -92,6 +116,10 @@ export const initStarSignRepo = () => {
                 new GameText("+5%_Fishin_Efficency"),
                 new GameText("+20%_Multi-Fish_Odds")
             ],
+            "keys": [
+                "FishEff",
+                "MultiFish"
+            ],
             "x": 386,
             "y": 185,
             "interfaceRow": 7,
@@ -105,6 +133,10 @@ export const initStarSignRepo = () => {
                 new GameText("+5%_Catch_Efficiency"),
                 new GameText("+20%_Multi-Bug_Chance")
             ],
+            "keys": [
+                "CatchingEff",
+                "MultiBug"
+            ],
             "x": 465,
             "y": 160,
             "interfaceRow": 6,
@@ -117,6 +149,10 @@ export const initStarSignRepo = () => {
             "bonuses": [
                 new GameText("+4%_Movement_Speed"),
                 new GameText("+0.0001%_Ring_Drop")
+            ],
+            "keys": [
+                "MoveSpd",
+                "RingDrop"
             ],
             "x": 749,
             "y": 302,
@@ -132,6 +168,9 @@ export const initStarSignRepo = () => {
                 new GameText("Candy_when_claiming"),
                 new GameText("8+_Hour_AFK_gains")
             ],
+            "keys": [
+                "TimeCandy"
+            ],
             "x": 556,
             "y": 379,
             "interfaceRow": 23,
@@ -145,6 +184,9 @@ export const initStarSignRepo = () => {
                 new GameText("+15%_Class_EXP_when"),
                 new GameText("fighting_actively")
             ],
+            "keys": [
+                "ExpActive"
+            ],
             "x": 642,
             "y": 276,
             "interfaceRow": 22,
@@ -156,6 +198,9 @@ export const initStarSignRepo = () => {
             "name": new GameText("Pack_Mule"),
             "bonuses": [
                 new GameText("+10%_Carry_Cap")
+            ],
+            "keys": [
+                "CarryCap"
             ],
             "x": 539,
             "y": 132,
@@ -169,6 +214,10 @@ export const initStarSignRepo = () => {
             "bonuses": [
                 new GameText("+6%_Defence"),
                 new GameText("+2_Weapon_Power")
+            ],
+            "keys": [
+                "DefPct",
+                "WepPow"
             ],
             "x": 873,
             "y": 376,
@@ -184,6 +233,10 @@ export const initStarSignRepo = () => {
                 new GameText("+2%_Movement_Speed"),
                 new GameText("+1_Cant_Trade_GME")
             ],
+            "keys": [
+                "AccPct",
+                "MoveSpd"
+            ],
             "x": 867,
             "y": 266,
             "interfaceRow": 17,
@@ -195,6 +248,9 @@ export const initStarSignRepo = () => {
             "name": new GameText("Pirate_Booty"),
             "bonuses": [
                 new GameText("+5%_Drop_Rate")
+            ],
+            "keys": [
+                "Drop"
             ],
             "x": 655,
             "y": 190,
@@ -208,6 +264,9 @@ export const initStarSignRepo = () => {
             "bonuses": [
                 new GameText("+8_STR")
             ],
+            "keys": [
+                "STR"
+            ],
             "x": 652,
             "y": 72,
             "interfaceRow": 12,
@@ -219,6 +278,9 @@ export const initStarSignRepo = () => {
             "name": new GameText("Fast_Frog"),
             "bonuses": [
                 new GameText("+8_AGI")
+            ],
+            "keys": [
+                "AGI"
             ],
             "x": 746,
             "y": 104,
@@ -232,6 +294,9 @@ export const initStarSignRepo = () => {
             "bonuses": [
                 new GameText("+8_WIS")
             ],
+            "keys": [
+                "WIS"
+            ],
             "x": 835,
             "y": 69,
             "interfaceRow": 14,
@@ -243,6 +308,9 @@ export const initStarSignRepo = () => {
             "name": new GameText("Lucky_Larry"),
             "bonuses": [
                 new GameText("+8_LUK")
+            ],
+            "keys": [
+                "LUK"
             ],
             "x": 877,
             "y": 143,
@@ -256,6 +324,9 @@ export const initStarSignRepo = () => {
             "bonuses": [
                 new GameText("+2%_Fight_AFK_Gain")
             ],
+            "keys": [
+                "FightAFK"
+            ],
             "x": 371,
             "y": 362,
             "interfaceRow": 28,
@@ -268,6 +339,9 @@ export const initStarSignRepo = () => {
             "bonuses": [
                 new GameText("+2%_Skill_AFK_Gain")
             ],
+            "keys": [
+                "SkillAFK"
+            ],
             "x": 375,
             "y": 243,
             "interfaceRow": 26,
@@ -279,6 +353,9 @@ export const initStarSignRepo = () => {
             "name": new GameText("Miniature_Game"),
             "bonuses": [
                 new GameText("+30%_minigame_reward")
+            ],
+            "keys": [
+                "Minigame"
             ],
             "x": 322,
             "y": 76,
@@ -294,6 +371,10 @@ export const initStarSignRepo = () => {
                 new GameText("consume_food"),
                 new GameText("+15%_All_Food_Effect")
             ],
+            "keys": [
+                "NoConsumeFood",
+                "FoodEffect"
+            ],
             "x": 498,
             "y": 288,
             "interfaceRow": 24,
@@ -307,6 +388,9 @@ export const initStarSignRepo = () => {
                 new GameText("+10%_Speed_in_Town"),
                 new GameText("Skills")
             ],
+            "keys": [
+                "TownSkillSpd"
+            ],
             "x": 563,
             "y": 200,
             "interfaceRow": 25,
@@ -318,6 +402,9 @@ export const initStarSignRepo = () => {
             "name": new GameText("The_Big_Brain"),
             "bonuses": [
                 new GameText("+3%_Class_EXP_gain")
+            ],
+            "keys": [
+                "MainXP"
             ],
             "x": 146,
             "y": 374,
@@ -333,6 +420,11 @@ export const initStarSignRepo = () => {
                 new GameText("+1%_Skill_AFK_gain"),
                 new GameText("+2%_All_Skill_Prowess")
             ],
+            "keys": [
+                "CarryCap",
+                "SkillAFK",
+                "SkillProw"
+            ],
             "x": 163,
             "y": 326,
             "interfaceRow": 32,
@@ -344,6 +436,9 @@ export const initStarSignRepo = () => {
             "name": new GameText("Grim_Reaper"),
             "bonuses": [
                 new GameText("+2%_Mob_Respawn_rate")
+            ],
+            "keys": [
+                "MobRespawn"
             ],
             "x": 261,
             "y": 276,
@@ -357,6 +452,10 @@ export const initStarSignRepo = () => {
             "bonuses": [
                 new GameText("+3%_Boss_Damage"),
                 new GameText("+4%_Crit_Chance")
+            ],
+            "keys": [
+                "BossDamage",
+                "CritChance"
             ],
             "x": 780,
             "y": 248,
@@ -372,6 +471,11 @@ export const initStarSignRepo = () => {
                 new GameText("-50%_Defence"),
                 new GameText("+6%_Fight_AFK_Gain")
             ],
+            "keys": [
+                "TotalHP",
+                "DefPct",
+                "FightAFK"
+            ],
             "x": 223,
             "y": 200,
             "interfaceRow": 31,
@@ -385,6 +489,11 @@ export const initStarSignRepo = () => {
                 new GameText("-6%_AFK_Gain"),
                 new GameText("+30%_Carry_Cap")
             ],
+            "keys": [
+                "FightAFK",
+                "SkillAFK",
+                "CarryCap"
+            ],
             "x": 67,
             "y": 266,
             "interfaceRow": 33,
@@ -397,6 +506,9 @@ export const initStarSignRepo = () => {
             "bonuses": [
                 new GameText("+3%_Skill_EXP_gain")
             ],
+            "keys": [
+                "SkillEXP"
+            ],
             "x": 441,
             "y": 342,
             "interfaceRow": 27,
@@ -408,6 +520,12 @@ export const initStarSignRepo = () => {
             "name": new GameText("All_Rounder"),
             "bonuses": [
                 new GameText("+4_All_Stats")
+            ],
+            "keys": [
+                "STR",
+                "AGI",
+                "WIS",
+                "LUK"
             ],
             "x": 738,
             "y": 178,
@@ -423,6 +541,11 @@ export const initStarSignRepo = () => {
                 new GameText("+5%_Defence"),
                 new GameText("+2%_Total_Damage")
             ],
+            "keys": [
+                "MoveSpd",
+                "DefPct",
+                "PctDmg"
+            ],
             "x": 818,
             "y": 206,
             "interfaceRow": 16,
@@ -437,6 +560,7 @@ export const initStarSignRepo = () => {
                 new GameText("now_align_with_2"),
                 new GameText("Star_Signs_at_once")
             ],
+            "keys": [],
             "x": 707,
             "y": 356,
             "interfaceRow": 21,
@@ -450,6 +574,12 @@ export const initStarSignRepo = () => {
                 new GameText("+1%_All_Stat"),
                 new GameText("i.e._STR/AGI/WIS/LUK")
             ],
+            "keys": [
+                "pctSTR",
+                "pctAGI",
+                "pctWIS",
+                "pctLUK"
+            ],
             "x": 445,
             "y": 384,
             "interfaceRow": 34,
@@ -461,6 +591,9 @@ export const initStarSignRepo = () => {
             "name": new GameText("Centaurii"),
             "bonuses": [
                 new GameText("+10%_Accuracy")
+            ],
+            "keys": [
+                "AccPct"
             ],
             "x": 258,
             "y": 374,
@@ -474,6 +607,9 @@ export const initStarSignRepo = () => {
             "bonuses": [
                 new GameText("+10%_Defence")
             ],
+            "keys": [
+                "DefPct"
+            ],
             "x": 129,
             "y": 307,
             "interfaceRow": 36,
@@ -485,6 +621,9 @@ export const initStarSignRepo = () => {
             "name": new GameText("Strandissi"),
             "bonuses": [
                 new GameText("+3%_STR")
+            ],
+            "keys": [
+                "pctSTR"
             ],
             "x": 71,
             "y": 220,
@@ -498,6 +637,9 @@ export const initStarSignRepo = () => {
             "bonuses": [
                 new GameText("+3%_AGI")
             ],
+            "keys": [
+                "pctAGI"
+            ],
             "x": 50,
             "y": 93,
             "interfaceRow": 38,
@@ -510,6 +652,9 @@ export const initStarSignRepo = () => {
             "bonuses": [
                 new GameText("+3%_WIS")
             ],
+            "keys": [
+                "pctWIS"
+            ],
             "x": 97,
             "y": 136,
             "interfaceRow": 39,
@@ -521,6 +666,9 @@ export const initStarSignRepo = () => {
             "name": new GameText("Lukiris"),
             "bonuses": [
                 new GameText("+3%_LUK")
+            ],
+            "keys": [
+                "pctLUK"
             ],
             "x": 121,
             "y": 89,
@@ -535,6 +683,9 @@ export const initStarSignRepo = () => {
                 new GameText("+15%_Card_Drop"),
                 new GameText("(Outside_of_Dungeons)")
             ],
+            "keys": [
+                "pctCardDrop"
+            ],
             "x": 213,
             "y": 82,
             "interfaceRow": 41,
@@ -546,6 +697,9 @@ export const initStarSignRepo = () => {
             "name": new GameText("Gor_Bowzor"),
             "bonuses": [
                 new GameText("+12%_Boss_Damage")
+            ],
+            "keys": [
+                "BossDamage"
             ],
             "x": 582,
             "y": 58,
@@ -561,6 +715,7 @@ export const initStarSignRepo = () => {
                 new GameText("now_align_with_3"),
                 new GameText("Star_Signs_at_once")
             ],
+            "keys": [],
             "x": 748,
             "y": 70,
             "interfaceRow": 43,
@@ -574,6 +729,10 @@ export const initStarSignRepo = () => {
                 new GameText("+20%_Critters/Trap"),
                 new GameText("+10%_Trap_Efficiency")
             ],
+            "keys": [
+                "pctCritter",
+                "TrapEff"
+            ],
             "x": 868,
             "y": 94,
             "interfaceRow": 44,
@@ -585,6 +744,9 @@ export const initStarSignRepo = () => {
             "name": new GameText("Sawsaw_Salala"),
             "bonuses": [
                 new GameText("+25%_Construct_Exp")
+            ],
+            "keys": [
+                "ConstExp"
             ],
             "x": 818,
             "y": 140,
@@ -599,6 +761,10 @@ export const initStarSignRepo = () => {
                 new GameText("+15%_Worship_Efficiency"),
                 new GameText("+15%_Worship_EXP")
             ],
+            "keys": [
+                "WorshEff",
+                "WorshExp"
+            ],
             "x": 879,
             "y": 190,
             "interfaceRow": 46,
@@ -610,6 +776,9 @@ export const initStarSignRepo = () => {
             "name": new GameText("Cullingo"),
             "bonuses": [
                 new GameText("+15%_Total_Multikill")
+            ],
+            "keys": [
+                "MultiKill"
             ],
             "x": 835,
             "y": 231,
@@ -625,6 +794,9 @@ export const initStarSignRepo = () => {
                 new GameText("Candy_when_claiming"),
                 new GameText("40+_Hour_AFK_gains")
             ],
+            "keys": [
+                "TC40p"
+            ],
             "x": 834,
             "y": 367,
             "interfaceRow": 48,
@@ -638,6 +810,7 @@ export const initStarSignRepo = () => {
                 new GameText("+4%_Mob_Respawn_rate"),
                 new GameText("(If_Lv&60)")
             ],
+            "keys": [],
             "x": 805,
             "y": 322,
             "interfaceRow": 49,
@@ -651,6 +824,7 @@ export const initStarSignRepo = () => {
                 new GameText("+6%_Skill_EXP_gain"),
                 new GameText("(If_Lv&70)")
             ],
+            "keys": [],
             "x": 709,
             "y": 343,
             "interfaceRow": 50,
@@ -663,6 +837,10 @@ export const initStarSignRepo = () => {
             "bonuses": [
                 new GameText("+20%_Total_Damage"),
                 new GameText("-12%_Movement_Speed")
+            ],
+            "keys": [
+                "PctDmg",
+                "MoveSpd"
             ],
             "x": 529,
             "y": 334,
@@ -677,6 +855,7 @@ export const initStarSignRepo = () => {
                 new GameText("+6%_Class_EXP_gain"),
                 new GameText("(If_Lv&80)")
             ],
+            "keys": [],
             "x": 287,
             "y": 286,
             "interfaceRow": 52,
@@ -688,6 +867,9 @@ export const initStarSignRepo = () => {
             "name": new GameText("The_Fiesty"),
             "bonuses": [
                 new GameText("+6%_Total_Damage")
+            ],
+            "keys": [
+                "PctDmg"
             ],
             "x": 217,
             "y": 238,
@@ -702,6 +884,10 @@ export const initStarSignRepo = () => {
                 new GameText("+15%_Total_Damage"),
                 new GameText("-7%_Fight_AFK_Gain")
             ],
+            "keys": [
+                "PctDmg",
+                "FightAFK"
+            ],
             "x": 159,
             "y": 177,
             "interfaceRow": 54,
@@ -715,6 +901,7 @@ export const initStarSignRepo = () => {
                 new GameText("+4%_Skill_AFK_Gain"),
                 new GameText("(If_Lv&90)")
             ],
+            "keys": [],
             "x": 212,
             "y": 155,
             "interfaceRow": 55,
@@ -728,6 +915,7 @@ export const initStarSignRepo = () => {
                 new GameText("+4%_Fight_AFK_Gain"),
                 new GameText("(If_Lv&100)")
             ],
+            "keys": [],
             "x": 347,
             "y": 105,
             "interfaceRow": 56,
@@ -741,6 +929,7 @@ export const initStarSignRepo = () => {
                 new GameText("+35%_Breedable_Spd"),
                 new GameText("+15%_Shiny_Mob_LV_spd")
             ],
+            "keys": [],
             "x": 623,
             "y": 135,
             "interfaceRow": 57,
@@ -754,6 +943,7 @@ export const initStarSignRepo = () => {
                 new GameText("+15%_Cooking_SPD"),
                 new GameText("(Multiplicative!)")
             ],
+            "keys": [],
             "x": 721,
             "y": 214,
             "interfaceRow": 58,
@@ -767,6 +957,7 @@ export const initStarSignRepo = () => {
                 new GameText("+30%_Mob_DMG_for"),
                 new GameText("Breeding_Skill")
             ],
+            "keys": [],
             "x": 748,
             "y": 271,
             "interfaceRow": 59,
@@ -779,6 +970,7 @@ export const initStarSignRepo = () => {
             "bonuses": [
                 new GameText("+20%_Lab_EXP_Gain")
             ],
+            "keys": [],
             "x": 685,
             "y": 297,
             "interfaceRow": 60,
@@ -793,6 +985,7 @@ export const initStarSignRepo = () => {
                 new GameText("Chance"),
                 new GameText("(Multiplicative)")
             ],
+            "keys": [],
             "x": 523,
             "y": 285,
             "interfaceRow": 61,
@@ -805,6 +998,7 @@ export const initStarSignRepo = () => {
             "bonuses": [
                 new GameText("+30%_Divinity_EXP")
             ],
+            "keys": [],
             "x": 349,
             "y": 208,
             "interfaceRow": 62,
@@ -817,6 +1011,7 @@ export const initStarSignRepo = () => {
             "bonuses": [
                 new GameText("+20%_Sailing_SPD")
             ],
+            "keys": [],
             "x": 443,
             "y": 173,
             "interfaceRow": 63,
@@ -828,6 +1023,9 @@ export const initStarSignRepo = () => {
             "name": new GameText("Muscle_Magnus"),
             "bonuses": [
                 new GameText("+50_STR")
+            ],
+            "keys": [
+                "STR"
             ],
             "x": 459,
             "y": 392,
@@ -842,6 +1040,7 @@ export const initStarSignRepo = () => {
                 new GameText("+3%_Crop_Evo"),
                 new GameText("chance_per_Farming_LV")
             ],
+            "keys": [],
             "x": 347,
             "y": 338,
             "interfaceRow": 65,
@@ -854,6 +1053,7 @@ export const initStarSignRepo = () => {
             "bonuses": [
                 new GameText("+20%_Farming_EXP")
             ],
+            "keys": [],
             "x": 308,
             "y": 364,
             "interfaceRow": 66,
@@ -866,6 +1066,7 @@ export const initStarSignRepo = () => {
             "bonuses": [
                 new GameText("+15%_OG_Chance")
             ],
+            "keys": [],
             "x": 183,
             "y": 353,
             "interfaceRow": 67,
@@ -877,6 +1078,9 @@ export const initStarSignRepo = () => {
             "name": new GameText("Lightspeed_Frog"),
             "bonuses": [
                 new GameText("+50_AGI")
+            ],
+            "keys": [
+                "AGI"
             ],
             "x": 127,
             "y": 292,
@@ -891,6 +1095,7 @@ export const initStarSignRepo = () => {
                 new GameText("+20%_Golden_Food"),
                 new GameText("bonuses")
             ],
+            "keys": [],
             "x": 145,
             "y": 233,
             "interfaceRow": 69,
@@ -902,6 +1107,9 @@ export const initStarSignRepo = () => {
             "name": new GameText("Damarian_Major"),
             "bonuses": [
                 new GameText("+25%_Total_Damage")
+            ],
+            "keys": [
+                "PctDmg"
             ],
             "x": 26,
             "y": 180,
@@ -915,6 +1123,9 @@ export const initStarSignRepo = () => {
             "bonuses": [
                 new GameText("+50_LUK")
             ],
+            "keys": [
+                "LUK"
+            ],
             "x": 109,
             "y": 107,
             "interfaceRow": 71,
@@ -926,6 +1137,9 @@ export const initStarSignRepo = () => {
             "name": new GameText("Intellostooge"),
             "bonuses": [
                 new GameText("+50_WIS")
+            ],
+            "keys": [
+                "WIS"
             ],
             "x": 190,
             "y": 194,
@@ -940,6 +1154,7 @@ export const initStarSignRepo = () => {
                 new GameText("+12%_Ninja_Twin"),
                 new GameText("Stealth")
             ],
+            "keys": [],
             "x": 250,
             "y": 322,
             "interfaceRow": 73,
@@ -952,6 +1167,7 @@ export const initStarSignRepo = () => {
             "bonuses": [
                 new GameText("+15%_Sneaking_EXP")
             ],
+            "keys": [],
             "x": 293,
             "y": 269,
             "interfaceRow": 74,
@@ -965,6 +1181,7 @@ export const initStarSignRepo = () => {
                 new GameText("+10%_Jade_Gain"),
                 new GameText("(Multiplicative!)")
             ],
+            "keys": [],
             "x": 385,
             "y": 233,
             "interfaceRow": 75,
@@ -976,6 +1193,9 @@ export const initStarSignRepo = () => {
             "name": new GameText("Druipi_Major"),
             "bonuses": [
                 new GameText("+12%_Drop_Rate")
+            ],
+            "keys": [
+                "Drop"
             ],
             "x": 283,
             "y": 207,
@@ -989,6 +1209,7 @@ export const initStarSignRepo = () => {
             "bonuses": [
                 new GameText("+20%_Summoning_EXP")
             ],
+            "keys": [],
             "x": 227,
             "y": 137,
             "interfaceRow": 77,
@@ -1001,6 +1222,7 @@ export const initStarSignRepo = () => {
             "bonuses": [
                 new GameText("+3%_Multikill_Per_Tier")
             ],
+            "keys": [],
             "x": 305,
             "y": 87,
             "interfaceRow": 78,
@@ -1015,6 +1237,7 @@ export const initStarSignRepo = () => {
                 new GameText("1.10x_Star_Sign_bonuses"),
                 new GameText("per_20_Summoning_LV")
             ],
+            "keys": [],
             "x": 474,
             "y": 188,
             "interfaceRow": 79,
@@ -1028,6 +1251,7 @@ export const initStarSignRepo = () => {
                 new GameText("This_star_sign_is"),
                 new GameText("unreachable_for_now...")
             ],
+            "keys": [],
             "x": 679,
             "y": 344,
             "interfaceRow": 80,
@@ -1038,6 +1262,7 @@ export const initStarSignRepo = () => {
             "index": 81,
             "name": new GameText("Fillerz48"),
             "bonuses": [],
+            "keys": [],
             "x": 859,
             "y": 386,
             "interfaceRow": 81,
@@ -1048,6 +1273,7 @@ export const initStarSignRepo = () => {
             "index": 82,
             "name": new GameText("Fillerz49"),
             "bonuses": [],
+            "keys": [],
             "x": 891,
             "y": 290,
             "interfaceRow": 82,
@@ -1058,6 +1284,7 @@ export const initStarSignRepo = () => {
             "index": 83,
             "name": new GameText("Fillerz50"),
             "bonuses": [],
+            "keys": [],
             "x": 813,
             "y": 321,
             "interfaceRow": 83,
@@ -1068,6 +1295,7 @@ export const initStarSignRepo = () => {
             "index": 84,
             "name": new GameText("Fillerz51"),
             "bonuses": [],
+            "keys": [],
             "x": 749,
             "y": 276,
             "interfaceRow": 84,
@@ -1078,6 +1306,7 @@ export const initStarSignRepo = () => {
             "index": 85,
             "name": new GameText("Fillerz52"),
             "bonuses": [],
+            "keys": [],
             "x": 855,
             "y": 234,
             "interfaceRow": 85,
@@ -1088,6 +1317,7 @@ export const initStarSignRepo = () => {
             "index": 86,
             "name": new GameText("Fillerz53"),
             "bonuses": [],
+            "keys": [],
             "x": 898,
             "y": 133,
             "interfaceRow": 86,
@@ -1098,6 +1328,7 @@ export const initStarSignRepo = () => {
             "index": 87,
             "name": new GameText("Fillerz54"),
             "bonuses": [],
+            "keys": [],
             "x": 879,
             "y": 77,
             "interfaceRow": 87,
@@ -1108,6 +1339,7 @@ export const initStarSignRepo = () => {
             "index": 88,
             "name": new GameText("Fillerz55"),
             "bonuses": [],
+            "keys": [],
             "x": 813,
             "y": 108,
             "interfaceRow": 88,
@@ -1118,6 +1350,7 @@ export const initStarSignRepo = () => {
             "index": 89,
             "name": new GameText("Fillerz56"),
             "bonuses": [],
+            "keys": [],
             "x": 751,
             "y": 79,
             "interfaceRow": 89,
@@ -1128,6 +1361,7 @@ export const initStarSignRepo = () => {
             "index": 90,
             "name": new GameText("Fillerz57"),
             "bonuses": [],
+            "keys": [],
             "x": 709,
             "y": 160,
             "interfaceRow": 90,
@@ -1138,6 +1372,7 @@ export const initStarSignRepo = () => {
             "index": 91,
             "name": new GameText("Fillerz58"),
             "bonuses": [],
+            "keys": [],
             "x": 657,
             "y": 104,
             "interfaceRow": 91,
@@ -1148,6 +1383,7 @@ export const initStarSignRepo = () => {
             "index": 92,
             "name": new GameText("Fillerz59"),
             "bonuses": [],
+            "keys": [],
             "x": 701,
             "y": 235,
             "interfaceRow": 92,
@@ -1158,6 +1394,7 @@ export const initStarSignRepo = () => {
             "index": 93,
             "name": new GameText("Fillerz32"),
             "bonuses": [],
+            "keys": [],
             "x": 618,
             "y": 247,
             "interfaceRow": 93,

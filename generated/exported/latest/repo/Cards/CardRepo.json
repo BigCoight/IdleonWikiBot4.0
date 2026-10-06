@@ -1,5 +1,6 @@
 {
   "A0": {
+    "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "mushG",
     "id": "A0",
     "tierRequirement": 5,
@@ -10,6 +11,7 @@
     "order": 1
   },
   "A1": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "mushR",
     "id": "A1",
     "tierRequirement": 10,
@@ -20,6 +22,7 @@
     "order": 2
   },
   "A2": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "frogG",
     "id": "A2",
     "tierRequirement": 6,
@@ -30,6 +33,7 @@
     "order": 3
   },
   "A3": {
+    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "beanG",
     "id": "A3",
     "tierRequirement": 7,
@@ -40,6 +44,7 @@
     "order": 4
   },
   "A4": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "slimeG",
     "id": "A4",
     "tierRequirement": 8,
@@ -50,6 +55,7 @@
     "order": 5
   },
   "A5": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "snakeG",
     "id": "A5",
     "tierRequirement": 9,
@@ -60,6 +66,7 @@
     "order": 6
   },
   "A6": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "carrotO",
     "id": "A6",
     "tierRequirement": 10,
@@ -70,6 +77,7 @@
     "order": 7
   },
   "A7": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "goblinG",
     "id": "A7",
     "tierRequirement": 10,
@@ -80,6 +88,7 @@
     "order": 8
   },
   "A8": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "plank",
     "id": "A8",
     "tierRequirement": 10,
@@ -90,6 +99,7 @@
     "order": 9
   },
   "A9": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "frogBIG",
     "id": "A9",
     "tierRequirement": 10,
@@ -100,6 +110,7 @@
     "order": 10
   },
   "A10": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "poopSmall",
     "id": "A10",
     "tierRequirement": 10,
@@ -110,6 +121,7 @@
     "order": 11
   },
   "A11": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "ratB",
     "id": "A11",
     "tierRequirement": 10,
@@ -120,6 +132,7 @@
     "order": 12
   },
   "A12": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "branch",
     "id": "A12",
     "tierRequirement": 10,
@@ -130,6 +143,7 @@
     "order": 13
   },
   "A13": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "acorn",
     "id": "A13",
     "tierRequirement": 10,
@@ -140,6 +154,7 @@
     "order": 14
   },
   "A14": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Crystal0",
     "id": "A14",
     "tierRequirement": 3,
@@ -150,6 +165,7 @@
     "order": 15
   },
   "A16": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "mushW",
     "id": "A16",
     "tierRequirement": 10,
@@ -160,6 +176,7 @@
     "order": 16
   },
   "B1": {
+    "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "jarSand",
     "id": "B1",
     "tierRequirement": 10,
@@ -170,6 +187,7 @@
     "order": 1
   },
   "B2": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "mimicA",
     "id": "B2",
     "tierRequirement": 10,
@@ -180,6 +198,7 @@
     "order": 2
   },
   "B3": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "crabcake",
     "id": "B3",
     "tierRequirement": 10,
@@ -190,6 +209,7 @@
     "order": 3
   },
   "B4": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "coconut",
     "id": "B4",
     "tierRequirement": 10,
@@ -200,6 +220,7 @@
     "order": 4
   },
   "B5": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "sandcastle",
     "id": "B5",
     "tierRequirement": 10,
@@ -210,6 +231,7 @@
     "order": 5
   },
   "B6": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "pincermin",
     "id": "B6",
     "tierRequirement": 10,
@@ -220,6 +242,7 @@
     "order": 6
   },
   "B7": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "potato",
     "id": "B7",
     "tierRequirement": 10,
@@ -230,6 +253,7 @@
     "order": 7
   },
   "B8": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "steak",
     "id": "B8",
     "tierRequirement": 10,
@@ -240,6 +264,7 @@
     "order": 8
   },
   "B9": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "moonman",
     "id": "B9",
     "tierRequirement": 10,
@@ -250,6 +275,7 @@
     "order": 9
   },
   "B10": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "sandgiant",
     "id": "B10",
     "tierRequirement": 10,
@@ -260,6 +286,7 @@
     "order": 10
   },
   "B11": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "snailZ",
     "id": "B11",
     "tierRequirement": 10,
@@ -270,6 +297,7 @@
     "order": 11
   },
   "B12": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "shovelR",
     "id": "B12",
     "tierRequirement": 10,
@@ -280,6 +308,7 @@
     "order": 12
   },
   "B13": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Crystal1",
     "id": "B13",
     "tierRequirement": 3,
@@ -290,6 +319,7 @@
     "order": 13
   },
   "B14": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Bandit_Bob",
     "id": "B14",
     "tierRequirement": 1,
@@ -300,6 +330,7 @@
     "order": 14
   },
   "C1": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Copper",
     "id": "C1",
     "tierRequirement": 10,
@@ -310,6 +341,7 @@
     "order": 1
   },
   "C2": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Iron",
     "id": "C2",
     "tierRequirement": 10,
@@ -320,6 +352,7 @@
     "order": 2
   },
   "C3": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Gold",
     "id": "C3",
     "tierRequirement": 10,
@@ -330,6 +363,7 @@
     "order": 3
   },
   "C16": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "ForgeA",
     "id": "C16",
     "tierRequirement": 10,
@@ -340,6 +374,7 @@
     "order": 4
   },
   "C4": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "OakTree",
     "id": "C4",
     "tierRequirement": 10,
@@ -350,6 +385,7 @@
     "order": 5
   },
   "C5": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "BirchTree",
     "id": "C5",
     "tierRequirement": 10,
@@ -360,6 +396,7 @@
     "order": 6
   },
   "C6": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "JungleTree",
     "id": "C6",
     "tierRequirement": 10,
@@ -370,6 +407,7 @@
     "order": 7
   },
   "C7": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "ForestTree",
     "id": "C7",
     "tierRequirement": 10,
@@ -380,6 +418,7 @@
     "order": 8
   },
   "C8": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Fish1",
     "id": "C8",
     "tierRequirement": 10,
@@ -390,6 +429,7 @@
     "order": 9
   },
   "C9": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Fish2",
     "id": "C9",
     "tierRequirement": 10,
@@ -400,6 +440,7 @@
     "order": 10
   },
   "C10": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Fish3",
     "id": "C10",
     "tierRequirement": 10,
@@ -410,6 +451,7 @@
     "order": 11
   },
   "C11": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Bug1",
     "id": "C11",
     "tierRequirement": 10,
@@ -420,6 +462,7 @@
     "order": 12
   },
   "C12": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Bug2",
     "id": "C12",
     "tierRequirement": 10,
@@ -430,6 +473,7 @@
     "order": 13
   },
   "D2": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Plat",
     "id": "D2",
     "tierRequirement": 10,
@@ -440,6 +484,7 @@
     "order": 1
   },
   "D1": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Dementia",
     "id": "D1",
     "tierRequirement": 10,
@@ -450,6 +495,7 @@
     "order": 2
   },
   "D3": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Void",
     "id": "D3",
     "tierRequirement": 10,
@@ -460,6 +506,7 @@
     "order": 3
   },
   "D4": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Lustre",
     "id": "D4",
     "tierRequirement": 10,
@@ -470,6 +517,7 @@
     "order": 4
   },
   "D16": {
+    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "ForgeB",
     "id": "D16",
     "tierRequirement": 10,
@@ -480,6 +528,7 @@
     "order": 5
   },
   "D7": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "PalmTree",
     "id": "D7",
     "tierRequirement": 10,
@@ -490,6 +539,7 @@
     "order": 6
   },
   "D5": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "ToiletTree",
     "id": "D5",
     "tierRequirement": 10,
@@ -500,6 +550,7 @@
     "order": 7
   },
   "D6": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "StumpTree",
     "id": "D6",
     "tierRequirement": 10,
@@ -510,6 +561,7 @@
     "order": 8
   },
   "D8": {
+    "bonusCurve": {"kind": "add", "per": 2.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "SaharanFoal",
     "id": "D8",
     "tierRequirement": 10,
@@ -520,6 +572,7 @@
     "order": 9
   },
   "F2": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Tree7",
     "id": "F2",
     "tierRequirement": 10,
@@ -530,6 +583,7 @@
     "order": 10
   },
   "F13": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "AlienTree",
     "id": "F13",
     "tierRequirement": 10,
@@ -540,6 +594,7 @@
     "order": 11
   },
   "F12": {
+    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Tree8",
     "id": "F12",
     "tierRequirement": 10,
@@ -550,6 +605,7 @@
     "order": 12
   },
   "D11": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Fish4",
     "id": "D11",
     "tierRequirement": 10,
@@ -560,6 +616,7 @@
     "order": 13
   },
   "F20": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Fish5",
     "id": "F20",
     "tierRequirement": 8,
@@ -570,6 +627,7 @@
     "order": 14
   },
   "F21": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Fish6",
     "id": "F21",
     "tierRequirement": 10,
@@ -580,6 +638,7 @@
     "order": 15
   },
   "F22": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Fish7",
     "id": "F22",
     "tierRequirement": 10,
@@ -590,6 +649,7 @@
     "order": 16
   },
   "F23": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Fish8",
     "id": "F23",
     "tierRequirement": 10,
@@ -600,6 +660,7 @@
     "order": 17
   },
   "D10": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Bug3",
     "id": "D10",
     "tierRequirement": 10,
@@ -610,6 +671,7 @@
     "order": 18
   },
   "D9": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Bug4",
     "id": "D9",
     "tierRequirement": 10,
@@ -620,6 +682,7 @@
     "order": 19
   },
   "F8": {
+    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Bug5",
     "id": "F8",
     "tierRequirement": 10,
@@ -630,6 +693,7 @@
     "order": 20
   },
   "F9": {
+    "bonusCurve": {"kind": "add", "per": 2.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Bug6",
     "id": "F9",
     "tierRequirement": 10,
@@ -640,6 +704,7 @@
     "order": 21
   },
   "F14": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Bug7",
     "id": "F14",
     "tierRequirement": 10,
@@ -650,6 +715,7 @@
     "order": 22
   },
   "D17": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "SoulCard1",
     "id": "D17",
     "tierRequirement": 3,
@@ -660,6 +726,7 @@
     "order": 23
   },
   "D18": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "SoulCard2",
     "id": "D18",
     "tierRequirement": 3,
@@ -670,6 +737,7 @@
     "order": 24
   },
   "F3": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "SoulCard3",
     "id": "F3",
     "tierRequirement": 3,
@@ -680,6 +748,7 @@
     "order": 25
   },
   "F10": {
+    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "SoulCard4",
     "id": "F10",
     "tierRequirement": 4,
@@ -690,6 +759,7 @@
     "order": 26
   },
   "D19": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "CritterCard1",
     "id": "D19",
     "tierRequirement": 4,
@@ -700,6 +770,7 @@
     "order": 27
   },
   "D20": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "CritterCard2",
     "id": "D20",
     "tierRequirement": 4,
@@ -710,6 +781,7 @@
     "order": 28
   },
   "D21": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "CritterCard3",
     "id": "D21",
     "tierRequirement": 4,
@@ -720,6 +792,7 @@
     "order": 29
   },
   "F4": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "CritterCard4",
     "id": "F4",
     "tierRequirement": 4,
@@ -730,6 +803,7 @@
     "order": 30
   },
   "F5": {
+    "bonusCurve": {"kind": "add", "per": 1.25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "CritterCard5",
     "id": "F5",
     "tierRequirement": 4,
@@ -740,6 +814,7 @@
     "order": 31
   },
   "E0": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "sheep",
     "id": "E0",
     "tierRequirement": 11,
@@ -750,6 +825,7 @@
     "order": 1
   },
   "E1": {
+    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "flake",
     "id": "E1",
     "tierRequirement": 12,
@@ -760,6 +836,7 @@
     "order": 2
   },
   "E2": {
+    "bonusCurve": {"kind": "add", "per": 9, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "stache",
     "id": "E2",
     "tierRequirement": 13,
@@ -770,6 +847,7 @@
     "order": 3
   },
   "E3": {
+    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "bloque",
     "id": "E3",
     "tierRequirement": 14,
@@ -780,6 +858,7 @@
     "order": 4
   },
   "E4": {
+    "bonusCurve": {"kind": "add", "per": 3.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "mamoth",
     "id": "E4",
     "tierRequirement": 15,
@@ -790,6 +869,7 @@
     "order": 5
   },
   "E5": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "snowball",
     "id": "E5",
     "tierRequirement": 15,
@@ -800,6 +880,7 @@
     "order": 6
   },
   "E6": {
+    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "penguin",
     "id": "E6",
     "tierRequirement": 15,
@@ -810,6 +891,7 @@
     "order": 7
   },
   "E7": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "thermostat",
     "id": "E7",
     "tierRequirement": 15,
@@ -820,6 +902,7 @@
     "order": 8
   },
   "E8": {
+    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "glass",
     "id": "E8",
     "tierRequirement": 17,
@@ -830,6 +913,7 @@
     "order": 9
   },
   "E9": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "snakeB",
     "id": "E9",
     "tierRequirement": 17,
@@ -840,6 +924,7 @@
     "order": 10
   },
   "E10": {
+    "bonusCurve": {"kind": "add", "per": 3.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "speaker",
     "id": "E10",
     "tierRequirement": 17,
@@ -850,6 +935,7 @@
     "order": 11
   },
   "E11": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "eye",
     "id": "E11",
     "tierRequirement": 17,
@@ -860,6 +946,7 @@
     "order": 12
   },
   "E14": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "ram",
     "id": "E14",
     "tierRequirement": 20,
@@ -870,6 +957,7 @@
     "order": 13
   },
   "E12": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "skele",
     "id": "E12",
     "tierRequirement": 15,
@@ -880,6 +968,7 @@
     "order": 14
   },
   "E13": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "skele2",
     "id": "E13",
     "tierRequirement": 15,
@@ -890,6 +979,7 @@
     "order": 15
   },
   "E15": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Crystal2",
     "id": "E15",
     "tierRequirement": 10,
@@ -900,6 +990,7 @@
     "order": 16
   },
   "F16": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Starfire",
     "id": "F16",
     "tierRequirement": 12,
@@ -910,6 +1001,7 @@
     "order": 1
   },
   "F29": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Dreadlo",
     "id": "F29",
     "tierRequirement": 15,
@@ -920,6 +1012,7 @@
     "order": 2
   },
   "F39": {
+    "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Godshard",
     "id": "F39",
     "tierRequirement": 400,
@@ -930,6 +1023,7 @@
     "order": 3
   },
   "F44": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Prehistrium",
     "id": "F44",
     "tierRequirement": 5000,
@@ -940,6 +1034,7 @@
     "order": 4
   },
   "F24": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Tree9",
     "id": "F24",
     "tierRequirement": 12,
@@ -950,6 +1045,7 @@
     "order": 5
   },
   "F25": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Tree10",
     "id": "F25",
     "tierRequirement": 15,
@@ -960,6 +1056,7 @@
     "order": 6
   },
   "F34": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Tree12",
     "id": "F34",
     "tierRequirement": 15,
@@ -970,6 +1067,7 @@
     "order": 7
   },
   "F35": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Tree13",
     "id": "F35",
     "tierRequirement": 15,
@@ -980,6 +1078,7 @@
     "order": 8
   },
   "F40": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Tree14",
     "id": "F40",
     "tierRequirement": 1000,
@@ -990,6 +1089,7 @@
     "order": 9
   },
   "F30": {
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Fish9",
     "id": "F30",
     "tierRequirement": 15,
@@ -1000,6 +1100,7 @@
     "order": 10
   },
   "F31": {
+    "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Fish10",
     "id": "F31",
     "tierRequirement": 18,
@@ -1010,6 +1111,7 @@
     "order": 11
   },
   "F32": {
+    "bonusCurve": {"kind": "add", "per": 3.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Fish11",
     "id": "F32",
     "tierRequirement": 24,
@@ -1020,6 +1122,7 @@
     "order": 12
   },
   "F33": {
+    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Fish12",
     "id": "F33",
     "tierRequirement": 30,
@@ -1030,6 +1133,7 @@
     "order": 13
   },
   "F15": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Bug8",
     "id": "F15",
     "tierRequirement": 10,
@@ -1040,6 +1144,7 @@
     "order": 14
   },
   "F26": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Bug9",
     "id": "F26",
     "tierRequirement": 12,
@@ -1050,6 +1155,7 @@
     "order": 15
   },
   "F27": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Bug10",
     "id": "F27",
     "tierRequirement": 15,
@@ -1060,6 +1166,7 @@
     "order": 16
   },
   "F37": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Bug12",
     "id": "F37",
     "tierRequirement": 15,
@@ -1070,6 +1177,7 @@
     "order": 17
   },
   "F38": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Bug13",
     "id": "F38",
     "tierRequirement": 15,
@@ -1080,6 +1188,7 @@
     "order": 18
   },
   "F46": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Bug14",
     "id": "F46",
     "tierRequirement": 1000,
@@ -1090,6 +1199,7 @@
     "order": 19
   },
   "F6": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "CritterCard6",
     "id": "F6",
     "tierRequirement": 5,
@@ -1100,6 +1210,7 @@
     "order": 20
   },
   "F7": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "CritterCard7",
     "id": "F7",
     "tierRequirement": 6,
@@ -1110,6 +1221,7 @@
     "order": 21
   },
   "F17": {
+    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "CritterCard8",
     "id": "F17",
     "tierRequirement": 7,
@@ -1120,6 +1232,7 @@
     "order": 22
   },
   "F18": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "CritterCard9",
     "id": "F18",
     "tierRequirement": 9,
@@ -1130,6 +1243,7 @@
     "order": 23
   },
   "F19": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "CritterCard10",
     "id": "F19",
     "tierRequirement": 12,
@@ -1140,6 +1254,7 @@
     "order": 24
   },
   "F47": {
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "CritterCard11",
     "id": "F47",
     "tierRequirement": 50,
@@ -1150,6 +1265,7 @@
     "order": 25
   },
   "F11": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "SoulCard5",
     "id": "F11",
     "tierRequirement": 5,
@@ -1160,6 +1276,7 @@
     "order": 26
   },
   "F28": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "SoulCard6",
     "id": "F28",
     "tierRequirement": 7,
@@ -1170,6 +1287,7 @@
     "order": 27
   },
   "F36": {
+    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "SoulCard7",
     "id": "F36",
     "tierRequirement": 7,
@@ -1180,6 +1298,7 @@
     "order": 28
   },
   "F45": {
+    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "SoulCard8",
     "id": "F45",
     "tierRequirement": 250,
@@ -1190,6 +1309,7 @@
     "order": 29
   },
   "F41": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "SpelunkingCard0",
     "id": "F41",
     "tierRequirement": 100,
@@ -1200,6 +1320,7 @@
     "order": 30
   },
   "F42": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "SpelunkingCard1",
     "id": "F42",
     "tierRequirement": 300,
@@ -1210,6 +1331,7 @@
     "order": 31
   },
   "F43": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "SpelunkingCard2",
     "id": "F43",
     "tierRequirement": 3000,
@@ -1220,6 +1342,7 @@
     "order": 32
   },
   "F48": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "SpelunkingCard3",
     "id": "F48",
     "tierRequirement": 40000,
@@ -1230,6 +1353,7 @@
     "order": 33
   },
   "F49": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "SpelunkingCard4",
     "id": "F49",
     "tierRequirement": 150000,
@@ -1240,6 +1364,7 @@
     "order": 34
   },
   "F50": {
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "SpelunkingCard5",
     "id": "F50",
     "tierRequirement": 2500000,
@@ -1250,6 +1375,7 @@
     "order": 35
   },
   "G1": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "mushP",
     "id": "G1",
     "tierRequirement": 15,
@@ -1260,6 +1386,7 @@
     "order": 1
   },
   "G2": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w4a2",
     "id": "G2",
     "tierRequirement": 17,
@@ -1270,6 +1397,7 @@
     "order": 2
   },
   "G3": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w4a3",
     "id": "G3",
     "tierRequirement": 18,
@@ -1280,6 +1408,7 @@
     "order": 3
   },
   "G4": {
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "demonP",
     "id": "G4",
     "tierRequirement": 19,
@@ -1290,6 +1419,7 @@
     "order": 4
   },
   "G6": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w4b2",
     "id": "G6",
     "tierRequirement": 20,
@@ -1300,6 +1430,7 @@
     "order": 5
   },
   "G5": {
+    "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w4b1",
     "id": "G5",
     "tierRequirement": 21,
@@ -1310,6 +1441,7 @@
     "order": 6
   },
   "G7": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w4b3",
     "id": "G7",
     "tierRequirement": 22,
@@ -1320,6 +1452,7 @@
     "order": 7
   },
   "G8": {
+    "bonusCurve": {"kind": "add", "per": 2.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w4b4",
     "id": "G8",
     "tierRequirement": 23,
@@ -1330,6 +1463,7 @@
     "order": 8
   },
   "G9": {
+    "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w4b5",
     "id": "G9",
     "tierRequirement": 24,
@@ -1340,6 +1474,7 @@
     "order": 9
   },
   "G10": {
+    "bonusCurve": {"kind": "add", "per": 1.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w4c1",
     "id": "G10",
     "tierRequirement": 26,
@@ -1350,6 +1485,7 @@
     "order": 10
   },
   "G11": {
+    "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w4c2",
     "id": "G11",
     "tierRequirement": 27,
@@ -1360,6 +1496,7 @@
     "order": 11
   },
   "G12": {
+    "bonusCurve": {"kind": "add", "per": 1.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w4c3",
     "id": "G12",
     "tierRequirement": 28,
@@ -1370,6 +1507,7 @@
     "order": 12
   },
   "G13": {
+    "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w4c4",
     "id": "G13",
     "tierRequirement": 30,
@@ -1380,6 +1518,7 @@
     "order": 13
   },
   "G14": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Crystal3",
     "id": "G14",
     "tierRequirement": 10,
@@ -1390,6 +1529,7 @@
     "order": 14
   },
   "H1": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w5a1",
     "id": "H1",
     "tierRequirement": 25,
@@ -1400,6 +1540,7 @@
     "order": 1
   },
   "H2": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w5a2",
     "id": "H2",
     "tierRequirement": 28,
@@ -1410,6 +1551,7 @@
     "order": 2
   },
   "H3": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w5a3",
     "id": "H3",
     "tierRequirement": 32,
@@ -1420,6 +1562,7 @@
     "order": 3
   },
   "H4": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w5a4",
     "id": "H4",
     "tierRequirement": 35,
@@ -1430,6 +1573,7 @@
     "order": 4
   },
   "H5": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w5a5",
     "id": "H5",
     "tierRequirement": 45,
@@ -1440,6 +1584,7 @@
     "order": 5
   },
   "H6": {
+    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w5b1",
     "id": "H6",
     "tierRequirement": 48,
@@ -1450,6 +1595,7 @@
     "order": 6
   },
   "H7": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w5b2",
     "id": "H7",
     "tierRequirement": 52,
@@ -1460,6 +1606,7 @@
     "order": 7
   },
   "H8": {
+    "bonusCurve": {"kind": "add", "per": 4.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w5b3",
     "id": "H8",
     "tierRequirement": 60,
@@ -1470,6 +1617,7 @@
     "order": 8
   },
   "H9": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w5b4",
     "id": "H9",
     "tierRequirement": 65,
@@ -1480,6 +1628,7 @@
     "order": 9
   },
   "H10": {
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w5b5",
     "id": "H10",
     "tierRequirement": 70,
@@ -1490,6 +1639,7 @@
     "order": 10
   },
   "H11": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w5b6",
     "id": "H11",
     "tierRequirement": 75,
@@ -1500,6 +1650,7 @@
     "order": 11
   },
   "H12": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w5c1",
     "id": "H12",
     "tierRequirement": 80,
@@ -1510,6 +1661,7 @@
     "order": 12
   },
   "H13": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w5c2",
     "id": "H13",
     "tierRequirement": 100,
@@ -1520,6 +1672,7 @@
     "order": 13
   },
   "H15": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "caveB",
     "id": "H15",
     "tierRequirement": 5000,
@@ -1530,6 +1683,7 @@
     "order": 14
   },
   "H16": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "caveC",
     "id": "H16",
     "tierRequirement": 10000,
@@ -1540,6 +1694,7 @@
     "order": 15
   },
   "H17": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "caveD",
     "id": "H17",
     "tierRequirement": 1000000,
@@ -1550,6 +1705,7 @@
     "order": 16
   },
   "H14": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Crystal4",
     "id": "H14",
     "tierRequirement": 15,
@@ -1560,6 +1716,7 @@
     "order": 17
   },
   "I1": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w6a1",
     "id": "I1",
     "tierRequirement": 50,
@@ -1570,6 +1727,7 @@
     "order": 1
   },
   "I2": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w6a2",
     "id": "I2",
     "tierRequirement": 60,
@@ -1580,6 +1738,7 @@
     "order": 2
   },
   "I3": {
+    "bonusCurve": {"kind": "add", "per": 1.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w6a3",
     "id": "I3",
     "tierRequirement": 75,
@@ -1590,6 +1749,7 @@
     "order": 3
   },
   "I4": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w6a4",
     "id": "I4",
     "tierRequirement": 85,
@@ -1600,6 +1760,7 @@
     "order": 4
   },
   "I5": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w6a5",
     "id": "I5",
     "tierRequirement": 100,
@@ -1610,6 +1771,7 @@
     "order": 5
   },
   "I6": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w6b1",
     "id": "I6",
     "tierRequirement": 150,
@@ -1620,6 +1782,7 @@
     "order": 6
   },
   "I7": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w6b2",
     "id": "I7",
     "tierRequirement": 170,
@@ -1630,6 +1793,7 @@
     "order": 7
   },
   "I8": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w6b3",
     "id": "I8",
     "tierRequirement": 200,
@@ -1640,6 +1804,7 @@
     "order": 8
   },
   "I9": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w6b4",
     "id": "I9",
     "tierRequirement": 250,
@@ -1650,6 +1815,7 @@
     "order": 9
   },
   "I10": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w6c1",
     "id": "I10",
     "tierRequirement": 400,
@@ -1660,6 +1826,7 @@
     "order": 10
   },
   "I11": {
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w6c2",
     "id": "I11",
     "tierRequirement": 500,
@@ -1670,6 +1837,7 @@
     "order": 11
   },
   "I12": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w6d1",
     "id": "I12",
     "tierRequirement": 900,
@@ -1680,6 +1848,7 @@
     "order": 12
   },
   "I13": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w6d2",
     "id": "I13",
     "tierRequirement": 1300,
@@ -1690,6 +1859,7 @@
     "order": 13
   },
   "I14": {
+    "bonusCurve": {"kind": "add", "per": 1.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w6d3",
     "id": "I14",
     "tierRequirement": 2500,
@@ -1700,6 +1870,7 @@
     "order": 14
   },
   "I15": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Crystal5",
     "id": "I15",
     "tierRequirement": 5000,
@@ -1710,6 +1881,7 @@
     "order": 15
   },
   "J1": {
+    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w7a1",
     "id": "J1",
     "tierRequirement": 5000,
@@ -1720,6 +1892,7 @@
     "order": 1
   },
   "J2": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w7a2",
     "id": "J2",
     "tierRequirement": 7000,
@@ -1730,6 +1903,7 @@
     "order": 2
   },
   "J3": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w7a3",
     "id": "J3",
     "tierRequirement": 8500,
@@ -1740,6 +1914,7 @@
     "order": 3
   },
   "J4": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w7a4",
     "id": "J4",
     "tierRequirement": 11000,
@@ -1750,6 +1925,7 @@
     "order": 4
   },
   "J5": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w7a5",
     "id": "J5",
     "tierRequirement": 15000,
@@ -1760,6 +1936,7 @@
     "order": 5
   },
   "J6": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w7a6",
     "id": "J6",
     "tierRequirement": 25000,
@@ -1770,6 +1947,7 @@
     "order": 6
   },
   "J7": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w7a7",
     "id": "J7",
     "tierRequirement": 35000,
@@ -1780,6 +1958,7 @@
     "order": 7
   },
   "J8": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w7a8",
     "id": "J8",
     "tierRequirement": 65000,
@@ -1790,6 +1969,7 @@
     "order": 8
   },
   "J9": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w7a9",
     "id": "J9",
     "tierRequirement": 100000,
@@ -1800,6 +1980,7 @@
     "order": 9
   },
   "J10": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w7a10",
     "id": "J10",
     "tierRequirement": 150000,
@@ -1810,6 +1991,7 @@
     "order": 10
   },
   "J11": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w7a11",
     "id": "J11",
     "tierRequirement": 250000,
@@ -1820,6 +2002,7 @@
     "order": 11
   },
   "J12": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w7a12",
     "id": "J12",
     "tierRequirement": 400000,
@@ -1830,6 +2013,7 @@
     "order": 12
   },
   "J13": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w7b1",
     "id": "J13",
     "tierRequirement": 100000,
@@ -1840,6 +2024,7 @@
     "order": 13
   },
   "J14": {
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w7b2",
     "id": "J14",
     "tierRequirement": 300000,
@@ -1850,6 +2035,7 @@
     "order": 14
   },
   "J15": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w7b3",
     "id": "J15",
     "tierRequirement": 500000,
@@ -1860,6 +2046,7 @@
     "order": 15
   },
   "J16": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w7b4",
     "id": "J16",
     "tierRequirement": 900000,
@@ -1870,6 +2057,7 @@
     "order": 16
   },
   "J17": {
+    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w7b5",
     "id": "J17",
     "tierRequirement": 1500000,
@@ -1880,6 +2068,7 @@
     "order": 17
   },
   "J18": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w7b6",
     "id": "J18",
     "tierRequirement": 3500000,
@@ -1890,6 +2079,7 @@
     "order": 18
   },
   "J19": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w7b7",
     "id": "J19",
     "tierRequirement": 6000000,
@@ -1900,6 +2090,7 @@
     "order": 19
   },
   "J20": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w7b8",
     "id": "J20",
     "tierRequirement": 10000000,
@@ -1910,6 +2101,7 @@
     "order": 20
   },
   "J21": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w7b9",
     "id": "J21",
     "tierRequirement": 20000000,
@@ -1920,6 +2112,7 @@
     "order": 21
   },
   "J22": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w7b10",
     "id": "J22",
     "tierRequirement": 30000000,
@@ -1930,6 +2123,7 @@
     "order": 22
   },
   "J23": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w7b11",
     "id": "J23",
     "tierRequirement": 20000000,
@@ -1940,6 +2134,7 @@
     "order": 23
   },
   "J24": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "w7b12",
     "id": "J24",
     "tierRequirement": 40000000,
@@ -1950,6 +2145,7 @@
     "order": 24
   },
   "J99": {
+    "bonusCurve": {"kind": "add", "per": 1.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Crystal6",
     "id": "J99",
     "tierRequirement": 2500000,
@@ -1960,6 +2156,7 @@
     "order": 25
   },
   "X0": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "frogP",
     "id": "X0",
     "tierRequirement": 1.5,
@@ -1970,6 +2167,7 @@
     "order": 1
   },
   "X1": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "frogD",
     "id": "X1",
     "tierRequirement": 2,
@@ -1980,6 +2178,7 @@
     "order": 2
   },
   "X2": {
+    "bonusCurve": {"kind": "add", "per": 1.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "frogY",
     "id": "X2",
     "tierRequirement": 2,
@@ -1990,6 +2189,7 @@
     "order": 3
   },
   "X14": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "frogR",
     "id": "X14",
     "tierRequirement": 2,
@@ -2000,6 +2200,7 @@
     "order": 4
   },
   "X15": {
+    "bonusCurve": {"kind": "add", "per": 2.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "frogW",
     "id": "X15",
     "tierRequirement": 3,
@@ -2010,6 +2211,7 @@
     "order": 5
   },
   "X22": {
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "frogGG",
     "id": "X22",
     "tierRequirement": 5,
@@ -2020,6 +2222,7 @@
     "order": 6
   },
   "X3": {
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "frogGR",
     "id": "X3",
     "tierRequirement": 1.5,
@@ -2030,6 +2233,7 @@
     "order": 7
   },
   "X4": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "frogGR2",
     "id": "X4",
     "tierRequirement": 1.5,
@@ -2040,6 +2244,7 @@
     "order": 8
   },
   "X5": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "frogGR3",
     "id": "X5",
     "tierRequirement": 1.5,
@@ -2050,6 +2255,7 @@
     "order": 9
   },
   "X21": {
+    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "frogGR4",
     "id": "X21",
     "tierRequirement": 1,
@@ -2060,6 +2266,7 @@
     "order": 10
   },
   "X6": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "target",
     "id": "X6",
     "tierRequirement": 2,
@@ -2070,6 +2277,7 @@
     "order": 11
   },
   "X7": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "rocky",
     "id": "X7",
     "tierRequirement": 2,
@@ -2080,6 +2288,7 @@
     "order": 12
   },
   "X9": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "steakR",
     "id": "X9",
     "tierRequirement": 2,
@@ -2090,6 +2299,7 @@
     "order": 13
   },
   "X16": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "totem",
     "id": "X16",
     "tierRequirement": 2,
@@ -2100,6 +2310,7 @@
     "order": 14
   },
   "X8": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "cactus",
     "id": "X8",
     "tierRequirement": 2,
@@ -2110,6 +2321,7 @@
     "order": 15
   },
   "X10": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "potatoB",
     "id": "X10",
     "tierRequirement": 5,
@@ -2120,6 +2332,7 @@
     "order": 16
   },
   "X11": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "snakeZ",
     "id": "X11",
     "tierRequirement": 1.5,
@@ -2130,6 +2343,7 @@
     "order": 17
   },
   "X12": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "snakeZ2",
     "id": "X12",
     "tierRequirement": 1.5,
@@ -2140,6 +2354,7 @@
     "order": 18
   },
   "X13": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "snakeZ3",
     "id": "X13",
     "tierRequirement": 1.5,
@@ -2150,6 +2365,7 @@
     "order": 19
   },
   "X17": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "iceknight",
     "id": "X17",
     "tierRequirement": 8,
@@ -2160,6 +2376,7 @@
     "order": 20
   },
   "X18": {
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "iceBossZ",
     "id": "X18",
     "tierRequirement": 2,
@@ -2170,6 +2387,7 @@
     "order": 21
   },
   "X19": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "iceBossZ2",
     "id": "X19",
     "tierRequirement": 1.5,
@@ -2180,6 +2398,7 @@
     "order": 22
   },
   "X20": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "iceBossZ3",
     "id": "X20",
     "tierRequirement": 1.5,
@@ -2190,6 +2409,7 @@
     "order": 23
   },
   "Z26": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "slimeB",
     "id": "Z26",
     "tierRequirement": 2,
@@ -2200,6 +2420,7 @@
     "order": 1
   },
   "Z0": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "babayaga",
     "id": "Z0",
     "tierRequirement": 1.5,
@@ -2210,6 +2431,7 @@
     "order": 2
   },
   "Z1": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "poopBig",
     "id": "Z1",
     "tierRequirement": 1.5,
@@ -2220,6 +2442,7 @@
     "order": 3
   },
   "A15": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "poopD",
     "id": "A15",
     "tierRequirement": 1,
@@ -2230,6 +2453,7 @@
     "order": 4
   },
   "Z2": {
+    "bonusCurve": {"kind": "add", "per": 2.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "wolfA",
     "id": "Z2",
     "tierRequirement": 1.5,
@@ -2240,6 +2464,7 @@
     "order": 5
   },
   "Z4": {
+    "bonusCurve": {"kind": "add", "per": 2.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "wolfB",
     "id": "Z4",
     "tierRequirement": 1.5,
@@ -2250,6 +2475,7 @@
     "order": 6
   },
   "Z14": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "wolfC",
     "id": "Z14",
     "tierRequirement": 10,
@@ -2260,6 +2486,7 @@
     "order": 7
   },
   "Z5": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "babaHour",
     "id": "Z5",
     "tierRequirement": 1.5,
@@ -2270,6 +2497,7 @@
     "order": 8
   },
   "Z6": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "babaMummy",
     "id": "Z6",
     "tierRequirement": 1.5,
@@ -2280,6 +2508,7 @@
     "order": 9
   },
   "Z3": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Boss2A",
     "id": "Z3",
     "tierRequirement": 1.5,
@@ -2290,6 +2519,7 @@
     "order": 10
   },
   "Z7": {
+    "bonusCurve": {"kind": "add", "per": 3.75, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Boss2B",
     "id": "Z7",
     "tierRequirement": 1.5,
@@ -2300,6 +2530,7 @@
     "order": 11
   },
   "Z15": {
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Boss2C",
     "id": "Z15",
     "tierRequirement": 11,
@@ -2310,6 +2541,7 @@
     "order": 12
   },
   "Z12": {
+    "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "mini3a",
     "id": "Z12",
     "tierRequirement": 5,
@@ -2320,6 +2552,7 @@
     "order": 13
   },
   "Z8": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Boss3A",
     "id": "Z8",
     "tierRequirement": 1.5,
@@ -2330,6 +2563,7 @@
     "order": 14
   },
   "Z9": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Boss3B",
     "id": "Z9",
     "tierRequirement": 1.5,
@@ -2340,6 +2574,7 @@
     "order": 15
   },
   "Z16": {
+    "bonusCurve": {"kind": "add", "per": 1.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Boss3C",
     "id": "Z16",
     "tierRequirement": 12,
@@ -2350,6 +2585,7 @@
     "order": 16
   },
   "Z13": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "mini4a",
     "id": "Z13",
     "tierRequirement": 5,
@@ -2360,6 +2596,7 @@
     "order": 17
   },
   "Z10": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Boss4A",
     "id": "Z10",
     "tierRequirement": 2,
@@ -2370,6 +2607,7 @@
     "order": 18
   },
   "Z11": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Boss4B",
     "id": "Z11",
     "tierRequirement": 2,
@@ -2380,6 +2618,7 @@
     "order": 19
   },
   "Z17": {
+    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Boss4C",
     "id": "Z17",
     "tierRequirement": 4,
@@ -2390,6 +2629,7 @@
     "order": 20
   },
   "Z24": {
+    "bonusCurve": {"kind": "add", "per": 1.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "mini5a",
     "id": "Z24",
     "tierRequirement": 4,
@@ -2400,6 +2640,7 @@
     "order": 21
   },
   "Z18": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Boss5A",
     "id": "Z18",
     "tierRequirement": 3,
@@ -2410,6 +2651,7 @@
     "order": 22
   },
   "Z19": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Boss5B",
     "id": "Z19",
     "tierRequirement": 4,
@@ -2420,6 +2662,7 @@
     "order": 23
   },
   "Z20": {
+    "bonusCurve": {"kind": "add", "per": 18, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Boss5C",
     "id": "Z20",
     "tierRequirement": 5,
@@ -2430,6 +2673,7 @@
     "order": 24
   },
   "Z25": {
+    "bonusCurve": {"kind": "add", "per": 2.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "mini6a",
     "id": "Z25",
     "tierRequirement": 5,
@@ -2440,6 +2684,7 @@
     "order": 25
   },
   "Z21": {
+    "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Boss6A",
     "id": "Z21",
     "tierRequirement": 6,
@@ -2450,6 +2695,7 @@
     "order": 26
   },
   "Z22": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Boss6B",
     "id": "Z22",
     "tierRequirement": 9,
@@ -2460,6 +2706,7 @@
     "order": 27
   },
   "Z23": {
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "Boss6C",
     "id": "Z23",
     "tierRequirement": 13,
@@ -2470,6 +2717,7 @@
     "order": 28
   },
   "Z27": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "fm_rat",
     "id": "Z27",
     "tierRequirement": 100000000,
@@ -2480,6 +2728,7 @@
     "order": 29
   },
   "Y0": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "ghost",
     "id": "Y0",
     "tierRequirement": 2,
@@ -2490,6 +2739,7 @@
     "order": 1
   },
   "Y1": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "xmasEvent",
     "id": "Y1",
     "tierRequirement": 1.5,
@@ -2500,6 +2750,7 @@
     "order": 2
   },
   "Y2": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "xmasEvent2",
     "id": "Y2",
     "tierRequirement": 1.5,
@@ -2510,6 +2761,7 @@
     "order": 3
   },
   "Y3": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "slimeR",
     "id": "Y3",
     "tierRequirement": 2,
@@ -2520,6 +2772,7 @@
     "order": 4
   },
   "Y4": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "loveEvent",
     "id": "Y4",
     "tierRequirement": 1.5,
@@ -2530,6 +2783,7 @@
     "order": 5
   },
   "Y5": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "loveEvent2",
     "id": "Y5",
     "tierRequirement": 1.5,
@@ -2540,6 +2794,7 @@
     "order": 6
   },
   "Y15": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "loveEvent3",
     "id": "Y15",
     "tierRequirement": 1.5,
@@ -2550,6 +2805,7 @@
     "order": 7
   },
   "Y6": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "sheepB",
     "id": "Y6",
     "tierRequirement": 3,
@@ -2560,6 +2816,7 @@
     "order": 8
   },
   "Y7": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "snakeY",
     "id": "Y7",
     "tierRequirement": 3,
@@ -2570,6 +2827,7 @@
     "order": 9
   },
   "Y8": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "EasterEvent1",
     "id": "Y8",
     "tierRequirement": 1.5,
@@ -2580,6 +2838,7 @@
     "order": 10
   },
   "Y9": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "EasterEvent2",
     "id": "Y9",
     "tierRequirement": 1.5,
@@ -2590,6 +2849,7 @@
     "order": 11
   },
   "Y13": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "shovelY",
     "id": "Y13",
     "tierRequirement": 4,
@@ -2600,6 +2860,7 @@
     "order": 12
   },
   "Y10": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "crabcakeB",
     "id": "Y10",
     "tierRequirement": 4,
@@ -2610,6 +2871,7 @@
     "order": 13
   },
   "Y11": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "SummerEvent1",
     "id": "Y11",
     "tierRequirement": 8,
@@ -2620,6 +2882,7 @@
     "order": 14
   },
   "Y12": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "SummerEvent2",
     "id": "Y12",
     "tierRequirement": 8,
@@ -2630,6 +2893,7 @@
     "order": 15
   },
   "Y14": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "xmasEvent3",
     "id": "Y14",
     "tierRequirement": 1,
@@ -2640,6 +2904,7 @@
     "order": 16
   },
   "Y16": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "springEvent1",
     "id": "Y16",
     "tierRequirement": 1,
@@ -2650,6 +2915,7 @@
     "order": 17
   },
   "Y17": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "springEvent2",
     "id": "Y17",
     "tierRequirement": 1,
@@ -2660,6 +2926,7 @@
     "order": 18
   },
   "Y18": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "fallEvent1",
     "id": "Y18",
     "tierRequirement": 3,
@@ -2670,6 +2937,7 @@
     "order": 19
   },
   "Y19": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "anni4Event1",
     "id": "Y19",
     "tierRequirement": 4,
@@ -2680,6 +2948,7 @@
     "order": 20
   },
   "Y20": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "cropfallEvent1",
     "id": "Y20",
     "tierRequirement": 6,
@@ -2690,6 +2959,7 @@
     "order": 21
   },
   "Y21": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "xmasEvent4",
     "id": "Y21",
     "tierRequirement": 1,
@@ -2700,6 +2970,7 @@
     "order": 22
   },
   "Y22": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "luckEvent1",
     "id": "Y22",
     "tierRequirement": 5,
@@ -2710,6 +2981,7 @@
     "order": 23
   },
   "Y23": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "luckEvent2",
     "id": "Y23",
     "tierRequirement": 5,
@@ -2720,6 +2992,7 @@
     "order": 24
   },
   "Y24": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "monster": "anni5Event1",
     "id": "Y24",
     "tierRequirement": 6,

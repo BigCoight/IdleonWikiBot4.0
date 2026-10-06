@@ -1,0 +1,32 @@
+"""The Tome's bonus rules and its epilogue's shape, from the game's code."""
+
+from __future__ import annotations
+
+from idleonwikibot.core.extract.facts import as_record
+from idleonwikibot.facts.misc.tome_rules import TOME_RULES
+from idleonwikibot.models.misc.tome_rules import (
+    TomeBonusRule,
+    TomeEpilogueShape,
+    TomeRules,
+)
+from idleonwikibot.repos.base import Repository
+
+#: The one row.
+ONLY = "tome"
+
+
+class TomeRulesFacts(Repository[TomeRules]):
+    """One row, ``tome``, from the ``tome_rules`` code fact."""
+    category = "Misc"
+
+    def build(self) -> None:
+        fact = self.fact(TOME_RULES)
+        if fact is None:
+            return
+        beside = {int(k): int(v) for k, v in fact.beside.items()}
+        bonuses = [
+            TomeBonusRule(**{**one.model_dump(exclude={"from_"}, exclude_unset=True), "from_points": one.from_ or 0,
+                             "beside": beside.get(int(one.bonus))})
+            for one in fact.bonuses
+        ]
+        self.add(ONLY, TomeRules(bonuses=bonuses, epilogue=TomeEpilogueShape(**as_record(fact.epilogue))))

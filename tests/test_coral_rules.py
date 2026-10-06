@@ -11,10 +11,10 @@ from collections.abc import Callable
 
 import pytest
 
-from idleonwikibot.core.extract.coral_rules import read_coral_rules
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.facts.world7.coral_rules import read_coral_rules
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.coral_reef import CoralReef
 

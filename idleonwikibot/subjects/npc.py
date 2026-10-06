@@ -8,11 +8,12 @@ from typing import Any
 from idleonwikibot.core.wiki import npc as npc_module
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.facts.enemy.enemy_rules import ENEMY_RULES
 from idleonwikibot.models.npc.npc import Npc
 from idleonwikibot.models.npc.npc_place import PlacementEvidence
-from idleonwikibot.repos.enemy.enemy_rules_repo import EnemyRulesRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.repos.published import published
 from idleonwikibot.subjects.shared import name_key
 
 
@@ -20,10 +21,10 @@ def card_grants(source: Source) -> dict[str, dict[str, Any]]:
     """Cards the game hands over when a player first meets an NPC, by NPC.
 
     Bandit Bob's: ten of his card at the first meeting, if the player stands on
-    the map's first platform (`EnemyRulesRepo`'s code drops). Elsewhere he hits
+    the map's first platform (`EnemyRulesFacts`'s code drops). Elsewhere he hits
     for 999,999 instead.
     """
-    rules = source.repo(EnemyRulesRepo).rules()
+    rules = source.repo(published(ENEMY_RULES)).row()
     return {
         one.monster: {
             "card": source.card_name(one.item),

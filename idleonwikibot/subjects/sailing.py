@@ -1,8 +1,8 @@
 """``Module:SailingShips/data.json``: Sailing's islands, artifacts, captains and ships.
 
-``slots`` (`SailingSlotCostRepo`) gives each captain and ship slot's cost,
-``frames`` (`SailingShipFrameRepo`) the ship level each frame is drawn from and
-whether it waits on a grid square, and ``chests`` (`SailingChestTierRepo`) each
+``slots`` (`SailingSlotCostFacts`) gives each captain and ship slot's cost,
+``frames`` (`SailingShipFrameFacts`) the ship level each frame is drawn from and
+whether it waits on a grid square, and ``chests`` (`SailingChestTierFacts`) each
 chest tier's base chance, from the game's ``NewCaptBoatSlot``, ``BoatFrame`` and
 ``AddChest``.
 
@@ -47,10 +47,10 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Group, Subject, Table
 from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
 from idleonwikibot.repos.world5.sailing_captain_bonus_repo import SailingCaptainBonusRepo
-from idleonwikibot.repos.world5.sailing_chest_tier_repo import SailingChestTierRepo
+from idleonwikibot.repos.world5.sailing_chest_tier_facts import SailingChestTierFacts
 from idleonwikibot.repos.world5.sailing_island_repo import SailingIslandRepo
-from idleonwikibot.repos.world5.sailing_ship_frame_repo import SailingShipFrameRepo
-from idleonwikibot.repos.world5.sailing_slot_cost_repo import SailingSlotCostRepo
+from idleonwikibot.repos.world5.sailing_ship_frame_facts import SailingShipFrameFacts
+from idleonwikibot.repos.world5.sailing_slot_cost_facts import SailingSlotCostFacts
 
 #: How many ships there are. The game creates `Boats` with a loop to 20.
 SHIPS = 20
@@ -405,7 +405,7 @@ class SailingShips(Subject):
 
     def slot_rows(self) -> list[dict[str, Any]]:
         slots = [{"slot": one.slot, "captain": one.captain_cost, "ship": one.ship_cost}
-                 for one in self.source.repo(SailingSlotCostRepo).as_list]
+                 for one in self.source.repo(SailingSlotCostFacts).as_list]
         heads = [f"{int(one['slot'])}" for one in slots]
         return [
             {"key": "captain", "what": "Captain Slots", "slot_heads": heads,
@@ -415,7 +415,7 @@ class SailingShips(Subject):
         ]
 
     def frame_rows(self) -> list[dict[str, Any]]:
-        frames = list(self.source.repo(SailingShipFrameRepo).as_list)
+        frames = list(self.source.repo(SailingShipFrameFacts).as_list)
         heads = [f"{max(1, int(one.level_from))}" + (" (with its grid square)" if one.needs_grid_square else "")
                  for one in frames]
         return [{"key": "image", "what": "Image", "frame_heads": heads,
@@ -423,7 +423,7 @@ class SailingShips(Subject):
 
     def chest_rows(self) -> list[dict[str, Any]]:
         return sorted(({"tier": one.tier, "chance": one.base_chance}
-                       for one in self.source.repo(SailingChestTierRepo).as_list), key=lambda one: one["tier"])
+                       for one in self.source.repo(SailingChestTierFacts).as_list), key=lambda one: one["tier"])
 
     def module_keys(self) -> dict[str, Any]:
         """The keys ``Module:SailingShips`` reads until its tables are drawn from ``_tables``."""
@@ -435,8 +435,8 @@ class SailingShips(Subject):
             "loot": upgrade_table(LOOT),
             "speed": upgrade_table(SPEED),
             "slots": [{"slot": one.slot, "captain": one.captain_cost, "ship": one.ship_cost}
-                      for one in source.repo(SailingSlotCostRepo).as_list],
+                      for one in source.repo(SailingSlotCostFacts).as_list],
             "frames": [{"frame": one.frame, "from": one.level_from, "gridSquare": one.needs_grid_square}
-                       for one in source.repo(SailingShipFrameRepo).as_list],
+                       for one in source.repo(SailingShipFrameFacts).as_list],
             "chests": self.chest_rows(),
         }

@@ -10,7 +10,7 @@ What opens a world's first mob is not in the game's tables; its ``from`` is
 left out, for the editors' notes.
 
 **Upgrades.** Each upgrade's text with ``}`` filled per level from its formula
-(`BreedingUpgradeEffectRepo`), the bonus at its max level, the Breeding level
+(`BreedingUpgradeEffectFacts`), the bonus at its max level, the Breeding level
 it opens at, and what every level costs in all, in Dead DNA and in its meal:
 level ``L`` costs ``base * (1 + L) * scale ** L`` of each (``PetUpgCostREAL``).
 ``effectText`` is the game's line with its ``}`` mark. ``curve`` is the bonus by
@@ -32,8 +32,8 @@ from idleonwikibot.models.world4.breeding_upgrade_effect import BreedingUpgradeE
 from idleonwikibot.repos.misc.achievement_repo import AchievementRepo
 from idleonwikibot.repos.world4.breeding_gene_repo import BreedingGeneRepo
 from idleonwikibot.repos.world4.breeding_pet_repo import BreedingPetRepo
-from idleonwikibot.repos.world4.breeding_upgrade_effect_repo import (
-    BreedingUpgradeEffectRepo,
+from idleonwikibot.repos.world4.breeding_upgrade_effect_facts import (
+    BreedingUpgradeEffectFacts,
 )
 from idleonwikibot.repos.world4.breeding_upgrade_repo import BreedingUpgradeRepo
 from idleonwikibot.repos.world4.cooking_meal_repo import CookingMealRepo
@@ -157,7 +157,7 @@ def upgrade_row(one: BreedingUpgrade, effect: BreedingUpgradeEffect, meals: list
 
 def upgrades(source: Source) -> list[dict[str, Any]]:
     """Every Breeding upgrade, in the game's order."""
-    effects = {one.index: one for one in source.repo(BreedingUpgradeEffectRepo).as_list}
+    effects = {one.index: one for one in source.repo(BreedingUpgradeEffectFacts).as_list}
     if not effects:
         return []
     meals = [said(one.name) for one in source.repo(CookingMealRepo).as_list]

@@ -1,7 +1,9 @@
 import { GameText } from './gameText';
+import { LevelCurveModel } from './levelCurveModel';
 import { ScalingModel } from './scalingModel';
 
 export interface GameClassModel {
+    bonusCurve?: LevelCurveModel,
     index: number,
     name: GameText,
     familyBonus: GameText,
@@ -10,5 +12,6 @@ export interface GameClassModel {
     accountBonus?: GameText,
     accountBonusLevel?: number,
     promotions?: number[],
-    familyBonusOrder?: number
+    familyBonusOrder?: number,
+    secondCurve?: LevelCurveModel
 }

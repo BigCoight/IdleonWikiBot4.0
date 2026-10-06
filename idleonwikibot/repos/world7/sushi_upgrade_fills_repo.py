@@ -6,13 +6,12 @@ from functools import partial
 from typing import Any
 
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
+from idleonwikibot.facts.world7.sushi_upgrade_fills import SUSHI_UPGRADE_FILLS
+from idleonwikibot.facts.world7.table_rules import SUSHI_RULES
 from idleonwikibot.models.common.level_curve import fit_level_curve
 from idleonwikibot.models.world7.sushi_upgrade_fills import SushiUpgradeFill
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
-from idleonwikibot.repos.code_rules import game_rules
 
-FILLS, RULES = "sushi_upgrade_fills", "sushi_rules"
 SECTION = "SushiUPG"
 
 #: The row of the save that holds each upgrade's level: ``Sushi[2][row]``.
@@ -28,7 +27,7 @@ HELD_AT_NONE = frozenset({"KnowledgeBonusTOT", "FireplaceSparkMulti"})
 class SushiUpgradeFillsRepo(Repository[SushiUpgradeFill]):
     """One row per upgrade the screen fills ``$`` for, keyed by its row.
 
-    Each expression is the screen's text (``core.extract.sushi_upgrade_fills``),
+    Each expression is the screen's text (``facts.world7.sushi_upgrade_fills``),
     run at several levels of the upgrade with the game's own ``SushiStuff``
     branches (the ``sushi_rules`` fact) and fitted to a curve
     (:func:`models.common.level_curve.fit_level_curve`). An expression that
@@ -36,16 +35,16 @@ class SushiUpgradeFillsRepo(Repository[SushiUpgradeFill]):
     and its row holds no curve: that ``$`` is not a number a page has.
     """
 
-    sections = (FACTS, SECTION)
+    sections = (SECTION,)
     category = "Worlds/7"
 
     def build(self) -> None:
-        fills = code_fact(self, FILLS)
-        rules = game_rules(self, RULES)
+        fills = self.fact(SUSHI_UPGRADE_FILLS)
+        rules = self.rules(SUSHI_RULES)
         if fills is None or rules is None:
             return
         upgrades = self.section(SECTION)
-        for row, expression in fills["dollar"].items():
+        for row, expression in fills.dollar.items():
             number = int(row)
             # The screen writes the number as text (`"" + ...`); the value is the right side.
             plain = expression.removeprefix('""+')

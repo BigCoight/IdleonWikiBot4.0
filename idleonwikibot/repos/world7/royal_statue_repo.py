@@ -5,10 +5,11 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.facts.rules import GameRule, RuleRefused
+from idleonwikibot.facts.world7.royal_guardian_rules import ROYAL_GUARDIAN_RULES
+from idleonwikibot.facts.world7.royal_guardian_screens import ROYAL_STATUES
 from idleonwikibot.models.world7.royal_statue import RoyalStatue
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
-from idleonwikibot.repos.code_rules import GameRule, RuleRefused, game_rules
 from idleonwikibot.repos.entries import in_step
 from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.rule_text import readable
@@ -16,8 +17,6 @@ from idleonwikibot.repos.rule_text import readable
 #: The entries of `Research` read in step.
 DESCRIPTION, BASE_BONUS, BONUS_PER_LEVEL = 40, 41, 42
 
-#: The code facts: the statue screen's rules, and its names and items.
-RULES, SCREEN = "royal_guardian_rules", "royal_statues"
 
 #: Where the statues' levels are kept, as the rules read it.
 LEVELS = "RoyalG"
@@ -37,17 +36,17 @@ class RoyalStatueRepo(Repository[RoyalStatue]):
     the file does not list is a problem, and one it lists as blank names no one.
     """
 
-    sections = ("Research", FACTS)
+    sections = ("Research",)
     category = "Worlds/7"
 
     def build(self) -> None:
         found = in_step(self, "Research", DESCRIPTION, BASE_BONUS, BONUS_PER_LEVEL)
-        rules = game_rules(self, RULES)
-        screen = code_fact(self, SCREEN)
+        rules = self.rules(ROYAL_GUARDIAN_RULES)
+        screen = self.fact(ROYAL_STATUES)
         if found is None or rules is None or screen is None:
             return
         names = {str(one["glyph"]): str(one["name"]) for one in load("royal_statue_names").get("statue", [])}
-        glyphs = [str(one) for one in screen["glyphs"]]
+        glyphs = [str(one) for one in screen.glyphs]
         try:
             per_try = int(rules["Statue_Cost"].run(0, 0))
             rule = readable(_enchant_arm(rules["StatueUpgOdds"].expression), {"t": "n", f"{LEVELS}[0][t]": "L"})
@@ -66,9 +65,9 @@ class RoyalStatueRepo(Repository[RoyalStatue]):
                     bonus_per_level=bonus_per_level,
                     placeholder=str(description).strip().isdigit(),
                     name=(names.get(glyph) or None) if glyph else None,
-                    restore_item=f"{screen['restore_prefix']}{index}",
+                    restore_item=f"{screen.restore_prefix}{index}",
                     restore_chance=_odds(rules["StatueUpgOdds"], index, 0),
-                    enchant_item=str(screen["enchant_item"]),
+                    enchant_item=str(screen.enchant_item),
                     enchant_chance=_odds(rules["StatueUpgOdds"], index, 1),
                     enchant_rule=rule,
                     items_per_try=per_try,

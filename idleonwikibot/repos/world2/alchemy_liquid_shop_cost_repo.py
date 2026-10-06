@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.facts.rules import RuleRefused
+from idleonwikibot.facts.world7.table_rules import CAULDRON_COSTS
 from idleonwikibot.models.world2.alchemy_liquid_shop_cost import AlchemyLiquidShopCost
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS
-from idleonwikibot.repos.code_rules import RuleRefused, game_rules
 
-FACT, RULE = "cauldron_cost_rule", "CauldronCosts"
+RULE = "CauldronCosts"
 
 #: The section, the group of it that is the Liquid Shop, and a row's columns:
 #: the name, then the liquids it takes from column 5.
@@ -33,11 +33,11 @@ class AlchemyLiquidShopCostRepo(Repository[AlchemyLiquidShopCost]):
     purchases already made, ``CauldronInfo[10][item]``.
     """
 
-    sections = (FACTS, SECTION)
+    sections = (SECTION,)
     category = "Worlds/2"
 
     def build(self) -> None:
-        rules = game_rules(self, FACT)
+        rules = self.rules(CAULDRON_COSTS)
         if rules is None:
             return
         groups = self.section(SECTION)
@@ -70,7 +70,7 @@ class AlchemyLiquidShopCostRepo(Repository[AlchemyLiquidShopCost]):
                         costs=costs,
                     )
                 except RuleRefused as error:
-                    self.version.problem(f"{FACT}: {error}")
+                    self.version.problem(f"{CAULDRON_COSTS.name}: {error}")
                     return
                 except ValueError as error:
                     self.version.problem(f"{SECTION}[{SHOP}][{item}]: {error}")

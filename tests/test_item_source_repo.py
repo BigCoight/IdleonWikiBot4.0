@@ -14,6 +14,7 @@ from typing import Any
 
 import pytest
 
+from idleonwikibot.facts.world2.level_up_gift import LEVEL_UP_GIFT
 from idleonwikibot.models.enums.component_kind import ComponentKind
 from idleonwikibot.models.enums.source_kind import SourceKind
 from idleonwikibot.models.enums.source_named_by import SourceNamedBy
@@ -223,14 +224,12 @@ def _repo() -> ItemSourceRepo:
     repo.liquid_purchases = _Rows(  # type: ignore[assignment]
         {"2:0": SimpleNamespace(item=2, name="DISTILLED WATER")}
     )
-    repo.gift = _Rows(  # type: ignore[assignment]
-        {
-            "alchemy": SimpleNamespace(
-                bands=[SimpleNamespace(items=["ExpBalloon1"], otherwise=None, bands=None)],
-                also="Quest26",
-            )
-        }
+    gift = SimpleNamespace(
+        bands=[SimpleNamespace(items=["ExpBalloon1"], otherwise=None, bands=None)],
+        also="Quest26",
     )
+    # The gift is a code fact the repository reads itself.
+    repo.fact = lambda fact: gift if fact is LEVEL_UP_GIFT else None  # type: ignore[method-assign, assignment, return-value]
     repo.bubbles = _Rows(  # type: ignore[assignment]
         {
             "Kazam Cauldron:3": SimpleNamespace(
@@ -344,21 +343,21 @@ ROUTES = (
     ("_item_uses", "ItemUseOutcomeRepo"),
     ("_random_events", "RandomEventRewardRepo"),
     ("_card_packs", "CardPackCardRepo"),
-    ("_level_up_gift", "AlchemyLevelUpGiftRepo"),
+    ("_level_up_gift", "AlchemyLevelUpGiftFacts"),
     ("_arcade", "ArcadeOddsRepo"),
-    ("_crossover", "CrossoverRewardRepo"),
+    ("_crossover", "CrossoverRewardFacts"),
     ("_harvests", "SkillingNodeRepo"),
     ("_trapping", "TrappingCritterRepo"),
     ("_forge", "ForgeOreRepo"),
     ("_obol_combining", "ObolRuleRepo"),
-    ("_liquid_shop", "AlchemyShopRewardRepo"),
+    ("_liquid_shop", "AlchemyShopRewardFacts"),
     ("_obol_stacks", "ObolStackRepo"),
     ("_random_event_loot", "overrides/tables/random_event_loot.toml"),
     ("_worship", "WorshipTotemRepo"),
     ("_ability_drops", "overrides/tables/ability_drops.toml"),
     ("_loot_dice", "DungeonKeychainBonusRepo"),
     ("_event_box_drops", "EventBoxDropRepo"),
-    ("_dungeon_kills", "DungeonKillRepo"),
+    ("_dungeon_kills", "DungeonKillFacts"),
 )
 
 

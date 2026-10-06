@@ -1,272 +1,332 @@
 {
   "Base Damage I": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Base Damage I",
     "maxLevel": 9999,
     "costExponent": 1.1,
     "bonusPerLevel": 1,
     "costMultiplier": 0,
     "description": "Boosts your base damage in the classic game of Depth Charge by +{",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": null
   },
   "Numbahs": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Numbahs",
     "maxLevel": 17,
     "costExponent": 6,
     "bonusPerLevel": 1,
     "costMultiplier": 0,
     "description": "Increase the max possible Tile Number you can find to $! These are a MULTI for damage!",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": null
   },
   "Grid Expansion": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Grid Expansion",
     "maxLevel": 16,
     "costExponent": 7.5,
     "bonusPerLevel": 1,
     "costMultiplier": 0,
     "description": "$",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": null
   },
   "Bettah Numbahs": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Bettah Numbahs",
     "maxLevel": 9999,
     "costExponent": 1.15,
     "bonusPerLevel": 10,
     "costMultiplier": 0,
     "description": "Boosts your odds of getting bigger Tile Numbers by }x",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": null
   },
   "Mega Damage I": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Mega Damage I",
     "maxLevel": 9999,
     "costExponent": 1.12,
     "bonusPerLevel": 5,
     "costMultiplier": 0,
     "description": "Permanently increases all damage you deal in the classic game of Depth Charge by +{%",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": null
   },
   "Miney Farmey I": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Miney Farmey I",
     "maxLevel": 9999,
     "costExponent": 1.1,
     "bonusPerLevel": 10,
     "costMultiplier": 0,
     "description": "Boosts the amount of Mine Currency you generate per hour by +{%",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": null
   },
   "Extra Lives": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Extra Lives",
     "maxLevel": 7,
     "costExponent": 250,
     "bonusPerLevel": 1,
     "costMultiplier": 0,
     "description": "Start each game with +1 extra life!",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": null
   },
   "Base Damage II": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Base Damage II",
     "maxLevel": 9999,
     "costExponent": 1.1,
     "bonusPerLevel": 3,
     "costMultiplier": 0,
     "description": "Boosts your base damage in the classic game of Depth Charge by +{",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": null
   },
   "Golden Tiles": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Golden Tiles",
     "maxLevel": 16,
     "costExponent": 8,
     "bonusPerLevel": 1,
     "costMultiplier": 0,
     "description": "Click on up to { Golden Tiles per game, which are guaranteed to be safe from Depth Charges!",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": null
   },
   "Big Hit Combos": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Big Hit Combos",
     "maxLevel": 9999,
     "costExponent": 1.3,
     "bonusPerLevel": 1,
     "costMultiplier": 0,
     "description": "Increases damage by +{% for every tile revealed, resetting at the start of each turn.",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": null
   },
   "Boom Blocker": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Boom Blocker",
     "maxLevel": 2,
     "costExponent": 1000000000,
     "bonusPerLevel": 1,
     "costMultiplier": 0,
     "description": "Start each game of Depth Charge with +{ Blocks. Depth Charges HATE this feature!",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": null
   },
   "Final Round Fury": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Final Round Fury",
     "maxLevel": 9999,
     "costExponent": 1.3,
     "bonusPerLevel": 2,
     "costMultiplier": 0,
     "description": "Your damage is }x higher when down to your last life!",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": null
   },
   "Multiplier Madness": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Multiplier Madness",
     "maxLevel": 10,
     "costExponent": 35,
     "bonusPerLevel": 1,
     "costMultiplier": 0,
     "description": "You can now find Multiplier Tiles, up to $! These multiply damage for the current turn.",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": null
   },
   "Moar Moar Multi's": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Moar Moar Multi's",
     "maxLevel": 9999,
     "costExponent": 1.15,
     "bonusPerLevel": 6,
     "costMultiplier": 0,
     "description": "Boosts your odds of getting bigger Multiplier Tiles by }x",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": null
   },
   "Triple Crown Hunter": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Triple Crown Hunter",
     "maxLevel": 250,
     "costExponent": 1.16,
     "bonusPerLevel": 1,
     "costMultiplier": 0,
     "description": "Tiles can now have a Blue Crown background, reveal 3 to multiply current damage by $",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": {"kind": "add", "per": 0.01, "base": 1.5, "every": 0, "x1": 0, "x2": 0, "round": ""}
   },
   "Crown Craze": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Crown Craze",
     "maxLevel": 100,
     "costExponent": 1.4,
     "bonusPerLevel": 1,
     "costMultiplier": 0,
     "description": "Boosts your odds of revealing Blue Crown backgrounds by }x",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": null
   },
   "Legal Cheating Button": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Legal Cheating Button",
     "maxLevel": 20,
     "costExponent": 6,
     "bonusPerLevel": 1,
     "costMultiplier": 0,
     "description": "Reveals a Depth Charges, has { uses, but has a 25% chance to break until next turn!",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": null
   },
   "Awesome Additives": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Awesome Additives",
     "maxLevel": 10,
     "costExponent": 35,
     "bonusPerLevel": 1,
     "costMultiplier": 0,
     "description": "You can now find Additive Tiles, up to $! These boost your damage for the ENTIRE game!",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": null
   },
   "Always Adding": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Always Adding",
     "maxLevel": 9999,
     "costExponent": 1.15,
     "bonusPerLevel": 5,
     "costMultiplier": 0,
     "description": "Boosts your odds of revealing bigger Additive Tiles by }x",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": null
   },
   "Clutch Overtime Block": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Clutch Overtime Block",
     "maxLevel": 1,
     "costExponent": 100000,
     "bonusPerLevel": 1,
     "costMultiplier": 0,
     "description": "When down to your last life, get +{ Block! Depth Charges STILL HATE this feature!!!",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": null
   },
   "Classic Flags": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Classic Flags",
     "maxLevel": 8,
     "costExponent": 500,
     "bonusPerLevel": 1,
     "costMultiplier": 0,
     "description": "You can place down { Flags, which show the amount of surrounding Depth Charges!",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": null
   },
   "Mega Damage II": {
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Mega Damage II",
     "maxLevel": 9999,
     "costExponent": 1.1,
     "bonusPerLevel": 20,
     "costMultiplier": 0,
     "description": "Permanently increases all damage you deal in the classic game of Depth Charge by +{%",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": null
   },
   "Miney Farmey II": {
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Miney Farmey II",
     "maxLevel": 9999,
     "costExponent": 1.15,
     "bonusPerLevel": 15,
     "costMultiplier": 0,
     "description": "Boosts the amount of Mine Currency you generate per hour by +{%",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": null
   },
   "Jackpot Time": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Jackpot Time",
     "maxLevel": 9999,
     "costExponent": 1.14,
     "bonusPerLevel": 1,
     "costMultiplier": 0,
     "description": "Boosts your odds of finding Jackpot tiles! You've currently got a 1 in $ chance!",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": null
   },
   "Record Breaking Jackpots": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Record Breaking Jackpots",
     "maxLevel": 6,
     "costExponent": 1000,
     "bonusPerLevel": 1,
     "costMultiplier": 0,
     "description": "Jackpot Tiles now reveal $ tiles when found!",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": {"kind": "add", "per": 1, "base": 3, "every": 0, "x1": 0, "x2": 0, "round": ""}
   },
   "Base Damage III": {
+    "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Base Damage III",
     "maxLevel": 9999,
     "costExponent": 1.1,
     "bonusPerLevel": 12,
     "costMultiplier": 0,
     "description": "Boosts your base damage in the classic game of Depth Charge by +{",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": null
   },
   "El' Cheapo Upgrado": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "El' Cheapo Upgrado",
     "maxLevel": 9999,
     "costExponent": 1.15,
     "bonusPerLevel": 1,
     "costMultiplier": 0,
     "description": "All upgrades are $% cheaper, now and forever!",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": {"kind": "cheaper", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""}
   },
   "Mega Damage III": {
+    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Mega Damage III",
     "maxLevel": 9999,
     "costExponent": 1.12,
     "bonusPerLevel": 50,
     "costMultiplier": 0,
     "description": "Permanently increases all damage you deal in the classic game of Depth Charge by +{%",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": null
   },
   "Miney Damagey Synergy": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Miney Damagey Synergy",
     "maxLevel": 9999,
     "costExponent": 1.25,
     "bonusPerLevel": 2,
     "costMultiplier": 0,
     "description": "$",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": null
   },
   "Rift Guy's Upgrade": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Rift Guy's Upgrade",
     "maxLevel": 0,
     "costExponent": 9999999,
     "bonusPerLevel": 1,
     "costMultiplier": 0,
     "description": "Uh, yea. This is MY upgrade, NOT yours. I maxed it out because I'm me, duh.",
-    "displayOrder": 0
+    "displayOrder": 0,
+    "dollarCurve": null
   }
 }

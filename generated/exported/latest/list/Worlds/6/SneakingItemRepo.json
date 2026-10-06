@@ -202,6 +202,7 @@
     "equippedValue": "0"
   },
   {
+    "bonusCurve": {"kind": "charm", "per": 0, "base": 0, "every": 0, "x1": 8, "x2": 13, "round": ""},
     "internalName": "NjTr0",
     "kind": "charm",
     "name": "Ninja Log",
@@ -211,6 +212,7 @@
     "growth": 13
   },
   {
+    "bonusCurve": {"kind": "charm", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 40, "round": ""},
     "internalName": "NjTr1",
     "kind": "charm",
     "name": "Taunting Mark",
@@ -220,6 +222,7 @@
     "growth": 40
   },
   {
+    "bonusCurve": {"kind": "charm", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 30, "round": ""},
     "internalName": "NjTr2",
     "kind": "charm",
     "name": "Yellow Belt",
@@ -229,6 +232,7 @@
     "growth": 30
   },
   {
+    "bonusCurve": {"kind": "charm", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 50, "round": ""},
     "internalName": "NjTr3",
     "kind": "charm",
     "name": "Strange Comb",
@@ -238,6 +242,7 @@
     "growth": 50
   },
   {
+    "bonusCurve": {"kind": "charm", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 1000, "round": ""},
     "internalName": "NjTr4",
     "kind": "charm",
     "name": "Silk Veil",
@@ -247,6 +252,7 @@
     "growth": 1000
   },
   {
+    "bonusCurve": {"kind": "charm", "per": 0, "base": 0, "every": 0, "x1": 15, "x2": 50, "round": ""},
     "internalName": "NjTr5",
     "kind": "charm",
     "name": "Meteorite",
@@ -256,6 +262,7 @@
     "growth": 50
   },
   {
+    "bonusCurve": {"kind": "charm", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 200, "round": ""},
     "internalName": "NjTr6",
     "kind": "charm",
     "name": "Shiny Smoke",
@@ -265,6 +272,7 @@
     "growth": 200
   },
   {
+    "bonusCurve": {"kind": "charm", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 300, "round": ""},
     "internalName": "NjTr7",
     "kind": "charm",
     "name": "Scroll of Power",
@@ -274,6 +282,7 @@
     "growth": 300
   },
   {
+    "bonusCurve": {"kind": "charm", "per": 0, "base": 0, "every": 0, "x1": 15, "x2": 400, "round": ""},
     "internalName": "NjTr8",
     "kind": "charm",
     "name": "Smoke Bomb",
@@ -283,6 +292,7 @@
     "growth": 400
   },
   {
+    "bonusCurve": {"kind": "charm", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 100, "round": ""},
     "internalName": "NjTr9",
     "kind": "charm",
     "name": "Gold Coin",
@@ -292,6 +302,7 @@
     "growth": 100
   },
   {
+    "bonusCurve": {"kind": "charm", "per": 0, "base": 0, "every": 0, "x1": 3, "x2": 200, "round": ""},
     "internalName": "NjTr10",
     "kind": "charm",
     "name": "Gold Eye",
@@ -301,6 +312,7 @@
     "growth": 200
   },
   {
+    "bonusCurve": {"kind": "charm", "per": 0, "base": 0, "every": 0, "x1": 3, "x2": 60, "round": ""},
     "internalName": "NjTr11",
     "kind": "charm",
     "name": "Gold Coupon",
@@ -310,6 +322,7 @@
     "growth": 60
   },
   {
+    "bonusCurve": {"kind": "charm", "per": 0, "base": 0, "every": 0, "x1": 3, "x2": 125, "round": ""},
     "internalName": "NjTr12",
     "kind": "charm",
     "name": "Gold Scroll",
@@ -319,6 +332,7 @@
     "growth": 125
   },
   {
+    "bonusCurve": {"kind": "charm", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 200, "round": ""},
     "internalName": "NjTr13",
     "kind": "charm",
     "name": "Blue Belt",
@@ -328,6 +342,7 @@
     "growth": 200
   },
   {
+    "bonusCurve": {"kind": "charm", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 200, "round": ""},
     "internalName": "NjTr14",
     "kind": "charm",
     "name": "Green Belt",
@@ -337,6 +352,7 @@
     "growth": 200
   },
   {
+    "bonusCurve": {"kind": "charm", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 250, "round": ""},
     "internalName": "NjTr15",
     "kind": "charm",
     "name": "Goodie Bag",
@@ -346,6 +362,7 @@
     "growth": 250
   },
   {
+    "bonusCurve": {"kind": "charm", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 700, "round": ""},
     "internalName": "NjTr16",
     "kind": "charm",
     "name": "Lotus Flower",
@@ -355,6 +372,7 @@
     "growth": 700
   },
   {
+    "bonusCurve": {"kind": "charm", "per": 0, "base": 0, "every": 0, "x1": 35, "x2": 1700, "round": ""},
     "internalName": "NjTr17",
     "kind": "charm",
     "name": "Rosaries",
@@ -364,6 +382,7 @@
     "growth": 1700
   },
   {
+    "bonusCurve": {"kind": "charm", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 200, "round": ""},
     "internalName": "NjTr18",
     "kind": "charm",
     "name": "Gold Dagger",
@@ -373,6 +392,7 @@
     "growth": 200
   },
   {
+    "bonusCurve": {"kind": "charm", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 400, "round": ""},
     "internalName": "NjTr19",
     "kind": "charm",
     "name": "Black Belt",
@@ -382,6 +402,7 @@
     "growth": 400
   },
   {
+    "bonusCurve": {"kind": "charm", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 500, "round": ""},
     "internalName": "NjTr20",
     "kind": "charm",
     "name": "Gold Beads",
@@ -391,6 +412,7 @@
     "growth": 500
   },
   {
+    "bonusCurve": {"kind": "charm", "per": 0, "base": 0, "every": 0, "x1": 2, "x2": 25, "round": ""},
     "internalName": "NjTr21",
     "kind": "charm",
     "name": "Gold Star",
@@ -400,6 +422,7 @@
     "growth": 25
   },
   {
+    "bonusCurve": {"kind": "charm", "per": 0, "base": 0, "every": 0, "x1": 4, "x2": 25, "round": ""},
     "internalName": "NjTr22",
     "kind": "charm",
     "name": "Gold Sai",
@@ -409,6 +432,7 @@
     "growth": 25
   },
   {
+    "bonusCurve": {"kind": "charm", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 50, "round": ""},
     "internalName": "NjTr23",
     "kind": "charm",
     "name": "Gold Envelope",
@@ -418,6 +442,7 @@
     "growth": 50
   },
   {
+    "bonusCurve": {"kind": "charm", "per": 0, "base": 0, "every": 0, "x1": 3, "x2": 30, "round": ""},
     "internalName": "NjTr24",
     "kind": "charm",
     "name": "Gold Q Mark",
@@ -427,6 +452,7 @@
     "growth": 30
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 40, "every": 0, "x1": 10000, "x2": 1000, "round": ""},
     "internalName": "NjGem0",
     "kind": "gemstone",
     "name": "Aquamarine",
@@ -437,6 +463,7 @@
     "bonus": "{}% Stealth @ for all Ninjas"
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 15, "every": 0, "x1": 5000, "x2": 1000, "round": ""},
     "internalName": "NjGem1",
     "kind": "gemstone",
     "name": "Malachite",
@@ -447,6 +474,7 @@
     "bonus": "{}% Jade @ Gain"
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 12, "every": 0, "x1": 2500, "x2": 1000, "round": ""},
     "internalName": "NjGem2",
     "kind": "gemstone",
     "name": "Garnet",
@@ -457,6 +485,7 @@
     "bonus": "{}% Damage @ to Doors"
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 5, "every": 0, "x1": 200, "x2": 1000, "round": ""},
     "internalName": "NjGem3",
     "kind": "gemstone",
     "name": "Starite",
@@ -467,6 +496,7 @@
     "bonus": "+}% Gold @ Charm Bonus"
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 10, "every": 0, "x1": 1000, "x2": 1000, "round": ""},
     "internalName": "NjGem4",
     "kind": "gemstone",
     "name": "Topaz",
@@ -477,6 +507,7 @@
     "bonus": "{}% Sneak @ EXP Gain"
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 3, "every": 0, "x1": 300, "x2": 1000, "round": ""},
     "internalName": "NjGem5",
     "kind": "gemstone",
     "name": "Moissanite",
@@ -487,6 +518,7 @@
     "bonus": "{}% Bonuses @ from Gemstones"
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 1, "every": 0, "x1": 2500, "x2": 1000, "round": ""},
     "internalName": "NjGem6",
     "kind": "gemstone",
     "name": "Emerald",
@@ -497,6 +529,7 @@
     "bonus": "$% Cheaper @ Upgrades"
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 1, "every": 0, "x1": 30, "x2": 1000, "round": ""},
     "internalName": "NjGem7",
     "kind": "gemstone",
     "name": "Firefrost",

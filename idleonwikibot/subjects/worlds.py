@@ -10,7 +10,7 @@ this order:
   map's layout places them (`MapLayoutRepo`), the rest after by name.
 - **node** (`SkillingNodeRepo`): every skilling node the map's characters work:
   its name, its skill, and the item it yields.
-- **boss** (`BossRulesRepo`, `BossDetailRepo`, `MonsterRepo`): the world boss
+- **boss** (`BossRulesFacts`, `BossDetailRepo`, `MonsterRepo`): the world boss
   fought on the map, by its display name.
 - **critter** (`TrappingCritterRepo`): every trapping critter of the map.
 - **miniboss** and **enemy** (`SceneMonsterRepo`, `MonsterRepo`): every monster
@@ -36,8 +36,8 @@ from typing import Any
 
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.facts.enemy.boss_rules import BOSS_RULES
 from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
-from idleonwikibot.repos.enemy.boss_rules_repo import BossRulesRepo
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.trapping_critter_repo import TrappingCritterRepo
 from idleonwikibot.repos.item.vendor_repo import VendorRepo
@@ -46,6 +46,7 @@ from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.misc.scene_monster_repo import SceneMonsterRepo
 from idleonwikibot.repos.misc.scene_picture_repo import ScenePictureRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world1.skilling_node_repo import SkillingNodeRepo
 from idleonwikibot.subjects.area import PLACEHOLDERS, said
 
@@ -63,7 +64,7 @@ def _bosses(source: Source, monsters: Any) -> dict[int, list[str]]:
     """
     details = source.repo(BossDetailRepo).as_list
     out: dict[int, list[str]] = {}
-    for rules in source.repo(BossRulesRepo).as_list:
+    for rules in source.repo(published(BOSS_RULES)).as_list:
         first = 0
         for fight in sorted(rules.fights, key=lambda one: one.boss):
             at, first = first, first + fight.difficulties

@@ -1,8 +1,8 @@
 """``Module:Islands/data.json``: Island Expeditions' unlock costs and Shimmer Island's challenges.
 
-- **Costs** (`IslandExpeditionRepo`): each island's name and its cost, by the
+- **Costs** (`IslandExpeditionFacts`): each island's name and its cost, by the
   islands unlocked before it: a column per count, the first the base.
-- **Shimmer challenges** (`ShimmerChallengeRepo`): each challenge, the score
+- **Shimmer challenges** (`ShimmerChallengeFacts`): each challenge, the score
   that earns the shimmers it starts at, and the score that earns the most;
   the headings name the shimmers each earns.
 """
@@ -14,8 +14,8 @@ from typing import Any
 
 from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.repos.world2.island_expedition_repo import IslandExpeditionRepo
-from idleonwikibot.repos.world2.shimmer_challenge_repo import ShimmerChallengeRepo
+from idleonwikibot.repos.world2.island_expedition_facts import IslandExpeditionFacts
+from idleonwikibot.repos.world2.shimmer_challenge_facts import ShimmerChallengeFacts
 
 #: The shimmers a challenge starts at and the most it earns, where the build lists none.
 SHIMMERS, MOST = 10, 40
@@ -40,7 +40,7 @@ class Islands(Subject):
     """Island Expeditions' unlock costs, and Shimmer Island's challenges."""
 
     costs = Table(
-        IslandExpeditionRepo, key="island", collapsible=True,
+        IslandExpeditionFacts, key="island", collapsible=True,
         caption="Islands Unlock Cost Based On How Many Islands Been Unlocked Before",
         columns=[
             col.picture("Island", file="{island}.png", id="island", name="island"),
@@ -48,7 +48,7 @@ class Islands(Subject):
         ],
     )
     shimmer = Table(
-        ShimmerChallengeRepo, key="challenge", collapsible=True, caption="Possible Shimmer Island Challenges",
+        ShimmerChallengeFacts, key="challenge", collapsible=True, caption="Possible Shimmer Island Challenges",
         columns=[
             col.plain("Challenge", "challenge"),
             col.amount(lambda rows: f"Required For {_first(rows, 'shimmers_at_threshold', SHIMMERS)} Shimmers",

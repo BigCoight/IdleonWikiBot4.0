@@ -1,5 +1,6 @@
 import { CardModel } from '../model/cardModel';
 import { GameText } from '../model/gameText';
+import { LevelCurveModel } from '../model/levelCurveModel';
 
 export class CardBase { constructor(public index: number, public data: CardModel) { } }
 
@@ -8,6 +9,15 @@ export class CardBase { constructor(public index: number, public data: CardModel
 export const initCardRepo = () => {
     return [    
         new CardBase(0, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 12,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "mushG",
             "id": "A0",
             "tierRequirement": 5,
@@ -18,6 +28,15 @@ export const initCardRepo = () => {
             "order": 1
         }),
         new CardBase(1, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "mushR",
             "id": "A1",
             "tierRequirement": 10,
@@ -28,6 +47,15 @@ export const initCardRepo = () => {
             "order": 2
         }),
         new CardBase(2, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "frogG",
             "id": "A2",
             "tierRequirement": 6,
@@ -38,6 +66,15 @@ export const initCardRepo = () => {
             "order": 3
         }),
         new CardBase(3, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 7,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "beanG",
             "id": "A3",
             "tierRequirement": 7,
@@ -48,6 +85,15 @@ export const initCardRepo = () => {
             "order": 4
         }),
         new CardBase(4, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "slimeG",
             "id": "A4",
             "tierRequirement": 8,
@@ -58,6 +104,15 @@ export const initCardRepo = () => {
             "order": 5
         }),
         new CardBase(5, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "snakeG",
             "id": "A5",
             "tierRequirement": 9,
@@ -68,6 +123,15 @@ export const initCardRepo = () => {
             "order": 6
         }),
         new CardBase(6, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "carrotO",
             "id": "A6",
             "tierRequirement": 10,
@@ -78,6 +142,15 @@ export const initCardRepo = () => {
             "order": 7
         }),
         new CardBase(7, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "goblinG",
             "id": "A7",
             "tierRequirement": 10,
@@ -88,6 +161,15 @@ export const initCardRepo = () => {
             "order": 8
         }),
         new CardBase(8, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "plank",
             "id": "A8",
             "tierRequirement": 10,
@@ -98,6 +180,15 @@ export const initCardRepo = () => {
             "order": 9
         }),
         new CardBase(9, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "frogBIG",
             "id": "A9",
             "tierRequirement": 10,
@@ -108,6 +199,15 @@ export const initCardRepo = () => {
             "order": 10
         }),
         new CardBase(10, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "poopSmall",
             "id": "A10",
             "tierRequirement": 10,
@@ -118,6 +218,15 @@ export const initCardRepo = () => {
             "order": 11
         }),
         new CardBase(11, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "ratB",
             "id": "A11",
             "tierRequirement": 10,
@@ -128,6 +237,15 @@ export const initCardRepo = () => {
             "order": 12
         }),
         new CardBase(12, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "branch",
             "id": "A12",
             "tierRequirement": 10,
@@ -138,6 +256,15 @@ export const initCardRepo = () => {
             "order": 13
         }),
         new CardBase(13, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "acorn",
             "id": "A13",
             "tierRequirement": 10,
@@ -148,6 +275,15 @@ export const initCardRepo = () => {
             "order": 14
         }),
         new CardBase(14, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Crystal0",
             "id": "A14",
             "tierRequirement": 3,
@@ -158,6 +294,15 @@ export const initCardRepo = () => {
             "order": 15
         }),
         new CardBase(15, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "mushW",
             "id": "A16",
             "tierRequirement": 10,
@@ -168,6 +313,15 @@ export const initCardRepo = () => {
             "order": 16
         }),
         new CardBase(16, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 12,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "jarSand",
             "id": "B1",
             "tierRequirement": 10,
@@ -178,6 +332,15 @@ export const initCardRepo = () => {
             "order": 1
         }),
         new CardBase(17, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "mimicA",
             "id": "B2",
             "tierRequirement": 10,
@@ -188,6 +351,15 @@ export const initCardRepo = () => {
             "order": 2
         }),
         new CardBase(18, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "crabcake",
             "id": "B3",
             "tierRequirement": 10,
@@ -198,6 +370,15 @@ export const initCardRepo = () => {
             "order": 3
         }),
         new CardBase(19, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "coconut",
             "id": "B4",
             "tierRequirement": 10,
@@ -208,6 +389,15 @@ export const initCardRepo = () => {
             "order": 4
         }),
         new CardBase(20, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "sandcastle",
             "id": "B5",
             "tierRequirement": 10,
@@ -218,6 +408,15 @@ export const initCardRepo = () => {
             "order": 5
         }),
         new CardBase(21, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "pincermin",
             "id": "B6",
             "tierRequirement": 10,
@@ -228,6 +427,15 @@ export const initCardRepo = () => {
             "order": 6
         }),
         new CardBase(22, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "potato",
             "id": "B7",
             "tierRequirement": 10,
@@ -238,6 +446,15 @@ export const initCardRepo = () => {
             "order": 7
         }),
         new CardBase(23, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "steak",
             "id": "B8",
             "tierRequirement": 10,
@@ -248,6 +465,15 @@ export const initCardRepo = () => {
             "order": 8
         }),
         new CardBase(24, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "moonman",
             "id": "B9",
             "tierRequirement": 10,
@@ -258,6 +484,15 @@ export const initCardRepo = () => {
             "order": 9
         }),
         new CardBase(25, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "sandgiant",
             "id": "B10",
             "tierRequirement": 10,
@@ -268,6 +503,15 @@ export const initCardRepo = () => {
             "order": 10
         }),
         new CardBase(26, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "snailZ",
             "id": "B11",
             "tierRequirement": 10,
@@ -278,6 +522,15 @@ export const initCardRepo = () => {
             "order": 11
         }),
         new CardBase(27, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "shovelR",
             "id": "B12",
             "tierRequirement": 10,
@@ -288,6 +541,15 @@ export const initCardRepo = () => {
             "order": 12
         }),
         new CardBase(28, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Crystal1",
             "id": "B13",
             "tierRequirement": 3,
@@ -298,6 +560,15 @@ export const initCardRepo = () => {
             "order": 13
         }),
         new CardBase(29, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Bandit_Bob",
             "id": "B14",
             "tierRequirement": 1,
@@ -308,6 +579,15 @@ export const initCardRepo = () => {
             "order": 14
         }),
         new CardBase(30, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -318,6 +598,15 @@ export const initCardRepo = () => {
             "order": 15
         }),
         new CardBase(31, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -328,6 +617,15 @@ export const initCardRepo = () => {
             "order": 16
         }),
         new CardBase(32, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Copper",
             "id": "C1",
             "tierRequirement": 10,
@@ -338,6 +636,15 @@ export const initCardRepo = () => {
             "order": 1
         }),
         new CardBase(33, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Iron",
             "id": "C2",
             "tierRequirement": 10,
@@ -348,6 +655,15 @@ export const initCardRepo = () => {
             "order": 2
         }),
         new CardBase(34, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Gold",
             "id": "C3",
             "tierRequirement": 10,
@@ -358,6 +674,15 @@ export const initCardRepo = () => {
             "order": 3
         }),
         new CardBase(35, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "ForgeA",
             "id": "C16",
             "tierRequirement": 10,
@@ -368,6 +693,15 @@ export const initCardRepo = () => {
             "order": 4
         }),
         new CardBase(36, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "OakTree",
             "id": "C4",
             "tierRequirement": 10,
@@ -378,6 +712,15 @@ export const initCardRepo = () => {
             "order": 5
         }),
         new CardBase(37, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "BirchTree",
             "id": "C5",
             "tierRequirement": 10,
@@ -388,6 +731,15 @@ export const initCardRepo = () => {
             "order": 6
         }),
         new CardBase(38, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "JungleTree",
             "id": "C6",
             "tierRequirement": 10,
@@ -398,6 +750,15 @@ export const initCardRepo = () => {
             "order": 7
         }),
         new CardBase(39, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "ForestTree",
             "id": "C7",
             "tierRequirement": 10,
@@ -408,6 +769,15 @@ export const initCardRepo = () => {
             "order": 8
         }),
         new CardBase(40, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Fish1",
             "id": "C8",
             "tierRequirement": 10,
@@ -418,6 +788,15 @@ export const initCardRepo = () => {
             "order": 9
         }),
         new CardBase(41, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Fish2",
             "id": "C9",
             "tierRequirement": 10,
@@ -428,6 +807,15 @@ export const initCardRepo = () => {
             "order": 10
         }),
         new CardBase(42, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Fish3",
             "id": "C10",
             "tierRequirement": 10,
@@ -438,6 +826,15 @@ export const initCardRepo = () => {
             "order": 11
         }),
         new CardBase(43, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Bug1",
             "id": "C11",
             "tierRequirement": 10,
@@ -448,6 +845,15 @@ export const initCardRepo = () => {
             "order": 12
         }),
         new CardBase(44, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Bug2",
             "id": "C12",
             "tierRequirement": 10,
@@ -458,6 +864,15 @@ export const initCardRepo = () => {
             "order": 13
         }),
         new CardBase(45, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -468,6 +883,15 @@ export const initCardRepo = () => {
             "order": 14
         }),
         new CardBase(46, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -478,6 +902,15 @@ export const initCardRepo = () => {
             "order": 15
         }),
         new CardBase(47, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -488,6 +921,15 @@ export const initCardRepo = () => {
             "order": 16
         }),
         new CardBase(48, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Plat",
             "id": "D2",
             "tierRequirement": 10,
@@ -498,6 +940,15 @@ export const initCardRepo = () => {
             "order": 1
         }),
         new CardBase(49, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Dementia",
             "id": "D1",
             "tierRequirement": 10,
@@ -508,6 +959,15 @@ export const initCardRepo = () => {
             "order": 2
         }),
         new CardBase(50, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Void",
             "id": "D3",
             "tierRequirement": 10,
@@ -518,6 +978,15 @@ export const initCardRepo = () => {
             "order": 3
         }),
         new CardBase(51, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Lustre",
             "id": "D4",
             "tierRequirement": 10,
@@ -528,6 +997,15 @@ export const initCardRepo = () => {
             "order": 4
         }),
         new CardBase(52, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 7,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "ForgeB",
             "id": "D16",
             "tierRequirement": 10,
@@ -538,6 +1016,15 @@ export const initCardRepo = () => {
             "order": 5
         }),
         new CardBase(53, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "PalmTree",
             "id": "D7",
             "tierRequirement": 10,
@@ -548,6 +1035,15 @@ export const initCardRepo = () => {
             "order": 6
         }),
         new CardBase(54, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "ToiletTree",
             "id": "D5",
             "tierRequirement": 10,
@@ -558,6 +1054,15 @@ export const initCardRepo = () => {
             "order": 7
         }),
         new CardBase(55, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "StumpTree",
             "id": "D6",
             "tierRequirement": 10,
@@ -568,6 +1073,15 @@ export const initCardRepo = () => {
             "order": 8
         }),
         new CardBase(56, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "SaharanFoal",
             "id": "D8",
             "tierRequirement": 10,
@@ -578,6 +1092,15 @@ export const initCardRepo = () => {
             "order": 9
         }),
         new CardBase(57, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Tree7",
             "id": "F2",
             "tierRequirement": 10,
@@ -588,6 +1111,15 @@ export const initCardRepo = () => {
             "order": 10
         }),
         new CardBase(58, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "AlienTree",
             "id": "F13",
             "tierRequirement": 10,
@@ -598,6 +1130,15 @@ export const initCardRepo = () => {
             "order": 11
         }),
         new CardBase(59, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 7,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Tree8",
             "id": "F12",
             "tierRequirement": 10,
@@ -608,6 +1149,15 @@ export const initCardRepo = () => {
             "order": 12
         }),
         new CardBase(60, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Fish4",
             "id": "D11",
             "tierRequirement": 10,
@@ -618,6 +1168,15 @@ export const initCardRepo = () => {
             "order": 13
         }),
         new CardBase(61, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Fish5",
             "id": "F20",
             "tierRequirement": 8,
@@ -628,6 +1187,15 @@ export const initCardRepo = () => {
             "order": 14
         }),
         new CardBase(62, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Fish6",
             "id": "F21",
             "tierRequirement": 10,
@@ -638,6 +1206,15 @@ export const initCardRepo = () => {
             "order": 15
         }),
         new CardBase(63, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Fish7",
             "id": "F22",
             "tierRequirement": 10,
@@ -648,6 +1225,15 @@ export const initCardRepo = () => {
             "order": 16
         }),
         new CardBase(64, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Fish8",
             "id": "F23",
             "tierRequirement": 10,
@@ -658,6 +1244,15 @@ export const initCardRepo = () => {
             "order": 17
         }),
         new CardBase(65, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Bug3",
             "id": "D10",
             "tierRequirement": 10,
@@ -668,6 +1263,15 @@ export const initCardRepo = () => {
             "order": 18
         }),
         new CardBase(66, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Bug4",
             "id": "D9",
             "tierRequirement": 10,
@@ -678,6 +1282,15 @@ export const initCardRepo = () => {
             "order": 19
         }),
         new CardBase(67, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 7,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Bug5",
             "id": "F8",
             "tierRequirement": 10,
@@ -688,6 +1301,15 @@ export const initCardRepo = () => {
             "order": 20
         }),
         new CardBase(68, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Bug6",
             "id": "F9",
             "tierRequirement": 10,
@@ -698,6 +1320,15 @@ export const initCardRepo = () => {
             "order": 21
         }),
         new CardBase(69, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Bug7",
             "id": "F14",
             "tierRequirement": 10,
@@ -708,6 +1339,15 @@ export const initCardRepo = () => {
             "order": 22
         }),
         new CardBase(70, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "SoulCard1",
             "id": "D17",
             "tierRequirement": 3,
@@ -718,6 +1358,15 @@ export const initCardRepo = () => {
             "order": 23
         }),
         new CardBase(71, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "SoulCard2",
             "id": "D18",
             "tierRequirement": 3,
@@ -728,6 +1377,15 @@ export const initCardRepo = () => {
             "order": 24
         }),
         new CardBase(72, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "SoulCard3",
             "id": "F3",
             "tierRequirement": 3,
@@ -738,6 +1396,15 @@ export const initCardRepo = () => {
             "order": 25
         }),
         new CardBase(73, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 7,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "SoulCard4",
             "id": "F10",
             "tierRequirement": 4,
@@ -748,6 +1415,15 @@ export const initCardRepo = () => {
             "order": 26
         }),
         new CardBase(74, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "CritterCard1",
             "id": "D19",
             "tierRequirement": 4,
@@ -758,6 +1434,15 @@ export const initCardRepo = () => {
             "order": 27
         }),
         new CardBase(75, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "CritterCard2",
             "id": "D20",
             "tierRequirement": 4,
@@ -768,6 +1453,15 @@ export const initCardRepo = () => {
             "order": 28
         }),
         new CardBase(76, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "CritterCard3",
             "id": "D21",
             "tierRequirement": 4,
@@ -778,6 +1472,15 @@ export const initCardRepo = () => {
             "order": 29
         }),
         new CardBase(77, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "CritterCard4",
             "id": "F4",
             "tierRequirement": 4,
@@ -788,6 +1491,15 @@ export const initCardRepo = () => {
             "order": 30
         }),
         new CardBase(78, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1.25,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "CritterCard5",
             "id": "F5",
             "tierRequirement": 4,
@@ -798,6 +1510,15 @@ export const initCardRepo = () => {
             "order": 31
         }),
         new CardBase(79, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -808,6 +1529,15 @@ export const initCardRepo = () => {
             "order": 32
         }),
         new CardBase(80, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "sheep",
             "id": "E0",
             "tierRequirement": 11,
@@ -818,6 +1548,15 @@ export const initCardRepo = () => {
             "order": 1
         }),
         new CardBase(81, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 7,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "flake",
             "id": "E1",
             "tierRequirement": 12,
@@ -828,6 +1567,15 @@ export const initCardRepo = () => {
             "order": 2
         }),
         new CardBase(82, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 9,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "stache",
             "id": "E2",
             "tierRequirement": 13,
@@ -838,6 +1586,15 @@ export const initCardRepo = () => {
             "order": 3
         }),
         new CardBase(83, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 7,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "bloque",
             "id": "E3",
             "tierRequirement": 14,
@@ -848,6 +1605,15 @@ export const initCardRepo = () => {
             "order": 4
         }),
         new CardBase(84, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "mamoth",
             "id": "E4",
             "tierRequirement": 15,
@@ -858,6 +1624,15 @@ export const initCardRepo = () => {
             "order": 5
         }),
         new CardBase(85, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "snowball",
             "id": "E5",
             "tierRequirement": 15,
@@ -868,6 +1643,15 @@ export const initCardRepo = () => {
             "order": 6
         }),
         new CardBase(86, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 7,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "penguin",
             "id": "E6",
             "tierRequirement": 15,
@@ -878,6 +1662,15 @@ export const initCardRepo = () => {
             "order": 7
         }),
         new CardBase(87, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "thermostat",
             "id": "E7",
             "tierRequirement": 15,
@@ -888,6 +1681,15 @@ export const initCardRepo = () => {
             "order": 8
         }),
         new CardBase(88, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 7,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "glass",
             "id": "E8",
             "tierRequirement": 17,
@@ -898,6 +1700,15 @@ export const initCardRepo = () => {
             "order": 9
         }),
         new CardBase(89, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "snakeB",
             "id": "E9",
             "tierRequirement": 17,
@@ -908,6 +1719,15 @@ export const initCardRepo = () => {
             "order": 10
         }),
         new CardBase(90, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "speaker",
             "id": "E10",
             "tierRequirement": 17,
@@ -918,6 +1738,15 @@ export const initCardRepo = () => {
             "order": 11
         }),
         new CardBase(91, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "eye",
             "id": "E11",
             "tierRequirement": 17,
@@ -928,6 +1757,15 @@ export const initCardRepo = () => {
             "order": 12
         }),
         new CardBase(92, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "ram",
             "id": "E14",
             "tierRequirement": 20,
@@ -938,6 +1776,15 @@ export const initCardRepo = () => {
             "order": 13
         }),
         new CardBase(93, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "skele",
             "id": "E12",
             "tierRequirement": 15,
@@ -948,6 +1795,15 @@ export const initCardRepo = () => {
             "order": 14
         }),
         new CardBase(94, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "skele2",
             "id": "E13",
             "tierRequirement": 15,
@@ -958,6 +1814,15 @@ export const initCardRepo = () => {
             "order": 15
         }),
         new CardBase(95, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Crystal2",
             "id": "E15",
             "tierRequirement": 10,
@@ -968,6 +1833,15 @@ export const initCardRepo = () => {
             "order": 16
         }),
         new CardBase(96, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Starfire",
             "id": "F16",
             "tierRequirement": 12,
@@ -978,6 +1852,15 @@ export const initCardRepo = () => {
             "order": 1
         }),
         new CardBase(97, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Dreadlo",
             "id": "F29",
             "tierRequirement": 15,
@@ -988,6 +1871,15 @@ export const initCardRepo = () => {
             "order": 2
         }),
         new CardBase(98, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 30,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Godshard",
             "id": "F39",
             "tierRequirement": 400,
@@ -998,6 +1890,15 @@ export const initCardRepo = () => {
             "order": 3
         }),
         new CardBase(99, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Prehistrium",
             "id": "F44",
             "tierRequirement": 5000,
@@ -1008,6 +1909,15 @@ export const initCardRepo = () => {
             "order": 4
         }),
         new CardBase(100, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Tree9",
             "id": "F24",
             "tierRequirement": 12,
@@ -1018,6 +1928,15 @@ export const initCardRepo = () => {
             "order": 5
         }),
         new CardBase(101, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Tree10",
             "id": "F25",
             "tierRequirement": 15,
@@ -1028,6 +1947,15 @@ export const initCardRepo = () => {
             "order": 6
         }),
         new CardBase(102, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Tree12",
             "id": "F34",
             "tierRequirement": 15,
@@ -1038,6 +1966,15 @@ export const initCardRepo = () => {
             "order": 7
         }),
         new CardBase(103, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Tree13",
             "id": "F35",
             "tierRequirement": 15,
@@ -1048,6 +1985,15 @@ export const initCardRepo = () => {
             "order": 8
         }),
         new CardBase(104, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Tree14",
             "id": "F40",
             "tierRequirement": 1000,
@@ -1058,6 +2004,15 @@ export const initCardRepo = () => {
             "order": 9
         }),
         new CardBase(105, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 15,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Fish9",
             "id": "F30",
             "tierRequirement": 15,
@@ -1068,6 +2023,15 @@ export const initCardRepo = () => {
             "order": 10
         }),
         new CardBase(106, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 12,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Fish10",
             "id": "F31",
             "tierRequirement": 18,
@@ -1078,6 +2042,15 @@ export const initCardRepo = () => {
             "order": 11
         }),
         new CardBase(107, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Fish11",
             "id": "F32",
             "tierRequirement": 24,
@@ -1088,6 +2061,15 @@ export const initCardRepo = () => {
             "order": 12
         }),
         new CardBase(108, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 7,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Fish12",
             "id": "F33",
             "tierRequirement": 30,
@@ -1098,6 +2080,15 @@ export const initCardRepo = () => {
             "order": 13
         }),
         new CardBase(109, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Bug8",
             "id": "F15",
             "tierRequirement": 10,
@@ -1108,6 +2099,15 @@ export const initCardRepo = () => {
             "order": 14
         }),
         new CardBase(110, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Bug9",
             "id": "F26",
             "tierRequirement": 12,
@@ -1118,6 +2118,15 @@ export const initCardRepo = () => {
             "order": 15
         }),
         new CardBase(111, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Bug10",
             "id": "F27",
             "tierRequirement": 15,
@@ -1128,6 +2137,15 @@ export const initCardRepo = () => {
             "order": 16
         }),
         new CardBase(112, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Bug12",
             "id": "F37",
             "tierRequirement": 15,
@@ -1138,6 +2156,15 @@ export const initCardRepo = () => {
             "order": 17
         }),
         new CardBase(113, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Bug13",
             "id": "F38",
             "tierRequirement": 15,
@@ -1148,6 +2175,15 @@ export const initCardRepo = () => {
             "order": 18
         }),
         new CardBase(114, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Bug14",
             "id": "F46",
             "tierRequirement": 1000,
@@ -1158,6 +2194,15 @@ export const initCardRepo = () => {
             "order": 19
         }),
         new CardBase(115, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "CritterCard6",
             "id": "F6",
             "tierRequirement": 5,
@@ -1168,6 +2213,15 @@ export const initCardRepo = () => {
             "order": 20
         }),
         new CardBase(116, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "CritterCard7",
             "id": "F7",
             "tierRequirement": 6,
@@ -1178,6 +2232,15 @@ export const initCardRepo = () => {
             "order": 21
         }),
         new CardBase(117, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 7,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "CritterCard8",
             "id": "F17",
             "tierRequirement": 7,
@@ -1188,6 +2251,15 @@ export const initCardRepo = () => {
             "order": 22
         }),
         new CardBase(118, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "CritterCard9",
             "id": "F18",
             "tierRequirement": 9,
@@ -1198,6 +2270,15 @@ export const initCardRepo = () => {
             "order": 23
         }),
         new CardBase(119, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "CritterCard10",
             "id": "F19",
             "tierRequirement": 12,
@@ -1208,6 +2289,15 @@ export const initCardRepo = () => {
             "order": 24
         }),
         new CardBase(120, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 15,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "CritterCard11",
             "id": "F47",
             "tierRequirement": 50,
@@ -1218,6 +2308,15 @@ export const initCardRepo = () => {
             "order": 25
         }),
         new CardBase(121, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "SoulCard5",
             "id": "F11",
             "tierRequirement": 5,
@@ -1228,6 +2327,15 @@ export const initCardRepo = () => {
             "order": 26
         }),
         new CardBase(122, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "SoulCard6",
             "id": "F28",
             "tierRequirement": 7,
@@ -1238,6 +2346,15 @@ export const initCardRepo = () => {
             "order": 27
         }),
         new CardBase(123, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 7,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "SoulCard7",
             "id": "F36",
             "tierRequirement": 7,
@@ -1248,6 +2365,15 @@ export const initCardRepo = () => {
             "order": 28
         }),
         new CardBase(124, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 50,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "SoulCard8",
             "id": "F45",
             "tierRequirement": 250,
@@ -1258,6 +2384,15 @@ export const initCardRepo = () => {
             "order": 29
         }),
         new CardBase(125, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "SpelunkingCard0",
             "id": "F41",
             "tierRequirement": 100,
@@ -1268,6 +2403,15 @@ export const initCardRepo = () => {
             "order": 30
         }),
         new CardBase(126, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "SpelunkingCard1",
             "id": "F42",
             "tierRequirement": 300,
@@ -1278,6 +2422,15 @@ export const initCardRepo = () => {
             "order": 31
         }),
         new CardBase(127, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "SpelunkingCard2",
             "id": "F43",
             "tierRequirement": 3000,
@@ -1288,6 +2441,15 @@ export const initCardRepo = () => {
             "order": 32
         }),
         new CardBase(128, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "SpelunkingCard3",
             "id": "F48",
             "tierRequirement": 40000,
@@ -1298,6 +2460,15 @@ export const initCardRepo = () => {
             "order": 33
         }),
         new CardBase(129, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "SpelunkingCard4",
             "id": "F49",
             "tierRequirement": 150000,
@@ -1308,6 +2479,15 @@ export const initCardRepo = () => {
             "order": 34
         }),
         new CardBase(130, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 15,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "SpelunkingCard5",
             "id": "F50",
             "tierRequirement": 2500000,
@@ -1318,6 +2498,15 @@ export const initCardRepo = () => {
             "order": 35
         }),
         new CardBase(131, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -1328,6 +2517,15 @@ export const initCardRepo = () => {
             "order": 36
         }),
         new CardBase(132, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -1338,6 +2536,15 @@ export const initCardRepo = () => {
             "order": 37
         }),
         new CardBase(133, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -1348,6 +2555,15 @@ export const initCardRepo = () => {
             "order": 38
         }),
         new CardBase(134, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -1358,6 +2574,15 @@ export const initCardRepo = () => {
             "order": 39
         }),
         new CardBase(135, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -1368,6 +2593,15 @@ export const initCardRepo = () => {
             "order": 40
         }),
         new CardBase(136, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "mushP",
             "id": "G1",
             "tierRequirement": 15,
@@ -1378,6 +2612,15 @@ export const initCardRepo = () => {
             "order": 1
         }),
         new CardBase(137, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w4a2",
             "id": "G2",
             "tierRequirement": 17,
@@ -1388,6 +2631,15 @@ export const initCardRepo = () => {
             "order": 2
         }),
         new CardBase(138, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w4a3",
             "id": "G3",
             "tierRequirement": 18,
@@ -1398,6 +2650,15 @@ export const initCardRepo = () => {
             "order": 3
         }),
         new CardBase(139, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 15,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "demonP",
             "id": "G4",
             "tierRequirement": 19,
@@ -1408,6 +2669,15 @@ export const initCardRepo = () => {
             "order": 4
         }),
         new CardBase(140, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w4b2",
             "id": "G6",
             "tierRequirement": 20,
@@ -1418,6 +2688,15 @@ export const initCardRepo = () => {
             "order": 5
         }),
         new CardBase(141, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 12,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w4b1",
             "id": "G5",
             "tierRequirement": 21,
@@ -1428,6 +2707,15 @@ export const initCardRepo = () => {
             "order": 6
         }),
         new CardBase(142, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w4b3",
             "id": "G7",
             "tierRequirement": 22,
@@ -1438,6 +2726,15 @@ export const initCardRepo = () => {
             "order": 7
         }),
         new CardBase(143, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w4b4",
             "id": "G8",
             "tierRequirement": 23,
@@ -1448,6 +2745,15 @@ export const initCardRepo = () => {
             "order": 8
         }),
         new CardBase(144, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 12,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w4b5",
             "id": "G9",
             "tierRequirement": 24,
@@ -1458,6 +2764,15 @@ export const initCardRepo = () => {
             "order": 9
         }),
         new CardBase(145, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w4c1",
             "id": "G10",
             "tierRequirement": 26,
@@ -1468,6 +2783,15 @@ export const initCardRepo = () => {
             "order": 10
         }),
         new CardBase(146, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 12,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w4c2",
             "id": "G11",
             "tierRequirement": 27,
@@ -1478,6 +2802,15 @@ export const initCardRepo = () => {
             "order": 11
         }),
         new CardBase(147, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w4c3",
             "id": "G12",
             "tierRequirement": 28,
@@ -1488,6 +2821,15 @@ export const initCardRepo = () => {
             "order": 12
         }),
         new CardBase(148, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w4c4",
             "id": "G13",
             "tierRequirement": 30,
@@ -1498,6 +2840,15 @@ export const initCardRepo = () => {
             "order": 13
         }),
         new CardBase(149, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Crystal3",
             "id": "G14",
             "tierRequirement": 10,
@@ -1508,6 +2859,15 @@ export const initCardRepo = () => {
             "order": 14
         }),
         new CardBase(150, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -1518,6 +2878,15 @@ export const initCardRepo = () => {
             "order": 15
         }),
         new CardBase(151, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -1528,6 +2897,15 @@ export const initCardRepo = () => {
             "order": 16
         }),
         new CardBase(152, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w5a1",
             "id": "H1",
             "tierRequirement": 25,
@@ -1538,6 +2916,15 @@ export const initCardRepo = () => {
             "order": 1
         }),
         new CardBase(153, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w5a2",
             "id": "H2",
             "tierRequirement": 28,
@@ -1548,6 +2935,15 @@ export const initCardRepo = () => {
             "order": 2
         }),
         new CardBase(154, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w5a3",
             "id": "H3",
             "tierRequirement": 32,
@@ -1558,6 +2954,15 @@ export const initCardRepo = () => {
             "order": 3
         }),
         new CardBase(155, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w5a4",
             "id": "H4",
             "tierRequirement": 35,
@@ -1568,6 +2973,15 @@ export const initCardRepo = () => {
             "order": 4
         }),
         new CardBase(156, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w5a5",
             "id": "H5",
             "tierRequirement": 45,
@@ -1578,6 +2992,15 @@ export const initCardRepo = () => {
             "order": 5
         }),
         new CardBase(157, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 7,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w5b1",
             "id": "H6",
             "tierRequirement": 48,
@@ -1588,6 +3011,15 @@ export const initCardRepo = () => {
             "order": 6
         }),
         new CardBase(158, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w5b2",
             "id": "H7",
             "tierRequirement": 52,
@@ -1598,6 +3030,15 @@ export const initCardRepo = () => {
             "order": 7
         }),
         new CardBase(159, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w5b3",
             "id": "H8",
             "tierRequirement": 60,
@@ -1608,6 +3049,15 @@ export const initCardRepo = () => {
             "order": 8
         }),
         new CardBase(160, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w5b4",
             "id": "H9",
             "tierRequirement": 65,
@@ -1618,6 +3068,15 @@ export const initCardRepo = () => {
             "order": 9
         }),
         new CardBase(161, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 15,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w5b5",
             "id": "H10",
             "tierRequirement": 70,
@@ -1628,6 +3087,15 @@ export const initCardRepo = () => {
             "order": 10
         }),
         new CardBase(162, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w5b6",
             "id": "H11",
             "tierRequirement": 75,
@@ -1638,6 +3106,15 @@ export const initCardRepo = () => {
             "order": 11
         }),
         new CardBase(163, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w5c1",
             "id": "H12",
             "tierRequirement": 80,
@@ -1648,6 +3125,15 @@ export const initCardRepo = () => {
             "order": 12
         }),
         new CardBase(164, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w5c2",
             "id": "H13",
             "tierRequirement": 100,
@@ -1658,6 +3144,15 @@ export const initCardRepo = () => {
             "order": 13
         }),
         new CardBase(165, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "caveB",
             "id": "H15",
             "tierRequirement": 5000,
@@ -1668,6 +3163,15 @@ export const initCardRepo = () => {
             "order": 14
         }),
         new CardBase(166, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "caveC",
             "id": "H16",
             "tierRequirement": 10000,
@@ -1678,6 +3182,15 @@ export const initCardRepo = () => {
             "order": 15
         }),
         new CardBase(167, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "caveD",
             "id": "H17",
             "tierRequirement": 1000000,
@@ -1688,6 +3201,15 @@ export const initCardRepo = () => {
             "order": 16
         }),
         new CardBase(168, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Crystal4",
             "id": "H14",
             "tierRequirement": 15,
@@ -1698,6 +3220,15 @@ export const initCardRepo = () => {
             "order": 17
         }),
         new CardBase(169, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -1708,6 +3239,15 @@ export const initCardRepo = () => {
             "order": 18
         }),
         new CardBase(170, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -1718,6 +3258,15 @@ export const initCardRepo = () => {
             "order": 19
         }),
         new CardBase(171, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -1728,6 +3277,15 @@ export const initCardRepo = () => {
             "order": 20
         }),
         new CardBase(172, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -1738,6 +3296,15 @@ export const initCardRepo = () => {
             "order": 21
         }),
         new CardBase(173, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -1748,6 +3315,15 @@ export const initCardRepo = () => {
             "order": 22
         }),
         new CardBase(174, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -1758,6 +3334,15 @@ export const initCardRepo = () => {
             "order": 23
         }),
         new CardBase(175, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -1768,6 +3353,15 @@ export const initCardRepo = () => {
             "order": 24
         }),
         new CardBase(176, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w6a1",
             "id": "I1",
             "tierRequirement": 50,
@@ -1778,6 +3372,15 @@ export const initCardRepo = () => {
             "order": 1
         }),
         new CardBase(177, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w6a2",
             "id": "I2",
             "tierRequirement": 60,
@@ -1788,6 +3391,15 @@ export const initCardRepo = () => {
             "order": 2
         }),
         new CardBase(178, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w6a3",
             "id": "I3",
             "tierRequirement": 75,
@@ -1798,6 +3410,15 @@ export const initCardRepo = () => {
             "order": 3
         }),
         new CardBase(179, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w6a4",
             "id": "I4",
             "tierRequirement": 85,
@@ -1808,6 +3429,15 @@ export const initCardRepo = () => {
             "order": 4
         }),
         new CardBase(180, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w6a5",
             "id": "I5",
             "tierRequirement": 100,
@@ -1818,6 +3448,15 @@ export const initCardRepo = () => {
             "order": 5
         }),
         new CardBase(181, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w6b1",
             "id": "I6",
             "tierRequirement": 150,
@@ -1828,6 +3467,15 @@ export const initCardRepo = () => {
             "order": 6
         }),
         new CardBase(182, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w6b2",
             "id": "I7",
             "tierRequirement": 170,
@@ -1838,6 +3486,15 @@ export const initCardRepo = () => {
             "order": 7
         }),
         new CardBase(183, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w6b3",
             "id": "I8",
             "tierRequirement": 200,
@@ -1848,6 +3505,15 @@ export const initCardRepo = () => {
             "order": 8
         }),
         new CardBase(184, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w6b4",
             "id": "I9",
             "tierRequirement": 250,
@@ -1858,6 +3524,15 @@ export const initCardRepo = () => {
             "order": 9
         }),
         new CardBase(185, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w6c1",
             "id": "I10",
             "tierRequirement": 400,
@@ -1868,6 +3543,15 @@ export const initCardRepo = () => {
             "order": 10
         }),
         new CardBase(186, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 20,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w6c2",
             "id": "I11",
             "tierRequirement": 500,
@@ -1878,6 +3562,15 @@ export const initCardRepo = () => {
             "order": 11
         }),
         new CardBase(187, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w6d1",
             "id": "I12",
             "tierRequirement": 900,
@@ -1888,6 +3581,15 @@ export const initCardRepo = () => {
             "order": 12
         }),
         new CardBase(188, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w6d2",
             "id": "I13",
             "tierRequirement": 1300,
@@ -1898,6 +3600,15 @@ export const initCardRepo = () => {
             "order": 13
         }),
         new CardBase(189, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w6d3",
             "id": "I14",
             "tierRequirement": 2500,
@@ -1908,6 +3619,15 @@ export const initCardRepo = () => {
             "order": 14
         }),
         new CardBase(190, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Crystal5",
             "id": "I15",
             "tierRequirement": 5000,
@@ -1918,6 +3638,15 @@ export const initCardRepo = () => {
             "order": 15
         }),
         new CardBase(191, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -1928,6 +3657,15 @@ export const initCardRepo = () => {
             "order": 16
         }),
         new CardBase(192, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 7,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w7a1",
             "id": "J1",
             "tierRequirement": 5000,
@@ -1938,6 +3676,15 @@ export const initCardRepo = () => {
             "order": 1
         }),
         new CardBase(193, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w7a2",
             "id": "J2",
             "tierRequirement": 7000,
@@ -1948,6 +3695,15 @@ export const initCardRepo = () => {
             "order": 2
         }),
         new CardBase(194, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w7a3",
             "id": "J3",
             "tierRequirement": 8500,
@@ -1958,6 +3714,15 @@ export const initCardRepo = () => {
             "order": 3
         }),
         new CardBase(195, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w7a4",
             "id": "J4",
             "tierRequirement": 11000,
@@ -1968,6 +3733,15 @@ export const initCardRepo = () => {
             "order": 4
         }),
         new CardBase(196, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w7a5",
             "id": "J5",
             "tierRequirement": 15000,
@@ -1978,6 +3752,15 @@ export const initCardRepo = () => {
             "order": 5
         }),
         new CardBase(197, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w7a6",
             "id": "J6",
             "tierRequirement": 25000,
@@ -1988,6 +3771,15 @@ export const initCardRepo = () => {
             "order": 6
         }),
         new CardBase(198, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w7a7",
             "id": "J7",
             "tierRequirement": 35000,
@@ -1998,6 +3790,15 @@ export const initCardRepo = () => {
             "order": 7
         }),
         new CardBase(199, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w7a8",
             "id": "J8",
             "tierRequirement": 65000,
@@ -2008,6 +3809,15 @@ export const initCardRepo = () => {
             "order": 8
         }),
         new CardBase(200, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w7a9",
             "id": "J9",
             "tierRequirement": 100000,
@@ -2018,6 +3828,15 @@ export const initCardRepo = () => {
             "order": 9
         }),
         new CardBase(201, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w7a10",
             "id": "J10",
             "tierRequirement": 150000,
@@ -2028,6 +3847,15 @@ export const initCardRepo = () => {
             "order": 10
         }),
         new CardBase(202, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w7a11",
             "id": "J11",
             "tierRequirement": 250000,
@@ -2038,6 +3866,15 @@ export const initCardRepo = () => {
             "order": 11
         }),
         new CardBase(203, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w7a12",
             "id": "J12",
             "tierRequirement": 400000,
@@ -2048,6 +3885,15 @@ export const initCardRepo = () => {
             "order": 12
         }),
         new CardBase(204, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w7b1",
             "id": "J13",
             "tierRequirement": 100000,
@@ -2058,6 +3904,15 @@ export const initCardRepo = () => {
             "order": 13
         }),
         new CardBase(205, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 20,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w7b2",
             "id": "J14",
             "tierRequirement": 300000,
@@ -2068,6 +3923,15 @@ export const initCardRepo = () => {
             "order": 14
         }),
         new CardBase(206, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w7b3",
             "id": "J15",
             "tierRequirement": 500000,
@@ -2078,6 +3942,15 @@ export const initCardRepo = () => {
             "order": 15
         }),
         new CardBase(207, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w7b4",
             "id": "J16",
             "tierRequirement": 900000,
@@ -2088,6 +3961,15 @@ export const initCardRepo = () => {
             "order": 16
         }),
         new CardBase(208, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 50,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w7b5",
             "id": "J17",
             "tierRequirement": 1500000,
@@ -2098,6 +3980,15 @@ export const initCardRepo = () => {
             "order": 17
         }),
         new CardBase(209, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w7b6",
             "id": "J18",
             "tierRequirement": 3500000,
@@ -2108,6 +3999,15 @@ export const initCardRepo = () => {
             "order": 18
         }),
         new CardBase(210, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w7b7",
             "id": "J19",
             "tierRequirement": 6000000,
@@ -2118,6 +4018,15 @@ export const initCardRepo = () => {
             "order": 19
         }),
         new CardBase(211, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w7b8",
             "id": "J20",
             "tierRequirement": 10000000,
@@ -2128,6 +4037,15 @@ export const initCardRepo = () => {
             "order": 20
         }),
         new CardBase(212, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w7b9",
             "id": "J21",
             "tierRequirement": 20000000,
@@ -2138,6 +4056,15 @@ export const initCardRepo = () => {
             "order": 21
         }),
         new CardBase(213, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w7b10",
             "id": "J22",
             "tierRequirement": 30000000,
@@ -2148,6 +4075,15 @@ export const initCardRepo = () => {
             "order": 22
         }),
         new CardBase(214, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w7b11",
             "id": "J23",
             "tierRequirement": 20000000,
@@ -2158,6 +4094,15 @@ export const initCardRepo = () => {
             "order": 23
         }),
         new CardBase(215, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "w7b12",
             "id": "J24",
             "tierRequirement": 40000000,
@@ -2168,6 +4113,15 @@ export const initCardRepo = () => {
             "order": 24
         }),
         new CardBase(216, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Crystal6",
             "id": "J99",
             "tierRequirement": 2500000,
@@ -2178,6 +4132,15 @@ export const initCardRepo = () => {
             "order": 25
         }),
         new CardBase(217, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -2188,6 +4151,15 @@ export const initCardRepo = () => {
             "order": 26
         }),
         new CardBase(218, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -2198,6 +4170,15 @@ export const initCardRepo = () => {
             "order": 27
         }),
         new CardBase(219, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -2208,6 +4189,15 @@ export const initCardRepo = () => {
             "order": 28
         }),
         new CardBase(220, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -2218,6 +4208,15 @@ export const initCardRepo = () => {
             "order": 29
         }),
         new CardBase(221, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -2228,6 +4227,15 @@ export const initCardRepo = () => {
             "order": 30
         }),
         new CardBase(222, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -2238,6 +4246,15 @@ export const initCardRepo = () => {
             "order": 31
         }),
         new CardBase(223, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -2248,6 +4265,15 @@ export const initCardRepo = () => {
             "order": 32
         }),
         new CardBase(224, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "frogP",
             "id": "X0",
             "tierRequirement": 1.5,
@@ -2258,6 +4284,15 @@ export const initCardRepo = () => {
             "order": 1
         }),
         new CardBase(225, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "frogD",
             "id": "X1",
             "tierRequirement": 2,
@@ -2268,6 +4303,15 @@ export const initCardRepo = () => {
             "order": 2
         }),
         new CardBase(226, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "frogY",
             "id": "X2",
             "tierRequirement": 2,
@@ -2278,6 +4322,15 @@ export const initCardRepo = () => {
             "order": 3
         }),
         new CardBase(227, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "frogR",
             "id": "X14",
             "tierRequirement": 2,
@@ -2288,6 +4341,15 @@ export const initCardRepo = () => {
             "order": 4
         }),
         new CardBase(228, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "frogW",
             "id": "X15",
             "tierRequirement": 3,
@@ -2298,6 +4360,15 @@ export const initCardRepo = () => {
             "order": 5
         }),
         new CardBase(229, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 20,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "frogGG",
             "id": "X22",
             "tierRequirement": 5,
@@ -2308,6 +4379,15 @@ export const initCardRepo = () => {
             "order": 6
         }),
         new CardBase(230, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 15,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "frogGR",
             "id": "X3",
             "tierRequirement": 1.5,
@@ -2318,6 +4398,15 @@ export const initCardRepo = () => {
             "order": 7
         }),
         new CardBase(231, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "frogGR2",
             "id": "X4",
             "tierRequirement": 1.5,
@@ -2328,6 +4417,15 @@ export const initCardRepo = () => {
             "order": 8
         }),
         new CardBase(232, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "frogGR3",
             "id": "X5",
             "tierRequirement": 1.5,
@@ -2338,6 +4436,15 @@ export const initCardRepo = () => {
             "order": 9
         }),
         new CardBase(233, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 7,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "frogGR4",
             "id": "X21",
             "tierRequirement": 1,
@@ -2348,6 +4455,15 @@ export const initCardRepo = () => {
             "order": 10
         }),
         new CardBase(234, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "target",
             "id": "X6",
             "tierRequirement": 2,
@@ -2358,6 +4474,15 @@ export const initCardRepo = () => {
             "order": 11
         }),
         new CardBase(235, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "rocky",
             "id": "X7",
             "tierRequirement": 2,
@@ -2368,6 +4493,15 @@ export const initCardRepo = () => {
             "order": 12
         }),
         new CardBase(236, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "steakR",
             "id": "X9",
             "tierRequirement": 2,
@@ -2378,6 +4512,15 @@ export const initCardRepo = () => {
             "order": 13
         }),
         new CardBase(237, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "totem",
             "id": "X16",
             "tierRequirement": 2,
@@ -2388,6 +4531,15 @@ export const initCardRepo = () => {
             "order": 14
         }),
         new CardBase(238, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "cactus",
             "id": "X8",
             "tierRequirement": 2,
@@ -2398,6 +4550,15 @@ export const initCardRepo = () => {
             "order": 15
         }),
         new CardBase(239, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "potatoB",
             "id": "X10",
             "tierRequirement": 5,
@@ -2408,6 +4569,15 @@ export const initCardRepo = () => {
             "order": 16
         }),
         new CardBase(240, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "snakeZ",
             "id": "X11",
             "tierRequirement": 1.5,
@@ -2418,6 +4588,15 @@ export const initCardRepo = () => {
             "order": 17
         }),
         new CardBase(241, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "snakeZ2",
             "id": "X12",
             "tierRequirement": 1.5,
@@ -2428,6 +4607,15 @@ export const initCardRepo = () => {
             "order": 18
         }),
         new CardBase(242, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "snakeZ3",
             "id": "X13",
             "tierRequirement": 1.5,
@@ -2438,6 +4626,15 @@ export const initCardRepo = () => {
             "order": 19
         }),
         new CardBase(243, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "iceknight",
             "id": "X17",
             "tierRequirement": 8,
@@ -2448,6 +4645,15 @@ export const initCardRepo = () => {
             "order": 20
         }),
         new CardBase(244, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 15,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "iceBossZ",
             "id": "X18",
             "tierRequirement": 2,
@@ -2458,6 +4664,15 @@ export const initCardRepo = () => {
             "order": 21
         }),
         new CardBase(245, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "iceBossZ2",
             "id": "X19",
             "tierRequirement": 1.5,
@@ -2468,6 +4683,15 @@ export const initCardRepo = () => {
             "order": 22
         }),
         new CardBase(246, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "iceBossZ3",
             "id": "X20",
             "tierRequirement": 1.5,
@@ -2478,6 +4702,15 @@ export const initCardRepo = () => {
             "order": 23
         }),
         new CardBase(247, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -2488,6 +4721,15 @@ export const initCardRepo = () => {
             "order": 24
         }),
         new CardBase(248, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "slimeB",
             "id": "Z26",
             "tierRequirement": 2,
@@ -2498,6 +4740,15 @@ export const initCardRepo = () => {
             "order": 1
         }),
         new CardBase(249, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "babayaga",
             "id": "Z0",
             "tierRequirement": 1.5,
@@ -2508,6 +4759,15 @@ export const initCardRepo = () => {
             "order": 2
         }),
         new CardBase(250, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "poopBig",
             "id": "Z1",
             "tierRequirement": 1.5,
@@ -2518,6 +4778,15 @@ export const initCardRepo = () => {
             "order": 3
         }),
         new CardBase(251, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "poopD",
             "id": "A15",
             "tierRequirement": 1,
@@ -2528,6 +4797,15 @@ export const initCardRepo = () => {
             "order": 4
         }),
         new CardBase(252, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "wolfA",
             "id": "Z2",
             "tierRequirement": 1.5,
@@ -2538,6 +4816,15 @@ export const initCardRepo = () => {
             "order": 5
         }),
         new CardBase(253, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "wolfB",
             "id": "Z4",
             "tierRequirement": 1.5,
@@ -2548,6 +4835,15 @@ export const initCardRepo = () => {
             "order": 6
         }),
         new CardBase(254, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "wolfC",
             "id": "Z14",
             "tierRequirement": 10,
@@ -2558,6 +4854,15 @@ export const initCardRepo = () => {
             "order": 7
         }),
         new CardBase(255, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "babaHour",
             "id": "Z5",
             "tierRequirement": 1.5,
@@ -2568,6 +4873,15 @@ export const initCardRepo = () => {
             "order": 8
         }),
         new CardBase(256, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "babaMummy",
             "id": "Z6",
             "tierRequirement": 1.5,
@@ -2578,6 +4892,15 @@ export const initCardRepo = () => {
             "order": 9
         }),
         new CardBase(257, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Boss2A",
             "id": "Z3",
             "tierRequirement": 1.5,
@@ -2588,6 +4911,15 @@ export const initCardRepo = () => {
             "order": 10
         }),
         new CardBase(258, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3.75,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Boss2B",
             "id": "Z7",
             "tierRequirement": 1.5,
@@ -2598,6 +4930,15 @@ export const initCardRepo = () => {
             "order": 11
         }),
         new CardBase(259, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 15,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Boss2C",
             "id": "Z15",
             "tierRequirement": 11,
@@ -2608,6 +4949,15 @@ export const initCardRepo = () => {
             "order": 12
         }),
         new CardBase(260, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 12,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "mini3a",
             "id": "Z12",
             "tierRequirement": 5,
@@ -2618,6 +4968,15 @@ export const initCardRepo = () => {
             "order": 13
         }),
         new CardBase(261, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Boss3A",
             "id": "Z8",
             "tierRequirement": 1.5,
@@ -2628,6 +4987,15 @@ export const initCardRepo = () => {
             "order": 14
         }),
         new CardBase(262, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Boss3B",
             "id": "Z9",
             "tierRequirement": 1.5,
@@ -2638,6 +5006,15 @@ export const initCardRepo = () => {
             "order": 15
         }),
         new CardBase(263, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Boss3C",
             "id": "Z16",
             "tierRequirement": 12,
@@ -2648,6 +5025,15 @@ export const initCardRepo = () => {
             "order": 16
         }),
         new CardBase(264, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "mini4a",
             "id": "Z13",
             "tierRequirement": 5,
@@ -2658,6 +5044,15 @@ export const initCardRepo = () => {
             "order": 17
         }),
         new CardBase(265, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Boss4A",
             "id": "Z10",
             "tierRequirement": 2,
@@ -2668,6 +5063,15 @@ export const initCardRepo = () => {
             "order": 18
         }),
         new CardBase(266, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Boss4B",
             "id": "Z11",
             "tierRequirement": 2,
@@ -2678,6 +5082,15 @@ export const initCardRepo = () => {
             "order": 19
         }),
         new CardBase(267, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 7,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Boss4C",
             "id": "Z17",
             "tierRequirement": 4,
@@ -2688,6 +5101,15 @@ export const initCardRepo = () => {
             "order": 20
         }),
         new CardBase(268, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "mini5a",
             "id": "Z24",
             "tierRequirement": 4,
@@ -2698,6 +5120,15 @@ export const initCardRepo = () => {
             "order": 21
         }),
         new CardBase(269, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Boss5A",
             "id": "Z18",
             "tierRequirement": 3,
@@ -2708,6 +5139,15 @@ export const initCardRepo = () => {
             "order": 22
         }),
         new CardBase(270, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Boss5B",
             "id": "Z19",
             "tierRequirement": 4,
@@ -2718,6 +5158,15 @@ export const initCardRepo = () => {
             "order": 23
         }),
         new CardBase(271, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 18,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Boss5C",
             "id": "Z20",
             "tierRequirement": 5,
@@ -2728,6 +5177,15 @@ export const initCardRepo = () => {
             "order": 24
         }),
         new CardBase(272, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2.5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "mini6a",
             "id": "Z25",
             "tierRequirement": 5,
@@ -2738,6 +5196,15 @@ export const initCardRepo = () => {
             "order": 25
         }),
         new CardBase(273, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 12,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Boss6A",
             "id": "Z21",
             "tierRequirement": 6,
@@ -2748,6 +5215,15 @@ export const initCardRepo = () => {
             "order": 26
         }),
         new CardBase(274, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Boss6B",
             "id": "Z22",
             "tierRequirement": 9,
@@ -2758,6 +5234,15 @@ export const initCardRepo = () => {
             "order": 27
         }),
         new CardBase(275, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 20,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Boss6C",
             "id": "Z23",
             "tierRequirement": 13,
@@ -2768,6 +5253,15 @@ export const initCardRepo = () => {
             "order": 28
         }),
         new CardBase(276, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "fm_rat",
             "id": "Z27",
             "tierRequirement": 100000000,
@@ -2778,6 +5272,15 @@ export const initCardRepo = () => {
             "order": 29
         }),
         new CardBase(277, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -2788,6 +5291,15 @@ export const initCardRepo = () => {
             "order": 30
         }),
         new CardBase(278, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -2798,6 +5310,15 @@ export const initCardRepo = () => {
             "order": 31
         }),
         new CardBase(279, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -2808,6 +5329,15 @@ export const initCardRepo = () => {
             "order": 32
         }),
         new CardBase(280, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "ghost",
             "id": "Y0",
             "tierRequirement": 2,
@@ -2818,6 +5348,15 @@ export const initCardRepo = () => {
             "order": 1
         }),
         new CardBase(281, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "xmasEvent",
             "id": "Y1",
             "tierRequirement": 1.5,
@@ -2828,6 +5367,15 @@ export const initCardRepo = () => {
             "order": 2
         }),
         new CardBase(282, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "xmasEvent2",
             "id": "Y2",
             "tierRequirement": 1.5,
@@ -2838,6 +5386,15 @@ export const initCardRepo = () => {
             "order": 3
         }),
         new CardBase(283, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "slimeR",
             "id": "Y3",
             "tierRequirement": 2,
@@ -2848,6 +5405,15 @@ export const initCardRepo = () => {
             "order": 4
         }),
         new CardBase(284, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "loveEvent",
             "id": "Y4",
             "tierRequirement": 1.5,
@@ -2858,6 +5424,15 @@ export const initCardRepo = () => {
             "order": 5
         }),
         new CardBase(285, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "loveEvent2",
             "id": "Y5",
             "tierRequirement": 1.5,
@@ -2868,6 +5443,15 @@ export const initCardRepo = () => {
             "order": 6
         }),
         new CardBase(286, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "loveEvent3",
             "id": "Y15",
             "tierRequirement": 1.5,
@@ -2878,6 +5462,15 @@ export const initCardRepo = () => {
             "order": 7
         }),
         new CardBase(287, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "sheepB",
             "id": "Y6",
             "tierRequirement": 3,
@@ -2888,6 +5481,15 @@ export const initCardRepo = () => {
             "order": 8
         }),
         new CardBase(288, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "snakeY",
             "id": "Y7",
             "tierRequirement": 3,
@@ -2898,6 +5500,15 @@ export const initCardRepo = () => {
             "order": 9
         }),
         new CardBase(289, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "EasterEvent1",
             "id": "Y8",
             "tierRequirement": 1.5,
@@ -2908,6 +5519,15 @@ export const initCardRepo = () => {
             "order": 10
         }),
         new CardBase(290, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "EasterEvent2",
             "id": "Y9",
             "tierRequirement": 1.5,
@@ -2918,6 +5538,15 @@ export const initCardRepo = () => {
             "order": 11
         }),
         new CardBase(291, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "shovelY",
             "id": "Y13",
             "tierRequirement": 4,
@@ -2928,6 +5557,15 @@ export const initCardRepo = () => {
             "order": 12
         }),
         new CardBase(292, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "crabcakeB",
             "id": "Y10",
             "tierRequirement": 4,
@@ -2938,6 +5576,15 @@ export const initCardRepo = () => {
             "order": 13
         }),
         new CardBase(293, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "SummerEvent1",
             "id": "Y11",
             "tierRequirement": 8,
@@ -2948,6 +5595,15 @@ export const initCardRepo = () => {
             "order": 14
         }),
         new CardBase(294, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "SummerEvent2",
             "id": "Y12",
             "tierRequirement": 8,
@@ -2958,6 +5614,15 @@ export const initCardRepo = () => {
             "order": 15
         }),
         new CardBase(295, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "xmasEvent3",
             "id": "Y14",
             "tierRequirement": 1,
@@ -2968,6 +5633,15 @@ export const initCardRepo = () => {
             "order": 16
         }),
         new CardBase(296, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "springEvent1",
             "id": "Y16",
             "tierRequirement": 1,
@@ -2978,6 +5652,15 @@ export const initCardRepo = () => {
             "order": 17
         }),
         new CardBase(297, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "springEvent2",
             "id": "Y17",
             "tierRequirement": 1,
@@ -2988,6 +5671,15 @@ export const initCardRepo = () => {
             "order": 18
         }),
         new CardBase(298, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "fallEvent1",
             "id": "Y18",
             "tierRequirement": 3,
@@ -2998,6 +5690,15 @@ export const initCardRepo = () => {
             "order": 19
         }),
         new CardBase(299, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "anni4Event1",
             "id": "Y19",
             "tierRequirement": 4,
@@ -3008,6 +5709,15 @@ export const initCardRepo = () => {
             "order": 20
         }),
         new CardBase(300, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "cropfallEvent1",
             "id": "Y20",
             "tierRequirement": 6,
@@ -3018,6 +5728,15 @@ export const initCardRepo = () => {
             "order": 21
         }),
         new CardBase(301, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "xmasEvent4",
             "id": "Y21",
             "tierRequirement": 1,
@@ -3028,6 +5747,15 @@ export const initCardRepo = () => {
             "order": 22
         }),
         new CardBase(302, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "luckEvent1",
             "id": "Y22",
             "tierRequirement": 5,
@@ -3038,6 +5766,15 @@ export const initCardRepo = () => {
             "order": 23
         }),
         new CardBase(303, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "luckEvent2",
             "id": "Y23",
             "tierRequirement": 5,
@@ -3048,6 +5785,15 @@ export const initCardRepo = () => {
             "order": 24
         }),
         new CardBase(304, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "anni5Event1",
             "id": "Y24",
             "tierRequirement": 6,
@@ -3058,6 +5804,15 @@ export const initCardRepo = () => {
             "order": 25
         }),
         new CardBase(305, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -3068,6 +5823,15 @@ export const initCardRepo = () => {
             "order": 26
         }),
         new CardBase(306, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -3078,6 +5842,15 @@ export const initCardRepo = () => {
             "order": 27
         }),
         new CardBase(307, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -3088,6 +5861,15 @@ export const initCardRepo = () => {
             "order": 28
         }),
         new CardBase(308, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -3098,6 +5880,15 @@ export const initCardRepo = () => {
             "order": 29
         }),
         new CardBase(309, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -3108,6 +5899,15 @@ export const initCardRepo = () => {
             "order": 30
         }),
         new CardBase(310, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,
@@ -3118,6 +5918,15 @@ export const initCardRepo = () => {
             "order": 31
         }),
         new CardBase(311, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "monster": "Blank",
             "id": "A0",
             "tierRequirement": 10,

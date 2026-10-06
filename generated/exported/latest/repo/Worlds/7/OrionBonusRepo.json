@@ -1,8 +1,38 @@
 {
-  "0": {"index": 0, "bonus": "+{% Class XP", "amount": 5},
-  "1": {"index": 1, "bonus": "+{ Base DMG", "amount": 10},
-  "2": {"index": 2, "bonus": "+{% Total DMG", "amount": 2},
-  "3": {"index": 3, "bonus": "+{% Skill XP", "amount": 4},
-  "4": {"index": 4, "bonus": "+{% Drop Rate", "amount": 1},
-  "5": {"index": 5, "bonus": "+{ All Stat", "amount": 2}
+  "0": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "index": 0,
+    "bonus": "+{% Class XP",
+    "amount": 5
+  },
+  "1": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "index": 1,
+    "bonus": "+{ Base DMG",
+    "amount": 10
+  },
+  "2": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "index": 2,
+    "bonus": "+{% Total DMG",
+    "amount": 2
+  },
+  "3": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "index": 3,
+    "bonus": "+{% Skill XP",
+    "amount": 4
+  },
+  "4": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "index": 4,
+    "bonus": "+{% Drop Rate",
+    "amount": 1
+  },
+  "5": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "index": 5,
+    "bonus": "+{ All Stat",
+    "amount": 2
+  }
 }

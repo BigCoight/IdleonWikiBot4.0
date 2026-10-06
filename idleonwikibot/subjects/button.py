@@ -1,6 +1,6 @@
 """``Module:Button/data.json``: The Button's tasks, bonuses and presses.
 
-`ButtonTaskRepo` holds the fifty-seven tasks' texts, `ButtonBonusRepo` the nine
+`ButtonTaskRepo` holds the fifty-seven tasks' texts, `ButtonBonusFacts` the nine
 bonuses, and `ButtonPressRepo` each press: the task it sets, its requirement
 and the bonus it raises, all run from the game's own rules.
 
@@ -23,7 +23,7 @@ from idleonwikibot.core.wiki.columns import Field, Noted
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
-from idleonwikibot.repos.world7.button_bonus_repo import ButtonBonusRepo
+from idleonwikibot.repos.world7.button_bonus_facts import ButtonBonusFacts
 from idleonwikibot.repos.world7.button_press_repo import ButtonPressRepo
 from idleonwikibot.repos.world7.button_task_repo import ButtonTaskRepo
 
@@ -53,7 +53,7 @@ def _tasks(source: Source) -> list[dict[str, Any]]:
 
 
 def _bonuses(source: Source) -> list[dict[str, Any]]:
-    return [{"label": label(one.label), "perPress": one.per_press} for one in source.repo(ButtonBonusRepo).as_list]
+    return [{"label": label(one.label), "perPress": one.per_press} for one in source.repo(ButtonBonusFacts).as_list]
 
 
 def _presses(source: Source) -> list[dict[str, Any]]:

@@ -9,7 +9,7 @@
   L × max(1.05, growth)^L``.
 - **Bonuses** (`OrionBonusRepo`): the bonuses the Bonuses upgrade grants in
   turn, each with its amount per turn.
-- **Megafeathers** (`MegaRewardRepo`): what the final reset gives, the last
+- **Megafeathers** (`MegaRewardFacts`): what the final reset gives, the last
   with what its `{` is when first given.
 """
 
@@ -20,10 +20,11 @@ from typing import Any
 from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.cost_formula import check, geometric, number
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.facts.world7.orion_fills import ORION_FILLS
 from idleonwikibot.models.types import GameText
-from idleonwikibot.repos.world7.mega_reward_repo import MegaRewardRepo
+from idleonwikibot.repos.published import published
+from idleonwikibot.repos.world7.mega_reward_facts import MegaRewardFacts
 from idleonwikibot.repos.world7.orion_bonus_repo import OrionBonusRepo
-from idleonwikibot.repos.world7.orion_fills_repo import OrionFillsRepo
 from idleonwikibot.repos.world7.orion_upgrade_repo import OrionUpgradeRepo
 
 #: ``OwlCost`` holds the first upgrade's growth at least this, and prices it by
@@ -90,7 +91,7 @@ class Orion(Subject):
 
     def upgrade_rows(self) -> list[dict[str, Any]]:
         """Each upgrade in the game's order, with what the screen fills its marks with."""
-        fills = self.source.repo(OrionFillsRepo).by_key.get("orion")
+        fills = self.source.repo(published(ORION_FILLS)).row()
         out = []
         for key, one in self.source.repo(OrionUpgradeRepo).items():
             at = int(key)
@@ -105,4 +106,4 @@ class Orion(Subject):
         return out
 
     def mega_rows(self) -> list[Any]:
-        return [one for one in self.source.repo(MegaRewardRepo).as_list if one.owner == "orion"]
+        return [one for one in self.source.repo(MegaRewardFacts).as_list if one.owner == "orion"]

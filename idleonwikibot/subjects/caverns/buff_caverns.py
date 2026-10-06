@@ -21,7 +21,7 @@ from idleonwikibot.repos.world5.hole.jar_collectible_page_repo import (
 )
 from idleonwikibot.repos.world5.hole.jar_collectible_repo import JarCollectibleRepo
 from idleonwikibot.repos.world5.hole.jar_type_repo import JarTypeRepo
-from idleonwikibot.repos.world5.hole.lamp_wish_cost_repo import LampWishCostRepo
+from idleonwikibot.repos.world5.hole.lamp_wish_cost_facts import LampWishCostFacts
 from idleonwikibot.repos.world5.hole.lamp_wish_repo import LampWishRepo, wish_values
 from idleonwikibot.subjects.caverns.values import game, number, said
 
@@ -61,13 +61,13 @@ def lamp_rows(source: Source) -> list[dict[str, Any]]:
     this one (``LampWishCost(0)``: ``1 + 2k + k**2``); ``base`` and ``perLevel``
     are the cost of each further wish (``LampWishCost(t)``: ``floor(level *
     column 2 + column 1)``), None for the two wishes whose cost is a curve of
-    their own, which ``costCurve`` gives (`LampWishCostRepo`). ``values`` are
+    their own, which ``costCurve`` gives (`LampWishCostFacts`). ``values`` are
     the per-level bonuses ``LampBonuses`` grants, and ``fills`` the same as the
     marks of the wish's text stand for them (`LampWish.mark_curves`), each so
     much per wish made. A wish costing 999 is one the game has not made.
     """
     by_wish = {at: [number(v) for v in values] for at, values in wish_values().items()}
-    costs = source.repo(LampWishCostRepo)
+    costs = source.repo(LampWishCostFacts)
     rows = []
     for at, wish in enumerate(source.repo(LampWishRepo).as_list):
         assert isinstance(wish, LampWish)

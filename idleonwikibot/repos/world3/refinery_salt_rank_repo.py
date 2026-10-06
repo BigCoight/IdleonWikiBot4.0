@@ -4,12 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.facts.rules import RuleRefused
+from idleonwikibot.facts.world7.table_rules import REFINERY_RULES
 from idleonwikibot.models.world3.refinery_salt_rank import RefinerySaltRank
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS
-from idleonwikibot.repos.code_rules import RuleRefused, game_rules
 
-FACT = "refinery_rules"
 CAP, COST, POWER = "PowerCAP", "CostsMulti", "PowerPerCycle"
 
 #: The list the cap reads, and its entry.
@@ -28,11 +27,11 @@ class RefinerySaltRankRepo(Repository[RefinerySaltRank]):
     run to ``length - 2``; every rank past it holds that cap.
     """
 
-    sections = (FACTS, LISTS)
+    sections = (LISTS,)
     category = "Worlds/3"
 
     def build(self) -> None:
-        rules = game_rules(self, FACT)
+        rules = self.rules(REFINERY_RULES)
         if rules is None:
             return
         lists = self.section(LISTS)
@@ -52,7 +51,7 @@ class RefinerySaltRankRepo(Repository[RefinerySaltRank]):
                     power_cap=rules[CAP].run(rank, bindings=plain),
                 )
             except RuleRefused as error:
-                self.version.problem(f"{FACT}: {error}")
+                self.version.problem(f"{REFINERY_RULES.name}: {error}")
                 return
             self.add(str(rank), row)
 

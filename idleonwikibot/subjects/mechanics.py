@@ -1,6 +1,6 @@
 """``Module:Mechanics/data.json``: tables of the game's general rules.
 
-- **Drops a kill** (`DropCountRepo`): the drops one kill gives on average, by
+- **Drops a kill** (`DropCountFacts`): the drops one kill gives on average, by
   the drop's chance and the drop rate, from the game's ``DropOdds``.
 - **Giant monsters** (`GiantMonsterChanceRepo`): the chance a giant spawns, by
   the giants already spawned.
@@ -24,14 +24,14 @@ from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.misc.character_slot_repo import CharacterSlotRepo
-from idleonwikibot.repos.misc.drop_count_repo import DropCountRepo
+from idleonwikibot.repos.misc.drop_count_facts import DropCountFacts
 from idleonwikibot.repos.misc.giant_monster_chance_repo import GiantMonsterChanceRepo
 from idleonwikibot.repos.misc.talent_library_vip_repo import TalentLibraryVipRepo
 
 
 def _drops(source: Source) -> list[dict[str, Any]]:
     by_rate: dict[float, dict[str, Any]] = {}
-    for one in source.repo(DropCountRepo).as_list:
+    for one in source.repo(DropCountFacts).as_list:
         row = by_rate.setdefault(one.drop_rate, {"dropRate": one.drop_rate, "byChance": {}})
         row["byChance"][f"{one.chance:g}"] = one.expected
     return [by_rate[rate] for rate in sorted(by_rate)]

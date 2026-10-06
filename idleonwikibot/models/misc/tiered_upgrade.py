@@ -143,7 +143,7 @@ class VaultUpgrade(TieredUpgrade):
     description_2: DisplayText = at(10)
     #: The Vault Mastery upgrade (its position) whose bonus multiplies this
     #: one's; ``None`` for an upgrade no Mastery boosts. From the game's code
-    #: (``core.extract.upgrade_vault_rules``), as are the fields below.
+    #: (``facts.misc.upgrade_vault_rules``), as are the fields below.
     mastery: Count | None = None
     #: ``[per level, past level]`` pairs: the bonus gains ``per level`` more for
     #: each level past ``past level``.

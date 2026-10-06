@@ -31,7 +31,7 @@ from idleonwikibot.repos.version import Version
 
 BuildVersion = Callable[..., Version]
 
-#: Amarok's fight and kill as `core.extract.boss_rules` records them: three
+#: Amarok's fight and kill as `facts.enemy.boss_rules` records them: three
 #: difficulties, each rolling its own list and splicing the crystal.
 AMAROK_RULES = {
     "boss_rules": {

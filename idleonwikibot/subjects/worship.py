@@ -5,7 +5,7 @@
   their level-1 values, and its highest level. The game's placeholders are left
   out (the repository keys none of them).
 - **Totems** (`WorshipTotemRepo`, `MapNameRepo`): each totem's map, the Worship
-  level and charge it needs, and the soul its waves drop (`WorshipScreenRepo`:
+  level and charge it needs, and the soul its waves drop (`WorshipScreenFacts`:
   ``Soul`` and the totem's number from 1). The game names totems only in their
   pictures; the names are Data:Worship Notes'.
 - **Towers** (`ConstructionBuildingRepo`, `WorshipTowerTraitRepo`): tower ``t``
@@ -34,7 +34,7 @@ from idleonwikibot.repos.world3.construction_building_repo import ConstructionBu
 from idleonwikibot.repos.world3.worship_enemy_repo import (
     ONLY,
     WorshipEnemyRepo,
-    WorshipScreenRepo,
+    WorshipScreenFacts,
 )
 from idleonwikibot.repos.world3.worship_prayer_repo import WorshipPrayerRepo
 from idleonwikibot.repos.world3.worship_totem_repo import WorshipTotemRepo
@@ -51,7 +51,7 @@ def said(text: object) -> str:
 
 
 def _screen(source: Source) -> Any:
-    screen = source.repo(WorshipScreenRepo).get(ONLY)
+    screen = source.repo(WorshipScreenFacts).get(ONLY)
     assert screen is not None, "the worship_enemies code fact is missing: run extract --facts-only"
     return screen
 

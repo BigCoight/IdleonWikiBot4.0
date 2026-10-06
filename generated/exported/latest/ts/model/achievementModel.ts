@@ -1,6 +1,7 @@
 import { GameText } from './gameText';
 
 export interface AchievementModel {
+    index: number,
     name: GameText,
     quantity: number,
     description: GameText,

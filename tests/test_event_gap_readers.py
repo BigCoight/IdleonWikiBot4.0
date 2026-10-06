@@ -11,16 +11,16 @@ from collections.abc import Callable
 
 import pytest
 
-from idleonwikibot.core.extract.crossover_rewards import read_crossover_rewards
-from idleonwikibot.core.extract.daily_dig import read_daily_dig
-from idleonwikibot.core.extract.event_box_drop import read_event_box_drop
-from idleonwikibot.core.extract.event_minigames import read_event_screen
-from idleonwikibot.core.extract.item_uses import read_item_uses
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.repos.misc.crossover_reward_repo import CrossoverRewardRepo
-from idleonwikibot.repos.misc.daily_dig_repo import DailyDigRepo
+from idleonwikibot.facts.misc.crossover_rewards import read_crossover_rewards
+from idleonwikibot.facts.misc.daily_dig import read_daily_dig
+from idleonwikibot.facts.misc.event_box_drop import read_event_box_drop
+from idleonwikibot.facts.misc.event_minigames import read_event_screen
+from idleonwikibot.facts.misc.item_uses import read_item_uses
+from idleonwikibot.repos.misc.crossover_reward_facts import CrossoverRewardFacts
+from idleonwikibot.repos.misc.daily_dig_facts import DailyDigFacts
 from idleonwikibot.repos.misc.event_box_drop_repo import EventBoxDropRepo
-from idleonwikibot.repos.misc.event_minigame_prize_repo import EventMinigamePrizeRepo
+from idleonwikibot.repos.misc.event_minigame_prize_facts import EventMinigamePrizeFacts
 from idleonwikibot.repos.misc.item_use_outcome_repo import ItemUseOutcomeRepo
 from idleonwikibot.repos.version import Version
 
@@ -211,19 +211,19 @@ def test_the_uses_on_122_sum_to_one(v122: Version) -> None:
 
 
 def test_the_crossover_on_122_has_ten_tiers(v122: Version) -> None:
-    tiers = CrossoverRewardRepo.load(v122).as_list
+    tiers = CrossoverRewardFacts.load(v122).as_list
     assert [one.tier for one in tiers] == list(range(10))
     assert [(one.item, one.quantity, one.times) for one in tiers[5].drops] == [("PremiumGem", 50, 11)]
 
 
 def test_the_dig_on_122_has_five_kinds(v122: Version) -> None:
-    kinds = DailyDigRepo.load(v122).as_list
+    kinds = DailyDigFacts.load(v122).as_list
     assert [one.kind for one in kinds] == [0, 1, 2, 3, 4]
     assert kinds[2].raises == {"383": "EventFun[5]"}
 
 
 def test_the_1_04c_ticket_carries_its_odds_and_ribbons(extracted: Callable[..., Version]) -> None:
-    prizes = [one for one in EventMinigamePrizeRepo.load(extracted("1.04c")).as_list if one.live]
+    prizes = [one for one in EventMinigamePrizeFacts.load(extracted("1.04c")).as_list if one.live]
     assert [one.chance_shown for one in prizes] == ["2.50%", "2.65%", "5.85%", "14.30%", "34.50%", "40.20%"]
     assert [one.ribbons for one in prizes[:2]] == [[15], [13]]
     assert prizes[0].items[0].item == "EquipmentNametag31"

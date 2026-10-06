@@ -8,6 +8,7 @@ export class AchievementBase { constructor(public index: number, public data: Ac
 export const initAchievementRepo = () => {
     return [    
         new AchievementBase(0, <AchievementModel>{
+            "index": 0,
             "name": new GameText("Learn_2_Forge"),
             "quantity": 1,
             "description": new GameText("Get_the_mining_certificate_from_Glumlee."),
@@ -18,6 +19,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 0
         }),
         new AchievementBase(1, <AchievementModel>{
+            "index": 1,
             "name": new GameText("Another_Me!"),
             "quantity": 1,
             "description": new GameText("Create_a_2nd_character._Trust_me,_you_wanna_do_this_ASAP."),
@@ -28,6 +30,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 2
         }),
         new AchievementBase(2, <AchievementModel>{
+            "index": 2,
             "name": new GameText("Sleepy_Gamer"),
             "quantity": 1,
             "description": new GameText("Claim_100+_hours_of_AFK_rewards."),
@@ -38,6 +41,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 1
         }),
         new AchievementBase(3, <AchievementModel>{
+            "index": 3,
             "name": new GameText("Classy!"),
             "quantity": 1,
             "description": new GameText("Choose_one_of_the_3_starting_classes_from_Promotheus."),
@@ -48,6 +52,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 3
         }),
         new AchievementBase(4, <AchievementModel>{
+            "index": 4,
             "name": new GameText("Hitting_the_Mark"),
             "quantity": 1,
             "description": new GameText("Chop_15_yellow_sections_in_a_row_during_the_Choppin'_Minigame."),
@@ -58,6 +63,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 4
         }),
         new AchievementBase(5, <AchievementModel>{
+            "index": 5,
             "name": new GameText("Learn_2_Entertain"),
             "quantity": 1,
             "description": new GameText("Get_the_golden_jam_from_the_Picnic_Stowaway."),
@@ -68,6 +74,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 5
         }),
         new AchievementBase(6, <AchievementModel>{
+            "index": 6,
             "name": new GameText("5_'hunned_Copper"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_500_Copper_Ore_in_your_Storage_Chest."),
@@ -78,6 +85,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 6
         }),
         new AchievementBase(7, <AchievementModel>{
+            "index": 7,
             "name": new GameText("Rookie_Player"),
             "quantity": 1,
             "description": new GameText("Reach_level_20_on_any_character."),
@@ -88,6 +96,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 8
         }),
         new AchievementBase(8, <AchievementModel>{
+            "index": 8,
             "name": new GameText("1.5_Ki'log'grams"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_1500_Oak_Logs_in_your_Storage_Chest."),
@@ -98,6 +107,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 9
         }),
         new AchievementBase(9, <AchievementModel>{
+            "index": 9,
             "name": new GameText("Small_Savings"),
             "quantity": 1,
             "description": new GameText("Save_up_10000_coins."),
@@ -108,6 +118,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 10
         }),
         new AchievementBase(10, <AchievementModel>{
+            "index": 10,
             "name": new GameText("Copper_Quipment"),
             "quantity": 1,
             "description": new GameText("Equip_the_Copper_Helmet_and_Copper_Platebody"),
@@ -118,6 +129,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 11
         }),
         new AchievementBase(11, <AchievementModel>{
+            "index": 11,
             "name": new GameText("The_Sculpture_Within"),
             "quantity": 1,
             "description": new GameText("Buy_the_Sculpting_Tools_from_the_Blunder_Hills_town_shop"),
@@ -128,6 +140,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 12
         }),
         new AchievementBase(12, <AchievementModel>{
+            "index": 12,
             "name": new GameText("Card_Collector"),
             "quantity": 1,
             "description": new GameText("Collect_10_unique_cards._They_drop_randomly_from_monsters!"),
@@ -138,6 +151,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 13
         }),
         new AchievementBase(13, <AchievementModel>{
+            "index": 13,
             "name": new GameText("Do_What_You're_Told"),
             "quantity": 1,
             "description": new GameText("Complete_25_unique_quests._Unique_here_means_different,_not_interesting_btw_lol"),
@@ -148,6 +162,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 14
         }),
         new AchievementBase(14, <AchievementModel>{
+            "index": 14,
             "name": new GameText("Learn_2_Translate"),
             "quantity": 1,
             "description": new GameText("Get_the_scouting_report_from_Stiltzcho,_the_friendly_jungle_leaf"),
@@ -158,6 +173,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 15
         }),
         new AchievementBase(15, <AchievementModel>{
+            "index": 15,
             "name": new GameText("Wode_Together"),
             "quantity": 250,
             "description": new GameText("Defeat_250_Wode_Boards_with_at_least_1_other_party_member"),
@@ -168,6 +184,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 16
         }),
         new AchievementBase(16, <AchievementModel>{
+            "index": 16,
             "name": new GameText("2_Tons_of_Iron"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_2,000_Iron_Ore_in_your_Storage_Chest."),
@@ -178,6 +195,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 17
         }),
         new AchievementBase(17, <AchievementModel>{
+            "index": 17,
             "name": new GameText("Giga_Decimation"),
             "quantity": 1,
             "description": new GameText("Defeat_all_Giga_Frogs_before_any_respawn."),
@@ -188,6 +206,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 20
         }),
         new AchievementBase(18, <AchievementModel>{
+            "index": 18,
             "name": new GameText("Shut_it_Poochy"),
             "quantity": 1,
             "description": new GameText("Defeat_Amarok,_the_stone_golem_wolf_of_the_Encroaching_Forest."),
@@ -198,6 +217,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 21
         }),
         new AchievementBase(19, <AchievementModel>{
+            "index": 19,
             "name": new GameText("Average_Player"),
             "quantity": 1,
             "description": new GameText("Reach_level_40_on_any_character"),
@@ -208,6 +228,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 22
         }),
         new AchievementBase(20, <AchievementModel>{
+            "index": 20,
             "name": new GameText("Slimeicidal_Endeavor"),
             "quantity": 1,
             "description": new GameText("Defeat_25,000_slimes_in_total._This_counts_kills_from_all_your_characters!"),
@@ -218,6 +239,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 23
         }),
         new AchievementBase(21, <AchievementModel>{
+            "index": 21,
             "name": new GameText("Right_to_Bear_Iron"),
             "quantity": 1,
             "description": new GameText("Equip_an_Iron_Helmet,_Iron_Chestplate,_Iron_Pants,_and_one_Iron_Tool."),
@@ -228,6 +250,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 24
         }),
         new AchievementBase(22, <AchievementModel>{
+            "index": 22,
             "name": new GameText("5-6_Pick_up_Sticks"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_20,000_Sticks_in_your_Storage_Chest."),
@@ -238,6 +261,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 25
         }),
         new AchievementBase(23, <AchievementModel>{
+            "index": 23,
             "name": new GameText("20_Bundles_of_Jungle"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_20,000_Forest_Fibers_in_your_Storage_Chest."),
@@ -248,6 +272,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 26
         }),
         new AchievementBase(24, <AchievementModel>{
+            "index": 24,
             "name": new GameText("Colosseum_Contender"),
             "quantity": 1,
             "description": new GameText("Get_a_score_of_25,000_or_more_in_the_Dewdrop_Colosseum."),
@@ -258,6 +283,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 27
         }),
         new AchievementBase(25, <AchievementModel>{
+            "index": 25,
             "name": new GameText("Crystal_Beatdown"),
             "quantity": 1,
             "description": new GameText("Defeat_a_Crystal_monster,_who_have_a_1_in_2000_chance_of_spawning_when_a_monster_dies."),
@@ -268,6 +294,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 28
         }),
         new AchievementBase(26, <AchievementModel>{
+            "index": 26,
             "name": new GameText("Ten_Trips_of_Gold"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_30,000_Gold_Ore_in_your_Storage_Chest."),
@@ -278,6 +305,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 29
         }),
         new AchievementBase(27, <AchievementModel>{
+            "index": 27,
             "name": new GameText("Minecart_Maniac"),
             "quantity": 1,
             "description": new GameText("Slam_on_a_yellow_ore_vein_in_the_Mining_Minigame,_which_gives_3_points!"),
@@ -288,6 +316,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 30
         }),
         new AchievementBase(28, <AchievementModel>{
+            "index": 28,
             "name": new GameText("Spike_Minigame_Master"),
             "quantity": 1,
             "description": new GameText("Get_a_score_of_13_in_the_spike_minigame._Remember_to_say_'If_u_love_me_let_me_go'"),
@@ -298,6 +327,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 31
         }),
         new AchievementBase(29, <AchievementModel>{
+            "index": 29,
             "name": new GameText("Anvil_Expansion"),
             "quantity": 1,
             "description": new GameText("Craft_the_anvil_expander,_and_unlock_a_new_tab_of_item_recipes!"),
@@ -308,6 +338,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 32
         }),
         new AchievementBase(30, <AchievementModel>{
+            "index": 30,
             "name": new GameText("Steppin'_on_the_Rats"),
             "quantity": 500,
             "description": new GameText("Defeat_500_Rats_with_at_least_1_other_party_member"),
@@ -318,6 +349,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 33
         }),
         new AchievementBase(31, <AchievementModel>{
+            "index": 31,
             "name": new GameText("Tree_Top_Dropout"),
             "quantity": 1,
             "description": new GameText("Reach_the_top_of_the_Giant_Tree_in_Blunder_Hills"),
@@ -328,6 +360,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 34
         }),
         new AchievementBase(32, <AchievementModel>{
+            "index": 32,
             "name": new GameText("Naked_and_Unafraid"),
             "quantity": 1,
             "description": new GameText("Enter_the_Sewers_with_no_equipment_or_weapon,_and_defeat_a_sewer_poop._Don't_want_to_get_your_stuff_dirty!"),
@@ -338,6 +371,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 35
         }),
         new AchievementBase(33, <AchievementModel>{
+            "index": 33,
             "name": new GameText("House_Flipper"),
             "quantity": 1,
             "description": new GameText("Defeat_Baba_Yaga_in_under_25_seconds_after_they_spawn_in_the_Birch_Enclave"),
@@ -348,6 +382,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 36
         }),
         new AchievementBase(34, <AchievementModel>{
+            "index": 34,
             "name": new GameText("Platinum_200G"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_200,000_Platinum_Ore_in_your_Storage_Chest."),
@@ -358,6 +393,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 37
         }),
         new AchievementBase(35, <AchievementModel>{
+            "index": 35,
             "name": new GameText("Guild_Member"),
             "quantity": 1,
             "description": new GameText("Claim_500_GP_for_your_guild."),
@@ -368,6 +404,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 39
         }),
         new AchievementBase(36, <AchievementModel>{
+            "index": 36,
             "name": new GameText("Boss_Buster"),
             "quantity": 1,
             "description": new GameText("Defeat_both_minibosses_in_Blunder_Hills"),
@@ -378,6 +415,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 40
         }),
         new AchievementBase(37, <AchievementModel>{
+            "index": 37,
             "name": new GameText("Nutty_Crafter"),
             "quantity": 42,
             "description": new GameText("Craft_42_golden_peanuts,_whatever_those_might_be!"),
@@ -388,6 +426,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 43
         }),
         new AchievementBase(38, <AchievementModel>{
+            "index": 38,
             "name": new GameText("Minecart_Master"),
             "quantity": 1,
             "description": new GameText("Get_a_score_of_103+_in_the_Mining_Minigame,_beating_the_developers_highscore!"),
@@ -398,6 +437,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 44
         }),
         new AchievementBase(39, <AchievementModel>{
+            "index": 39,
             "name": new GameText("Choppin'_to_the_Beat"),
             "quantity": 1,
             "description": new GameText("Get_a_score_of_141+_in_the_Choppin'_Minigame,_beating_the_developers_highscore!"),
@@ -408,6 +448,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 45
         }),
         new AchievementBase(40, <AchievementModel>{
+            "index": 40,
             "name": new GameText("Decked_Out_in_Gold"),
             "quantity": 1,
             "description": new GameText("Equip_Golden_Helmet,_Chestplate,_Pants,_Shoes,_two_Golden_tools,_and_the_Defenders_Dignity_ring."),
@@ -418,6 +459,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 46
         }),
         new AchievementBase(41, <AchievementModel>{
+            "index": 41,
             "name": new GameText("Nice_Fur_Suit"),
             "quantity": 1,
             "description": new GameText("Equip_all_4_pieces_of_Amarok_armor."),
@@ -428,6 +470,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 47
         }),
         new AchievementBase(42, <AchievementModel>{
+            "index": 42,
             "name": new GameText("Half_a_Mill-log"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_500,000_Veiny_Logs_in_your_Storage_Chest."),
@@ -438,6 +481,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 48
         }),
         new AchievementBase(43, <AchievementModel>{
+            "index": 43,
             "name": new GameText("Bad_Doggy!"),
             "quantity": 1,
             "description": new GameText("Defeat_Chaotic_Amarok."),
@@ -448,6 +492,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 50
         }),
         new AchievementBase(44, <AchievementModel>{
+            "index": 44,
             "name": new GameText("Two-Time_Savior"),
             "quantity": 2,
             "description": new GameText("Equip_the_Blunder_Hero_Trophy,_while_also_having_another_in_your_inventory."),
@@ -458,6 +503,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 51
         }),
         new AchievementBase(45, <AchievementModel>{
+            "index": 45,
             "name": new GameText("Million_Null_'n_Void"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_1,000,000_Void_Ore_in_your_Storage_Chest."),
@@ -468,6 +514,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 52
         }),
         new AchievementBase(46, <AchievementModel>{
+            "index": 46,
             "name": new GameText("Lucky_7s"),
             "quantity": 1,
             "description": new GameText("SECRET_ACHIEVEMENT_------------------------_Punch_a_monster,_win_the_Jackpot!_Well,_hypothetically..."),
@@ -478,6 +525,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 54
         }),
         new AchievementBase(47, <AchievementModel>{
+            "index": 47,
             "name": new GameText("What_a_View!"),
             "quantity": 1,
             "description": new GameText("SECRET_ACHIEVEMENT_------------------------_Climb_the_2nd_tallest_tree_in_all_of_Blunder_Hills,_and_say_'Great_view,_1_star'"),
@@ -488,6 +536,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 55
         }),
         new AchievementBase(48, <AchievementModel>{
+            "index": 48,
             "name": new GameText("Cavernous_Nook"),
             "quantity": 1,
             "description": new GameText("SECRET_ACHIEVEMENT_------------------------_Find_the_SECRET_mining_area!"),
@@ -498,6 +547,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 56
         }),
         new AchievementBase(49, <AchievementModel>{
+            "index": 49,
             "name": new GameText("Seriousleaf-ast!"),
             "quantity": 1,
             "description": new GameText("SECRET_ACHIEVEMENT_------------------------_Score_a_point_in_the_Choppin'_Minigame_while_the_leaf_is_zooming_at_hyperspeed"),
@@ -508,6 +558,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 57
         }),
         new AchievementBase(50, <AchievementModel>{
+            "index": 50,
             "name": new GameText("Peanut_Pioneer"),
             "quantity": 1,
             "description": new GameText("SECRET_ACHIEVEMENT_------------------------_Talk_to_the_jungle_bush,_join_the_club..."),
@@ -518,6 +569,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 58
         }),
         new AchievementBase(51, <AchievementModel>{
+            "index": 51,
             "name": new GameText("Meel_Time!"),
             "quantity": 1,
             "description": new GameText("SECRET_ACHIEVEMENT_------------------------_Shake_it!_To_the_left,_to_the_left!_Oh_yea!!!"),
@@ -528,6 +580,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 59
         }),
         new AchievementBase(52, <AchievementModel>{
+            "index": 52,
             "name": new GameText("Pro_Gamer_Move"),
             "quantity": 1,
             "description": new GameText("SECRET_ACHIEVEMENT_------------------------_Keep_the_oil._Precious,_precious_oil..."),
@@ -538,6 +591,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 60
         }),
         new AchievementBase(53, <AchievementModel>{
+            "index": 53,
             "name": new GameText("Meet_the_Dev"),
             "quantity": 1,
             "description": new GameText("SECRET_ACHIEVEMENT_------------------------_I_heard_he's_12_feet_tall_and_can_spawn_bosses_just_by_talking..."),
@@ -548,6 +602,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 61
         }),
         new AchievementBase(54, <AchievementModel>{
+            "index": 54,
             "name": new GameText("Heyo!"),
             "quantity": 1,
             "description": new GameText("Say_'Hi'_to_250_different_people_without_closing_the_game."),
@@ -558,6 +613,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 7
         }),
         new AchievementBase(55, <AchievementModel>{
+            "index": 55,
             "name": new GameText("Anothervil_Expansion"),
             "quantity": 1,
             "description": new GameText("Craft_the_Anvil_III_expander._More_things_to_craft,_hooray!"),
@@ -568,6 +624,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 49
         }),
         new AchievementBase(56, <AchievementModel>{
+            "index": 56,
             "name": new GameText("Based_Roots"),
             "quantity": 20,
             "description": new GameText("Reach_The_Roots,_which_is_the_map_below_the_Sticks_monsters_in_the_Giant_Tree"),
@@ -578,6 +635,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 38
         }),
         new AchievementBase(57, <AchievementModel>{
+            "index": 57,
             "name": new GameText("Dungeon_Pinch"),
             "quantity": 1,
             "description": new GameText("Deal_100_or_more_damage_in_a_single_hit_in_any_party_dungeon."),
@@ -588,6 +646,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 18
         }),
         new AchievementBase(58, <AchievementModel>{
+            "index": 58,
             "name": new GameText("Big_Frog_Angry"),
             "quantity": 1,
             "description": new GameText("Defeat_Grandfrogger_on_his_1st_Difficulty."),
@@ -598,6 +657,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 19
         }),
         new AchievementBase(59, <AchievementModel>{
+            "index": 59,
             "name": new GameText("Big_Frog_Furious"),
             "quantity": 1,
             "description": new GameText("Defeat_Grandfrogger_on_his_2nd_Difficulty."),
@@ -608,6 +668,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 42
         }),
         new AchievementBase(60, <AchievementModel>{
+            "index": 60,
             "name": new GameText("Big_Frog_Big_Sad"),
             "quantity": 1,
             "description": new GameText("Defeat_Grandfrogger_on_his_3rd_Difficulty."),
@@ -618,6 +679,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 53
         }),
         new AchievementBase(61, <AchievementModel>{
+            "index": 61,
             "name": new GameText("2_minute_meal"),
             "quantity": 1,
             "description": new GameText("Spawn_Grandfrogger_within_2_minutes_of_entering_the_dungeon."),
@@ -628,6 +690,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 41
         }),
         new AchievementBase(62, <AchievementModel>{
+            "index": 62,
             "name": new GameText("Big_Frog_Big_Mad"),
             "quantity": 1,
             "description": new GameText("Defeat_Grandfrogger_on_his_4th_Difficulty,_and_avoid_becoming_one_with_the_soup..."),
@@ -638,6 +701,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 62
         }),
         new AchievementBase(63, <AchievementModel>{
+            "index": 63,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -648,6 +712,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 63
         }),
         new AchievementBase(64, <AchievementModel>{
+            "index": 64,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -658,6 +723,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 64
         }),
         new AchievementBase(65, <AchievementModel>{
+            "index": 65,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -668,6 +734,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 65
         }),
         new AchievementBase(66, <AchievementModel>{
+            "index": 66,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -678,6 +745,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 66
         }),
         new AchievementBase(67, <AchievementModel>{
+            "index": 67,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -688,6 +756,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 67
         }),
         new AchievementBase(68, <AchievementModel>{
+            "index": 68,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -698,6 +767,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 68
         }),
         new AchievementBase(69, <AchievementModel>{
+            "index": 69,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -708,6 +778,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 69
         }),
         new AchievementBase(70, <AchievementModel>{
+            "index": 70,
             "name": new GameText("Down_by_the_Desert"),
             "quantity": 1,
             "description": new GameText("Reach_world_2!"),
@@ -718,6 +789,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 70
         }),
         new AchievementBase(71, <AchievementModel>{
+            "index": 71,
             "name": new GameText("Elite_Player"),
             "quantity": 1,
             "description": new GameText("Reach_level_60_on_any_character"),
@@ -728,6 +800,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 2
         }),
         new AchievementBase(72, <AchievementModel>{
+            "index": 72,
             "name": new GameText("Retirement_Fund"),
             "quantity": 1,
             "description": new GameText("Save_up_1,000,000_coins,_also_known_as_1_Platinum_coin!"),
@@ -738,6 +811,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 3
         }),
         new AchievementBase(73, <AchievementModel>{
+            "index": 73,
             "name": new GameText("More_and_More_Me!"),
             "quantity": 1,
             "description": new GameText("Create_your_4th_character,_who_will_never_appreciate_the_struggle_your_first_3_characters_had."),
@@ -748,6 +822,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 1
         }),
         new AchievementBase(74, <AchievementModel>{
+            "index": 74,
             "name": new GameText("Golden_Fly"),
             "quantity": 1,
             "description": new GameText("Pass_through_the_small_golden_hoop_in_the_Catching_Minigame._It's_worth_3_points!"),
@@ -758,6 +833,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 4
         }),
         new AchievementBase(75, <AchievementModel>{
+            "index": 75,
             "name": new GameText("Hammer_Bub"),
             "quantity": 1,
             "description": new GameText("Level_up_the_'Hammer_Hammer'_Alchemy_bubble_to_Lv._10"),
@@ -768,6 +844,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 5
         }),
         new AchievementBase(76, <AchievementModel>{
+            "index": 76,
             "name": new GameText("Wassup_Yo!"),
             "quantity": 1,
             "description": new GameText("Say_'Hi'_to_100_unique_people_without_closing_the_game_or_changing_Servers."),
@@ -778,6 +855,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 6
         }),
         new AchievementBase(77, <AchievementModel>{
+            "index": 77,
             "name": new GameText("Gold_School"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_1500_Goldfish_in_your_Storage_Chest."),
@@ -788,6 +866,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 7
         }),
         new AchievementBase(78, <AchievementModel>{
+            "index": 78,
             "name": new GameText("Buzz_Buzz"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_2500_Flies_in_your_Storage_Chest."),
@@ -798,6 +877,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 8
         }),
         new AchievementBase(79, <AchievementModel>{
+            "index": 79,
             "name": new GameText("Careful,_it's_Sharp!"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_15_Glass_Shards_in_your_Storage_Chest."),
@@ -808,6 +888,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 9
         }),
         new AchievementBase(80, <AchievementModel>{
+            "index": 80,
             "name": new GameText("Hybernation"),
             "quantity": 1,
             "description": new GameText("Leave_one_of_your_players_AFK_for_an_entire_week,_which_is_168_hours!_Anything_more_counts_too!"),
@@ -818,6 +899,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 10
         }),
         new AchievementBase(81, <AchievementModel>{
+            "index": 81,
             "name": new GameText("Vial_Noob"),
             "quantity": 1,
             "description": new GameText("Get_3_vials_to_Lv._4,_which_are_the_green_ones"),
@@ -828,6 +910,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 11
         }),
         new AchievementBase(82, <AchievementModel>{
+            "index": 82,
             "name": new GameText("Specializational!"),
             "quantity": 2,
             "description": new GameText("Choose_a_subclass_for_two_of_your_characters."),
@@ -838,6 +921,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 12
         }),
         new AchievementBase(83, <AchievementModel>{
+            "index": 83,
             "name": new GameText("Obols_Oh_Boy!"),
             "quantity": 1,
             "description": new GameText("Have_10_Silver_Obols_equipped_at_once._The_Family_tab_counts_here!"),
@@ -848,6 +932,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 13
         }),
         new AchievementBase(84, <AchievementModel>{
+            "index": 84,
             "name": new GameText("Well_Learned"),
             "quantity": 1,
             "description": new GameText("Get_a_lv_92_or_higher_Star_Book_from_Alchemy!_The_1st_one,_specifically."),
@@ -858,6 +943,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 14
         }),
         new AchievementBase(85, <AchievementModel>{
+            "index": 85,
             "name": new GameText("B-o-B_to_Help"),
             "quantity": 1,
             "description": new GameText("Complete_75_unique_quests_on_a_single_character._I'm_not_sure_what_B-o-B_stands_for_either..."),
@@ -868,6 +954,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 17
         }),
         new AchievementBase(86, <AchievementModel>{
+            "index": 86,
             "name": new GameText("Card_Enthusiast"),
             "quantity": 1,
             "description": new GameText("Collect_30_unique_cards._If_u_wanna_trade,_I_got_some_spare_Amarok_cards!"),
@@ -878,6 +965,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 18
         }),
         new AchievementBase(87, <AchievementModel>{
+            "index": 87,
             "name": new GameText("Efaunt_Trumped"),
             "quantity": 1,
             "description": new GameText("Defeat_Efaunt,_the_Mummified_Elephant_God._He_will_remember_you_doing_this."),
@@ -888,6 +976,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 19
         }),
         new AchievementBase(88, <AchievementModel>{
+            "index": 88,
             "name": new GameText("Fishing_Finesse"),
             "quantity": 1,
             "description": new GameText("Get_a_score_of_67+_in_the_Fishing_Minigame,_beating_the_developers_highscore!"),
@@ -898,6 +987,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 20
         }),
         new AchievementBase(89, <AchievementModel>{
+            "index": 89,
             "name": new GameText("Catching_Coronation"),
             "quantity": 1,
             "description": new GameText("Get_a_score_of_128+_in_the_Catching_Minigame,_beating_the_developers_highscore!"),
@@ -908,6 +998,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 21
         }),
         new AchievementBase(90, <AchievementModel>{
+            "index": 90,
             "name": new GameText("Crystal_Superslam"),
             "quantity": 1,
             "description": new GameText("Defeat_100_Crystal_Mobs._This_could_go_a_couple_rounds..."),
@@ -918,6 +1009,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 22
         }),
         new AchievementBase(91, <AchievementModel>{
+            "index": 91,
             "name": new GameText("Slumbering_Gamer"),
             "quantity": 1,
             "description": new GameText("Claim_2000+_hours_of_AFK_progress_across_all_characters._So_lazy!"),
@@ -928,6 +1020,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 23
         }),
         new AchievementBase(92, <AchievementModel>{
+            "index": 92,
             "name": new GameText("My_First_Trophy!"),
             "quantity": 1,
             "description": new GameText("Equip_any_trophy,_other_than_the_limited_edition_ones_which_don't_count_lol."),
@@ -938,6 +1031,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 24
         }),
         new AchievementBase(93, <AchievementModel>{
+            "index": 93,
             "name": new GameText("A_Fish_Too_Far"),
             "quantity": 1000,
             "description": new GameText("Catch_a_total_of_1000_fish_across_all_Fishing_Minigame_plays."),
@@ -948,6 +1042,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 25
         }),
         new AchievementBase(94, <AchievementModel>{
+            "index": 94,
             "name": new GameText("Rat-a-tat-tat"),
             "quantity": 1,
             "description": new GameText("Level_up_the_'FMJ'_Alchemy_bubble_to_Lv._30"),
@@ -958,6 +1053,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 26
         }),
         new AchievementBase(95, <AchievementModel>{
+            "index": 95,
             "name": new GameText("Pillars_of_Sand"),
             "quantity": 1,
             "description": new GameText("Defeat_250,000_Sandy_Pots_combined_across_all_characters._Forget_the_Pillars_of_Salt_though."),
@@ -968,6 +1064,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 27
         }),
         new AchievementBase(96, <AchievementModel>{
+            "index": 96,
             "name": new GameText("Vial_Connoisseur"),
             "quantity": 1,
             "description": new GameText("Get_6_vials_to_Lv._7,_which_are_the_pink_ones"),
@@ -978,6 +1075,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 28
         }),
         new AchievementBase(97, <AchievementModel>{
+            "index": 97,
             "name": new GameText("Coarse_Cards"),
             "quantity": 1,
             "description": new GameText("Level_up_cards_for_Mafioso,_Sandcastle,_Pincermin,_and_Mashed_Potato,_all_up_to_1_star."),
@@ -988,6 +1086,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 29
         }),
         new AchievementBase(98, <AchievementModel>{
+            "index": 98,
             "name": new GameText("Trial_by_Time"),
             "quantity": 1,
             "description": new GameText("Run_from_Town_to_Efaunt's_Tomb_in_under_2_minutes._No_teleporting_using_the_World_Map."),
@@ -998,6 +1097,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 30
         }),
         new AchievementBase(99, <AchievementModel>{
+            "index": 99,
             "name": new GameText("Golden_Obolden!"),
             "quantity": 1,
             "description": new GameText("Have_15_Golden_Obols_equipped_at_once._The_Family_tab_counts_here!"),
@@ -1008,6 +1108,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 31
         }),
         new AchievementBase(100, <AchievementModel>{
+            "index": 100,
             "name": new GameText("Monocle_No_More"),
             "quantity": 1,
             "description": new GameText("Defeat_160_Sand_Giants_within_10_minutes_of_entering_the_map._Auto_must_be_off."),
@@ -1018,6 +1119,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 32
         }),
         new AchievementBase(101, <AchievementModel>{
+            "index": 101,
             "name": new GameText("Jellyfish_Jelly"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_6000_Jellyfish_in_your_Storage_Chest._I_heard_their_Jelly_goes_good_with_burgers_btw."),
@@ -1028,6 +1130,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 33
         }),
         new AchievementBase(102, <AchievementModel>{
+            "index": 102,
             "name": new GameText("Super_Cereal"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_50,000_Sentient_Cereal_in_your_Storage_Chest."),
@@ -1038,6 +1141,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 34
         }),
         new AchievementBase(103, <AchievementModel>{
+            "index": 103,
             "name": new GameText("Sweet_Victory"),
             "quantity": 1,
             "description": new GameText("Get_a_Score_of_200,000_or_more_in_the_Sandstone_Colosseum"),
@@ -1048,6 +1152,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 35
         }),
         new AchievementBase(104, <AchievementModel>{
+            "index": 104,
             "name": new GameText("Ink_Blot"),
             "quantity": 101,
             "description": new GameText("Use_101_silver_pens_in_the_Post_Office"),
@@ -1058,6 +1163,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 36
         }),
         new AchievementBase(105, <AchievementModel>{
+            "index": 105,
             "name": new GameText("Demon_Demolisher"),
             "quantity": 1,
             "description": new GameText("Defeat_the_big_hourglass_and_the_toilet_paper_guy!"),
@@ -1068,6 +1174,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 37
         }),
         new AchievementBase(106, <AchievementModel>{
+            "index": 106,
             "name": new GameText("Dumbo_Destroyer"),
             "quantity": 1,
             "description": new GameText("Defeat_Chaotic_Efaunt._Look_out_for_the_kick,_kapow!"),
@@ -1078,6 +1185,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 41
         }),
         new AchievementBase(107, <AchievementModel>{
+            "index": 107,
             "name": new GameText("Threadin'_the_Needle"),
             "quantity": 1,
             "description": new GameText("Pass_through_the_teenie_tiny_Lava_hoop_in_the_Catching_Minigame._It_only_appears_if_you_go_through_25_hoops_in_a_row!"),
@@ -1088,6 +1196,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 42
         }),
         new AchievementBase(108, <AchievementModel>{
+            "index": 108,
             "name": new GameText("S-M-R-T"),
             "quantity": 1,
             "description": new GameText("Level_up_the_'Smarty_Boi'_Alchemy_bubble_to_Lv._50"),
@@ -1098,6 +1207,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 43
         }),
         new AchievementBase(109, <AchievementModel>{
+            "index": 109,
             "name": new GameText("Two_Desserts!"),
             "quantity": 2,
             "description": new GameText("Have_the_YumYum_Sheriff_trophy_equipped,_while_also_having_another_in_your_inventory."),
@@ -1108,6 +1218,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 44
         }),
         new AchievementBase(110, <AchievementModel>{
+            "index": 110,
             "name": new GameText("Nuget_Nightmare"),
             "quantity": 1,
             "description": new GameText("Kill_Crabbycakes_manually,_without_Auto_on,_until_one_drops_a_Nuget_Cake._Good_luck..."),
@@ -1118,6 +1229,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 45
         }),
         new AchievementBase(111, <AchievementModel>{
+            "index": 111,
             "name": new GameText("Bigtime_Bloacher"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_100,000_Bloaches_in_your_Storage_Chest."),
@@ -1128,6 +1240,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 46
         }),
         new AchievementBase(112, <AchievementModel>{
+            "index": 112,
             "name": new GameText("Vial_Junkee"),
             "quantity": 1,
             "description": new GameText("Get_10_vials_to_Lv._9,_which_are_the_hyperlight_Orange_ones._Stop_focusing_so_much_on_vials,_it's_not_healthy!"),
@@ -1138,6 +1251,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 47
         }),
         new AchievementBase(113, <AchievementModel>{
+            "index": 113,
             "name": new GameText("Fruit_Salad"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_1,000,000_Fruit_Flies_in_your_Storage_Chest."),
@@ -1148,6 +1262,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 48
         }),
         new AchievementBase(114, <AchievementModel>{
+            "index": 114,
             "name": new GameText("Your_Skin,_My_Skin"),
             "quantity": 1,
             "description": new GameText("Wear_the_Efaunt_helmet,_Ribcage,_Hipillium,_and_Ankles._Also_have_1_Efaunt_Obol_equipped."),
@@ -1158,6 +1273,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 49
         }),
         new AchievementBase(115, <AchievementModel>{
+            "index": 115,
             "name": new GameText("WAAAAAAAHH!"),
             "quantity": 1,
             "description": new GameText("SECRET_ACHIEVEMENT_------------------------_Complete_all_available_Treasure_Hunts!_You_can_find_them_on_Youtube,_just_search_for_it!"),
@@ -1168,6 +1284,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 51
         }),
         new AchievementBase(116, <AchievementModel>{
+            "index": 116,
             "name": new GameText("Bobjoepicklejar"),
             "quantity": 1,
             "description": new GameText("SECRET_ACHIEVEMENT_------------------------_Pickles_belong_in_containers,_after_all!"),
@@ -1178,6 +1295,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 52
         }),
         new AchievementBase(117, <AchievementModel>{
+            "index": 117,
             "name": new GameText("Fish_Aint_Biting"),
             "quantity": 1,
             "description": new GameText("SECRET_ACHIEVEMENT_------------------------_I'm_tellin'_ya,_the_fish_ain't_bitin'_today_gosh_darn_it!"),
@@ -1188,6 +1306,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 53
         }),
         new AchievementBase(118, <AchievementModel>{
+            "index": 118,
             "name": new GameText("Skill_Master"),
             "quantity": 1,
             "description": new GameText("SECRET_ACHIEVEMENT_------------------------_Goldric's_bag_of_peanuts_may_be_nearly_empty,_but_even_just_one_peanut_is_enough_for_some..."),
@@ -1198,6 +1317,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 54
         }),
         new AchievementBase(119, <AchievementModel>{
+            "index": 119,
             "name": new GameText("Tomb_Raider"),
             "quantity": 1,
             "description": new GameText("Defeat_Snakenhotep_on_his_1st_Difficulty."),
@@ -1208,6 +1328,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 15
         }),
         new AchievementBase(120, <AchievementModel>{
+            "index": 120,
             "name": new GameText("Tomb_Defiler"),
             "quantity": 1,
             "description": new GameText("Defeat_Snakenhotep_on_his_2nd_Difficulty."),
@@ -1218,6 +1339,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 38
         }),
         new AchievementBase(121, <AchievementModel>{
+            "index": 121,
             "name": new GameText("Tomb_Completionist"),
             "quantity": 1,
             "description": new GameText("Defeat_Snakenhotep_on_his_3rd_Difficulty."),
@@ -1228,6 +1350,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 50
         }),
         new AchievementBase(122, <AchievementModel>{
+            "index": 122,
             "name": new GameText("Wazzzzam!"),
             "quantity": 125,
             "description": new GameText("Wazam_125_rooms_in_Snakenhotep's_Dungeon_by_performing_exceptionally_well_in_a_room."),
@@ -1238,6 +1361,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 40
         }),
         new AchievementBase(123, <AchievementModel>{
+            "index": 123,
             "name": new GameText("Just_Passing_By"),
             "quantity": 30,
             "description": new GameText("Pass_30_rooms_in_Snakenhotep's_Dungeon_by_doing_the_thingy_the_room_says_to_do."),
@@ -1248,6 +1372,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 16
         }),
         new AchievementBase(124, <AchievementModel>{
+            "index": 124,
             "name": new GameText("Dungeon_Slap"),
             "quantity": 1,
             "description": new GameText("Deal_1000_or_more_damage_in_a_single_hit_within_any_Dungeon."),
@@ -1258,6 +1383,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 39
         }),
         new AchievementBase(125, <AchievementModel>{
+            "index": 125,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -1268,6 +1394,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 55
         }),
         new AchievementBase(126, <AchievementModel>{
+            "index": 126,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -1278,6 +1405,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 56
         }),
         new AchievementBase(127, <AchievementModel>{
+            "index": 127,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -1288,6 +1416,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 57
         }),
         new AchievementBase(128, <AchievementModel>{
+            "index": 128,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -1298,6 +1427,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 58
         }),
         new AchievementBase(129, <AchievementModel>{
+            "index": 129,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -1308,6 +1438,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 59
         }),
         new AchievementBase(130, <AchievementModel>{
+            "index": 130,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -1318,6 +1449,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 60
         }),
         new AchievementBase(131, <AchievementModel>{
+            "index": 131,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -1328,6 +1460,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 61
         }),
         new AchievementBase(132, <AchievementModel>{
+            "index": 132,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -1338,6 +1471,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 62
         }),
         new AchievementBase(133, <AchievementModel>{
+            "index": 133,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -1348,6 +1482,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 63
         }),
         new AchievementBase(134, <AchievementModel>{
+            "index": 134,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -1358,6 +1493,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 64
         }),
         new AchievementBase(135, <AchievementModel>{
+            "index": 135,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -1368,6 +1504,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 65
         }),
         new AchievementBase(136, <AchievementModel>{
+            "index": 136,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -1378,6 +1515,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 66
         }),
         new AchievementBase(137, <AchievementModel>{
+            "index": 137,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -1388,6 +1526,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 67
         }),
         new AchievementBase(138, <AchievementModel>{
+            "index": 138,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -1398,6 +1537,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 68
         }),
         new AchievementBase(139, <AchievementModel>{
+            "index": 139,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -1408,6 +1548,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 69
         }),
         new AchievementBase(140, <AchievementModel>{
+            "index": 140,
             "name": new GameText("Snowy_Wonderland"),
             "quantity": 1,
             "description": new GameText("Reach_World_3,_the_coolest_world_in_the_game!"),
@@ -1418,6 +1559,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 70
         }),
         new AchievementBase(141, <AchievementModel>{
+            "index": 141,
             "name": new GameText("Veteran_Gamer"),
             "quantity": 1,
             "description": new GameText("Reach_level_80_on_any_character._I'm_glad_you're_enjoying_the_game,_hope_you_get_to_Lv._100!"),
@@ -1428,6 +1570,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 2
         }),
         new AchievementBase(142, <AchievementModel>{
+            "index": 142,
             "name": new GameText("A_Family_of_Me!"),
             "quantity": 1,
             "description": new GameText("Create_your_8th_character,_who_will_never_get_the_love_you_gave_to_your_earlier_characters_when_making_new_ones_was_still_special."),
@@ -1438,6 +1581,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 5
         }),
         new AchievementBase(143, <AchievementModel>{
+            "index": 143,
             "name": new GameText("Croakin'_Froge"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_250_Doge_-I_mean_froge-_critters_in_your_Storage_Chest."),
@@ -1448,6 +1592,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 4
         }),
         new AchievementBase(144, <AchievementModel>{
+            "index": 144,
             "name": new GameText("Sad_Souls"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_1,000_Forest_Souls_in_your_Storage_Chest."),
@@ -1458,6 +1603,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 1
         }),
         new AchievementBase(145, <AchievementModel>{
+            "index": 145,
             "name": new GameText("Checkout_Takeout"),
             "quantity": 1000,
             "description": new GameText("Checkout_a_total_of_1000_talent_books_from_the_Talent_Book_Library"),
@@ -1468,6 +1614,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 3
         }),
         new AchievementBase(146, <AchievementModel>{
+            "index": 146,
             "name": new GameText("Yawning_Cogs"),
             "quantity": 1,
             "description": new GameText("Have_4_unclaimed_Yellow_Cogs_during_any_single_moment_in_time,_apart_from_March_16,_2022_at_3.07pm"),
@@ -1478,6 +1625,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 6
         }),
         new AchievementBase(147, <AchievementModel>{
+            "index": 147,
             "name": new GameText("Blunder_Skull"),
             "quantity": 1,
             "description": new GameText("Get_a_Copper_Skull_or_higher_on_every_Blunder_Hills_monster_in_the_Deathnote."),
@@ -1488,6 +1636,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 7
         }),
         new AchievementBase(148, <AchievementModel>{
+            "index": 148,
             "name": new GameText("Too_Cute_To_Live"),
             "quantity": 1,
             "description": new GameText("You're_gonna_kill_all_them_lil'_poofs?_You_monster..._well,_at_least_make_it_quick,_like_20s_or_less_after_entering_the_map."),
@@ -1498,6 +1647,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 8
         }),
         new AchievementBase(149, <AchievementModel>{
+            "index": 149,
             "name": new GameText("Big_Mobs_Eek"),
             "quantity": 5,
             "description": new GameText("Defeat_5_Giant_Monsters._Giants_only_spawn_IF_you_equip_the_Titan_Tachion_prayer,_unlocked_by_beating_wave_10_of_Waka_Tower_Defence_(world_2)"),
@@ -1508,6 +1658,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 9
         }),
         new AchievementBase(150, <AchievementModel>{
+            "index": 150,
             "name": new GameText("Powdered_Neutronium"),
             "quantity": 1,
             "description": new GameText("Rank_up_the_Explosive_Combustion_refinery_chamber_to_Rank_2."),
@@ -1518,6 +1669,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 10
         }),
         new AchievementBase(151, <AchievementModel>{
+            "index": 151,
             "name": new GameText("Soulslike"),
             "quantity": 1,
             "description": new GameText("Have_4_Prayers_in_your_Prayer_Rock_thingy._You_get_Prayers_by_placing_these_wizard_dudes_into_towers_and_stuff_and_kickin'_butt!"),
@@ -1528,6 +1680,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 11
         }),
         new AchievementBase(152, <AchievementModel>{
+            "index": 152,
             "name": new GameText("Good_Times_Roll"),
             "quantity": 1,
             "description": new GameText("Beat_wave_50_in_Glublin_Gorefest_using_ONLY_Boulder_Roller_wizards._No_freeze,_no_confetti,_just_boulder."),
@@ -1538,6 +1691,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 12
         }),
         new AchievementBase(153, <AchievementModel>{
+            "index": 153,
             "name": new GameText("Cog_in_the_System"),
             "quantity": 1,
             "description": new GameText("Have_20_Grey_Cogs_placed_on_the_board_at_once._Not_sure_why_this_is_an_achievement,_cogs_are_boring."),
@@ -1548,6 +1702,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 13
         }),
         new AchievementBase(154, <AchievementModel>{
+            "index": 154,
             "name": new GameText("I_Create..."),
             "quantity": 1,
             "description": new GameText("Upgrade_buildings_in_construction_a_total_of_50_times._Any_buildings,_utilities,_wizards,_shrines,_they_all_count!"),
@@ -1558,6 +1713,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 14
         }),
         new AchievementBase(155, <AchievementModel>{
+            "index": 155,
             "name": new GameText("I_Sawed..."),
             "quantity": 1,
             "description": new GameText("Upgrade_buildings_in_construction_a_total_of_250_times."),
@@ -1568,6 +1724,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 16
         }),
         new AchievementBase(156, <AchievementModel>{
+            "index": 156,
             "name": new GameText("Hairy_Ice_Comb"),
             "quantity": 3000,
             "description": new GameText("Manually_loot_1000_floof_poofs,_then_1000_melty_cubes,_then_1000_moustache_combs._So_3000_in_total!"),
@@ -1578,6 +1735,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 17
         }),
         new AchievementBase(157, <AchievementModel>{
+            "index": 157,
             "name": new GameText("Giant_Slayer"),
             "quantity": 25,
             "description": new GameText("Defeat_5_Giant_Mobs_of_each_type;_Bloque,_Mamooth,_Snowman,_Penguin,_then_Thermister,_IN_THAT_ORDER._So_25_in_total!."),
@@ -1588,6 +1746,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 18
         }),
         new AchievementBase(158, <AchievementModel>{
+            "index": 158,
             "name": new GameText("Saharan_Skull"),
             "quantity": 1,
             "description": new GameText("Get_a_Golden_Skull_or_higher_on_every_YumYum_Desert_monster_in_the_Deathnote."),
@@ -1598,6 +1757,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 19
         }),
         new AchievementBase(159, <AchievementModel>{
+            "index": 159,
             "name": new GameText("Fat_Souls"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_10,000_Dune_Souls_in_your_Storage_Chest."),
@@ -1608,6 +1768,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 20
         }),
         new AchievementBase(160, <AchievementModel>{
+            "index": 160,
             "name": new GameText("Borrowed_Pens"),
             "quantity": 1,
             "description": new GameText("Remember_all_those_pens_you_lent_out_in_school_and_never_got_back?_You've_got_13_seconds_to_vent_your_anger_on_every_penguin_mob!"),
@@ -1618,6 +1779,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 21
         }),
         new AchievementBase(161, <AchievementModel>{
+            "index": 161,
             "name": new GameText("Large_Fortune"),
             "quantity": 1,
             "description": new GameText("Save_up_100,000,000_coins._But_remember,_as_far_as_the_idleon_government_knows,_none_of_those_coins_came_from_a_taxable_income_wink_wink."),
@@ -1628,6 +1790,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 22
         }),
         new AchievementBase(162, <AchievementModel>{
+            "index": 162,
             "name": new GameText("Sqeakin'_Mousey"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_60,000_Mouseys_in_your_Storage_Chest._Imagine_the_noise_in_that_chest_of_yours..._or_even_the_smell,_ugh."),
@@ -1638,6 +1801,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 23
         }),
         new AchievementBase(163, <AchievementModel>{
+            "index": 163,
             "name": new GameText("Geared_for_Success"),
             "quantity": 1,
             "description": new GameText("Have_40_Yellow_Cogs_placed_on_the_board_at_once._Alright_now_I_see_how_this_is_achievement_worthy,_cogs_are_kinda_neat."),
@@ -1648,6 +1812,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 24
         }),
         new AchievementBase(164, <AchievementModel>{
+            "index": 164,
             "name": new GameText("Guild_Higher-Up"),
             "quantity": 1,
             "description": new GameText("Contribute_3,000_GP_to_your_guild,_putting_you_above_the_other_guild_members_who_only_have_the_500_GP_Achievment!"),
@@ -1658,6 +1823,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 25
         }),
         new AchievementBase(165, <AchievementModel>{
+            "index": 165,
             "name": new GameText("Legendary_Gamer"),
             "quantity": 1,
             "description": new GameText("Reach_level_100_on_any_character!_Just_4_more_digits_and_you'd_have_a_phone_number!"),
@@ -1668,6 +1834,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 26
         }),
         new AchievementBase(166, <AchievementModel>{
+            "index": 166,
             "name": new GameText("Entangled_Compounds"),
             "quantity": 1,
             "description": new GameText("Rank_up_the_Spontaneous_Combustion_refinery_chamber_to_Rank_3."),
@@ -1678,6 +1845,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 27
         }),
         new AchievementBase(167, <AchievementModel>{
+            "index": 167,
             "name": new GameText("There_Can_Be_Only_1"),
             "quantity": 1,
             "description": new GameText("Beat_wave_50_of_Wakawaka_War_without_using_more_than_1_of_any_specific_tower._Can't_have_2_pulsers,_or_2_frozones!"),
@@ -1688,6 +1856,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 28
         }),
         new AchievementBase(168, <AchievementModel>{
+            "index": 168,
             "name": new GameText("Blurple_Skull"),
             "quantity": 1,
             "description": new GameText("Get_a_Dementia_Skull_or_higher_on_every_Frostbite_Tundra_monster_in_the_Deathnote."),
@@ -1698,6 +1867,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 30
         }),
         new AchievementBase(169, <AchievementModel>{
+            "index": 169,
             "name": new GameText("Souped_Up_Salts"),
             "quantity": 1,
             "description": new GameText("Rank_up_the_Redox_Combustion_refinery_chamber_to_Rank_10."),
@@ -1708,6 +1878,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 31
         }),
         new AchievementBase(170, <AchievementModel>{
+            "index": 170,
             "name": new GameText("I_Constructed!"),
             "quantity": 1,
             "description": new GameText("Upgrade_buildings_in_construction_a_total_of_900_times."),
@@ -1718,6 +1889,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 32
         }),
         new AchievementBase(171, <AchievementModel>{
+            "index": 171,
             "name": new GameText("Cogs_Be_Waitin'"),
             "quantity": 1,
             "description": new GameText("Have_16_unclaimed_Grey_Cogs_at_once._Jeez,_I'm_glad_anthropomorphic_cogs_aren't_real."),
@@ -1728,6 +1900,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 33
         }),
         new AchievementBase(172, <AchievementModel>{
+            "index": 172,
             "name": new GameText("Simpin'_for_NPC's"),
             "quantity": 1,
             "description": new GameText("Complete_150_unique_quests_on_a_single_character._Apparently_people_find_'simp'_offensive,_and_I'm_kinda_offended_by_that..."),
@@ -1738,6 +1911,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 35
         }),
         new AchievementBase(173, <AchievementModel>{
+            "index": 173,
             "name": new GameText("Top_Cogs"),
             "quantity": 1,
             "description": new GameText("78_Cogs._All_purple_cogs._Did_I_say_cogs_are_great?_I_think_cogs_are_great._Cog_cog_cog!"),
@@ -1748,6 +1922,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 36
         }),
         new AchievementBase(174, <AchievementModel>{
+            "index": 174,
             "name": new GameText("Card_Dude"),
             "quantity": 1,
             "description": new GameText("Collect_120_unique_cards._Not_sure_why_something_as_mundane_as_'dude'_is_the_descriptor_here,_don't_read_too_much_into_it."),
@@ -1758,6 +1933,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 37
         }),
         new AchievementBase(175, <AchievementModel>{
+            "index": 175,
             "name": new GameText("Crystal_Champ"),
             "quantity": 1,
             "description": new GameText("Defeat_2000_crystal_mobs._You_must've_watched_a_whole_lotta_Dev_Streams_to_get_this!"),
@@ -1768,6 +1944,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 38
         }),
         new AchievementBase(176, <AchievementModel>{
+            "index": 176,
             "name": new GameText("Smirky_Souls"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_250,000_Rooted_Souls_in_your_Storage_Chest."),
@@ -1778,6 +1955,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 39
         }),
         new AchievementBase(177, <AchievementModel>{
+            "index": 177,
             "name": new GameText("Comatosed_Gamer"),
             "quantity": 1,
             "description": new GameText("Claim_30,000+_Hrs_of_AFK_gains._Thats_two_years,_woah!"),
@@ -1788,6 +1966,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 40
         }),
         new AchievementBase(178, <AchievementModel>{
+            "index": 178,
             "name": new GameText("Knock_on_Wood"),
             "quantity": 1,
             "description": new GameText("Beat_wave_50_of_Acorn_Assault_with_just_4_towers_active._Place_down_a_5th_tower_at_any_time,_and_it_wont_count!"),
@@ -1798,6 +1977,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 41
         }),
         new AchievementBase(179, <AchievementModel>{
+            "index": 179,
             "name": new GameText("The_Goose_is_Loose"),
             "quantity": 1,
             "description": new GameText("Have_a_HONK_of_exactly_1,000,000_Honkers_in_your_HONK_Chest._HONKHONKHONK_HOOOONK!!!"),
@@ -1808,6 +1988,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 42
         }),
         new AchievementBase(180, <AchievementModel>{
+            "index": 180,
             "name": new GameText("Sepia_Vision"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_500_Black_Lenses_in_your_Storage_Chest._Better_complete_this_before_I_make_it_1,000!"),
@@ -1818,6 +1999,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 43
         }),
         new AchievementBase(181, <AchievementModel>{
+            "index": 181,
             "name": new GameText("Rattle_them_Bones"),
             "quantity": 1,
             "description": new GameText("Defeat_every_Bloodbone_in_just_12_seconds_after_entering_the_map._Wow,_wild."),
@@ -1828,6 +2010,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 45
         }),
         new AchievementBase(182, <AchievementModel>{
+            "index": 182,
             "name": new GameText("A_Most_Nice_Sale"),
             "quantity": 1,
             "description": new GameText("SECRET_ACHIEVEMENT_------------------------_You_SOLD_gems_to_the_World_3_town_store...?_All_at_once?_How_many...?_Nice."),
@@ -1838,6 +2021,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 48
         }),
         new AchievementBase(183, <AchievementModel>{
+            "index": 183,
             "name": new GameText("Cool_Score!"),
             "quantity": 1,
             "description": new GameText("Get_a_Score_of_2,500,000_or_more_in_the_Chillsnap_Colosseum"),
@@ -1848,6 +2032,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 34
         }),
         new AchievementBase(184, <AchievementModel>{
+            "index": 184,
             "name": new GameText("Dungeon_Wallop"),
             "quantity": 1,
             "description": new GameText("Deal_25000_or_more_damage_in_a_single_hit_within_any_Dungeon."),
@@ -1858,6 +2043,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 47
         }),
         new AchievementBase(185, <AchievementModel>{
+            "index": 185,
             "name": new GameText("Boss_Defeated"),
             "quantity": 1,
             "description": new GameText("Defeat_Glaciaxus_on_its_1st_difficulty"),
@@ -1868,6 +2054,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 15
         }),
         new AchievementBase(186, <AchievementModel>{
+            "index": 186,
             "name": new GameText("Manager_Defeated"),
             "quantity": 1,
             "description": new GameText("Defeat_Glaciaxus_on_its_2nd_difficulty"),
@@ -1878,6 +2065,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 29
         }),
         new AchievementBase(187, <AchievementModel>{
+            "index": 187,
             "name": new GameText("Kingpin_Defeated"),
             "quantity": 1,
             "description": new GameText("Defeat_Glaciaxus_on_its_3rd_difficulty"),
@@ -1888,6 +2076,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 46
         }),
         new AchievementBase(188, <AchievementModel>{
+            "index": 188,
             "name": new GameText("Capitalist_Win"),
             "quantity": 1000,
             "description": new GameText("Complete_1000_jobs_within_the_Glacial_Basement_dungeon."),
@@ -1898,6 +2087,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 44
         }),
         new AchievementBase(189, <AchievementModel>{
+            "index": 189,
             "name": new GameText("Equinox_Visitor"),
             "quantity": 1,
             "description": new GameText("Find_the_Equinox_Mirror_drop_from_Bloodbones,_a_1_in_1000_drop,_and_use_it_to_visit_the_Equinox_Valley."),
@@ -1908,6 +2098,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 49
         }),
         new AchievementBase(190, <AchievementModel>{
+            "index": 190,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -1918,6 +2109,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 50
         }),
         new AchievementBase(191, <AchievementModel>{
+            "index": 191,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -1928,6 +2120,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 51
         }),
         new AchievementBase(192, <AchievementModel>{
+            "index": 192,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -1938,6 +2131,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 52
         }),
         new AchievementBase(193, <AchievementModel>{
+            "index": 193,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -1948,6 +2142,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 53
         }),
         new AchievementBase(194, <AchievementModel>{
+            "index": 194,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -1958,6 +2153,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 54
         }),
         new AchievementBase(195, <AchievementModel>{
+            "index": 195,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -1968,6 +2164,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 55
         }),
         new AchievementBase(196, <AchievementModel>{
+            "index": 196,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -1978,6 +2175,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 56
         }),
         new AchievementBase(197, <AchievementModel>{
+            "index": 197,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -1988,6 +2186,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 57
         }),
         new AchievementBase(198, <AchievementModel>{
+            "index": 198,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -1998,6 +2197,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 58
         }),
         new AchievementBase(199, <AchievementModel>{
+            "index": 199,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2008,6 +2208,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 59
         }),
         new AchievementBase(200, <AchievementModel>{
+            "index": 200,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2018,6 +2219,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 60
         }),
         new AchievementBase(201, <AchievementModel>{
+            "index": 201,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2028,6 +2230,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 61
         }),
         new AchievementBase(202, <AchievementModel>{
+            "index": 202,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2038,6 +2241,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 62
         }),
         new AchievementBase(203, <AchievementModel>{
+            "index": 203,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2048,6 +2252,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 63
         }),
         new AchievementBase(204, <AchievementModel>{
+            "index": 204,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2058,6 +2263,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 64
         }),
         new AchievementBase(205, <AchievementModel>{
+            "index": 205,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2068,6 +2274,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 65
         }),
         new AchievementBase(206, <AchievementModel>{
+            "index": 206,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2078,6 +2285,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 66
         }),
         new AchievementBase(207, <AchievementModel>{
+            "index": 207,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2088,6 +2296,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 67
         }),
         new AchievementBase(208, <AchievementModel>{
+            "index": 208,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2098,6 +2307,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 68
         }),
         new AchievementBase(209, <AchievementModel>{
+            "index": 209,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2108,6 +2318,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 69
         }),
         new AchievementBase(210, <AchievementModel>{
+            "index": 210,
             "name": new GameText("Milky_Wayfarer"),
             "quantity": 1,
             "description": new GameText("Reach_World_4,_the_purple_one_with_outer_space_stuff!"),
@@ -2118,6 +2329,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 70
         }),
         new AchievementBase(211, <AchievementModel>{
+            "index": 211,
             "name": new GameText("Channel_Surfing"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_75,000_TV_remotes_in_your_Storage_Chest."),
@@ -2128,6 +2340,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 1
         }),
         new AchievementBase(212, <AchievementModel>{
+            "index": 212,
             "name": new GameText("Bottle_Capital"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_800,000_Bottle_Caps_in_your_Storage_Chest."),
@@ -2138,6 +2351,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 8
         }),
         new AchievementBase(213, <AchievementModel>{
+            "index": 213,
             "name": new GameText("Too_Many_Tentacles"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_10,000,000_Wriggly_Balls_in_your_Storage_Chest._Green_Stack_bro!"),
@@ -2148,6 +2362,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 20
         }),
         new AchievementBase(214, <AchievementModel>{
+            "index": 214,
             "name": new GameText("Mythical_Gamer"),
             "quantity": 1,
             "description": new GameText("Reach_level_125_on_any_character!_This_used_to_be_a_HUGE_deal,_now_it's_just_a_big_deal."),
@@ -2158,6 +2373,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 10
         }),
         new AchievementBase(215, <AchievementModel>{
+            "index": 215,
             "name": new GameText("Matrix_Wickermen"),
             "quantity": 8760,
             "description": new GameText("Accumulate_8760_hours,_or_an_entire_year,_of_Lab_AFK_time_across_all_players."),
@@ -2168,6 +2384,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 21
         }),
         new AchievementBase(216, <AchievementModel>{
+            "index": 216,
             "name": new GameText("Bland_Dish"),
             "quantity": 1,
             "description": new GameText("SECRET_ACHIEVEMENT_------------------------_What_exactly_were_you_expecting_to_cook,_an_invisible_meal?"),
@@ -2178,6 +2395,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 26
         }),
         new AchievementBase(217, <AchievementModel>{
+            "index": 217,
             "name": new GameText("Lv._5_Nothing"),
             "quantity": 1,
             "description": new GameText("SECRET_ACHIEVEMENT_------------------------_Ah,_I_see_you_enjoy_reading_upgrade_flavor_text_as_well!"),
@@ -2188,6 +2406,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 27
         }),
         new AchievementBase(218, <AchievementModel>{
+            "index": 218,
             "name": new GameText("I_Like_This_Mob"),
             "quantity": 1,
             "description": new GameText("Get_a_Breedability_III_heart_on_at_least_2_Mobs_within_the_nest."),
@@ -2198,6 +2417,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 2
         }),
         new AchievementBase(219, <AchievementModel>{
+            "index": 219,
             "name": new GameText("I_LOVE_These_Mobs"),
             "quantity": 1,
             "description": new GameText("Get_a_Breedability_VII_heart_on_at_least_15_Mobs_within_the_nest."),
@@ -2208,6 +2428,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 11
         }),
         new AchievementBase(220, <AchievementModel>{
+            "index": 220,
             "name": new GameText("Shiny_Shells"),
             "quantity": 1,
             "description": new GameText("Have_6_bronze_(or_rarer)_eggs_in_your_nest_at_the_same_time,_waiting_to_be_hatched!"),
@@ -2218,6 +2439,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 3
         }),
         new AchievementBase(221, <AchievementModel>{
+            "index": 221,
             "name": new GameText("Gilded_Shells"),
             "quantity": 1,
             "description": new GameText("Have_12_gold_(or_rarer)_eggs_in_your_nest_at_the_same_time,_waiting_to_be_hatched!"),
@@ -2228,6 +2450,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 12
         }),
         new AchievementBase(222, <AchievementModel>{
+            "index": 222,
             "name": new GameText("Barley_Lost"),
             "quantity": 1,
             "description": new GameText("Fail_a_Mob_battle_with_the_enemy_team_having_only_5%_HP_or_less._Wait,_it's_spelled_HOW???"),
@@ -2238,6 +2461,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 4
         }),
         new AchievementBase(223, <AchievementModel>{
+            "index": 223,
             "name": new GameText("Mobless"),
             "quantity": 1,
             "description": new GameText("Trash_a_total_of_2500_Mobs._How_could_you_be_so_heartless,_so_cold..."),
@@ -2248,6 +2472,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 13
         }),
         new AchievementBase(224, <AchievementModel>{
+            "index": 224,
             "name": new GameText("Cabbage_Patch"),
             "quantity": 1,
             "description": new GameText("Have_5_kitchens_all_cooking_cabbages_at_the_same_time._Remember_gamers,_eat_your_vegetables,_they_ain't_so_bad!"),
@@ -2258,6 +2483,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 5
         }),
         new AchievementBase(225, <AchievementModel>{
+            "index": 225,
             "name": new GameText("Le_Pretzel_Bleu"),
             "quantity": 1,
             "description": new GameText("Have_8_kitchens_all_cooking_Pretzels_at_the_same_time._Don't_get_it_twisted,_them_pretzels_are_the_real_deal."),
@@ -2268,6 +2494,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 14
         }),
         new AchievementBase(226, <AchievementModel>{
+            "index": 226,
             "name": new GameText("Michelin_Ranked"),
             "quantity": 1,
             "description": new GameText("Upgrade_any_kitchen_stat_to_Lv._300,_giving_you_an_elite_crown_over_the_upgrade_bars,_thus_resulting_in_dopamine."),
@@ -2278,6 +2505,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 15
         }),
         new AchievementBase(227, <AchievementModel>{
+            "index": 227,
             "name": new GameText("WOAH_That's_Fast"),
             "quantity": 1,
             "description": new GameText("Have_a_speed_of_'Too_Fast'_displayed_while_cooking_an_Eggplant._No_this_is_not_a_metaphor."),
@@ -2288,6 +2516,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 16
         }),
         new AchievementBase(228, <AchievementModel>{
+            "index": 228,
             "name": new GameText("Stars_Among_Stars"),
             "quantity": 1,
             "description": new GameText("Complete_all_constellations_in_the_Hyperion_Nebula._Thats_what_world_4_is_called_btw."),
@@ -2298,6 +2527,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 22
         }),
         new AchievementBase(229, <AchievementModel>{
+            "index": 229,
             "name": new GameText("Chippin'_Away"),
             "quantity": 25,
             "description": new GameText("Claim_25_chips_from_the_Chip_Repository._I_was_gonna_make_this_250_chips,_but_people_from_the_future_told_me_not_to."),
@@ -2308,6 +2538,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 17
         }),
         new AchievementBase(230, <AchievementModel>{
+            "index": 230,
             "name": new GameText("Hunned_Times_a_Day"),
             "quantity": 10000,
             "description": new GameText("Claim_spices_by_any_means_10,000_times._Like,_individual_claims."),
@@ -2318,6 +2549,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 9
         }),
         new AchievementBase(231, <AchievementModel>{
+            "index": 231,
             "name": new GameText("Good_Plate"),
             "quantity": 1,
             "description": new GameText("Upgrade_a_meal_at_the_Dinner_Menu_to_the_point_where_it_gets_a_diamond_plate!"),
@@ -2328,6 +2560,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 6
         }),
         new AchievementBase(232, <AchievementModel>{
+            "index": 232,
             "name": new GameText("Great_Plate"),
             "quantity": 1,
             "description": new GameText("Upgrade_a_meal_at_the_Dinner_Menu_to_the_point_where_it_gets_a_purple_plate!"),
@@ -2338,6 +2571,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 18
         }),
         new AchievementBase(233, <AchievementModel>{
+            "index": 233,
             "name": new GameText("Best_Plate"),
             "quantity": 1,
             "description": new GameText("Upgrade_a_meal_at_the_Dinner_Menu_to_the_point_where_it_gets_a_void_pearl_plate!"),
@@ -2348,6 +2582,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 23
         }),
         new AchievementBase(234, <AchievementModel>{
+            "index": 234,
             "name": new GameText("Space_Party!!!"),
             "quantity": 1,
             "description": new GameText("Dance_with_at_least_5_other_people_while_you're_all_in_World_4_town!"),
@@ -2358,6 +2593,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 7
         }),
         new AchievementBase(235, <AchievementModel>{
+            "index": 235,
             "name": new GameText("Zero_G_Scorin'"),
             "quantity": 1,
             "description": new GameText("Get_a_Score_of_10,000,000_or_more_in_the_Astro_Colosseum"),
@@ -2368,6 +2604,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 19
         }),
         new AchievementBase(236, <AchievementModel>{
+            "index": 236,
             "name": new GameText("Hibernating_Gamer"),
             "quantity": 1,
             "description": new GameText("Claim_111,000_hours_of_AFK_time._Jeez,_thats_like_an_entire_year_of_all_characters_idling_to_the_max."),
@@ -2378,6 +2615,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 24
         }),
         new AchievementBase(237, <AchievementModel>{
+            "index": 237,
             "name": new GameText("Mutant_Massacrer"),
             "quantity": 1,
             "description": new GameText("Defeat_both_Mutant_Minibosses,_the_W3_Slush_and_W4_Mush._You_must_defeat_Slush_before_Mush,_in_that_order."),
@@ -2388,6 +2626,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 25
         }),
         new AchievementBase(238, <AchievementModel>{
+            "index": 238,
             "name": new GameText("Soda_Poisoning"),
             "quantity": 1,
             "description": new GameText("Beat_wave_50_of_Clash_of_Cans_with_3_Poisonic_Elders_at_Lv_5_or_higher._Also,_you_can't_sell_towers."),
@@ -2398,6 +2637,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 28
         }),
         new AchievementBase(239, <AchievementModel>{
+            "index": 239,
             "name": new GameText("The_True_King"),
             "quantity": 1000000,
             "description": new GameText("Reach_a_total_of_1_million_Orb_Kills."),
@@ -2408,6 +2648,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 29
         }),
         new AchievementBase(240, <AchievementModel>{
+            "index": 240,
             "name": new GameText("The_True_Pirate"),
             "quantity": 1000000,
             "description": new GameText("Reach_a_total_of_1_million_Plunderous_Kills._This_one_is_the_true_challenge_of_the_three."),
@@ -2418,6 +2659,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 30
         }),
         new AchievementBase(241, <AchievementModel>{
+            "index": 241,
             "name": new GameText("The_True_Emperor"),
             "quantity": 1000000,
             "description": new GameText("Reach_a_total_of_1_million_Wormhole_Kills."),
@@ -2428,6 +2670,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 31
         }),
         new AchievementBase(242, <AchievementModel>{
+            "index": 242,
             "name": new GameText("Veritable_Master"),
             "quantity": 1,
             "description": new GameText("SECRET_ACHIEVEMENT_------------------------_Destruction_comes_to_all_who_cross_your_path,_no_matter_how_many_times_you_cross_paths."),
@@ -2438,6 +2681,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 32
         }),
         new AchievementBase(243, <AchievementModel>{
+            "index": 243,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2448,6 +2692,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 33
         }),
         new AchievementBase(244, <AchievementModel>{
+            "index": 244,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2458,6 +2703,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 34
         }),
         new AchievementBase(245, <AchievementModel>{
+            "index": 245,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2468,6 +2714,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 35
         }),
         new AchievementBase(246, <AchievementModel>{
+            "index": 246,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2478,6 +2725,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 36
         }),
         new AchievementBase(247, <AchievementModel>{
+            "index": 247,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2488,6 +2736,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 37
         }),
         new AchievementBase(248, <AchievementModel>{
+            "index": 248,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2498,6 +2747,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 38
         }),
         new AchievementBase(249, <AchievementModel>{
+            "index": 249,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2508,6 +2758,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 39
         }),
         new AchievementBase(250, <AchievementModel>{
+            "index": 250,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2518,6 +2769,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 40
         }),
         new AchievementBase(251, <AchievementModel>{
+            "index": 251,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2528,6 +2780,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 41
         }),
         new AchievementBase(252, <AchievementModel>{
+            "index": 252,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2538,6 +2791,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 42
         }),
         new AchievementBase(253, <AchievementModel>{
+            "index": 253,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2548,6 +2802,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 43
         }),
         new AchievementBase(254, <AchievementModel>{
+            "index": 254,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2558,6 +2813,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 44
         }),
         new AchievementBase(255, <AchievementModel>{
+            "index": 255,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2568,6 +2824,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 45
         }),
         new AchievementBase(256, <AchievementModel>{
+            "index": 256,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2578,6 +2835,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 46
         }),
         new AchievementBase(257, <AchievementModel>{
+            "index": 257,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2588,6 +2846,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 47
         }),
         new AchievementBase(258, <AchievementModel>{
+            "index": 258,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2598,6 +2857,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 48
         }),
         new AchievementBase(259, <AchievementModel>{
+            "index": 259,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2608,6 +2868,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 49
         }),
         new AchievementBase(260, <AchievementModel>{
+            "index": 260,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2618,6 +2879,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 50
         }),
         new AchievementBase(261, <AchievementModel>{
+            "index": 261,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2628,6 +2890,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 51
         }),
         new AchievementBase(262, <AchievementModel>{
+            "index": 262,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2638,6 +2901,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 52
         }),
         new AchievementBase(263, <AchievementModel>{
+            "index": 263,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2648,6 +2912,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 53
         }),
         new AchievementBase(264, <AchievementModel>{
+            "index": 264,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2658,6 +2923,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 54
         }),
         new AchievementBase(265, <AchievementModel>{
+            "index": 265,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2668,6 +2934,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 55
         }),
         new AchievementBase(266, <AchievementModel>{
+            "index": 266,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2678,6 +2945,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 56
         }),
         new AchievementBase(267, <AchievementModel>{
+            "index": 267,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2688,6 +2956,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 57
         }),
         new AchievementBase(268, <AchievementModel>{
+            "index": 268,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2698,6 +2967,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 58
         }),
         new AchievementBase(269, <AchievementModel>{
+            "index": 269,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2708,6 +2978,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 59
         }),
         new AchievementBase(270, <AchievementModel>{
+            "index": 270,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2718,6 +2989,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 60
         }),
         new AchievementBase(271, <AchievementModel>{
+            "index": 271,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2728,6 +3000,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 61
         }),
         new AchievementBase(272, <AchievementModel>{
+            "index": 272,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2738,6 +3011,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 62
         }),
         new AchievementBase(273, <AchievementModel>{
+            "index": 273,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2748,6 +3022,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 63
         }),
         new AchievementBase(274, <AchievementModel>{
+            "index": 274,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2758,6 +3033,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 64
         }),
         new AchievementBase(275, <AchievementModel>{
+            "index": 275,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2768,6 +3044,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 65
         }),
         new AchievementBase(276, <AchievementModel>{
+            "index": 276,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2778,6 +3055,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 66
         }),
         new AchievementBase(277, <AchievementModel>{
+            "index": 277,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2788,6 +3066,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 67
         }),
         new AchievementBase(278, <AchievementModel>{
+            "index": 278,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2798,6 +3077,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 68
         }),
         new AchievementBase(279, <AchievementModel>{
+            "index": 279,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -2808,6 +3088,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 69
         }),
         new AchievementBase(280, <AchievementModel>{
+            "index": 280,
             "name": new GameText("Maple_Logger"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_200,000_Maple_Logs_in_your_Storage_Chest."),
@@ -2818,6 +3099,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 70
         }),
         new AchievementBase(281, <AchievementModel>{
+            "index": 281,
             "name": new GameText("Vitamin_D-licious"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_5,000,000_Orange_Slices_in_your_Storage_Chest."),
@@ -2828,6 +3110,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 7
         }),
         new AchievementBase(282, <AchievementModel>{
+            "index": 282,
             "name": new GameText("Wurm_Wumbo"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_100,000,000_Mongo_Worm_Slices_in_your_Storage_Chest."),
@@ -2838,6 +3121,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 24
         }),
         new AchievementBase(283, <AchievementModel>{
+            "index": 283,
             "name": new GameText("Supernatural_Gamer"),
             "quantity": 1,
             "description": new GameText("Reach_level_300_on_any_character!_My_oh_my!_This_would_have_been_inconceivable_just_a_few_years_ago!"),
@@ -2848,6 +3132,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 5
         }),
         new AchievementBase(284, <AchievementModel>{
+            "index": 284,
             "name": new GameText("Smokin'_Stars"),
             "quantity": 1,
             "description": new GameText("Complete_all_constellations_in_the_Smolderin'_Plateau._You_can_check_your_progress_within_the_Telescope."),
@@ -2858,6 +3143,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 20
         }),
         new AchievementBase(285, <AchievementModel>{
+            "index": 285,
             "name": new GameText("The_Plateauourist"),
             "quantity": 1,
             "description": new GameText("Reach_World_5,_a_personal_favorite_world_of_mine!_Look,_I_like_lava_what_can_I_say."),
@@ -2868,6 +3154,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 0
         }),
         new AchievementBase(286, <AchievementModel>{
+            "index": 286,
             "name": new GameText("No_Krakens?_):"),
             "quantity": 1,
             "description": new GameText("Reach_Wave_50_of_Citric_Conflict_tower_defence_without_placing_a_single_Kraken_Towers._Not_even_one."),
@@ -2878,6 +3165,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 19
         }),
         new AchievementBase(287, <AchievementModel>{
+            "index": 287,
             "name": new GameText("Artifact_Finder"),
             "quantity": 1,
             "description": new GameText("Collect_15_Artifacts_from_Sailing"),
@@ -2888,6 +3176,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 2
         }),
         new AchievementBase(288, <AchievementModel>{
+            "index": 288,
             "name": new GameText("Artifact_Enjoyer"),
             "quantity": 1,
             "description": new GameText("Collect_all_30_Artifacts_from_Sailing"),
@@ -2898,6 +3187,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 6
         }),
         new AchievementBase(289, <AchievementModel>{
+            "index": 289,
             "name": new GameText("Artifact_Jones"),
             "quantity": 1,
             "description": new GameText("Collect_all_30_ANCIENT_Artifacts_from_Sailing._All_that_glitters_is_not_gold,_but_it_sure_is_shiny!"),
@@ -2908,6 +3198,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 23
         }),
         new AchievementBase(290, <AchievementModel>{
+            "index": 290,
             "name": new GameText("Gilded_Vessel"),
             "quantity": 1,
             "description": new GameText("Upgrade_a_boat_to_Lv_100_in_Sailing._It'll_turn_gold_to_reflect_its_power!"),
@@ -2918,6 +3209,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 18
         }),
         new AchievementBase(291, <AchievementModel>{
+            "index": 291,
             "name": new GameText("Maroon_Warship"),
             "quantity": 1,
             "description": new GameText("Upgrade_a_boat_to_Lv_300_in_Sailing._This_is_the_pinnacle_of_naval_prowess,_it_doesn't_get_fancier_than_this!"),
@@ -2928,6 +3220,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 21
         }),
         new AchievementBase(292, <AchievementModel>{
+            "index": 292,
             "name": new GameText("Glory_To_Nobisect"),
             "quantity": 1,
             "description": new GameText("Unlock_the_3rd_Divinity_God."),
@@ -2938,6 +3231,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 4
         }),
         new AchievementBase(293, <AchievementModel>{
+            "index": 293,
             "name": new GameText("All_Hail_Purrmep"),
             "quantity": 1,
             "description": new GameText("Unlock_the_7th_Divinity_God."),
@@ -2948,6 +3242,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 17
         }),
         new AchievementBase(294, <AchievementModel>{
+            "index": 294,
             "name": new GameText("Long_Live_Bagur"),
             "quantity": 1,
             "description": new GameText("Unlock_the_10th_and_final_Divinity_God."),
@@ -2958,6 +3253,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 22
         }),
         new AchievementBase(295, <AchievementModel>{
+            "index": 295,
             "name": new GameText("POiNG_Champion"),
             "quantity": 1,
             "description": new GameText("Get_a_POiNG_score_of_25,000_or_more!_My_personal_highscore_is_38,323_at_the_time_of_coding_this!"),
@@ -2968,6 +3264,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 8
         }),
         new AchievementBase(296, <AchievementModel>{
+            "index": 296,
             "name": new GameText("Lucky_Harvest"),
             "quantity": 1,
             "description": new GameText("Harvest_a_plant_with_a_Bit_worth_who's_first_3_digits_are_777._For_example,_77.7K_Bits_would_count,_or_777M_Bits_too!"),
@@ -2978,6 +3275,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 14
         }),
         new AchievementBase(297, <AchievementModel>{
+            "index": 297,
             "name": new GameText("Chemical_Collector"),
             "quantity": 1000,
             "description": new GameText("Harvest_a_total_of_1000_Chemical-type_Plants_in_Gaming."),
@@ -2988,6 +3286,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 25
         }),
         new AchievementBase(298, <AchievementModel>{
+            "index": 298,
             "name": new GameText("Voraci_Vantasia"),
             "quantity": 500,
             "description": new GameText("Harvest_a_total_of_500_Voraci-type_Plants_in_Gaming."),
@@ -2998,6 +3297,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 9
         }),
         new AchievementBase(299, <AchievementModel>{
+            "index": 299,
             "name": new GameText("Bonsai_Bonanza"),
             "quantity": 100,
             "description": new GameText("Harvest_a_total_of_100_Bonsai-type_Plants_in_Gaming."),
@@ -3008,6 +3308,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 3
         }),
         new AchievementBase(300, <AchievementModel>{
+            "index": 300,
             "name": new GameText("Perfect_Trade_Deal"),
             "quantity": 1,
             "description": new GameText("Make_a_trade_with_Blobby_G_worth_a_gold_bar_amount_that_starts_with_777,_like_777K_or_7.77M_for_example._PS;_776_and_778_work_too_lol"),
@@ -3018,6 +3319,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 15
         }),
         new AchievementBase(301, <AchievementModel>{
+            "index": 301,
             "name": new GameText("True_Naval_Captain"),
             "quantity": 1,
             "description": new GameText("Buy_all_20_Boats_in_Sailing._Uh,_yea,_there_is_a_scroll_bar_below_the_boats,_you_can_buy_more_than_5_boats_#"),
@@ -3028,6 +3330,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 10
         }),
         new AchievementBase(302, <AchievementModel>{
+            "index": 302,
             "name": new GameText("Legendary_Orb"),
             "quantity": 1,
             "description": new GameText("On_your_Divine_Knight,_get_an_Orb_Score_of_400_or_more_on_OJ_Bay._This_is_the_number_above_your_Orb!"),
@@ -3038,6 +3341,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 11
         }),
         new AchievementBase(303, <AchievementModel>{
+            "index": 303,
             "name": new GameText("Legendary_Flag"),
             "quantity": 1,
             "description": new GameText("On_your_Siege_Breaker,_get_a_Flag_Score_of_150_or_more_on_Erruption_River._This_is_the_number_above_your_Flag!"),
@@ -3048,6 +3352,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 12
         }),
         new AchievementBase(304, <AchievementModel>{
+            "index": 304,
             "name": new GameText("Legendary_Wormhole"),
             "quantity": 1,
             "description": new GameText("On_your_Elemental_Sorcerer,_get_a_Wormhole_Score_of_83_or_more_on_Niagrilled_Falls._This_is_the_number_above_your_Wormhole!"),
@@ -3058,6 +3363,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 13
         }),
         new AchievementBase(305, <AchievementModel>{
+            "index": 305,
             "name": new GameText("Utter_DISRESPECT"),
             "quantity": 1,
             "description": new GameText("SECRET_ACHIEVEMENT_------------------------_Why_did_you_even_hire_the_poor_fella_in_the_first_place???"),
@@ -3068,6 +3374,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 28
         }),
         new AchievementBase(306, <AchievementModel>{
+            "index": 306,
             "name": new GameText("Sneaky_Stealing"),
             "quantity": 1,
             "description": new GameText("SECRET_ACHIEVEMENT_------------------------_Walk_to_a_uh..._weird_location?_Well_it's_not_that_weird,_but_it's_just_like,_what_ya_doin'_back_there?"),
@@ -3078,6 +3385,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 29
         }),
         new AchievementBase(307, <AchievementModel>{
+            "index": 307,
             "name": new GameText("Broken_Controller"),
             "quantity": 1,
             "description": new GameText("SECRET_ACHIEVEMENT_------------------------_You_got..._zero?_Literally_zero??_Jeez,_Im_sorry_but_I_think_you_need_to_uninstall_^"),
@@ -3088,6 +3396,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 30
         }),
         new AchievementBase(308, <AchievementModel>{
+            "index": 308,
             "name": new GameText("Lavathian_Skulls"),
             "quantity": 1,
             "description": new GameText("Get_a_Lava_Skull_or_higher_on_every_Smolderin'_Plateau_monster_in_the_Deathnote._Yea,_the_100M_Kill_Skull._This_is_gonna_take_a_while."),
@@ -3098,6 +3407,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 27
         }),
         new AchievementBase(309, <AchievementModel>{
+            "index": 309,
             "name": new GameText("Seaworthy_Captain"),
             "quantity": 1,
             "description": new GameText("Level_up_a_Sailing_Captain_to_Lv_15._Few_captains_in_the_universe_can_rival_their_ability_to_plunder!"),
@@ -3108,6 +3418,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 26
         }),
         new AchievementBase(310, <AchievementModel>{
+            "index": 310,
             "name": new GameText("Grand_Captain"),
             "quantity": 1,
             "description": new GameText("Level_up_a_Sailing_Captain_to_Lv_10._They_shall_sail_the_seas_with_confidence!"),
@@ -3118,6 +3429,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 16
         }),
         new AchievementBase(311, <AchievementModel>{
+            "index": 311,
             "name": new GameText("Hug_from_Timmy"),
             "quantity": 1,
             "description": new GameText("SECRET_ACHIEVEMENT_------------------------_The_lil'_fella_REALLY_likes_icecream!"),
@@ -3128,6 +3440,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 31
         }),
         new AchievementBase(312, <AchievementModel>{
+            "index": 312,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3138,6 +3451,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 32
         }),
         new AchievementBase(313, <AchievementModel>{
+            "index": 313,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3148,6 +3462,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 33
         }),
         new AchievementBase(314, <AchievementModel>{
+            "index": 314,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3158,6 +3473,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 34
         }),
         new AchievementBase(315, <AchievementModel>{
+            "index": 315,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3168,6 +3484,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 35
         }),
         new AchievementBase(316, <AchievementModel>{
+            "index": 316,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3178,6 +3495,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 36
         }),
         new AchievementBase(317, <AchievementModel>{
+            "index": 317,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3188,6 +3506,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 37
         }),
         new AchievementBase(318, <AchievementModel>{
+            "index": 318,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3198,6 +3517,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 38
         }),
         new AchievementBase(319, <AchievementModel>{
+            "index": 319,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3208,6 +3528,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 39
         }),
         new AchievementBase(320, <AchievementModel>{
+            "index": 320,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3218,6 +3539,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 40
         }),
         new AchievementBase(321, <AchievementModel>{
+            "index": 321,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3228,6 +3550,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 41
         }),
         new AchievementBase(322, <AchievementModel>{
+            "index": 322,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3238,6 +3561,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 42
         }),
         new AchievementBase(323, <AchievementModel>{
+            "index": 323,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3248,6 +3572,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 43
         }),
         new AchievementBase(324, <AchievementModel>{
+            "index": 324,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3258,6 +3583,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 44
         }),
         new AchievementBase(325, <AchievementModel>{
+            "index": 325,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3268,6 +3594,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 45
         }),
         new AchievementBase(326, <AchievementModel>{
+            "index": 326,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3278,6 +3605,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 46
         }),
         new AchievementBase(327, <AchievementModel>{
+            "index": 327,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3288,6 +3616,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 47
         }),
         new AchievementBase(328, <AchievementModel>{
+            "index": 328,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3298,6 +3627,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 48
         }),
         new AchievementBase(329, <AchievementModel>{
+            "index": 329,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3308,6 +3638,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 49
         }),
         new AchievementBase(330, <AchievementModel>{
+            "index": 330,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3318,6 +3649,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 50
         }),
         new AchievementBase(331, <AchievementModel>{
+            "index": 331,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3328,6 +3660,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 51
         }),
         new AchievementBase(332, <AchievementModel>{
+            "index": 332,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3338,6 +3671,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 52
         }),
         new AchievementBase(333, <AchievementModel>{
+            "index": 333,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3348,6 +3682,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 53
         }),
         new AchievementBase(334, <AchievementModel>{
+            "index": 334,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3358,6 +3693,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 54
         }),
         new AchievementBase(335, <AchievementModel>{
+            "index": 335,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3368,6 +3704,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 55
         }),
         new AchievementBase(336, <AchievementModel>{
+            "index": 336,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3378,6 +3715,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 56
         }),
         new AchievementBase(337, <AchievementModel>{
+            "index": 337,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3388,6 +3726,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 57
         }),
         new AchievementBase(338, <AchievementModel>{
+            "index": 338,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3398,6 +3737,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 58
         }),
         new AchievementBase(339, <AchievementModel>{
+            "index": 339,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3408,6 +3748,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 59
         }),
         new AchievementBase(340, <AchievementModel>{
+            "index": 340,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3418,6 +3759,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 60
         }),
         new AchievementBase(341, <AchievementModel>{
+            "index": 341,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3428,6 +3770,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 61
         }),
         new AchievementBase(342, <AchievementModel>{
+            "index": 342,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3438,6 +3781,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 62
         }),
         new AchievementBase(343, <AchievementModel>{
+            "index": 343,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3448,6 +3792,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 63
         }),
         new AchievementBase(344, <AchievementModel>{
+            "index": 344,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3458,6 +3803,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 64
         }),
         new AchievementBase(345, <AchievementModel>{
+            "index": 345,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3468,6 +3814,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 65
         }),
         new AchievementBase(346, <AchievementModel>{
+            "index": 346,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3478,6 +3825,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 66
         }),
         new AchievementBase(347, <AchievementModel>{
+            "index": 347,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3488,6 +3836,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 67
         }),
         new AchievementBase(348, <AchievementModel>{
+            "index": 348,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3498,6 +3847,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 68
         }),
         new AchievementBase(349, <AchievementModel>{
+            "index": 349,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3508,6 +3858,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 69
         }),
         new AchievementBase(350, <AchievementModel>{
+            "index": 350,
             "name": new GameText("Valley_Visitor"),
             "quantity": 1,
             "description": new GameText("Reach_World_6,_the_Spirited_Valley!_You'll_love_it_here,_all_the_spirits_are_very_friendly!"),
@@ -3518,6 +3869,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 70
         }),
         new AchievementBase(351, <AchievementModel>{
+            "index": 351,
             "name": new GameText("Scorin'_the_Ladies"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_250,000_Ladybugs_in_your_Storage_Chest."),
@@ -3528,6 +3880,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 1
         }),
         new AchievementBase(352, <AchievementModel>{
+            "index": 352,
             "name": new GameText("Effervess_Enthusiess"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_5,000,000_Effervescent_Logs_in_your_Storage_Chest."),
@@ -3538,6 +3891,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 16
         }),
         new AchievementBase(353, <AchievementModel>{
+            "index": 353,
             "name": new GameText("That's_MY_Crown"),
             "quantity": 1,
             "description": new GameText("Have_a_stack_of_exactly_100,000,000_Royal_Headpiece_in_your_Storage_Chest."),
@@ -3548,6 +3902,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 28
         }),
         new AchievementBase(354, <AchievementModel>{
+            "index": 354,
             "name": new GameText("Leet_Lanterns"),
             "quantity": 1,
             "description": new GameText("SECRET_ACHIEVEMENT_------------------------_Oh_yea,_that's_a_good_number._Sure,_it's_no_69420,_but_it's_vintage!"),
@@ -3558,6 +3913,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 33
         }),
         new AchievementBase(355, <AchievementModel>{
+            "index": 355,
             "name": new GameText("Lil'_Overgrowth"),
             "quantity": 1,
             "description": new GameText("Get_an_overgrowth_of_32x_on_a_single_crop."),
@@ -3568,6 +3924,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 2
         }),
         new AchievementBase(356, <AchievementModel>{
+            "index": 356,
             "name": new GameText("Major_Overgrowth"),
             "quantity": 1,
             "description": new GameText("Get_an_overgrowth_of_1,024x_on_a_single_crop."),
@@ -3578,6 +3935,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 12
         }),
         new AchievementBase(357, <AchievementModel>{
+            "index": 357,
             "name": new GameText("Unreal_Overgrowth"),
             "quantity": 1,
             "description": new GameText("Get_an_overgrowth_of_8,192x_on_a_single_crop."),
@@ -3588,6 +3946,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 21
         }),
         new AchievementBase(358, <AchievementModel>{
+            "index": 358,
             "name": new GameText("Doctor_Repellant"),
             "quantity": 1,
             "description": new GameText("Have_10,000_or_more_Apple_crops_in_your_Depot_at_once._You_can_lock_the_first_crop_before_it_grows_to_guarantee_an_apple!"),
@@ -3598,6 +3957,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 9
         }),
         new AchievementBase(359, <AchievementModel>{
+            "index": 359,
             "name": new GameText("Cob_Enjoyer"),
             "quantity": 1,
             "description": new GameText("Have_1,000,000_or_more_Corn_crops_in_your_Depot_at_once._Mmmm,_Corn!"),
@@ -3608,6 +3968,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 26
         }),
         new AchievementBase(360, <AchievementModel>{
+            "index": 360,
             "name": new GameText("Science_Undergrad"),
             "quantity": 1,
             "description": new GameText("Find_30_unique_crops,_as_shown_by_the_Crop_Scientist!"),
@@ -3618,6 +3979,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 3
         }),
         new AchievementBase(361, <AchievementModel>{
+            "index": 361,
             "name": new GameText("Science_Graduate"),
             "quantity": 1,
             "description": new GameText("Find_70_unique_crops,_as_shown_by_the_Crop_Scientist!"),
@@ -3628,6 +3990,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 11
         }),
         new AchievementBase(362, <AchievementModel>{
+            "index": 362,
             "name": new GameText("Science_Post_Doc"),
             "quantity": 1,
             "description": new GameText("Find_110_unique_crops,_as_shown_by_the_Crop_Scientist!"),
@@ -3638,6 +4001,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 24
         }),
         new AchievementBase(363, <AchievementModel>{
+            "index": 363,
             "name": new GameText("Crop_Flooding"),
             "quantity": 1,
             "description": new GameText("SECRET_ACHIEVEMENT_------------------------_That's..._That's_enough..._THAT'S_ENOUGH_WATER!_THAT'S_ENOUGH!"),
@@ -3648,6 +4012,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 30
         }),
         new AchievementBase(364, <AchievementModel>{
+            "index": 364,
             "name": new GameText("Legumulucky"),
             "quantity": 1,
             "description": new GameText("Make_a_crop_trade_with_the_Legumulyte_worth_exactly_777_magic_beans."),
@@ -3658,6 +4023,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 7
         }),
         new AchievementBase(365, <AchievementModel>{
+            "index": 365,
             "name": new GameText("Big_Time_Land_Owner"),
             "quantity": 1,
             "description": new GameText("Get_27_plots_of_land_in_your_farm."),
@@ -3668,6 +4034,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 15
         }),
         new AchievementBase(366, <AchievementModel>{
+            "index": 366,
             "name": new GameText("Ceramic_Sneaking"),
             "quantity": 1,
             "description": new GameText("Reach_the_Sneaking_Floor_with_the_Petrified_Ceramist_guest."),
@@ -3678,6 +4045,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 4
         }),
         new AchievementBase(367, <AchievementModel>{
+            "index": 367,
             "name": new GameText("Top_Floor_Sneaking"),
             "quantity": 1,
             "description": new GameText("Reach_what_seems_like_the_top_Floor_of_Sneaking_with_the_Eldar_Kingulyte_guest."),
@@ -3688,6 +4056,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 23
         }),
         new AchievementBase(368, <AchievementModel>{
+            "index": 368,
             "name": new GameText("Untying_Extraordinaire"),
             "quantity": 1,
             "description": new GameText("Untie_6_other_Ninja_Twins."),
@@ -3698,6 +4067,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 10
         }),
         new AchievementBase(369, <AchievementModel>{
+            "index": 369,
             "name": new GameText("Lucky_Stealy"),
             "quantity": 1,
             "description": new GameText("Successfully_find_6_items_in_a_row,_in_a_single_AFK_claim_within_Sneaking."),
@@ -3708,6 +4078,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 20
         }),
         new AchievementBase(370, <AchievementModel>{
+            "index": 370,
             "name": new GameText("Yellow_Belt"),
             "quantity": 1,
             "description": new GameText("Find_a_论50_Yellow_Belt_Sneaking_Charm._Yes,_exactly_论50."),
@@ -3718,6 +4089,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 13
         }),
         new AchievementBase(371, <AchievementModel>{
+            "index": 371,
             "name": new GameText("Straw_Hat_Stacking"),
             "quantity": 1,
             "description": new GameText("SECRET_ACHIEVEMENT_------------------------_It's_a_shame_you_can't_wear_them_all_at_once..."),
@@ -3728,6 +4100,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 34
         }),
         new AchievementBase(372, <AchievementModel>{
+            "index": 372,
             "name": new GameText("Best_Bloomie"),
             "quantity": 1,
             "description": new GameText("Get_a_Bloomy_Summoning_Familiar."),
@@ -3738,6 +4111,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 8
         }),
         new AchievementBase(373, <AchievementModel>{
+            "index": 373,
             "name": new GameText("Regalis_My_Beloved"),
             "quantity": 1,
             "description": new GameText("Get_a_Regalis_Summoning_Familiar."),
@@ -3748,6 +4122,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 27
         }),
         new AchievementBase(374, <AchievementModel>{
+            "index": 374,
             "name": new GameText("This,_is,_Summoning!"),
             "quantity": 1,
             "description": new GameText("Survive_for_5_minutes_in_The_King's_Gambit._Find_this_feature_in_Cavern_14_of_the_Hole_in_world_5."),
@@ -3758,6 +4133,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 14
         }),
         new AchievementBase(375, <AchievementModel>{
+            "index": 375,
             "name": new GameText("Summoning_CM"),
             "quantity": 1,
             "description": new GameText("Get_10_Career_Wins_within_Summoning"),
@@ -3768,6 +4144,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 5
         }),
         new AchievementBase(376, <AchievementModel>{
+            "index": 376,
             "name": new GameText("Summoning_IM"),
             "quantity": 1,
             "description": new GameText("Get_25_Career_Wins_within_Summoning"),
@@ -3778,6 +4155,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 17
         }),
         new AchievementBase(377, <AchievementModel>{
+            "index": 377,
             "name": new GameText("Summoning_GM"),
             "quantity": 1,
             "description": new GameText("Get_58_Career_Wins_within_Summoning"),
@@ -3788,6 +4166,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 25
         }),
         new AchievementBase(378, <AchievementModel>{
+            "index": 378,
             "name": new GameText("Penta_Defence"),
             "quantity": 1,
             "description": new GameText("Reach_Wave_50_in_Breezy_Battle_without_placing_more_than_5_Towers_in_total."),
@@ -3798,6 +4177,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 18
         }),
         new AchievementBase(379, <AchievementModel>{
+            "index": 379,
             "name": new GameText("Spectre_Stars"),
             "quantity": 1,
             "description": new GameText("Complete_all_constellations_in_the_Spirited_Valley._You_can_check_your_progress_within_the_Telescope."),
@@ -3808,6 +4188,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 22
         }),
         new AchievementBase(380, <AchievementModel>{
+            "index": 380,
             "name": new GameText("Beanstacker_Trainee"),
             "quantity": 1,
             "description": new GameText("Add_5_different_golden_foods_to_The_Beanstalk."),
@@ -3818,6 +4199,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 6
         }),
         new AchievementBase(381, <AchievementModel>{
+            "index": 381,
             "name": new GameText("Big_Big_Hampter"),
             "quantity": 1,
             "description": new GameText("SECRET_ACHIEVEMENT_------------------------_Hampter_is_worth_it!"),
@@ -3828,6 +4210,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 32
         }),
         new AchievementBase(382, <AchievementModel>{
+            "index": 382,
             "name": new GameText("Ghost_Buster"),
             "quantity": 1,
             "description": new GameText("SECRET_ACHIEVEMENT_------------------------_You_took_out_the_baddest_spirit_of_them_all!"),
@@ -3838,6 +4221,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 31
         }),
         new AchievementBase(383, <AchievementModel>{
+            "index": 383,
             "name": new GameText("Beanstacker_Prodigy"),
             "quantity": 1,
             "description": new GameText("Add_14_different_golden_foods_to_The_Beanstalk."),
@@ -3848,6 +4232,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 19
         }),
         new AchievementBase(384, <AchievementModel>{
+            "index": 384,
             "name": new GameText("W6_is_Donezo"),
             "quantity": 1,
             "description": new GameText("Get_a_Lava_Skull_or_higher_on_every_Spirited_Valley_monster_in_the_Deathnote."),
@@ -3858,6 +4243,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 29
         }),
         new AchievementBase(385, <AchievementModel>{
+            "index": 385,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3868,6 +4254,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 35
         }),
         new AchievementBase(386, <AchievementModel>{
+            "index": 386,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3878,6 +4265,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 36
         }),
         new AchievementBase(387, <AchievementModel>{
+            "index": 387,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3888,6 +4276,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 37
         }),
         new AchievementBase(388, <AchievementModel>{
+            "index": 388,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3898,6 +4287,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 38
         }),
         new AchievementBase(389, <AchievementModel>{
+            "index": 389,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3908,6 +4298,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 39
         }),
         new AchievementBase(390, <AchievementModel>{
+            "index": 390,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3918,6 +4309,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 40
         }),
         new AchievementBase(391, <AchievementModel>{
+            "index": 391,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3928,6 +4320,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 41
         }),
         new AchievementBase(392, <AchievementModel>{
+            "index": 392,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3938,6 +4331,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 42
         }),
         new AchievementBase(393, <AchievementModel>{
+            "index": 393,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3948,6 +4342,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 43
         }),
         new AchievementBase(394, <AchievementModel>{
+            "index": 394,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3958,6 +4353,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 44
         }),
         new AchievementBase(395, <AchievementModel>{
+            "index": 395,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3968,6 +4364,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 45
         }),
         new AchievementBase(396, <AchievementModel>{
+            "index": 396,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3978,6 +4375,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 46
         }),
         new AchievementBase(397, <AchievementModel>{
+            "index": 397,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3988,6 +4386,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 47
         }),
         new AchievementBase(398, <AchievementModel>{
+            "index": 398,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -3998,6 +4397,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 48
         }),
         new AchievementBase(399, <AchievementModel>{
+            "index": 399,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -4008,6 +4408,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 49
         }),
         new AchievementBase(400, <AchievementModel>{
+            "index": 400,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -4018,6 +4419,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 50
         }),
         new AchievementBase(401, <AchievementModel>{
+            "index": 401,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -4028,6 +4430,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 51
         }),
         new AchievementBase(402, <AchievementModel>{
+            "index": 402,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -4038,6 +4441,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 52
         }),
         new AchievementBase(403, <AchievementModel>{
+            "index": 403,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -4048,6 +4452,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 53
         }),
         new AchievementBase(404, <AchievementModel>{
+            "index": 404,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -4058,6 +4463,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 54
         }),
         new AchievementBase(405, <AchievementModel>{
+            "index": 405,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -4068,6 +4474,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 55
         }),
         new AchievementBase(406, <AchievementModel>{
+            "index": 406,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -4078,6 +4485,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 56
         }),
         new AchievementBase(407, <AchievementModel>{
+            "index": 407,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -4088,6 +4496,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 57
         }),
         new AchievementBase(408, <AchievementModel>{
+            "index": 408,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -4098,6 +4507,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 58
         }),
         new AchievementBase(409, <AchievementModel>{
+            "index": 409,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -4108,6 +4518,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 59
         }),
         new AchievementBase(410, <AchievementModel>{
+            "index": 410,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -4118,6 +4529,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 60
         }),
         new AchievementBase(411, <AchievementModel>{
+            "index": 411,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -4128,6 +4540,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 61
         }),
         new AchievementBase(412, <AchievementModel>{
+            "index": 412,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -4138,6 +4551,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 62
         }),
         new AchievementBase(413, <AchievementModel>{
+            "index": 413,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -4148,6 +4562,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 63
         }),
         new AchievementBase(414, <AchievementModel>{
+            "index": 414,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -4158,6 +4573,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 64
         }),
         new AchievementBase(415, <AchievementModel>{
+            "index": 415,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -4168,6 +4584,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 65
         }),
         new AchievementBase(416, <AchievementModel>{
+            "index": 416,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -4178,6 +4595,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 66
         }),
         new AchievementBase(417, <AchievementModel>{
+            "index": 417,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -4188,6 +4606,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 67
         }),
         new AchievementBase(418, <AchievementModel>{
+            "index": 418,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),
@@ -4198,6 +4617,7 @@ export const initAchievementRepo = () => {
             "displayOrder": 68
         }),
         new AchievementBase(419, <AchievementModel>{
+            "index": 419,
             "name": new GameText("FILLERZZZ_ACH"),
             "quantity": 20,
             "description": new GameText("-"),

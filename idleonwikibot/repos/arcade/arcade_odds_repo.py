@@ -4,13 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.facts.arcade.arcade_ball import ARCADE_BALL, ArcadeBallRecord
 from idleonwikibot.models.arcade.arcade_odds import ArcadeOdds
-from idleonwikibot.repos.arcade.arcade_grant_repo import ArcadeGrantRepo
+from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
 from idleonwikibot.repos.arcade.arcade_reward_repo import ArcadeRewardRepo
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
-
-FACT = "arcade_ball"
 
 
 def frames(timer: float, tick: float) -> int:
@@ -24,13 +22,13 @@ def frames(timer: float, tick: float) -> int:
             return count
 
 
-def landing(ball: dict[str, Any], x: float, rows: int) -> dict[int | None, float]:
+def landing(ball: ArcadeBallRecord, x: float, rows: int) -> dict[int | None, float]:
     """Where a ball at ``x`` lands after ``rows`` more rows: bucket number, or
     None past the last edge, each with its chance. Every path is walked."""
-    tick, turn, timing = ball["tick"], ball["turn"], ball["rows"]
-    step, chance, wall = turn["step"], turn["chance"], turn["wall"]
-    row, last = frames(timing["time"], tick), frames(timing["lastTime"], tick)
-    edges = [(edge["below"], int(edge["bucket"][1:])) for edge in ball["edges"]]
+    tick, turn, timing = ball.tick, ball.turn, ball.rows
+    step, chance, wall = turn.step, turn.chance, turn.wall
+    row, last = frames(timing.time, tick), frames(timing.last_time, tick)
+    edges = [(edge.below, int(edge.bucket[1:])) for edge in ball.edges]
     found: dict[int | None, float] = {}
 
     def walk(at: float, left: int, odds: float) -> None:
@@ -54,25 +52,25 @@ def row_count(first: str, last: str) -> int:
     return ord(last[-1]) - ord(first[-1]) + 1
 
 
-def launched(ball: dict[str, Any]) -> dict[int | None, float]:
+def launched(ball: ArcadeBallRecord) -> dict[int | None, float]:
     """Where a launched ball lands: each kick at its odds, then every row."""
     found: dict[int | None, float] = {}
     left = 1.0
-    rows = row_count(ball["rows"]["first"], ball["rows"]["last"])
-    for kick in ball["kicks"]:
-        odds = left / kick["odds"] if kick["odds"] else left
+    rows = row_count(ball.rows.first, ball.rows.last)
+    for kick in ball.kicks:
+        odds = left / kick.odds if kick.odds else left
         left -= odds
-        x = ball["launch"]["x"] + kick["speed"] * frames(kick["time"], ball["tick"])
+        x = ball.launch.x + kick.speed * frames(kick.time, ball.tick)
         for bucket, chance in landing(ball, x, rows).items():
             found[bucket] = found.get(bucket, 0.0) + chance * odds
     return found
 
 
-def dropped(ball: dict[str, Any], gate: int) -> dict[int | None, float]:
+def dropped(ball: ArcadeBallRecord, gate: int) -> dict[int | None, float]:
     """Where a ball dropped at a gate lands: still while its timer runs, then
     from its own row on."""
-    drop = ball["drop"]
-    return landing(ball, drop["x"] + drop["gap"] * gate, row_count(drop["row"], ball["rows"]["last"]))
+    drop = ball.drop
+    return landing(ball, drop.x + drop.gap * gate, row_count(drop.row, ball.rows.last))
 
 
 def solve(matrix: list[list[float]], start: list[float]) -> list[float]:
@@ -100,15 +98,13 @@ class ArcadeOddsRepo(Repository[ArcadeOdds]):
     lands, solved as one linear system over the buckets. A portal is a ball,
     so it has no row of its own.
     """
-
-    sections = (FACTS,)
     category = "Arcade"
 
     rewards: ArcadeRewardRepo
-    grants: ArcadeGrantRepo
+    grants: ArcadeGrantFacts
 
     def build(self) -> None:
-        ball = code_fact(self, FACT)
+        ball = self.fact(ARCADE_BALL)
         if ball is None:
             return
         tiers: dict[int, list[Any]] = {}
@@ -126,13 +122,13 @@ class ArcadeOddsRepo(Repository[ArcadeOdds]):
                     for bucket, chance in gates[int(portal[1:])].items():
                         if bucket is not None:
                             spawn[tier][bucket] += float(one.chance) / 100 * chance
-        jackpot = ball["jackpot"]
-        last = int(ball["edges"][-1]["bucket"][1:])
-        for gate, share in ((jackpot["gate"], 1 - jackpot["otherGateChance"]),
-                            (jackpot["otherGate"], jackpot["otherGateChance"])):
+        jackpot = ball.jackpot
+        last = int(ball.edges[-1].bucket[1:])
+        for gate, share in ((jackpot.gate, 1 - jackpot.other_gate_chance),
+                            (jackpot.other_gate, jackpot.other_gate_chance)):
             for bucket, chance in gates[gate].items():
                 if bucket is not None:
-                    spawn[last][bucket] += jackpot["balls"] * share * chance
+                    spawn[last][bucket] += jackpot.balls * share * chance
         first = launched(ball)
         balls = solve(spawn, [first.get(bucket, 0.0) for bucket in range(size)])
         totals: dict[tuple[str, str | None], float] = {}

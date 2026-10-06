@@ -339,7 +339,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Barrel",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Forging Speed by 15% for the Forge Slot it's in. 75% chance to be consumed when a bar is forged. "
+            "description": "Increases Forging Speed by 15% for the Forge Slot it's in. 75% chance to be consumed when a bar is forged. ",
+            "key": "SpeedForge"
         }),
         new BaseItemBase("OilBarrel2", <FoodItemModel>{
             "internalName": "OilBarrel2",
@@ -349,7 +350,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Barrel",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Extra Bar chance by 20% for the Slot it's in. 60% chance to be consumed when a bar is forged. "
+            "description": "Increases Extra Bar chance by 20% for the Slot it's in. 60% chance to be consumed when a bar is forged. ",
+            "key": "DoubleBarsForge"
         }),
         new BaseItemBase("OilBarrel3", <FoodItemModel>{
             "internalName": "OilBarrel3",
@@ -359,7 +361,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Barrel",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Forging Speed by 30% for the Forge Slot it's in. 30% chance to be consumed when a bar is forged. "
+            "description": "Increases Forging Speed by 30% for the Forge Slot it's in. 30% chance to be consumed when a bar is forged. ",
+            "key": "SpeedForge"
         }),
         new BaseItemBase("OilBarrel4", <FoodItemModel>{
             "internalName": "OilBarrel4",
@@ -369,7 +372,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Barrel",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Forging Speed by 999% for the Forge Slot it's in. 200% chance to be consumed when a bar is forged. "
+            "description": "Increases Forging Speed by 999% for the Forge Slot it's in. 200% chance to be consumed when a bar is forged. ",
+            "key": "SpeedForge"
         }),
         new BaseItemBase("OilBarrel5", <FoodItemModel>{
             "internalName": "OilBarrel5",
@@ -379,7 +383,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Barrel",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Forging Speed by 10% for the Forge Slot it's in. 30% chance to be consumed when a bar is forged. "
+            "description": "Increases Forging Speed by 10% for the Forge Slot it's in. 30% chance to be consumed when a bar is forged. ",
+            "key": "SpeedForge"
         }),
         new BaseItemBase("OilBarrel6", <FoodItemModel>{
             "internalName": "OilBarrel6",
@@ -389,7 +394,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Barrel",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Extra Bar chance by 40% for the Slot it's in. 50% chance to be consumed when a bar is forged. "
+            "description": "Increases Extra Bar chance by 40% for the Slot it's in. 50% chance to be consumed when a bar is forged. ",
+            "key": "DoubleBarsForge"
         }),
         new BaseItemBase("OilBarrel7", <FoodItemModel>{
             "internalName": "OilBarrel7",
@@ -399,7 +405,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Barrel",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Extra Bar chance by 60% for the Slot it's in. 30% chance to be consumed when a bar is forged. "
+            "description": "Increases Extra Bar chance by 60% for the Slot it's in. 30% chance to be consumed when a bar is forged. ",
+            "key": "DoubleBarsForge"
         }),
         new BaseItemBase("OakTree", <BaseItemModel>{
             "internalName": "OakTree",
@@ -9527,6 +9534,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Base Damage",
             "itemId": 1,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseDmg",
                 "scaling": {
                     "func": "add",
@@ -9560,6 +9576,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Base HP",
             "itemId": 2,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseHP",
                 "scaling": {
                     "func": "add",
@@ -9593,6 +9618,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Base MP",
             "itemId": 3,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseMP",
                 "scaling": {
                     "func": "add",
@@ -9626,6 +9660,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Total Damage",
             "itemId": 4,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 6,
+                    "x2": 40,
+                    "round": ""
+                },
                 "effect": "PctDmg",
                 "scaling": {
                     "func": "decay",
@@ -9659,6 +9702,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Base Accuracy",
             "itemId": 5,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseAcc",
                 "scaling": {
                     "func": "add",
@@ -9692,6 +9744,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Base Defence",
             "itemId": 6,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseDef",
                 "scaling": {
                     "func": "add",
@@ -9725,6 +9786,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Base Damage",
             "itemId": 7,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseDmg",
                 "scaling": {
                     "func": "add",
@@ -9758,6 +9828,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Critical Damage",
             "itemId": 8,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 8,
+                    "x2": 40,
+                    "round": ""
+                },
                 "effect": "CritDmg",
                 "scaling": {
                     "func": "decay",
@@ -9791,6 +9870,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ STR",
             "itemId": 9,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseSTR",
                 "scaling": {
                     "func": "add",
@@ -9824,6 +9912,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Total Damage",
             "itemId": 10,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 10,
+                    "x2": 40,
+                    "round": ""
+                },
                 "effect": "PctDmg",
                 "scaling": {
                     "func": "decay",
@@ -9857,6 +9954,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ AGI",
             "itemId": 11,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseAGI",
                 "scaling": {
                     "func": "add",
@@ -9890,6 +9996,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Base HP",
             "itemId": 12,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseHP",
                 "scaling": {
                     "func": "add",
@@ -9923,6 +10038,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ WIS",
             "itemId": 13,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseWIS",
                 "scaling": {
                     "func": "add",
@@ -9956,6 +10080,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Base MP",
             "itemId": 14,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseMP",
                 "scaling": {
                     "func": "add",
@@ -9989,6 +10122,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ LUK",
             "itemId": 15,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseLUK",
                 "scaling": {
                     "func": "add",
@@ -10022,6 +10164,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Base Damage",
             "itemId": 16,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseDmg",
                 "scaling": {
                     "func": "add",
@@ -10055,6 +10206,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Base Accuracy.",
             "itemId": 17,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseAcc",
                 "scaling": {
                     "func": "add",
@@ -10088,6 +10248,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Movement Speed",
             "itemId": 18,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 5,
+                    "x2": 50,
+                    "round": ""
+                },
                 "effect": "PctMoveSpd",
                 "scaling": {
                     "func": "decay",
@@ -10121,6 +10290,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Total Damage",
             "itemId": 19,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 16,
+                    "x2": 40,
+                    "round": ""
+                },
                 "effect": "PctDmg",
                 "scaling": {
                     "func": "decay",
@@ -10154,6 +10332,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ STR",
             "itemId": 20,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseSTR",
                 "scaling": {
                     "func": "add",
@@ -10187,6 +10374,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Base Defence",
             "itemId": 21,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseDef",
                 "scaling": {
                     "func": "add",
@@ -10220,6 +10416,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ AGI",
             "itemId": 22,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseAGI",
                 "scaling": {
                     "func": "add",
@@ -10253,6 +10458,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Damage Toward Bosses",
             "itemId": 23,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 20,
+                    "x2": 60,
+                    "round": ""
+                },
                 "effect": "BossDmg",
                 "scaling": {
                     "func": "decay",
@@ -10286,6 +10500,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ WIS",
             "itemId": 24,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseWIS",
                 "scaling": {
                     "func": "add",
@@ -10319,6 +10542,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Base Damage",
             "itemId": 25,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 6,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseDmg",
                 "scaling": {
                     "func": "add",
@@ -10352,6 +10584,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Total Damage. Also grats on 1 million followers!",
             "itemId": 26,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 20,
+                    "x2": 60,
+                    "round": ""
+                },
                 "effect": "PctDmg",
                 "scaling": {
                     "func": "decay",
@@ -10385,6 +10626,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ LUK",
             "itemId": 27,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseLUK",
                 "scaling": {
                     "func": "add",
@@ -10418,6 +10668,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ All Stats. ''All Stats'' means STR, AGI, WIS, and LUK",
             "itemId": 28,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseAllStat",
                 "scaling": {
                     "func": "add",
@@ -10451,6 +10710,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Base Damage",
             "itemId": 29,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 8,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseDmg",
                 "scaling": {
                     "func": "add",
@@ -10484,6 +10752,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Total Damage",
             "itemId": 30,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 20,
+                    "x2": 60,
+                    "round": ""
+                },
                 "effect": "PctDmg",
                 "scaling": {
                     "func": "decay",
@@ -10517,6 +10794,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Base Accuracy",
             "itemId": 31,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseAcc",
                 "scaling": {
                     "func": "add",
@@ -10550,6 +10836,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Base HP",
             "itemId": 32,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 10,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseHP",
                 "scaling": {
                     "func": "add",
@@ -10583,6 +10878,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ STR",
             "itemId": 33,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseSTR",
                 "scaling": {
                     "func": "add",
@@ -10616,6 +10920,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ AGI",
             "itemId": 34,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseAGI",
                 "scaling": {
                     "func": "add",
@@ -10649,6 +10962,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ WIS",
             "itemId": 35,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseWIS",
                 "scaling": {
                     "func": "add",
@@ -10682,6 +11004,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ LUK",
             "itemId": 36,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseLUK",
                 "scaling": {
                     "func": "add",
@@ -10715,6 +11046,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Total Damage",
             "itemId": 37,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 25,
+                    "x2": 80,
+                    "round": ""
+                },
                 "effect": "PctDmg",
                 "scaling": {
                     "func": "decay",
@@ -10748,6 +11088,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Drop Rate",
             "itemId": 38,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 20,
+                    "x2": 80,
+                    "round": ""
+                },
                 "effect": "DropRate",
                 "scaling": {
                     "func": "decay",
@@ -10781,6 +11130,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ All Stats.",
             "itemId": 39,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseAllStat",
                 "scaling": {
                     "func": "add",
@@ -10814,6 +11172,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Base Damage",
             "itemId": 40,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 12,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseDmg",
                 "scaling": {
                     "func": "add",
@@ -10847,6 +11214,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Total Damage",
             "itemId": 41,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 35,
+                    "x2": 200,
+                    "round": ""
+                },
                 "effect": "PctDmg",
                 "scaling": {
                     "func": "decay",
@@ -10880,6 +11256,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% All Stats",
             "itemId": 42,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 5,
+                    "x2": 100,
+                    "round": ""
+                },
                 "effect": "AllStatPct",
                 "scaling": {
                     "func": "decay",
@@ -10913,6 +11298,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Total Damage",
             "itemId": 43,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 50,
+                    "x2": 200,
+                    "round": ""
+                },
                 "effect": "PctDmg",
                 "scaling": {
                     "func": "decay",
@@ -10946,6 +11340,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Class EXP Multi",
             "itemId": 44,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 4,
+                    "x2": 200,
+                    "round": ""
+                },
                 "effect": "classxp",
                 "scaling": {
                     "func": "decay",
@@ -10979,6 +11382,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Base Mining Efficiency",
             "itemId": 1,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseMinEff",
                 "scaling": {
                     "func": "add",
@@ -11012,6 +11424,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Base Choppin' Efficiency",
             "itemId": 2,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseChopEff",
                 "scaling": {
                     "func": "add",
@@ -11045,6 +11466,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Anvil Production Speed. This affects the 'Produce' tab within the anvil.",
             "itemId": 3,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "AnvilPAspd",
                 "scaling": {
                     "func": "add",
@@ -11078,6 +11508,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Carrying Capacity for Mining Items",
             "itemId": 4,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "MinCap",
                 "scaling": {
                     "func": "add",
@@ -11111,6 +11550,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Multi-Ore Chance",
             "itemId": 5,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 15,
+                    "x2": 40,
+                    "round": ""
+                },
                 "effect": "DoubleMin",
                 "scaling": {
                     "func": "decay",
@@ -11144,6 +11592,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Carrying Capacity for Choppin' Items",
             "itemId": 6,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "ChopCap",
                 "scaling": {
                     "func": "add",
@@ -11177,6 +11634,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Multi-Log Chance",
             "itemId": 7,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 15,
+                    "x2": 40,
+                    "round": ""
+                },
                 "effect": "DoubleChop",
                 "scaling": {
                     "func": "decay",
@@ -11210,6 +11676,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Carrying Capacity for Material Items",
             "itemId": 8,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "MatCap",
                 "scaling": {
                     "func": "add",
@@ -11243,6 +11718,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Mining Exp Gain",
             "itemId": 9,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "MinExp",
                 "scaling": {
                     "func": "add",
@@ -11276,6 +11760,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Base Mining Efficicency",
             "itemId": 10,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseMinEff",
                 "scaling": {
                     "func": "add",
@@ -11309,6 +11802,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Choppin Exp Gain",
             "itemId": 11,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "ChopExp",
                 "scaling": {
                     "func": "add",
@@ -11342,6 +11844,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Base Choppin' Efficiency",
             "itemId": 12,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseChopEff",
                 "scaling": {
                     "func": "add",
@@ -11375,6 +11886,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Alchemy Speed",
             "itemId": 13,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "AlchSpd",
                 "scaling": {
                     "func": "add",
@@ -11408,6 +11928,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Alchemy Exp Gain",
             "itemId": 14,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "AlchExp",
                 "scaling": {
                     "func": "add",
@@ -11441,6 +11970,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Liquid Regen Speed in Alchemy",
             "itemId": 15,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "LiquidSpd",
                 "scaling": {
                     "func": "add",
@@ -11474,6 +12012,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Cap for all Liquids in Alchemy",
             "itemId": 16,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "LiquidCap",
                 "scaling": {
                     "func": "add",
@@ -11507,6 +12054,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Base Fishing Efficiency",
             "itemId": 17,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseFishEff",
                 "scaling": {
                     "func": "add",
@@ -11540,6 +12096,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Fishing Exp Gain",
             "itemId": 18,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "FishExp",
                 "scaling": {
                     "func": "add",
@@ -11573,6 +12138,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Base Catching Efficiency",
             "itemId": 19,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseCatchEff",
                 "scaling": {
                     "func": "add",
@@ -11606,6 +12180,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Catching Exp Gain",
             "itemId": 20,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "CatchExp",
                 "scaling": {
                     "func": "add",
@@ -11639,6 +12222,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Carry Capacity for Fishing Items",
             "itemId": 21,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "FishCap",
                 "scaling": {
                     "func": "add",
@@ -11672,6 +12264,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Multi-Fish Chance",
             "itemId": 22,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 20,
+                    "x2": 40,
+                    "round": ""
+                },
                 "effect": "DoubleFish",
                 "scaling": {
                     "func": "decay",
@@ -11705,6 +12306,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Carry Capacity for Catching Items",
             "itemId": 23,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "CatchCap",
                 "scaling": {
                     "func": "add",
@@ -11738,6 +12348,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Multi-Bug Chance",
             "itemId": 24,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 20,
+                    "x2": 40,
+                    "round": ""
+                },
                 "effect": "DoubleCatch",
                 "scaling": {
                     "func": "decay",
@@ -11771,6 +12390,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Base Trapping Efficiency",
             "itemId": 25,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "TrappingEff",
                 "scaling": {
                     "func": "add",
@@ -11804,6 +12432,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Shiny Catch rate, multiplier",
             "itemId": 26,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "ShinyChance",
                 "scaling": {
                     "func": "add",
@@ -11837,6 +12474,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Trapping Exp Gain",
             "itemId": 27,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "TrappingExp",
                 "scaling": {
                     "func": "add",
@@ -11870,6 +12516,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Shiny Catch rate, multiplier",
             "itemId": 28,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "ShinyChance",
                 "scaling": {
                     "func": "add",
@@ -11903,6 +12558,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Building Speed",
             "itemId": 29,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BuildProd",
                 "scaling": {
                     "func": "add",
@@ -11936,6 +12600,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% 3D Printer Sampling Size",
             "itemId": 30,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 4,
+                    "x2": 30,
+                    "round": ""
+                },
                 "effect": "SampleRate",
                 "scaling": {
                     "func": "decay",
@@ -11969,6 +12642,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Construction Exp Gain",
             "itemId": 31,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "ConstructionExp",
                 "scaling": {
                     "func": "add",
@@ -12002,6 +12684,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% 3D Printer Sampling Size",
             "itemId": 32,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 5,
+                    "x2": 30,
+                    "round": ""
+                },
                 "effect": "SampleRate",
                 "scaling": {
                     "func": "decay",
@@ -12035,6 +12726,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Base Worship Efficiency",
             "itemId": 33,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "WorshipEff",
                 "scaling": {
                     "func": "add",
@@ -12068,6 +12768,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Charge Rate per Hour, multiplier",
             "itemId": 34,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "WorshipCharge",
                 "scaling": {
                     "func": "add",
@@ -12101,6 +12810,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Max Charge",
             "itemId": 35,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "WorshipMax",
                 "scaling": {
                     "func": "add",
@@ -12134,6 +12852,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Starting Points in Worship Tower Defense",
             "itemId": 36,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "WorshipPTS",
                 "scaling": {
                     "func": "add",
@@ -12167,6 +12894,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Meal Cooking Speed",
             "itemId": 37,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "MealCook",
                 "scaling": {
                     "func": "add",
@@ -12200,6 +12936,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% New Recipe Cooking Speed",
             "itemId": 38,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "RecipeCook",
                 "scaling": {
                     "func": "add",
@@ -12233,6 +12978,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Cooking Efficiency",
             "itemId": 39,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 25,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "CookingEff",
                 "scaling": {
                     "func": "add",
@@ -12266,6 +13020,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Breeding EXP Gain",
             "itemId": 40,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BreedExp",
                 "scaling": {
                     "func": "add",
@@ -12299,6 +13062,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% New Mob Chance",
             "itemId": 41,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "NewPet",
                 "scaling": {
                     "func": "add",
@@ -12332,6 +13104,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Lab Exp Gain",
             "itemId": 42,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "LabExp",
                 "scaling": {
                     "func": "add",
@@ -12365,6 +13146,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Sailing Speed",
             "itemId": 43,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "SailSpd",
                 "scaling": {
                     "func": "add",
@@ -12398,6 +13188,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Gaming EXP Gain",
             "itemId": 44,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "GamingExp",
                 "scaling": {
                     "func": "add",
@@ -12431,6 +13230,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Divinity EXP Gain",
             "itemId": 45,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "DivineExp",
                 "scaling": {
                     "func": "add",
@@ -12464,6 +13272,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ All Skill Efficiency",
             "itemId": 46,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 10,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BaseAllEff",
                 "scaling": {
                     "func": "add",
@@ -12497,6 +13314,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Fishing Efficiency per Fishing Lv",
             "itemId": 47,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0.2,
+                    "x2": 20,
+                    "round": ""
+                },
                 "effect": "FishEffPerLv",
                 "scaling": {
                     "func": "decay",
@@ -12530,6 +13356,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Crop Evolution Chance",
             "itemId": 48,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "CropEvo",
                 "scaling": {
                     "func": "add",
@@ -12563,6 +13398,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Sneaking EXP Gain",
             "itemId": 49,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 50,
+                    "x2": 150,
+                    "round": ""
+                },
                 "effect": "SneakExp",
                 "scaling": {
                     "func": "decay",
@@ -12596,6 +13440,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Jade Coin Gain",
             "itemId": 50,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 0.5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "JadeCoin",
                 "scaling": {
                     "func": "add",
@@ -12629,6 +13482,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Summoning EXP Gain",
             "itemId": 51,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 50,
+                    "x2": 150,
+                    "round": ""
+                },
                 "effect": "SummonExp",
                 "scaling": {
                     "func": "decay",
@@ -12662,6 +13524,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% White Essence Gain",
             "itemId": 52,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "WhiteEss",
                 "scaling": {
                     "func": "add",
@@ -12695,6 +13566,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% G, Y, B Essence Gain",
             "itemId": 53,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "123Ess",
                 "scaling": {
                     "func": "add",
@@ -12728,6 +13608,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% P, R, C Essence Gain",
             "itemId": 54,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "456Ess",
                 "scaling": {
                     "func": "add",
@@ -12761,6 +13650,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Spelunking Amber gain",
             "itemId": 55,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 30,
+                    "x2": 150,
+                    "round": ""
+                },
                 "effect": "spelunkamb",
                 "scaling": {
                     "func": "decay",
@@ -12794,6 +13692,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Spelunking Efficiency",
             "itemId": 56,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 200,
+                    "x2": 220,
+                    "round": ""
+                },
                 "effect": "spelunkeff",
                 "scaling": {
                     "func": "decay",
@@ -12827,6 +13734,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Spelunking EXP Gain",
             "itemId": 57,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 50,
+                    "x2": 150,
+                    "round": ""
+                },
                 "effect": "spelunkxp",
                 "scaling": {
                     "func": "decay",
@@ -12860,6 +13776,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Quest Exp",
             "itemId": 1,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 70,
+                    "x2": 50,
+                    "round": ""
+                },
                 "effect": "QuestExp",
                 "scaling": {
                     "func": "decay",
@@ -12893,6 +13818,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Carry Capacity for ALL item types!",
             "itemId": 2,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "AllCarryCap",
                 "scaling": {
                     "func": "add",
@@ -12926,6 +13860,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Crystal Monster Spawn Chance",
             "itemId": 3,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 110,
+                    "x2": 50,
+                    "round": ""
+                },
                 "effect": "CrySpawn",
                 "scaling": {
                     "func": "decay",
@@ -12959,6 +13902,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Arcade Ball recharge rate",
             "itemId": 4,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 50,
+                    "x2": 100,
+                    "round": ""
+                },
                 "effect": "ArcadeBallz",
                 "scaling": {
                     "func": "decay",
@@ -12992,6 +13944,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% reduced golden ball cost for upgrades",
             "itemId": 5,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 40,
+                    "x2": 100,
+                    "round": ""
+                },
                 "effect": "GoldBallz",
                 "scaling": {
                     "func": "decay",
@@ -13025,6 +13986,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Effect from Boost Food, like Potions and stuff, like, such as!",
             "itemId": 6,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BFood",
                 "scaling": {
                     "func": "add",
@@ -13058,6 +14028,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Effect from Golden Food. Sparkle sparkle!",
             "itemId": 7,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "GFood",
                 "scaling": {
                     "func": "add",
@@ -13091,6 +14070,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{hr Arcade Ball claim max time",
             "itemId": 8,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 12,
+                    "x2": 30,
+                    "round": ""
+                },
                 "effect": "ArcadeTimeMax",
                 "scaling": {
                     "func": "decay",
@@ -13124,6 +14112,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Card Drop Rate. Go get them cards boy-o!",
             "itemId": 9,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "CardDrop",
                 "scaling": {
                     "func": "add",
@@ -13157,6 +14154,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Forge Max Capacity",
             "itemId": 10,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 120,
+                    "x2": 250,
+                    "round": ""
+                },
                 "effect": "ForgeCap",
                 "scaling": {
                     "func": "decay",
@@ -13190,6 +14196,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Shop Stock Quantity",
             "itemId": 11,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 35,
+                    "x2": 100,
+                    "round": ""
+                },
                 "effect": "ShopQty",
                 "scaling": {
                     "func": "decay",
@@ -13223,6 +14238,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Sigil Charge rate",
             "itemId": 12,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 40,
+                    "x2": 150,
+                    "round": ""
+                },
                 "effect": "SigilCharge",
                 "scaling": {
                     "func": "decay",
@@ -13256,6 +14280,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Talent Points for Tab 1",
             "itemId": 13,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "Talent1",
                 "scaling": {
                     "func": "add",
@@ -13289,6 +14322,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Talent Points for Tab 2",
             "itemId": 14,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "Talent2",
                 "scaling": {
                     "func": "add",
@@ -13322,6 +14364,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Talent Points for Tab 3",
             "itemId": 15,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "Talent3",
                 "scaling": {
                     "func": "add",
@@ -13355,6 +14406,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Talent Points for Tab 4",
             "itemId": 16,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "Talent4",
                 "scaling": {
                     "func": "add",
@@ -13388,6 +14448,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Talent Points for Tab 5",
             "itemId": 17,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "Talent5",
                 "scaling": {
                     "func": "add",
@@ -13421,6 +14490,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ Talent Points for Star Tab",
             "itemId": 18,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "TalentS",
                 "scaling": {
                     "func": "add",
@@ -13454,6 +14532,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Base Multikill Rate, for all worlds.",
             "itemId": 19,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "Overkill",
                 "scaling": {
                     "func": "add",
@@ -13487,6 +14574,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Talent Book Library Refresh Speed",
             "itemId": 20,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "BookSpd",
                 "scaling": {
                     "func": "add",
@@ -13520,6 +14616,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% DNA gained from Splicing",
             "itemId": 21,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "DNAsplice",
                 "scaling": {
                     "func": "add",
@@ -13553,6 +14658,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Faster refinery cycles",
             "itemId": 22,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "RefinerySpd",
                 "scaling": {
                     "func": "add",
@@ -13586,6 +14700,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Lower Atom Upgrade Costs",
             "itemId": 23,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 20,
+                    "x2": 80,
+                    "round": ""
+                },
                 "effect": "AtomCost",
                 "scaling": {
                     "func": "decay",
@@ -13619,6 +14742,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% more Resources from all Caverns",
             "itemId": 24,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 100,
+                    "x2": 250,
+                    "round": ""
+                },
                 "effect": "CavernRes",
                 "scaling": {
                     "func": "decay",
@@ -13652,6 +14784,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Study rate for Bolaia",
             "itemId": 25,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 30,
+                    "x2": 160,
+                    "round": ""
+                },
                 "effect": "VillageStudy",
                 "scaling": {
                     "func": "decay",
@@ -13685,6 +14826,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{ daily Kattlekruk bubble LVs",
             "itemId": 26,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "effect": "krukd",
                 "scaling": {
                     "func": "add",
@@ -13718,6 +14868,15 @@ export const initSpecificItemRepo = () => {
             "bonus": "+{% Daily Coral gain for the Coral Reef",
             "itemId": 27,
             "stampData": {
+                "bonusCurve": {
+                    "kind": "decay",
+                    "per": 0,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 10,
+                    "x2": 150,
+                    "round": ""
+                },
                 "effect": "corale",
                 "scaling": {
                     "func": "decay",
@@ -26291,7 +27450,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Health Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Auto-Used when your health goes below 50%. Restores 20 HP. Has a 30 second Cooldown. "
+            "description": "Auto-Used when your health goes below 50%. Restores 20 HP. Has a 30 second Cooldown. ",
+            "key": "Health"
         }),
         new BaseItemBase("FoodHealth3", <FoodItemModel>{
             "internalName": "FoodHealth3",
@@ -26301,7 +27461,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Health Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Auto-Used when your health goes below 50%. Restores 50 HP. Has a 30 second Cooldown. "
+            "description": "Auto-Used when your health goes below 50%. Restores 50 HP. Has a 30 second Cooldown. ",
+            "key": "Health"
         }),
         new BaseItemBase("FoodHealth2", <FoodItemModel>{
             "internalName": "FoodHealth2",
@@ -26311,7 +27472,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Health Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Auto-Used when your health goes below 50%. Restores 125 HP. Has a 30 second Cooldown. "
+            "description": "Auto-Used when your health goes below 50%. Restores 125 HP. Has a 30 second Cooldown. ",
+            "key": "Health"
         }),
         new BaseItemBase("Peanut", <FoodItemModel>{
             "internalName": "Peanut",
@@ -26321,7 +27483,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Health Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Auto-Used when your health goes below 75%. Restores 80 HP. Has a 20 second Cooldown. The favorite snack of all bloblytes! "
+            "description": "Auto-Used when your health goes below 75%. Restores 80 HP. Has a 20 second Cooldown. The favorite snack of all bloblytes! ",
+            "key": "Health"
         }),
         new BaseItemBase("FoodHealth4", <FoodItemModel>{
             "internalName": "FoodHealth4",
@@ -26331,7 +27494,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Health Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Auto-Used when your health goes below 50%. Restores 700 HP. Has a 30 second Cooldown. "
+            "description": "Auto-Used when your health goes below 50%. Restores 700 HP. Has a 30 second Cooldown. ",
+            "key": "Health"
         }),
         new BaseItemBase("FoodHealth6", <FoodItemModel>{
             "internalName": "FoodHealth6",
@@ -26341,7 +27505,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Health Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Auto-Used when your health goes below 50%. Restores 300 HP. Has a 30 second Cooldown. "
+            "description": "Auto-Used when your health goes below 50%. Restores 300 HP. Has a 30 second Cooldown. ",
+            "key": "Health"
         }),
         new BaseItemBase("FoodHealth7", <FoodItemModel>{
             "internalName": "FoodHealth7",
@@ -26351,7 +27516,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Health Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Auto-Used when your health goes below 50%. Restores 500 HP. Has a 30 second Cooldown. "
+            "description": "Auto-Used when your health goes below 50%. Restores 500 HP. Has a 30 second Cooldown. ",
+            "key": "Health"
         }),
         new BaseItemBase("FoodHealth10", <FoodItemModel>{
             "internalName": "FoodHealth10",
@@ -26361,7 +27527,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Health Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Auto-Used when your health goes below 50%. Restores 750 HP. Has a 30 second Cooldown. "
+            "description": "Auto-Used when your health goes below 50%. Restores 750 HP. Has a 30 second Cooldown. ",
+            "key": "Health"
         }),
         new BaseItemBase("FoodHealth9", <FoodItemModel>{
             "internalName": "FoodHealth9",
@@ -26371,7 +27538,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Health Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Auto-Used when your health goes below 60%. Restores 1000 HP. Has a 30 second Cooldown. "
+            "description": "Auto-Used when your health goes below 60%. Restores 1000 HP. Has a 30 second Cooldown. ",
+            "key": "Health"
         }),
         new BaseItemBase("FoodHealth11", <FoodItemModel>{
             "internalName": "FoodHealth11",
@@ -26381,7 +27549,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Health Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Auto-Used when your health goes below 50%. Restores 1500 HP. Has a 30 second Cooldown. "
+            "description": "Auto-Used when your health goes below 50%. Restores 1500 HP. Has a 30 second Cooldown. ",
+            "key": "Health"
         }),
         new BaseItemBase("FoodHealth13", <FoodItemModel>{
             "internalName": "FoodHealth13",
@@ -26391,7 +27560,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Health Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Auto-Used when your health goes below 70%. Restores 3000 HP. Has a 30 second Cooldown. "
+            "description": "Auto-Used when your health goes below 70%. Restores 3000 HP. Has a 30 second Cooldown. ",
+            "key": "Health"
         }),
         new BaseItemBase("FoodHealth12", <FoodItemModel>{
             "internalName": "FoodHealth12",
@@ -26401,7 +27571,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Health Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Auto-Used when your health goes below 50%. Restores 6000 HP. Has a 25 second Cooldown. "
+            "description": "Auto-Used when your health goes below 50%. Restores 6000 HP. Has a 25 second Cooldown. ",
+            "key": "Health"
         }),
         new BaseItemBase("FoodHealth14", <FoodItemModel>{
             "internalName": "FoodHealth14",
@@ -26411,7 +27582,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Health Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Auto-Used when your health goes below 50%. Restores 8000 HP. Has a 22 second Cooldown. "
+            "description": "Auto-Used when your health goes below 50%. Restores 8000 HP. Has a 22 second Cooldown. ",
+            "key": "Health"
         }),
         new BaseItemBase("FoodHealth15", <FoodItemModel>{
             "internalName": "FoodHealth15",
@@ -26421,7 +27593,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Health Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Auto-Used when your health goes below 50%. Restores 12500 HP. Has a 20 second Cooldown. "
+            "description": "Auto-Used when your health goes below 50%. Restores 12500 HP. Has a 20 second Cooldown. ",
+            "key": "Health"
         }),
         new BaseItemBase("FoodHealth16", <FoodItemModel>{
             "internalName": "FoodHealth16",
@@ -26431,7 +27604,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Health Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Auto-Used when your health goes below 50%. Restores 20000 HP. Has a 20 second Cooldown. "
+            "description": "Auto-Used when your health goes below 50%. Restores 20000 HP. Has a 20 second Cooldown. ",
+            "key": "Health"
         }),
         new BaseItemBase("FoodHealth17", <FoodItemModel>{
             "internalName": "FoodHealth17",
@@ -26441,7 +27615,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Health Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Auto-Used when your health goes below 50%. Restores 40000 HP. Has a 20 second Cooldown. "
+            "description": "Auto-Used when your health goes below 50%. Restores 40000 HP. Has a 20 second Cooldown. ",
+            "key": "Health"
         }),
         new BaseItemBase("FoodHealth18", <FoodItemModel>{
             "internalName": "FoodHealth18",
@@ -26451,7 +27626,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Health Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Auto-Used when your health goes below 50%. Restores 60000 HP. Has a 20 second Cooldown. "
+            "description": "Auto-Used when your health goes below 50%. Restores 60000 HP. Has a 20 second Cooldown. ",
+            "key": "Health"
         }),
         new BaseItemBase("FoodHealth19", <FoodItemModel>{
             "internalName": "FoodHealth19",
@@ -26461,7 +27637,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Health Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Auto-Used when your health goes below 50%. Restores 80000 HP. Has a 20 second Cooldown. "
+            "description": "Auto-Used when your health goes below 50%. Restores 80000 HP. Has a 20 second Cooldown. ",
+            "key": "Health"
         }),
         new BaseItemBase("FoodHealth5", <FoodItemModel>{
             "internalName": "FoodHealth5",
@@ -26471,7 +27648,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Health Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Auto-Used when your health goes below 50%. Restores 200 HP. Has a 30 second Cooldown. "
+            "description": "Auto-Used when your health goes below 50%. Restores 200 HP. Has a 30 second Cooldown. ",
+            "key": "Health"
         }),
         new BaseItemBase("FoodHealth8", <FoodItemModel>{
             "internalName": "FoodHealth8",
@@ -26481,7 +27659,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Health Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Auto-Used when your health goes below 35%. Restores 700 HP. Has a 60 second Cooldown. "
+            "description": "Auto-Used when your health goes below 35%. Restores 700 HP. Has a 60 second Cooldown. ",
+            "key": "Health"
         }),
         new BaseItemBase("FoodEvent8", <FoodItemModel>{
             "internalName": "FoodEvent8",
@@ -26491,7 +27670,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Health Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Auto-Used when your health goes below 80%. Restores 1000 HP. Has a 12 second Cooldown. "
+            "description": "Auto-Used when your health goes below 80%. Restores 1000 HP. Has a 12 second Cooldown. ",
+            "key": "Health"
         }),
         new BaseItemBase("Meatloaf", <FoodItemModel>{
             "internalName": "Meatloaf",
@@ -26501,7 +27681,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Health Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Auto-Used when your health goes below 30%. Restores 2000 HP. Has a 10 second Cooldown. "
+            "description": "Auto-Used when your health goes below 30%. Restores 2000 HP. Has a 10 second Cooldown. ",
+            "key": "Health"
         }),
         new BaseItemBase("FoodPotOr1", <FoodItemModel>{
             "internalName": "FoodPotOr1",
@@ -26511,7 +27692,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Base Dmg by 50. 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Base Dmg by 50. 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "BaseDmgBoosts"
         }),
         new BaseItemBase("FoodPotOr2", <FoodItemModel>{
             "internalName": "FoodPotOr2",
@@ -26521,7 +27703,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Base Dmg by 150. 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Base Dmg by 150. 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "BaseDmgBoosts"
         }),
         new BaseItemBase("FoodPotOr3", <FoodItemModel>{
             "internalName": "FoodPotOr3",
@@ -26531,7 +27714,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Base Dmg by 400. 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Base Dmg by 400. 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "BaseDmgBoosts"
         }),
         new BaseItemBase("FoodPotOr4", <FoodItemModel>{
             "internalName": "FoodPotOr4",
@@ -26541,7 +27725,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Base Dmg by 1000. 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Base Dmg by 1000. 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "BaseDmgBoosts"
         }),
         new BaseItemBase("FoodPotRe1", <FoodItemModel>{
             "internalName": "FoodPotRe1",
@@ -26551,7 +27736,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Base HP by 75. 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Base HP by 75. 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "HpBaseBoosts"
         }),
         new BaseItemBase("FoodPotRe2", <FoodItemModel>{
             "internalName": "FoodPotRe2",
@@ -26561,7 +27747,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Base HP by 200. 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Base HP by 200. 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "HpBaseBoosts"
         }),
         new BaseItemBase("FoodPotRe3", <FoodItemModel>{
             "internalName": "FoodPotRe3",
@@ -26571,7 +27758,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Base HP by 400. 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Base HP by 400. 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "HpBaseBoosts"
         }),
         new BaseItemBase("FoodPotRe4", <FoodItemModel>{
             "internalName": "FoodPotRe4",
@@ -26581,7 +27769,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Base HP by 800. 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Base HP by 800. 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "HpBaseBoosts"
         }),
         new BaseItemBase("FoodPotGr1", <FoodItemModel>{
             "internalName": "FoodPotGr1",
@@ -26591,7 +27780,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Move Spd by 10%. 1% chance to be consumed every 10 meters walked. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Move Spd by 10%. 1% chance to be consumed every 10 meters walked. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "MoveSpdBoosts"
         }),
         new BaseItemBase("FoodPotGr2", <FoodItemModel>{
             "internalName": "FoodPotGr2",
@@ -26601,7 +27791,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Move Spd by 15%. 1% chance to be consumed every 10 meters walked. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Move Spd by 15%. 1% chance to be consumed every 10 meters walked. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "MoveSpdBoosts"
         }),
         new BaseItemBase("FoodPotGr3", <FoodItemModel>{
             "internalName": "FoodPotGr3",
@@ -26611,7 +27802,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Move Spd by 17%. 1% chance to be consumed every 10 meters walked. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Move Spd by 17%. 1% chance to be consumed every 10 meters walked. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "MoveSpdBoosts"
         }),
         new BaseItemBase("FoodPotGr4", <FoodItemModel>{
             "internalName": "FoodPotGr4",
@@ -26621,7 +27813,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Move Spd by 20%. 1% chance to be consumed every 10 meters walked. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Move Spd by 20%. 1% chance to be consumed every 10 meters walked. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "MoveSpdBoosts"
         }),
         new BaseItemBase("FoodEvent7", <FoodItemModel>{
             "internalName": "FoodEvent7",
@@ -26631,7 +27824,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Move Spd by 8%. 1% chance to be consumed every 10 meters walked. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Move Spd by 8%. 1% chance to be consumed every 10 meters walked. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "MoveSpdBoosts"
         }),
         new BaseItemBase("FoodPotMana1", <FoodItemModel>{
             "internalName": "FoodPotMana1",
@@ -26641,7 +27835,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Boosts Mana Regen Rate by 20% 2% chance to be consumed every 100% Mana Regenerated. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Boosts Mana Regen Rate by 20% 2% chance to be consumed every 100% Mana Regenerated. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "ManaRegenBoosts"
         }),
         new BaseItemBase("FoodPotMana2", <FoodItemModel>{
             "internalName": "FoodPotMana2",
@@ -26651,7 +27846,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Boosts Mana Regen Rate by 30% 2% chance to be consumed every 100% Mana Regenerated. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Boosts Mana Regen Rate by 30% 2% chance to be consumed every 100% Mana Regenerated. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "ManaRegenBoosts"
         }),
         new BaseItemBase("FoodPotMana3", <FoodItemModel>{
             "internalName": "FoodPotMana3",
@@ -26661,7 +27857,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Boosts Mana Regen Rate by 40% 1% chance to be consumed every 100% Mana Regenerated. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Boosts Mana Regen Rate by 40% 1% chance to be consumed every 100% Mana Regenerated. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "ManaRegenBoosts"
         }),
         new BaseItemBase("FoodPotMana4", <FoodItemModel>{
             "internalName": "FoodPotMana4",
@@ -26671,7 +27868,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Boosts Mana Regen Rate by 50% 1% chance to be consumed every 100% Mana Regenerated. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Boosts Mana Regen Rate by 50% 1% chance to be consumed every 100% Mana Regenerated. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "ManaRegenBoosts"
         }),
         new BaseItemBase("FoodPotYe1", <FoodItemModel>{
             "internalName": "FoodPotYe1",
@@ -26681,7 +27879,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Exp Gain by 30% 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Exp Gain by 30% 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "ClassEXP"
         }),
         new BaseItemBase("FoodPotYe2", <FoodItemModel>{
             "internalName": "FoodPotYe2",
@@ -26691,7 +27890,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Exp Gain by 45% 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Exp Gain by 45% 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "ClassEXP"
         }),
         new BaseItemBase("FoodPotYe3", <FoodItemModel>{
             "internalName": "FoodPotYe3",
@@ -26701,7 +27901,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Exp Gain by 60% 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Exp Gain by 60% 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "ClassEXP"
         }),
         new BaseItemBase("FoodPotYe4", <FoodItemModel>{
             "internalName": "FoodPotYe4",
@@ -26711,7 +27912,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Exp Gain by 75% 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Exp Gain by 75% 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "ClassEXP"
         }),
         new BaseItemBase("FoodPotYe5", <FoodItemModel>{
             "internalName": "FoodPotYe5",
@@ -26721,7 +27923,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Exp Gain by 90% 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Exp Gain by 90% 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "ClassEXP"
         }),
         new BaseItemBase("FoodEvent6", <FoodItemModel>{
             "internalName": "FoodEvent6",
@@ -26731,7 +27934,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Exp Gain by 30% 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Exp Gain by 30% 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "ClassEXP"
         }),
         new BaseItemBase("Pearl3", <FoodItemModel>{
             "internalName": "Pearl3",
@@ -26741,7 +27945,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Exp Gain by 25% 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Exp Gain by 25% 1% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "ClassEXP"
         }),
         new BaseItemBase("FoodMining1", <FoodItemModel>{
             "internalName": "FoodMining1",
@@ -26751,7 +27956,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Mining Speed by 15% 10% chance to be consumed every time you swing your pickaxe. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Mining Speed by 15% 10% chance to be consumed every time you swing your pickaxe. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "MiningSpeedBoosts"
         }),
         new BaseItemBase("FoodEvent1", <FoodItemModel>{
             "internalName": "FoodEvent1",
@@ -26761,7 +27967,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Mining Speed by 25% 3% chance to be consumed every time you swing your pickaxe. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Mining Speed by 25% 3% chance to be consumed every time you swing your pickaxe. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "MiningSpeedBoosts"
         }),
         new BaseItemBase("Pearl2", <FoodItemModel>{
             "internalName": "Pearl2",
@@ -26771,7 +27978,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Mining Speed by 30% 1% chance to be consumed every time you swing your pickaxe. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Mining Speed by 30% 1% chance to be consumed every time you swing your pickaxe. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "MiningSpeedBoosts"
         }),
         new BaseItemBase("FoodChoppin1", <FoodItemModel>{
             "internalName": "FoodChoppin1",
@@ -26781,7 +27989,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Choppin' Speed by 15% 10% chance to be consumed every time you swing your hatchet. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Choppin' Speed by 15% 10% chance to be consumed every time you swing your hatchet. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "ChoppinSpeedBoosts"
         }),
         new BaseItemBase("FoodEvent2", <FoodItemModel>{
             "internalName": "FoodEvent2",
@@ -26791,7 +28000,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Choppin' Speed by 25% 1% chance to be consumed every time you swing your hatchet. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Choppin' Speed by 25% 1% chance to be consumed every time you swing your hatchet. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "ChoppinSpeedBoosts"
         }),
         new BaseItemBase("FoodFish1", <FoodItemModel>{
             "internalName": "FoodFish1",
@@ -26801,7 +28011,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Fishing Spd by 20% 10% chance to be consumed every time you reel in a fish. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Fishing Spd by 20% 10% chance to be consumed every time you reel in a fish. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "FishingSpeedBoosts"
         }),
         new BaseItemBase("FoodEvent3", <FoodItemModel>{
             "internalName": "FoodEvent3",
@@ -26811,7 +28022,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Fishing Spd by 25% 3% chance to be consumed every time you reel in a fish. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Fishing Spd by 25% 3% chance to be consumed every time you reel in a fish. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "FishingSpeedBoosts"
         }),
         new BaseItemBase("Pearl1", <FoodItemModel>{
             "internalName": "Pearl1",
@@ -26821,7 +28033,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Fishing Spd by 30% 1% chance to be consumed every time you reel in a fish. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Fishing Spd by 30% 1% chance to be consumed every time you reel in a fish. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "FishingSpeedBoosts"
         }),
         new BaseItemBase("FoodCatch1", <FoodItemModel>{
             "internalName": "FoodCatch1",
@@ -26831,7 +28044,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Catching Spd by 20% 10% chance to be consumed every time you swing your net. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Catching Spd by 20% 10% chance to be consumed every time you swing your net. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "CatchingSpeedBoosts"
         }),
         new BaseItemBase("FoodEvent4", <FoodItemModel>{
             "internalName": "FoodEvent4",
@@ -26841,7 +28055,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Catching Spd by 25% 1% chance to be consumed every time you swing your net. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Catching Spd by 25% 1% chance to be consumed every time you swing your net. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "CatchingSpeedBoosts"
         }),
         new BaseItemBase("FoodTrapping1", <FoodItemModel>{
             "internalName": "FoodTrapping1",
@@ -26851,7 +28066,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Shiny Odds by 25% 125% chance to be consumed every time you open a trap. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Shiny Odds by 25% 125% chance to be consumed every time you open a trap. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "TrappingSpeedBoosts"
         }),
         new BaseItemBase("FoodWorship1", <FoodItemModel>{
             "internalName": "FoodWorship1",
@@ -26861,7 +28077,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Soul Gain by 25% 125% chance to be consumed every time you Worship. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Soul Gain by 25% 125% chance to be consumed every time you Worship. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "WorshipSoulBoosts"
         }),
         new BaseItemBase("Bullet", <FoodItemModel>{
             "internalName": "Bullet",
@@ -26871,7 +28088,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Weapon Power by 1. 15% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Weapon Power by 1. 15% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "WeaponPowerBoosts"
         }),
         new BaseItemBase("BulletB", <FoodItemModel>{
             "internalName": "BulletB",
@@ -26881,7 +28099,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Weapon Power by 2. 12% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Weapon Power by 2. 12% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "WeaponPowerBoosts"
         }),
         new BaseItemBase("Bullet3", <FoodItemModel>{
             "internalName": "Bullet3",
@@ -26891,7 +28110,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Weapon Power by 9. 5% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Weapon Power by 9. 5% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "WeaponPowerBoosts"
         }),
         new BaseItemBase("MidnightCookie", <FoodItemModel>{
             "internalName": "MidnightCookie",
@@ -26901,7 +28121,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Weapon Power by 5. 2% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Weapon Power by 5. 2% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "WeaponPowerBoosts"
         }),
         new BaseItemBase("FoodEvent5", <FoodItemModel>{
             "internalName": "FoodEvent5",
@@ -26911,7 +28132,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Boost Food",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Increases Weapon Power by 5. 10% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. "
+            "description": "Increases Weapon Power by 5. 10% chance to be consumed every time you defeat a monster. Must be equipped in a Food Slot to give its bonus. ",
+            "key": "WeaponPowerBoosts"
         }),
         new BaseItemBase("PeanutG", <GoldenFoodItemModel>{
             "internalName": "PeanutG",
@@ -26924,7 +28146,8 @@ export const initSpecificItemRepo = () => {
             "description": "Increases Mining Efficiency. Golden foods are never consumed.",
             "goldenFoodData": {
                 "effect": "Increases Mining Efficiency by [%.",
-                "amount": 30
+                "amount": 30,
+                "key": "MiningEff"
             }
         }),
         new BaseItemBase("FoodG1", <GoldenFoodItemModel>{
@@ -26938,7 +28161,8 @@ export const initSpecificItemRepo = () => {
             "description": "Increases your Max Health. Golden foods are never consumed.",
             "goldenFoodData": {
                 "effect": "Increases your Max Health by [%.",
-                "amount": 30
+                "amount": 30,
+                "key": "MaxHPpct"
             }
         }),
         new BaseItemBase("FoodG2", <GoldenFoodItemModel>{
@@ -26952,7 +28176,8 @@ export const initSpecificItemRepo = () => {
             "description": "Increases Total Damage to all monsters. Golden foods are never consumed.",
             "goldenFoodData": {
                 "effect": "Increases Total Damage to all monsters by [%.",
-                "amount": 20
+                "amount": 20,
+                "key": "Damage"
             }
         }),
         new BaseItemBase("FoodG3", <GoldenFoodItemModel>{
@@ -26966,7 +28191,8 @@ export const initSpecificItemRepo = () => {
             "description": "Increases your Total Defence. Golden foods are never consumed",
             "goldenFoodData": {
                 "effect": "Increases your Total Defence by [%.",
-                "amount": 30
+                "amount": 30,
+                "key": "Defence"
             }
         }),
         new BaseItemBase("FoodG4", <GoldenFoodItemModel>{
@@ -26980,7 +28206,8 @@ export const initSpecificItemRepo = () => {
             "description": "Increases Base Damage Dealt to all monsters. Golden foods are never consumed.",
             "goldenFoodData": {
                 "effect": "Increases Base Damage Dealt to all monsters by [.",
-                "amount": 400
+                "amount": 400,
+                "key": "BaseDamage"
             }
         }),
         new BaseItemBase("FoodG5", <GoldenFoodItemModel>{
@@ -26994,7 +28221,8 @@ export const initSpecificItemRepo = () => {
             "description": "Increases Skill EXP earned from all skills. Golden foods are never consumed.",
             "goldenFoodData": {
                 "effect": "Increases Skill EXP earned from all skills by [%.",
-                "amount": 18
+                "amount": 18,
+                "key": "SkillExp"
             }
         }),
         new BaseItemBase("FoodG6", <GoldenFoodItemModel>{
@@ -27008,7 +28236,8 @@ export const initSpecificItemRepo = () => {
             "description": "Boosts coins dropped. Golden foods are never consumed.",
             "goldenFoodData": {
                 "effect": "Boosts coins dropped by mobs by [%.",
-                "amount": 30
+                "amount": 30,
+                "key": "MonsterCash"
             }
         }),
         new BaseItemBase("FoodG7", <GoldenFoodItemModel>{
@@ -27022,7 +28251,8 @@ export const initSpecificItemRepo = () => {
             "description": "Increases Fishing Efficiency. Golden foods are never consumed.",
             "goldenFoodData": {
                 "effect": "Increases Fishing Efficiency by [%.",
-                "amount": 40
+                "amount": 40,
+                "key": "FishingEff"
             }
         }),
         new BaseItemBase("FoodG8", <GoldenFoodItemModel>{
@@ -27036,7 +28266,8 @@ export const initSpecificItemRepo = () => {
             "description": "Claiming AFK gains levels up shrines [% faster.. Golden foods are never consumed.",
             "goldenFoodData": {
                 "effect": "Claiming AFK gains levels up shrines [% faster.",
-                "amount": 20
+                "amount": 20,
+                "key": "ShrineEffect"
             }
         }),
         new BaseItemBase("FoodG9", <GoldenFoodItemModel>{
@@ -27050,7 +28281,8 @@ export const initSpecificItemRepo = () => {
             "description": "STR AGI WIS and LUK all increased. Golden foods are never consumed.",
             "goldenFoodData": {
                 "effect": "STR AGI WIS and LUK all increased by [%.",
-                "amount": 10
+                "amount": 10,
+                "key": "AllStatz"
             }
         }),
         new BaseItemBase("FoodG10", <GoldenFoodItemModel>{
@@ -27064,7 +28296,8 @@ export const initSpecificItemRepo = () => {
             "description": "Claiming AFK gives Sailing AFK time [% chance.. Golden foods are never consumed.",
             "goldenFoodData": {
                 "effect": "Claiming AFK gives Sailing AFK time [% chance.",
-                "amount": 23
+                "amount": 23,
+                "key": "SailAFKz"
             }
         }),
         new BaseItemBase("FoodG11", <GoldenFoodItemModel>{
@@ -27078,7 +28311,8 @@ export const initSpecificItemRepo = () => {
             "description": "Increases Class EXP gain. Golden foods are never consumed.",
             "goldenFoodData": {
                 "effect": "Increases Class EXP gain by [%.",
-                "amount": 40
+                "amount": 40,
+                "key": "ClassEXPz"
             }
         }),
         new BaseItemBase("FoodG12", <GoldenFoodItemModel>{
@@ -27092,7 +28326,8 @@ export const initSpecificItemRepo = () => {
             "description": "Increases all AFK Gains rate. Golden foods are never consumed.",
             "goldenFoodData": {
                 "effect": "Increases all AFK Gains rate by [%.",
-                "amount": 4
+                "amount": 4,
+                "key": "AllAFK"
             }
         }),
         new BaseItemBase("FoodG13", <GoldenFoodItemModel>{
@@ -27106,7 +28341,8 @@ export const initSpecificItemRepo = () => {
             "description": "Increases Drop Rate. Golden foods are never consumed.",
             "goldenFoodData": {
                 "effect": "Increases Drop Rate by [%.",
-                "amount": 8
+                "amount": 8,
+                "key": "DropRatez"
             }
         }),
         new BaseItemBase("FoodG14", <GoldenFoodItemModel>{
@@ -27120,7 +28356,8 @@ export const initSpecificItemRepo = () => {
             "description": "Increases Spelunking EXP gain. Golden foods are never consumed.",
             "goldenFoodData": {
                 "effect": "Increases Spelunking EXP gain by [%.",
-                "amount": 1
+                "amount": 1,
+                "key": "SpelunkEXPz"
             }
         }),
         new BaseItemBase("FoodG15", <GoldenFoodItemModel>{
@@ -27134,7 +28371,8 @@ export const initSpecificItemRepo = () => {
             "description": "Increases Joe Momma. Golden foods are never consumed.",
             "goldenFoodData": {
                 "effect": "Increases Joe Momma by [%.",
-                "amount": 2
+                "amount": 2,
+                "key": "DropRatez"
             }
         }),
         new BaseItemBase("ButterBar", <GoldenFoodItemModel>{
@@ -27148,7 +28386,8 @@ export const initSpecificItemRepo = () => {
             "description": "Increases your Base Accuracy. This is technically golden food!",
             "goldenFoodData": {
                 "effect": "Increases your Base Accuracy by [. And tastes great!",
-                "amount": 60
+                "amount": 60,
+                "key": "BaseAcc"
             }
         }),
         new BaseItemBase("rtt0", <DescItemModel>{
@@ -28645,7 +29884,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Power",
                 "effect": "@Base Damage",
                 "dk": 30,
-                "bonus": 3
+                "bonus": 3,
+                "flairMarble": 0
             }
         }),
         new BaseItemBase("EquipmentStatues2", <StatueItemModel>{
@@ -28662,7 +29902,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Speed",
                 "effect": "%@Move Speed",
                 "dk": 65,
-                "bonus": 0.1
+                "bonus": 0.1,
+                "flairMarble": 0
             }
         }),
         new BaseItemBase("EquipmentStatues3", <StatueItemModel>{
@@ -28679,7 +29920,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Mining",
                 "effect": "@Mining Power",
                 "dk": 280,
-                "bonus": 0.3
+                "bonus": 0.3,
+                "flairMarble": 0
             }
         }),
         new BaseItemBase("EquipmentStatues4", <StatueItemModel>{
@@ -28696,7 +29938,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Feasty",
                 "effect": "%@Food Effect",
                 "dk": 320,
-                "bonus": 1
+                "bonus": 1,
+                "flairMarble": 0
             }
         }),
         new BaseItemBase("EquipmentStatues5", <StatueItemModel>{
@@ -28713,7 +29956,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Health",
                 "effect": "@Base Health",
                 "dk": 0,
-                "bonus": 3
+                "bonus": 3,
+                "flairMarble": 0
             }
         }),
         new BaseItemBase("EquipmentStatues6", <StatueItemModel>{
@@ -28730,7 +29974,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Kachow",
                 "effect": "%@Crit Damage",
                 "dk": -15,
-                "bonus": 0.4
+                "bonus": 0.4,
+                "flairMarble": 1
             }
         }),
         new BaseItemBase("EquipmentStatues7", <StatueItemModel>{
@@ -28747,7 +29992,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Lumberbob",
                 "effect": "@Choppin Power",
                 "dk": 90,
-                "bonus": 0.3
+                "bonus": 0.3,
+                "flairMarble": 0
             }
         }),
         new BaseItemBase("EquipmentStatues8", <StatueItemModel>{
@@ -28764,7 +30010,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Thicc Skin",
                 "effect": "@Base Defence",
                 "dk": 210,
-                "bonus": 1
+                "bonus": 1,
+                "flairMarble": 0
             }
         }),
         new BaseItemBase("EquipmentStatues9", <StatueItemModel>{
@@ -28781,7 +30028,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Oceanman",
                 "effect": "@Fishing Power",
                 "dk": 115,
-                "bonus": 0.3
+                "bonus": 0.3,
+                "flairMarble": 1
             }
         }),
         new BaseItemBase("EquipmentStatues10", <StatueItemModel>{
@@ -28798,7 +30046,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Ol Reliable",
                 "effect": "@Catchin Power",
                 "dk": 45,
-                "bonus": 0.3
+                "bonus": 0.3,
+                "flairMarble": 1
             }
         }),
         new BaseItemBase("EquipmentStatues11", <StatueItemModel>{
@@ -28815,7 +30064,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Exp",
                 "effect": "%@Class Exp",
                 "dk": 0,
-                "bonus": 0.1
+                "bonus": 0.1,
+                "flairMarble": 1
             }
         }),
         new BaseItemBase("EquipmentStatues12", <StatueItemModel>{
@@ -28832,7 +30082,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Anvil",
                 "effect": "%@Product Spd",
                 "dk": 165,
-                "bonus": 0.5
+                "bonus": 0.5,
+                "flairMarble": 0
             }
         }),
         new BaseItemBase("EquipmentStatues13", <StatueItemModel>{
@@ -28849,7 +30100,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Cauldron",
                 "effect": "%@Alchemy Exp",
                 "dk": 280,
-                "bonus": 0.5
+                "bonus": 0.5,
+                "flairMarble": 1
             }
         }),
         new BaseItemBase("EquipmentStatues14", <StatueItemModel>{
@@ -28866,7 +30118,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Beholder",
                 "effect": "%@Crit Chance",
                 "dk": 300,
-                "bonus": 0.2
+                "bonus": 0.2,
+                "flairMarble": 1
             }
         }),
         new BaseItemBase("EquipmentStatues15", <StatueItemModel>{
@@ -28883,7 +30136,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Bullseye",
                 "effect": "%@Accuracy",
                 "dk": 110,
-                "bonus": 0.8
+                "bonus": 0.8,
+                "flairMarble": 1
             }
         }),
         new BaseItemBase("EquipmentStatues16", <StatueItemModel>{
@@ -28900,7 +30154,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Box",
                 "effect": "@Trappin Power",
                 "dk": 180,
-                "bonus": 0.3
+                "bonus": 0.3,
+                "flairMarble": 2
             }
         }),
         new BaseItemBase("EquipmentStatues17", <StatueItemModel>{
@@ -28917,7 +30172,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Twosoul",
                 "effect": "@Worship Power",
                 "dk": 260,
-                "bonus": 0.3
+                "bonus": 0.3,
+                "flairMarble": 2
             }
         }),
         new BaseItemBase("EquipmentStatues18", <StatueItemModel>{
@@ -28934,7 +30190,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Ehexpee",
                 "effect": "%@Skill Exp",
                 "dk": 69,
-                "bonus": 0.1
+                "bonus": 0.1,
+                "flairMarble": 2
             }
         }),
         new BaseItemBase("EquipmentStatues19", <StatueItemModel>{
@@ -28951,7 +30208,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Seesaw",
                 "effect": "%@Cons Exp",
                 "dk": 13,
-                "bonus": 0.5
+                "bonus": 0.5,
+                "flairMarble": 2
             }
         }),
         new BaseItemBase("EquipmentStatues20", <StatueItemModel>{
@@ -28968,7 +30226,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Pecunia",
                 "effect": "%@Coins",
                 "dk": 50,
-                "bonus": 1
+                "bonus": 1,
+                "flairMarble": 1
             }
         }),
         new BaseItemBase("EquipmentStatues21", <StatueItemModel>{
@@ -28985,7 +30244,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Mutton",
                 "effect": "%@Cooking Exp",
                 "dk": 0,
-                "bonus": 0.3
+                "bonus": 0.3,
+                "flairMarble": 3
             }
         }),
         new BaseItemBase("EquipmentStatues22", <StatueItemModel>{
@@ -29002,7 +30262,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Egg",
                 "effect": "%@Breeding Exp",
                 "dk": 25,
-                "bonus": 0.4
+                "bonus": 0.4,
+                "flairMarble": 3
             }
         }),
         new BaseItemBase("EquipmentStatues23", <StatueItemModel>{
@@ -29019,7 +30280,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Battleaxe",
                 "effect": "%@Damage",
                 "dk": 300,
-                "bonus": 0.2
+                "bonus": 0.2,
+                "flairMarble": 0
             }
         }),
         new BaseItemBase("EquipmentStatues24", <StatueItemModel>{
@@ -29036,7 +30298,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Spiral",
                 "effect": "%@Divinity Exp",
                 "dk": 70,
-                "bonus": 1
+                "bonus": 1,
+                "flairMarble": 4
             }
         }),
         new BaseItemBase("EquipmentStatues25", <StatueItemModel>{
@@ -29053,7 +30316,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Boat",
                 "effect": "%@Sailing Spd",
                 "dk": 210,
-                "bonus": 0.5
+                "bonus": 0.5,
+                "flairMarble": 4
             }
         }),
         new BaseItemBase("EquipmentStatues26", <StatueItemModel>{
@@ -29070,7 +30334,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Compost",
                 "effect": "%@Farming Exp",
                 "dk": 75,
-                "bonus": 0.4
+                "bonus": 0.4,
+                "flairMarble": 5
             }
         }),
         new BaseItemBase("EquipmentStatues27", <StatueItemModel>{
@@ -29087,7 +30352,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Stealth",
                 "effect": "%@Stealth",
                 "dk": 185,
-                "bonus": 0.3
+                "bonus": 0.3,
+                "flairMarble": 5
             }
         }),
         new BaseItemBase("EquipmentStatues28", <StatueItemModel>{
@@ -29104,7 +30370,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Essence",
                 "effect": "%@White Ess",
                 "dk": 160,
-                "bonus": 0.6
+                "bonus": 0.6,
+                "flairMarble": 5
             }
         }),
         new BaseItemBase("EquipmentStatues29", <StatueItemModel>{
@@ -29121,7 +30388,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Villager",
                 "effect": "%@Villager Exp",
                 "dk": 120,
-                "bonus": 0.3
+                "bonus": 0.3,
+                "flairMarble": 4
             }
         }),
         new BaseItemBase("EquipmentStatues30", <StatueItemModel>{
@@ -29138,7 +30406,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Dragon",
                 "effect": "%@Statues Bonus",
                 "dk": 270,
-                "bonus": 0.2
+                "bonus": 0.2,
+                "flairMarble": 3
             }
         }),
         new BaseItemBase("EquipmentStatues31", <StatueItemModel>{
@@ -29155,7 +30424,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Spelunky",
                 "effect": "%@Spelunk Exp",
                 "dk": 43,
-                "bonus": 0.1
+                "bonus": 0.1,
+                "flairMarble": 6
             }
         }),
         new BaseItemBase("EquipmentStatues32", <StatueItemModel>{
@@ -29172,7 +30442,8 @@ export const initSpecificItemRepo = () => {
                 "name": "Coral",
                 "effect": "%@Daily Coral",
                 "dk": 181,
-                "bonus": 0.02
+                "bonus": 0.02,
+                "flairMarble": 6
             }
         }),
         new BaseItemBase("SmithingRecipes1", <BaseItemModel>{
@@ -29600,7 +30871,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Dungeon Food",
             "kind": "Consumable",
             "craftCategory": "DUNGEON",
-            "description": "Auto-Used when your health goes below 50%. Restores 20 HP. Has a 30 second Cooldown. "
+            "description": "Auto-Used when your health goes below 50%. Restores 20 HP. Has a 30 second Cooldown. ",
+            "key": "Health"
         }),
         new BaseItemBase("FoodHealth2d", <FoodItemModel>{
             "internalName": "FoodHealth2d",
@@ -29610,7 +30882,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Dungeon Food",
             "kind": "Consumable",
             "craftCategory": "DUNGEON",
-            "description": "Auto-Used when your health goes below 50%. Restores 20 HP. Has a 30 second Cooldown. "
+            "description": "Auto-Used when your health goes below 50%. Restores 20 HP. Has a 30 second Cooldown. ",
+            "key": "Health"
         }),
         new BaseItemBase("FoodHealth3d", <FoodItemModel>{
             "internalName": "FoodHealth3d",
@@ -29620,7 +30893,8 @@ export const initSpecificItemRepo = () => {
             "Type": "Dungeon Food",
             "kind": "Consumable",
             "craftCategory": "DUNGEON",
-            "description": "Auto-Used when your health goes below 50%. Restores 20 HP. Has a 30 second Cooldown. "
+            "description": "Auto-Used when your health goes below 50%. Restores 20 HP. Has a 30 second Cooldown. ",
+            "key": "Health"
         }),
         new BaseItemBase("EquipmentWandsArc0", <WeaponItemModel>{
             "internalName": "EquipmentWandsArc0",
@@ -38958,6 +40232,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 12,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "mushG",
                 "id": "A0",
                 "tierRequirement": 5,
@@ -38978,6 +40261,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "mushR",
                 "id": "A1",
                 "tierRequirement": 10,
@@ -38998,6 +40290,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 10,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "frogG",
                 "id": "A2",
                 "tierRequirement": 6,
@@ -39018,6 +40319,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 7,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "beanG",
                 "id": "A3",
                 "tierRequirement": 7,
@@ -39038,6 +40348,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "slimeG",
                 "id": "A4",
                 "tierRequirement": 8,
@@ -39058,6 +40377,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "snakeG",
                 "id": "A5",
                 "tierRequirement": 9,
@@ -39078,6 +40406,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "carrotO",
                 "id": "A6",
                 "tierRequirement": 10,
@@ -39098,6 +40435,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "goblinG",
                 "id": "A7",
                 "tierRequirement": 10,
@@ -39118,6 +40464,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "plank",
                 "id": "A8",
                 "tierRequirement": 10,
@@ -39138,6 +40493,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "frogBIG",
                 "id": "A9",
                 "tierRequirement": 10,
@@ -39158,6 +40522,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 10,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "poopSmall",
                 "id": "A10",
                 "tierRequirement": 10,
@@ -39178,6 +40551,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "ratB",
                 "id": "A11",
                 "tierRequirement": 10,
@@ -39198,6 +40580,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "branch",
                 "id": "A12",
                 "tierRequirement": 10,
@@ -39218,6 +40609,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "acorn",
                 "id": "A13",
                 "tierRequirement": 10,
@@ -39238,6 +40638,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Crystal0",
                 "id": "A14",
                 "tierRequirement": 3,
@@ -39258,6 +40667,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "poopD",
                 "id": "A15",
                 "tierRequirement": 1,
@@ -39278,6 +40696,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "mushW",
                 "id": "A16",
                 "tierRequirement": 10,
@@ -39298,6 +40725,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 12,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "jarSand",
                 "id": "B1",
                 "tierRequirement": 10,
@@ -39318,6 +40754,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "mimicA",
                 "id": "B2",
                 "tierRequirement": 10,
@@ -39338,6 +40783,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "crabcake",
                 "id": "B3",
                 "tierRequirement": 10,
@@ -39358,6 +40812,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "coconut",
                 "id": "B4",
                 "tierRequirement": 10,
@@ -39378,6 +40841,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "sandcastle",
                 "id": "B5",
                 "tierRequirement": 10,
@@ -39398,6 +40870,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "pincermin",
                 "id": "B6",
                 "tierRequirement": 10,
@@ -39418,6 +40899,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "potato",
                 "id": "B7",
                 "tierRequirement": 10,
@@ -39438,6 +40928,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "steak",
                 "id": "B8",
                 "tierRequirement": 10,
@@ -39458,6 +40957,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 8,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "moonman",
                 "id": "B9",
                 "tierRequirement": 10,
@@ -39478,6 +40986,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "sandgiant",
                 "id": "B10",
                 "tierRequirement": 10,
@@ -39498,6 +41015,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 8,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "snailZ",
                 "id": "B11",
                 "tierRequirement": 10,
@@ -39518,6 +41044,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 6,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "shovelR",
                 "id": "B12",
                 "tierRequirement": 10,
@@ -39538,6 +41073,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Crystal1",
                 "id": "B13",
                 "tierRequirement": 3,
@@ -39558,6 +41102,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Bandit_Bob",
                 "id": "B14",
                 "tierRequirement": 1,
@@ -39578,6 +41131,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Copper",
                 "id": "C1",
                 "tierRequirement": 10,
@@ -39598,6 +41160,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Iron",
                 "id": "C2",
                 "tierRequirement": 10,
@@ -39618,6 +41189,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Gold",
                 "id": "C3",
                 "tierRequirement": 10,
@@ -39638,6 +41218,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "OakTree",
                 "id": "C4",
                 "tierRequirement": 10,
@@ -39658,6 +41247,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "BirchTree",
                 "id": "C5",
                 "tierRequirement": 10,
@@ -39678,6 +41276,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "JungleTree",
                 "id": "C6",
                 "tierRequirement": 10,
@@ -39698,6 +41305,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 8,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "ForestTree",
                 "id": "C7",
                 "tierRequirement": 10,
@@ -39718,6 +41334,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Fish1",
                 "id": "C8",
                 "tierRequirement": 10,
@@ -39738,6 +41363,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Fish2",
                 "id": "C9",
                 "tierRequirement": 10,
@@ -39758,6 +41392,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Fish3",
                 "id": "C10",
                 "tierRequirement": 10,
@@ -39778,6 +41421,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Bug1",
                 "id": "C11",
                 "tierRequirement": 10,
@@ -39798,6 +41450,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Bug2",
                 "id": "C12",
                 "tierRequirement": 10,
@@ -39851,6 +41512,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "ForgeA",
                 "id": "C16",
                 "tierRequirement": 10,
@@ -39871,6 +41541,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Dementia",
                 "id": "D1",
                 "tierRequirement": 10,
@@ -39891,6 +41570,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Plat",
                 "id": "D2",
                 "tierRequirement": 10,
@@ -39911,6 +41599,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 6,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Void",
                 "id": "D3",
                 "tierRequirement": 10,
@@ -39931,6 +41628,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Lustre",
                 "id": "D4",
                 "tierRequirement": 10,
@@ -39951,6 +41657,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "ToiletTree",
                 "id": "D5",
                 "tierRequirement": 10,
@@ -39971,6 +41686,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "StumpTree",
                 "id": "D6",
                 "tierRequirement": 10,
@@ -39991,6 +41715,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "PalmTree",
                 "id": "D7",
                 "tierRequirement": 10,
@@ -40011,6 +41744,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2.5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "SaharanFoal",
                 "id": "D8",
                 "tierRequirement": 10,
@@ -40031,6 +41773,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Bug4",
                 "id": "D9",
                 "tierRequirement": 10,
@@ -40051,6 +41802,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Bug3",
                 "id": "D10",
                 "tierRequirement": 10,
@@ -40071,6 +41831,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Fish4",
                 "id": "D11",
                 "tierRequirement": 10,
@@ -40113,6 +41882,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 7,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "ForgeB",
                 "id": "D16",
                 "tierRequirement": 10,
@@ -40133,6 +41911,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "SoulCard1",
                 "id": "D17",
                 "tierRequirement": 3,
@@ -40153,6 +41940,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "SoulCard2",
                 "id": "D18",
                 "tierRequirement": 3,
@@ -40173,6 +41969,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "CritterCard1",
                 "id": "D19",
                 "tierRequirement": 4,
@@ -40193,6 +41998,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "CritterCard2",
                 "id": "D20",
                 "tierRequirement": 4,
@@ -40213,6 +42027,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "CritterCard3",
                 "id": "D21",
                 "tierRequirement": 4,
@@ -40233,6 +42056,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "sheep",
                 "id": "E0",
                 "tierRequirement": 11,
@@ -40253,6 +42085,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 7,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "flake",
                 "id": "E1",
                 "tierRequirement": 12,
@@ -40273,6 +42114,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 9,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "stache",
                 "id": "E2",
                 "tierRequirement": 13,
@@ -40293,6 +42143,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 7,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "bloque",
                 "id": "E3",
                 "tierRequirement": 14,
@@ -40313,6 +42172,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3.5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "mamoth",
                 "id": "E4",
                 "tierRequirement": 15,
@@ -40333,6 +42201,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "snowball",
                 "id": "E5",
                 "tierRequirement": 15,
@@ -40353,6 +42230,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 7,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "penguin",
                 "id": "E6",
                 "tierRequirement": 15,
@@ -40373,6 +42259,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "thermostat",
                 "id": "E7",
                 "tierRequirement": 15,
@@ -40393,6 +42288,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 7,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "glass",
                 "id": "E8",
                 "tierRequirement": 17,
@@ -40413,6 +42317,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "snakeB",
                 "id": "E9",
                 "tierRequirement": 17,
@@ -40433,6 +42346,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3.5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "speaker",
                 "id": "E10",
                 "tierRequirement": 17,
@@ -40453,6 +42375,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "eye",
                 "id": "E11",
                 "tierRequirement": 17,
@@ -40473,6 +42404,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "skele",
                 "id": "E12",
                 "tierRequirement": 15,
@@ -40493,6 +42433,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "skele2",
                 "id": "E13",
                 "tierRequirement": 15,
@@ -40513,6 +42462,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "ram",
                 "id": "E14",
                 "tierRequirement": 20,
@@ -40533,6 +42491,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Crystal2",
                 "id": "E15",
                 "tierRequirement": 10,
@@ -40564,6 +42531,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 6,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Tree7",
                 "id": "F2",
                 "tierRequirement": 10,
@@ -40584,6 +42560,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 6,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "SoulCard3",
                 "id": "F3",
                 "tierRequirement": 3,
@@ -40604,6 +42589,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "CritterCard4",
                 "id": "F4",
                 "tierRequirement": 4,
@@ -40624,6 +42618,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1.25,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "CritterCard5",
                 "id": "F5",
                 "tierRequirement": 4,
@@ -40644,6 +42647,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 6,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "CritterCard6",
                 "id": "F6",
                 "tierRequirement": 5,
@@ -40664,6 +42676,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "CritterCard7",
                 "id": "F7",
                 "tierRequirement": 6,
@@ -40684,6 +42705,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 7,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Bug5",
                 "id": "F8",
                 "tierRequirement": 10,
@@ -40704,6 +42734,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2.5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Bug6",
                 "id": "F9",
                 "tierRequirement": 10,
@@ -40724,6 +42763,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 7,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "SoulCard4",
                 "id": "F10",
                 "tierRequirement": 4,
@@ -40744,6 +42792,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "SoulCard5",
                 "id": "F11",
                 "tierRequirement": 5,
@@ -40764,6 +42821,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 7,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Tree8",
                 "id": "F12",
                 "tierRequirement": 10,
@@ -40784,6 +42850,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 8,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "AlienTree",
                 "id": "F13",
                 "tierRequirement": 10,
@@ -40804,6 +42879,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 8,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Bug7",
                 "id": "F14",
                 "tierRequirement": 10,
@@ -40824,6 +42908,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Bug8",
                 "id": "F15",
                 "tierRequirement": 10,
@@ -40844,6 +42937,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 8,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Starfire",
                 "id": "F16",
                 "tierRequirement": 12,
@@ -40864,6 +42966,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 7,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "CritterCard8",
                 "id": "F17",
                 "tierRequirement": 7,
@@ -40884,6 +42995,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 8,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "CritterCard9",
                 "id": "F18",
                 "tierRequirement": 9,
@@ -40904,6 +43024,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 8,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "CritterCard10",
                 "id": "F19",
                 "tierRequirement": 12,
@@ -40924,6 +43053,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 8,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Fish5",
                 "id": "F20",
                 "tierRequirement": 8,
@@ -40944,6 +43082,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Fish6",
                 "id": "F21",
                 "tierRequirement": 10,
@@ -40964,6 +43111,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 10,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Fish7",
                 "id": "F22",
                 "tierRequirement": 10,
@@ -40984,6 +43140,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Fish8",
                 "id": "F23",
                 "tierRequirement": 10,
@@ -41004,6 +43169,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Tree9",
                 "id": "F24",
                 "tierRequirement": 12,
@@ -41024,6 +43198,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 8,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Tree10",
                 "id": "F25",
                 "tierRequirement": 15,
@@ -41044,6 +43227,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 10,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Bug9",
                 "id": "F26",
                 "tierRequirement": 12,
@@ -41064,6 +43256,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Bug10",
                 "id": "F27",
                 "tierRequirement": 15,
@@ -41084,6 +43285,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 10,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "SoulCard6",
                 "id": "F28",
                 "tierRequirement": 7,
@@ -41104,6 +43314,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Dreadlo",
                 "id": "F29",
                 "tierRequirement": 15,
@@ -41124,6 +43343,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 15,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Fish9",
                 "id": "F30",
                 "tierRequirement": 15,
@@ -41144,6 +43372,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 12,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Fish10",
                 "id": "F31",
                 "tierRequirement": 18,
@@ -41164,6 +43401,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3.5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Fish11",
                 "id": "F32",
                 "tierRequirement": 24,
@@ -41184,6 +43430,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 7,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Fish12",
                 "id": "F33",
                 "tierRequirement": 30,
@@ -41204,6 +43459,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 10,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Tree12",
                 "id": "F34",
                 "tierRequirement": 15,
@@ -41224,6 +43488,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Tree13",
                 "id": "F35",
                 "tierRequirement": 15,
@@ -41244,6 +43517,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 7,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "SoulCard7",
                 "id": "F36",
                 "tierRequirement": 7,
@@ -41264,6 +43546,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Bug12",
                 "id": "F37",
                 "tierRequirement": 15,
@@ -41284,6 +43575,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Bug13",
                 "id": "F38",
                 "tierRequirement": 15,
@@ -41304,6 +43604,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 30,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Godshard",
                 "id": "F39",
                 "tierRequirement": 400,
@@ -41324,6 +43633,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Tree14",
                 "id": "F40",
                 "tierRequirement": 1000,
@@ -41344,6 +43662,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "SpelunkingCard0",
                 "id": "F41",
                 "tierRequirement": 100,
@@ -41364,6 +43691,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 8,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "SpelunkingCard1",
                 "id": "F42",
                 "tierRequirement": 300,
@@ -41384,6 +43720,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "SpelunkingCard2",
                 "id": "F43",
                 "tierRequirement": 3000,
@@ -41404,6 +43749,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Prehistrium",
                 "id": "F44",
                 "tierRequirement": 5000,
@@ -41424,6 +43778,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 50,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "SoulCard8",
                 "id": "F45",
                 "tierRequirement": 250,
@@ -41444,6 +43807,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 8,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Bug14",
                 "id": "F46",
                 "tierRequirement": 1000,
@@ -41464,6 +43836,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 15,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "CritterCard11",
                 "id": "F47",
                 "tierRequirement": 50,
@@ -41484,6 +43865,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 8,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "SpelunkingCard3",
                 "id": "F48",
                 "tierRequirement": 40000,
@@ -41504,6 +43894,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "SpelunkingCard4",
                 "id": "F49",
                 "tierRequirement": 150000,
@@ -41524,6 +43923,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 15,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "SpelunkingCard5",
                 "id": "F50",
                 "tierRequirement": 2500000,
@@ -41555,6 +43963,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 8,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "mushP",
                 "id": "G1",
                 "tierRequirement": 15,
@@ -41575,6 +43992,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w4a2",
                 "id": "G2",
                 "tierRequirement": 17,
@@ -41595,6 +44021,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w4a3",
                 "id": "G3",
                 "tierRequirement": 18,
@@ -41615,6 +44050,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 15,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "demonP",
                 "id": "G4",
                 "tierRequirement": 19,
@@ -41635,6 +44079,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 12,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w4b1",
                 "id": "G5",
                 "tierRequirement": 21,
@@ -41655,6 +44108,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w4b2",
                 "id": "G6",
                 "tierRequirement": 20,
@@ -41675,6 +44137,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w4b3",
                 "id": "G7",
                 "tierRequirement": 22,
@@ -41695,6 +44166,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2.5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w4b4",
                 "id": "G8",
                 "tierRequirement": 23,
@@ -41715,6 +44195,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 12,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w4b5",
                 "id": "G9",
                 "tierRequirement": 24,
@@ -41735,6 +44224,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1.5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w4c1",
                 "id": "G10",
                 "tierRequirement": 26,
@@ -41755,6 +44253,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 12,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w4c2",
                 "id": "G11",
                 "tierRequirement": 27,
@@ -41775,6 +44282,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1.5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w4c3",
                 "id": "G12",
                 "tierRequirement": 28,
@@ -41795,6 +44311,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 0.5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w4c4",
                 "id": "G13",
                 "tierRequirement": 30,
@@ -41815,6 +44340,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Crystal3",
                 "id": "G14",
                 "tierRequirement": 10,
@@ -41835,6 +44369,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w5a1",
                 "id": "H1",
                 "tierRequirement": 25,
@@ -41855,6 +44398,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w5a2",
                 "id": "H2",
                 "tierRequirement": 28,
@@ -41875,6 +44427,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 6,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w5a3",
                 "id": "H3",
                 "tierRequirement": 32,
@@ -41895,6 +44456,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w5a4",
                 "id": "H4",
                 "tierRequirement": 35,
@@ -41915,6 +44485,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 6,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w5a5",
                 "id": "H5",
                 "tierRequirement": 45,
@@ -41935,6 +44514,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 7,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w5b1",
                 "id": "H6",
                 "tierRequirement": 48,
@@ -41955,6 +44543,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w5b2",
                 "id": "H7",
                 "tierRequirement": 52,
@@ -41975,6 +44572,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4.5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w5b3",
                 "id": "H8",
                 "tierRequirement": 60,
@@ -41995,6 +44601,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w5b4",
                 "id": "H9",
                 "tierRequirement": 65,
@@ -42015,6 +44630,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 15,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w5b5",
                 "id": "H10",
                 "tierRequirement": 70,
@@ -42035,6 +44659,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 6,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w5b6",
                 "id": "H11",
                 "tierRequirement": 75,
@@ -42055,6 +44688,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w5c1",
                 "id": "H12",
                 "tierRequirement": 80,
@@ -42075,6 +44717,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w5c2",
                 "id": "H13",
                 "tierRequirement": 100,
@@ -42095,6 +44746,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Crystal4",
                 "id": "H14",
                 "tierRequirement": 15,
@@ -42115,6 +44775,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "caveB",
                 "id": "H15",
                 "tierRequirement": 5000,
@@ -42135,6 +44804,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "caveC",
                 "id": "H16",
                 "tierRequirement": 10000,
@@ -42155,6 +44833,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 6,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "caveD",
                 "id": "H17",
                 "tierRequirement": 1000000,
@@ -42175,6 +44862,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w6a1",
                 "id": "I1",
                 "tierRequirement": 50,
@@ -42195,6 +44891,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w6a2",
                 "id": "I2",
                 "tierRequirement": 60,
@@ -42215,6 +44920,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1.5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w6a3",
                 "id": "I3",
                 "tierRequirement": 75,
@@ -42235,6 +44949,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w6a4",
                 "id": "I4",
                 "tierRequirement": 85,
@@ -42255,6 +44978,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w6a5",
                 "id": "I5",
                 "tierRequirement": 100,
@@ -42275,6 +45007,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w6b1",
                 "id": "I6",
                 "tierRequirement": 150,
@@ -42295,6 +45036,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w6b2",
                 "id": "I7",
                 "tierRequirement": 170,
@@ -42315,6 +45065,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w6b3",
                 "id": "I8",
                 "tierRequirement": 200,
@@ -42335,6 +45094,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w6b4",
                 "id": "I9",
                 "tierRequirement": 250,
@@ -42355,6 +45123,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w6c1",
                 "id": "I10",
                 "tierRequirement": 400,
@@ -42375,6 +45152,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 20,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w6c2",
                 "id": "I11",
                 "tierRequirement": 500,
@@ -42395,6 +45181,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w6d1",
                 "id": "I12",
                 "tierRequirement": 900,
@@ -42415,6 +45210,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 8,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w6d2",
                 "id": "I13",
                 "tierRequirement": 1300,
@@ -42435,6 +45239,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1.5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w6d3",
                 "id": "I14",
                 "tierRequirement": 2500,
@@ -42455,6 +45268,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Crystal5",
                 "id": "I15",
                 "tierRequirement": 5000,
@@ -42475,6 +45297,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 7,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w7a1",
                 "id": "J1",
                 "tierRequirement": 5000,
@@ -42495,6 +45326,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w7a2",
                 "id": "J2",
                 "tierRequirement": 7000,
@@ -42515,6 +45355,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w7a3",
                 "id": "J3",
                 "tierRequirement": 8500,
@@ -42535,6 +45384,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w7a4",
                 "id": "J4",
                 "tierRequirement": 11000,
@@ -42555,6 +45413,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w7a5",
                 "id": "J5",
                 "tierRequirement": 15000,
@@ -42575,6 +45442,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w7a6",
                 "id": "J6",
                 "tierRequirement": 25000,
@@ -42595,6 +45471,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w7a7",
                 "id": "J7",
                 "tierRequirement": 35000,
@@ -42615,6 +45500,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w7a8",
                 "id": "J8",
                 "tierRequirement": 65000,
@@ -42635,6 +45529,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w7a9",
                 "id": "J9",
                 "tierRequirement": 100000,
@@ -42655,6 +45558,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w7a10",
                 "id": "J10",
                 "tierRequirement": 150000,
@@ -42675,6 +45587,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w7a11",
                 "id": "J11",
                 "tierRequirement": 250000,
@@ -42695,6 +45616,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w7a12",
                 "id": "J12",
                 "tierRequirement": 400000,
@@ -42715,6 +45645,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w7b1",
                 "id": "J13",
                 "tierRequirement": 100000,
@@ -42735,6 +45674,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 20,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w7b2",
                 "id": "J14",
                 "tierRequirement": 300000,
@@ -42755,6 +45703,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 10,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w7b3",
                 "id": "J15",
                 "tierRequirement": 500000,
@@ -42775,6 +45732,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w7b4",
                 "id": "J16",
                 "tierRequirement": 900000,
@@ -42795,6 +45761,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 50,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w7b5",
                 "id": "J17",
                 "tierRequirement": 1500000,
@@ -42815,6 +45790,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w7b6",
                 "id": "J18",
                 "tierRequirement": 3500000,
@@ -42835,6 +45819,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w7b7",
                 "id": "J19",
                 "tierRequirement": 6000000,
@@ -42855,6 +45848,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w7b8",
                 "id": "J20",
                 "tierRequirement": 10000000,
@@ -42875,6 +45877,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w7b9",
                 "id": "J21",
                 "tierRequirement": 20000000,
@@ -42895,6 +45906,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w7b10",
                 "id": "J22",
                 "tierRequirement": 30000000,
@@ -42915,6 +45935,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w7b11",
                 "id": "J23",
                 "tierRequirement": 20000000,
@@ -42935,6 +45964,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 10,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "w7b12",
                 "id": "J24",
                 "tierRequirement": 40000000,
@@ -42955,6 +45993,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1.5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Crystal6",
                 "id": "J99",
                 "tierRequirement": 2500000,
@@ -42975,6 +46022,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "frogP",
                 "id": "X0",
                 "tierRequirement": 1.5,
@@ -42995,6 +46051,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "frogD",
                 "id": "X1",
                 "tierRequirement": 2,
@@ -43015,6 +46080,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1.5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "frogY",
                 "id": "X2",
                 "tierRequirement": 2,
@@ -43035,6 +46109,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 15,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "frogGR",
                 "id": "X3",
                 "tierRequirement": 1.5,
@@ -43055,6 +46138,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "frogGR2",
                 "id": "X4",
                 "tierRequirement": 1.5,
@@ -43075,6 +46167,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "frogGR3",
                 "id": "X5",
                 "tierRequirement": 1.5,
@@ -43095,6 +46196,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 7,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "frogGR4",
                 "id": "X21",
                 "tierRequirement": 1,
@@ -43115,6 +46225,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 20,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "frogGG",
                 "id": "X22",
                 "tierRequirement": 5,
@@ -43135,6 +46254,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "target",
                 "id": "X6",
                 "tierRequirement": 2,
@@ -43155,6 +46283,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 8,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "rocky",
                 "id": "X7",
                 "tierRequirement": 2,
@@ -43175,6 +46312,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "cactus",
                 "id": "X8",
                 "tierRequirement": 2,
@@ -43195,6 +46341,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 6,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "steakR",
                 "id": "X9",
                 "tierRequirement": 2,
@@ -43215,6 +46370,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "potatoB",
                 "id": "X10",
                 "tierRequirement": 5,
@@ -43235,6 +46399,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "snakeZ",
                 "id": "X11",
                 "tierRequirement": 1.5,
@@ -43255,6 +46428,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "snakeZ2",
                 "id": "X12",
                 "tierRequirement": 1.5,
@@ -43275,6 +46457,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "snakeZ3",
                 "id": "X13",
                 "tierRequirement": 1.5,
@@ -43295,6 +46486,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 6,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "frogR",
                 "id": "X14",
                 "tierRequirement": 2,
@@ -43315,6 +46515,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2.5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "frogW",
                 "id": "X15",
                 "tierRequirement": 3,
@@ -43335,6 +46544,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 10,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "totem",
                 "id": "X16",
                 "tierRequirement": 2,
@@ -43355,6 +46573,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 8,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "iceknight",
                 "id": "X17",
                 "tierRequirement": 8,
@@ -43375,6 +46602,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 15,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "iceBossZ",
                 "id": "X18",
                 "tierRequirement": 2,
@@ -43395,6 +46631,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 8,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "iceBossZ2",
                 "id": "X19",
                 "tierRequirement": 1.5,
@@ -43415,6 +46660,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 8,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "iceBossZ3",
                 "id": "X20",
                 "tierRequirement": 1.5,
@@ -43435,6 +46689,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "ghost",
                 "id": "Y0",
                 "tierRequirement": 2,
@@ -43455,6 +46718,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "xmasEvent",
                 "id": "Y1",
                 "tierRequirement": 1.5,
@@ -43475,6 +46747,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "xmasEvent2",
                 "id": "Y2",
                 "tierRequirement": 1.5,
@@ -43495,6 +46776,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "slimeR",
                 "id": "Y3",
                 "tierRequirement": 2,
@@ -43515,6 +46805,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "loveEvent",
                 "id": "Y4",
                 "tierRequirement": 1.5,
@@ -43535,6 +46834,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "loveEvent2",
                 "id": "Y5",
                 "tierRequirement": 1.5,
@@ -43555,6 +46863,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "sheepB",
                 "id": "Y6",
                 "tierRequirement": 3,
@@ -43575,6 +46892,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "snakeY",
                 "id": "Y7",
                 "tierRequirement": 3,
@@ -43595,6 +46921,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "EasterEvent1",
                 "id": "Y8",
                 "tierRequirement": 1.5,
@@ -43615,6 +46950,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "EasterEvent2",
                 "id": "Y9",
                 "tierRequirement": 1.5,
@@ -43635,6 +46979,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "crabcakeB",
                 "id": "Y10",
                 "tierRequirement": 4,
@@ -43655,6 +47008,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "SummerEvent1",
                 "id": "Y11",
                 "tierRequirement": 8,
@@ -43675,6 +47037,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "SummerEvent2",
                 "id": "Y12",
                 "tierRequirement": 8,
@@ -43695,6 +47066,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "shovelY",
                 "id": "Y13",
                 "tierRequirement": 4,
@@ -43715,6 +47095,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "xmasEvent3",
                 "id": "Y14",
                 "tierRequirement": 1,
@@ -43735,6 +47124,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "loveEvent3",
                 "id": "Y15",
                 "tierRequirement": 1.5,
@@ -43755,6 +47153,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "springEvent1",
                 "id": "Y16",
                 "tierRequirement": 1,
@@ -43775,6 +47182,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "springEvent2",
                 "id": "Y17",
                 "tierRequirement": 1,
@@ -43795,6 +47211,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "fallEvent1",
                 "id": "Y18",
                 "tierRequirement": 3,
@@ -43815,6 +47240,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "anni4Event1",
                 "id": "Y19",
                 "tierRequirement": 4,
@@ -43835,6 +47269,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "cropfallEvent1",
                 "id": "Y20",
                 "tierRequirement": 6,
@@ -43855,6 +47298,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "xmasEvent4",
                 "id": "Y21",
                 "tierRequirement": 1,
@@ -43875,6 +47327,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "luckEvent1",
                 "id": "Y22",
                 "tierRequirement": 5,
@@ -43895,6 +47356,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 4,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "luckEvent2",
                 "id": "Y23",
                 "tierRequirement": 5,
@@ -43915,6 +47385,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "anni5Event1",
                 "id": "Y24",
                 "tierRequirement": 6,
@@ -43935,6 +47414,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 10,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "babayaga",
                 "id": "Z0",
                 "tierRequirement": 1.5,
@@ -43955,6 +47443,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "poopBig",
                 "id": "Z1",
                 "tierRequirement": 1.5,
@@ -43975,6 +47472,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2.5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "wolfA",
                 "id": "Z2",
                 "tierRequirement": 1.5,
@@ -43995,6 +47501,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Boss2A",
                 "id": "Z3",
                 "tierRequirement": 1.5,
@@ -44015,6 +47530,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2.5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "wolfB",
                 "id": "Z4",
                 "tierRequirement": 1.5,
@@ -44035,6 +47559,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "babaHour",
                 "id": "Z5",
                 "tierRequirement": 1.5,
@@ -44055,6 +47588,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 6,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "babaMummy",
                 "id": "Z6",
                 "tierRequirement": 1.5,
@@ -44075,6 +47617,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3.75,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Boss2B",
                 "id": "Z7",
                 "tierRequirement": 1.5,
@@ -44095,6 +47646,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 8,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Boss3A",
                 "id": "Z8",
                 "tierRequirement": 1.5,
@@ -44115,6 +47675,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Boss3B",
                 "id": "Z9",
                 "tierRequirement": 1.5,
@@ -44135,6 +47704,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 6,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Boss4A",
                 "id": "Z10",
                 "tierRequirement": 2,
@@ -44155,6 +47733,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 10,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Boss4B",
                 "id": "Z11",
                 "tierRequirement": 2,
@@ -44175,6 +47762,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 12,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "mini3a",
                 "id": "Z12",
                 "tierRequirement": 5,
@@ -44195,6 +47791,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 6,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "mini4a",
                 "id": "Z13",
                 "tierRequirement": 5,
@@ -44215,6 +47820,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "wolfC",
                 "id": "Z14",
                 "tierRequirement": 10,
@@ -44235,6 +47849,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 15,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Boss2C",
                 "id": "Z15",
                 "tierRequirement": 11,
@@ -44255,6 +47878,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1.5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Boss3C",
                 "id": "Z16",
                 "tierRequirement": 12,
@@ -44275,6 +47907,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 7,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Boss4C",
                 "id": "Z17",
                 "tierRequirement": 4,
@@ -44295,6 +47936,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 6,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Boss5A",
                 "id": "Z18",
                 "tierRequirement": 3,
@@ -44315,6 +47965,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 8,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Boss5B",
                 "id": "Z19",
                 "tierRequirement": 4,
@@ -44335,6 +47994,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 18,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Boss5C",
                 "id": "Z20",
                 "tierRequirement": 5,
@@ -44355,6 +48023,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 12,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Boss6A",
                 "id": "Z21",
                 "tierRequirement": 6,
@@ -44375,6 +48052,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 8,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Boss6B",
                 "id": "Z22",
                 "tierRequirement": 9,
@@ -44395,6 +48081,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 20,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "Boss6C",
                 "id": "Z23",
                 "tierRequirement": 13,
@@ -44415,6 +48110,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1.5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "mini5a",
                 "id": "Z24",
                 "tierRequirement": 4,
@@ -44435,6 +48139,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2.5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "mini6a",
                 "id": "Z25",
                 "tierRequirement": 5,
@@ -44455,6 +48168,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 2,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "slimeB",
                 "id": "Z26",
                 "tierRequirement": 2,
@@ -44475,6 +48197,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": ""
+                },
                 "monster": "fm_rat",
                 "id": "Z27",
                 "tierRequirement": 100000000,

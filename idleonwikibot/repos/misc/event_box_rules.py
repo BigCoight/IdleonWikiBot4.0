@@ -1,6 +1,6 @@
 """What an event box's leaves say beyond one roll: read before the leaves are folded.
 
-`EventBoxRepo` gives one leaf per path through a box's opening code. Some of a
+`EventBoxFacts` gives one leaf per path through a box's opening code. Some of a
 leaf's conditions are not about the roll at all, and are stated once on the
 page rather than folded into the table:
 

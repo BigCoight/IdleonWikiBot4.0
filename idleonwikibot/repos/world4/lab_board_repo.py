@@ -2,51 +2,27 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.world4.lab_board import LabBoard, LabBoardSpot, LabRing
+from idleonwikibot.facts.world4.lab_board import LAB_BOARD
+from idleonwikibot.models.world4.lab_board import LabBoardSpot
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 from idleonwikibot.repos.world4.lab_bonus_repo import LabBonusRepo
 from idleonwikibot.repos.world4.lab_jewel_repo import LabJewelRepo
-
-FACT = "lab_board"
-
-#: The one row.
-ONLY = "board"
-
-
-class LabBoardRepo(Repository[LabBoard]):
-    """One row, ``board``, from the ``lab_board`` code fact."""
-
-    sections = (FACTS,)
-    category = "Worlds/4"
-
-    def build(self) -> None:
-        fact = code_fact(self, FACT)
-        if fact is None:
-            return
-        self.add(ONLY, LabBoard(
-            node_ranges=fact["nodeRanges"], jewel_ranges=fact["jewelRanges"], base_range=fact["baseRange"],
-            ring=LabRing(**fact["ring"]), node_frame=fact["nodeFrame"], node_inset=fact["nodeInset"],
-            jewel_offset=fact["jewelOffset"], background_y=fact["backgroundY"], prism_y=fact["prismY"],
-        ))
 
 
 class LabBoardSpotRepo(Repository[LabBoardSpot]):
     """One row per node, then per jewel, keyed ``node <n>`` and ``jewel <n>``.
 
     Positions come from `LabBonusRepo` and `LabJewelRepo`, measured from the
-    background's corner; ranges from `LabBoardRepo`.
+    background's corner; ranges from the ``lab_board`` code fact.
     """
 
-    sections = (FACTS,)
     category = "Worlds/4"
 
-    boards: LabBoardRepo
     nodes: LabBonusRepo
     jewels: LabJewelRepo
 
     def build(self) -> None:
-        board = self.boards.get(ONLY)
+        board = self.fact(LAB_BOARD)
         if board is None:
             return
         top = board.background_y

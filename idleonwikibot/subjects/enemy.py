@@ -7,11 +7,11 @@ still says where a list of sources links it (``link``, ``label``):
 
 - **Stats** (`EnemyRepo`): attack, health, defence, speed, EXP, respawn; the
   accuracy it takes to hit it 5% and 100% of the time, and its Weakness, both
-  by the game's rules (`TempestDropsRepo`, `WindwalkerRulesRepo`); and the
+  by the game's rules (`TempestDropsFacts`, `WindwalkerRulesFacts`); and the
   defence at which its hit does nothing, by the game's damage rule
-  (`EnemyRulesRepo`).
+  (`EnemyRulesFacts`).
 - **Scaled**: ``crystal`` or ``player`` where the game rewrites the stats when
-  it spawns the monster (`EnemyRulesRepo`); the numbers are then the base.
+  it spawns the monster (`EnemyRulesFacts`); the numbers are then the base.
 - **Places**: the first map the game names the monster the AFK target of is
   its area, and the rest are ``alsoAreas``. A monster on no map takes its
   world from its card set's crystal: ``Crystal<n>`` is world ``n``.
@@ -24,10 +24,10 @@ still says where a list of sources links it (``link``, ``label``):
   resolved to the NPC and quest that offer it; a shared table is a reference
   into ``tables`` with its chance and rolls.
 - **Class drops**: what a kill gives the Death Bringer, the Wind Walker and the
-  Arcane Cultist, by the game's rules (`ClassDropsRepo`, `TempestDropsRepo`),
+  Arcane Cultist, by the game's rules (`ClassDropsFacts`, `TempestDropsFacts`),
   only where the game gives them.
 - **Bosses**: a boss monster's health, defence and EXP are the fight's
-  (`BossDetailRepo`, `BossRulesRepo`), not ``MonsterDefinitions``', which no
+  (`BossDetailRepo`, `BossRulesFacts`), not ``MonsterDefinitions``', which no
   fight reads; the Emperor's health is its first showdown's (``scaled``
   ``showdowns``), and his defence and EXP, which the fight takes from
   Kattlekruk's slot, are left out. A boss's hits are not one attack, so it has
@@ -58,21 +58,21 @@ from typing import Any
 from idleonwikibot.core.wiki import drops as drop_rows
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import CHEST, Source
+from idleonwikibot.facts.enemy.boss_rules import BOSS_RULES
+from idleonwikibot.facts.enemy.class_drops import CLASS_DROPS
+from idleonwikibot.facts.enemy.enemy_rules import ENEMY_RULES
+from idleonwikibot.facts.misc.tempest_drops import TEMPEST_DROPS
+from idleonwikibot.facts.misc.windwalker_rules import WINDWALKER_RULES
 from idleonwikibot.models.enemy.drop import Drop
 from idleonwikibot.models.enemy.enemy import Enemy
 from idleonwikibot.models.enemy.enemy_rules import EnemyRules
 from idleonwikibot.models.enums.drop_kind import DropKind
 from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
-from idleonwikibot.repos.enemy.boss_rules_repo import BossRulesRepo
-from idleonwikibot.repos.enemy.class_drops_repo import ClassDropsRepo
 from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
-from idleonwikibot.repos.enemy.enemy_rules_repo import EnemyRulesRepo
 from idleonwikibot.repos.enemy.monster_map_repo import MonsterMapRepo
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
-from idleonwikibot.repos.misc.tempest_drops_repo import TempestDropsRepo
-from idleonwikibot.repos.misc.windwalker_rules_repo import WindwalkerRulesRepo
 from idleonwikibot.repos.overrides import (
     bosses,
     crystals,
@@ -81,6 +81,7 @@ from idleonwikibot.repos.overrides import (
     placeholder_names,
     worlds,
 )
+from idleonwikibot.repos.published import published
 
 #: The only monsters with a row: the ones a player fights.
 FIGHTING = "FIGHTING"
@@ -251,13 +252,13 @@ def class_drops(enemy: Enemy, source: Source) -> list[dict[str, Any]]:
     """What a kill of this monster gives each Master Class, by the game's rules.
 
     Every roll needs the monster's first drop to be its coins, and the amounts
-    are before the player's own bonuses. `ClassDropsRepo` says who each class's
-    roll skips; `TempestDropsRepo` holds the Wind Walker's dust, bow, ring and
+    are before the player's own bonuses. `ClassDropsFacts` says who each class's
+    roll skips; `TempestDropsFacts` holds the Wind Walker's dust, bow, ring and
     medallion rules.
     """
-    classes = source.repo(ClassDropsRepo).rules()
-    tempest = source.repo(TempestDropsRepo).get("tempest")
-    rules = source.repo(EnemyRulesRepo).rules()
+    classes = source.repo(published(CLASS_DROPS)).row()
+    tempest = source.repo(published(TEMPEST_DROPS)).row()
+    rules = source.repo(published(ENEMY_RULES)).row()
     coins = _coins(enemy)
     if classes is None or tempest is None or coins is None:
         return []
@@ -309,8 +310,8 @@ def class_drops(enemy: Enemy, source: Source) -> list[dict[str, Any]]:
 def _stats(
     attack: float | None, health: float, defence: float | None, exp: float | None, source: Source
 ) -> dict[str, Any]:
-    tempest = source.repo(TempestDropsRepo).get("tempest")
-    rules = source.repo(EnemyRulesRepo).rules()
+    tempest = source.repo(published(TEMPEST_DROPS)).row()
+    rules = source.repo(published(ENEMY_RULES)).row()
     return {
         "attack": attack,
         "health": health,
@@ -336,7 +337,7 @@ def boss_facts(source: Source) -> tuple[dict[str, BossFacts], set[str]]:
 
     Empty where the build predates the boss rules.
     """
-    rules = source.repo(BossRulesRepo).rules()
+    rules = source.repo(published(BOSS_RULES)).row()
     if rules is None:
         return {}, set()
     details = source.repo(BossDetailRepo)
@@ -368,8 +369,8 @@ def boss_facts(source: Source) -> tuple[dict[str, BossFacts], set[str]]:
 
 
 def _weakness(coins: float | None, source: Source) -> str | None:
-    tempest = source.repo(TempestDropsRepo).get("tempest")
-    rules = source.repo(WindwalkerRulesRepo).get("windwalker")
+    tempest = source.repo(published(TEMPEST_DROPS)).row()
+    rules = source.repo(published(WINDWALKER_RULES)).row()
     if coins is None or tempest is None or rules is None or not rules.elements:
         return None
     return str(rules.elements[tempest.weakness(coins) % len(rules.elements)])
@@ -377,8 +378,7 @@ def _weakness(coins: float | None, source: Source) -> str | None:
 
 def enemy_rows(source: Source) -> tuple[list[dict[str, Any]], dict[str, list[dict[str, Any]]]]:
     """Every fighting monster's row, and the shared tables' rows by table."""
-    rules_repo = source.repo(EnemyRulesRepo)
-    rules = rules_repo.rules()
+    rules = source.repo(published(ENEMY_RULES)).row()
     # Every monster that fights, and every other one that drops anything (skill
     # nodes, colosseum chests): the shared tables' sources are all of them.
     fought = [

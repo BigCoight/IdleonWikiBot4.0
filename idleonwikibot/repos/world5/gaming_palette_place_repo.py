@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import math
 
+from idleonwikibot.facts.world5.gaming_layout import GAMING_LAYOUT
 from idleonwikibot.models.world5.gaming_place import GamingPlace
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 from idleonwikibot.repos.world5.gaming_palette_repo import GamingPaletteRepo
 
 
@@ -18,17 +18,15 @@ class GamingPalettePlaceRepo(Repository[GamingPlace]):
 
     A build extracted before the fact existed holds nothing here.
     """
-
-    sections = (FACTS,)
     category = "Worlds/5"
 
     palette: GamingPaletteRepo
 
     def build(self) -> None:
-        found = code_fact(self, "gaming_layout")
+        found = self.fact(GAMING_LAYOUT)
         if found is None:
             return
-        per = found["palette"]["per_row"]
+        per = found.palette.per_row
         for index in range(len(self.palette.as_list)):
             row = math.floor((index + 0.5) / per)
             column = math.ceil(index - math.floor(per * row))

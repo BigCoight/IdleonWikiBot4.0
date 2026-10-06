@@ -1,4 +1,5 @@
 import { GameText } from '../model/gameText';
+import { LevelCurveModel } from '../model/levelCurveModel';
 import { SneakingUpgradeModel } from '../model/sneakingUpgradeModel';
 
 export class SneakingUpgradeBase { constructor(public index: number, public data: SneakingUpgradeModel) { } }
@@ -8,6 +9,15 @@ export class SneakingUpgradeBase { constructor(public index: number, public data
 export const initSneakingUpgradeRepo = () => {
     return [    
         new SneakingUpgradeBase(0, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 382,
             "screenY": 45,
             "width": 21,
@@ -23,6 +33,15 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": undefined
         }),
         new SneakingUpgradeBase(1, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 477,
             "screenY": 45,
             "width": 39,
@@ -38,6 +57,15 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": undefined
         }),
         new SneakingUpgradeBase(2, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 631,
             "screenY": 47,
             "width": 35,
@@ -53,6 +81,15 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": undefined
         }),
         new SneakingUpgradeBase(3, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 746,
             "screenY": 47,
             "width": 97,
@@ -68,6 +105,15 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": undefined
         }),
         new SneakingUpgradeBase(4, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 549,
             "screenY": 92,
             "width": 52,
@@ -83,6 +129,15 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": undefined
         }),
         new SneakingUpgradeBase(5, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 746,
             "screenY": 164,
             "width": 12,
@@ -98,6 +153,15 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": undefined
         }),
         new SneakingUpgradeBase(6, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 122,
             "screenY": 196,
             "width": 16,
@@ -113,6 +177,15 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": undefined
         }),
         new SneakingUpgradeBase(7, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 383,
             "screenY": 149,
             "width": 31,
@@ -128,6 +201,15 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": undefined
         }),
         new SneakingUpgradeBase(8, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 650,
             "screenY": 191,
             "width": 11,
@@ -143,6 +225,7 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": undefined
         }),
         new SneakingUpgradeBase(9, <SneakingUpgradeModel>{
+            "bonusCurve": undefined,
             "screenX": 877,
             "screenY": 91,
             "width": 31,
@@ -158,6 +241,15 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": undefined
         }),
         new SneakingUpgradeBase(10, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 168,
             "screenY": 246,
             "width": 66,
@@ -173,6 +265,15 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": undefined
         }),
         new SneakingUpgradeBase(11, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 266,
             "screenY": 149,
             "width": 42,
@@ -188,6 +289,15 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": undefined
         }),
         new SneakingUpgradeBase(12, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 445,
             "screenY": 244,
             "width": 50,
@@ -203,6 +313,15 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": undefined
         }),
         new SneakingUpgradeBase(13, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 0,
             "screenY": 0,
             "width": 0,
@@ -218,6 +337,15 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": undefined
         }),
         new SneakingUpgradeBase(14, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 568,
             "screenY": 244,
             "width": 49,
@@ -233,6 +361,15 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": undefined
         }),
         new SneakingUpgradeBase(15, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 692,
             "screenY": 244,
             "width": 23,
@@ -248,6 +385,15 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": undefined
         }),
         new SneakingUpgradeBase(16, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 789,
             "screenY": 243,
             "width": 74,
@@ -263,6 +409,15 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": undefined
         }),
         new SneakingUpgradeBase(17, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 0,
             "screenY": 0,
             "width": 0,
@@ -278,6 +433,15 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": 1
         }),
         new SneakingUpgradeBase(18, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 0,
             "screenY": 0,
             "width": 0,
@@ -293,6 +457,15 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": 2
         }),
         new SneakingUpgradeBase(19, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 0,
             "screenY": 0,
             "width": 0,
@@ -308,6 +481,15 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": 3
         }),
         new SneakingUpgradeBase(20, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 0,
             "screenY": 0,
             "width": 0,
@@ -323,6 +505,15 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": 4
         }),
         new SneakingUpgradeBase(21, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 0,
             "screenY": 0,
             "width": 0,
@@ -338,6 +529,15 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": 5
         }),
         new SneakingUpgradeBase(22, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 0,
             "screenY": 0,
             "width": 0,
@@ -353,6 +553,15 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": 6
         }),
         new SneakingUpgradeBase(23, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 0,
             "screenY": 0,
             "width": 0,
@@ -368,6 +577,15 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": 7
         }),
         new SneakingUpgradeBase(24, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 50,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 0,
             "screenY": 0,
             "width": 0,
@@ -383,6 +601,15 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": 8
         }),
         new SneakingUpgradeBase(25, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 15,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 0,
             "screenY": 0,
             "width": 0,
@@ -398,6 +625,15 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": 9
         }),
         new SneakingUpgradeBase(26, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 0,
             "screenY": 0,
             "width": 0,
@@ -413,6 +649,15 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": 10
         }),
         new SneakingUpgradeBase(27, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 0,
             "screenY": 0,
             "width": 0,
@@ -428,6 +673,15 @@ export const initSneakingUpgradeRepo = () => {
             "coralLevelRequired": 11
         }),
         new SneakingUpgradeBase(28, <SneakingUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "screenX": 0,
             "screenY": 0,
             "width": 0,

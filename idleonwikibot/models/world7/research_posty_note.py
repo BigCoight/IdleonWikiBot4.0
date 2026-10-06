@@ -15,7 +15,7 @@ class ResearchPostyNote(Model):
 
     The Research level that unlocks note *i* is not in the data: the game's
     ``PostyNotesOwned`` rule grants one note per ten Research levels, read from
-    the code into :attr:`research_level` (``core.extract.posty_notes``).
+    the code into :attr:`research_level` (``facts.world7.posty_notes``).
     """
 
     #: The position in ``Research[6]``, from 0. The note's picture is

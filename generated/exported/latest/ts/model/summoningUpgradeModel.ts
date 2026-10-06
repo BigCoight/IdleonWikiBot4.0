@@ -1,6 +1,8 @@
 import { GameText } from './gameText';
+import { LevelCurveModel } from './levelCurveModel';
 
 export interface SummoningUpgradeModel {
+    bonusCurve?: LevelCurveModel,
     screenX: number,
     screenY: number,
     colour: number,

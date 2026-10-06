@@ -4,15 +4,12 @@ from __future__ import annotations
 
 import math
 
+from idleonwikibot.facts.misc.companion_legacy_odds import COMPANION_LEGACY_ODDS
 from idleonwikibot.models.misc.companion import Companion
 from idleonwikibot.models.misc.companion_pool import CompanionPool
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.companion_bundle_repo import CompanionBundleRepo
-from idleonwikibot.repos.misc.companion_legacy_odds_repo import (
-    ONLY,
-    CompanionLegacyOddsRepo,
-)
-from idleonwikibot.repos.misc.companion_odds_repo import CompanionOddsRepo
+from idleonwikibot.repos.misc.companion_odds_facts import CompanionOddsFacts
 from idleonwikibot.repos.misc.companion_pool_repo import CompanionPoolRepo
 from idleonwikibot.repos.names import NameSource
 
@@ -37,13 +34,13 @@ class CompanionRepo(Repository[Companion]):
     """
 
     sections = ("CompanionDB",)
+    columns_from = "CompanionDB"
     category = "Misc"
     names_from = NameSource.MONSTER
 
     pools: CompanionPoolRepo
     bundles: CompanionBundleRepo
-    odds: CompanionOddsRepo
-    legacy_odds: CompanionLegacyOddsRepo
+    odds: CompanionOddsFacts
 
     def build(self) -> None:
         for index, raw in enumerate(self.section()):
@@ -104,7 +101,7 @@ class CompanionRepo(Repository[Companion]):
 
     def _weighted(self, pool: CompanionPool, member: int) -> list[float]:
         """A weighted banner's chances, which are per companion rather than per band."""
-        odds = self.legacy_odds.get(ONLY)
+        odds = self.fact(COMPANION_LEGACY_ODDS)
         if odds is None or member not in pool.members:
             return []
         table = odds.table(pool.bands_of())

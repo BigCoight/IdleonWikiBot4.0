@@ -1253,7 +1253,7 @@ marked = 1
 reason = "what the cell does besides attacking; the Organelle's `{` is its neighbour speed"
 
 [[field]]
-repository = "JellyFeverRepo"
+repository = "JellyFeverFacts"
 path = "effect[]"
 verdict = "Effect"
 shape = "prose"
@@ -1814,7 +1814,7 @@ marked = 18
 reason = "what studying the cavern gives, `{` the amount"
 
 [[field]]
-repository = "CardPackRepo"
+repository = "CardPackFacts"
 path = "states[]"
 verdict = "Requirement"
 shape = "none"
@@ -1823,7 +1823,7 @@ marked = 156
 reason = "a test in the code that an outcome needs, as the code writes it -- a card's level, the pack's pass"
 
 [[field]]
-repository = "RiftConstructMasteryRepo"
+repository = "RiftConstructMasteryFacts"
 path = "bonus"
 verdict = "Effect"
 shape = "prose"
@@ -1841,7 +1841,7 @@ marked = 21
 reason = "what the Cove upgrade gives, `{` the amount"
 
 [[field]]
-repository = "DailyDigRepo"
+repository = "DailyDigFacts"
 path = "drops[].quantity"
 verdict = "Reward"
 shape = "none"
@@ -1850,7 +1850,7 @@ marked = 5
 reason = "the code's arithmetic for a dropped quantity, each server field written `EventFun[n]`"
 
 [[field]]
-repository = "DailyDigRepo"
+repository = "DailyDigFacts"
 path = "raises.325"
 verdict = "Reward"
 shape = "none"
@@ -1859,7 +1859,7 @@ marked = 1
 reason = "what a find adds to account slot 325, the event plays, as the code computes it"
 
 [[field]]
-repository = "DailyDigRepo"
+repository = "DailyDigFacts"
 path = "raises.383"
 verdict = "Reward"
 shape = "none"
@@ -1913,7 +1913,7 @@ marked = 1
 reason = "the test that withholds a token beside the roll, as the code writes it"
 
 [[field]]
-repository = "EventBoxRepo"
+repository = "EventBoxFacts"
 path = "states[]"
 verdict = "Requirement"
 shape = "none"
@@ -1922,7 +1922,7 @@ marked = 911
 reason = "a test in the code that an outcome needs -- the boxes opened, a card's level"
 
 [[field]]
-repository = "EventMinigamePrizeRepo"
+repository = "EventMinigamePrizeFacts"
 path = "test"
 verdict = "Requirement"
 shape = "none"
@@ -2057,7 +2057,7 @@ marked = 3
 reason = "what the monument unlocks at its hours"
 
 [[field]]
-repository = "RunningEventRepo"
+repository = "RunningEventFacts"
 path = "epochs[].test"
 verdict = "Requirement"
 shape = "none"
@@ -2066,7 +2066,7 @@ marked = 2
 reason = "the clock test the event's status makes, as the code writes it"
 
 [[field]]
-repository = "RiftSkillMasteryRepo"
+repository = "RiftSkillMasteryFacts"
 path = "bonus"
 verdict = "Effect"
 shape = "prose"
@@ -2192,7 +2192,7 @@ marked = 14
 reason = "what the victories' bonus boosts, `{` and `<` its amount; counted on 1.22"
 
 [[field]]
-repository = "IslandExpeditionRepo"
+repository = "IslandExpeditionFacts"
 path = "description"
 verdict = "Flavour"
 shape = "prose"
@@ -2201,7 +2201,7 @@ marked = 0
 reason = "what the island is for (\"Trade garbage that washs up each day for items\"); what it grants is its shop or its upgrades; counted on 1.22"
 
 [[field]]
-repository = "MinigameUpgradeRepo"
+repository = "MinigameUpgradeFacts"
 path = "text"
 verdict = "Effect"
 shape = "prose"

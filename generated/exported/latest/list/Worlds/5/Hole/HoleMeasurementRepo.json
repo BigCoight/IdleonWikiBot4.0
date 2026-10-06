@@ -1,5 +1,6 @@
 [
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 45, "x2": 100, "round": ""},
     "index": 0,
     "description": "+{% VILLAGER EXP GAIN",
     "statIndex": 3,
@@ -9,6 +10,7 @@
     "approachesCap": true
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 1,
     "description": "+{% BRAVERY SWORD MAX DMG",
     "statIndex": 4,
@@ -18,6 +20,7 @@
     "approachesCap": false
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 2,
     "description": "+{% BELL RING 访 PING RATE",
     "statIndex": 6,
@@ -27,6 +30,7 @@
     "approachesCap": false
   },
   {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 3,
     "description": "+{% HARP NOTE GAIN",
     "statIndex": 8,
@@ -36,6 +40,7 @@
     "approachesCap": false
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 80, "x2": 100, "round": ""},
     "index": 4,
     "description": "+{% DAILY LAMP WISHES",
     "statIndex": 1,
@@ -45,6 +50,7 @@
     "approachesCap": true
   },
   {
+    "bonusCurve": {"kind": "add", "per": 11, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 5,
     "description": "+{% BUCKET FILL RATE",
     "statIndex": 7,
@@ -54,6 +60,7 @@
     "approachesCap": false
   },
   {
+    "bonusCurve": {"kind": "add", "per": 13, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 6,
     "description": "+{% HARP STRING EXP",
     "statIndex": 2,
@@ -63,6 +70,7 @@
     "approachesCap": false
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 60, "x2": 100, "round": ""},
     "index": 7,
     "description": "+{% VILLAGER EXP GAIN",
     "statIndex": 8,
@@ -72,6 +80,7 @@
     "approachesCap": true
   },
   {
+    "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 8,
     "description": "+{% HARP NOTE GAIN",
     "statIndex": 3,
@@ -81,6 +90,7 @@
     "approachesCap": false
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 100, "round": ""},
     "index": 9,
     "description": "+{% MULTIKILL PER TIER",
     "statIndex": 0,
@@ -90,6 +100,7 @@
     "approachesCap": true
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 10,
     "description": "+{% RUPIE VALUE",
     "statIndex": 9,
@@ -99,6 +110,7 @@
     "approachesCap": false
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 100, "round": ""},
     "index": 11,
     "description": "+{% MONUMENT AFK RATE",
     "statIndex": 4,
@@ -108,6 +120,7 @@
     "approachesCap": true
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
     "index": 12,
     "description": "+{% JAR PRODUCE SPD",
     "statIndex": 2,
@@ -117,6 +130,7 @@
     "approachesCap": true
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 100, "round": ""},
     "index": 13,
     "description": "+{% GAMBIT POINTS",
     "statIndex": 6,
@@ -126,6 +140,7 @@
     "approachesCap": true
   },
   {
+    "bonusCurve": {"kind": "add", "per": 18, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 14,
     "description": "+{% RUPIE VALUE",
     "statIndex": 7,
@@ -135,6 +150,7 @@
     "approachesCap": false
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 100, "round": ""},
     "index": 15,
     "description": "+{% DROP RATE",
     "statIndex": 10,
@@ -144,6 +160,7 @@
     "approachesCap": true
   },
   {
+    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 100, "round": ""},
     "index": 16,
     "description": "+{% FOUNTAIN COINS VALUE",
     "statIndex": 8,

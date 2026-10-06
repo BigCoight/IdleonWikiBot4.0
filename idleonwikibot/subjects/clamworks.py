@@ -2,7 +2,7 @@
 
 - **Promotions** (`ClamworksPromotionRepo`): the bonus each promotion level
   gives, the game's text with its `}` the class EXP multiplier
-  (`ClamworksClassExpRepo`: each promotion past ``above`` adds ``per`` per
+  (`ClamworksClassExpFacts`: each promotion past ``above`` adds ``per`` per
   cent); past the game's nine rows, to promotion 15, the multiplier each
   further promotion raises.
 - **Upgrades** (`ClamworksUpgradeRepo`): the name the screen draws, the game's
@@ -26,8 +26,9 @@ from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.curves import curve
 from idleonwikibot.core.wiki.part import shown_name
 from idleonwikibot.core.wiki.subject import PageInput, Subject, Table
+from idleonwikibot.facts.world7.clamworks_class_exp import CLAMWORKS_CLASS_EXP
 from idleonwikibot.models.types import GameText
-from idleonwikibot.repos.world7.clamworks_class_exp_repo import ClamworksClassExpRepo
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world7.clamworks_promotion_repo import ClamworksPromotionRepo
 from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
 
@@ -97,7 +98,7 @@ class Clamworks(Subject):
 
     def promotion_rows(self) -> list[dict[str, Any]]:
         """Each promotion's bonus; past the game's last row, the class EXP multiplier each further one raises."""
-        rule = self.source.repo(ClamworksClassExpRepo).get("clamworks")
+        rule = self.source.repo(published(CLAMWORKS_CLASS_EXP)).row()
         rows: list[dict[str, Any]] = [
             {"level": one.index + 1, "text": said(one.bonus)}
             for _key, one in self.source.repo(ClamworksPromotionRepo).items()

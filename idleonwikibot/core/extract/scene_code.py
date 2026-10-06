@@ -85,6 +85,7 @@ from typing import Any
 
 from tree_sitter import Node, Tree
 
+from idleonwikibot.core.extract.facts import remembered
 from idleonwikibot.core.extract.locate import find_module_aliases
 
 #: How the bundle names a map's own behaviour.
@@ -1665,7 +1666,16 @@ def _actor_bodies(tree: Tree) -> list[tuple[int, int, int]]:
 
 
 def _bodies(tree: Tree, prefix: str) -> list[tuple[int, int, int]]:
-    """``(id, first byte, last byte)`` for every behaviour of one kind."""
+    """``(id, first byte, last byte)`` for every behaviour of one kind.
+
+    Worked out once per kind while a facts pass is remembering: it walks the
+    whole bundle, and three facts ask for the scenes'.
+    """
+    root = tree.root_node
+    return remembered(("bodies", prefix, root.start_byte, root.end_byte), lambda: _walk_bodies(tree, prefix))
+
+
+def _walk_bodies(tree: Tree, prefix: str) -> list[tuple[int, int, int]]:
     aliases = {
         alias: int(name.removeprefix(prefix))
         for alias, name in find_module_aliases(tree).items()

@@ -1,0 +1,13 @@
+[
+  {"code": "A00", "name": "Cog", "rank": null},
+  {"code": "A0", "name": "Cog", "rank": 0},
+  {"code": "A1", "name": "Average", "rank": 1},
+  {"code": "A2", "name": "Spur", "rank": 2},
+  {"code": "A3", "name": "Stacked", "rank": 3},
+  {"code": "A4", "name": "Deckered", "rank": 4},
+  {"code": "B0", "name": "Double", "rank": 0},
+  {"code": "B1", "name": "Trips", "rank": 1},
+  {"code": "B2", "name": "Trabble", "rank": 2},
+  {"code": "B3", "name": "Quad", "rank": 3},
+  {"code": "B4", "name": "Penta", "rank": 4}
+]

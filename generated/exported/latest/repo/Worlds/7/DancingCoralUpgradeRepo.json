@@ -1,5 +1,6 @@
 {
   "0": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 0,
     "cost": 20,
     "bonus": "+{% Daily Reef Coral",
@@ -7,6 +8,7 @@
     "shrine": "Woodular Shrine"
   },
   "1": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 1,
     "cost": 100,
     "bonus": "+{% Spelunking POW",
@@ -14,6 +16,7 @@
     "shrine": "Isaccian Shrine"
   },
   "2": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 2,
     "cost": 250,
     "bonus": "+{% Spelunking Amber gain",
@@ -21,6 +24,7 @@
     "shrine": "Crystal Shrine"
   },
   "3": {
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 3,
     "cost": 1000,
     "bonus": "}x Class EXP gain",
@@ -28,6 +32,7 @@
     "shrine": "Pantheon Shrine"
   },
   "4": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 4,
     "cost": 3000,
     "bonus": "+{% Research EXP",
@@ -35,6 +40,7 @@
     "shrine": "Clover Shrine"
   },
   "5": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 5,
     "cost": 25000,
     "bonus": "+{% Minehead DMG潤Money",
@@ -42,6 +48,7 @@
     "shrine": "Summereading Shrine"
   },
   "6": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 6,
     "cost": 500000,
     "bonus": "+{% who knows",
@@ -49,6 +56,7 @@
     "shrine": "Crescent Shrine"
   },
   "7": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 7,
     "cost": 10000000,
     "bonus": "+{% who knows",
@@ -56,6 +64,7 @@
     "shrine": "Undead Shrine"
   },
   "8": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "index": 8,
     "cost": 250000000,
     "bonus": "+{% who knows",

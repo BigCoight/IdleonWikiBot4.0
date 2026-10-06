@@ -1,0 +1,1954 @@
+{
+  "CardPack1:CardsA16": {
+    "pack": "CardPack1",
+    "item": "CardsA16",
+    "passes": 3,
+    "perPass": [0.03503125, 0.03503125, 0.03503125],
+    "chance": 0.101455174516632,
+    "quantity": null
+  },
+  "CardPack1:CardsA0": {
+    "pack": "CardPack1",
+    "item": "CardsA0",
+    "passes": 3,
+    "perPass": [0.03503125, 0.03503125, 0.03503125],
+    "chance": 0.101455174516632,
+    "quantity": null
+  },
+  "CardPack1:CardsA1": {
+    "pack": "CardPack1",
+    "item": "CardsA1",
+    "passes": 3,
+    "perPass": [0.03503125, 0.03503125, 0.03503125],
+    "chance": 0.101455174516632,
+    "quantity": null
+  },
+  "CardPack1:CardsA2": {
+    "pack": "CardPack1",
+    "item": "CardsA2",
+    "passes": 3,
+    "perPass": [0.03503125, 0.03503125, 0.03503125],
+    "chance": 0.101455174516632,
+    "quantity": null
+  },
+  "CardPack1:CardsA3": {
+    "pack": "CardPack1",
+    "item": "CardsA3",
+    "passes": 3,
+    "perPass": [0.03503125, 0.03503125, 0.03503125],
+    "chance": 0.101455174516632,
+    "quantity": null
+  },
+  "CardPack1:CardsA4": {
+    "pack": "CardPack1",
+    "item": "CardsA4",
+    "passes": 3,
+    "perPass": [0.03503125, 0.03503125, 0.03503125],
+    "chance": 0.101455174516632,
+    "quantity": null
+  },
+  "CardPack1:CardsA5": {
+    "pack": "CardPack1",
+    "item": "CardsA5",
+    "passes": 3,
+    "perPass": [0.03503125, 0.03503125, 0.03503125],
+    "chance": 0.101455174516632,
+    "quantity": null
+  },
+  "CardPack1:CardsA6": {
+    "pack": "CardPack1",
+    "item": "CardsA6",
+    "passes": 3,
+    "perPass": [0.03503125, 0.03503125, 0.03503125],
+    "chance": 0.101455174516632,
+    "quantity": null
+  },
+  "CardPack1:CardsA7": {
+    "pack": "CardPack1",
+    "item": "CardsA7",
+    "passes": 3,
+    "perPass": [0.03503125, 0.03503125, 0.03503125],
+    "chance": 0.101455174516632,
+    "quantity": null
+  },
+  "CardPack1:CardsA8": {
+    "pack": "CardPack1",
+    "item": "CardsA8",
+    "passes": 3,
+    "perPass": [0.03503125, 0.03503125, 0.03503125],
+    "chance": 0.101455174516632,
+    "quantity": null
+  },
+  "CardPack1:CardsA9": {
+    "pack": "CardPack1",
+    "item": "CardsA9",
+    "passes": 3,
+    "perPass": [0.03503125, 0.03503125, 0.03503125],
+    "chance": 0.101455174516632,
+    "quantity": null
+  },
+  "CardPack1:CardsA10": {
+    "pack": "CardPack1",
+    "item": "CardsA10",
+    "passes": 3,
+    "perPass": [0.03503125, 0.03503125, 0.03503125],
+    "chance": 0.101455174516632,
+    "quantity": null
+  },
+  "CardPack1:CardsA11": {
+    "pack": "CardPack1",
+    "item": "CardsA11",
+    "passes": 3,
+    "perPass": [0.03503125, 0.03503125, 0.03503125],
+    "chance": 0.101455174516632,
+    "quantity": null
+  },
+  "CardPack1:CardsA12": {
+    "pack": "CardPack1",
+    "item": "CardsA12",
+    "passes": 3,
+    "perPass": [0.03503125, 0.03503125, 0.03503125],
+    "chance": 0.101455174516632,
+    "quantity": null
+  },
+  "CardPack1:CardsA13": {
+    "pack": "CardPack1",
+    "item": "CardsA13",
+    "passes": 3,
+    "perPass": [0.03503125, 0.03503125, 0.03503125],
+    "chance": 0.101455174516632,
+    "quantity": null
+  },
+  "CardPack1:CardsA14": {
+    "pack": "CardPack1",
+    "item": "CardsA14",
+    "passes": 3,
+    "perPass": [0.03503125, 0.03503125, 0.03503125],
+    "chance": 0.101455174516632,
+    "quantity": null
+  },
+  "CardPack1:CardsC1": {
+    "pack": "CardPack1",
+    "item": "CardsC1",
+    "passes": 3,
+    "perPass": [0.029291666666666667, 0.029291666666666667, 0.029291666666666667],
+    "chance": 0.0853261270925203,
+    "quantity": null
+  },
+  "CardPack1:CardsC2": {
+    "pack": "CardPack1",
+    "item": "CardsC2",
+    "passes": 3,
+    "perPass": [0.029291666666666667, 0.029291666666666667, 0.029291666666666667],
+    "chance": 0.0853261270925203,
+    "quantity": null
+  },
+  "CardPack1:CardsC3": {
+    "pack": "CardPack1",
+    "item": "CardsC3",
+    "passes": 3,
+    "perPass": [0.029291666666666667, 0.029291666666666667, 0.029291666666666667],
+    "chance": 0.0853261270925203,
+    "quantity": null
+  },
+  "CardPack1:CardsC4": {
+    "pack": "CardPack1",
+    "item": "CardsC4",
+    "passes": 3,
+    "perPass": [0.029291666666666667, 0.029291666666666667, 0.029291666666666667],
+    "chance": 0.0853261270925203,
+    "quantity": null
+  },
+  "CardPack1:CardsC5": {
+    "pack": "CardPack1",
+    "item": "CardsC5",
+    "passes": 3,
+    "perPass": [0.029291666666666667, 0.029291666666666667, 0.029291666666666667],
+    "chance": 0.0853261270925203,
+    "quantity": null
+  },
+  "CardPack1:CardsC6": {
+    "pack": "CardPack1",
+    "item": "CardsC6",
+    "passes": 3,
+    "perPass": [0.029291666666666667, 0.029291666666666667, 0.029291666666666667],
+    "chance": 0.0853261270925203,
+    "quantity": null
+  },
+  "CardPack1:CardsC7": {
+    "pack": "CardPack1",
+    "item": "CardsC7",
+    "passes": 3,
+    "perPass": [0.029291666666666667, 0.029291666666666667, 0.029291666666666667],
+    "chance": 0.0853261270925203,
+    "quantity": null
+  },
+  "CardPack1:CardsC8": {
+    "pack": "CardPack1",
+    "item": "CardsC8",
+    "passes": 3,
+    "perPass": [0.029291666666666667, 0.029291666666666667, 0.029291666666666667],
+    "chance": 0.0853261270925203,
+    "quantity": null
+  },
+  "CardPack1:CardsC9": {
+    "pack": "CardPack1",
+    "item": "CardsC9",
+    "passes": 3,
+    "perPass": [0.029291666666666667, 0.029291666666666667, 0.029291666666666667],
+    "chance": 0.0853261270925203,
+    "quantity": null
+  },
+  "CardPack1:CardsC10": {
+    "pack": "CardPack1",
+    "item": "CardsC10",
+    "passes": 3,
+    "perPass": [0.029291666666666667, 0.029291666666666667, 0.029291666666666667],
+    "chance": 0.0853261270925203,
+    "quantity": null
+  },
+  "CardPack1:CardsC11": {
+    "pack": "CardPack1",
+    "item": "CardsC11",
+    "passes": 3,
+    "perPass": [0.029291666666666667, 0.029291666666666667, 0.029291666666666667],
+    "chance": 0.0853261270925203,
+    "quantity": null
+  },
+  "CardPack1:CardsC12": {
+    "pack": "CardPack1",
+    "item": "CardsC12",
+    "passes": 3,
+    "perPass": [0.029291666666666667, 0.029291666666666667, 0.029291666666666667],
+    "chance": 0.0853261270925203,
+    "quantity": null
+  },
+  "CardPack1:CardsC16": {
+    "pack": "CardPack1",
+    "item": "CardsC16",
+    "passes": 3,
+    "perPass": [0.03799999999999999, 0.03799999999999999, 0.03799999999999999],
+    "chance": 0.10972287200000008,
+    "quantity": null
+  },
+  "CardPack1:CardsZ14": {
+    "pack": "CardPack1",
+    "item": "CardsZ14",
+    "passes": 3,
+    "perPass": [0.004500000000000004, 0.004500000000000004, 0.004500000000000004],
+    "chance": 0.013439341124999782,
+    "quantity": null
+  },
+  "CardPack1:CardsZ0": {
+    "pack": "CardPack1",
+    "item": "CardsZ0",
+    "passes": 3,
+    "perPass": [0.015000000000000013, 0.015000000000000013, 0.015000000000000013],
+    "chance": 0.044328374999999975,
+    "quantity": null
+  },
+  "CardPack1:CardsZ1": {
+    "pack": "CardPack1",
+    "item": "CardsZ1",
+    "passes": 3,
+    "perPass": [0.017500000000000016, 0.017500000000000016, 0.017500000000000016],
+    "chance": 0.05158660937500026,
+    "quantity": null
+  },
+  "CardPack1:CardsZ2": {
+    "pack": "CardPack1",
+    "item": "CardsZ2",
+    "passes": 3,
+    "perPass": [0.013000000000000012, 0.013000000000000012, 0.013000000000000012],
+    "chance": 0.038495197000000037,
+    "quantity": null
+  },
+  "CardPack2:CardsB1": {
+    "pack": "CardPack2",
+    "item": "CardsB1",
+    "passes": 4,
+    "perPass": [0.027438461538461537, 0.027438461538461537, 0.027438461538461537, 0.027438461538461537],
+    "chance": 0.10531869459950427,
+    "quantity": null
+  },
+  "CardPack2:CardsB2": {
+    "pack": "CardPack2",
+    "item": "CardsB2",
+    "passes": 4,
+    "perPass": [0.027438461538461537, 0.027438461538461537, 0.027438461538461537, 0.027438461538461537],
+    "chance": 0.10531869459950427,
+    "quantity": null
+  },
+  "CardPack2:CardsB3": {
+    "pack": "CardPack2",
+    "item": "CardsB3",
+    "passes": 4,
+    "perPass": [0.027438461538461537, 0.027438461538461537, 0.027438461538461537, 0.027438461538461537],
+    "chance": 0.10531869459950427,
+    "quantity": null
+  },
+  "CardPack2:CardsB4": {
+    "pack": "CardPack2",
+    "item": "CardsB4",
+    "passes": 4,
+    "perPass": [0.027438461538461537, 0.027438461538461537, 0.027438461538461537, 0.027438461538461537],
+    "chance": 0.10531869459950427,
+    "quantity": null
+  },
+  "CardPack2:CardsB5": {
+    "pack": "CardPack2",
+    "item": "CardsB5",
+    "passes": 4,
+    "perPass": [0.027438461538461537, 0.027438461538461537, 0.027438461538461537, 0.027438461538461537],
+    "chance": 0.10531869459950427,
+    "quantity": null
+  },
+  "CardPack2:CardsB6": {
+    "pack": "CardPack2",
+    "item": "CardsB6",
+    "passes": 4,
+    "perPass": [0.027438461538461537, 0.027438461538461537, 0.027438461538461537, 0.027438461538461537],
+    "chance": 0.10531869459950427,
+    "quantity": null
+  },
+  "CardPack2:CardsB7": {
+    "pack": "CardPack2",
+    "item": "CardsB7",
+    "passes": 4,
+    "perPass": [0.027438461538461537, 0.027438461538461537, 0.027438461538461537, 0.027438461538461537],
+    "chance": 0.10531869459950427,
+    "quantity": null
+  },
+  "CardPack2:CardsB8": {
+    "pack": "CardPack2",
+    "item": "CardsB8",
+    "passes": 4,
+    "perPass": [0.027438461538461537, 0.027438461538461537, 0.027438461538461537, 0.027438461538461537],
+    "chance": 0.10531869459950427,
+    "quantity": null
+  },
+  "CardPack2:CardsB9": {
+    "pack": "CardPack2",
+    "item": "CardsB9",
+    "passes": 4,
+    "perPass": [0.027438461538461537, 0.027438461538461537, 0.027438461538461537, 0.027438461538461537],
+    "chance": 0.10531869459950427,
+    "quantity": null
+  },
+  "CardPack2:CardsB10": {
+    "pack": "CardPack2",
+    "item": "CardsB10",
+    "passes": 4,
+    "perPass": [0.027438461538461537, 0.027438461538461537, 0.027438461538461537, 0.027438461538461537],
+    "chance": 0.10531869459950427,
+    "quantity": null
+  },
+  "CardPack2:CardsB11": {
+    "pack": "CardPack2",
+    "item": "CardsB11",
+    "passes": 4,
+    "perPass": [0.027438461538461537, 0.027438461538461537, 0.027438461538461537, 0.027438461538461537],
+    "chance": 0.10531869459950427,
+    "quantity": null
+  },
+  "CardPack2:CardsB12": {
+    "pack": "CardPack2",
+    "item": "CardsB12",
+    "passes": 4,
+    "perPass": [0.027438461538461537, 0.027438461538461537, 0.027438461538461537, 0.027438461538461537],
+    "chance": 0.10531869459950427,
+    "quantity": null
+  },
+  "CardPack2:CardsB13": {
+    "pack": "CardPack2",
+    "item": "CardsB13",
+    "passes": 4,
+    "perPass": [0.027438461538461537, 0.027438461538461537, 0.027438461538461537, 0.027438461538461537],
+    "chance": 0.10531869459950427,
+    "quantity": null
+  },
+  "CardPack2:CardsD1": {
+    "pack": "CardPack2",
+    "item": "CardsD1",
+    "passes": 4,
+    "perPass": [0.045797402597402594, 0.045797402597402594, 0.045797402597402594, 0.045797402597402594],
+    "chance": 0.170985021056815,
+    "quantity": null
+  },
+  "CardPack2:CardsD2": {
+    "pack": "CardPack2",
+    "item": "CardsD2",
+    "passes": 4,
+    "perPass": [0.045797402597402594, 0.045797402597402594, 0.045797402597402594, 0.045797402597402594],
+    "chance": 0.170985021056815,
+    "quantity": null
+  },
+  "CardPack2:CardsD3": {
+    "pack": "CardPack2",
+    "item": "CardsD3",
+    "passes": 4,
+    "perPass": [0.045797402597402594, 0.045797402597402594, 0.045797402597402594, 0.045797402597402594],
+    "chance": 0.170985021056815,
+    "quantity": null
+  },
+  "CardPack2:CardsD5": {
+    "pack": "CardPack2",
+    "item": "CardsD5",
+    "passes": 4,
+    "perPass": [0.03434805194805195, 0.03434805194805195, 0.03434805194805195, 0.03434805194805195],
+    "chance": 0.13047417762559943,
+    "quantity": null
+  },
+  "CardPack2:CardsD6": {
+    "pack": "CardPack2",
+    "item": "CardsD6",
+    "passes": 4,
+    "perPass": [0.03434805194805195, 0.03434805194805195, 0.03434805194805195, 0.03434805194805195],
+    "chance": 0.13047417762559943,
+    "quantity": null
+  },
+  "CardPack2:CardsD7": {
+    "pack": "CardPack2",
+    "item": "CardsD7",
+    "passes": 4,
+    "perPass": [0.03434805194805195, 0.03434805194805195, 0.03434805194805195, 0.03434805194805195],
+    "chance": 0.13047417762559943,
+    "quantity": null
+  },
+  "CardPack2:CardsD9": {
+    "pack": "CardPack2",
+    "item": "CardsD9",
+    "passes": 4,
+    "perPass": [0.030054545454545452, 0.030054545454545452, 0.030054545454545452, 0.030054545454545452],
+    "chance": 0.11490630185894357,
+    "quantity": null
+  },
+  "CardPack2:CardsD10": {
+    "pack": "CardPack2",
+    "item": "CardsD10",
+    "passes": 4,
+    "perPass": [0.030054545454545452, 0.030054545454545452, 0.030054545454545452, 0.030054545454545452],
+    "chance": 0.11490630185894357,
+    "quantity": null
+  },
+  "CardPack2:CardsD11": {
+    "pack": "CardPack2",
+    "item": "CardsD11",
+    "passes": 4,
+    "perPass": [0.030054545454545452, 0.030054545454545452, 0.030054545454545452, 0.030054545454545452],
+    "chance": 0.11490630185894357,
+    "quantity": null
+  },
+  "CardPack2:CardsD16": {
+    "pack": "CardPack2",
+    "item": "CardsD16",
+    "passes": 4,
+    "perPass": [0.030449999999999998, 0.030449999999999998, 0.030449999999999998, 0.030449999999999998],
+    "chance": 0.11634885856002386,
+    "quantity": null
+  },
+  "CardPack2:CardsD17": {
+    "pack": "CardPack2",
+    "item": "CardsD17",
+    "passes": 4,
+    "perPass": [0.030449999999999998, 0.030449999999999998, 0.030449999999999998, 0.030449999999999998],
+    "chance": 0.11634885856002386,
+    "quantity": null
+  },
+  "CardPack2:CardsD18": {
+    "pack": "CardPack2",
+    "item": "CardsD18",
+    "passes": 4,
+    "perPass": [0.030449999999999998, 0.030449999999999998, 0.030449999999999998, 0.030449999999999998],
+    "chance": 0.11634885856002386,
+    "quantity": null
+  },
+  "CardPack2:CardsD19": {
+    "pack": "CardPack2",
+    "item": "CardsD19",
+    "passes": 4,
+    "perPass": [0.030449999999999998, 0.030449999999999998, 0.030449999999999998, 0.030449999999999998],
+    "chance": 0.11634885856002386,
+    "quantity": null
+  },
+  "CardPack2:CardsD20": {
+    "pack": "CardPack2",
+    "item": "CardsD20",
+    "passes": 4,
+    "perPass": [0.030449999999999998, 0.030449999999999998, 0.030449999999999998, 0.030449999999999998],
+    "chance": 0.11634885856002386,
+    "quantity": null
+  },
+  "CardPack2:CardsD21": {
+    "pack": "CardPack2",
+    "item": "CardsD21",
+    "passes": 4,
+    "perPass": [0.030449999999999998, 0.030449999999999998, 0.030449999999999998, 0.030449999999999998],
+    "chance": 0.11634885856002386,
+    "quantity": null
+  },
+  "CardPack2:CardsZ15": {
+    "pack": "CardPack2",
+    "item": "CardsZ15",
+    "passes": 4,
+    "perPass": [0.005200000000000001, 0.005200000000000001, 0.005200000000000001, 0.005200000000000001],
+    "chance": 0.020638321700838347,
+    "quantity": null
+  },
+  "CardPack2:CardsA15": {
+    "pack": "CardPack2",
+    "item": "CardsA15",
+    "passes": 4,
+    "perPass": [0.006500000000000001, 0.006500000000000001, 0.006500000000000001, 0.006500000000000001],
+    "chance": 0.025747596714937315,
+    "quantity": null
+  },
+  "CardPack2:CardsZ0": {
+    "pack": "CardPack2",
+    "item": "CardsZ0",
+    "passes": 4,
+    "perPass": [0.019499999999999997, 0.019499999999999997, 0.019499999999999997, 0.019499999999999997],
+    "chance": 0.07574801490993732,
+    "quantity": null
+  },
+  "CardPack2:CardsZ1": {
+    "pack": "CardPack2",
+    "item": "CardsZ1",
+    "passes": 4,
+    "perPass": [0.028600000000000004, 0.028600000000000004, 0.028600000000000004, 0.028600000000000004],
+    "chance": 0.10958514556543819,
+    "quantity": null
+  },
+  "CardPack2:CardsZ2": {
+    "pack": "CardPack2",
+    "item": "CardsZ2",
+    "passes": 4,
+    "perPass": [0.024700000000000003, 0.024700000000000003, 0.024700000000000003, 0.024700000000000003],
+    "chance": 0.09519936468219203,
+    "quantity": null
+  },
+  "CardPack2:CardsZ4": {
+    "pack": "CardPack2",
+    "item": "CardsZ4",
+    "passes": 4,
+    "perPass": [0.0091, 0.0091, 0.0091, 0.0091],
+    "chance": 0.03590614742650389,
+    "quantity": null
+  },
+  "CardPack2:CardsZ6": {
+    "pack": "CardPack2",
+    "item": "CardsZ6",
+    "passes": 4,
+    "perPass": [0.006066666666666667, 0.006066666666666667, 0.006066666666666667, 0.006066666666666667],
+    "chance": 0.02404673176661809,
+    "quantity": null
+  },
+  "CardPack2:CardsZ5": {
+    "pack": "CardPack2",
+    "item": "CardsZ5",
+    "passes": 4,
+    "perPass": [0.012133333333333336, 0.012133333333333336, 0.012133333333333336, 0.012133333333333336],
+    "chance": 0.04765714996307402,
+    "quantity": null
+  },
+  "CardPack2:CardsZ7": {
+    "pack": "CardPack2",
+    "item": "CardsZ7",
+    "passes": 4,
+    "perPass": [0.006066666666666667, 0.006066666666666667, 0.006066666666666667, 0.006066666666666667],
+    "chance": 0.02404673176661809,
+    "quantity": null
+  },
+  "CardPack2:CardsZ3": {
+    "pack": "CardPack2",
+    "item": "CardsZ3",
+    "passes": 4,
+    "perPass": [0.012133333333333336, 0.012133333333333336, 0.012133333333333336, 0.012133333333333336],
+    "chance": 0.04765714996307402,
+    "quantity": null
+  },
+  "CardPack3:CardsE0": {
+    "pack": "CardPack3",
+    "item": "CardsE0",
+    "passes": 4,
+    "perPass": [0.034312499999999996, 0.034312499999999996, 0.034312499999999996, 0],
+    "chance": 0.09944585477270496,
+    "quantity": null
+  },
+  "CardPack3:CardsE1": {
+    "pack": "CardPack3",
+    "item": "CardsE1",
+    "passes": 4,
+    "perPass": [0.034312499999999996, 0.034312499999999996, 0.034312499999999996, 0],
+    "chance": 0.09944585477270496,
+    "quantity": null
+  },
+  "CardPack3:CardsE2": {
+    "pack": "CardPack3",
+    "item": "CardsE2",
+    "passes": 4,
+    "perPass": [0.034312499999999996, 0.034312499999999996, 0.034312499999999996, 0],
+    "chance": 0.09944585477270496,
+    "quantity": null
+  },
+  "CardPack3:CardsE3": {
+    "pack": "CardPack3",
+    "item": "CardsE3",
+    "passes": 4,
+    "perPass": [0.034312499999999996, 0.034312499999999996, 0.034312499999999996, 0],
+    "chance": 0.09944585477270496,
+    "quantity": null
+  },
+  "CardPack3:CardsE4": {
+    "pack": "CardPack3",
+    "item": "CardsE4",
+    "passes": 4,
+    "perPass": [0.034312499999999996, 0.034312499999999996, 0.034312499999999996, 0],
+    "chance": 0.09944585477270496,
+    "quantity": null
+  },
+  "CardPack3:CardsE5": {
+    "pack": "CardPack3",
+    "item": "CardsE5",
+    "passes": 4,
+    "perPass": [0.034312499999999996, 0.034312499999999996, 0.034312499999999996, 0],
+    "chance": 0.09944585477270496,
+    "quantity": null
+  },
+  "CardPack3:CardsE6": {
+    "pack": "CardPack3",
+    "item": "CardsE6",
+    "passes": 4,
+    "perPass": [0.034312499999999996, 0.034312499999999996, 0.034312499999999996, 0],
+    "chance": 0.09944585477270496,
+    "quantity": null
+  },
+  "CardPack3:CardsE7": {
+    "pack": "CardPack3",
+    "item": "CardsE7",
+    "passes": 4,
+    "perPass": [0.034312499999999996, 0.034312499999999996, 0.034312499999999996, 0],
+    "chance": 0.09944585477270496,
+    "quantity": null
+  },
+  "CardPack3:CardsE8": {
+    "pack": "CardPack3",
+    "item": "CardsE8",
+    "passes": 4,
+    "perPass": [0.034312499999999996, 0.034312499999999996, 0.034312499999999996, 0],
+    "chance": 0.09944585477270496,
+    "quantity": null
+  },
+  "CardPack3:CardsE9": {
+    "pack": "CardPack3",
+    "item": "CardsE9",
+    "passes": 4,
+    "perPass": [0.034312499999999996, 0.034312499999999996, 0.034312499999999996, 0],
+    "chance": 0.09944585477270496,
+    "quantity": null
+  },
+  "CardPack3:CardsE10": {
+    "pack": "CardPack3",
+    "item": "CardsE10",
+    "passes": 4,
+    "perPass": [0.034312499999999996, 0.034312499999999996, 0.034312499999999996, 0],
+    "chance": 0.09944585477270496,
+    "quantity": null
+  },
+  "CardPack3:CardsE11": {
+    "pack": "CardPack3",
+    "item": "CardsE11",
+    "passes": 4,
+    "perPass": [0.034312499999999996, 0.034312499999999996, 0.034312499999999996, 0],
+    "chance": 0.09944585477270496,
+    "quantity": null
+  },
+  "CardPack3:CardsE12": {
+    "pack": "CardPack3",
+    "item": "CardsE12",
+    "passes": 4,
+    "perPass": [0.034312499999999996, 0.034312499999999996, 0.034312499999999996, 0],
+    "chance": 0.09944585477270496,
+    "quantity": null
+  },
+  "CardPack3:CardsE13": {
+    "pack": "CardPack3",
+    "item": "CardsE13",
+    "passes": 4,
+    "perPass": [0.034312499999999996, 0.034312499999999996, 0.034312499999999996, 0],
+    "chance": 0.09944585477270496,
+    "quantity": null
+  },
+  "CardPack3:CardsE14": {
+    "pack": "CardPack3",
+    "item": "CardsE14",
+    "passes": 4,
+    "perPass": [0.034312499999999996, 0.034312499999999996, 0.034312499999999996, 0],
+    "chance": 0.09944585477270496,
+    "quantity": null
+  },
+  "CardPack3:CardsE15": {
+    "pack": "CardPack3",
+    "item": "CardsE15",
+    "passes": 4,
+    "perPass": [0.034312499999999996, 0.034312499999999996, 0.034312499999999996, 0],
+    "chance": 0.09944585477270496,
+    "quantity": null
+  },
+  "CardPack3:CardsD4": {
+    "pack": "CardPack3",
+    "item": "CardsD4",
+    "passes": 4,
+    "perPass": [0.027, 0.027, 0.027, 0],
+    "chance": 0.07883268300000013,
+    "quantity": null
+  },
+  "CardPack3:CardsD8": {
+    "pack": "CardPack3",
+    "item": "CardsD8",
+    "passes": 4,
+    "perPass": [0.027, 0.027, 0.027, 0],
+    "chance": 0.07883268300000013,
+    "quantity": null
+  },
+  "CardPack3:CardsF2": {
+    "pack": "CardPack3",
+    "item": "CardsF2",
+    "passes": 4,
+    "perPass": [0.02772, 0.02772, 0.02772, 0],
+    "chance": 0.08087610480364793,
+    "quantity": null
+  },
+  "CardPack3:CardsF3": {
+    "pack": "CardPack3",
+    "item": "CardsF3",
+    "passes": 4,
+    "perPass": [0.02772, 0.02772, 0.02772, 0],
+    "chance": 0.08087610480364793,
+    "quantity": null
+  },
+  "CardPack3:CardsF4": {
+    "pack": "CardPack3",
+    "item": "CardsF4",
+    "passes": 4,
+    "perPass": [0.02772, 0.02772, 0.02772, 0],
+    "chance": 0.08087610480364793,
+    "quantity": null
+  },
+  "CardPack3:CardsF5": {
+    "pack": "CardPack3",
+    "item": "CardsF5",
+    "passes": 4,
+    "perPass": [0.02772, 0.02772, 0.02772, 0],
+    "chance": 0.08087610480364793,
+    "quantity": null
+  },
+  "CardPack3:CardsF6": {
+    "pack": "CardPack3",
+    "item": "CardsF6",
+    "passes": 4,
+    "perPass": [0.02772, 0.02772, 0.02772, 0],
+    "chance": 0.08087610480364793,
+    "quantity": null
+  },
+  "CardPack3:CardsF7": {
+    "pack": "CardPack3",
+    "item": "CardsF7",
+    "passes": 4,
+    "perPass": [0.02772, 0.02772, 0.02772, 0],
+    "chance": 0.08087610480364793,
+    "quantity": null
+  },
+  "CardPack3:CardsF8": {
+    "pack": "CardPack3",
+    "item": "CardsF8",
+    "passes": 4,
+    "perPass": [0.02772, 0.02772, 0.02772, 0],
+    "chance": 0.08087610480364793,
+    "quantity": null
+  },
+  "CardPack3:CardsF9": {
+    "pack": "CardPack3",
+    "item": "CardsF9",
+    "passes": 4,
+    "perPass": [0.02772, 0.02772, 0.02772, 0],
+    "chance": 0.08087610480364793,
+    "quantity": null
+  },
+  "CardPack3:CardsF10": {
+    "pack": "CardPack3",
+    "item": "CardsF10",
+    "passes": 4,
+    "perPass": [0.02772, 0.02772, 0.02772, 0],
+    "chance": 0.08087610480364793,
+    "quantity": null
+  },
+  "CardPack3:CardsF17": {
+    "pack": "CardPack3",
+    "item": "CardsF17",
+    "passes": 4,
+    "perPass": [0.023760000000000003, 0.023760000000000003, 0.023760000000000003, 0],
+    "chance": 0.069599800613376,
+    "quantity": null
+  },
+  "CardPack3:CardsF18": {
+    "pack": "CardPack3",
+    "item": "CardsF18",
+    "passes": 4,
+    "perPass": [0.023760000000000003, 0.023760000000000003, 0.023760000000000003, 0],
+    "chance": 0.069599800613376,
+    "quantity": null
+  },
+  "CardPack3:CardsZ16": {
+    "pack": "CardPack3",
+    "item": "CardsZ16",
+    "passes": 4,
+    "perPass": [0.0019801980198019794, 0.0019801980198019794, 0.0019801980198019794, 0.019801980198019802],
+    "chance": 0.025613415731503886,
+    "quantity": null
+  },
+  "CardPack3:CardsA15": {
+    "pack": "CardPack3",
+    "item": "CardsA15",
+    "passes": 4,
+    "perPass": [0.0019801980198019794, 0.0019801980198019794, 0.0019801980198019794, 0.019801980198019802],
+    "chance": 0.025613415731503886,
+    "quantity": null
+  },
+  "CardPack3:CardsZ0": {
+    "pack": "CardPack3",
+    "item": "CardsZ0",
+    "passes": 4,
+    "perPass": [0.0019801980198019794, 0.0019801980198019794, 0.0019801980198019794, 0.019801980198019802],
+    "chance": 0.025613415731503886,
+    "quantity": null
+  },
+  "CardPack3:CardsZ1": {
+    "pack": "CardPack3",
+    "item": "CardsZ1",
+    "passes": 4,
+    "perPass": [0.0029702970297029695, 0.0029702970297029695, 0.0029702970297029695, 0.0297029702970297],
+    "chance": 0.038323525065024566,
+    "quantity": null
+  },
+  "CardPack3:CardsZ2": {
+    "pack": "CardPack3",
+    "item": "CardsZ2",
+    "passes": 4,
+    "perPass": [0.004950495049504949, 0.004950495049504949, 0.004950495049504949, 0.04950495049504951],
+    "chance": 0.06355144643349975,
+    "quantity": null
+  },
+  "CardPack3:CardsZ3": {
+    "pack": "CardPack3",
+    "item": "CardsZ3",
+    "passes": 4,
+    "perPass": [0.003960396039603959, 0.003960396039603959, 0.003960396039603959, 0.039603960396039604],
+    "chance": 0.050969475391508534,
+    "quantity": null
+  },
+  "CardPack3:CardsZ4": {
+    "pack": "CardPack3",
+    "item": "CardsZ4",
+    "passes": 4,
+    "perPass": [0.008910891089108908, 0.008910891089108908, 0.008910891089108908, 0.08910891089108912],
+    "chance": 0.11324312413518378,
+    "quantity": null
+  },
+  "CardPack3:CardsZ5": {
+    "pack": "CardPack3",
+    "item": "CardsZ5",
+    "passes": 4,
+    "perPass": [0.017821782178217817, 0.017821782178217817, 0.017821782178217817, 0.17821782178217824],
+    "chance": 0.22137630909187056,
+    "quantity": null
+  },
+  "CardPack3:CardsZ6": {
+    "pack": "CardPack3",
+    "item": "CardsZ6",
+    "passes": 4,
+    "perPass": [0.018811881188118804, 0.018811881188118804, 0.018811881188118804, 0.18811881188118812],
+    "chance": 0.23308131186232894,
+    "quantity": null
+  },
+  "CardPack3:CardsZ12": {
+    "pack": "CardPack3",
+    "item": "CardsZ12",
+    "passes": 4,
+    "perPass": [0.006930693069306929, 0.006930693069306929, 0.006930693069306929, 0.06930693069306933],
+    "chance": 0.08852416840100397,
+    "quantity": null
+  },
+  "CardPack3:CardsZ7": {
+    "pack": "CardPack3",
+    "item": "CardsZ7",
+    "passes": 4,
+    "perPass": [0.011881188118811878, 0.011881188118811878, 0.011881188118811878, 0.1188118811881188],
+    "chance": 0.14984887202193276,
+    "quantity": null
+  },
+  "CardPack3:CardsZ8": {
+    "pack": "CardPack3",
+    "item": "CardsZ8",
+    "passes": 4,
+    "perPass": [0.010891089108910889, 0.010891089108910889, 0.010891089108910889, 0.10891089108910892],
+    "chance": 0.13770974311352113,
+    "quantity": null
+  },
+  "CardPack3:CardsZ9": {
+    "pack": "CardPack3",
+    "item": "CardsZ9",
+    "passes": 4,
+    "perPass": [0.006930693069306929, 0.006930693069306929, 0.006930693069306929, 0.06930693069306933],
+    "chance": 0.08852416840100397,
+    "quantity": null
+  },
+  "CardPack4:CardsX0": {
+    "pack": "CardPack4",
+    "item": "CardsX0",
+    "passes": 3,
+    "perPass": [0.15, 0.15, 0.0855],
+    "chance": 0.33927375000000004,
+    "quantity": null
+  },
+  "CardPack4:CardsX17": {
+    "pack": "CardPack4",
+    "item": "CardsX17",
+    "passes": 3,
+    "perPass": [0.04, 0.04, 0.022800000000000004],
+    "chance": 0.09941248000000003,
+    "quantity": null
+  },
+  "CardPack4:CardsX1": {
+    "pack": "CardPack4",
+    "item": "CardsX1",
+    "passes": 3,
+    "perPass": [0.1, 0.1, 0.05700000000000001],
+    "chance": 0.23617,
+    "quantity": null
+  },
+  "CardPack4:CardsX2": {
+    "pack": "CardPack4",
+    "item": "CardsX2",
+    "passes": 3,
+    "perPass": [0.11999999999999998, 0.11999999999999998, 0.06839999999999999],
+    "chance": 0.2785689600000001,
+    "quantity": null
+  },
+  "CardPack4:CardsX14": {
+    "pack": "CardPack4",
+    "item": "CardsX14",
+    "passes": 3,
+    "perPass": [0.1, 0.1, 0.05700000000000001],
+    "chance": 0.23617,
+    "quantity": null
+  },
+  "CardPack4:CardsX22": {
+    "pack": "CardPack4",
+    "item": "CardsX22",
+    "passes": 3,
+    "perPass": [0.029999999999999995, 0.029999999999999995, 0.017099999999999997],
+    "chance": 0.07518939000000002,
+    "quantity": null
+  },
+  "CardPack4:CardsX15": {
+    "pack": "CardPack4",
+    "item": "CardsX15",
+    "passes": 3,
+    "perPass": [0.07, 0.07, 0.039900000000000005],
+    "chance": 0.16960951000000013,
+    "quantity": null
+  },
+  "CardPack4:CardsX6": {
+    "pack": "CardPack4",
+    "item": "CardsX6",
+    "passes": 3,
+    "perPass": [0.08, 0.08, 0.0456],
+    "chance": 0.1921958399999999,
+    "quantity": null
+  },
+  "CardPack4:CardsX9": {
+    "pack": "CardPack4",
+    "item": "CardsX9",
+    "passes": 3,
+    "perPass": [0.08, 0.08, 0.0456],
+    "chance": 0.1921958399999999,
+    "quantity": null
+  },
+  "CardPack4:CardsX7": {
+    "pack": "CardPack4",
+    "item": "CardsX7",
+    "passes": 3,
+    "perPass": [0.08, 0.08, 0.0456],
+    "chance": 0.1921958399999999,
+    "quantity": null
+  },
+  "CardPack4:CardsX16": {
+    "pack": "CardPack4",
+    "item": "CardsX16",
+    "passes": 3,
+    "perPass": [0.06, 0.06, 0.034199999999999994],
+    "chance": 0.1466191200000001,
+    "quantity": null
+  },
+  "CardPack4:CardsX8": {
+    "pack": "CardPack4",
+    "item": "CardsX8",
+    "passes": 3,
+    "perPass": [0.049999999999999996, 0.049999999999999996, 0.0285],
+    "chance": 0.12322124999999995,
+    "quantity": null
+  },
+  "CardPack4:CardsX10": {
+    "pack": "CardPack4",
+    "item": "CardsX10",
+    "passes": 3,
+    "perPass": [0.04, 0.04, 0.0228],
+    "chance": 0.09941248000000003,
+    "quantity": null
+  },
+  "CardPack4:CardsX18": {
+    "pack": "CardPack4",
+    "item": "CardsX18",
+    "passes": 3,
+    "perPass": [0, 0, 0.054868],
+    "chance": 0.05486800000000003,
+    "quantity": null
+  },
+  "CardPack4:CardsX19": {
+    "pack": "CardPack4",
+    "item": "CardsX19",
+    "passes": 3,
+    "perPass": [0, 0, 0.039903999999999995],
+    "chance": 0.03990399999999994,
+    "quantity": null
+  },
+  "CardPack4:CardsX20": {
+    "pack": "CardPack4",
+    "item": "CardsX20",
+    "passes": 3,
+    "perPass": [0, 0, 0.029927999999999996],
+    "chance": 0.029927999999999955,
+    "quantity": null
+  },
+  "CardPack4:CardsX3": {
+    "pack": "CardPack4",
+    "item": "CardsX3",
+    "passes": 3,
+    "perPass": [0, 0, 0.07327199999999999],
+    "chance": 0.073272,
+    "quantity": null
+  },
+  "CardPack4:CardsX4": {
+    "pack": "CardPack4",
+    "item": "CardsX4",
+    "passes": 3,
+    "perPass": [0, 0, 0.051901],
+    "chance": 0.051900999999999975,
+    "quantity": null
+  },
+  "CardPack4:CardsX21": {
+    "pack": "CardPack4",
+    "item": "CardsX21",
+    "passes": 3,
+    "perPass": [0, 0, 0.027476999999999998],
+    "chance": 0.027476999999999974,
+    "quantity": null
+  },
+  "CardPack4:CardsX5": {
+    "pack": "CardPack4",
+    "item": "CardsX5",
+    "passes": 3,
+    "perPass": [0, 0, 0.03663599999999999],
+    "chance": 0.036636,
+    "quantity": null
+  },
+  "CardPack4:CardsX11": {
+    "pack": "CardPack4",
+    "item": "CardsX11",
+    "passes": 3,
+    "perPass": [0, 0, 0.051901],
+    "chance": 0.051900999999999975,
+    "quantity": null
+  },
+  "CardPack4:CardsX12": {
+    "pack": "CardPack4",
+    "item": "CardsX12",
+    "passes": 3,
+    "perPass": [0, 0, 0.03968899999999999],
+    "chance": 0.039688999999999974,
+    "quantity": null
+  },
+  "CardPack4:CardsX13": {
+    "pack": "CardPack4",
+    "item": "CardsX13",
+    "passes": 3,
+    "perPass": [0, 0, 0.024424],
+    "chance": 0.024424,
+    "quantity": null
+  },
+  "CardPack5:CardsG1": {
+    "pack": "CardPack5",
+    "item": "CardsG1",
+    "passes": 4,
+    "perPass": [0.04821428571428571, 0.04821428571428571, 0.04821428571428571, 0],
+    "chance": 0.1377810848669826,
+    "quantity": null
+  },
+  "CardPack5:CardsG2": {
+    "pack": "CardPack5",
+    "item": "CardsG2",
+    "passes": 4,
+    "perPass": [0.04821428571428571, 0.04821428571428571, 0.04821428571428571, 0],
+    "chance": 0.1377810848669826,
+    "quantity": null
+  },
+  "CardPack5:CardsG3": {
+    "pack": "CardPack5",
+    "item": "CardsG3",
+    "passes": 4,
+    "perPass": [0.04821428571428571, 0.04821428571428571, 0.04821428571428571, 0],
+    "chance": 0.1377810848669826,
+    "quantity": null
+  },
+  "CardPack5:CardsG4": {
+    "pack": "CardPack5",
+    "item": "CardsG4",
+    "passes": 4,
+    "perPass": [0.04821428571428571, 0.04821428571428571, 0.04821428571428571, 0],
+    "chance": 0.1377810848669826,
+    "quantity": null
+  },
+  "CardPack5:CardsG5": {
+    "pack": "CardPack5",
+    "item": "CardsG5",
+    "passes": 4,
+    "perPass": [0.04821428571428571, 0.04821428571428571, 0.04821428571428571, 0],
+    "chance": 0.1377810848669826,
+    "quantity": null
+  },
+  "CardPack5:CardsG6": {
+    "pack": "CardPack5",
+    "item": "CardsG6",
+    "passes": 4,
+    "perPass": [0.04821428571428571, 0.04821428571428571, 0.04821428571428571, 0],
+    "chance": 0.1377810848669826,
+    "quantity": null
+  },
+  "CardPack5:CardsG7": {
+    "pack": "CardPack5",
+    "item": "CardsG7",
+    "passes": 4,
+    "perPass": [0.04821428571428571, 0.04821428571428571, 0.04821428571428571, 0],
+    "chance": 0.1377810848669826,
+    "quantity": null
+  },
+  "CardPack5:CardsG8": {
+    "pack": "CardPack5",
+    "item": "CardsG8",
+    "passes": 4,
+    "perPass": [0.04821428571428571, 0.04821428571428571, 0.04821428571428571, 0],
+    "chance": 0.1377810848669826,
+    "quantity": null
+  },
+  "CardPack5:CardsG9": {
+    "pack": "CardPack5",
+    "item": "CardsG9",
+    "passes": 4,
+    "perPass": [0.04821428571428571, 0.04821428571428571, 0.04821428571428571, 0],
+    "chance": 0.1377810848669826,
+    "quantity": null
+  },
+  "CardPack5:CardsG10": {
+    "pack": "CardPack5",
+    "item": "CardsG10",
+    "passes": 4,
+    "perPass": [0.04821428571428571, 0.04821428571428571, 0.04821428571428571, 0],
+    "chance": 0.1377810848669826,
+    "quantity": null
+  },
+  "CardPack5:CardsG11": {
+    "pack": "CardPack5",
+    "item": "CardsG11",
+    "passes": 4,
+    "perPass": [0.04821428571428571, 0.04821428571428571, 0.04821428571428571, 0],
+    "chance": 0.1377810848669826,
+    "quantity": null
+  },
+  "CardPack5:CardsG12": {
+    "pack": "CardPack5",
+    "item": "CardsG12",
+    "passes": 4,
+    "perPass": [0.04821428571428571, 0.04821428571428571, 0.04821428571428571, 0],
+    "chance": 0.1377810848669826,
+    "quantity": null
+  },
+  "CardPack5:CardsG13": {
+    "pack": "CardPack5",
+    "item": "CardsG13",
+    "passes": 4,
+    "perPass": [0.04821428571428571, 0.04821428571428571, 0.04821428571428571, 0],
+    "chance": 0.1377810848669826,
+    "quantity": null
+  },
+  "CardPack5:CardsG14": {
+    "pack": "CardPack5",
+    "item": "CardsG14",
+    "passes": 4,
+    "perPass": [0.04821428571428571, 0.04821428571428571, 0.04821428571428571, 0],
+    "chance": 0.1377810848669826,
+    "quantity": null
+  },
+  "CardPack5:CardsD4": {
+    "pack": "CardPack5",
+    "item": "CardsD4",
+    "passes": 4,
+    "perPass": [0.009, 0.009, 0.009, 0],
+    "chance": 0.026757729000000063,
+    "quantity": null
+  },
+  "CardPack5:CardsD8": {
+    "pack": "CardPack5",
+    "item": "CardsD8",
+    "passes": 4,
+    "perPass": [0.018, 0.018, 0.018, 0],
+    "chance": 0.053033832,
+    "quantity": null
+  },
+  "CardPack5:CardsF11": {
+    "pack": "CardPack5",
+    "item": "CardsF11",
+    "passes": 4,
+    "perPass": [0.0176088, 0.0176088, 0.0176088, 0],
+    "chance": 0.05190165044543349,
+    "quantity": null
+  },
+  "CardPack5:CardsF12": {
+    "pack": "CardPack5",
+    "item": "CardsF12",
+    "passes": 4,
+    "perPass": [0.0176088, 0.0176088, 0.0176088, 0],
+    "chance": 0.05190165044543349,
+    "quantity": null
+  },
+  "CardPack5:CardsF13": {
+    "pack": "CardPack5",
+    "item": "CardsF13",
+    "passes": 4,
+    "perPass": [0.0176088, 0.0176088, 0.0176088, 0],
+    "chance": 0.05190165044543349,
+    "quantity": null
+  },
+  "CardPack5:CardsF14": {
+    "pack": "CardPack5",
+    "item": "CardsF14",
+    "passes": 4,
+    "perPass": [0.0176088, 0.0176088, 0.0176088, 0],
+    "chance": 0.05190165044543349,
+    "quantity": null
+  },
+  "CardPack5:CardsF15": {
+    "pack": "CardPack5",
+    "item": "CardsF15",
+    "passes": 4,
+    "perPass": [0.0176088, 0.0176088, 0.0176088, 0],
+    "chance": 0.05190165044543349,
+    "quantity": null
+  },
+  "CardPack5:CardsF16": {
+    "pack": "CardPack5",
+    "item": "CardsF16",
+    "passes": 4,
+    "perPass": [0.0176088, 0.0176088, 0.0176088, 0],
+    "chance": 0.05190165044543349,
+    "quantity": null
+  },
+  "CardPack5:CardsF19": {
+    "pack": "CardPack5",
+    "item": "CardsF19",
+    "passes": 4,
+    "perPass": [0.015301440000000003, 0.015301440000000003, 0.015301440000000003, 0],
+    "chance": 0.04520550039014315,
+    "quantity": null
+  },
+  "CardPack5:CardsF20": {
+    "pack": "CardPack5",
+    "item": "CardsF20",
+    "passes": 4,
+    "perPass": [0.015301440000000003, 0.015301440000000003, 0.015301440000000003, 0],
+    "chance": 0.04520550039014315,
+    "quantity": null
+  },
+  "CardPack5:CardsF21": {
+    "pack": "CardPack5",
+    "item": "CardsF21",
+    "passes": 4,
+    "perPass": [0.015301440000000003, 0.015301440000000003, 0.015301440000000003, 0],
+    "chance": 0.04520550039014315,
+    "quantity": null
+  },
+  "CardPack5:CardsF22": {
+    "pack": "CardPack5",
+    "item": "CardsF22",
+    "passes": 4,
+    "perPass": [0.015301440000000003, 0.015301440000000003, 0.015301440000000003, 0],
+    "chance": 0.04520550039014315,
+    "quantity": null
+  },
+  "CardPack5:CardsF23": {
+    "pack": "CardPack5",
+    "item": "CardsF23",
+    "passes": 4,
+    "perPass": [0.015301440000000003, 0.015301440000000003, 0.015301440000000003, 0],
+    "chance": 0.04520550039014315,
+    "quantity": null
+  },
+  "CardPack5:CardsZ12": {
+    "pack": "CardPack5",
+    "item": "CardsZ12",
+    "passes": 4,
+    "perPass": [0.009999999999999997, 0.009999999999999997, 0.009999999999999997, 0.1],
+    "chance": 0.1267309000000001,
+    "quantity": null
+  },
+  "CardPack5:CardsZ7": {
+    "pack": "CardPack5",
+    "item": "CardsZ7",
+    "passes": 4,
+    "perPass": [0.01714285714285714, 0.01714285714285714, 0.01714285714285714, 0.17142857142857143],
+    "chance": 0.2133144949604332,
+    "quantity": null
+  },
+  "CardPack5:CardsZ8": {
+    "pack": "CardPack5",
+    "item": "CardsZ8",
+    "passes": 4,
+    "perPass": [0.015714285714285712, 0.015714285714285712, 0.015714285714285712, 0.15714285714285714],
+    "chance": 0.1962564193669304,
+    "quantity": null
+  },
+  "CardPack5:CardsZ9": {
+    "pack": "CardPack5",
+    "item": "CardsZ9",
+    "passes": 4,
+    "perPass": [0.01428571428571428, 0.01428571428571428, 0.01428571428571428, 0.14285714285714285],
+    "chance": 0.17906955435235294,
+    "quantity": null
+  },
+  "CardPack5:CardsZ10": {
+    "pack": "CardPack5",
+    "item": "CardsZ10",
+    "passes": 4,
+    "perPass": [0.02285714285714285, 0.02285714285714285, 0.02285714285714285, 0.22857142857142856],
+    "chance": 0.2802695037067887,
+    "quantity": null
+  },
+  "CardPack5:CardsZ13": {
+    "pack": "CardPack5",
+    "item": "CardsZ13",
+    "passes": 4,
+    "perPass": [0.00714285714285714, 0.00714285714285714, 0.00714285714285714, 0.07142857142857142],
+    "chance": 0.09118474073302785,
+    "quantity": null
+  },
+  "CardPack5:CardsZ17": {
+    "pack": "CardPack5",
+    "item": "CardsZ17",
+    "passes": 4,
+    "perPass": [0.0057142857142857125, 0.0057142857142857125, 0.0057142857142857125, 0.05714285714285714],
+    "chance": 0.07321393685964173,
+    "quantity": null
+  },
+  "CardPack5:CardsZ11": {
+    "pack": "CardPack5",
+    "item": "CardsZ11",
+    "passes": 4,
+    "perPass": [0.00714285714285714, 0.00714285714285714, 0.00714285714285714, 0.07142857142857142],
+    "chance": 0.09118474073302785,
+    "quantity": null
+  },
+  "CardPack6:CardsH1": {
+    "pack": "CardPack6",
+    "item": "CardsH1",
+    "passes": 4,
+    "perPass": [0.03924375, 0.03924375, 0.03924375, 0],
+    "chance": 0.11317147245499004,
+    "quantity": null
+  },
+  "CardPack6:CardsH2": {
+    "pack": "CardPack6",
+    "item": "CardsH2",
+    "passes": 4,
+    "perPass": [0.03924375, 0.03924375, 0.03924375, 0],
+    "chance": 0.11317147245499004,
+    "quantity": null
+  },
+  "CardPack6:CardsH3": {
+    "pack": "CardPack6",
+    "item": "CardsH3",
+    "passes": 4,
+    "perPass": [0.03924375, 0.03924375, 0.03924375, 0],
+    "chance": 0.11317147245499004,
+    "quantity": null
+  },
+  "CardPack6:CardsH4": {
+    "pack": "CardPack6",
+    "item": "CardsH4",
+    "passes": 4,
+    "perPass": [0.03924375, 0.03924375, 0.03924375, 0],
+    "chance": 0.11317147245499004,
+    "quantity": null
+  },
+  "CardPack6:CardsH5": {
+    "pack": "CardPack6",
+    "item": "CardsH5",
+    "passes": 4,
+    "perPass": [0.03924375, 0.03924375, 0.03924375, 0],
+    "chance": 0.11317147245499004,
+    "quantity": null
+  },
+  "CardPack6:CardsH6": {
+    "pack": "CardPack6",
+    "item": "CardsH6",
+    "passes": 4,
+    "perPass": [0.03924375, 0.03924375, 0.03924375, 0],
+    "chance": 0.11317147245499004,
+    "quantity": null
+  },
+  "CardPack6:CardsH7": {
+    "pack": "CardPack6",
+    "item": "CardsH7",
+    "passes": 4,
+    "perPass": [0.03924375, 0.03924375, 0.03924375, 0],
+    "chance": 0.11317147245499004,
+    "quantity": null
+  },
+  "CardPack6:CardsH8": {
+    "pack": "CardPack6",
+    "item": "CardsH8",
+    "passes": 4,
+    "perPass": [0.03924375, 0.03924375, 0.03924375, 0],
+    "chance": 0.11317147245499004,
+    "quantity": null
+  },
+  "CardPack6:CardsH9": {
+    "pack": "CardPack6",
+    "item": "CardsH9",
+    "passes": 4,
+    "perPass": [0.03924375, 0.03924375, 0.03924375, 0],
+    "chance": 0.11317147245499004,
+    "quantity": null
+  },
+  "CardPack6:CardsH10": {
+    "pack": "CardPack6",
+    "item": "CardsH10",
+    "passes": 4,
+    "perPass": [0.03924375, 0.03924375, 0.03924375, 0],
+    "chance": 0.11317147245499004,
+    "quantity": null
+  },
+  "CardPack6:CardsH11": {
+    "pack": "CardPack6",
+    "item": "CardsH11",
+    "passes": 4,
+    "perPass": [0.03924375, 0.03924375, 0.03924375, 0],
+    "chance": 0.11317147245499004,
+    "quantity": null
+  },
+  "CardPack6:CardsH12": {
+    "pack": "CardPack6",
+    "item": "CardsH12",
+    "passes": 4,
+    "perPass": [0.03924375, 0.03924375, 0.03924375, 0],
+    "chance": 0.11317147245499004,
+    "quantity": null
+  },
+  "CardPack6:CardsH13": {
+    "pack": "CardPack6",
+    "item": "CardsH13",
+    "passes": 4,
+    "perPass": [0.03924375, 0.03924375, 0.03924375, 0],
+    "chance": 0.11317147245499004,
+    "quantity": null
+  },
+  "CardPack6:CardsH14": {
+    "pack": "CardPack6",
+    "item": "CardsH14",
+    "passes": 4,
+    "perPass": [0.03924375, 0.03924375, 0.03924375, 0],
+    "chance": 0.11317147245499004,
+    "quantity": null
+  },
+  "CardPack6:CardsH15": {
+    "pack": "CardPack6",
+    "item": "CardsH15",
+    "passes": 4,
+    "perPass": [0.03924375, 0.03924375, 0.03924375, 0],
+    "chance": 0.11317147245499004,
+    "quantity": null
+  },
+  "CardPack6:CardsH16": {
+    "pack": "CardPack6",
+    "item": "CardsH16",
+    "passes": 4,
+    "perPass": [0.03924375, 0.03924375, 0.03924375, 0],
+    "chance": 0.11317147245499004,
+    "quantity": null
+  },
+  "CardPack6:CardsF24": {
+    "pack": "CardPack6",
+    "item": "CardsF24",
+    "passes": 4,
+    "perPass": [0.02821, 0.02821, 0.02821, 0],
+    "chance": 0.08226503733366086,
+    "quantity": null
+  },
+  "CardPack6:CardsF25": {
+    "pack": "CardPack6",
+    "item": "CardsF25",
+    "passes": 4,
+    "perPass": [0.02821, 0.02821, 0.02821, 0],
+    "chance": 0.08226503733366086,
+    "quantity": null
+  },
+  "CardPack6:CardsF26": {
+    "pack": "CardPack6",
+    "item": "CardsF26",
+    "passes": 4,
+    "perPass": [0.02821, 0.02821, 0.02821, 0],
+    "chance": 0.08226503733366086,
+    "quantity": null
+  },
+  "CardPack6:CardsF27": {
+    "pack": "CardPack6",
+    "item": "CardsF27",
+    "passes": 4,
+    "perPass": [0.02821, 0.02821, 0.02821, 0],
+    "chance": 0.08226503733366086,
+    "quantity": null
+  },
+  "CardPack6:CardsF28": {
+    "pack": "CardPack6",
+    "item": "CardsF28",
+    "passes": 4,
+    "perPass": [0.02821, 0.02821, 0.02821, 0],
+    "chance": 0.08226503733366086,
+    "quantity": null
+  },
+  "CardPack6:CardsF29": {
+    "pack": "CardPack6",
+    "item": "CardsF29",
+    "passes": 4,
+    "perPass": [0.02821, 0.02821, 0.02821, 0],
+    "chance": 0.08226503733366086,
+    "quantity": null
+  },
+  "CardPack6:CardsF30": {
+    "pack": "CardPack6",
+    "item": "CardsF30",
+    "passes": 4,
+    "perPass": [0.02821, 0.02821, 0.02821, 0],
+    "chance": 0.08226503733366086,
+    "quantity": null
+  },
+  "CardPack6:CardsF31": {
+    "pack": "CardPack6",
+    "item": "CardsF31",
+    "passes": 4,
+    "perPass": [0.02821, 0.02821, 0.02821, 0],
+    "chance": 0.08226503733366086,
+    "quantity": null
+  },
+  "CardPack6:CardsF32": {
+    "pack": "CardPack6",
+    "item": "CardsF32",
+    "passes": 4,
+    "perPass": [0.02821, 0.02821, 0.02821, 0],
+    "chance": 0.08226503733366086,
+    "quantity": null
+  },
+  "CardPack6:CardsF33": {
+    "pack": "CardPack6",
+    "item": "CardsF33",
+    "passes": 4,
+    "perPass": [0.02821, 0.02821, 0.02821, 0],
+    "chance": 0.08226503733366086,
+    "quantity": null
+  },
+  "CardPack6:CardsA15": {
+    "pack": "CardPack6",
+    "item": "CardsA15",
+    "passes": 4,
+    "perPass": [0.0008910891089108908, 0.0008910891089108908, 0.0008910891089108908, 0.0099009900990099],
+    "chance": 0.012545431598903756,
+    "quantity": null
+  },
+  "CardPack6:CardsZ15": {
+    "pack": "CardPack6",
+    "item": "CardsZ15",
+    "passes": 4,
+    "perPass": [0.004455445544554453, 0.004455445544554453, 0.004455445544554453, 0.04950495049504951],
+    "chance": 0.062153066544496705,
+    "quantity": null
+  },
+  "CardPack6:CardsZ9": {
+    "pack": "CardPack6",
+    "item": "CardsZ9",
+    "passes": 4,
+    "perPass": [0.004455445544554453, 0.004455445544554453, 0.004455445544554453, 0.04950495049504951],
+    "chance": 0.062153066544496705,
+    "quantity": null
+  },
+  "CardPack6:CardsZ16": {
+    "pack": "CardPack6",
+    "item": "CardsZ16",
+    "passes": 4,
+    "perPass": [0.004455445544554453, 0.004455445544554453, 0.004455445544554453, 0.04950495049504951],
+    "chance": 0.062153066544496705,
+    "quantity": null
+  },
+  "CardPack6:CardsZ10": {
+    "pack": "CardPack6",
+    "item": "CardsZ10",
+    "passes": 4,
+    "perPass": [0.006237623762376236, 0.006237623762376236, 0.006237623762376236, 0.0693069306930693],
+    "chance": 0.08661446210089074,
+    "quantity": null
+  },
+  "CardPack6:CardsZ13": {
+    "pack": "CardPack6",
+    "item": "CardsZ13",
+    "passes": 4,
+    "perPass": [0.006237623762376236, 0.006237623762376236, 0.006237623762376236, 0.0693069306930693],
+    "chance": 0.08661446210089074,
+    "quantity": null
+  },
+  "CardPack6:CardsZ17": {
+    "pack": "CardPack6",
+    "item": "CardsZ17",
+    "passes": 4,
+    "perPass": [0.008910891089108907, 0.008910891089108907, 0.008910891089108907, 0.09900990099009901],
+    "chance": 0.1228817858293666,
+    "quantity": null
+  },
+  "CardPack6:CardsZ11": {
+    "pack": "CardPack6",
+    "item": "CardsZ11",
+    "passes": 4,
+    "perPass": [0.01158415841584158, 0.01158415841584158, 0.01158415841584158, 0.12871287128712872],
+    "chance": 0.15864284890026514,
+    "quantity": null
+  },
+  "CardPack6:CardsZ18": {
+    "pack": "CardPack6",
+    "item": "CardsZ18",
+    "passes": 4,
+    "perPass": [0.02049504950495049, 0.02049504950495049, 0.02049504950495049, 0.22772277227722773],
+    "chance": 0.2742398224407573,
+    "quantity": null
+  },
+  "CardPack6:CardsZ19": {
+    "pack": "CardPack6",
+    "item": "CardsZ19",
+    "passes": 4,
+    "perPass": [0.014257425742574253, 0.014257425742574253, 0.014257425742574253, 0.1584158415841584],
+    "chance": 0.19390153455818404,
+    "quantity": null
+  },
+  "CardPack6:CardsZ20": {
+    "pack": "CardPack6",
+    "item": "CardsZ20",
+    "passes": 4,
+    "perPass": [0.008019801980198017, 0.008019801980198017, 0.008019801980198017, 0.0891089108910891],
+    "chance": 0.1108491212615258,
+    "quantity": null
+  },
+  "CardPack7:CardsI1": {
+    "pack": "CardPack7",
+    "item": "CardsI1",
+    "passes": 4,
+    "perPass": [0.041859999999999994, 0.041859999999999994, 0.041859999999999994, 0],
+    "chance": 0.12039657078685595,
+    "quantity": null
+  },
+  "CardPack7:CardsI2": {
+    "pack": "CardPack7",
+    "item": "CardsI2",
+    "passes": 4,
+    "perPass": [0.041859999999999994, 0.041859999999999994, 0.041859999999999994, 0],
+    "chance": 0.12039657078685595,
+    "quantity": null
+  },
+  "CardPack7:CardsI3": {
+    "pack": "CardPack7",
+    "item": "CardsI3",
+    "passes": 4,
+    "perPass": [0.041859999999999994, 0.041859999999999994, 0.041859999999999994, 0],
+    "chance": 0.12039657078685595,
+    "quantity": null
+  },
+  "CardPack7:CardsI4": {
+    "pack": "CardPack7",
+    "item": "CardsI4",
+    "passes": 4,
+    "perPass": [0.041859999999999994, 0.041859999999999994, 0.041859999999999994, 0],
+    "chance": 0.12039657078685595,
+    "quantity": null
+  },
+  "CardPack7:CardsI5": {
+    "pack": "CardPack7",
+    "item": "CardsI5",
+    "passes": 4,
+    "perPass": [0.041859999999999994, 0.041859999999999994, 0.041859999999999994, 0],
+    "chance": 0.12039657078685595,
+    "quantity": null
+  },
+  "CardPack7:CardsI6": {
+    "pack": "CardPack7",
+    "item": "CardsI6",
+    "passes": 4,
+    "perPass": [0.041859999999999994, 0.041859999999999994, 0.041859999999999994, 0],
+    "chance": 0.12039657078685595,
+    "quantity": null
+  },
+  "CardPack7:CardsI7": {
+    "pack": "CardPack7",
+    "item": "CardsI7",
+    "passes": 4,
+    "perPass": [0.041859999999999994, 0.041859999999999994, 0.041859999999999994, 0],
+    "chance": 0.12039657078685595,
+    "quantity": null
+  },
+  "CardPack7:CardsI8": {
+    "pack": "CardPack7",
+    "item": "CardsI8",
+    "passes": 4,
+    "perPass": [0.041859999999999994, 0.041859999999999994, 0.041859999999999994, 0],
+    "chance": 0.12039657078685595,
+    "quantity": null
+  },
+  "CardPack7:CardsI9": {
+    "pack": "CardPack7",
+    "item": "CardsI9",
+    "passes": 4,
+    "perPass": [0.041859999999999994, 0.041859999999999994, 0.041859999999999994, 0],
+    "chance": 0.12039657078685595,
+    "quantity": null
+  },
+  "CardPack7:CardsI10": {
+    "pack": "CardPack7",
+    "item": "CardsI10",
+    "passes": 4,
+    "perPass": [0.041859999999999994, 0.041859999999999994, 0.041859999999999994, 0],
+    "chance": 0.12039657078685595,
+    "quantity": null
+  },
+  "CardPack7:CardsI11": {
+    "pack": "CardPack7",
+    "item": "CardsI11",
+    "passes": 4,
+    "perPass": [0.041859999999999994, 0.041859999999999994, 0.041859999999999994, 0],
+    "chance": 0.12039657078685595,
+    "quantity": null
+  },
+  "CardPack7:CardsI12": {
+    "pack": "CardPack7",
+    "item": "CardsI12",
+    "passes": 4,
+    "perPass": [0.041859999999999994, 0.041859999999999994, 0.041859999999999994, 0],
+    "chance": 0.12039657078685595,
+    "quantity": null
+  },
+  "CardPack7:CardsI13": {
+    "pack": "CardPack7",
+    "item": "CardsI13",
+    "passes": 4,
+    "perPass": [0.041859999999999994, 0.041859999999999994, 0.041859999999999994, 0],
+    "chance": 0.12039657078685595,
+    "quantity": null
+  },
+  "CardPack7:CardsI14": {
+    "pack": "CardPack7",
+    "item": "CardsI14",
+    "passes": 4,
+    "perPass": [0.041859999999999994, 0.041859999999999994, 0.041859999999999994, 0],
+    "chance": 0.12039657078685595,
+    "quantity": null
+  },
+  "CardPack7:CardsI15": {
+    "pack": "CardPack7",
+    "item": "CardsI15",
+    "passes": 4,
+    "perPass": [0.041859999999999994, 0.041859999999999994, 0.041859999999999994, 0],
+    "chance": 0.12039657078685595,
+    "quantity": null
+  },
+  "CardPack7:CardsF30": {
+    "pack": "CardPack7",
+    "item": "CardsF30",
+    "passes": 4,
+    "perPass": [0.02821, 0.02821, 0.02821, 0],
+    "chance": 0.08226503733366086,
+    "quantity": null
+  },
+  "CardPack7:CardsF31": {
+    "pack": "CardPack7",
+    "item": "CardsF31",
+    "passes": 4,
+    "perPass": [0.02821, 0.02821, 0.02821, 0],
+    "chance": 0.08226503733366086,
+    "quantity": null
+  },
+  "CardPack7:CardsF32": {
+    "pack": "CardPack7",
+    "item": "CardsF32",
+    "passes": 4,
+    "perPass": [0.02821, 0.02821, 0.02821, 0],
+    "chance": 0.08226503733366086,
+    "quantity": null
+  },
+  "CardPack7:CardsF33": {
+    "pack": "CardPack7",
+    "item": "CardsF33",
+    "passes": 4,
+    "perPass": [0.02821, 0.02821, 0.02821, 0],
+    "chance": 0.08226503733366086,
+    "quantity": null
+  },
+  "CardPack7:CardsF34": {
+    "pack": "CardPack7",
+    "item": "CardsF34",
+    "passes": 4,
+    "perPass": [0.02821, 0.02821, 0.02821, 0],
+    "chance": 0.08226503733366086,
+    "quantity": null
+  },
+  "CardPack7:CardsF35": {
+    "pack": "CardPack7",
+    "item": "CardsF35",
+    "passes": 4,
+    "perPass": [0.02821, 0.02821, 0.02821, 0],
+    "chance": 0.08226503733366086,
+    "quantity": null
+  },
+  "CardPack7:CardsF36": {
+    "pack": "CardPack7",
+    "item": "CardsF36",
+    "passes": 4,
+    "perPass": [0.02821, 0.02821, 0.02821, 0],
+    "chance": 0.08226503733366086,
+    "quantity": null
+  },
+  "CardPack7:CardsF37": {
+    "pack": "CardPack7",
+    "item": "CardsF37",
+    "passes": 4,
+    "perPass": [0.02821, 0.02821, 0.02821, 0],
+    "chance": 0.08226503733366086,
+    "quantity": null
+  },
+  "CardPack7:CardsF38": {
+    "pack": "CardPack7",
+    "item": "CardsF38",
+    "passes": 4,
+    "perPass": [0.02821, 0.02821, 0.02821, 0],
+    "chance": 0.08226503733366086,
+    "quantity": null
+  },
+  "CardPack7:CardsF39": {
+    "pack": "CardPack7",
+    "item": "CardsF39",
+    "passes": 4,
+    "perPass": [0.02821, 0.02821, 0.02821, 0],
+    "chance": 0.08226503733366086,
+    "quantity": null
+  },
+  "CardPack7:CardsA15": {
+    "pack": "CardPack7",
+    "item": "CardsA15",
+    "passes": 4,
+    "perPass": [0.0008910891089108908, 0.0008910891089108908, 0.0008910891089108908, 0.0099009900990099],
+    "chance": 0.012545431598903756,
+    "quantity": null
+  },
+  "CardPack7:CardsZ6": {
+    "pack": "CardPack7",
+    "item": "CardsZ6",
+    "passes": 4,
+    "perPass": [0.004455445544554453, 0.004455445544554453, 0.004455445544554453, 0.04950495049504951],
+    "chance": 0.062153066544496705,
+    "quantity": null
+  },
+  "CardPack7:CardsZ12": {
+    "pack": "CardPack7",
+    "item": "CardsZ12",
+    "passes": 4,
+    "perPass": [0.004455445544554453, 0.004455445544554453, 0.004455445544554453, 0.04950495049504951],
+    "chance": 0.062153066544496705,
+    "quantity": null
+  },
+  "CardPack7:CardsZ16": {
+    "pack": "CardPack7",
+    "item": "CardsZ16",
+    "passes": 4,
+    "perPass": [0.004455445544554453, 0.004455445544554453, 0.004455445544554453, 0.04950495049504951],
+    "chance": 0.062153066544496705,
+    "quantity": null
+  },
+  "CardPack7:CardsZ13": {
+    "pack": "CardPack7",
+    "item": "CardsZ13",
+    "passes": 4,
+    "perPass": [0.006237623762376236, 0.006237623762376236, 0.006237623762376236, 0.0693069306930693],
+    "chance": 0.08661446210089074,
+    "quantity": null
+  },
+  "CardPack7:CardsZ19": {
+    "pack": "CardPack7",
+    "item": "CardsZ19",
+    "passes": 4,
+    "perPass": [0.006237623762376236, 0.006237623762376236, 0.006237623762376236, 0.0693069306930693],
+    "chance": 0.08661446210089074,
+    "quantity": null
+  },
+  "CardPack7:CardsZ18": {
+    "pack": "CardPack7",
+    "item": "CardsZ18",
+    "passes": 4,
+    "perPass": [0.008910891089108907, 0.008910891089108907, 0.008910891089108907, 0.09900990099009901],
+    "chance": 0.1228817858293666,
+    "quantity": null
+  },
+  "CardPack7:CardsZ17": {
+    "pack": "CardPack7",
+    "item": "CardsZ17",
+    "passes": 4,
+    "perPass": [0.01158415841584158, 0.01158415841584158, 0.01158415841584158, 0.12871287128712872],
+    "chance": 0.15864284890026514,
+    "quantity": null
+  },
+  "CardPack7:CardsZ21": {
+    "pack": "CardPack7",
+    "item": "CardsZ21",
+    "passes": 4,
+    "perPass": [0.02049504950495049, 0.02049504950495049, 0.02049504950495049, 0.22772277227722773],
+    "chance": 0.2742398224407573,
+    "quantity": null
+  },
+  "CardPack7:CardsZ22": {
+    "pack": "CardPack7",
+    "item": "CardsZ22",
+    "passes": 4,
+    "perPass": [0.014257425742574253, 0.014257425742574253, 0.014257425742574253, 0.1584158415841584],
+    "chance": 0.19390153455818404,
+    "quantity": null
+  },
+  "CardPack7:CardsZ23": {
+    "pack": "CardPack7",
+    "item": "CardsZ23",
+    "passes": 4,
+    "perPass": [0.008019801980198017, 0.008019801980198017, 0.008019801980198017, 0.0891089108910891],
+    "chance": 0.1108491212615258,
+    "quantity": null
+  }
+}

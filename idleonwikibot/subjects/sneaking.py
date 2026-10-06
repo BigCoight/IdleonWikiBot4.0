@@ -1,7 +1,7 @@
 """``Module:Sneaking/data.json``: Sneaking's floors, twins, upgrades, Jade Emporium and items.
 
 - **Floors** (`SneakingFloorRepo`, `SneakingMasteryLootRepo`,
-  `SneakingMasteryScalingRepo`): each floor's door, detection constant, coin and
+  `SneakingMasteryScalingFacts`): each floor's door, detection constant, coin and
   experience gain, its loot, the loot a Sneak Mastery rank adds to it, and the
   rule a rank rescales each figure by (``scaling``).
 - **Twins** (`SneakingTwinRepo`): the floor each character's twin starts on and
@@ -29,6 +29,7 @@ from idleonwikibot.core.wiki.cost_formula import geometric
 from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.facts.world6.sneaking_charm_rule import SNEAKING_CHARM_RULE
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world6.sneaking_item import (
     SneakingCharm,
@@ -40,15 +41,15 @@ from idleonwikibot.models.world6.sneaking_item import (
     SneakingSymbol,
 )
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world6.jade_emporium_order_repo import JadeEmporiumOrderRepo
 from idleonwikibot.repos.world6.jade_emporium_upgrade_repo import JadeEmporiumUpgradeRepo
 from idleonwikibot.repos.world6.sneaking_floor_repo import SneakingFloorRepo
 from idleonwikibot.repos.world6.sneaking_item_repo import SneakingItemRepo
 from idleonwikibot.repos.world6.sneaking_mastery_loot_repo import SneakingMasteryLootRepo
-from idleonwikibot.repos.world6.sneaking_mastery_scaling_repo import (
-    SneakingMasteryScalingRepo,
+from idleonwikibot.repos.world6.sneaking_mastery_scaling_facts import (
+    SneakingMasteryScalingFacts,
 )
-from idleonwikibot.repos.world6.sneaking_rules_repo import SneakingRulesRepo
 from idleonwikibot.repos.world6.sneaking_twin_repo import SneakingTwinRepo
 from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
 
@@ -152,7 +153,7 @@ def sneaking_data(source: Source, version: str) -> DataPage:
     }
     items = source.repo(SneakingItemRepo).items()
     gear = dict(items)
-    rules = source.repo(SneakingRulesRepo).by_key.get("sneaking")
+    rules = source.repo(published(SNEAKING_CHARM_RULE)).row()
     # The gemstones' labels, in the gemstones' order, as the collection draws them.
     rando = source.repo(RandoListRepo).by_key.get(GEM_LABELS)
     labels = list(rando.elements) if rando is not None else []
@@ -167,7 +168,7 @@ def sneaking_data(source: Source, version: str) -> DataPage:
                 "base": one.base,
                 "first": one.first_floor,
             }
-            for one in source.repo(SneakingMasteryScalingRepo).as_list
+            for one in source.repo(SneakingMasteryScalingFacts).as_list
             if one.figure in FIGURE_KEYS
         },
         "twins": [

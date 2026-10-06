@@ -27,7 +27,7 @@ class EventJackpotPityStart(Model):
 class RunningEvent(Model):
     """What one build's code says about the event it runs.
 
-    Read off the code (``core.extract.event_state``): the status block
+    Read off the code (``facts.misc.event_state``): the status block
     ``_customBlock_eventStatus``, the ``Event_*`` branches of
     ``_customBlock_RunCodeOfType`` (from 1.09a) and the assignments to
     ``OptionsListAccount[344]``. One row per build, keyed ``running``.

@@ -10,7 +10,7 @@ class JarCollectiblePage(Model):
     """One collectible's page: 1 for the first panel, 2 for the one unlocked later.
 
     A collectible is on the first page when its place in the game's list is
-    below the first page's size (`core.extract.jar_collectible_pages`); a jar
+    below the first page's size (`facts.world5.hole.jar_collectible_pages`); a jar
     gives one of the second page's only once that panel is unlocked.
     """
 

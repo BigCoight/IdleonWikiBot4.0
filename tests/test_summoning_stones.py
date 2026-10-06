@@ -12,7 +12,7 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.summoning_stones import read_summoning_stones
+from idleonwikibot.facts.world6.summoning_stones import read_summoning_stones
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world6.summoning_battle_repo import SummoningBattleRepo
 from idleonwikibot.repos.world6.summoning_stone_repo import SummoningStoneRepo

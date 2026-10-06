@@ -11,6 +11,7 @@ it is going to standard output or into a capture's index entry.
 
 from __future__ import annotations
 
+import json
 import shutil
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -34,9 +35,13 @@ class RepoExport:
 
 
 #: The folders of a version's directory that an export writes, and so the ones a
-#: full export replaces. `changelog/`, `logic/`, `new/`, `wiki/`, `wikitext/` and
-#: `images/` beside them are written by other commands and are left alone.
+#: full export replaces; it writes :data:`SOURCES` beside them. `changelog/`,
+#: `logic/`, `new/`, `wiki/`, `wikitext/` and `images/` beside them are written
+#: by other commands and are left alone.
 REPLACED = ("repo", "list", "ts")
+
+#: The file beside those folders saying where each repository's rows come from.
+SOURCES = "sources.json"
 
 #: Called with how many repositories are done, how many there are, and the name
 #: of the one just finished.
@@ -127,7 +132,27 @@ def export_all(
 
     if typescript:
         summary.files += len(export_typescript(built, root))
+    _write_sources(root, [type(repo) for repo in built], merge=only is not None)
+    summary.files += 1
     return summary
+
+
+def _write_sources(root: Path, classes: list[type[Repository[Any]]], merge: bool) -> None:
+    """Write ``sources.json``: each repository's source and category, by name.
+
+    Args:
+        merge: Keep the entries already written for repositories not in
+            ``classes``, as an export of one repository does.
+    """
+    path = root / SOURCES
+    held: dict[str, Any] = (
+        json.loads(path.read_text(encoding="utf-8")) if merge and path.is_file() else {}
+    )
+    for one in classes:
+        held[one.__name__] = {"source": one.data_source(), "category": one.category}
+    root.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(dict(sorted(held.items())), indent=1)
+    path.write_text(f"{text}\n", encoding="utf-8")
 
 
 def _remove(folder: Path) -> None:

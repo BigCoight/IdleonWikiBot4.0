@@ -9,10 +9,10 @@
 - **Shop** (`WeeklyBossShopRepo`): each purchase's section (UI or items), name,
   Trophy cost and the game's text; an item purchase names the item it hands
   out where it hands out one.
-- **Picks** (`WeeklyShopPickRepo`): for a purchase the week picks (Gold Food,
+- **Picks** (`WeeklyShopPickFacts`): for a purchase the week picks (Gold Food,
   Statues), each progress level: the map whose portal reaches it, and every
   item it can be with its chance.
-- **Trophies** (`WeeklyTrophiesRepo`): the Trophies each difficulty pays, the
+- **Trophies** (`WeeklyTrophiesFacts`): the Trophies each difficulty pays, the
   Equinox clouds' bonuses at 0, and the clouds that add to it.
 
 The tasks, actions, Trophies and shop items are declared tables; the bosses'
@@ -28,15 +28,16 @@ from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.columns import Field, Noted
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.facts.weeklyboss.weekly_trophies import WEEKLY_TROPHIES
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.weeklyboss.weekly_boss_action_repo import WeeklyBossActionRepo
 from idleonwikibot.repos.weeklyboss.weekly_boss_repo import WeeklyBossRepo
 from idleonwikibot.repos.weeklyboss.weekly_boss_shop_repo import WeeklyBossShopRepo
-from idleonwikibot.repos.weeklyboss.weekly_shop_pick_repo import WeeklyShopPickRepo
+from idleonwikibot.repos.weeklyboss.weekly_shop_pick_facts import WeeklyShopPickFacts
 from idleonwikibot.repos.weeklyboss.weekly_task_repo import WeeklyTaskRepo
-from idleonwikibot.repos.weeklyboss.weekly_trophies_repo import WeeklyTrophiesRepo
 
 #: The text the game gives a shop entry it has none for.
 FILLER = "filler"
@@ -51,7 +52,7 @@ def said(text: object) -> str:
 def _picks(source: Source) -> dict[str, list[dict[str, Any]]]:
     maps = source.repo(MapNameRepo).as_list
     out: dict[str, list[dict[str, Any]]] = {}
-    for one in source.repo(WeeklyShopPickRepo).as_list:
+    for one in source.repo(WeeklyShopPickFacts).as_list:
         levels = out.setdefault(one.prefix, [])
         if not levels or levels[-1]["level"] != one.level:
             place = maps[one.map].name if one.map is not None and one.map < len(maps) else None
@@ -61,7 +62,7 @@ def _picks(source: Source) -> dict[str, list[dict[str, Any]]]:
 
 
 def _trophies(source: Source) -> dict[str, Any] | None:
-    found = source.repo(WeeklyTrophiesRepo).by_key.get("trophies")
+    found = source.repo(published(WEEKLY_TROPHIES)).row()
     if found is None:
         return None
     clouds = source.repo(EquinoxChallengeRepo).as_list

@@ -1,6 +1,8 @@
 import { GameText } from './gameText';
+import { LevelCurveModel } from './levelCurveModel';
 
 export interface FarmingMarketUpgradeModel {
+    bonusCurve?: LevelCurveModel,
     name: GameText,
     bonus: GameText,
     cropId: number,

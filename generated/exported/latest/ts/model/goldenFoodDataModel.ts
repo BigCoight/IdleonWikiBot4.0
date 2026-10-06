@@ -1,4 +1,5 @@
 export interface GoldenFoodDataModel {
     effect: string,
-    amount: number
+    amount: number,
+    key?: string
 }

@@ -5,21 +5,21 @@
   (the game's function and two coefficients), and its materials: each one's
   kind, id, name where it is an item, and base quantity (the game's cost at
   level 0; ``CauldronCosts`` raises it by the bubble's level).
-- **Charge** (`AlchemyRulesRepo`): what a cauldron's next bubble needs with
+- **Charge** (`AlchemyRulesFacts`): what a cauldron's next bubble needs with
   0, 1, ... bubbles unlocked, as many as the longest cauldron has.
-- **Shop** (`AlchemyBubbleRepo`, `AlchemyShopRewardRepo`, `ItemRepo`): each Liquid Shop
+- **Shop** (`AlchemyBubbleRepo`, `AlchemyShopRewardFacts`, `ItemRepo`): each Liquid Shop
   purchase in the game's order (nine to a shop), its text, its base cost in
   each liquid and the growth per purchase (``CauldronCosts`` in shop mode:
   ``round(base * growth ** bought)``), and what it gives: an item and quantity,
   or each item of a random purchase and its chance.
-- **Vials** (`AlchemyBubbleRepo`, `AlchemyVialRepo`, `ItemRepo`, `AlchemyRulesRepo`): each
+- **Vials** (`AlchemyBubbleRepo`, `AlchemyVialRepo`, `ItemRepo`, `AlchemyRulesFacts`): each
   vial's text and growth, the item that finds it, the roll that item needs
   (``vial_dice - chance``) and the liquid it is upgraded with.
-- **Vial levels** (`AlchemyVialLevelRepo`, `AlchemyRulesRepo`): what the upgrade to
+- **Vial levels** (`AlchemyVialLevelRepo`, `AlchemyRulesFacts`): what the upgrade to
   each level takes in the vial's item and its liquid.
 - **Sigils** (`AlchemySigilRepo`): each sigil's text, and its charge needed and bonus
   at each of its five levels.
-- **Gift** (`AlchemyLevelUpGiftRepo`, `ItemRepo`, `NpcRepo`, `SkillRepo`): the Level
+- **Gift** (`AlchemyLevelUpGiftFacts`, `ItemRepo`, `NpcRepo`, `SkillRepo`): the Level
   Up Gift's bands in the game's order, each with its items (name and type), its
   threshold and its conditions (a skill by name: the game counts the class as
   level 0 and skill ``i`` as ``i + 1``), and the item every gift adds while a
@@ -34,17 +34,16 @@ from typing import Any
 from idleonwikibot.core.wiki.curves import scaling_curve
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.facts.world2.alchemy_rules import ALCHEMY_RULES
+from idleonwikibot.facts.world2.level_up_gift import LEVEL_UP_GIFT
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.skill_repo import SkillRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
-from idleonwikibot.repos.world2.alchemy_bubble_fill_repo import AlchemyBubbleFillRepo
+from idleonwikibot.repos.published import published
+from idleonwikibot.repos.world2.alchemy_bubble_fill_facts import AlchemyBubbleFillFacts
 from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
-from idleonwikibot.repos.world2.alchemy_rules_repo import (
-    AlchemyLevelUpGiftRepo,
-    AlchemyRulesRepo,
-    AlchemyShopRewardRepo,
-)
+from idleonwikibot.repos.world2.alchemy_rules_facts import AlchemyShopRewardFacts
 from idleonwikibot.repos.world2.alchemy_sigil_repo import AlchemySigilRepo
 from idleonwikibot.repos.world2.alchemy_vial_level_repo import AlchemyVialLevelRepo
 from idleonwikibot.repos.world2.alchemy_vial_repo import AlchemyVialRepo
@@ -84,7 +83,7 @@ def cauldrons(source: Source) -> dict[str, list[dict[str, Any]]]:
     the screen fills from the player (HP, speed, the cauldrons' totals).
     """
     items = source.repo(ItemRepo)
-    fills = {(one.cauldron, one.position): one for one in source.repo(AlchemyBubbleFillRepo).as_list}
+    fills = {(one.cauldron, one.position): one for one in source.repo(AlchemyBubbleFillFacts).as_list}
     found: dict[str, list[dict[str, Any]]] = {name: [] for name in CAULDRONS}
     for one in source.repo(AlchemyBubbleRepo).as_list:
         if one.cauldron not in found:
@@ -125,7 +124,7 @@ def cauldrons(source: Source) -> dict[str, list[dict[str, Any]]]:
 
 def shop(source: Source) -> list[dict[str, Any]]:
     items = source.repo(ItemRepo)
-    rewards = source.repo(AlchemyShopRewardRepo)
+    rewards = source.repo(AlchemyShopRewardFacts)
     rows = []
     for one in source.repo(AlchemyBubbleRepo).as_list:
         if one.cauldron != "Liquid Shop":
@@ -228,7 +227,7 @@ def _band(items: ItemRepo, skills: list[str], band: dict[str, Any]) -> dict[str,
 
 
 def gift(source: Source) -> dict[str, Any] | None:
-    found = source.repo(AlchemyLevelUpGiftRepo).get("alchemy")
+    found = source.repo(published(LEVEL_UP_GIFT)).row()
     if found is None:
         return None
     items = source.repo(ItemRepo)
@@ -246,7 +245,7 @@ def gift(source: Source) -> dict[str, Any] | None:
 
 def alchemy_data(source: Source, version: str) -> DataPage:
     """The cauldrons, the shop, the vials, the sigils and the gift."""
-    rules = source.repo(AlchemyRulesRepo).get("alchemy")
+    rules = source.repo(published(ALCHEMY_RULES)).row()
     bubbles = cauldrons(source)
     longest = max((len(rows) for rows in bubbles.values()), default=0)
     payload = {

@@ -11,7 +11,7 @@
   it pays, in the game's order. **A weekly task pays 30 GP, a daily one 10**:
   that is how the game's list tells them apart, and ``kind`` says which. The
   list's ``Filler`` rows are no task and are left out.
-- **Giftbox** (`GuildGiftboxRepo`): each outcome of opening a Guild Giftbox, in
+- **Giftbox** (`GuildGiftboxFacts`): each outcome of opening a Guild Giftbox, in
   the code's order: the item, its type, how many (one figure, or a range), and
   its chance.
 
@@ -33,7 +33,7 @@ from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.guild_bonus_repo import GuildBonusRepo
 from idleonwikibot.repos.misc.guild_bonus_screen_repo import GuildBonusScreenRepo
-from idleonwikibot.repos.world3.guild_giftbox_repo import GuildGiftboxRepo
+from idleonwikibot.repos.world3.guild_giftbox_facts import GuildGiftboxFacts
 from idleonwikibot.repos.world3.guild_task_repo import GuildTaskRepo
 
 #: The guild points a weekly task pays; a daily one pays less.
@@ -52,7 +52,7 @@ def said(text: object) -> str:
 def _giftbox(source: Source) -> list[dict[str, Any]]:
     items = source.repo(ItemRepo).by_key
     out = []
-    for one in source.repo(GuildGiftboxRepo).as_list:
+    for one in source.repo(GuildGiftboxFacts).as_list:
         item = items.get(str(one.item))
         specific = item.specific if item is not None else None
         out.append({

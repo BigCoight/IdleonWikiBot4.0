@@ -59,7 +59,11 @@ labelling it. The design discussed and accepted on 2026-10-06 has three parts.
      `grid_bonus`), and types from the values;
    - preview the facts' export;
    - save, which writes the declaration and a test made from the captured values.
-6. **Migrate the readers that fit a shape**, the custom ones excepted. Each
+6. **`companion_legacy_odds` stops walking the bundle in Python**, Task 21's
+   residue. It is the slowest fact: 17.4 s of the 262 s pass on 1.22, from four
+   `walk(body)` calls over 10.7 M nodes. Read what it needs as shared queries.
+   The record must be equal as parsed on 1.22 and 1.00, timed before and after.
+7. **Migrate the readers that fit a shape**, the custom ones excepted. Each
    migrated fact must give byte-identical output on every archived build where
    the old reader worked.
 

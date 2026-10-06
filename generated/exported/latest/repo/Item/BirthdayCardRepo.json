@@ -1,0 +1,10 @@
+{
+  "0": {
+    "index": 0,
+    "item": "SmithingRecipes1",
+    "quantity": null,
+    "recipe": "EquipmentHats21",
+    "chance": 0.013333333333333334
+  },
+  "1": {"index": 1, "item": "Grasslands1", "quantity": 1, "recipe": null, "chance": 0.9866666666666667}
+}

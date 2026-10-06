@@ -9,11 +9,11 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.arcade.arcade_grant_repo import ArcadeGrantRepo
+from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
 from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
 from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.weeklyboss.weekly_shop_pick_repo import WeeklyShopPickRepo
-from idleonwikibot.repos.world3.guild_giftbox_repo import GuildGiftboxRepo
+from idleonwikibot.repos.weeklyboss.weekly_shop_pick_facts import WeeklyShopPickFacts
+from idleonwikibot.repos.world3.guild_giftbox_facts import GuildGiftboxFacts
 from idleonwikibot.subjects import (
     arcade,
     tome,
@@ -29,7 +29,7 @@ def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
 
 
 def test_arcade_rewards_are_what_the_code_hands_out(extracted: Callable[[str], Version]) -> None:
-    grants = ArcadeGrantRepo.load(extracted("1.22"))
+    grants = ArcadeGrantFacts.load(extracted("1.22"))
     assert grants.require("a0").portal == "d0"
     assert grants.require("a7").slots == [75]
     assert grants.require("a9").currencies == ["ObolFragments"]
@@ -91,7 +91,7 @@ def test_arcade_odds_from_the_balls_motion(extracted: Callable[[str], Version]) 
 
 
 def test_the_guild_giftbox_rolls(extracted: Callable[[str], Version]) -> None:
-    outcomes = GuildGiftboxRepo.load(extracted("1.22")).as_list
+    outcomes = GuildGiftboxFacts.load(extracted("1.22")).as_list
     assert len(outcomes) == 20
     assert (outcomes[0].item, outcomes[0].quantity, outcomes[0].chance) == ("Trophy9", 1, pytest.approx(0.002))
     assert sum(float(one.chance or 0) for one in outcomes) == pytest.approx(1)
@@ -100,7 +100,7 @@ def test_the_guild_giftbox_rolls(extracted: Callable[[str], Version]) -> None:
 
 
 def test_weekly_picks_by_progress(extracted: Callable[[str], Version]) -> None:
-    picks = WeeklyShopPickRepo.load(extracted("1.22")).as_list
+    picks = WeeklyShopPickFacts.load(extracted("1.22")).as_list
     food = {one.level: [p.item for p in picks if p.prefix == "FoodG" and p.level == one.level] for one in picks}
     assert food[1] == ["FoodG1", "FoodG2", "FoodG3", "FoodG4"]
     assert food[5][-1] == "FoodG10"

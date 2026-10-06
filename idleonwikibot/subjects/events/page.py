@@ -34,10 +34,10 @@ from typing import Any
 
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.misc.event_minigame_prize_repo import EventMinigamePrizeRepo
+from idleonwikibot.repos.misc.event_minigame_prize_facts import EventMinigamePrizeFacts
 from idleonwikibot.repos.misc.event_shop_lineup_repo import EventShopLineupRepo
 from idleonwikibot.repos.misc.event_shop_upgrade_repo import EventShopUpgradeRepo
-from idleonwikibot.repos.misc.running_event_repo import RunningEventRepo
+from idleonwikibot.repos.misc.running_event_facts import RunningEventFacts
 from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.events.boxes import box_table
@@ -134,7 +134,7 @@ def _edition(
 
 def _ends(edition: Source) -> str | None:
     """The latest epoch the build's event status tests, as UTC."""
-    running = edition.repo(RunningEventRepo).as_list
+    running = edition.repo(RunningEventFacts).as_list
     epochs = [one.epoch for event in running for one in event.epochs]
     if not epochs:
         return None
@@ -155,7 +155,7 @@ def _minigame(
             slot no ``[[currency]]`` names.
     """
     tiers = sorted(
-        (one for one in edition.repo(EventMinigamePrizeRepo).as_list if one.live),
+        (one for one in edition.repo(EventMinigamePrizeFacts).as_list if one.live),
         key=lambda one: one.tier,
     )
     if not tiers or any(one.chance_shown is None and one.chance is None for one in tiers):
@@ -184,7 +184,7 @@ def _minigame(
             }
         )
     named = [
-        event.names.get("Event_Game_Name") for event in edition.repo(RunningEventRepo).as_list
+        event.names.get("Event_Game_Name") for event in edition.repo(RunningEventFacts).as_list
     ]
     game = next((name for name in named if name), None)
     return {"name": game.replace("_", " ") if game else None, "tiers": out}

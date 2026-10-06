@@ -20,7 +20,7 @@ from idleonwikibot.repos.item.statue_flair_repo import StatueFlairRepo
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world7.orblet_glorification_repo import OrbletGlorificationRepo
 from idleonwikibot.repos.world7.orblet_market_price_repo import OrbletMarketPriceRepo
-from idleonwikibot.repos.world7.outpost_command_rank_repo import OutpostCommandRankRepo
+from idleonwikibot.repos.world7.outpost_command_rank_facts import OutpostCommandRankFacts
 from idleonwikibot.repos.world7.royal_outpost_repo import RoyalOutpostRepo
 from idleonwikibot.repos.world7.royal_statue_repo import RoyalStatueRepo
 from idleonwikibot.subjects.birthday_card import BirthdayCard
@@ -87,7 +87,7 @@ def test_outposts_are_the_maps_the_rule_allows(extracted: Callable[[str], Versio
 
 
 def test_a_command_rank_adds_units_in_the_panels_order(extracted: Callable[[str], Version]) -> None:
-    ranks = OutpostCommandRankRepo.load(extracted("1.22")).as_list
+    ranks = OutpostCommandRankFacts.load(extracted("1.22")).as_list
     assert [one.adds for one in ranks] == ["Worker", "Trader", "Guard", "Surveyor"] * 2
     assert {one.cycle for one in ranks} == {4}
     assert {one.glorified_adds for one in ranks} == {"Worker"}

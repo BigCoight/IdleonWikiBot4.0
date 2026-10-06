@@ -1,6 +1,8 @@
 import { GameText } from './gameText';
+import { LevelCurveModel } from './levelCurveModel';
 
 export interface ResearchGridBonusModel {
+    bonusCurve?: LevelCurveModel,
     square: number,
     name: GameText,
     maxLevel: number,

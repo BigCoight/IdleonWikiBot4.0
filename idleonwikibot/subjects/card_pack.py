@@ -1,7 +1,7 @@
 """``Module:CardPack/data.json``: each card pack's odds per card, for a new account.
 
-`CardPackRepo` holds the five packs the inventory opens itself and
-`EventBoxRepo` the one it opens as an event box (Smolderin). Each outcome is
+`CardPackFacts` holds the five packs the inventory opens itself and
+`EventBoxFacts` the one it opens as an event box (Smolderin). Each outcome is
 one card, or one card of a set, with one border, behind the tests its path
 passes.
 
@@ -32,8 +32,8 @@ from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.misc.roll_outcome import RollOutcome
 from idleonwikibot.repos.card.card_repo import CardRepo
-from idleonwikibot.repos.misc.card_pack_repo import CardPackRepo
-from idleonwikibot.repos.misc.event_box_repo import EventBoxRepo
+from idleonwikibot.repos.misc.card_pack_facts import CardPackFacts
+from idleonwikibot.repos.misc.event_box_facts import EventBoxFacts
 
 #: Every term a pack's state tests read, at a new account's value: no card
 #: levelled, every account slot 0.
@@ -172,9 +172,9 @@ def _rolls(source: Source, outcomes: list[RollOutcome], passes: int | None) -> l
 def _packs(source: Source) -> dict[str, tuple[list[RollOutcome], int | None]]:
     """Each pack's outcomes, and its passes where its record says."""
     packs: dict[str, tuple[list[RollOutcome], int | None]] = {}
-    for one in source.repo(CardPackRepo).as_list:
+    for one in source.repo(CardPackFacts).as_list:
         packs.setdefault(one.pack, ([], one.passes))[0].append(one)
-    for box in source.repo(EventBoxRepo).as_list:
+    for box in source.repo(EventBoxFacts).as_list:
         if box.box.startswith("CardPack"):
             packs.setdefault(box.box, ([], None))[0].append(box)
     return packs

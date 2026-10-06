@@ -1,6 +1,8 @@
 import { GameText } from './gameText';
+import { LevelCurveModel } from './levelCurveModel';
 
 export interface TesseractUpgradeModel {
+    bonusCurve?: LevelCurveModel,
     name: GameText,
     baseCost: number,
     costScaling: number,

@@ -13,8 +13,10 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.spelunking_auto_mode import read_spelunking_auto_mode
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.facts.world7.spelunking.spelunking_auto_mode import (
+    read_spelunking_auto_mode,
+)
 from idleonwikibot.models.world7.spelunking.auto_mode import (
     AutoElixirWhen,
     AutoFlagSource,

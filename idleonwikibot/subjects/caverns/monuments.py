@@ -7,7 +7,7 @@ is linear, that much per level; at 30 and above it decays toward a cap,
 ``0.1 * ceil(level / (250 + level) * 10 * value)``, so the value is the cap.
 
 The Bravery monument's foes and lines are `BraveryEnemyRepo` and
-`BraveryLineRepo`; the Justice monument's end-of-run lines `JusticeEndingRepo`.
+`BraveryLineRepo`; the Justice monument's end-of-run lines `JusticeEndingFacts`.
 """
 
 from __future__ import annotations
@@ -18,18 +18,18 @@ from typing import Any
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.world5.hole.monument_reward import MonumentReward
-from idleonwikibot.repos.world5.hole.amp_debuff_repo import AmpDebuffRepo
+from idleonwikibot.repos.world5.hole.amp_debuff_facts import AmpDebuffFacts
 from idleonwikibot.repos.world5.hole.bravery_enemy_repo import BraveryEnemyRepo
 from idleonwikibot.repos.world5.hole.bravery_line_repo import BraveryLineRepo
-from idleonwikibot.repos.world5.hole.bravery_overflow_name_repo import (
-    BraveryOverflowNameRepo,
+from idleonwikibot.repos.world5.hole.bravery_overflow_name_facts import (
+    BraveryOverflowNameFacts,
 )
 from idleonwikibot.repos.world5.hole.den_amplifier_repo import DenAmplifierRepo
 from idleonwikibot.repos.world5.hole.justice_case_repo import JusticeCaseRepo
-from idleonwikibot.repos.world5.hole.justice_ending_repo import JusticeEndingRepo
+from idleonwikibot.repos.world5.hole.justice_ending_facts import JusticeEndingFacts
 from idleonwikibot.repos.world5.hole.monument_reward_repo import MonumentRewardRepo
-from idleonwikibot.repos.world5.hole.monument_reward_wave_repo import (
-    MonumentRewardWaveRepo,
+from idleonwikibot.repos.world5.hole.monument_reward_wave_facts import (
+    MonumentRewardWaveFacts,
 )
 from idleonwikibot.repos.world5.hole.monument_unlock_repo import MonumentUnlockRepo
 from idleonwikibot.subjects.caverns.values import game, number, said
@@ -50,11 +50,11 @@ def monument_rows(source: Source) -> list[dict[str, Any]]:
     """Each monument: its unlocks by hours, and its rewards with value and kind.
 
     An unlock past the list of hours has no hours and is left out. A reward's
-    ``wave`` is the first wave it can be offered at (`MonumentRewardWaveRepo`).
+    ``wave`` is the first wave it can be offered at (`MonumentRewardWaveFacts`).
     """
     unlocks = source.repo(MonumentUnlockRepo).as_list
     rewards = source.repo(MonumentRewardRepo).as_list
-    waves = source.repo(MonumentRewardWaveRepo)
+    waves = source.repo(MonumentRewardWaveFacts)
     monuments = []
     for at, name in enumerate(MONUMENTS):
         mine = [one for one in rewards if one.monument == at]
@@ -102,11 +102,11 @@ def bravery_lines(source: Source) -> dict[str, Any]:
     """The Bravery monument's foes and their lines, and its two endings.
 
     The game holds more lines than foe names; a line past the names is the
-    foe the game names by `BraveryOverflowNameRepo` (its text, then a number
+    foe the game names by `BraveryOverflowNameFacts` (its text, then a number
     from 1), blank where that rule was not read.
     """
     endings = source.repo(BraveryLineRepo).as_list
-    overflow = source.repo(BraveryOverflowNameRepo).get("overflow")
+    overflow = source.repo(BraveryOverflowNameFacts).get("overflow")
     foes = source.repo(BraveryEnemyRepo).as_list
     named = sum(1 for one in foes if one.name is not None)
 
@@ -127,7 +127,7 @@ def bravery_lines(source: Source) -> dict[str, Any]:
 
 def justice_endings(source: Source) -> dict[str, str]:
     """The Justice monument's two end-of-run lines: ``none`` (no chest collected) and ``chests``."""
-    return {one.kind: said(game(one.text)) for one in source.repo(JusticeEndingRepo).as_list}
+    return {one.kind: said(game(one.text)) for one in source.repo(JusticeEndingFacts).as_list}
 
 
 def effects(field: str, scaled: str) -> list[dict[str, Any]]:
@@ -174,10 +174,10 @@ def amplifier_rows(source: Source) -> list[dict[str, Any]]:
     """The Dawg Den's amplifiers: name, effect, score multi per level, most levels.
 
     ``formula`` is what fills the effect's ``{``, on ``L`` the amplifier's level
-    (`AmpDebuffRepo`), where the game's rule was read; a formula that is linear
+    (`AmpDebuffFacts`), where the game's rule was read; a formula that is linear
     in the level is published as its ``curve`` instead (`_linear`).
     """
-    formulas = source.repo(AmpDebuffRepo)
+    formulas = source.repo(AmpDebuffFacts)
     rows = []
     for one in source.repo(DenAmplifierRepo).as_list:
         found = formulas.get(str(one.index))

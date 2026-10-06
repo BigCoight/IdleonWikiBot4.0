@@ -445,6 +445,206 @@ export const initCookingMealLevelCostRepo = () => {
         new CookingMealLevelCostBase(109, <CookingMealLevelCostModel>{
             "level": 109,
             "cost": 5.844408774170668e+93
+        }),
+        new CookingMealLevelCostBase(110, <CookingMealLevelCostModel>{
+            "level": 110,
+            "cost": 9.021931035737699e+94
+        }),
+        new CookingMealLevelCostBase(111, <CookingMealLevelCostModel>{
+            "level": 111,
+            "cost": 2.332496182003379e+134
+        }),
+        new CookingMealLevelCostBase(112, <CookingMealLevelCostModel>{
+            "level": 112,
+            "cost": 5.1283505369204946e+135
+        }),
+        new CookingMealLevelCostBase(113, <CookingMealLevelCostModel>{
+            "level": 113,
+            "cost": 1.1371634885052436e+137
+        }),
+        new CookingMealLevelCostBase(114, <CookingMealLevelCostModel>{
+            "level": 114,
+            "cost": 2.542882227073188e+138
+        }),
+        new CookingMealLevelCostBase(115, <CookingMealLevelCostModel>{
+            "level": 115,
+            "cost": 5.734002745577147e+139
+        }),
+        new CookingMealLevelCostBase(116, <CookingMealLevelCostModel>{
+            "level": 116,
+            "cost": 1.3037325435907984e+141
+        }),
+        new CookingMealLevelCostBase(117, <CookingMealLevelCostModel>{
+            "level": 117,
+            "cost": 2.988747232004226e+142
+        }),
+        new CookingMealLevelCostBase(118, <CookingMealLevelCostModel>{
+            "level": 118,
+            "cost": 6.907668698211078e+143
+        }),
+        new CookingMealLevelCostBase(119, <CookingMealLevelCostModel>{
+            "level": 119,
+            "cost": 1.6094869097128077e+145
+        }),
+        new CookingMealLevelCostBase(120, <CookingMealLevelCostModel>{
+            "level": 120,
+            "cost": 3.7803278644208514e+146
+        }),
+        new CookingMealLevelCostBase(121, <CookingMealLevelCostModel>{
+            "level": 121,
+            "cost": 8.950152003198189e+147
+        }),
+        new CookingMealLevelCostBase(122, <CookingMealLevelCostModel>{
+            "level": 122,
+            "cost": 2.1358145809115253e+149
+        }),
+        new CookingMealLevelCostBase(123, <CookingMealLevelCostModel>{
+            "level": 123,
+            "cost": 5.136916956851142e+150
+        }),
+        new CookingMealLevelCostBase(124, <CookingMealLevelCostModel>{
+            "level": 124,
+            "cost": 1.245149414086605e+152
+        }),
+        new CookingMealLevelCostBase(125, <CookingMealLevelCostModel>{
+            "level": 125,
+            "cost": 3.0415486430935838e+153
+        }),
+        new CookingMealLevelCostBase(126, <CookingMealLevelCostModel>{
+            "level": 126,
+            "cost": 7.486817800442375e+154
+        }),
+        new CookingMealLevelCostBase(127, <CookingMealLevelCostModel>{
+            "level": 127,
+            "cost": 1.856966871762036e+156
+        }),
+        new CookingMealLevelCostBase(128, <CookingMealLevelCostModel>{
+            "level": 128,
+            "cost": 4.6407801684391156e+157
+        }),
+        new CookingMealLevelCostBase(129, <CookingMealLevelCostModel>{
+            "level": 129,
+            "cost": 1.168513391245608e+159
+        }),
+        new CookingMealLevelCostBase(130, <CookingMealLevelCostModel>{
+            "level": 130,
+            "cost": 2.96420681225805e+160
+        }),
+        new CookingMealLevelCostBase(131, <CookingMealLevelCostModel>{
+            "level": 131,
+            "cost": 7.575163480868492e+161
+        }),
+        new CookingMealLevelCostBase(132, <CookingMealLevelCostModel>{
+            "level": 132,
+            "cost": 1.9501191321676e+163
+        }),
+        new CookingMealLevelCostBase(133, <CookingMealLevelCostModel>{
+            "level": 133,
+            "cost": 5.057002260878308e+164
+        }),
+        new CookingMealLevelCostBase(134, <CookingMealLevelCostModel>{
+            "level": 134,
+            "cost": 1.3208867650246914e+166
+        }),
+        new CookingMealLevelCostBase(135, <CookingMealLevelCostModel>{
+            "level": 135,
+            "cost": 3.4750122628170987e+167
+        }),
+        new CookingMealLevelCostBase(136, <CookingMealLevelCostModel>{
+            "level": 136,
+            "cost": 9.207539418275662e+168
+        }),
+        new CookingMealLevelCostBase(137, <CookingMealLevelCostModel>{
+            "level": 137,
+            "cost": 2.457003661391701e+170
+        }),
+        new CookingMealLevelCostBase(138, <CookingMealLevelCostModel>{
+            "level": 138,
+            "cost": 6.6027030205097285e+171
+        }),
+        new CookingMealLevelCostBase(139, <CookingMealLevelCostModel>{
+            "level": 139,
+            "cost": 1.786777708474905e+173
+        }),
+        new CookingMealLevelCostBase(140, <CookingMealLevelCostModel>{
+            "level": 140,
+            "cost": 4.868906432510931e+174
+        }),
+        new CookingMealLevelCostBase(141, <CookingMealLevelCostModel>{
+            "level": 141,
+            "cost": 1.3359311846294308e+176
+        }),
+        new CookingMealLevelCostBase(142, <CookingMealLevelCostModel>{
+            "level": 142,
+            "cost": 3.690696966468716e+177
+        }),
+        new CookingMealLevelCostBase(143, <CookingMealLevelCostModel>{
+            "level": 143,
+            "cost": 1.0265603333972443e+179
+        }),
+        new CookingMealLevelCostBase(144, <CookingMealLevelCostModel>{
+            "level": 144,
+            "cost": 2.874701599086876e+180
+        }),
+        new CookingMealLevelCostBase(145, <CookingMealLevelCostModel>{
+            "level": 145,
+            "cost": 8.104270473475832e+181
+        }),
+        new CookingMealLevelCostBase(146, <CookingMealLevelCostModel>{
+            "level": 146,
+            "cost": 2.3000054324858046e+183
+        }),
+        new CookingMealLevelCostBase(147, <CookingMealLevelCostModel>{
+            "level": 147,
+            "cost": 6.570807354755245e+184
+        }),
+        new CookingMealLevelCostBase(148, <CookingMealLevelCostModel>{
+            "level": 148,
+            "cost": 1.889578525545059e+186
+        }),
+        new CookingMealLevelCostBase(149, <CookingMealLevelCostModel>{
+            "level": 149,
+            "cost": 5.469518901853011e+187
+        }),
+        new CookingMealLevelCostBase(150, <CookingMealLevelCostModel>{
+            "level": 150,
+            "cost": 1.5935039709491628e+189
+        }),
+        new CookingMealLevelCostBase(151, <CookingMealLevelCostModel>{
+            "level": 151,
+            "cost": 4.672605398339611e+190
+        }),
+        new CookingMealLevelCostBase(152, <CookingMealLevelCostModel>{
+            "level": 152,
+            "cost": 1.3789525226672503e+192
+        }),
+        new CookingMealLevelCostBase(153, <CookingMealLevelCostModel>{
+            "level": 153,
+            "cost": 4.095494131493744e+193
+        }),
+        new CookingMealLevelCostBase(154, <CookingMealLevelCostModel>{
+            "level": 154,
+            "cost": 1.224088563006312e+195
+        }),
+        new CookingMealLevelCostBase(155, <CookingMealLevelCostModel>{
+            "level": 155,
+            "cost": 3.6817294586624213e+196
+        }),
+        new CookingMealLevelCostBase(156, <CookingMealLevelCostModel>{
+            "level": 156,
+            "cost": 1.1143114006740459e+198
+        }),
+        new CookingMealLevelCostBase(157, <CookingMealLevelCostModel>{
+            "level": 157,
+            "cost": 3.3935973900865505e+199
+        }),
+        new CookingMealLevelCostBase(158, <CookingMealLevelCostModel>{
+            "level": 158,
+            "cost": 1.0399122039837431e+201
+        }),
+        new CookingMealLevelCostBase(159, <CookingMealLevelCostModel>{
+            "level": 159,
+            "cost": 3.2062650135820177e+202
         })    
 ]
 }

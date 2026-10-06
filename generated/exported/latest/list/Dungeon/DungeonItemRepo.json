@@ -1,5 +1,6 @@
 [
   {
+    "bonusCurve": {"kind": "add", "per": 0.2, "base": 3, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Helping Heart",
     "bonus": "maxHp",
     "increment": 0.2,
@@ -11,6 +12,7 @@
     "unlockAchievement": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 0.2, "base": 3, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Rusty Blade",
     "bonus": "baseDmg2",
     "increment": 0.2,
@@ -22,6 +24,7 @@
     "unlockAchievement": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 0.2, "base": 2, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Mana Crystal",
     "bonus": "maxMp",
     "increment": 0.2,
@@ -33,6 +36,7 @@
     "unlockAchievement": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 0.1, "base": 2.5, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Sandulls",
     "bonus": "MoveSpeed",
     "increment": 0.1,
@@ -44,6 +48,7 @@
     "unlockAchievement": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 0.1, "base": 3, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Pan Lid",
     "bonus": "BlockChance",
     "increment": 0.1,
@@ -55,6 +60,7 @@
     "unlockAchievement": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 0.2, "base": 5, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Rabbit Paw",
     "bonus": "DropRarity",
     "increment": 0.2,
@@ -66,6 +72,7 @@
     "unlockAchievement": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 14, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tax Ledger",
     "bonus": "monsterCash",
     "increment": 1,
@@ -77,6 +84,7 @@
     "unlockAchievement": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1.5, "base": 20, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Big Ol Belly",
     "bonus": "foodEff",
     "increment": 1.5,
@@ -88,6 +96,7 @@
     "unlockAchievement": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 25, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Decaf Latte",
     "bonus": "skillSpd",
     "increment": 2,
@@ -99,6 +108,7 @@
     "unlockAchievement": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 0.5, "base": 3, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Sharp Eye",
     "bonus": "critChance",
     "increment": 0.5,
@@ -110,6 +120,7 @@
     "unlockAchievement": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 20, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Unbalanced Scale",
     "bonus": "sellPrice",
     "increment": 2,
@@ -121,6 +132,7 @@
     "unlockAchievement": "5 'hunned Copper"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 15, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Sugar Rush",
     "bonus": "attackSpd",
     "increment": 1,
@@ -132,6 +144,7 @@
     "unlockAchievement": "1.5 Ki'log'grams"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 25, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Handy Icepick",
     "bonus": "multiHit",
     "increment": 2,
@@ -143,6 +156,7 @@
     "unlockAchievement": "Copper Quipment"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 50, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Stardew Drop",
     "bonus": "fullMpDmg",
     "increment": 2,
@@ -154,6 +168,7 @@
     "unlockAchievement": "Rat-a-tat-tat"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 40, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Grey Grumblo",
     "bonus": "allGreyDmg",
     "increment": 2,
@@ -165,6 +180,7 @@
     "unlockAchievement": "Naked and Unafraid"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 0.02, "base": 0.5, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Muscle Memory",
     "bonus": "skillingDmg",
     "increment": 0.02,
@@ -176,6 +192,7 @@
     "unlockAchievement": "20 Bundles of Jungle"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 20, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Boss Skull",
     "bonus": "bossDmg",
     "increment": 3,
@@ -187,6 +204,7 @@
     "unlockAchievement": "Shut it Poochy"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 10, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Golden Dice",
     "bonus": "diceMoney",
     "increment": 5,
@@ -198,6 +216,7 @@
     "unlockAchievement": "2 Tons of Iron"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 10, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Plump Dice",
     "bonus": "diceHP",
     "increment": 5,
@@ -209,6 +228,7 @@
     "unlockAchievement": "Croakin' Froge"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 0.5, "base": 5, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Recycler",
     "bonus": "nothing",
     "increment": 0.5,
@@ -220,6 +240,7 @@
     "unlockAchievement": "Specializational!"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 30, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Sucker Punch",
     "bonus": "critDmg",
     "increment": 3,
@@ -231,6 +252,7 @@
     "unlockAchievement": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 13, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Thorny Rose",
     "bonus": "maxHp",
     "increment": 1,
@@ -242,6 +264,7 @@
     "unlockAchievement": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 25, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Battery",
     "bonus": "abilityCD",
     "increment": 1,
@@ -253,6 +276,7 @@
     "unlockAchievement": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 15, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Liars Craps",
     "bonus": "DRandHP",
     "increment": 1,
@@ -264,6 +288,7 @@
     "unlockAchievement": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 30, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Blood Vial",
     "bonus": "hpMissingDmg",
     "increment": 2,
@@ -275,6 +300,7 @@
     "unlockAchievement": "Colosseum Contender"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 25, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Fashion Sense",
     "bonus": "rareEquips",
     "increment": 2,
@@ -286,6 +312,7 @@
     "unlockAchievement": "Careful, it's Sharp!"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 30, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Can of Varnish",
     "bonus": "baseDmgPLUS",
     "increment": 2,
@@ -297,6 +324,7 @@
     "unlockAchievement": "Bigtime Bloacher"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 50, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Spare Change",
     "bonus": "cashFloor",
     "increment": 5,
@@ -308,6 +336,7 @@
     "unlockAchievement": "Wode Together"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 0.1, "base": 10, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Sneaky Cap",
     "bonus": "sneakCR",
     "increment": 0.1,
@@ -319,6 +348,7 @@
     "unlockAchievement": "Well Learned"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 0.1, "base": 2, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Ninja Smoke",
     "bonus": "invuln",
     "increment": 0.1,
@@ -330,6 +360,7 @@
     "unlockAchievement": "Hammer Bub"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 0.2, "base": 6, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Tortoise Shell",
     "bonus": "blockStack",
     "increment": 0.2,
@@ -341,6 +372,7 @@
     "unlockAchievement": "Jellyfish Jelly"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2.5, "base": 50, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Vampire Fangs",
     "bonus": "healKill",
     "increment": 2.5,
@@ -352,6 +384,7 @@
     "unlockAchievement": "Right to Bear Iron"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 0.05, "base": 0.6, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Dead Book",
     "bonus": "dmgCritSpdU",
     "increment": 0.05,
@@ -363,6 +396,7 @@
     "unlockAchievement": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 0.1, "base": 3, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Armadillo",
     "bonus": "hpDmgArma",
     "increment": 0.1,
@@ -374,6 +408,7 @@
     "unlockAchievement": null
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 120, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Spiky Spine",
     "bonus": "retaliate",
     "increment": 5,
@@ -385,6 +420,7 @@
     "unlockAchievement": "Blunder Skull"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 0.2, "base": 6, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Single Cut",
     "bonus": "dmgTakenU",
     "increment": 0.2,
@@ -396,6 +432,7 @@
     "unlockAchievement": "Vial Noob"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 10, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "RNG Voucher",
     "bonus": "enhanceSellRNG",
     "increment": 1,
@@ -407,6 +444,7 @@
     "unlockAchievement": "Souped Up Salts"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 0.1, "base": 1.5, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Prepaid Debit Card",
     "bonus": "_",
     "increment": 0.1,
@@ -418,6 +456,7 @@
     "unlockAchievement": "Michelin Ranked"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 0.2, "base": 5, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Super Soda",
     "bonus": "atkManaRegen",
     "increment": 0.2,
@@ -429,6 +468,7 @@
     "unlockAchievement": "Milky Wayfarer"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 0.6, "base": 5, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "3 of a Kind",
     "bonus": "_",
     "increment": 0.6,
@@ -440,6 +480,7 @@
     "unlockAchievement": "Good Plate"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 20, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Angelite",
     "bonus": "reviveU",
     "increment": 1,
@@ -451,6 +492,7 @@
     "unlockAchievement": "Smirky Souls"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 0.3, "base": 18.5, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Genesis Sphere",
     "bonus": "greyGenesisU",
     "increment": 0.3,
@@ -462,6 +504,7 @@
     "unlockAchievement": "Good Times Roll"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 25, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Shattered Mirror",
     "bonus": "doubleAbility",
     "increment": 1,
@@ -473,6 +516,7 @@
     "unlockAchievement": "Efaunt Trumped"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Transmogrifier Box",
     "bonus": "Nothing",
     "increment": 1,
@@ -484,6 +528,7 @@
     "unlockAchievement": "Vial Connoisseur"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 10, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Coin Flip",
     "bonus": "_",
     "increment": 5,
@@ -495,6 +540,7 @@
     "unlockAchievement": "Mutant Massacrer"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 15, "base": 600, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Horn of the Foal",
     "bonus": "critGodU",
     "increment": 15,
@@ -506,6 +552,7 @@
     "unlockAchievement": "House Flipper"
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 500, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Stone of the Bulwark",
     "bonus": "defGodU",
     "increment": 10,
@@ -517,6 +564,7 @@
     "unlockAchievement": "I Sawed..."
   },
   {
+    "bonusCurve": {"kind": "add", "per": 0.1, "base": 2, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "name": "Triad of Manafine",
     "bonus": "manaGodU",
     "increment": 0.1,

@@ -1,5 +1,6 @@
 import { GameText } from '../model/gameText';
 import { GrimoireUpgradeModel } from '../model/grimoireUpgradeModel';
+import { LevelCurveModel } from '../model/levelCurveModel';
 
 export class GrimoireUpgradeBase { constructor(public index: number, public data: GrimoireUpgradeModel) { } }
 
@@ -8,6 +9,15 @@ export class GrimoireUpgradeBase { constructor(public index: number, public data
 export const initGrimoireUpgradeRepo = () => {
     return [    
         new GrimoireUpgradeBase(0, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wraith_Damage"),
             "baseCost": 8,
             "costScaling": 1.1,
@@ -21,6 +31,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(1, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wraith_Accuracy"),
             "baseCost": 8,
             "costScaling": 1.04,
@@ -34,6 +53,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(2, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wraith_Defence"),
             "baseCost": 9,
             "costScaling": 1.1,
@@ -47,6 +75,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(3, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wraith_Health"),
             "baseCost": 10,
             "costScaling": 1.07,
@@ -60,6 +97,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(4, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Ribbon_Shelf"),
             "baseCost": 1000,
             "costScaling": 1.3,
@@ -73,6 +119,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(5, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Ribbon_Winning"),
             "baseCost": 50,
             "costScaling": 1.6,
@@ -86,6 +141,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(6, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wraith_Damage_II"),
             "baseCost": 25,
             "costScaling": 1.11,
@@ -99,6 +163,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(7, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wraith_of_all_Trades"),
             "baseCost": 50,
             "costScaling": 1.18,
@@ -112,6 +185,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(8, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wraith_Destruction"),
             "baseCost": 70,
             "costScaling": 1.15,
@@ -125,6 +207,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(9, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Land_Rank_Database_Maxim"),
             "baseCost": 100,
             "costScaling": 10,
@@ -138,6 +229,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(10, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wraith_Crits"),
             "baseCost": 150,
             "costScaling": 1.25,
@@ -151,6 +251,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(11, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Pure_Opals"),
             "baseCost": 1500,
             "costScaling": 1.8,
@@ -164,6 +273,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(12, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wraith_Accuracy_II"),
             "baseCost": 200,
             "costScaling": 1.06,
@@ -177,6 +295,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(13, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Knockout!_(#)"),
             "baseCost": 450,
             "costScaling": 1.45,
@@ -190,6 +317,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(14, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Sacrifice_of_Harvest"),
             "baseCost": 300,
             "costScaling": 1.04,
@@ -203,6 +339,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(15, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wraith_Defence_II"),
             "baseCost": 500,
             "costScaling": 1.12,
@@ -216,6 +361,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(16, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 15,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wraith_Damage_III"),
             "baseCost": 750,
             "costScaling": 1.12,
@@ -229,6 +383,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(17, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Grey_Tome_Book"),
             "baseCost": 2000,
             "costScaling": 1.25,
@@ -242,6 +405,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(18, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Femur_Hoarding"),
             "baseCost": 3500,
             "costScaling": 1.15,
@@ -255,6 +427,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(19, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wraith_Health_II"),
             "baseCost": 4000,
             "costScaling": 1.07,
@@ -268,6 +449,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(20, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wraith_Strikeforce"),
             "baseCost": 5800,
             "costScaling": 1.15,
@@ -281,6 +471,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(21, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Elimination!_(#)"),
             "baseCost": 6250,
             "costScaling": 1.45,
@@ -294,6 +493,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(22, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Superior_Crop_Research"),
             "baseCost": 7500,
             "costScaling": 1.25,
@@ -307,6 +515,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(23, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Bones_o'_Plenty"),
             "baseCost": 8000,
             "costScaling": 1.2,
@@ -320,6 +537,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(24, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Skull_of_Major_Experience"),
             "baseCost": 8500,
             "costScaling": 1.03,
@@ -333,6 +559,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(25, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wraith_Accuracy_III"),
             "baseCost": 10500,
             "costScaling": 1.07,
@@ -346,6 +581,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(26, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Supreme_Head_Chef_Status"),
             "baseCost": 11000,
             "costScaling": 1.4,
@@ -359,6 +603,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(27, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Ribcage_Hoarding"),
             "baseCost": 12000,
             "costScaling": 1.2,
@@ -372,6 +625,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(28, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wraith_Destruction_II"),
             "baseCost": 13900,
             "costScaling": 1.17,
@@ -385,6 +647,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(29, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Villager_Extraciricular"),
             "baseCost": 15000,
             "costScaling": 1.15,
@@ -398,6 +669,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(30, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wraith_Defence_III"),
             "baseCost": 14500,
             "costScaling": 1.11,
@@ -411,6 +691,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(31, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Annihilation!_(#)"),
             "baseCost": 16500,
             "costScaling": 1.55,
@@ -424,6 +713,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(32, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Talents_for_Me,_not_for_Thee"),
             "baseCost": 18000,
             "costScaling": 1.1,
@@ -437,6 +735,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(33, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 50,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wraith_Damage_IV"),
             "baseCost": 19750,
             "costScaling": 1.13,
@@ -450,6 +757,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(34, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wraith_Health_III"),
             "baseCost": 21500,
             "costScaling": 1.07,
@@ -463,6 +779,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(35, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Skull_of_Major_Damage"),
             "baseCost": 23000,
             "costScaling": 1.04,
@@ -476,6 +801,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(36, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Writhing_Grimoire"),
             "baseCost": 27000,
             "costScaling": 1.2,
@@ -489,6 +823,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(37, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wraith_Accuracy_IV"),
             "baseCost": 34000,
             "costScaling": 1.08,
@@ -502,6 +845,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(38, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wraith_of_all_Trades_II"),
             "baseCost": 42000,
             "costScaling": 1.06,
@@ -515,6 +867,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(39, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Skull_of_Major_Talent"),
             "baseCost": 50000,
             "costScaling": 1.65,
@@ -528,6 +889,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(40, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wraith_Defence_IV"),
             "baseCost": 57000,
             "costScaling": 1.13,
@@ -541,6 +911,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(41, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Cranium_Hoarding"),
             "baseCost": 63000,
             "costScaling": 1.07,
@@ -554,6 +933,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(42, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wraith_Health_IV"),
             "baseCost": 75000,
             "costScaling": 1.09,
@@ -567,6 +955,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(43, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wraith_Destruction_III"),
             "baseCost": 85000,
             "costScaling": 1.17,
@@ -580,6 +977,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(44, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Skull_of_Major_Droprate"),
             "baseCost": 100000,
             "costScaling": 1.08,
@@ -593,6 +999,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(45, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Ok_fine,_Talents_for_Thee_too"),
             "baseCost": 120000,
             "costScaling": 1.15,
@@ -606,6 +1021,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(46, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 80,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wraith_Damage_V"),
             "baseCost": 150000,
             "costScaling": 1.15,
@@ -619,6 +1043,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(47, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wraith_Accuracy_V"),
             "baseCost": 200000,
             "costScaling": 1.1,
@@ -632,6 +1065,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(48, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Bovinae_Hoarding"),
             "baseCost": 300000,
             "costScaling": 1.35,
@@ -645,6 +1087,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(49, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wraith_Defence_V"),
             "baseCost": 500000,
             "costScaling": 1.15,
@@ -658,6 +1109,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(50, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wraith_Destruction_IV"),
             "baseCost": 600000,
             "costScaling": 1.18,
@@ -671,6 +1131,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(51, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Death_of_the_Atom_Price"),
             "baseCost": 750000,
             "costScaling": 1.15,
@@ -684,6 +1153,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(52, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Ripped_Page"),
             "baseCost": 1999999999,
             "costScaling": 99999,
@@ -697,6 +1175,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(53, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Ripped_Page"),
             "baseCost": 1999999999,
             "costScaling": 99999,
@@ -710,6 +1197,15 @@ export const initGrimoireUpgradeRepo = () => {
             "unreadColumn8": 0
         }),
         new GrimoireUpgradeBase(54, <GrimoireUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Ripped_Page"),
             "baseCost": 1999999999,
             "costScaling": 99999,

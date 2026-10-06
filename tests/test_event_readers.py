@@ -10,17 +10,17 @@ from collections.abc import Callable
 
 import pytest
 
-from idleonwikibot.core.extract.event_minigames import read_event_screen
-from idleonwikibot.core.extract.event_state import (
+from idleonwikibot.core.extract.facts import FactNotFound, block_body
+from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.facts.misc.event_minigames import read_event_screen
+from idleonwikibot.facts.misc.event_state import (
     read_event_names,
     read_event_status,
     read_jackpot_pity,
 )
-from idleonwikibot.core.extract.facts import FactNotFound, block_body
-from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.repos.misc.event_minigame_prize_repo import EventMinigamePrizeRepo
+from idleonwikibot.repos.misc.event_minigame_prize_facts import EventMinigamePrizeFacts
 from idleonwikibot.repos.misc.event_shop_lineup_repo import EventShopLineupRepo
-from idleonwikibot.repos.misc.running_event_repo import RunningEventRepo
+from idleonwikibot.repos.misc.running_event_facts import RunningEventFacts
 from idleonwikibot.repos.version import Version
 
 SLOT = 'a.engine.getGameAttribute("OptionsListAccount")[{n}]'
@@ -137,7 +137,7 @@ def v122(extracted: Callable[..., Version]) -> Version:
 
 
 def test_the_running_event_on_122(v122: Version) -> None:
-    [running] = RunningEventRepo.load(v122).as_list
+    [running] = RunningEventFacts.load(v122).as_list
     assert running.server_keys == ["CropFun"]
     assert running.names["Event_Game_Name"] == "Singed_Cards"
     assert running.names["Event_EndedSentence"] == running.names["Event_EndedSentence2"]
@@ -153,7 +153,7 @@ def test_the_lineup_names_its_upgrades_on_122(v122: Version) -> None:
 
 
 def test_the_live_minigame_alone_carries_odds_on_122(v122: Version) -> None:
-    prizes = EventMinigamePrizeRepo.load(v122).as_list
+    prizes = EventMinigamePrizeFacts.load(v122).as_list
     live = [one for one in prizes if one.live]
     assert {one.minigame for one in live} == {4}
     assert all(one.chance is not None for one in live)

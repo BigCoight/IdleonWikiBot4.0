@@ -1,11 +1,11 @@
 """``Module:Gaming/data.json``: Gaming's Superbits and Palette, laid out as their screens draw them, and its lists.
 
 ``mutations`` (`GamingMutationRepo`) holds each mutation's text, ``shellRanks``
-(`GamingSeashellRankRepo`) the plant evolutions each Elegant Seashell rank needs
+(`GamingSeashellRankFacts`) the plant evolutions each Elegant Seashell rank needs
 and the picture the screen draws it with, ``shellRankFormula`` the evolutions
 any rank needs as a formula on the rank the screen shows,
 ``bogLog`` (`BogLogGuessRepo`) each guess's hours won and the chance it is safe
-(the death cards among ``BOG_LOG_CARDS``), ``snails`` (`GamingSnailRankRepo`)
+(the death cards among ``BOG_LOG_CARDS``), ``snails`` (`GamingSnailRankFacts`)
 each snail rank's name and ``paletteTips`` (`GamingPaletteTipRepo`) the
 Palette's instructions.
 
@@ -15,7 +15,7 @@ Palette's instructions.
   a save. An upgrade priced at ``1e150`` Bits or more is one of the screen's
   joke placeholders, whose own text says it cannot be bought, and is left out.
 - **Palette** (`GamingPaletteRepo`, `GamingPalettePlaceRepo`,
-  `GamingPaletteRuleRepo`): each colour's place on the board, its colour, its
+  `GamingPaletteRuleFacts`): each colour's place on the board, its colour, its
   text with the bonus filled per level, its chance to unlock, and its chance
   to level up at level 0 with the factor that chance shrinks by each level, as
   the game computes them before Palette Luck. ``effect`` is the game's text with
@@ -55,13 +55,13 @@ from idleonwikibot.repos.world5.gaming_fertilizer_repo import (
 from idleonwikibot.repos.world5.gaming_mutation_repo import GamingMutationRepo
 from idleonwikibot.repos.world5.gaming_palette_place_repo import GamingPalettePlaceRepo
 from idleonwikibot.repos.world5.gaming_palette_repo import GamingPaletteRepo
-from idleonwikibot.repos.world5.gaming_palette_rule_repo import (
+from idleonwikibot.repos.world5.gaming_palette_rule_facts import (
     ONLY,
-    GamingPaletteRuleRepo,
+    GamingPaletteRuleFacts,
 )
 from idleonwikibot.repos.world5.gaming_palette_tip_repo import GamingPaletteTipRepo
-from idleonwikibot.repos.world5.gaming_seashell_rank_repo import GamingSeashellRankRepo
-from idleonwikibot.repos.world5.gaming_snail_rank_repo import GamingSnailRankRepo
+from idleonwikibot.repos.world5.gaming_seashell_rank_facts import GamingSeashellRankFacts
+from idleonwikibot.repos.world5.gaming_snail_rank_facts import GamingSnailRankFacts
 from idleonwikibot.repos.world5.gaming_superbit_place_repo import GamingSuperbitPlaceRepo
 from idleonwikibot.repos.world5.gaming_superbit_repo import GamingSuperbitRepo
 from idleonwikibot.repos.world5.gaming_upgrade_repo import GamingUpgradeRepo
@@ -127,7 +127,7 @@ def level_up_formula(one: GamingPalette, rule: GamingPaletteRule) -> str:
 
 
 def palette(source: Source) -> list[dict[str, Any]]:
-    rule = source.repo(GamingPaletteRuleRepo).by_key.get(ONLY)
+    rule = source.repo(GamingPaletteRuleFacts).by_key.get(ONLY)
     if rule is None:
         return []
     places = {one.index: one for one in source.repo(GamingPalettePlaceRepo).as_list}
@@ -211,12 +211,12 @@ SHELL_RANK_FORMULA = check(
 
 
 def shell_rank_formula(source: Source) -> str | None:
-    """:data:`SHELL_RANK_FORMULA`, once it agrees with every rank `GamingSeashellRankRepo` holds.
+    """:data:`SHELL_RANK_FORMULA`, once it agrees with every rank `GamingSeashellRankFacts` holds.
 
     Raises:
         ValueError: If it disagrees with the game's rule at a held rank.
     """
-    ranks = source.repo(GamingSeashellRankRepo).as_list
+    ranks = source.repo(GamingSeashellRankFacts).as_list
     for one in ranks:
         if cost_formula.at(SHELL_RANK_FORMULA, one.rank + 1) != one.evolutions_required:
             raise ValueError(f"rank {one.rank + 1}: {SHELL_RANK_FORMULA} is not the game's {one.evolutions_required}")
@@ -238,7 +238,7 @@ def gaming_data(source: Source, version: str) -> DataPage:
         "mutations": [{"index": one.index, "text": str(one.description)} for one in source.repo(GamingMutationRepo).as_list],
         "shellRanks": [
             {"rank": one.rank, "evolutions": one.evolutions_required, "picture": one.picture}
-            for one in source.repo(GamingSeashellRankRepo).as_list
+            for one in source.repo(GamingSeashellRankFacts).as_list
         ],
         "bogLog": [
             {"guess": one.guess, "hours": one.hours_won, "safe": 1 - one.death_cards / BOG_LOG_CARDS}
@@ -247,7 +247,7 @@ def gaming_data(source: Source, version: str) -> DataPage:
         "shellRankFormula": shell_rank_formula(source),
         "fertilizer": upgrades,
         "fertilizerServer": server,
-        "snails": [str(one.name) for one in source.repo(GamingSnailRankRepo).as_list],
+        "snails": [str(one.name) for one in source.repo(GamingSnailRankFacts).as_list],
         "paletteTips": [str(one.text) for one in source.repo(GamingPaletteTipRepo).as_list],
     }
     return DataPage(

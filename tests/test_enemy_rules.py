@@ -10,18 +10,19 @@ from collections.abc import Callable
 
 import pytest
 
-from idleonwikibot.core.extract.enemy_rules import (
+from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.facts.enemy.class_drops import CLASS_DROPS
+from idleonwikibot.facts.enemy.enemy_rules import (
+    ENEMY_RULES,
     _code_drops,
     _crystal,
     _damage,
     _ninja_hats,
     _player_scaled,
 )
-from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.models.enemy.enemy_rules import DamageRule
-from idleonwikibot.repos.enemy.class_drops_repo import ClassDropsRepo
-from idleonwikibot.repos.enemy.enemy_rules_repo import EnemyRulesRepo
 from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.version import Version
 
 SPAWNER = 'n.__cast(e.behaviors.getBehavior("ActorEvents_1"),B)._MonsterType'
@@ -144,7 +145,7 @@ def test_both_kinds_of_code_drop_are_read() -> None:
 
 
 def test_build_122_reads_the_enemy_rules(extracted: Callable[[str], Version]) -> None:
-    rules = EnemyRulesRepo.load(extracted("1.22")).rules()
+    rules = published(ENEMY_RULES).load(extracted("1.22")).row()
     assert rules is not None
     assert rules.player_scaled.monsters == ["slimeR", "crabcakeB", "shovelY", "sheepB", "snakeY"]
     assert [rules.ninja_hats.chance(index) for index in (0, 14)] == [5e-07, 4e-07]
@@ -165,7 +166,7 @@ def test_build_122_splices_each_hat_onto_its_world_6_monster(extracted: Callable
 
 
 def test_build_122_reads_the_class_drop_rules(extracted: Callable[[str], Version]) -> None:
-    classes = ClassDropsRepo.load(extracted("1.22")).rules()
+    classes = published(CLASS_DROPS).load(extracted("1.22")).row()
     assert classes is not None
     assert (classes.bones.chance, classes.bones.most, classes.bones.excluded) == (0.25, 2, ["Crystal", "Chest"])
     assert (classes.dust.excluded, classes.dust.excluded_map) == (["mini", "baba", "Crystal", "Chest"], 216)

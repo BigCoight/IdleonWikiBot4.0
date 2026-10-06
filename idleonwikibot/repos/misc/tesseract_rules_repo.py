@@ -2,11 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.extract.facts import as_record
+from idleonwikibot.facts.misc.tesseract_rules import TESSERACT_RULES
 from idleonwikibot.models.misc.tesseract_rules import TesseractRules
 from idleonwikibot.repos.base import Repository
-
-#: What the record is filed under inside the section.
-FACT = "tesseract_rules"
 
 #: The one row: the screen has one set of rules.
 ONLY = "tesseract"
@@ -30,19 +29,16 @@ class TesseractRulesRepo(Repository[TesseractRules]):
     A build extracted before the fact existed holds nothing here.
     """
 
-    sections = ("_customblocks", "NinjaInfo")
+    sections = ("NinjaInfo",)
     columns_from = "_customblocks"
     category = "Misc"
 
     def build(self) -> None:
-        if not self.sections_present():
-            return
-        found = self.section("_customblocks").get(FACT)
+        found = self.fact(TESSERACT_RULES)
         if found is None:
-            self.version.problem(f"{FACT} is not in _customblocks; the Tesseract's rules were not read")
             return
         barred = self.section("NinjaInfo")
         maps = [str(one) for one in barred[NO_ENERGY]] if len(barred) > NO_ENERGY else []
         if not maps:
             self.version.problem(f"NinjaInfo has no entry {NO_ENERGY}; no map is barred")
-        self.add(ONLY, TesseractRules(**found, maps_without_arcane_energy=maps))
+        self.add(ONLY, TesseractRules(**as_record(found), maps_without_arcane_energy=maps))

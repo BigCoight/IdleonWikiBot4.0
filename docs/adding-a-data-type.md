@@ -372,61 +372,164 @@ Then run the gate:
 
 ## 8. A constant the game ships in no table
 
-Most of what the game knows is a section and the steps above cover it. A few
-numbers sit as literals inside a `_customBlock_` function, or on a screen's own
-actor, and appear in no table in any spelling. **Check first**: a value that is
-in a table is read from the table.
+Most of what the game knows is a section and the steps above cover it. Some of
+it is not: a number written as a literal inside a `_customBlock_` function, or
+on a screen's own actor, appears in no table in any spelling. **Check first**: a
+value that is in a table is read from the table.
 
-Declare a `Fact` in `core/extract/`, add it to `FACTS` in `facts_pass.py`, and
-the extract stage writes it into the `_customblocks` section:
+Such a value is a **fact**: one module under `idleonwikibot/facts/<system>/`
+holding its reader, the model of the record it reads, and a declaration.
+Nothing lists it. `facts/registry.py` finds every declaration by walking the
+package, the extract stage writes each record into the build's
+`_customblocks.json`, and a repository asks for it by the declaration.
+
+### Worked example: how a new Tiny Cog is rolled (1.22)
+
+**1. Find it.** The daily handout fills an empty Tiny Cog slot with a roll that
+is in no table:
+
+```js
+tier = Math.floor(Math.min(2, Math.random() + (ResearchStuff("Grid_Bonus", 69) + JellyOperation("RoG_BonusQTY", 29)) / 100))
+for (d = 0; 9 > d && .5 > Math.random(); d++) tier += 1
+CogOrder[slot] = "CogSm" + Number2Letter[randomInt(0, 2)] + Math.max(0, Math.min(9, tier))
+```
+
+**2. Declare it**, in `idleonwikibot/facts/world3/tiny_cog_roll.py`:
 
 ```python
-# idleonwikibot/core/extract/my_fact.py
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record, walk
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, OneRow, Record
+from idleonwikibot.models.world3.tiny_cog_roll import TinyCogRoll
 
-def read_my_fact(body: Node, source: bytes) -> Record:
-    """Raise FactNotFound rather than guessing when the code has moved."""
-    ...
-    return {"weights": [...]}          # a named record, never a bare list
+ROLL = re.compile(...)   # the statements above, with their numbers captured
 
-MY_FACT = Fact(
-    name="my_fact",
-    block="SomeCustomBlock",           # None reads the whole file
-    about="what it is, in one line, for the extraction report",
-    read=read_my_fact,
+
+def read_tiny_cog_roll(root: Node, source: bytes) -> Record:
+    """Raises FactNotFound if the roll is not found exactly once."""
+    found = set(ROLL.findall(source.decode("utf-8", "replace")))
+    if len(found) != 1:
+        raise FactNotFound(f"the Tiny Cog roll is written {len(found)} ways, not one")
+    start_cap, grid, jelly, climbs, chance, last_kind, tier_cap = found.pop()
+    return {"startCap": int(start_cap), "gridBonus": int(grid), "jellyBonus": int(jelly),
+            "climbs": int(climbs), "climbChance": float(chance), "kinds": int(last_kind) + 1,
+            "tierCap": int(tier_cap)}
+
+
+TINY_COG_ROLL = Fact(
+    name="tiny_cog_roll",
+    at=WHOLE_FILE,
+    about="how a new Tiny Cog's tier and kind are rolled",
+    read=read_tiny_cog_roll,
+    gives=TinyCogRoll,
+    publish=OneRow("tiny_cogs", category="Worlds/3"),
 )
 ```
 
-Then a repository reads it the way any repository reads a section:
+- `name` is what the record is filed under; `about` is its line in the
+  extraction report.
+- `at` is where the reader is pointed: `Block("RunCodeOfType")` hands it that
+  `_customBlock_` function's body, `Branch("RunCodeOfType", "Costs2TypeAnvilPA")`
+  the expression that function returns for one key, and `WHOLE_FILE` the root
+  of the bundle.
+- `gives` is the record's model. The extract stage validates every record
+  against it and refuses, by name, one that does not fit.
+- `publish` makes the fact a repository of one row. Leave it out where a
+  repository builds rows from the record.
 
-```python
-class MyFactRepo(Repository[MyFact]):
-    sections = ("_customblocks",)
+**3. Try it, in seconds:**
 
-    def build(self) -> None:
-        if not self.sections_present():
-            return                     # a build extracted before this pass existed
-        found = self.section().get("my_fact")
-        if found is None:
-            self.version.problem("my_fact is not in _customblocks")
-            return
+```bash
+python -m idleonwikibot extract --version 1.22 --facts-only --only tiny_cog_roll
 ```
 
-Rules for this pass:
+```
+  _customblocks                     : extracted, 184 records
+  slowest facts     : tiny_cog_roll 0.1s
+  elapsed           : 7.0s
+```
+
+`--only` rereads that one fact and merges its record into the build's existing
+`_customblocks.json`; the bundle's parse is most of the seven seconds. Without
+`--only`, `--facts-only` rereads every fact.
+
+**4. Export it.** `publish=OneRow(...)` made a repository named for the model,
+`TinyCogRollFacts`, with no class written:
+
+```bash
+python -m idleonwikibot export --version 1.22 --only TinyCogRollFacts
+```
+
+writes `exported/1.22/repo/Worlds/3/TinyCogRollFacts.json`:
+
+```json
+{
+  "tiny_cogs": {
+    "startCap": 2,
+    "gridBonus": 69,
+    "jellyBonus": 29,
+    "climbs": 9,
+    "climbChance": 0.5,
+    "kinds": 3,
+    "tierCap": 9
+  }
+}
+```
+
+Code that needs the class asks for it with the declaration:
+`source.repo(published(TINY_COG_ROLL)).row()` is the row, typed, or `None` for a
+build older than the fact.
+
+**5. Or build rows from it.** A repository reads the record typed with
+`self.fact(DECLARATION)`, and runs a rule a rules fact holds with
+`self.rule(DECLARATION, key)`:
+
+```python
+class TinyCogBonusFacts(Repository[TinyCogBonus]):
+    """One row per kind and tier, keyed ``kind:tier``, every tier the roll can give."""
+
+    category = "Worlds/3"
+
+    def build(self) -> None:
+        fact, roll = self.fact(TINY_COG_BONUS), self.fact(TINY_COG_ROLL)
+        rule = self.rule(TINY_COG_BONUS, "SmallCogBonus")
+        if fact is None or roll is None or rule is None:
+            return
+        for kind in range(roll.kinds):
+            for tier in range(roll.tier_cap + 1):
+                row = TinyCogBonus(kind=kind, tier=tier, bonus=rule.run(kind, tier), label=fact.labels[kind])
+                self.add(row.key, row)
+```
+
+mypy checks `roll.kinds` against the model. `sections` is not written: a
+repository whose methods name a declaration reads the facts section, and the
+base class lists it. A repository that is whole without its facts, on a build
+extracted before they existed, says `facts_optional = True`.
+
+### The rules for a fact
 
 - **Return a named record, not a loose list.** A repository reads `thresholds`,
   not element two, so a changed shape fails at a missing name rather than
-  shifting an index.
-- **`block=None` reads the whole file.** Use it for a value the game keeps on
-  an actor rather than in a dispatch function.
+  shifting an index. A record keyed by data rather than by field names -- an
+  item id, a position -- is a `RootModel` of a mapping.
+- **Its model lives beside the reader**, unless the record is exactly the row a
+  repository exports, in which case `gives=` names that model in `models/`.
+- **A rule is declared with `rules_fact(name, block, keys, about)`**, which gives
+  `Rules`; a fact holding more than its rules gives a subclass of `Rules`.
 - **Refuse rather than guess.** Raise `FactNotFound`. The pass records it
   against the fact by name and writes the other facts.
 - **Search for what the game stores, not what it displays.** The companion
   weights are reciprocals: `350` is a 0.28% chance, and the percentage appears
   in no file.
+- **A whole-file reader shares its queries.** `matches` and `query` over the
+  same node with the same pattern are run once per pass.
 
-Two facts use this today, both in `core/extract/`: `companion_odds.py` and
-`companion_legacy_odds.py`.
+### Naming, and where the rows come from
+
+A repository whose rows come from code facts and rules only is named `…Facts`;
+one read from game tables, or built from other repositories or more than one
+kind of source, is `…Repo`. The export stamps each repository's source --
+`table`, `code`, `server`, `derived` or `hand` -- in
+`exported/<version>/sources.json`, worked out from what it reads; a repository
+that reaches others through the loader states `source = "derived"`.
 
 ---
 

@@ -5,6 +5,7 @@ export enum SourceNamedByEnum {
     Scene = "Scene",
     Handler = "Handler",
     Row = "Row",
+    Item = "Item",
     Written = "Written",
     Kind = "Kind",
     Unnamed = "Unnamed"

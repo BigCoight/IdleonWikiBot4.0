@@ -1,6 +1,8 @@
 import { GameText } from './gameText';
+import { LevelCurveModel } from './levelCurveModel';
 
 export interface SpelunkingUpgradeModel {
+    bonusCurve?: LevelCurveModel,
     name: GameText,
     costBase: number,
     costIncrement: number,

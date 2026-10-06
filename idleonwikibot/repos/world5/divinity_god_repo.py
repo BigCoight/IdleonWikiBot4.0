@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world5.divinity_blessings import DIVINITY_BLESSINGS
 from idleonwikibot.models.common.level_curve import LevelCurve
 from idleonwikibot.models.world5.divinity_god import DivinityGod
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 
 
 class DivinityGodRepo(Repository[DivinityGod]):
@@ -21,7 +21,7 @@ class DivinityGodRepo(Repository[DivinityGod]):
     fact's.
     """
 
-    sections = ("GodsInfo", FACTS)
+    sections = ("GodsInfo",)
     category = "Worlds/5"
 
     def build(self) -> None:
@@ -39,11 +39,11 @@ class DivinityGodRepo(Repository[DivinityGod]):
                 )
             self.add(str(god.name), god)
         gods = self.as_list
-        blessings = code_fact(self, "divinity_blessings") or {}
+        blessings = self.fact(DIVINITY_BLESSINGS)
         for index, god in enumerate(gods):
             if blessings:
-                god.blessing_currency = blessings["currencies"].get(str(index), blessings["otherwise"])
-                god.blessing_max_level = blessings["maxLevel"]
+                god.blessing_currency = blessings.currencies.get(str(index), blessings.otherwise)
+                god.blessing_max_level = blessings.max_level
             if 0 <= god.bonus_index < len(gods):
                 granted = gods[god.bonus_index]
                 god.granted_major = granted.major_bonus

@@ -137,7 +137,7 @@ class WorldBossSpawn(Model):
 
 
 class BossRules(Model):
-    """The rules ``core.extract.boss_rules`` reads."""
+    """The rules ``facts.enemy.boss_rules`` reads."""
 
     fights: list[BossFight]
     emperor_hit: EmperorHit

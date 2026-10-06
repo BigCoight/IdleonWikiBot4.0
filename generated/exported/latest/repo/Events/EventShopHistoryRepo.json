@@ -4,9 +4,28 @@
     "name": "Golden Tome",
     "editions": [
       {
+        "build": "O2.12b",
+        "event": "SumOn",
+        "eventName": null,
+        "edition": "Summer Break 2024",
+        "name": "Golden Tome",
+        "price": 25,
+        "position": 0
+      },
+      {
+        "build": "O2.34b",
+        "event": "BabaBooeyOn",
+        "eventName": null,
+        "edition": "Anniversary 2025",
+        "name": "Golden Tome",
+        "price": 25,
+        "position": 3
+      },
+      {
         "build": "1.06",
         "event": "LovelyDovey",
         "eventName": null,
+        "edition": "Valenslimes Day 2026",
         "name": "Golden Tome",
         "price": 25,
         "position": 0
@@ -15,6 +34,7 @@
         "build": "1.19",
         "event": "SummerFunner",
         "eventName": "Buried Treasure",
+        "edition": "Summer Break 2026",
         "name": "Golden Tome",
         "price": 35,
         "position": 0
@@ -26,9 +46,28 @@
     "name": "Stamp Stack",
     "editions": [
       {
-        "build": "1.00",
+        "build": "O2.12b",
+        "event": "SumOn",
+        "eventName": null,
+        "edition": "Summer Break 2024",
+        "name": "Stamp Stack",
+        "price": 20,
+        "position": 1
+      },
+      {
+        "build": "O2.28",
+        "event": "ValOn",
+        "eventName": null,
+        "edition": "Valenslimes Day 2025",
+        "name": "Stamp Stack",
+        "price": 30,
+        "position": 3
+      },
+      {
+        "build": "O2.38",
         "event": "SummerFRlessgo",
         "eventName": null,
+        "edition": "Summer Break 2025",
         "name": "Stamp Stack",
         "price": 30,
         "position": 1
@@ -37,6 +76,7 @@
         "build": "1.19",
         "event": "SummerFunner",
         "eventName": "Buried Treasure",
+        "edition": "Summer Break 2026",
         "name": "Stamp Stack",
         "price": 30,
         "position": 1
@@ -48,9 +88,19 @@
     "name": "Bubble Broth",
     "editions": [
       {
-        "build": "1.00",
+        "build": "O2.12b",
+        "event": "SumOn",
+        "eventName": null,
+        "edition": "Summer Break 2024",
+        "name": "Bubble Broth",
+        "price": 15,
+        "position": 2
+      },
+      {
+        "build": "O2.38",
         "event": "SummerFRlessgo",
         "eventName": null,
+        "edition": "Summer Break 2025",
         "name": "Bubble Broth",
         "price": 20,
         "position": 5
@@ -59,6 +109,7 @@
         "build": "1.09",
         "event": "NowayyyYes",
         "eventName": "Pots o Gold",
+        "edition": "Goldrush 2026",
         "name": "Bubble Broth",
         "price": 20,
         "position": 0
@@ -70,9 +121,19 @@
     "name": "Equinox Enhancement",
     "editions": [
       {
+        "build": "O2.12b",
+        "event": "SumOn",
+        "eventName": null,
+        "edition": "Summer Break 2024",
+        "name": "Equinox Enhancement",
+        "price": 15,
+        "position": 3
+      },
+      {
         "build": "1.04",
         "event": "SummerSummer",
         "eventName": null,
+        "edition": "Giftmas 2025",
         "name": "Equinox Enhancement",
         "price": 15,
         "position": 0
@@ -84,9 +145,19 @@
     "name": "Supreme Wiring",
     "editions": [
       {
+        "build": "O2.24",
+        "event": "WintoOn",
+        "eventName": null,
+        "edition": "Giftmas 2024",
+        "name": "Supreme Wiring",
+        "price": 45,
+        "position": 0
+      },
+      {
         "build": "1.00e",
         "event": "WeeklyDealz",
         "eventName": null,
+        "edition": "Cropfall 2025",
         "name": "Supreme Wiring",
         "price": 45,
         "position": 5
@@ -95,6 +166,7 @@
         "build": "1.13",
         "event": "EventioG",
         "eventName": "Birthday Ticket",
+        "edition": "Anniversary 2026",
         "name": "Supreme Wiring",
         "price": 45,
         "position": 4
@@ -106,9 +178,19 @@
     "name": "Sleepy Joe Armstrong",
     "editions": [
       {
+        "build": "O2.24",
+        "event": "WintoOn",
+        "eventName": null,
+        "edition": "Giftmas 2024",
+        "name": "Sleepy Joe Armstrong",
+        "price": 25,
+        "position": 1
+      },
+      {
         "build": "1.00e",
         "event": "WeeklyDealz",
         "eventName": null,
+        "edition": "Cropfall 2025",
         "name": "Sleepy Joe Armstrong",
         "price": 25,
         "position": 1
@@ -120,9 +202,19 @@
     "name": "Village Encouragement",
     "editions": [
       {
+        "build": "O2.24",
+        "event": "WintoOn",
+        "eventName": null,
+        "edition": "Giftmas 2024",
+        "name": "Village Encouragement",
+        "price": 30,
+        "position": 2
+      },
+      {
         "build": "1.19",
         "event": "SummerFunner",
         "eventName": "Buried Treasure",
+        "edition": "Summer Break 2026",
         "name": "Village Encouragement",
         "price": 40,
         "position": 2
@@ -134,9 +226,28 @@
     "name": "Gilded Vote Button",
     "editions": [
       {
+        "build": "O2.24",
+        "event": "WintoOn",
+        "eventName": null,
+        "edition": "Giftmas 2024",
+        "name": "Gilded Vote Button",
+        "price": 35,
+        "position": 3
+      },
+      {
+        "build": "O2.34b",
+        "event": "BabaBooeyOn",
+        "eventName": null,
+        "edition": "Anniversary 2025",
+        "name": "Gilded Vote Button",
+        "price": 35,
+        "position": 2
+      },
+      {
         "build": "1.04",
         "event": "SummerSummer",
         "eventName": null,
+        "edition": "Giftmas 2025",
         "name": "Gilded Vote Button",
         "price": 35,
         "position": 3
@@ -145,6 +256,7 @@
         "build": "1.20c",
         "event": "CropFun",
         "eventName": "Singed Cards",
+        "edition": "Cropfall 2026",
         "name": "Gilded Vote Button",
         "price": 35,
         "position": 1
@@ -156,9 +268,19 @@
     "name": "Extra Page",
     "editions": [
       {
+        "build": "O2.28",
+        "event": "ValOn",
+        "eventName": null,
+        "edition": "Valenslimes Day 2025",
+        "name": "Extra Page",
+        "price": 20,
+        "position": 0
+      },
+      {
         "build": "1.09",
         "event": "NowayyyYes",
         "eventName": "Pots o Gold",
+        "edition": "Goldrush 2026",
         "name": "Extra Page",
         "price": 20,
         "position": 1
@@ -170,9 +292,19 @@
     "name": "Coin Stacking",
     "editions": [
       {
+        "build": "O2.28",
+        "event": "ValOn",
+        "eventName": null,
+        "edition": "Valenslimes Day 2025",
+        "name": "Coin Stacking",
+        "price": 15,
+        "position": 1
+      },
+      {
         "build": "1.00e",
         "event": "WeeklyDealz",
         "eventName": null,
+        "edition": "Cropfall 2025",
         "name": "Coin Stacking",
         "price": 15,
         "position": 2
@@ -181,6 +313,7 @@
         "build": "1.13",
         "event": "EventioG",
         "eventName": "Birthday Ticket",
+        "edition": "Anniversary 2026",
         "name": "Coin Stacking",
         "price": 15,
         "position": 0
@@ -192,9 +325,19 @@
     "name": "Storage Chest",
     "editions": [
       {
-        "build": "1.00",
+        "build": "O2.28",
+        "event": "ValOn",
+        "eventName": null,
+        "edition": "Valenslimes Day 2025",
+        "name": "More Storage",
+        "price": 10,
+        "position": 2
+      },
+      {
+        "build": "O2.38",
         "event": "SummerFRlessgo",
         "eventName": null,
+        "edition": "Summer Break 2025",
         "name": "Storage Chest",
         "price": 15,
         "position": 2
@@ -203,6 +346,7 @@
         "build": "1.06",
         "event": "LovelyDovey",
         "eventName": null,
+        "edition": "Valenslimes Day 2026",
         "name": "Storage Chest",
         "price": 15,
         "position": 3
@@ -211,6 +355,7 @@
         "build": "1.20c",
         "event": "CropFun",
         "eventName": "Singed Cards",
+        "edition": "Cropfall 2026",
         "name": "Storage Chest",
         "price": 20,
         "position": 0
@@ -222,9 +367,19 @@
     "name": "Storage Vault",
     "editions": [
       {
+        "build": "O2.34b",
+        "event": "BabaBooeyOn",
+        "eventName": null,
+        "edition": "Anniversary 2025",
+        "name": "Storage Vault",
+        "price": 32,
+        "position": 0
+      },
+      {
         "build": "1.09",
         "event": "NowayyyYes",
         "eventName": "Pots o Gold",
+        "edition": "Goldrush 2026",
         "name": "Storage Vault",
         "price": 40,
         "position": 4
@@ -236,9 +391,19 @@
     "name": "Secret Pouch",
     "editions": [
       {
+        "build": "O2.34b",
+        "event": "BabaBooeyOn",
+        "eventName": null,
+        "edition": "Anniversary 2025",
+        "name": "Secret Pouch",
+        "price": 27,
+        "position": 4
+      },
+      {
         "build": "1.04",
         "event": "SummerSummer",
         "eventName": null,
+        "edition": "Giftmas 2025",
         "name": "Secret Pouch",
         "price": 27,
         "position": 2
@@ -247,6 +412,7 @@
         "build": "1.19",
         "event": "SummerFunner",
         "eventName": "Buried Treasure",
+        "edition": "Summer Break 2026",
         "name": "Secret Pouch",
         "price": 30,
         "position": 3
@@ -258,9 +424,19 @@
     "name": "Ribbon Connoisseur",
     "editions": [
       {
+        "build": "O2.34b",
+        "event": "BabaBooeyOn",
+        "eventName": null,
+        "edition": "Anniversary 2025",
+        "name": "Ribbon Connoisseur",
+        "price": 35,
+        "position": 1
+      },
+      {
         "build": "1.09",
         "event": "NowayyyYes",
         "eventName": "Pots o Gold",
+        "edition": "Goldrush 2026",
         "name": "Ribbon Connoisseur",
         "price": 55,
         "position": 5
@@ -269,6 +445,7 @@
         "build": "1.20c",
         "event": "CropFun",
         "eventName": "Singed Cards",
+        "edition": "Cropfall 2026",
         "name": "Ribbon Connoisseur",
         "price": 60,
         "position": 5
@@ -280,9 +457,19 @@
     "name": "Golden Square",
     "editions": [
       {
+        "build": "O2.34b",
+        "event": "BabaBooeyOn",
+        "eventName": null,
+        "edition": "Anniversary 2025",
+        "name": "Golden Square",
+        "price": 23,
+        "position": 7
+      },
+      {
         "build": "1.04",
         "event": "SummerSummer",
         "eventName": null,
+        "edition": "Giftmas 2025",
         "name": "Golden Square",
         "price": 23,
         "position": 1
@@ -294,9 +481,19 @@
     "name": "Summoning Star",
     "editions": [
       {
+        "build": "O2.34b",
+        "event": "BabaBooeyOn",
+        "eventName": null,
+        "edition": "Anniversary 2025",
+        "name": "Summoning Star",
+        "price": 30,
+        "position": 5
+      },
+      {
         "build": "1.04",
         "event": "SummerSummer",
         "eventName": null,
+        "edition": "Giftmas 2025",
         "name": "Summoning Star",
         "price": 30,
         "position": 4
@@ -305,6 +502,7 @@
         "build": "1.19",
         "event": "SummerFunner",
         "eventName": "Buried Treasure",
+        "edition": "Summer Break 2026",
         "name": "Summoning Star",
         "price": 50,
         "position": 4
@@ -316,9 +514,19 @@
     "name": "Royal Vote Button",
     "editions": [
       {
+        "build": "O2.34b",
+        "event": "BabaBooeyOn",
+        "eventName": null,
+        "edition": "Anniversary 2025",
+        "name": "Royal Vote Button",
+        "price": 25,
+        "position": 6
+      },
+      {
         "build": "1.04",
         "event": "SummerSummer",
         "eventName": null,
+        "edition": "Giftmas 2025",
         "name": "Royal Vote Button",
         "price": 25,
         "position": 5
@@ -330,9 +538,10 @@
     "name": "Another Page",
     "editions": [
       {
-        "build": "1.00",
+        "build": "O2.38",
         "event": "SummerFRlessgo",
         "eventName": null,
+        "edition": "Summer Break 2025",
         "name": "Extra Page",
         "price": 22,
         "position": 7
@@ -341,6 +550,7 @@
         "build": "1.13",
         "event": "EventioG",
         "eventName": "Birthday Ticket",
+        "edition": "Anniversary 2026",
         "name": "Another Page",
         "price": 50,
         "position": 5
@@ -352,9 +562,10 @@
     "name": "Extra Exaltedness",
     "editions": [
       {
-        "build": "1.00",
+        "build": "O2.38",
         "event": "SummerFRlessgo",
         "eventName": null,
+        "edition": "Summer Break 2025",
         "name": "Extra Exaltedness",
         "price": 35,
         "position": 4
@@ -363,6 +574,7 @@
         "build": "1.13",
         "event": "EventioG",
         "eventName": "Birthday Ticket",
+        "edition": "Anniversary 2026",
         "name": "Extra Exaltedness",
         "price": 35,
         "position": 6
@@ -374,9 +586,10 @@
     "name": "Smiley Statue",
     "editions": [
       {
-        "build": "1.00",
+        "build": "O2.38",
         "event": "SummerFRlessgo",
         "eventName": null,
+        "edition": "Summer Break 2025",
         "name": "Smiley Statue",
         "price": 30,
         "position": 3
@@ -385,6 +598,7 @@
         "build": "1.09",
         "event": "NowayyyYes",
         "eventName": "Pots o Gold",
+        "edition": "Goldrush 2026",
         "name": "Smiley Statue",
         "price": 70,
         "position": 6
@@ -393,6 +607,7 @@
         "build": "1.20c",
         "event": "CropFun",
         "eventName": "Singed Cards",
+        "edition": "Cropfall 2026",
         "name": "Smiley Statue",
         "price": 90,
         "position": 4
@@ -404,9 +619,10 @@
     "name": "Government Subsidy",
     "editions": [
       {
-        "build": "1.00",
+        "build": "O2.38",
         "event": "SummerFRlessgo",
         "eventName": null,
+        "edition": "Summer Break 2025",
         "name": "Government Subsidy",
         "price": 17,
         "position": 6
@@ -415,6 +631,7 @@
         "build": "1.09",
         "event": "NowayyyYes",
         "eventName": "Pots o Gold",
+        "edition": "Goldrush 2026",
         "name": "Government Subsidy",
         "price": 17,
         "position": 2
@@ -426,9 +643,10 @@
     "name": "Automated Mail",
     "editions": [
       {
-        "build": "1.00",
+        "build": "O2.38",
         "event": "SummerFRlessgo",
         "eventName": null,
+        "edition": "Summer Break 2025",
         "name": "Automated Mail",
         "price": 15,
         "position": 0
@@ -437,6 +655,7 @@
         "build": "1.06",
         "event": "LovelyDovey",
         "eventName": null,
+        "edition": "Valenslimes Day 2026",
         "name": "Automated Mail",
         "price": 15,
         "position": 2
@@ -451,6 +670,7 @@
         "build": "1.00e",
         "event": "WeeklyDealz",
         "eventName": null,
+        "edition": "Cropfall 2025",
         "name": "Friendly Slot",
         "price": 12,
         "position": 3
@@ -459,6 +679,7 @@
         "build": "1.13",
         "event": "EventioG",
         "eventName": "Birthday Ticket",
+        "edition": "Anniversary 2026",
         "name": "Friendly Slot",
         "price": 12,
         "position": 1
@@ -473,6 +694,7 @@
         "build": "1.00e",
         "event": "WeeklyDealz",
         "eventName": null,
+        "edition": "Cropfall 2025",
         "name": "Fossil Meritocracy",
         "price": 45,
         "position": 4
@@ -481,6 +703,7 @@
         "build": "1.19",
         "event": "SummerFunner",
         "eventName": "Buried Treasure",
+        "edition": "Summer Break 2026",
         "name": "Fossil Meritocracy",
         "price": 45,
         "position": 5
@@ -495,6 +718,7 @@
         "build": "1.00e",
         "event": "WeeklyDealz",
         "eventName": null,
+        "edition": "Cropfall 2025",
         "name": "Bonus Points",
         "price": 20,
         "position": 0
@@ -503,6 +727,7 @@
         "build": "1.13",
         "event": "EventioG",
         "eventName": "Birthday Ticket",
+        "edition": "Anniversary 2026",
         "name": "Bonus Points",
         "price": 20,
         "position": 2
@@ -517,6 +742,7 @@
         "build": "1.00e",
         "event": "WeeklyDealz",
         "eventName": null,
+        "edition": "Cropfall 2025",
         "name": "Coolral",
         "price": 30,
         "position": 6
@@ -531,6 +757,7 @@
         "build": "1.00e",
         "event": "WeeklyDealz",
         "eventName": null,
+        "edition": "Cropfall 2025",
         "name": "Plain Showcase",
         "price": 35,
         "position": 7
@@ -539,6 +766,7 @@
         "build": "1.19",
         "event": "SummerFunner",
         "eventName": "Buried Treasure",
+        "edition": "Summer Break 2026",
         "name": "Plain Showcase",
         "price": 35,
         "position": 6
@@ -553,6 +781,7 @@
         "build": "1.04",
         "event": "SummerSummer",
         "eventName": null,
+        "edition": "Giftmas 2025",
         "name": "Singed Tome",
         "price": 125,
         "position": 8
@@ -561,6 +790,7 @@
         "build": "1.09",
         "event": "NowayyyYes",
         "eventName": "Pots o Gold",
+        "edition": "Goldrush 2026",
         "name": "Singed Tome",
         "price": 125,
         "position": 8
@@ -575,6 +805,7 @@
         "build": "1.04",
         "event": "SummerSummer",
         "eventName": null,
+        "edition": "Giftmas 2025",
         "name": "Higgs Boson",
         "price": 150,
         "position": 9
@@ -583,6 +814,7 @@
         "build": "1.06",
         "event": "LovelyDovey",
         "eventName": null,
+        "edition": "Valenslimes Day 2026",
         "name": "Higgs Boson",
         "price": 150,
         "position": 11
@@ -591,6 +823,7 @@
         "build": "1.19",
         "event": "SummerFunner",
         "eventName": "Buried Treasure",
+        "edition": "Summer Break 2026",
         "name": "Higgs Boson",
         "price": 150,
         "position": 8
@@ -605,6 +838,7 @@
         "build": "1.04",
         "event": "SummerSummer",
         "eventName": null,
+        "edition": "Giftmas 2025",
         "name": "Worldclass Showcase",
         "price": 180,
         "position": 10
@@ -613,6 +847,7 @@
         "build": "1.09",
         "event": "NowayyyYes",
         "eventName": "Pots o Gold",
+        "edition": "Goldrush 2026",
         "name": "Worldclass Showcase",
         "price": 180,
         "position": 9
@@ -627,6 +862,7 @@
         "build": "1.04",
         "event": "SummerSummer",
         "eventName": null,
+        "edition": "Giftmas 2025",
         "name": "King of the Rack",
         "price": 30,
         "position": 6
@@ -635,6 +871,7 @@
         "build": "1.20c",
         "event": "CropFun",
         "eventName": "Singed Cards",
+        "edition": "Cropfall 2026",
         "name": "King of the Rack",
         "price": 35,
         "position": 3
@@ -649,6 +886,7 @@
         "build": "1.04",
         "event": "SummerSummer",
         "eventName": null,
+        "edition": "Giftmas 2025",
         "name": "Omega Bubble",
         "price": 75,
         "position": 11
@@ -657,6 +895,7 @@
         "build": "1.06",
         "event": "LovelyDovey",
         "eventName": null,
+        "edition": "Valenslimes Day 2026",
         "name": "Omega Bubble",
         "price": 75,
         "position": 10
@@ -665,6 +904,7 @@
         "build": "1.19",
         "event": "SummerFunner",
         "eventName": "Buried Treasure",
+        "edition": "Summer Break 2026",
         "name": "Omega Bubble",
         "price": 90,
         "position": 9
@@ -679,6 +919,7 @@
         "build": "1.04",
         "event": "SummerSummer",
         "eventName": null,
+        "edition": "Giftmas 2025",
         "name": "Plain Showcase",
         "price": 25,
         "position": 7
@@ -693,6 +934,7 @@
         "build": "1.06",
         "event": "LovelyDovey",
         "eventName": null,
+        "edition": "Valenslimes Day 2026",
         "name": "Kaleidoscope",
         "price": 35,
         "position": 5
@@ -707,6 +949,7 @@
         "build": "1.06",
         "event": "LovelyDovey",
         "eventName": null,
+        "edition": "Valenslimes Day 2026",
         "name": "Magnifying Glass",
         "price": 25,
         "position": 1
@@ -721,6 +964,7 @@
         "build": "1.06",
         "event": "LovelyDovey",
         "eventName": null,
+        "edition": "Valenslimes Day 2026",
         "name": "Keen Observations",
         "price": 33,
         "position": 4
@@ -735,6 +979,7 @@
         "build": "1.06",
         "event": "LovelyDovey",
         "eventName": null,
+        "edition": "Valenslimes Day 2026",
         "name": "Shape Obsession",
         "price": 200,
         "position": 9
@@ -743,6 +988,7 @@
         "build": "1.13",
         "event": "EventioG",
         "eventName": "Birthday Ticket",
+        "edition": "Anniversary 2026",
         "name": "Shape Obsession",
         "price": 200,
         "position": 8
@@ -757,6 +1003,7 @@
         "build": "1.06",
         "event": "LovelyDovey",
         "eventName": null,
+        "edition": "Valenslimes Day 2026",
         "name": "Rift Guy Sticker",
         "price": 75,
         "position": 6
@@ -765,6 +1012,7 @@
         "build": "1.20c",
         "event": "CropFun",
         "eventName": "Singed Cards",
+        "edition": "Cropfall 2026",
         "name": "Rift Guy Sticker",
         "price": 75,
         "position": 7
@@ -779,6 +1027,7 @@
         "build": "1.06",
         "event": "LovelyDovey",
         "eventName": null,
+        "edition": "Valenslimes Day 2026",
         "name": "Glimbo Coupon",
         "price": 60,
         "position": 7
@@ -793,6 +1042,7 @@
         "build": "1.06",
         "event": "LovelyDovey",
         "eventName": null,
+        "edition": "Valenslimes Day 2026",
         "name": "Tiny Cog Twins",
         "price": 175,
         "position": 8
@@ -801,6 +1051,7 @@
         "build": "1.13",
         "event": "EventioG",
         "eventName": "Birthday Ticket",
+        "edition": "Anniversary 2026",
         "name": "Tiny Cog Twins",
         "price": 175,
         "position": 9
@@ -815,6 +1066,7 @@
         "build": "1.09",
         "event": "NowayyyYes",
         "eventName": "Pots o Gold",
+        "edition": "Goldrush 2026",
         "name": "Glimbo VIP Pass",
         "price": 199,
         "position": 10
@@ -829,6 +1081,7 @@
         "build": "1.09",
         "event": "NowayyyYes",
         "eventName": "Pots o Gold",
+        "edition": "Goldrush 2026",
         "name": "Golden Registrant",
         "price": 15,
         "position": 3
@@ -843,6 +1096,7 @@
         "build": "1.09",
         "event": "NowayyyYes",
         "eventName": "Pots o Gold",
+        "edition": "Goldrush 2026",
         "name": "Glass Dice",
         "price": 35,
         "position": 7
@@ -857,6 +1111,7 @@
         "build": "1.09",
         "event": "NowayyyYes",
         "eventName": "Pots o Gold",
+        "edition": "Goldrush 2026",
         "name": "Magnate Exotica",
         "price": 170,
         "position": 11
@@ -865,6 +1120,7 @@
         "build": "1.20c",
         "event": "CropFun",
         "eventName": "Singed Cards",
+        "edition": "Cropfall 2026",
         "name": "Magnate Exotica",
         "price": 170,
         "position": 9
@@ -879,6 +1135,7 @@
         "build": "1.13",
         "event": "EventioG",
         "eventName": "Birthday Ticket",
+        "edition": "Anniversary 2026",
         "name": "Minehead Money",
         "price": 35,
         "position": 7
@@ -893,6 +1150,7 @@
         "build": "1.13",
         "event": "EventioG",
         "eventName": "Birthday Ticket",
+        "edition": "Anniversary 2026",
         "name": "Sushi Stackz",
         "price": 20,
         "position": 3
@@ -907,6 +1165,7 @@
         "build": "1.13",
         "event": "EventioG",
         "eventName": "Birthday Ticket",
+        "edition": "Anniversary 2026",
         "name": "Research Registrant",
         "price": 150,
         "position": 10
@@ -921,6 +1180,7 @@
         "build": "1.13",
         "event": "EventioG",
         "eventName": "Birthday Ticket",
+        "edition": "Anniversary 2026",
         "name": "Monumental Reverence",
         "price": 100,
         "position": 11
@@ -935,6 +1195,7 @@
         "build": "1.19",
         "event": "SummerFunner",
         "eventName": "Buried Treasure",
+        "edition": "Summer Break 2026",
         "name": "Noble Sluggo",
         "price": 90,
         "position": 7
@@ -949,6 +1210,7 @@
         "build": "1.19",
         "event": "SummerFunner",
         "eventName": "Buried Treasure",
+        "edition": "Summer Break 2026",
         "name": "Doggie Sticker",
         "price": 250,
         "position": 10
@@ -963,6 +1225,7 @@
         "build": "1.19",
         "event": "SummerFunner",
         "eventName": "Buried Treasure",
+        "edition": "Summer Break 2026",
         "name": "6 Star Cardifiers",
         "price": 200,
         "position": 11
@@ -977,6 +1240,7 @@
         "build": "1.20c",
         "event": "CropFun",
         "eventName": "Singed Cards",
+        "edition": "Cropfall 2026",
         "name": "Elegant Ribbons",
         "price": 190,
         "position": 8
@@ -991,6 +1255,7 @@
         "build": "1.20c",
         "event": "CropFun",
         "eventName": "Singed Cards",
+        "edition": "Cropfall 2026",
         "name": "Fishmaxxing",
         "price": 275,
         "position": 11
@@ -1005,6 +1270,7 @@
         "build": "1.20c",
         "event": "CropFun",
         "eventName": "Singed Cards",
+        "edition": "Cropfall 2026",
         "name": "Dough Roller",
         "price": 50,
         "position": 2
@@ -1019,6 +1285,7 @@
         "build": "1.20c",
         "event": "CropFun",
         "eventName": "Singed Cards",
+        "edition": "Cropfall 2026",
         "name": "Bejeweled Ladle",
         "price": 250,
         "position": 10
@@ -1033,6 +1300,7 @@
         "build": "1.20c",
         "event": "CropFun",
         "eventName": "Singed Cards",
+        "edition": "Cropfall 2026",
         "name": "Boat Discount",
         "price": 100,
         "position": 6

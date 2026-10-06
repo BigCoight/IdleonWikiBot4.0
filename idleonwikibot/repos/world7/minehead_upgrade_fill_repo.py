@@ -7,11 +7,11 @@ from functools import partial
 from typing import Any
 
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
+from idleonwikibot.facts.world7.minehead_upgrade_fills import MINEHEAD_UPGRADE_FILLS
+from idleonwikibot.facts.world7.table_rules import MINEHEAD_SCREEN_RULES
 from idleonwikibot.models.common.level_curve import fit_level_curve
 from idleonwikibot.models.world7.minehead_upgrade_fill import MineheadUpgradeFill
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
-from idleonwikibot.repos.code_rules import game_rules
 from idleonwikibot.repos.screen_fill import (
     FORMATTING,
     level_list,
@@ -20,7 +20,6 @@ from idleonwikibot.repos.screen_fill import (
     pieces,
 )
 
-FILLS, RULES = "minehead_upgrade_fills", "minehead_screen_rules"
 SECTION = "MineheadUPG"
 #: The game lists a fill picks an entry from by the level (the grid sizes).
 LISTS = "Research"
@@ -50,16 +49,16 @@ class MineheadUpgradeFillRepo(Repository[MineheadUpgradeFill]):
     words are shifted by one: ``words[L]`` is what level ``L`` gives.
     """
 
-    sections = (FACTS, SECTION, LISTS)
+    sections = (SECTION, LISTS)
     category = "Worlds/7"
 
     def build(self) -> None:
-        fills = code_fact(self, FILLS)
-        rules = game_rules(self, RULES)
+        fills = self.fact(MINEHEAD_UPGRADE_FILLS)
+        rules = self.rules(MINEHEAD_SCREEN_RULES)
         if fills is None or rules is None:
             return
         upgrades = self.section(SECTION)
-        for row, expression in fills["dollar"].items():
+        for row, expression in fills.dollar.items():
             number = int(row)
             listed = level_list(expression)
             if listed is not None and listed[2] == number:

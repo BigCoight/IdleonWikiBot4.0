@@ -4,14 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.facts.world3.cog_areas import COG_BOOST_AREAS
 from idleonwikibot.models.world3.construction_cog_boost_area import (
     ConstructionCogBoostArea,
 )
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import code_fact
-
-#: The record the facts pass writes the board's area words under.
-FACT = "cog_boost_areas"
 
 #: An offset is `[dx, dy]`.
 PAIR = 2
@@ -29,13 +26,14 @@ class ConstructionCogBoostAreaRepo(Repository[ConstructionCogBoostArea]):
 
     sections = ("CogMatrices",)
     category = "Worlds/3"
+    facts_optional = True
 
     def build(self) -> None:
-        found = code_fact(self, FACT)
+        found = self.fact(COG_BOOST_AREAS)
         words = {
-            area["entry"]: area["word"]
-            for area in (found["areas"] if found is not None else [])
-            if area["entry"] is not None
+            area.entry: area.word
+            for area in (found.areas if found is not None else [])
+            if area.entry is not None
         }
         for index, offsets in enumerate(self.section("CogMatrices")):
             if not _pairs(offsets):

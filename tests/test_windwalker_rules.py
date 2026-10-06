@@ -13,8 +13,8 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.windwalker_rules import read_windwalker_rules
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.facts.misc.windwalker_rules import read_windwalker_rules
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects import windwalker
 

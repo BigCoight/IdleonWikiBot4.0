@@ -9,7 +9,7 @@
   L) × cost × growth^L``; the Tar Pit's ``RooCost_T``, ``L + cost × growth^L``.
 - **Bonuses** (`PoppyBonusRepo`): the bonuses the Bonuses upgrade grants in
   turn, each with its amount per turn.
-- **Megafish** (`MegaRewardRepo`): what the final reset gives, the last with
+- **Megafish** (`MegaRewardFacts`): what the final reset gives, the last with
   what its `{` is when first given.
 """
 
@@ -21,7 +21,7 @@ from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.cost_formula import check, geometric, number
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
-from idleonwikibot.repos.world7.mega_reward_repo import MegaRewardRepo
+from idleonwikibot.repos.world7.mega_reward_facts import MegaRewardFacts
 from idleonwikibot.repos.world7.poppy_bonus_repo import PoppyBonusRepo
 from idleonwikibot.repos.world7.poppy_upgrade_repo import PoppyUpgradeRepo
 
@@ -111,4 +111,4 @@ class Poppy(Subject):
         return self.upgrade_rows()[POND_UPGRADES:]
 
     def mega_rows(self) -> list[Any]:
-        return [one for one in self.source.repo(MegaRewardRepo).as_list if one.owner == "poppy"]
+        return [one for one in self.source.repo(MegaRewardFacts).as_list if one.owner == "poppy"]

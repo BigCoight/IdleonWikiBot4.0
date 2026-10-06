@@ -13,6 +13,15 @@ export const initSpelunkingChapterRepo = () => {
             "name": "The fear within",
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 5,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "name": new GameText("+{_Base|Spelunking_Efficiency"),
                     "scaling": {
                         "func": "add",
@@ -32,6 +41,15 @@ export const initSpelunkingChapterRepo = () => {
                     ]
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 1000,
+                        "x2": 1000,
+                        "round": ""
+                    },
                     "name": new GameText("+{%_Total|Spelunking_Efficiency"),
                     "scaling": {
                         "func": "decay",
@@ -51,6 +69,15 @@ export const initSpelunkingChapterRepo = () => {
                     ]
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 30,
+                        "x2": 2000,
+                        "round": ""
+                    },
                     "name": new GameText("+{%_Faster|Spelunking_Speed"),
                     "scaling": {
                         "func": "decay",
@@ -81,6 +108,15 @@ export const initSpelunkingChapterRepo = () => {
             "name": "Decay surrounds",
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "add",
+                        "per": 10,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 0,
+                        "x2": 0,
+                        "round": ""
+                    },
                     "name": new GameText("+{_Base|Spelunking_Efficiency"),
                     "scaling": {
                         "func": "add",
@@ -101,6 +137,15 @@ export const initSpelunkingChapterRepo = () => {
                     ]
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 30,
+                        "x2": 500,
+                        "round": ""
+                    },
                     "name": new GameText("+{%_Spelunking|EXP_gain"),
                     "scaling": {
                         "func": "decay",
@@ -121,6 +166,15 @@ export const initSpelunkingChapterRepo = () => {
                     ]
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decayMulti",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 4,
+                        "x2": 1000,
+                        "round": ""
+                    },
                     "name": new GameText("}x_Total|Spelunking_POW"),
                     "scaling": {
                         "func": "decayMulti",
@@ -141,6 +195,15 @@ export const initSpelunkingChapterRepo = () => {
                     ]
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decayMulti",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 4,
+                        "x2": 1000,
+                        "round": ""
+                    },
                     "name": new GameText("}x_Total|Amber_Found"),
                     "scaling": {
                         "func": "decayMulti",
@@ -173,6 +236,15 @@ export const initSpelunkingChapterRepo = () => {
             "name": "This is gospel",
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 25,
+                        "x2": 500,
+                        "round": ""
+                    },
                     "name": new GameText("+{_Max_Stamina|for_All_Players"),
                     "scaling": {
                         "func": "decay",
@@ -192,6 +264,15 @@ export const initSpelunkingChapterRepo = () => {
                     ]
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 50,
+                        "x2": 600,
+                        "round": ""
+                    },
                     "name": new GameText("+{%_Faster|Stamina_Regeneration"),
                     "scaling": {
                         "func": "decay",
@@ -211,6 +292,15 @@ export const initSpelunkingChapterRepo = () => {
                     ]
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 250,
+                        "x2": 1000,
+                        "round": ""
+                    },
                     "name": new GameText("{%_extra|Overstim_Fill_Rate"),
                     "scaling": {
                         "func": "decay",
@@ -241,6 +331,15 @@ export const initSpelunkingChapterRepo = () => {
             "name": "No escape",
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 10,
+                        "x2": 400,
+                        "round": ""
+                    },
                     "name": new GameText("+{%_Max_Stamina|for_All_Players"),
                     "scaling": {
                         "func": "decay",
@@ -261,6 +360,15 @@ export const initSpelunkingChapterRepo = () => {
                     ]
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 50,
+                        "x2": 600,
+                        "round": ""
+                    },
                     "name": new GameText("+{%_Spelunking|EXP_gain"),
                     "scaling": {
                         "func": "decay",
@@ -281,6 +389,15 @@ export const initSpelunkingChapterRepo = () => {
                     ]
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 3,
+                        "x2": 1000,
+                        "round": ""
+                    },
                     "name": new GameText("+{%_chance_to|not_use_up_Elixir"),
                     "scaling": {
                         "func": "decay",
@@ -301,6 +418,15 @@ export const initSpelunkingChapterRepo = () => {
                     ]
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 50,
+                        "x2": 2000,
+                        "round": ""
+                    },
                     "name": new GameText("{%_extra_Chapter|LVs_from_Pages"),
                     "scaling": {
                         "func": "decay",
@@ -333,6 +459,15 @@ export const initSpelunkingChapterRepo = () => {
             "name": "Sunken Plunder",
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 25,
+                        "x2": 1000,
+                        "round": ""
+                    },
                     "name": new GameText("+{%_Grand|Discovery_Chance"),
                     "scaling": {
                         "func": "decay",
@@ -352,6 +487,15 @@ export const initSpelunkingChapterRepo = () => {
                     ]
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 3,
+                        "x2": 3500,
+                        "round": ""
+                    },
                     "name": new GameText("}x_Total|Amber_Found"),
                     "scaling": {
                         "func": "decay",
@@ -371,6 +515,15 @@ export const initSpelunkingChapterRepo = () => {
                     ]
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 3,
+                        "x2": 3500,
+                        "round": ""
+                    },
                     "name": new GameText("}x_Total|Spelunking_POW"),
                     "scaling": {
                         "func": "decay",
@@ -401,6 +554,15 @@ export const initSpelunkingChapterRepo = () => {
             "name": "Kelp Primeval",
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 10,
+                        "x2": 3500,
+                        "round": ""
+                    },
                     "name": new GameText("}x_Total|Spelunking_POW"),
                     "scaling": {
                         "func": "decay",
@@ -420,6 +582,15 @@ export const initSpelunkingChapterRepo = () => {
                     ]
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 10,
+                        "x2": 3500,
+                        "round": ""
+                    },
                     "name": new GameText("}x_Total|Amber_Found"),
                     "scaling": {
                         "func": "decay",
@@ -439,6 +610,15 @@ export const initSpelunkingChapterRepo = () => {
                     ]
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 60,
+                        "x2": 6000,
+                        "round": ""
+                    },
                     "name": new GameText("+{%_Faster|Stamina_Regeneration"),
                     "scaling": {
                         "func": "decay",
@@ -469,6 +649,15 @@ export const initSpelunkingChapterRepo = () => {
             "name": "FILLER",
             "bonuses": [
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 25,
+                        "x2": 1000,
+                        "round": ""
+                    },
                     "name": new GameText("+{%_Filler"),
                     "scaling": {
                         "func": "decay",
@@ -488,6 +677,15 @@ export const initSpelunkingChapterRepo = () => {
                     ]
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 3,
+                        "x2": 3500,
+                        "round": ""
+                    },
                     "name": new GameText("}x_Filler"),
                     "scaling": {
                         "func": "decay",
@@ -507,6 +705,15 @@ export const initSpelunkingChapterRepo = () => {
                     ]
                 },
                 {
+                    "bonusCurve": {
+                        "kind": "decay",
+                        "per": 0,
+                        "base": 0,
+                        "every": 0,
+                        "x1": 3,
+                        "x2": 3500,
+                        "round": ""
+                    },
                     "name": new GameText("}x_Filler"),
                     "scaling": {
                         "func": "decay",

@@ -8,7 +8,7 @@
   with no other bonus; its EXP and the maps whose characters work it.
 - **Fish** (`FishingPoolRepo`): each pool's fish by depth (the pool's slot,
   from 0), the efficiency it needs, its EXP and its attack.
-- **Anvil points** (`AnvilPointCostRepo`): each step's drop, the points it
+- **Anvil points** (`AnvilPointCostFacts`): each step's drop, the points it
   buys and the drops they cost together, with no bubble's reduction.
 - **The forge** (`ForgeOreRepo`, `ForgeOilRepo`): each ore's bar, ores a bar
   and seconds a bar in the first slot; each oil's effect, boost and the
@@ -23,7 +23,7 @@ from typing import Any
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
-from idleonwikibot.repos.world1.anvil_point_cost_repo import AnvilPointCostRepo
+from idleonwikibot.repos.world1.anvil_point_cost_facts import AnvilPointCostFacts
 from idleonwikibot.repos.world1.forge_material_repo import ForgeOilRepo, ForgeOreRepo
 from idleonwikibot.repos.world1.skilling_node_repo import SkillingNodeRepo
 from idleonwikibot.repos.world2.fishing_pool_repo import FishingPoolRepo
@@ -61,7 +61,7 @@ def _fish(source: Source) -> list[dict[str, Any]]:
 def _anvil_points(source: Source) -> list[dict[str, Any]]:
     return [
         {"from": one.bought_from + 1, "to": one.last_point, "item": source.item_name(str(one.item)), "total": one.total}
-        for one in source.repo(AnvilPointCostRepo).as_list
+        for one in source.repo(AnvilPointCostFacts).as_list
     ]
 
 

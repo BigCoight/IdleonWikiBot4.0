@@ -5,7 +5,7 @@ Talents screen shows them: name, the most levels, the bonus per level its
 text's `{` stands for (``curve``), and the game's text, marks and all; its
 ``$`` as the screen fills it (`LegendTalentFillRepo`): ``dollarCurve`` from
 the talent's level, ``dollarReadsSave`` from the player. ``raisedBy`` is the Research Grid square
-that raises a talent's most levels (`ResearchGridFillsRepo.legend_talents`):
+that raises a talent's most levels (`ResearchGridFillsFacts.legend_talents`):
 its label as the Research page writes it (column letter, row counted from the
 bottom: ``L6``), its name and its own most levels. The talent's Max LV rises
 by the square's level (the square's text writes it ``|``), so ``extra``, the
@@ -28,15 +28,13 @@ from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.facts.world7.research_grid_fills import RESEARCH_GRID_FILLS
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world7.legend_talent_fill import LegendTalentFill
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world7.legend_talent_fill_repo import LegendTalentFillRepo
 from idleonwikibot.repos.world7.legend_talent_repo import LegendTalentRepo
 from idleonwikibot.repos.world7.research_grid_bonus_repo import ResearchGridBonusRepo
-from idleonwikibot.repos.world7.research_grid_fills_repo import (
-    ONLY,
-    ResearchGridFillsRepo,
-)
 from idleonwikibot.subjects.research import UNUSED_SQUARE
 
 
@@ -63,7 +61,7 @@ GRID_ANCHOR = "research-grid"
 
 def _raised_by(source: Source) -> dict[int, dict[str, Any]]:
     """Each talent a Research Grid square raises, by the talent's place in the game's list."""
-    grid = source.repo(ResearchGridFillsRepo).by_key.get(ONLY)
+    grid = source.repo(published(RESEARCH_GRID_FILLS)).row()
     if grid is None:
         return {}
     squares = {int(one.square): one for one in source.repo(ResearchGridBonusRepo).as_list}

@@ -1,5 +1,6 @@
 import { DivinityGodModel } from '../model/divinityGodModel';
 import { GameText } from '../model/gameText';
+import { LevelCurveModel } from '../model/levelCurveModel';
 
 export class DivinityGodBase { constructor(public index: number, public data: DivinityGodModel) { } }
 
@@ -8,6 +9,7 @@ export class DivinityGodBase { constructor(public index: number, public data: Di
 export const initDivinityGodRepo = () => {
     return [    
         new DivinityGodBase(0, <DivinityGodModel>{
+            "bonusCurve": undefined,
             "name": new GameText("Snehebatu"),
             "majorBonus": new GameText("+30%_AFK_Gains_for_all_activities!"),
             "passiveBonus": new GameText("+{%_accuracy_and_+{%_defence"),
@@ -22,9 +24,33 @@ export const initDivinityGodRepo = () => {
             "linkY": 18,
             "hueAdjust": 0,
             "bonusIndex": 0,
-            "blessingPerLevel": 2
+            "blessingPerLevel": 2,
+            "grantedMajor": new GameText("+30%_AFK_Gains_for_all_activities!"),
+            "grantedPassive": new GameText("+{%_accuracy_and_+{%_defence"),
+            "grantedPassiveMax": 70,
+            "passiveCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 70,
+                "x2": 60,
+                "round": ""
+            },
+            "blessingCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
+            "blessingCurrency": "Bits",
+            "blessingMaxLevel": 100
         }),
         new DivinityGodBase(1, <DivinityGodModel>{
+            "bonusCurve": undefined,
             "name": new GameText("Arctis"),
             "majorBonus": new GameText("Whenever_you_level_up_a_skill_thats_over_Lv_50,_a_Divinity_Pearl_will_drop_which_gives_+40%_exp_to_any_skill_under_Lv_50!"),
             "passiveBonus": new GameText("+{%_skill_exp"),
@@ -39,9 +65,33 @@ export const initDivinityGodRepo = () => {
             "linkY": 20,
             "hueAdjust": 85,
             "bonusIndex": 2,
-            "blessingPerLevel": 3
+            "blessingPerLevel": 3,
+            "grantedMajor": new GameText("This_character_is_always_active_within_the_Lab_Mainframe._However,_they_will_not_gain_any_Lab_EXP!"),
+            "grantedPassive": new GameText("+{_Talent_LV_for_all_talents_above_Lv_1"),
+            "grantedPassiveMax": 15,
+            "passiveCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 15,
+                "x2": 60,
+                "round": ""
+            },
+            "blessingCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
+            "blessingCurrency": "Treasure",
+            "blessingMaxLevel": 100
         }),
         new DivinityGodBase(2, <DivinityGodModel>{
+            "bonusCurve": undefined,
             "name": new GameText("Nobisect"),
             "majorBonus": new GameText("This_character_is_always_active_within_the_Lab_Mainframe._However,_they_will_not_gain_any_Lab_EXP!"),
             "passiveBonus": new GameText("+{_Talent_LV_for_all_talents_above_Lv_1"),
@@ -56,9 +106,33 @@ export const initDivinityGodRepo = () => {
             "linkY": 16,
             "hueAdjust": -50,
             "bonusIndex": 7,
-            "blessingPerLevel": 50
+            "blessingPerLevel": 50,
+            "grantedMajor": new GameText("All_kills_count_for_2x_more_kills_for_opening_portals_and_accumulating_Deathnote_kills."),
+            "grantedPassive": new GameText("+{%_Total_Damage"),
+            "grantedPassiveMax": 200,
+            "passiveCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 200,
+                "x2": 60,
+                "round": ""
+            },
+            "blessingCurve": {
+                "kind": "add",
+                "per": 50,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
+            "blessingCurrency": "Bits",
+            "blessingMaxLevel": 100
         }),
         new DivinityGodBase(3, <DivinityGodModel>{
+            "bonusCurve": undefined,
             "name": new GameText("Harriep"),
             "majorBonus": new GameText("This_character_produces_3x_more_resources_at_3d_Printer!_Works_with_the_Lab_Bonus,_but_won't_affect_the_displayed_printer_amount."),
             "passiveBonus": new GameText("+{%_coins_gained_for_ALL_characters!"),
@@ -73,9 +147,33 @@ export const initDivinityGodRepo = () => {
             "linkY": 6,
             "hueAdjust": 220,
             "bonusIndex": 3,
-            "blessingPerLevel": 3
+            "blessingPerLevel": 3,
+            "grantedMajor": new GameText("This_character_produces_3x_more_resources_at_3d_Printer!_Works_with_the_Lab_Bonus,_but_won't_affect_the_displayed_printer_amount."),
+            "grantedPassive": new GameText("+{%_coins_gained_for_ALL_characters!"),
+            "grantedPassiveMax": 100,
+            "passiveCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 100,
+                "x2": 60,
+                "round": ""
+            },
+            "blessingCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
+            "blessingCurrency": "Coins",
+            "blessingMaxLevel": 100
         }),
         new DivinityGodBase(4, <DivinityGodModel>{
+            "bonusCurve": undefined,
             "name": new GameText("Goharut"),
             "majorBonus": new GameText("When_claiming_non-candy_AFK_gains,_also_progress_one_of_the_following_by_the_AFK_time!_(Refinery,_3D_Printer,_Cooking,_Mob_Breeding,_Sailing,_or_Gaming)"),
             "passiveBonus": new GameText("+{%_Class_EXP"),
@@ -90,9 +188,33 @@ export const initDivinityGodRepo = () => {
             "linkY": 66,
             "hueAdjust": 160,
             "bonusIndex": 5,
-            "blessingPerLevel": 4
+            "blessingPerLevel": 4,
+            "grantedMajor": new GameText("Being_connected_to_the_Lab_also_counts_as_being_present_at_the_Divinity_Altar,_so_you_get_gains_for_both!"),
+            "grantedPassive": new GameText("+{%_AFK_Gains_for_ALL_characters!"),
+            "grantedPassiveMax": 5,
+            "passiveCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 5,
+                "x2": 60,
+                "round": ""
+            },
+            "blessingCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
+            "blessingCurrency": "Bits",
+            "blessingMaxLevel": 100
         }),
         new DivinityGodBase(5, <DivinityGodModel>{
+            "bonusCurve": undefined,
             "name": new GameText("Omniphau"),
             "majorBonus": new GameText("Being_connected_to_the_Lab_also_counts_as_being_present_at_the_Divinity_Altar,_so_you_get_gains_for_both!"),
             "passiveBonus": new GameText("+{%_AFK_Gains_for_ALL_characters!"),
@@ -107,9 +229,33 @@ export const initDivinityGodRepo = () => {
             "linkY": 4,
             "hueAdjust": 999,
             "bonusIndex": 4,
-            "blessingPerLevel": 4
+            "blessingPerLevel": 4,
+            "grantedMajor": new GameText("When_claiming_non-candy_AFK_gains,_also_progress_one_of_the_following_by_the_AFK_time!_(Refinery,_3D_Printer,_Cooking,_Mob_Breeding,_Sailing,_or_Gaming)"),
+            "grantedPassive": new GameText("+{%_Class_EXP"),
+            "grantedPassiveMax": 100,
+            "passiveCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 100,
+                "x2": 60,
+                "round": ""
+            },
+            "blessingCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
+            "blessingCurrency": "Atoms",
+            "blessingMaxLevel": 100
         }),
         new DivinityGodBase(6, <DivinityGodModel>{
+            "bonusCurve": undefined,
             "name": new GameText("Purrmep"),
             "majorBonus": new GameText("All_characters_produce_2x_more_Divinity,_and_get_2x_more_Divinity_EXP!_@_Only_1_player_can_link_to_Purrmep."),
             "passiveBonus": new GameText("+{%_Boat_Sailing_speed_and_+{%_Gaming_Plant_grow_speed"),
@@ -124,9 +270,33 @@ export const initDivinityGodRepo = () => {
             "linkY": 66,
             "hueAdjust": -100,
             "bonusIndex": 6,
-            "blessingPerLevel": 3
+            "blessingPerLevel": 3,
+            "grantedMajor": new GameText("All_characters_produce_2x_more_Divinity,_and_get_2x_more_Divinity_EXP!_@_Only_1_player_can_link_to_Purrmep."),
+            "grantedPassive": new GameText("+{%_Boat_Sailing_speed_and_+{%_Gaming_Plant_grow_speed"),
+            "grantedPassiveMax": 50,
+            "passiveCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 50,
+                "x2": 60,
+                "round": ""
+            },
+            "blessingCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
+            "blessingCurrency": "Coins",
+            "blessingMaxLevel": 100
         }),
         new DivinityGodBase(7, <DivinityGodModel>{
+            "bonusCurve": undefined,
             "name": new GameText("Flutterbis"),
             "majorBonus": new GameText("All_kills_count_for_2x_more_kills_for_opening_portals_and_accumulating_Deathnote_kills."),
             "passiveBonus": new GameText("+{%_Total_Damage"),
@@ -141,9 +311,33 @@ export const initDivinityGodRepo = () => {
             "linkY": 64,
             "hueAdjust": 40,
             "bonusIndex": 1,
-            "blessingPerLevel": 1
+            "blessingPerLevel": 1,
+            "grantedMajor": new GameText("Whenever_you_level_up_a_skill_thats_over_Lv_50,_a_Divinity_Pearl_will_drop_which_gives_+40%_exp_to_any_skill_under_Lv_50!"),
+            "grantedPassive": new GameText("+{%_skill_exp"),
+            "grantedPassiveMax": 150,
+            "passiveCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 150,
+                "x2": 60,
+                "round": ""
+            },
+            "blessingCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
+            "blessingCurrency": "Atoms",
+            "blessingMaxLevel": 100
         }),
         new DivinityGodBase(8, <DivinityGodModel>{
+            "bonusCurve": undefined,
             "name": new GameText("Kattlekruk"),
             "majorBonus": new GameText("Every_day_you_play,_you_get_+$_LV_for_these_Alchemy_Bubbles:_@_#_@___@_Only_1_player_can_link_here."),
             "passiveBonus": new GameText("+{%_chance_for_2x_Statue_Drops,_for_ALL_characters!"),
@@ -158,9 +352,33 @@ export const initDivinityGodRepo = () => {
             "linkY": 2,
             "hueAdjust": 999,
             "bonusIndex": 8,
-            "blessingPerLevel": 1
+            "blessingPerLevel": 1,
+            "grantedMajor": new GameText("Every_day_you_play,_you_get_+$_LV_for_these_Alchemy_Bubbles:_@_#_@___@_Only_1_player_can_link_here."),
+            "grantedPassive": new GameText("+{%_chance_for_2x_Statue_Drops,_for_ALL_characters!"),
+            "grantedPassiveMax": 10,
+            "passiveCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 10,
+                "x2": 60,
+                "round": ""
+            },
+            "blessingCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
+            "blessingCurrency": "Bits",
+            "blessingMaxLevel": 100
         }),
         new DivinityGodBase(9, <DivinityGodModel>{
+            "bonusCurve": undefined,
             "name": new GameText("Bagur"),
             "majorBonus": new GameText("I_am_not_yet_prepared_to_bestow_upon_you_my_bonus,_give_me_some_time._You_may_link_with_me,_but_nothing_will_come_of_it."),
             "passiveBonus": new GameText("Nothing._Be_patient_mortal."),
@@ -175,7 +393,30 @@ export const initDivinityGodRepo = () => {
             "linkY": 66,
             "hueAdjust": 555,
             "bonusIndex": 9,
-            "blessingPerLevel": 5
+            "blessingPerLevel": 5,
+            "grantedMajor": new GameText("I_am_not_yet_prepared_to_bestow_upon_you_my_bonus,_give_me_some_time._You_may_link_with_me,_but_nothing_will_come_of_it."),
+            "grantedPassive": new GameText("Nothing._Be_patient_mortal."),
+            "grantedPassiveMax": 1,
+            "passiveCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 1,
+                "x2": 60,
+                "round": ""
+            },
+            "blessingCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
+            "blessingCurrency": "Atoms",
+            "blessingMaxLevel": 100
         })    
 ]
 }

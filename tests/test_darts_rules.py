@@ -12,15 +12,15 @@ import math
 from collections.abc import Callable
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.misc.darts_ring_repo import DartsRingRepo
-from idleonwikibot.repos.misc.darts_streak_repo import DartsStreakRepo
-from idleonwikibot.repos.misc.darts_wind_repo import DartsWindRepo
+from idleonwikibot.repos.misc.darts_ring_facts import DartsRingFacts
+from idleonwikibot.repos.misc.darts_streak_facts import DartsStreakFacts
+from idleonwikibot.repos.misc.darts_wind_facts import DartsWindFacts
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.minigames import Minigames
 
 
 def test_the_wind_strengthens_with_scoring_hits(extracted: Callable[[str], Version]) -> None:
-    wind = DartsWindRepo.load(extracted("1.22"))
+    wind = DartsWindFacts.load(extracted("1.22"))
     for hits in (6, 30, 60, 300):
         f = hits / (hits + 40)
         row = wind.require(str(hits))
@@ -32,14 +32,14 @@ def test_the_wind_strengthens_with_scoring_hits(extracted: Callable[[str], Versi
 
 
 def test_the_outer_rings_stop_scoring_after_10_and_26_hits(extracted: Callable[[str], Version]) -> None:
-    rings = DartsRingRepo.load(extracted("1.22")).as_list
+    rings = DartsRingFacts.load(extracted("1.22")).as_list
     assert [one.points for one in rings] == [1, 2, 3, 5]
     # The 26th scoring hit raises the lowest scoring ring past Tan: the page's 25 is wrong.
     assert [one.misses_after_hits for one in rings] == [10, 26, None, None]
 
 
 def test_bullseye_streaks_pay_lives_points_and_the_trophy(extracted: Callable[[str], Version]) -> None:
-    streaks = DartsStreakRepo.load(extracted("1.22")).as_list
+    streaks = DartsStreakFacts.load(extracted("1.22")).as_list
     assert [(one.every, one.lives, one.points, one.items) for one in streaks] == [
         (3, 1, 5, []), (9, 2, 20, ["Trophy24"]),
     ]

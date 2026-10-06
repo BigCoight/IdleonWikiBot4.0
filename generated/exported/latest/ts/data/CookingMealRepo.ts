@@ -1,5 +1,6 @@
 import { CookingMealModel } from '../model/cookingMealModel';
 import { GameText } from '../model/gameText';
+import { LevelCurveModel } from '../model/levelCurveModel';
 
 export class CookingMealBase { constructor(public index: number, public data: CookingMealModel) { } }
 
@@ -8,6 +9,15 @@ export class CookingMealBase { constructor(public index: number, public data: Co
 export const initCookingMealRepo = () => {
     return [    
         new CookingMealBase(0, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Turkey_of_Thank"),
             "cookingReq": 10,
             "bonusQty": 2,
@@ -16,6 +26,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("TotDmg")
         }),
         new CookingMealBase(1, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Egg"),
             "cookingReq": 15,
             "bonusQty": 5,
@@ -24,6 +43,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("Mcook")
         }),
         new CookingMealBase(2, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Salad"),
             "cookingReq": 25,
             "bonusQty": 3,
@@ -32,6 +60,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("Cash")
         }),
         new CookingMealBase(3, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Pie"),
             "cookingReq": 40,
             "bonusQty": 5,
@@ -40,6 +77,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("Rcook")
         }),
         new CookingMealBase(4, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Frenk_Fries"),
             "cookingReq": 60,
             "bonusQty": 5,
@@ -48,6 +94,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("Npet")
         }),
         new CookingMealBase(5, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Spaghetti"),
             "cookingReq": 90,
             "bonusQty": 4,
@@ -56,6 +111,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("BrExp")
         }),
         new CookingMealBase(6, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Corn"),
             "cookingReq": 125,
             "bonusQty": 2,
@@ -64,6 +128,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("Seff")
         }),
         new CookingMealBase(7, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Garlic_Bread"),
             "cookingReq": 175,
             "bonusQty": 4,
@@ -72,6 +145,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("VIP")
         }),
         new CookingMealBase(8, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Garlicles_Bread"),
             "cookingReq": 250,
             "bonusQty": 2,
@@ -80,6 +162,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("Lexp")
         }),
         new CookingMealBase(9, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 9,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Pizza"),
             "cookingReq": 350,
             "bonusQty": 9,
@@ -88,6 +179,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("Npet")
         }),
         new CookingMealBase(10, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Apple"),
             "cookingReq": 500,
             "bonusQty": 5,
@@ -96,6 +196,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("Def")
         }),
         new CookingMealBase(11, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Pancakes"),
             "cookingReq": 700,
             "bonusQty": 2,
@@ -104,6 +213,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("PxLine")
         }),
         new CookingMealBase(12, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 12,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Corndog"),
             "cookingReq": 1000,
             "bonusQty": 12,
@@ -112,6 +230,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("Mcook")
         }),
         new CookingMealBase(13, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Cabbage"),
             "cookingReq": 1400,
             "bonusQty": 5,
@@ -120,6 +247,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("KitchenEff")
         }),
         new CookingMealBase(14, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Potato_P_Pastry"),
             "cookingReq": 2000,
             "bonusQty": 1,
@@ -128,6 +264,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("TimeEgg")
         }),
         new CookingMealBase(15, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Dango"),
             "cookingReq": 3000,
             "bonusQty": 2,
@@ -136,6 +281,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("KitchC")
         }),
         new CookingMealBase(16, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Sourish_Fish"),
             "cookingReq": 4000,
             "bonusQty": 4,
@@ -144,6 +298,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("VIP")
         }),
         new CookingMealBase(17, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Octoplop"),
             "cookingReq": 5000,
             "bonusQty": 2,
@@ -152,6 +315,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("TotDmg")
         }),
         new CookingMealBase(18, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Croissant"),
             "cookingReq": 8000,
             "bonusQty": 1,
@@ -160,6 +332,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("PetDmg")
         }),
         new CookingMealBase(19, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Canopy"),
             "cookingReq": 12500,
             "bonusQty": 10,
@@ -168,6 +349,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("Rcook")
         }),
         new CookingMealBase(20, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Cannoli"),
             "cookingReq": 20000,
             "bonusQty": 1,
@@ -176,6 +366,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("TDpts")
         }),
         new CookingMealBase(21, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Cheese"),
             "cookingReq": 35000,
             "bonusQty": 5,
@@ -184,6 +383,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("CookExp")
         }),
         new CookingMealBase(22, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Sawdust"),
             "cookingReq": 50000,
             "bonusQty": 5,
@@ -192,6 +400,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("Lexp")
         }),
         new CookingMealBase(23, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Eggplant"),
             "cookingReq": 75000,
             "bonusQty": 5,
@@ -200,6 +417,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("Breed")
         }),
         new CookingMealBase(24, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Cheesy_Bread"),
             "cookingReq": 110000,
             "bonusQty": 1,
@@ -208,6 +434,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("TotAcc")
         }),
         new CookingMealBase(25, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wild_Boar"),
             "cookingReq": 200000,
             "bonusQty": 2,
@@ -216,6 +451,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("PxLine")
         }),
         new CookingMealBase(26, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 15,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Donut"),
             "cookingReq": 300000,
             "bonusQty": 15,
@@ -224,6 +468,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("Npet")
         }),
         new CookingMealBase(27, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Riceball"),
             "cookingReq": 500000,
             "bonusQty": 3,
@@ -232,6 +485,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("Seff")
         }),
         new CookingMealBase(28, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Cauliflower"),
             "cookingReq": 750000,
             "bonusQty": 1,
@@ -240,6 +502,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("AtkSpd")
         }),
         new CookingMealBase(29, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Durian_Fruit"),
             "cookingReq": 1000000,
             "bonusQty": 6,
@@ -248,6 +519,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("KitchC")
         }),
         new CookingMealBase(30, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Orange"),
             "cookingReq": 1500000,
             "bonusQty": 3,
@@ -256,6 +536,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("VIP")
         }),
         new CookingMealBase(31, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 7,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Bunt_Cake"),
             "cookingReq": 3000000,
             "bonusQty": 7,
@@ -264,6 +553,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("Cash")
         }),
         new CookingMealBase(32, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 25,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Chocala_Truffle"),
             "cookingReq": 5000000,
             "bonusQty": 25,
@@ -272,6 +570,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("Npet")
         }),
         new CookingMealBase(33, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Leek"),
             "cookingReq": 8000000,
             "bonusQty": 2,
@@ -280,6 +587,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("Sprow")
         }),
         new CookingMealBase(34, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Fortune_Cookie"),
             "cookingReq": 12000000,
             "bonusQty": 4,
@@ -288,6 +604,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("Lib")
         }),
         new CookingMealBase(35, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 7,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Pretzel"),
             "cookingReq": 20000000,
             "bonusQty": 7,
@@ -296,6 +621,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("Lexp")
         }),
         new CookingMealBase(36, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Sea_Urchin"),
             "cookingReq": 30000000,
             "bonusQty": 1,
@@ -304,6 +638,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("Critter")
         }),
         new CookingMealBase(37, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Mashed_Potato"),
             "cookingReq": 40000000,
             "bonusQty": 6,
@@ -312,6 +655,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("CookExp")
         }),
         new CookingMealBase(38, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Mutton"),
             "cookingReq": 90000000,
             "bonusQty": 1,
@@ -320,6 +672,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("Crit")
         }),
         new CookingMealBase(39, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wedding_Cake"),
             "cookingReq": 135000000,
             "bonusQty": 2,
@@ -328,6 +689,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("PetDmg")
         }),
         new CookingMealBase(40, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Eel"),
             "cookingReq": 200000000,
             "bonusQty": 1,
@@ -336,6 +706,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("LinePct")
         }),
         new CookingMealBase(41, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Whipped_Cocoa"),
             "cookingReq": 300000000,
             "bonusQty": 4,
@@ -344,6 +723,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("Seff")
         }),
         new CookingMealBase(42, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Onion"),
             "cookingReq": 500000000,
             "bonusQty": 3,
@@ -352,6 +740,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("TotDmg")
         }),
         new CookingMealBase(43, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 20,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Soda"),
             "cookingReq": 700000000,
             "bonusQty": 20,
@@ -360,6 +757,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("Mcook")
         }),
         new CookingMealBase(44, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 7,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Sushi_Roll"),
             "cookingReq": 900000000,
             "bonusQty": 7,
@@ -368,6 +774,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("VIP")
         }),
         new CookingMealBase(45, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Buncha_Banana"),
             "cookingReq": 1250000000,
             "bonusQty": 4,
@@ -376,6 +791,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("TPpete")
         }),
         new CookingMealBase(46, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Pumpkin"),
             "cookingReq": 1700000000,
             "bonusQty": 2,
@@ -384,6 +808,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("Liquid12")
         }),
         new CookingMealBase(47, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Cotton_Candy"),
             "cookingReq": 4000000000,
             "bonusQty": 2,
@@ -392,6 +825,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("DivExp")
         }),
         new CookingMealBase(48, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Massive_Fig"),
             "cookingReq": 7000000000,
             "bonusQty": 3,
@@ -400,6 +842,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("TotDmg")
         }),
         new CookingMealBase(49, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Chef_Geustloaf"),
             "cookingReq": 10000000000,
             "bonusQty": 4,
@@ -408,6 +859,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("GamingBits")
         }),
         new CookingMealBase(50, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Kiwi_Fruit"),
             "cookingReq": 14000000000,
             "bonusQty": 2,
@@ -416,6 +876,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("Liquid34")
         }),
         new CookingMealBase(51, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Popped_Corn"),
             "cookingReq": 20000000000,
             "bonusQty": 2,
@@ -424,6 +893,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("Sailing")
         }),
         new CookingMealBase(52, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 30,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Double_Cherry"),
             "cookingReq": 32000000000,
             "bonusQty": 30,
@@ -432,6 +910,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("Mcook")
         }),
         new CookingMealBase(53, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 8,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Ratatouey"),
             "cookingReq": 52000000000,
             "bonusQty": 8,
@@ -440,6 +927,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("KitchC")
         }),
         new CookingMealBase(54, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Giant_Tomato"),
             "cookingReq": 90000000000,
             "bonusQty": 5,
@@ -448,6 +944,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("GamingExp")
         }),
         new CookingMealBase(55, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 4,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Wrath_Grapes"),
             "cookingReq": 130000000000,
             "bonusQty": 4,
@@ -456,6 +961,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("DivExp")
         }),
         new CookingMealBase(56, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Sausy_Sausage"),
             "cookingReq": 225000000000,
             "bonusQty": 6,
@@ -464,6 +978,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("GamingBits")
         }),
         new CookingMealBase(57, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Seasoned_Marrow"),
             "cookingReq": 350000000000,
             "bonusQty": 3,
@@ -472,6 +995,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("zFarmExp")
         }),
         new CookingMealBase(58, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Sticky_Bun"),
             "cookingReq": 700000000000,
             "bonusQty": 5,
@@ -480,6 +1012,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("zSumEss")
         }),
         new CookingMealBase(59, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Frazzleberry"),
             "cookingReq": 1000000000000,
             "bonusQty": 2,
@@ -488,6 +1029,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("zSneakExp")
         }),
         new CookingMealBase(60, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("MrLoin_Steak"),
             "cookingReq": 1700000000000,
             "bonusQty": 6,
@@ -496,6 +1046,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("zJade")
         }),
         new CookingMealBase(61, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Large_Pohayoh"),
             "cookingReq": 6000000000000,
             "bonusQty": 2,
@@ -504,6 +1063,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("zSummonExp")
         }),
         new CookingMealBase(62, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Bill_Jack_Pep"),
             "cookingReq": 35000000000000,
             "bonusQty": 5,
@@ -512,6 +1080,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("zCropEvo")
         }),
         new CookingMealBase(63, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 40,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Burned_Mello"),
             "cookingReq": 90000000000000,
             "bonusQty": 40,
@@ -520,6 +1097,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("zMealFarm")
         }),
         new CookingMealBase(64, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Yumi_Peachring"),
             "cookingReq": 800000000000000,
             "bonusQty": 2,
@@ -528,6 +1114,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("zGoldFood")
         }),
         new CookingMealBase(65, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 6,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Plumpcakes"),
             "cookingReq": 6000000000000000,
             "bonusQty": 6,
@@ -536,6 +1131,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("TotDmg")
         }),
         new CookingMealBase(66, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 9,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Nyanborgir"),
             "cookingReq": 5e+16,
             "bonusQty": 9,
@@ -544,6 +1148,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("zCropEvoSumm")
         }),
         new CookingMealBase(67, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.07,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tempura_Shrimp"),
             "cookingReq": 2.5e+43,
             "bonusQty": 0.07,
@@ -552,6 +1165,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("SplkExp")
         }),
         new CookingMealBase(68, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.03,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Woahtermelon"),
             "cookingReq": 5e+48,
             "bonusQty": 0.03,
@@ -560,6 +1182,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("SplkUpg")
         }),
         new CookingMealBase(69, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Cookies"),
             "cookingReq": 8.8888e+53,
             "bonusQty": 0.3,
@@ -568,6 +1199,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("SplkPOW")
         }),
         new CookingMealBase(70, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Singing_Seed"),
             "cookingReq": 1e+59,
             "bonusQty": 0.2,
@@ -576,6 +1216,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("SplkAmb")
         }),
         new CookingMealBase(71, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.01,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Tasty_Treat"),
             "cookingReq": 1e+61,
             "bonusQty": 0.01,
@@ -584,6 +1233,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("PolyRefSpd")
         }),
         new CookingMealBase(72, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.01,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Giga_Chip"),
             "cookingReq": 1e+64,
             "bonusQty": 0.01,
@@ -592,6 +1250,15 @@ export const initCookingMealRepo = () => {
             "bonusKey": new GameText("ResearchXP")
         }),
         new CookingMealBase(73, <CookingMealModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 0.02,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "name": new GameText("Divorce_Cake"),
             "cookingReq": 1e+66,
             "bonusQty": 0.02,

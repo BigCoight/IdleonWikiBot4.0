@@ -1,5 +1,6 @@
 [
   {
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 0,
     "bonusPerLevel": 25,
@@ -8,6 +9,7 @@
     "enhanceMaxLevel": 3
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 1,
     "bonusPerLevel": 1,
@@ -16,6 +18,7 @@
     "enhanceMaxLevel": 4
   },
   {
+    "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 2,
     "bonusPerLevel": 30,
@@ -24,6 +27,7 @@
     "enhanceMaxLevel": 2
   },
   {
+    "bonusCurve": {"kind": "add", "per": 35, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 3,
     "bonusPerLevel": 35,
@@ -32,6 +36,7 @@
     "enhanceMaxLevel": 4
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 4,
     "bonusPerLevel": 1,
@@ -40,6 +45,7 @@
     "enhanceMaxLevel": 4
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 5,
     "bonusPerLevel": 10,
@@ -48,6 +54,7 @@
     "enhanceMaxLevel": 1
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 6,
     "bonusPerLevel": 10,
@@ -56,6 +63,7 @@
     "enhanceMaxLevel": 1
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 7,
     "bonusPerLevel": 10,
@@ -64,6 +72,7 @@
     "enhanceMaxLevel": 1
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 0,
     "index": 8,
     "bonusPerLevel": 10,
@@ -72,6 +81,7 @@
     "enhanceMaxLevel": 1
   },
   {
+    "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 0,
     "bonusPerLevel": 30,
@@ -80,6 +90,7 @@
     "enhanceMaxLevel": 4
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 1,
     "bonusPerLevel": 1,
@@ -88,6 +99,7 @@
     "enhanceMaxLevel": 3
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 2,
     "bonusPerLevel": 10,
@@ -96,6 +108,7 @@
     "enhanceMaxLevel": 2
   },
   {
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 3,
     "bonusPerLevel": 25,
@@ -104,6 +117,7 @@
     "enhanceMaxLevel": 3
   },
   {
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 4,
     "bonusPerLevel": 20,
@@ -112,6 +126,7 @@
     "enhanceMaxLevel": 4
   },
   {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 5,
     "bonusPerLevel": 2,
@@ -120,6 +135,7 @@
     "enhanceMaxLevel": 3
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 6,
     "bonusPerLevel": 10,
@@ -128,6 +144,7 @@
     "enhanceMaxLevel": 1
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 7,
     "bonusPerLevel": 10,
@@ -136,6 +153,7 @@
     "enhanceMaxLevel": 1
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 8,
     "bonusPerLevel": 10,
@@ -144,6 +162,7 @@
     "enhanceMaxLevel": 1
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 9,
     "bonusPerLevel": 10,
@@ -152,6 +171,7 @@
     "enhanceMaxLevel": 1
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 10,
     "bonusPerLevel": 10,
@@ -160,6 +180,7 @@
     "enhanceMaxLevel": 1
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 1,
     "index": 11,
     "bonusPerLevel": 10,
@@ -168,6 +189,7 @@
     "enhanceMaxLevel": 1
   },
   {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 0,
     "bonusPerLevel": 1,
@@ -176,6 +198,7 @@
     "enhanceMaxLevel": 1
   },
   {
+    "bonusCurve": {"kind": "power", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 1,
     "bonusPerLevel": 2,
@@ -184,6 +207,7 @@
     "enhanceMaxLevel": 4
   },
   {
+    "bonusCurve": {"kind": "add", "per": 100, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 2,
     "bonusPerLevel": 100,
@@ -192,6 +216,7 @@
     "enhanceMaxLevel": 2
   },
   {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 3,
     "bonusPerLevel": 6,
@@ -200,6 +225,7 @@
     "enhanceMaxLevel": 4
   },
   {
+    "bonusCurve": {"kind": "add", "per": 75, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 4,
     "bonusPerLevel": 75,
@@ -208,6 +234,7 @@
     "enhanceMaxLevel": 3
   },
   {
+    "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 5,
     "bonusPerLevel": 12,
@@ -216,6 +243,7 @@
     "enhanceMaxLevel": 4
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 6,
     "bonusPerLevel": 10,
@@ -224,6 +252,7 @@
     "enhanceMaxLevel": 1
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 7,
     "bonusPerLevel": 10,
@@ -232,6 +261,7 @@
     "enhanceMaxLevel": 1
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 8,
     "bonusPerLevel": 10,
@@ -240,6 +270,7 @@
     "enhanceMaxLevel": 1
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 9,
     "bonusPerLevel": 10,
@@ -248,6 +279,7 @@
     "enhanceMaxLevel": 1
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 10,
     "bonusPerLevel": 10,
@@ -256,6 +288,7 @@
     "enhanceMaxLevel": 1
   },
   {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
     "group": 2,
     "index": 11,
     "bonusPerLevel": 10,

@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-from idleonwikibot.core.extract.event_minigames import read_event_screen
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.repos.misc.event_minigame_prize_repo import wheel_chances
+from idleonwikibot.facts.misc.event_minigames import read_event_screen
+from idleonwikibot.repos.misc.event_minigame_prize_facts import wheel_chances
 
 SLOT = 'a.engine.getGameAttribute("OptionsListAccount")[{n}]'
 

@@ -3,7 +3,12 @@
     "petId": "mushG",
     "unlockOrder": 1,
     "geneIndex": 0,
-    "shinyBonus": {"index": 16, "description": "+{% Faster Shiny Mob Lv Up Rate", "perLevel": 3},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 16,
+      "description": "+{% Faster Shiny Mob Lv Up Rate",
+      "perLevel": 3
+    },
     "world": 0,
     "displayName": "Green Mushroom"
   },
@@ -11,7 +16,12 @@
     "petId": "Pet0",
     "unlockOrder": 2,
     "geneIndex": 2,
-    "shinyBonus": {"index": 3, "description": "+{ Infinite Star Signs", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 3,
+      "description": "+{ Infinite Star Signs",
+      "perLevel": 2
+    },
     "world": 0,
     "displayName": "Squirrel"
   },
@@ -19,7 +29,12 @@
     "petId": "frogG",
     "unlockOrder": 3,
     "geneIndex": 7,
-    "shinyBonus": {"index": 5, "description": "+{% Total Damage", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 5,
+      "description": "+{% Total Damage",
+      "perLevel": 1
+    },
     "world": 0,
     "displayName": "Frog"
   },
@@ -27,7 +42,12 @@
     "petId": "beanG",
     "unlockOrder": 4,
     "geneIndex": 3,
-    "shinyBonus": {"index": 15, "description": "+{% Faster Refinery Speed", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 15,
+      "description": "+{% Faster Refinery Speed",
+      "perLevel": 2
+    },
     "world": 0,
     "displayName": "Bored Bean"
   },
@@ -35,7 +55,12 @@
     "petId": "mushR",
     "unlockOrder": 5,
     "geneIndex": 0,
-    "shinyBonus": {"index": 20, "description": "+{% Bonuses from All Meals", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 20,
+      "description": "+{% Bonuses from All Meals",
+      "perLevel": 1
+    },
     "world": 0,
     "displayName": "Red Mushroom"
   },
@@ -43,7 +68,12 @@
     "petId": "slimeG",
     "unlockOrder": 6,
     "geneIndex": 12,
-    "shinyBonus": {"index": 0, "description": "+{% Drop Rate", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 0,
+      "description": "+{% Drop Rate",
+      "perLevel": 1
+    },
     "world": 0,
     "displayName": "Slime"
   },
@@ -51,7 +81,12 @@
     "petId": "Pet1",
     "unlockOrder": 8,
     "geneIndex": 9,
-    "shinyBonus": {"index": 3, "description": "+{ Infinite Star Signs", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 3,
+      "description": "+{ Infinite Star Signs",
+      "perLevel": 2
+    },
     "world": 0,
     "displayName": "Mr Pig"
   },
@@ -59,7 +94,12 @@
     "petId": "snakeG",
     "unlockOrder": 9,
     "geneIndex": 20,
-    "shinyBonus": {"index": 4, "description": "+{% Multikill Per Tier", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 4,
+      "description": "+{% Multikill Per Tier",
+      "perLevel": 1
+    },
     "world": 0,
     "displayName": "Baby Boa"
   },
@@ -67,7 +107,12 @@
     "petId": "carrotO",
     "unlockOrder": 11,
     "geneIndex": 6,
-    "shinyBonus": {"index": 22, "description": "+{ Base Efficiency for All Skills", "perLevel": 20},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 22,
+      "description": "+{ Base Efficiency for All Skills",
+      "perLevel": 20
+    },
     "world": 0,
     "displayName": "Carrotman"
   },
@@ -75,7 +120,12 @@
     "petId": "goblinG",
     "unlockOrder": 13,
     "geneIndex": 22,
-    "shinyBonus": {"index": 3, "description": "+{ Infinite Star Signs", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 3,
+      "description": "+{ Infinite Star Signs",
+      "perLevel": 2
+    },
     "world": 0,
     "displayName": "Glublin"
   },
@@ -83,7 +133,12 @@
     "petId": "plank",
     "unlockOrder": 16,
     "geneIndex": 26,
-    "shinyBonus": {"index": 16, "description": "+{% Faster Shiny Mob Lv Up Rate", "perLevel": 3},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 16,
+      "description": "+{% Faster Shiny Mob Lv Up Rate",
+      "perLevel": 3
+    },
     "world": 0,
     "displayName": "Wode Board"
   },
@@ -91,7 +146,12 @@
     "petId": "frogBIG",
     "unlockOrder": 19,
     "geneIndex": 9,
-    "shinyBonus": {"index": 22, "description": "+{ Base Efficiency for All Skills", "perLevel": 20},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 22,
+      "description": "+{ Base Efficiency for All Skills",
+      "perLevel": 20
+    },
     "world": 0,
     "displayName": "Gigafrog"
   },
@@ -99,7 +159,12 @@
     "petId": "Pet2",
     "unlockOrder": 22,
     "geneIndex": 28,
-    "shinyBonus": {"index": 7, "description": "+{ Base AGI", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 7,
+      "description": "+{ Base AGI",
+      "perLevel": 2
+    },
     "world": 0,
     "displayName": "Wild Boar"
   },
@@ -107,7 +172,12 @@
     "petId": "branch",
     "unlockOrder": 28,
     "geneIndex": 22,
-    "shinyBonus": {"index": 23, "description": "+{ Base Critters per Trap", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 23,
+      "description": "+{ Base Critters per Trap",
+      "perLevel": 1
+    },
     "world": 0,
     "displayName": "Walking Stick"
   },
@@ -115,7 +185,12 @@
     "petId": "acorn",
     "unlockOrder": 33,
     "geneIndex": 33,
-    "shinyBonus": {"index": 5, "description": "+{% Total Damage", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 5,
+      "description": "+{% Total Damage",
+      "perLevel": 1
+    },
     "world": 0,
     "displayName": "Nutto"
   },
@@ -123,7 +198,12 @@
     "petId": "poopSmall",
     "unlockOrder": 38,
     "geneIndex": 10,
-    "shinyBonus": {"index": 24, "description": "+{% Farming EXP gain", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 24,
+      "description": "+{% Farming EXP gain",
+      "perLevel": 1
+    },
     "world": 0,
     "displayName": "Poop"
   },
@@ -131,7 +211,12 @@
     "petId": "ratB",
     "unlockOrder": 44,
     "geneIndex": 16,
-    "shinyBonus": {"index": 4, "description": "+{% Multikill Per Tier", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 4,
+      "description": "+{% Multikill Per Tier",
+      "perLevel": 1
+    },
     "world": 0,
     "displayName": "Rat"
   },
@@ -139,7 +224,12 @@
     "petId": "jarSand",
     "unlockOrder": 7,
     "geneIndex": 21,
-    "shinyBonus": {"index": 1, "description": "+{% Class EXP", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 1,
+      "description": "+{% Class EXP",
+      "perLevel": 1
+    },
     "world": 1,
     "displayName": "Sandy Pot"
   },
@@ -147,7 +237,12 @@
     "petId": "mimicA",
     "unlockOrder": 10,
     "geneIndex": 1,
-    "shinyBonus": {"index": 10, "description": "+{ Tab 1 Talent Pts", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 10,
+      "description": "+{ Tab 1 Talent Pts",
+      "perLevel": 2
+    },
     "world": 1,
     "displayName": "Mimic"
   },
@@ -155,7 +250,12 @@
     "petId": "crabcake",
     "unlockOrder": 12,
     "geneIndex": 3,
-    "shinyBonus": {"index": 2, "description": "+{% Skill EXP", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 2,
+      "description": "+{% Skill EXP",
+      "perLevel": 2
+    },
     "world": 1,
     "displayName": "Crabcake"
   },
@@ -163,7 +263,12 @@
     "petId": "coconut",
     "unlockOrder": 14,
     "geneIndex": 2,
-    "shinyBonus": {"index": 11, "description": "+{ Tab 2 Talent Pts", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 11,
+      "description": "+{ Tab 2 Talent Pts",
+      "perLevel": 2
+    },
     "world": 1,
     "displayName": "Mafioso"
   },
@@ -171,7 +276,12 @@
     "petId": "Pet3",
     "unlockOrder": 15,
     "geneIndex": 15,
-    "shinyBonus": {"index": 19, "description": "+{% Line Width in Lab", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 19,
+      "description": "+{% Line Width in Lab",
+      "perLevel": 1
+    },
     "world": 1,
     "displayName": "Mallay"
   },
@@ -179,7 +289,12 @@
     "petId": "sandcastle",
     "unlockOrder": 17,
     "geneIndex": 19,
-    "shinyBonus": {"index": 6, "description": "+{ Base STR", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 6,
+      "description": "+{ Base STR",
+      "perLevel": 2
+    },
     "world": 1,
     "displayName": "Sand Castle"
   },
@@ -187,7 +302,12 @@
     "petId": "pincermin",
     "unlockOrder": 18,
     "geneIndex": 0,
-    "shinyBonus": {"index": 5, "description": "+{% Total Damage", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 5,
+      "description": "+{% Total Damage",
+      "perLevel": 1
+    },
     "world": 1,
     "displayName": "Pincermin"
   },
@@ -195,7 +315,12 @@
     "petId": "potato",
     "unlockOrder": 19,
     "geneIndex": 9,
-    "shinyBonus": {"index": 22, "description": "+{ Base Efficiency for All Skills", "perLevel": 20},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 22,
+      "description": "+{ Base Efficiency for All Skills",
+      "perLevel": 20
+    },
     "world": 1,
     "displayName": "Mashed Potato"
   },
@@ -203,7 +328,12 @@
     "petId": "steak",
     "unlockOrder": 20,
     "geneIndex": 13,
-    "shinyBonus": {"index": 21, "description": "+{% Higher Artifact Find Chance", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 21,
+      "description": "+{% Higher Artifact Find Chance",
+      "perLevel": 2
+    },
     "world": 1,
     "displayName": "Tyson"
   },
@@ -211,7 +341,12 @@
     "petId": "Pet4",
     "unlockOrder": 24,
     "geneIndex": 18,
-    "shinyBonus": {"index": 15, "description": "+{% Faster Refinery Speed", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 15,
+      "description": "+{% Faster Refinery Speed",
+      "perLevel": 2
+    },
     "world": 1,
     "displayName": "Whale"
   },
@@ -219,7 +354,12 @@
     "petId": "moonman",
     "unlockOrder": 26,
     "geneIndex": 6,
-    "shinyBonus": {"index": 8, "description": "+{ Base WIS", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 8,
+      "description": "+{ Base WIS",
+      "perLevel": 2
+    },
     "world": 1,
     "displayName": "Moonmoon"
   },
@@ -227,7 +367,12 @@
     "petId": "sandgiant",
     "unlockOrder": 30,
     "geneIndex": 11,
-    "shinyBonus": {"index": 22, "description": "+{ Base Efficiency for All Skills", "perLevel": 20},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 22,
+      "description": "+{ Base Efficiency for All Skills",
+      "perLevel": 20
+    },
     "world": 1,
     "displayName": "Sand Giant"
   },
@@ -235,7 +380,12 @@
     "petId": "snailZ",
     "unlockOrder": 35,
     "geneIndex": 16,
-    "shinyBonus": {"index": 13, "description": "+{ Tab 4 Talent Pts", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 13,
+      "description": "+{ Tab 4 Talent Pts",
+      "perLevel": 2
+    },
     "world": 1,
     "displayName": "Snelbie"
   },
@@ -243,7 +393,12 @@
     "petId": "shovelR",
     "unlockOrder": 46,
     "geneIndex": 24,
-    "shinyBonus": {"index": 24, "description": "+{% Farming EXP gain", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 24,
+      "description": "+{% Farming EXP gain",
+      "perLevel": 1
+    },
     "world": 1,
     "displayName": "Dig Doug"
   },
@@ -251,7 +406,12 @@
     "petId": "steakR",
     "unlockOrder": 53,
     "geneIndex": 25,
-    "shinyBonus": {"index": 9, "description": "+{ Base LUK", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 9,
+      "description": "+{ Base LUK",
+      "perLevel": 2
+    },
     "world": 1,
     "displayName": "Beefie"
   },
@@ -259,7 +419,12 @@
     "petId": "potatoB",
     "unlockOrder": 60,
     "geneIndex": 16,
-    "shinyBonus": {"index": 16, "description": "+{% Faster Shiny Mob Lv Up Rate", "perLevel": 3},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 16,
+      "description": "+{% Faster Shiny Mob Lv Up Rate",
+      "perLevel": 3
+    },
     "world": 1,
     "displayName": "Crescent Spud"
   },
@@ -267,7 +432,12 @@
     "petId": "Pet5",
     "unlockOrder": 62,
     "geneIndex": 23,
-    "shinyBonus": {"index": 25, "description": "+{% Summoning EXP gain", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 25,
+      "description": "+{% Summoning EXP gain",
+      "perLevel": 1
+    },
     "world": 1,
     "displayName": "Chippy"
   },
@@ -275,7 +445,12 @@
     "petId": "sheep",
     "unlockOrder": 21,
     "geneIndex": 8,
-    "shinyBonus": {"index": 20, "description": "+{% Bonuses from All Meals", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 20,
+      "description": "+{% Bonuses from All Meals",
+      "perLevel": 1
+    },
     "world": 2,
     "displayName": "Sheepie"
   },
@@ -283,7 +458,12 @@
     "petId": "flake",
     "unlockOrder": 23,
     "geneIndex": 30,
-    "shinyBonus": {"index": 12, "description": "+{ Tab 3 Talent Pts", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 12,
+      "description": "+{ Tab 3 Talent Pts",
+      "perLevel": 2
+    },
     "world": 2,
     "displayName": "Frost Flake"
   },
@@ -291,7 +471,12 @@
     "petId": "stache",
     "unlockOrder": 25,
     "geneIndex": 23,
-    "shinyBonus": {"index": 3, "description": "+{ Infinite Star Signs", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 3,
+      "description": "+{ Infinite Star Signs",
+      "perLevel": 2
+    },
     "world": 2,
     "displayName": "Sir Stache"
   },
@@ -299,7 +484,12 @@
     "petId": "skele",
     "unlockOrder": 27,
     "geneIndex": 15,
-    "shinyBonus": {"index": 0, "description": "+{% Drop Rate", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 0,
+      "description": "+{% Drop Rate",
+      "perLevel": 1
+    },
     "world": 2,
     "displayName": "Xylobone"
   },
@@ -307,7 +497,12 @@
     "petId": "Pet6",
     "unlockOrder": 29,
     "geneIndex": 14,
-    "shinyBonus": {"index": 9, "description": "+{ Base LUK", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 9,
+      "description": "+{ Base LUK",
+      "perLevel": 2
+    },
     "world": 2,
     "displayName": "Bunny"
   },
@@ -315,7 +510,12 @@
     "petId": "bloque",
     "unlockOrder": 31,
     "geneIndex": 17,
-    "shinyBonus": {"index": 4, "description": "+{% Multikill Per Tier", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 4,
+      "description": "+{% Multikill Per Tier",
+      "perLevel": 1
+    },
     "world": 2,
     "displayName": "Bloque"
   },
@@ -323,7 +523,12 @@
     "petId": "mamoth",
     "unlockOrder": 32,
     "geneIndex": 21,
-    "shinyBonus": {"index": 21, "description": "+{% Higher Artifact Find Chance", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 21,
+      "description": "+{% Higher Artifact Find Chance",
+      "perLevel": 2
+    },
     "world": 2,
     "displayName": "Mamooth"
   },
@@ -331,7 +536,12 @@
     "petId": "snowball",
     "unlockOrder": 34,
     "geneIndex": 19,
-    "shinyBonus": {"index": 1, "description": "+{% Class EXP", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 1,
+      "description": "+{% Class EXP",
+      "perLevel": 1
+    },
     "world": 2,
     "displayName": "Snowman"
   },
@@ -339,7 +549,12 @@
     "petId": "penguin",
     "unlockOrder": 36,
     "geneIndex": 13,
-    "shinyBonus": {"index": 3, "description": "+{ Infinite Star Signs", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 3,
+      "description": "+{ Infinite Star Signs",
+      "perLevel": 2
+    },
     "world": 2,
     "displayName": "Penguin"
   },
@@ -347,7 +562,12 @@
     "petId": "thermostat",
     "unlockOrder": 37,
     "geneIndex": 8,
-    "shinyBonus": {"index": 2, "description": "+{% Skill EXP", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 2,
+      "description": "+{% Skill EXP",
+      "perLevel": 2
+    },
     "world": 2,
     "displayName": "Thermister"
   },
@@ -355,7 +575,12 @@
     "petId": "glass",
     "unlockOrder": 39,
     "geneIndex": 7,
-    "shinyBonus": {"index": 16, "description": "+{% Faster Shiny Mob Lv Up Rate", "perLevel": 3},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 16,
+      "description": "+{% Faster Shiny Mob Lv Up Rate",
+      "perLevel": 3
+    },
     "world": 2,
     "displayName": "Quenchie"
   },
@@ -363,7 +588,12 @@
     "petId": "snakeB",
     "unlockOrder": 40,
     "geneIndex": 23,
-    "shinyBonus": {"index": 14, "description": "+{ Star Talent Pts", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 14,
+      "description": "+{ Star Talent Pts",
+      "perLevel": 2
+    },
     "world": 2,
     "displayName": "Cryosnake"
   },
@@ -371,7 +601,12 @@
     "petId": "Pet7",
     "unlockOrder": 43,
     "geneIndex": 25,
-    "shinyBonus": {"index": 6, "description": "+{ Base STR", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 6,
+      "description": "+{ Base STR",
+      "perLevel": 2
+    },
     "world": 2,
     "displayName": "Mechanical Mouse"
   },
@@ -379,7 +614,12 @@
     "petId": "speaker",
     "unlockOrder": 51,
     "geneIndex": 27,
-    "shinyBonus": {"index": 3, "description": "+{ Infinite Star Signs", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 3,
+      "description": "+{ Infinite Star Signs",
+      "perLevel": 2
+    },
     "world": 2,
     "displayName": "Bop Box"
   },
@@ -387,7 +627,12 @@
     "petId": "eye",
     "unlockOrder": 54,
     "geneIndex": 24,
-    "shinyBonus": {"index": 24, "description": "+{% Farming EXP gain", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 24,
+      "description": "+{% Farming EXP gain",
+      "perLevel": 1
+    },
     "world": 2,
     "displayName": "Neyeptune"
   },
@@ -395,7 +640,12 @@
     "petId": "ram",
     "unlockOrder": 58,
     "geneIndex": 9,
-    "shinyBonus": {"index": 4, "description": "+{% Multikill Per Tier", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 4,
+      "description": "+{% Multikill Per Tier",
+      "perLevel": 1
+    },
     "world": 2,
     "displayName": "Dedotated Ram"
   },
@@ -403,7 +653,12 @@
     "petId": "skele2",
     "unlockOrder": 61,
     "geneIndex": 20,
-    "shinyBonus": {"index": 24, "description": "+{% Farming EXP gain", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 24,
+      "description": "+{% Farming EXP gain",
+      "perLevel": 1
+    },
     "world": 2,
     "displayName": "Bloodbone"
   },
@@ -411,7 +666,12 @@
     "petId": "Pet8",
     "unlockOrder": 64,
     "geneIndex": 27,
-    "shinyBonus": {"index": 5, "description": "+{% Total Damage", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 5,
+      "description": "+{% Total Damage",
+      "perLevel": 1
+    },
     "world": 2,
     "displayName": "Panda"
   },
@@ -419,7 +679,12 @@
     "petId": "mushP",
     "unlockOrder": 38,
     "geneIndex": 10,
-    "shinyBonus": {"index": 24, "description": "+{% Farming EXP gain", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 24,
+      "description": "+{% Farming EXP gain",
+      "perLevel": 1
+    },
     "world": 3,
     "displayName": "Purp Mushroom"
   },
@@ -427,7 +692,12 @@
     "petId": "w4a2",
     "unlockOrder": 41,
     "geneIndex": 11,
-    "shinyBonus": {"index": 17, "description": "+{% Sail Captain EXP Gain", "perLevel": 3},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 17,
+      "description": "+{% Sail Captain EXP Gain",
+      "perLevel": 3
+    },
     "world": 3,
     "displayName": "TV"
   },
@@ -435,7 +705,12 @@
     "petId": "w4a3",
     "unlockOrder": 42,
     "geneIndex": 14,
-    "shinyBonus": {"index": 25, "description": "+{% Summoning EXP gain", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 25,
+      "description": "+{% Summoning EXP gain",
+      "perLevel": 1
+    },
     "world": 3,
     "displayName": "Donut"
   },
@@ -443,7 +718,12 @@
     "petId": "demonP",
     "unlockOrder": 45,
     "geneIndex": 31,
-    "shinyBonus": {"index": 15, "description": "+{% Faster Refinery Speed", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 15,
+      "description": "+{% Faster Refinery Speed",
+      "perLevel": 2
+    },
     "world": 3,
     "displayName": "Demon Genie"
   },
@@ -451,7 +731,12 @@
     "petId": "w4b1",
     "unlockOrder": 47,
     "geneIndex": 33,
-    "shinyBonus": {"index": 7, "description": "+{ Base AGI", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 7,
+      "description": "+{ Base AGI",
+      "perLevel": 2
+    },
     "world": 3,
     "displayName": "Flying Worm"
   },
@@ -459,7 +744,12 @@
     "petId": "Pet9",
     "unlockOrder": 48,
     "geneIndex": 32,
-    "shinyBonus": {"index": 18, "description": "+{% Lower Minimum Travel Time for Sailing", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 18,
+      "description": "+{% Lower Minimum Travel Time for Sailing",
+      "perLevel": 1
+    },
     "world": 3,
     "displayName": "Dog"
   },
@@ -467,7 +757,12 @@
     "petId": "w4b2",
     "unlockOrder": 49,
     "geneIndex": 29,
-    "shinyBonus": {"index": 21, "description": "+{% Higher Artifact Find Chance", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 21,
+      "description": "+{% Higher Artifact Find Chance",
+      "perLevel": 2
+    },
     "world": 3,
     "displayName": "Soda Can"
   },
@@ -475,7 +770,12 @@
     "petId": "w4b3",
     "unlockOrder": 50,
     "geneIndex": 14,
-    "shinyBonus": {"index": 5, "description": "+{% Total Damage", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 5,
+      "description": "+{% Total Damage",
+      "perLevel": 1
+    },
     "world": 3,
     "displayName": "Gelatinous Cuboid"
   },
@@ -483,7 +783,12 @@
     "petId": "w4b4",
     "unlockOrder": 52,
     "geneIndex": 31,
-    "shinyBonus": {"index": 0, "description": "+{% Drop Rate", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 0,
+      "description": "+{% Drop Rate",
+      "perLevel": 1
+    },
     "world": 3,
     "displayName": "Choccie"
   },
@@ -491,7 +796,12 @@
     "petId": "w4b5",
     "unlockOrder": 55,
     "geneIndex": 10,
-    "shinyBonus": {"index": 1, "description": "+{% Class EXP", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 1,
+      "description": "+{% Class EXP",
+      "perLevel": 1
+    },
     "world": 3,
     "displayName": "Biggole Wurm"
   },
@@ -499,7 +809,12 @@
     "petId": "Pet10",
     "unlockOrder": 56,
     "geneIndex": 33,
-    "shinyBonus": {"index": 6, "description": "+{ Base STR", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 6,
+      "description": "+{ Base STR",
+      "perLevel": 2
+    },
     "world": 3,
     "displayName": "Cool Bird"
   },
@@ -507,7 +822,12 @@
     "petId": "w4c1",
     "unlockOrder": 57,
     "geneIndex": 6,
-    "shinyBonus": {"index": 2, "description": "+{% Skill EXP", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 2,
+      "description": "+{% Skill EXP",
+      "perLevel": 2
+    },
     "world": 3,
     "displayName": "Clammie"
   },
@@ -515,7 +835,12 @@
     "petId": "w4c2",
     "unlockOrder": 59,
     "geneIndex": 12,
-    "shinyBonus": {"index": 23, "description": "+{ Base Critters per Trap", "perLevel": 1},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 23,
+      "description": "+{ Base Critters per Trap",
+      "perLevel": 1
+    },
     "world": 3,
     "displayName": "Octodar"
   },
@@ -523,7 +848,12 @@
     "petId": "w4c3",
     "unlockOrder": 63,
     "geneIndex": 25,
-    "shinyBonus": {"index": 7, "description": "+{ Base AGI", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 7,
+      "description": "+{ Base AGI",
+      "perLevel": 2
+    },
     "world": 3,
     "displayName": "Flombeige"
   },
@@ -531,7 +861,12 @@
     "petId": "w4c4",
     "unlockOrder": 65,
     "geneIndex": 33,
-    "shinyBonus": {"index": 8, "description": "+{ Base WIS", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 8,
+      "description": "+{ Base WIS",
+      "perLevel": 2
+    },
     "world": 3,
     "displayName": "Stilted Seeker"
   },
@@ -539,7 +874,12 @@
     "petId": "Pet11",
     "unlockOrder": 66,
     "geneIndex": 32,
-    "shinyBonus": {"index": 9, "description": "+{ Base LUK", "perLevel": 2},
+    "shinyBonus": {
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "index": 9,
+      "description": "+{ Base LUK",
+      "perLevel": 2
+    },
     "world": 3,
     "displayName": "Hedgehog"
   }

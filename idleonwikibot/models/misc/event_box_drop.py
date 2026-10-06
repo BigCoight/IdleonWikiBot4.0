@@ -41,7 +41,7 @@ class EventToken(Model):
 class EventBoxDrop(Model):
     """The event box monsters drop, as one build's kill handler rolls it.
 
-    Read off the code (``core.extract.event_box_drop``). One row per build,
+    Read off the code (``facts.misc.event_box_drop``). One row per build,
     keyed ``drop``. The box is :attr:`item`: a literal up to 1.09, and from
     1.09a the build's ``Event_BoxDrop`` name, which :attr:`item_from` records.
     The chance per kill is 1 in :attr:`one_in`; where the bound has the shape

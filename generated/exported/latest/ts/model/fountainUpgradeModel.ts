@@ -1,6 +1,8 @@
 import { GameText } from './gameText';
+import { LevelCurveModel } from './levelCurveModel';
 
 export interface FountainUpgradeModel {
+    bonusCurve?: LevelCurveModel,
     group: number,
     index: number,
     canMarbleize?: boolean,

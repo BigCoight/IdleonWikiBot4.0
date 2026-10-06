@@ -24,20 +24,25 @@ It is for the narrow case: **a constant the game ships nowhere else.**
 
 from __future__ import annotations
 
+import json
 import time
 from collections.abc import Callable, Iterator, Mapping
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
+from pydantic import BaseModel, ValidationError
 from tree_sitter import Node, Tree
 
 from idleonwikibot.core.extract.locate import Definition, find_definitions
 
+#: The section the records are written to, beside the game's own sections.
+FACTS_SECTION = "_customblocks"
+
 #: One fact's record: named fields, ready to be written as JSON.
 Record = Mapping[str, Any]
 
-#: Reads one fact out of the block it lives in.
+#: Reads one fact out of the code it lives in.
 Reader = Callable[[Node, bytes], Record]
 
 
@@ -46,20 +51,106 @@ class FactNotFound(ValueError):
 
 
 @dataclass(frozen=True, slots=True)
-class Fact:
-    """One named record read out of one ``_customBlock_`` function."""
+class Block:
+    """One ``_customBlock_`` function: the reader is handed its body.
 
-    #: What the record is filed under, and what a repository asks for.
+    Most facts are a constant inside one dispatch function, and naming it keeps
+    the search to that function.
+    """
+
+    #: The function, without the ``_customBlock_`` prefix.
     name: str
-    #: The function it lives in, without the ``_customBlock_`` prefix.
-    #: **None reads the whole file.** Most facts are a constant inside one
-    #: dispatch function and naming it keeps the search small, but a value the
-    #: game keeps on an actor rather than in its logic is in no such function,
-    #: and refusing to look outside them would make it unreadable.
-    block: str | None
+
+
+@dataclass(frozen=True, slots=True)
+class Branch:
+    """One branch of a ``_customBlock_`` dispatch function: the reader is handed
+    the expression it returns for ``key``, as
+    :func:`core.extract.code_literals.branch_value` finds it."""
+
+    block: str
+    key: str
+
+
+@dataclass(frozen=True, slots=True)
+class WholeFile:
+    """The whole bundle: the reader is handed the tree's root.
+
+    For a value the game keeps on an actor or a scene rather than in a dispatch
+    function. **Every such reader starts from ten million nodes**, so a query it
+    shares with others goes through :func:`remembered`.
+    """
+
+
+#: Where a fact is read from.
+type Where = Block | Branch | WholeFile
+
+#: The whole bundle, for ``at=``.
+WHOLE_FILE = WholeFile()
+
+
+@dataclass(frozen=True, slots=True)
+class OneRow:
+    """Publish a fact as a repository of one row, with no class to write.
+
+    The fact's ``gives`` model is the row. The repository is named for the model,
+    ``<Model>Facts``, unless ``name`` says otherwise.
+    """
+
+    #: The row's key.
+    key: str
+    #: Where the export files it, e.g. ``"Worlds/3"``.
+    category: str
+    name: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class Fact[M: BaseModel]:
+    """One named record read out of the game's code.
+
+    Declared once, in a module of :mod:`facts`, and found there by
+    :func:`facts.registry.all_facts`: nothing lists it by hand.
+    """
+
+    #: What the record is filed under in ``_customblocks.json``.
+    name: str
     #: What it is, in one line, for the extraction report.
     about: str
+    #: Where the reader is pointed.
+    at: Where
     read: Reader
+    #: The record's model. The extract stage refuses a record that does not
+    #: validate against it, and a repository reads the fact as one. A
+    #: ``RootModel`` where the record is a mapping keyed by data rather than
+    #: by field names.
+    gives: type[M]
+    #: Set to publish the fact as a repository of its own.
+    publish: OneRow | None = field(default=None)
+
+    def validate(self, record: Record) -> M:
+        """The record as its model.
+
+        Raises:
+            FactNotFound: If the record does not fit the model, naming both.
+        """
+        try:
+            return self.gives.model_validate(record)
+        except ValidationError as error:
+            raise FactNotFound(
+                f"the record does not fit {self.gives.__name__}: {error}"
+            ) from error
+
+
+def as_record(model: BaseModel) -> Any:
+    """``model`` as the plain record it was read from: the keys it was given,
+    spelled as the export spells them, and nothing it was not given.
+
+    For a repository that hands a record, or part of one, to an exported model
+    that validates the same keys. Passing the record model itself would be
+    refused: pydantic validates a model field from a dict, not from an instance
+    of another model.
+    """
+    return model.model_dump(by_alias=True, exclude_unset=True)
 
 
 #: What readers have worked out so far in the facts pass running, or ``None``
@@ -117,7 +208,7 @@ def block_body(
 def read_facts(
     tree: Tree,
     source: bytes,
-    facts: tuple[Fact, ...],
+    facts: tuple[Fact[Any], ...],
     seconds: dict[str, float] | None = None,
 ) -> tuple[dict[str, Record], dict[str, str]]:
     """Read every fact, keeping what failed apart from what did not.
@@ -135,24 +226,42 @@ def read_facts(
     definitions: list[Definition] | None = None
     with remembering():
         for fact in facts:
-            if fact.block is None:
-                body = tree.root_node
-            else:
-                if definitions is None:
-                    definitions = find_definitions(tree)
-                found = block_body(tree, source, fact.block, definitions)
-                if found is None:
-                    refused[fact.name] = f"_customBlock_{fact.block} is not in this build"
-                    continue
-                body = found
             started = time.monotonic()
             try:
-                records[fact.name] = fact.read(body, source)
+                if not isinstance(fact.at, WholeFile) and definitions is None:
+                    definitions = find_definitions(tree)
+                record = fact.read(_pointed(tree, source, fact.at, definitions), source)
+                # Validated as it is written: JSON makes a key a string and a
+                # tuple a list, and a repository reads the written form.
+                fact.validate(json.loads(json.dumps(record, ensure_ascii=False)))
+                records[fact.name] = record
             except FactNotFound as error:
                 refused[fact.name] = str(error)
             if seconds is not None:
                 seconds[fact.name] = time.monotonic() - started
     return records, refused
+
+
+def _pointed(
+    tree: Tree, source: bytes, at: Where, definitions: list[Definition] | None
+) -> Node:
+    """The node a reader is handed for ``at``.
+
+    Raises:
+        FactNotFound: If the block, or the branch, is not in this build.
+    """
+    if isinstance(at, WholeFile):
+        return tree.root_node
+    name = at.name if isinstance(at, Block) else at.block
+    body = block_body(tree, source, name, definitions)
+    if body is None:
+        raise FactNotFound(f"_customBlock_{name} is not in this build")
+    if isinstance(at, Block):
+        return body
+    # Imported here: code_literals reads facts through this module's types.
+    from idleonwikibot.core.extract.code_literals import branch_value
+
+    return branch_value(body, source, at.key)
 
 
 def walk(node: Node) -> list[Node]:

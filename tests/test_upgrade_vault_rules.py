@@ -13,8 +13,8 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.upgrade_vault_rules import read_vault_rules
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.facts.misc.upgrade_vault_rules import read_vault_rules
 from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.upgrade_vault import UpgradeVault

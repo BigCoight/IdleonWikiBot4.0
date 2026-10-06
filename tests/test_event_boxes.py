@@ -6,9 +6,9 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from idleonwikibot.core.extract.event_boxes import read_event_boxes
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.repos.misc.event_box_repo import EventBoxRepo
+from idleonwikibot.facts.misc.event_boxes import read_event_boxes
+from idleonwikibot.repos.misc.event_box_facts import EventBoxFacts
 from idleonwikibot.repos.version import Version
 
 OPENED = 'a.engine.getGameAttribute("OptionsListAccount")[25]'
@@ -73,7 +73,7 @@ def test_every_edition_box_counts_in_slot_25_before_its_roll(
         "1.22": "Quest109",
     }
     for label, box in editions.items():
-        rows = [row for row in EventBoxRepo.load(extracted(label)).as_list if row.box == box]
+        rows = [row for row in EventBoxFacts.load(extracted(label)).as_list if row.box == box]
         assert rows, (label, box)
         assert {(row.counter.slot, row.counter.before_roll) for row in rows if row.counter} == {
             (25, True)

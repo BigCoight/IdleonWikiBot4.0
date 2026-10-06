@@ -1,7 +1,9 @@
 import { AccountSettingModel } from './accountSettingModel';
 import { AccountTestModel } from './accountTestModel';
 import { BoxCounterModel } from './boxCounterModel';
+import { BoxRarePrizeModel } from './boxRarePrizeModel';
 import { RollRangeModel } from './rollRangeModel';
+import { SpawnedStatModel } from './spawnedStatModel';
 
 export interface EventBoxOutcomeModel {
     index: number,
@@ -13,6 +15,7 @@ export interface EventBoxOutcomeModel {
     itemComputed?: string,
     monster?: string,
     spawns?: boolean,
+    spawnCount?: number,
     quantity?: number,
     quantityLow?: number,
     quantityHigh?: number,
@@ -27,5 +30,7 @@ export interface EventBoxOutcomeModel {
     box: string,
     trigger: string,
     opensWith: string,
-    counter?: BoxCounterModel
+    counter?: BoxCounterModel,
+    rare?: BoxRarePrizeModel,
+    spawned?: Record<string, SpawnedStatModel>
 }

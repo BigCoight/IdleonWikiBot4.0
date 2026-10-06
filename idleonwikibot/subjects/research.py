@@ -6,7 +6,7 @@
   the Research level it arrives at.
 - **Shapes** (`ResearchShapeRepo`): name, the game's text, and the bonus its
   marks stand for (`{` the bonus, `}` 1 plus the bonus in hundredths).
-- **The Grid** (`ResearchGridBonusRepo`, `ResearchGridFillsRepo`): the grid's
+- **The Grid** (`ResearchGridBonusRepo`, `ResearchGridFillsFacts`): the grid's
   width and rows, and every named square by its number (column
   ``square % width``, row ``square // width``), its max
   level, its value per level, its text with the game's marks (see
@@ -26,18 +26,16 @@ from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Board, LevelBox, Subject, Table
+from idleonwikibot.facts.world7.research_grid_fills import RESEARCH_GRID_FILLS
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world7.research_grid_bonus import ResearchGridBonus
 from idleonwikibot.models.world7.research_grid_fills import ResearchGridFills
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world5.occurrence_repo import OccurrenceRepo
 from idleonwikibot.repos.world7.legend_talent_repo import LegendTalentRepo
 from idleonwikibot.repos.world7.research_grid_bonus_repo import ResearchGridBonusRepo
-from idleonwikibot.repos.world7.research_grid_fills_repo import (
-    ONLY,
-    ResearchGridFillsRepo,
-)
 from idleonwikibot.repos.world7.research_lens_fill_repo import ResearchLensFillRepo
 from idleonwikibot.repos.world7.research_magnifier_repo import ResearchMagnifierRepo
 from idleonwikibot.repos.world7.research_posty_note_repo import ResearchPostyNoteRepo
@@ -81,7 +79,7 @@ def grid_text(square: ResearchGridBonus, fills: ResearchGridFills) -> str:
 def grid(source: Source) -> dict[str, Any]:
     """The grid's shape and every named square, with its filled text and what it
     leaves out. Empty on a build extracted before the grid's fills were read."""
-    found = source.repo(ResearchGridFillsRepo).by_key.get(ONLY)
+    found = source.repo(published(RESEARCH_GRID_FILLS)).row()
     if found is None:
         return {}
     talents = source.repo(LegendTalentRepo).as_list

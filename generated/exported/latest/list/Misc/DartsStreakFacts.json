@@ -1,0 +1,14 @@
+[
+  {
+    "every": 3,
+    "lives": 1,
+    "points": 5,
+    "items": []
+  },
+  {
+    "every": 9,
+    "lives": 2,
+    "points": 20,
+    "items": ["Trophy24"]
+  }
+]

@@ -1,5 +1,6 @@
 import { FountainUpgradeModel } from '../model/fountainUpgradeModel';
 import { GameText } from '../model/gameText';
+import { LevelCurveModel } from '../model/levelCurveModel';
 
 export class FountainUpgradeBase { constructor(public index: number, public data: FountainUpgradeModel) { } }
 
@@ -8,6 +9,15 @@ export class FountainUpgradeBase { constructor(public index: number, public data
 export const initFountainUpgradeRepo = () => {
     return [    
         new FountainUpgradeBase(0, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 0,
             "canMarbleize": true,
@@ -21,6 +31,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Unlock_Yellow_Water._Tap_the_Change_Water_button_to_toggle_which_water_the_Fountain_is_using._Also,_}x_Currency_Value")
         }),
         new FountainUpgradeBase(1, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 1,
             "canMarbleize": true,
@@ -34,6 +53,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("All_currencies_are_worth_+{%_more._@_Currencies_are_ALL_money_types_here_at_the_Fountain,_from_coins_to_dollars_and_more!")
         }),
         new FountainUpgradeBase(2, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 2,
             "canMarbleize": true,
@@ -47,6 +75,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Increases_the_value_of_Bronze_Coins._@_All_bronze_coins_you_find_have_a_base_value_of_$_@___@_Your_total_Currency_multi:_@_^_@_(Affects_value_of_all_Fountain_money)")
         }),
         new FountainUpgradeBase(3, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 3,
             "canMarbleize": true,
@@ -60,6 +97,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("You_can_now_find_Silver_Coins._@_All_silver_coins_you_find_have_a_base_value_of_$")
         }),
         new FountainUpgradeBase(4, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 4,
             "canMarbleize": true,
@@ -73,6 +119,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("You_can_now_find_Golden_Coins._@_All_golden_coins_you_find_have_a_base_value_of_$")
         }),
         new FountainUpgradeBase(5, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 5,
             "canMarbleize": true,
@@ -86,6 +141,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Silver_coins_are_worth_}x_more.")
         }),
         new FountainUpgradeBase(6, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 6,
             "canMarbleize": true,
@@ -99,6 +163,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Golden_coins_are_worth_}x_more.")
         }),
         new FountainUpgradeBase(7, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 7,
             "canMarbleize": true,
@@ -112,6 +185,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Dollar_Bills_are_worth_}x_more.")
         }),
         new FountainUpgradeBase(8, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 8,
             "canMarbleize": false,
@@ -125,6 +207,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Currency_generated_while_at_maximum_capacity_aren't_wasted,_and_instead_auto_collected_at_$%_of_their_value.")
         }),
         new FountainUpgradeBase(9, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 9,
             "canMarbleize": true,
@@ -138,6 +229,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Every_time_the_fountain_fills_up,_it_creates_a_new_coin._@_This_will_happen_in_$_@___@_From_empty,_it_takes:_@_#_to_fill")
         }),
         new FountainUpgradeBase(10, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 10,
             "canMarbleize": false,
@@ -151,6 +251,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Coins_can_appear_in_$_different_areas_on_the_ground._@_This_means_your_current_max_coin_capacity_is_#_coins")
         }),
         new FountainUpgradeBase(11, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 11,
             "canMarbleize": false,
@@ -164,6 +273,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Each_area_can_stack_up_to_$_coins,_this_upgrade_increases_it_by_+{._@_This_means_your_current_max_coin_capacity_is_#_coins")
         }),
         new FountainUpgradeBase(12, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 12,
             "canMarbleize": true,
@@ -177,6 +295,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("The_fountain_fills_up_$x_faster_while_you_are_actively_standing_in_this_cavern_specifically._@_")
         }),
         new FountainUpgradeBase(13, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 13,
             "canMarbleize": true,
@@ -190,6 +317,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("All_Bravery_Monument_bonuses_are_}x_larger.")
         }),
         new FountainUpgradeBase(14, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 14,
             "canMarbleize": true,
@@ -203,6 +339,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Cosmo_the_Villager_gains_}x_more_EXP_than_normal.")
         }),
         new FountainUpgradeBase(15, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 15,
             "canMarbleize": true,
@@ -216,6 +361,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Your_1st_bucket_at_The_Well_cavern_is_golden._Golden_buckets_have_}x_fill_rate.")
         }),
         new FountainUpgradeBase(16, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 16,
             "canMarbleize": true,
@@ -229,6 +383,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Boosts_Class_EXP_gain_by_}x")
         }),
         new FountainUpgradeBase(17, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 17,
             "canMarbleize": true,
@@ -242,6 +405,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("All_Sailing_Chests_you_open_contain_}x_more_Treasure_to_upgrade_your_Boats_with!")
         }),
         new FountainUpgradeBase(18, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 18,
             "canMarbleize": true,
@@ -255,6 +427,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Permanently_boost_Feather_Generation_rate_at_Orion_the_Horned_Owl_by_}x")
         }),
         new FountainUpgradeBase(19, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 0,
             "index": 19,
             "canMarbleize": true,
@@ -268,6 +449,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Bronze,_silver,_and_gold_coins_are_worth_+{%_more_per_POW_10_Mythril_you_have,_over_at_The_Well_cavern._@_Total_Bonus:$x")
         }),
         new FountainUpgradeBase(20, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 0,
             "canMarbleize": true,
@@ -281,6 +471,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Unlock_Green_Water._Also,_}x_Currency_Value.")
         }),
         new FountainUpgradeBase(21, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 20,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 1,
             "canMarbleize": true,
@@ -294,6 +493,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("All_currencies_are_worth_+{%_more.")
         }),
         new FountainUpgradeBase(22, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 2,
             "canMarbleize": true,
@@ -307,6 +515,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("You_can_now_find_Dollar_Bills._@_All_dollar_bills_you_find_have_a_base_value_of_$")
         }),
         new FountainUpgradeBase(23, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 3,
             "canMarbleize": true,
@@ -320,6 +537,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("You_can_now_find_Credit_Bills._@_All_credit_bills_you_find_have_a_base_value_of_$")
         }),
         new FountainUpgradeBase(24, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 4,
             "canMarbleize": true,
@@ -333,6 +559,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("You_can_now_find_Treasury_Bills._@_All_treasury_bills_you_find_have_a_base_value_of_$")
         }),
         new FountainUpgradeBase(25, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 5,
             "canMarbleize": true,
@@ -346,6 +581,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Credit_bills_are_worth_}x_more.")
         }),
         new FountainUpgradeBase(26, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 6,
             "canMarbleize": true,
@@ -359,6 +603,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Treasury_bills_are_worth_}x_more.")
         }),
         new FountainUpgradeBase(27, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 7,
             "canMarbleize": true,
@@ -372,6 +625,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Moolah_Stacks_are_worth_}x_more.")
         }),
         new FountainUpgradeBase(28, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 8,
             "canMarbleize": false,
@@ -385,6 +647,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("There's_a_1_in_$_chance_for_a_currency_stack_to_become_'royal'_when_the_fountain_fills._@_All_coins_in_a_royal_stack_are_worth_more.")
         }),
         new FountainUpgradeBase(29, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 9,
             "canMarbleize": true,
@@ -398,6 +669,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Royal_stacks_are_worth_$x_more,_to_be_specific.")
         }),
         new FountainUpgradeBase(30, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 10,
             "canMarbleize": false,
@@ -411,6 +691,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Adds_a_new_fountain_bar,_which_when_filled_creates_$_marble._@_Spend_these_on_upgrades_to_multiply_their_bonuses_via_Marbleization.")
         }),
         new FountainUpgradeBase(31, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 11,
             "canMarbleize": true,
@@ -424,6 +713,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("You_can_now_click_and_HOLD_on_a_currency_at_the_top_of_the_screen_to_DESIRE_it,_making_them_worth_}x_more_when_collected.")
         }),
         new FountainUpgradeBase(32, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 10,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 12,
             "canMarbleize": true,
@@ -437,6 +735,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("You_can_now_click_a_currency_at_the_top_to_IGNORE_it,_so_it's_never_created._Click_again_to_undo_this_at_any_time._@_Also,_+{%_all_currency")
         }),
         new FountainUpgradeBase(33, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 13,
             "canMarbleize": true,
@@ -450,6 +757,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("All_Justice_Monument_bonuses_are_}x_larger.")
         }),
         new FountainUpgradeBase(34, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 14,
             "canMarbleize": true,
@@ -463,6 +779,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Boost_the_Study_Rate_for_Bolaia_the_Villager_by_}x")
         }),
         new FountainUpgradeBase(35, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 15,
             "canMarbleize": true,
@@ -476,6 +801,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("All_your_Harp_Strings_gain_}x_more_exp_than_normal")
         }),
         new FountainUpgradeBase(36, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 16,
             "canMarbleize": true,
@@ -489,6 +823,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Boosts_Damage_for_all_characters_by_}x")
         }),
         new FountainUpgradeBase(37, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 17,
             "canMarbleize": true,
@@ -502,6 +845,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("All_Summoning_Essence_generation_is_}x_greater_than_before")
         }),
         new FountainUpgradeBase(38, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 18,
             "canMarbleize": true,
@@ -515,6 +867,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Permanently_boost_Fish_Generation_rate_at_Poppy_the_Kangaroo_Mouse_by_}x")
         }),
         new FountainUpgradeBase(39, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 1,
             "index": 19,
             "canMarbleize": true,
@@ -528,6 +889,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Dollar,_Credit,_and_Treasury_bills_are_worth_+{%_more_per_POW_10_Sharp_Notes_you_have,_over_at_The_Harp_cavern._@_Total_Bonus:$x")
         }),
         new FountainUpgradeBase(40, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 0,
             "canMarbleize": true,
@@ -541,6 +911,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Unlock_Red_Water..._well,_it_will_in_the_future._Also,_}x_Currency_Value,_at_least_THAT'S_here_in_the_present!")
         }),
         new FountainUpgradeBase(41, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 30,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 1,
             "canMarbleize": true,
@@ -554,6 +933,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("All_currencies_are_worth_+{%_more.")
         }),
         new FountainUpgradeBase(42, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 2,
             "canMarbleize": true,
@@ -567,6 +955,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("You_can_now_find_Moolah_Stacks._@_All_moolah_stacks_you_find_have_a_base_value_of_$,_but_only_get_鉢(Total_Currency_Multi)_which_is:_@_^")
         }),
         new FountainUpgradeBase(43, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 3,
             "canMarbleize": true,
@@ -580,6 +977,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("You_can_now_find_Shilling_Stacks._@_All_shilling_stacks_you_find_have_a_base_value_of_$,_but_only_get_鉢(Total_Currency_Multi)_which_is:_@_^")
         }),
         new FountainUpgradeBase(44, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 4,
             "canMarbleize": true,
@@ -593,6 +999,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("You_can_now_find_Greane_Stacks._@_All_greane_stacks_you_find_have_a_base_value_of_$,_but_only_get_鉢(Total_Currency_Multi)_which_is:_@_^")
         }),
         new FountainUpgradeBase(45, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 5,
             "canMarbleize": true,
@@ -606,6 +1021,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Shilling_Stacks_are_worth_}x_more.")
         }),
         new FountainUpgradeBase(46, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 6,
             "canMarbleize": true,
@@ -619,6 +1043,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Greane_Stacks_are_worth_}x_more.")
         }),
         new FountainUpgradeBase(47, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 7,
             "canMarbleize": true,
@@ -632,6 +1065,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Oldmoney_Stacks_are_worth_}x_more.")
         }),
         new FountainUpgradeBase(48, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 8,
             "canMarbleize": true,
@@ -645,6 +1087,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("All_currencies_collected_have_a_1_in_$_of_being_LUCKY,_multiplying_the_value_of_that_currency_type_forever!_@_Each_additional_one_is_4x_rarer")
         }),
         new FountainUpgradeBase(49, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 9,
             "canMarbleize": true,
@@ -658,6 +1109,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Boosts_bonus_of_each_LUCKY_coin_to_+$%._@_Also,_you_can_see_how_many_LUCKY_coins_of_each_type_you_have_from_the_number_of_dots_above_them.")
         }),
         new FountainUpgradeBase(50, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 10,
             "canMarbleize": true,
@@ -671,6 +1131,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Boost_Rubber_Ducky_chance_and_LUCKY_coin_chance_by_+{%")
         }),
         new FountainUpgradeBase(51, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 11,
             "canMarbleize": true,
@@ -684,6 +1153,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Your_Rubber_Duckies_each_boost_the_value_of_all_coins_you_find_by_}x._@_Total_Ducky_Bonus:_$x")
         }),
         new FountainUpgradeBase(52, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 12,
             "canMarbleize": true,
@@ -697,6 +1175,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Adds_a_new_fountain_bar,_which_when_filled_has_a_1_in_$_chance_of_giving_+1_Rubber_Ducky_stack.")
         }),
         new FountainUpgradeBase(53, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 13,
             "canMarbleize": true,
@@ -710,6 +1197,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("All_Wisdom_Monument_bonuses_are_}x_larger.")
         }),
         new FountainUpgradeBase(54, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 14,
             "canMarbleize": true,
@@ -723,6 +1219,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Minau_the_Villager's_upgrades_all_are_}x_cheaper_than_before")
         }),
         new FountainUpgradeBase(55, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 15,
             "canMarbleize": true,
@@ -736,6 +1241,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Your_Enchant_chance_over_at_The_Jar_cavern_is_}x_larger_than_before")
         }),
         new FountainUpgradeBase(56, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 16,
             "canMarbleize": true,
@@ -749,6 +1263,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Boosts_Research_EXP_gain_by_}x")
         }),
         new FountainUpgradeBase(57, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 17,
             "canMarbleize": true,
@@ -762,6 +1285,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Boosts_Cooking_Mastery_EXP_gain_by_}x._Note_that_Cooking_Mastery_is_unlocked_at_Rift_61.")
         }),
         new FountainUpgradeBase(58, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 2,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 18,
             "canMarbleize": true,
@@ -775,6 +1307,15 @@ export const initFountainUpgradeRepo = () => {
             "description": new GameText("Permanently_boost_Meat_Slice_Production_rate_at_Bubba_the_Seal_by_}x")
         }),
         new FountainUpgradeBase(59, <FountainUpgradeModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 1,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": ""
+            },
             "group": 2,
             "index": 19,
             "canMarbleize": true,

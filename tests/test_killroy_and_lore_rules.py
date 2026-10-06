@@ -14,14 +14,14 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
-from idleonwikibot.core.extract.killroy_room_rules import read_killroy_room
-from idleonwikibot.core.extract.killroy_shop_rules import read_killroy_shop
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.lore_page_read import read_lore_page_read
 from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.facts.misc.killroy_room_rules import read_killroy_room
+from idleonwikibot.facts.misc.killroy_shop_rules import read_killroy_shop
+from idleonwikibot.facts.world7.spelunking.lore_page_read import read_lore_page_read
 from idleonwikibot.models.enums.bonus_reading import BonusReading
-from idleonwikibot.repos.misc.killroy_room_upgrade_repo import KillroyRoomUpgradeRepo
+from idleonwikibot.repos.misc.killroy_room_upgrade_facts import KillroyRoomUpgradeFacts
 from idleonwikibot.repos.misc.killroy_skull_shop_repo import KillroySkullShopRepo
 from idleonwikibot.repos.rule_text import readable
 from idleonwikibot.repos.version import Version
@@ -258,7 +258,7 @@ def test_build_122_skull_shop_tiers_and_rewards(extracted: Callable[[str], Versi
 
 
 def test_build_122_room_upgrades(extracted: Callable[[str], Version]) -> None:
-    rows = KillroyRoomUpgradeRepo.load(extracted("1.22")).as_list
+    rows = KillroyRoomUpgradeFacts.load(extracted("1.22")).as_list
     assert [(one.slot, one.runs_to_unlock, one.kind) for one in rows] == [
         (106, 0, "value"),
         (107, 2, "chance"),

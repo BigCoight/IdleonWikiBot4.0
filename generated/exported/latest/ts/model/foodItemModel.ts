@@ -9,5 +9,6 @@ export interface FoodItemModel {
     Type: string,
     kind?: string,
     craftCategory?: string,
-    description: string
+    description: string,
+    key?: string
 }

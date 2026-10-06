@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.facts.rules import RuleRefused
+from idleonwikibot.facts.world7.table_rules import GIANT_MOB
 from idleonwikibot.models.misc.giant_monster_chance import GiantMonsterChance
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS
-from idleonwikibot.repos.code_rules import RuleRefused, game_rules
 from idleonwikibot.repos.world3.worship_prayer_repo import WorshipPrayerRepo
 
-FACT, RULE = "giant_mob_rule", "GiantMob"
+RULE = "GiantMob"
 
 #: The prayer that lets giants spawn, Tachion of the Titans, by its row.
 TITANS = 5
@@ -34,14 +34,12 @@ class GiantMonsterChanceRepo(Repository[GiantMonsterChance]):
     tests the prayer's bonus first. The table binds that bonus to the prayer's
     own base quantity, its value at level 1 (`WorshipPrayerRepo`).
     """
-
-    sections = (FACTS,)
     category = "Misc"
 
     prayers: WorshipPrayerRepo
 
     def build(self) -> None:
-        rules = game_rules(self, FACT)
+        rules = self.rules(GIANT_MOB)
         if rules is None:
             return
         listed = self.prayers.as_list
@@ -54,6 +52,6 @@ class GiantMonsterChanceRepo(Repository[GiantMonsterChance]):
             try:
                 chance = rules[RULE].run(bindings=bindings)
             except RuleRefused as error:
-                self.version.problem(f"{FACT}: {error}")
+                self.version.problem(f"{GIANT_MOB.name}: {error}")
                 return
             self.add(str(spawned), GiantMonsterChance(spawned=spawned, chance=chance))

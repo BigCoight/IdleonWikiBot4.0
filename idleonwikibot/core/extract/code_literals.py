@@ -27,6 +27,7 @@ from __future__ import annotations
 
 from bisect import bisect_right
 from collections.abc import Callable
+from functools import cache
 from typing import Any
 
 from tree_sitter import Node, Query, QueryCursor
@@ -73,10 +74,23 @@ def literal(node: Node, source: bytes) -> Literal:
     raise FactNotFound(f"`{text_of(node, source)[:80]}` is not a literal")
 
 
+@cache
+def _compiled(pattern: str) -> Query:
+    return Query(JAVASCRIPT, pattern)
+
+
 def query(root: Node, pattern: str) -> dict[str, list[Node]]:
-    """Every capture of a tree-sitter query under ``root``, by capture name."""
-    found: dict[str, list[Node]] = QueryCursor(Query(JAVASCRIPT, pattern)).captures(root)
-    return found
+    """Every capture of a tree-sitter query under ``root``, by capture name.
+
+    Run once per pattern and node while a facts pass is :func:`remembering`:
+    one query over the whole bundle takes seconds, and the whole-file readers
+    ask many of the same ones.
+    """
+    found: dict[str, list[Node]] = remembered(
+        ("query", pattern, root.type, root.start_byte, root.end_byte),
+        lambda: QueryCursor(_compiled(pattern)).captures(root),
+    )
+    return {name: list(nodes) for name, nodes in found.items()}
 
 
 def matches(root: Node, pattern: str) -> list[dict[str, Node]]:
@@ -84,14 +98,19 @@ def matches(root: Node, pattern: str) -> list[dict[str, Node]]:
 
     Per match rather than per capture name: the capture lists of a pattern
     whose matches nest are each in document order, and zipping them pairs one
-    match's first capture with another's second.
+    match's first capture with another's second. Shared within a pass as
+    :func:`query` is.
     """
-    found = QueryCursor(Query(JAVASCRIPT, pattern)).matches(root)
-    return [
-        {name: nodes[0] for name, nodes in captures.items() if nodes}
-        for _pattern, captures in found
-        if captures
-    ]
+
+    def run() -> list[dict[str, Node]]:
+        return [
+            {name: nodes[0] for name, nodes in captures.items() if nodes}
+            for _pattern, captures in QueryCursor(_compiled(pattern)).matches(root)
+            if captures
+        ]
+
+    found = remembered(("matches", pattern, root.type, root.start_byte, root.end_byte), run)
+    return [dict(one) for one in found]
 
 
 def strings_equal_to(root: Node, value: str) -> list[Node]:
