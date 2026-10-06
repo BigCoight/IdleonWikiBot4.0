@@ -20,7 +20,7 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import jelly_operator
 from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
-from idleonwikibot.facts.world7.jelly_screen import JELLY_SCREEN, read_jelly_screen
+from idleonwikibot.facts.world7.jelly_screen import JELLY_SCREEN
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world7.jelly_cell_repo import SHAPES, JellyCellRepo
 from idleonwikibot.repos.world7.jelly_obstruction_repo import NAMES, JellyObstructionRepo
@@ -84,10 +84,10 @@ def test_a_boss_hp_list_of_another_length_is_refused() -> None:
 def screen_code(names: str = "Amoeba Plasmid Ribosome") -> bytes:
     fever = '.split(" ")[0|c.asNumber(a.engine.getGameAttribute("Research")[7][13])]'
     parts = [
-        f'this._DT1=""+"{names}".split(" ")[0|this._DN1],1e6>{JO}("MainAtkCD",this._DN1,0)',
+        f'this._DT1=""+"{names}".split(" ")[0|this._DN1],1e6>{JO}("MainAtkCD",this._DN1,0)?x=1:x=2',
         f'this._DT2=""+("_,Boosts_by_"+{JO}("OrganelleSPD",0,99)+"x,Takes_Aggro").split(",")[0|this._DN1]',
         'this._DT1=""+"+10%_All_DMG +15%_All_SPD".split(" ")[0|this._DN1],this._DT1="PASSIVE;"+this._DT1',
-        f'this._DT1=""+"COLD RASH"{fever}',
+        f'this._DT1=""+"COLD RASH"{fever},e.drawString(this._DT1,915,239)',
         f'this._DT1=""+"{{1.01x_DMG|every_second 2.00x_DMG"{fever},this._DL2=this._DT1.split("|")',
     ]
     return ("function g(){" + ";".join(parts) + "}").encode()
@@ -95,7 +95,7 @@ def screen_code(names: str = "Amoeba Plasmid Ribosome") -> bytes:
 
 def test_the_screen_lists_are_read() -> None:
     source = screen_code()
-    record = read_jelly_screen(parse(source).root_node, source)
+    record = JELLY_SCREEN.read(parse(source).root_node, source)
     assert record["cell_names"] == ["Amoeba", "Plasmid", "Ribosome"]
     assert record["cell_specials"] == ["_", "Boosts_by_{x", "Takes_Aggro"]
     assert record["cell_passives"] == ["+10%_All_DMG", "+15%_All_SPD"]
@@ -107,7 +107,7 @@ def test_specials_out_of_step_with_the_names_are_refused() -> None:
     # A special list one short would give every later cell the next one's.
     source = screen_code("Amoeba Plasmid Ribosome Organelle")
     with pytest.raises(FactNotFound):
-        read_jelly_screen(parse(source).root_node, source)
+        JELLY_SCREEN.read(parse(source).root_node, source)
 
 
 BuildVersion = Callable[[dict[str, Any]], Version]

@@ -82,8 +82,9 @@ def holes_in(node: Canon) -> list[str]:
 def matches(p: Canon, t: Canon) -> list[Binding]:
     """Every distinct way ``p`` matches ``t`` at ``t`` itself."""
     root = p
-    if p.kind in {"block", "seq"} and p.kind == t.kind:
-        # A pattern of several statements matches a run of them.
+    if p.kind in {"block", "seq"} and t.kind in {"block", "seq"}:
+        # A pattern of several statements matches a run of them, in a block or
+        # a comma sequence alike: both run in the order written.
         bindings = _list([_rest(p), *p.children, _rest(p)], list(t.children), {})
     else:
         bindings = _match(root, t, {})
