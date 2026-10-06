@@ -160,7 +160,7 @@ class Research(Subject):
                 "|": col.per_level(field="one_per_level"),
                 "$": col.per_level(field="dollar"),
             }),
-            col.list_of("", "explain", col.plain(small=True)),
+            col.list_of(None, "explain", col.plain(small=True)),
             col.amount(field="maxLevel", before="'''Max LV:''' ", small=True),
         ],
     )

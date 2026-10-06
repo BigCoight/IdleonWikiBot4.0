@@ -39,7 +39,7 @@ class Beanstalk(Subject):
             col.number("#", "position", id="place", align="center"),
             col.item("Food", "food"),
             col.text("Effect", "effect", marks=AMOUNT, fill={
-                AMOUNT: col.list_of("", "bonus_range", col.amount(), sep=Field("range_join")),
+                AMOUNT: col.list_of(None, "bonus_range", col.amount(), sep=Field("range_join")),
             }),
         ],
     )

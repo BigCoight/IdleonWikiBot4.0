@@ -73,9 +73,14 @@ def base_fills(field: str) -> dict[str, Part | str]:
 
 
 class Chance(Part):
-    """A probability from 0 to 1, as ``{{Chancedisplay}}`` draws it. A chance of 0 draws a dash."""
+    """A probability from 0 to 1, as ``{{Chancedisplay}}`` draws it.
+
+    A chance of 0 draws a dash (``{{Chancedisplay|0}}`` writes ``1 in INF``);
+    ``zero`` is what it draws instead (``0%``).
+    """
 
     kind = "chance"
+    options = ("zero",)
 
 
 class Text(Part):
@@ -83,7 +88,6 @@ class Text(Part):
 
     Options:
         fill: A mark to the part that fills it: ``{"{": PerLevel(field="per")}``.
-        under: Parts drawn on lines of their own below the text, each where it has a value.
         costs: A ``Costs`` part drawn straight after the text (a row's cost lines).
         without_totals: Leave out the lines reporting the player's running total.
         screen: The screen that writes the text, whose glyphs are drawn.
@@ -93,7 +97,7 @@ class Text(Part):
     """
 
     kind = "text"
-    options = ("fill", "under", "costs", "without_totals", "screen", "marks", "bold_fills", "autolink")
+    options = ("fill", "costs", "without_totals", "screen", "marks", "bold_fills", "autolink")
 
 
 class Picture(Part):
@@ -114,7 +118,7 @@ class Picture(Part):
     kind = "picture"
     options = ("size", "link", "name", "sep", "name_link", "params")
 
-    def __init__(self, head: str = "", file: str | Callable[[Any], str] = "", **kw: Any) -> None:
+    def __init__(self, head: str | None = None, file: str | Callable[[Any], str] = "", **kw: Any) -> None:
         if not file:
             raise TypeError("a picture needs file=, the rule naming its file")
         super().__init__(head, None, **kw)
@@ -274,7 +278,7 @@ class List(Part):
     options = ("each", "sep")
     nested_rows = ("each",)
 
-    def __init__(self, head: str, field: str, each: Part | type[Part], *, sep: str | Field = "<br>",
+    def __init__(self, head: str | None, field: str, each: Part | type[Part], *, sep: str | Field = "<br>",
                  **kw: Any) -> None:
         each = each() if isinstance(each, type) else each
         super().__init__(head, field, each=each, sep=sep, **kw)
@@ -284,7 +288,7 @@ class List(Part):
         entries = self.value(row) if self.value is not None else read(row, self.field or "")
         published = []
         for entry in entries or []:
-            if self.each.field is None and not list(self.each.parts()):
+            if not reads_fields(self.each):
                 published.append(self.each.prepare(entry))
                 continue
             record: dict[str, Any] = {}
@@ -295,6 +299,22 @@ class List(Part):
         self.publish_fields(read, row, into, ("sep",))
 
 
+def reads_fields(part: Part) -> bool:
+    """Whether a part, or one inside it, reads a field: an entry it draws is then a record."""
+    return part.field is not None or any(reads_fields(one) for one in part.parts())
+
+
+class Choose(Part):
+    """A value drawn by the kind its row names: ``by`` a ``Field``, ``kinds`` each kind by name.
+
+    For a table laid out across its rows (a row of chances, a row of costs),
+    where each row's values are of one kind and the next row's of another.
+    """
+
+    kind = "choose"
+    options = ("by", "kinds")
+
+
 class Spread(Part):
     """One column per entry of a list field, headed by another list.
 
@@ -302,25 +322,36 @@ class Spread(Part):
     the heads are read from the first row's ``odds`` and written by ``head``;
     a fixed list of heads is given as ``heads=[...]``, and heads worked out
     from every row (the longest list's) as a function of the rows. Column ids are the
-    spread's id with the entry's number (``c1``, ``c2``).
+    spread's id with the entry's number (``c1``, ``c2``). An entry that is a
+    record is drawn as a row of its own by ``each``; ``trim=True`` leaves out
+    the columns no drawn row fills (a tab with fewer slots than another).
     """
 
     kind = "spread"
-    options = ("each",)
+    options = ("each", "trim")
 
     def __init__(self, field: str, *, heads: str | Sequence[Any] | Callable[[Sequence[Any]], Sequence[Any]],
                  each: Part | type[Part],
                  head: Callable[[Any], str] = str, id: str | None = None, **kw: Any) -> None:  # noqa: A002
         each = each() if isinstance(each, type) else each
-        super().__init__("", field, id=id or field, each=each, **kw)
+        super().__init__(None, field, id=id or field, each=each, **kw)
         self.heads, self.head_of, self.each = heads, head, each
 
     def publish(self, read: Reader, row: Any, into: dict[str, Any]) -> None:
         found = self.value(row) if self.value is not None else read(row, self.field or "")
-        into[self.field or ""] = [self.each.prepare(one) for one in found or []]
-        # Each entry is drawn with the row's options (a unit after it).
+        if reads_fields(self.each):
+            # An entry that is a record is drawn as a row of its own.
+            records = []
+            for entry in found or []:
+                record: dict[str, Any] = {}
+                self.each.publish(entry_reader, entry, record)
+                records.append(record)
+            into[self.field or ""] = records
+        else:
+            into[self.field or ""] = [self.each.prepare(one) for one in found or []]
+            # Each entry is drawn with the row's options (a unit after it).
+            self.each.publish_fields(read, row, into)
         self.publish_fields(read, row, into)
-        self.each.publish_fields(read, row, into)
 
     def declaration(self, read: Reader, rows: Sequence[Any]) -> dict[str, Any]:
         out = super().declaration(read, rows)
@@ -339,9 +370,10 @@ plain, name, amount, number, chance, text = Plain, Name, Amount, Number, Chance,
 base = base_fills
 picture, link, area, item, coins, bits, price = Picture, Link, Area, Item, Coins, Bits, Price
 template, per_level, costs, note, list_of, spread = Template, PerLevel, Costs, Note, List, Spread
+choose = Choose
 
 __all__ = [
-    "Amount", "Area", "Bits", "Chance", "Coins", "Costs", "Field", "Item", "Link", "List", "Name",
+    "Amount", "Area", "Bits", "Chance", "Choose", "Coins", "Costs", "Field", "Item", "Link", "List", "Name",
     "Note", "Number", "Part", "PerLevel", "Picture", "Plain", "Price", "Spread", "Template", "Text",
     "UnknownField", "said",
 ]

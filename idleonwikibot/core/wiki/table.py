@@ -9,7 +9,7 @@ publishes them.
 from __future__ import annotations
 
 import dataclasses
-from collections.abc import Iterator, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from dataclasses import KW_ONLY, dataclass
 from typing import Any, ClassVar
 
@@ -77,7 +77,11 @@ class Table:
             method returning them (filtered, joined, ordered).
         key: The field naming a row: what notes match and a level box is named by.
         columns: The parts drawn, in order.
-        caption: Its title.
+        caption: Its title; ``{field}`` in it is filled from the first row drawn
+            (a tab's own title, where the article keeps one tab), and the
+            field is published.
+        filters: Fields an article may keep rows by (``tab=family``), published
+            beside the columns' own.
         notes: Its notes; the subject's notes page by default, False for none.
         form: ``table``, ``upgrade`` or ``numbers`` where the content chooses wrongly.
         collapsible, collapsed, sortable: The table folds, starts folded, sorts.
@@ -89,6 +93,8 @@ class Table:
         group: Heading rows (`Group`).
         head: False leaves out the heading row.
         at_level: A box over the table computing each output at a typed N.
+        footer: A line drawn under the table, in italics: text, or a function of
+            the rows (``Tier: Bronze 0, Silver 1.``).
         across, wide, style, attrs: As ``T.draw`` takes them.
     """
 
@@ -97,6 +103,7 @@ class Table:
     key: str
     columns: Sequence[Part]
     caption: str = ""
+    filters: Sequence[str] = ()
     notes: Notes | str | bool = True
     form: str | None = None
     collapsible: bool = False
@@ -112,6 +119,7 @@ class Table:
     group: Group | None = None
     head: bool = True
     at_level: AtLevel | None = None
+    footer: str | Callable[[Sequence[Any]], str] | None = None
     across: int | None = None
     wide: bool = False
     style: str | None = None

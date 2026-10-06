@@ -22,14 +22,15 @@
 
 from __future__ import annotations
 
-import json
 import re
 from collections import Counter, defaultdict
 from typing import Any
 
+from idleonwikibot.core.wiki import columns as col
+from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.curves import curve
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.misc.obol_reroll_step_repo import ObolRerollStepRepo
 from idleonwikibot.repos.misc.obol_rule_repo import ObolRuleRepo
 from idleonwikibot.repos.misc.obol_slot_repo import ObolSlotRepo
@@ -42,7 +43,7 @@ ROW_HEIGHT = 30
 TABS = {0: "personal", 1: "family"}
 
 
-def _slots(source: Source) -> dict[str, list[list[dict[str, Any]]]]:
+def obol_slots(source: Source) -> dict[str, list[list[dict[str, Any]]]]:
     shapes = [str(one.name if hasattr(one, "name") else one) for one in source.repo(ObolShapeRepo).as_list]
     out: dict[str, list[list[dict[str, Any]]]] = {}
     for tab, name in TABS.items():
@@ -59,7 +60,7 @@ def _slots(source: Source) -> dict[str, list[list[dict[str, Any]]]]:
     return out
 
 
-def _tiers(source: Source) -> list[dict[str, Any]]:
+def obol_tiers(source: Source) -> list[dict[str, Any]]:
     by_tier: dict[int, list[Any]] = defaultdict(list)
     for one in source.repo(ObolRuleRepo).as_list:
         by_tier[int(one.tier)].append(one)
@@ -102,7 +103,7 @@ def _high(high: str) -> dict[str, Any]:
     return {"highCurve": curve("add", per=1, base=float(found.group(1) or 0), counter="tier")}
 
 
-def _reroll(source: Source) -> dict[str, Any]:
+def obol_reroll(source: Source) -> dict[str, Any]:
     repo = source.repo(ObolRerollStepRepo)
     steps = repo.as_list
     shapes = [str(one.name) for one in source.repo(ObolShapeRepo).as_list]
@@ -131,17 +132,98 @@ def _reroll(source: Source) -> dict[str, Any]:
     return {"rolls": repo.rolls, "shapes": shapes, "rows": rows}
 
 
-def obols_data(source: Source, version: str) -> DataPage:
+#: Each tab's title.
+CAPTIONS = {"personal": "Personal Obol Level Reqs", "family": "Family Obol Level Reqs"}
+
+#: The combining table's rows: its label, the tier field it reads and the kind
+#: its figures are written in.
+COMBINING = (("Success", "success", "chance"), ("Lost Obol", "loss", "chance"),
+             ("Frag. Cost", "fragmentCost", "amount"), ("Gold Cost", "coinCost", "coins"))
+
+
+class Obols(Subject):
     """The altar's slots, each tier's combining and fragmenting, and the reroll's chances."""
-    payload = {
-        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
-        "slots": _slots(source),
-        "tiers": _tiers(source),
-        "reroll": _reroll(source),
-    }
-    return DataPage(
-        title="Module:Obols/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Obols-data.json",
+
+    slots = Table(
+        "slot_rows", key="row", caption="{tab_caption}", filters=("tab",), form="table", head=False, title=False,
+        style="text-align:center; min-width:45%;",
+        columns=[
+            col.spread("slots", heads=lambda rows: [f"Slot {at}" for at in range(1, _widest(rows) + 1)],
+                       each=col.number(field="level", bold=True, under=[col.plain(field="shape")]),
+                       id="slot", align="center", trim=True),
+        ],
     )
+    combining = Table(
+        "combining_rows", key="what", caption="Obol Combining", form="table",
+        columns=[
+            col.plain("", "what"),
+            col.spread("values", heads="names", id="tier", align="center",
+                       each=col.choose(by=Field("figure"), kinds={
+                           "chance": col.chance(zero="0%"), "amount": col.amount(), "coins": col.coins()})),
+        ],
+    )
+    reroll = Table(
+        "reroll_rows", key="stat", caption="Obol Rerolling", form="table", style="text-align: center; width:100%;",
+        footer=lambda rows: "Tier: " + ", ".join(f"{one['name']} {one['tier']}" for one in rows[0]["tiers"]) + "."
+        if rows else "",
+        columns=[
+            col.plain("Type", "stat"),
+            col.spread("chances", heads="shapes", id="shape", align="center",
+                       each=col.number(field="chance", format="%.3g", scale=100, after="%", then=[
+                           col.number(field="low", before=": ", after=" ~ +"),
+                           col.per_level(field="high_curve"),
+                           col.plain(field="high_text"),
+                       ])),
+        ],
+    )
+    fragmenting = Table(
+        "tiers", key="name", caption="Obol Fragmenting",
+        columns=[
+            col.plain("Tier", "name", id="tier"),
+            col.amount("Base Fragments", "fragments", id="base"),
+            col.amount("Fragments w/ Achievement", "fragmentsWithAchievement", id="achievement"),
+        ],
+    )
+
+    def tiers(self) -> list[dict[str, Any]]:
+        return obol_tiers(self.source)
+
+    def slot_rows(self) -> list[dict[str, Any]]:
+        """Each tab's rows of slots, each slot its level and shape."""
+        return [{"tab": tab, "row": at, "tab_caption": CAPTIONS[tab], "slots": slots}
+                for tab, rows in obol_slots(self.source).items() for at, slots in enumerate(rows, 1)]
+
+    def combining_rows(self) -> list[dict[str, Any]]:
+        """The combining table laid out across its rows: one per figure, a column per tier that combines."""
+        combining = [one for one in self.tiers() if one["combines"]]
+        names = [one["name"] for one in combining]
+        return [{"what": what, "figure": figure, "names": names, "values": [one[field] for one in combining]}
+                for what, field, figure in COMBINING]
+
+    def reroll_rows(self) -> list[dict[str, Any]]:
+        """Per stat, each shape's chance and, where it has one, the range a roll sets it in."""
+        reroll = obol_reroll(self.source)
+        tiers = [{"name": one["name"], "tier": one["tier"]} for one in self.tiers()]
+        out = []
+        for row in reroll["rows"]:
+            ranged = row.get("low") is not None
+            chances = []
+            for shape in reroll["shapes"]:
+                chance = row["chances"].get(shape, 0) or 0
+                shown = ranged and chance > 0
+                chances.append({
+                    "chance": chance,
+                    "low": row["low"] if shown else None,
+                    "high_curve": row.get("highCurve") if shown else None,
+                    "high_text": row.get("high") if shown and "highCurve" not in row else None,
+                })
+            out.append({"stat": row["stat"], "shapes": reroll["shapes"], "chances": chances, "tiers": tiers})
+        return out
+
+    def legacy(self) -> dict[str, Any]:
+        """The keys ``Module:Obols`` reads until its tables are drawn from ``_tables``."""
+        return {"slots": obol_slots(self.source), "tiers": self.tiers(), "reroll": obol_reroll(self.source)}
+
+
+def _widest(rows: Any) -> int:
+    return max((len(one["slots"]) for one in rows), default=0)

@@ -93,10 +93,10 @@ class Part:
     """One thing a cell draws from a row.
 
     Args:
-        head: The column's heading. Empty for a part inside another, and for a
-            column sitting under the heading before it. A function of the
-            table's rows where the heading says something the data holds
-            (``Required For 10 Shimmers``).
+        head: The column's heading: None for a part inside another and for a
+            column sitting under the heading before it, ``""`` for a heading
+            left empty. A function of the table's rows where the heading says
+            something the data holds (``Required For 10 Shimmers``).
         field: The value read: a method of the subject (called with the row)
             or an attribute of the row. Published under this name.
         id: The column's id, which notes name (``{{TableNote|table|row|<id>=}}``).
@@ -106,6 +106,8 @@ class Part:
         before, after: Text written on either side of the drawn value; a
             ``Field`` where it differs by row (a unit).
         bold, italic, small: Wrap the drawn value, ``before`` and ``after`` included.
+        then: Parts drawn straight after this one, where each has a value.
+        under: Parts drawn on lines of their own below this one, where each has a value.
         empty: What the cell draws when the value is missing; the kind's own
             (a dash for an amount) when left out.
         role, chip, align: Passed to ``T.draw`` for the column as they are.
@@ -128,7 +130,7 @@ class Part:
 
     def __init__(
         self,
-        head: str | Callable[[Sequence[Any]], str] = "",
+        head: str | Callable[[Sequence[Any]], str] | None = None,
         field: str | None = None,
         *,
         id: str | None = None,  # noqa: A002 -- the name T.draw and the notes use
@@ -142,6 +144,8 @@ class Part:
         role: str | None = None,
         chip: str | None = None,
         align: str | None = None,
+        then: Sequence[Part] = (),
+        under: Sequence[Part] = (),
         **options: Any,
     ) -> None:
         unknown = set(options) - set(self.options)
@@ -152,6 +156,7 @@ class Part:
         self.head = head
         self.field = field or (id if value is not None else None)
         self.id = id or field or (_ident(head) if isinstance(head, str) else None)
+        self.then, self.under = list(then), list(under)
         self.value = value
         self.common = {
             "before": before, "after": after, "bold": bold, "italic": italic, "small": small,
@@ -161,7 +166,7 @@ class Part:
 
     def parts(self) -> Iterator[Part]:
         """The parts inside this one, each published from the same row."""
-        for one in self.settings.values():
+        for one in [*self.settings.values(), self.then, self.under]:
             yield from _parts_in(one)
 
     def publish(self, read: Reader, row: Any, into: dict[str, Any]) -> None:
@@ -170,7 +175,7 @@ class Part:
             found = self.value(row) if self.value is not None else read(row, self.field)
             into[self.field] = self.prepare(found)
         self.publish_fields(read, row, into)
-        for name, one in self.settings.items():
+        for name, one in [*self.settings.items(), ("then", self.then), ("under", self.under)]:
             if name not in self.nested_rows:
                 for part in _parts_in(one):
                     part.publish(read, row, into)
@@ -193,16 +198,17 @@ class Part:
     def declaration(self, read: Reader, rows: Sequence[Any]) -> dict[str, Any]:
         """The part as the data page declares it, for the Lua kind to read."""
         out: dict[str, Any] = {"kind": self.kind}
-        if self.head:
+        if self.head is not None:
             out["head"] = self.head(rows) if callable(self.head) else self.head
-        if self.id and (self.head or self.id != self.field):
+        if self.id and (self.head is not None or self.id != self.field):
             out["id"] = self.id
         if self.field:
             out["field"] = self.field
         out |= {name: _declared(value, read, rows) for name, value in self.common.items()
                 if value not in (None, "", False)}
-        for name, one in self.settings.items():
-            out[name] = _declared(one, read, rows)
+        for name, one in [*self.settings.items(), ("then", self.then), ("under", self.under)]:
+            if one or name in self.settings:
+                out[name] = _declared(one, read, rows)
         return out
 
 

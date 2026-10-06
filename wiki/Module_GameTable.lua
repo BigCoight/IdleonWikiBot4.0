@@ -1021,9 +1021,9 @@ end
 --- `empty`, or its kind's own (a dash for an amount).
 local function drawPart(part, row, value, nested)
     if value == nil and part.field then value = row[part.field] end
-    if value == nil and part.field then
+    if value == nil then
         if part.empty ~= nil then return part.empty end
-        if nested then return nil end
+        if nested and part.field then return nil end
     end
     local kind = KINDS[part.kind]
     if not kind then
@@ -1031,7 +1031,17 @@ local function drawPart(part, row, value, nested)
     end
     local drawn = kind(value, part, row)
     if drawn == nil then return nil end
-    return dressed(part, drawn, row)
+    local out = dressed(part, drawn, row)
+    -- Parts drawn after this one: straight after it (then), or on lines below (under).
+    for _, sub in ipairs(part['then'] or {}) do
+        local more = drawPart(sub, row, nil, true)
+        if more and more ~= '' then out = out .. more end
+    end
+    for _, sub in ipairs(part.under or {}) do
+        local more = drawPart(sub, row, nil, true)
+        if more and more ~= '' then out = out .. '<br>' .. more end
+    end
+    return out
 end
 p.drawPart = drawPart
 
@@ -1052,7 +1062,10 @@ end
 function KINDS.plain(value) return tostring(value or '') end
 function KINDS.name(value) return p.name(value) end
 function KINDS.amount(value) return p.amount(value) end
-function KINDS.chance(value) return p.chance(value) end
+function KINDS.chance(value, part)
+    if value == 0 and part.zero then return part.zero end
+    return p.chance(value)
+end
 function KINDS.area(value) return p.area(value) end
 function KINDS.note() return '' end
 
@@ -1075,10 +1088,6 @@ function KINDS.text(value, part, row)
     end
     local out = p.text(text, fill, part.screen, part.marks)
     if part.autolink then out = '{{Autolink|1=' .. out .. '}}' end
-    for _, sub in ipairs(part.under or {}) do
-        local drawn = drawPart(sub, row, nil, true)
-        if drawn and drawn ~= '' then out = out .. '<br>' .. drawn end
-    end
     if part.costs then out = out .. (drawPart(part.costs, row, nil, true) or '') end
     return out
 end
@@ -1167,6 +1176,16 @@ function KINDS.costs(_, part, row)
         lines = part.lines, from = option(part.least, row) })
 end
 
+-- A value drawn by the kind its row names (a table laid out across its rows).
+function KINDS.choose(value, part, row)
+    local chosen = part.kinds and part.kinds[tostring(option(part.by, row))]
+    if not chosen then
+        return '<span class="error">Module:GameTable: no kind for ' .. mw.text.nowiki(tostring(option(part.by, row))) ..
+            '</span>'
+    end
+    return drawPart(chosen, row, value, true) or ''
+end
+
 function KINDS.list(value, part, row)
     local out = {}
     for _, entry in ipairs(value or {}) do
@@ -1187,10 +1206,15 @@ local function declaredColumns(declared, wanted)
                 local id = column.id .. at
                 if not wanted or wanted[column.id] or wanted[id] then
                     columns[#columns + 1] = { id = id, head = head, align = column.align, role = column.role,
-                        chip = column.chip }
+                        chip = column.chip, trim = column.trim }
                     makers[#makers + 1] = { id = id, draw = function(row)
                         local list = row[column.field]
-                        return drawPart(column.each, row, list and list[at]) or ''
+                        local entry = list and list[at]
+                        -- An entry beyond the row's list draws nothing; one that is a
+                        -- record is drawn as a row of its own.
+                        if entry == nil then return '' end
+                        if type(entry) == 'table' then return drawPart(column.each, entry) or '' end
+                        return drawPart(column.each, row, entry) or ''
                     end }
                 end
             end
@@ -1207,7 +1231,7 @@ end
 local RESERVED = { caption = true, style = true, collapsed = true, columns = true, level = true, id = true }
 
 -- Whether a row passes the #invoke's filters: <field>=<value>, by the value as text.
-local function kept(row, args)
+local function kept_row(row, args)
     for name, value in pairs(args) do
         if type(name) == 'string' and not RESERVED[name] and tostring(row[name]) ~= value then return false end
     end
@@ -1238,7 +1262,7 @@ end
 local function drawBoard(frame, name, declared)
     local cards, widest = {}, 0
     for _, row in ipairs(declared.rows) do
-        if kept(row, frame.args) then
+        if kept_row(row, frame.args) then
             -- The level box drives the first `parts` lines (all where it names none).
             local box = declared.levelBox
             local boxed, rest = {}, {}
@@ -1298,7 +1322,7 @@ function p.table(frame)
     local rows, group = {}, declared.group
     local last
     for _, row in ipairs(declared.rows) do
-        if kept(row, args) then
+        if kept_row(row, args) then
             if group and row[group.field] ~= last then
                 rows[#rows + 1] = { raw = groupHead(group, row, columns) }
                 last = row[group.field]
@@ -1311,16 +1335,36 @@ function p.table(frame)
                 digits = declared.digits, placeholder = declared.placeholder }
         end
     end
+    -- A spread's columns that no drawn row fills are left out where it asks (trim).
+    local kept = {}
+    for _, column in ipairs(columns) do
+        local filled = not column.trim
+        for _, row in ipairs(rows) do
+            if filled then break end
+            if row.cells and row.cells[column.id] ~= nil and row.cells[column.id] ~= '' then filled = true end
+        end
+        if filled then kept[#kept + 1] = column end
+    end
+    columns = kept
+    local caption = (args.caption and args.caption ~= '') and args.caption or declared.caption
+    -- A caption's {field} is filled from the first row drawn.
+    if caption and caption:find('{', 1, true) then
+        local first
+        for _, row in ipairs(declared.rows) do
+            if kept_row(row, args) then first = row break end
+        end
+        caption = caption:gsub('{([%w_]+)}', function(name) return tostring(first and first[name] or '') end)
+    end
     local collapsed = args.collapsed == 'yes'
     local class = 'wikitable' .. (declared.sortable and ' sortable' or '') ..
         ((declared.collapsible or declared.collapsed or collapsed) and ' mw-collapsible' or '') ..
         ((declared.collapsed or collapsed) and ' mw-collapsed' or '')
     local notes = declared.notes and p.notes(declared.notes.page,
         declared.notes.template ~= 'TableNote' and declared.notes.template or nil) or nil
-    local drawn = p.draw(frame, { name = name, caption = (args.caption and args.caption ~= '') and args.caption or
-        declared.caption, class = class, form = declared.form, title = declared.title, head = declared.head,
+    local drawn = p.draw(frame, { name = name, caption = caption, class = class, form = declared.form, title = declared.title, head = declared.head,
         perRow = declared.per_row, across = declared.across, wide = declared.wide, style = declared.style,
         attrs = declared.attrs, level = declared.level, notes = notes, rows = rows, columns = columns })
+    if declared.footer then drawn = drawn .. "\n''" .. declared.footer .. "''" end
     if declared.atLevel then
         local box = declared.atLevel
         local outputs = {}

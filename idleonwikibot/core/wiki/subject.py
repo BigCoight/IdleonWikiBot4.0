@@ -157,6 +157,8 @@ class Subject:
                 out["atLevel"] = {"name": table.at_level.name, "label": table.at_level.label,
                                   "least": table.at_level.least,
                                   "outputs": [list(one) for one in table.at_level.outputs]}
+            if table.footer is not None:
+                out["footer"] = table.footer(rows) if callable(table.footer) else table.footer
             out["columns"] = [part.declaration(reader, rows) for part in table.columns]
         out["rows"] = [self.publish_row(table, row, at) for at, row in enumerate(rows, 1)]
         return out
@@ -268,6 +270,8 @@ def _row_fields(table: Table | Board) -> list[str]:
         named = [table.max_level, table.min_level if isinstance(table.min_level, str) else None]
         if table.group:
             named.append(table.group.field)
+        named += list(table.filters)
+    named += re.findall(r"\{(\w+)\}", table.caption)
     return [one for one in named if one]
 
 
