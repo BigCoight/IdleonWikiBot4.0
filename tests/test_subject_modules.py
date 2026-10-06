@@ -92,7 +92,9 @@ def test_every_declared_table_lists_its_fields() -> None:
 def test_a_layout_is_the_declaration_without_its_data() -> None:
     found = layouts(Drawn(None, "1.22"))["mobs"]  # type: ignore[arg-type]
     assert set(found) == {"caption", "collapsible", "tabs", "at_level", "columns"}
-    assert found["at_level"]["outputs"] == [["Cost", "pow(1.1, L)"]]
+    # A box's formula is data: the layout reads it from the table's values.
+    assert found["at_level"]["outputs"] == [["Cost", {"value": "cost"}]]
+    assert _declared(Drawn)["values"] == {"cost": "pow(1.1, L)"}
 
 
 def test_a_module_s_first_version_hands_its_layouts_to_gametable() -> None:

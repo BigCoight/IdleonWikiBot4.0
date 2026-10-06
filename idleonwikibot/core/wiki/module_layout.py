@@ -16,7 +16,8 @@ import re
 from collections.abc import Mapping, Sequence
 from typing import Any
 
-from idleonwikibot.core.wiki.subject import Subject
+from idleonwikibot.core.wiki.part import Part
+from idleonwikibot.core.wiki.subject import Subject, Table, value_name
 
 #: What a declaration holds that is data: kept on the data page, out of the layout.
 DATA = frozenset({"key", "rows", "filters", "range", "fields", "constant", "shared", "notes", "values"})
@@ -35,12 +36,30 @@ RESERVED = frozenset({
 
 
 def layouts(built: Subject) -> dict[str, dict[str, Any]]:
-    """Each table's layout: its declaration without the data, in the module's names."""
+    """Each table's layout: its declaration without the data, in the module's names.
+
+    A box's formulas are data: each output reads its formula from the table's
+    values (``{ value = 'exp_to_next_lv' }``), which the data page publishes.
+    """
     out = {}
     for name, table in built.tables().items():
         declared = built.declare(name, table)
-        out[name] = {SNAKE.get(key, key): value for key, value in declared.items() if key not in DATA}
+        layout = {SNAKE.get(key, key): value for key, value in declared.items() if key not in DATA}
+        box = layout.get("at_level")
+        if box:
+            layout["at_level"] = box | {"outputs": [[one[0], {"value": value_name(one[0])}, *one[2:]]
+                                                    for one in box["outputs"]]}
+        out[name] = layout
     return out
+
+
+def headings_from_data(table: Any) -> list[str]:
+    """The ids of a table's columns whose heading the subject computes from its
+    rows: written into a first version as the build had it, to be read from
+    the table's values instead."""
+    if not isinstance(table, Table):
+        return []
+    return [str(part.id) for part in table.columns if isinstance(part, Part) and callable(part.head)]
 
 
 def module_source(built: Subject) -> str:
@@ -63,8 +82,14 @@ def module_source(built: Subject) -> str:
         "",
         "local layout = {}",
     ]
+    declared = built.tables()
     for table, layout in found.items():
-        lines += ["", f"{_target(table)} = {lua(layout)}"]
+        lines.append("")
+        computed = headings_from_data(declared[table])
+        if computed:
+            lines.append(f"-- The headings of {', '.join(computed)} were computed from the data: read them "
+                         "from T.values.")
+        lines.append(f"{_target(table)} = {lua(layout)}")
     lines += ["", f"return T.subject({_string(name)}, layout)", ""]
     return "\n".join(lines)
 

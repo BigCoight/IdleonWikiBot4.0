@@ -36,6 +36,7 @@ COMMANDS = (
     "wiki-data",
     "wiki-update",
     "wiki-preview",
+    "wiki-module",
     "wiki-pages",
     "wiki-edit-once",
     "wiki-item-migrate",

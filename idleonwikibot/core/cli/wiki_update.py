@@ -6,6 +6,11 @@ re-stores **only those pages' Cargo tables**, purges the articles that show
 them, and parses those articles for errors. Without ``--upload`` it prints the
 plan and sends nothing.
 
+**Nothing is sent that would break a page.** Before the first write, the
+articles showing each page are rendered with its new text in place
+(``update_checks.would_break``); a problem one would show that it does not
+show now stops the run, the pages and problems named.
+
 **An editor's change is never overwritten.** A page whose newest revision is
 not the bot's own stops the run before anything is sent, with every such page
 named. ``--skip`` leaves a page out; ``--take-over`` overwrites it, which is a
@@ -210,6 +215,20 @@ def run_wiki_update(args: argparse.Namespace) -> int:
 
 def send_pages(wiki: Wiki, sending: list[Entry], label: str, scan_all: bool) -> int:
     filled = data_tables.filled_by_data_page()
+    readers = {one.page.title: update_checks.readers_of(wiki, one.page.title, filled.get(one.page.title, set()))
+               for one in sending}
+    system = set(wiki.embedded_in(NOTICE_TEMPLATE, "0"))
+    # Each reader rendered with the new data first: nothing is sent where a page would break.
+    broken: dict[str, list[str]] = {}
+    for one in sending:
+        checked = update_checks.chosen(readers[one.page.title], system & set(readers[one.page.title]), scan_all)
+        would = update_checks.would_break(wiki, one.page, checked)
+        broken |= {f"{title} (with the new {one.page.title})": problems for title, problems in would.items()}
+    if broken:
+        print(f"STOPPED: {len(broken)} page(s) would show a new problem with the new data; nothing was sent:")
+        for title, found_problems in broken.items():
+            print(f"  {title}: {', '.join(found_problems)}")
+        return 1
     sent: list[str] = []
     for one in sending:
         page = one.page
@@ -234,14 +253,13 @@ def send_pages(wiki: Wiki, sending: list[Entry], label: str, scan_all: bool) -> 
             if wiki.null_edit(stored, f"Re-storing rows from {label}"):
                 print(f"    re-stored {stored}")
 
-    readers: set[str] = set()
+    shown: set[str] = set()
     for title in sent:
-        readers.update(update_checks.readers_of(wiki, title, filled.get(title, set())))
-    ordered = sorted(readers)
+        shown.update(readers[title])
+    ordered = sorted(shown)
     purged = wiki.purge(ordered)
     print(f"purged {purged} of {len(ordered)} articles that show these pages")
-    system = set(wiki.embedded_in(NOTICE_TEMPLATE, "0")) & readers
-    checked = update_checks.chosen(ordered, system, scan_all)
+    checked = update_checks.chosen(ordered, system & shown, scan_all)
     bad = update_checks.scan(wiki, checked)
     print(f"parsed {len(checked)} of {len(ordered)}; {len(bad)} with a problem")
     for title, found in bad.items():

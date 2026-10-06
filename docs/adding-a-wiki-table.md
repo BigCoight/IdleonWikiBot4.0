@@ -1,17 +1,51 @@
 # Adding a wiki table
 
-A table on idleon.wiki is drawn from the game's data in three pieces, and only
-the first is written by hand:
+A table on idleon.wiki is drawn from the game's data in four pieces:
 
-1. **A subject**: a Python class saying which repositories the tables draw and
-   what each column shows.
+1. **A subject**: a Python class saying which repositories the tables draw.
 2. **Its data page**, `Module:<Subject>/data.json`, which the bot publishes:
-   every table's declaration and rows.
-3. **One call on the article**: `{{#invoke:GameTable|table|<Subject>|<table>}}`.
-   `Module:GameTable` draws any declared table; no Lua is written.
+   every table's rows, key, filters and values.
+3. **Its module**, `Module:<Subject>`, the wiki's: how each table looks
+   (`T.subject(subject, layouts)`, documented on `Module:GameTable/doc`, taught
+   on `Help:Game Tables`).
+4. **One call on the article**: `{{#invoke:<Subject>|<table>}}`.
+
+**Data is the bot's, styling the wiki's.** A new subject starts with its
+layouts in Python, as this guide describes (columns, captions, options), so
+the bot can preview it whole. Once it is published, `wiki-module <Subject>`
+writes the module's first version from those layouts, and the subject is
+handed over (below): its tables become data-only, and the wiki maintains the
+module. **The bot never rewrites a handed-over module.**
 
 The data comes from repositories ([adding-a-data-type.md](adding-a-data-type.md)).
 A table that needs data no repository holds starts there.
+
+## Handing a subject to its module
+
+1. `python -m idleonwikibot wiki-module <Subject> --out wiki/Module_<Subject>.lua`
+   writes the first version: each table's layout, the declaration without its
+   data. A box's formulas are read from the table's `values`
+   (`{ value = 'exp_to_next_lv' }`); a heading computed from the rows is
+   flagged in a comment, to be read from `T.values`.
+2. The subject's tables become data-only: `Table("mob_rows", key="name")`,
+   with `filters`, `range` and `notes` where they had them, `pictures` naming
+   the fields that hold a file name (the bot checks those files), `fields`
+   where the rows are a repository's, and `values` for a formula or a text
+   the game writes. Every field the layout reads must be a row's field: a
+   picture's file name (`<id>_file`) becomes one, and wikitext Python built
+   into a row (a joined list, a formatted multiplier) moves to the module as
+   a `draw` function.
+3. Compare every article's tables, drawn through the draft module, with the
+   live ones. A layout reading a field the data no longer publishes draws a
+   red error naming it.
+4. Publish the data page (keeping the keys the live module reads, where it
+   reads any), then the module, then the articles' calls, then drop the old
+   keys. `wiki-update` renders every reader with the new data before it sends
+   anything, and stops where a page would show a new problem.
+
+A data-only row publishes every field of a mapping as the subject wrote it:
+a plain string keeps its underscores; the game's text (`GameText`) is read as
+`said` reads it.
 
 ## Start with `new-subject`
 
@@ -212,10 +246,14 @@ gives them in order: `Notes(page=..., template="TasksNote", keys=("world", "task
 ## The article's call
 
 ```
-{{#invoke:GameTable|table|Divinity|styles}}
-{{#invoke:GameTable|table|Divinity|offerings|collapsed=yes}}
-{{#invoke:GameTable|table|RoyalGuardian|outposts|world=3}}
+{{#invoke:Breeding|mobs}}
+{{#invoke:Cooking|meals|collapsed=yes}}
+{{#invoke:RoyalGuardian|outposts|world=3}}
 ```
+
+A subject whose module is not yet its own is drawn by
+`{{#invoke:GameTable|table|<Subject>|<table>}}`, which reads the subject
+module's layouts where it has them. The options are the same.
 
 | Option | Does |
 |---|---|

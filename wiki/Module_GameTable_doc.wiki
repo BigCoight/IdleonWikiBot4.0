@@ -1,0 +1,431 @@
+'''Module:GameTable''' draws the wiki's tables of game data. This page lists everything it can do. To learn it step by step, with worked examples, read [[Help:Game Tables]].
+
+__TOC__
+
+== How the pieces fit ==
+Every subject (Breeding, Cooking, Killroy, ...) has three pages:
+
+{| class="wikitable"
+! Page !! Who writes it !! What it holds
+|-
+| <code>Module:<Subject>/data.json</code> || IdleonWikiBot, from the game's files || The rows: names, numbers, formulas. '''Never edit it''': the next game update replaces it.
+|-
+| <code>Module:<Subject></code> || The wiki's editors || How each table looks: its caption, its columns, cards or a table, its wording. Edit it freely.
+|-
+| <code>Data:<Subject> Notes</code> || The wiki's editors || Notes on single rows, written with [[Template:TableNote]].
+|}
+
+Module:GameTable does the drawing for every subject. A subject module hands it a '''layout''' for each table, and it draws the bot's rows with that layout.
+
+IdleonWikiBot wrote the first version of each subject module. It never changes a subject module after that. When a game update brings a new table, the bot writes a first layout for it, for an editor to copy into the subject's module.
+
+== Drawing a table on a page ==
+<syntaxhighlight lang="wikitext">{{#invoke:Breeding|mobs}}</syntaxhighlight>
+
+The first name is the subject, the second the table. A call can add these options:
+
+{| class="wikitable"
+! Option !! What it does
+|-
+| <code>caption=</code> || Replaces the table's caption.
+|-
+| <code>collapsed=yes</code> || Starts the table folded.
+|-
+| <code>columns=a,b,c</code> || Draws only these columns (by id), in this order.
+|-
+| <code>level=no</code> || Draws no level boxes.
+|-
+| <code>style=table</code> || Draws it as a table; <code>style=upgrade</code> as cards; <code>style=numbers</code> as number cards.
+|-
+| <code><field>=<value></code> || Keeps only the rows whose field holds that value: <code>world=3</code>. Where the data page lists the field under <code>filters</code>, a list keeps every row holding any value in it, in the list's order: <code>world=1,3</code>.
+|-
+| <code>from=</code>, <code>to=</code> || Keep the rows whose <code>range</code> field is between the two numbers.
+|-
+| <code>also=a,b</code> || For a table that draws others after it (<code>after_tables</code>): only these. <code>also=no</code> for none.
+|-
+| <code>class=</code> || Replaces the table's classes.
+|}
+
+== A subject module ==
+<syntaxhighlight lang="lua">
+local T = require('Module:GameTable')
+
+local layout = {}
+
+layout.mobs = {
+    caption = 'Unlockable Mobs',
+    columns = {
+        { kind = 'plain', head = 'Name', field = 'name' },
+        { kind = 'picture', head = 'Normal', field = 'normal_file', size = 48, link = false },
+    },
+}
+
+return T.subject('Breeding', layout, { styles = 'Template:Breeding/styles.css' })
+</syntaxhighlight>
+
+<code>T.subject(subject, layout, settings)</code> returns the module. It has a function for every table on the data page, so <code><nowiki>{{#invoke:Breeding|mobs}}</nowiki></code> works without more code.
+* <code>layout</code>: each table's layout, by the table's name. A table with no layout is drawn from the data page's own layout, where it has one.
+* <code>settings.styles</code>: a stylesheet of the subject's own, loaded after GameTable's (see [[#Styling]]).
+* A function the module sets itself replaces the drawn one: <code>p.shop = function(frame) ... end</code> (see [[#Drawing a table yourself]]).
+
+== The data page ==
+Each table on <code>Module:<Subject>/data.json</code> is under <code>_tables</code>:
+
+{| class="wikitable"
+! Key !! What it holds
+|-
+| <code>key</code> || The field that names a row. Notes and level boxes find a row by it.
+|-
+| <code>rows</code> || The rows, in order. Each is a set of fields.
+|-
+| <code>fields</code> || Every field a row holds. '''A layout can read only these.'''
+|-
+| <code>filters</code> || The fields a call may give a list for (<code>world=1,3</code>).
+|-
+| <code>range</code> || The field <code>from=</code> and <code>to=</code> read.
+|-
+| <code>notes</code> || The notes page the table reads: <code>page</code> and <code>template</code>.
+|-
+| <code>values</code> || Values for the whole table, such as a formula of the game's numbers or a text the game writes. A layout reads one as <code>{ value = 'name' }</code>, or a module as <code>T.values(subject, table)</code>.
+|-
+| <code>constant</code>, <code>shared</code> || Fields the same on many rows, written once to keep the page small. GameTable fills them back into every row: a layout reads them like any other field.
+|}
+
+== Table options ==
+A table's layout is a Lua table of these options. Only <code>columns</code> is needed.
+
+=== What it looks like ===
+{| class="wikitable"
+! Option !! What it does
+|-
+| <code>caption</code> || The title over the table. <code>{field}</code> in it is filled from the first row drawn; <code><nowiki>{{PAGENAME}}</nowiki></code> is the page's title.
+|-
+| <code>caption_anchor = true</code> || A page's <code>caption=</code> is also an anchor other pages can link to.
+|-
+| <code>form</code> || <code>'table'</code>, <code>'upgrade'</code> (cards), <code>'numbers'</code> (number cards) or <code>'text'</code> (a paragraph per row). Without it, GameTable picks one from the content.
+|-
+| <code>collapsible = true</code> || The table can be folded.
+|-
+| <code>collapsed = true</code> || The table starts folded.
+|-
+| <code>sortable = true</code> || The table sorts by a column.
+|-
+| <code>class_name</code> || The table's classes, written in full: <code>'wikitable mw-collapsible'</code>.
+|-
+| <code>classes</code> || Classes added to the ones the options give.
+|-
+| <code>style</code> || CSS on the table: <code>'text-align:center'</code>.
+|-
+| <code>attrs</code> || Further attributes on the table, as written.
+|-
+| <code>head = false</code> || No heading row.
+|-
+| <code>head_rows</code> || Heading rows written as they stand, above the rows: <code><nowiki>{ "!rowspan='2'|Wave!!..." }</nowiki></code>.
+|-
+| <code>title</code> || The id of the column that names a row, where the first plain column is not it; <code>false</code> for none.
+|-
+| <code>per_row</code> || How many rows sit side by side: <code>5</code>.
+|-
+| <code>across</code> || Cards that many to a row on a wide screen: <code>3</code> or <code>5</code>.
+|-
+| <code>wide = true</code> || Each card's picture at its own shape, above the text.
+|-
+| <code>card</code> || A function laying out each card yourself (see [[#Drawing a card yourself]]).
+|}
+
+=== Splitting a table ===
+{| class="wikitable"
+! Option !! What it does
+|-
+| <code>tabs = { field = 'world', title = 'World {value}' }</code> || One table per value of the field, each in a tab. <code>{value}</code> is the value; <code>{name}</code> any field of the tab's first row.
+|-
+| <code>sections = { field = 'upgrade', heading = ' {value} ', level = 4 }</code> || One table per value. <code>heading</code> is each section's heading (<code>{value}</code> the value; no heading without it), at <code>level</code> (2 without it). Also: <code>intro</code> (a line under the heading, left out when its fields are empty), <code>outro</code> (a line after the table), <code>sep</code> (what stands between sections; a blank line). <code>{@name}</code> in a line is the call's option <code>name</code>.
+|-
+| <code>group = { field = 'hand', title = '{hand}' }</code> || A heading row before each run of rows with the same value. Also: <code>heads</code> (a column id to the heading it takes under this group), <code>style</code> (CSS on the heading cell). A run whose title is empty takes no heading.
+|-
+| <code>after_tables = { 'multipliers', 'chances' }</code> || Tables of the same subject drawn after this one, with the same call's options. <code>after_sep</code> is what stands between them (a blank line).
+|-
+| <code>template = 'RNGItem'</code> || Each row drawn as a call of this template instead of a table: each column is a named argument, by its id. <code>row_sep</code> stands between the calls (a line break).
+|-
+| <code>skip_empty = true</code> || Draw nothing when the call keeps no row.
+|}
+
+=== Words around a table ===
+{| class="wikitable"
+! Option !! What it does
+|-
+| <code>intro</code> || Wikitext before the table. <code>{field}</code> is filled from the first row; a line whose fields are all empty is left out.
+|-
+| <code>footer</code> || Wikitext after the table, filled the same way.
+|-
+| <code>footer_form</code> || <code>'italic'</code> (the default), <code>'small'</code>, or <code>'lines'</code> (as written).
+|-
+| <code>around_sep</code> || What stands between the table and its intro or footer (a line break).
+|-
+| <code>last_row = { note = 'display', row = 'after' }</code> || A row under the table, written from a note's argument.
+|}
+
+=== Levels and calculators ===
+These need the GameCalculator gadget, which loads by itself on a page with a level box.
+{| class="wikitable"
+! Option !! What it does
+|-
+| <code>max_level</code> || The field holding a row's most level. A row with one gets a level box: type a level, and the row's per-level values and cost lines show that level.
+|-
+| <code>min_level</code> || The least level: a number, or a field.
+|-
+| <code>level = false</code> || No level boxes.
+|-
+| <code>digits</code>, <code>placeholder</code> || A level box's width, and what it reads while empty (<code>'Lv'</code>).
+|-
+| <code>at_level = { name = 'mealLevel', label = 'Meal LV', least = 1, outputs = { ... } }</code> || A box over the table: type N and each output shows its value at N. Each output is <code>{ label, formula }</code>. The formulas are the bot's: the data page publishes each under the table's <code>values</code>, named after its label in lower case with underscores (''EXP to Next LV'' is <code>exp_to_next_lv</code>), so write one as <code>{ value = 'exp_to_next_lv' }</code>.
+|-
+| <code>page_input = { name = 'promotion', label = 'Promotion', least = 0, most = 10 }</code> || A number box over the table that the cost formulas read by name.
+|-
+| <code>highlight = { field = 'colour', styles = { Red = 'background:#fdd' } }</code> || A row's own attributes, by a field's value.
+|}
+
+=== Notes ===
+A table reads the notes page the data page names. A layout may name another: <code>notes = { page = 'Data:Breeding Notes', template = 'TableNote' }</code>.
+
+=== Boards ===
+A board draws each row as a card at its place on a grid, as the game shows it. Give a layout <code>board = true</code> and:
+{| class="wikitable"
+! Option !! What it does
+|-
+| <code>row</code>, <code>column</code> || The fields placing a card (from 0).
+|-
+| <code>half</code> || A field: true for a card set half a card to the right.
+|-
+| <code>label</code> || A field labelling each tile, in place of its number.
+|-
+| <code>style</code> || A field holding a card's own CSS.
+|-
+| <code>body</code> || The parts drawn on each card, one line each (written like columns).
+|-
+| <code>level_box = { name = 'name', max = 'max', parts = 2 }</code> || A level box over the card's first lines (all of them without <code>parts</code>).
+|-
+| <code>columns</code> || The board's width in cards; the widest row without it.
+|-
+| <code>id</code> || The board's anchor, unique on the page.
+|-
+| <code>compact = true</code> || Numbered tiles and a key at every width.
+|}
+
+== Column options ==
+A column is a Lua table. These work on every kind:
+
+{| class="wikitable"
+! Option !! What it does
+|-
+| <code>kind</code> || What the column draws (see [[#Kinds]]).
+|-
+| <code>head</code> || The column's heading. A column with no heading sits under the one before it (<code>head = 'colspan="2" | Upgrade'</code>). On a card, the heading is the chip's label.
+|-
+| <code>field</code> || The field it reads.
+|-
+| <code>id</code> || The column's name, which notes and <code>columns=</code> use. The field's name without it.
+|-
+| <code>before</code>, <code>after</code> || Text on either side of the value. Left out with the value when there is none.
+|-
+| <code>bold</code>, <code>italic</code>, <code>small</code> || <code>true</code> wraps the value, its before and after included.
+|-
+| <code>empty</code> || What the cell shows when the row has no value: <code>''</code> for nothing. Without it, the kind's own (a dash for an amount).
+|-
+| <code>role</code> || How a card treats the column: <code>'image'</code>, <code>'long'</code> (the card's text), <code>'plain'</code> or <code>'number'</code>.
+|-
+| <code>chip</code> || On a card: <code>'small'</code> for a chip under the name, <code>'big'</code> for a line at the card's foot.
+|-
+| <code>align</code> || <code>'center'</code>, <code>'left'</code> or <code>'right'</code>.
+|-
+| <code>cell</code> || Attributes on each of the column's cells: <code>'style="width:200px"'</code>.
+|-
+| <code>noted = { note = 'name' }</code> || The row's note's argument, where the note sets one, in place of the value (see [[#Reading values]]).
+|-
+| <code>trim = true</code> || The column is left out where no drawn row fills it.
+|-
+| <code>then = { ... }</code> || Parts drawn straight after this one. Write it <code>['then']</code>: <code>then</code> is a Lua word.
+|-
+| <code>under = { ... }</code> || Parts drawn on lines of their own under this one.
+|-
+| <code>draw</code> || A function drawing the cell yourself (see [[#Drawing a cell yourself]]).
+|}
+
+== Kinds ==
+{| class="wikitable"
+! Kind !! What it draws !! Its own options
+|-
+| <code>plain</code> || The value as it stands. ||
+|-
+| <code>name</code> || A name; one the game writes in capitals gets capital initials. ||
+|-
+| <code>amount</code> || A number as [[Template:Numdisplay]] draws it: the game's notation, the full figure on hover. A dash when missing. || <code>whole = true</code>: rounded to a whole number first.
+|-
+| <code>number</code> || A number written in full. A dash when missing. || <code>format</code> (<code>'%.2f'</code>), <code>commas = true</code> (<code>261,725</code>), <code>scale</code> and <code>offset</code> (value × scale + offset).
+|-
+| <code>chance</code> || A chance from 0 to 1, as [[Template:Chancedisplay]] draws it. A dash for 0. || <code>zero</code>: what 0 draws instead.
+|-
+| <code>text</code> || The game's text: its marks filled, <code>@</code> a line break, the game's glyphs drawn. || <code>fill</code>: a mark to what fills it, <code><nowiki>{ ['{'] = { kind = 'perLevel', field = 'bonus' } }</nowiki></code>; a mark left unfilled shows as X. <code>without_totals = true</code>: leaves out lines like "Total bonus: ...". <code>screen</code>: the game screen whose glyphs to draw. <code>marks</code>: further characters to fill. <code>bold_fills = true</code>. <code>autolink = true</code>, or <code>'before'</code> to link the game's words but not the fills. <code>costs</code>: a <code>costs</code> part drawn after the text.
+|-
+| <code>picture</code> || A file: the value is its name. || <code>size</code> (pixels), <code>link</code> (a page to link to; no link by default; <code>false</code> links to the file's own page), <code>name</code> (a field drawn after it), <code>sep</code> (between picture and name; a space), <code>name_link = true</code>, <code>params</code> (more file options), <code>if_exists = true</code> (drawn only where the file is on the wiki).
+|-
+| <code>link</code> || A link to the page the value names. || <code>to</code>: another target; <code>if_exists = true</code>: unlinked where the page does not exist.
+|-
+| <code>tooltip</code> || The value with text on hover. || <code>hover</code>: the text; <code>to</code>: a page to link.
+|-
+| <code>area</code> || A map's name as [[Template:Area]] draws it. ||
+|-
+| <code>item</code> || An item as [[Template:ItemDisplay]] draws it. || <code>quantity</code>: a part drawn before it (<code>3x</code>).
+|-
+| <code>coins</code> || A price in coins, as [[Template:Coindisplay]] draws it. || <code>format</code>.
+|-
+| <code>bits</code> || A price in bits, as [[Template:Bitsdisplay]] draws it. ||
+|-
+| <code>price</code> || A price in the currency the row names. || <code>currency</code>: a field holding Bits, Coins, Treasure or Atoms.
+|-
+| <code>template</code> || Any template, its arguments filled from the row. || <code>template</code>: its name. <code>args</code>: its numbered arguments, <code>{ '{name} Genetics' }</code>. <code>named</code>: its named ones, <code>{ text = '{name}' }</code>. <code>{field}</code> is the row's field. With <code>field</code>, it is drawn only where the row has that field.
+|-
+| <code>perLevel</code> || A value per level, written <code><nowiki>{3 per level}</nowiki></code> so a level box can compute it. || <code>form</code>: <code>'multi'</code> for a multiplier, <code>'up'</code>. <code>scale</code>: the per-level number times this.
+|-
+| <code>costs</code> || Cost lines a row's level box drives: the next level's cost, the cost spent, the cost to max. || <code>formula</code> (a field holding the cost of level L), <code>max</code>, <code>least</code>, <code>today</code> (a part shown until a level is typed), <code>format</code> (<code>'game'</code>, <code>'full'</code>, <code>'coins'</code>), <code>unit</code> (<code>'x Dead DNA'</code>), <code>note</code> (<code>'Before discounts.'</code>), <code>prefix</code>, <code>lines</code> (<code>{ { 'Bonus', 'next' } }</code>).
+|-
+| <code>note</code> || An empty column the notes fill, by its id. ||
+|-
+| <code>list</code> || Every entry of a list field, each drawn by <code>each</code>. || <code>each</code>: the part drawing an entry (an entry that is a record is read like a row). <code>sep</code>: between entries (<code><nowiki><br></nowiki></code>).
+|-
+| <code>spread</code> || One column per entry of a list field. || <code>each</code>: the part drawing an entry. <code>heads</code>: the columns' headings, in order.
+|-
+| <code>choose</code> || The value drawn by the kind the row names. || <code>by</code>: the field naming the kind, <code>{ field = 'shiny_kind' }</code>. <code>kinds</code>: each kind by name, <code>{ split = { kind = 'plain', field = 'what' } }</code>. A row naming none draws nothing.
+|-
+| <code>level_group</code> || A level box named by the value, driving the parts inside it. || <code>body</code>: the parts. <code>max</code>, <code>least</code>, <code>digits</code>.
+|-
+| <code>at_level</code> || A box inside the cell computing each output at a typed level: the value is a record of <code>name</code>, <code>label</code>, <code>least</code>, <code>outputs</code>. ||
+|-
+| <code>tiers</code> || A slider over the row's tiers (a list of records). || <code>slider</code> (a field naming its boxes), <code>label</code> (each tier's name), <code>picks</code> (<code>{ label, field }</code> lines), <code>amounts</code> (<code>{ label, field, rate field }</code> lines).
+|}
+
+== Reading values ==
+An option can read from the row, the data page or the notes:
+
+{| class="wikitable"
+! Written !! Reads
+|-
+| <code>'text'</code> || The text as written.
+|-
+| <code>{ field = 'unit' }</code> || The row's field <code>unit</code>.
+|-
+| <code>{ value = 'cost' }</code> || The table's value <code>cost</code> on the data page.
+|-
+| <code>{ note = 'name' }</code> || The row's note's argument <code>name</code>. Also: <code>table</code> (another table's notes), <code>key</code> (the field naming that table's row), <code>format</code> (<code>'{} Spice.png'</code>: <code>{}</code> stands for the argument), <code>page</code> (another notes page), <code>template</code> (that page's note template), <code>row</code> (a row named outright), <code>args</code> (further arguments for a note that is a template call).
+|-
+| <code>'{name}'</code> || Inside a template's arguments, a caption, a heading or an intro: the row's field (the first row's, for a caption).
+|}
+
+== Drawing it yourself ==
+Layout options cover most tables. When they do not, draw the part yourself, as small or as large as needed.
+
+=== Drawing a cell yourself ===
+Give a column a <code>draw</code> function. It gets the row, the cell as GameTable would draw it, and the value, and returns the cell's wikitext:
+<syntaxhighlight lang="lua">
+{ kind = 'plain', head = 'Mob Power Cap', field = 'power',
+  draw = function(row, drawn, value) return string.format('%.2f', value) .. 'x' end },
+</syntaxhighlight>
+A column with <code>draw</code> needs no <code>kind</code>. Its <code>before</code>, <code>after</code> and <code>bold</code> still apply.
+
+=== Drawing a card yourself ===
+Give a card table (<code>form = 'upgrade'</code>, or chosen as cards) a <code>card</code> function. It gets the row, every cell already drawn (by column id, notes applied) and the card's level box, and returns what goes inside the card:
+<syntaxhighlight lang="lua">
+layout.mobs.card = function(row, cells, level)
+    return level .. '<div class="breeding-mob">' .. cells.normal .. cells.shiny .. '</div>' ..
+        '<div class="breeding-bonus">' .. cells.what .. ' ' .. cells.amount .. '</div>'
+end
+</syntaxhighlight>
+GameTable keeps the grid of cards, the folding, the filters and the notes.
+
+=== Drawing a table yourself ===
+Set the table's function on the module. It reads the bot's rows and values through GameTable, and may use any helper:
+<syntaxhighlight lang="lua">
+local p = T.subject('Killroy', {})
+
+function p.prime(frame)
+    local rows = {}
+    for _, step in ipairs(T.rows('Killroy', 'prime')) do
+        rows[#rows + 1] = { key = step.kills, cells = { kills = T.amount(step.kills), multiplier = step.percent .. '%' } }
+    end
+    return T.draw(frame, { name = 'prime', columns = { { id = 'kills', head = 'Kills' }, { id = 'multiplier', head = 'Bonus' } },
+        rows = rows })
+end
+
+return p
+</syntaxhighlight>
+'''Count a list from the data page with <code>ipairs</code>, never with <code>#</code>''': <code>#</code> counts nothing on data read with <code>mw.loadJsonData</code>.
+
+== Helpers ==
+{| class="wikitable"
+! Helper !! What it returns
+|-
+| <code>T.rows(subject, table, args)</code> || The table's rows, every field filled in. With <code>args</code> (a call's <code>frame.args</code>), only the rows the call's filters keep.
+|-
+| <code>T.values(subject, table)</code> || The table's values on the data page.
+|-
+| <code>T.notes(page, template)</code> || A reader of a notes page: <code>get(table, row)</code> returns a note's arguments; <code>problems(table)</code> returns error lines for notes that match no row.
+|-
+| <code>T.draw(frame, spec)</code> || A table or cards from ready cells: <code>spec</code> holds <code>name</code>, <code>caption</code>, <code>class</code>, <code>form</code>, <code>columns</code> (<code>{ id, head, align, role, chip }</code>), <code>rows</code> (<code>{ key, cells }</code>, or <code>{ raw }</code> for a row written as it stands), <code>notes</code>, <code>perRow</code>, <code>head</code>, <code>style</code>.
+|-
+| <code>T.cards(frame, spec)</code> || A board: <code>spec</code> holds <code>id</code>, <code>columns</code>, <code>caption</code>, <code>compact</code>, and <code>cards</code> (<code>{ row, column, body, half, label, style }</code>).
+|-
+| <code>T.drawPart(part, row)</code> || One column, or any part, drawn from a row.
+|-
+| <code>T.text(text, fill, screen)</code> || The game's text with its marks filled from <code>fill</code> (a mark to its text).
+|-
+| <code>T.amount(value)</code>, <code>T.chance(value)</code>, <code>T.name(text)</code>, <code>T.area(name)</code> || One value, as the kinds of the same name draw it.
+|-
+| <code>T.perLevel(value)</code> || A value per level, written for a level box.
+|-
+| <code>T.costs(spec)</code> || Cost lines (the options of the <code>costs</code> kind, with <code>from</code> for its least level).
+|-
+| <code>T.atLevel(spec)</code> || A box computing each output at a typed N: <code>name</code>, <code>label</code>, <code>min</code>, <code>outputs</code> (<code>{ label, formula }</code>).
+|-
+| <code>T.levelGroup(spec)</code> || A level box with the text it drives: <code>name</code>, <code>maxLevel</code>, <code>minLevel</code>, <code>digits</code>, <code>placeholder</code>, <code>body</code>.
+|-
+| <code>T.pageInput(spec)</code> || A number box the page's formulas read by name: <code>name</code>, <code>label</code>, <code>min</code>, <code>max</code>.
+|}
+
+== Styling ==
+A subject's own CSS goes on a stylesheet page, <code>Template:<Subject>/styles.css</code>, named in the module's settings: <code>T.subject('Breeding', layout, { styles = 'Template:Breeding/styles.css' })</code>. It loads after GameTable's own, so its rules win.
+
+Every table a subject module draws carries class names to aim at:
+{| class="wikitable"
+! Class !! On
+|-
+| <code>gt-subject</code>, <code>gt-<subject></code>, <code>gt-<subject>-<table></code> || A box around the whole table, in lower case: <code>gt-breeding-mobs</code>.
+|-
+| <code>gt-col-<id></code> || Each cell of the column; on a card, its chip, its line or its picture: <code>gt-col-what</code>.
+|-
+| <code>gt-item</code>, <code>gt-own</code> || Each card; <code>gt-own</code> on a card the module lays out itself.
+|-
+| <code>gt-chip</code>, <code>gt-label</code>, <code>gt-value</code> || A card's chip, and the label and value inside it.
+|-
+| <code>gt-pic</code>, <code>gt-name</code>, <code>gt-body</code>, <code>gt-cost</code> || A card's picture, name, text and foot lines.
+|}
+
+<syntaxhighlight lang="css">
+.gt-breeding-mobs .gt-col-what .gt-value { color: #b8860b; }
+</syntaxhighlight>
+
+== When something is wrong ==
+{| class="wikitable"
+! The message !! What to do
+|-
+| ''Module:X: the layout of t reads f, which Module:X/data.json does not publish'' || The bot renamed or removed field f. Open the data page, find the table's <code>fields</code>, and read the field that took its place.
+|-
+| ''Module:GameTable: Module:X/data.json declares no table t'' || The table's name is misspelt, or the data page has no such table.
+|-
+| ''Module:GameTable: no column kind k'' || The kind's name is misspelt (see [[#Kinds]]).
+|-
+| ''Module:GameTable: no kind for v'' || A <code>choose</code> column has no entry in <code>kinds</code> for the row's value.
+|-
+| ''... matches no row'' (under a table) || A note on the notes page names a row the table does not have.
+|}
+
+Before saving a change to a subject module, preview it on a page that uses it: under the edit box, ''Preview page with this template'' takes a page's name.

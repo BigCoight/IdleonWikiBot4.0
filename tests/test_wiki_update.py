@@ -128,3 +128,23 @@ class TestRender:
         assert "Bosses" in picked
         assert len(picked) == 1 + update_checks.SAMPLE
         assert update_checks.chosen(pages, [], True) == sorted(pages)
+
+
+class _Wiki:
+    """A wiki whose pages render with an error already (Old), with one only after the change (New), or never."""
+
+    def read(self, title: str) -> str | None:
+        return None if title == "Gone" else "{{#invoke:Thing|table}}"
+
+    def rendered(self, title: str) -> str:
+        return '<span class="error">old</span>' if title == "Old" else "<p>fine</p>"
+
+    def rendered_with(self, title: str, text: str, swapped: str, swapped_text: str, model: str) -> str:
+        assert (swapped, model) == (TITLE, JSON_MODEL)
+        return '<span class="error">x</span>' if title in ("Old", "New") else "<p>fine</p>"
+
+
+def test_a_page_the_new_data_would_break_is_named_before_anything_is_sent() -> None:
+    # A problem the live page shows already is not the new data's; a page gone is skipped.
+    found = update_checks.would_break(_Wiki(), _page([1]), ["Old", "New", "Fine", "Gone"])  # type: ignore[arg-type]
+    assert found == {"New": ["error"]}

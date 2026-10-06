@@ -215,6 +215,7 @@ class Subject:
             out |= _board(table)
             if table.at_level and (box := self._at_level(table.at_level)):
                 out["atLevel"] = box
+                out["values"] = formula_values(box)
             out["body"] = [part.declaration(reader, rows) for part in table.body]
             if table.notes:
                 out["notes"] = {"page": self.notes_page(), "template": "TableNote"}
@@ -232,6 +233,7 @@ class Subject:
                     {"style": table.group.style} if table.group.style else {})
             if table.at_level and (box := self._at_level(table.at_level)):
                 out["atLevel"] = box
+                out["values"] = out.get("values", {}) | formula_values(box)
             if table.last_row:
                 out["last_row"] = _declared(table.last_row, reader, rows)
             if table.tabs:
@@ -365,6 +367,18 @@ class Subject:
                         and not part.common.get("trim")):
                     empty.append(f"{name}.{part.id}")
         return empty
+
+
+def value_name(label: str) -> str:
+    """A box output's name among a table's values: its label in lower case,
+    words joined by underscores (``EXP to Next LV`` is ``exp_to_next_lv``)."""
+    return re.sub(r"[^0-9a-z]+", "_", label.lower()).strip("_")
+
+
+def formula_values(box: dict[str, Any]) -> dict[str, str]:
+    """A box's formulas as the table's values, by each output's `value_name`: data
+    a module's layout reads as ``{ value = 'exp_to_next_lv' }``."""
+    return {value_name(one[0]): one[1] for one in box["outputs"]}
 
 
 def _notes(notes: Notes) -> dict[str, Any]:

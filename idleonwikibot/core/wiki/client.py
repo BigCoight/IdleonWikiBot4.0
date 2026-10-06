@@ -392,6 +392,17 @@ class Wiki(FileCalls, SandboxCalls):
         body = self._call({"action": "parse", "page": title, "prop": "text"})
         return str(body["parse"]["text"]["*"])
 
+    def rendered_with(self, title: str, text: str, swapped: str, swapped_text: str, model: str) -> str:
+        """``text`` rendered as page ``title`` would render it were ``swapped``'s
+        text ``swapped_text`` (TemplateSandbox): a page's render before a change
+        to a page it reads is saved. Saves nothing."""
+        body = self._call({
+            "action": "parse", "text": text, "title": title, "prop": "text", "contentmodel": "wikitext",
+            "templatesandboxtitle": swapped, "templatesandboxtext": swapped_text,
+            "templatesandboxcontentmodel": model,
+        }, post=True)
+        return str(body["parse"]["text"]["*"])
+
     def log_in(self, username: str, password: str) -> None:
         """Log in with a bot password.
 
