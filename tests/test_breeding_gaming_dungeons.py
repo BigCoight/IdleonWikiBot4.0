@@ -53,16 +53,18 @@ def test_an_upgrades_formula_fills_its_text(source: Source) -> None:
     assert egg["achievement"]["atMax"] == pytest.approx(3.85)
 
 
-def test_the_mobs_are_a_tab_per_world_and_the_upgrades_leave_slot_zero_out(source: Source) -> None:
+def test_the_mobs_carry_their_world_and_the_upgrades_leave_slot_zero_out(source: Source) -> None:
     tables = json.loads(Breeding(source, "1.22").page().text)["_tables"]
-    assert tables["mobs"]["tabs"] == {"field": "world", "title": "World {value}"}
+    # Module:Breeding draws a tab per world; the data holds no layout.
+    assert "tabs" not in tables["mobs"] and "columns" not in tables["mobs"]
     squirrel = expanded(tables["mobs"])[1]
+    assert (squirrel["world"], squirrel["normal_file"]) == (1, "Squirrel Walking.gif")
     # The shiny bonus split as the page splits it: the amount, then what.
     assert (squirrel["shiny_amount"], squirrel["shiny_what"], squirrel["from"]) == (
         "+{", "Infinite Star Signs", "Green Mushroom")
     rows = expanded(tables["upgrades"])
     assert rows[0]["name"] == "Gene Splicing"
-    assert (rows[0]["name_file"], rows[0]["meal_unit"]) == ("Genetic Splicing Icon.png", "x Turkey of Thank")
+    assert (rows[0]["picture"], rows[0]["meal_unit"]) == ("Genetic Splicing Icon.png", "x Turkey of Thank")
     egg = next(one for one in rows if one["name"] == "Rarity of the Egg")
     assert egg["achievement_after"] == "x with the Gilded Shells achievement: Max "
 

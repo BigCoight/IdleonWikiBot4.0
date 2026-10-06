@@ -18,21 +18,19 @@
   repeats, their enemies by name and their health summed for each of the first
   four cycles.
 
-Every table is declared; the Unlockable Mobs are a tab per world. The keys
-the unconverted ``Module:Breeding`` reads are published beside the declared
-tables until nothing reads them.
+Every table is data only: ``Module:Breeding`` lays each out (the Unlockable
+Mobs a tab per world). ``territories`` is published beside the tables for
+``Module:Alchemy``.
 """
 
 from __future__ import annotations
 
-import math
 import re
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field, Noted
+from idleonwikibot.core.wiki.part import said as said_value
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Subject, Table, Tabs
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.world4.breeding_arena_bonus_repo import BreedingArenaBonusRepo
@@ -110,18 +108,6 @@ def _payload(source: Source) -> dict[str, Any]:
     }
 
 
-#: The game's gene types, as the wiki names them. The fourth type (Shiny's) has
-#: no name anyone has settled on, and is a dash.
-TYPES = {"Red": "Fighter", "Green": "Forager", "Special": "Special", "Unsure": "&mdash;"}
-
-
-def times(value: float) -> str:
-    """A multiplier: to two decimals below 100 (1.25x), whole and grouped from 100 (1,379x)."""
-    if value >= 100:
-        return f"{math.floor(value + 0.5):,}x"
-    return f"{value:.2f}".rstrip("0").rstrip(".") + "x"
-
-
 #: Each upgrade's picture, by the game's sprite: the wiki's own files, found by
 #: the sprite's SHA-1 (Grand Martial's is an editor's crop of PetUpg11).
 UPGRADE_PICTURES = {
@@ -133,140 +119,34 @@ UPGRADE_PICTURES = {
     "PetUpg10": "Shattershell Iteration Icon.png", "PetUpg11": "Grand Martial of Shinytown Icon.png",
 }
 
-#: A shiny bonus split as the page splits it: the amount (the word holding the
-#: game's mark), then what it is.
+#: A shiny bonus split as the game's text splits it: the amount (the word
+#: holding the game's mark), then what it is.
 SHINY = re.compile(r"^(\S*[{}]\S*)\s+(.*)$")
 
 
 class Breeding(Subject):
-    """Breeding's genetics, territories, arena, mobs, upgrades, eggs, hearts and shiny levels."""
+    """Breeding's genetics, territories, arena, mobs, upgrades, eggs, hearts and shiny levels.
 
-    genetics = Table(
-        "gene_rows", key="name", caption="Genetics", sortable=True, collapsible=True,
-        columns=[
-            col.template('style="min-width:160px;"|Genetic', "Icons", "{name} Genetics", id="genetic", text="{name}"),
-            col.plain("Type", "type_shown", id="type"),
-            col.amount("Cooldown", "cooldown"),
-            col.text("Genetic Effects", "fighting", id="effects", before="'''Fighting/Primary: '''",
-                     then=[col.text(field="secondary", before="<br/>'''Secondary: '''")]),
-        ],
-    )
+    Every table is laid out by ``Module:Breeding``; the rows are data.
+    """
+
+    genetics = Table("gene_rows", key="name")
     # A territory's name is the wiki's: a note's territory= on this table.
-    territories = Table(
-        "territory_rows", key="group", caption="Territory Fights", collapsed=True,
-        columns=[
-            col.note("Territory Name", id="territory"),
-            col.plain("Group Name", "group"),
-            col.amount("Total Health", "health"),
-            col.plain("Enemies", "enemy_names", id="enemies"),
-        ],
-    )
-    # Territory i forages spice i (the game sets it to CookingSpice<i>); the spice
-    # and its picture are named after the territory's note.
-    spices = Table(
-        "territory_rows", key="group", caption="Territory & Spices", collapsed=True,
-        columns=[
-            col.plain("Territory Name", id="territory", noted=Noted("territory", table="territories")),
-            col.amount("Forage Amount", "forage"),
-            col.picture("Foraged Spice", file=lambda row: "", id="spice",
-                        noted=Noted("territory", table="territories", format="{} Spice.png"),
-                        then=[col.plain(noted=Noted("territory", table="territories", format="{} Spice"),
-                                        before=" ")]),
-        ],
-    )
-    arena = Table(
-        "arena_rows", key="rank_key", caption="Arena Bonuses",
-        columns=[
-            col.amount("Rounds Defeated", "round", id="rounds", empty=""),
-            # The game writes these in capitals, a bar for a line break.
-            col.name("Reward Unlocked", "reward"),
-        ],
-    )
+    territories = Table("territory_rows", key="group")
+    # Territory i forages spice i (the game sets it to CookingSpice<i>).
+    spices = Table("territory_rows", key="group")
+    arena = Table("arena_rows", key="rank_key")
     # A rarity's name is the wiki's: a note's egg= on this table.
-    eggs = Table(
-        "egg_rows", key="rarity", caption="Egg Rarity", collapsible=True,
-        columns=[
-            col.picture("Egg", file="Egg_Rarity_{rarity}.png", id="rarity", link=False,
-                        then=[col.plain(field="rarity_name", noted=Noted("egg"), before=" ")]),
-            col.number("Base Exp", "exp", format="%.2f"),
-            col.plain("Mob Power Cap", "power_times", id="power"),
-            col.plain("Next Mob Chance", "next_times", id="nextPet"),
-            col.chance("Chance To Rank Up", "rank_up", id="rankUp"),
-        ],
-    )
-    hearts = Table(
-        "heart_rows", key="heart", caption="Breedability", form="table", collapsible=True,
-        columns=[
-            col.picture("Image", file="Breeding_Heart_{heart}.png", id="image"),
-            col.number("Heart", "heart", format="%d"),
-            col.number("Multi Required", "multi", format="%.2f"),
-            col.amount("Days to Obtain", "breedability"),
-        ],
-    )
-    shinyLevels = Table(
-        "shiny_rows", key="level", caption="Shiny Mobs", per_row=5,
-        columns=[col.number("Level", "level", format="%d"), col.amount("Days to Obtain", "days")],
-    )
-    arenaWaves = Table(
-        "wave_rows", key="wave", caption="Pet Arena First 200 Waves", head=False,
-        class_name="wikitable mw-collapsed mw-collapsible",
-        head_rows=["!rowspan='2'|Wave!!rowspan='2'|Enemies!!colspan='4'|Wave Adjusted HP Totals",
-                   "!+0!!+50!!+100!!+150"],
-        columns=[
-            col.number(None, "wave", format="%d"),
-            col.plain(None, "enemy_names", id="enemies"),
-            col.spread("health", heads=["+0", "+50", "+100", "+150"], each=col.amount, id="hp"),
-        ],
-    )
-
-    # The Unlockable Mobs, a tab per world. A world's mobs unlock in order, each
-    # bred once the one before it is found: Unlocked From is that mob, by its
-    # note's name= where the wiki renames it; a world's first is its note's from=.
-    mobs = Table(
-        "mob_rows", key="name", caption="Unlockable Mobs", collapsible=True, tabs=Tabs("world", "World {value}"),
-        columns=[
-            col.plain("Name", "name"),
-            col.picture("Normal", file="{name} Walking.gif", size=48, link=False, id="normal"),
-            col.picture("Shiny", file="{name} Shiny.gif", size=48, link=False, id="shiny"),
-            col.template("Genetic", "Icons", "{gene} Genetics", id="gene", field="gene", text="{gene}"),
-            col.text('colspan="2"|Shiny Effect', "shiny_amount", id="amount",
-                     fill={"{": col.per_level(field="shiny_per_level")}),
-            col.choose(None, by=Field("shiny_kind"), id="what", kinds={
-                "split": col.plain(field="shiny_what"), "whole": col.text(field="shiny_what")}),
-            col.plain("Unlocked From", "from", noted=Noted("name", key="from"), empty=""),
-        ],
-    )
-    # The Upgrade Tab: the Breeding level each upgrade opens at, what all its
-    # levels cost (typed a level, each currency's cost from it: the bot's
-    # formulas), and its bonus: the game's } filled from the bot's curve, so the
-    # level box computes it, with the bonus at its max level; a bonus with no
-    # curve keeps its notation and gains a line at the typed level.
-    upgrades = Table(
-        "upgrade_rows", key="name", caption="Upgrades", max_level="max",
-        columns=[
-            col.amount("Level<br/>Unlocked", "unlock", id="level"),
-            col.picture("Upgrade", file=lambda row: UPGRADE_PICTURES.get(row["sprite"] or ""), size=48, id="name",
-                        after=" ", then=[col.plain(field="name")]),
-            col.amount("Max Level", "max"),
-            col.costs("Total Upgrade Costs", formula="dna_formula", max="max", unit="x Dead DNA", id="costs",
-                      today=col.amount(field="dna", after="x [[File:PetDeadCell.png|32px|link=]] Dead DNA", then=[
-                          col.amount(field="meal_cost", before="<br/>", after="x ", then=[
-                              col.template(None, "Icons", "{meal}", "32", "Cooking#Meals", text="{meal}",
-                                           noted=Noted("name", table="meals", key="meal", page="Data:Cooking Notes",
-                                                       args="|32|Cooking#Meals"))])]),
-                      then=[col.costs(formula="meal_formula", max="max", unit=Field("meal_unit"))]),
-            col.text("Description", "description", then=[
-                col.choose(by=Field("bonus_kind"), before="<br/>'''(", after=") Max: ", kinds={
-                    "curve": col.text(field="effect", fill={"}": col.per_level(field="curve")}),
-                    "plain": col.plain(field="effect")},
-                    then=[col.amount(field="at_max", after="'''")]),
-                col.costs(formula="bonus_formula", lines=[["Bonus", "next"]], unit=Field("bonus_unit")),
-                col.amount(field="achievement_times", before="<br/>''", after=Field("achievement_after"),
-                           then=[col.amount(field="achievement_max", after="''")]),
-                col.plain(field="minehead_line"),
-            ]),
-        ],
-    )
+    eggs = Table("egg_rows", key="rarity", pictures=("picture",))
+    hearts = Table("heart_rows", key="heart", pictures=("picture",))
+    shinyLevels = Table("shiny_rows", key="level")
+    arenaWaves = Table("wave_rows", key="wave")
+    # A world's mobs unlock in order, each bred once the one before it is found:
+    # `from` is that mob; a world's first is its note's from=.
+    mobs = Table("mob_rows", key="name", pictures=("normal_file", "shiny_file"))
+    # The Upgrade Tab: the Breeding level each upgrade opens at, the bot's cost
+    # formulas for each currency, and its bonus: the bot's curve for the game's }.
+    upgrades = Table("upgrade_rows", key="name", pictures=("picture",))
 
     def mob_rows(self) -> list[dict[str, Any]]:
         out = []
@@ -275,6 +155,7 @@ class Breeding(Subject):
             split = SHINY.match(shiny) if shiny is not None else None
             out.append({
                 "world": one["world"], "name": one["name"], "gene": one.get("gene"), "from": one.get("from"),
+                "normal_file": f"{one['name']} Walking.gif", "shiny_file": f"{one['name']} Shiny.gif",
                 "shiny_amount": split.group(1) if split else None, "shiny_per_level": one.get("shinyPerLevel"),
                 "shiny_kind": None if shiny is None else ("split" if split else "whole"),
                 "shiny_what": split.group(2) if split else shiny,
@@ -290,7 +171,8 @@ class Breeding(Subject):
             unit = re.search(r"}(.*)$", one.get("effectText") or "")
             achievement = one.get("achievement")
             out.append({
-                "name": one["name"], "sprite": one.get("sprite"), "unlock": one["unlock"], "max": one["max"],
+                "name": one["name"], "picture": UPGRADE_PICTURES.get(one.get("sprite") or ""),
+                "unlock": one["unlock"], "max": one["max"],
                 "dna": one["dna"], "dna_formula": one.get("dnaCostFormula"),
                 "meal": one.get("meal"), "meal_cost": one.get("mealCost") if one.get("meal") else None,
                 "meal_formula": one.get("mealCostFormula") if one.get("meal") else None,
@@ -307,14 +189,11 @@ class Breeding(Subject):
         return out
 
     def gene_rows(self) -> list[dict[str, Any]]:
-        return [one | {"type_shown": TYPES.get(one["type"], one["type"])} for one in _payload(self.source)["genes"]]
+        return list(_payload(self.source)["genes"])
 
     def territory_rows(self) -> list[dict[str, Any]]:
-        return [
-            one | {"health": sum(float(enemy["health"]) for enemy in one["enemies"]),
-                   "enemy_names": ", ".join(enemy["name"] for enemy in one["enemies"])}
-            for one in _payload(self.source)["territories"]
-        ]
+        return [one | {"health": sum(float(enemy["health"]) for enemy in one["enemies"])}
+                for one in _payload(self.source)["territories"]]
 
     def arena_rows(self) -> list[dict[str, Any]]:
         return [
@@ -323,20 +202,16 @@ class Breeding(Subject):
         ]
 
     def egg_rows(self) -> list[dict[str, Any]]:
-        return [
-            one | {"rarity_name": f"Rarity {int(one['rarity'])}", "power_times": times(float(one["power"])),
-                   "next_times": times(float(one["nextPet"])), "rank_up": one["rankUp"]}
-            for one in _payload(self.source)["eggs"]
-        ]
+        return [one | {"picture": f"Egg_Rarity_{said_value(one['rarity'])}.png"} for one in _payload(self.source)["eggs"]]
 
     def heart_rows(self) -> list[dict[str, Any]]:
-        return list(_payload(self.source)["hearts"])
+        return [one | {"picture": f"Breeding_Heart_{one['heart']}.png"} for one in _payload(self.source)["hearts"]]
 
     def shiny_rows(self) -> list[dict[str, Any]]:
         return list(_payload(self.source)["shinyLevels"])
 
     def wave_rows(self) -> list[dict[str, Any]]:
-        return [one | {"enemy_names": ", ".join(one["enemies"])} for one in _payload(self.source)["arenaWaves"]]
+        return list(_payload(self.source)["arenaWaves"])
 
     def module_keys(self) -> dict[str, Any]:
         """The territories, which ``Module:Alchemy`` reads."""
