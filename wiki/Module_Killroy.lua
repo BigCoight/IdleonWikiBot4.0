@@ -1,20 +1,28 @@
--- Draws Killroy's Slaughterhouse from the data IdleonWikiBot publishes.
+-- Module:Killroy: draws the tables of Module:Killroy/data.json.
 --
--- The data lives at Module:Killroy/data.json and is written by the bot from the
--- game's own files and code. Do not edit that page: the next run replaces it.
--- This module is safe to edit -- it is presentation. The wiki's own words (the
--- tier headings, the upgrades' names, links and remarks) are TableNote calls on
--- Data:Killroy Notes.
+-- IdleonWikiBot writes the data page from the game's own files: the rows, and
+-- nothing about how they look. This module is the wiki's: it draws each table
+-- itself, over the bot's rows (T.rows) and values (T.values), and IdleonWikiBot
+-- never rewrites it. Help:Game Tables shows how; Module:GameTable/doc lists the
+-- helpers. The wiki's own words (the tier headings, the upgrades' names, links
+-- and remarks) are TableNote calls on Data:Killroy Notes.
 --
 -- p.shop    the Skull Shop: one board of cards per row of offers, top row first,
 --           as the shop draws them (Module:GameTable's p.cards)
 -- p.rooms   the room upgrades offered at the end of a run
 -- p.prime   Killroy Prime's damage bonus by total kills
 
-local data = mw.loadJsonData('Module:Killroy/data.json')
 local T = require('Module:GameTable')
 
-local p = {}
+local p = T.subject('Killroy', {})
+
+-- How many entries a list of the bot's data holds: `#` counts none on data
+-- read with mw.loadJsonData, so they are walked.
+local function size(list)
+    local found = 0
+    for _ in ipairs(list or {}) do found = found + 1 end
+    return found
+end
 
 local NOTES = 'Data:Killroy Notes'
 
@@ -89,10 +97,11 @@ end
 
 -- What a purchase drops, each item with its share.
 local function rewardLine(offer)
-    if #offer.rewards == 0 then return nil end
+    local rewards = size(offer.rewards)
+    if rewards == 0 then return nil end
     local parts = {}
     for _, reward in ipairs(offer.rewards) do
-        local share = #offer.rewards > 1 and (' ' .. T.chance(reward.share)) or ''
+        local share = rewards > 1 and (' ' .. T.chance(reward.share)) or ''
         parts[#parts + 1] = '{{ItemDisplay|' .. reward.item .. '}}' .. share
     end
     local count = offer.quantity and offer.quantity > 1 and (' ×' .. T.amount(offer.quantity)) or ''
@@ -137,7 +146,7 @@ end
 function p.shop(frame)
     local notes = T.notes(NOTES)
     local tiers, order = {}, {}
-    for _, offer in ipairs(data.shop) do
+    for _, offer in ipairs(T.rows('Killroy', 'shop')) do
         if not tiers[offer.tier] then
             tiers[offer.tier] = {}
             order[#order + 1] = offer.tier
@@ -187,15 +196,16 @@ local function effect(room)
     if room.capLevel then
         lines[#lines + 1] = 'Levels past ' .. count(room.capLevel) .. ' change nothing.'
     end
-    if #room.drops > 0 then
+    local drops = size(room.drops)
+    if drops > 0 then
         local parts = {}
         for _, drop in ipairs(room.drops) do
             parts[#parts + 1] = '{{ItemDisplay|' .. drop.item .. '}}' ..
-                (#room.drops > 1 and (' ' .. T.chance(drop.share)) or '')
+                (drops > 1 and (' ' .. T.chance(drop.share)) or '')
         end
         lines[#lines + 1] = "'''Drops:''' " .. table.concat(parts, ', ')
     end
-    if #room.cycle > 0 then
+    if size(room.cycle) > 0 then
         -- The items share the start of their names ("Talent Point "): written once.
         local common = room.cycle[1]
         for _, item in ipairs(room.cycle) do
@@ -222,7 +232,8 @@ end
 function p.rooms(frame)
     local notes = T.notes(NOTES)
     local rows = {}
-    for _, room in ipairs(data.rooms) do
+    local found = T.rows('Killroy', 'rooms')
+    for _, room in ipairs(found) do
         local note = notes.get('Rooms', room.slot) or {}
         local name = (note.name and note.name ~= '') and note.name or room.name
         rows[#rows + 1] = { key = room.slot, cells = {
@@ -232,7 +243,7 @@ function p.rooms(frame)
             formula = formula(room),
         } }
     end
-    local first = data.rooms[1]
+    local first = found[1]
     local offered = first.offered
     local key = {}
     for _, term in ipairs(first.terms) do
@@ -264,7 +275,7 @@ function p.prime(frame)
         rows[1] = { raw = "!colspan='" .. tostring(per * 2) .. "'|" .. head.text }
     end
     local capped
-    for _, step in ipairs(data.prime) do
+    for _, step in ipairs(T.rows('Killroy', 'prime')) do
         -- The Rift prints the multiplier to two decimals, as written here.
         local shown = printed(1 + step.percent / 100) .. 'x'
         if step.damage < step.percent then
@@ -275,10 +286,11 @@ function p.prime(frame)
     end
     -- Any total of kills, past the listed steps too, from the bot's formulas: the
     -- multiplier the Rift prints and the one damage takes.
-    local box = (data.primeFormula and data.primeDamageFormula) and T.atLevel({ name = 'prime',
+    local formula = T.values('Killroy', 'prime')
+    local box = (formula.percent and formula.damage) and T.atLevel({ name = 'prime',
         label = 'Total Kills', min = 0, outputs = {
-            { label = 'Multiplier', formula = '1 + (' .. data.primeFormula .. ') / 100' },
-            { label = 'Damage takes', formula = '1 + ' .. data.primeDamageFormula } } }) or ''
+            { label = 'Multiplier', formula = '1 + (' .. formula.percent .. ') / 100' },
+            { label = 'Damage takes', formula = '1 + ' .. formula.damage } } }) or ''
     -- Five steps to a row, each its kills and multiplier: it stays a table.
     local out = { box .. T.draw(frame, { class = 'wikitable mw-collapsible', head = false, perRow = per,
         caption = (caption and caption.text) or 'Damage Multiplier For Total Kills',

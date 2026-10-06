@@ -42,6 +42,7 @@ import pkgutil
 import re
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from dataclasses import fields
+from enum import Enum
 from types import ModuleType
 from typing import Any, ClassVar
 
@@ -374,8 +375,17 @@ def _notes(notes: Notes) -> dict[str, Any]:
 
 
 def _published(value: Any) -> Any:
-    """A data-only row's value as the data page carries it: a fitted curve as its data."""
-    if hasattr(value, "kind") and not isinstance(value, Mapping):
+    """A data-only row's value as the data page carries it: a fitted curve as its
+    data, the game's text as ``said`` reads it, a whole float as an integer.
+    **A plain string stays as the subject wrote it**: a row's text is already
+    cleaned, and an identifier (``Gallery.PodiumsOwned_Lv2``) keeps its underscores."""
+    if isinstance(value, str):
+        return value
+    if isinstance(value, Mapping):
+        return {str(key): _published(one) for key, one in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_published(one) for one in value]
+    if hasattr(value, "kind") and not isinstance(value, Enum):
         return fitted_curve(value)
     return said(value)
 

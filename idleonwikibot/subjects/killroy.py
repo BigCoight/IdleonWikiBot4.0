@@ -10,17 +10,19 @@
   that unlock it, its formula with a key to its symbols, and its numbers.
 - **Prime** (`KillroyPrimeFacts`): the kills that reach each percent of Killroy
   Prime's damage bonus, and the percent damage takes of it.
+
+Each is a data-only table: ``Module:Killroy`` draws all three itself, over
+the rows, with the notes on Data:Killroy Notes.
 """
 
 from __future__ import annotations
 
-import json
 from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import check
 from idleonwikibot.core.wiki.curves import figure, whole
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.misc.killroy_skull_shop_offer import (
     KillroyShopBonus,
     KillroySkullShopOffer,
@@ -134,19 +136,29 @@ PRIME_FORMULA = check("floor(pow(L, 0.4))")
 PRIME_DAMAGE_FORMULA = check("min(2, floor(pow(L, 0.4)) / 100)")
 
 
-def killroy_data(source: Source, version: str) -> DataPage:
-    """Killroy's Skull Shop, room upgrades and Killroy Prime."""
-    payload = {
-        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
-        "shop": shop(source),
-        "rooms": rooms(source),
-        "prime": prime(source),
-        "primeFormula": PRIME_FORMULA,
-        "primeDamageFormula": PRIME_DAMAGE_FORMULA,
-    }
-    return DataPage(
-        title="Module:Killroy/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Killroy-data.json",
-    )
+class Killroy(Subject):
+    """Killroy's Skull Shop, room upgrades and Killroy Prime: data-only tables,
+    each drawn by ``Module:Killroy`` itself."""
+
+    shop = Table("shop_rows", key="offer", notes=False)
+    rooms = Table("room_rows", key="slot", notes=False)
+    # ``values``: Killroy Prime's percent and the damage it adds at ``L`` total kills.
+    prime = Table("prime_rows", key="kills", notes=False, values="prime_values")
+
+    def shop_rows(self) -> list[dict[str, Any]]:
+        return shop(self.source)
+
+    def room_rows(self) -> list[dict[str, Any]]:
+        return rooms(self.source)
+
+    def prime_rows(self) -> list[dict[str, Any]]:
+        return prime(self.source)
+
+    def prime_values(self) -> dict[str, str]:
+        return {"percent": PRIME_FORMULA, "damage": PRIME_DAMAGE_FORMULA}
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys the module drew from before it read the tables, kept until
+        the module reading the tables is live."""
+        return {"shop": shop(self.source), "rooms": rooms(self.source), "prime": prime(self.source),
+                "primeFormula": PRIME_FORMULA, "primeDamageFormula": PRIME_DAMAGE_FORMULA}

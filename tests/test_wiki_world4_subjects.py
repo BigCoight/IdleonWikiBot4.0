@@ -76,7 +76,7 @@ def test_breeding_draws_its_eggs_hearts_shiny_levels_and_arena_waves(extracted: 
     eggs = expanded(tables["eggs"])
     assert eggs[0]["nextPet"] == pytest.approx(1.2513717, rel=1e-6)
     assert (round(eggs[9]["nextPet"]), round(eggs[10]["nextPet"])) == (1379, 2438)
-    assert (eggs[0]["rankUp"], eggs[0]["picture"]) == (pytest.approx(0.09), "Egg Rarity 1.png")
+    assert (eggs[0]["rankUp"], eggs[0]["picture"]) == (pytest.approx(0.09), "Egg_Rarity_1.png")
     assert [one["heart"] for one in tables["hearts"]["rows"]] == list(range(1, 11))
     shiny = tables["shinyLevels"]["rows"]
     assert (shiny[0]["level"], shiny[0]["days"]) == (1, 0)

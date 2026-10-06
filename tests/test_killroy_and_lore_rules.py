@@ -17,6 +17,7 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import expanded
 from idleonwikibot.facts.misc.killroy_room_rules import read_killroy_room
 from idleonwikibot.facts.misc.killroy_shop_rules import read_killroy_shop
 from idleonwikibot.facts.world7.spelunking.lore_page_read import read_lore_page_read
@@ -292,7 +293,8 @@ def test_build_122_lore_chances(extracted: Callable[[str], Version]) -> None:
 
 
 def test_build_122_killroy_page_states_both_figures(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(killroy.killroy_data(Source.for_version(extracted("1.22")), "1.22").text)
+    published = json.loads(killroy.Killroy(Source.for_version(extracted("1.22")), "1.22").page().text)
+    page = {name: expanded(published["_tables"][name]) for name in ("shop", "rooms", "prime")}
     masterclass = page["shop"][16]["bonus"]
     assert masterclass["curve"] == "1 + 1.3 · L / (200 + L)"
     assert (masterclass["from"], masterclass["to"], masterclass["exampleShown"]) == (1, 2.3, 1.44)
@@ -302,6 +304,10 @@ def test_build_122_killroy_page_states_both_figures(extracted: Callable[[str], V
     # Past 200 % the Rift's figure and damage part: 201 % shows 3.01x, damage takes 3.00x.
     assert page["prime"][201] == {"percent": 201, "kills": 572784, "damage": 200}
     assert page["prime"][29]["damage"] == 29
+    # A game function's name keeps its underscores: the notes name it so.
+    assert "Gallery.PodiumsOwned_Lv2" in json.dumps(page["shop"])
+    assert published["_tables"]["prime"]["values"] == {"percent": killroy.PRIME_FORMULA,
+                                                      "damage": killroy.PRIME_DAMAGE_FORMULA}
 
 
 def test_build_122_chapter_rows_carry_their_read_chances(extracted: Callable[[str], Version]) -> None:

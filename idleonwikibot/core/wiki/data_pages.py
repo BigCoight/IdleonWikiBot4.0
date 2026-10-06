@@ -52,7 +52,6 @@ from idleonwikibot.subjects import (
     item_recipe,
     item_source,
     item_uses,
-    killroy,
     npc,
     npc_dialogue,
     quest,
@@ -137,7 +136,6 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     worlds.worlds_data,
     enemy.enemy_data,
     boss.boss_data,
-    killroy.killroy_data,
     glyphs.glyphs_data,
     bonuses.bonuses_data,
 )
