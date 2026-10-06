@@ -56,7 +56,8 @@ end
 -- not.
 local FILE = { Kattlekruk = 'Kattlecruk' }
 
--- A god's name as its picture, the wiki's file for it.
+-- A god's name as its picture, the wiki's file for it. The tables drawing it are
+-- wide (spec.wide), so the word keeps its own width above the card's text.
 local function god(one)
     return '[[File:Divine Name- ' .. (FILE[one.name] or one.name) .. '.png|link=' .. one.name .. ']]'
 end
@@ -74,7 +75,7 @@ function p.links(frame)
             minor = minor .. (one.passiveMax and ('<br><small>Approaches ' .. T.amount(one.passiveMax) .. '</small>') or ''),
         } }
     end
-    return T.draw(frame, { name = 'links', notes = reader(), caption = frame.args.caption, rows = rows, columns = {
+    return T.draw(frame, { name = 'links', wide = true, notes = reader(), caption = frame.args.caption, rows = rows, columns = {
         { id = 'name', head = 'Name' }, { id = 'major', head = 'Major Link Bonus' },
         { id = 'minor', head = 'Minor Link Bonus (by Divinity Level)' } } })
 end
@@ -108,7 +109,7 @@ function p.blessings(frame)
                 format = FORMAT[one.currency or ''] or 'game', unit = UNIT[one.currency or ''] }),
         } }
     end
-    return T.draw(frame, { name = 'blessings', notes = reader(), caption = frame.args.caption, rows = rows, columns = {
+    return T.draw(frame, { name = 'blessings', wide = true, notes = reader(), caption = frame.args.caption, rows = rows, columns = {
         { id = 'name', head = 'Name' }, { id = 'blessing', head = 'Blessing (by Blessing Level)' },
         { id = 'cost', head = 'Blessing Cost' } } })
 end
