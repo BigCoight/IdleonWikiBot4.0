@@ -1191,6 +1191,9 @@ function KINDS.price(value, part, row)
 end
 
 function KINDS.template(_, part, row)
+    -- A note's argument stands for the template's text where the note sets it.
+    local noted = part.noted and notedValue(part.noted, row)
+    if noted then return tostring(noted) end
     local function filled(text)
         return (tostring(text):gsub('{([%w_]+)}', function(name) return tostring(row[name] or '') end))
     end
@@ -1451,7 +1454,8 @@ function p.table(frame)
         caption = caption:gsub('{([%w_]+)}', function(name) return tostring(first and first[name] or '') end)
     end
     current = {}
-    local collapsed = args.collapsed == 'yes'
+    -- collapsed= with any value but no starts the table folded.
+    local collapsed = (args.collapsed or '') ~= '' and args.collapsed ~= 'no'
     -- An article's class= stands for the table's classes, and a declared
     -- class_name for those the options give.
     local class = (not filters.class and args.class and args.class ~= '') and args.class or declared.class_name or ('wikitable' ..
