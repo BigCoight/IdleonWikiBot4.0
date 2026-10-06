@@ -1178,7 +1178,10 @@ end
 
 -- A value drawn by the kind its row names (a table laid out across its rows).
 function KINDS.choose(value, part, row)
-    local chosen = part.kinds and part.kinds[tostring(option(part.by, row))]
+    local by = option(part.by, row)
+    -- A row naming no kind has nothing here (a mark the game fills from a save).
+    if by == nil or by == '' then return nil end
+    local chosen = part.kinds and part.kinds[tostring(by)]
     if not chosen then
         return '<span class="error">Module:GameTable: no kind for ' .. mw.text.nowiki(tostring(option(part.by, row))) ..
             '</span>'
@@ -1218,10 +1221,14 @@ local function declaredColumns(declared, wanted)
                     end }
                 end
             end
-        elseif not wanted or wanted[column.id] then
-            columns[#columns + 1] = { id = column.id, head = column.head, role = column.role, chip = column.chip,
-                align = column.align }
-            makers[#makers + 1] = { id = column.id, draw = function(row) return drawPart(column, row) or '' end }
+        else
+            -- A column without a heading is known by the field it reads.
+            local id = column.id or column.field
+            if not wanted or wanted[id] then
+                columns[#columns + 1] = { id = id, head = column.head, role = column.role, chip = column.chip,
+                    align = column.align }
+                makers[#makers + 1] = { id = id, draw = function(row) return drawPart(column, row) or '' end }
+            end
         end
     end
     return columns, makers

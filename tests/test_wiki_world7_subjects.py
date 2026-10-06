@@ -13,7 +13,6 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects import (
-    bubba,
     button,
     clamworks,
     coral_reef,
@@ -22,11 +21,11 @@ from idleonwikibot.subjects import (
     orion,
     poppy,
 )
+from idleonwikibot.subjects.bubba import Bubba
 from idleonwikibot.subjects.research import Research
 from idleonwikibot.subjects.zenith_market import ZenithMarket
 
 BUILDERS = [
-    bubba.bubba_data,
     poppy.poppy_data,
     orion.orion_data,
     minehead.minehead_data,
@@ -37,7 +36,7 @@ BUILDERS = [
 ]
 
 #: World 7's subjects declared as classes, found by discovery rather than listed.
-DECLARED = [ZenithMarket, Research]
+DECLARED = [ZenithMarket, Research, Bubba]
 
 
 @pytest.mark.parametrize("builder", BUILDERS, ids=lambda b: b.__name__)
@@ -62,10 +61,11 @@ def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
 
 def test_build_122_holds_the_rows_the_wiki_tables_draw(extracted: Callable[[str], Version]) -> None:
     version = extracted("1.22")
-    seal = _page(bubba.bubba_data, version)
-    assert [len(seal[k]) for k in ("upgrades", "gifts", "bonuses")] == [28, 6, 7]
+    seal = _declared(Bubba, version)["_tables"]
+    assert [len(seal[k]["rows"]) for k in ("upgrades", "gifts", "bonuses")] == [28, 6, 7]
     # The upgrades the screen draws a discount for, from the game's code.
-    assert seal["fills"]["discounts"] == [4, 18, 26]
+    upgrades = seal["upgrades"]["rows"]
+    assert [at for at, one in enumerate(upgrades) if one.get("dollar") == "discount"] == [4, 18, 26]
     pond = _page(poppy.poppy_data, version)
     assert (len(pond["upgrades"]), len(pond["tarUpgrades"])) == (12, 8)
     owl = _page(orion.orion_data, version)
@@ -113,8 +113,8 @@ def test_world_7s_hand_written_tables_are_drawn_from_the_game(extracted: Callabl
     assert (first["name"], first["ordinal"], first["hitPoints"], first["depthCharges"]) == ("Bronzehead", "first", 5, 1)
     # Super Bit 66, the Equinox cloud 41, Jade Emporium 45: one depth charge each.
     assert [one["system"] for one in mine["lowers"]] == ["Super Bit", "Equinox cloud", "Jade Emporium"]
-    seal = _page(bubba.bubba_data, version)
-    assert [one["name"] for one in seal["megaflesh"]][:2] == ["GLAZED HAM", "MUTTON CHOP"]
+    seal = _declared(Bubba, version)["_tables"]
+    assert [one["name"] for one in seal["megaflesh"]["rows"]][:2] == ["GLAZED HAM", "MUTTON CHOP"]
     clams = _page(clamworks.clamworks_data, version)["upgrades"]
     assert [one["name"] for one in clams][:2] == ["PEARL VALUE", "CLAM COMRADES"]
     corals = _page(coral_reef.coral_reef_data, version)["corals"]
