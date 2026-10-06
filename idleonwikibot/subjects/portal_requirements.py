@@ -20,16 +20,21 @@ An area is a map with a target; towns and the character screen are not.
 game's order, each area followed by the areas its exits lead to, the exit
 asking the most kills first (a side branch before the way on); an area no walk
 reaches starts a walk of its own, in the game's order.
+
+A world's areas are declared as the page's own templates: a table a kind,
+each area a row call. The keys the unconverted ``Module:PortalRequirements``
+reads are published beside them until nothing reads them.
 """
 
 from __future__ import annotations
 
-import json
 from collections import defaultdict
 from typing import Any
 
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki import columns as col
+from idleonwikibot.core.wiki.columns import Noted
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Sections, Subject, Table
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.misc.map_exit_repo import MapExitRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
@@ -115,15 +120,60 @@ def _walked(areas: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return out
 
 
-def portal_requirements_data(source: Source, version: str) -> DataPage:
-    """Every area in the game's order, with its targets and its exits' kills."""
-    payload = {
-        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
-        "areas": _walked(_areas(source)),
-    }
-    return DataPage(
-        title="Module:PortalRequirements/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="PortalRequirements-data.json",
+#: The table each kind of area goes in, in order, and the skill a skilling
+#: table's rows name.
+KINDS = (
+    ("FIGHTING", "Monster areas", None),
+    ("MINING", "Mining areas", "Mining"),
+    ("CHOPPIN", "Choppin areas", "Choppin"),
+    ("FISHING", "Fishing areas", "Fishing"),
+    ("CATCHING", "Catching areas", "Catching"),
+    ("SPELUNKING", "Spelunking areas", "Spelunking"),
+)
+
+
+def _figure(value: float) -> str:
+    return f"{value:.10g}"
+
+
+class PortalRequirements(Subject):
+    """Every area's portal requirements, through the page's own row templates."""
+
+    # One world's areas (world=): a table each kind, monster areas first, each
+    # opened by Template:PortalRequirementsTable/head (collapsed= is the call's)
+    # and an area a /row call. A target the wiki names otherwise is a note's
+    # name= on its targets list ("Plat" is "Platinum Node").
+    world = Table(
+        "area_rows", key="map", filters=("world",), template="PortalRequirementsTable/row",
+        sections=Sections("kind", heading=None, sep="\n", outro="|}",
+                          intro="{{PortalRequirementsTable/head|title={kind_title}|collapsed={@collapsed}}}"),
+        columns=[
+            col.plain(None, "area"),
+            col.list_of(None, "targets", col.plain(field="target", noted=Noted("name", table="targets", key="target")),
+                        sep=","),
+            col.plain(None, "skillname"),
+            col.plain(None, "mob_amount", id="mobAmount"),
+            col.list_of(None, "reqs", col.plain(), id="portalreqs", sep=","),
+            col.list_of(None, "leads", col.plain(), id="portalareas", sep=","),
+        ],
     )
+
+    def area_rows(self) -> list[dict[str, Any]]:
+        areas = _walked(_areas(self.source))
+        out = []
+        for kind, title, skill in KINDS:
+            for one in areas:
+                if one["kind"] != kind:
+                    continue
+                out.append({
+                    "map": one["map"], "world": one["world"], "kind": kind, "kind_title": title, "area": one["name"],
+                    "targets": [{"target": target} for target in one["targets"]], "skillname": skill,
+                    "mob_amount": _figure(one["amount"]) if skill is None and one["amount"] is not None else None,
+                    "reqs": [_figure(way["kills"]) for way in one["exits"]],
+                    "leads": [way["to"] or "NULL" for way in one["exits"]],
+                })
+        return out
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys ``Module:PortalRequirements`` reads until its tables are drawn from ``_tables``."""
+        return {"areas": _walked(_areas(self.source))}
