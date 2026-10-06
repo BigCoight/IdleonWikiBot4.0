@@ -357,6 +357,9 @@ Decisions 17–28 in `context/decisions/look_w19.md`.
   the Cargo table and its declaration stay as they are.
 - **A card board draws each body twice** (the board and the phone key); the
   key's copy of a level group is renamed `keylvl…`, so no field id repeats.
+- **A calculator field inside a GameTable card names its row in its id**
+  (`trap3tier`), so each card's slider moves only its own card: a card cannot
+  take a container class of its own.
 - **A level box** is widened in a narrow card with `levelGroup`'s `digits`
   (the Palette uses 5) and says what it counts with its `placeholder`
   (`Qty` for a quantity, `Lv` by default).

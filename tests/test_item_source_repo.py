@@ -92,7 +92,7 @@ def _repo() -> ItemSourceRepo:
         }
     )
     repo.recipes = _Rows(  # type: ignore[assignment]
-        {"Bow": SimpleNamespace(internal_name="Bow", craft_number=1)}
+        {"Bow": SimpleNamespace(internal_name="Bow", craft_number=1, tab=1)}
     )
     repo.anvil = _Rows({"Thread": SimpleNamespace(item="Thread")})  # type: ignore[assignment]
     repo.refinery = _Rows(  # type: ignore[assignment]
@@ -636,13 +636,14 @@ def test_a_bundle_keeps_the_id_the_game_gave_it() -> None:
     assert written.named_by is SourceNamedBy.Unnamed
 
 
-def test_a_recipe_does_not_reference_the_item_it_makes() -> None:
+def test_a_recipe_references_its_place_on_the_anvil_not_the_item_it_makes() -> None:
     # A reader is already on the item's page. "Recipe: Bow" on the Bow page says
-    # the name back at them; the kind is the whole answer.
+    # the name back at them; the recipe's tab and position say where to find it.
     written = _run("_recipes")
-    assert written[0].reference == ""
+    assert written[0].reference == "1:1"
+    assert written[0].quantity is None
     assert written[0].named_by is SourceNamedBy.Kind
-    assert written[0].render() == "Recipe"
+    assert written[0].render() == "Recipe: 1:1"
 
 
 def test_a_vendor_is_named_by_the_map_it_stands_on() -> None:

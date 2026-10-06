@@ -25,14 +25,19 @@ if TYPE_CHECKING:
 
 
 def recipes(anvil_recipes: AnvilRecipeRepo, found: Found) -> None:
-    """Everything the anvil can craft."""
+    """Everything the anvil can craft.
+
+    The reference is the recipe's place on the anvil, ``<tab>:<position>``, both
+    from 1 as the game lays them out; never the item it makes, which the reader is
+    already looking at. A craft makes one, so no quantity is given.
+    """
     for recipe in anvil_recipes.as_list:
         found[str(recipe.internal_name)].append(
             ItemSource(
                 kind=SourceKind.Recipe,
                 named_by=SourceNamedBy.Kind,
                 origin="AnvilRecipeRepo",
-                quantity=recipe.craft_number,
+                reference=f"{int(recipe.tab)}:{int(recipe.craft_number)}",
             )
         )
 
