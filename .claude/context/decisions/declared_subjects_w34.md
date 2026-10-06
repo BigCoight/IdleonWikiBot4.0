@@ -155,3 +155,7 @@ chosen on.
     declared with a tier-slider kind, and its `forItem` (read by
     Module:ItemSections) calls the generic table. Gemshop's Cargo store stays
     in Lua.
+34. **Events is declared and compared on the live data page only**: its
+    editions' builds are not extracted here, so its tables are checked against
+    the published `Module:Events/data.json`, and Events stays out of the
+    batch-3 publish until a run with those builds regenerates its data page.
