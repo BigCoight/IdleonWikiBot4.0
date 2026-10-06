@@ -168,6 +168,7 @@ WITHHELD: dict[str, str] = {
 CLASSIFIED: dict[str, Classification] = {
     "update": Classification(Tier.WRITES_ARCHIVE, Group.CAPTURE, ("version",)),
     "changelog": Classification(Tier.WRITES_GENERATED, Group.CAPTURE),
+    "not-yet-read": Classification(Tier.WRITES_GENERATED, Group.CAPTURE),
     "sections-diff": Classification(Tier.READS, Group.CAPTURE),
     "assets-diff": Classification(Tier.READS, Group.CAPTURE),
     "logic-diff": Classification(Tier.READS, Group.CAPTURE),

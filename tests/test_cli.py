@@ -58,6 +58,7 @@ COMMANDS = (
     "naming",
     "app",
     "update",
+    "not-yet-read",
     "archive",
     "changelog",
     "images",
@@ -93,6 +94,8 @@ READS_THE_EXPORT = (
     "logic-diff",
     "data-diff",
     "update",
+    # Reads the build's rules and handlers and writes its lists beside them.
+    "not-yet-read",
     "changelog",
     "images",
     "sprites",

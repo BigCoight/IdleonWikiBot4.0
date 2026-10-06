@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% import "_coverage.html" as c %}
+{% block title %}Not yet read: code{% endblock %}
+{% block content %}
+<h1>Not yet read: code{% if page.label %} -- {{ page.label }}{% endif %}</h1>
+{{ c.picker("/not-yet-read/code", page) }}
+{% if page.missing %}{{ c.missing(page) }}{% else %}
+{% set L = page.lists %}
+{% set code = L.code|selectattr("new")|list if page.new_only else L.code %}
+{{ c.against(L) }}
+<p><a href="/not-yet-read/tables?version={{ page.label|urlencode }}{{ '&new=1' if page.new_only }}">Not yet read: tables</a>
+  &middot; <a href="/report?version={{ page.label|urlencode }}">update report</a></p>
+
+<p class="dim">Literal data written into the game's rules and handlers that no fact
+reads: arrays, packed number strings, chains of thresholds, rules answering one
+constant, runs of strings. Most literals first. Set aside:
+<strong>{{ L.read_by_facts }}</strong> read by a fact,
+<strong>{{ L.positions }}</strong> lists of screen positions.</p>
+
+<h2>Entries <span class="count">{{ code|length }} of {{ L.code|length }}</span></h2>
+<table>
+  <tr><th>Literals</th><th>Shape</th><th>Written in</th><th>Code</th></tr>
+  {% for e in code %}
+  <tr><td class="mono">{{ e.literals }}</td><td>{{ e.kind }} {{ c.new_tag(e) }}</td>
+      <td>{{ c.rule_links(page.label, e.rules, 3) }}{{ "; " if e.rules and e.handlers }}{{ c.handler_links(page.label, e.handlers, 3) }}</td>
+      <td class="mono dim" style="word-break: break-all">{{ e.sample }}</td></tr>
+  {% endfor %}
+</table>
+{% if L.refused %}
+<p class="warn">Refused while traced: {{ L.refused|list|join(", ") }}. Their code is listed as unread.</p>
+{% endif %}
+{% endif %}
+{% endblock %}

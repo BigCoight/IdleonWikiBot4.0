@@ -1,0 +1,85 @@
+"""The update report: what broke, what is new, what changed."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from idleonwikibot.core.coverage import not_yet_read as nyr
+from idleonwikibot.core.export.run import PROBLEMS
+from idleonwikibot.core.store.update_report import build_report, load_report, write_report
+
+MANIFEST = {
+    "sections": [
+        {"name": "_customblocks", "status": "extracted"},
+        {"name": "_customblocks.anvil_point_costs", "status": "failed",
+         "error": "_customBlock_RunCodeOfType is not in this build"},
+        {"name": "JellyUPG", "status": "extracted"},
+    ]
+}
+
+
+def _roots(tmp_path: Path, previous_problems: dict[str, list[str]] | None) -> tuple[Path, Path]:
+    sections = tmp_path / "sections"
+    (sections / "1.22").mkdir(parents=True)
+    (sections / "1.22" / "_manifest.json").write_text(json.dumps(MANIFEST), encoding="utf-8")
+    exported = tmp_path / "exported"
+    (exported / "1.22").mkdir(parents=True)
+    (exported / "1.22" / PROBLEMS).write_text(
+        json.dumps({"CardRepo": ["row 3 has no name", "row 9 has no name"]}), encoding="utf-8"
+    )
+    if previous_problems is not None:
+        (exported / "1.21").mkdir(parents=True)
+        (exported / "1.21" / PROBLEMS).write_text(json.dumps(previous_problems), encoding="utf-8")
+    return sections, exported
+
+
+def _lists() -> nyr.NotYetRead:
+    return nyr.NotYetRead(
+        label="1.22",
+        previous="1.21",
+        compared=["sections", "columns", "rules", "handlers"],
+        sections=[
+            nyr.UnreadSection("JellyUPG", 12, 4, [], [], True),
+            nyr.UnreadSection("AFKcode", 3, None, [], [], False),
+        ],
+        code=[nyr.CodeEntry("chain", 50, "", ["RunCodeOfType.Costs2TypeAnvilPA"], [], True)],
+    )
+
+
+def test_every_refusing_fact_is_listed(tmp_path: Path) -> None:
+    sections, exported = _roots(tmp_path, {})
+    report = build_report("1.22", sections, exported, _lists(), {}, None)
+    assert report.refused_facts == {
+        "anvil_point_costs": "_customBlock_RunCodeOfType is not in this build"
+    }
+
+
+def test_only_problems_the_previous_build_did_not_have_are_new(tmp_path: Path) -> None:
+    sections, exported = _roots(tmp_path, {"CardRepo": ["row 3 has no name"]})
+    report = build_report("1.22", sections, exported, _lists(), {}, None)
+    assert report.problems_compared
+    assert report.new_problems == {"CardRepo": ["row 9 has no name"]}
+
+
+def test_with_nothing_to_compare_every_problem_is_listed_and_says_so(tmp_path: Path) -> None:
+    sections, exported = _roots(tmp_path, None)
+    report = build_report("1.22", sections, exported, _lists(), {}, None)
+    assert not report.problems_compared
+    assert report.new_problems == {"CardRepo": ["row 3 has no name", "row 9 has no name"]}
+
+
+def test_what_is_new_is_the_lists_entries_marked_new(tmp_path: Path) -> None:
+    sections, exported = _roots(tmp_path, {})
+    report = build_report("1.22", sections, exported, _lists(), {"BadRepo": "KeyError: 3"}, None)
+    assert report.new_sections == ["JellyUPG"]
+    assert report.new_code == ["chain of 50 in RunCodeOfType.Costs2TypeAnvilPA"]
+    assert report.totals["sections"] == 2
+    assert report.broke == 3  # one fact, one failed repository, one with new problems
+
+
+def test_the_report_survives_its_file(tmp_path: Path) -> None:
+    sections, exported = _roots(tmp_path, {})
+    report = build_report("1.22", sections, exported, _lists(), {}, None, no_changelog="first")
+    write_report(report, exported)
+    assert load_report("1.22", exported) == report

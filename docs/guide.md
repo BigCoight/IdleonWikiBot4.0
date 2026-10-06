@@ -41,8 +41,29 @@ captured costs a hash check and says which capture it is.
   rather than re-derived with today's code (see [workflow.md](workflow.md)).
 - `--strict` -- exit non-zero when the patch changed anything worth looking at.
 
+It ends by writing the update report, which the app shows at `/report`: the
+facts that refused, the repositories that failed or have new problems, what
+the build holds that nothing reads yet, and the changelog in a line per
+comparison. Read that page and work down it.
+
 ```bash
 python -m idleonwikibot update
+```
+
+### `not-yet-read`
+
+Lists what a build holds that the bot does not read: tables no repository
+reads, columns the game reads that no repository exports, exported columns
+still unnamed, and literal data in the game's code that no fact reads. Each
+entry says whether it is new against the build before. The app shows the lists
+at `/not-yet-read/tables` and `/not-yet-read/code`.
+
+`update` writes them on every capture. Reach for this after adding a repository
+or a fact, to see the lists without a new build. It takes a few minutes: it
+parses the bundle, runs every fact and builds every repository.
+
+```bash
+python -m idleonwikibot not-yet-read --version 1.22
 ```
 
 ### `changelog`
