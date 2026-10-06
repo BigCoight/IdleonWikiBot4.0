@@ -1274,7 +1274,7 @@ local function declaredColumns(declared, wanted)
             local id = column.id or column.field
             if not wanted or wanted[id] then
                 columns[#columns + 1] = { id = id, head = column.head, role = column.role, chip = column.chip,
-                    align = column.align, cell = column.cell }
+                    align = column.align, cell = column.cell, trim = column.trim }
                 makers[#makers + 1] = { id = id, draw = function(row) return drawPart(column, row) or '' end }
             end
         end
@@ -1444,6 +1444,18 @@ function p.table(frame)
         if filled then kept[#kept + 1] = column end
     end
     columns = kept
+    -- The first row drawn fills a heading's {field}, as it does a caption's.
+    local first
+    for _, row in ipairs(declared.rows) do
+        if kept_row(row, args, declared.range, filters) then first = row break end
+    end
+    for _, column in ipairs(columns) do
+        if type(column.head) == 'string' and column.head:find('{', 1, true) then
+            column.head = column.head:gsub('{{', '\1'):gsub('}}', '\2')
+                :gsub('{([%w_]+)}', function(field) return tostring(first and first[field] or '') end)
+                :gsub('\1', '{{'):gsub('\2', '}}')
+        end
+    end
     local caption = (args.caption and args.caption ~= '') and args.caption or declared.caption
     -- {{PAGENAME}} in a declared caption is the article's title.
     if caption then
@@ -1451,10 +1463,6 @@ function p.table(frame)
     end
     -- A caption's {field} is filled from the first row drawn.
     if caption and caption:find('{', 1, true) then
-        local first
-        for _, row in ipairs(declared.rows) do
-            if kept_row(row, args, declared.range, filters) then first = row break end
-        end
         caption = caption:gsub('{([%w_]+)}', function(name) return tostring(first and first[name] or '') end)
     end
     current = {}

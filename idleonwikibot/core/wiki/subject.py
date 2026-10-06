@@ -86,6 +86,14 @@ class Subject:
         return f"Module:{cls.wiki_name()}/data.json"
 
     @classmethod
+    def call_for(cls, function: str, args: str) -> tuple[str, str]:
+        """The declared table, and its arguments, an article's call of the old
+        module's ``function`` with ``args`` (``|group=talents``) becomes. Most keep
+        both; a subject whose module drew several tables through one function says
+        which here."""
+        return function, args
+
+    @classmethod
     def tables(cls) -> dict[str, Table | Board]:
         """Every table and board the subject declares, in the order written."""
         found: dict[str, Table | Board] = {}
@@ -270,7 +278,9 @@ class Subject:
                     if any(value not in (None, "", [], {}) for value in published.values()):
                         found = True
                         break
-                if not found and (part.field or list(part.parts())) and part.common.get("noted") is None:
+                # A column the notes fill, or one left out where no row fills it, may be empty.
+                if (not found and (part.field or list(part.parts())) and part.common.get("noted") is None
+                        and not part.common.get("trim")):
                     empty.append(f"{name}.{part.id}")
         return empty
 
@@ -310,6 +320,10 @@ def _row_fields(table: Table | Board) -> list[str]:
         named += list(table.filters)
         if table.range:
             named.append(table.range)
+        # A column heading's {field} is filled from the first row drawn.
+        for part in table.columns:
+            if isinstance(part.head, str):
+                named += re.findall(r"(?<!\{)\{(\w+)\}(?!\})", part.head)
     # A template in the caption ({{PAGENAME}}) names no field.
     named += re.findall(r"(?<!\{)\{(\w+)\}(?!\})", table.caption)
     return [one for one in named if one]

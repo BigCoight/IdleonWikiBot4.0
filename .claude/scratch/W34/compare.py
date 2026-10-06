@@ -71,9 +71,9 @@ def main() -> None:
             continue
         for args, page in sorted({args: page for page, args in found}.items()):
             total += 1
-            table = renamed.get(function, function)
+            table, declared_args = subject.call_for(renamed.get(function, function), args)
             old = parse("{{#invoke:" + live_module + "|" + function + args + "}}", page, False)
-            new = parse("{{#invoke:GameTable|table|" + wiki_name + "|" + table + args + "}}", page, True)
+            new = parse("{{#invoke:GameTable|table|" + wiki_name + "|" + table + declared_args + "}}", page, True)
             tag = re.sub(r"[^\w]+", "_", function + args)[:60]
             (out / f"{tag}.live.html").write_text(old, encoding="utf-8")
             (out / f"{tag}.declared.html").write_text(new, encoding="utf-8")

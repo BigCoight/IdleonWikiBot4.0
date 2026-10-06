@@ -115,6 +115,7 @@ class Part:
         role, chip, align: Passed to ``T.draw`` for the column as they are.
         cell: Attributes on each of the column's cells (``style="text-align:center"``).
         noted: A `Noted` argument of the row's note that stands for the value where the note sets it.
+        trim: The column left out where no drawn row fills it (an article's call keeping some rows).
     """
 
     #: The Lua function in ``Module:GameTable``'s ``KINDS`` that draws this part.
@@ -150,6 +151,7 @@ class Part:
         align: str | None = None,
         cell: str | None = None,
         noted: Noted | None = None,
+        trim: bool = False,
         then: Sequence[Part] = (),
         under: Sequence[Part] = (),
         **options: Any,
@@ -167,6 +169,7 @@ class Part:
         self.common = {
             "before": before, "after": after, "bold": bold, "italic": italic, "small": small,
             "empty": empty, "role": role, "chip": chip, "align": align, "cell": cell, "noted": noted,
+            "trim": trim,
         }
         self.settings = options
 

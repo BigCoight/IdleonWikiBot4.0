@@ -47,7 +47,6 @@ from idleonwikibot.subjects import (
     companion,
     cooking,
     dungeon_items,
-    dungeons,
     enemy,
     event_shop,
     farming,
@@ -183,7 +182,6 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     boss.boss_data,
     gaming.gaming_data,
     killroy.killroy_data,
-    dungeons.dungeons_data,
     glyphs.glyphs_data,
     bonuses.bonuses_data,
 )

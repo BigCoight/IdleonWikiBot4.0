@@ -9,8 +9,9 @@ from typing import Any
 from idleonwikibot.core.wiki import cost_formula
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import dungeons, farming, gaming
+from idleonwikibot.subjects import farming, gaming
 from idleonwikibot.subjects.dungeon import Dungeon
+from idleonwikibot.subjects.dungeons import Dungeons
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
@@ -51,12 +52,16 @@ def test_gaming_fertilizer_and_rank_formula(extracted: Callable[[str], Version])
 
 
 def test_the_dungeons_page(extracted: Callable[[str], Version]) -> None:
-    page = _page(dungeons.dungeons_data, extracted("1.22"))
-    assert page["party"][1]["size"] == 2
-    assert page["traits"][0] == {"set": "Beginner Traits", "rank": 5, "traits": ["+5 Max HP", "+3 Base Damage", "+5 Max MP"]}
-    assert page["shop"][0]["cost"] == 50
-    assert page["shop"][5]["afterPrevious"] is True
-    assert page["enhancers"][0] == {"tier": 0, "effect": "% CRIT CHANCE", "range": [6, 18]}
+    tables = json.loads(Dungeons(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+    assert tables["party"]["rows"][1]["size"] == 2
+    beginner = tables["traits"]["rows"][0]
+    assert (beginner["set"], beginner["rank"], [one["text"] for one in beginner["traits"]]) == (
+        "Beginner Traits", 5, ["+5 Max HP", "+3 Base Damage", "+5 Max MP"])
+    assert tables["keychains"]["rows"][0]["cost"] == 50
+    # A talent book opens once the one before it is bought.
+    assert tables["talents"]["rows"][1]["unlock"].startswith("Buy ")
+    first = tables["enhancers"]["rows"][0]
+    assert (first["tier"], first["effect_name"], first["low"], first["high"]) == ("0", "CRIT CHANCE", 6, 18)
 
 
 def test_frog_parts_grandfroggers_and_keychains(extracted: Callable[[str], Version]) -> None:

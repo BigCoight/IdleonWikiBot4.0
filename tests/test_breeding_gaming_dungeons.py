@@ -15,7 +15,7 @@ import pytest
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.breeding_tables import mobs, upgrades
-from idleonwikibot.subjects.dungeons import dungeons_data
+from idleonwikibot.subjects.dungeons import Dungeons
 from idleonwikibot.subjects.gaming import palette, superbit_text, superbits
 
 
@@ -79,18 +79,23 @@ def test_palette_rows_alternate_seven_and_eight(source: Source) -> None:
 
 
 def test_dungeon_ranks_run_to_the_last_icon(source: Source) -> None:
-    ranks = json.loads(dungeons_data(source, "1.22").text)["ranks"]
-    assert (len(ranks), ranks[0], ranks[-1]) == (90, {"rank": 1, "icon": "Dung_Rank1"},
-                                                 {"rank": 90, "icon": "Dung_Rank90"})
+    rows = json.loads(Dungeons(source, "1.22").page().text)["_tables"]["ranks"]["rows"]
+    icons = [one["icon"] for row in rows for one in row["icons"]]
+    # Ten to a row from rank 0, which has none; ranks 72 to 79 share rank 71's picture.
+    assert (icons[0], icons[1], icons[90], icons[75]) == (None, "Dung Rank1", "Dung Rank90", "Dung Rank71")
+    assert [one["tens"] for one in rows] == [str(tens) for tens in range(0, 91, 10)]
 
 
 def test_dungeon_passives_reach_their_most_level(source: Source) -> None:
     # The game buys a Dungeon passive level under 100 and a Flurbo one under 50
     # (`dungeon_passive_caps`); at the most level the values are the screen's.
-    found = {one["source"]: one for one in json.loads(dungeons_data(source, "1.22").text)["passives"]}
-    dungeon, flurbo = found["Dungeon"], found["Flurbo"]
-    assert (dungeon["maxLevel"], flurbo["maxLevel"]) == (100, 50)
-    assert dungeon["passives"][3] == {"name": "Total Dmg", "unit": "%",
-                                      "curve": {"kind": "decay", "x1": 250, "x2": 100}, "most": 125}
-    assert [one["most"] for one in dungeon["passives"]] == [100, 100, 50, 125, 25, 35, 25, 75]
-    assert flurbo["passives"][0]["most"] == 19.2
+    rows = json.loads(Dungeons(source, "1.22").page().text)["_tables"]["passives"]["rows"]
+    dungeon = [one for one in rows if one["source"] == "Dungeon"]
+    flurbo = [one for one in rows if one["source"] == "Flurbo"]
+    assert (dungeon[0]["max_level"], flurbo[0]["max_level"]) == (100, 50)
+    assert (dungeon[0]["most_head"], flurbo[0]["most_head"]) == ("At Level 100", "At Level 50")
+    total = dungeon[3]
+    assert (total["name"], total["unit"], total["curve"], total["most"]) == (
+        "Total Dmg", "%", {"kind": "decay", "x1": 250, "x2": 100}, 125)
+    assert [one["most"] for one in dungeon] == [100, 100, 50, 125, 25, 35, 25, 75]
+    assert flurbo[0]["most"] == 19.2

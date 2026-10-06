@@ -207,7 +207,8 @@ class Template(Part):
     def __init__(self, head: str | None, template: str, *args: str, id: str | None = None,  # noqa: A002
                  field: str | None = None, **named: Any) -> None:
         common = {key: named.pop(key) for key in ("before", "after", "bold", "italic", "small", "empty",
-                                                  "role", "chip", "align", "cell", "noted") if key in named}
+                                                  "role", "chip", "align", "cell", "noted", "trim")
+                  if key in named}
         super().__init__(head, field, id=id or template.lower(), **common)
         self.template, self.args, self.named = template, list(args), {k: str(v) for k, v in named.items()}
 
@@ -344,7 +345,7 @@ class Spread(Part):
     """
 
     kind = "spread"
-    options = ("each", "trim")
+    options = ("each",)
 
     def __init__(self, field: str, *, heads: str | Sequence[Any] | Callable[[Sequence[Any]], Sequence[Any]],
                  each: Part | type[Part],

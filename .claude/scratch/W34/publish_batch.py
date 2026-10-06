@@ -63,11 +63,14 @@ def articles() -> dict[str, list[tuple[str, str, str]]]:
     """Each article and the calls on it: (module, function, arguments)."""
     out: dict[str, list[tuple[str, str, str]]] = {}
     # Only a declared table's calls move; a function the module keeps stays called there.
-    declared = {one.wiki_name(): set(one.tables()) for one in subjects}
+    by_name = {one.wiki_name(): one for one in subjects}
     for key, found in calls.items():
         module, function = key.split("|", 1)
-        if function in declared.get(module.replace(" ", ""), ()):
-            for page, args in found:
+        subject = by_name.get(module.replace(" ", ""))
+        if subject is None:
+            continue
+        for page, args in found:
+            if subject.call_for(function, args)[0] in subject.tables():
                 out.setdefault(page, []).append((module, function, args))
     return out
 
@@ -146,7 +149,9 @@ if phase == "switch":
         text = live.text
         for module_name, function, args in found:
             old = "{{#invoke:" + module_name + "|" + function + args + "}}"
-            new = "{{#invoke:GameTable|table|" + module_name.replace(" ", "") + "|" + function + args + "}}"
+            subject = next(one for one in subjects if one.wiki_name() == module_name.replace(" ", ""))
+            table, declared_args = subject.call_for(function, args)
+            new = "{{#invoke:GameTable|table|" + subject.wiki_name() + "|" + table + declared_args + "}}"
             # A page a stopped run already switched is left as it is.
             if text.count(old) == 0 and text.count(new) == 1:
                 continue
