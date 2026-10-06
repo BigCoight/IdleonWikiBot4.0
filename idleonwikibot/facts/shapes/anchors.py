@@ -30,6 +30,11 @@ FUNCTIONS = frozenset({
 })  # fmt: skip
 
 
+#: The largest function an anchor's scope may be, in bytes. The game's largest
+#: handlers are a few hundred kilobytes; the bundle's wrapper is fifteen million.
+LARGEST = 2_000_000
+
+
 @dataclass(frozen=True, slots=True)
 class Literal:
     """A string literal in the code, by its value."""
@@ -76,12 +81,15 @@ def occurrences(within: Node, source: bytes, anchor: Anchor) -> list[Node]:
 
 
 def scope_of(node: Node, within: Node) -> Node:
-    """The innermost function holding ``node``, or ``within`` where that is
-    smaller or there is none."""
+    """The innermost function holding ``node`` -- for a method's name, the
+    method -- or ``within`` where that is smaller or there is none."""
     current: Node | None = node
     while current is not None and current != within:
         if current.type in FUNCTIONS:
             return current
+        value = current.child_by_field_name("value") if current.type == "pair" else None
+        if value is not None and value.type in FUNCTIONS:
+            return value
         current = current.parent
     return within
 
@@ -91,8 +99,13 @@ def scopes(within: Node, source: bytes, anchor: Anchor | None) -> list[Canon]:
     a scope inside another read as part of it.
 
     No anchor is ``within`` itself: a fact already pointed at its block or branch.
+    An occurrence in no function smaller than :data:`LARGEST` gives no scope.
     """
     nodes = [within] if anchor is None else [scope_of(one, within) for one in occurrences(within, source, anchor)]
+    if anchor is not None:
+        # The bundle's own wrapper holds every statement outside a function;
+        # built whole it is ten million nodes, and no piece is near it.
+        nodes = [one for one in nodes if one.end_byte - one.start_byte <= LARGEST]
     unique = {(one.start_byte, one.end_byte): one for one in nodes}
     # A scope inside another is read with it: kept, its code would be matched twice.
     outer = [

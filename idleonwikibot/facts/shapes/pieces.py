@@ -130,7 +130,7 @@ class Pieces:
             FactNotFound: As :meth:`values`.
         """
         if not trees:
-            raise FactNotFound(f"{self.anchor} is not in this build")
+            raise FactNotFound(f"{self.anchor} is in no function of this build")
         found: list[Found] = []
         known: dict[str, Any] = {}
         for index, piece in enumerate(self.pieces):
