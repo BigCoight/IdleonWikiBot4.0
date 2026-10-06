@@ -2032,8 +2032,10 @@ local function drawNamed(frame, args, subject, name, layouts, settings)
     if not layout then return text end
     -- A subject module's table carries the subject's and its own class names,
     -- for the subject's stylesheet: gt-<subject> and gt-<subject>-<table>.
-    local subjectClass = 'gt-' .. mw.ustring.lower(subject)
-    text = '<div class="gt-subject ' .. subjectClass .. ' ' .. subjectClass .. '-' .. mw.ustring.lower(name) .. '">\n' ..
+    -- In lower case, anything but letters and digits a hyphen.
+    local function classed(word) return (mw.ustring.lower(word):gsub('[^%w]+', '-')) end
+    local subjectClass = 'gt-' .. classed(subject)
+    text = '<div class="gt-subject ' .. subjectClass .. ' ' .. subjectClass .. '-' .. classed(name) .. '">\n' ..
         text .. '\n</div>'
     if settings and settings.styles then
         text = text .. frame:extensionTag('templatestyles', '', { src = settings.styles })
