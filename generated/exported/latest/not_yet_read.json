@@ -3,7 +3,9 @@
  "previous": "1.21",
  "compared": [
   "sections",
-  "rules"
+  "columns",
+  "rules",
+  "handlers"
  ],
  "sections": [
   {
@@ -1737,7 +1739,7 @@
    "handlers": [
     "ActorEvents_741.init"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "chain",
@@ -1877,7 +1879,7 @@
    "handlers": [
     "ActorEvents_713._customEvent_InsideCavernStuff"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "packed",
@@ -1907,7 +1909,7 @@
    "handlers": [
     "ActorEvents_741._event_Tournament"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "chain",
@@ -1937,7 +1939,7 @@
    "handlers": [
     "ActorEvents_358.init"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "chain",
@@ -1947,7 +1949,7 @@
    "handlers": [
     "ActorEvents_577.init"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "chain",
@@ -1967,7 +1969,7 @@
    "handlers": [
     "ActorEvents_741._event_13"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "chain",
@@ -2027,7 +2029,7 @@
    "handlers": [
     "Design_23_23_EveryScene.init"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "chain",
@@ -2077,7 +2079,7 @@
    "handlers": [
     "ActorEvents_623.init"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "packed",
@@ -2087,7 +2089,7 @@
    "handlers": [
     "ActorEvents_670.init"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "packed",
@@ -2160,7 +2162,7 @@
    "handlers": [
     "ActorEvents_623.init"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "chain",
@@ -2210,7 +2212,7 @@
    "handlers": [
     "ActorEvents_510.init"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "packed",
@@ -2290,7 +2292,7 @@
    "handlers": [
     "ActorEvents_124._customBlock_MonsterKill"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "chain",
@@ -2350,7 +2352,7 @@
    "handlers": [
     "SceneEvents_115.init"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "chain",
@@ -2400,7 +2402,7 @@
    "handlers": [
     "SceneEvents_74.init"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "packed",
@@ -2410,7 +2412,7 @@
    "handlers": [
     "ActorEvents_623._event_13"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "packed",
@@ -2440,7 +2442,7 @@
    "handlers": [
     "ActorEvents_741._event_13"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "packed",
@@ -2460,7 +2462,7 @@
    "handlers": [
     "ActorEvents_577.init"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "packed",
@@ -2490,7 +2492,7 @@
    "handlers": [
     "ActorEvents_672.init"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "packed",
@@ -2520,7 +2522,7 @@
    "handlers": [
     "ActorEvents_741._event_Jelly"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "chain",
@@ -2640,7 +2642,7 @@
    "handlers": [
     "ActorEvents_167.init"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "chain",
@@ -2650,7 +2652,7 @@
    "handlers": [
     "ActorEvents_167.init"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "chain",
@@ -2660,7 +2662,7 @@
    "handlers": [
     "ActorEvents_167.init"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "chain",
@@ -2822,7 +2824,7 @@
    "handlers": [
     "ActorEvents_481.init"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "chain",
@@ -2912,7 +2914,7 @@
    "handlers": [
     "SceneEvents_46._customEvent_MakePurchase"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "chain",
@@ -2942,7 +2944,7 @@
    "handlers": [
     "Design_23_23_EveryScene.init"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "chain",
@@ -2972,7 +2974,7 @@
    "handlers": [
     "SceneEvents_46._customEvent_MakePurchase"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "chain",
@@ -3022,7 +3024,7 @@
    "handlers": [
     "ActorEvents_498.init"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "chain",
@@ -3093,7 +3095,7 @@
    "handlers": [
     "ActorEvents_741._event_6"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "packed",
@@ -3243,7 +3245,7 @@
    "handlers": [
     "ActorEvents_741._event_13"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "array",
@@ -3307,7 +3309,7 @@
     "ActorEvents_741._event_7",
     "ActorEvents_741._event_8"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "packed",
@@ -3337,7 +3339,7 @@
    "handlers": [
     "ActorEvents_741.init"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "array",
@@ -3505,7 +3507,7 @@
    "handlers": [
     "ActorEvents_741._event_13"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "array",
@@ -3515,7 +3517,7 @@
    "handlers": [
     "ActorEvents_741._event_13"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "array",
