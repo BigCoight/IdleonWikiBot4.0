@@ -1,4 +1,4 @@
-"""World 7's data pages (batch 4 of W6): each built from its repositories on build 1.22."""
+"""World 7's declared subjects: each built from its repositories on build 1.22."""
 
 from __future__ import annotations
 
@@ -12,12 +12,10 @@ from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import (
-    coral_reef,
-)
 from idleonwikibot.subjects.bubba import Bubba
 from idleonwikibot.subjects.button import Button
 from idleonwikibot.subjects.clamworks import Clamworks
+from idleonwikibot.subjects.coral_reef import CoralReef
 from idleonwikibot.subjects.legend_talents import LegendTalents
 from idleonwikibot.subjects.minehead import Minehead
 from idleonwikibot.subjects.orion import Orion
@@ -25,17 +23,8 @@ from idleonwikibot.subjects.poppy import Poppy
 from idleonwikibot.subjects.research import Research
 from idleonwikibot.subjects.zenith_market import ZenithMarket
 
-BUILDERS = [
-    coral_reef.coral_reef_data,
-]
-
 #: World 7's subjects declared as classes, found by discovery rather than listed.
-DECLARED = [ZenithMarket, Research, Bubba, Orion, Poppy, Minehead, Clamworks, LegendTalents, Button]
-
-
-@pytest.mark.parametrize("builder", BUILDERS, ids=lambda b: b.__name__)
-def test_each_page_is_listed_once(builder: Callable[..., Any]) -> None:
-    assert data_pages.BUILDERS.count(builder) == 1
+DECLARED = [ZenithMarket, Research, Bubba, Orion, Poppy, Minehead, Clamworks, LegendTalents, Button, CoralReef]
 
 
 @pytest.mark.parametrize("subject", DECLARED, ids=lambda s: s.__name__)
@@ -45,11 +34,6 @@ def test_each_declared_subject_is_found_once(subject: type[Subject]) -> None:
 
 def _declared(subject: type[Subject], version: Version) -> dict[str, Any]:
     payload: dict[str, Any] = json.loads(subject(Source.for_version(version), "1.22").page().text)
-    return payload
-
-
-def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
-    payload: dict[str, Any] = json.loads(builder(Source.for_version(version), "1.22").text)
     return payload
 
 
@@ -79,9 +63,9 @@ def test_build_122_holds_the_rows_the_wiki_tables_draw(extracted: Callable[[str]
     assert len(mine) == 30
     # The Research level each upgrade needs is the game's UpgLvREQ.
     assert [one["research"] for one in mine[:4]] == [1, 4, 7, 11]
-    reef = _page(coral_reef.coral_reef_data, version)
+    reef = _declared(CoralReef, version)
     # The game writes a fish's POW as a mantissa and a power of ten: 5 x 10^3.
-    assert reef["fish"][0]["pow"] == 5000
+    assert reef["_tables"]["fish"]["rows"][0]["pow"] == 5000
     talents = _declared(LegendTalents, version)["_tables"]["talents"]["rows"]
     assert len(talents) == 40
     # Listed in the screen's order (Spelunky[26]), which the wiki's pictures follow.
@@ -119,7 +103,8 @@ def test_world_7s_hand_written_tables_are_drawn_from_the_game(extracted: Callabl
     assert [one["name"] for one in seal["megaflesh"]["rows"]][:2] == ["GLAZED HAM", "MUTTON CHOP"]
     clams = _declared(Clamworks, version)["_tables"]["upgrades"]["rows"]
     assert [one["name"] for one in clams][:2] == ["PEARL VALUE", "CLAM COMRADES"]
-    corals = _page(coral_reef.coral_reef_data, version)["corals"]
+    # The corals are drawn by the module, from the key it reads.
+    corals = _declared(CoralReef, version)["corals"]
     # The game's two placeholders (Orange..., Blue...) are left out.
     assert [one["index"] for one in corals] == [0, 2, 3, 4]
     by = {one["index"]: one for one in corals}
@@ -142,12 +127,12 @@ def test_the_buttons_page_holds_every_press(extracted: Callable[[str], Version])
 
 
 def test_build_122_fills_each_corals_marks_as_curves(extracted: Callable[[str], Version]) -> None:
-    page = _page(coral_reef.coral_reef_data, extracted("1.22"))
+    page = _declared(CoralReef, extracted("1.22"))
     corals = {one["index"]: one for one in page["corals"]}
     # Brain Coral's { is the coral's own 10 a level; the Clamworks, Minehead and
     # Meritocracy shares the game adds read a save and are left out.
     assert corals[0]["fills"]["{"] == {"kind": "add", "per": 10}
     # The Gallery coral's } is a step, one slot every four levels.
     assert corals[4]["fills"]["}"] == {"kind": "ceil", "per": 1, "every": 4}
-    kid = {one["index"]: one for one in page["kid"]}
+    kid = {one["number"] - 1: one for one in page["_tables"]["kid"]["rows"]}
     assert kid[2]["curve"] == {"kind": "decay", "x1": 20, "x2": 25}

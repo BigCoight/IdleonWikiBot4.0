@@ -15,18 +15,24 @@
   The game's placeholders (``Orange...``) are left out. Pillar Coral's levels
   unlock Sneaking upgrades (`SneakingUpgradeRepo`'s ``coral_level_required``);
   Anemone Coral's add the Tome Epilogue's bonuses in order (`TomeEpilogueBonusRepo`).
+
+The fish, Coral Kid and Dancing Coral tables are declared; the corals, each
+with its level list folded inside its bonus, stay drawn by ``Module:CoralReef``,
+which reads ``corals``. The keys the unconverted module reads are published
+beside the declared tables until nothing reads them.
 """
 
 from __future__ import annotations
 
-import json
 import re
 from typing import Any
 
+from idleonwikibot.core.wiki import columns as col
+from idleonwikibot.core.wiki.columns import Field, Noted
 from idleonwikibot.core.wiki.cost_formula import geometric
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world7.coral_rules import CoralRules
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
@@ -112,36 +118,145 @@ def _corals(source: Source) -> list[dict[str, Any]]:
     return out
 
 
-def coral_reef_data(source: Source, version: str) -> DataPage:
-    """The reef's fish and corals, Coral Kid's upgrades and the Dancing Corals."""
-    rules = source.repo(CoralRulesRepo).by_key.get("coral")
+def _fish(source: Source) -> list[dict[str, Any]]:
     maps = source.repo(MapNameRepo).as_list
-    payload = {
-        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
-        "fish": [
-            {"index": one.index, "pow": one.pow_mantissa * 10 ** one.pow_exponent, "mapId": one.map_id,
-             "place": said(maps[int(one.map_id)].name) if int(one.map_id) < len(maps) else None}
-            for _key, one in source.repo(CoralReefFishRepo).items()
+    return [
+        {"index": one.index, "pow": one.pow_mantissa * 10 ** one.pow_exponent, "mapId": one.map_id,
+         "place": said(maps[int(one.map_id)].name) if int(one.map_id) < len(maps) else None}
+        for _key, one in source.repo(CoralReefFishRepo).items()
+    ]
+
+
+def _kid(source: Source) -> list[dict[str, Any]]:
+    rules = source.repo(CoralRulesRepo).by_key.get("coral")
+    return [
+        _with_cost({"index": one.index, "text": said(one.description), **kid_rules(rules, one.index)})
+        for _key, one in source.repo(CoralKidUpgradeRepo).items()
+    ]
+
+
+def _dancing(source: Source) -> list[dict[str, Any]]:
+    rules = source.repo(CoralRulesRepo).by_key.get("coral")
+    return [
+        {"index": one.index, "cost": one.cost, "text": said(one.bonus),
+         "perLevel": one.bonus_per_level, "curve": curve("add", per=one.bonus_per_level),
+         "shrine": said(one.shrine),
+         "currency": (said(rules.dancing_currencies[one.index])
+                      if rules and one.index < len(rules.dancing_currencies) else None),
+         "shrineLevels": rules.shrine_levels if rules else None,
+         "bonusFrom": rules.bonus_from if rules else None}
+        for _key, one in source.repo(DancingCoralUpgradeRepo).items()
+    ]
+
+
+#: Fish i is drawn by the game as its Fishie<i> sprite, and unlocks coral i,
+#: drawn as the reef's picture of it: the wiki's files of both, by i.
+FISH_FILES = {0: "Coral Fishy Yellow.gif", 2: "Coral Fishy Purple.gif", 3: "Coral Fishy Green.gif",
+              4: "Coral Fishy Grey.gif"}
+CORAL_FILES = {0: "Brain Coral.png", 2: "Anemone Coral.png", 3: "Pillar Coral.png", 4: "Paragorgia Coral.png"}
+
+
+def _figure(value: float) -> str:
+    return f"{value:.10g}"
+
+
+def _without_saved(text: str) -> str:
+    """The game's text without the player's running totals: a "Total Bonus: ..."
+    tail, and lines reporting the player's own figures ($, ^)."""
+    kept = []
+    for line in text.split("@"):
+        line = re.sub(r"\s*Total Bonus:.*$", "", line, flags=re.S)
+        if not re.search(r"[$^]", line):
+            kept.append(line)
+    return "@".join(kept)
+
+
+def _marks(field: str) -> dict[str, Any]:
+    """The marks a curve fills: `{` its value, `}` one plus it in hundredths."""
+    return {"{": col.per_level(field=field), "}": col.per_level(field=field, form="multi")}
+
+
+class CoralReef(Subject):
+    """The reef's fish, Coral Kid's upgrades and the Dancing Corals; the corals stay drawn by the module."""
+
+    # A coral's name is the wiki's (the game draws corals only as pictures): a
+    # note's coralName on the fish table.
+    fish = Table(
+        "fish_rows", key="index", caption="Fish",
+        columns=[
+            col.picture(" Fish ", file="{fish_picture}", id="image", size=100),
+            col.picture(" Coral Unlocked ", file="{coral_picture}", id="coral", size=40,
+                        then=[col.plain(noted=Noted("coralName"), before=" ")]),
+            col.area(" Location ", "place"),
+            col.amount(" POW Required", "pow"),
         ],
-        "kid": [
-            _with_cost({"index": one.index, "text": said(one.description), **kid_rules(rules, one.index)})
-            for _key, one in source.repo(CoralKidUpgradeRepo).items()
-        ],
-        "dancing": [
-            {"index": one.index, "cost": one.cost, "text": said(one.bonus),
-             "perLevel": one.bonus_per_level, "curve": curve("add", per=one.bonus_per_level),
-             "shrine": said(one.shrine),
-             "currency": (said(rules.dancing_currencies[one.index])
-                          if rules and one.index < len(rules.dancing_currencies) else None),
-             "shrineLevels": rules.shrine_levels if rules else None,
-             "bonusFrom": rules.bonus_from if rules else None}
-            for _key, one in source.repo(DancingCoralUpgradeRepo).items()
-        ],
-        "corals": _corals(source),
-    }
-    return DataPage(
-        title="Module:CoralReef/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="CoralReef-data.json",
     )
+    # A note's `after` is a line under the game's text.
+    kid = Table(
+        "kid_rows", key="number", caption="Coral Kid Upgrades",
+        columns=[
+            col.plain("Upgrade #", "number"),
+            col.text("Effect", "effect_text", id="effect", fill=_marks("curve"),
+                     under=[col.plain(noted=Noted("after"))]),
+            col.choose("Unlocked at", by=Field("unlock_kind"), id="unlock", kinds={
+                "cost": col.amount(field="unlock_cost", after=Field("unlock_after")),
+                "level": col.amount(field="unlock_level", before="Total Divinity level "),
+            }),
+            # Typed a level, its costs from the formula.
+            col.costs("Upgrade cost", id="cost", formula="cost_formula", today=col.amount(
+                field="cost", before="'''Base: '''", then=[
+                    col.number(field="cost_growth", format="%.10g", before="<br>'''Increment: ''' ", after="x"),
+                ])),
+        ],
+    )
+    dancing = Table(
+        "dancing_rows", key="number", caption="Upgrades",
+        columns=[
+            col.template("Coral Type", "Icons", "{currency}", id="coral", field="currency", empty="",
+                         text="{currency}"),
+            col.amount("Cost", "cost"),
+            col.plain("Bonus", "first_line", id="bonus", under=[
+                col.text(field="text", fill=_marks("curve"), screen="Coral Reef Dancing", after=Field("bonus_after")),
+            ]),
+        ],
+    )
+
+    def fish_rows(self) -> list[dict[str, Any]]:
+        return _fish(self.source)
+
+    def fish_picture(self, one: dict[str, Any]) -> str:
+        return FISH_FILES.get(int(one["index"]), "")
+
+    def coral_picture(self, one: dict[str, Any]) -> str:
+        return CORAL_FILES.get(int(one["index"]), "")
+
+    def kid_rows(self) -> list[dict[str, Any]]:
+        out = []
+        for one in _kid(self.source):
+            unlock = "cost" if one.get("unlockCost") else "level" if one.get("unlockLevel") else None
+            chance = one.get("unlockChance")
+            out.append({
+                "number": one["index"] + 1, "effect_text": _without_saved(one["text"]), "curve": one.get("curve"),
+                "unlock_kind": unlock, "unlock_cost": one.get("unlockCost"), "unlock_level": one.get("unlockLevel"),
+                "unlock_after": (f" Divinity PTS ({_figure(100 * chance)}% chance)"
+                                 if unlock == "cost" and chance is not None else None),
+                "cost": one.get("cost"), "cost_growth": one.get("costGrowth"), "cost_formula": one.get("costFormula"),
+            })
+        return out
+
+    def dancing_rows(self) -> list[dict[str, Any]]:
+        out = []
+        for one in _dancing(self.source):
+            raised = one["shrineLevels"]
+            out.append({
+                "number": one["index"] + 1, "currency": one["currency"], "cost": one["cost"],
+                "text": one["text"], "curve": one["curve"],
+                "first_line": f"+{_figure(raised)} Max LV for {one['shrine']}" if raised else one["shrine"],
+                "bonus_after": (f" per {one['shrine']} LV above Lv.{_figure(one['bonusFrom'])}" if raised else None),
+            })
+        return out
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys ``Module:CoralReef`` reads until its tables are drawn from ``_tables``."""
+        source = self.source
+        return {"fish": _fish(source), "kid": _kid(source), "dancing": _dancing(source), "corals": _corals(source)}

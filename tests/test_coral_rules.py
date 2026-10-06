@@ -16,7 +16,7 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects import coral_reef
+from idleonwikibot.subjects.coral_reef import CoralReef
 
 LV = 'c.asNumber(a.engine.getGameAttribute("OptionsListAccount")[Math.round(427+t)])'
 SPEND = 'a.engine.getGameAttribute("Divinity")[24]'
@@ -59,9 +59,10 @@ def test_a_bonus_of_another_shape_is_refused() -> None:
 
 
 def test_build_122_draws_the_reef_from_the_game(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(coral_reef.coral_reef_data(Source.for_version(extracted("1.22")), "1.22").text)
-    assert page["fish"][0]["place"] == "Refraction Bend"
+    tables = json.loads(CoralReef(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+    assert tables["fish"]["rows"][0]["place"] == "Refraction Bend"
     # The wiki's own Coral Kid costs: 60M at 1.25x, then 360M at 1.1x.
-    assert [(one["cost"], one["costGrowth"]) for one in page["kid"][1:3]] == [(6e7, 1.25), (3.6e8, 1.1)]
-    assert page["kid"][3]["unlockLevel"] == 1250
-    assert page["dancing"][1]["currency"] == "Vibrant Coral"
+    kid = tables["kid"]["rows"]
+    assert [(one["cost"], one["cost_growth"]) for one in kid[1:3]] == [(6e7, 1.25), (3.6e8, 1.1)]
+    assert kid[3]["unlock_level"] == 1250
+    assert tables["dancing"]["rows"][1]["currency"] == "Vibrant Coral"
