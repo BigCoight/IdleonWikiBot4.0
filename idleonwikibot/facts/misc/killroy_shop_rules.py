@@ -28,6 +28,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from pydantic import Field
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import (
@@ -40,10 +41,12 @@ from idleonwikibot.core.extract.code_literals import (
     unwrapped,
 )
 from idleonwikibot.core.extract.code_shapes import bare, conjuncts, field, operator_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record, walk
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record, walk
 from idleonwikibot.core.extract.rule_expressions import branch_rule
 from idleonwikibot.core.extract.rule_readers import calls_of, readers, which
+from idleonwikibot.facts.rules import RuleBranch
 from idleonwikibot.facts.world7.table_rules import function_body
+from idleonwikibot.models.base import Model
 
 #: The shop's behaviour: its clicks, purchases and text.
 SHOP = "scripts.ActorEvents_122"
@@ -339,9 +342,60 @@ def _hash_fills(node: Node, source: bytes) -> list[Node]:
     return found
 
 
+class Purchase(Model):
+    """One ``Purchase`` entry."""
+
+    offer: int
+    slot: int
+    chance: float
+    while_below: int | None
+
+
+class Shown(Model):
+    """One ``Shown`` entry."""
+
+    offer: int
+    bonus: int
+    mark: str
+    term: str
+    text: str | None
+    first_line: str | None
+    from_count: int | None
+
+
+class Reader(Model):
+    """One ``Reader`` entry."""
+
+    bonus: int
+    place: str
+    term: str
+    sum_: str = Field(alias='sum')
+
+
+class Candy(Model):
+    """One ``candy`` entry."""
+
+    chance: float
+    then: list[int]
+    otherwise: list[int]
+
+
+class KillroyShopRecord(Model):
+    """The ``killroy_shop`` record."""
+
+    bonus: RuleBranch
+    tiers: dict[str, RuleBranch]
+    tier_first_offers: dict[str, int]
+    purchases: list[Purchase]
+    shown: list[Shown]
+    readers: list[Reader]
+    candy: Candy
+
+
 KILLROY_SHOP = Fact(
     name="killroy_shop",
-    block=None,
+    at=WHOLE_FILE,
     about="Killroy's Skull Shop: its tiers, bonus rule, purchases, printed terms and readers",
     read=read_killroy_shop,
+    gives=KillroyShopRecord,
 )

@@ -15,7 +15,8 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 NUMBER = r"(\d+(?:\.\d+)?)"
 LEVEL = r'c\.asNumber\(a\.engine\.getGameAttribute\("FarmRank"\)\[2\]\[0\|t\]\)'
@@ -44,9 +45,18 @@ def read_farming_rules(root: Node, source: bytes) -> Record:
     }
 
 
+class FarmingRulesRecord(Model):
+    """The ``farming_rules`` record."""
+
+    linear: list[int]
+    curve_most: float
+    curve_half: float
+
+
 FARMING_RULES = Fact(
     name="farming_rules",
-    block=None,
+    at=WHOLE_FILE,
     about="how Farming's land rank upgrades grow with level",
     read=read_farming_rules,
+    gives=FarmingRulesRecord,
 )

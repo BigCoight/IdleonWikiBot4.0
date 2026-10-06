@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.dungeons.frog_cauldron import FROG_CAULDRON
 from idleonwikibot.models.dungeons.frog_chop_summon import FrogChopSummon
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 
 FACT = "frog_cauldron"
 
@@ -18,18 +18,16 @@ class FrogChopSummonRepo(Repository[FrogChopSummon]):
     The chain tests the stages from the last; its fallback arm, ``other``,
     answers the first stage and every stage past the last it names.
     """
-
-    sections = (FACTS,)
     category = "Dungeon"
 
     def build(self) -> None:
-        found = code_fact(self, FACT)
+        found = self.fact(FROG_CAULDRON)
         if found is None:
             return
-        for chop in found["chops"]:
+        for chop in found.chops:
             try:
                 row = FrogChopSummon.model_validate(chop)
             except ValueError as error:
-                self.version.problem(f"{FACT} chop {chop.get('stage')}: {error}")
+                self.version.problem(f"{FACT} chop {chop.stage}: {error}")
                 continue
             self.add(OTHER if row.stage is None else str(row.stage), row)

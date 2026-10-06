@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.facts.rules import RuleRefused
+from idleonwikibot.facts.world6.beanstalk_bonus import BEANSTALK_BONUS
+from idleonwikibot.facts.world7.table_rules import LOG_RULES
 from idleonwikibot.models.world6.beanstalk_food import BeanstalkFood
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
-from idleonwikibot.repos.code_rules import RuleRefused, game_rules
 from idleonwikibot.repos.item.item_repo import ItemRepo
 
 FACT, RULE = "beanstalk_bonus", "Beanstalk"
@@ -26,17 +27,17 @@ class BeanstalkFoodRepo(Repository[BeanstalkFood]):
     has; it is run at 1, the food's base.
     """
 
-    sections = ("NinjaInfo", FACTS)
+    sections = ("NinjaInfo",)
     category = "Worlds/6"
 
     item_list: ItemRepo
 
     def build(self) -> None:
-        fact, rules, logs = code_fact(self, FACT), game_rules(self, FACT), game_rules(self, LOGS)
+        fact, rules, logs = self.fact(BEANSTALK_BONUS), self.rules(BEANSTALK_BONUS), self.rules(LOG_RULES)
         if fact is None or rules is None or logs is None:
             return
         entries: list[Any] = self.section("NinjaInfo")
-        found = list(entries[int(fact["list"])])[int(fact["offset"])::int(fact["stride"])]
+        found = list(entries[int(fact.list_)])[int(fact.offset)::int(fact.stride)]
         for place, item in enumerate(found):
             food = self.item_list.get(str(item))
             data = getattr(getattr(food, "specific", None), "golden_food_data", None)

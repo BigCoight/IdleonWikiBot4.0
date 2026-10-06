@@ -18,11 +18,12 @@ from idleonwikibot.core.wiki.subjects.shared import (
     price,
     whole,
 )
+from idleonwikibot.facts.world7.armory_fills import ARMORY_FILLS
 from idleonwikibot.models.misc.tiered_upgrade import ArmoryUpgrade
 from idleonwikibot.models.world7.armory_fills import ArmoryFills
 from idleonwikibot.models.world7.outpost_command_rank import OutpostCommandRank
 from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
-from idleonwikibot.repos.world7.armory_fills_repo import ONLY, ArmoryFillsRepo
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world7.outpost_command_rank_repo import OutpostCommandRankRepo
 
 #: The smallest max level the levelled-upgrade tables write for "no limit". The
@@ -110,7 +111,7 @@ def royal_armory_rows(source: Source) -> list[dict[str, Any]]:
     of the order, with the order's length and a glorified outpost's extra unit.
     """
     upgrades = source.repo(ArmoryUpgradeRepo).as_list
-    fills = source.repo(ArmoryFillsRepo).by_key.get(ONLY)
+    fills = source.repo(published(ARMORY_FILLS)).row()
     ranks = source.repo(OutpostCommandRankRepo).as_list
     shelves = Shelves([one for one in upgrades if isinstance(one, ArmoryUpgrade)])
     rows: list[dict[str, Any]] = []

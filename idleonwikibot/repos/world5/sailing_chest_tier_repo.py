@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world2.tier_chains import SAILING_CHEST_TIERS
 from idleonwikibot.models.world5.sailing_chest_tier import SailingChestTier
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 
 FACT = "sailing_chest_tiers"
 
@@ -16,20 +16,18 @@ class SailingChestTierRepo(Repository[SailingChestTier]):
     less the rarer tier's, and ``1`` less the last threshold for the tier every
     other draw gets.
     """
-
-    sections = (FACTS,)
     category = "Worlds/5"
 
     def build(self) -> None:
-        found = code_fact(self, FACT)
+        found = self.fact(SAILING_CHEST_TIERS)
         if found is None:
             return
         floor = 0.0
-        for step in found["tiers"]:
-            below = step["below"]
+        for step in found.tiers:
+            below = step.below
             top = 1.0 if below is None else float(below)
             try:
-                row = SailingChestTier(tier=step["value"], below=below, base_chance=top - floor)
+                row = SailingChestTier(tier=step.value, below=below, base_chance=top - floor)
             except ValueError as error:
                 self.version.problem(f"{FACT} {step}: {error}")
                 continue

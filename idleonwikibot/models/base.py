@@ -202,10 +202,14 @@ class Model(BaseModel):
 
     # camelCase in the exported JSON and TypeScript, snake_case in Python. Fields
     # the game spells oddly (`Type`) override this with an explicit alias.
+    # `from_attributes`: a code fact's record model (`facts/`) validates into a
+    # row's model by its field names, so a repository hands a record or part
+    # of one to a row without unpacking it into a dict first.
     model_config = ConfigDict(
         alias_generator=to_camel,
         populate_by_name=True,
         extra="forbid",
+        from_attributes=True,
     )
 
     # `Meta` is deliberately NOT declared here. If the base declared it, every

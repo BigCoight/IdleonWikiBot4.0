@@ -6,11 +6,11 @@ from functools import partial
 from typing import Any
 
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
+from idleonwikibot.facts.misc.compass_fills import COMPASS_FILLS
+from idleonwikibot.facts.world7.table_rules import COMPASS_BONUS_RULE
 from idleonwikibot.models.common.level_curve import fit_level_curve
 from idleonwikibot.models.misc.compass_upgrade_fill import CompassUpgradeFill
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
-from idleonwikibot.repos.code_rules import game_rules
 
 FILLS, RULES, RULE = "compass_fills", "compass_bonus_rule", "CompassBonus"
 SECTION = "CompassUpg"
@@ -32,19 +32,20 @@ class CompassUpgradeFillRepo(Repository[CompassUpgradeFill]):
     reads anything else, or writes words, is the player's state.
     """
 
-    sections = (FACTS, SECTION)
+    sections = (SECTION,)
     category = "Misc"
 
     def build(self) -> None:
-        rules = game_rules(self, RULES)
+        rules = self.rules(COMPASS_BONUS_RULE)
         if rules is None:
             return
-        fills = code_fact(self, FILLS) or {"dollar": {}}
+        found = self.fact(COMPASS_FILLS)
+        dollars = found.dollar if found is not None else {}
         upgrades = self.section(SECTION)
         for index in range(len(upgrades)):
             bonus = _fit(f'm._customBlock_Windwalker("{RULE}",{index},0)', rules, upgrades, index)
             row = CompassUpgradeFill(index=index, bonus=bonus)
-            expression = fills["dollar"].get(str(index))
+            expression = dollars.get(str(index))
             if expression is not None:
                 dollar = _fit(expression.removeprefix('""+'), rules, upgrades, index)
                 row = CompassUpgradeFill(index=index, bonus=bonus, dollar=dollar, dollar_reads_save=dollar is None)

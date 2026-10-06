@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world7.posty_notes import POSTY_NOTES
 from idleonwikibot.models.world7.research_posty_note import ResearchPostyNote
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import code_fact
 
 #: The entry of `Research` holding each note's positions, one string per note
 #: split on `DELIMITER`, and the entry holding its text.
@@ -24,6 +24,7 @@ class ResearchPostyNoteRepo(Repository[ResearchPostyNote]):
 
     sections = ("Research",)
     category = "Worlds/7"
+    facts_optional = True
     row_path = (POSITIONS, DELIMITER)
 
     def build(self) -> None:
@@ -43,11 +44,11 @@ class ResearchPostyNoteRepo(Repository[ResearchPostyNote]):
                 f"note where another is drawn"
             )
 
-        rule = code_fact(self, FACT)
+        rule = self.fact(POSTY_NOTES)
         for index in range(min(len(texts), len(positions))):
             level = None
-            if rule is not None and index < rule["most"]:
-                level = rule["levels_per_note"] * (index + 1)
+            if rule is not None and index < rule.most:
+                level = rule.levels_per_note * (index + 1)
             try:
                 note = ResearchPostyNote.from_row(
                     str(positions[index]).split(DELIMITER),

@@ -17,7 +17,14 @@ import re
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    OneRow,
+    Record,
+)
+from idleonwikibot.models.weeklyboss.weekly_trophies import WeeklyTrophies
 
 SLOT = r"c\.asNumber\(a\.engine\.getGameAttribute\(\"OptionsListAccount\"\)\[187\]\)"
 PAY = re.compile(
@@ -45,7 +52,9 @@ def read_weekly_trophies(root: Node, source: bytes) -> Record:
 
 WEEKLY_TROPHIES = Fact(
     name="weekly_trophies",
-    block=None,
+    at=WHOLE_FILE,
     about="how many Trophies each Weekly Battles difficulty pays",
     read=read_weekly_trophies,
+    gives=WeeklyTrophies,
+    publish=OneRow("trophies", category="Misc/WeeklyBoss"),
 )

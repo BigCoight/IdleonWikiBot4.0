@@ -5,11 +5,11 @@ from __future__ import annotations
 import math
 from typing import Any
 
+from idleonwikibot.facts.rules import RuleRefused
+from idleonwikibot.facts.world7.table_rules import POST_OFFICE_RULES
 from idleonwikibot.models import formula
 from idleonwikibot.models.world2.post_office_box_cap import PostOfficeBoxCap
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS
-from idleonwikibot.repos.code_rules import RuleRefused, game_rules
 from idleonwikibot.repos.world2.post_office_box_upgrade_repo import (
     MAX_LEVEL_COLUMN,
     PostOfficeBoxUpgradeRepo,
@@ -30,13 +30,13 @@ class PostOfficeBoxCapRepo(Repository[PostOfficeBoxCap]):
     ``ArbitraryCode5Inputs``, is :func:`models.formula.evaluate`.
     """
 
-    sections = (FACTS, SECTION)
+    sections = (SECTION,)
     category = "Worlds/2"
 
     boxes: PostOfficeBoxUpgradeRepo
 
     def build(self) -> None:
-        rules = game_rules(self, FACT)
+        rules = self.rules(POST_OFFICE_RULES)
         if rules is None:
             return
         rows = self.section(SECTION)

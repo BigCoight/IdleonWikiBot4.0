@@ -31,8 +31,9 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
     unwrapped,
 )
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.facts.misc.event_box_drop import box_of
+from idleonwikibot.models.base import Model
 
 #: The server string the dig reads.
 SERVER = "EventFun"
@@ -202,9 +203,36 @@ def _shown(node: Node, source: bytes) -> str:
     return text.decode("utf-8", errors="replace")
 
 
+class Drop(Model):
+    """One ``Drop`` entry."""
+
+    item: str | None = None
+    quantity: str
+    times: int
+    item_from: str | None = None
+
+
+class Kind(Model):
+    """One ``Kind`` entry."""
+
+    kind: int
+    drops: list[Drop]
+    raises: dict[str, str]
+
+
+class DailyDigRecord(Model):
+    """The ``daily_dig`` record."""
+
+    place: str
+    kind_field: int
+    fields_read: list[int]
+    kinds: list[Kind]
+
+
 DAILY_DIG = Fact(
     name="daily_dig",
-    block=None,
+    at=WHOLE_FILE,
     about="the Daily Dig: what each kind of treasure pays, by the server's EventFun fields",
     read=read_daily_dig,
+    gives=DailyDigRecord,
 )

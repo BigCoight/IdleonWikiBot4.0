@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.item.birthday_card import BIRTHDAY_CARD
 from idleonwikibot.models.item.anvil_recipe_source import RecipeSourceKind
 from idleonwikibot.models.item.birthday_card_drop import BirthdayCardDrop
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.item.anvil_recipe_source_repo import (
     RECIPE_ITEM,
@@ -25,21 +25,19 @@ class BirthdayCardRepo(Repository[BirthdayCardDrop]):
     The recipe is the one on that tab whose sources name the card. A drop with a
     state test or no chance is refused: it has no unconditional chance to state.
     """
-
-    sections = (FACTS,)
     category = "Item"
 
     sources: AnvilRecipeSourceRepo
     recipes: AnvilRecipeRepo
 
     def build(self) -> None:
-        found = code_fact(self, FACT)
+        found = self.fact(BIRTHDAY_CARD)
         if found is None:
             return
-        card = str(found["item"])
-        for index, leaf in enumerate(found["outcomes"]):
-            item, chance = leaf.get("item"), leaf.get("chance")
-            if not isinstance(item, str) or chance is None or leaf.get("states"):
+        card = str(found.item)
+        for index, leaf in enumerate(found.outcomes):
+            item, chance = leaf.item, leaf.chance
+            if not isinstance(item, str) or chance is None or leaf.states:
                 self.version.problem(f"{FACT} {index}: no item, no chance or behind a state test")
                 continue
             recipe = self._recipe(card, item) if item.startswith(RECIPE_ITEM) else None
@@ -47,13 +45,13 @@ class BirthdayCardRepo(Repository[BirthdayCardDrop]):
                 self.version.problem(f"{FACT} {index}: no {item} recipe names {card} as its source")
                 continue
             try:
-                row = BirthdayCardDrop(
-                    index=index,
-                    item=item,
-                    quantity=None if recipe else leaf.get("quantity"),
-                    recipe=recipe,
-                    chance=chance,
-                )
+                row = BirthdayCardDrop.model_validate({
+                    "index": index,
+                    "item": item,
+                    "quantity": None if recipe else leaf.quantity,
+                    "recipe": recipe,
+                    "chance": chance,
+                })
             except ValueError as error:
                 self.version.problem(f"{FACT} {index}: {error}")
                 continue

@@ -24,7 +24,8 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: A tier's lowest level: the level below which the tier before it is given.
 LEVEL = re.compile(r"(\d+)>\w+\.asNumber\(this\._GenINFO\[21\]\)\?this\._dummynumber2=(\d)")
@@ -60,9 +61,19 @@ def read_basic_cog_roll(root: Node, source: bytes) -> Record:
     return _read(text_of(root, source))
 
 
+class BasicCogRollRecord(Model):
+    """The ``basic_cog_roll`` record."""
+
+    from_level: dict[str, int]
+    most: dict[str, int]
+    bodies: dict[str, str]
+    broken: str
+
+
 BASIC_COG_ROLL = Fact(
     name="basic_cog_roll",
-    block=None,
+    at=WHOLE_FILE,
     about="which body a collected basic cog can take on each cog tier, and the level each tier starts at",
     read=read_basic_cog_roll,
+    gives=BasicCogRollRecord,
 )

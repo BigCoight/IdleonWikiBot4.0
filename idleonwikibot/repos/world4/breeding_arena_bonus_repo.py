@@ -21,6 +21,8 @@ class BreedingArenaBonusRepo(Repository[BreedingArenaBonus]):
 
     sections = ("LabMainBonusDESC",)
     category = "Worlds/4"
+    #: It reaches other repositories through the loader.
+    source = "derived"
 
     def build(self) -> None:
         # Loaded only where the build has the list: an older build lacks it,

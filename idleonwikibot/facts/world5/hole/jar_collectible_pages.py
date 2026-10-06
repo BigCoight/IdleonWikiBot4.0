@@ -14,10 +14,12 @@ from __future__ import annotations
 
 import re
 
+from pydantic import Field
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: The new-collectible roll: every collectible with the second panel, else the first page's.
 ROLL = re.compile(r'"JarExtraUI",2,0\)\)for\(i=0;(\d+)>i;\)s=i\+\+,0==\w+\.engine\.getGameAttribute\("Holes"\)\[24\]\[s\]'
@@ -41,9 +43,17 @@ def read_jar_collectible_pages(root: Node, source: bytes) -> Record:
     return _read(text_of(root, source))
 
 
+class JarCollectiblePagesRecord(Model):
+    """The ``jar_collectible_pages`` record."""
+
+    first: int
+    all_: int = Field(alias='all')
+
+
 JAR_COLLECTIBLE_PAGES = Fact(
     name="jar_collectible_pages",
-    block=None,
+    at=WHOLE_FILE,
     about="how many jar collectibles the first page holds, before the second panel is unlocked",
     read=read_jar_collectible_pages,
+    gives=JarCollectiblePagesRecord,
 )

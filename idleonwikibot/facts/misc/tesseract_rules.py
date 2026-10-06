@@ -24,7 +24,8 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import branch_value, text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 NUMBER = r"(\d+(?:\.\d+)?(?:e\d+)?|\.\d+)"
 
@@ -80,9 +81,24 @@ def read_tesseract_rules(root: Node, source: bytes) -> Record:
     }
 
 
+class TesseractRulesRecord(Model):
+    """The ``tesseract_rules`` record."""
+
+    prisma_base: float
+    prisma_growth: float
+    prisma_mult_cap: float
+    prisma_mult_base: float
+    charge_floor: float
+    charge_start: float
+    charge_bonus_cap: float
+    tenteyecle_talent: int
+    cosmos_base: float
+
+
 TESSERACT_RULES = Fact(
     name="tesseract_rules",
-    block="ArcaneType",
+    at=Block("ArcaneType"),
     about="the rules the Tesseract screen fills five upgrade texts from",
     read=read_tesseract_rules,
+    gives=TesseractRulesRecord,
 )

@@ -18,8 +18,9 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import behaviour_prototype, matches, text_of
 from idleonwikibot.core.extract.evaluate import parse_number
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.pushed import pushed_at
+from idleonwikibot.models.base import Model
 
 #: The gaming screen's behaviour.
 GAMING = "scripts.ActorEvents_577"
@@ -71,9 +72,17 @@ def _indexes(node: Node) -> list[dict[str, Node]]:
     )
 
 
+class SnailRanksRecord(Model):
+    """The ``snail_ranks`` record."""
+
+    index: int
+    names: list[str]
+
+
 SNAIL_RANKS = Fact(
     name="snail_ranks",
-    block=None,
+    at=WHOLE_FILE,
     about="the Gaming snail's name at each level",
     read=read_snail_ranks,
+    gives=SnailRanksRecord,
 )

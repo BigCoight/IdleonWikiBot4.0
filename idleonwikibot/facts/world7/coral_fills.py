@@ -17,7 +17,8 @@ from __future__ import annotations
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import literal, matches, text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: The list the screen reads each coral's text from.
 TEXTS = "CoralReef"
@@ -79,9 +80,16 @@ def read_coral_fills(root: Node, source: bytes) -> Record:
     return {"fills": chains[0]}
 
 
+class CoralFillsRecord(Model):
+    """The ``coral_fills`` record."""
+
+    fills: dict[str, dict[str, str]]
+
+
 CORAL_FILLS = Fact(
     name="coral_fills",
-    block=None,
+    at=WHOLE_FILE,
     about="what the Coral Reef screen fills each coral's description marks with",
     read=read_coral_fills,
+    gives=CoralFillsRecord,
 )

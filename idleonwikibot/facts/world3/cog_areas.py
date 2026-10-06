@@ -22,7 +22,8 @@ from idleonwikibot.core.extract.code_literals import (
     matches,
     text_of,
 )
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: The behaviour that draws the board.
 BOARD = "scripts.ActorEvents_481"
@@ -105,9 +106,23 @@ def _entry_set(consequence: Node, source: bytes) -> int | None:
     return values.pop() if values else None
 
 
+class Area(Model):
+    """One ``Area`` entry."""
+
+    word: str
+    entry: int | None
+
+
+class CogBoostAreasRecord(Model):
+    """The ``cog_boost_areas`` record."""
+
+    areas: list[Area]
+
+
 COG_BOOST_AREAS = Fact(
     name="cog_boost_areas",
-    block=None,
+    at=WHOLE_FILE,
     about="the CogMatrices entry the board draws for each cog area word",
     read=read_cog_areas,
+    gives=CogBoostAreasRecord,
 )

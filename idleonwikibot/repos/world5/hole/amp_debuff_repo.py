@@ -2,22 +2,20 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world5.hole.amp_debuffs import AMP_DEBUFFS
 from idleonwikibot.models.world5.hole.amp_debuff import AmpDebuff
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 
 FACT = "amp_debuffs"
 
 
 class AmpDebuffRepo(Repository[AmpDebuff]):
     """``_customblocks.amp_debuffs``, a row per amplifier keyed by its number."""
-
-    sections = (FACTS,)
     category = "Worlds/5/Hole"
 
     def build(self) -> None:
-        found = code_fact(self, FACT)
+        found = self.fact(AMP_DEBUFFS)
         if found is None:
             return
-        for amplifier, formula in found.items():
+        for amplifier, formula in found.root.items():
             self.add(amplifier, AmpDebuff(amplifier=int(amplifier), formula=formula))

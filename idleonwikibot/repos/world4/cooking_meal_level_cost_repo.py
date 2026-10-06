@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.facts.rules import RuleRefused
+from idleonwikibot.facts.world7.table_rules import COOKING_RULES
 from idleonwikibot.models.world4.cooking_meal_level_cost import CookingMealLevelCost
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS
-from idleonwikibot.repos.code_rules import RuleRefused, game_rules
 from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
 
 FACT, RULE, MOST = "cooking_rules", "CookingMenuMealCosts", "CookingMealMaxLVlol"
@@ -41,7 +41,7 @@ class CookingMealLevelCostRepo(Repository[CookingMealLevelCost]):
     it at its most (:meth:`highest_level`).
     """
 
-    sections = (FACTS, "ArtifactInfo")
+    sections = ("ArtifactInfo",)
     category = "Worlds/4"
 
     artifacts: SailingArtifactRepo
@@ -69,7 +69,7 @@ class CookingMealLevelCostRepo(Repository[CookingMealLevelCost]):
         return int(rules[MOST].run(0, 0, bindings=bindings))
 
     def build(self) -> None:
-        rules = game_rules(self, FACT)
+        rules = self.rules(COOKING_RULES)
         if rules is None:
             return
         try:

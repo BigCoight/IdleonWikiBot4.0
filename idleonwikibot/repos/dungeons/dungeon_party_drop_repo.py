@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.rules import RuleRefused
+from idleonwikibot.facts.world7.table_rules import DUNGEON_PARTY
 from idleonwikibot.models.dungeons.dungeon_party_drop import DungeonPartyDrop
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS
-from idleonwikibot.repos.code_rules import RuleRefused, game_rules
 
 FACT, RULE = "dungeon_party_rule", "DropRate_Adjust"
 
@@ -19,12 +19,10 @@ class DungeonPartyDropRepo(Repository[DungeonPartyDrop]):
     The rule reads the size as ``DungeonStat("PartySize")``, the length of the
     party list.
     """
-
-    sections = (FACTS,)
     category = "Dungeon"
 
     def build(self) -> None:
-        rules = game_rules(self, FACT)
+        rules = self.rules(DUNGEON_PARTY)
         if rules is None:
             return
         for size in SIZES:

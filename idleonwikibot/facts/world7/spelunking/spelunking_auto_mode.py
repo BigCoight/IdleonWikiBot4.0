@@ -49,9 +49,10 @@ from idleonwikibot.core.extract.code_shapes import (
     operator_of,
     statement_of,
 )
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record, walk
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record, walk
 from idleonwikibot.core.extract.spelunking_auto_elixirs import elixir_rules
 from idleonwikibot.facts.world7.table_rules import function_body
+from idleonwikibot.models.base import Model
 
 #: The cave's behaviour: the delve, its Auto button and its elixirs.
 CAVE = "scripts.ActorEvents_713"
@@ -304,9 +305,46 @@ def _call_number(node: Node, source: bytes, key: str) -> int:
     raise FactNotFound(f"`{text_of(node, source)[:80]}` does not ask {SPELUNK}({key!r}, n)")
 
 
+class Elixir(Model):
+    """One ``Elixir`` entry."""
+
+    elixir: int
+    when: str
+    effect: int | None = None
+    source: str | None = None
+    fraction: float | None = None
+    decay_base: int | None = None
+    decay_quantity: int | None = None
+    chance: float | None = None
+    cells: int | None = None
+    not_while_effect: int | None = None
+
+
+class SpelunkingAutoModeRecord(Model):
+    """The ``spelunking_auto_mode`` record."""
+
+    shop_upgrade: int
+    gem_item: int
+    tutorial_option: int
+    tutorial_steps: int
+    full_clear_option: int
+    update_ms: int
+    step_base: int
+    extra_step_every: int
+    acts_below: int
+    after_elixir: int
+    after_hole: int
+    spot_tries: int
+    grid_cells: int
+    reach_list: int
+    cost_list: int
+    elixirs: list[Elixir]
+
+
 SPELUNKING_AUTO_MODE = Fact(
     name="spelunking_auto_mode",
-    block=None,
+    at=WHOLE_FILE,
     about="when Spelunking's Auto button acts, how fast by tier, and which elixirs it uses when",
     read=read_spelunking_auto_mode,
+    gives=SpelunkingAutoModeRecord,
 )

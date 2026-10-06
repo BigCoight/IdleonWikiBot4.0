@@ -14,10 +14,11 @@ from __future__ import annotations
 
 import re
 
+from pydantic import RootModel
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 
 #: The test and the two lines it picks between.
 ENDINGS = re.compile(r'"NoRewards!"\)\?\w+\._GenINFO\[75\]="([^"]*)":\w+\._GenINFO\[75\]="([^"]*)"')
@@ -40,9 +41,14 @@ def read_justice_endings(root: Node, source: bytes) -> Record:
     return _read(text_of(root, source))
 
 
+class JusticeEndingsRecord(RootModel[dict[str, str]]):
+    """The ``justice_endings`` record: each ending's text, by what the player kept."""
+
+
 JUSTICE_ENDINGS = Fact(
     name="justice_endings",
-    block=None,
+    at=WHOLE_FILE,
     about="what the Justice monument's judge says when a run ends, with no chest and with some",
     read=read_justice_endings,
+    gives=JusticeEndingsRecord,
 )

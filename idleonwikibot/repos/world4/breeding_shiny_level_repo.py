@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.rules import RuleRefused
+from idleonwikibot.facts.world7.table_rules import BREEDING_RULES
 from idleonwikibot.models.world4.breeding_shiny_level import BreedingShinyLevel
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS
-from idleonwikibot.repos.code_rules import RuleRefused, game_rules
 
 FACT, RULE, ASKED = "breeding_rules", "SpecialPassives", "REQ"
 
@@ -20,12 +20,10 @@ class BreedingShinyLevelRepo(Repository[BreedingShinyLevel]):
     ``"REQ"`` reads the pet's current level through ``Breeding("SpecialPassives",
     "Lv")``, which is bound to the level below the one reached.
     """
-
-    sections = (FACTS,)
     category = "Worlds/4"
 
     def build(self) -> None:
-        rules = game_rules(self, FACT)
+        rules = self.rules(BREEDING_RULES)
         if rules is None:
             return
         for level in LEVELS:

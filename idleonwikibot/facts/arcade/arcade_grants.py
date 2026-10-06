@@ -28,7 +28,8 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import matches, text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: The event that grants a bucket's reward.
 GRANTS = "_customEvent_PachiStuff2"
@@ -148,9 +149,40 @@ def read_arcade_grants(root: Node, source: bytes) -> Record:
     return {"grants": dict(sorted(grants.items(), key=lambda kv: int(kv[0][1:])))}
 
 
+class GrantedItem(Model):
+    """An item a reward hands out, and its quantity; ``below`` or ``chance`` where a roll picks it."""
+
+    item: str
+    qty: int
+    below: float | None = None
+    chance: float | None = None
+
+
+class Grant(Model):
+    """What one reward hands out: items, slots, currencies, gems, money, a placed
+    item or a portal, as the grant event's branch for it does."""
+
+    items: list[GrantedItem] | None = None
+    #: The roll's upper bound, where the items are picked by one.
+    upper: float | None = None
+    portal: str | None = None
+    slots: list[int] | None = None
+    placed: str | None = None
+    money: bool | None = None
+    currencies: list[str] | None = None
+    gems: bool | None = None
+
+
+class ArcadeGrantsRecord(Model):
+    """The ``arcade_grants`` record: each reward's grant, by reward id."""
+
+    grants: dict[str, Grant]
+
+
 ARCADE_GRANTS = Fact(
     name="arcade_grants",
-    block=None,
+    at=WHOLE_FILE,
     about="what each Arcade bucket reward hands out, from the code that grants it",
     read=read_arcade_grants,
+    gives=ArcadeGrantsRecord,
 )

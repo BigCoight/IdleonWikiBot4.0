@@ -18,10 +18,18 @@ Spelunking EXP read as a percentage (``×1.0143``). That is the game's.
 from __future__ import annotations
 
 import math
-from collections.abc import Callable, Mapping
+from collections.abc import Callable
 from typing import Any
 
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule, term_name
+from idleonwikibot.facts.misc.killroy_shop_rules import (
+    KILLROY_SHOP,
+    Candy,
+    KillroyShopRecord,
+    Reader,
+    Shown,
+)
+from idleonwikibot.facts.rules import GameRule, RuleBranch
 from idleonwikibot.models.enums.bonus_reading import BonusReading
 from idleonwikibot.models.misc.killroy_skull_shop_offer import (
     KillroyBonusReader,
@@ -30,8 +38,7 @@ from idleonwikibot.models.misc.killroy_skull_shop_offer import (
     KillroySkullShopOffer,
 )
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import code_fact
-from idleonwikibot.repos.code_rules import GameRule, least_whole
+from idleonwikibot.repos.code_rules import least_whole
 from idleonwikibot.repos.rule_text import readable
 
 DESCRIPTION, PRICE, DROPS, REWARD, QUANTITY = range(5)
@@ -82,9 +89,10 @@ class KillroySkullShopRepo(Repository[KillroySkullShopOffer]):
 
     sections = ("SkullShopDesc",)
     category = "Misc"
+    facts_optional = True
 
     def build(self) -> None:
-        fact = code_fact(self, FACT)
+        fact = self.fact(KILLROY_SHOP)
         rows = self.section()
         tiers: dict[int, tuple[int, str | None, int | None]] = {}
         bonuses: dict[int, KillroyShopBonus] = {}
@@ -106,7 +114,7 @@ class KillroySkullShopRepo(Repository[KillroySkullShopOffer]):
                     drops_item=drops,
                     reward_id=reward,
                     quantity=raw[QUANTITY] if drops else None,
-                    rewards=_rewards(reward, fact["candy"] if fact else None),
+                    rewards=_rewards(reward, fact.candy if fact else None),
                     tier=tier,
                     unlocked_by=unlocked_by,
                     unlocked_at=unlocked_at,
@@ -117,16 +125,16 @@ class KillroySkullShopRepo(Repository[KillroySkullShopOffer]):
                 continue
             self.add(str(index), offer)
 
-    def _bonuses(self, fact: Mapping[str, Any], rows: list[list[Any]]) -> dict[int, KillroyShopBonus]:
+    def _bonuses(self, fact: KillroyShopRecord, rows: list[list[Any]]) -> dict[int, KillroyShopBonus]:
         """Each printed bonus, by offer.
 
         Raises:
             RuleRefused: If the bonus rule or a printed term cannot be run.
         """
-        rule = _rule("RandomEvent.KillroyBonuses", fact["bonus"])
+        rule = _rule("RandomEvent.KillroyBonuses", fact.bonus)
         found: dict[int, KillroyShopBonus] = {}
-        for shown in fact["shown"]:
-            offer = int(shown["offer"])
+        for shown in fact.shown:
+            offer = int(shown.offer)
             try:
                 found[offer] = _bonus(rule, shown, fact, str(rows[offer][DESCRIPTION]))
             except RuleRefused as error:
@@ -134,26 +142,26 @@ class KillroySkullShopRepo(Repository[KillroySkullShopOffer]):
         return found
 
 
-def _rule(name: str, record: Mapping[str, Any]) -> GameRule:
+def _rule(name: str, record: RuleBranch) -> GameRule:
     return GameRule(
         name=name,
-        inputs=tuple(record["inputs"]),
-        statements=tuple(record["statements"]),
-        expression=record["expression"],
+        inputs=tuple(record.inputs),
+        statements=tuple(record.statements),
+        expression=record.expression,
     )
 
 
-def _tiers(fact: Mapping[str, Any], count: int) -> dict[int, tuple[int, str | None, int | None]]:
+def _tiers(fact: KillroyShopRecord, count: int) -> dict[int, tuple[int, str | None, int | None]]:
     """Each offer's tier, the key that opens it, and the least value that does.
 
     Raises:
         RuleRefused: If a tier's rule reads more than :data:`TIER_READS` names.
     """
-    firsts = sorted((int(first), key) for key, first in fact["tier_first_offers"].items())
+    firsts = sorted((int(first), key) for key, first in fact.tier_first_offers.items())
     starts: list[tuple[int, str | None, int | None]] = [(0, None, None)]
     for first, key in firsts:
         attribute, index = TIER_READS[key]
-        rule = _rule(f"RiftStuff.{key}", fact["tiers"][key])
+        rule = _rule(f"RiftStuff.{key}", fact.tiers[key])
 
         def opens(value: int, rule: GameRule = rule, attribute: str = attribute, index: int = index) -> bool:
             bindings: dict[str, Any] = {attribute: {index: value}}
@@ -165,14 +173,14 @@ def _tiers(fact: Mapping[str, Any], count: int) -> dict[int, tuple[int, str | No
             raise RuleRefused(f"RiftStuff.{key} opens at no value up to {TIER_SEARCHED_TO}")
         starts.append((first, key, at))
     found: dict[int, tuple[int, str | None, int | None]] = {}
-    for tier, (first, key, at) in enumerate(starts, start=1):
+    for tier, (first, opener, at) in enumerate(starts, start=1):
         following = starts[tier][0] if tier < len(starts) else count
         for offer in range(first, following):
-            found[offer] = (tier, key, at)
+            found[offer] = (tier, opener, at)
     return found
 
 
-def _rewards(reward: str | None, candy: Mapping[str, Any] | None) -> list[KillroyShopReward]:
+def _rewards(reward: str | None, candy: Candy | None) -> list[KillroyShopReward]:
     """The items a purchase drops, ``#`` rolled as the shop rolls it."""
     if reward is None:
         return []
@@ -181,8 +189,8 @@ def _rewards(reward: str | None, candy: Mapping[str, Any] | None) -> list[Killro
     if candy is None:
         return []
     shares: dict[int, float] = {}
-    chance = float(candy["chance"])
-    for weight, (low, high) in ((chance, candy["then"]), (1 - chance, candy["otherwise"])):
+    chance = float(candy.chance)
+    for weight, (low, high) in ((chance, candy.then), (1 - chance, candy.otherwise)):
         for number in range(int(low), int(high) + 1):
             shares[number] = shares.get(number, 0) + weight / (int(high) - int(low) + 1)
     return [
@@ -191,14 +199,14 @@ def _rewards(reward: str | None, candy: Mapping[str, Any] | None) -> list[Killro
     ]
 
 
-def _bonus(rule: GameRule, shown: Mapping[str, Any], fact: Mapping[str, Any], description: str) -> KillroyShopBonus:
+def _bonus(rule: GameRule, shown: Shown, fact: KillroyShopRecord, description: str) -> KillroyShopBonus:
     """One offer's bonus: its curve, how the shop prints it, and its readers.
 
     Raises:
         RuleRefused: If the rule is not of the shape ``base + gain · L / (half + L)``,
             or the printed term is neither the bonus nor a hundredth of it.
     """
-    index = int(shown["bonus"])
+    index = int(shown.bonus)
     slots: set[int] = set()
 
     def value(count: float) -> float:
@@ -212,23 +220,23 @@ def _bonus(rule: GameRule, shown: Mapping[str, Any], fact: Mapping[str, Any], de
         raise RuleRefused(f"KillroyBonuses {index} reads slots {sorted(slots)}, not one")
     slot = slots.pop()
     example = value(EXAMPLE_PURCHASES)
-    term = str(shown["term"])
+    term = str(shown.term)
     printed = run_rule(term, (), (), {"RandomEvent(...)": lambda *_arguments: example})
     if abs(printed - example) <= 0.01:
         divisor = 1.0
     elif abs(printed - example / 100) <= 0.01:
         divisor = 100.0
     else:
-        raise RuleRefused(f"offer {shown['offer']} prints {printed}, neither {example} nor a hundredth of it")
-    text = str(shown["text"]) if shown["text"] else None
-    mark = str(shown["mark"])
+        raise RuleRefused(f"offer {shown.offer} prints {printed}, neither {example} nor a hundredth of it")
+    text = str(shown.text) if shown.text else None
+    mark = str(shown.mark)
     unit = _unit(text or description, mark)
-    purchases = [one for one in fact["purchases"] if int(one["offer"]) == int(shown["offer"])]
-    rolled = [one for one in purchases if float(one["chance"]) < 1]
+    purchases = [one for one in fact.purchases if int(one.offer) == int(shown.offer)]
+    rolled = [one for one in purchases if float(one.chance) < 1]
     readers = [
         _reader(one, example, base + gain, unit, divisor)
-        for one in fact["readers"]
-        if int(one["bonus"]) == index
+        for one in fact.readers
+        if int(one.bonus) == index
     ]
     return KillroyShopBonus(
         index=index,
@@ -242,10 +250,10 @@ def _bonus(rule: GameRule, shown: Mapping[str, Any], fact: Mapping[str, Any], de
         divisor=divisor,
         rounding="ceil" if term.startswith("Math.ceil") else "floor",
         text=text,
-        first_line=str(shown["first_line"]) if shown["first_line"] else None,
-        text_from=shown["from_count"],
-        purchase_chance=float(rolled[0]["chance"]) if rolled else 1,
-        roll_while_below=rolled[0]["while_below"] if rolled else None,
+        first_line=str(shown.first_line) if shown.first_line else None,
+        text_from=shown.from_count,
+        purchase_chance=float(rolled[0].chance) if rolled else 1,
+        roll_while_below=rolled[0].while_below if rolled else None,
         readers=readers,
         disagrees=any(one.reading == BonusReading.Disagrees for one in readers),
         example_purchases=EXAMPLE_PURCHASES,
@@ -285,7 +293,7 @@ def _unit(text: str, mark: str) -> str:
 
 
 def _reader(
-    record: Mapping[str, Any], example: float, cap: float, unit: str, divisor: float
+    record: Reader, example: float, cap: float, unit: str, divisor: float
 ) -> KillroyBonusReader:
     """One reader, and whether it applies what the shop prints.
 
@@ -297,8 +305,8 @@ def _reader(
     Raises:
         RuleRefused: If the reader's term cannot be run or printed.
     """
-    term = str(record["term"])
-    summed = str(record["sum"])
+    term = str(record.term)
+    summed = str(record.sum_)
 
     def applied(bonus: float) -> float:
         return float(run_rule(term, (), (), {"RandomEvent(...)": lambda *_arguments: bonus}))
@@ -315,7 +323,7 @@ def _reader(
     else:
         reading = BonusReading.Unstated
     return KillroyBonusReader(
-        place=str(record["place"]),
+        place=str(record.place),
         term=readable(term, _bonus_symbol(term)),
         sum=summed,
         reading=reading,

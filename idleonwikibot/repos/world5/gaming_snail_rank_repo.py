@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world5.snail_ranks import SNAIL_RANKS
 from idleonwikibot.models.world5.gaming_snail_rank import GamingSnailRank
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 
 FACT = "snail_ranks"
 
@@ -16,15 +16,13 @@ class GamingSnailRankRepo(Repository[GamingSnailRank]):
     :mod:`facts.world5.snail_ranks`), indexed by ``GamingSprout[32][1]``, the
     snail's level; every level the list names is a row.
     """
-
-    sections = (FACTS,)
     category = "Worlds/5"
 
     def build(self) -> None:
-        found = code_fact(self, FACT)
+        found = self.fact(SNAIL_RANKS)
         if found is None:
             return
-        for level, name in enumerate(found["names"]):
+        for level, name in enumerate(found.names):
             try:
                 row = GamingSnailRank(level=level, name=name)
             except ValueError as error:

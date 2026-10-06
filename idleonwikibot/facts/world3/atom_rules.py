@@ -19,7 +19,8 @@ import re
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 AVAILABLE = re.compile(r"\"AtomsAvailableAtAll\"==e\)return Math\.round\((\d+)\+(.*?)\);if\(")
 MAX_LEVEL = re.compile(r"\"AtomMaxLv\"==e\)return Math\.round\((\d+)\+(.*?)\);if\(")
@@ -58,9 +59,42 @@ def read_atom_rules(root: Node, source: bytes) -> Record:
     return {"available": int(available), "opens": opens, "maxLevel": {"base": int(base), "sources": raises}}
 
 
+class Open(Model):
+    """One ``Open`` entry."""
+
+    block: str
+    bonus: str
+    number: int
+
+
+class Source(Model):
+    """One ``Source`` entry."""
+
+    block: str
+    bonus: str
+    number: int
+    times: int
+
+
+class MaxLevel(Model):
+    """One ``maxLevel`` entry."""
+
+    base: int
+    sources: list[Source]
+
+
+class AtomRulesRecord(Model):
+    """The ``atom_rules`` record."""
+
+    available: int
+    opens: list[Open]
+    max_level: MaxLevel
+
+
 ATOM_RULES = Fact(
     name="atom_rules",
-    block=None,
+    at=WHOLE_FILE,
     about="how many atoms the Atom Collider offers and every atom's level cap",
     read=read_atom_rules,
+    gives=AtomRulesRecord,
 )

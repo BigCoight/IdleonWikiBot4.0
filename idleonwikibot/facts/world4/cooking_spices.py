@@ -17,7 +17,8 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 
 def read_cooking_spices(root: Node, source: bytes) -> Record:
@@ -38,9 +39,17 @@ def read_cooking_spices(root: Node, source: bytes) -> Record:
     return {"offset": float(offset), "per": int(per)}
 
 
+class CookingSpicesRecord(Model):
+    """The ``cooking_spices`` record."""
+
+    offset: float
+    per: int
+
+
 COOKING_SPICES = Fact(
     name="cooking_spices",
-    block=None,
+    at=WHOLE_FILE,
     about="which Breeding territory forages each Cooking spice",
     read=read_cooking_spices,
+    gives=CookingSpicesRecord,
 )

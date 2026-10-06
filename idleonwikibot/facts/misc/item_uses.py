@@ -26,7 +26,7 @@ from idleonwikibot.core.extract.code_literals import (
     strings_equal_to,
     text_of,
 )
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.rolls import (
     RANDOM_BETWEEN,
     RANDOM_FLOAT,
@@ -35,6 +35,8 @@ from idleonwikibot.core.extract.rolls import (
 )
 from idleonwikibot.facts.misc.card_packs import PACK
 from idleonwikibot.facts.misc.event_boxes import INVENTORY, INVENTORY_ORDER, TRIGGER
+from idleonwikibot.facts.roll_leaf import RollLeaf
+from idleonwikibot.models.base import Model
 
 #: The engine's random calls, any of which makes a use a roll.
 RANDOM = (RANDOM_INT, RANDOM_FLOAT, RANDOM_BETWEEN)
@@ -97,9 +99,23 @@ def _drawn(outcome: dict[str, Any]) -> bool:
     )
 
 
+class Item(Model):
+    """One ``Item`` entry."""
+
+    item: str
+    outcomes: list[RollLeaf]
+
+
+class ItemUsesRecord(Model):
+    """The ``item_uses`` record."""
+
+    items: list[Item]
+
+
 ITEM_USES = Fact(
     name="item_uses",
-    block=None,
+    at=WHOLE_FILE,
     about="what an item hands out when its use rolls, with the chance of each outcome",
     read=read_item_uses,
+    gives=ItemUsesRecord,
 )

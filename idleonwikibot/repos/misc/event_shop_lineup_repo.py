@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.misc.event_minigames import EVENT_SCREEN
 from idleonwikibot.models.misc.event_shop_lineup_slot import EventShopLineupSlot
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 from idleonwikibot.repos.misc.event_shop_upgrade_repo import EventShopUpgradeRepo
 
 #: The record the facts pass writes the event screen under.
@@ -17,18 +17,16 @@ class EventShopLineupRepo(Repository[EventShopLineupSlot]):
     Each upgrade number is named through `EventShopUpgradeRepo`; a number it does
     not hold is reported and kept, unnamed.
     """
-
-    sections = (FACTS,)
     category = "Events"
 
     upgrades: EventShopUpgradeRepo
 
     def build(self) -> None:
-        found = code_fact(self, FACT)
+        found = self.fact(EVENT_SCREEN)
         if found is None:
             return
         names = {int(one.index): getattr(one.name, "raw", one.name) for one in self.upgrades.as_list}
-        for position, number in enumerate(found.get("lineup") or []):
+        for position, number in enumerate(found.lineup or []):
             name = names.get(int(number))
             if name is None:
                 self.version.problem(f"{FACT}: the lineup names upgrade {number}, which NinjaInfo[39] has not got")

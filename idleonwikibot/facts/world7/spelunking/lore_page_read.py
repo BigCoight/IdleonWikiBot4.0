@@ -25,6 +25,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from pydantic import Field
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import (
@@ -35,9 +36,11 @@ from idleonwikibot.core.extract.code_literals import (
     unwrapped,
 )
 from idleonwikibot.core.extract.code_shapes import field, operator_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record, walk
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record, walk
 from idleonwikibot.core.extract.rule_expressions import branch_rule
+from idleonwikibot.facts.rules import RuleBranch
 from idleonwikibot.facts.world7.table_rules import function_body
+from idleonwikibot.models.base import Model
 
 #: The inventory's behaviour, which reads a stack.
 INVENTORY = "scripts.ActorEvents_38"
@@ -169,9 +172,29 @@ def _refused_below(inventory: Node, source: bytes) -> float:
     return float(value)
 
 
+class TryChance(Model):
+    """One ``try_chance`` entry."""
+
+    input_: str = Field(alias='input')
+    expression: str
+
+
+class LorePageReadRecord(Model):
+    """The ``lore_page_read`` record."""
+
+    try_chance: TryChance
+    pages_column: int
+    tried_from_end: int
+    fallback_bonus: int
+    refused_below: float
+    daily_reads: RuleBranch
+    levels_gained: RuleBranch
+
+
 LORE_PAGE_READ = Fact(
     name="lore_page_read",
-    block=None,
+    at=WHOLE_FILE,
     about="what reading a stack of Spelunky Pages raises: the tries, the page counts, the fallback",
     read=read_lore_page_read,
+    gives=LorePageReadRecord,
 )

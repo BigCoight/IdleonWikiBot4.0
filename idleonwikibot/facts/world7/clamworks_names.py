@@ -15,7 +15,8 @@ from __future__ import annotations
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import literal, matches, text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: The cost the screen draws in the same expression chain as the name.
 COST = '"Clam_Cost"'
@@ -59,9 +60,16 @@ def read_clamworks_names(root: Node, source: bytes) -> Record:
     return {"names": names.split(by)}
 
 
+class ClamworksNamesRecord(Model):
+    """The ``clamworks_names`` record."""
+
+    names: list[str]
+
+
 CLAMWORKS_NAMES = Fact(
     name="clamworks_names",
-    block=None,
+    at=WHOLE_FILE,
     about="the Clamworks upgrades' names, as the Clamworks screen draws them",
     read=read_clamworks_names,
+    gives=ClamworksNamesRecord,
 )

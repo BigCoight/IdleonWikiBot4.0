@@ -5,10 +5,11 @@ from __future__ import annotations
 import re
 from collections.abc import Callable
 
+from idleonwikibot.facts.rules import GameRule, RuleRefused
+from idleonwikibot.facts.world7.table_rules import HARVEST_RULES
 from idleonwikibot.models.world1.skilling_node import SkillingNode
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS
-from idleonwikibot.repos.code_rules import GameRule, RuleRefused, game_rules, least_whole
+from idleonwikibot.repos.code_rules import least_whole
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
 
@@ -56,15 +57,13 @@ def _reaches(measure: Callable[[int], float], least: float, strictly: bool = Fal
 
 class SkillingNodeRepo(Repository[SkillingNode]):
     """One row per node of the four skills, keyed by its monster id, in the game's order."""
-
-    sections = (FACTS,)
     category = "Worlds/1"
 
     monsters: MonsterRepo
     maps: MapRepo
 
     def build(self) -> None:
-        rules = game_rules(self, RULES)
+        rules = self.rules(HARVEST_RULES)
         if rules is None:
             return
         areas: dict[str, list[str]] = {}

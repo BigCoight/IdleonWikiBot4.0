@@ -21,7 +21,14 @@ from typing import Any
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    OneRow,
+    Record,
+)
+from idleonwikibot.models.world4.lab_board import LabBoard
 
 NUMBER = r"\d+"
 DIST = re.compile(r'"Dist"==e\)\{if\("Gem"==t\)return (.*?);if\("Bonus"==t\)return (.*?);')
@@ -95,7 +102,9 @@ def read_lab_board(root: Node, source: bytes) -> Record:
 
 LAB_BOARD = Fact(
     name="lab_board",
-    block=None,
+    at=WHOLE_FILE,
     about="the Laboratory mainframe board's connection ranges, ring and placements",
     read=read_lab_board,
+    gives=LabBoard,
+    publish=OneRow("board", category="Worlds/4"),
 )

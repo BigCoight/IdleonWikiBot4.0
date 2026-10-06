@@ -14,10 +14,12 @@ from __future__ import annotations
 
 import re
 
+from pydantic import RootModel
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 LEVEL = r'\w+\.asNumber\(\w+\.engine\.getGameAttribute\("Holes"\)\[21\]\[0\|t\]\)'
 CURVE = rf"Math\.floor\(([\d.]+)\+\(([\d.]+)\*{LEVEL}\+Math\.pow\({LEVEL},([\d.]+)\)\)\)"
@@ -44,9 +46,23 @@ def read_lamp_wish_costs(root: Node, source: bytes) -> Record:
     return _read(text_of(root, source))
 
 
+class WishCost(Model):
+    """One wish's cost: ``base`` and ``per`` raised by ``power``, up to ``below`` wishes."""
+
+    base: float
+    per: float
+    power: float
+    below: int | None = None
+
+
+class LampWishCostsRecord(RootModel[dict[str, WishCost]]):
+    """The ``lamp_wish_costs`` record: each wish's cost, by its place."""
+
+
 LAMP_WISH_COSTS = Fact(
     name="lamp_wish_costs",
-    block=None,
+    at=WHOLE_FILE,
     about="what the Lamp's two curved wishes cost by the times they were made",
     read=read_lamp_wish_costs,
+    gives=LampWishCostsRecord,
 )

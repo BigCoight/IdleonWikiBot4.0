@@ -24,7 +24,8 @@ import re
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 DEF = r'a\.engine\.getGameAttribute\("ItemDefinitionsGET"\)\.h\[e\._DummyText\]\.h'
 OBOL = r'a\.engine\.getGameAttribute\("ObolEquippedMap"\)\[2\]\[0\]'
@@ -64,9 +65,28 @@ def read_obol_reroll(root: Node, source: bytes) -> Record:
     return {"rolls": int(rolls), "steps": steps}
 
 
+class Step(Model):
+    """One ``Step`` entry."""
+
+    stat: str
+    odds: list[int] | None
+    skips: list[str]
+    needs: str
+    low: int
+    high: str
+
+
+class ObolRerollRecord(Model):
+    """The ``obol_reroll`` record."""
+
+    rolls: int
+    steps: list[Step]
+
+
 OBOL_REROLL = Fact(
     name="obol_reroll",
-    block=None,
+    at=WHOLE_FILE,
     about="the stats an obol reroll can change, the odds of each and their range",
     read=read_obol_reroll,
+    gives=ObolRerollRecord,
 )

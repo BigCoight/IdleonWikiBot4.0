@@ -4,10 +4,12 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.facts.rules import RuleRefused
+from idleonwikibot.facts.world4.rift_screen import RIFT_SCREEN
+from idleonwikibot.facts.world7.table_rules import RIFT_RULES
 from idleonwikibot.models.world4.rift_level import RiftBonusDetail, RiftLevel
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
-from idleonwikibot.repos.code_rules import RuleRefused, game_rules, least_whole
+from idleonwikibot.repos.code_rules import least_whole
 from idleonwikibot.repos.world4.rift_bonus_repo import RiftBonusRepo
 
 RULES, SCREEN = "rift_rules", "rift_screen"
@@ -34,11 +36,11 @@ def _bindings(lists: Any, at: int) -> dict[str, Any]:
 class RiftLevelRepo(Repository[RiftLevel]):
     """One row per Rift level, keyed by the level from 1, to the level whose task cannot be done."""
 
-    sections = ("RiftStuff", FACTS)
+    sections = ("RiftStuff",)
     category = "Worlds/4"
 
     def build(self) -> None:
-        rules = game_rules(self, RULES)
+        rules = self.rules(RIFT_RULES)
         if rules is None:
             return
         lists: Any = self.section("RiftStuff")
@@ -65,14 +67,14 @@ class RiftLevelRepo(Repository[RiftLevel]):
 class RiftBonusDetailRepo(Repository[RiftBonusDetail]):
     """One row per Rift bonus, keyed by its name, in the game's order."""
 
-    sections = ("RiftStuff", FACTS)
+    sections = ("RiftStuff",)
     category = "Worlds/4"
 
     bonuses: RiftBonusRepo
 
     def build(self) -> None:
-        rules = game_rules(self, RULES)
-        screen = code_fact(self, SCREEN)
+        rules = self.rules(RIFT_RULES)
+        screen = self.fact(RIFT_SCREEN)
         if rules is None or screen is None:
             return
         for bonus in self.bonuses.as_list:
@@ -91,4 +93,4 @@ class RiftBonusDetailRepo(Repository[RiftBonusDetail]):
                 continue
             self.add(str(bonus.name), RiftBonusDetail(
                 index=index, name=str(bonus.name), opens_at=opens + 1,
-                description=screen["descriptions"].get(str(index))))
+                description=screen.descriptions.get(str(index))))

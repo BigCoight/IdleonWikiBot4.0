@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.facts.rules import RuleRefused
+from idleonwikibot.facts.world7.royal_guardian_rules import ROYAL_GUARDIAN_RULES
 from idleonwikibot.models.world7.royal_outpost import RoyalOutpost
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS
-from idleonwikibot.repos.code_rules import RuleRefused, game_rules
 from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
 from idleonwikibot.repos.overrides import maps_per_world
@@ -35,14 +35,14 @@ class RoyalOutpostRepo(Repository[RoyalOutpost]):
     one on no shelf at none, since nothing can buy it.
     """
 
-    sections = (DETAILS, KILLS_SET, SCREENS, FACTS)
+    sections = (DETAILS, KILLS_SET, SCREENS)
     category = "Worlds/7"
 
     maps: MapRepo
     armory: ArmoryUpgradeRepo
 
     def build(self) -> None:
-        rules = game_rules(self, RULES)
+        rules = self.rules(ROYAL_GUARDIAN_RULES)
         if rules is None:
             return
         try:

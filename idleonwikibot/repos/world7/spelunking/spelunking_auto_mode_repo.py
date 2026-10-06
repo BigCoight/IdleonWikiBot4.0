@@ -2,14 +2,15 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.facts.world7.spelunking.spelunking_auto_mode import (
+    SPELUNKING_AUTO_MODE,
+    Elixir,
+)
 from idleonwikibot.models.world7.spelunking.auto_mode import (
     SpelunkingAutoElixir,
     SpelunkingAutoMode,
 )
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
 from idleonwikibot.repos.world7.spelunking.spelunking_elixir_repo import (
     SpelunkingElixirRepo,
@@ -37,8 +38,6 @@ class SpelunkingAutoModeRepo(Repository[SpelunkingAutoMode]):
 
     A build extracted before the fact existed holds nothing here.
     """
-
-    sections = (FACTS,)
     category = "Worlds/7"
 
     upgrades: SpelunkingUpgradeRepo
@@ -46,28 +45,29 @@ class SpelunkingAutoModeRepo(Repository[SpelunkingAutoMode]):
     potions: SpelunkingElixirRepo
 
     def build(self) -> None:
-        found = code_fact(self, FACT)
+        found = self.fact(SPELUNKING_AUTO_MODE)
         if found is None:
             return
         upgrades = self.upgrades.as_list
-        if found["shop_upgrade"] >= len(upgrades):
-            self.version.problem(f"{FACT}: the shop has no upgrade {found['shop_upgrade']}")
+        if found.shop_upgrade >= len(upgrades):
+            self.version.problem(f"{FACT}: the shop has no upgrade {found.shop_upgrade}")
             return
-        gems = [one for one in self.gems.as_list if one.purchase_index == found["gem_item"]]
+        gems = [one for one in self.gems.as_list if one.purchase_index == found.gem_item]
         if len(gems) != 1:
-            self.version.problem(f"{FACT}: {len(gems)} gem purchases count at {found['gem_item']}, not one")
+            self.version.problem(f"{FACT}: {len(gems)} gem purchases count at {found.gem_item}, not one")
             return
+        held = found.model_dump(exclude_unset=True)
         fields = {
-            name: found[name]
+            name: held[name]
             for name in SpelunkingAutoMode.model_fields
-            if name not in ("shop_upgrade", "gem_purchase", "max_tier", "elixirs") and name in found
+            if name not in ("shop_upgrade", "gem_purchase", "max_tier", "elixirs") and name in held
         }
         try:
             row = SpelunkingAutoMode(
-                shop_upgrade=str(upgrades[found["shop_upgrade"]].name),
+                shop_upgrade=str(upgrades[found.shop_upgrade].name),
                 gem_purchase=str(gems[0].shop_name),
                 max_tier=gems[0].max_purchases,
-                elixirs=[self._elixir(rule) for rule in found["elixirs"]],
+                elixirs=[self._elixir(rule) for rule in found.elixirs],
                 **fields,
             )
         except (ValueError, KeyError) as error:
@@ -75,27 +75,27 @@ class SpelunkingAutoModeRepo(Repository[SpelunkingAutoMode]):
             return
         self.add(ONLY, row)
 
-    def _elixir(self, rule: dict[str, Any]) -> SpelunkingAutoElixir:
+    def _elixir(self, rule: Elixir) -> SpelunkingAutoElixir:
         """One rule, its elixirs numbered from 1 and its decay resolved.
 
         Raises:
             KeyError: If the rule names an elixir the elixir list does not hold.
         """
-        position = rule["elixir"] + 1
-        if rule.get("effect", rule["elixir"]) != rule["elixir"]:
-            raise KeyError(f"elixir {position} waits on elixir {rule['effect'] + 1}'s effect, not its own")
+        position = rule.elixir + 1
+        if rule.effect is not None and rule.effect != rule.elixir:
+            raise KeyError(f"elixir {position} waits on elixir {rule.effect + 1}'s effect, not its own")
         decay = None
-        if "decay_quantity" in rule:
-            decay = self.potions.require(str(rule["decay_quantity"] + 1)).quantity
-        not_while = rule.get("not_while_effect")
-        return SpelunkingAutoElixir(
-            elixir=self.potions.require(str(position)).position,
-            when=rule["when"],
-            source=rule.get("source"),
-            not_while=None if not_while is None else not_while + 1,
-            fraction=rule.get("fraction"),
-            chance=rule.get("chance"),
-            cells=rule.get("cells"),
-            decay_base=rule.get("decay_base"),
-            decay_percent=decay,
-        )
+        if rule.decay_quantity is not None:
+            decay = self.potions.require(str(rule.decay_quantity + 1)).quantity
+        not_while = rule.not_while_effect
+        return SpelunkingAutoElixir.model_validate({
+            "elixir": self.potions.require(str(position)).position,
+            "when": rule.when,
+            "source": rule.source,
+            "not_while": None if not_while is None else not_while + 1,
+            "fraction": rule.fraction,
+            "chance": rule.chance,
+            "cells": rule.cells,
+            "decay_base": rule.decay_base,
+            "decay_percent": decay,
+        })

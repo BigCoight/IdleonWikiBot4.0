@@ -24,7 +24,8 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import literal, matches, text_of, unwrapped
 from idleonwikibot.core.extract.evaluate import parse_number
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record, walk
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record, walk
+from idleonwikibot.models.base import Model
 
 METHOD = "_customEvent_AlchShopPurchase"
 SELECTOR = "this._TRIGGERtext"
@@ -141,9 +142,31 @@ def read_shop_rewards(root: Node, source: bytes) -> Record:
     return {"purchases": rewards}
 
 
+class Step(Model):
+    """One ``Step`` entry."""
+
+    below: float | None
+    items: list[str]
+
+
+class Purchase(Model):
+    """One ``Purchase`` entry."""
+
+    steps: list[Step] | None = None
+    item: str | None = None
+    quantity: float | None = None
+
+
+class AlchemyShopRewardsRecord(Model):
+    """The ``alchemy_shop_rewards`` record."""
+
+    purchases: dict[str, Purchase]
+
+
 ALCHEMY_SHOP_REWARDS = Fact(
     name="alchemy_shop_rewards",
-    block=None,
+    at=WHOLE_FILE,
     about="what each Liquid Shop purchase gives, and the odds of a random one",
     read=read_shop_rewards,
+    gives=AlchemyShopRewardsRecord,
 )

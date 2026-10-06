@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.rules import RuleRefused
+from idleonwikibot.facts.world7.table_rules import COOKING_RULES
 from idleonwikibot.models.world4.cooking_kitchen import CookingKitchen
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS
-from idleonwikibot.repos.code_rules import RuleRefused, game_rules
 
 FACT, COST, SPICE = "cooking_rules", "CookingNewKitchenCoinCost", "CookingUpgSpiceCostType"
 
@@ -25,12 +25,10 @@ class CookingKitchenRepo(Repository[CookingKitchen]):
     for 0 is the fallback arm it gives every kitchen it does not name, which
     is not that kitchen's price.
     """
-
-    sections = (FACTS,)
     category = "Worlds/4"
 
     def build(self) -> None:
-        rules = game_rules(self, FACT)
+        rules = self.rules(COOKING_RULES)
         if rules is None:
             return
         for kitchen in KITCHENS:

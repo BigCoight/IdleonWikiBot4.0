@@ -14,7 +14,8 @@ import re
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: The seashell's rank as the screen reads it.
 RANK = r'\w+\.asNumber\(\w+\.engine\.getGameAttribute\("GamingSprout"\)\[28\]\[2\]\)'
@@ -39,9 +40,18 @@ def read_seashell_pictures(root: Node, source: bytes) -> Record:
     return {"cap": cap, "singles": singles, "every": every}
 
 
+class SeashellPicturesRecord(Model):
+    """The ``seashell_pictures`` record."""
+
+    cap: int
+    singles: int
+    every: int
+
+
 SEASHELL_PICTURES = Fact(
     name="seashell_pictures",
-    block=None,
+    at=WHOLE_FILE,
     about="which picture the Elegant Seashell is drawn with at each rank",
     read=read_seashell_pictures,
+    gives=SeashellPicturesRecord,
 )

@@ -22,7 +22,8 @@ from tree_sitter import Node
 from idleonwikibot.core.extract.code_literals import branch_value, literal, text_of
 from idleonwikibot.core.extract.errors import UnknownIdentifier, UnsupportedConstruct
 from idleonwikibot.core.extract.evaluate import Evaluator
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: The dispatch function, its price branch, and the branch counting the places.
 BLOCK, PRICE, PLACES = "Ninja", "EmporiumCost", "AvailableEmporiumPurchases"
@@ -86,9 +87,16 @@ def _number(value: Any) -> float:
     return float(value)
 
 
+class JadeEmporiumPricesRecord(Model):
+    """The ``jade_emporium_prices`` record."""
+
+    prices: list[float]
+
+
 JADE_EMPORIUM_PRICES = Fact(
     name="jade_emporium_prices",
-    block=BLOCK,
+    at=Block(BLOCK),
     about="the Jade Coins each place in the Jade Emporium costs",
     read=read_emporium_prices,
+    gives=JadeEmporiumPricesRecord,
 )

@@ -6,10 +6,11 @@ import math
 from typing import Any
 
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
+from idleonwikibot.facts.world7.spelunking.lore_page_read import LORE_PAGE_READ
+from idleonwikibot.facts.world7.table_rules import STACK_CAP
 from idleonwikibot.models.world7.spelunking.page_read import PageReadLevels
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
-from idleonwikibot.repos.code_rules import game_rules, least_whole
+from idleonwikibot.repos.code_rules import least_whole
 
 READ_FACT, CAP_FACT, CAP = "lore_page_read", "stack_cap", "HardCappy"
 
@@ -30,24 +31,22 @@ class SpelunkingPageReadRepo(Repository[PageReadLevels]):
     ``refused_below``, rounded up) to the game's stack cap
     (``MaxCapacity("HardCappy")``); the chapter bonus to the levels is 0.
     """
-
-    sections = (FACTS,)
     category = "Worlds/7"
 
     def build(self) -> None:
-        read = code_fact(self, READ_FACT)
-        caps = game_rules(self, CAP_FACT)
+        read = self.fact(LORE_PAGE_READ)
+        caps = self.rules(STACK_CAP)
         if read is None or caps is None:
             return
-        rule = read["levels_gained"]
+        rule = read.levels_gained
 
         def levels(stack: int, draw: float) -> float:
             bindings = {**LOGS, "Spelunk(...)": lambda *_: 0, "random.randomFloat()": draw}
-            return float(run_rule(rule["expression"], tuple(rule["inputs"]), (stack, 0), bindings, ()))
+            return float(run_rule(rule.expression, tuple(rule.inputs), (stack, 0), bindings, ()))
 
         try:
             cap = int(caps[CAP].run())
-            least = math.ceil(float(read["refused_below"]))
+            least = math.ceil(float(read.refused_below))
             most = int(levels(cap, MOST_DRAW))
             for count in range(1, most + 1):
 

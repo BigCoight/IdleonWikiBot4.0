@@ -16,7 +16,8 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 N = r"(\d*\.?\d+)"
 CELL = r"\(CL\.GamingPalette\[0\|t\]\[(\d+)\]\)"
@@ -47,9 +48,21 @@ def read_palette_rules(root: Node, source: bytes) -> Record:
             "scale_less": float(less), "scale_least": float(least), "unlock_column": int(unlock)}
 
 
+class PaletteRulesRecord(Model):
+    """The ``palette_rules`` record."""
+
+    decay_half: float
+    base_column: int
+    scale_column: int
+    scale_less: float
+    scale_least: float
+    unlock_column: int
+
+
 PALETTE_RULES = Fact(
     name="palette_rules",
-    block=None,
+    at=WHOLE_FILE,
     about="how a Palette colour's bonus and chances follow its level",
     read=read_palette_rules,
+    gives=PaletteRulesRecord,
 )

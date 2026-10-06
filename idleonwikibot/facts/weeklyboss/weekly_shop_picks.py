@@ -16,10 +16,12 @@ from __future__ import annotations
 
 import re
 
+from pydantic import Field
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import matches, text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: The shop's list, whose screen holds the picks.
 SHOP = "WeeklySHOP"
@@ -77,9 +79,26 @@ def read_weekly_shop_picks(root: Node, source: bytes) -> Record:
     return {"seed": float(seeds[0]), "default": int(defaults[0]), "ladder": ladder, "picks": picks}
 
 
+class Ladder(Model):
+    """One ``Ladder`` entry."""
+
+    map_: int = Field(alias='map')
+    level: int
+
+
+class WeeklyShopPicksRecord(Model):
+    """The ``weekly_shop_picks`` record."""
+
+    seed: float
+    default: int
+    ladder: list[Ladder]
+    picks: dict[str, str]
+
+
 WEEKLY_SHOP_PICKS = Fact(
     name="weekly_shop_picks",
-    block=None,
+    at=WHOLE_FILE,
     about="which Gold Food and Statue the Weekly Battles shop sells, by the account's progress",
     read=read_weekly_shop_picks,
+    gives=WeeklyShopPicksRecord,
 )

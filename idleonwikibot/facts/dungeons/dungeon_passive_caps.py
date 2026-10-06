@@ -11,10 +11,11 @@ from __future__ import annotations
 
 import re
 
+from pydantic import RootModel
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 
 #: Which row of ``DungUpg`` holds each source's passive levels.
 ROWS = {"Dungeon": 1, "Flurbo": 5}
@@ -46,9 +47,14 @@ def read_caps_in(text: str) -> Record:
     return out
 
 
+class DungeonPassiveCapsRecord(RootModel[dict[str, int]]):
+    """The ``dungeon_passive_caps`` record: each passive set's most levels, by source."""
+
+
 DUNGEON_PASSIVE_CAPS = Fact(
     name="dungeon_passive_caps",
-    block=None,
+    at=WHOLE_FILE,
     about="the most level a Dungeon and a Flurbo passive can be bought to",
     read=read_dungeon_passive_caps,
+    gives=DungeonPassiveCapsRecord,
 )

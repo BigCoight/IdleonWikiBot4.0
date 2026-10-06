@@ -30,7 +30,8 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 N = r"(\d+(?:\.\d+)?)"
 
@@ -95,9 +96,29 @@ def read_recipe_rules(root: Node, source: bytes) -> Record:
     }
 
 
+class RecipeRulesRecord(Model):
+    """The ``recipe_rules`` record."""
+
+    singles: int
+    odds: int
+    first_below: int
+    first_most: int
+    second_below: int
+    second_most: int
+    second_less: int
+    third_less: int
+    window: int
+    last_meal: int
+    fire_times: float
+    fire_cap: int
+    fire_column: int
+    fire_growth: float
+
+
 RECIPE_RULES = Fact(
     name="recipe_rules",
-    block=None,
+    at=WHOLE_FILE,
     about="which meals a Cooking table's spices can unlock, their fire and odds",
     read=read_recipe_rules,
+    gives=RecipeRulesRecord,
 )

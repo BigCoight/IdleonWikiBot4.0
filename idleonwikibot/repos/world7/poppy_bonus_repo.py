@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world7.orion_poppy_bonuses import ORION_POPPY_BONUSES
 from idleonwikibot.models.world7.poppy_bonus import PoppyBonus
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import code_fact
 from idleonwikibot.repos.world7.orion_bonus_repo import PANEL
 
 #: The `Owlz` rows holding Poppy's bonuses. The panel draws rows 9 to 16: row 9
@@ -25,11 +25,12 @@ class PoppyBonusRepo(Repository[PoppyBonus]):
 
     sections = ("Owlz",)
     category = "Worlds/7"
+    facts_optional = True
 
     def build(self) -> None:
         rows = self.section()
-        found = code_fact(self, AMOUNTS)
-        amounts = list((found or {}).get("poppy", {}).get("bases") or [])
+        found = self.fact(ORION_POPPY_BONUSES)
+        amounts = list(found.poppy.bases) if found is not None else []
         for index, row_at in enumerate(POPPY_BONUS_ROWS):
             try:
                 bonus = PoppyBonus(

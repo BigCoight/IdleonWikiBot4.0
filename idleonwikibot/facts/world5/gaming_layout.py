@@ -17,10 +17,12 @@ from __future__ import annotations
 
 import re
 
+from pydantic import Field
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 N = r"(-?\d*\.?\d+)"
 
@@ -57,9 +59,32 @@ def _superbits(text: str) -> tuple[str, str]:
     return page, columns
 
 
+class GamingLayoutPalette(Model):
+    """One ``palette`` entry."""
+
+    per_row: float
+    shift: float
+    step: float
+
+
+class GamingLayoutSuperbits(Model):
+    """One ``superbits`` entry."""
+
+    page: int
+    columns_: int = Field(alias="columns")
+
+
+class GamingLayoutRecord(Model):
+    """The ``gaming_layout`` record."""
+
+    palette: GamingLayoutPalette
+    superbits: GamingLayoutSuperbits
+
+
 GAMING_LAYOUT = Fact(
     name="gaming_layout",
-    block=None,
+    at=WHOLE_FILE,
     about="where Gaming's Palette colours and Superbits sit on their screens",
     read=read_gaming_layout,
+    gives=GamingLayoutRecord,
 )

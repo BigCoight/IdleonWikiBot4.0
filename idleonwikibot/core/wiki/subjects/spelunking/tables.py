@@ -11,7 +11,7 @@ from idleonwikibot.core.wiki.subjects.shared import (
     scaling,
     whole,
 )
-from idleonwikibot.repos.code_facts import code_fact
+from idleonwikibot.facts.world7.spelunking.lore_page_read import LORE_PAGE_READ
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.world7.spelunking.spelunking_amber_repo import (
     SpelunkingAmberRepo,
@@ -111,8 +111,8 @@ def spelunking_page_read_rows(source: Source) -> dict[str, Any] | None:
     ]
     if not rows:
         return None
-    read = code_fact(source.repo(SpelunkingPageReadRepo), "lore_page_read")
-    found = CHAPTER_BONUS.search(str((read or {}).get("levels_gained", {}).get("expression", "")))
+    read = source.repo(SpelunkingPageReadRepo).fact(LORE_PAGE_READ)
+    found = CHAPTER_BONUS.search(read.levels_gained.expression if read is not None else "")
     boosted = None
     if found:
         chapters = source.repo(SpelunkingChapterRepo).as_list

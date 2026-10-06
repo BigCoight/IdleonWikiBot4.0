@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.facts.rules import RuleRefused
+from idleonwikibot.facts.world7.table_rules import SUSHI_RULES
 from idleonwikibot.models.world7.sushi_knowledge_bonus import SushiKnowledgeBonus
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS
-from idleonwikibot.repos.code_rules import RuleRefused, game_rules
 from idleonwikibot.repos.world7.sushi_repo import CATEGORY, SushiRepo
 
 FACT, RULE = "sushi_rules", "KnowledgeBonusSpecific"
@@ -29,13 +29,13 @@ class SushiKnowledgeBonusRepo(Repository[SushiKnowledgeBonus]):
     category 0 here as in the game.
     """
 
-    sections = (FACTS, SECTION)
+    sections = (SECTION,)
     category = "Worlds/7"
 
     sushi: SushiRepo
 
     def build(self) -> None:
-        rules = game_rules(self, FACT)
+        rules = self.rules(SUSHI_RULES)
         if rules is None:
             return
         research = _padded(self.section(SECTION), len(self.sushi.as_list))

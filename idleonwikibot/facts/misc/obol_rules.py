@@ -18,8 +18,9 @@ from __future__ import annotations
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import matches, text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.rule_expressions import branch_rule
+from idleonwikibot.facts.rules import Rules
 from idleonwikibot.facts.world7.table_rules import (
     function_body,
     function_rule,
@@ -77,7 +78,8 @@ def _bounds(root: Node, source: bytes, pattern: str) -> tuple[str, str]:
 
 OBOL_RULES = Fact(
     name="obol_rules",
-    block=None,
+    at=WHOLE_FILE,
     about="the chances and costs of combining obols, and the fragments one breaks into",
     read=read_obol_rules,
+    gives=Rules,
 )

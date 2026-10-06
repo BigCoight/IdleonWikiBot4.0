@@ -2,12 +2,10 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
+from idleonwikibot.facts.misc.darts_rules import DARTS_RULES, Shown, Wind
 from idleonwikibot.models.misc.darts_wind import DartsWind
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 
 #: The code fact holding the minigame's rules.
 FACT = "darts_rules"
@@ -30,28 +28,26 @@ class DartsWindRepo(Repository[DartsWind]):
     the two draws agree and lies between those lengths otherwise. The direction
     is ``randomInt(low, high)``, both bounds inclusive.
     """
-
-    sections = (FACTS,)
     category = "Misc"
 
     def build(self) -> None:
-        found = code_fact(self, FACT)
+        found = self.fact(DARTS_RULES)
         if found is None:
             return
-        wind, shown, hits_term = found["wind"], found["shown"], str(found["hits"])
-        every = int(wind["every"])
+        wind, shown, hits_term = found.wind, found.shown, str(found.hits)
+        every = int(wind.every)
         for hits in range(every, HITS_RUN + 1, every):
             try:
-                low = run_rule(str(wind["direction_low"]), bindings={hits_term: hits})
-                high = run_rule(str(wind["direction_high"]), bindings={hits_term: hits})
+                low = run_rule(str(wind.direction_low), bindings={hits_term: hits})
+                high = run_rule(str(wind.direction_high), bindings={hits_term: hits})
                 speeds = [
-                    _speed(wind, shown, hits_term, hits, float(low), float(wind[bound]))
-                    for bound in ("factor_low", "factor_high")
+                    _speed(wind, shown, hits_term, hits, float(low), float(bound))
+                    for bound in (wind.factor_low, wind.factor_high)
                 ]
                 row = DartsWind(
                     hits=hits,
                     every=every,
-                    new_wind_chance=wind["new_wind_chance"],
+                    new_wind_chance=wind.new_wind_chance,
                     speed_low=min(speeds),
                     speed_high=max(speeds),
                     direction_low=low,
@@ -63,10 +59,10 @@ class DartsWindRepo(Repository[DartsWind]):
             self.add(str(hits), row)
 
 
-def _speed(wind: dict[str, Any], shown: dict[str, Any], hits_term: str, hits: int, direction: float,
+def _speed(wind: Wind, shown: Shown, hits_term: str, hits: int, direction: float,
            factor: float) -> int:
     """The speed shown for a wind of ``direction`` whose two draws both come up ``factor``."""
-    bindings = {hits_term: hits, DIRECTION: direction, str(wind["factor_term"]): factor}
-    x = run_rule(str(wind["x"]), bindings=bindings)
-    y = run_rule(str(wind["y"]), bindings=bindings)
-    return int(run_rule(str(shown["expression"]), bindings={WIND_X: x, WIND_Y: y}))
+    bindings = {hits_term: hits, DIRECTION: direction, str(wind.factor_term): factor}
+    x = run_rule(str(wind.x), bindings=bindings)
+    y = run_rule(str(wind.y), bindings=bindings)
+    return int(run_rule(str(shown.expression), bindings={WIND_X: x, WIND_Y: y}))

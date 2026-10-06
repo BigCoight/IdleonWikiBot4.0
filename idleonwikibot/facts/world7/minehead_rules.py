@@ -13,7 +13,8 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 NUMBER = r"(\d+(?:\.\d+)?)"
 
@@ -35,9 +36,19 @@ def read_minehead_rules(root: Node, source: bytes) -> Record:
     return {"base": base, "step": step, "every": every, "every_2": every_2}
 
 
+class MineheadRulesRecord(Model):
+    """The ``minehead_rules`` record."""
+
+    base: float
+    step: float
+    every: float
+    every_2: float
+
+
 MINEHEAD_RULES = Fact(
     name="minehead_rules",
-    block=None,
+    at=WHOLE_FILE,
     about="the Research level each Minehead upgrade needs",
     read=read_minehead_rules,
+    gives=MineheadRulesRecord,
 )

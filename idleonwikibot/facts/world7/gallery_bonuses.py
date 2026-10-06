@@ -19,8 +19,9 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import literal, matches, text_of, unwrapped
 from idleonwikibot.core.extract.evaluate import parse_number
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.rule_expressions import branch_node
+from idleonwikibot.models.base import Model
 
 #: What a podium level's test calls.
 PODIUM = "PodiumsOwned_Lv"
@@ -127,9 +128,27 @@ def _assigned(node: Node, source: bytes) -> float:
     return float(parse_number(text_of(right, source)))
 
 
+class Podium(Model):
+    """One ``Podium`` entry."""
+
+    level: int
+    multiplier: float
+
+
+class GalleryBonusesRecord(Model):
+    """The ``gallery_bonuses`` record."""
+
+    default: float
+    first_podium_slot: int
+    podiums: list[Podium]
+    otherwise: float
+    nametags: list[float]
+
+
 GALLERY_BONUSES = Fact(
     name="gallery_bonuses",
-    block="Gallery",
+    at=Block("Gallery"),
     about="the Gallery's slot grades by podium, and its nametag multipliers by count",
     read=read_gallery_bonuses,
+    gives=GalleryBonusesRecord,
 )

@@ -42,7 +42,14 @@ from typing import Any
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    OneRow,
+    Record,
+)
+from idleonwikibot.models.enemy.boss_rules import BossRules
 
 NUMBER = r"(-?\d+(?:\.\d+)?(?:e-?\d+)?|\.\d+)"
 GET = r'a\.engine\.getGameAttribute\("(?:{})"\)'
@@ -261,7 +268,9 @@ def read_boss_rules(root: Node, source: bytes) -> Record:
 
 BOSS_RULES = Fact(
     name="boss_rules",
-    block=None,
+    at=WHOLE_FILE,
     about="boss fight health, difficulties, damage rows and hits, the drops each kill rolls and splices, and world-boss spawns",
     read=read_boss_rules,
+    gives=BossRules,
+    publish=OneRow("bosses", category="Enemies"),
 )

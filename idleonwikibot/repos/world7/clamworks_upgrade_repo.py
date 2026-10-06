@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world7.clamworks_names import CLAMWORKS_NAMES
 from idleonwikibot.models.world7.clamworks_upgrade import ClamworksUpgrade
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 
 #: The entries of `Spelunky` holding the upgrades, in step. The game's own
 #: logic annotates the second `ClamBonuses` and the third `Clam_Cost`.
@@ -20,7 +20,7 @@ class ClamworksUpgradeRepo(Repository[ClamworksUpgrade]):
     A build whose names fact is missing still has its upgrades, unnamed.
     """
 
-    sections = ("Spelunky", FACTS)
+    sections = ("Spelunky",)
     category = "Worlds/7"
 
     def build(self) -> None:
@@ -45,8 +45,8 @@ class ClamworksUpgradeRepo(Repository[ClamworksUpgrade]):
                 f"first {reach} are read together"
             )
 
-        fact = code_fact(self, NAMES)
-        names = list(fact["names"]) if fact else []
+        fact = self.fact(CLAMWORKS_NAMES)
+        names = list(fact.names) if fact else []
         for index in range(reach):
             try:
                 upgrade = ClamworksUpgrade(

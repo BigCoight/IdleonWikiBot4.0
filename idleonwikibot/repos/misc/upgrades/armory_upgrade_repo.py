@@ -4,11 +4,10 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.facts.world7.armory_fills import ARMORY_FILLS
 from idleonwikibot.models.common.level_curve import LevelCurve
 from idleonwikibot.models.misc.tiered_upgrade import ArmoryUpgrade, TieredUpgrade
 from idleonwikibot.repos.misc.upgrades.base import TieredUpgradeRepo
-from idleonwikibot.repos.world7.armory_fills_repo import ONLY as FILLS
-from idleonwikibot.repos.world7.armory_fills_repo import ArmoryFillsRepo
 
 #: The entry of `Research` holding the order the Armory's shelves draw
 #: upgrades in. The developer's notes: `/43 - Royal Armory order of upgrades/`.
@@ -29,8 +28,6 @@ class ArmoryUpgradeRepo(TieredUpgradeRepo):
     category = "Worlds/7"
     row_model: type[TieredUpgrade] = ArmoryUpgrade
 
-    fills: ArmoryFillsRepo
-
     def build(self) -> None:
         self._shelves = self._read_shelves()
         super().build()
@@ -39,7 +36,7 @@ class ArmoryUpgradeRepo(TieredUpgradeRepo):
     def _dollar_curves(self) -> None:
         """Each row's ``$`` where the Armory screen fills it from the row's own
         level, from the constants the screen's code holds (`ArmoryFills`)."""
-        fills = self.fills.by_key.get(FILLS)
+        fills = self.fact(ARMORY_FILLS)
         if fills is None:
             return
         rows = self.as_list

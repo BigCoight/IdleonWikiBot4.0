@@ -20,8 +20,9 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.screen_fills import DOLLAR, END, argument, bracket_end
+from idleonwikibot.models.base import Model
 
 #: The place on the page, as the drawing code computes the row it shows.
 PLACE = r"Math\.round\(\w+\.asNumber\(this\._GenINFO\[23\]\)\+\w+\)"
@@ -61,9 +62,16 @@ def read_minehead_upgrade_fills(root: Node, source: bytes) -> Record:
     return _read(text_of(root, source))
 
 
+class MineheadUpgradeFillsRecord(Model):
+    """The ``minehead_upgrade_fills`` record."""
+
+    dollar: dict[str, str]
+
+
 MINEHEAD_UPGRADE_FILLS = Fact(
     name="minehead_upgrade_fills",
-    block=None,
+    at=WHOLE_FILE,
     about="what Mr Minehead's upgrades screen fills each upgrade's $ with",
     read=read_minehead_upgrade_fills,
+    gives=MineheadUpgradeFillsRecord,
 )

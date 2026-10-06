@@ -1,17 +1,17 @@
 """``Module:WindWalker/data.json``: the Wind Walker's abominations and Compass upgrades.
 
 - **Abominations** (`CompassTitanRepo`, `CompassUpgradeRepo`, `MapNameRepo`,
-  `ItemRepo`, `WindwalkerRulesRepo`): each abomination in the game's order, its
+  `ItemRepo`, `WindwalkerRulesFacts`): each abomination in the game's order, its
   map, HP and weakness (the game's rules), and the bonus its Abomination Slayer
   upgrade gives, with the dust that upgrade is bought with.
 - **Compass** (`CompassUpgradeRepo`, `RandoListRepo`, `ItemRepo`,
-  `WindwalkerRulesRepo`): each upgrade with its group, in the group's order (the
+  `WindwalkerRulesFacts`): each upgrade with its group, in the group's order (the
   game's `RANDOlist` lists), its dust, the cost of its first level at the least
   dust price (spread by the list its own column 10 names, as the game prices
   it), its growth, its most levels and every level's cost summed
   (``costToMax``, none where the most is unbounded). The Abomination Slayer
   upgrades past the abominations the game has are left out.
-- **Drops** (`EnemyRepo`, `ItemRepo`, `TempestDropsRepo`, `WindwalkerRulesRepo`):
+- **Drops** (`EnemyRepo`, `ItemRepo`, `TempestDropsFacts`, `WindwalkerRulesFacts`):
   each fighting monster on a world's map, by world, with its map, HP and the
   accuracy it needs (5% and 100% to hit), and what it drops in Tempest Form by
   its coins (the game's rules): its dust and base quantity, weapon, ring and
@@ -33,6 +33,8 @@ from idleonwikibot.core.wiki.subjects.shared import (
     DataPage,
     fitted_curve,
 )
+from idleonwikibot.facts.misc.tempest_drops import TEMPEST_DROPS
+from idleonwikibot.facts.misc.windwalker_rules import WINDWALKER_RULES
 from idleonwikibot.models.misc.compass_upgrade_fill import CompassUpgradeFill
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
@@ -42,8 +44,7 @@ from idleonwikibot.repos.misc.compass_upgrade_fill_repo import CompassUpgradeFil
 from idleonwikibot.repos.misc.compass_upgrade_repo import GROUPS, CompassUpgradeRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
-from idleonwikibot.repos.misc.tempest_drops_repo import TempestDropsRepo
-from idleonwikibot.repos.misc.windwalker_rules_repo import WindwalkerRulesRepo
+from idleonwikibot.repos.published import published
 
 #: The group of the Abomination Slayer upgrades: its nth is abomination n's.
 SLAYERS = "Abomination"
@@ -66,7 +67,7 @@ def dust_name(items: ItemRepo, kind: int) -> str:
 
 def windwalker_data(source: Source, version: str) -> DataPage:
     """The abominations and the Compass."""
-    rules = source.repo(WindwalkerRulesRepo).get("windwalker")
+    rules = source.repo(published(WINDWALKER_RULES)).row()
     items = source.repo(ItemRepo)
     maps = source.repo(MapNameRepo).as_list
     titans = source.repo(CompassTitanRepo).as_list
@@ -190,7 +191,7 @@ def _item(items: ItemRepo, key: str) -> dict[str, str]:
 
 def _drops(source: Source, rules: Any, items: ItemRepo) -> dict[str, Any] | None:
     """Each fighting monster's Tempest drops, by world, in the game's order."""
-    tempest = source.repo(TempestDropsRepo).get("tempest")
+    tempest = source.repo(published(TEMPEST_DROPS)).row()
     if tempest is None or rules is None:
         return None
     worlds: dict[str, list[dict[str, Any]]] = {}

@@ -16,9 +16,11 @@ from __future__ import annotations
 
 import re
 
+from pydantic import Field
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.facts.rules import Rules
 from idleonwikibot.facts.world7.table_rules import function_body, sub_expression
 
 LIST = re.compile(r'\.NinjaInfo\[(\d+)\]\.length/(\d+)\)')
@@ -58,9 +60,18 @@ def read_beanstalk_bonus(root: Node, source: bytes) -> Record:
     }
 
 
+class BeanstalkBonusRulesRecord(Rules):
+    """The ``beanstalk_bonus`` record: its rules, and what it holds beside them."""
+
+    list_: int = Field(alias='list')
+    stride: int
+    offset: int
+
+
 BEANSTALK_BONUS = Fact(
     name="beanstalk_bonus",
-    block=None,
+    at=WHOLE_FILE,
     about="the golden foods the Beanstalk takes and what a stack of one adds",
     read=read_beanstalk_bonus,
+    gives=BeanstalkBonusRulesRecord,
 )

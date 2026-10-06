@@ -45,7 +45,14 @@ from idleonwikibot.core.extract.code_literals import (
     unwrapped,
 )
 from idleonwikibot.core.extract.evaluate import parse_number
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    OneRow,
+    Record,
+)
+from idleonwikibot.models.world2.alchemy_rules import AlchemyLevelUpGift
 
 #: The first band's item, which anchors the chain.
 FIRST = "EquipmentHats21"
@@ -205,7 +212,9 @@ def read_level_up_gift(root: Node, source: bytes) -> Record:
 
 LEVEL_UP_GIFT = Fact(
     name="level_up_gift",
-    block=None,
+    at=WHOLE_FILE,
     about="what the Level Up Gift bubble drops, on which roll and under which conditions",
     read=read_level_up_gift,
+    gives=AlchemyLevelUpGift,
+    publish=OneRow("alchemy", category="Worlds/2"),
 )

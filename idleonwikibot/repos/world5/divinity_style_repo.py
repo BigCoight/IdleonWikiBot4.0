@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.rules import RuleRefused
+from idleonwikibot.facts.world7.table_rules import DIVINITY_RULES
 from idleonwikibot.models.world5.divinity_style import DivinityStyle
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS
-from idleonwikibot.repos.code_rules import RuleRefused, game_rules
 
 RULES, LEVEL = "divinity_rules", "StyleLvReq"
 
@@ -13,11 +13,11 @@ RULES, LEVEL = "divinity_rules", "StyleLvReq"
 class DivinityStyleRepo(Repository[DivinityStyle]):
     """One row per meditation style, in the game's order, with the level each opens at."""
 
-    sections = ("DivStyle", FACTS)
+    sections = ("DivStyle",)
     category = "Worlds/5"
 
     def build(self) -> None:
-        rules = game_rules(self, RULES)
+        rules = self.rules(DIVINITY_RULES)
         for index, raw in enumerate(self.section("DivStyle")):
             try:
                 row = DivinityStyle.from_row(raw)

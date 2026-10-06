@@ -36,7 +36,8 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, OneRow, Record
+from idleonwikibot.models.world7.jelly_rules import JellyRules
 
 NUMBER = r"(\d+(?:\.\d+)?(?:e\d+)?|\.\d+)"
 QTY = r'q\._customBlock_JellyOperation\("UpgradeQTY",(\d+),0\)'
@@ -178,7 +179,9 @@ def read_jelly_rules(root: Node, source: bytes) -> Record:
 
 JELLY_RULES = Fact(
     name="jelly_rules",
-    block="JellyOperation",
+    at=Block("JellyOperation"),
     about="the Jelly Operator's upgrade costs, obstructions, cell stats and level scaling",
     read=read_jelly_rules,
+    gives=JellyRules,
+    publish=OneRow("jelly", category="Worlds/7"),
 )

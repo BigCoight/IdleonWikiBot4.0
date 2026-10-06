@@ -5,10 +5,10 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from idleonwikibot.facts.misc.item_uses import ITEM_USES
+from idleonwikibot.facts.roll_leaf import ItemFamily, RolledNumber, outcome_fields
 from idleonwikibot.models.misc.item_use_outcome import ItemUseOutcome
-from idleonwikibot.models.misc.roll_outcome import outcome_fields
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 
 #: The record the facts pass writes the uses under.
@@ -26,38 +26,38 @@ class ItemUseOutcomeRepo(Repository[ItemUseOutcome]):
     entry's items as its pool: `GemP19` gives one of `RANDOlist[77]`'s boss
     obols.
     """
-
-    sections = (FACTS,)
     category = "Events"
+    #: It reaches other repositories through the loader.
+    source = "derived"
 
     def build(self) -> None:
-        found = code_fact(self, FACT)
+        found = self.fact(ITEM_USES)
         if found is None:
             return
-        for use in found["items"]:
-            for index, leaf in enumerate(use["outcomes"]):
+        for use in found.items:
+            for index, leaf in enumerate(use.outcomes):
                 try:
                     outcome = ItemUseOutcome.model_validate(
                         {
                             "index": index,
-                            "used": use["item"],
-                            "account_slot": leaf.get("slot"),
-                            **_times(leaf.get("times")),
+                            "used": use.item,
+                            "account_slot": leaf.slot,
+                            **_times(leaf.times),
                             **outcome_fields(leaf),
-                            "item_pool": self._pool(leaf.get("item")),
+                            "item_pool": self._pool(leaf.item),
                         }
                     )
                 except ValueError as error:
-                    self.version.problem(f"{FACT} {use['item']} {index}: {error}")
+                    self.version.problem(f"{FACT} {use.item} {index}: {error}")
                     continue
-                self.add(f"{use['item']}:{index}", outcome)
+                self.add(f"{use.item}:{index}", outcome)
 
 
-    def _pool(self, item: Any) -> list[str]:
+    def _pool(self, item: str | ItemFamily | None) -> list[str]:
         """The items a pick from one `RANDOlist` entry chooses among, if it is one."""
-        if not isinstance(item, dict) or "computed" not in item:
+        if not isinstance(item, ItemFamily) or item.computed is None:
             return []
-        entries = set(FROM_RANDO.findall(str(item["computed"])))
+        entries = set(FROM_RANDO.findall(item.computed))
         if len(entries) != 1:
             return []
         index = int(entries.pop())
@@ -70,12 +70,12 @@ class ItemUseOutcomeRepo(Repository[ItemUseOutcome]):
         return list(rando.at(index).elements)
 
 
-def _times(times: Any) -> dict[str, Any]:
+def _times(times: int | RolledNumber | None) -> dict[str, Any]:
     """A loop's count as the model's fields: a number, a range, or the code."""
-    if isinstance(times, (int, float)) and not isinstance(times, bool):
+    if isinstance(times, int) and not isinstance(times, bool):
         return {"times": times}
-    if isinstance(times, dict) and "random" in times:
-        return {"times_low": times["low"], "times_high": times["high"]}
-    if isinstance(times, dict) and "computed" in times:
-        return {"times_computed": times["computed"]}
+    if isinstance(times, RolledNumber) and times.random is not None:
+        return {"times_low": times.low, "times_high": times.high}
+    if isinstance(times, RolledNumber) and times.computed is not None:
+        return {"times_computed": times.computed}
     return {}

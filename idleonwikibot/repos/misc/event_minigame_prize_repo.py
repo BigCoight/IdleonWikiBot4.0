@@ -4,10 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.facts.misc.event_minigames import TURN
+from idleonwikibot.facts.misc.event_minigames import EVENT_SCREEN, TURN, EventScreenRecord
 from idleonwikibot.models.misc.event_minigame_prize import EventMinigamePrize
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 
 #: The record the facts pass writes the event screen under.
 FACT = "event_screen"
@@ -26,12 +25,10 @@ class EventMinigamePrizeRepo(Repository[EventMinigamePrize]):
     its slot's slices cover, and the chain it pays from is the one whose tiers
     test the slot the wheel writes. Such a tier has a chance and nothing shown.
     """
-
-    sections = (FACTS,)
     category = "Events"
 
     def build(self) -> None:
-        found = code_fact(self, FACT)
+        found = self.fact(EVENT_SCREEN)
         if found is None:
             return
         rows, problems = prizes_of(found)
@@ -41,51 +38,51 @@ class EventMinigamePrizeRepo(Repository[EventMinigamePrize]):
             self.add(key, prize)
 
 
-def prizes_of(found: dict[str, Any]) -> tuple[list[tuple[str, EventMinigamePrize]], list[str]]:
+def prizes_of(found: EventScreenRecord) -> tuple[list[tuple[str, EventMinigamePrize]], list[str]]:
     """The fact's prize chains as tiers keyed ``method:minigame:tier``, and what was refused."""
     rows: list[tuple[str, EventMinigamePrize]] = []
     problems: list[str] = []
-    live = found.get("selector")
-    odds = found.get("odds") or []
-    wheel = found.get("wheel") if live is None else None
+    live = found.selector
+    odds = found.odds or []
+    wheel = found.wheel if live is None else None
     index = 0
-    for chain in found.get("chains", []):
+    for chain in found.chains:
         spun = wheel_chances(chain, wheel) if wheel is not None else None
-        is_live = (live is not None and chain["selector"] == live) or spun is not None
-        if is_live and odds and len(odds) != len(chain["tiers"]):
+        is_live = (live is not None and chain.selector == live) or spun is not None
+        if is_live and odds and len(odds) != len(chain.tiers):
             problems.append(
                 f"{FACT}: {len(odds)} odds for the live minigame's "
-                f"{len(chain['tiers'])} tiers; the odds are not paired"
+                f"{len(chain.tiers)} tiers; the odds are not paired"
             )
-        paired = is_live and len(odds) == len(chain["tiers"])
-        for tier, one in enumerate(chain["tiers"]):
+        paired = is_live and len(odds) == len(chain.tiers)
+        for tier, one in enumerate(chain.tiers):
             shown = odds[tier] if paired else None
             try:
                 prize = EventMinigamePrize.model_validate(
                     {
                         "index": index,
-                        "minigame": chain["selector"],
+                        "minigame": chain.selector,
                         "live": is_live,
-                        "method": chain["method"],
-                        "trigger": chain["trigger"],
+                        "method": chain.method,
+                        "trigger": chain.trigger,
                         "tier": tier,
-                        "test": one["test"],
-                        "row": one["row"],
-                        "account_slots": one["slots"],
+                        "test": one.test,
+                        "row": one.row,
+                        "account_slots": one.slots,
                         "items": [
                             {"item": item, "quantity": quantity}
-                            for item, quantity in one["items"]
+                            for item, quantity in one.items
                         ],
-                        "ribbons": one["ribbons"],
-                        "computed": one["computed"],
+                        "ribbons": one.ribbons,
+                        "computed": one.computed,
                         "chance_shown": shown,
                         "chance": spun[tier] if spun is not None else _fraction(shown),
                     }
                 )
             except ValueError as error:
-                problems.append(f"{FACT} {chain['method']} tier {tier}: {error}")
+                problems.append(f"{FACT} {chain.method} tier {tier}: {error}")
                 continue
-            rows.append((f"{chain['method']}:{chain['selector']}:{tier}", prize))
+            rows.append((f"{chain.method}:{chain.selector}:{tier}", prize))
             index += 1
     return rows, problems
 

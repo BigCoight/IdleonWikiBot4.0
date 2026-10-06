@@ -6,11 +6,11 @@ from functools import partial
 from typing import Any
 
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
+from idleonwikibot.facts.world7.coral_fills import CORAL_FILLS
+from idleonwikibot.facts.world7.table_rules import CORAL_SHARE_RULES
 from idleonwikibot.models.common.level_curve import fit_level_curve
 from idleonwikibot.models.world7.coral_reef_fill import CoralReefFill
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
-from idleonwikibot.repos.code_rules import game_rules
 
 FACT, SHARES = "coral_fills", "coral_share_rules"
 
@@ -79,16 +79,14 @@ class CoralReefFillRepo(Repository[CoralReefFill]):
     and reads nothing else; ``curve`` is the fill's own share as a curve of the
     coral's level, with what other systems add held at none.
     """
-
-    sections = (FACTS,)
     category = "Worlds/7"
 
     def build(self) -> None:
-        fact = code_fact(self, FACT)
+        fact = self.fact(CORAL_FILLS)
         if fact is None:
             return
-        shares = game_rules(self, SHARES)
-        for coral, marks in fact["fills"].items():
+        shares = self.rules(CORAL_SHARE_RULES)
+        for coral, marks in fact.fills.items():
             for mark, expression in marks.items():
                 at = int(coral)
                 try:

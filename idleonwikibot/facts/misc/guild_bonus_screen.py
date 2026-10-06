@@ -24,7 +24,8 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: ``}``: a number less the bonus's value.
 INVERSE = re.compile(r'"\}",""\+\w+\._customBlock_FormatBonuses\((\d+)-\w+\._customBlock_ArbitraryCode5Inputs\(')
@@ -74,9 +75,18 @@ def read_guild_bonus_screen(root: Node, source: bytes) -> Record:
     return _read(text_of(root, source))
 
 
+class GuildBonusScreenRecord(Model):
+    """The ``guild_bonus_screen`` record."""
+
+    inverse_of: int
+    members_from: int
+    continued: dict[str, str]
+
+
 GUILD_BONUS_SCREEN = Fact(
     name="guild_bonus_screen",
-    block=None,
+    at=WHOLE_FILE,
     about="what the guild bonus screen fills a bonus's } and ] with, and the second line of a cut text",
     read=read_guild_bonus_screen,
+    gives=GuildBonusScreenRecord,
 )

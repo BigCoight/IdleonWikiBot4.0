@@ -18,7 +18,8 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 NUMBER = r"(\d+(?:\.\d+)?)"
 BONUS = r'm\._customBlock_Bubbastuff\("TotUpgBonus",5,0\)'
@@ -62,9 +63,19 @@ def read_bubba_fills(root: Node, source: bytes) -> Record:
     }
 
 
+class BubbaFillsRecord(Model):
+    """The ``bubba_fills`` record."""
+
+    pats_cap: float
+    happiness_half: float
+    happiness_most: float
+    discounts: list[int]
+
+
 BUBBA_FILLS = Fact(
     name="bubba_fills",
-    block=None,
+    at=WHOLE_FILE,
     about="what Happi Boi's and Buyer Grin's texts are filled with",
     read=read_bubba_fills,
+    gives=BubbaFillsRecord,
 )

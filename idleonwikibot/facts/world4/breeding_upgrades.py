@@ -21,7 +21,8 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 LV = r'\(GA\("Breeding"\)\[2\]\[0\|i\]\)'
 N = r"(\d*\.?\d+)"
@@ -80,9 +81,31 @@ def read_breeding_upgrades(root: Node, source: bytes) -> Record:
             "late_step": int(late_step), "late_from": int(late_from)}
 
 
+class Bonuse(Model):
+    """One ``Bonuse`` entry."""
+
+    kind: str
+    scale: float
+    most: float | None = None
+    step: float | None = None
+    achievement: int | None = None
+    power: float | None = None
+
+
+class BreedingUpgradesRecord(Model):
+    """The ``breeding_upgrades`` record."""
+
+    bonuses: dict[str, Bonuse]
+    max_raised: list[int]
+    step: int
+    late_step: int
+    late_from: int
+
+
 BREEDING_UPGRADES = Fact(
     name="breeding_upgrades",
-    block=None,
+    at=WHOLE_FILE,
     about="what Breeding's upgrades do per level and the level each opens at",
     read=read_breeding_upgrades,
+    gives=BreedingUpgradesRecord,
 )

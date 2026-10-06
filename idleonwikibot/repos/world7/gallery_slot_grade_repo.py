@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world7.gallery_bonuses import GALLERY_BONUSES
 from idleonwikibot.models.world7.gallery_slot_grade import GallerySlotGrade
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 
 FACT = "gallery_bonuses"
 
@@ -15,18 +15,16 @@ class GallerySlotGradeRepo(Repository[GallerySlotGrade]):
     Grades are numbered by multiplier: the default, the podium chain's last
     value, then each podium level from the lowest.
     """
-
-    sections = (FACTS,)
     category = "Worlds/7"
 
     def build(self) -> None:
-        found = code_fact(self, FACT)
+        found = self.fact(GALLERY_BONUSES)
         if found is None:
             return
         grades: list[tuple[float, int | None]] = [
-            (found["default"], None),
-            (found["otherwise"], None),
-            *sorted((one["multiplier"], one["level"]) for one in found["podiums"]),
+            (found.default, None),
+            (found.otherwise, None),
+            *sorted((one.multiplier, one.level) for one in found.podiums),
         ]
         for grade, (multiplier, level) in enumerate(grades):
             row = GallerySlotGrade(grade=grade, podium_level=level, multiplier=multiplier)

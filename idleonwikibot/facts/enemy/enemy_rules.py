@@ -41,7 +41,14 @@ from typing import Any
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    OneRow,
+    Record,
+)
+from idleonwikibot.models.enemy.enemy_rules import EnemyRules
 
 NUMBER = r"(-?\d+(?:\.\d+)?(?:e-?\d+)?|\.\d+)"
 #: The monster the crystal copies, as the rewrite reads it.
@@ -183,7 +190,9 @@ def read_enemy_rules(root: Node, source: bytes) -> Record:
 
 ENEMY_RULES = Fact(
     name="enemy_rules",
-    block=None,
+    at=WHOLE_FILE,
     about="the damage a monster deals, crystal and player-scaled monster stats, the ninja-hat drops, and drops handed over by code",
     read=read_enemy_rules,
+    gives=EnemyRules,
+    publish=OneRow("enemies", category="Enemies"),
 )

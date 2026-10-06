@@ -5,10 +5,9 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.logic.run_rule import RuleRefused
+from idleonwikibot.facts.world7.table_rules import RESEARCH_LENS_RULES
 from idleonwikibot.models.world7.research_lens_fill import ResearchLensFill
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS
-from idleonwikibot.repos.code_rules import game_rules
 from idleonwikibot.repos.world7.research_magnifier_repo import ResearchMagnifierRepo
 
 RULES = "research_lens_rules"
@@ -31,13 +30,13 @@ class ResearchLensFillRepo(Repository[ResearchLensFill]):
     else.
     """
 
-    sections = (FACTS, "Research")
+    sections = ("Research",)
     category = "Worlds/7"
 
     lenses: ResearchMagnifierRepo
 
     def build(self) -> None:
-        rules = game_rules(self, RULES)
+        rules = self.rules(RESEARCH_LENS_RULES)
         if rules is None or "Kalei_MultiBase" not in rules or self.lenses.get(str(KALEIDOSCOPE)) is None:
             return
         bindings: dict[str, Any] = dict.fromkeys(HELD_AT_NONE, lambda *_: 0)

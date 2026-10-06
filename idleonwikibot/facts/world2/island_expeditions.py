@@ -22,9 +22,11 @@ from __future__ import annotations
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import behaviour_prototype, matches, text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.pushed import pushed_at, read_by_the_behaviour
+from idleonwikibot.facts.rules import RuleBranch
 from idleonwikibot.facts.world7.table_rules import sub_expression
+from idleonwikibot.models.base import Model
 
 #: The islands screen's behaviour.
 ISLANDS = "scripts.ActorEvents_623"
@@ -72,9 +74,27 @@ def read_island_expeditions(root: Node, source: bytes) -> Record:
     }
 
 
+class RulesRecord(Model):
+    """One ``rules`` entry."""
+
+    costs: RuleBranch
+    shimmers: RuleBranch
+
+
+class IslandExpeditionsRecord(Model):
+    """The ``island_expeditions`` record."""
+
+    names: list[str]
+    descriptions: list[str]
+    challenges: list[str]
+    thresholds: list[int | float]
+    rules: RulesRecord
+
+
 ISLAND_EXPEDITIONS = Fact(
     name="island_expeditions",
-    block=None,
+    at=WHOLE_FILE,
     about="World 2's islands, their costs, and the Shimmer Island challenges",
     read=read_island_expeditions,
+    gives=IslandExpeditionsRecord,
 )

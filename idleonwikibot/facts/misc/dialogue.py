@@ -42,8 +42,9 @@ from idleonwikibot.core.extract.code_literals import (
 )
 from idleonwikibot.core.extract.errors import UnknownIdentifier, UnsupportedConstruct
 from idleonwikibot.core.extract.evaluate import Evaluator
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.logic.run_rule import term_name
+from idleonwikibot.models.base import Model
 
 #: The call that opens the dialogue box.
 DIALOGUE = "_customBlock_DialogueETC"
@@ -197,9 +198,47 @@ def _constant(node: Node, source: bytes) -> Any:
         return None
 
 
+class Line(Model):
+    """One ``Line`` entry."""
+
+    speaker: str
+    group: str
+    text: str
+
+
+class Computed(Model):
+    """One ``Computed`` entry."""
+
+    speaker: str | None
+    group: str
+
+
+class Part(Model):
+    """One ``Part`` entry."""
+
+    term: str
+
+
+class Spliced(Model):
+    """One ``Spliced`` entry."""
+
+    speaker: str
+    group: str
+    parts: list[str | Part]
+
+
+class DialogueRecord(Model):
+    """The ``dialogue`` record."""
+
+    lines: list[Line]
+    computed: list[Computed]
+    spliced: list[Spliced] | None = None
+
+
 DIALOGUE_LINES = Fact(
     name="dialogue",
-    block=None,
+    at=WHOLE_FILE,
     about="every line the code hands the dialogue box, by speaker and place",
     read=read_dialogue,
+    gives=DialogueRecord,
 )

@@ -2,11 +2,9 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.misc.companion_odds import COMPANION_ODDS
 from idleonwikibot.models.misc.companion_odds import CompanionOdds
 from idleonwikibot.repos.base import Repository
-
-#: What the record is filed under inside the section.
-FACT = "companion_odds"
 
 
 class CompanionOddsRepo(Repository[CompanionOdds]):
@@ -23,23 +21,17 @@ class CompanionOddsRepo(Repository[CompanionOdds]):
     and a zero would not be.
     """
 
-    sections = ("_customblocks",)
     category = "Misc"
 
     def build(self) -> None:
-        if not self.sections_present():
-            return
-        found = self.section().get(FACT)
+        found = self.fact(COMPANION_ODDS)
         if found is None:
-            self.version.problem(
-                f"{FACT} is not in _customblocks; the pull's odds were not read"
-            )
             return
-        for row in found["tiers"]:
+        for row in found.tiers:
             self.add(
-                str(row["tier"]),
+                str(row.tier),
                 CompanionOdds(
-                    tier=int(row["tier"]),
-                    thresholds=[float(one) for one in row["thresholds"]],
+                    tier=int(row.tier),
+                    thresholds=[float(one) for one in row.thresholds],
                 ),
             )

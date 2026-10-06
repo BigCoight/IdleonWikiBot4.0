@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.extract.facts import as_record
+from idleonwikibot.facts.world4.breeding_upgrades import BREEDING_UPGRADES
 from idleonwikibot.models.world4.breeding_upgrade_effect import BreedingUpgradeEffect
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 
 #: What the record is filed under inside the section.
 FACT = "breeding_upgrades"
@@ -21,21 +22,19 @@ class BreedingUpgradeEffectRepo(Repository[BreedingUpgradeEffect]):
 
     A build extracted before the fact existed holds nothing here.
     """
-
-    sections = (FACTS,)
     category = "Worlds/4"
 
     def build(self) -> None:
-        found = code_fact(self, FACT)
+        found = self.fact(BREEDING_UPGRADES)
         if found is None:
             return
-        for index, bonus in sorted(found["bonuses"].items(), key=lambda pair: int(pair[0])):
+        for index, bonus in sorted(found.bonuses.items(), key=lambda pair: int(pair[0])):
             number = int(index)
             slot = number - 1
-            level = 0 if slot < 0 else found["step"] * slot + found["late_step"] * max(0, slot - found["late_from"])
+            level = 0 if slot < 0 else found.step * slot + found.late_step * max(0, slot - found.late_from)
             try:
                 row = BreedingUpgradeEffect(index=number, unlock_level=max(1, level),
-                                            minehead_max=number in found["max_raised"], **bonus)
+                                            minehead_max=number in found.max_raised, **as_record(bonus))
             except ValueError as error:
                 self.version.problem(f"{FACT} upgrade {index}: {error}")
                 continue

@@ -26,7 +26,8 @@ from typing import Any
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: A tier's branch, from its number to the start of its boost.
 TIER = re.compile(r'(\d)==this\._dummynumber\)this\._dummynumber=this\._dummynumber3,this\._DummyText="none",(\d*\.?\d+)>\w+\.randomFloat\(\)&&\(')
@@ -141,9 +142,28 @@ def read_boost_cog_roll(root: Node, source: bytes) -> Record:
     return {"tiers": tiers, "areaNames": area_names}
 
 
+class Tier(Model):
+    """One tier: its chance to boost, and the chances of each area and stat, with
+    each stat's range, by letter."""
+
+    name: str
+    boost_chance: float
+    areas: dict[str, float]
+    stats: dict[str, float]
+    ranges: dict[str, list[int]]
+
+
+class BoostCogRollRecord(Model):
+    """The ``boost_cog_roll`` record: the tiers, and each area's name."""
+
+    tiers: list[Tier]
+    area_names: dict[str, str]
+
+
 BOOST_COG_ROLL = Fact(
     name="boost_cog_roll",
-    block=None,
+    at=WHOLE_FILE,
     about="the chance a collected cog of each tier gets a boost, and the boost's areas, stats and ranges",
     read=read_boost_cog_roll,
+    gives=BoostCogRollRecord,
 )

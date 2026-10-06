@@ -33,6 +33,7 @@ from idleonwikibot.core.wiki.subjects.shared import (
     DataPage,
     fitted_curve,
 )
+from idleonwikibot.facts.world6.sneaking_charm_rule import SNEAKING_CHARM_RULE
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world6.sneaking_item import (
     SneakingCharm,
@@ -44,6 +45,7 @@ from idleonwikibot.models.world6.sneaking_item import (
     SneakingSymbol,
 )
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world6.jade_emporium_order_repo import JadeEmporiumOrderRepo
 from idleonwikibot.repos.world6.jade_emporium_upgrade_repo import JadeEmporiumUpgradeRepo
 from idleonwikibot.repos.world6.sneaking_floor_repo import SneakingFloorRepo
@@ -52,7 +54,6 @@ from idleonwikibot.repos.world6.sneaking_mastery_loot_repo import SneakingMaster
 from idleonwikibot.repos.world6.sneaking_mastery_scaling_repo import (
     SneakingMasteryScalingRepo,
 )
-from idleonwikibot.repos.world6.sneaking_rules_repo import SneakingRulesRepo
 from idleonwikibot.repos.world6.sneaking_twin_repo import SneakingTwinRepo
 from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
 
@@ -156,7 +157,7 @@ def sneaking_data(source: Source, version: str) -> DataPage:
     }
     items = source.repo(SneakingItemRepo).items()
     gear = dict(items)
-    rules = source.repo(SneakingRulesRepo).by_key.get("sneaking")
+    rules = source.repo(published(SNEAKING_CHARM_RULE)).row()
     # The gemstones' labels, in the gemstones' order, as the collection draws them.
     rando = source.repo(RandoListRepo).by_key.get(GEM_LABELS)
     labels = list(rando.elements) if rando is not None else []

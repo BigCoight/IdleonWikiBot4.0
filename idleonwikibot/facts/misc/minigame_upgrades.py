@@ -16,7 +16,8 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import literal, matches, text_of
 from idleonwikibot.core.extract.evaluate import parse_number
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: The cost rule's key for each minigame, which names it.
 MINIGAMES = {"Hoops": "HoopsUpgCost", "Darts": "DartsUpgCost"}
@@ -75,9 +76,24 @@ def _level_slot(statement: Node, source: bytes, minigame: str) -> int:
     return slots.pop()
 
 
+class Minigame(Model):
+    """One ``Minigame`` entry."""
+
+    minigame: str
+    level_slot: int
+    upgrades: list[str]
+
+
+class MinigameUpgradesRecord(Model):
+    """The ``minigame_upgrades`` record."""
+
+    minigames: list[Minigame]
+
+
 MINIGAME_UPGRADES = Fact(
     name="minigame_upgrades",
-    block=None,
+    at=WHOLE_FILE,
     about="the Hoops and Darts upgrades and where their levels are kept",
     read=read_minigame_upgrades,
+    gives=MinigameUpgradesRecord,
 )

@@ -22,13 +22,19 @@ from collections.abc import Callable, Mapping
 from typing import Any
 
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
+from idleonwikibot.facts.misc.killroy_room_rules import (
+    KILLROY_ROOM,
+    Drop,
+    KillroyRoomRecord,
+    Unlock,
+    Upgrade,
+)
 from idleonwikibot.models.misc.killroy_room_upgrade import (
     KillroyRoomDrop,
     KillroyRoomTerm,
     KillroyRoomUpgrade,
 )
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 from idleonwikibot.repos.code_rules import least_whole
 from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.rule_text import readable
@@ -59,12 +65,10 @@ CYCLE_SEARCHED = 200
 
 class KillroyRoomUpgradeRepo(Repository[KillroyRoomUpgrade]):
     """One row per upgrade, keyed by its level's ``OptionsListAccount`` slot."""
-
-    sections = (FACTS,)
     category = "Misc"
 
     def build(self) -> None:
-        fact = code_fact(self, FACT)
+        fact = self.fact(KILLROY_ROOM)
         if fact is None:
             return
         listed = load("killroy_room_upgrades")
@@ -76,12 +80,12 @@ class KillroyRoomUpgradeRepo(Repository[KillroyRoomUpgrade]):
         symbols = {str(one["term"]): str(one["symbol"]) for one in listed.get("term", [])}
         values = {str(one["term"]): float(one["run_at"]) for one in listed.get("term", [])}
         try:
-            offered = readable(fact["offered"], symbols)
+            offered = readable(fact.offered, symbols)
         except RuleRefused as error:
             self.version.problem(f"{type(self).__name__}: the offered count: {error}")
             return
-        for position, upgrade in enumerate(fact["upgrades"]):
-            slot = int(upgrade["slot"])
+        for position, upgrade in enumerate(fact.upgrades):
+            slot = int(upgrade.slot)
             if slot not in named:
                 self.version.problem(
                     f"{type(self).__name__}: slot {slot} is a room upgrade "
@@ -97,28 +101,27 @@ class KillroyRoomUpgradeRepo(Repository[KillroyRoomUpgrade]):
 
 
 def _upgrade(
-    fact: Mapping[str, Any],
+    fact: KillroyRoomRecord,
     position: int,
-    upgrade: Mapping[str, Any],
+    upgrade: Upgrade,
     named: Mapping[str, Any],
     terms: list[KillroyRoomTerm],
     symbols: Mapping[str, str],
     values: Mapping[str, float],
-    offered: str,
-) -> KillroyRoomUpgrade:
+    offered: str) -> KillroyRoomUpgrade:
     """One upgrade's row.
 
     Raises:
         RuleRefused: If the slot is read in more than one shape, or a formula
             reads a term the override does not state.
     """
-    reads = upgrade["reads"]
+    reads = upgrade.reads
     if len(reads) != 1:
         raise RuleRefused(f"read in {len(reads)} shapes, not one")
     read = reads[0]
-    slot = int(upgrade["slot"])
+    slot = int(upgrade.slot)
     own = f"OptionsListAccount[{slot}]"
-    expression = str(read["expression"])
+    expression = str(read.expression)
 
     def value(level: float) -> float:
         found = run_rule(expression, (), (), {**values, own: level})
@@ -129,17 +132,17 @@ def _upgrade(
     shown = {**symbols, own: LEVEL}
     in_use = _symbols_in(readable(expression, shown)) | _symbols_in(offered)
     used = [one for one in terms if one.symbol in in_use]
-    drops, cycle = _drops(read["drops"], values)
+    drops, cycle = _drops(read.drops, values)
     return KillroyRoomUpgrade(
         position=position,
         slot=slot,
         name=named["name"],
         picture=named["picture"],
-        runs_to_unlock=_runs(fact["unlock"], position),
-        kind=read["kind"],
+        runs_to_unlock=_runs(fact.unlock, position),
+        kind=read.kind,
         formula=readable(expression, shown),
         terms=used,
-        needs_level=bool(read["needs_level"]),
+        needs_level=bool(read.needs_level),
         at_level_one=round(value(1), PLACES),
         per_level=_step(value),
         cap_level=_cap(value),
@@ -153,11 +156,11 @@ def _symbols_in(formula: str) -> set[str]:
     return set(formula.replace("(", " ").replace(")", " ").replace(",", " ").split())
 
 
-def _runs(unlock: Mapping[str, Any], position: int) -> int:
+def _runs(unlock: Unlock, position: int) -> int:
     """The least runs finished at which ``position`` may be chosen."""
-    if unlock.get("always") == position:
+    if unlock.always == position:
         return 0
-    needed = run_rule(str(unlock["expression"]), (str(unlock["input"]),), (position,), {})
+    needed = run_rule(str(unlock.expression), (str(unlock.input_),), (position,), {})
     return math.ceil(float(needed))
 
 
@@ -178,7 +181,7 @@ def _cap(value: Callable[[float], float]) -> int | None:
     return least_whole(lambda level: value(level) >= far - 1e-12, 1, FAR)
 
 
-def _drops(found: list[Mapping[str, Any]], values: Mapping[str, float]) -> tuple[list[KillroyRoomDrop], list[str]]:
+def _drops(found: list[Drop], values: Mapping[str, float]) -> tuple[list[KillroyRoomDrop], list[str]]:
     """The upgrade's own drops, and the order of a count-dependent item.
 
     Raises:
@@ -186,12 +189,12 @@ def _drops(found: list[Mapping[str, Any]], values: Mapping[str, float]) -> tuple
             not state.
     """
     plain = [
-        KillroyRoomDrop(item=str(one["item"]), share=round(float(one["share"]), PLACES))
+        KillroyRoomDrop(item=str(one.item), share=round(float(one.share), PLACES))
         for one in found
-        if one["when"] is None and one["item"] is not None
+        if one.when is None and one.item is not None
     ]
-    guarded = [one for one in found if one["when"] is not None]
-    counted = [one for one in guarded if "randomFloat" not in str(one["when"])]
+    guarded = [one for one in found if one.when is not None]
+    counted = [one for one in guarded if "randomFloat" not in str(one.when)]
     if not counted:
         return plain, []
     counter = _counter(counted, values)
@@ -199,17 +202,17 @@ def _drops(found: list[Mapping[str, Any]], values: Mapping[str, float]) -> tuple
     for count in range(CYCLE_SEARCHED):
         bindings = {**values, counter: float(count)}
         for one in counted:
-            if run_rule(str(one["when"]), (), (), bindings):
-                items.append(str(one["item"]) if one["item"] else str(run_rule(str(one["item_rule"]), (), (), bindings)))
+            if run_rule(str(one.when), (), (), bindings):
+                items.append(str(one.item) if one.item else str(run_rule(str(one.item_rule), (), (), bindings)))
                 break
         else:
             raise RuleRefused(f"no drop is taken at {counter} = {count}")
     return plain, items[: _period(items)]
 
 
-def _counter(counted: list[Mapping[str, Any]], values: Mapping[str, float]) -> str:
+def _counter(counted: list[Drop], values: Mapping[str, float]) -> str:
     """The one stated term every count-dependent condition reads."""
-    read = {term for term in values for one in counted if term in _term_names(str(one["when"]))}
+    read = {term for term in values for one in counted if term in _term_names(str(one.when))}
     if len(read) != 1:
         raise RuleRefused(f"the drops' conditions read {sorted(read)}, not one count")
     return read.pop()

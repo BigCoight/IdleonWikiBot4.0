@@ -1,6 +1,6 @@
 """``Module:JellyOperator/data.json``: the Jelly Operator's upgrades, obstructions and cells.
 
-- **Upgrades** (`JellyUpgradeRepo`, `JellyRulesRepo`): every upgrade in the
+- **Upgrades** (`JellyUpgradeRepo`, `JellyRulesFacts`): every upgrade in the
   buying order, each needing the one before it; ``row`` is its ``JellyUPG``
   row, which names its picture (``JellyUpg<row>``). The Research level it needs,
   the bonus per level, the price of its first level and the growth per level
@@ -16,15 +16,15 @@
 - **Fevers** (`JellyFeverRepo`): the Feverizer's level *L* lets the player pick
   among the first *L*; each level of its table names the fever it adds. A
   ``{`` in a fever's effect is one the screen fills with nothing.
-- **Obstructions** (`JellyObstructionRepo`, `JellyRulesRepo`): in the fight
+- **Obstructions** (`JellyObstructionRepo`, `JellyRulesFacts`): in the fight
   order (obstruction ``number`` is drawn as ``JellyOp<number - 1>``), with HP, the seconds an operation lasts, the seconds between kills
   once Critical Condition starts, and the bonus text filled as the bonus
   screen fills it. ``Nothing_yet...`` is no bonus: ``bonus`` is none.
-- **Cells** (`JellyCellRepo`, `JellyRulesRepo`, `JellyUpgradeRepo`): the cells a
+- **Cells** (`JellyCellRepo`, `JellyRulesFacts`, `JellyUpgradeRepo`): the cells a
   player can own, by the game's index (their picture is ``JellyUnit<index>``), with the Cultivation upgrade that offers each, its slots,
   base damage, seconds between attacks and base DPS (the cell screen's
   ``DMG * 60 / MainAtkCD``).
-- **Cell levels** (`JellyRulesRepo`): the EXP to leave each level and the EXP
+- **Cell levels** (`JellyRulesFacts`): the EXP to leave each level and the EXP
   from level 0, at LV 0 to 10 and every 5 to 50.
 """
 
@@ -49,14 +49,15 @@ from idleonwikibot.core.wiki.subjects.shared import (
     price,
     whole,
 )
+from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world7.jelly_rules import JellyRules
 from idleonwikibot.models.world7.jelly_upgrade_fill import JellyUpgradeFill
 from idleonwikibot.models.world7.sushi import SushiStationUpgrade
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world7.jelly_cell_repo import JellyCellRepo
 from idleonwikibot.repos.world7.jelly_fever_repo import JellyFeverRepo
 from idleonwikibot.repos.world7.jelly_obstruction_repo import JellyObstructionRepo
-from idleonwikibot.repos.world7.jelly_rules_repo import ONLY, JellyRulesRepo
 from idleonwikibot.repos.world7.jelly_upgrade_fill_repo import JellyUpgradeFillRepo
 from idleonwikibot.repos.world7.jelly_upgrade_repo import JellyUpgradeRepo
 
@@ -284,7 +285,7 @@ def cell_damage_formula(rules: JellyRules) -> str:
 
 def jelly_operator_data(source: Source, version: str) -> DataPage:
     """The Jelly Operator's upgrades, obstructions and cells."""
-    rules = source.repo(JellyRulesRepo).get(ONLY)
+    rules = source.repo(published(JELLY_RULES)).row()
     payload: dict[str, Any] = {"_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE}}
     if rules is not None:
         payload |= {

@@ -13,7 +13,8 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 
 def read_dungeon_ranks(root: Node, source: bytes) -> Record:
@@ -32,9 +33,16 @@ def read_dungeon_ranks(root: Node, source: bytes) -> Record:
     return {"most": ranks[-1]}
 
 
+class DungeonRanksRecord(Model):
+    """The ``dungeon_ranks`` record."""
+
+    most: int
+
+
 DUNGEON_RANKS = Fact(
     name="dungeon_ranks",
-    block=None,
+    at=WHOLE_FILE,
     about="the Dungeon ranks the game ships an icon for",
     read=read_dungeon_ranks,
+    gives=DungeonRanksRecord,
 )

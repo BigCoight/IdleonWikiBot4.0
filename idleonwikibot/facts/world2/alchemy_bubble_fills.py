@@ -20,7 +20,8 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: Where the screen starts drawing a bubble's text.
 START = 'this._DummyList=a.engine.getGameAttribute("CustomLists").h.AlchemyDescription'
@@ -72,9 +73,17 @@ def read_alchemy_bubble_fills(root: Node, source: bytes) -> Record:
     return _read(text_of(root, source))
 
 
+class AlchemyBubbleFillsRecord(Model):
+    """The ``alchemy_bubble_fills`` record."""
+
+    literals: dict[str, str]
+    from_save: list[str]
+
+
 ALCHEMY_BUBBLE_FILLS = Fact(
     name="alchemy_bubble_fills",
-    block=None,
+    at=WHOLE_FILE,
     about="what the bubble screen fills a cauldron bubble's $ with",
     read=read_alchemy_bubble_fills,
+    gives=AlchemyBubbleFillsRecord,
 )

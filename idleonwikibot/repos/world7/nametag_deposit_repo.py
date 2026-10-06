@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world7.gallery_bonuses import GALLERY_BONUSES
 from idleonwikibot.models.world7.nametag_deposit import NametagDeposit
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 
 FACT = "gallery_bonuses"
 
@@ -15,14 +15,12 @@ class NametagDepositRepo(Repository[NametagDeposit]):
     A nametag deposited ``count`` times (``Spelunk[17]``) takes element
     ``min(4, count - 1)``; none deposited gives no bonus and has no row.
     """
-
-    sections = (FACTS,)
     category = "Worlds/7"
 
     def build(self) -> None:
-        found = code_fact(self, FACT)
+        found = self.fact(GALLERY_BONUSES)
         if found is None:
             return
-        for index, multiplier in enumerate(found["nametags"]):
+        for index, multiplier in enumerate(found.nametags):
             row = NametagDeposit(deposited=index + 1, multiplier=multiplier)
             self.add(str(row.deposited), row)

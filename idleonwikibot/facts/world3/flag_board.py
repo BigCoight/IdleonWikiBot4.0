@@ -15,9 +15,11 @@ from __future__ import annotations
 
 import re
 
+from pydantic import Field
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 UNLOCK = r"a\.engine\.getGameAttribute\(\"FlagUnlock\"\)"
 MAIN = re.compile(
@@ -59,9 +61,21 @@ def read_flag_board(root: Node, source: bytes) -> Record:
             "perColumn": int(per_column), "open": opened}
 
 
+class FlagBoardRecord(Model):
+    """The ``flag_board`` record."""
+
+    main: int
+    per_row: int
+    tiny: int
+    tiny_from: int
+    per_column: int
+    open_: list[int] = Field(alias='open')
+
+
 FLAG_BOARD = Fact(
     name="flag_board",
-    block=None,
+    at=WHOLE_FILE,
     about="the Construction board's slots, its tiny columns and the centre a new account starts with open",
     read=read_flag_board,
+    gives=FlagBoardRecord,
 )

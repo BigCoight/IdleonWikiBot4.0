@@ -35,7 +35,8 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
     unwrapped,
 )
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: The branch key.
 KEY = "GiveIdleSkillingReward"
@@ -178,9 +179,35 @@ def _sets(node: Node, source: bytes) -> list[tuple[int, Any]]:
     return found
 
 
+class Drop(Model):
+    """One drop: the item, its quantity and how many times it drops, each kept
+    as the code's text where the code computes it."""
+
+    item: str
+    quantity: int | float | str
+    times: int | str
+
+
+class Tier(Model):
+    """One ``Tier`` entry."""
+
+    tier: int
+    drops: list[Drop]
+    raises: dict[str, float]
+    sets: dict[str, int]
+
+
+class CrossoverRewardsRecord(Model):
+    """The ``crossover_rewards`` record."""
+
+    place: str
+    tiers: list[Tier]
+
+
 CROSSOVER_REWARDS = Fact(
     name="crossover_rewards",
-    block=None,
+    at=WHOLE_FILE,
     about="the Idle Skilling Crossover rewards: each tier's drops",
     read=read_crossover_rewards,
+    gives=CrossoverRewardsRecord,
 )

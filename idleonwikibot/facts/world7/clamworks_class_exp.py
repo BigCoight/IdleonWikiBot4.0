@@ -17,7 +17,14 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    OneRow,
+    Record,
+)
+from idleonwikibot.models.world7.clamworks_class_exp import ClamworksClassExp
 
 NUMBER = r"(\d+(?:\.\d+)?)"
 WON = r'c\.asNumber\(a\.engine\.getGameAttribute\("OptionsListAccount"\)\[464\]\)'
@@ -49,7 +56,9 @@ def read_clamworks_class_exp(root: Node, source: bytes) -> Record:
 
 CLAMWORKS_CLASS_EXP = Fact(
     name="clamworks_class_exp",
-    block=None,
+    at=WHOLE_FILE,
     about="the class EXP multiplier each Clamworks promotion past the eighth adds",
     read=read_clamworks_class_exp,
+    gives=ClamworksClassExp,
+    publish=OneRow("clamworks", category="Worlds/7"),
 )

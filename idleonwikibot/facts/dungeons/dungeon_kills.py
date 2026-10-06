@@ -22,8 +22,9 @@ from __future__ import annotations
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import literal, text_of, unwrapped
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.facts.world7.table_rules import function_body
+from idleonwikibot.models.base import Model
 
 #: The kill function's block name.
 KILL = "dungeonKill"
@@ -169,9 +170,24 @@ def _drops(node: Node, source: bytes) -> list[str]:
     return out
 
 
+class Dungeon(Model):
+    """One ``Dungeon`` entry."""
+
+    dungeon: int
+    monsters: list[str]
+    items: list[str]
+
+
+class DungeonKillsRecord(Model):
+    """The ``dungeon_kills`` record."""
+
+    dungeons: list[Dungeon]
+
+
 DUNGEON_KILLS = Fact(
     name="dungeon_kills",
-    block=None,
+    at=WHOLE_FILE,
     about="which dungeon's monsters a kill tests and what each dungeon's kills drop",
     read=read_dungeon_kills,
+    gives=DungeonKillsRecord,
 )

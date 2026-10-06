@@ -31,7 +31,14 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    OneRow,
+    Record,
+)
+from idleonwikibot.models.misc.windwalker_rules import WindwalkerRules
 
 NUMBER = r"(\d+(?:\.\d+)?|\.\d+)"
 ROW = r'a\.engine\.getGameAttribute\("CustomLists"\)\.h\.'
@@ -149,7 +156,9 @@ def read_windwalker_rules(root: Node, source: bytes) -> Record:
 
 WINDWALKER_RULES = Fact(
     name="windwalker_rules",
-    block=None,
+    at=WHOLE_FILE,
     about="the Wind Walker's abomination HP and weaknesses and the Compass upgrades' cost",
     read=read_windwalker_rules,
+    gives=WindwalkerRules,
+    publish=OneRow("windwalker", category="Misc"),
 )

@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, ClassVar
 
+from idleonwikibot.core.extract.facts import FACTS_SECTION
 from idleonwikibot.core.store import history
 from idleonwikibot.core.store.event_shop import (
     SEPARATOR,
@@ -19,7 +20,6 @@ from idleonwikibot.models.misc.event_shop_history import (
 )
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS
 from idleonwikibot.repos.overrides import load
 
 
@@ -39,7 +39,7 @@ class EventShopHistoryRepo(Repository[EventShopHistory]):
     the run states (the game names its events from 1.09a).
     """
 
-    sections = (FACTS, UPGRADES_SECTION)
+    sections = (FACTS_SECTION, UPGRADES_SECTION)
     category = "Events"
 
     #: Where the history files are. The project's; a test points it elsewhere.
@@ -85,7 +85,7 @@ class EventShopHistoryRepo(Repository[EventShopHistory]):
             record = one[history.EVENT_SHOP[1]]
             if record is not None:
                 stored.append((str(one["build"]), record))
-        own = edition(self.section(FACTS), self.section(UPGRADES_SECTION))
+        own = edition(self.section(FACTS_SECTION), self.section(UPGRADES_SECTION))
         if own is not None:
             stored.append((self.version.version, own))
         editions: list[tuple[str, dict[str, Any]]] = []

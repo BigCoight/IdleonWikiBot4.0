@@ -52,7 +52,7 @@ class OrionUpgrade(OwlUpgrade):
     """One of Orion's upgrades, with the number its text is filled with.
 
     Orion's rows hold `0` in the per-level column; what fills an upgrade's `}`
-    is kept in the game's code, and `OrionFillsRepo` reads it (`perLevel`, one
+    is kept in the game's code, and `OrionFillsFacts` reads it (`perLevel`, one
     per upgrade in row order). Joined here onto the upgrade it fills.
     """
 

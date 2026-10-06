@@ -33,7 +33,15 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record, walk
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    OneRow,
+    Record,
+    walk,
+)
+from idleonwikibot.models.misc.companion_legacy_odds import CompanionLegacyOdds
 
 #: The array the companion screen pushes one weight per companion onto.
 WEIGHTS_ON = b"this._GenINFO[137].push("
@@ -143,7 +151,9 @@ def _multipliers(body: Node, source: bytes) -> list[float]:
 
 COMPANION_LEGACY_ODDS = Fact(
     name="companion_legacy_odds",
-    block=None,
+    at=WHOLE_FILE,
     about="Legacy's per-companion weights and its five food-tier multipliers",
     read=read_legacy_odds,
+    gives=CompanionLegacyOdds,
+    publish=OneRow("legacy", category="Misc"),
 )

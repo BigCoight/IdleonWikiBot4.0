@@ -12,7 +12,8 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 U = r"this\._GenINFO\[136\]"
 
@@ -33,9 +34,16 @@ def read_summoning_discounts(root: Node, source: bytes) -> Record:
     return {"discounts": sorted(int(one) for one in re.findall(r"(\d+)==", found.pop()))}
 
 
+class SummoningDiscountsRecord(Model):
+    """The ``summoning_discounts`` record."""
+
+    discounts: list[int]
+
+
 SUMMONING_DISCOUNTS = Fact(
     name="summoning_discounts",
-    block=None,
+    at=WHOLE_FILE,
     about="which Summoning upgrades draw their bonus as a discount",
     read=read_summoning_discounts,
+    gives=SummoningDiscountsRecord,
 )

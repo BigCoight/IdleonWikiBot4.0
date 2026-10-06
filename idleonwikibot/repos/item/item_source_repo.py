@@ -30,6 +30,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 
+from idleonwikibot.facts.world2.level_up_gift import LEVEL_UP_GIFT
 from idleonwikibot.models.enums.source_kind import SourceKind
 from idleonwikibot.models.enums.source_named_by import SourceNamedBy
 from idleonwikibot.models.item.item_source import ItemSource, ItemSources
@@ -85,10 +86,7 @@ from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
 from idleonwikibot.repos.world2.alchemy_liquid_shop_cost_repo import (
     AlchemyLiquidShopCostRepo,
 )
-from idleonwikibot.repos.world2.alchemy_rules_repo import (
-    AlchemyLevelUpGiftRepo,
-    AlchemyShopRewardRepo,
-)
+from idleonwikibot.repos.world2.alchemy_rules_repo import AlchemyShopRewardRepo
 from idleonwikibot.repos.world2.fishing_pool_repo import FishingPoolRepo
 from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo
 from idleonwikibot.repos.world3.refinery_cost_repo import RefineryCostRepo
@@ -147,6 +145,7 @@ class ItemSourceRepo(Repository[ItemSources]):
 
     sections = ()
     category = "Item/Sources"
+    facts_optional = True
     names_from = NameSource.ITEM
 
     enemies: MonsterDropRepo
@@ -179,7 +178,6 @@ class ItemSourceRepo(Repository[ItemSources]):
     cards: CardPackCardRepo | None
     liquid_rewards: AlchemyShopRewardRepo | None
     liquid_purchases: AlchemyLiquidShopCostRepo | None
-    gift: AlchemyLevelUpGiftRepo | None
     bubbles: AlchemyBubbleRepo | None
     arcade_odds: ArcadeOddsRepo | None
     arcade_grants: ArcadeGrantRepo | None
@@ -461,8 +459,9 @@ class ItemSourceRepo(Repository[ItemSources]):
             opened.event_box_drops(self.box_drops, found)
 
     def _level_up_gift(self, found: dict[str, list[ItemSource]]) -> None:
-        if self.gift is not None and self.bubbles is not None:
-            rewards.level_up_gift(self.gift, self.bubbles, found)
+        gift = self.fact(LEVEL_UP_GIFT)
+        if gift is not None and self.bubbles is not None:
+            rewards.level_up_gift(gift, self.bubbles, found)
 
     def _arcade(self, found: dict[str, list[ItemSource]]) -> None:
         if self.arcade_odds is not None and self.arcade_grants is not None:

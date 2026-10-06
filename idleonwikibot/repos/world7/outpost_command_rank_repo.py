@@ -6,10 +6,11 @@ import re
 from collections.abc import Callable
 from typing import Any
 
+from idleonwikibot.facts.rules import RuleRefused
+from idleonwikibot.facts.world7.royal_guardian_rules import ROYAL_GUARDIAN_RULES
+from idleonwikibot.facts.world7.royal_guardian_screens import COMMAND_RANK_ORDER
 from idleonwikibot.models.world7.outpost_command_rank import OutpostCommandRank
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
-from idleonwikibot.repos.code_rules import RuleRefused, game_rules
 
 #: The code facts: the rules, and the Armory panel's text naming the units.
 RULES, ORDER = "royal_guardian_rules", "command_rank_order"
@@ -38,18 +39,16 @@ class OutpostCommandRankRepo(Repository[OutpostCommandRank]):
     number of types than the rule counts is refused**, since the names would
     then be paired by guesswork.
     """
-
-    sections = (FACTS,)
     category = "Worlds/7"
 
     def build(self) -> None:
-        rules = game_rules(self, RULES)
-        order = code_fact(self, ORDER)
+        rules = self.rules(ROYAL_GUARDIAN_RULES)
+        order = self.fact(COMMAND_RANK_ORDER)
         if rules is None or order is None:
             return
         units = rules["PassiveUnitsz"].run
         try:
-            names = _named(str(order["text"]))
+            names = _named(str(order.text))
             kinds = _kinds(units)
             if kinds != len(names):
                 raise RuleRefused(f"the rule counts {kinds} unit types, the panel names {len(names)}")
@@ -62,7 +61,7 @@ class OutpostCommandRankRepo(Repository[OutpostCommandRank]):
         cycle = _period(adds)
         for rank in range(1, 2 * cycle + 1):
             self.add(str(rank), OutpostCommandRank(
-                upgrade=int(order["upgrade"]), rank=rank, adds=names[adds[rank - 1]], cycle=cycle,
+                upgrade=int(order.upgrade), rank=rank, adds=names[adds[rank - 1]], cycle=cycle,
                 glorified_adds=names[glorified],
             ))
 

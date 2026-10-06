@@ -30,7 +30,8 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import literal, matches, text_of, unwrapped
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: The screen's current opponent and current stone, as `_GenINFO` entries.
 OPPONENT, STONE = 132, 146
@@ -183,10 +184,19 @@ def _operator(node: Node, source: bytes) -> str | None:
     return text_of(operator, source) if operator is not None else None
 
 
+class SummoningStonesRecord(Model):
+    """The ``summoning_stones`` record."""
+
+    first_opponent: dict[str, str]
+    deathnote_offset: int
+    fights: dict[str, int]
+
+
 SUMMONING_STONES = Fact(
     name="summoning_stones",
-    block=None,
+    at=WHOLE_FILE,
     about="the first opponent of each Summoning stone that walks on from one, the Deathnote offset of the rest,"
     " and the stones with their own count of fights",
     read=read_summoning_stones,
+    gives=SummoningStonesRecord,
 )

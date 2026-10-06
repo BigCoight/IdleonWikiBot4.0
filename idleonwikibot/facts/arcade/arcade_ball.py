@@ -27,7 +27,8 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import matches, text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: The event the screen grants a bucket's reward with: it names the screen.
 ANCHOR = "_customEvent_PachiStuff2"
@@ -121,9 +122,79 @@ def read_arcade_ball(root: Node, source: bytes) -> Record:
     }
 
 
+class Kick(Model):
+    """One ``Kick`` entry."""
+
+    odds: int | None
+    speed: float
+    time: float
+
+
+class Rows(Model):
+    """One ``rows`` entry."""
+
+    first: str
+    last: str
+    time: float
+    last_time: float
+
+
+class Turn(Model):
+    """One ``turn`` entry."""
+
+    chance: float
+    wall: int
+    step: float
+
+
+class Launch(Model):
+    """One ``launch`` entry."""
+
+    x: int
+
+
+class Drop(Model):
+    """One ``drop`` entry."""
+
+    x: int
+    gap: int
+    time: float
+    row: str
+
+
+class Jackpot(Model):
+    """One ``jackpot`` entry."""
+
+    balls: int
+    gate: int
+    other_gate: int
+    other_gate_chance: float
+
+
+class Edge(Model):
+    """One ``Edge`` entry."""
+
+    below: int
+    bucket: str
+
+
+class ArcadeBallRecord(Model):
+    """The ``arcade_ball`` record."""
+
+    tick: float
+    kicks: list[Kick]
+    rows: Rows
+    turn: Turn
+    launch: Launch
+    drop: Drop
+    jackpot: Jackpot
+    edges: list[Edge]
+
+
 ARCADE_BALL = Fact(
     name="arcade_ball",
-    block=None,
+    at=WHOLE_FILE,
     about="how an Arcade ball moves and which bucket it scores in, from the Arcade screen's code",
     read=read_arcade_ball,
+    gives=ArcadeBallRecord,
 )

@@ -26,7 +26,8 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record, walk
+from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record, walk
+from idleonwikibot.models.base import Model
 
 #: The dispatch function the odds live inside.
 BLOCK = "RunCodeOfTypeXforThingY"
@@ -96,9 +97,23 @@ def _fraction(raw: bytes) -> float | None:
     return value if 0 < value < 1 else None
 
 
+class Tier(Model):
+    """One ``Tier`` entry."""
+
+    tier: int
+    thresholds: list[float]
+
+
+class CompanionOddsRecord(Model):
+    """The ``companion_odds`` record."""
+
+    tiers: list[Tier]
+
+
 COMPANION_ODDS = Fact(
     name="companion_odds",
-    block=BLOCK,
+    at=Block(BLOCK),
     about="the companion pull's cumulative band thresholds, per food tier",
     read=read_odds,
+    gives=CompanionOddsRecord,
 )

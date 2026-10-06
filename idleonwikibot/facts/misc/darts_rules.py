@@ -46,8 +46,9 @@ from idleonwikibot.core.extract.code_literals import (
     unwrapped,
 )
 from idleonwikibot.core.extract.code_shapes import field, operator_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.logic.run_rule import term_name
+from idleonwikibot.models.base import Model
 
 #: The minigame's behaviour, and the method that runs its throws.
 BEHAVIOUR, RUN = "scripts.ActorEvents_510", "_event_Darts"
@@ -342,9 +343,67 @@ def _raised(scope: Node, source: bytes, target: str) -> float:
     return total
 
 
+class Wind(Model):
+    """One ``wind`` entry."""
+
+    every: int
+    new_wind_chance: float
+    direction_low: str
+    direction_high: str
+    x: str
+    y: str
+    factor_low: float
+    factor_high: float
+    factor_term: str
+
+
+class Shown(Model):
+    """One ``shown`` entry."""
+
+    expression: str
+    bands: list[float]
+    none: str
+
+
+class LowestRing(Model):
+    """One ``LowestRing`` entry."""
+
+    from_hits: int
+    ring: int
+
+
+class Rings(Model):
+    """One ``rings`` entry."""
+
+    count: int
+    ring: str
+    points: str
+
+
+class Streak(Model):
+    """One ``Streak`` entry."""
+
+    every: int
+    lives: float
+    points: float
+    items: list[str]
+
+
+class DartsRulesRecord(Model):
+    """The ``darts_rules`` record."""
+
+    hits: str
+    wind: Wind
+    shown: Shown
+    lowest_ring: list[LowestRing]
+    rings: Rings
+    streak: list[Streak]
+
+
 DARTS_RULES = Fact(
     name="darts_rules",
-    block=None,
+    at=WHOLE_FILE,
     about="Throwy Darts' wind, ring points, missed rings and bullseye streaks, from its code",
     read=read_darts_rules,
+    gives=DartsRulesRecord,
 )

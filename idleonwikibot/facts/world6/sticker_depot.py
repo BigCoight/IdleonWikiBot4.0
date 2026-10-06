@@ -18,7 +18,8 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 OWNED = r'1==m\._customBlock_Summoning\("EventShopOwned",(\d+),0\)&&\(this\._UIinventory14\[36\]\.push\(k\._customBlock_addImgInst\("(\w+)\.png"\)\)'
 FARMED = r'this\._UIinventory14\[36\]\.push\(k\._customBlock_addImgInst\("(\w+)"\+this\._DRI\+"\.png"\)\)'
@@ -44,9 +45,24 @@ def read_sticker_depot(root: Node, source: bytes) -> Record:
     }
 
 
+class EventSticker(Model):
+    """One ``EventSticker`` entry."""
+
+    event_shop: int
+    sprite: str
+
+
+class StickerDepotRecord(Model):
+    """The ``sticker_depot`` record."""
+
+    farmed_sprite: str
+    event_stickers: list[EventSticker]
+
+
 STICKER_DEPOT = Fact(
     name="sticker_depot",
-    block=None,
+    at=WHOLE_FILE,
     about="the event-shop stickers the Sticker Depot shows and does not count",
     read=read_sticker_depot,
+    gives=StickerDepotRecord,
 )

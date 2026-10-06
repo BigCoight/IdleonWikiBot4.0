@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.rules import RuleRefused
+from idleonwikibot.facts.world7.table_rules import EQUINOX_BAR
 from idleonwikibot.models.equinox.equinox_bar_step import EquinoxBarStep
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS
-from idleonwikibot.repos.code_rules import RuleRefused, game_rules
 
 #: The record, and the rule in it.
 FACT, RULE = "equinox_bar_rule", "BarFillReq"
@@ -20,12 +20,10 @@ class EquinoxBarRepo(Repository[EquinoxBarStep]):
     The branch sums ``Dream[2]`` to ``Dream[15]`` into ``DNSM.DreamDN1`` and
     returns a formula of the sum; the sum is what is bound here.
     """
-
-    sections = (FACTS,)
     category = "Misc/Equinox"
 
     def build(self) -> None:
-        rules = game_rules(self, FACT)
+        rules = self.rules(EQUINOX_BAR)
         if rules is None:
             return
         for total in LEVELS:

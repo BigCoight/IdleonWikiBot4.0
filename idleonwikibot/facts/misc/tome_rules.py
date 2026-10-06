@@ -21,12 +21,14 @@ from __future__ import annotations
 
 import re
 
+from pydantic import Field
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.rule_expressions import branch_node
 from idleonwikibot.facts.world7.table_rules import function_body
+from idleonwikibot.models.base import Model
 
 NUMBER = r"\d*\.?\d+(?:e\d+)?"
 POINTS = r"c\.asNumber\(n\.__cast\(a\.engine\.getGameAttribute\(\"PixelHelperActor\"\)\[4\]\.behaviors\.getBehavior\(\"ActorEvents_229\"\),mb\)\._GenInfo\[84\]\)"
@@ -82,9 +84,39 @@ def read_tome_rules(root: Node, source: bytes) -> Record:
     }
 
 
+class Bonuse(Model):
+    """One ``Bonuse`` entry."""
+
+    bonus: int
+    coefficient: float | None = None
+    from_: float | None = Field(default=None, alias='from')
+    step: float | None = None
+    power: float | None = None
+    slot: int | None = None
+    upgrade: int | None = None
+    bubble: str | None = None
+
+
+class Epilogue(Model):
+    """One ``epilogue`` entry."""
+
+    step: float
+    power: float
+    half: float
+
+
+class TomeRulesRecord(Model):
+    """The ``tome_rules`` record."""
+
+    bonuses: list[Bonuse]
+    beside: dict[str, int]
+    epilogue: Epilogue
+
+
 TOME_RULES = Fact(
     name="tome_rules",
-    block=None,
+    at=WHOLE_FILE,
     about="the Tome's bonuses and its epilogue's shape, from the rules that compute them",
     read=read_tome_rules,
+    gives=TomeRulesRecord,
 )

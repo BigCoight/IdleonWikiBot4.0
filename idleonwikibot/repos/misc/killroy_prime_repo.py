@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.rules import GameRule, RuleRefused
+from idleonwikibot.facts.world7.table_rules import KILLROY_RULE
 from idleonwikibot.models.misc.killroy_prime_step import KillroyPrimeStep
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS
-from idleonwikibot.repos.code_rules import GameRule, RuleRefused, game_rules, least_whole
+from idleonwikibot.repos.code_rules import least_whole
 
 FACT, RULE, DAMAGE = "killroy_rule", "KillroyDMG", "damage"
 
@@ -19,12 +20,10 @@ class KillroyPrimeRepo(Repository[KillroyPrimeStep]):
     The rule sums every Killroy kill (``KRbest``, over the monsters of
     ``DeathNoteMobs``) and turns the sum into a percent; the sum is bound.
     """
-
-    sections = (FACTS,)
     category = "Misc"
 
     def build(self) -> None:
-        rules = game_rules(self, FACT)
+        rules = self.rules(KILLROY_RULE)
         if rules is None:
             return
         try:

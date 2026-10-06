@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from idleonwikibot.core.logic.run_rule import run_rule
+from idleonwikibot.facts.rules import RuleRefused
+from idleonwikibot.facts.world5.msa_bonuses import MSA_BONUSES
 from idleonwikibot.models.world5.msa_bonus import MsaBonus
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
-from idleonwikibot.repos.code_rules import RuleRefused, least_whole
+from idleonwikibot.repos.code_rules import least_whole
 
 FACT = "msa_bonuses"
 
@@ -23,16 +24,14 @@ class MsaBonusRepo(Repository[MsaBonus]):
     Each bonus's rule is run on the total waves: ``per_ten_waves`` is what ten
     more waves add far in, ``waves_before`` the waves before its first step.
     """
-
-    sections = (FACTS,)
     category = "Worlds/5"
 
     def build(self) -> None:
-        found = code_fact(self, FACT)
+        found = self.fact(MSA_BONUSES)
         if found is None:
             return
-        for bonus in found["bonuses"]:
-            rule = bonus["expression"]
+        for bonus in found.bonuses:
+            rule = bonus.expression
 
             def at(waves: int, rule: str = rule) -> float:
                 return float(run_rule(rule, bindings={WAVES: waves}))
@@ -40,13 +39,13 @@ class MsaBonusRepo(Repository[MsaBonus]):
             try:
                 first = least_whole(lambda waves: at(waves) > 0, 0, FAR)
                 row = MsaBonus(
-                    index=bonus["index"],
-                    gate=bonus["gate"],
-                    gate_index=bonus["gate_index"],
+                    index=bonus.index,
+                    gate=bonus.gate,
+                    gate_index=bonus.gate_index,
                     per_ten_waves=round(at(FAR + 10) - at(FAR), 9),
                     waves_before=(first or 0) - 10,
                 )
             except (RuleRefused, ValueError) as error:
-                self.version.problem(f"{FACT} {bonus['index']}: {error}")
+                self.version.problem(f"{FACT} {bonus.index}: {error}")
                 continue
             self.add(str(row.index), row)

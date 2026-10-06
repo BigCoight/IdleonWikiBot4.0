@@ -21,8 +21,10 @@ from idleonwikibot.core.extract.code_literals import (
     strings_equal_to,
     text_of,
 )
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.rolls import RollReader, tested_statements
+from idleonwikibot.facts.roll_leaf import RollLeaf
+from idleonwikibot.models.base import Model
 
 #: The inventory's behaviour, which opens the box.
 INVENTORY = "scripts.ActorEvents_38"
@@ -59,9 +61,17 @@ def read_guild_giftbox(root: Node, source: bytes) -> Record:
     return {"box": GIFTBOX, "outcomes": leaves}
 
 
+class GuildGiftboxRecord(Model):
+    """The ``guild_giftbox`` record."""
+
+    box: str
+    outcomes: list[RollLeaf]
+
+
 GUILD_GIFTBOX = Fact(
     name="guild_giftbox",
-    block=None,
+    at=WHOLE_FILE,
     about="what a Guild Giftbox rolls, from the code that opens it",
     read=read_guild_giftbox,
+    gives=GuildGiftboxRecord,
 )

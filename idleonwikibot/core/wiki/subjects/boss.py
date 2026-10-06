@@ -1,6 +1,6 @@
 """``Module:Bosses/data.json``: the six boss fights, the world bosses' spawns, the Emperor's showdowns.
 
-- **Bosses** (`BossDetailRepo`, `BossRulesRepo`): one entry per boss, one
+- **Bosses** (`BossDetailRepo`, `BossRulesFacts`): one entry per boss, one
   difficulty per monster the door offers. A difficulty's health, defence and
   EXP are the fight's: the row's, times Kattlekruk's multiplier, or the
   Emperor's first showdown. The Emperor's defence and EXP, which his fight
@@ -14,9 +14,9 @@
 - **Labels**: the Chaotic and third difficulties are named as the game names
   their monsters (``Chaotic Amarok``, ``Radiant Amarok``); the first is the
   wiki's ``Normal``. Images are the wiki's files.
-- **World bosses** (`BossRulesRepo`'s ``spawns``): the first day each number of
+- **World bosses** (`BossRulesFacts`'s ``spawns``): the first day each number of
   spawns is reached, up to the cap.
-- **Showdowns** (`BossRulesRepo`, `EmperorBonusRepo`): the Emperor's health and
+- **Showdowns** (`BossRulesFacts`, `EmperorBonusRepo`): the Emperor's health and
   reward for each of the first two cycles of rewards, and for any showdown ``L``
   as formulas in the calculator gadget's language: ``healthFormula``, and
   ``rewardFormula``, the position in ``rewards`` (one cycle) of its reward.
@@ -39,21 +39,22 @@ from idleonwikibot.core.wiki.subjects.shared import (
     multiplier,
 )
 from idleonwikibot.core.wiki.values import number
+from idleonwikibot.facts.enemy.boss_rules import BOSS_RULES
+from idleonwikibot.facts.enemy.enemy_rules import ENEMY_RULES
+from idleonwikibot.facts.misc.tempest_drops import TEMPEST_DROPS
 from idleonwikibot.models.enemy.boss_rules import BossFight, BossRules
 from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
-from idleonwikibot.repos.enemy.boss_rules_repo import BossRulesRepo
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
-from idleonwikibot.repos.enemy.enemy_rules_repo import EnemyRulesRepo
 from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
-from idleonwikibot.repos.misc.tempest_drops_repo import TempestDropsRepo
 from idleonwikibot.repos.overrides import (
     bosses,
     difficulties,
     maps_per_world,
     worlds,
 )
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world6.emperor_bonus_repo import EmperorBonusRepo
 
 #: The wiki's name for the first difficulty; the game names only the others.
@@ -76,14 +77,14 @@ def _labels(names: list[str]) -> list[str]:
 
 def _accuracy(source: Source, defence: float | None) -> list[float] | None:
     """The accuracy that hits 5% and 100% of the time, by the game's rule."""
-    tempest = source.repo(TempestDropsRepo).get("tempest")
+    tempest = source.repo(published(TEMPEST_DROPS)).row()
     if tempest is None or defence is None:
         return None
     return [defence / float(tempest.accuracy_low_divide), defence * float(tempest.accuracy_high_times)]
 
 
 def _defence0(source: Source, damage: float) -> float | None:
-    rules = source.repo(EnemyRulesRepo).rules()
+    rules = source.repo(published(ENEMY_RULES)).row()
     return rules.damage.defence_for_no_damage(damage) if rules is not None else None
 
 
@@ -227,7 +228,7 @@ def _world_bosses(rules: BossRules, source: Source) -> list[dict[str, Any]]:
 
 def boss_data(source: Source, version: str) -> DataPage:
     """The boss fights, the world bosses' spawns and the Emperor's showdowns."""
-    rules = source.repo(BossRulesRepo).rules()
+    rules = source.repo(published(BOSS_RULES)).row()
     found = [_boss(fight, rules, source) for fight in rules.fights if fight.boss < len(bosses())] if rules else []
     listed = [one for one in found if one is not None]
     world_bosses = _world_bosses(rules, source) if rules else []

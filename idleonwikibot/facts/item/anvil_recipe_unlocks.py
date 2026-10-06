@@ -36,7 +36,8 @@ import re
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 ACS = 'a.engine.getGameAttribute("AnvilCraftStatus")'
 DROP = re.compile(
@@ -216,9 +217,81 @@ def read_anvil_recipe_unlocks(root: Node, source: bytes) -> Record:
     }
 
 
+class Drop(Model):
+    """One ``Drop`` entry."""
+
+    tab: int
+    recipes: list[int]
+    by: str
+    name: str
+    quest: int | None = None
+    chance: float | None = None
+
+
+class AnvilRecipeUnlocksMerit(Model):
+    """One ``AnvilRecipeUnlocksMerit`` entry."""
+
+    world: int
+    tab: int
+    recipes: list[int]
+
+
+class Dream(Model):
+    """One ``Dream`` entry."""
+
+    tab: int
+    recipe: int
+    dream: int
+
+
+class Start(Model):
+    """One ``Start`` entry."""
+
+    tab: int
+    recipes: list[int]
+
+
+class Crafted(Model):
+    """One ``Crafted`` entry."""
+
+    tab: int
+    recipe: int
+    after_tab: int
+    after: int
+
+
+class Achievement(Model):
+    """One ``Achievement`` entry."""
+
+    tab: int
+    recipe: int
+    achievement: int
+
+
+class AnvilRecipeUnlocksScene(Model):
+    """One ``AnvilRecipeUnlocksScene`` entry."""
+
+    tab: int
+    recipe: int
+    scene: int
+
+
+class AnvilRecipeUnlocksRecord(Model):
+    """The ``anvil_recipe_unlocks`` record."""
+
+    drops: list[Drop]
+    merit: list[AnvilRecipeUnlocksMerit]
+    dreams: list[Dream]
+    starts: list[Start]
+    crafted: list[Crafted]
+    achievements: list[Achievement]
+    scenes: list[AnvilRecipeUnlocksScene]
+
+
 ANVIL_RECIPE_UNLOCKS = Fact(
     name="anvil_recipe_unlocks",
-    block=None,
+    at=WHOLE_FILE,
     about="the anvil recipes the code unlocks: dropped, bought, dreamt, at a tab's start, by crafting, an achievement or a map",
     read=read_anvil_recipe_unlocks,
+    gives=AnvilRecipeUnlocksRecord,
 )

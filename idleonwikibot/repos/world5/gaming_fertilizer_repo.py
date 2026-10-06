@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.facts.rules import GameRule, RuleRefused
+from idleonwikibot.facts.world7.table_rules import GAMING_RULES
 from idleonwikibot.models.world5.gaming_fertilizer_level import GamingFertilizerLevel
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS
-from idleonwikibot.repos.code_rules import GameRule, RuleRefused, game_rules, least_whole
+from idleonwikibot.repos.code_rules import least_whole
 from idleonwikibot.repos.server.server_var_repo import VARS, ServerVarRepo
 
 FACT, COST = "gaming_rules", "FertilizerUpgCosts"
@@ -48,13 +49,13 @@ class GamingFertilizerRepo(Repository[GamingFertilizerLevel]):
     says so.
     """
 
-    sections = (FACTS, VARS)
+    sections = (VARS,)
     category = "Worlds/5"
 
     server: ServerVarRepo
 
     def build(self) -> None:
-        rules = game_rules(self, FACT)
+        rules = self.rules(GAMING_RULES)
         if rules is None:
             return
         found = self.server.get(SERVER_VAR)

@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.rules import GameRule, RuleRefused
+from idleonwikibot.facts.world7.table_rules import SAILING_RULES
 from idleonwikibot.models.world5.sailing_ship_frame import SailingShipFrame
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS
-from idleonwikibot.repos.code_rules import GameRule, RuleRefused, game_rules
 
 FACT, RULE = "sailing_rules", "BoatFrame"
 
@@ -23,12 +23,10 @@ class SailingShipFrameRepo(Repository[SailingShipFrame]):
     the next frame at each threshold. The last is drawn only with grid square
     105, so the rule is run without the square and with it.
     """
-
-    sections = (FACTS,)
     category = "Worlds/5"
 
     def build(self) -> None:
-        rules = game_rules(self, FACT)
+        rules = self.rules(SAILING_RULES)
         if rules is None:
             return
         try:

@@ -18,7 +18,14 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    OneRow,
+    Record,
+)
+from idleonwikibot.models.world7.orion_fills import OrionFills
 
 SLOT = r'c\.asNumber\(a\.engine\.getGameAttribute\("OptionsListAccount"\)\[254\+i\]\)'
 
@@ -50,7 +57,9 @@ def read_orion_fills(root: Node, source: bytes) -> Record:
 
 ORION_FILLS = Fact(
     name="orion_fills",
-    block=None,
+    at=WHOLE_FILE,
     about="what Orion's upgrade texts are filled with",
     read=read_orion_fills,
+    gives=OrionFills,
+    publish=OneRow("orion", category="Worlds/7"),
 )

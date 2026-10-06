@@ -26,8 +26,10 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import literal, matches, text_of, unwrapped
 from idleonwikibot.core.extract.evaluate import parse_number
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
+from idleonwikibot.facts.rules import Rules
 from idleonwikibot.facts.world7.table_rules import sub_expression
+from idleonwikibot.models.base import Model
 
 
 def assigned_chain(node: Node, source: bytes) -> list[dict[str, Any]]:
@@ -87,11 +89,25 @@ def read_chest_tiers(body: Node, source: bytes) -> Record:
     return {"tiers": assigned_chain(outermost[0], source)}
 
 
+class Tier(Model):
+    """One ``Tier`` entry."""
+
+    below: float | None
+    value: int
+
+
+class SailingChestTiersRecord(Model):
+    """The ``sailing_chest_tiers`` record."""
+
+    tiers: list[Tier]
+
+
 SAILING_CHEST_TIERS = Fact(
     name="sailing_chest_tiers",
-    block="AddChest",
+    at=Block("AddChest"),
     about="the draw below which a sailing chest reaches each tier",
     read=read_chest_tiers,
+    gives=SailingChestTiersRecord,
 )
 
 
@@ -127,10 +143,9 @@ def read_post_office_streak(body: Node, source: bytes) -> Record:
 
 POST_OFFICE_STREAK = Fact(
     name="post_office_streak",
-    block="OfficeboxOrders",
+    at=Block("OfficeboxOrders"),
     about="the bonus boxes a completed post office order gives by its streak",
     read=read_post_office_streak,
+    gives=Rules,
 )
 
-#: Both chains, in the order the facts pass writes them.
-TIER_CHAINS: tuple[Fact, ...] = (SAILING_CHEST_TIERS, POST_OFFICE_STREAK)

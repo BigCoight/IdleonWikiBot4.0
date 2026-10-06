@@ -50,6 +50,10 @@ from idleonwikibot.core.wiki.subjects import (
 from idleonwikibot.core.wiki.subjects.caverns import camp as caverns_camp
 from idleonwikibot.core.wiki.subjects.caverns import workshop as caverns_workshop
 from idleonwikibot.core.wiki.subjects.spelunking import shop as spelunking_shop
+from idleonwikibot.facts.registry import fact_named
+from idleonwikibot.facts.rules import GameRule
+from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
+from idleonwikibot.facts.world7.zenith_market_cost import ZENITH_MARKET_COST
 from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import (
     FACT,
     RULE,
@@ -58,7 +62,6 @@ from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import (
 )
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_rules import GameRule, game_rules
 from idleonwikibot.repos.dungeons.dungeon_item_repo import RARITIES, DungeonItemRepo
 from idleonwikibot.repos.misc.arcane_crystal_step_repo import ArcaneCrystalStepRepo
 from idleonwikibot.repos.misc.compass_upgrade_repo import CompassUpgradeRepo
@@ -71,6 +74,7 @@ from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeR
 from idleonwikibot.repos.misc.upgrades.grimoire_upgrade_repo import GrimoireUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.tesseract_upgrade_repo import TesseractUpgradeRepo
 from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world2.post_office_streak_repo import PostOfficeStreakRepo
 from idleonwikibot.repos.world3.atom_collider_repo import AtomColliderRepo
@@ -93,8 +97,6 @@ from idleonwikibot.repos.world6.summoning_upgrade_repo import SummoningUpgradeRe
 from idleonwikibot.repos.world7.bubba_upgrade_repo import BubbaUpgradeRepo
 from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
 from idleonwikibot.repos.world7.coral_reef_upgrade_repo import CoralReefUpgradeRepo
-from idleonwikibot.repos.world7.jelly_rules_repo import ONLY as JELLY_RULES
-from idleonwikibot.repos.world7.jelly_rules_repo import JellyRulesRepo
 from idleonwikibot.repos.world7.jelly_upgrade_repo import JellyUpgradeRepo
 from idleonwikibot.repos.world7.orion_upgrade_repo import OrionUpgradeRepo
 from idleonwikibot.repos.world7.poppy_upgrade_repo import PoppyUpgradeRepo
@@ -102,7 +104,6 @@ from idleonwikibot.repos.world7.spelunking.spelunking_upgrade_repo import (
     SpelunkingUpgradeRepo,
 )
 from idleonwikibot.repos.world7.sushi_station_upgrade_repo import SushiStationUpgradeRepo
-from idleonwikibot.repos.world7.zenith_market_cost_repo import ZenithMarketCostRepo
 from idleonwikibot.repos.world7.zenith_market_upgrade_repo import ZenithMarketUpgradeRepo
 
 SUMMONING_FACT = "summoning_cost_rules"
@@ -156,7 +157,7 @@ def test_every_arcade_cost_formula_is_the_games_rule(v122: Version) -> None:
     # The formula is written from constants read off `ArcadeCost`; the rule
     # itself runs here, so a constant read wrongly, or a row priced by the wrong
     # branch, fails at the level where they part.
-    rules = game_rules(ArcadeBonusCostRepo.load(v122), FACT)
+    rules = ArcadeBonusCostRepo.load(v122).rules(fact_named(FACT))
     assert rules is not None
     rows = arcade.arcade_shop_rows(Source.for_version(v122))
     assert len(rows) == 73
@@ -199,7 +200,7 @@ def test_every_vault_cost_formula_is_the_games_rule(v122: Version) -> None:
     # from the repository; running the rule for every row at three levels
     # catches a multiplier read for the wrong position.
     repo = VaultUpgradeRepo.load(v122)
-    rules = game_rules(repo, SUMMONING_FACT)
+    rules = repo.rules(fact_named(SUMMONING_FACT))
     if rules is None:
         pytest.skip(f"1.22's facts predate {SUMMONING_FACT}: extract --facts-only --version 1.22")
     rows = repo.as_list
@@ -262,7 +263,7 @@ def test_every_masterclass_cost_formula_is_the_games_rule(
     # formula; running the rule for every row catches a row's position read
     # from the published order rather than the game's.
     loaded = repo.load(v122)
-    rules = game_rules(loaded, fact)
+    rules = loaded.rules(fact_named(fact))
     if rules is None:
         pytest.skip(f"1.22's facts predate {fact}: extract --facts-only --version 1.22")
     for position, one in enumerate(loaded.as_list):
@@ -302,7 +303,7 @@ def test_every_summoning_orion_and_poppy_cost_formula_is_the_games_rule(v122: Ve
     # Orion's and Poppy's first upgrades are priced by the level as well;
     # running every rule catches a first row priced as the rest.
     repo = SummoningUpgradeRepo.load(v122)
-    rules = game_rules(repo, SUMMONING_FACT)
+    rules = repo.rules(fact_named(SUMMONING_FACT))
     if rules is None:
         pytest.skip(f"1.22's facts predate {SUMMONING_FACT}: extract --facts-only --version 1.22")
     checked = 0
@@ -350,7 +351,7 @@ def test_every_summoning_orion_and_poppy_cost_formula_is_the_games_rule(v122: Ve
 
 def test_every_bubba_cost_formula_is_the_games_rule(v122: Version) -> None:
     repo = BubbaUpgradeRepo.load(v122)
-    rules = game_rules(repo, "bubba_cost_rule")
+    rules = repo.rules(fact_named("bubba_cost_rule"))
     if rules is None:
         pytest.skip("1.22's facts predate bubba_cost_rule: extract --facts-only --version 1.22")
     for position, (_name, one) in enumerate(repo.items()):
@@ -382,7 +383,7 @@ def test_every_atom_cost_formula_is_the_games_rule(v122: Version) -> None:
     # The price is floored below a million and left whole above it: levels on
     # both sides of that line are checked.
     repo = AtomColliderRepo.load(v122)
-    rules = game_rules(repo, "atom_cost_rule")
+    rules = repo.rules(fact_named("atom_cost_rule"))
     if rules is None:
         pytest.skip("1.22's facts predate atom_cost_rule: extract --facts-only --version 1.22")
     for position, one in enumerate(repo.as_list):
@@ -400,7 +401,7 @@ def test_every_armory_cost_formula_is_the_games_rule(v122: Version) -> None:
     # Two upgrades are priced flat for their first levels (rows 46 and 58), then
     # by the shelf's factor; levels on both sides of the flat run are checked.
     repo = ArmoryUpgradeRepo.load(v122)
-    rules = game_rules(repo, "armory_cost_rule")
+    rules = repo.rules(fact_named("armory_cost_rule"))
     if rules is None:
         pytest.skip("1.22's facts predate armory_cost_rule: extract --facts-only --version 1.22")
     upgrades = repo.as_list
@@ -430,7 +431,7 @@ def test_every_spelunking_cost_formula_is_the_games_rule(v122: Version) -> None:
     # The rule's statements compute the talent and meal discounts it then
     # applies; they run here at nothing, as the published price is before them.
     repo = SpelunkingUpgradeRepo.load(v122)
-    rules = game_rules(repo, "spelunking_cost_rule")
+    rules = repo.rules(fact_named("spelunking_cost_rule"))
     if rules is None:
         pytest.skip("1.22's facts predate spelunking_cost_rule: extract --facts-only --version 1.22")
     for at, one in enumerate(repo.as_list):
@@ -451,7 +452,7 @@ def test_every_spelunking_cost_formula_is_the_games_rule(v122: Version) -> None:
 def test_every_zenith_cost_formula_is_the_games_rule(v122: Version) -> None:
     # The rule is read from the game's code; the formula is written from its
     # fields, so a floor line or growth read wrongly parts from it.
-    rule = ZenithMarketCostRepo.load(v122).get("zenith")
+    rule = published(ZENITH_MARKET_COST).load(v122).row()
     assert rule is not None
     for _key, one in ZenithMarketUpgradeRepo.load(v122).items():
         base, growth = float(one.unlock_cost), float(one.cost_exponent)
@@ -467,7 +468,7 @@ def test_every_clamworks_cost_formula_is_the_games_rule(v122: Version) -> None:
     # itself the game's rule: run at two promotions, a formula that dropped the
     # promotion or its exponent would part at the second.
     repo = ClamworksUpgradeRepo.load(v122)
-    rules = game_rules(repo, "clamworks_cost_rules")
+    rules = repo.rules(fact_named("clamworks_cost_rules"))
     if rules is None:
         pytest.skip("1.22's facts predate clamworks_cost_rules: extract --facts-only --version 1.22")
     for _key, one in repo.items():
@@ -487,7 +488,7 @@ def test_every_clamworks_cost_formula_is_the_games_rule(v122: Version) -> None:
 
 def test_every_dungeon_item_cost_formula_is_the_games_rule(v122: Version) -> None:
     repo = DungeonItemRepo.load(v122)
-    rules = game_rules(repo, "dungeon_item_cost_rule")
+    rules = repo.rules(fact_named("dungeon_item_cost_rule"))
     if rules is None:
         pytest.skip("1.22's facts predate dungeon_item_cost_rule: extract --facts-only --version 1.22")
     for position, one in enumerate(repo.as_list):
@@ -504,7 +505,7 @@ def test_every_sneaking_cost_formula_is_the_games_rule(v122: Version) -> None:
     # JadeUpgCost prices position 0 and every position past 16 higher; running
     # it for every row catches a step put on the wrong position.
     repo = SneakingUpgradeRepo.load(v122)
-    rules = game_rules(repo, "sneaking_cost_rule")
+    rules = repo.rules(fact_named("sneaking_cost_rule"))
     if rules is None:
         pytest.skip("1.22's facts predate sneaking_cost_rule: extract --facts-only --version 1.22")
     for position, (_key, one) in enumerate(repo.items()):
@@ -523,7 +524,7 @@ def test_every_sneaking_cost_formula_is_the_games_rule(v122: Version) -> None:
 def test_every_breeding_cost_formula_is_the_games_rule(v122: Version) -> None:
     # Two currencies a level: DNA (the rule's s = 0) and the meal (s = 1).
     repo = BreedingUpgradeRepo.load(v122)
-    rules = game_rules(repo, "breeding_cost_rule")
+    rules = repo.rules(fact_named("breeding_cost_rule"))
     if rules is None:
         pytest.skip("1.22's facts predate breeding_cost_rule: extract --facts-only --version 1.22")
     for index, one in enumerate(repo.as_list):
@@ -541,7 +542,7 @@ def test_the_arcane_crystal_formula_is_the_games_rule(v122: Version) -> None:
     # Run against ArcaneMapMulti itself at kill counts across its whole range,
     # and against each listed step: the least kills reach it, one fewer do not.
     repo = ArcaneCrystalStepRepo.load(v122)
-    rules, logs = game_rules(repo, "arcane_rules"), game_rules(repo, "log_rules")
+    rules, logs = repo.rules(fact_named("arcane_rules")), repo.rules(fact_named("log_rules"))
     assert rules is not None and logs is not None
     bindings = {"getLOG(...)": logs["getLOG"].run, "Log2(...)": logs["Log2"].run}
     formula = classes.ARCANE_CRYSTAL_FORMULA
@@ -573,7 +574,7 @@ def test_every_minigame_cost_formula_is_the_games_rule(v122: Version) -> None:
     # The rules read the level from OptionsListAccount[419 + t] (Hoops) and
     # [435 + t] (Darts), each upgrade's own slot.
     repo = MinigameUpgradeRepo.load(v122)
-    rules = game_rules(repo, "minigame_cost_rules")
+    rules = repo.rules(fact_named("minigame_cost_rules"))
     if rules is None:
         pytest.skip("1.22's facts predate minigame_cost_rules: extract --facts-only --version 1.22")
     rows = list(repo.as_list)
@@ -590,7 +591,7 @@ def test_every_palette_level_up_formula_is_the_games_rule(v122: Version) -> None
     # LVupChance reads the colour's level from Spelunk[9][t] and its two columns
     # from GamingPalette[t]; Palette Luck, a call of its own, is 1 (before it).
     repo = GamingPaletteRepo.load(v122)
-    rules = game_rules(repo, "palette_level_up_rule")
+    rules = repo.rules(fact_named("palette_level_up_rule"))
     if rules is None:
         pytest.skip("1.22's facts predate palette_level_up_rule: extract --facts-only --version 1.22")
     rule = GamingPaletteRuleRepo.load(v122).by_key[PALETTE_RULE]
@@ -629,7 +630,7 @@ def test_every_gem_shop_cost_formula_is_the_games_rule(v122: Version) -> None:
     # GemCost reads the count bought from GemItemsPurchased[info[4]] and the
     # increment and base cost from the purchase's MTXinfo row (info[7], info[3]).
     repo = GemShopItemRepo.load(v122)
-    rules = game_rules(repo, "gem_cost_rule")
+    rules = repo.rules(fact_named("gem_cost_rule"))
     if rules is None:
         pytest.skip("1.22's facts predate gem_cost_rule: extract --facts-only --version 1.22")
     stepped = [one for one in repo.as_list if one.sold and gemshop.whole(one.cost_increment)]
@@ -647,7 +648,7 @@ def test_every_tome_points_formula_is_the_games_rule(v122: Version) -> None:
     # TomePTS is ceil(TomePCT × Tome[t][3]); TomePCT reads the player's quantity
     # from DNSM.TomeQTY[t] and the line's key quantity and shape from Tome[t].
     repo = TomeLineRepo.load(v122)
-    rules, logs = game_rules(repo, "tome_points_rules"), game_rules(repo, "log_rules")
+    rules, logs = repo.rules(fact_named("tome_points_rules")), repo.rules(fact_named("log_rules"))
     if rules is None:
         pytest.skip("1.22's facts predate tome_points_rules: extract --facts-only --version 1.22")
     assert logs is not None
@@ -673,7 +674,7 @@ def test_every_coral_cost_formula_is_the_games_rule(v122: Version) -> None:
     # from Spelunk[13][t]; CoralKidUpgCost reads an upgrade's level from
     # OptionsListAccount[427 + t].
     repo = CoralReefUpgradeRepo.load(v122)
-    rules = game_rules(repo, "coral_cost_rules")
+    rules = repo.rules(fact_named("coral_cost_rules"))
     if rules is None:
         pytest.skip("1.22's facts predate coral_cost_rules: extract --facts-only --version 1.22")
     data = json.loads(coral_reef.coral_reef_data(Source.for_version(v122), "1.22").text)
@@ -702,7 +703,7 @@ def test_every_caverns_cost_formula_is_the_games_rule(v122: Version) -> None:
     # OptionsListAccount[630 + t] (its own discount and Bolaia's study cut bound
     # to none; it keeps its running price in DNSM).
     repo = HoleMeasurementRepo.load(v122)
-    measured, shops = game_rules(repo, "measurement_cost_rule"), game_rules(repo, "caverns_shop_cost_rules")
+    measured, shops = repo.rules(fact_named("measurement_cost_rule")), repo.rules(fact_named("caverns_shop_cost_rules"))
     if measured is None or shops is None:
         pytest.skip("1.22's facts predate the Caverns cost rules: extract --facts-only --version 1.22")
     source = Source.for_version(v122)
@@ -735,7 +736,7 @@ def test_every_market_cost_formula_is_the_games_rule(v122: Version) -> None:
     # level from FarmUpg[2 + i + 8t]; the Emperor's and the Exotic Market's cuts
     # are bound to none. It keeps its running cost in DNSM.
     repo = FarmingMarketUpgradeRepo.load(v122)
-    rules = game_rules(repo, "market_cost_rule")
+    rules = repo.rules(fact_named("market_cost_rule"))
     if rules is None:
         pytest.skip("1.22's facts predate market_cost_rule: extract --facts-only --version 1.22")
     rows = json.loads(farming.farming_data(Source.for_version(v122), "1.22").text)["markets"]
@@ -761,7 +762,7 @@ def test_every_compass_cost_formula_is_the_games_rule(v122: Version) -> None:
     # price is at its floor (the server's DustCost under it), and every
     # reduction a save gives is bound to none. It keeps its terms in DNSM.
     repo = CompassUpgradeRepo.load(v122)
-    rules = game_rules(repo, "compass_cost_rule")
+    rules = repo.rules(fact_named("compass_cost_rule"))
     if rules is None:
         pytest.skip("1.22's facts predate compass_cost_rule: extract --facts-only --version 1.22")
     source = Source.for_version(v122)
@@ -793,7 +794,7 @@ def test_every_station_cost_formula_is_the_games_rule(v122: Version) -> None:
     # MineheadUPG[t], Research[8][t] and the server's A_MineCost. Every discount
     # a save gives is bound to none; the running price sits in DNSM.
     repo = SushiStationUpgradeRepo.load(v122)
-    sushi, jelly, mine = (game_rules(repo, name) for name in ("sushi_cost_rule", "jelly_cost_rule", "minehead_cost_rule"))
+    sushi, jelly, mine = (repo.rules(fact_named(name)) for name in ("sushi_cost_rule", "jelly_cost_rule", "minehead_cost_rule"))
     if sushi is None or jelly is None or mine is None:
         pytest.skip("1.22's facts predate the station cost rules: extract --facts-only --version 1.22")
     none = {"DNSM": {"h": {}}, "SushiStuff(...)": lambda *_: 0, "JellyOperation(...)": lambda *_: 0,
@@ -811,7 +812,7 @@ def test_every_station_cost_formula_is_the_games_rule(v122: Version) -> None:
                 "DNSM": {"h": {"Sushi7zUpgCostDN": columns[4] or 1}},
                 "CustomLists": {"h": {"Research": {32: {t: row}}, "SushiUPG": {row: columns}}}})
             assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (one["name"], level)
-    jelly_rules = JellyRulesRepo.load(v122).by_key[JELLY_RULES]
+    jelly_rules = published(JELLY_RULES).load(v122).row()
     jelly_upgrades = JellyUpgradeRepo.load(v122).as_list
     for one in jelly_operator.upgrade_rows(source, jelly_rules):
         if one["costFormula"] is None:
@@ -845,7 +846,7 @@ def test_the_meal_level_formula_is_the_games_rule(v122: Version) -> None:
 def test_the_jelly_cell_formulas_are_the_rules(v122: Version) -> None:
     # The cell levels table draws JellyRules.exp_to_level and level x 100 /
     # divisor at its listed levels; the formulas give the same at any level.
-    rules = JellyRulesRepo.load(v122).by_key.get(JELLY_RULES)
+    rules = published(JELLY_RULES).load(v122).row()
     if rules is None:
         pytest.skip("1.22's facts predate the jelly rules")
     data = json.loads(jelly_operator.jelly_operator_data(Source.for_version(v122), "1.22").text)

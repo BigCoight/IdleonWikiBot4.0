@@ -45,8 +45,10 @@ from idleonwikibot.core.extract.code_literals import (
     strings_equal_to,
     text_of,
 )
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.rolls import RollReader, tested_statements
+from idleonwikibot.facts.roll_leaf import RollLeaf
+from idleonwikibot.models.base import Model
 
 #: The inventory's behaviour, which opens the boxes.
 INVENTORY = "scripts.ActorEvents_38"
@@ -267,9 +269,64 @@ def _methods(prototype: Node, source: bytes) -> dict[str, Node]:
     return found
 
 
+class Counter(Model):
+    """One ``counter`` entry."""
+
+    slot: int
+    before_roll: bool
+
+
+class RarePrize(Model):
+    """A box's rare prize: one in ``one_in`` opens, its odds stepping with each open."""
+
+    item: str
+    every: int
+    below: int
+    one_in: int
+    hits: int
+    base: float
+    step: float
+    floor: float
+    adds: int
+
+
+class SpawnedStat(Model):
+    """A spawned monster's stat: ``(stat + add) * mul ** power``, as the box's code scales it."""
+
+    add: float
+    mul: float
+    power: float
+
+
+class BoxRules(Model):
+    """What a box's code decides beyond its rolls: its rare prize, and how the
+    monsters it spawns are scaled, by stat (``hp``, ``exp``)."""
+
+    rare: RarePrize | None
+    spawned: dict[str, SpawnedStat]
+
+
+class EventBoxesBox(Model):
+    """One ``EventBoxesBox`` entry."""
+
+    box: str
+    trigger: str
+    opens_with: str
+    counter: Counter | None = None
+    outcomes: list[RollLeaf]
+    rules: BoxRules | None = None
+
+
+class EventBoxesRecord(Model):
+    """The ``event_boxes`` record."""
+
+    boxes: list[EventBoxesBox]
+
+
 EVENT_BOXES = Fact(
     name="event_boxes",
-    block=None,
+    at=WHOLE_FILE,
     about="what each event box rolls when opened, with the chance of each outcome",
     read=read_event_boxes,
+    gives=EventBoxesRecord,
 )

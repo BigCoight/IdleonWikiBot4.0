@@ -5,10 +5,11 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.logic.run_rule import run_rule
+from idleonwikibot.facts.misc.companion_food import COMPANION_FOOD
+from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.models.misc.companion_food import CompanionFood
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
-from idleonwikibot.repos.code_rules import RuleRefused, least_whole
+from idleonwikibot.repos.code_rules import least_whole
 
 FACT = "companion_food"
 
@@ -26,15 +27,13 @@ class CompanionFoodRepo(Repository[CompanionFood]):
     The tiers are the ones the cost rule's chains name: five for Legacy, four
     for the other banner.
     """
-
-    sections = (FACTS,)
     category = "Misc"
 
     def build(self) -> None:
-        found = code_fact(self, FACT)
+        found = self.fact(COMPANION_FOOD)
         if found is None:
             return
-        rules = {key: rule["expression"] for key, rule in found["rules"].items()}
+        rules = {key: rule.expression for key, rule in found.rules.items()}
         for banner, (option, slot, tiers) in BANNERS.items():
             for tier in tiers:
                 try:

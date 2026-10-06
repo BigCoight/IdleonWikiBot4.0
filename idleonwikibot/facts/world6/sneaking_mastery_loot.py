@@ -18,6 +18,7 @@ account. The list is the one the splicing variable was last set to.
 
 from __future__ import annotations
 
+from pydantic import Field
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import (
@@ -27,7 +28,8 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
     unwrapped,
 )
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: The loot lists, ``NinjaInfo[FIRST_LIST + floor]``.
 LOOT_LIST = "NinjaInfo"
@@ -204,9 +206,27 @@ def _paired(found: list[dict[str, object]]) -> list[dict[str, object]]:
     return out
 
 
+class Loot(Model):
+    """One ``Loot`` entry."""
+
+    rank: int
+    list_: int = Field(alias='list')
+    item: str
+    class_type: int | None
+    chance: float
+
+
+class SneakingMasteryLootRecord(Model):
+    """The ``sneaking_mastery_loot`` record."""
+
+    rank_slot: int
+    loot: list[Loot]
+
+
 SNEAKING_MASTERY_LOOT = Fact(
     name="sneaking_mastery_loot",
-    block="changemonsterDEF",
+    at=Block("changemonsterDEF"),
     about="the items a Sneak Mastery rank adds to the sneaking floors' loot, with their chances",
     read=read_mastery_loot,
+    gives=SneakingMasteryLootRecord,
 )

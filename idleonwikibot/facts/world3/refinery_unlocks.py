@@ -15,7 +15,8 @@ import re
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 LIST = re.compile(
     r'_DummyList\.push\("Blank"\),this\._DummyList\.push\("Blank"\),this\._GenINFO\.push\(this\._DummyList\),'
@@ -41,9 +42,16 @@ def read_refinery_unlocks(root: Node, source: bytes) -> Record:
     return {"costs": [int(value) for value in values[1:]]}
 
 
+class RefineryUnlocksRecord(Model):
+    """The ``refinery_unlocks`` record."""
+
+    costs: list[int]
+
+
 REFINERY_UNLOCKS = Fact(
     name="refinery_unlocks",
-    block=None,
+    at=WHOLE_FILE,
     about="what each refinery salt costs to unlock, in the salt before it",
     read=read_refinery_unlocks,
+    gives=RefineryUnlocksRecord,
 )

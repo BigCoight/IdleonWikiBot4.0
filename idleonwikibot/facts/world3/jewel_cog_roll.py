@@ -25,7 +25,8 @@ import re
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 NUMBER = r"\d*\.?\d+"
 ROLL = re.compile(
@@ -58,9 +59,23 @@ def read_jewel_cog_roll(root: Node, source: bytes) -> Record:
     }
 
 
+class JewelCogRollRecord(Model):
+    """The ``jewel_cog_roll`` record."""
+
+    climbs: int
+    climb_chance: float
+    row_chance: float
+    column_chance: float
+    boost_low: int
+    boost_high: int
+    boost_step: int
+    names: list[str]
+
+
 JEWEL_COG_ROLL = Fact(
     name="jewel_cog_roll",
-    block=None,
+    at=WHOLE_FILE,
     about="how a Jewel Cog's tier and boost are rolled, and its tiers' names",
     read=read_jewel_cog_roll,
+    gives=JewelCogRollRecord,
 )

@@ -26,7 +26,14 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    OneRow,
+    Record,
+)
+from idleonwikibot.models.world7.coral_rules import CoralRules
 
 NUMBER = r"(\d+(?:\.\d+)?(?:e\d+)?|\.\d+)"
 LV = r'c\.asNumber\(a\.engine\.getGameAttribute\("OptionsListAccount"\)\[Math\.round\(427\+t\)\]\)'
@@ -106,7 +113,9 @@ def read_coral_rules(root: Node, source: bytes) -> Record:
 
 CORAL_RULES = Fact(
     name="coral_rules",
-    block=None,
+    at=WHOLE_FILE,
     about="the Coral Kid's costs, bonuses and unlocks, and the Dancing Coral's shrine levels",
     read=read_coral_rules,
+    gives=CoralRules,
+    publish=OneRow("coral", category="Worlds/7"),
 )

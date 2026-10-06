@@ -22,7 +22,8 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
     unwrapped,
 )
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: The list each branch fills, and the record it is filed under.
 LISTS = {"OwlBonus": "orion", "RooBonus": "poppy"}
@@ -116,9 +117,33 @@ def _operands(node: Node, operator: str, source: bytes) -> tuple[Node, Node] | N
     return unwrapped(left), unwrapped(right)
 
 
+class OrionPoppyBonusesOrion(Model):
+    """One ``orion`` entry."""
+
+    slot: int
+    cycle: float
+    bases: list[float]
+
+
+class OrionPoppyBonusesPoppy(Model):
+    """One ``poppy`` entry."""
+
+    slot: int
+    cycle: float
+    bases: list[float]
+
+
+class OrionPoppyBonusesRecord(Model):
+    """The ``orion_poppy_bonuses`` record."""
+
+    orion: OrionPoppyBonusesOrion
+    poppy: OrionPoppyBonusesPoppy
+
+
 ORION_POPPY_BONUSES = Fact(
     name="orion_poppy_bonuses",
-    block=None,
+    at=WHOLE_FILE,
     about="the size of each bonus Orion's and Poppy's bonus upgrades grant, and how the levels cycle",
     read=read_bonuses,
+    gives=OrionPoppyBonusesRecord,
 )

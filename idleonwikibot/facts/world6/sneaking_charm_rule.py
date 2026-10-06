@@ -19,7 +19,14 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    OneRow,
+    Record,
+)
+from idleonwikibot.models.world6.sneaking_rules import SneakingRules
 
 EQ = r'N\(s\.h\[r\]\[(\d)\]\)'
 LEVEL = r'N\(G\("Ninja"\)\[0\|t\]\[1\]\)'
@@ -60,7 +67,9 @@ def read_charm_rule(root: Node, source: bytes) -> Record:
 
 SNEAKING_CHARM_RULE = Fact(
     name="sneaking_charm_rule",
-    block=None,
+    at=WHOLE_FILE,
     about="how a Sneaking charm's bonus grows with its level",
     read=read_charm_rule,
+    gives=SneakingRules,
+    publish=OneRow("sneaking", category="Worlds/6"),
 )

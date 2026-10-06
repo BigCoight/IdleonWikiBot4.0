@@ -19,10 +19,13 @@ twice keeps the first and is reported in ``repeated``.
 
 from __future__ import annotations
 
+from typing import Any
+
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import matches, text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: Every ``if`` whose test is a ``contains(<...>.StarSignsDL, "<n>")`` call.
 _BLOCKS = (
@@ -69,9 +72,17 @@ def read_star_sign_keys(root: Node, source: bytes) -> Record:
     return {"signs": signs, "repeated": sorted(set(repeated), key=int)}
 
 
+class StarSignKeysRecord(Model):
+    """The ``star_sign_keys`` record."""
+
+    signs: dict[str, list[str]]
+    repeated: list[Any]
+
+
 STAR_SIGN_KEYS = Fact(
     name="star_sign_keys",
-    block=None,
+    at=WHOLE_FILE,
     about="the DNSM.StarSigns key each star sign's bonuses are totalled under",
     read=read_star_sign_keys,
+    gives=StarSignKeysRecord,
 )

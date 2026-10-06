@@ -15,10 +15,13 @@ import json
 from pathlib import Path
 from typing import Any
 
+from pydantic import BaseModel
+
+from idleonwikibot.core.extract.facts import Fact, FactNotFound
+from idleonwikibot.facts.misc.event_boxes import EVENT_BOXES
+from idleonwikibot.facts.misc.event_minigames import EVENT_SCREEN
 from idleonwikibot.repos.misc.event_box_fold import fold
-from idleonwikibot.repos.misc.event_box_repo import FACT as BOXES
 from idleonwikibot.repos.misc.event_box_repo import outcomes_of
-from idleonwikibot.repos.misc.event_minigame_prize_repo import FACT as SCREEN
 from idleonwikibot.repos.misc.event_minigame_prize_repo import prizes_of
 
 #: The code facts' section.
@@ -32,17 +35,19 @@ def value(facts: dict[str, Any], monsters: set[str]) -> dict[str, Any]:
     """One build's record: its boxes and its live minigame's tiers.
 
     Args:
-        facts: The build's code facts, by name.
+        facts: The build's code facts, by name, as ``_customblocks.json`` holds them.
         monsters: The build's monster ids.
     """
     boxes: dict[str, list[Any]] = {}
-    if facts.get(BOXES) is not None:
-        rows, _problems = outcomes_of(facts[BOXES])
+    held_boxes = _read(EVENT_BOXES, facts)
+    if held_boxes is not None:
+        rows, _problems = outcomes_of(held_boxes)
         for _key, outcome in rows:
             boxes.setdefault(outcome.box, []).append(outcome)
     tiers: list[dict[str, Any]] = []
-    if facts.get(SCREEN) is not None:
-        prizes, _problems = prizes_of(facts[SCREEN])
+    screen = _read(EVENT_SCREEN, facts)
+    if screen is not None:
+        prizes, _problems = prizes_of(screen)
         for _key, one in sorted(
             ((key, one) for key, one in prizes if one.live), key=lambda pair: pair[1].tier
         ):
@@ -64,6 +69,22 @@ def value(facts: dict[str, Any], monsters: set[str]) -> dict[str, Any]:
         ],
         "minigame": tiers,
     }
+
+
+def _read[M: BaseModel](fact: Fact[M], facts: dict[str, Any]) -> M | None:
+    """``fact``'s record as its model, or None where the build has none.
+
+    A record an earlier extraction wrote in another shape is None too, as it
+    held nothing this reads: the history spans every capture, and the build's
+    own repository is what reports a record that does not fit.
+    """
+    record = facts.get(fact.name)
+    if record is None:
+        return None
+    try:
+        return fact.validate(record)
+    except FactNotFound:
+        return None
 
 
 def of_sections(directory: Path) -> dict[str, Any]:

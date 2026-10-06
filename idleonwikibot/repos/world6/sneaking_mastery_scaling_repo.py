@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world6.sneaking_mastery_scaling import SNEAKING_MASTERY_SCALING
 from idleonwikibot.models.world6.sneaking_mastery_scaling import SneakingMasteryScaling
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 from idleonwikibot.repos.world6.sneaking_floor_repo import COINS, DETECTION, DOOR_HP, EXP
 
 #: The record the facts pass writes the rule under.
@@ -20,21 +20,19 @@ class SneakingMasteryScalingRepo(Repository[SneakingMasteryScaling]):
     A rescaled list `SneakingFloorRepo` does not read is reported and kept,
     with no figure name.
     """
-
-    sections = (FACTS,)
     category = "Worlds/6"
 
     def build(self) -> None:
-        found = code_fact(self, FACT)
+        found = self.fact(SNEAKING_MASTERY_SCALING)
         if found is None:
             return
         first = {
-            one["list"]: one["value"]
-            for one in found.get("first_floor") or []
-            if one.get("entry") == 0
+            one.list_: one.value
+            for one in found.first_floor or []
+            if one.entry == 0
         }
-        for one in found.get("lists") or []:
-            index = one["list"]
+        for one in found.lists or []:
+            index = one.list_
             if index not in FIGURES:
                 self.version.problem(
                     f"{FACT}: NinjaInfo[{index}] is rescaled, and no floor figure reads it"
@@ -43,8 +41,8 @@ class SneakingMasteryScalingRepo(Repository[SneakingMasteryScaling]):
                 row = SneakingMasteryScaling(
                     entry=index,
                     figure=FIGURES.get(index),
-                    factor=one["factor"],
-                    base=one["base"],
+                    factor=one.factor,
+                    base=one.base,
                     first_floor=first.get(index),
                 )
             except (ValueError, KeyError) as error:

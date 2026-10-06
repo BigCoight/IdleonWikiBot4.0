@@ -16,7 +16,8 @@ from __future__ import annotations
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import branch_value, threshold_chain
-from idleonwikibot.core.extract.facts import Fact, Record
+from idleonwikibot.core.extract.facts import Block, Fact, Record
+from idleonwikibot.models.base import Model
 
 #: The dispatch function and the branch the chain is.
 BLOCK, KEY = "RunCodeOfType", "Costs2TypeAnvilPA"
@@ -31,9 +32,24 @@ def read_anvil_costs(body: Node, source: bytes) -> Record:
     return threshold_chain(branch_value(body, source, KEY), source)
 
 
+class Step(Model):
+    """One ``Step`` entry."""
+
+    below: float | None
+    value: str
+
+
+class AnvilPointCostsRecord(Model):
+    """The ``anvil_point_costs`` record."""
+
+    reads: str
+    steps: list[Step]
+
+
 ANVIL_POINT_COSTS = Fact(
     name="anvil_point_costs",
-    block=BLOCK,
+    at=Block(BLOCK),
     about="the monster drop each Anvil point costs, by points already bought",
     read=read_anvil_costs,
+    gives=AnvilPointCostsRecord,
 )

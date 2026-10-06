@@ -29,12 +29,13 @@ from __future__ import annotations
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import matches, text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.locate import Definition
 from idleonwikibot.core.extract.rule_expressions import rule_of_branch
 from idleonwikibot.core.extract.shared_statements import shared_for, shared_statements
 from idleonwikibot.core.logic.dispatch import Branch, scan
 from idleonwikibot.facts.world7.table_rules import function_rule
+from idleonwikibot.models.base import Model
 
 #: The ``_customBlock_`` functions that compute stats, by their name without the
 #: prefix. Measured on 1.22 as the blocks holding a rule with two or more terms
@@ -162,9 +163,25 @@ def _read(root: Node, source: bytes) -> Record:
     return {"blocks": blocks, "refused": refused}
 
 
+class StatRule(Model):
+    """One ``Block`` entry."""
+
+    inputs: list[str]
+    statements: list[str]
+    expression: str | None
+
+
+class StatFormulasRecord(Model):
+    """The ``stat_formulas`` record."""
+
+    blocks: dict[str, dict[str, StatRule]]
+    refused: dict[str, str]
+
+
 STAT_FORMULAS = Fact(
     name="stat_formulas",
-    block=None,
+    at=WHOLE_FILE,
     about="every branch of the blocks that compute a stat, for the terms that feed it",
     read=_read,
+    gives=StatFormulasRecord,
 )

@@ -22,7 +22,8 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
     unwrapped,
 )
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: The Ninja Knowledge screen's behaviour.
 SCREEN = "scripts.ActorEvents_623"
@@ -84,9 +85,17 @@ def _row_compared(read: Node, source: bytes) -> int | None:
     return value
 
 
+class CoralNinjaUnlocksRecord(Model):
+    """The ``coral_ninja_unlocks`` record."""
+
+    coral: int
+    first_row: int
+
+
 CORAL_UNLOCKS = Fact(
     name="coral_ninja_unlocks",
-    block=None,
+    at=WHOLE_FILE,
     about="the Coral Reef coral whose level opens Ninja Knowledge rows, and the first row",
     read=read_coral_unlocks,
+    gives=CoralNinjaUnlocksRecord,
 )

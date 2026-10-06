@@ -27,8 +27,9 @@ from __future__ import annotations
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import matches, text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.facts.world7.table_rules import function_body
+from idleonwikibot.models.base import Model
 
 #: The list the rewards are in, and the part of a box's entry that holds them.
 REWARDS = "PostOfficePossibleOrders"
@@ -107,9 +108,19 @@ def _read_back(body: Node, loop: Node, source: bytes) -> str:
     raise FactNotFound("the picked reward is not read after the loop")
 
 
+class PostOfficeRewardsRecord(Model):
+    """The ``post_office_rewards`` record."""
+
+    inputs: list[str]
+    statements: list[str]
+    picked: str
+    offered: str
+
+
 POST_OFFICE_REWARDS = Fact(
     name="post_office_rewards",
-    block=None,
+    at=WHOLE_FILE,
     about="how a post office box picks its reward, and how many are on offer",
     read=read_post_office_rewards,
+    gives=PostOfficeRewardsRecord,
 )

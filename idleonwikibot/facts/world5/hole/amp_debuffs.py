@@ -16,10 +16,11 @@ from __future__ import annotations
 
 import re
 
+from pydantic import RootModel
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 
 START = '"AmpDebuff"==e)return '
 #: The amplifier's level, as the chain reads it.
@@ -93,9 +94,14 @@ def read_amp_debuffs(root: Node, source: bytes) -> Record:
     return _read(text_of(root, source))
 
 
+class AmpDebuffsRecord(RootModel[dict[str, str]]):
+    """The ``amp_debuffs`` record: each amplifier's formula, by its place."""
+
+
 AMP_DEBUFFS = Fact(
     name="amp_debuffs",
-    block=None,
+    at=WHOLE_FILE,
     about="what each Dawg Den amplifier does, as a formula of its level",
     read=read_amp_debuffs,
+    gives=AmpDebuffsRecord,
 )

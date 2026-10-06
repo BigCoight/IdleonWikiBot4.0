@@ -38,8 +38,9 @@ from idleonwikibot.core.extract.code_literals import (
     unwrapped,
 )
 from idleonwikibot.core.extract.code_shapes import field, operator_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record, walk
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record, walk
 from idleonwikibot.facts.world7.table_rules import function_body
+from idleonwikibot.models.base import Model
 
 #: The inventory's behaviour, which takes bars out of the forge and rolls.
 INVENTORY = "scripts.ActorEvents_38"
@@ -326,9 +327,39 @@ def _number(node: Node, source: bytes) -> float:
     return value
 
 
+class Roll(Model):
+    """One ``Roll`` entry."""
+
+    below_slot: int | None
+    roll: int | float
+
+
+class Card(Model):
+    """One ``Card`` entry."""
+
+    below_slot: int | None
+    card: str
+
+
+class ForgeCardDropRecord(Model):
+    """The ``forge_card_drop`` record."""
+
+    slots_per_tab: int
+    rolls: list[Roll]
+    cards: list[Card]
+    more_than_bars: int
+    exponent: float
+    bonus_rounded_up: bool
+    bonus_divisor: float
+    bonus_per_level: float
+    bonus_upgrade: int
+    max_levels_list: int
+
+
 FORGE_CARD_DROP = Fact(
     name="forge_card_drop",
-    block=None,
+    at=WHOLE_FILE,
     about="what taking bars out of a forge slot rolls for a card, by slot and bars moved",
     read=read_forge_card_drop,
+    gives=ForgeCardDropRecord,
 )

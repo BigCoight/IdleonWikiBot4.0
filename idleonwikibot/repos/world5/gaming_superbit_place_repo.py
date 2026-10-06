@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world5.gaming_layout import GAMING_LAYOUT
 from idleonwikibot.models.world5.gaming_place import GamingPlace
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 from idleonwikibot.repos.world5.gaming_superbit_repo import GamingSuperbitRepo
 
 
@@ -15,17 +15,15 @@ class GamingSuperbitPlaceRepo(Repository[GamingPlace]):
 
     A build extracted before the fact existed holds nothing here.
     """
-
-    sections = (FACTS,)
     category = "Worlds/5"
 
     superbits: GamingSuperbitRepo
 
     def build(self) -> None:
-        found = code_fact(self, "gaming_layout")
+        found = self.fact(GAMING_LAYOUT)
         if found is None:
             return
-        page, columns = found["superbits"]["page"], found["superbits"]["columns"]
+        page, columns = found.superbits.page, found.superbits.columns_
         for index in range(len(self.superbits.as_list)):
             spot = index % page
             self.add(str(index), GamingPlace(index=index, page=index // page, row=spot // columns,

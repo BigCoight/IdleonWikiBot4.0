@@ -18,7 +18,8 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 N = r"(\d+(?:\.\d+)?)"
 SHAPE = (
@@ -54,9 +55,28 @@ def read_ribbon_rules(root: Node, source: bytes) -> Record:
     }
 
 
+class RibbonRulesRecord(Model):
+    """The ``ribbon_rules`` record."""
+
+    base: float
+    pair: int
+    pair_base: float
+    pair_step: float
+    step: int
+    emperor_every: int
+    emperor_set: str
+    emperor_share: float
+    dream_every: int
+    dream: int
+    jelly_every: int
+    jelly: int
+    max_rank: int
+
+
 RIBBON_RULES = Fact(
     name="ribbon_rules",
-    block=None,
+    at=WHOLE_FILE,
     about="how a Cooking ribbon's multiplier grows with its rank",
     read=read_ribbon_rules,
+    gives=RibbonRulesRecord,
 )

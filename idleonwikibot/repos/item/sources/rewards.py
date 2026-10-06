@@ -18,6 +18,7 @@ from idleonwikibot.models.item.item_source import ItemSource
 from idleonwikibot.repos.overrides import load
 
 if TYPE_CHECKING:
+    from idleonwikibot.models.world2.alchemy_rules import AlchemyLevelUpGift
     from idleonwikibot.repos.arcade.arcade_grant_repo import ArcadeGrantRepo
     from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
     from idleonwikibot.repos.item.item_code_grant_repo import ItemCodeGrantRepo
@@ -26,7 +27,6 @@ if TYPE_CHECKING:
     from idleonwikibot.repos.misc.random_event_reward_repo import RandomEventRewardRepo
     from idleonwikibot.repos.npc.npc_repo import NpcRepo
     from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
-    from idleonwikibot.repos.world2.alchemy_rules_repo import AlchemyLevelUpGiftRepo
     from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo
     from idleonwikibot.repos.world3.worship_totem_repo import WorshipTotemRepo
 
@@ -238,7 +238,7 @@ GIFT_BUBBLE = "LevelUpACTIVE"
 
 
 def level_up_gift(
-    gift: AlchemyLevelUpGiftRepo, bubbles: AlchemyBubbleRepo, found: Found
+    gift: AlchemyLevelUpGift, bubbles: AlchemyBubbleRepo, found: Found
 ) -> None:
     """Every item the Level Up Gift bubble can drop, named by the bubble.
 
@@ -252,8 +252,7 @@ def level_up_gift(
     bubble = next(
         (one for one in bubbles.as_list if str(one.bonus_key) == GIFT_BUBBLE), None
     )
-    held = gift.get("alchemy")
-    if bubble is None or held is None:
+    if bubble is None:
         return
     items: list[str] = []
 
@@ -263,8 +262,8 @@ def level_up_gift(
             items.extend(str(one) for one in band.otherwise or [])
             walk(band.bands or [])
 
-    walk(held.bands)
-    items.append(str(held.also))
+    walk(gift.bands)
+    items.append(str(gift.also))
     for item in dict.fromkeys(items):
         found[item].append(
             ItemSource(
@@ -272,7 +271,7 @@ def level_up_gift(
                 reference=str(bubble.cauldron),
                 name=str(bubble.name),
                 named_by=SourceNamedBy.Row,
-                origin="AlchemyLevelUpGiftRepo",
+                origin="AlchemyLevelUpGiftFacts",
             )
         )
 

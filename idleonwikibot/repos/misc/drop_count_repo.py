@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.facts.rules import GameRule, RuleRefused
+from idleonwikibot.facts.world7.table_rules import COIN_DROP
 from idleonwikibot.models.misc.drop_count import DropCount
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS
-from idleonwikibot.repos.code_rules import GameRule, RuleRefused, game_rules, least_real
+from idleonwikibot.repos.code_rules import least_real
 
 FACT, RULE = "coin_drop_rule", "DropOdds"
 
@@ -39,12 +40,10 @@ class DropCountRepo(Repository[DropCount]):
     stretch of the draw times the stretch's length, the stretches found on the
     rule itself.
     """
-
-    sections = (FACTS,)
     category = "Misc"
 
     def build(self) -> None:
-        rules = game_rules(self, FACT)
+        rules = self.rules(COIN_DROP)
         if rules is None:
             return
         for chance in CHANCES:

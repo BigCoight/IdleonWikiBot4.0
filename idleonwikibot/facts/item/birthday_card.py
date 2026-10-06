@@ -29,9 +29,11 @@ from idleonwikibot.core.extract.code_literals import (
     strings_equal_to,
     text_of,
 )
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.rolls import RollReader, tested_statements
 from idleonwikibot.facts.misc.event_boxes import INVENTORY, INVENTORY_ORDER
+from idleonwikibot.facts.roll_leaf import RollLeaf
+from idleonwikibot.models.base import Model
 
 #: The Birthday Card's item id.
 CARD = "Quest25"
@@ -64,9 +66,17 @@ def read_birthday_card(root: Node, source: bytes) -> Record:
     return {"item": CARD, "outcomes": leaves}
 
 
+class BirthdayCardRecord(Model):
+    """The ``birthday_card`` record."""
+
+    item: str
+    outcomes: list[RollLeaf]
+
+
 BIRTHDAY_CARD = Fact(
     name="birthday_card",
-    block=None,
+    at=WHOLE_FILE,
     about="what reading a Birthday Card drops, from the code that uses it",
     read=read_birthday_card,
+    gives=BirthdayCardRecord,
 )

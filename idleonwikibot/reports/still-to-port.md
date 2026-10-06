@@ -285,7 +285,7 @@ port and are not counted above.
 | `ClamworksPromotionRepo` |
 | `ClamworksUpgradeRepo` |
 | `CompanionBundleRepo` |
-| `CompanionLegacyOddsRepo` |
+| `CompanionLegacyOddsFacts` |
 | `CompanionOddsRepo` |
 | `CompanionPoolRepo` |
 | `CompassTitanRepo` |

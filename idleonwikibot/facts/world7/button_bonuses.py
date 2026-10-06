@@ -21,9 +21,10 @@ from __future__ import annotations
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import literal, matches, text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.rule_expressions import branch_node
 from idleonwikibot.facts.world7.table_rules import function_body
+from idleonwikibot.models.base import Model
 
 #: The dispatch branch that totals the bonuses, and the list it totals into.
 BRANCH, TOTALS = "Button_Bonuses", "Button_Bonsuz"
@@ -94,9 +95,24 @@ def _labels(root: Node, source: bytes) -> list[str]:
     return labels[:-1] if labels and labels[-1] == "" else labels
 
 
+class Slot(Model):
+    """One ``slot`` entry."""
+
+    inputs: list[str]
+    expression: str
+
+
+class ButtonBonusesRecord(Model):
+    """The ``button_bonuses`` record."""
+
+    slot: Slot
+    labels: list[str]
+
+
 BUTTON_BONUSES = Fact(
     name="button_bonuses",
-    block=None,
+    at=WHOLE_FILE,
     about="which bonus each press of the Button raises, and the panel's names for them",
     read=read_button_bonuses,
+    gives=ButtonBonusesRecord,
 )

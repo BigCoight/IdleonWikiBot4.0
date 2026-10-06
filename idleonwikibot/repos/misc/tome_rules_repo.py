@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.extract.facts import as_record
+from idleonwikibot.facts.misc.tome_rules import TOME_RULES
 from idleonwikibot.models.misc.tome_rules import (
     TomeBonusRule,
     TomeEpilogueShape,
     TomeRules,
 )
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 
 FACT = "tome_rules"
 
@@ -18,18 +19,16 @@ ONLY = "tome"
 
 class TomeRulesRepo(Repository[TomeRules]):
     """One row, ``tome``, from the ``tome_rules`` code fact."""
-
-    sections = (FACTS,)
     category = "Misc"
 
     def build(self) -> None:
-        fact = code_fact(self, FACT)
+        fact = self.fact(TOME_RULES)
         if fact is None:
             return
-        beside = {int(k): int(v) for k, v in fact["beside"].items()}
+        beside = {int(k): int(v) for k, v in fact.beside.items()}
         bonuses = [
-            TomeBonusRule(**{**{k: v for k, v in one.items() if k != "from"}, "from_points": one.get("from", 0) or 0,
-                             "beside": beside.get(int(one["bonus"]))})
-            for one in fact["bonuses"]
+            TomeBonusRule(**{**one.model_dump(exclude={"from_"}, exclude_unset=True), "from_points": one.from_ or 0,
+                             "beside": beside.get(int(one.bonus))})
+            for one in fact.bonuses
         ]
-        self.add(ONLY, TomeRules(bonuses=bonuses, epilogue=TomeEpilogueShape(**fact["epilogue"])))
+        self.add(ONLY, TomeRules(bonuses=bonuses, epilogue=TomeEpilogueShape(**as_record(fact.epilogue))))

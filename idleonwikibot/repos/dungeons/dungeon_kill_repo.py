@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.dungeons.dungeon_kills import DUNGEON_KILLS
 from idleonwikibot.models.dungeons.dungeon_kill import DungeonKill
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 
 #: The record the facts pass writes the dungeons under.
 FACT = "dungeon_kills"
@@ -16,18 +16,16 @@ class DungeonKillRepo(Repository[DungeonKill]):
     A dungeon is what its branch of `_customBlock_dungeonKill` tests and drops;
     a drop the function makes in every dungeon belongs to none of them here.
     """
-
-    sections = (FACTS,)
     category = "Dungeon"
 
     def build(self) -> None:
-        found = code_fact(self, FACT)
+        found = self.fact(DUNGEON_KILLS)
         if found is None:
             return
-        for entry in found["dungeons"]:
+        for entry in found.dungeons:
             try:
                 row = DungeonKill.model_validate(entry)
             except ValueError as error:
-                self.version.problem(f"{FACT} {entry.get('dungeon')}: {error}")
+                self.version.problem(f"{FACT} {entry.dungeon}: {error}")
                 continue
             self.add(str(row.dungeon), row)

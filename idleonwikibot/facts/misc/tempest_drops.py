@@ -34,7 +34,14 @@ from typing import Any
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    OneRow,
+    Record,
+)
+from idleonwikibot.models.misc.tempest_drops import TempestDrops
 
 NUMBER = r"(-?\d+(?:\.\d+)?(?:e-?\d+)?|\.\d+)"
 #: A number inside a larger capture: not captured on its own.
@@ -140,7 +147,9 @@ def read_tempest_drops(root: Node, source: bytes) -> Record:
 
 TEMPEST_DROPS = Fact(
     name="tempest_drops",
-    block=None,
+    at=WHOLE_FILE,
     about="what a monster drops in Tempest Form: dust, weapon and ring by its coins, and each drop's chance",
     read=read_tempest_drops,
+    gives=TempestDrops,
+    publish=OneRow("tempest", category="Misc"),
 )

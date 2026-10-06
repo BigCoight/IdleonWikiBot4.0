@@ -38,7 +38,8 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
     unwrapped,
 )
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: The call that drops an item at the monster's feet.
 DROP = "_customBlock_DropSomething"
@@ -332,9 +333,64 @@ def _set_slots(node: Node, source: bytes) -> list[tuple[int, Node]]:
     return found
 
 
+class Step(Model):
+    """One ``Step`` entry."""
+
+    times: int
+    per_levels: int
+
+
+class OneInTerms(Model):
+    """One ``one_in_terms`` entry."""
+
+    at_least: int
+    base: int
+    steps: list[Step]
+
+
+class Cap(Model):
+    """One ``Cap`` entry."""
+
+    slot: int
+    below: int
+
+
+class AtCap(Model):
+    """One ``at_cap`` entry."""
+
+    slot: int
+    at: int
+    raises: dict[str, float]
+
+
+class Token(Model):
+    """One ``Token`` entry."""
+
+    item: str
+    unless: str
+    sets: dict[str, int]
+
+
+class EventBoxDropRecord(Model):
+    """The ``event_box_drop`` record."""
+
+    place: str
+    gates: list[str]
+    one_in: str
+    one_in_terms: OneInTerms
+    caps: list[Cap]
+    level_above: int | None
+    item_from: str | None = None
+    on_drop: dict[str, float]
+    at_cap: AtCap
+    tokens: list[Token]
+    item: str | None = None
+
+
 EVENT_BOX_DROP = Fact(
     name="event_box_drop",
-    block=None,
+    at=WHOLE_FILE,
     about="the event box monsters drop: its gates, roll, daily cap and the tokens beside it",
     read=read_event_box_drop,
+    gives=EventBoxDropRecord,
 )

@@ -19,7 +19,8 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: The game's store each currency is taken from, as the purchase reads it.
 CURRENCIES = {
@@ -72,9 +73,18 @@ def read_blessings_in(text: str) -> Record:
             "otherwise": _currency(otherwise.group(1)), "maxLevel": int(most.group(1))}
 
 
+class DivinityBlessingsRecord(Model):
+    """The ``divinity_blessings`` record."""
+
+    currencies: dict[str, str]
+    otherwise: str
+    max_level: int
+
+
 DIVINITY_BLESSINGS = Fact(
     name="divinity_blessings",
-    block=None,
+    at=WHOLE_FILE,
     about="what a Divinity blessing is paid in, and the most level it is bought to",
     read=read_divinity_blessings,
+    gives=DivinityBlessingsRecord,
 )

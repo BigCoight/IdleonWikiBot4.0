@@ -13,7 +13,8 @@ from __future__ import annotations
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import literal, matches
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 
 def read_language_fonts(root: Node, source: bytes) -> Record:
@@ -37,9 +38,16 @@ def read_language_fonts(root: Node, source: bytes) -> Record:
     return {"fonts": sorted(fonts)}
 
 
+class LanguageFontsRecord(Model):
+    """The ``language_fonts`` record."""
+
+    fonts: list[int]
+
+
 LANGUAGE_FONTS = Fact(
     name="language_fonts",
-    block="LANGUAGEfont",
+    at=Block("LANGUAGEfont"),
     about="the fonts the game writes a translated text in",
     read=read_language_fonts,
+    gives=LanguageFontsRecord,
 )

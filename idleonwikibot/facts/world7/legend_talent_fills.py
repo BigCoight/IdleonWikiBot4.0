@@ -20,8 +20,9 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.core.extract.screen_fills import read_indexed_fills
+from idleonwikibot.models.base import Model
 
 #: The talent's description, which every talent gets before its fills.
 START = re.compile(r"\.h\.LegendTalents\[0\|\w+\.asNumber\(this\._GenINFO\[133\]\)\]\[4\]\)")
@@ -43,9 +44,16 @@ def read_legend_talent_fills(root: Node, source: bytes) -> Record:
     return _read(text_of(root, source))
 
 
+class LegendTalentFillsRecord(Model):
+    """The ``legend_talent_fills`` record."""
+
+    dollar: dict[str, str]
+
+
 LEGEND_TALENT_FILLS = Fact(
     name="legend_talent_fills",
-    block=None,
+    at=WHOLE_FILE,
     about="what the Legend Talents screen fills a talent's $ with",
     read=read_legend_talent_fills,
+    gives=LegendTalentFillsRecord,
 )

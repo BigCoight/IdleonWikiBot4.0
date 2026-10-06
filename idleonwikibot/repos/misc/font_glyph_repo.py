@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.facts.misc.language_fonts import LANGUAGE_FONTS
 from idleonwikibot.models.misc.font_glyph import FontGlyph
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 
 #: The section the font pass writes.
 FONTS = "_fonts"
@@ -30,14 +30,14 @@ class FontGlyphRepo(Repository[FontGlyph]):
     ``language_fonts`` record keeps every font and records why.
     """
 
-    sections = (FONTS, FACTS)
+    sections = (FONTS,)
     category = "Misc"
 
     def build(self) -> None:
         if not self.version.has_section(FONTS):
             return
-        found = code_fact(self, LANGUAGE_FACT)
-        skipped = set(found["fonts"]) if found is not None else set()
+        found = self.fact(LANGUAGE_FONTS)
+        skipped = set(found.fonts) if found is not None else set()
         for font in self.version.section(FONTS):
             if font["font"] in skipped:
                 continue

@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.rules import GameRule, RuleRefused
+from idleonwikibot.facts.world7.table_rules import BREEDING_RULES
 from idleonwikibot.models.world4.breeding_heart import BreedingHeart
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS
-from idleonwikibot.repos.code_rules import GameRule, RuleRefused, game_rules, least_real
+from idleonwikibot.repos.code_rules import least_real
 
 FACT, MULTI, HEART = "breeding_rules", "2ndMulti", "heart"
 
@@ -32,12 +33,10 @@ class BreedingHeartRepo(Repository[BreedingHeart]):
     least multiplier whose heart is at least the row's, then the least
     breedability whose multiplier is at least that.
     """
-
-    sections = (FACTS,)
     category = "Worlds/4"
 
     def build(self) -> None:
-        rules = game_rules(self, FACT)
+        rules = self.rules(BREEDING_RULES)
         if rules is None:
             return
         for heart in HEARTS:

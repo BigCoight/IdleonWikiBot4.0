@@ -6,10 +6,10 @@ import string
 from typing import Any
 
 from idleonwikibot.core.logic.run_rule import run_rule
+from idleonwikibot.facts.rules import RuleRefused
+from idleonwikibot.facts.world2.island_expeditions import ISLAND_EXPEDITIONS
 from idleonwikibot.models.world2.island_expedition import IslandExpedition
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
-from idleonwikibot.repos.code_rules import RuleRefused
 
 FACT = "island_expeditions"
 
@@ -24,16 +24,14 @@ class IslandExpeditionRepo(Repository[IslandExpedition]):
     The costs are the rule of trigger ``"r"`` run with 0 to 5 islands unlocked;
     it rebuilds the list the screen compares the coins paid with.
     """
-
-    sections = (FACTS,)
     category = "Worlds/2"
 
     def build(self) -> None:
-        found = code_fact(self, FACT)
+        found = self.fact(ISLAND_EXPEDITIONS)
         if found is None:
             return
-        names, descriptions = found["names"], found["descriptions"]
-        rule = found["rules"]["costs"]["expression"]
+        names, descriptions = found.names, found.descriptions
+        rule = found.rules.costs.expression
         try:
             by_unlocked = [self._costs(rule, unlocked) for unlocked in range(len(names))]
         except RuleRefused as error:

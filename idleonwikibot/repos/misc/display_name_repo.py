@@ -70,6 +70,8 @@ class DisplayNameRepo(Repository[DisplayName]):
 
     sections = ()
     category = "Misc"
+    #: It reaches other repositories through the loader.
+    source = "derived"
     ts_keyed = True
 
     #: The three are fetched in `build` rather than declared, and each is

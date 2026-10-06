@@ -12,10 +12,12 @@ from __future__ import annotations
 
 import re
 
+from pydantic import Field
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 NAME = re.compile(
     r'"Bravery_EnemyName"==e\)return [^?]{0,300}<[^?]{0,120}\.HolesInfo\[(\d+)\]\.length\?'
@@ -39,9 +41,17 @@ def read_bravery_overflow_name(root: Node, source: bytes) -> Record:
     return _read(text_of(root, source))
 
 
+class BraveryOverflowNameRecord(Model):
+    """The ``bravery_overflow_name`` record."""
+
+    prefix: str
+    list_: int = Field(alias='list')
+
+
 BRAVERY_OVERFLOW_NAME = Fact(
     name="bravery_overflow_name",
-    block=None,
+    at=WHOLE_FILE,
     about="what the Bravery monument names a foe past the end of its list",
     read=read_bravery_overflow_name,
+    gives=BraveryOverflowNameRecord,
 )

@@ -27,15 +27,33 @@ annotated with its real type, mypy and your editor know what ``self.details`` is
 from __future__ import annotations
 
 import re
+import sys
 import typing
 from abc import ABC, abstractmethod
-from typing import Any, get_type_hints
+from types import CodeType
+from typing import Any, Literal, cast, get_type_hints
+
+from pydantic import BaseModel, ValidationError
 
 from idleonwikibot.core.extract.errors import SectionNotFound
+from idleonwikibot.core.extract.facts import FACTS_SECTION, Fact
+from idleonwikibot.facts.rules import GameRule, Rules
 from idleonwikibot.models.base import Model
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.overrides import is_placeholder
 from idleonwikibot.repos.version import Version
+
+#: Where a repository's rows come from, as the export stamps it.
+#:
+#: ``table``    the game's data sections
+#: ``code``     code facts and rules only; such a class is named ``…Facts``
+#: ``server``   the game's server payload
+#: ``derived``  other repositories, or more than one kind of source
+#: ``hand``     the project's own files, and nothing the game ships
+type Source = Literal["table", "code", "server", "derived", "hand"]
+
+#: The sections the server pass writes.
+SERVER_SECTIONS = frozenset({"_server_vars", "_server_tournament"})
 
 
 class DependencyCycle(Exception):
@@ -114,6 +132,37 @@ class Repository[T: Model](ABC):
     #: disambiguate.
     columns_from: typing.ClassVar[str | None] = None
 
+    #: Where the rows come from, stated only where :meth:`data_source` cannot
+    #: work it out: a repository that reaches others through the loader rather
+    #: than through annotated attributes.
+    source: typing.ClassVar[Source | None] = None
+
+    #: Whether this repository builds on a build with no facts section, reading
+    #: its facts only where they are there. Older builds were extracted before
+    #: the facts pass existed; a repository that is whole without its code facts
+    #: says so here, and the facts section is then not one it needs.
+    facts_optional: typing.ClassVar[bool] = False
+
+    def __init_subclass__(cls, **kwargs: Any) -> None:
+        """Add the facts section to ``sections`` for a repository that reads a fact.
+
+        A repository reads a fact by handing a declaration to :meth:`fact` or
+        :meth:`rule`, and a declaration is a module-level name: one that the
+        class's own methods name is a fact it reads, so the section is listed
+        without being written. Not for :attr:`facts_optional`, nor for a
+        repository whose sections come from a prefix.
+        """
+        super().__init_subclass__(**kwargs)
+        if cls.facts_optional or cls.section_prefix is not None or FACTS_SECTION in cls.sections:
+            return
+        if _reads_a_fact(cls):
+            cls.sections = (*cls.sections, FACTS_SECTION)
+
+    @classmethod
+    def reads_facts(cls) -> bool:
+        """Whether this repository reads a code fact, needed or not."""
+        return FACTS_SECTION in cls.sections or (cls.facts_optional and _reads_a_fact(cls))
+
     def __init__(self, version: Version) -> None:
         self.version = version
         self._by_key: dict[str, T] = {}
@@ -175,6 +224,85 @@ class Repository[T: Model](ABC):
                 )
             name = resolved[0]
         return self.version.section(name)
+
+    def fact[M: BaseModel](self, fact: Fact[M]) -> M | None:
+        """The record ``fact`` holds for this build, as its model, or ``None``.
+
+        **A build extracted before a fact existed has no record of it**, and is
+        not wrong for that; a build whose code moved has the facts section
+        without the record, which is. The first answers ``None`` quietly, the
+        second records a problem -- so a table short of its code-held column is
+        always either explained by the build's age or reported. A record that
+        no longer fits its model is reported the same way.
+        """
+        if not self.version.has_section(FACTS_SECTION):
+            return None
+        held = self.version.facts_read
+        if fact.name not in held:
+            record = self.version.section(FACTS_SECTION).get(fact.name)
+            if record is None:
+                self._fact_missing(fact.name)
+                return None
+            try:
+                held[fact.name] = fact.gives.model_validate(record)
+            except ValidationError as error:
+                self.version.problem(
+                    f"{type(self).__name__}: {fact.name} does not fit "
+                    f"{fact.gives.__name__}: {error}"
+                )
+                return None
+        return cast(M, held[fact.name])
+
+    def _fact_missing(self, name: str) -> None:
+        """Record once per repository that this build's facts lack ``name``."""
+        said = (
+            f"{type(self).__name__}: {name} is not in {FACTS_SECTION}; "
+            f"the extract stage could not read it from this build's code"
+        )
+        if said not in self.version.warnings:
+            self.version.problem(said)
+
+    def rules[R: Rules](self, fact: Fact[R]) -> dict[str, GameRule] | None:
+        """Every rule ``fact`` holds, ready to run, by branch key; ``None`` as :meth:`fact`."""
+        found = self.fact(fact)
+        return None if found is None else found.all()
+
+    def rule[R: Rules](self, fact: Fact[R], key: str) -> GameRule | None:
+        """The rule ``key`` of ``fact``, ready to run; ``None`` as :meth:`fact`.
+
+        Raises:
+            KeyError: If the fact holds no such branch.
+        """
+        found = self.fact(fact)
+        return None if found is None else found.rule(key)
+
+    @classmethod
+    def data_source(cls) -> Source:
+        """Where this repository's rows come from: :attr:`source`, or worked out.
+
+        The kinds of input it reads -- game tables, the server's payload, code
+        facts, other repositories -- decide it: one kind is that kind (other
+        repositories alone are ``derived``), the server's payload named by a
+        game table is ``server``, any other mixture is ``derived``, and none the
+        game ships is ``hand``.
+        """
+        if cls.source is not None:
+            return cls.source
+        sections = set(cls.sections) | ({cls.section_prefix} if cls.section_prefix else set())
+        kinds: set[Source] = set()
+        if sections & SERVER_SECTIONS:
+            kinds.add("server")
+        if cls.reads_facts():
+            kinds.add("code")
+        if sections - SERVER_SECTIONS - {FACTS_SECTION}:
+            kinds.add("table")
+        if cls.dependencies() or cls.optional_dependencies():
+            kinds.add("derived")
+        if not kinds:
+            return "hand"
+        if kinds == {"server", "table"}:
+            return "server"
+        return kinds.pop() if len(kinds) == 1 else "derived"
 
     # ------------------------------------------------------------------
     # Contents. Both views preserve the order the game declared things in,
@@ -418,6 +546,26 @@ class Repository[T: Model](ABC):
         return Loader.for_version(version).get(cls)
 
 
+def _reads_a_fact(cls: type) -> bool:
+    """Whether a method of ``cls`` names a :class:`Fact` of its module."""
+    module = sys.modules.get(cls.__module__)
+    if module is None:
+        return False
+    names: set[str] = set()
+    for value in vars(cls).values():
+        function = getattr(value, "__func__", value)
+        if isinstance(value, property):
+            function = value.fget
+        code = getattr(function, "__code__", None)
+        stack = [code] if code is not None else []
+        while stack:
+            one = stack.pop()
+            names.update(one.co_names)
+            stack.extend(inner for inner in one.co_consts if isinstance(inner, CodeType))
+    held = vars(module)
+    return any(isinstance(held.get(name), Fact) for name in names)
+
+
 # Class-level annotations that are configuration, not dependencies.
 _NOT_DEPENDENCIES = {
     "sections",
@@ -427,6 +575,8 @@ _NOT_DEPENDENCIES = {
     "names_from",
     "row_path",
     "columns_from",
+    "source",
+    "facts_optional",
     "version",
 }
 

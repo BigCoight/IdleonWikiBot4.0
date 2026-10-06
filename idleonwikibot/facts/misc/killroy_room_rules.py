@@ -35,6 +35,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from pydantic import Field
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import (
@@ -47,7 +48,8 @@ from idleonwikibot.core.extract.code_literals import (
     unwrapped,
 )
 from idleonwikibot.core.extract.code_shapes import bare, conjuncts, field, operator_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record, walk
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record, walk
+from idleonwikibot.models.base import Model
 
 #: The HUD behaviour whose ``_event_killroy`` takes the choice.
 HUD = "scripts.ActorEvents_481"
@@ -350,9 +352,53 @@ def _items(name: Node, source: bytes, share: float, when: str | None) -> list[di
     return [{"item": None, "item_rule": text_of(name, source), "share": share, "when": when}]
 
 
+class Unlock(Model):
+    """One ``unlock`` entry."""
+
+    input_: str = Field(alias='input')
+    expression: str
+    always: int
+
+
+class Drop(Model):
+    """One ``Drop`` entry."""
+
+    item: str | None
+    item_rule: str | None
+    share: float
+    when: str | None
+
+
+class Read(Model):
+    """One ``Read`` entry."""
+
+    kind: str
+    expression: str
+    needs_level: bool
+    drops: list[Drop]
+
+
+class Upgrade(Model):
+    """One ``Upgrade`` entry."""
+
+    slot: int
+    reads: list[Read]
+
+
+class KillroyRoomRecord(Model):
+    """The ``killroy_room`` record."""
+
+    runs_slot: int
+    unlock: Unlock
+    offered: str
+    first_slot: int
+    upgrades: list[Upgrade]
+
+
 KILLROY_ROOM = Fact(
     name="killroy_room",
-    block=None,
+    at=WHOLE_FILE,
     about="Killroy's room upgrades: which may be chosen, and what each slot's level does",
     read=read_killroy_room,
+    gives=KillroyRoomRecord,
 )

@@ -5,10 +5,10 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.logic.run_rule import run_rule
+from idleonwikibot.facts.misc.obol_rules import OBOL_RULES
+from idleonwikibot.facts.rules import RuleRefused
 from idleonwikibot.models.misc.obol_rule import ObolRule
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
-from idleonwikibot.repos.code_rules import RuleRefused
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
 
 FACT = "obol_rules"
@@ -26,17 +26,15 @@ class ObolRuleRepo(Repository[ObolRule]):
     A combine's draws are ``1 == randomInt(low, high)``: the chance is one over
     the draw's span where 1 is in it, and 0 where ``low`` is past it.
     """
-
-    sections = (FACTS,)
     category = "Misc"
 
     details: ItemDetailRepo
 
     def build(self) -> None:
-        found = code_fact(self, FACT)
+        found = self.fact(OBOL_RULES)
         if found is None:
             return
-        rules = {key: rule["expression"] for key, rule in found["rules"].items()}
+        rules = {key: rule.expression for key, rule in found.rules.items()}
         for detail in self.details.as_list:
             if not str(detail.type_gen).startswith(OBOL):
                 continue

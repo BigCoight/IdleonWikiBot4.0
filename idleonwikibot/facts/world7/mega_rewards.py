@@ -25,6 +25,7 @@ so it is ``first`` at ``from`` resets and ``step`` more for each reset after.
 
 from __future__ import annotations
 
+from pydantic import Field, RootModel
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import (
@@ -37,7 +38,8 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
     unwrapped,
 )
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: The word each screen draws after a reward's name, and the record it is filed under.
 KINDS = {"_Megafeather": "orion", "_Megafish": "poppy"}
@@ -237,9 +239,32 @@ def _entry(pushed: list[object], at: int, suffix: str) -> str:
     return str(pushed[at])
 
 
+class MegaRepeat(Model):
+    """How the last reward repeats: from ``first``, every ``step``, counted in ``slot``."""
+
+    first: int | float
+    step: int | float
+    from_: int = Field(alias="from")
+    slot: int
+
+
+class MegaScreen(Model):
+    """One owner's rewards: their names and descriptions, in order."""
+
+    kind: str
+    names: list[str]
+    descriptions: list[str]
+    repeat: MegaRepeat | None = None
+
+
+class MegaRewardsRecord(RootModel[dict[str, MegaScreen]]):
+    """The ``mega_rewards`` record: each owner's screen, by owner."""
+
+
 MEGA_REWARDS = Fact(
     name="mega_rewards",
-    block=None,
+    at=WHOLE_FILE,
     about="the Megafeathers and Megafish the final resets give, with their descriptions",
     read=read_mega_rewards,
+    gives=MegaRewardsRecord,
 )

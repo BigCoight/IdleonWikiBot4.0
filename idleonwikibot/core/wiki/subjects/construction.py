@@ -5,7 +5,7 @@ columns, each with its row, column and the flag requirement the board shows
 (``WorkbenchStuff("FlagReq", slot)``). Each slot is ``{"requirement": n}``, or
 ``{"open": true}`` for one a new account starts with open.
 
-`TinyCogRollRepo` holds how a new Tiny Cog is rolled; ``tinyCogs`` gives each
+`TinyCogRollFacts` holds how a new Tiny Cog is rolled; ``tinyCogs`` gives each
 tier's chance with no bonus to the roll (T1 first), and how many kinds a cog
 can be, each as likely; ``bonuses`` (`TinyCogBonusRepo`) each kind's label and
 its multiplier at each tier, ``1 + SmallCogBonus / 100``.
@@ -34,6 +34,8 @@ from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.facts.world3.tiny_cog_roll import TINY_COG_ROLL
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world3.basic_cog_repo import BasicCogBodyRepo, BasicCogTierRepo
 from idleonwikibot.repos.world3.boost_cog_tier_repo import BoostCogTierRepo
 from idleonwikibot.repos.world3.construction_flag_slot_repo import (
@@ -44,7 +46,6 @@ from idleonwikibot.repos.world3.refinery_cost_repo import RefineryCostRepo
 from idleonwikibot.repos.world3.refinery_salt_rank_repo import RefinerySaltRankRepo
 from idleonwikibot.repos.world3.refinery_unlock_repo import RefineryUnlockRepo
 from idleonwikibot.repos.world3.tiny_cog_bonus_repo import TinyCogBonusRepo
-from idleonwikibot.repos.world3.tiny_cog_roll_repo import ONLY, TinyCogRollRepo
 
 
 def _board(source: Source, kind: str) -> list[list[Any]]:
@@ -58,7 +59,7 @@ def _board(source: Source, kind: str) -> list[list[Any]]:
 
 
 def _tiny_cogs(source: Source) -> dict[str, Any]:
-    roll = source.repo(TinyCogRollRepo).get(ONLY)
+    roll = source.repo(published(TINY_COG_ROLL)).row()
     assert roll is not None, "the tiny_cog_roll code fact is missing: run extract --facts-only"
     bonuses: dict[int, dict[str, Any]] = {}
     for one in source.repo(TinyCogBonusRepo).as_list:

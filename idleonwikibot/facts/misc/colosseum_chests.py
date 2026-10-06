@@ -21,8 +21,9 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import matches, text_of, unwrapped
 from idleonwikibot.core.extract.evaluate import parse_number
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.logic.run_rule import term_name
+from idleonwikibot.models.base import Model
 
 #: The actor's slot holding the score.
 SCORE = "_GenINFO[31]"
@@ -128,9 +129,26 @@ def _converted(index: Node, source: bytes) -> Node | None:
     return None
 
 
+class ColosseumChestsChest(Model):
+    """One ``ColosseumChestsChest`` entry."""
+
+    chest: str
+    count: int
+    expression: str
+    colosseum: str
+    counter: str
+
+
+class ColosseumChestsRecord(Model):
+    """The ``colosseum_chests`` record."""
+
+    chests: list[ColosseumChestsChest]
+
+
 COLOSSEUM_CHESTS = Fact(
     name="colosseum_chests",
-    block=None,
+    at=WHOLE_FILE,
     about="the score each of a colosseum's chests needs",
     read=read_colosseum_chests,
+    gives=ColosseumChestsRecord,
 )

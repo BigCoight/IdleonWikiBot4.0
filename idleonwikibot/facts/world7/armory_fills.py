@@ -29,7 +29,14 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    OneRow,
+    Record,
+)
+from idleonwikibot.models.world7.armory_fills import ArmoryFills
 
 #: The row a drawn shelf holds, as every branch of the chain spells it.
 ROW = (
@@ -196,7 +203,9 @@ def read_armory_fills(root: Node, source: bytes) -> Record:
 
 ARMORY_FILLS = Fact(
     name="armory_fills",
-    block=None,
+    at=WHOLE_FILE,
     about="what the Royal Armory's upgrade texts are filled with",
     read=read_armory_fills,
+    gives=ArmoryFills,
+    publish=OneRow("armory", category="Worlds/7"),
 )

@@ -24,8 +24,9 @@ from __future__ import annotations
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.core.extract.screen_fills import read_screen_fills
+from idleonwikibot.models.base import Model
 
 #: The list the screen draws its upgrades from.
 UPGRADES = "SushiUPG"
@@ -46,9 +47,16 @@ def read_sushi_upgrade_fills(root: Node, source: bytes) -> Record:
     return _read(text_of(root, source))
 
 
+class SushiUpgradeFillsRecord(Model):
+    """The ``sushi_upgrade_fills`` record."""
+
+    dollar: dict[str, str]
+
+
 SUSHI_UPGRADE_FILLS = Fact(
     name="sushi_upgrade_fills",
-    block=None,
+    at=WHOLE_FILE,
     about="what the Sushi Station's Upgrades screen fills each upgrade's $ with",
     read=read_sushi_upgrade_fills,
+    gives=SushiUpgradeFillsRecord,
 )

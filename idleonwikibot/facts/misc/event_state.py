@@ -29,9 +29,10 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
     unwrapped,
 )
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Block, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.locate import Definition
 from idleonwikibot.core.logic.dispatch import scan
+from idleonwikibot.models.base import Model
 
 #: The server variable naming the running event.
 ACTIVE = "EventActive"
@@ -204,23 +205,60 @@ def _less_one(value: Node, source: bytes) -> bool:
     )
 
 
+class Epoch(Model):
+    """One ``Epoch`` entry."""
+
+    epoch: int
+    test: str
+
+
+class EventStatusRecord(Model):
+    """The ``event_status`` record."""
+
+    server_keys: list[str]
+    epochs: list[Epoch]
+
+
 EVENT_STATUS = Fact(
     name="event_status",
-    block="eventStatus",
+    at=Block("eventStatus"),
     about="the running event's server key and the epochs its status test compares",
     read=read_event_status,
+    gives=EventStatusRecord,
 )
+
+class EventNamesRecord(Model):
+    """The ``event_names`` record."""
+
+    names: dict[str, str]
+
 
 EVENT_NAMES = Fact(
     name="event_names",
-    block="RunCodeOfType",
+    at=Block("RunCodeOfType"),
     about="the running event's names: game name, box item, sentences, pets",
     read=read_event_names,
+    gives=EventNamesRecord,
 )
+
+class Start(Model):
+    """One ``Start`` entry."""
+
+    value: int
+    set_in: str
+
+
+class JackpotPityRecord(Model):
+    """The ``jackpot_pity`` record."""
+
+    starts: list[Start]
+    counts_down_in: list[str]
+
 
 JACKPOT_PITY = Fact(
     name="jackpot_pity",
-    block=None,
+    at=WHOLE_FILE,
     about="the jackpot pity count's start value, and where it counts down",
     read=read_jackpot_pity,
+    gives=JackpotPityRecord,
 )

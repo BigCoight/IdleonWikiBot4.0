@@ -18,7 +18,8 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import literal, matches, text_of, unwrapped
 from idleonwikibot.core.extract.evaluate import parse_number
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: The event that says the tasks.
 EVENT = "_customEvent_ClassAdvanceMasteryz"
@@ -87,9 +88,23 @@ def _line(node: Node, source: bytes) -> str:
     return lines[0]
 
 
+class Task(Model):
+    """One ``Task`` entry."""
+
+    class_id: int | None
+    line: str
+
+
+class MasterClassTasksRecord(Model):
+    """The ``master_class_tasks`` record."""
+
+    tasks: list[Task]
+
+
 MASTER_CLASS_TASKS = Fact(
     name="master_class_tasks",
-    block=None,
+    at=WHOLE_FILE,
     about="the task the Inner Voice sets each class with a Master Class",
     read=read_master_class_tasks,
+    gives=MasterClassTasksRecord,
 )

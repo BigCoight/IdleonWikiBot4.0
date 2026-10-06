@@ -31,8 +31,10 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
     unwrapped,
 )
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.rolls import RollReader, tested_statements
+from idleonwikibot.facts.roll_leaf import RollLeaf
+from idleonwikibot.models.base import Model
 
 #: The inventory's behaviour, which opens the packs.
 INVENTORY = "scripts.ActorEvents_38"
@@ -107,9 +109,24 @@ def _passes(loop: Node, source: bytes) -> int:
     return count
 
 
+class Pack(Model):
+    """One ``Pack`` entry."""
+
+    pack: str
+    passes: int
+    outcomes: list[RollLeaf]
+
+
+class CardPacksRecord(Model):
+    """The ``card_packs`` record."""
+
+    packs: list[Pack]
+
+
 CARD_PACKS = Fact(
     name="card_packs",
-    block=None,
+    at=WHOLE_FILE,
     about="what each card pack rolls per card, and how many cards it rolls",
     read=read_card_packs,
+    gives=CardPacksRecord,
 )

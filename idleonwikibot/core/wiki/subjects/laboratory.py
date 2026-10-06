@@ -2,13 +2,13 @@
 
 - **Nodes** (`LabBonusRepo`): each node on the mainframe from the start, in the
   game's order, with its text.
-- **Jewels** (`LabJewelRepo`, `JewelRulesRepo`): each jewel's text, its value,
+- **Jewels** (`LabJewelRepo`, `JewelRulesFacts`): each jewel's text, its value,
   and its value with the node that multiplies jewels connected (its "on"
   bonus; a jewel the rule skips keeps its value), and its Jewel Spinner cost.
 - **Chips** (`LabChipRepo`): each chip's text, its value and its Chip Repository
   cost.
 
-- **The board** (`LabBoardSpotRepo`, `LabBoardRepo`): every node and jewel at
+- **The board** (`LabBoardSpotRepo`, `LabBoardFacts`): every node and jewel at
   its centre on the board with its connection range and whether it is fixed,
   its picture, the Prism, the ring the screen draws, and the board's width; see
   :mod:`core.wiki.lab_board` for the pictures.
@@ -27,13 +27,14 @@ from typing import Any
 from idleonwikibot.core.wiki import lab_board
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.facts.world4.jewel_rules import JEWEL_RULES
+from idleonwikibot.facts.world4.lab_board import LAB_BOARD
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.misc.upgrades.tesseract_upgrade_repo import TesseractUpgradeRepo
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world4.cooking_meal_repo import CookingMealRepo
 from idleonwikibot.repos.world4.cooking_spice_repo import CookingSpiceRepo
-from idleonwikibot.repos.world4.jewel_rules_repo import ONLY, JewelRulesRepo
-from idleonwikibot.repos.world4.lab_board_repo import ONLY as BOARD
-from idleonwikibot.repos.world4.lab_board_repo import LabBoardRepo, LabBoardSpotRepo
+from idleonwikibot.repos.world4.lab_board_repo import LabBoardSpotRepo
 from idleonwikibot.repos.world4.lab_bonus_repo import LabBonusRepo
 from idleonwikibot.repos.world4.lab_chip_repo import LabChipRepo
 from idleonwikibot.repos.world4.lab_jewel_repo import LabJewelRepo
@@ -63,7 +64,7 @@ def _cost(source: Source, requirements: list[Any]) -> dict[str, Any]:
 
 
 def _node(source: Source) -> int:
-    rules = source.repo(JewelRulesRepo).get(ONLY)
+    rules = source.repo(published(JEWEL_RULES)).row()
     assert rules is not None, "the jewel_rules code fact is missing: run extract --facts-only"
     return int(rules.node)
 
@@ -86,7 +87,7 @@ def _unlocked_by(source: Source) -> dict[str, str]:
 def _jewels(source: Source) -> list[dict[str, Any]]:
     """Each jewel; ``unlockedBy`` names the Tesseract upgrade that unlocks one the spinner does not sell."""
     unlocked = _unlocked_by(source)
-    rules = source.repo(JewelRulesRepo).get(ONLY)
+    rules = source.repo(published(JEWEL_RULES)).row()
     assert rules is not None, "the jewel_rules code fact is missing: run extract --facts-only"
     node = source.repo(LabBonusRepo).as_list[rules.node]
     out = []
@@ -114,7 +115,7 @@ BOARD_MARGIN, BOARD_STEP = 24, 100
 
 def board(source: Source) -> dict[str, Any]:
     """The mainframe board: every spot from `LabBoardSpotRepo`, its picture, and the board's own layout."""
-    layout = source.repo(LabBoardRepo).get(BOARD)
+    layout = source.repo(published(LAB_BOARD)).row()
     assert layout is not None, "the lab_board code fact is missing: run extract --facts-only"
     spots = source.repo(LabBoardSpotRepo).as_list
     files = {"node": lab_board.node_file, "jewel": lab_board.jewel_file}

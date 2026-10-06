@@ -30,7 +30,14 @@ from typing import Any
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    OneRow,
+    Record,
+)
+from idleonwikibot.models.enemy.class_drops import ClassDrops
 
 NUMBER = r"(-?\d+(?:\.\d+)?(?:e-?\d+)?|\.\d+)"
 NUM = NUMBER.replace("(", "(?:", 1)
@@ -156,7 +163,9 @@ def read_class_drops(root: Node, source: bytes) -> Record:
 
 CLASS_DROPS = Fact(
     name="class_drops",
-    block=None,
+    at=WHOLE_FILE,
     about="the Death Bringer, Wind Walker and Arcane Cultist kill drops: who gives them, which, and how many",
     read=read_class_drops,
+    gives=ClassDrops,
+    publish=OneRow("classes", category="Enemies"),
 )

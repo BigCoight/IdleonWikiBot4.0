@@ -5,10 +5,10 @@ from __future__ import annotations
 from functools import partial
 
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
+from idleonwikibot.facts.world7.legend_talent_fills import LEGEND_TALENT_FILLS
 from idleonwikibot.models.common.level_curve import fit_level_curve
 from idleonwikibot.models.world7.legend_talent_fill import LegendTalentFill
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 from idleonwikibot.repos.screen_fill import FORMATTING, number_part
 
 FILLS = "legend_talent_fills"
@@ -27,15 +27,15 @@ class LegendTalentFillRepo(Repository[LegendTalentFill]):
     refused, and its row holds no curve.
     """
 
-    sections = (FACTS, SECTION)
+    sections = (SECTION,)
     category = "Worlds/7"
 
     def build(self) -> None:
-        fills = code_fact(self, FILLS)
+        fills = self.fact(LEGEND_TALENT_FILLS)
         if fills is None:
             return
         talents = self.section(SECTION)
-        for index, expression in fills["dollar"].items():
+        for index, expression in fills.dollar.items():
             at = int(index)
             per = float(talents[at][PER_LEVEL]) if at < len(talents) else 0.0
             try:

@@ -12,7 +12,7 @@
 - **Picks** (`WeeklyShopPickRepo`): for a purchase the week picks (Gold Food,
   Statues), each progress level: the map whose portal reaches it, and every
   item it can be with its chance.
-- **Trophies** (`WeeklyTrophiesRepo`): the Trophies each difficulty pays, the
+- **Trophies** (`WeeklyTrophiesFacts`): the Trophies each difficulty pays, the
   Equinox clouds' bonuses at 0, and the clouds that add to it.
 """
 
@@ -23,15 +23,16 @@ from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.facts.weeklyboss.weekly_trophies import WEEKLY_TROPHIES
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.weeklyboss.weekly_boss_action_repo import WeeklyBossActionRepo
 from idleonwikibot.repos.weeklyboss.weekly_boss_repo import WeeklyBossRepo
 from idleonwikibot.repos.weeklyboss.weekly_boss_shop_repo import WeeklyBossShopRepo
 from idleonwikibot.repos.weeklyboss.weekly_shop_pick_repo import WeeklyShopPickRepo
 from idleonwikibot.repos.weeklyboss.weekly_task_repo import WeeklyTaskRepo
-from idleonwikibot.repos.weeklyboss.weekly_trophies_repo import WeeklyTrophiesRepo
 
 #: The text the game gives a shop entry it has none for.
 FILLER = "filler"
@@ -56,7 +57,7 @@ def _picks(source: Source) -> dict[str, list[dict[str, Any]]]:
 
 
 def _trophies(source: Source) -> dict[str, Any] | None:
-    found = source.repo(WeeklyTrophiesRepo).by_key.get("trophies")
+    found = source.repo(published(WEEKLY_TROPHIES)).row()
     if found is None:
         return None
     clouds = source.repo(EquinoxChallengeRepo).as_list

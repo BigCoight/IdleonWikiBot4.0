@@ -29,8 +29,9 @@ from typing import cast
 
 from tree_sitter import Node, Tree
 
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.scene_code import _scene_bodies
+from idleonwikibot.models.base import Model
 
 #: The actor type a portal is.
 PORTAL_TYPE = 47
@@ -92,9 +93,23 @@ def read_scene_portals(root: Node, source: bytes) -> Record:
     return {"scenes": scenes}
 
 
+class Scene(Model):
+    """One ``Scene`` entry."""
+
+    exits: list[list[float]]
+    portals: list[list[float | None]]
+
+
+class ScenePortalsRecord(Model):
+    """The ``scene_portals`` record."""
+
+    scenes: dict[str, Scene]
+
+
 SCENE_PORTALS = Fact(
     name="scene_portals",
-    block=None,
+    at=WHOLE_FILE,
     about="each scene's exits and the portals it makes, with their portal IDs",
     read=read_scene_portals,
+    gives=ScenePortalsRecord,
 )

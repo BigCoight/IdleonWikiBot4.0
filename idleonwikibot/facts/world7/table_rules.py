@@ -21,13 +21,14 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import matches, text_of, text_of_bytes
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.rule_expressions import (
     branch_node,
     branch_rule,
     rules_fact,
 )
+from idleonwikibot.facts.rules import Rules
 
 
 def function_rule(body: Node, source: bytes) -> dict[str, object]:
@@ -88,14 +89,14 @@ def function_body(root: Node, source: bytes, block: str) -> Node:
     return max((one["body"] for one in found), key=lambda body: body.end_byte - body.start_byte)
 
 
-def _functions(name: str, blocks: tuple[str, ...], about: str) -> Fact:
+def _functions(name: str, blocks: tuple[str, ...], about: str) -> Fact[Rules]:
     """A fact holding whole functions, read out of the whole bundle."""
 
     def read(root: Node, source: bytes) -> Record:
         rules = {block: function_rule(function_body(root, source, block), source) for block in blocks}
         return {"block": "", "rules": rules}
 
-    return Fact(name=name, block=None, about=about, read=read)
+    return Fact(name=name, about=about, at=WHOLE_FILE, read=read, gives=Rules)
 
 
 EQUINOX_BAR = rules_fact(
@@ -226,9 +227,10 @@ def read_gem_cost(root: Node, source: bytes) -> Record:
 
 GEM_COST = Fact(
     name="gem_cost_rule",
-    block=None,
+    at=WHOLE_FILE,
     about="a gem shop purchase's price by how many were bought",
     read=read_gem_cost,
+    gives=Rules,
 )
 CORAL_COSTS = rules_fact(
     "coral_cost_rules", "Thingies", ("ReefCost", "CoralKidUpgCost"),
@@ -317,9 +319,10 @@ def read_breeding_rules(root: Node, source: bytes) -> Record:
 
 BREEDING_RULES = Fact(
     name="breeding_rules",
-    block=None,
+    at=WHOLE_FILE,
     about="breedability's multiplier, an egg rarity's multiplier and the days each shiny level needs",
     read=read_breeding_rules,
+    gives=Rules,
 )
 
 
@@ -387,9 +390,10 @@ def _indexes_of(expression: str, owner: str) -> list[str]:
 
 EGG_RULES = Fact(
     name="egg_rules",
-    block=None,
+    at=WHOLE_FILE,
     about="the terms an egg's rarity enters: its EXP, its rank-up chance, its mob's power",
     read=read_egg_rules,
+    gives=Rules,
 )
 
 
@@ -424,9 +428,10 @@ def read_killroy_rules(root: Node, source: bytes) -> Record:
 
 KILLROY_RULE = Fact(
     name="killroy_rule",
-    block=None,
+    at=WHOLE_FILE,
     about="Killroy Prime's damage percent by total kills, and its cap on damage",
     read=read_killroy_rules,
+    gives=Rules,
 )
 
 #: The anvil's purchase with monster drops: it buys only below this many points.
@@ -454,11 +459,18 @@ def read_anvil_rules(root: Node, source: bytes) -> Record:
             "cap": int(caps.pop())}
 
 
+class AnvilRulesRulesRecord(Rules):
+    """The ``anvil_rules`` record: its rules, and what it holds beside them."""
+
+    cap: int
+
+
 ANVIL_RULES = Fact(
     name="anvil_rules",
-    block=None,
+    at=WHOLE_FILE,
     about="an Anvil point's cost in monster drops by the points bought with them, and the most drops buy",
     read=read_anvil_rules,
+    gives=AnvilRulesRulesRecord,
 )
 
 #: The skills whose node gives more than one item a hit, by ``SkillStats``' branch.
@@ -504,9 +516,10 @@ def read_harvest_rules(root: Node, source: bytes) -> Record:
 
 HARVEST_RULES = Fact(
     name="harvest_rules",
-    block=None,
+    at=WHOLE_FILE,
     about="the chance to harvest a skilling node by efficiency over defence, and the items a hit gives",
     read=read_harvest_rules,
+    gives=Rules,
 )
 
 #: Every table rule, in the order the facts pass writes them.
@@ -554,62 +567,3 @@ FOUNTAIN_RULES = rules_fact(
      "SpacesOwned", "MaxStackSize", "Fount_MarblePerFill"),
     "what a Fountain upgrade's bonus gives, as its screen reads it",
 )
-
-
-TABLE_RULES: tuple[Fact, ...] = (
-    EQUINOX_BAR,
-    GAMING_RULES,
-    SAILING_RULES,
-    DIVINITY_RULES,
-    ARCANE_RULES,
-    LOG_RULES,
-    CAULDRON_COSTS,
-    GIANT_MOB,
-    COOKING_RULES,
-    REFINERY_RULES,
-    BUTTON_RULES,
-    MINEHEAD_OPPONENT_RULES,
-    POST_OFFICE_RULES,
-    DUNGEON_PARTY,
-    ARCADE_COST,
-    SUMMONING_COSTS,
-    BUBBA_COST,
-    ATOM_COST,
-    ARMORY_COST,
-    SPELUNKING_COST,
-    CLAMWORKS_COST,
-    DUNGEON_ITEM_COST,
-    SNEAKING_COST,
-    BREEDING_COST,
-    MINIGAME_COSTS,
-    PALETTE_LEVEL_UP,
-    GEM_COST,
-    TOME_POINTS,
-    CORAL_COSTS,
-    MEASUREMENT_COST,
-    CAVERNS_SHOP_COSTS,
-    MARKET_COST,
-    COMPASS_COST,
-    SUSHI_COST,
-    JELLY_COST,
-    MINEHEAD_COST,
-    ARCANE_COST,
-    FLAG_RULES,
-    WORSHIP_MOB_RULES,
-    RIFT_RULES,
-    STACK_CAP,
-    COIN_DROP,
-    BREEDING_RULES,
-    EGG_RULES,
-    KILLROY_RULE,
-    ANVIL_RULES,
-    HARVEST_RULES,
-    SUSHI_RULES,
-    CORAL_SHARE_RULES,
-    COMPASS_BONUS_RULE,
-    RESEARCH_LENS_RULES,
-    JELLY_OPERATION_RULES,
-    MINEHEAD_SCREEN_RULES,
-    FOUNTAIN_RULES,
-)
-

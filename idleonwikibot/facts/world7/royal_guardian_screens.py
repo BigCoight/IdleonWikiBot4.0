@@ -37,7 +37,8 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import literal, matches, text_of, unwrapped
 from idleonwikibot.core.extract.code_shapes import field
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: Where a screen puts the text it is about to draw.
 DRAWN_TEXT = "_DT1"
@@ -259,23 +260,63 @@ def read_command_rank_order(root: Node, source: bytes) -> Record:
     return {"upgrade": COMMAND_RANK, "text": found[0]}
 
 
+class RoyalStatuesRecord(Model):
+    """The ``royal_statues`` record."""
+
+    font: int
+    glyphs: list[str]
+    restore_prefix: str
+    enchant_item: str
+    flair_prefix: str
+    flair_column: int
+    marble_drop: str
+
+
 ROYAL_STATUES = Fact(
     name="royal_statues",
-    block=None,
+    at=WHOLE_FILE,
     about="the Royal Statues' name pictures and the items statues and flairs spend",
     read=read_royal_statues,
+    gives=RoyalStatuesRecord,
 )
+
+class Texts(Model):
+    """One ``texts`` entry."""
+
+    offer: str
+    glorified: str
+    no_outpost: str
+
+
+class OrbletGlorificationRecord(Model):
+    """The ``orblet_glorification`` record."""
+
+    upgrade: int
+    texts: Texts
+    level_set: float
+    set_before_paying: bool
+    chance: float
+
 
 ORBLET_GLORIFICATION = Fact(
     name="orblet_glorification",
-    block=None,
+    at=WHOLE_FILE,
     about="Glorification's texts, the level its purchase sets, and its chance to glorify",
     read=read_orblet_glorification,
+    gives=OrbletGlorificationRecord,
 )
+
+class CommandRankOrderRecord(Model):
+    """The ``command_rank_order`` record."""
+
+    upgrade: int
+    text: str
+
 
 COMMAND_RANK_ORDER = Fact(
     name="command_rank_order",
-    block=None,
+    at=WHOLE_FILE,
     about="the Royal Armory panel's text naming the order of the Command Rank's units",
     read=read_command_rank_order,
+    gives=CommandRankOrderRecord,
 )

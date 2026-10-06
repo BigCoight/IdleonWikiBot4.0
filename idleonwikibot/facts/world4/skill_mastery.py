@@ -26,6 +26,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from pydantic import Field
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import (
@@ -36,7 +37,8 @@ from idleonwikibot.core.extract.code_literals import (
     run_drawing,
     text_of,
 )
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: The Rift's behaviour.
 RIFT = "scripts.ActorEvents_481"
@@ -205,9 +207,35 @@ def _scratch_reads(node: Node, source: bytes) -> set[int]:
     }
 
 
+class SkillMasterySkill(Model):
+    """One ``SkillMasterySkill`` entry."""
+
+    skill: int
+    word: str | None
+    line: int
+    level: int | float
+    text: str
+
+
+class SkillMasteryConstruct(Model):
+    """One ``SkillMasteryConstruct`` entry."""
+
+    line: int
+    level: int | float
+    text: str
+
+
+class SkillMasteryRecord(Model):
+    """The ``skill_mastery`` record."""
+
+    skills: list[SkillMasterySkill]
+    construct_: list[SkillMasteryConstruct] = Field(alias="construct")
+
+
 SKILL_MASTERY = Fact(
     name="skill_mastery",
-    block=None,
+    at=WHOLE_FILE,
     about="the Rift's Skill and Construct Mastery lines, as its drawing writes them",
     read=read_mastery,
+    gives=SkillMasteryRecord,
 )

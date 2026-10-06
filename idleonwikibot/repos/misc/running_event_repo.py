@@ -2,37 +2,34 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.extract.facts import FACTS_SECTION, as_record
+from idleonwikibot.facts.misc.event_state import EVENT_NAMES, EVENT_STATUS, JACKPOT_PITY
 from idleonwikibot.models.misc.running_event import RunningEvent
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
-
-#: The records the facts pass writes the event's state under.
-STATUS, NAMES, PITY = "event_status", "event_names", "jackpot_pity"
 
 
 class RunningEventRepo(Repository[RunningEvent]):
     """`_customblocks.event_status`, `.event_names` and `.jackpot_pity`, as one row.
 
-    A record the build lacks leaves its fields empty; `code_fact` reports it.
+    A record the build lacks leaves its fields empty, and is reported.
     """
 
-    sections = (FACTS,)
     category = "Events"
 
     def build(self) -> None:
-        if not self.version.has_section(FACTS):
+        if not self.version.has_section(FACTS_SECTION):
             return
-        status = code_fact(self, STATUS) or {}
-        names = code_fact(self, NAMES) or {}
-        pity = code_fact(self, PITY) or {}
+        status = self.fact(EVENT_STATUS)
+        names = self.fact(EVENT_NAMES)
+        pity = self.fact(JACKPOT_PITY)
         try:
             row = RunningEvent.model_validate(
                 {
-                    "server_keys": status.get("server_keys", []),
-                    "epochs": status.get("epochs", []),
-                    "names": {key: str(value) for key, value in names.get("names", {}).items()},
-                    "pity_starts": pity.get("starts", []),
-                    "pity_counts_down_in": pity.get("counts_down_in", []),
+                    "server_keys": status.server_keys if status else [],
+                    "epochs": [as_record(one) for one in status.epochs] if status else [],
+                    "names": dict(names.names) if names else {},
+                    "pity_starts": [as_record(one) for one in pity.starts] if pity else [],
+                    "pity_counts_down_in": pity.counts_down_in if pity else [],
                 }
             )
         except ValueError as error:

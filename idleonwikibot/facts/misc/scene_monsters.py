@@ -24,9 +24,10 @@ from typing import cast
 
 from tree_sitter import Node, Tree
 
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.scene_code import _scene_bodies
 from idleonwikibot.facts.misc.scene_portals import _Tree
+from idleonwikibot.models.base import Model
 
 #: A monster set to be made, or made, by its id.
 SPAWN = re.compile(rb'(?:dummyMonsterTYPE="|_customBlock_CreateMonster\(")(\w+)"')
@@ -87,17 +88,32 @@ def read_scene_pictures(root: Node, source: bytes) -> Record:
     return {"scenes": scenes}
 
 
+class ScenePicturesRecord(Model):
+    """The ``scene_pictures`` record."""
+
+    scenes: dict[str, list[str]]
+
+
 SCENE_PICTURES = Fact(
     name="scene_pictures",
-    block=None,
+    at=WHOLE_FILE,
     about="every picture each map's own code gives an actor it placed or makes",
     read=read_scene_pictures,
+    gives=ScenePicturesRecord,
 )
+
+
+class SceneMonstersRecord(Model):
+    """The ``scene_monsters`` record."""
+
+    scenes: dict[str, list[str]]
+    drops: dict[str, list[str]]
 
 
 SCENE_MONSTERS = Fact(
     name="scene_monsters",
-    block=None,
+    at=WHOLE_FILE,
     about="which monsters each map's own code spawns, and which a quest item's drop calls up on a map",
     read=read_scene_monsters,
+    gives=SceneMonstersRecord,
 )

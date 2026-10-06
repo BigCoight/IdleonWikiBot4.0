@@ -17,7 +17,14 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    OneRow,
+    Record,
+)
+from idleonwikibot.models.world7.zenith_market_cost import ZenithMarketCost
 
 NUMBER = r"(\d+(?:\.\d+)?(?:e\d+)?|\.\d+)"
 LV = r'c\.asNumber\(a\.engine\.getGameAttribute\("Spelunk"\)\[45\]\[0\|t\]\)'
@@ -46,7 +53,9 @@ def read_zenith_market_cost(root: Node, source: bytes) -> Record:
 
 ZENITH_MARKET_COST = Fact(
     name="zenith_market_cost",
-    block=None,
+    at=WHOLE_FILE,
     about="what a Zenith Market level costs: its level plus base times growth to the level",
     read=read_zenith_market_cost,
+    gives=ZenithMarketCost,
+    publish=OneRow("zenith", category="Worlds/7"),
 )

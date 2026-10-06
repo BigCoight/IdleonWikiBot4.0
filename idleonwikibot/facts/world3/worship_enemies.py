@@ -16,9 +16,11 @@ from __future__ import annotations
 
 import re
 
+from pydantic import Field
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 SIZES = re.compile(r"this\._DummyList\.push\(\"Null\"\),((?:this\._DummyList\.push\(\"\w+\"\),)+)this\._GenINFO\.push\(this\._DummyList\)")
 NAME = re.compile(r"push\(\"(\w+)\"\)")
@@ -53,9 +55,26 @@ def read_worship_enemies(root: Node, source: bytes) -> Record:
             "towerFrom": int(tower_from)}
 
 
+class WorshipEnemiesSoul(Model):
+    """One ``soul`` entry."""
+
+    prefix: str
+    from_: int = Field(alias='from')
+
+
+class WorshipEnemiesRecord(Model):
+    """The ``worship_enemies`` record."""
+
+    sizes: list[str]
+    skull_cap: int
+    soul: WorshipEnemiesSoul
+    tower_from: int
+
+
 WORSHIP_ENEMIES = Fact(
     name="worship_enemies",
-    block=None,
+    at=WHOLE_FILE,
     about="Worship's enemy sizes, the highest skull an enemy wears, the soul each totem pays and its towers' buildings",
     read=read_worship_enemies,
+    gives=WorshipEnemiesRecord,
 )

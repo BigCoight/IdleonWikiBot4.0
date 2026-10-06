@@ -5,9 +5,9 @@ from __future__ import annotations
 import itertools
 from typing import Any
 
+from idleonwikibot.facts.world4.recipe_rules import RECIPE_RULES, RecipeRulesRecord
 from idleonwikibot.models.world4.cooking_recipe import CookingRecipe, CookingRecipeCombo
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.world4.cooking_meal_repo import CookingMealRepo
 
@@ -21,20 +21,20 @@ SLOTS = 4
 REQUIREMENT = 1
 
 
-def possible(spices: tuple[int, ...], singles: list[int], rules: dict[str, Any]) -> list[int]:
+def possible(spices: tuple[int, ...], singles: list[int], rules: RecipeRulesRecord) -> list[int]:
     """The meals a table with ``spices`` can unlock, ascending (``PossibleRecipes2``)."""
     found = [singles[one] for one in spices]
     total = sum(spices)
-    if total < rules["first_below"]:
-        shifted = min(rules["first_most"], total)
-    elif total < rules["second_below"]:
-        shifted = min(rules["second_most"], total - rules["second_less"])
+    if total < rules.first_below:
+        shifted = min(rules.first_most, total)
+    elif total < rules.second_below:
+        shifted = min(rules.second_most, total - rules.second_less)
     else:
-        shifted = total - rules["third_less"]
+        shifted = total - rules.third_less
     if shifted > 0.5:
-        width = min(len(spices), rules["window"])
+        width = min(len(spices), rules.window)
         for at in range(width):
-            meal = min(rules["last_meal"], max(0, shifted + at - (width - 1) // 2))
+            meal = min(rules.last_meal, max(0, shifted + at - (width - 1) // 2))
             if meal not in found and meal not in singles:
                 found.append(meal)
     return sorted(found)
@@ -61,32 +61,30 @@ class CookingRecipeRepo(Repository[CookingRecipe]):
 
     A build extracted before the fact existed holds nothing here.
     """
-
-    sections = (FACTS,)
     category = "Worlds/4"
 
     rando: RandoListRepo
     meals: CookingMealRepo
 
     def build(self) -> None:
-        rules = code_fact(self, FACT)
+        rules = self.fact(RECIPE_RULES)
         if rules is None:
             return
-        if rules["fire_column"] != REQUIREMENT:
-            self.version.problem(f"{FACT}: fire reads MealINFO column {rules['fire_column']}, "
+        if rules.fire_column != REQUIREMENT:
+            self.version.problem(f"{FACT}: fire reads MealINFO column {rules.fire_column}, "
                                  f"not the requirement ({REQUIREMENT})")
             return
         lists = self.rando.as_list
-        singles = [int(one) for one in lists[rules["singles"]].elements]
-        odds = [float(one) for one in lists[rules["odds"]].elements]
+        singles = [int(one) for one in lists[rules.singles].elements]
+        odds = [float(one) for one in lists[rules.odds].elements]
         needs = [float(one.cooking_req) for one in self.meals.as_list]
         best: dict[int, dict[str, tuple[tuple[Any, ...], CookingRecipeCombo]]] = {}
         for count in range(1, SLOTS + 1):
             for spices in itertools.combinations(range(len(singles)), count):
                 meals = possible(spices, singles, rules)
                 top = meals[-1]
-                fire = (rules["fire_times"] * needs[min(rules["fire_cap"], top)]
-                        * rules["fire_growth"] ** max(0, top - rules["fire_cap"]))
+                fire = (rules.fire_times * needs[min(rules.fire_cap, top)]
+                        * rules.fire_growth ** max(0, top - rules.fire_cap))
                 for meal, chance in zip(meals, chances(meals, odds), strict=True):
                     combo = CookingRecipeCombo(spices=list(spices), fire=fire, chance=chance)
                     keys = {

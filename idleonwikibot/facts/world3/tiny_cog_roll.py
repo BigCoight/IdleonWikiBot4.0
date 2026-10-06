@@ -18,7 +18,14 @@ import re
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    OneRow,
+    Record,
+)
+from idleonwikibot.models.world3.tiny_cog_roll import TinyCogRoll
 
 NUMBER = r"\d*\.?\d+"
 ROLL = re.compile(
@@ -31,7 +38,7 @@ ROLL = re.compile(
 
 
 def read_tiny_cog_roll(root: Node, source: bytes) -> Record:
-    """``{"startCap", "startBonuses": {"grid", "jelly"}, "climbs", "climbChance", "kinds", "tierCap"}``.
+    """``{"startCap", "gridBonus", "jellyBonus", "climbs", "climbChance", "kinds", "tierCap"}``.
 
     Raises:
         FactNotFound: If the roll is not found once.
@@ -40,13 +47,15 @@ def read_tiny_cog_roll(root: Node, source: bytes) -> Record:
     if len(found) != 1:
         raise FactNotFound(f"the Tiny Cog roll is written {len(found)} ways, not one")
     start_cap, grid, jelly, climbs, chance, last_kind, tier_cap = found.pop()
-    return {"startCap": int(start_cap), "startBonuses": {"grid": int(grid), "jelly": int(jelly)},
+    return {"startCap": int(start_cap), "gridBonus": int(grid), "jellyBonus": int(jelly),
             "climbs": int(climbs), "climbChance": float(chance), "kinds": int(last_kind) + 1, "tierCap": int(tier_cap)}
 
 
 TINY_COG_ROLL = Fact(
     name="tiny_cog_roll",
-    block=None,
+    at=WHOLE_FILE,
     about="how a new Tiny Cog's tier and kind are rolled",
     read=read_tiny_cog_roll,
+    gives=TinyCogRoll,
+    publish=OneRow("tiny_cogs", category="Worlds/3"),
 )

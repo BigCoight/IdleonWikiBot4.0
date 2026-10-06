@@ -16,7 +16,9 @@ from __future__ import annotations
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import matches, text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.facts.rules import RuleBranch
+from idleonwikibot.models.base import Model
 
 
 def read_pet_arena_rules(root: Node, source: bytes) -> Record:
@@ -41,9 +43,22 @@ def read_pet_arena_rules(root: Node, source: bytes) -> Record:
     return {"rules": {"health": {"inputs": [slot], "statements": [], "expression": expression}}}
 
 
+class RulesRecord(Model):
+    """One ``rules`` entry."""
+
+    health: RuleBranch
+
+
+class PetArenaRulesRecord(Model):
+    """The ``pet_arena_rules`` record."""
+
+    rules: RulesRecord
+
+
 PET_ARENA_RULES = Fact(
     name="pet_arena_rules",
-    block=None,
+    at=WHOLE_FILE,
     about="the endless pet arena's enemy health by wave, cycle and slot",
     read=read_pet_arena_rules,
+    gives=PetArenaRulesRecord,
 )

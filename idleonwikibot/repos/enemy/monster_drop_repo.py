@@ -2,15 +2,15 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.enemy.boss_rules import BOSS_RULES
+from idleonwikibot.facts.enemy.enemy_rules import ENEMY_RULES
 from idleonwikibot.models.enemy.boss_rules import KillSplice
 from idleonwikibot.models.enemy.drop import Drop
 from idleonwikibot.models.enemy.enemy_rules import NinjaHatRule
 from idleonwikibot.models.enemy.enemy_table import EnemyTable
 from idleonwikibot.models.numbers import positional
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.enemy.boss_rules_repo import BossRulesRepo
 from idleonwikibot.repos.enemy.drop_table_repo import drop_from_row
-from idleonwikibot.repos.enemy.enemy_rules_repo import EnemyRulesRepo
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
 from idleonwikibot.repos.names import NameSource
@@ -38,11 +38,10 @@ class MonsterDropRepo(Repository[EnemyTable]):
     """
 
     sections = ("MonsterDrops",)
+    columns_from = "MonsterDrops"
     category = "Enemies"
     names_from = NameSource.MONSTER
 
-    rules: EnemyRulesRepo
-    bosses: BossRulesRepo
 
     def build(self) -> None:
         tables: dict[str, EnemyTable] = {}
@@ -67,7 +66,7 @@ class MonsterDropRepo(Repository[EnemyTable]):
         Returns the lists no fight rolls, for the caller to leave out. A build
         without the rules keeps ``MonsterDrops`` as it is.
         """
-        found = self.bosses.rules()
+        found = self.fact(BOSS_RULES)
         if found is None:
             return set()
         merits = TaskShopUpgradeRepo.load(self.version) if self.version.has_section("TaskShopDesc") else None
@@ -157,7 +156,7 @@ class MonsterDropRepo(Repository[EnemyTable]):
         A build without the rule or without the list gets no hats, and says why
         only where the rule exists and the list does not.
         """
-        found = self.rules.rules()
+        found = self.fact(ENEMY_RULES)
         if found is None:
             return
         rule = found.ninja_hats

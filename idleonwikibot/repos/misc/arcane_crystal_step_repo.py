@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
+from idleonwikibot.facts.rules import GameRule, RuleRefused
+from idleonwikibot.facts.world7.table_rules import ARCANE_RULES, LOG_RULES
 from idleonwikibot.models.misc.arcane_crystal_step import ArcaneCrystalStep
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS
-from idleonwikibot.repos.code_rules import GameRule, RuleRefused, game_rules, least_whole
+from idleonwikibot.repos.code_rules import least_whole
 
 FACT, RULE = "arcane_rules", "ArcaneMapMulti"
 LOGS, LOG10, LOG2 = "log_rules", "getLOG", "Log2"
@@ -32,12 +33,10 @@ class ArcaneCrystalStepRepo(Repository[ArcaneCrystalStep]):
     **The bonus a player sees is capped** by ``ArcaneMapMulti_bonMAX``, which
     reads a talent and an Arcane upgrade; the table is the rule before that cap.
     """
-
-    sections = (FACTS,)
     category = "Misc"
 
     def build(self) -> None:
-        rules, logs = game_rules(self, FACT), game_rules(self, LOGS)
+        rules, logs = self.rules(ARCANE_RULES), self.rules(LOG_RULES)
         if rules is None or logs is None:
             return
         bindings: dict[str, object] = {

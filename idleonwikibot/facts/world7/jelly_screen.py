@@ -24,7 +24,8 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 FEVER = r'\.split\(" "\)\[0\|c\.asNumber\(a\.engine\.getGameAttribute\("Research"\)\[7\]\[13\]\)\]'
 
@@ -82,9 +83,20 @@ def read_jelly_screen(root: Node, source: bytes) -> Record:
     }
 
 
+class JellyScreenRecord(Model):
+    """The ``jelly_screen`` record."""
+
+    cell_names: list[str]
+    cell_specials: list[str]
+    cell_passives: list[str]
+    fever_names: list[str]
+    fever_effects: list[list[str]]
+
+
 JELLY_SCREEN = Fact(
     name="jelly_screen",
-    block=None,
+    at=WHOLE_FILE,
     about="the Jelly Operator screen's cell names, passives and specials, and its fevers",
     read=read_jelly_screen,
+    gives=JellyScreenRecord,
 )

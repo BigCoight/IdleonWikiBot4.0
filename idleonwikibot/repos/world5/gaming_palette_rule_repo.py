@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world5.palette_rules import PALETTE_RULES
 from idleonwikibot.models.world5.gaming_palette_rule import GamingPaletteRule
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 
 #: What the record is filed under inside the section.
 FACT = "palette_rules"
@@ -26,17 +26,15 @@ class GamingPaletteRuleRepo(Repository[GamingPaletteRule]):
 
     A build extracted before the fact existed holds nothing here.
     """
-
-    sections = (FACTS,)
     category = "Worlds/5"
 
     def build(self) -> None:
-        found = code_fact(self, FACT)
+        found = self.fact(PALETTE_RULES)
         if found is None:
             return
-        moved = {key: found[key] for key, at in COLUMNS.items() if found[key] != at}
+        moved = {key: getattr(found, key) for key, at in COLUMNS.items() if getattr(found, key) != at}
         if moved:
             self.version.problem(f"{FACT}: the game reads GamingPalette columns {moved}, not {COLUMNS}")
             return
-        self.add(ONLY, GamingPaletteRule(decay_half=found["decay_half"], scale_less=found["scale_less"],
-                                         scale_least=found["scale_least"]))
+        self.add(ONLY, GamingPaletteRule(decay_half=found.decay_half, scale_less=found.scale_less,
+                                         scale_least=found.scale_least))

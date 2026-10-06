@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import math
 
+from idleonwikibot.facts.rules import RuleRefused
+from idleonwikibot.facts.world7.table_rules import SAILING_RULES
 from idleonwikibot.models.world5.sailing_slot_cost import SailingSlotCost
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS
-from idleonwikibot.repos.code_rules import RuleRefused, game_rules
 
 FACT, RULE = "sailing_rules", "NewCaptBoatSlot"
 
@@ -24,12 +24,10 @@ class SailingSlotCostRepo(Repository[SailingSlotCost]):
     A slot is bought once ``Sailing[1][0]``, the gold bars held, is at least the
     cost, so each cost is the rule's value rounded up.
     """
-
-    sections = (FACTS,)
     category = "Worlds/5"
 
     def build(self) -> None:
-        rules = game_rules(self, FACT)
+        rules = self.rules(SAILING_RULES)
         if rules is None:
             return
         for slot in SLOTS:

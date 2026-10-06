@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
+from idleonwikibot.facts.weeklyboss.weekly_shop_picks import WEEKLY_SHOP_PICKS
 from idleonwikibot.models.weeklyboss.weekly_shop_pick import WeeklyShopPick
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 
 FACT = "weekly_shop_picks"
 
@@ -20,17 +20,15 @@ class WeeklyShopPickRepo(Repository[WeeklyShopPick]):
     values as likely, so an item's chance is the share of seeds whose pick
     names it.
     """
-
-    sections = (FACTS,)
     category = "Misc/WeeklyBoss"
 
     def build(self) -> None:
-        fact = code_fact(self, FACT)
+        fact = self.fact(WEEKLY_SHOP_PICKS)
         if fact is None:
             return
-        seeds = int(fact["seed"])
-        levels = [(fact["default"], None)] + [(one["level"], one["map"]) for one in fact["ladder"]]
-        for prefix, expression in fact["picks"].items():
+        seeds = int(fact.seed)
+        levels = [(fact.default, None)] + [(one.level, one.map_) for one in fact.ladder]
+        for prefix, expression in fact.picks.items():
             for level, map_at in levels:
                 counts: dict[int, int] = {}
                 try:

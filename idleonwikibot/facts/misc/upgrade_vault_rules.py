@@ -18,7 +18,8 @@ from __future__ import annotations
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import literal, matches, text_of, unwrapped
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 BONUS, COST = "VaultUpgBonus", "VaultUpgCost"
 
@@ -154,9 +155,28 @@ def _growth(cost: Node, source: bytes) -> tuple[float, int]:
     raise FactNotFound(f"{COST}: no Math.pow(g, Math.max(0, t - n))")
 
 
+class Special(Model):
+    """One ``Special`` entry."""
+
+    mastery: int
+    extra: list[list[float]]
+    every: list[float] | None
+
+
+class UpgradeVaultRulesRecord(Model):
+    """The ``upgrade_vault_rules`` record."""
+
+    plain: list[int]
+    special: dict[str, Special]
+    ranges: list[list[int]]
+    cost_growth: float
+    cost_growth_after: int
+
+
 UPGRADE_VAULT_RULES = Fact(
     name="upgrade_vault_rules",
-    block="Summoning",
+    at=Block("Summoning"),
     about="which Vault Mastery boosts each Upgrade Vault upgrade, the extra tiers, and the cost growth",
     read=read_vault_rules,
+    gives=UpgradeVaultRulesRecord,
 )

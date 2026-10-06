@@ -6,11 +6,11 @@ from functools import partial
 from typing import Any
 
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
+from idleonwikibot.facts.world7.jelly_upgrade_fills import JELLY_UPGRADE_FILLS
+from idleonwikibot.facts.world7.table_rules import JELLY_OPERATION_RULES
 from idleonwikibot.models.common.level_curve import fit_level_curve
 from idleonwikibot.models.world7.jelly_upgrade_fill import JellyUpgradeFill
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
-from idleonwikibot.repos.code_rules import game_rules
 from idleonwikibot.repos.screen_fill import FORMATTING, number_part
 
 FILLS, RULES = "jelly_upgrade_fills", "jelly_operation_rules"
@@ -31,16 +31,16 @@ class JellyUpgradeFillRepo(Repository[JellyUpgradeFill]):
     for rows 999 and 9999, which no upgrade has) is left out.
     """
 
-    sections = (FACTS, SECTION)
+    sections = (SECTION,)
     category = "Worlds/7"
 
     def build(self) -> None:
-        fills = code_fact(self, FILLS)
-        rules = game_rules(self, RULES)
+        fills = self.fact(JELLY_UPGRADE_FILLS)
+        rules = self.rules(JELLY_OPERATION_RULES)
         if fills is None or rules is None:
             return
         upgrades = self.section(SECTION)
-        for row, expression in fills["dollar"].items():
+        for row, expression in fills.dollar.items():
             number = int(row)
             if number >= len(upgrades):
                 continue

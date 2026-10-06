@@ -6,11 +6,11 @@ from functools import partial
 from typing import Any
 
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
+from idleonwikibot.facts.world5.hole.fountain_fills import FOUNTAIN_FILLS
+from idleonwikibot.facts.world7.table_rules import FOUNTAIN_RULES
 from idleonwikibot.models.common.level_curve import fit_level_curve
 from idleonwikibot.models.world5.hole.fountain_upgrade_fill import FountainUpgradeFill
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
-from idleonwikibot.repos.code_rules import game_rules
 from idleonwikibot.repos.screen_fill import FORMATTING, number_part
 from idleonwikibot.repos.world5.hole.fountain_upgrade_repo import FountainUpgradeRepo
 
@@ -28,19 +28,17 @@ class FountainUpgradeFillRepo(Repository[FountainUpgradeFill]):
     fitted (:func:`models.common.level_curve.fit_level_curve`); one that reads
     anything else, or lies on no curve, holds none.
     """
-
-    sections = (FACTS,)
     category = "Worlds/5/Hole"
 
     upgrades: FountainUpgradeRepo
 
     def build(self) -> None:
-        fills = code_fact(self, FILLS)
-        rules = game_rules(self, RULES)
+        fills = self.fact(FOUNTAIN_FILLS)
+        rules = self.rules(FOUNTAIN_RULES)
         if fills is None or rules is None:
             return
         per = {(int(one.group), int(one.index)): float(one.bonus_per_level) for one in self.upgrades.as_list}
-        for key, expression in fills["dollar"].items():
+        for key, expression in fills.dollar.items():
             water, index = (int(one) for one in key.split(":"))
             try:
                 found = fit_level_curve(partial(_run, number_part(expression), rules, per, (water, index)))

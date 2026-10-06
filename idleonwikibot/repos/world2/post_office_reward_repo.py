@@ -7,11 +7,15 @@ from typing import Any
 
 from idleonwikibot.core.logic.run_rule import run_rule
 from idleonwikibot.core.logic.run_statements import every_draw, run_statements
+from idleonwikibot.facts.rules import RuleRefused
+from idleonwikibot.facts.world2.post_office_rewards import (
+    POST_OFFICE_REWARDS,
+    PostOfficeRewardsRecord,
+)
 from idleonwikibot.models.world2.post_office_order import PostOfficePart
 from idleonwikibot.models.world2.post_office_reward import PostOfficeReward
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
-from idleonwikibot.repos.code_rules import RuleRefused, least_whole
+from idleonwikibot.repos.code_rules import least_whole
 from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo
 
 FACT = "post_office_rewards"
@@ -38,13 +42,13 @@ class PostOfficeRewardRepo(Repository[PostOfficeReward]):
     ``PostOfficeInfo[1][box][0]``; nothing else the loop reads is the player's.
     """
 
-    sections = (FACTS, SECTION)
+    sections = (SECTION,)
     category = "Worlds/2"
 
     orders: PostOfficeOrderRepo
 
     def build(self) -> None:
-        pick = code_fact(self, FACT)
+        pick = self.fact(POST_OFFICE_REWARDS)
         if pick is None:
             return
         lists = self.section(SECTION)
@@ -55,13 +59,13 @@ class PostOfficeRewardRepo(Repository[PostOfficeReward]):
                 self.version.problem(f"{FACT} {name}: {error}")
 
     def _box(
-        self, pick: dict[str, Any], lists: Any, box: int, name: str, rewards: list[PostOfficePart]
+        self, pick: PostOfficeRewardsRecord, lists: Any, box: int, name: str, rewards: list[PostOfficePart]
     ) -> None:
         """Every reward of one box: when it comes on offer, and one pick's chance of it."""
 
         def offered(shipped: int) -> float:
             bindings = _bindings(lists, box, shipped)
-            return float(run_rule(pick["offered"], pick["inputs"], (COMPLETE, box), bindings))
+            return float(run_rule(pick.offered, pick.inputs, (COMPLETE, box), bindings))
 
         def reaches(at: int) -> Callable[[int], bool]:
             return lambda shipped: offered(shipped) >= at
@@ -76,7 +80,7 @@ class PostOfficeRewardRepo(Repository[PostOfficeReward]):
         def picked(draw: Any) -> int:
             bindings = _bindings(lists, box, everything, draw)
             return int(run_statements(
-                pick["statements"], pick["picked"], pick["inputs"], (COMPLETE, box), bindings))
+                pick.statements, pick.picked, pick.inputs, (COMPLETE, box), bindings))
 
         chances: dict[int, float] = {}
         for chance, position in every_draw(picked):

@@ -13,7 +13,8 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 NUMBER = r"(\d+(?:\.\d+)?)"
 
@@ -37,9 +38,17 @@ def read_posty_notes(root: Node, source: bytes) -> Record:
     return {"levels_per_note": float(per), "most": float(most)}
 
 
+class PostyNotesRecord(Model):
+    """The ``posty_notes`` record."""
+
+    levels_per_note: float
+    most: float
+
+
 POSTY_NOTES = Fact(
     name="posty_notes",
-    block=None,
+    at=WHOLE_FILE,
     about="the Research levels the Posty Notes arrive at",
     read=read_posty_notes,
+    gives=PostyNotesRecord,
 )

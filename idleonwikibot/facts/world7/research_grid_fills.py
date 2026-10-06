@@ -27,7 +27,14 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    OneRow,
+    Record,
+)
+from idleonwikibot.models.world7.research_grid_fills import ResearchGridFills
 
 RESEARCH = 'm._customBlock_ResearchStuff('
 
@@ -102,7 +109,9 @@ def read_research_grid_fills(root: Node, source: bytes) -> Record:
 
 RESEARCH_GRID_FILLS = Fact(
     name="research_grid_fills",
-    block=None,
+    at=WHOLE_FILE,
     about="what Research's grid squares are filled with",
     read=read_research_grid_fills,
+    gives=ResearchGridFills,
+    publish=OneRow("grid", category="Worlds/7"),
 )

@@ -50,7 +50,8 @@ from idleonwikibot.core.extract.code_literals import (
 )
 from idleonwikibot.core.extract.errors import UnknownIdentifier, UnsupportedConstruct
 from idleonwikibot.core.extract.evaluate import Evaluator
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: The event screen's behaviour.
 SCREEN = "scripts.ActorEvents_670"
@@ -597,9 +598,47 @@ def _method_name(node: Node, prototype: Node, source: bytes) -> str:
     return text_of(key, source) if key is not None else "?"
 
 
+class Tier(Model):
+    """One ``Tier`` entry."""
+
+    test: str | None
+    row: int | None
+    slots: dict[str, float]
+    items: list[list[int | float | str]]
+    ribbons: list[int]
+    computed: list[str]
+
+
+class Chain(Model):
+    """One ``Chain`` entry."""
+
+    method: str
+    selector: int
+    trigger: str | None
+    tiers: list[Tier]
+
+
+class Wheel(Model):
+    """One ``wheel`` entry."""
+
+    slot: int
+    slices: list[list[int | float]]
+
+
+class EventScreenRecord(Model):
+    """The ``event_screen`` record."""
+
+    lineup: list[int]
+    selector: int
+    odds: list[str]
+    chains: list[Chain]
+    wheel: Wheel | None = None
+
+
 EVENT_SCREEN = Fact(
     name="event_screen",
-    block=None,
+    at=WHOLE_FILE,
     about="the event screen's shop lineup, minigame, odds and prize chains",
     read=read_event_screen,
+    gives=EventScreenRecord,
 )

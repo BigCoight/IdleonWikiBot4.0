@@ -17,7 +17,14 @@ import re
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    OneRow,
+    Record,
+)
+from idleonwikibot.models.world4.jewel_rules import JewelRules
 
 VALUE = r"c\.asNumber\(a\.engine\.getGameAttribute\(\"CustomLists\"\)\.h\.JewelDesc\[e-100\|0\]\[12\]\)"
 MULTIPLIED = re.compile(rf"{VALUE}\*p\._customBlock_MainframeBonus\((\d+)\)")
@@ -39,7 +46,9 @@ def read_jewel_rules(root: Node, source: bytes) -> Record:
 
 JEWEL_RULES = Fact(
     name="jewel_rules",
-    block=None,
+    at=WHOLE_FILE,
     about="which mainframe node multiplies the Laboratory's jewels, and which jewels it skips",
     read=read_jewel_rules,
+    gives=JewelRules,
+    publish=OneRow("jewels", category="Worlds/4"),
 )

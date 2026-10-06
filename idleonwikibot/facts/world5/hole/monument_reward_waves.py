@@ -23,10 +23,11 @@ import math
 import re
 from collections.abc import Callable
 
+from pydantic import RootModel
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 
 ROLL = re.compile(
     r"this\._DN1=c\.randomInt\(0,0\|(Math\.min\(9,[^;]{0,400}?)\);this\._GenINFO\[(\d+)\]\[\w\]=this\._DN1"
@@ -98,9 +99,14 @@ def read_monument_reward_waves(root: Node, source: bytes) -> Record:
     return _read(text_of(root, source))
 
 
+class MonumentRewardWavesRecord(RootModel[dict[str, list[int]]]):
+    """The ``monument_reward_waves`` record: each reward's first wave, by monument."""
+
+
 MONUMENT_REWARD_WAVES = Fact(
     name="monument_reward_waves",
-    block=None,
+    at=WHOLE_FILE,
     about="the first wave each monument reward can be offered at",
     read=read_monument_reward_waves,
+    gives=MonumentRewardWavesRecord,
 )

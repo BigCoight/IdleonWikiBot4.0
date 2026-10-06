@@ -20,8 +20,9 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.screen_fills import DOLLAR, END, argument
+from idleonwikibot.models.base import Model
 
 #: The multiplier fill every upgrade gets, just before the waters' branches.
 START = re.compile(r'_customBlock_Holes2\("Fountain_BonTOT",\w+\.asNumber\(\w+\.engine\.getGameAttribute\("Holes"\)'
@@ -69,9 +70,16 @@ def read_fountain_fills(root: Node, source: bytes) -> Record:
     return _read(text_of(root, source))
 
 
+class FountainFillsRecord(Model):
+    """The ``fountain_fills`` record."""
+
+    dollar: dict[str, str]
+
+
 FOUNTAIN_FILLS = Fact(
     name="fountain_fills",
-    block=None,
+    at=WHOLE_FILE,
     about="what the Fountain's upgrade screen fills each upgrade's $ with",
     read=read_fountain_fills,
+    gives=FountainFillsRecord,
 )

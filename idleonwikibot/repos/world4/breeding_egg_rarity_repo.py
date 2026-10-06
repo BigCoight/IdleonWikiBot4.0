@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.rules import RuleRefused
+from idleonwikibot.facts.world7.table_rules import BREEDING_RULES, EGG_RULES
 from idleonwikibot.models.world4.breeding_egg_rarity import BreedingEggRarity
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS
-from idleonwikibot.repos.code_rules import RuleRefused, game_rules
 
 FACT, EXP, POWER, RANK_UP = "egg_rules", "exp", "power", "rank_up"
 BREEDING, NEXT_PET = "breeding_rules", "3rdMulti"
@@ -25,13 +25,11 @@ class BreedingEggRarityRepo(Repository[BreedingEggRarity]):
     :func:`facts.world7.table_rules.read_egg_rules`); the terms around it are
     the player's and are not in the table.
     """
-
-    sections = (FACTS,)
     category = "Worlds/4"
 
     def build(self) -> None:
-        rules = game_rules(self, FACT)
-        breeding_rules = game_rules(self, BREEDING)
+        rules = self.rules(EGG_RULES)
+        breeding_rules = self.rules(BREEDING_RULES)
         if rules is None or breeding_rules is None:
             return
         for rarity in RARITIES:

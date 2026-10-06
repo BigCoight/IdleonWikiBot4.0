@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.rules import GameRule, RuleRefused
+from idleonwikibot.facts.world1.anvil_points import ANVIL_POINT_COSTS
+from idleonwikibot.facts.world7.table_rules import ANVIL_RULES
 from idleonwikibot.models.world1.anvil_point_cost import AnvilPointCost
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
-from idleonwikibot.repos.code_rules import GameRule, RuleRefused, game_rules
 
 #: The record the facts pass writes the chain under.
 FACT = "anvil_point_costs"
@@ -25,18 +26,16 @@ class AnvilPointCostRepo(Repository[AnvilPointCost]):
     (``facts.world1.anvil_points``); a step's range starts where the one before
     it stops. ``anvil_rules`` gives each step's total and the last step's end.
     """
-
-    sections = (FACTS,)
     category = "Worlds/1"
 
     def build(self) -> None:
-        found = code_fact(self, FACT)
+        found = self.fact(ANVIL_POINT_COSTS)
         if found is None:
             return
-        rules, limits = game_rules(self, RULES), code_fact(self, RULES)
+        rules, limits = self.rules(ANVIL_RULES), self.fact(ANVIL_RULES)
         start = 0
-        for index, step in enumerate(found["steps"]):
-            end = step["below"] if step["below"] is not None else (limits or {}).get("cap")
+        for index, step in enumerate(found.steps):
+            end = step.below if step.below is not None else (limits.cap if limits is not None else None)
             try:
                 total = None if rules is None or end is None else round(
                     sum(_cost(rules[COST], bought) for bought in range(int(start), int(end)))
@@ -45,8 +44,8 @@ class AnvilPointCostRepo(Repository[AnvilPointCost]):
                     {
                         "index": index,
                         "bought_from": start,
-                        "bought_below": step["below"],
-                        "item": step["value"],
+                        "bought_below": step.below,
+                        "item": step.value,
                         "last_point": end,
                         "total": total,
                     }

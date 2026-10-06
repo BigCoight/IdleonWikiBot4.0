@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world6.sneaking_mastery_loot import SNEAKING_MASTERY_LOOT
 from idleonwikibot.models.world6.sneaking_mastery_loot import SneakingMasteryLoot
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 from idleonwikibot.repos.misc.game_class_repo import GameClassRepo
 from idleonwikibot.repos.world6.sneaking_floor_repo import FIRST_LOOT
 from idleonwikibot.repos.world6.sneaking_item_repo import SneakingItemRepo
@@ -21,15 +21,13 @@ class SneakingMasteryLootRepo(Repository[SneakingMasteryLoot]):
     `GameClassRepo`; an id or a class either does not hold is reported and kept,
     unnamed.
     """
-
-    sections = (FACTS,)
     category = "Worlds/6"
 
     gear: SneakingItemRepo
     classes: GameClassRepo
 
     def build(self) -> None:
-        found = code_fact(self, FACT)
+        found = self.fact(SNEAKING_MASTERY_LOOT)
         if found is None:
             return
         items = {
@@ -39,19 +37,19 @@ class SneakingMasteryLootRepo(Repository[SneakingMasteryLoot]):
             int(one.index): getattr(one.name, "raw", one.name)
             for one in self.classes.as_list
         }
-        for one in found.get("loot") or []:
-            item, class_type = one["item"], one.get("class_type")
+        for one in found.loot or []:
+            item, class_type = one.item, one.class_type
             if item not in items:
                 self.version.problem(f"{FACT}: {item} is not in NjEQ")
             if class_type is not None and class_type not in classes:
                 self.version.problem(f"{FACT}: class {class_type} is not in ClassNames")
             try:
                 row = SneakingMasteryLoot(
-                    rank=one["rank"],
-                    floor=one["list"] - FIRST_LOOT,
+                    rank=one.rank,
+                    floor=one.list_ - FIRST_LOOT,
                     item=item,
                     item_name=items.get(item),
-                    chance=one["chance"],
+                    chance=one.chance,
                     class_type=class_type,
                     class_name=classes.get(class_type)
                     if class_type is not None

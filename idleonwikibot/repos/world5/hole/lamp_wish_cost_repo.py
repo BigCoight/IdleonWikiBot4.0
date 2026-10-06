@@ -2,22 +2,21 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.extract.facts import as_record
+from idleonwikibot.facts.world5.hole.lamp_wish_costs import LAMP_WISH_COSTS
 from idleonwikibot.models.world5.hole.lamp_wish_cost import LampWishCost
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 
 FACT = "lamp_wish_costs"
 
 
 class LampWishCostRepo(Repository[LampWishCost]):
     """``_customblocks.lamp_wish_costs``, a row per curved wish keyed by its place in the Lamp's list."""
-
-    sections = (FACTS,)
     category = "Worlds/5/Hole"
 
     def build(self) -> None:
-        found = code_fact(self, FACT)
+        found = self.fact(LAMP_WISH_COSTS)
         if found is None:
             return
-        for wish, cost in found.items():
-            self.add(wish, LampWishCost(wish=int(wish), **cost))
+        for wish, cost in found.root.items():
+            self.add(wish, LampWishCost(wish=int(wish), **as_record(cost)))

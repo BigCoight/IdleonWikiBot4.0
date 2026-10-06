@@ -19,7 +19,8 @@ import re
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: The text the chain opens with: the first bonus's description.
 ANCHOR = 'this._DummyText="The_trapper_drone_in_World_3'
@@ -55,9 +56,16 @@ def read_rift_screen(root: Node, source: bytes) -> Record:
     return {"descriptions": found}
 
 
+class RiftScreenRecord(Model):
+    """The ``rift_screen`` record."""
+
+    descriptions: dict[str, str | None]
+
+
 RIFT_SCREEN = Fact(
     name="rift_screen",
-    block=None,
+    at=WHOLE_FILE,
     about="the Rift bonuses' descriptions, as the Rift screen draws them",
     read=read_rift_screen,
+    gives=RiftScreenRecord,
 )

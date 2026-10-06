@@ -17,8 +17,9 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import matches, text_of, unwrapped
 from idleonwikibot.core.extract.evaluate import parse_number
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.rule_expressions import branch_node, branch_rule
+from idleonwikibot.models.base import Model
 
 #: The gates, by the block they call and the key they ask it.
 GATES = {("GamingStatType", "SuperBitType"): "superbit", ("Ninja", "EmporiumBonus"): "emporium"}
@@ -58,9 +59,26 @@ def read_msa_bonuses(body: Node, source: bytes) -> Record:
     return {"inputs": inputs, "bonuses": sorted(bonuses, key=lambda one: one["index"])}
 
 
+class Bonuse(Model):
+    """One ``Bonuse`` entry."""
+
+    index: int
+    gate: str
+    gate_index: int
+    expression: str
+
+
+class MsaBonusesRecord(Model):
+    """The ``msa_bonuses`` record."""
+
+    inputs: list[str]
+    bonuses: list[Bonuse]
+
+
 MSA_BONUSES = Fact(
     name="msa_bonuses",
-    block="GamingStatType",
+    at=Block("GamingStatType"),
     about="the Miniature Soul Apparatus's bonuses, their gates, and their rules of total waves",
     read=read_msa_bonuses,
+    gives=MsaBonusesRecord,
 )

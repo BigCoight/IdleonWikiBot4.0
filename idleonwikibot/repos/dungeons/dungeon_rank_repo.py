@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.dungeons.dungeon_ranks import DUNGEON_RANKS
 from idleonwikibot.models.dungeons.dungeon_rank import DungeonRank
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 
 
 class DungeonRankRepo(Repository[DungeonRank]):
@@ -14,13 +14,11 @@ class DungeonRankRepo(Repository[DungeonRank]):
 
     A build extracted before the fact existed holds nothing here.
     """
-
-    sections = (FACTS,)
     category = "Dungeons"
 
     def build(self) -> None:
-        found = code_fact(self, "dungeon_ranks")
+        found = self.fact(DUNGEON_RANKS)
         if found is None:
             return
-        for rank in range(1, found["most"] + 1):
+        for rank in range(1, found.most + 1):
             self.add(str(rank), DungeonRank(rank=rank, icon=f"Dung_Rank{rank}"))

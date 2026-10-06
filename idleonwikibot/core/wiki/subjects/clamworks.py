@@ -1,7 +1,7 @@
 """``Module:Clamworks/data.json``: the Clamworks' promotions and upgrades.
 
 `ClamworksPromotionRepo` holds the bonus each promotion level gives, in the
-game's text, marks and all. `ClamworksClassExpRepo` holds the class EXP rule:
+game's text, marks and all. `ClamworksClassExpFacts` holds the class EXP rule:
 each promotion past ``above`` adds ``per`` per cent (``classExp``); the last
 bonus's ``}`` is that multiplier, and promotions go on past the game's nine
 rows. `ClamworksUpgradeRepo` holds the upgrades: the name the screen draws,
@@ -20,8 +20,9 @@ import json
 from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.facts.world7.clamworks_class_exp import CLAMWORKS_CLASS_EXP
 from idleonwikibot.models.types import GameText
-from idleonwikibot.repos.world7.clamworks_class_exp_repo import ClamworksClassExpRepo
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world7.clamworks_promotion_repo import ClamworksPromotionRepo
 from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
 
@@ -42,7 +43,7 @@ def cost_formula(position: int, growth: float) -> str:
 
 def clamworks_data(source: Source, version: str) -> DataPage:
     """The Clamworks' promotions and upgrades."""
-    rule = source.repo(ClamworksClassExpRepo).get("clamworks")
+    rule = source.repo(published(CLAMWORKS_CLASS_EXP)).row()
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "promotions": [

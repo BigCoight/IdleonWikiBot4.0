@@ -32,7 +32,8 @@ from idleonwikibot.core.extract.code_literals import (
     unwrapped,
 )
 from idleonwikibot.core.extract.evaluate import parse_number
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: The dungeon's behaviour, which sets the stages.
 DUNGEON = "scripts.ActorEvents_498"
@@ -340,9 +341,51 @@ def _chop(node: Node, source: bytes) -> dict[str, Any]:
     return {"threshold": values["DungActDN"], "hatchet": values["DungActDN2"], "summons": values["DungActDN3"]}
 
 
+class FrogCauldronPart(Model):
+    """One ``FrogCauldronPart`` entry."""
+
+    part: int
+    item: str
+    source: str
+    percent: float
+    summons: str | None
+
+
+class Ingredient(Model):
+    """One ``Ingredient`` entry."""
+
+    part: int
+    count: int
+
+
+class Stage(Model):
+    """One ``Stage`` entry."""
+
+    stage: int
+    ingredients: list[Ingredient]
+
+
+class Chop(Model):
+    """One ``Chop`` entry."""
+
+    stage: int | None
+    threshold: int
+    hatchet: str
+    summons: str
+
+
+class FrogCauldronRecord(Model):
+    """The ``frog_cauldron`` record."""
+
+    parts: list[FrogCauldronPart]
+    stages: list[Stage]
+    chops: list[Chop]
+
+
 FROG_CAULDRON = Fact(
     name="frog_cauldron",
-    block=None,
+    at=WHOLE_FILE,
     about="where Grandfrog's parts drop, what each summons, and what each stage asks",
     read=read_frog_cauldron,
+    gives=FrogCauldronRecord,
 )

@@ -17,6 +17,7 @@ raised to the rescaled one.
 
 from __future__ import annotations
 
+from pydantic import Field
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import (
@@ -26,7 +27,8 @@ from idleonwikibot.core.extract.code_literals import (
     text_of,
     unwrapped,
 )
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
+from idleonwikibot.models.base import Model
 
 #: The list the loops rescale.
 LISTS = "NinjaInfo"
@@ -134,9 +136,34 @@ def _inside(node: Node, outer: Node) -> bool:
     return outer.start_byte <= node.start_byte and node.end_byte <= outer.end_byte
 
 
+class List(Model):
+    """One ``List`` entry."""
+
+    list_: int = Field(alias='list')
+    factor: float
+    base: int
+
+
+class FirstFloor(Model):
+    """One ``FirstFloor`` entry."""
+
+    list_: int = Field(alias='list')
+    entry: int
+    value: int | float
+
+
+class SneakingMasteryScalingRecord(Model):
+    """The ``sneaking_mastery_scaling`` record."""
+
+    rank_slot: int
+    lists: list[List]
+    first_floor: list[FirstFloor]
+
+
 SNEAKING_MASTERY_SCALING = Fact(
     name="sneaking_mastery_scaling",
-    block="changemonsterDEF",
+    at=Block("changemonsterDEF"),
     about="how a Sneak Mastery rank rescales the sneaking floors' door, detection, coin and EXP figures",
     read=read_mastery_scaling,
+    gives=SneakingMasteryScalingRecord,
 )

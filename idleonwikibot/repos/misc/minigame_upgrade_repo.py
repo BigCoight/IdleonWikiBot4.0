@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.misc.minigame_upgrades import MINIGAME_UPGRADES
 from idleonwikibot.models.misc.minigame_upgrade import MinigameUpgrade
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.code_facts import FACTS, code_fact
 
 FACT = "minigame_upgrades"
 
@@ -14,24 +14,22 @@ class MinigameUpgradeRepo(Repository[MinigameUpgrade]):
 
     Upgrade ``index`` keeps its level at ``OptionsListAccount[level_slot + index]``.
     """
-
-    sections = (FACTS,)
     category = "Misc"
 
     def build(self) -> None:
-        found = code_fact(self, FACT)
+        found = self.fact(MINIGAME_UPGRADES)
         if found is None:
             return
-        for minigame in found["minigames"]:
-            for index, text in enumerate(minigame["upgrades"]):
+        for minigame in found.minigames:
+            for index, text in enumerate(minigame.upgrades):
                 try:
                     row = MinigameUpgrade(
-                        minigame=minigame["minigame"],
+                        minigame=minigame.minigame,
                         index=index,
                         text=text,
-                        level_slot=minigame["level_slot"] + index,
+                        level_slot=minigame.level_slot + index,
                     )
                 except ValueError as error:
-                    self.version.problem(f"{FACT} {minigame['minigame']} {index}: {error}")
+                    self.version.problem(f"{FACT} {minigame.minigame} {index}: {error}")
                     continue
                 self.add(f"{row.minigame}:{index}", row)

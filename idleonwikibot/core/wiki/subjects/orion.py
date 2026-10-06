@@ -19,10 +19,11 @@ import json
 from idleonwikibot.core.wiki.cost_formula import check, geometric, number
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.facts.world7.orion_fills import ORION_FILLS
 from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world7.mega_reward_repo import MegaRewardRepo
 from idleonwikibot.repos.world7.orion_bonus_repo import OrionBonusRepo
-from idleonwikibot.repos.world7.orion_fills_repo import OrionFillsRepo
 from idleonwikibot.repos.world7.orion_upgrade_repo import OrionUpgradeRepo
 
 #: ``OwlCost`` holds the first upgrade's growth at least this, and prices it by
@@ -73,7 +74,7 @@ def megas(source: Source) -> list[dict[str, object]]:
 
 def orion_data(source: Source, version: str) -> DataPage:
     """Orion's upgrades."""
-    fills = source.repo(OrionFillsRepo).by_key.get("orion")
+    fills = source.repo(published(ORION_FILLS)).row()
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "bonuses": bonuses(source),

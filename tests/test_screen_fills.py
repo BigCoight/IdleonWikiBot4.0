@@ -128,17 +128,6 @@ class TestTheBubbleScreensDollar:
             "literals": {"0:7": "Pickaxes and Fishing Rods."}, "from_save": ["0:5"]}
 
 
-def test_every_fact_has_its_own_name() -> None:
-    # Two facts under one name write one record over the other in
-    # _customblocks.json, and the repository reading the first then fails on
-    # the second's shape.
-    from collections import Counter
-
-    from idleonwikibot.core.extract.facts_pass import FACTS
-
-    assert [name for name, n in Counter(one.name for one in FACTS).items() if n > 1] == []
-
-
 def test_build_122_gives_every_compass_upgrade_its_curve(extracted: Callable[[str], Version]) -> None:
     from idleonwikibot.repos.misc.compass_upgrade_fill_repo import CompassUpgradeFillRepo
 

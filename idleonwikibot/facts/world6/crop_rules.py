@@ -33,8 +33,9 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import behaviour_prototype, text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.pushed import push_at
+from idleonwikibot.models.base import Model
 
 #: The farming screen's behaviour, which holds the base chances.
 FARMING = "scripts.ActorEvents_623"
@@ -104,9 +105,39 @@ def read_crop_rules(root: Node, source: bytes) -> Record:
     }
 
 
+class Base(Model):
+    """One ``base`` entry."""
+
+    index: int
+    seed: int
+    column: int
+
+
+class Exp(Model):
+    """One ``exp`` entry."""
+
+    base: float
+    scale: float
+    seed: float
+    crop: float
+
+
+class CropRulesRecord(Model):
+    """The ``crop_rules`` record."""
+
+    base: Base
+    decay_column: int
+    medal_seed: int
+    medal_seconds: float
+    seconds: float
+    growth: float
+    exp: Exp
+
+
 CROP_RULES = Fact(
     name="crop_rules",
-    block=None,
+    at=WHOLE_FILE,
     about="how a Farming crop evolves, grows and pays EXP",
     read=read_crop_rules,
+    gives=CropRulesRecord,
 )

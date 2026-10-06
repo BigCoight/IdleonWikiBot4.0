@@ -23,7 +23,14 @@ import re
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import (
+    WHOLE_FILE,
+    Fact,
+    FactNotFound,
+    OneRow,
+    Record,
+)
+from idleonwikibot.models.world2.alchemy_rules import AlchemyRules
 
 NUMBER = r"(\d+(?:\.\d+)?(?:e-?\d+)?|\.\d+)"
 UNLOCKED = r'a\.engine\.getGameAttribute\("DNSM"\)\.h\.CauldStatDN1'
@@ -81,7 +88,9 @@ def read_alchemy_rules(root: Node, source: bytes) -> Record:
 
 ALCHEMY_RULES = Fact(
     name="alchemy_rules",
-    block=None,
+    at=WHOLE_FILE,
     about="what a cauldron's next bubble needs, a vial's liquid per level and max level, and the vial roll",
     read=read_alchemy_rules,
+    gives=AlchemyRules,
+    publish=OneRow("alchemy", category="Worlds/2"),
 )
