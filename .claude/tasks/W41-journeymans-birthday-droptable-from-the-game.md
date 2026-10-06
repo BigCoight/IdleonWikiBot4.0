@@ -9,9 +9,11 @@ Task 20.
 
 
 **Starts after W34 merges** (the maintainer, 2026-10-06): a subject this task
-writes or changes uses W34's declared form (`Subject`, `Table`, the column
-kinds) in `idleonwikibot/subjects/`, drawn by `Module:GameTable`'s generic
-entry where no layout of its own is needed. Merge `main` first.
+writes or changes follows W34's final form in `idleonwikibot/subjects/`. W34's
+direction changed on 2026-10-07: the data page keeps data only, and the layout
+lives in `Module:<Subject>`, generated once by the bot and then the wiki's
+(`Module:GameTable` a library). Read W34's decisions and `Help:Game Tables`
+when it merges, and merge `main` first.
 
 **Facts and repositories use Task 21's pattern** (merged 2026-10-06): a new
 fact is one declaration in `idleonwikibot/facts/<system>/` (`name`, `at=`,
