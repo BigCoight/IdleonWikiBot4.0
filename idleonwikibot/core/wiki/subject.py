@@ -22,7 +22,10 @@ how it looks.
 
 **Rows sit beside their declaration.** ``_tables.<table>.rows`` cannot clash
 with a key an unconverted module still reads from the same page, so a subject's
-old keys (``legacy``) stay published until nothing reads them.
+keys a module of its own still reads (``module_keys``) stay published beside
+them: while its articles move to the generic call, or for good where the
+module draws what no declaration can say (``Module:Stamps`` reads the item
+sources while the page renders).
 """
 
 from __future__ import annotations
@@ -83,14 +86,14 @@ class Subject:
                     found[name] = value
         return found
 
-    def legacy(self) -> dict[str, Any]:
-        """Keys an unconverted module still reads from the same page; none by default."""
+    def module_keys(self) -> dict[str, Any]:
+        """Keys a module of the subject's own reads from the same page; none by default."""
         return {}
 
     def payload(self) -> dict[str, Any]:
         """The data page's content."""
         out: dict[str, Any] = {"_generated": {"by": "IdleonWikiBot", "from": self.version, "notice": NOTICE}}
-        out |= self.legacy()
+        out |= self.module_keys()
         declared = {name: self.declare(name, table) for name, table in self.tables().items()}
         if declared:
             out["_tables"] = declared

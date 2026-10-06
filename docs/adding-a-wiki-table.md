@@ -214,6 +214,7 @@ handled where the table is built, and gets a row in the table above.
 ## A subject converted from its own module
 
 A subject whose tables a module of its own drew keeps publishing the keys that
-module reads, from its `legacy()` method, beside `_tables`; the live tables
-keep drawing while the articles move to the generic call. Once no article calls
-the old module's functions, `legacy()` goes.
+module reads, from its `module_keys()` method, beside `_tables`; the live
+tables keep drawing while the articles move to the generic call. Once no
+article calls the old module's functions, those keys go. A module that draws
+what no declaration can say keeps reading its keys for good, the same way.

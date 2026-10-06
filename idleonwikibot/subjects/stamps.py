@@ -10,13 +10,12 @@ number.
 
 from __future__ import annotations
 
-import json
 import re
 from typing import Any
 
 from idleonwikibot.core.wiki.curves import fitted_curve
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject
 from idleonwikibot.models.item.specific.stamp_item import StampItem
 from idleonwikibot.repos.item.item_repo import ItemRepo
 
@@ -50,15 +49,15 @@ def stamp_rows(source: Source) -> dict[str, list[dict[str, Any]]]:
     return out
 
 
-def stamps_data(source: Source, version: str) -> DataPage:
-    """Every stamp by category, in the game's order."""
-    payload = {
-        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
-        "stamps": stamp_rows(source),
-    }
-    return DataPage(
-        title="Module:Stamps/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Stamps-data.json",
-    )
+class Stamps(Subject):
+    """Every stamp by category, in the game's order.
+
+    **No table is declared**: ``Module:Stamps`` draws its lists from these keys
+    and from ``Module:ItemSources`` while the page renders, which joins each
+    stamp's sources with the removals editors make; a declaration publishes
+    values, and the sources are not the bot's alone to publish.
+    """
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys ``Module:Stamps`` reads."""
+        return {"stamps": stamp_rows(self.source)}

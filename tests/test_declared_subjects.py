@@ -27,5 +27,6 @@ def test_every_declared_column_has_a_value(subject: type[Subject], extracted: Ca
 @pytest.mark.parametrize("subject", data_pages.declared(), ids=lambda one: one.__name__)
 def test_every_declared_table_has_rows(subject: type[Subject], extracted: Callable[[str], Version]) -> None:
     payload = json.loads(subject(Source.for_version(extracted("1.22")), "1.22").page().text)
-    empty = [name for name, table in payload["_tables"].items() if not table["rows"]]
+    # A subject whose module draws everything itself declares no table.
+    empty = [name for name, table in payload.get("_tables", {}).items() if not table["rows"]]
     assert empty == []

@@ -10,12 +10,12 @@ import pytest
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects.stamps import CATEGORIES, stamps_data
+from idleonwikibot.subjects.stamps import CATEGORIES, Stamps
 
 
 @pytest.fixture(scope="module")
 def page(extracted: Callable[..., Version]) -> dict[str, Any]:
-    loaded: dict[str, Any] = json.loads(stamps_data(Source.for_version(extracted("1.22")), "1.22").text)
+    loaded: dict[str, Any] = json.loads(Stamps(Source.for_version(extracted("1.22")), "1.22").page().text)
     return loaded
 
 

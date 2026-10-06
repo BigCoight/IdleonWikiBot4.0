@@ -64,7 +64,7 @@ class Islands(Subject):
     def island(self, one: Any) -> str:
         return island(one)
 
-    def legacy(self) -> dict[str, Any]:
+    def module_keys(self) -> dict[str, Any]:
         """The keys ``Module:Islands`` reads until its tables are drawn from ``_tables``."""
         return {
             "islands": [{"name": island(one), "costs": list(one.costs)}

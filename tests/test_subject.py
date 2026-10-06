@@ -46,7 +46,7 @@ class Styles(Subject):
         # A method of the subject is read before the row's own field of that name.
         return int(row["level"]) * 10
 
-    def legacy(self) -> dict[str, Any]:
+    def module_keys(self) -> dict[str, Any]:
         return {"styles": [{"name": one["name"]} for one in ROWS]}
 
 

@@ -47,7 +47,7 @@ class MultiMeritocracy(Subject):
         """The bonus's number, as its picture is named."""
         return int(one.index)
 
-    def legacy(self) -> dict[str, Any]:
+    def module_keys(self) -> dict[str, Any]:
         """The keys ``Module:MultiMeritocracy`` reads until its table is drawn from ``_tables``."""
         return {"bonuses": [
             {"index": one.index, "text": said(one.description), "value": one.bonus} for one in self.offered()

@@ -74,7 +74,7 @@ class Beanstalk(Subject):
         """Between the range's ends: the unit after the first, then an arrow."""
         return self.unit(one) + " → "
 
-    def legacy(self) -> dict[str, Any]:
+    def module_keys(self) -> dict[str, Any]:
         """The keys ``Module:Beanstalk`` reads until its tables are drawn from ``_tables``."""
         return {"foods": [
             {"food": self.food(one), "effect": self.effect(one), "percent": AMOUNT + "%" in one.effect,

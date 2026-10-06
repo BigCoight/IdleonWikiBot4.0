@@ -87,7 +87,7 @@ class Equinox(Subject):
     def nightmare_challenges(self) -> list[dict[str, Any]]:
         return [one for one in self.challenges() if one["number"] >= NIGHTMARES]
 
-    def legacy(self) -> dict[str, Any]:
+    def module_keys(self) -> dict[str, Any]:
         """The keys ``Module:Equinox`` reads until its tables are drawn from ``_tables``."""
         return {
             "upgrades": [
