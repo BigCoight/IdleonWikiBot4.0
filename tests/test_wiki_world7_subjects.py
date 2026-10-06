@@ -15,10 +15,10 @@ from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects import (
     button,
     coral_reef,
-    legend_talents,
 )
 from idleonwikibot.subjects.bubba import Bubba
 from idleonwikibot.subjects.clamworks import Clamworks
+from idleonwikibot.subjects.legend_talents import LegendTalents
 from idleonwikibot.subjects.minehead import Minehead
 from idleonwikibot.subjects.orion import Orion
 from idleonwikibot.subjects.poppy import Poppy
@@ -28,11 +28,10 @@ from idleonwikibot.subjects.zenith_market import ZenithMarket
 BUILDERS = [
     button.button_data,
     coral_reef.coral_reef_data,
-    legend_talents.legend_talents_data,
 ]
 
 #: World 7's subjects declared as classes, found by discovery rather than listed.
-DECLARED = [ZenithMarket, Research, Bubba, Orion, Poppy, Minehead, Clamworks]
+DECLARED = [ZenithMarket, Research, Bubba, Orion, Poppy, Minehead, Clamworks, LegendTalents]
 
 
 @pytest.mark.parametrize("builder", BUILDERS, ids=lambda b: b.__name__)
@@ -84,17 +83,20 @@ def test_build_122_holds_the_rows_the_wiki_tables_draw(extracted: Callable[[str]
     reef = _page(coral_reef.coral_reef_data, version)
     # The game writes a fish's POW as a mantissa and a power of ten: 5 x 10^3.
     assert reef["fish"][0]["pow"] == 5000
-    talents = _page(legend_talents.legend_talents_data, version)["talents"]
+    talents = _declared(LegendTalents, version)["_tables"]["talents"]["rows"]
     assert len(talents) == 40
     # Listed in the screen's order (Spelunky[26]), which the wiki's pictures follow.
-    assert [one["name"] for one in talents[:2]] == ["Super Talent Points", "Super Duper Talents"]
+    assert [(one["name"], one["image_file"]) for one in talents[:2]] == [
+        ("Super Talent Points", "Legend Talent 1.png"), ("Super Duper Talents", "Legend Talent 2.png")]
     # Research Grid L6, Legendary Red Fever, raises Superb Gallerium by its level, to +3.
-    raised = {one["name"]: one["raisedBy"] for one in talents if "raisedBy" in one}
+    raised = {one["name"]: one for one in talents if one["raised_square"]}
     assert len(raised) == 20
     # Its anchor is the square's place among the grid's drawn squares, as the Research page numbers them.
-    assert raised["Superb Gallerium"] == {"square": "L6", "name": "Legendary Red Fever", "perLevel": 1,
-                                          "maxLevel": 3, "extra": 3, "anchor": "research-grid-37"}
-    assert raised["Whats in your Jar?"]["anchor"] == "research-grid-45"
+    superb = raised["Superb Gallerium"]
+    assert (superb["raised_square"], superb["raised_link"], superb["raised_extra"]) == (
+        "Research Grid L6", "Research#research-grid-37", "(+3)")
+    assert superb["raised_hover"] == "Up to +3 from Research Grid L6 (Legendary Red Fever, +1 per level, max level 3)"
+    assert raised["Whats in your Jar?"]["raised_link"] == "Research#research-grid-45"
     assert len(_declared(ZenithMarket, version)["_tables"]["purchases"]["rows"]) == 11
     # The game's nine promotions, then each further one to 15.
     assert len(_declared(Clamworks, version)["_tables"]["promotions"]["rows"]) == 15

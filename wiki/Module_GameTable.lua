@@ -1111,6 +1111,17 @@ function KINDS.link(value, part, row)
     return '[[' .. (to and (tostring(to) .. '|') or '') .. tostring(value) .. ']]'
 end
 
+-- A value with text shown on hover (Template:Tooltip's markup, set on the text's
+-- baseline: a chip centres every span in its value), linked where `to` names a page.
+function KINDS.tooltip(value, part, row)
+    if value == nil or value == '' then return nil end
+    local to = option(part.to, row)
+    local inner = to and ('[[' .. tostring(to) .. '|' .. tostring(value) .. ']]') or tostring(value)
+    return '<span class="simple-tooltip simple-tooltip-inline tooltipstered" ' ..
+        'style="border-bottom: 0; vertical-align: baseline;" data-simple-tooltip="' ..
+        mw.text.encode(tostring(option(part.hover, row) or '')) .. '">' .. inner .. '</span>'
+end
+
 function KINDS.item(value, part, row)
     if not value or value == '' then return '' end
     local quantity = part.quantity and drawPart(part.quantity, row, nil, true)

@@ -151,6 +151,14 @@ class Area(Part):
     kind = "area"
 
 
+class Tooltip(Part):
+    """A value with text shown on hover (``hover``, a ``Field`` where it differs by
+    row), linked to the page ``to`` names."""
+
+    kind = "tooltip"
+    options = ("hover", "to")
+
+
 class Item(Part):
     """An item, as ``{{ItemDisplay}}`` draws it; ``quantity`` a part written before it (``1x``)."""
 
@@ -371,7 +379,7 @@ class Spread(Part):
 #: The kinds by the names a subject writes them: ``col.amount("Max Level", "max_level")``.
 plain, name, amount, number, chance, text = Plain, Name, Amount, Number, Chance, Text
 base = base_fills
-picture, link, area, item, coins, bits, price = Picture, Link, Area, Item, Coins, Bits, Price
+picture, link, tooltip, area, item, coins, bits, price = Picture, Link, Tooltip, Area, Item, Coins, Bits, Price
 template, per_level, costs, note, list_of, spread = Template, PerLevel, Costs, Note, List, Spread
 choose = Choose
 
