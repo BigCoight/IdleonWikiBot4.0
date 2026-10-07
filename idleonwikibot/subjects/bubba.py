@@ -19,8 +19,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.part import shown_name
 from idleonwikibot.core.wiki.source import Source
@@ -74,53 +72,24 @@ def _without(text: str, kept: Any) -> str:
 class Bubba(Subject):
     """Bubba's upgrades, gifts, bonuses and Megaflesh."""
 
-    upgrades = Table(
-        "upgrade_rows", key="name", caption="Upgrades", max_level="max_level",
-        columns=[
-            col.picture('colspan="2" | Upgrade', file="BubbaUpgrade{number}.png", id="image"),
-            col.plain(None, "name"),
-            col.text("Effect", "effect", fill={
-                "{": col.per_level(field="bonus"),
-                "}": col.per_level(field="bonus", scale=0.01, before="(1 + ", after=")"),
-                # An upgrade's $: a discount for those the screen draws as one, Happi
-                # Boi's pats per hour, or Buyer Grin's Happiness per upgrade.
-                "$": col.choose(by=Field("dollar"), kinds={
-                    "discount": col.per_level(field="bonus", before="100 × (1 − 1 ÷ (1 + ", after=" ÷ 100))"),
-                    "pats": col.plain(field="pats"),
-                    "happiness": col.per_level(field="bonus", before="{min(1, ", after=Field("happiness_most"), then=[
-                        col.per_level(field="bonus", after=Field("happiness_half")),
-                        col.per_level(field="bonus", after=")}"),
-                    ]),
-                }),
-            }, costs=col.costs(formula="cost_formula", max="max_level", note="Before discounts.")),
-        ],
-    )
+    upgrades = Table("upgrade_rows", key="name", files={"image_file": "BubbaUpgrade{number}.png"})
     gifts = Table(
-        BubbaGiftRepo, key="name", caption="Gifts",
-        columns=[
-            col.picture('colspan="2" | Gift', file="Bubba Gift {number}.png", id="image"),
-            col.plain(None, "name"),
-            col.text("Description", "description", fill={
-                "{": col.number(field="bonus", format="%.10g"),
-                "}": col.number(field="bonus", format="%.10g", scale=0.01, offset=1),
-            }),
-        ],
+        BubbaGiftRepo,
+        key="name",
+        fields=("description", "bonus"),
+        files={"image_file": "Bubba Gift {number}.png"},
     )
     bonuses = Table(
-        BubbaBonusRepo, key="index", caption="Bonuses from Bubba",
-        columns=[
-            col.picture("Image", file="Bubba Bonus {index}.png"),
-            col.text("Bonus per Level", "bonus", fill={"{": col.number(field="bonus_per_level", format="%.10g")}),
-        ],
+        BubbaBonusRepo,
+        key="index",
+        fields=("bonus", "bonus_per_level"),
+        files={"image_file": "Bubba Bonus {index}.png"},
     )
     megaflesh = Table(
-        BubbaMegafleshRepo, key="shown_name", caption="Megaflesh",
-        columns=[
-            col.picture('colspan="2" | Megaflesh', file="Bubba Megaflesh {number}.png", id="image", link=False),
-            col.name(None, "name"),
-            col.text("Description", "shown_description", id="description",
-                     fill={"$": col.plain(field="megaflesh_fill", bold=True)}),
-        ],
+        BubbaMegafleshRepo,
+        key="shown_name",
+        fields=("name", "shown_description", "megaflesh_fill"),
+        files={"image_file": "Bubba Megaflesh {number}.png"},
     )
 
     def upgrade_rows(self) -> list[dict[str, Any]]:

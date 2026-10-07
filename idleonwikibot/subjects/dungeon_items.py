@@ -17,8 +17,6 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -65,21 +63,7 @@ class DungeonItems(Subject):
     # and what each level adds, counted from level 1, computed by its own level
     # box with its cost lines (the bot's formula). The achievement and world
     # that unlock it are a note's achievement= and world=.
-    items = Table(
-        "item_rows", key="name", filters=("rarity",), template="RNGItem",
-        columns=[
-            col.plain(None, "name"),
-            col.level_group(None, "name", id="desc", max=Field("max_level"), least=1, body=[
-                col.text(field="text", fill={"{": col.per_level(field="curve")}),
-                col.costs(formula="cost_formula", max="max_level", least=1),
-            ]),
-            col.text(None, "increment", fill={"{": col.number(field="per_level", format="%.10g")}),
-            col.plain(None, "rarity"),
-            col.number(None, "max_level", id="maxlvl", format="%.0f"),
-            col.note(None, id="achievement"),
-            col.note(None, id="world"),
-        ],
-    )
+    items = Table("item_rows", key="name", filters=("rarity",))
 
     def item_rows(self) -> list[dict[str, Any]]:
         return [

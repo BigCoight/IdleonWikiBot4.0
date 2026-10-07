@@ -20,9 +20,6 @@ from __future__ import annotations
 import math
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field
-from idleonwikibot.core.wiki.part import Part
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Notes, Subject, Table
 from idleonwikibot.models.types import GameText
@@ -205,27 +202,9 @@ SHOP_FILES = {
 #: tier (1 for a daily task, the purchase's place in the shop).
 NOTES = Notes(page="Data:Tasks Notes", template="TasksNote", keys=("world_name", "list", "row"))
 
-UNLOCK_POINTS = "[[File:Unlockpoint.png|20px|link=]] "
-
 
 def _merit(world: int) -> str:
     return f"[[File:{WORLDS[world]} Merit.png|20px|link=]] "
-
-
-def _rewards(merits: bool = True) -> Part:
-    """Unlock points, and the world's merits under them where the tier gives any."""
-    then = [col.amount(field="merits", whole=True, before=Field("merit_before"))] if merits else []
-    return col.amount('style="width:10%;"|Rewards', "points", id="rewards", whole=True, before=UNLOCK_POINTS,
-                      align="center", then=then)
-
-
-def _opened(side: str) -> Part:
-    """What an unlock tier opens: an item, its picture and its page, or gems."""
-    return col.choose(f"Unlock {1 if side == 'first' else 2}", by=Field(f"{side}_kind"), id=side, kinds={
-        "item": col.picture(file=lambda row: f"{row[side]}.png" if row[f"{side}_kind"] == "item" else None,
-                            size=50, name=side, name_link=True, id=f"{side}_item"),
-        "gems": col.amount(field=side, whole=True, before="[[File:Gem.png|50px|link=]] "),
-    })
 
 
 class Tasks(Subject):
@@ -233,63 +212,30 @@ class Tasks(Subject):
 
     # One task's tiers: world= and position= choose it. The game's text: { is the
     # tier's threshold, } its word; the game's own words are linked, no fill.
-    task = Table(
-        "task_rows", key="tier", caption="{name}", caption_anchor=True, title=False, notes=NOTES,
-        filters=("world", "position"), class_name="wikitable sortable mw-collapsible", style="width:100%",
-        columns=[
-            col.plain('style="width:10%;"|#', "tier_shown", id="tier", align="center"),
-            col.text('style="width:40%;"|Description', "text", align="center", autolink="before",
-                     fill={"{": col.amount(field="threshold", whole=True), "}": col.plain(field="word")}),
-            _rewards(),
-            col.note('style="width:40%;"|Notes', id="note", align="center"),
-        ],
-    )
+    task = Table("task_rows", key="tier", filters=("world", "position"), notes=NOTES)
     # A world's daily tasks: world= chooses it; each has one tier and no merits.
-    dailies = Table(
-        "daily_rows", key="name", caption="Daily Tasks", caption_anchor=True, title="name", notes=NOTES,
-        filters=("world",), class_name="wikitable sortable mw-collapsible", style="width:100%",
-        columns=[
-            col.plain('style="width:10%;"|Name', "name", align="center"),
-            col.text('style="width:40%;"|Description', "text", align="center", autolink="before",
-                     fill={"{": col.amount(field="threshold", whole=True)}),
-            _rewards(merits=False),
-            col.note('style="width:40%;"|Notes', id="note", align="center"),
-        ],
-    )
+    dailies = Table("daily_rows", key="name", filters=("world",), notes=NOTES)
     # A world's merit shop: world= chooses it. A purchase's { is its bonus at the
     # purchases made (the level box), } the word for each purchase, all listed;
     # the task it needs is its own small line, in place of the text's second.
     shop = Table(
-        "shop_rows", key="number", caption="Merit Shop", caption_anchor=True, title=False, notes=NOTES,
-        filters=("world",), max_level="max_purchases", class_name="wikitable sortable mw-collapsible",
-        columns=[
-            col.picture('style="width:15%"|Img', file=lambda row: f"{row['image']}.png" if row["image"] else None,
-                        size=50, id="image", align="center"),
-            col.text("Description", "text", align="center", autolink=True,
-                     fill={"}": col.plain(field="fills"), "{": col.per_level(field="per")},
-                     then=[col.amount(field="required_tier", whole=True, before=Field("needs_before"),
-                                      after=", one more for each purchase''</small>")]),
-            col.amount("Cost", "cost", whole=True, before=Field("merit"), align="center"),
-            col.amount("Tiers", "max_purchases", id="tiers", whole=True, align="center"),
-            col.note("Notes", id="note"),
-        ],
+        "shop_rows",
+        key="number",
+        filters=("world",),
+        notes=NOTES,
+        files={"image_file": lambda row: f"{row['image']}.png" if row["image"] else None},
     )
     # One anvil tab's unlocks: set= chooses it. A tier opens an item or gems.
     unlocks = Table(
-        "unlock_rows", key="tier", caption="Unlockables", caption_anchor=True, filters=("set",), notes=False,
-        class_name="wikitable sortable mw-collapsible",
-        columns=[col.plain('style="width:15%"|Number', "tier_shown", id="number", align="center"),
-                 _opened("first"), _opened("second")],
+        "unlock_rows",
+        key="tier",
+        filters=("set",),
+        notes=False,
+        files={"first_item_file": lambda row: f"{row['first']}.png" if row["first_kind"] == "item" else None,
+               "second_item_file": lambda row: f"{row['second']}.png" if row["second_kind"] == "item" else None},
     )
-    trophies = Table(
-        "trophy_rows", key="unlock", caption="Task Trophies Required for Unlocks", notes=False,
-        columns=[col.plain("Unlock", "unlock"), col.amount("Task Trophies Required", "trophies", whole=True),
-                 col.amount("From Previous", "step", whole=True)],
-    )
-    tabs = Table(
-        "tab_rows", key="tab", caption="Unlocks Required for Tabs", notes=False,
-        columns=[col.plain("Tab", "tab"), col.amount("Unlocks Required", "unlocks", whole=True)],
-    )
+    trophies = Table("trophy_rows", key="unlock", notes=False)
+    tabs = Table("tab_rows", key="tab", notes=False)
 
     def _worlds(self) -> list[dict[str, Any]]:
         worlds = world_tasks(self.source)

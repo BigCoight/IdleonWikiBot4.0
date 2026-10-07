@@ -13,8 +13,6 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.world6.beanstalk_food_repo import BeanstalkFoodRepo
 
@@ -30,23 +28,12 @@ def stack(size: float) -> str:
 class Beanstalk(Subject):
     """The Beanstalk's foods and what each stack of one adds."""
 
-    foods = Table(
-        BeanstalkFoodRepo, key="food", caption="Foods the Beanstalk Takes", sortable=True,
-        columns=[
-            col.number("#", "position", id="place", align="center"),
-            col.item("Food", "food"),
-            col.text("Effect", "effect", marks=AMOUNT, fill={
-                AMOUNT: col.list_of(None, "bonus_range", col.amount(), sep=Field("range_join")),
-            }),
-        ],
-    )
+    foods = Table(BeanstalkFoodRepo, key="food", fields=("position", "effect", "bonus_range", "range_join"))
     bonuses = Table(
-        BeanstalkFoodRepo, key="food", caption="Base Bonus by Stack", sortable=True,
-        columns=[
-            col.item("Food", "food"),
-            col.spread("bonuses", heads="stacks", head=lambda size: stack(size) + " Stack", id="tier",
-                       each=col.amount(before="+", after=Field("unit")), align="center"),
-        ],
+        BeanstalkFoodRepo,
+        key="food",
+        fields=("bonuses", "unit"),
+        values={"tier_heads": lambda rows: [(lambda size: stack(size) + " Stack")(one) for one in (rows[0].stacks if rows else [])]},
     )
 
     def food(self, one: Any) -> str:

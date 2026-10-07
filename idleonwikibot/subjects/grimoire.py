@@ -18,8 +18,6 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.cost_formula import level_plus
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -79,25 +77,7 @@ def _upgrades(source: Source) -> list[dict[str, Any]]:
 class Grimoire(Subject):
     """The Grimoire's upgrades."""
 
-    upgrades = Table(
-        "upgrade_rows", key="name", caption="All Grimoire upgrades", max_level="max_level",
-        columns=[
-            col.picture("Image", file="GrimoireUpg{number}.png", id="image"),
-            col.plain("Name", "shown", id="name"),
-            # } is the bonus as a multiplier.
-            col.text("Bonus", "text", id="bonus", without_totals=True, fill={
-                "{": col.per_level(field="per_level"),
-                "}": col.per_level(field="per_level", scale=0.01, before="(1 + ", after=")"),
-            }),
-            # Typed a level, the bones it costs: the formula, before discounts.
-            col.costs("Bone Type", id="bone", formula="cost_formula", max="max_level", unit=Field("cost_unit"),
-                      note="Before discounts.",
-                      today=col.template(None, "Icons", "{cost_icon}", id="bone_icon", text="{cost_name}")),
-            col.amount("Upg To Unlock", "requires"),
-            col.amount("Max level", "max_level", id="max", empty=""),
-            col.note("Notes"),
-        ],
-    )
+    upgrades = Table("upgrade_rows", key="name", files={"image_file": "GrimoireUpg{number}.png"})
 
     def upgrade_rows(self) -> list[dict[str, Any]]:
         out = []

@@ -12,8 +12,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.item.birthday_card_repo import BirthdayCardRepo
@@ -35,16 +33,7 @@ class BirthdayCard(Subject):
     """The Birthday Card's drops."""
 
     # A drop is so many of an item, or an anvil recipe.
-    drops = Table(
-        "drop_rows", key="position", caption="Birthday Card Drops", form="table", notes=False,
-        columns=[
-            col.choose("Drop", by=Field("drop_kind"), id="item", kinds={
-                "recipe": col.item(field="item", after=" recipe"),
-                "item": col.item(field="item", quantity=col.amount(field="quantity")),
-            }),
-            col.chance("Chance", "chance"),
-        ],
-    )
+    drops = Table("drop_rows", key="position", notes=False)
 
     def drop_rows(self) -> list[dict[str, Any]]:
         return [one | {"drop_kind": "recipe" if one["recipe"] else "item"} for one in _drops(self.source)]

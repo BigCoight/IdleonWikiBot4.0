@@ -35,7 +35,7 @@ def test_the_page_holds_every_row_the_tables_draw(extracted: Callable[[str], Ver
     second = expanded(tables["boxes"])[0]["bonuses"][1]
     assert second["most_before"] == "From 25 boxes; at most +"
     # A column per streak, headed by it: streak 50 adds five boxes.
-    assert (tables["streaks"]["columns"][1]["heads"][9], streaks[9]) == ("50", 5)
+    assert (tables["streaks"]["values"]["streak_heads"][9], streaks[9]) == ("50", {"streak": 50, "boxes": 5})
 
 
 def test_an_articles_streak_calls_keep_their_columns(extracted: Callable[[str], Version]) -> None:
@@ -48,9 +48,8 @@ def test_an_articles_streak_calls_keep_their_columns(extracted: Callable[[str], 
 def test_a_shipments_calculator_box_carries_its_curves(extracted: Callable[[str], Version]) -> None:
     tables = json.loads(PostOffice(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
     calculator = tables["calculator"]
-    assert (calculator["template"], calculator["range"]) == ("Boxdata", "number")
+    # Module:PostOffice draws each shipment as {{Boxdata}}; an article keeps a range of them.
+    assert calculator["range"] == "number"
     civil = expanded(calculator)[0]
     # The second bonus counts from 25 boxes: the threshold 24.9, rounded.
     assert (civil["form1"], civil["form2"], civil["offset2"]) == ("add", "decay", "25")
-    # A shipment with no picture note still writes fileName=, empty.
-    assert next(one for one in calculator["columns"] if one.get("id") == "fileName")["empty"] == ""

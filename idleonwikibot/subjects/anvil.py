@@ -20,8 +20,6 @@ import re
 from collections import defaultdict
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.item.anvil_recipe_source import RecipeSource, RecipeSourceKind
@@ -144,21 +142,7 @@ class Anvil(Subject):
     # One tab's recipes (tab=; an article's tab page names its number in its
     # title). Where a recipe is unlocked: the monsters that drop it as one
     # "Dropped by" entry, then the rest.
-    tab = Table(
-        "recipe_rows", key="item", caption="[[File:{tier} Tier.png|300px]]", filters=("tab",), form="upgrade",
-        class_name="wikitable sortable mw-collapsible", notes=False,
-        columns=[
-            col.item("Item", "item", role="plain"),
-            col.number("#", "craft", format="%d", align="center"),
-            col.amount("Exp", "exp"),
-            col.number("[[File:Smithing.png|25px|link=Smithing]]LV", "level", format="%d", align="center"),
-            col.list_of("Recipe", "costs", col.amount(field="quantity", after="x ", then=[
-                col.template(None, "ItemDisplay", "{item}")]), sep="<br>", id="recipe", role="long"),
-            col.list_of("Recipe From", "monsters", col.link(field="name", if_exists=True), sep=", ",
-                        before="Dropped by ", id="from", role="long", then=[
-                            col.list_of(None, "others", col.plain(), sep="; ", before=Field("others_before"))]),
-        ],
-    )
+    tab = Table("recipe_rows", key="item", filters=("tab",), notes=False)
 
     def call_for(self, function: str, args: str, page: str | None = None) -> tuple[str, str]:
         """A tab page's call names its tab, as its title's number did."""

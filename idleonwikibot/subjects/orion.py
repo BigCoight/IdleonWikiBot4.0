@@ -17,7 +17,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.cost_formula import check, geometric, number
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.orion_fills import ORION_FILLS
@@ -57,36 +56,18 @@ def said(text: object) -> str:
 class Orion(Subject):
     """Orion's feather upgrades, the bonuses he grants and his Megafeathers."""
 
-    upgrades = Table(
-        "upgrade_rows", key="name", caption="Upgrades",
-        columns=[
-            col.picture("Image", file="Orion Upgrade {position}.png", id="image"),
-            col.plain("Name", "name"),
-            col.amount("Feathers to Unlock", "unlock"),
-            # The screen's own fills: } per level, @ a discount per level, { the
-            # restart multiplier (the restart base to the resets made plus one).
-            col.text("Bonus Per Level", "text", id="effect", fill={
-                "}": col.per_level(field="fill_per_level"),
-                "@": col.per_level(field="discount_per_level", before="100 × (1 − 1 ÷ (1 + ", after=" ÷ 100))"),
-                "{": col.plain(field="restart"),
-            }, costs=col.costs(formula="cost_formula", note="Before discounts.")),
-        ],
-    )
+    upgrades = Table("upgrade_rows", key="name", files={"image_file": "Orion Upgrade {position}.png"})
     bonuses = Table(
-        OrionBonusRepo, key="position", caption="Bonuses of Orion",
-        columns=[
-            col.picture("Image", file="Orion_Bonus_{position}.png", id="image"),
-            col.text("Stat Bonus per Upgrade", "bonus", fill={"{": col.amount(field="amount")}),
-        ],
+        OrionBonusRepo,
+        key="position",
+        fields=("bonus", "amount"),
+        files={"image_file": "Orion_Bonus_{position}.png"},
     )
     megas = Table(
-        "mega_rows", key="name", caption="Megafeathers",
-        columns=[
-            col.picture("Image", file="Orion Megafeather {position}.png", id="image"),
-            col.plain("Name", "name"),
-            # The last Megafeather repeats: its { is what it gives when first given.
-            col.text("Description", "description", id="effect", fill={"{": col.amount(field="repeat_first")}),
-        ],
+        "mega_rows",
+        key="name",
+        fields=("description", "repeat_first"),
+        files={"image_file": "Orion Megafeather {position}.png"},
     )
 
     def upgrade_rows(self) -> list[dict[str, Any]]:

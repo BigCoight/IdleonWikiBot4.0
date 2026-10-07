@@ -25,8 +25,6 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Noted
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
@@ -119,11 +117,6 @@ def goal(text: str) -> str:
     return re.sub(r"[{}\[\]]", "X", " ".join(sentences))
 
 
-def _monster(head: str, field: str) -> Any:
-    """A dungeon monster linked by its page: the wiki's name where the notes give one."""
-    return col.link(head, field, noted=Noted("name", table="enemies", key=field), empty="&mdash;")
-
-
 def figure(value: float | None) -> str | None:
     """A number as the boxes write it, to ten significant figures."""
     return None if value is None else f"{value:.10g}"
@@ -135,82 +128,22 @@ class Dungeon(Subject):
     # A {{DungeonEnemy}} box a monster, in the order an article lists them
     # (name=, a list); its name is a note's name= where the wiki's differs. An
     # attack or card chance of 0 is left out: the box would show a card nobody gets.
-    enemies = Table(
-        "enemy_rows", key="name", filters=("name",), template="DungeonEnemy",
-        columns=[
-            col.plain(None, "name"),
-            col.plain(None, "hp"),
-            col.plain(None, "dmg"),
-            col.plain(None, "dcred"),
-            col.plain(None, "fcred"),
-            col.plain(None, "itemdr"),
-            col.plain(None, "coins"),
-            col.plain(None, "cdc"),
-        ],
-    )
+    enemies = Table("enemy_rows", key="name", filters=("name",))
     # The rooms an article lists (room=, a list): each goal without the screen's
     # running counter, and the scores that pass it and that wazam it.
-    rooms = Table(
-        "room_rows", key="room", filters=("room",),
-        columns=[
-            col.picture(" Img ", file="Dung2Map{room}.png", params="center", id="image"),
-            col.plain(" Room ", "goal", id="room"),
-            col.amount(' style="width:25%" | Pass ', "pass", before="Score ", after="+", empty="&mdash;"),
-            col.amount(' style="width:25%" | Wazam', "wazam", before="Score ", after="+", empty="&mdash;"),
-        ],
-    )
-    jobs = Table(
-        "job_rows", key="job",
-        columns=[
-            col.picture(" Icon ", file="Dung3Job{job}.png", id="icon", link=False),
-            col.plain(" Job Description ", "goal", id="text"),
-            col.amount(" Req Amt ", "required"),
-            col.note(" Notes"),
-        ],
-    )
+    rooms = Table("room_rows", key="room", filters=("room",), files={"image_file": "Dung2Map{room}.png"})
+    jobs = Table("job_rows", key="job", files={"icon_file": "Dung3Job{job}.png"})
     # Grandfrog's Gazebo's frog parts: each part, the monster that drops it and
     # the chance, and the monster it summons.
-    frogParts = Table(
-        "frog_part_rows", key="part_key", caption="Frog Parts", form="table",
-        columns=[
-            col.picture("Image", file="{item}.png", id="image", link=False),
-            col.link("Name", "item", id="name"),
-            col.plain("Description", "description"),
-            _monster("Source", "source"),
-            _monster("Summons", "summons"),
-            col.chance("Drop chance", "chance"),
-        ],
-    )
+    frogParts = Table("frog_part_rows", key="part_key", files={"image_file": "{item}.png"})
     # Each summoning stage's ingredients; the Grandfrogger it summons is the
     # wiki's name for the stage: a note's boss=.
-    grandfroggers = Table(
-        "frogger_rows", key="stage_key", caption="Summoning Grandfrogger", form="table",
-        columns=[
-            col.picture("Image", file="Stage {stage_key} Idle.gif", id="image", size=72, link=False,
-                        noted=Noted("boss", format="{} Idle.gif")),
-            col.link("Boss", "stage_name", id="boss", noted=Noted("boss")),
-            col.list_of("Ingredients", "ingredients", col.amount(field="count", before="* ", after="x ",
-                                                                  then=[col.plain(field="item")]),
-                        id="parts", sep="\n", before="\n"),
-        ],
-    )
+    grandfroggers = Table("frogger_rows", key="stage_key", files={"image_file": "Stage {stage_key} Idle.gif"})
     # One summoning stage's ingredients (stage=, from 0), for its Grandfrogger's page.
-    summonItems = Table(
-        "summon_rows", key="item", caption="Items needed to summon {{PAGENAME}}", filters=["stage"], form="table",
-        collapsible=True, style="margin:left", notes=False,
-        columns=[col.item("Items Needed", "item", quantity=col.amount(field="count"))],
-    )
+    summonItems = Table("summon_rows", key="item", filters=["stage"], notes=False)
     # One keychain tier's bonuses (tier=1, 2 or 3): each bonus its keychains roll,
     # at its low, medium and high level.
-    keychains = Table(
-        "keychain_rows", key="bonus", caption="Tier {tier} Keychains", filters=["tier"], form="table", notes=False,
-        columns=[
-            col.plain("Bonus", "bonus"),
-            col.amount("Low", "low"),
-            col.amount("Medium", "medium"),
-            col.amount("High", "high"),
-        ],
-    )
+    keychains = Table("keychain_rows", key="bonus", filters=["tier"], notes=False)
 
     def call_for(self, function: str, args: str, page: str | None = None) -> tuple[str, str]:
         """An article's ``names=`` and ``rooms=`` lists are the ``name=`` and ``room=`` filters."""

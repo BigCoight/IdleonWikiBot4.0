@@ -31,10 +31,8 @@ from __future__ import annotations
 from collections import defaultdict
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Noted
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Sections, Subject, Table
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.misc.map_exit_repo import MapExitRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
@@ -143,20 +141,7 @@ class PortalRequirements(Subject):
     # opened by Template:PortalRequirementsTable/head (collapsed= is the call's)
     # and an area a /row call. A target the wiki names otherwise is a note's
     # name= on its targets list ("Plat" is "Platinum Node").
-    world = Table(
-        "area_rows", key="map", filters=("world",), template="PortalRequirementsTable/row",
-        sections=Sections("kind", heading=None, sep="\n", outro="|}",
-                          intro="{{PortalRequirementsTable/head|title={kind_title}|collapsed={@collapsed}}}"),
-        columns=[
-            col.plain(None, "area"),
-            col.list_of(None, "targets", col.plain(field="target", noted=Noted("name", table="targets", key="target")),
-                        sep=","),
-            col.plain(None, "skillname"),
-            col.plain(None, "mob_amount", id="mobAmount"),
-            col.list_of(None, "reqs", col.plain(), id="portalreqs", sep=","),
-            col.list_of(None, "leads", col.plain(), id="portalareas", sep=","),
-        ],
-    )
+    world = Table("area_rows", key="map", filters=("world",))
 
     def area_rows(self) -> list[dict[str, Any]]:
         areas = _walked(_areas(self.source))

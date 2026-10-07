@@ -30,7 +30,8 @@ def test_dungeon_items_on_build_122(extracted: Callable[[str], Version]) -> None
 
 def test_an_item_is_a_box_its_value_counted_from_level_one(extracted: Callable[[str], Version]) -> None:
     items = json.loads(DungeonItems(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]["items"]
-    assert (items["template"], items["filters"]) == ("RNGItem", ["rarity"])
+    # An article keeps one rarity's boxes; Module:DungeonItems draws each as {{RNGItem}}.
+    assert items["filters"] == ["rarity"]
     first = items["rows"][0]
     assert first["curve"]["offset"] == -1
     assert not first["increment"].startswith("Next Lv")

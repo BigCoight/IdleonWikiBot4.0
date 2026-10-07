@@ -1,5 +1,58 @@
--- LegendTalents's tables are declared on Module:LegendTalents/data.json, which IdleonWikiBot
--- writes from the game's own files, and drawn by Module:GameTable: an article calls
--- #invoke:GameTable|table|LegendTalents|<table>, the tables being talents.
--- This module draws nothing; its tables are the data page's.
-return {}
+-- Module:LegendTalents: lays out the tables of Module:LegendTalents/data.json.
+--
+-- IdleonWikiBot writes the data page from the game's own files: the rows, and
+-- nothing about how they look. This module is the wiki's: it says how each
+-- table looks, and IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how
+-- to change a table, with worked examples; Module:GameTable/doc lists every
+-- option.
+--
+-- An article draws a table with {{#invoke:LegendTalents|<table>}}. The tables: talents.
+
+local T = require('Module:GameTable')
+
+local layout = {}
+
+layout.talents = {
+    caption = 'Legend Talents',
+    columns = {
+        { kind = 'picture', head = 'Image', id = 'image', field = 'image_file' },
+        { kind = 'plain', head = 'Name', id = 'name', field = 'name' },
+        {
+            kind = 'text',
+            head = 'Description',
+            id = 'description',
+            field = 'text',
+            autolink = true,
+            fill = {
+                ['{'] = { kind = 'perLevel', field = 'curve' },
+                ['}'] = { kind = 'perLevel', field = 'curve', form = 'multi' },
+                ['$'] = { kind = 'perLevel', field = 'dollar_curve' },
+            },
+            under = {
+                {
+                    kind = 'link',
+                    field = 'raised_square',
+                    before = 'Max Level increased by ',
+                    to = { field = 'raised_link' },
+                },
+            },
+        },
+        {
+            kind = 'amount',
+            head = 'MaxLV',
+            id = 'max',
+            field = 'max_level',
+            ['then'] = {
+                {
+                    kind = 'tooltip',
+                    field = 'raised_extra',
+                    before = ' ',
+                    hover = { field = 'raised_hover' },
+                    to = { field = 'raised_link' },
+                },
+            },
+        },
+    },
+}
+
+return T.subject('LegendTalents', layout)

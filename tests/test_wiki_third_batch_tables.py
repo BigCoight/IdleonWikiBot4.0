@@ -38,7 +38,7 @@ def test_lenses_and_slots(extracted: Callable[[str], Version]) -> None:
     # The Kaleidoscope's { is the rule's base, 30%, with other systems' shares at none.
     assert [one["lens_fill"] for one in lenses] == [None, None, 30]
     rows = expanded(json.loads(Mechanics(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]["slots"])
-    assert rows[0]["levels"][:11] == [0, 8, 30, 70, 150, 300, 500, 750, 1100, 1500, 5000]
+    assert [one["value"] for one in rows[0]["levels"][:11]] == [0, 8, 30, 70, 150, 300, 500, 750, 1100, 1500, 5000]
 
 
 def test_clamworks_upgrades_carry_their_amount_per_level(extracted: Callable[[str], Version]) -> None:

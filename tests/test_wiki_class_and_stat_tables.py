@@ -66,8 +66,8 @@ def test_general_rules(extracted: Callable[[str], Version]) -> None:
     assert (four["rate"], four["half"]) == ("4.00", 1)
     # A character slot's average level is its family level shared by the characters before it.
     total, average = expanded(tables["slots"])
-    # A value the game leaves empty stays a record: a null would cut a Lua list short.
-    assert (total["levels"][1], average["levels"][0]) == (8, {"value": None})
+    # Each value a record, an empty one too: a null would cut a Lua list short.
+    assert (total["levels"][1], average["levels"][0]) == ({"value": 8}, {"value": None})
 
 
 def test_divinity_offerings_and_styles(extracted: Callable[[str], Version]) -> None:
@@ -75,7 +75,7 @@ def test_divinity_offerings_and_styles(extracted: Callable[[str], Version]) -> N
     # The game's first row is 49 and 97 at 50% and 100%, not the wiki's 50 and 100.
     assert expanded(tables["offerings"])[0]["costs"] == [1, 5, 10, 25, 49, 97]
     # One column per offering, headed by its odds.
-    assert tables["offerings"]["columns"][1]["heads"] == ["1%", "5%", "10%", "25%", "50%", "100%"]
+    assert tables["offerings"]["values"]["c_heads"] == ["1%", "5%", "10%", "25%", "50%", "100%"]
     assert [one["name"] for one in expanded(tables["styles"])][:2] == ["Kinesis", "Chakra"]
 
 

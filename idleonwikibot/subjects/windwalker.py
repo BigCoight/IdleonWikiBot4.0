@@ -30,11 +30,8 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.cost_formula import check, geometric, number
 from idleonwikibot.core.wiki.curves import fitted_curve
-from idleonwikibot.core.wiki.part import Part
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.misc.tempest_drops import TEMPEST_DROPS
@@ -143,50 +140,25 @@ def tab_of(one: dict[str, Any]) -> str:
     return path.group(1) if path and path.group(1) in CAPTIONS else "Misc"
 
 
-def _dust(head: str | None = None, **kw: Any) -> Part:
-    """A dust as the wiki shows it: its picture and name."""
-    return col.picture(head, file=lambda row: f"{row['dust']}.png" if row["dust"] else None, size=27, name="dust",
-                       **kw)
-
-
 class WindWalker(Subject):
     """The Wind Walker's abominations and Compass upgrades."""
 
     notes = "Data:Wind Walker Notes"
 
     abominations = Table(
-        "abomination_rows", key="name", caption="Abominations", collapsible=True,
-        columns=[
-            col.area("Area", "area"),
-            col.plain("Name", "name"),
-            col.amount("HP", "hp"),
-            col.picture("Weakness", file="Weakness {weakness}.png", name="weakness", id="weakness"),
-            col.text("Upgrade", "bonus", id="bonus", fill={"{": col.number(field="value", format="%.10g")}),
-            _dust("Upgrade cost", id="dust"),
-        ],
+        "abomination_rows",
+        key="name",
+        files={"weakness_file": "Weakness {weakness}.png", "dust_file": lambda row: f"{row['dust']}.png" if row["dust"] else None},
     )
     # One tab of upgrades: group= chooses it, a group's Path upgrade first. A
     # typed level prices each level by the bot's formula, at the least dust
     # price, before the reductions a save gives; a one-level purchase keeps its price.
     compass = Table(
-        "compass_rows", key="name", caption="{tab_caption}", filters=("group",), max_level="level_max",
-        class_name="wikitable sortable mw-collapsible mw-collapsed",
-        columns=[
-            col.choose("Name", by=Field("picture_check"), id="name", kinds={
-                "no": col.picture(file=_compass_picture, after="<br>", id="picture"),
-                "yes": col.picture(file=_compass_picture, after="<br>", if_exists=True, id="shared_picture"),
-            }, then=[col.plain(field="name")]),
-            col.text("Description", "text", without_totals=True, fill={
-                "{": col.per_level(field="curve"), "}": col.per_level(field="multi_curve", form="multi"),
-                "$": col.per_level(field="dollar_curve")}),
-            _dust("Cost", id="cost", then=[col.costs(
-                formula="cost_formula", max="level_max", note="At the least dust price, before reductions.",
-                today=col.amount(field="cost", before="<br>'''Base Cost: '''", then=[
-                    col.number(field="growth", format="%.10g", before="<br>'''Increment: '''",
-                               after="&times;<br>'''Total Cost: '''"),
-                    col.amount(field="cost_to_max", empty="&mdash;")]))]),
-            col.amount("Max Lv.", "max_shown", id="max"),
-        ],
+        "compass_rows",
+        key="name",
+        filters=("group",),
+        files={"picture_file": _compass_picture, "shared_picture_file": _compass_picture, "cost_file": lambda row: f"{row['dust']}.png" if row["dust"] else None},
+        optional_pictures=("shared_picture_file",),
     )
 
     def abomination_rows(self) -> list[dict[str, Any]]:

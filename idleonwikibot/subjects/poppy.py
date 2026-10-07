@@ -17,7 +17,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.cost_formula import check, geometric, number
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
@@ -57,41 +56,22 @@ def said(text: object) -> str:
     return raw.replace("_", " ")
 
 
-def _upgrade_columns(picture: str) -> list[Any]:
-    """An upgrade table's columns, its pictures named ``<picture><position>.png``."""
-    return [
-        col.picture('colspan="2" | Upgrade', file=picture + "{position}.png", id="image"),
-        col.plain(None, "name"),
-        # { is the bonus, ] 1 plus it in hundredths, ~ it as a discount.
-        col.text("Effect", "text", id="effect", fill={
-            "{": col.per_level(field="per_level"),
-            "]": col.per_level(field="per_level", scale=0.01, before="(1 + ", after=")"),
-            "~": col.per_level(field="per_level", before="100 × (1 − 1 ÷ (1 + ", after=" ÷ 100))"),
-        }, costs=col.costs(formula="cost_formula", note="Before discounts.")),
-    ]
-
-
 class Poppy(Subject):
     """Poppy's fish pond upgrades, her Tar Pit's, her bonuses and her Megafish."""
 
-    upgrades = Table("pond_rows", key="name", caption="Upgrades", columns=_upgrade_columns("Poppy_Upgrade_"))
-    tarUpgrades = Table("tar_rows", key="name", caption="Tar Fish Upgrades",
-                        columns=_upgrade_columns("Poppy_Tar Upgrade_"))
+    upgrades = Table("pond_rows", key="name", files={"image_file": "Poppy_Upgrade_{position}.png"})
+    tarUpgrades = Table("tar_rows", key="name", files={"image_file": "Poppy_Tar Upgrade_{position}.png"})
     bonuses = Table(
-        PoppyBonusRepo, key="position", caption="Bonuses from Poppy",
-        columns=[
-            col.picture("Image", file="Poppy_Bonus_{position}.png", id="image"),
-            col.text("Bonus per Level", "bonus", fill={"{": col.amount(field="amount")}),
-        ],
+        PoppyBonusRepo,
+        key="position",
+        fields=("bonus", "amount"),
+        files={"image_file": "Poppy_Bonus_{position}.png"},
     )
     megas = Table(
-        "mega_rows", key="name", caption="Megafish",
-        columns=[
-            col.picture('colspan="2" | Megafish', file="Poppy Megafish {position}.png", id="image"),
-            col.plain(None, "name"),
-            # The last Megafish repeats: its { is what it gives when first given.
-            col.text("Description", "description", id="effect", fill={"{": col.amount(field="repeat_first")}),
-        ],
+        "mega_rows",
+        key="name",
+        fields=("description", "repeat_first"),
+        files={"image_file": "Poppy Megafish {position}.png"},
     )
 
     def upgrade_rows(self) -> list[dict[str, Any]]:

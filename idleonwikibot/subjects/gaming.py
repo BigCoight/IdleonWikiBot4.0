@@ -38,13 +38,11 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki import cost_formula
-from idleonwikibot.core.wiki.columns import Field, Noted
 from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.curves import figure, per_level
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Board, Subject, Table
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world5.gaming_palette import GamingPalette
 from idleonwikibot.models.world5.gaming_palette_rule import GamingPaletteRule
@@ -245,91 +243,33 @@ def _title(name: str) -> str:
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
           "November", "December")
 
-#: A colour's chances to level up, under its text: as written, and with the level
-#: box, the chance at the typed level (the bot's formula, before Palette Luck).
-CHANCES = col.chance(field="level_up", before="'''Lvl Up Chance:''' ", then=[
-    col.amount(field="level_up_scale", before="<br>'''Lvl Up Chance Scale:''' ", after="x per level")])
-
 
 class Gaming(Subject):
     """Gaming's Superbits and Palette boards, mutations, shell ranks, Fertilizer,
     Bog Log, snails and the Palette's instructions."""
 
     # One page of Superbits (page=) as the screen lays it out, six to a row.
-    superbits = Board(
-        "superbit_rows", key="index", row="row", column="column", id="superbits", caption="Superbits",
-        filters=("page",),
-        body=[col.plain(field="title", bold=True), col.plain(field="text", italic=True), col.bits(field="cost")],
-    )
+    superbits = Table("superbit_rows", key="index", filters=("page",), notes=False)
     # The Palette: rows of 7 and 8 (a row of 7 half a colour over), each colour in
     # its own colour. Typed a level, the colour's bonus and its chance to level up.
-    palette = Board(
-        "palette_rows", key="index", row="row", column="column", half="half", style="style", id="palette",
-        caption="Palette",
-        body=[col.level_group(field="box", least=0, digits=5, body=[
-            col.plain(field="name", before="<br>'''", after="'''"),
-            col.text(field="effect", before="<br>''", after="''", bold_fills=True, fill={
-                "{": col.per_level(field="curve"), "#": col.per_level(field="curve"),
-                "}": col.per_level(field="curve", form="multi")}),
-            col.chance(field="unlock", before="<br><small>'''Unlock Chance:''' ", after="<br>", then=[
-                col.costs(formula="level_up_formula", prefix="1 in ", lines=[["Lvl Up Chance", "next"]],
-                          note="Before Palette Luck.", today=CHANCES, after="</small>")]),
-        ])],
-    )
+    palette = Table("palette_rows", key="index", notes=False)
     # Every mutation's effect; the plant's name is the wiki's, a note's plant=.
-    mutations = Table(
-        "mutation_rows", key="plant", caption="Mutations", form="table",
-        columns=[
-            col.picture("Mutation/<br/>Plant Name", file="Gaming Plant {plant}.gif", id="name", after="<br/>",
-                        then=[col.plain(noted=Noted("plant"))]),
-            col.plain("Effect", "text", id="effect"),
-        ],
-    )
+    mutations = Table("mutation_rows", key="plant", files={"name_file": "Gaming Plant {plant}.gif"})
     # The Elegant Seashell's ranks, by the picture the screen draws them with;
     # each one higher than the game stores it, as the screen shows it. Counts in
     # full; the last picture holds a box for any rank past the table.
     shellRanks = Table(
-        "shell_rows", key="picture", caption="Total Plants Evolved Requirement For Rank Up", form="table",
-        collapsible=True, per_row=3, head=False, notes=False,
-        columns=[
-            col.picture(None, file="Elegant Seashell Tier {tier}.png", id="rank", align="center",
-                        then=[col.plain(field="label", before="<br>")]),
-            col.plain(None, "need", then=[col.at_level(field="box", before="\n")]),
-        ],
+        "shell_rows",
+        key="picture",
+        notes=False,
+        files={"rank_file": "Elegant Seashell Tier {tier}.png"},
     )
     # The three Fertilizer upgrades: typed a level, the effect at it, the cost of
     # the next level, what reaching it spent, from the bot's formulas.
-    fertilizer = Table(
-        "fertilizer_rows", key="name", caption="Fertilizer Upgrades", max_level="max_level",
-        columns=[
-            col.picture("Image", file="Gaming Fertilizer {number}.png", id="picture", role="image"),
-            col.plain("Upgrade", "name"),
-            col.plain("Effect", "effect_text", id="effect", then=[
-                col.costs(formula="effect_formula", lines=[["At This Level", "next"]], format=Field("effect_format"),
-                          unit=Field("effect_unit"))]),
-            col.costs("Cost", formula="cost_formula", max="max_level", format="bits", id="cost",
-                      today=col.bits(field="first_cost", before="'''Level 0:''' "),
-                      then=[col.plain(field="server_note")]),
-            col.note("Notes"),
-        ],
-    )
-    bogLog = Table(
-        "bog_rows", key="guess", caption="Time Forward For Guesses", form="table", collapsible=True, notes=False,
-        columns=[
-            col.number("Guess #", "guess", format="%d"),
-            col.amount("Time", "hours", id="time", after=Field("hours_unit")),
-            col.chance("Chance", "safe", id="chance"),
-        ],
-    )
-    snails = Table(
-        "snail_rows", key="rank", caption="Snail Titles", form="table", collapsible=True, head=False, notes=False,
-        columns=[col.plain(None, "title")],
-    )
-    paletteTips = Table(
-        "tip_rows", key="number", caption="Palette Instructions", form="table", collapsible=True, head=False,
-        style="width:100%",
-        columns=[col.plain(None, "tip")],
-    )
+    fertilizer = Table("fertilizer_rows", key="name", files={"picture_file": "Gaming Fertilizer {number}.png"})
+    bogLog = Table("bog_rows", key="guess", notes=False)
+    snails = Table("snail_rows", key="rank", notes=False)
+    paletteTips = Table("tip_rows", key="number")
 
     def call_for(self, function: str, args: str, page: str | None = None) -> tuple[str, str]:
         """A Superbits page's board is named by its page (``superbits-1``), as its anchor."""

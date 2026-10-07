@@ -233,10 +233,9 @@ def test_build_122_declares_each_upgrade_s_levels_under_its_heading(extracted: C
     built = json.loads(jelly_operator.JellyOperator(Source.for_version(extracted("1.22")), "1.22").page().text)
     if not built["_tables"]["upgrades"]["rows"]:
         pytest.skip("1.22's sections were extracted before the Jelly facts existed")
+    # Each level names its upgrade, which Module:JellyOperator heads each section with.
     tiers = built["_tables"]["tiers"]
-    assert tiers["sections"]["field"] == "upgrade"
     cold = next(one for one in expanded(tiers) if one["key"] == "Feverizer 1")
-    assert (cold["fever_name"], cold["fever_effect"]) == ("COLD", "1.01x DMG every second")
-    # The cell levels' box: the build's own formulas, at any level from 0.
-    box = built["_tables"]["cellLevels"]["atLevel"]
-    assert (box["least"], [one[0] for one in box["outputs"]]) == (0, ["EXP to Next LV", "EXP from LV 0", "Damage Bonus %"])
+    assert (cold["upgrade"], cold["fever_name"], cold["fever_effect"]) == ("Feverizer", "COLD", "1.01x DMG every second")
+    # The cell levels' box: the build's own formulas, published as the table's values.
+    assert set(built["_tables"]["cellLevels"]["values"]) == {"exp_to_next_lv", "exp_from_lv_0", "damage_bonus"}

@@ -1,5 +1,42 @@
--- RandomEvents's tables are declared on Module:RandomEvents/data.json, which IdleonWikiBot
--- writes from the game's own files, and drawn by Module:GameTable: an article calls
--- #invoke:GameTable|table|RandomEvents|<table>, the tables being events.
--- This module draws nothing; its tables are the data page's.
-return {}
+-- Module:RandomEvents: lays out the tables of Module:RandomEvents/data.json.
+--
+-- IdleonWikiBot writes the data page from the game's own files: the rows, and
+-- nothing about how they look. This module is the wiki's: it says how each
+-- table looks, and IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how
+-- to change a table, with worked examples; Module:GameTable/doc lists every
+-- option.
+--
+-- An article draws a table with {{#invoke:RandomEvents|<table>}}. The tables: events.
+
+local T = require('Module:GameTable')
+
+local layout = {}
+
+layout.events = {
+    caption = 'Possible Events',
+    columns = {
+        {
+            kind = 'picture',
+            head = 'Event',
+            id = 'picture',
+            field = 'picture_file',
+            noted = { note = 'event', format = 'RE - {}.png' },
+            params = { note = 'event' },
+        },
+        {
+            kind = 'list',
+            head = 'Unique Rewards',
+            id = 'rewards',
+            field = 'rewards',
+            each = {
+                kind = 'item',
+                field = 'item',
+                ['then'] = { { kind = 'chance', field = 'chance', before = ' (', after = ')' } },
+            },
+            sep = ', ',
+        },
+        { kind = 'note', head = 'Task', id = 'task' },
+    },
+}
+
+return T.subject('RandomEvents', layout)

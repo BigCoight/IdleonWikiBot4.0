@@ -1,23 +1,116 @@
--- Draws the Wind Walker's Tempest drop tiles from the data IdleonWikiBot publishes.
+-- Module:WindWalker: lays out the tables of Module:WindWalker/data.json.
 --
--- The data lives at Module:WindWalker/data.json and is written by the bot from
--- the game's own lists and code. Do not edit that page: the next run replaces
--- it. This module is safe to edit -- it is presentation.
+-- IdleonWikiBot writes the data page from the game's own files: the rows, and
+-- nothing about how they look. This module is the wiki's: it says how each
+-- table looks, and IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how
+-- to change a table, with worked examples; Module:GameTable/doc lists every
+-- option.
 --
--- The abominations and the Compass tabs are declared on the data page and drawn
--- by Module:GameTable (#invoke:GameTable|table|WindWalker|<table>). These stay
--- here, being no table rows:
--- p.drops       one world's fighting monsters as tiles, each with what it drops
---               in Tempest Form (world=Blunder Hills ...), by coins as the game
---               keys them; also= names monsters on no map (bosses) the page
---               shows there, except= monsters the page leaves out
--- p.medallion   the medallion's chance on one world's maps, as a line
+-- An article draws a table with {{#invoke:WindWalker|<table>}}. The tables: abominations, compass.
 
-local data = mw.loadJsonData('Module:WindWalker/data.json')
 local T = require('Module:GameTable')
 
-local p = {}
+local layout = {}
 
+layout.abominations = {
+    caption = 'Abominations',
+    collapsible = true,
+    columns = {
+        { kind = 'area', head = 'Area', id = 'area', field = 'area' },
+        { kind = 'plain', head = 'Name', id = 'name', field = 'name' },
+        { kind = 'amount', head = 'HP', id = 'hp', field = 'hp' },
+        { kind = 'picture', head = 'Weakness', id = 'weakness', field = 'weakness_file', name = 'weakness' },
+        {
+            kind = 'text',
+            head = 'Upgrade',
+            id = 'bonus',
+            field = 'bonus',
+            fill = { ['{'] = { kind = 'number', field = 'value', format = '%.10g' } },
+        },
+        {
+            kind = 'picture',
+            head = 'Upgrade cost',
+            id = 'dust',
+            field = 'dust_file',
+            size = 27,
+            name = 'dust',
+        },
+    },
+}
+
+layout.compass = {
+    caption = '{tab_caption}',
+    max_level = 'level_max',
+    class_name = 'wikitable sortable mw-collapsible mw-collapsed',
+    columns = {
+        {
+            kind = 'choose',
+            head = 'Name',
+            id = 'name',
+            by = { field = 'picture_check' },
+            kinds = {
+                no = { kind = 'picture', id = 'picture', field = 'picture_file', after = '<br>' },
+                yes = {
+                    kind = 'picture',
+                    id = 'shared_picture',
+                    field = 'shared_picture_file',
+                    after = '<br>',
+                    if_exists = true,
+                },
+            },
+            ['then'] = { { kind = 'plain', field = 'name' } },
+        },
+        {
+            kind = 'text',
+            head = 'Description',
+            id = 'text',
+            field = 'text',
+            without_totals = true,
+            fill = {
+                ['{'] = { kind = 'perLevel', field = 'curve' },
+                ['}'] = { kind = 'perLevel', field = 'multi_curve', form = 'multi' },
+                ['$'] = { kind = 'perLevel', field = 'dollar_curve' },
+            },
+        },
+        {
+            kind = 'picture',
+            head = 'Cost',
+            id = 'cost',
+            field = 'cost_file',
+            size = 27,
+            name = 'dust',
+            ['then'] = {
+                {
+                    kind = 'costs',
+                    formula = { field = 'cost_formula' },
+                    max = { field = 'level_max' },
+                    note = 'At the least dust price, before reductions.',
+                    today = {
+                        kind = 'amount',
+                        field = 'cost',
+                        before = "<br>'''Base Cost: '''",
+                        ['then'] = {
+                            {
+                                kind = 'number',
+                                field = 'growth',
+                                before = "<br>'''Increment: '''",
+                                after = "&times;<br>'''Total Cost: '''",
+                                format = '%.10g',
+                            },
+                            { kind = 'amount', field = 'cost_to_max', empty = '&mdash;' },
+                        },
+                    },
+                },
+            },
+        },
+        { kind = 'amount', head = 'Max Lv.', id = 'max', field = 'max_shown' },
+    },
+}
+
+local p = T.subject('WindWalker', layout)
+
+-- The module's own functions, drawing no table of the data page.
+local data = mw.loadJsonData('Module:WindWalker/data.json')
 -- A world's name compared without case, spaces or hyphens (Yum-Yum Desert).
 local function same(a, b)
     local function flat(s) return (tostring(s or ''):lower():gsub('[^%a]', '')) end

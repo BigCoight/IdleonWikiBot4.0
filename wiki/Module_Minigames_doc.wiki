@@ -1,0 +1,17 @@
+This module lays out the tables of [[Module:Minigames/data.json]], which IdleonWikiBot writes from the game's files. The module is the wiki's: edit it to change how a table looks.
+
+* How to change a table, with worked examples: [[Help:Bot Data/Modules]]
+* Every option and helper: [[Module:GameTable/doc]]
+* Notes on single rows: [[Data:Minigames Notes]]
+
+{| class="wikitable"
+! Table !! On a page
+|-
+| hoops || <code><nowiki>{{#invoke:Minigames|hoops}}</nowiki></code>
+|-
+| darts || <code><nowiki>{{#invoke:Minigames|darts}}</nowiki></code>
+|-
+| rings || <code><nowiki>{{#invoke:Minigames|rings}}</nowiki></code>
+|-
+| wind || <code><nowiki>{{#invoke:Minigames|wind}}</nowiki></code>
+|}

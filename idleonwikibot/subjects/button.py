@@ -18,8 +18,6 @@ import math
 import re
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field, Noted
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
@@ -68,19 +66,7 @@ class Button(Subject):
 
     # An article draws a hundred presses at a time (from=, to=). The wiki's words
     # are notes: a task's text where it corrects the game's, a bonus's name.
-    presses = Table(
-        "press_rows", key="press", caption="Button Presses", range="press", collapsible=True,
-        style="text-align:center",
-        columns=[
-            col.plain("Button Press #", "press"),
-            col.text("Description", "task_text", id="task", noted=Noted("text", table="tasks", key="task"),
-                     fill={"{": col.amount(field="requirement")}),
-            # What one press adds: a multiplier written +0.02×, a sum +5%.
-            col.amount("Bonus", "per_press", id="bonus", before=Field("head_before"), after=Field("head_after"),
-                       then=[col.plain(field="bonus_name", noted=Noted("name", table="bonuses", key="bonus"),
-                                       before=" ")]),
-        ],
-    )
+    presses = Table("press_rows", key="press", range="press")
 
     def press_rows(self) -> list[dict[str, Any]]:
         tasks, bonuses = _tasks(self.source), _bonuses(self.source)

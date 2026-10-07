@@ -1,20 +1,240 @@
--- Draws the Laboratory's mainframe board from the data IdleonWikiBot publishes.
+-- Module:Laboratory: lays out the tables of Module:Laboratory/data.json.
 --
--- The data lives at Module:Laboratory/data.json and is written by the bot from
--- the game's own lists. Do not edit that page: the next run replaces it. This
--- module is safe to edit -- it is presentation.
+-- IdleonWikiBot writes the data page from the game's own files: the rows, and
+-- nothing about how they look. This module is the wiki's: it says how each
+-- table looks, and IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how
+-- to change a table, with worked examples; Module:GameTable/doc lists every
+-- option.
 --
--- The nodes, jewels and chips are declared on the data page and drawn by
--- Module:GameTable (#invoke:GameTable|table|Laboratory|<table>). This stays
--- here, being a picture laid out by position, not table rows:
--- p.board   the mainframe board: every node and jewel at its place, named on
---           hover and linking to its row, with the fixed connection ranges and
---           the ring the screen draws
+-- An article draws a table with {{#invoke:Laboratory|<table>}}. The tables: nodes, jewels, chips.
 
+local T = require('Module:GameTable')
+
+local layout = {}
+
+layout.nodes = {
+    caption = 'Nodes',
+    collapsible = true,
+    columns = {
+        { kind = 'picture', head = 'Image ', id = 'image', field = 'image_file', cell = { field = 'anchor' } },
+        { kind = 'plain', head = 'Name', id = 'name', field = 'name', bold = true },
+        {
+            kind = 'text',
+            head = ' Effect',
+            id = 'effect',
+            field = 'text',
+            without_totals = true,
+            under = { { kind = 'plain', noted = { note = 'after' } } },
+        },
+    },
+}
+
+-- The headings of effect were computed from the data: read them from T.values.
+layout.jewels = {
+    caption = 'Jewel Table',
+    collapsible = true,
+    columns = {
+        {
+            kind = 'template',
+            head = 'Image',
+            id = 'picture',
+            role = 'image',
+            cell = { field = 'anchor' },
+            template = 'Icons',
+            args = { 'Console Jewel {name}' },
+            named = {},
+        },
+        { kind = 'plain', head = "style='width: 20%;' |Name", id = 'name', field = 'name', bold = true },
+        { kind = 'text', head = { value = 'effect_head' }, id = 'effect', field = 'effect_text' },
+        {
+            kind = 'choose',
+            head = "style='width: 23%;' |Jewel Spinner Cost",
+            id = 'cost',
+            by = { field = 'cost_kind' },
+            kinds = {
+                unlocked = {
+                    kind = 'plain',
+                    field = 'unlocked_by',
+                    before = 'Unlocked by the [[Arcane Cultist#The Tesseract|Tesseract]] upgrade ',
+                },
+                cost = {
+                    kind = 'item',
+                    field = 'item',
+                    quantity = { kind = 'amount', field = 'item_amount' },
+                    ['then'] = {
+                        {
+                            kind = 'amount',
+                            field = 'meal_amount',
+                            before = '<br>',
+                            after = 'x ',
+                            ['then'] = {
+                                {
+                                    kind = 'template',
+                                    id = 'icons',
+                                    noted = {
+                                        note = 'name',
+                                        table = 'meals',
+                                        key = 'meal',
+                                        page = 'Data:Cooking Notes',
+                                    },
+                                    template = 'Icons',
+                                    args = { '{meal}', '32', 'Cooking#Meals' },
+                                    named = { text = '{meal}' },
+                                },
+                            },
+                        },
+                        {
+                            kind = 'amount',
+                            field = 'spice_amount',
+                            before = '<br>',
+                            after = 'x ',
+                            ['then'] = {
+                                {
+                                    kind = 'plain',
+                                    field = 'spice_default',
+                                    noted = {
+                                        note = 'territory',
+                                        table = 'territories',
+                                        key = 'spice_territory',
+                                        format = '{{Spice|{}}}',
+                                        page = 'Data:Breeding Notes',
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
+            },
+        },
+        {
+            kind = 'choose',
+            head = 'Next Available',
+            id = 'next',
+            by = { field = 'cost_kind' },
+            kinds = {
+                unlocked = { kind = 'plain', field = 'no_date' },
+                cost = {
+                    kind = 'template',
+                    id = 'rotation',
+                    template = '#invoke:Lab Rotation',
+                    args = { 'when', '{name}' },
+                    named = {},
+                },
+            },
+        },
+    },
+}
+
+layout.chips = {
+    caption = 'Chip Table',
+    collapsible = true,
+    columns = {
+        {
+            kind = 'template',
+            head = 'Image',
+            id = 'picture',
+            role = 'image',
+            cell = { field = 'anchor' },
+            template = 'Icons',
+            args = { 'Lab - {name}' },
+            named = {},
+        },
+        { kind = 'plain', head = "style='width: 17%;' | Name", id = 'name', field = 'name', bold = true },
+        {
+            kind = 'text',
+            head = 'Effect',
+            id = 'effect',
+            field = 'text',
+            fill = {
+                ['{'] = { kind = 'number', field = 'value', format = '%.10g' },
+                ['}'] = { kind = 'number', field = 'value', format = '%.10g', scale = 0.01, offset = 1 },
+                ['#'] = '',
+            },
+            under = { { kind = 'plain', noted = { note = 'after' } } },
+        },
+        {
+            kind = 'choose',
+            head = "style='width: 23%;' |Repository Cost",
+            id = 'cost',
+            by = { field = 'cost_kind' },
+            kinds = {
+                unlocked = {
+                    kind = 'plain',
+                    field = 'unlocked_by',
+                    before = 'Unlocked by the [[Arcane Cultist#The Tesseract|Tesseract]] upgrade ',
+                },
+                cost = {
+                    kind = 'item',
+                    field = 'item',
+                    quantity = { kind = 'amount', field = 'item_amount' },
+                    ['then'] = {
+                        {
+                            kind = 'amount',
+                            field = 'meal_amount',
+                            before = '<br>',
+                            after = 'x ',
+                            ['then'] = {
+                                {
+                                    kind = 'template',
+                                    id = 'icons',
+                                    noted = {
+                                        note = 'name',
+                                        table = 'meals',
+                                        key = 'meal',
+                                        page = 'Data:Cooking Notes',
+                                    },
+                                    template = 'Icons',
+                                    args = { '{meal}', '32', 'Cooking#Meals' },
+                                    named = { text = '{meal}' },
+                                },
+                            },
+                        },
+                        {
+                            kind = 'amount',
+                            field = 'spice_amount',
+                            before = '<br>',
+                            after = 'x ',
+                            ['then'] = {
+                                {
+                                    kind = 'plain',
+                                    field = 'spice_default',
+                                    noted = {
+                                        note = 'territory',
+                                        table = 'territories',
+                                        key = 'spice_territory',
+                                        format = '{{Spice|{}}}',
+                                        page = 'Data:Breeding Notes',
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
+            },
+        },
+        {
+            kind = 'choose',
+            head = 'Next Available',
+            id = 'next',
+            by = { field = 'cost_kind' },
+            kinds = {
+                unlocked = { kind = 'plain', field = 'no_date' },
+                cost = {
+                    kind = 'template',
+                    id = 'rotation',
+                    template = '#invoke:Lab Rotation',
+                    args = { 'when', '{name}' },
+                    named = {},
+                },
+            },
+        },
+    },
+}
+
+local p = T.subject('Laboratory', layout)
+
+-- The module's own functions, drawing no table of the data page.
 local data = mw.loadJsonData('Module:Laboratory/data.json')
-
-local p = {}
-
 -- A ring centred on (x, y): `range` is its radius.
 local function ring(root, x, y, range, border, title)
     root:tag('div')

@@ -10,7 +10,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.misc.meritocracy_bonus_repo import MeritocracyBonusRepo
 
@@ -22,11 +21,10 @@ class MultiMeritocracy(Subject):
     """Multi Meritocracy's bonuses."""
 
     bonuses = Table(
-        "offered", key="number", caption="Bonuses",
-        columns=[
-            col.picture("Image", file="Meritocracy Bonus {number}.png", id="image"),
-            col.text("Buff", "description", id="buff", fill=col.base("bonus")),
-        ],
+        "offered",
+        key="number",
+        fields=("description", "bonus"),
+        files={"image_file": "Meritocracy Bonus {number}.png"},
     )
 
     def offered(self) -> list[Any]:

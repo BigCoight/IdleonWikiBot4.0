@@ -23,8 +23,6 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -112,25 +110,7 @@ SAVED = (r" for a total bonus speed of \$x", r"\s*You currently get \$ daily gua
 class LegendTalents(Subject):
     """The Legend Talents."""
 
-    talents = Table(
-        "talent_rows", key="name", caption="Legend Talents",
-        columns=[
-            # Pictures are numbered by the talent's place on the screen.
-            col.picture("Image", file="Legend Talent {number}.png", id="image"),
-            col.plain("Name", "name"),
-            # { is the bonus, } the bonus as a multiplier, $ what the screen fills
-            # from the talent's level; the wiki's links put in. A raised talent's
-            # line names the Research Grid square that raises it.
-            col.text("Description", "text", id="description", autolink=True, fill={
-                "{": col.per_level(field="curve"),
-                "}": col.per_level(field="curve", form="multi"),
-                "$": col.per_level(field="dollar_curve"),
-            }, under=[col.link(field="raised_square", to=Field("raised_link"), before="Max Level increased by ")]),
-            col.amount("MaxLV", "max_level", id="max", then=[
-                col.tooltip(field="raised_extra", hover=Field("raised_hover"), to=Field("raised_link"), before=" "),
-            ]),
-        ],
-    )
+    talents = Table("talent_rows", key="name", files={"image_file": "Legend Talent {number}.png"})
 
     def talent_rows(self) -> list[dict[str, Any]]:
         out = []

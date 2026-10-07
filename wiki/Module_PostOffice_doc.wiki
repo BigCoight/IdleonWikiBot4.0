@@ -1,0 +1,21 @@
+This module lays out the tables of [[Module:PostOffice/data.json]], which IdleonWikiBot writes from the game's files. The module is the wiki's: edit it to change how a table looks.
+
+* How to change a table, with worked examples: [[Help:Bot Data/Modules]]
+* Every option and helper: [[Module:GameTable/doc]]
+* Notes on single rows: [[Data:Post Office Notes]]
+
+{| class="wikitable"
+! Table !! On a page
+|-
+| streaks || <code><nowiki>{{#invoke:PostOffice|streaks}}</nowiki></code>
+|-
+| laterStreaks || <code><nowiki>{{#invoke:PostOffice|laterStreaks}}</nowiki></code>
+|-
+| boxes || <code><nowiki>{{#invoke:PostOffice|boxes}}</nowiki></code>
+|-
+| orders || <code><nowiki>{{#invoke:PostOffice|orders}}</nowiki></code>
+|-
+| rewards || <code><nowiki>{{#invoke:PostOffice|rewards}}</nowiki></code>
+|-
+| calculator || <code><nowiki>{{#invoke:PostOffice|calculator}}</nowiki></code>
+|}

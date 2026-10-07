@@ -12,8 +12,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.misc.equipment_set_repo import EquipmentSetRepo
@@ -47,18 +45,7 @@ def _some(count: int, choices: list[str], word: str) -> dict[str, Any] | None:
 class SetBonuses(Subject):
     """Each set's pieces, the tools and weapons it needs, and its bonus."""
 
-    sets = Table(
-        "set_rows", key="name", caption="The Sets", notes=False,
-        columns=[
-            col.plain("Name", "name"),
-            col.text("Bonus", "text", id="bonus", role="long", fill=col.base("bonus")),
-            col.list_of("Requirements", "needs", col.choose(by=Field("kind"), kinds={
-                "item": col.item(field="name"),
-                "some": col.plain(field="head", after=" of: ", then=[
-                    col.list_of(None, "choices", col.link(field="name"), sep=", ", before="<small>", after="</small>")]),
-            }), id="requirements", sep=" , ", role="long"),
-        ],
-    )
+    sets = Table("set_rows", key="name", notes=False)
 
     def set_rows(self) -> list[dict[str, Any]]:
         out = []

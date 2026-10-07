@@ -109,7 +109,7 @@ def test_the_rift_on_build_122(extracted: Callable[[str], Version]) -> None:
 def test_the_laboratory_draws_its_jewels_and_chips(extracted: Callable[[str], Version]) -> None:
     tables = _laboratory(extracted("1.22"))["_tables"]
     jewels = {one["name"]: one for one in tables["jewels"]["rows"]}
-    assert tables["jewels"]["columns"][2]["head"] == "Effect (Base/Spelunker Obol Node)"
+    assert tables["jewels"]["values"]["effect_head"] == "Effect (Base/Spelunker Obol Node)"
     # Each jewel is multiplied by the Spelunker Obol's 1.5 when connected; Pure Opal Navette is not.
     assert "(1.5x/2.25x)" in jewels["Amethyst Rhinestone"]["effect_text"]
     assert both("+{% damage", 4, 4) == "+(4%/4%) damage" and both("1.}x speed", 10, 15) == "(1.10x/1.15x) speed"

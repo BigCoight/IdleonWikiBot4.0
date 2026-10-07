@@ -22,10 +22,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Board, LevelBox, Subject, Table
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.research_grid_fills import RESEARCH_GRID_FILLS
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world7.research_grid_bonus import ResearchGridBonus
@@ -117,58 +116,29 @@ class Research(Subject):
     """Research's observations, Posty Notes, shapes, the Grid and the lenses."""
 
     observations = Table(
-        OccurrenceRepo, key="name", caption="List of Observations",
-        columns=[
-            col.picture("Observation", file="Research Observation {position}.png", size=40, id="name",
-                        name="name"),
-            col.amount("Research level required", "study_level_requirement", id="level"),
-            col.amount("Roll required", "roll_requirement", id="roll"),
-            col.text("Location Hint", "description", id="hint"),
-            col.area("Location Found", "found_on", id="found"),
-        ],
+        OccurrenceRepo,
+        key="name",
+        fields=("study_level_requirement", "roll_requirement", "description", "found_on"),
+        files={"name_file": "Research Observation {position}.png"},
     )
-    postyNotes = Table(  # noqa: N815 -- the table's name on the wiki
-        ResearchPostyNoteRepo, key="number", caption="Posty Notes",
-        columns=[
-            col.picture("Posty Note", file="Research Posty Note {number}.png", size=80, id="image"),
-            col.text("Description", "description"),
-            col.amount("Level unlocked", "research_level", id="level", empty=""),
-        ],
+    postyNotes = Table(
+        ResearchPostyNoteRepo,
+        key="number",
+        fields=("description", "research_level"),
+        files={"image_file": "Research Posty Note {number}.png"},
     )
     shapes = Table(
-        ResearchShapeRepo, key="name", caption="Shapes",
-        columns=[
-            col.picture("Image", file="Research Shape {name}.png", size=40, id="image"),
-            col.plain("Shape", "name"),
-            col.text("Effect", "description", id="effect", fill={
-                "{": col.number(field="bonus", format="%.10g"),
-                "}": col.number(field="multiplier", format="%.10g"),
-            }),
-        ],
+        ResearchShapeRepo,
+        key="name",
+        fields=("description", "bonus", "multiplier"),
+        files={"image_file": "Research Shape {name}.png"},
     )
-    grid = Board(
-        "grid_squares", key="square", row="grid_row", column="grid_column", label="grid_label",
-        id="research-grid", caption="The Grid", compact=True,
-        level_box=LevelBox("grid_box", "maxLevel", parts=2),
-        body=[
-            col.plain(field="name", before="'''", after="''' "),
-            col.text(field="text", italic=True, bold_fills=True, marks="|", fill={
-                "{": col.per_level(field="curve"),
-                "}": col.per_level(field="curve", form="multi"),
-                "|": col.per_level(field="one_per_level"),
-                "$": col.per_level(field="dollar"),
-            }),
-            col.list_of(None, "explain", col.plain(small=True)),
-            col.amount(field="maxLevel", before="'''Max LV:''' ", small=True),
-        ],
-    )
+    grid = Table("grid_squares", key="square", notes=False)
     lenses = Table(
-        ResearchMagnifierRepo, key="name", caption="Lenses",
-        columns=[
-            col.picture("Lens", file="Research Lens {name}.png", size=40, link=False, name="name", sep=""),
-            col.text("Effect", "description", id="effect",
-                     fill={"{": col.number(field="lens_fill", format="%.10g")}),
-        ],
+        ResearchMagnifierRepo,
+        key="name",
+        fields=("description", "lens_fill"),
+        files={"lens_file": "Research Lens {name}.png"},
     )
 
     def found_on(self, one: Any) -> str | None:

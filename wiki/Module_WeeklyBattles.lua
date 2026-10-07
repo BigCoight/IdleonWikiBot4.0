@@ -1,20 +1,124 @@
--- Draws Weekly Battles' boss boxes and UI skins from the data IdleonWikiBot publishes.
+-- Module:WeeklyBattles: lays out the tables of Module:WeeklyBattles/data.json.
 --
--- The data lives at Module:WeeklyBattles/data.json and is written by the bot
--- from the game's own lists. Do not edit that page: the next run replaces it.
--- This module is safe to edit -- it is presentation. The wiki's own facts live
--- on Data:Weekly Battles Notes (see Template:TableNote).
+-- IdleonWikiBot writes the data page from the game's own files: the rows, and
+-- nothing about how they look. This module is the wiki's: it says how each
+-- table looks, and IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how
+-- to change a table, with worked examples; Module:GameTable/doc lists every
+-- option.
 --
--- The tasks, actions, Trophies and items are declared on the data page and
--- drawn by Module:GameTable (#invoke:GameTable|table|WeeklyBattles|<table>).
--- These two stay here, being no table rows:
--- p.bosses  every boss as its {{WeeklyBoss}} box, one tab each (a tabber)
--- p.ui      the shop's UI skins, {{UI/row}} each, under {{UI/header}}
+-- An article draws a table with {{#invoke:WeeklyBattles|<table>}}. The tables: tasks, actions, trophies, items.
 
-local data = mw.loadJsonData('Module:WeeklyBattles/data.json')
 local T = require('Module:GameTable')
 
-local p = {}
+local layout = {}
+
+layout.tasks = {
+    caption = 'List Of Possible Tasks',
+    collapsed = true,
+    columns = {
+        { kind = 'text', head = 'Task', id = 'task', field = 'text' },
+        {
+            kind = 'text',
+            head = 'Description',
+            id = 'description',
+            field = 'requirement',
+            fill = { ['{'] = { kind = 'amount', field = 'level' } },
+        },
+    },
+}
+
+layout.actions = {
+    caption = 'List Of Possible {type_caption} Actions',
+    columns = {
+        {
+            kind = 'text',
+            head = 'Action',
+            id = 'action',
+            field = 'text',
+            fill = { ['{'] = { kind = 'plain', field = 'amount' } },
+        },
+    },
+}
+
+layout.trophies = {
+    caption = 'Weekly Bosses',
+    form = 'table',
+    footer_form = 'small',
+    title = false,
+    style = 'text-align:center',
+    footer = { value = 'footer' },
+    columns = {
+        {
+            kind = 'spread',
+            id = 'd',
+            field = 'pays',
+            each = { kind = 'amount' },
+            heads = { value = 'd_heads' },
+        },
+    },
+}
+
+layout.items = {
+    caption = 'Item Rewards',
+    columns = {
+        {
+            kind = 'choose',
+            head = 'Item',
+            id = 'item',
+            by = { field = 'item_kind' },
+            kinds = { item = { kind = 'item', field = 'item' }, name = { kind = 'plain', field = 'name' } },
+        },
+        {
+            kind = 'amount',
+            head = 'Price',
+            id = 'price',
+            field = 'cost',
+            after = 'x {{Icons|Trophie|text=Trophies}}',
+        },
+        {
+            kind = 'text',
+            head = 'Description',
+            id = 'text',
+            field = 'text',
+            ['then'] = {
+                { kind = 'plain', before = "<br>''", after = "''", noted = { note = 'also' } },
+                {
+                    kind = 'list',
+                    field = 'picks',
+                    before = '<div class="mw-collapsible mw-collapsed"><small>Which type, by progress</small><div class="mw-collapsible-content">',
+                    after = '</div></div>',
+                    each = {
+                        kind = 'plain',
+                        field = 'when',
+                        ['then'] = {
+                            { kind = 'plain', field = 'map', bold = true },
+                            {
+                                kind = 'list',
+                                field = 'icons',
+                                before = ': ',
+                                each = {
+                                    kind = 'picture',
+                                    id = 'icon',
+                                    field = 'icon_file',
+                                    size = 24,
+                                    link = { field = 'item' },
+                                    params = { field = 'caption' },
+                                },
+                                sep = ' ',
+                            },
+                        },
+                    },
+                    sep = '<br>',
+                },
+            },
+        },
+    },
+}
+
+local p = T.subject('WeeklyBattles', layout)
+
+-- The module's own functions, drawing no table of the data page.
+local data = mw.loadJsonData('Module:WeeklyBattles/data.json')
 local notes
 
 local function reader()

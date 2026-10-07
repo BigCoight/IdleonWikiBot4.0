@@ -42,12 +42,12 @@ def test_islands_and_shimmer(extracted: Callable[[str], Version]) -> None:
     tables = _tables(Islands, extracted("1.22"))
     first = expanded(tables["costs"])[0]
     assert (first["island"], first["costs"]) == ("Trash Island", [10, 25, 55, 110, 210, 510])
-    assert tables["costs"]["columns"][1]["heads"] == ["Base", "1", "2", "3", "4", "5"]
+    assert tables["costs"]["values"]["c_heads"] == ["Base", "1", "2", "3", "4", "5"]
     # The game's ceiling gives 760,501 for the most shimmers, where the wiki has 800,000.
     shimmer = expanded(tables["shimmer"])[0]
     assert (shimmer["threshold"], shimmer["score_for_most"]) == (50000, 760501)
-    assert [one["head"] for one in tables["shimmer"]["columns"][1:]] == [
-        "Required For 10 Shimmers", "For Max. 40 Shimmers"]
+    values = tables["shimmer"]["values"]
+    assert (values["threshold_head"], values["most_head"]) == ("Required For 10 Shimmers", "For Max. 40 Shimmers")
 
 
 def test_gallery(extracted: Callable[[str], Version]) -> None:
@@ -68,6 +68,7 @@ def test_kitchens(extracted: Callable[[str], Version]) -> None:
 def test_sailing_slots_frames_and_chests(extracted: Callable[[str], Version]) -> None:
     tables = _tables(SailingShips, extracted("1.22"))
     captain, ship = expanded(tables["slots"])
-    assert (captain["slots"][0], ship["slots"][0], tables["slots"]["columns"][1]["heads"][0]) == (69, 117, "2")
-    assert tables["frames"]["columns"][1]["heads"] == ["1", "25", "50", "100", "200", "300", "400 (with its grid square)"]
+    assert (captain["slots"][0], ship["slots"][0], tables["slots"]["values"]["s_heads"][0]) == (
+        {"value": 69}, {"value": 117}, "2")
+    assert tables["frames"]["values"]["f_heads"] == ["1", "25", "50", "100", "200", "300", "400 (with its grid square)"]
     assert [one["tier"] for one in expanded(tables["chests"])] == list(range(6))

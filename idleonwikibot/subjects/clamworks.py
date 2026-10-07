@@ -20,12 +20,10 @@ from __future__ import annotations
 import math
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.curves import curve
 from idleonwikibot.core.wiki.part import shown_name
-from idleonwikibot.core.wiki.subject import PageInput, Subject, Table
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.clamworks_class_exp import CLAMWORKS_CLASS_EXP
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.published import published
@@ -67,34 +65,8 @@ def _class_exp(per: float, above: float, won: int) -> str:
 class Clamworks(Subject):
     """The Clamworks' promotions and upgrades."""
 
-    promotions = Table(
-        "promotion_rows", key="level", caption="Bonuses from the Clamworks",
-        columns=[
-            col.plain("Level", "level"),
-            col.text("Effect", "text", id="effect", fill={"}": col.plain(field="class_exp")}),
-        ],
-    )
-    upgrades = Table(
-        "upgrade_rows", key="shown_name", caption="Upgrades", page_input=PageInput("promotion", "Promotion"),
-        columns=[
-            col.name("Upgrade", "name"),
-            # An upgrade's bonus is its amount per level times its level (the
-            # game's ClamBonuses; MULTI-SCALPING's also times your Multikill over
-            # 1,000). } is that bonus as a multiplier; $ is, by upgrade: PEARL
-            # VALUE 1 + the bonus; CLAM COMRADES 2 + the level, at most 25; LUCKY
-            # DAY and FRUGALITY a discount; PURE PEARLS 50 + the bonus.
-            col.text("Effect", "text", id="effect", fill={
-                "}": col.choose(by=Field("multi_kind"), kinds={
-                    "curve": col.per_level(field="per_level", form="multi", bold=True),
-                    "text": col.plain(field="multi_text", bold=True),
-                }),
-                "$": col.choose(by=Field("dollar_kind"), kinds={
-                    "curve": col.per_level(field="dollar_curve", bold=True),
-                    "text": col.plain(field="dollar_text", bold=True),
-                }),
-            }, costs=col.costs(formula="cost_formula", note="At the promotion above; before discounts.")),
-        ],
-    )
+    promotions = Table("promotion_rows", key="level")
+    upgrades = Table("upgrade_rows", key="shown_name")
 
     def promotion_rows(self) -> list[dict[str, Any]]:
         """Each promotion's bonus; past the game's last row, the class EXP multiplier each further one raises."""

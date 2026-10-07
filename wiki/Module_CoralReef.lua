@@ -1,23 +1,122 @@
--- Draws the Coral Reef's corals from the data IdleonWikiBot publishes.
+-- Module:CoralReef: lays out the tables of Module:CoralReef/data.json.
 --
--- The data lives at Module:CoralReef/data.json and is written by the bot from
--- the game's own lists and code. Do not edit that page: the next run replaces
--- it. This module is safe to edit -- it is presentation. The wiki's own facts
--- (the corals' names: the game draws corals only as pictures) live on
--- Data:Coral Reef Notes (see Template:TableNote).
+-- IdleonWikiBot writes the data page from the game's own files: the rows, and
+-- nothing about how they look. This module is the wiki's: it says how each
+-- table looks, and IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how
+-- to change a table, with worked examples; Module:GameTable/doc lists every
+-- option.
 --
--- The fish, Coral Kid and Dancing Coral tables are declared on the data page
--- and drawn by Module:GameTable (#invoke:GameTable|table|CoralReef|<table>).
--- This stays here, a table being drawn inside each of its cells:
--- p.corals  the reef's corals: coral, bonus (Pillar's and Anemone's level lists
---           folded inside it), most levels, first cost, cost growth, the next
---           level's cost at the coral's level box
+-- An article draws a table with {{#invoke:CoralReef|<table>}}. The tables: fish, kid, dancing.
 
-local data = mw.loadJsonData('Module:CoralReef/data.json')
 local T = require('Module:GameTable')
-local PerLevel = require('Module:PerLevel')
 
-local p = {}
+local layout = {}
+
+layout.fish = {
+    caption = 'Fish',
+    columns = {
+        { kind = 'picture', head = ' Fish ', id = 'image', field = 'image_file', size = 100 },
+        {
+            kind = 'picture',
+            head = ' Coral Unlocked ',
+            id = 'coral',
+            field = 'coral_file',
+            size = 40,
+            ['then'] = { { kind = 'plain', before = ' ', noted = { note = 'coralName' } } },
+        },
+        { kind = 'area', head = ' Location ', id = 'place', field = 'place' },
+        { kind = 'amount', head = ' POW Required', id = 'pow', field = 'pow' },
+    },
+}
+
+layout.kid = {
+    caption = 'Coral Kid Upgrades',
+    columns = {
+        { kind = 'plain', head = 'Upgrade #', id = 'number', field = 'number' },
+        {
+            kind = 'text',
+            head = 'Effect',
+            id = 'effect',
+            field = 'effect_text',
+            fill = {
+                ['{'] = { kind = 'perLevel', field = 'curve' },
+                ['}'] = { kind = 'perLevel', field = 'curve', form = 'multi' },
+            },
+            under = { { kind = 'plain', noted = { note = 'after' } } },
+        },
+        {
+            kind = 'choose',
+            head = 'Unlocked at',
+            id = 'unlock',
+            by = { field = 'unlock_kind' },
+            kinds = {
+                cost = { kind = 'amount', field = 'unlock_cost', after = { field = 'unlock_after' } },
+                level = { kind = 'amount', field = 'unlock_level', before = 'Total Divinity level ' },
+            },
+        },
+        {
+            kind = 'costs',
+            head = 'Upgrade cost',
+            id = 'cost',
+            formula = { field = 'cost_formula' },
+            today = {
+                kind = 'amount',
+                field = 'cost',
+                before = "'''Base: '''",
+                ['then'] = {
+                    {
+                        kind = 'number',
+                        field = 'cost_growth',
+                        before = "<br>'''Increment: ''' ",
+                        after = 'x',
+                        format = '%.10g',
+                    },
+                },
+            },
+        },
+    },
+}
+
+layout.dancing = {
+    caption = 'Upgrades',
+    columns = {
+        {
+            kind = 'template',
+            head = 'Coral Type',
+            id = 'coral',
+            field = 'currency',
+            empty = '',
+            template = 'Icons',
+            args = { '{currency}' },
+            named = { text = '{currency}' },
+        },
+        { kind = 'amount', head = 'Cost', id = 'cost', field = 'cost' },
+        {
+            kind = 'plain',
+            head = 'Bonus',
+            id = 'bonus',
+            field = 'first_line',
+            under = {
+                {
+                    kind = 'text',
+                    field = 'text',
+                    after = { field = 'bonus_after' },
+                    fill = {
+                        ['{'] = { kind = 'perLevel', field = 'curve' },
+                        ['}'] = { kind = 'perLevel', field = 'curve', form = 'multi' },
+                    },
+                    screen = 'Coral Reef Dancing',
+                },
+            },
+        },
+    },
+}
+
+local p = T.subject('CoralReef', layout)
+
+-- The module's own functions, drawing no table of the data page.
+local data = mw.loadJsonData('Module:CoralReef/data.json')
+local PerLevel = require('Module:PerLevel')
 local notes
 
 local function reader()

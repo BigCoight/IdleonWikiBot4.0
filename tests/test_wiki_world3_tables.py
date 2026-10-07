@@ -146,7 +146,7 @@ def test_a_new_tiny_cog_halves_its_chance_each_tier(extracted: Callable[[str], V
     tiny = _construction(extracted("1.22"))["tinyCogs"]
     tiers = expanded(tiny)
     # Nine climbs of one in two from T1, stopping at the first miss; T10 keeps what climbs all nine.
-    assert len(tiny["columns"][2]["heads"]) == 3
+    assert len(tiny["values"]["k_heads"]) == 3
     assert [one["chance"] for one in tiers] == [0.5**t for t in range(1, 10)] + [0.5**9]
     assert [one["tier"] for one in tiers] == list(range(1, 11))
 
@@ -167,7 +167,7 @@ def test_boost_cogs_and_the_refinery(extracted: Callable[[str], Version]) -> Non
     tables = _construction(extracted("1.22"))
     areas = expanded(tables["boostCogs"])
     # Each tier headed by its chance of a boost; a cell, an area's chance given one.
-    assert tables["boostCogs"]["columns"][1]["heads"] == ["Nooby (10%)", "Decent (25%)", "Superb (10%)", "Ultimate (10%)"]
+    assert tables["boostCogs"]["values"]["t_heads"] == ["Nooby (10%)", "Decent (25%)", "Superb (10%)", "Ultimate (10%)"]
     decent = {one["type"].split(" (")[0]: one["tiers"][1]["pct"] for one in areas}
     assert (decent["Adjay"], decent["Diggle"]) == (40, 40)
     stats = {one["label"]: {tier["tier"]: tier["pct"] for tier in one["chances"]} for one in expanded(tables["boostBonuses"])}
@@ -183,7 +183,7 @@ def test_boost_cogs_and_the_refinery(extracted: Callable[[str], Version]) -> Non
 def test_each_tiny_cog_kind_multiplies_by_tier(extracted: Callable[[str], Version]) -> None:
     tiny = _construction(extracted("1.22"))["tinyCogs"]
     tiers = expanded(tiny)
-    assert tiny["columns"][2]["heads"] == ["Total Flaggy Rate", "Total Build Rate", "Total Construction XP"]
+    assert tiny["values"]["k_heads"] == ["Total Flaggy Rate", "Total Build Rate", "Total Construction XP"]
     # SmallCogBonus: 2, 4 and 1 times (25 + 25 * tier^2) * (1 + tier / 5), shown as 1 + bonus / 100.
     assert tiers[0]["multipliers"] == ["1.5x", "2x", "1.25x"]
     assert tiers[9]["multipliers"] == ["115.8x", "230.6x", "58.4x"]

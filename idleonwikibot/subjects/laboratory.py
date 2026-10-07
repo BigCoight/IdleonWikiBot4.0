@@ -27,9 +27,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki import lab_board
-from idleonwikibot.core.wiki.columns import Field, Noted
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world4.jewel_rules import JEWEL_RULES
@@ -174,66 +172,18 @@ def both(text: str, value: float, with_node: float) -> str:
                   lambda found: f"({value:.10g}{found.group(2)}/{with_node:.10g}{found.group(2)})", said_)
 
 
-#: Where a jewel the Tesseract unlocks is explained.
-TESSERACT = "Unlocked by the [[Arcane Cultist#The Tesseract|Tesseract]] upgrade "
-
-
-def _columns(picture: str, name_head: str, effect: Any, cost_head: str) -> list[Any]:
-    """A jewel's or chip's row: its picture (the row's anchor), name, effect, cost
-    and when the spinner next sells it. A jewel the Tesseract unlocks is not sold:
-    its cost names the upgrade, and it has no date in the rotation. A spice is
-    named after the territory that forages it, the wiki's name on Data:Breeding
-    Notes; a meal the game renamed by its note on Data:Cooking Notes."""
-    return [
-        col.template("Image", "Icons", picture + "{name}", id="picture", role="image", cell=Field("anchor")),
-        col.plain(name_head, "name", bold=True),
-        effect,
-        col.choose(cost_head, by=Field("cost_kind"), id="cost", kinds={
-            "unlocked": col.plain(field="unlocked_by", before=TESSERACT),
-            "cost": col.item(field="item", quantity=col.amount(field="item_amount"), then=[
-                col.amount(field="meal_amount", before="<br>", after="x ", then=[
-                    col.template(None, "Icons", "{meal}", "32", "Cooking#Meals", text="{meal}",
-                                 noted=Noted("name", table="meals", key="meal", page="Data:Cooking Notes"))]),
-                col.amount(field="spice_amount", before="<br>", after="x ", then=[
-                    col.plain(field="spice_default", noted=Noted(
-                        "territory", table="territories", key="spice_territory", page="Data:Breeding Notes",
-                        format="{{Spice|{}}}"))]),
-            ]),
-        }),
-        col.choose("Next Available", by=Field("cost_kind"), id="next", kinds={
-            "unlocked": col.plain(field="no_date"),
-            "cost": col.template(None, "#invoke:Lab Rotation", "when", "{name}", id="rotation"),
-        }),
-    ]
-
-
 class Laboratory(Subject):
     """The Laboratory's mainframe nodes, jewels and chips; the board stays drawn by ``Module:Laboratory``."""
 
     # Other pages link to a node by its anchor (Laboratory#Animal_Farm). A note's
     # after= is a line under the game's text.
-    nodes = Table(
-        "node_rows", key="name", caption="Nodes", collapsible=True,
-        columns=[
-            col.picture("Image ", file="{name} Lab Bonus.png", id="image", cell=Field("anchor")),
-            col.plain("Name", "name", bold=True),
-            col.text(" Effect", "text", id="effect", without_totals=True, under=[col.plain(noted=Noted("after"))]),
-        ],
-    )
+    nodes = Table("node_rows", key="name", files={"image_file": "{name} Lab Bonus.png"})
     jewels = Table(
-        "jewel_rows", key="name", caption="Jewel Table", collapsible=True,
-        columns=_columns("Console Jewel ", "style='width: 20%;' |Name",
-                         col.text(lambda rows: f"Effect (Base/{rows[0]['node_for_jewels']} Node)" if rows else "",
-                                  "effect_text", id="effect"),
-                         "style='width: 23%;' |Jewel Spinner Cost"),
+        "jewel_rows",
+        key="name",
+        values={"effect_head": lambda rows: f"Effect (Base/{rows[0]['node_for_jewels']} Node)" if rows else ""},
     )
-    chips = Table(
-        "chip_rows", key="name", caption="Chip Table", collapsible=True,
-        columns=_columns("Lab - ", "style='width: 17%;' | Name",
-                         col.text("Effect", "text", id="effect", fill=col.base("value"),
-                                  under=[col.plain(noted=Noted("after"))]),
-                         "style='width: 23%;' |Repository Cost"),
-    )
+    chips = Table("chip_rows", key="name")
 
     def node_rows(self) -> list[dict[str, Any]]:
         # The wiki writes an id's spaces as underscores (Laboratory#Animal_Farm).

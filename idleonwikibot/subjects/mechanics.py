@@ -20,7 +20,6 @@ import math
 import re
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.misc.character_slot_repo import CharacterSlotRepo
@@ -53,35 +52,17 @@ def _payload(source: Source) -> dict[str, Any]:
 class Mechanics(Subject):
     """Drops a kill by drop rate, giant spawn chances, the library's VIP talents and the character slots."""
 
-    drops = Table(
-        "drop_rows", key="drop_rate", caption="Drops a Kill by Drop Rate", notes=False,
-        columns=[
-            col.plain("Drop Rate", "rate"),
-            col.amount("A 50% Drop", "half"),
-            col.amount("A 100% Drop", "whole"),
-        ],
-    )
-    giants = Table(
-        "giant_rows", key="spawned", caption="Spawn Chance", range="spawned", collapsible=True,
-        style="min-width:400px;", notes=False,
-        columns=[col.number("Spawn Count", "spawned", id="count", format="%d"), col.chance("Spawn Chance", "chance")],
-    )
-    library = Table(
-        "library_rows", key="talent", caption="VIP Bookshelf", notes=False,
-        columns=[
-            col.template("Talent", "TalentIcon", "{talent}", "Special Talents", "y", id="talent"),
-            col.amount("VIP Membership % Required", "membership", after="%", align="center"),
-        ],
-    )
+    drops = Table("drop_rows", key="drop_rate", notes=False)
+    giants = Table("giant_rows", key="spawned", range="spawned", notes=False)
+    library = Table("library_rows", key="talent", notes=False)
     # Character slots (from 1): the family level each opens at, and the average
     # character level that is, rounded up. A slot the game does not open is N/A.
     slots = Table(
-        "slot_rows", key="key", caption="Character Slot Unlocks", form="table", style="text-align: center;", notes=False,
-        columns=[
-            col.plain("Character", "what", bold=True),
-            col.spread("levels", heads=lambda rows: [str(at) for at in range(1, len(rows[0]["levels"]) + 1)] if rows
-                       else [], id="s", each=col.amount(field="value", empty="N/A")),
-        ],
+        "slot_rows",
+        key="key",
+        notes=False,
+        values={"s_heads": lambda rows: [str(at) for at in range(1, len(rows[0]["levels"]) + 1)] if rows
+                       else []},
     )
 
     def call_for(self, function: str, args: str, page: str | None = None) -> tuple[str, str]:

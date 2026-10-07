@@ -19,10 +19,9 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.cost_formula import level_plus, total
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Highlight, Subject, Table
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.misc.tiered_upgrade import VaultUpgrade
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
@@ -53,14 +52,6 @@ def total_cost(one: VaultUpgrade) -> float | None:
     return total(formula, 0, int(one.max_level)) if formula else None
 
 
-#: A row's highlight: the Vault Mastery that boosts it, by that Mastery's
-#: position, as the Mastery's own text names its colour.
-HIGHLIGHT = {
-    32: " style='background-color: rgba(76, 222, 255, 0.25)'",
-    61: " style='background-color: rgba(120, 222, 115, 0.25)'",
-    89: " style='background-color: rgba(222, 125, 115, 0.25)'",
-}
-
 #: Mining Payday's running total, the bonus times the power of ten of ores mined, as the table says it.
 PAYDAY_TOTAL = ("(Total:+^%)", "(+^% per POW 10 ores mined)")
 
@@ -86,51 +77,11 @@ def _extras(one: VaultUpgrade) -> str | None:
     return ", ".join(parts) or None
 
 
-def _fill() -> dict[str, Any]:
-    """The marks of an upgrade's text: { and ^ the bonus, } it as a multiplier, $
-    Major Discount's cut (costs divided by 1 + the bonus / 100)."""
-    return {
-        "{": col.per_level(field="per_level"),
-        "^": col.per_level(field="per_level"),
-        "}": col.per_level(field="per_level", scale=0.01, before="(1 + ", after=")"),
-        "$": col.per_level(field="per_level", before="100 × (1 − 1 ÷ (1 + ", after=" ÷ 100))"),
-    }
-
-
 class UpgradeVault(Subject):
     """The Upgrade Vault's upgrades, and Glimbo's trades that raise them."""
 
-    upgrades = Table(
-        "upgrade_rows", key="name", caption="Upgrade Vault Bonuses", max_level="max_level",
-        highlight=Highlight("mastery", HIGHLIGHT),
-        columns=[
-            col.picture("Upgrade", file="Upgrade_Vault_{shown}.png", id="upgrade", name="shown", sep="<br><h6>"),
-            col.text("Bonus", "text", id="bonus", fill=_fill(),
-                     then=[col.text(field="second", fill=_fill(), before=" ")],
-                     under=[col.plain(field="extras", small=True),
-                            col.amount(field="max_level", before="'''Max Level:''' ")]),
-            # Typed a level, the cost shows as the game prices it there: the
-            # formula, in coins, before the player's discounts.
-            col.costs("Cost", id="cost", formula="cost_formula", max="max_level", format="coins",
-                      note="Before discounts.", today=col.coins(
-                          field="base_cost", format="%.10g", before="'''Base Cost:''' ", then=[
-                              col.number(field="cost_scaling", format="%.10g", before="<br>'''Increment:''' ",
-                                         after="x"),
-                              col.coins(field="total_cost", format="%.0f", before="<br>'''Total Cost:''' "),
-                          ])),
-            col.amount("Upgrades Required", "requires", empty="Initially"),
-            col.note("Notes"),
-        ],
-    )
-    glimbo = Table(
-        "glimbo_rows", key="item", caption="Glimbo's Swap Meet",
-        columns=[
-            col.template("Material Required", "Icons", "{item}", id="material", text="{item}"),
-            col.template("Vault Upgrade", "Icons", "Upgrade Vault {vault}", id="vault", field="vault", empty="",
-                         text="{vault}"),
-            col.plain("Glimbo BOGO Offer", "bogo", cell='style="text-align:center"'),
-        ],
-    )
+    upgrades = Table("upgrade_rows", key="name", files={"upgrade_file": "Upgrade_Vault_{shown}.png"})
+    glimbo = Table("glimbo_rows", key="item")
 
     def upgrade_rows(self) -> list[dict[str, Any]]:
         out = []

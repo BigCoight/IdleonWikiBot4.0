@@ -21,11 +21,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.cost_formula import check
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import AtLevel, Subject, Table
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.misc.arcane_crystal_step_facts import ArcaneCrystalStepFacts
 from idleonwikibot.repos.misc.family_bonus_breakpoint_repo import (
     FamilyBonusBreakpointRepo,
@@ -104,43 +102,11 @@ def _plain(value: float) -> str:
 class Classes(Subject):
     """The family bonuses, their breakpoints, the Arcane Cultist's crystal and the master class tasks."""
 
-    family = Table(
-        "family_rows", key="class", caption="Family Bonuses", collapsible=True, style="margin:0; min-width:65%;",
-        columns=[
-            col.template("Class", "ClassIcon", "{class}", id="class", size=38),
-            # The bonus counts the class level past the one it counts from.
-            col.text("Family Bonus", "text", id="bonus", screen="Classes Family", fill={
-                "{": col.choose(by=Field("curve_kind"), kinds={
-                    "curve": col.per_level(field="curve", bold=True),
-                    "text": col.plain(field="curve_text", bold=True),
-                }),
-            }),
-            col.number("Counts From Lv", "from", format="%d"),
-        ],
-    )
-    breakpoints = Table(
-        "breakpoint_rows", key="points", caption="Breakpoints", filters=["class"], per_row=2, collapsible=True,
-        columns=[col.number("Points", "points", format="%d"), col.amount("Level", "level")],
-    )
+    family = Table("family_rows", key="class")
+    breakpoints = Table("breakpoint_rows", key="points", filters=["class"])
     # Any kill count, past the listed steps too, from the formula.
-    arcaneCrystal = Table(
-        "crystal_rows", key="kills", caption="Required Kills To Level Up Bonus", collapsible=True,
-        at_level=AtLevel("arcaneCrystal", "Kills", (("Bonus", ARCANE_CRYSTAL_FORMULA),), least=0),
-        columns=[
-            col.number("Bonus", "multiplier", id="bonus", format="%.3fx"),
-            col.amount("Kills Diff.", "diff"),
-            col.amount("Total Kills", "kills", id="total"),
-        ],
-    )
-    masters = Table(
-        "master_rows", key="master", caption="All Tasks",
-        columns=[
-            col.picture("Class", file="{master}.png", id="class", size=32, name="master", name_link=True),
-            col.text("The Inner Voice", "line", id="voice"),
-            col.note("Task", id="task"),
-            col.note("Notes", id="notes"),
-        ],
-    )
+    arcaneCrystal = Table("crystal_rows", key="kills", values={"bonus": ARCANE_CRYSTAL_FORMULA})
+    masters = Table("master_rows", key="master", files={"class_file": "{master}.png"})
 
     def family_rows(self) -> list[dict[str, Any]]:
         out = []

@@ -19,8 +19,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.cost_formula import check, number, total
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -48,21 +46,7 @@ def _upgrades(source: Source) -> list[dict[str, Any]]:
 class SaltLick(Subject):
     """The Salt Lick's upgrades, in the game's order."""
 
-    upgrades = Table(
-        "upgrade_rows", key="position", caption="Salt Lick Upgrades", max_level="max_level", classes="Building",
-        columns=[
-            col.text("Description", "text", fill={"{": col.per_level(field="per_level")}),
-            col.item("Material", "material"),
-            # Typed a level, the salt it costs: the formula; else the cost of every level.
-            col.costs("Total Cost", id="cost", formula="cost_formula", max="max_level", unit=Field("cost_unit"),
-                      today=col.amount(field="total_cost")),
-            # The bonus's unit is the game's text's: "+{%" is a percentage.
-            col.per_level("Bonus", "per_level", id="bonus", before="+", after=Field("unit"), under=[
-                col.number(field="max_bonus", format="%.10g", before="+", after=Field("max_after")),
-            ]),
-            col.amount("Max Level", "max_level", id="max"),
-        ],
-    )
+    upgrades = Table("upgrade_rows", key="position")
 
     def upgrade_rows(self) -> list[dict[str, Any]]:
         out = []

@@ -19,8 +19,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.cost_formula import level_plus
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -133,29 +131,9 @@ class Tesseract(Subject):
     """The Arcane Cultist's Tesseract upgrades."""
 
     upgrades = Table(
-        "upgrade_rows", key="name", caption="All Tesseract upgrades", max_level="max_level",
-        columns=[
-            col.picture("Image", file="ArcaneUpg{index}.png", id="image"),
-            col.plain("Name", "name"),
-            # } is the bonus as a multiplier; $ the screen fills from a rule of its own.
-            col.text("Bonus", "text", id="bonus", without_totals=True, fill={
-                "{": col.per_level(field="per_level"),
-                "}": col.per_level(field="per_level", scale=0.01, before="(1 + ", after=")"),
-                "$": col.choose(by=Field("dollar"), kinds={
-                    "amount": col.amount(field="prisma_base", after=Field("dollar_after")),
-                    "per": col.per_level(field="per_level", before=Field("dollar_before"),
-                                         after=Field("dollar_after")),
-                    "hundredths": col.per_level(field="per_level", scale=0.01, before=Field("dollar_before"),
-                                                after=Field("dollar_after")),
-                }),
-            }),
-            # Typed a level, the tachyons it costs: the formula, before discounts.
-            col.costs("Tachyon Type", id="tachyon", formula="cost_formula", max="max_level",
-                      unit=Field("cost_unit"), note="Before discounts.",
-                      today=col.picture(file="{cost_name}.png", id="tachyon_image", size=32, name="cost_name")),
-            col.amount("Upg To Unlock", "requires"),
-            col.amount("Max level", "max_level", id="max", empty=""),
-        ],
+        "upgrade_rows",
+        key="name",
+        files={"image_file": "ArcaneUpg{index}.png", "tachyon_image_file": "{cost_name}.png"},
     )
 
     def upgrade_rows(self) -> list[dict[str, Any]]:

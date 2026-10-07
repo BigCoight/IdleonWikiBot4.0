@@ -129,10 +129,10 @@ def test_glorification_is_priced_as_a_purchase_takes_it(extracted: Callable[[str
 
 def test_flairs_and_outposts_are_named_for_the_reader(extracted: Callable[[str], Version]) -> None:
     tables = _tables(extracted("1.22"))
-    assert tables["flairs"]["columns"][2]["heads"] == ["Tier 1 (7x)", "Tier 2 (15x)", "Tier 3 (25x)"]
+    assert tables["flairs"]["values"]["tier_heads"] == ["Tier 1 (7x)", "Tier 2 (15x)", "Tier 3 (25x)"]
     first = expanded(tables["flairs"])[0]
     assert (first["statue"], first["marble"], first["costs"]) == (
-        "Power Statue", "Leafy Marble", [10, 50, 250])
+        "Power Statue", "Leafy Marble", [{"cost": 10}, {"cost": 50}, {"cost": 250}])
     outpost = expanded(tables["outposts"])[0]
     assert (outpost["map"], outpost["world"]) == ("Spore Meadows", "Blunder Hills")
     assert outpost["kills"] == pytest.approx(156.394, abs=1e-3)

@@ -32,9 +32,8 @@ from collections import defaultdict
 from typing import Any
 
 from idleonwikibot.core.logic.run_rule import run_rule
-from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Board, Notes, Subject, Table
+from idleonwikibot.core.wiki.subject import Notes, Subject, Table
 from idleonwikibot.models.misc.roll_outcome import RollOutcome
 from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.misc.card_pack_facts import CardPackFacts
@@ -261,12 +260,6 @@ def _listed(items: list[str]) -> str:
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1] if items else ""
 
 
-#: The heading of a pull's amounts: what a pull gives, and the shares (filled
-#: from the drawn rows).
-GIVEN_HEAD = ("{{Tooltip|A pull gives one of these amounts of the card, as often as the shares say. The larger "
-              "amounts are whole star tiers.|Cards given ({shares})|symbol=?|nocolor=y}}")
-
-
 class CardPack(Subject):
     """Each card pack's odds per card, each card set's share and each boss card's."""
 
@@ -274,36 +267,23 @@ class CardPack(Subject):
     # card it can give a new account, its chance and the amounts a pull gives.
     # A note is named by the pack and its roll's first pass (CardPack3:3).
     odds = Table(
-        "odds_rows", key="card", caption="Card Odds", collapsed=True, filters=("pack", "roll"),
+        "odds_rows",
+        key="card",
+        filters=("pack", "roll"),
         notes=Notes(page="Data:Card Pack Notes", keys=("note_list", "card")),
-        footer="Rates for a new account; they change with {depends}.", footer_form="small",
-        columns=[
-            col.item("Card", "card"),
-            col.chance("Rate", "chance", id="rate"),
-            col.list_of(GIVEN_HEAD, "given", col.amount(field="cards", empty="&mdash;"), id="given", sep=" / "),
-            col.note("Notes"),
-        ],
     )
     # Each card set's share of each pack's first pulls; an article's packs=
     # chooses the packs and their order.
     sets = Table(
-        "set_rows", key="set",
-        columns=[
-            col.picture("Img", file="{set} Cardset.png", params="alt=|frameless", link=False, id="image"),
-            col.plain("Card Set", "set_name", id="set"),
-            col.spread("shares", heads=lambda _rows: [], id="pack", each=col.chance(field="chance")),
-        ],
+        "set_rows",
+        key="set",
+        files={"image_file": "{set} Cardset.png"},
+        values={"pack_heads": "set_heads"},
     )
     # Each boss card's share of each pack's boss pulls (its last roll where the
     # last card is a roll of its own, else its first); a pack's heading gives
     # how often a pull is a boss card at all.
-    bosses = Table(
-        "boss_rows", key="card",
-        columns=[
-            col.item("Card", "card"),
-            col.spread("shares", heads=lambda _rows: [], id="pack", each=col.chance(field="chance")),
-        ],
-    )
+    bosses = Table("boss_rows", key="card", values={"pack_heads": "boss_heads"})
 
     def _packs(self) -> list[dict[str, Any]]:
         return list(_payload(self.source)["packs"])
@@ -365,16 +345,14 @@ class CardPack(Subject):
             shares.append(found)
         return [{"card": name, "shares": [{"chance": found.get(name)} for found in shares]} for name in order]
 
-    def declare(self, name: str, table: Table | Board) -> dict[str, Any]:
-        out = super().declare(name, table)
-        packs = self._packs()
-        if name == "sets":
-            out["columns"][2]["heads"] = [one["name"] for one in packs]
-        elif name == "bosses":
-            heads = []
-            for pack in packs:
-                bosses = sum(card["chance"] for card in pack["rolls"][0]["cards"] if card["set"] == BOSS_SET)
-                heads.append(pack["name"] + (f"<br><small>a boss card: {chance_text(bosses)}</small>"
-                                             if bosses > 0 else ""))
-            out["columns"][1]["heads"] = heads
-        return out
+    def set_heads(self, _rows: object) -> list[str]:
+        """A set's columns: one per pack, by its name."""
+        return [one["name"] for one in self._packs()]
+
+    def boss_heads(self, _rows: object) -> list[str]:
+        """A boss card's columns: one per pack, with the chance it gives a boss card."""
+        heads = []
+        for pack in self._packs():
+            bosses = sum(card["chance"] for card in pack["rolls"][0]["cards"] if card["set"] == BOSS_SET)
+            heads.append(pack["name"] + (f"<br><small>a boss card: {chance_text(bosses)}</small>" if bosses > 0 else ""))
+        return heads

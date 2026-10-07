@@ -13,8 +13,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Noted
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
@@ -40,16 +38,7 @@ class RandomEvents(Subject):
 
     # An event's name is the wiki's (a note's event=): its picture is named after
     # it, the boss's name where no note gives one. A note's task= fills the task.
-    events = Table(
-        "event_rows", key="event", caption="Possible Events",
-        columns=[
-            col.picture("Event", file="RE - {boss}.png", id="picture", noted=Noted("event", format="RE - {}.png"),
-                        params=Noted("event")),
-            col.list_of("Unique Rewards", "rewards", col.item(field="item", then=[
-                col.chance(field="chance", before=" (", after=")")]), id="rewards", sep=", "),
-            col.note("Task", id="task"),
-        ],
-    )
+    events = Table("event_rows", key="event", files={"picture_file": "RE - {boss}.png"})
 
     def event_rows(self) -> list[dict[str, Any]]:
         return _events(self.source)

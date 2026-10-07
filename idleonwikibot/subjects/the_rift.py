@@ -13,8 +13,6 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Noted
 from idleonwikibot.core.wiki.part import shown_name
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -61,27 +59,14 @@ def task(text: str) -> str:
 class TheRift(Subject):
     """The Rift's challenges and bonuses."""
 
-    challenges = Table(
-        "challenge_rows", key="level", caption="Rift Challenges", class_name="mw-collapsible wikitable mw-collapsed",
-        columns=[
-            col.number("Level", "level", format="%d"),
-            col.picture("colspan=2 | Enemy", file="{monster} Idle.gif", id="picture", size=40, link=False),
-            col.link(None, "monster", id="name"),
-            col.amount("Base HP", "health"),
-            col.plain("Task", "task_text", id="task"),
-        ],
-    )
+    challenges = Table("challenge_rows", key="level", files={"picture_file": "{monster} Idle.gif"})
     # A bonus's link is the wiki's (a note's link=), and so is a line under its
     # description (a note's after=).
     bonuses = Table(
-        "bonus_rows", key="name", caption="List of Bonuses", class_name="mw-collapsible wikitable",
-        columns=[
-            col.number("Unlock Level", "opens_at", id="level", format="%d"),
-            # The wiki's icons are its own crops, one of them not drawn yet.
-            col.picture("Icon", file="Rift Bonus {bonus}.png", id="icon", link=False, if_exists=True),
-            col.link("Bonus", "name", id="bonus", to=Noted("link")),
-            col.text("Description", "description", empty="", under=[col.plain(noted=Noted("after"))]),
-        ],
+        "bonus_rows",
+        key="name",
+        files={"icon_file": "Rift Bonus {bonus}.png"},
+        optional_pictures=("icon_file",),
     )
 
     def challenge_rows(self) -> list[dict[str, Any]]:

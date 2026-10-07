@@ -114,9 +114,9 @@ def test_weekly_trophies_per_difficulty(extracted: Callable[[str], Version]) -> 
         "_tables"]["trophies"]
     # floor(6 + (difficulty + 1) / 3): the wiki's row, a column per difficulty.
     assert expanded(trophies)[0]["pays"] == [6, 7, 7, 7, 8]
-    assert trophies["columns"][0]["heads"] == ["1st", "2nd", "3rd", "4th", "5th"]
+    assert trophies["values"]["d_heads"] == ["1st", "2nd", "3rd", "4th", "5th"]
     # Two Equinox clouds add to every payment.
-    assert trophies["footer"].count("; ") == 1
+    assert trophies["values"]["footer"].count("; ") == 1
 
 
 def test_the_tomes_bonuses_are_its_rules(extracted: Callable[[str], Version]) -> None:

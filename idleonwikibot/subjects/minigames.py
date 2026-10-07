@@ -24,8 +24,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -94,50 +92,15 @@ def _listed(items: list[str]) -> str:
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
 
 
-def _upgrade_table(minigame: str) -> Table:
-    # The screen fills { with the upgrade's level and } with 1 + level / 100,
-    # both computed by the row's level box, with the next level's cost.
-    return Table(
-        "hoops_rows" if minigame == "Hoops" else "darts_rows", key="number",
-        columns=[
-            col.plain("Bonus", "number", id="name", before="Upgrade "),
-            col.text("Effect", "text", id="effect", fill={
-                "{": col.per_level(field="per_level"),
-                "}": col.per_level(field="per_level", form="multi"),
-            }, costs=col.costs(formula="cost_formula", unit=" points")),
-        ],
-    )
-
-
 class Minigames(Subject):
     """The Hoops and Darts minigames' upgrades, and how Darts plays."""
 
-    hoops = _upgrade_table("Hoops")
-    darts = _upgrade_table("Darts")
+    # The screen fills { with the upgrade's level and } with 1 + level / 100.
+    hoops = Table("hoops_rows", key="number")
+    darts = Table("darts_rows", key="number")
     # The rings' colours are the wiki's: a note's name= on the notes page.
-    rings = Table(
-        "ring_rows", key="ring", caption="Darts Rings", form="table", footer="streak_lines", footer_form="lines",
-        columns=[
-            col.plain("Ring", "ring_name", id="name"),
-            col.amount("Points", "points", before="+"),
-            col.plain("Stops Scoring", "stops"),
-        ],
-    )
-    wind = Table(
-        "wind_rows", key="hits", caption="Darts Wind", form="table", notes=False, intro="wind_intro",
-        columns=[
-            col.amount("Scoring Hits", "hits"),
-            col.amount("Wind Speed", "low", id="speed", then=[col.amount(field="high", before=" to ", after=" mph")]),
-            # The code's angle, with the board straight ahead at 360 and downward
-            # positive, as how far the wind blows up or down.
-            col.amount("Direction", "from_off", id="direction", empty="straight", after=Field("from_way"), then=[
-                col.choose(by=Field("to_kind"), before=" to ", kinds={
-                    "angle": col.amount(field="to_off", after=Field("to_way")),
-                    "straight": col.plain(field="to_kind"),
-                }),
-            ]),
-        ],
-    )
+    rings = Table("ring_rows", key="ring", values={"footer": "streak_lines"})
+    wind = Table("wind_rows", key="hits", notes=False, values={"intro": "wind_intro"})
 
     def _upgrades(self, minigame: str) -> list[dict[str, Any]]:
         return [

@@ -19,8 +19,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.curves import whole
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -49,50 +47,20 @@ def _chance(chance: float) -> dict[str, Any]:
     return {"kind": "chance", "text": f"{chance:.10f}".rstrip("0"), "bars": None}
 
 
-#: A chances row's cell: certain or none as written, a chance by Chancedisplay, a
-#: certain-from count in full.
-CELL = col.choose(by=Field("kind"), kinds={
-    "certain": col.plain(field="text"), "none": col.plain(field="text"),
-    "chance": col.template(None, "Chancedisplay", "{text}"),
-    "bars": col.number(field="bars", commas=True),
-})
-
-
 class Forging(Subject):
     """The forge's card drop: the tabs, the Puff Puff Go multiplier by level, and the
     chance per collection for a few stack sizes."""
 
     # One call draws the three tables: the tabs, the multipliers, the chances.
-    cards = Table(
-        "tab_rows", key="tab", caption="Card Tabs", notes=False, after_tables=("multipliers", "chances"),
-        after_sep="\n",
-        columns=[
-            col.plain("Tab", "tab"),
-            col.plain("Slots", "slots"),
-            col.item("Card", "card"),
-            col.number("Roll", "roll", commas=True, before="1 to "),
-        ],
-    )
-    multipliers = Table(
-        "multiplier_rows", key="levels", caption="Card Multipliers", notes=False,
-        columns=[
-            col.plain("Puff Puff Go level", "levels", id="level"),
-            col.template("Multiplier", "Numdisplay", "{multiplier}", id="multiplier", before="&times;"),
-        ],
-    )
+    cards = Table("tab_rows", key="tab", notes=False)
+    multipliers = Table("multiplier_rows", key="levels", notes=False)
     # A column per roll size at the lowest and highest multiplier, under two
     # heading rows; chances compared across: a table.
     chances = Table(
-        "chance_rows", key="key", caption="Card Chances", form="table", style="text-align:center", head=False,
-        notes=False, head_rows="chance_heading",
-        columns=[
-            col.choose(None, by=Field("row_kind"), id="bars", kinds={
-                "example": col.template(None, "Numdisplay", "{bars_text}"),
-                "certain": col.plain(field="bars_text", bold=True),
-            }),
-            col.spread("cells", heads=lambda rows: [str(at) for at in range(len(rows[0]["cells"]))] if rows else [],
-                       id="r", each=CELL),
-        ],
+        "chance_rows",
+        key="key",
+        notes=False,
+        values={"r_heads": lambda rows: [str(at) for at in range(len(rows[0]["cells"]))] if rows else [], "head_rows": "chance_heading"},
     )
 
     def _rule(self) -> dict[str, Any] | None:

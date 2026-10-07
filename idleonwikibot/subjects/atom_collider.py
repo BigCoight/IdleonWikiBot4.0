@@ -23,11 +23,9 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Noted
 from idleonwikibot.core.wiki.cost_formula import floored_below, number, total
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Group, Subject, Table
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.world3.atom_rules import AtomRuleSource
 from idleonwikibot.repos.misc.compass_upgrade_repo import CompassUpgradeRepo
 from idleonwikibot.repos.world3.atom_collider_repo import AtomColliderRepo
@@ -110,20 +108,10 @@ class AtomCollider(Subject):
     # names what opens each. A note's file= names an atom's picture, its after=
     # a line under the effect.
     atoms = Table(
-        "atom_rows", key="name", caption="Atoms", max_level="max_level", classes="Building",
-        group=Group("opened", title="{opens_heading}", style="text-align:center"),
-        columns=[
-            col.picture("Atom Image", file="{name}.png", id="image", noted=Noted("file")),
-            col.plain("Name", "name"),
-            # { is the bonus per level and ~ the atom's level, 1 a level.
-            col.text("Effect", "text", id="effect", fill={
-                "{": col.per_level(field="per_level"), "~": col.per_level(field="one_per_level"),
-            }, under=[col.plain(noted=Noted("after"))]),
-            # Typed a level, the atoms it costs: the formula, before reductions.
-            col.costs(lambda rows: f"style='width: 230px;'|Atoms to Lvl {rows[0]['max_level']}" if rows else "",
-                      id="cost", formula="cost_formula", max="max_level", unit="x Atoms", note="Before reductions.",
-                      today=col.amount(field="total_cost", before="{{Icons|Atoms}} ")),
-        ],
+        "atom_rows",
+        key="name",
+        files={"image_file": "{name}.png"},
+        values={"cost_head": lambda rows: f"style='width: 230px;'|Atoms to Lvl {rows[0]['max_level']}" if rows else ""},
     )
 
     def atom_rows(self) -> list[dict[str, Any]]:

@@ -1,5 +1,85 @@
--- Divinity's tables are declared on Module:Divinity/data.json, which IdleonWikiBot
--- writes from the game's own files, and drawn by Module:GameTable: an article calls
--- #invoke:GameTable|table|Divinity|<table>, the tables being styles, offerings, links, blessings.
--- This module draws nothing; its tables are the data page's.
-return {}
+-- Module:Divinity: lays out the tables of Module:Divinity/data.json.
+--
+-- IdleonWikiBot writes the data page from the game's own files: the rows, and
+-- nothing about how they look. This module is the wiki's: it says how each
+-- table looks, and IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how
+-- to change a table, with worked examples; Module:GameTable/doc lists every
+-- option.
+--
+-- An article draws a table with {{#invoke:Divinity|<table>}}. The tables: styles, offerings, links, blessings.
+
+local T = require('Module:GameTable')
+
+local layout = {}
+
+layout.styles = {
+    caption = 'Styles',
+    columns = {
+        { kind = 'picture', head = 'Style', id = 'style', field = 'style_file', size = 57 },
+        { kind = 'amount', head = 'Level Requirement', id = 'level', field = 'level_required' },
+        { kind = 'text', head = 'Description', id = 'text', field = 'description' },
+    },
+}
+
+layout.offerings = {
+    caption = 'Sacrifice Costs',
+    collapsible = true,
+    columns = {
+        { kind = 'number', head = 'Divines Pleased Before', id = 'pleased', field = 'divines_pleased' },
+        {
+            kind = 'spread',
+            id = 'c',
+            field = 'costs',
+            each = { kind = 'amount' },
+            heads = { value = 'c_heads' },
+        },
+    },
+}
+
+layout.links = {
+    wide = true,
+    columns = {
+        { kind = 'picture', head = 'Name', id = 'name', field = 'name_file', link = { field = 'name' } },
+        { kind = 'text', head = 'Major Link Bonus', id = 'major', field = 'granted_major' },
+        {
+            kind = 'text',
+            head = 'Minor Link Bonus (by Divinity Level)',
+            id = 'minor',
+            field = 'granted_passive',
+            fill = { ['{'] = { kind = 'perLevel', field = 'passive_curve' } },
+            under = { { kind = 'amount', field = 'granted_passive_max', before = 'Approaches ', small = true } },
+        },
+    },
+}
+
+layout.blessings = {
+    max_level = 'blessing_max_level',
+    wide = true,
+    columns = {
+        { kind = 'picture', head = 'Name', id = 'name', field = 'name_file', link = { field = 'name' } },
+        {
+            kind = 'text',
+            head = 'Blessing (by Blessing Level)',
+            id = 'blessing',
+            field = 'blessing_bonus',
+            fill = { ['{'] = { kind = 'perLevel', field = 'blessing_curve' } },
+        },
+        {
+            kind = 'costs',
+            head = 'Blessing Cost',
+            id = 'cost',
+            formula = { field = 'cost_formula' },
+            max = { field = 'blessing_max_level' },
+            format = { field = 'cost_format' },
+            unit = { field = 'cost_unit' },
+            today = {
+                kind = 'price',
+                field = 'total_cost',
+                before = "'''Total:''' ",
+                currency = { field = 'blessing_currency' },
+            },
+        },
+    },
+}
+
+return T.subject('Divinity', layout)

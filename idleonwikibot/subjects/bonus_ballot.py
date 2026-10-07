@@ -10,7 +10,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.misc.ballot_bonus_repo import BallotBonusRepo
 
@@ -22,12 +21,10 @@ class BonusBallot(Subject):
     """The Bonus Ballot's bonuses."""
 
     bonuses = Table(
-        "offered", key="number", caption="Bonuses",
-        columns=[
-            col.picture("Image", file="Vote Bonus {number}.png", id="image"),
-            col.text("Buff", "description", id="buff", fill=col.base("bonus")),
-            col.note("Type", id="type"),
-        ],
+        "offered",
+        key="number",
+        fields=("description", "bonus"),
+        files={"image_file": "Vote Bonus {number}.png"},
     )
 
     def offered(self) -> list[Any]:

@@ -23,8 +23,6 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field, Noted
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
@@ -140,61 +138,14 @@ class Worship(Subject):
     """Worship's prayers, totems, towers, and the enemies' ranks and sizes."""
 
     # A prayer is held at level 1 or more: its box starts there.
-    prayers = Table(
-        "prayer_rows", key="name", caption="Prayers", max_level="max_level", min_level=1,
-        columns=[
-            col.template("Wave Unlocked", "Icons", "{soul}", id="wave",
-                         then=[col.number(field="wave", format="%.0f", before=" ")]),
-            col.picture("Prayer", file="{name}.png", size=30, link=Field("anchor"), id="prayer",
-                        then=[col.link(field="name", to=Field("anchor"), before=" ")]),
-            col.text("Bonus", "bonus", bold_fills=True, fill={"{": col.per_level(field="bonus_curve")}),
-            col.plain("Range", "bonus_range", id="bonusRange", empty="&mdash;"),
-            col.text("Curse", "curse", bold_fills=True, fill={"{": col.per_level(field="curse_curve")}),
-            col.plain("Range", "curse_range", id="curseRange", empty="&mdash;"),
-        ],
-    )
+    prayers = Table("prayer_rows", key="name", files={"prayer_file": "{name}.png"})
     # The game names a totem only in its picture: a note's totem= names it and its picture.
-    totems = Table(
-        "totem_rows", key="number", caption="Totems",
-        columns=[
-            col.plain("Name", "default_name", id="name", noted=Noted("totem")),
-            col.picture("Img", file=lambda _row: None, link=False, id="image", noted=Noted("totem", format="{}_Totem.gif")),
-            col.number("Skill Req", "level", format="%d", align="center"),
-            col.number("Charge Req", "charge", format="%d", align="center"),
-            col.item("Reward", "soul", align="center"),
-            col.area("Area", "area", align="center"),
-        ],
-    )
-    towers = Table(
-        "tower_rows", key="name", caption="Towers",
-        columns=[
-            col.plain(" ", "name"),
-            col.picture(" ", file="{name}.png", link=False, id="image"),
-            col.text("Description", "text"),
-            col.list_of("Base Cost", "materials", col.item(), sep="<br>"),
-            col.list_of("Traits", "traits", col.text(field="text", fill={"{": col.number(field="value", format="%.10g")}),
-                        sep="<br>"),
-        ],
-    )
+    totems = Table("totem_rows", key="number", files={"image_file": lambda _row: None})
+    towers = Table("tower_rows", key="name", files={"image_file": "{name}.png"})
     # A note's name= names a rank.
-    ranks = Table(
-        "rank_rows", key="number", caption="Enemy Rank", style="text-align: center;",
-        columns=[
-            col.plain("Ranks", "name"),
-            col.picture("Skulls", file="Status Skull{number}.png", size=45, id="skull"),
-            col.amount("Health Scaling", "health", before="x"),
-        ],
-    )
+    ranks = Table("rank_rows", key="number", files={"skull_file": "Status Skull{number}.png"})
     # A note's speed= and notes= fill those columns.
-    sizes = Table(
-        "size_rows", key="name", caption="Enemy Size", style="text-align: center; width:100%;",
-        columns=[
-            col.plain("Size", "name"),
-            col.note("Speed", id="speed"),
-            col.amount("Health", "health", before="x"),
-            col.note("Notes", id="notes"),
-        ],
-    )
+    sizes = Table("size_rows", key="name")
 
     def prayer_rows(self) -> list[dict[str, Any]]:
         return [

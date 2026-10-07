@@ -1,0 +1,17 @@
+This module lays out the tables of [[Module:Poppy/data.json]], which IdleonWikiBot writes from the game's files. The module is the wiki's: edit it to change how a table looks.
+
+* How to change a table, with worked examples: [[Help:Bot Data/Modules]]
+* Every option and helper: [[Module:GameTable/doc]]
+* Notes on single rows: [[Data:Poppy Notes]]
+
+{| class="wikitable"
+! Table !! On a page
+|-
+| upgrades || <code><nowiki>{{#invoke:Poppy|upgrades}}</nowiki></code>
+|-
+| tarUpgrades || <code><nowiki>{{#invoke:Poppy|tarUpgrades}}</nowiki></code>
+|-
+| bonuses || <code><nowiki>{{#invoke:Poppy|bonuses}}</nowiki></code>
+|-
+| megas || <code><nowiki>{{#invoke:Poppy|megas}}</nowiki></code>
+|}

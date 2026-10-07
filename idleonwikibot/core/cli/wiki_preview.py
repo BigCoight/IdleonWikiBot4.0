@@ -42,7 +42,7 @@ from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.core.wiki import data_pages, update_plan
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Subject
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.update_plan import SENDS, State
 from idleonwikibot.repos.version import Version
 
@@ -86,11 +86,18 @@ def find_subject(name: str) -> type[Subject]:
 
 
 def sandbox_text(subject: type[Subject], module: str) -> str:
-    """The sandbox page: one heading and one bare call per declared table."""
-    lines = [f"Every table [[Module:{subject.wiki_name()}/data.json]] declares, drawn by "
-             f"[[Module:{module}]].", ""]
+    """The sandbox page: one heading and one bare call per declared table.
+
+    A table laid out by the subject's own module (data only) is called on that
+    module, as an article calls it; one the data page lays out, on ``module``.
+    """
+    wiki = subject.wiki_name()
+    lines = [f"Every table [[Module:{wiki}/data.json]] declares, drawn by [[Module:{module}]] or by "
+             f"[[Module:{wiki}]].", ""]
     for name, table in subject.tables().items():
-        lines += [f"== {table.caption or name} ==", f"{{{{#invoke:{module}|table|{subject.wiki_name()}|{name}}}}}", ""]
+        call = (f"{{{{#invoke:{wiki}|{name}}}}}" if isinstance(table, Table) and not table.columns
+                else f"{{{{#invoke:{module}|table|{wiki}|{name}}}}}")
+        lines += [f"== {table.caption or name} ==", call, ""]
     return "\n".join(lines)
 
 

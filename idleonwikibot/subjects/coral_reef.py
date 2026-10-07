@@ -26,8 +26,6 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field, Noted
 from idleonwikibot.core.wiki.cost_formula import geometric
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.source import Source
@@ -171,55 +169,15 @@ def _without_saved(text: str) -> str:
     return "@".join(kept)
 
 
-def _marks(field: str) -> dict[str, Any]:
-    """The marks a curve fills: `{` its value, `}` one plus it in hundredths."""
-    return {"{": col.per_level(field=field), "}": col.per_level(field=field, form="multi")}
-
-
 class CoralReef(Subject):
     """The reef's fish, Coral Kid's upgrades and the Dancing Corals; the corals stay drawn by the module."""
 
     # A coral's name is the wiki's (the game draws corals only as pictures): a
     # note's coralName on the fish table.
-    fish = Table(
-        "fish_rows", key="index", caption="Fish",
-        columns=[
-            col.picture(" Fish ", file="{fish_picture}", id="image", size=100),
-            col.picture(" Coral Unlocked ", file="{coral_picture}", id="coral", size=40,
-                        then=[col.plain(noted=Noted("coralName"), before=" ")]),
-            col.area(" Location ", "place"),
-            col.amount(" POW Required", "pow"),
-        ],
-    )
+    fish = Table("fish_rows", key="index", files={"image_file": "{fish_picture}", "coral_file": "{coral_picture}"})
     # A note's `after` is a line under the game's text.
-    kid = Table(
-        "kid_rows", key="number", caption="Coral Kid Upgrades",
-        columns=[
-            col.plain("Upgrade #", "number"),
-            col.text("Effect", "effect_text", id="effect", fill=_marks("curve"),
-                     under=[col.plain(noted=Noted("after"))]),
-            col.choose("Unlocked at", by=Field("unlock_kind"), id="unlock", kinds={
-                "cost": col.amount(field="unlock_cost", after=Field("unlock_after")),
-                "level": col.amount(field="unlock_level", before="Total Divinity level "),
-            }),
-            # Typed a level, its costs from the formula.
-            col.costs("Upgrade cost", id="cost", formula="cost_formula", today=col.amount(
-                field="cost", before="'''Base: '''", then=[
-                    col.number(field="cost_growth", format="%.10g", before="<br>'''Increment: ''' ", after="x"),
-                ])),
-        ],
-    )
-    dancing = Table(
-        "dancing_rows", key="number", caption="Upgrades",
-        columns=[
-            col.template("Coral Type", "Icons", "{currency}", id="coral", field="currency", empty="",
-                         text="{currency}"),
-            col.amount("Cost", "cost"),
-            col.plain("Bonus", "first_line", id="bonus", under=[
-                col.text(field="text", fill=_marks("curve"), screen="Coral Reef Dancing", after=Field("bonus_after")),
-            ]),
-        ],
-    )
+    kid = Table("kid_rows", key="number")
+    dancing = Table("dancing_rows", key="number")
 
     def fish_rows(self) -> list[dict[str, Any]]:
         return _fish(self.source)

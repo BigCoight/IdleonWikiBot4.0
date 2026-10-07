@@ -1,5 +1,63 @@
--- Equinox's tables are declared on Module:Equinox/data.json, which IdleonWikiBot
--- writes from the game's own files, and drawn by Module:GameTable: an article calls
--- #invoke:GameTable|table|Equinox|<table>, the tables being upgrades, dreams, nightmares, bar.
--- This module draws nothing; its tables are the data page's.
-return {}
+-- Module:Equinox: lays out the tables of Module:Equinox/data.json.
+--
+-- IdleonWikiBot writes the data page from the game's own files: the rows, and
+-- nothing about how they look. This module is the wiki's: it says how each
+-- table looks, and IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how
+-- to change a table, with worked examples; Module:GameTable/doc lists every
+-- option.
+--
+-- An article draws a table with {{#invoke:Equinox|<table>}}. The tables: upgrades, dreams, nightmares, bar.
+
+local T = require('Module:GameTable')
+
+local layout = {}
+
+layout.upgrades = {
+    caption = 'Dream Upgrades',
+    style = 'text-align:center',
+    columns = {
+        {
+            kind = 'picture',
+            head = 'Upgrade',
+            id = 'upgrade',
+            field = 'upgrade_file',
+            name = 'name',
+            sep = '<br>',
+        },
+        {
+            kind = 'text',
+            head = 'Description',
+            id = 'description',
+            field = 'upgrade',
+            without_totals = true,
+            fill = { ['{'] = '+', ['}'] = { kind = 'perLevel', field = 'added_per_level' } },
+        },
+        { kind = 'note', head = 'Unlocks', id = 'unlocks' },
+    },
+}
+
+layout.dreams = {
+    caption = 'Dream Clouds',
+    columns = {
+        { kind = 'number', head = '№', id = 'number', field = 'number' },
+        { kind = 'text', head = 'Dream', id = 'dream', field = 'challenge' },
+        { kind = 'text', head = 'Upgrade/Unlock', id = 'reward', field = 'reward' },
+    },
+}
+
+layout.nightmares = {
+    caption = 'Equinox Nightmares',
+    columns = {
+        { kind = 'text', head = 'Nightmare', id = 'nightmare', field = 'challenge' },
+        { kind = 'text', head = 'Upgrade/Unlock', id = 'reward', field = 'reward' },
+    },
+}
+
+layout.bar = {
+    columns = {
+        { kind = 'number', head = 'Upgrade Number', id = 'upgrade', field = 'upgrade_levels' },
+        { kind = 'amount', head = 'Requirement', id = 'fill', field = 'fill_required' },
+    },
+}
+
+return T.subject('Equinox', layout)

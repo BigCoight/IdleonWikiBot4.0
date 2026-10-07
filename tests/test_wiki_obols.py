@@ -29,4 +29,4 @@ def test_the_altar_and_the_tiers(extracted: Callable[[str], Version]) -> None:
     # Each tab's rows are published with the tab, which an article keeps one of.
     declared = json.loads(obols.Obols(source, "1.22").page().text)["_tables"]
     assert [one["tab"] for one in declared["slots"]["rows"]].count("personal") == 5
-    assert declared["reroll"]["footer"].startswith("Tier: Bronze 0, Silver 1")
+    assert declared["reroll"]["values"]["footer"].startswith("Tier: Bronze 0, Silver 1")

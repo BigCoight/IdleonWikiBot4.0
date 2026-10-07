@@ -48,7 +48,7 @@ def test_bullseye_streaks_pay_lives_points_and_the_trophy(extracted: Callable[[s
 def test_the_minigames_page_shows_the_wind_at_its_named_counts(extracted: Callable[[str], Version]) -> None:
     tables = json.loads(Minigames(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
     assert [one["hits"] for one in tables["wind"]["rows"]] == [*range(6, 61, 6), 90, 120, 180, 240, 300]
-    assert tables["wind"]["intro"].startswith("The wind changes after every 6th scoring hit.")
-    assert "new wind 60% of the time" in tables["wind"]["intro"]
+    assert tables["wind"]["values"]["intro"].startswith("The wind changes after every 6th scoring hit.")
+    assert "new wind 60% of the time" in tables["wind"]["values"]["intro"]
     assert tables["rings"]["rows"][1]["stops"] == "A miss after the 26th scoring hit"
-    assert "the {{ItemDisplay|Nine Dart Finish}} trophy" in tables["rings"]["footer"]
+    assert "the {{ItemDisplay|Nine Dart Finish}} trophy" in tables["rings"]["values"]["footer"]

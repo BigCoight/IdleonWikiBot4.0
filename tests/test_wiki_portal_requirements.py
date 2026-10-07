@@ -33,7 +33,8 @@ def test_blunder_hills_in_walking_order(extracted: Callable[[str], Version]) -> 
 def test_a_worlds_areas_are_the_pages_row_calls_monster_areas_first(extracted: Callable[[str], Version]) -> None:
     world = json.loads(portal_requirements.PortalRequirements(Source.for_version(extracted("1.22")), "1.22")
                        .page().text)["_tables"]["world"]
-    assert (world["template"], world["sections"]["field"]) == ("PortalRequirementsTable/row", "kind")
+    # Module:PortalRequirements draws a section per kind, each row a {{PortalRequirementsTable/row}}.
+    assert "kind" in world["fields"]
     kinds = [one["kind"] for one in world["rows"]]
     assert kinds.index("MINING") > max(at for at, kind in enumerate(kinds) if kind == "FIGHTING")
     # A skill's area names its skill, not a monster count; an exit to no area is NULL.

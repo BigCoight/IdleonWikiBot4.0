@@ -14,8 +14,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field, Noted
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.misc.colosseum_chest_repo import ColosseumChestRepo
@@ -57,44 +55,13 @@ def _merged(wave: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return [{"kind": "enemy", "enemy": enemy, "count": total, "total_file": None} for enemy, total in count.items()]
 
 
-def _enemy(at: int) -> Any:
-    """Enemy column ``at``: each monster as {{Enemy}}, or the text a note gives in
-    its place (``enemies|<name>|shown=``) for one the wiki has no page for; under
-    the waves, the colosseum's total."""
-    return col.list_of(f"Enemy {at}", f"e{at}", id=f"enemy{at}", each=col.choose(by=Field("kind"), kinds={
-        "enemy": col.amount(field="count", after="x ", then=[
-            col.template(None, "Enemy", "{enemy}", noted=Noted("shown", table="enemies", key="enemy"))]),
-        "total": col.amount(field="count", after="x ", then=[
-            col.picture(file=lambda entry: entry["total_file"] or "", id="total", link=False)]),
-    }))
-
-
 class Colosseum(Subject):
     """Every colosseum's waves and chests, one colosseum a call (name=)."""
 
-    waves = Table(
-        "wave_rows", key="wave", caption="{name} Colosseum Waves", filters=["name"], form="upgrade",
-        sortable=True, collapsible=True, style="width:100%;",
-        columns=[col.plain("Wave", "wave", align="center"), *(_enemy(at) for at in range(1, PER_ROW + 1))],
-    )
+    waves = Table("wave_rows", key="wave", filters=("name",))
     # By score; a tie keeps the game's kinds in order. A chest's name is the
     # wiki's: a note's name= on the chests table, its mark= after the reward.
-    thresholds = Table(
-        "chest_rows", key="chest_key", caption="Point Thresholds", filters=["name"], form="table", head=False,
-        title=False,
-        style="min-width:300px;",
-        columns=[
-            # A plain cell, as the table has always classed it, not a picture cell.
-            col.picture("Chest", file="{chest}.png", id="chest", size=50, link=False, role="plain",
-                        noted=Noted("name", table="chests", key="chest", format="{}.png")),
-            col.amount("Score", "score", bold=True),
-            col.plain("Reward", "ordinal", id="reward", then=[
-                col.link(field="chest", before=" ", noted=Noted("name", table="chests", key="chest"),
-                         to=Noted("name", table="chests", key="chest", format="#{}")),
-                col.plain(noted=Noted("mark", table="chests", key="chest")),
-            ]),
-        ],
-    )
+    thresholds = Table("chest_rows", key="chest_key", filters=("name",), files={"chest_file": "{chest}.png"})
 
     def wave_rows(self) -> list[dict[str, Any]]:
         out = []

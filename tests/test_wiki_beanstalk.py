@@ -19,7 +19,7 @@ def test_beanstalk_foods_and_stacks(extracted: Callable[[str], Version]) -> None
     assert [one["position"] for one in foods[:3]] == [1, 2, 3]
     peanut = foods[0]
     assert (peanut["effect"], peanut["range_join"]) == ("Increases Mining Efficiency by [%.", "% → ")
-    assert tables["bonuses"]["columns"][1]["heads"] == ["10K Stack", "100K Stack", "1M Stack"]
+    assert tables["bonuses"]["values"]["tier_heads"] == ["10K Stack", "100K Stack", "1M Stack"]
     # 30 * .05 * L * (1 + L / 2.14), L the game's getLOG(1 + 1e3 * 10^tier).
     log = math.log(10001) / 2.30259
     assert math.isclose(bonuses[0]["bonuses"][0], 30 * 0.05 * log * (1 + log / 2.14), rel_tol=1e-12)

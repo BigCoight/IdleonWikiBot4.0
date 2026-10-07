@@ -17,9 +17,6 @@ from __future__ import annotations
 import math
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field
-from idleonwikibot.core.wiki.part import Part
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.item.item_repo import ItemRepo
@@ -84,32 +81,15 @@ def time(minutes: float) -> str:
     return f"{round2(minutes)} Minutes"
 
 
-def _columns(added: bool = False) -> list[Part]:
-    """A box's card: its picture, its name, what it multiplies, whether the trap
-    adds it (``added``, on an item page), and a slider over its tiers with the
-    tier's time and multipliers, each with its rate an hour."""
-    return [
-        col.picture("Image", file="{name}.png", link=Field("name"), id="image", role="image"),
-        col.link("Box", "name"),
-        col.plain("Multiplies", "multiplies", id="kind", chip="small"),
-        *([col.plain("Trap", "added", chip="small")] if added else []),
-        col.tiers("Tiers", "tiers", id="text", role="long", slider=Field("slider"), label="tierName",
-                  picks=[["Time", "time"]],
-                  amounts=[[label, field, f"{field}Rate"] for field, label in MULTIPLIERS]),
-    ]
-
-
 class Trapping(Subject):
     """The trap box types: every one on the Trapping page, and those a trap can choose
     on its item page."""
 
     # Every box type, each under the trap that first unlocks it.
-    boxes = Table("box_rows", key="name", caption="Trap Box Efficiency", form="upgrade", notes=False,
-                  columns=_columns())
+    boxes = Table("box_rows", key="name", notes=False, files={"image_file": "{name}.png"})
     # The box types a trap can choose, 1 to its own (item=, the trap's internal
     # name), for its item page: the box it adds marked, and a line saying so.
-    trap = Table("trap_rows", key="name", caption="Trap Data", form="upgrade", notes=False, filters=("item",),
-                 footer="{trap_line}", footer_form="lines", columns=_columns(added=True))
+    trap = Table("trap_rows", key="name", filters=("item",), notes=False, files={"image_file": "{name}.png"})
 
     def _box_row(self, box: dict[str, Any]) -> dict[str, Any]:
         tiers = box["tiers"]

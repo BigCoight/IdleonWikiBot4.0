@@ -18,10 +18,8 @@ import re
 import string
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Sections, Subject, Table
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.misc.limited_specials_period import LimitedSpecialsOffer
 from idleonwikibot.repos.misc.limited_specials_history_repo import (
     LimitedSpecialsHistoryRepo,
@@ -167,18 +165,10 @@ class LimitedSpecials(Subject):
     # A section a period, newest first. Typed how many are bought, an offer's
     # cost lines give the next price and the gems spent and to go: the bot's formula.
     periods = Table(
-        "offer_rows", key="slot", caption="Limited Specials", title="name", style="text-align:center",
-        max_level="max", notes=False,
-        sections=Sections("period", heading="{heading}", intro="[[File:{banner}|center]]"),
-        columns=[
-            col.picture("Image", file=lambda row: f"{PICTURES.get(row['name'], row['picture'])}.png", size=50,
-                        link=Field("item"), id="image"),
-            col.plain("Name", "name_shown", id="name"),
-            col.plain("Description", "description"),
-            col.number("Max Purchases", "max", commas=True, empty="&infin;"),
-            col.costs("Gem Costs", formula="cost_formula", max="max", format="full", unit=" gems", id="costs",
-                      today=col.plain(field="today")),
-        ],
+        "offer_rows",
+        key="slot",
+        notes=False,
+        files={"image_file": lambda row: f"{PICTURES.get(row['name'], row['picture'])}.png"},
     )
 
     def offer_rows(self) -> list[dict[str, Any]]:

@@ -1,30 +1,81 @@
--- Draws the anvil's tab picker and recipe templates, and answers other modules'
--- questions about recipes, from the data IdleonWikiBot publishes.
+-- Module:Anvil: lays out the tables of Module:Anvil/data.json.
 --
--- The data lives at Module:Anvil/data.json and is written by the bot from the
--- game's own lists and code. Do not edit that page: the next run replaces it.
--- This module is safe to edit -- it is presentation.
+-- IdleonWikiBot writes the data page from the game's own files: the rows, and
+-- nothing about how they look. This module is the wiki's: it says how each
+-- table looks, and IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how
+-- to change a table, with worked examples; Module:GameTable/doc lists every
+-- option.
 --
--- A tab's recipes are declared on the data page and drawn by Module:GameTable
--- (#invoke:GameTable|table|Anvil|tab|tab=<n>). These stay here, being no
--- table rows:
--- p.picker      the row of tab pictures, each linking to its tab's page
--- p.itemDisplay an item's recipe for its page, through {{ForgeSlot/itemdisplay}} (item=)
--- p.forgeRows   {{ForgeSlot/row}} for each recipe whose item contains match=,
---               in tab order (the Smithing page's anvil tab recipes)
--- p.eachItem    a template once per recipe item, its name as Item= (Data:RecipeDetails)
--- and these are read by other modules (Module:SourcesQuery, Module:Usedin,
--- Module:QuestItems, Module:RecipeDetails/data):
--- p.smithed     (Lua) whether an item has an anvil recipe
--- p.recipeFrom  (Lua) an item's recipe sources as plain links, '' where none is known
--- p.usedIn      (Lua) the recipes that cost an item: { {item=, quantity=}, ... }, by item
--- p.costs       (Lua) every recipe's costs by item: { [item] = { {item=, quantity=} } }
+-- An article draws a table with {{#invoke:Anvil|<table>}}. The tables: tab.
 
-local data = mw.loadJsonData('Module:Anvil/data.json')
 local T = require('Module:GameTable')
 
-local p = {}
+local layout = {}
 
+layout.tab = {
+    caption = '[[File:{tier} Tier.png|300px]]',
+    form = 'upgrade',
+    class_name = 'wikitable sortable mw-collapsible',
+    columns = {
+        { kind = 'item', head = 'Item', id = 'item', field = 'item', role = 'plain' },
+        { kind = 'number', head = '#', id = 'craft', field = 'craft', align = 'center', format = '%d' },
+        { kind = 'amount', head = 'Exp', id = 'exp', field = 'exp' },
+        {
+            kind = 'number',
+            head = '[[File:Smithing.png|25px|link=Smithing]]LV',
+            id = 'level',
+            field = 'level',
+            align = 'center',
+            format = '%d',
+        },
+        {
+            kind = 'list',
+            head = 'Recipe',
+            id = 'recipe',
+            field = 'costs',
+            role = 'long',
+            each = {
+                kind = 'amount',
+                field = 'quantity',
+                after = 'x ',
+                ['then'] = {
+                    {
+                        kind = 'template',
+                        id = 'itemdisplay',
+                        template = 'ItemDisplay',
+                        args = { '{item}' },
+                        named = {},
+                    },
+                },
+            },
+            sep = '<br>',
+        },
+        {
+            kind = 'list',
+            head = 'Recipe From',
+            id = 'from',
+            field = 'monsters',
+            before = 'Dropped by ',
+            role = 'long',
+            each = { kind = 'link', field = 'name', if_exists = true },
+            sep = ', ',
+            ['then'] = {
+                {
+                    kind = 'list',
+                    field = 'others',
+                    before = { field = 'others_before' },
+                    each = { kind = 'plain' },
+                    sep = '; ',
+                },
+            },
+        },
+    },
+}
+
+local p = T.subject('Anvil', layout)
+
+-- The module's own functions, drawing no table of the data page.
+local data = mw.loadJsonData('Module:Anvil/data.json')
 -- The Tasks page of each world, by the game's world number from 0.
 local WORLDS = { [0] = 'Blunder Hills', 'Yum Yum Desert', 'Frostbite Tundra', 'Hyperion Nebula',
     "Smolderin' Plateau", 'Spirited Valley', 'Shimmerfin Deep' }

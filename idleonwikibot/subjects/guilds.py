@@ -24,8 +24,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.curves import curve, scaling_curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -135,47 +133,12 @@ class Guilds(Subject):
     # Every guild bonus in the game's order. The effect is the text the screen
     # shows, its second line joined where it cuts the first; { is the bonus, }
     # the number the screen takes it from, ] the members it allows, each by level.
-    summary = Table(
-        "bonus_rows", key="name", caption="Guild Bonuses", sortable=True, collapsible=True,
-        columns=[
-            col.picture("Icon", file="{name}.png", id="icon", size=50, align="center"),
-            col.plain("Bonus", "name", align="center"),
-            col.amount("MaxLvl", "max_level", id="max", align="center"),
-            col.text("Effect", "effect_text", id="effect", fill={
-                "{": col.per_level(field="curve"),
-                "}": col.per_level(field="inverse_curve"),
-                "]": col.per_level(field="members_curve"),
-            }),
-            col.plain("Req", "needs", empty="None", align="center",
-                      then=[col.number(field="needs_level", format="%.10g", before=", Level ")]),
-        ],
-    )
+    summary = Table("bonus_rows", key="name", files={"icon_file": "{name}.png"})
     # A kind's tasks (kind=daily or weekly): the guild points each pays, and the
     # wiki's notes and rotation.
-    tasks = Table(
-        "task_rows", key="name", filters=["kind"], style="width:75%;", sortable=True, collapsible=True,
-        columns=[
-            col.plain('style="width:10%"|Task', "name", id="task"),
-            col.amount('style="width:5%"|Objective', "objective"),
-            col.amount('style="width:5%"|GP', "gp"),
-            col.note('style="width:20%"|Notes', id="notes"),
-            col.note('style="width:5%"|Rotates', id="rotates"),
-        ],
-    )
+    tasks = Table("task_rows", key="name", filters=("kind",))
     # What a Guild Giftbox rolls, in the code's order.
-    giftbox = Table(
-        "giftbox_rows", key="position", caption="Guild Giftboxes", sortable=True, collapsible=True,
-        columns=[
-            col.plain("Item Type", "type"),
-            col.item("Name", "item"),
-            col.choose("Quantity", by=Field("quantity_kind"), id="quantity", kinds={
-                "one": col.amount(field="quantity", after="&times;"),
-                "range": col.amount(field="low", then=[col.amount(field="high", before="~", after="&times;")]),
-            }),
-            col.chance("Chance", "chance"),
-            col.note("Notes"),
-        ],
-    )
+    giftbox = Table("giftbox_rows", key="position")
 
     def bonus_rows(self) -> list[dict[str, Any]]:
         return [

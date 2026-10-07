@@ -12,7 +12,6 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.world2.island_expedition_facts import IslandExpeditionFacts
 from idleonwikibot.repos.world2.shimmer_challenge_facts import ShimmerChallengeFacts
@@ -40,22 +39,17 @@ class Islands(Subject):
     """Island Expeditions' unlock costs, and Shimmer Island's challenges."""
 
     costs = Table(
-        IslandExpeditionFacts, key="island", collapsible=True,
-        caption="Islands Unlock Cost Based On How Many Islands Been Unlocked Before",
-        columns=[
-            col.picture("Island", file="{island}.png", id="island", name="island"),
-            col.spread("costs", heads=cost_heads, each=col.amount, id="c"),
-        ],
+        IslandExpeditionFacts,
+        key="island",
+        fields=("costs",),
+        files={"island_file": "{island}.png"},
+        values={"c_heads": cost_heads},
     )
     shimmer = Table(
-        ShimmerChallengeFacts, key="challenge", collapsible=True, caption="Possible Shimmer Island Challenges",
-        columns=[
-            col.plain("Challenge", "challenge"),
-            col.amount(lambda rows: f"Required For {_first(rows, 'shimmers_at_threshold', SHIMMERS)} Shimmers",
-                       "threshold"),
-            col.amount(lambda rows: f"For Max. {_first(rows, 'most_shimmers', MOST)} Shimmers", "score_for_most",
-                       id="most"),
-        ],
+        ShimmerChallengeFacts,
+        key="challenge",
+        fields=("threshold", "score_for_most"),
+        values={"threshold_head": lambda rows: f"Required For {_first(rows, 'shimmers_at_threshold', SHIMMERS)} Shimmers", "most_head": lambda rows: f"For Max. {_first(rows, 'most_shimmers', MOST)} Shimmers"},
     )
 
     def island(self, one: Any) -> str:

@@ -18,8 +18,6 @@ import math
 import re
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.cost_formula import geometric
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.source import Source
@@ -141,41 +139,12 @@ def _listed(items: list[str]) -> str:
 class Minehead(Subject):
     """Mr Minehead's upgrades and opponents."""
 
-    upgrades = Table(
-        "upgrade_rows", key="name", caption="Upgrades", max_level="max_level",
-        columns=[
-            col.picture('colspan="2" | Name', file="Minehead Upgrade {position}.png", id="image"),
-            col.plain(None, "name"),
-            col.amount("Max Level", "max_level", id="max"),
-            # { is the bonus, } the bonus as a multiplier, $ what the screen fills:
-            # a curve of the level with its unit, or the words it picks by the
-            # level, shown as their range from level 1. A $ the screen fills from
-            # the player is left unfilled.
-            col.text("Description", "text", id="effect", fill={
-                "{": col.per_level(field="curve"),
-                "}": col.per_level(field="curve", form="multi"),
-                "$": col.choose(by=Field("dollar"), kinds={
-                    "curve": col.per_level(field="dollar_curve", after=Field("dollar_unit")),
-                    "words": col.plain(field="dollar_words"),
-                }),
-            }, costs=col.costs(formula="cost_formula", max="cost_max", note=Field("cost_note"))),
-            col.amount("Research Level Required", "research"),
-        ],
-    )
+    upgrades = Table("upgrade_rows", key="name", files={"image_file": "Minehead Upgrade {position}.png"})
     opponents = Table(
-        "opponent_rows", key="order", caption="Opponents & Bonuses", footer="lowers_line", footer_form="small",
-        columns=[
-            col.picture("Minehead", file="{opponent_file}", id="picture", size=80),
-            # { is the amount, } the amount as a multiplier, to two places as the
-            # fight screen draws it (1.10x).
-            col.text("Bonus", "bonus", role="long", fill={
-                "{": col.number(field="amount", format="%.10g"),
-                "}": col.number(field="amount", format="%.2f", scale=0.01, offset=1),
-            }),
-            col.plain("Introduction", "intro", role="long"),
-            col.amount("Hp", "hit_points", id="hp"),
-            col.amount("Depth Charges", "depth_charges", id="charges"),
-        ],
+        "opponent_rows",
+        key="order",
+        files={"picture_file": "{opponent_file}"},
+        values={"footer": "lowers_line"},
     )
 
     def upgrade_rows(self) -> list[dict[str, Any]]:

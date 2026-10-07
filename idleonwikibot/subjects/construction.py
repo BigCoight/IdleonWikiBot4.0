@@ -36,8 +36,6 @@ import math
 import re
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world3.tiny_cog_roll import TINY_COG_ROLL
@@ -160,116 +158,49 @@ def _slot(one: dict[str, Any]) -> dict[str, Any]:
     return {"kind": "open" if one.get("open") else "requirement", "requirement": one.get("requirement")}
 
 
-#: A flag slot's cell.
-SLOT = col.choose(by=Field("kind"), kinds={"open": col.plain(value=lambda one: "X", field="x_mark"),
-                                           "requirement": col.amount(field="requirement")})
-
-
-def _with_picture(**picture: Any) -> Any:
-    """A tier's cell: so much and the cog's picture, or Not Available."""
-    return col.choose(by=Field("kind"), kinds={
-        "cog": col.picture(file=lambda entry: entry.get("cog_file") or "", id="cog", **picture),
-        "none": col.plain(field="text"),
-    })
-
-
 class Construction(Subject):
     """The flag boards, the Tiny, Jewel, Basic and Boost Cogs, and the Refinery."""
 
     flags = Table(
-        "flag_rows", key="row", caption="Flags", head=False, style="text-align:center;", notes=False,
-        head_rows="flag_heading",
-        columns=[col.spread("slots", heads=lambda rows: [""] * len(rows[0]["slots"]) if rows else [], each=SLOT, id="c")],
+        "flag_rows",
+        key="row",
+        notes=False,
+        values={"c_heads": lambda rows: [""] * len(rows[0]["slots"]) if rows else [], "head_rows": "flag_heading"},
     )
     tinyFlags = Table(
-        "tiny_flag_rows", key="row", caption="Tiny Flags", head=False, style="text-align:center;", notes=False,
-        head_rows="tiny_flag_heading",
-        columns=[col.spread("slots", heads=lambda rows: [""] * len(rows[0]["slots"]) if rows else [], each=SLOT, id="c")],
+        "tiny_flag_rows",
+        key="row",
+        notes=False,
+        values={"c_heads": lambda rows: [""] * len(rows[0]["slots"]) if rows else [], "head_rows": "tiny_flag_heading"},
     )
     # Each tier: the chance a new Tiny Cog is it, and what each kind of cog gives
     # at it, as the board writes it: a multiplier, its label the board's.
     tinyCogs = Table(
-        "tiny_cog_rows", key="tier", caption="Tiny Cog Tiers", form="table", style="text-align:center;", notes=False,
-        columns=[
-            col.plain("Tier", "tier_shown", id="tier"),
-            col.chance("Chance", "chance"),
-            col.spread("multipliers", heads=lambda rows: rows[0]["kind_heads"] if rows else [], each=col.plain, id="k"),
-        ],
+        "tiny_cog_rows",
+        key="tier",
+        notes=False,
+        values={"k_heads": lambda rows: rows[0]["kind_heads"] if rows else []},
     )
-    jewelCogs = Table(
-        "jewel_rows", key="name", caption="Jewel Cogs", notes=False,
-        columns=[
-            col.picture("Type", file="{name}.png", id="type", name="name"),
-            col.chance("Chance", "chance"),
-            col.chance("Chance or Better", "chance_or_better", id="better"),
-            # A boost range, low to high percent, or a dash for a tier that rolls none.
-            col.choose("Boost Bonus", by=Field("boost_kind"), id="boost", kinds={
-                "range": col.amount(field="boost_low", then=[col.amount(field="boost_high", before="–", after="%")]),
-                "none": col.plain(field="boost_none"),
-            }),
-        ],
-    )
+    jewelCogs = Table("jewel_rows", key="name", notes=False, files={"type_file": "{name}.png"})
     # A tier rolls a body of rank 0 to its most; the broken body on every tier.
     # The first tier is given below every threshold, from level 1.
-    basicCogs = Table(
-        "basic_rows", key="code", caption="Basic Cogs", form="table", collapsible=True,
-        style="text-align: center; width:100%;",
-        columns=[
-            col.plain("Type", "type"),
-            col.spread("tiers", heads=lambda rows: rows[0]["tier_heads"] if rows else [], id="t",
-                       each=_with_picture(size=45, link=False)),
-        ],
-    )
+    basicCogs = Table("basic_rows", key="code", values={"t_heads": lambda rows: rows[0]["tier_heads"] if rows else []})
     boostCogs = Table(
-        "boost_rows", key="area", caption="Boost Cogs", form="table", collapsible=True,
-        style="text-align: center; width:100%;",
-        columns=[
-            col.plain("Type", "type"),
-            col.spread("tiers", heads=lambda rows: rows[0]["tier_heads"] if rows else [], id="t",
-                       each=col.choose(by=Field("kind"), kinds={
-                           "cog": col.amount(field="pct", after="%", then=[
-                               col.picture(file=lambda entry: entry.get("cog_file") or "", id="cog", size=45,
-                                           link=False, before=" ")]),
-                           "none": col.plain(field="text"),
-                       })),
-            col.picture("Boost Area", file="{boost_file}", id="area", link=False),
-        ],
+        "boost_rows",
+        key="area",
+        files={"area_file": "{boost_file}"},
+        values={"t_heads": lambda rows: rows[0]["tier_heads"] if rows else []},
     )
     # A stat's type cell is the wiki's description of it: a note's type=.
-    boostBonuses = Table(
-        "bonus_rows", key="label", caption="Boost Bonuses", form="table", collapsible=True,
-        columns=[
-            col.plain("Type", "label", id="type"),
-            col.list_of("Chance", "chances", col.plain(field="tier", after=": ", then=[
-                col.amount(field="pct", after="%")]), id="chance", sep="<br />"),
-            col.list_of("Strength", "ranges", col.plain(field="tier", after=": ", then=[
-                col.amount(field="low", after="-"), col.amount(field="high", after="%")]), id="strength", sep="<br />"),
-        ],
-    )
-    refineryRanks = Table(
-        "rank_rows", key="rank", caption="Refinery Salt Production", form="table", collapsible=True,
-        style="text-align:center;", notes=False,
-        columns=[
-            col.number("Rank", "rank", format="%d★"),
-            col.amount("Cost Multi.", "cost_multi", id="cost", after="x"),
-            col.amount("Power/Cycle", "per_cycle", id="cycle", after="x"),
-            col.amount("Power Cap", "cap"),
-            col.amount("Cycles to Rank", "cycles"),
-            col.amount("Efficiency", "efficiency", after="%"),
-        ],
-    )
+    boostBonuses = Table("bonus_rows", key="label")
+    refineryRanks = Table("rank_rows", key="rank", notes=False)
     salts = Table(
-        "salt_rows", key="salt", caption="Refinery", form="upgrade", sortable=True, collapsible=True,
-        style="clear:left; width:100%;", notes=False,
-        columns=[
-            col.item("Salt Tier", "salt"),
-            col.spread("costs", heads=lambda rows: [f"Resource {at}" for at in range(1, max(
-                (len(one["costs"]) for one in rows), default=0) + 1)], id="r", each=col.amount(
-                field="quantity", then=[col.picture(file=lambda entry: entry.get("item_file") or "", id="item",
-                                                    size=50, link=Field("item"), before=" ")])),
-            col.amount("Unlock Cost", "unlock", empty="", then=[
-                col.picture(file="{unlock_file}", id="unlock_salt", size=50, link=Field("unlock_salt"), before=" ")]),
-        ],
+        "salt_rows",
+        key="salt",
+        notes=False,
+        files={"unlock_salt_file": "{unlock_file}"},
+        values={"r_heads": lambda rows: [f"Resource {at}" for at in range(1, max(
+                (len(one["costs"]) for one in rows), default=0) + 1)]},
     )
 
     def flag_rows(self) -> list[dict[str, Any]]:

@@ -98,7 +98,8 @@ def test_world_7s_hand_written_tables_are_drawn_from_the_game(extracted: Callabl
     # The second Brainhead's picture is numbered: two opponents share the name.
     assert expanded(mine)[21]["picture_file"] == "minehead Brainhead 2.png"
     # Super Bit 66, the Equinox cloud 41, Jade Emporium 45: one depth charge each.
-    assert [system in mine["footer"] for system in ("(Super Bit)", "(Equinox cloud)", "(Jade Emporium)")] == [True] * 3
+    footer = mine["values"]["footer"]
+    assert [system in footer for system in ("(Super Bit)", "(Equinox cloud)", "(Jade Emporium)")] == [True] * 3
     seal = _declared(Bubba, version)["_tables"]
     assert [one["name"] for one in expanded(seal["megaflesh"])][:2] == ["GLAZED HAM", "MUTTON CHOP"]
     clams = _declared(Clamworks, version)["_tables"]["upgrades"]["rows"]

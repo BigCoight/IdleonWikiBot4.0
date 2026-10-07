@@ -24,8 +24,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field, Noted
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.weeklyboss.weekly_trophies import WEEKLY_TROPHIES
@@ -105,10 +103,6 @@ CAPTIONS = {"ATTACK": "Attack", "BUFF": "Buff", "MISC": "Misc"}
 #: The places each difficulty is headed by.
 PLACES = ("1st", "2nd", "3rd")
 
-#: The box listing which item a week's pick can be, by progress, collapsed.
-PICKS_BOX = ('<div class="mw-collapsible mw-collapsed"><small>Which type, by progress</small>'
-             '<div class="mw-collapsible-content">')
-
 
 def _place(at: int) -> str:
     return PLACES[at - 1] if at <= len(PLACES) else f"{at}th"
@@ -117,48 +111,16 @@ def _place(at: int) -> str:
 class WeeklyBattles(Subject):
     """Weekly Battles' tasks, actions, Trophies and shop items."""
 
-    tasks = Table(
-        "task_rows", key="position", caption="List Of Possible Tasks", collapsed=True,
-        columns=[
-            col.text("Task", "text", id="task"),
-            # { is the task's level, the game's req_for50.
-            col.text("Description", "requirement", id="description", fill={"{": col.amount(field="level")}),
-        ],
-    )
-    actions = Table(
-        "action_rows", key="position", caption="List Of Possible {type_caption} Actions", filters=["type"],
-        columns=[
-            # An action's amount: its base times the week's boss POW to its power.
-            col.text("Action", "text", id="action", fill={"{": col.plain(field="amount")}),
-        ],
-    )
+    tasks = Table("task_rows", key="position")
+    actions = Table("action_rows", key="position", filters=("type",))
     trophies = Table(
-        "trophy_rows", key="key", caption="Weekly Bosses", form="table", title=False, style="text-align:center",
-        notes=False, footer="cloud_line", footer_form="small",
-        columns=[col.spread("pays", heads=lambda rows: [_place(at) for at in range(1, len(rows[0]["pays"]) + 1)]
-                            if rows else [], each=col.amount, id="d")],
+        "trophy_rows",
+        key="key",
+        notes=False,
+        values={"d_heads": lambda rows: [_place(at) for at in range(1, len(rows[0]["pays"]) + 1)]
+                            if rows else [], "footer": "cloud_line"},
     )
-    items = Table(
-        "item_rows", key="name", caption="Item Rewards",
-        columns=[
-            col.choose("Item", by=Field("item_kind"), id="item", kinds={
-                "item": col.item(field="item"),
-                "name": col.plain(field="name"),
-            }),
-            col.amount("Price", "cost", id="price", after="x {{Icons|Trophie|text=Trophies}}"),
-            # A note's `also` is a line under the game's text; an item the week
-            # picks lists what it can be, by progress.
-            col.text("Description", "text", then=[
-                col.plain(noted=Noted("also"), before="<br>''", after="''"),
-                col.list_of(None, "picks", sep="<br>", before=PICKS_BOX, after="</div></div>", each=col.plain(
-                    field="when", then=[
-                        col.plain(field="map", bold=True),
-                        col.list_of(None, "icons", sep=" ", before=": ", each=col.picture(
-                            file="{item}.png", id="icon", size=24, link=Field("item"), params=Field("caption"))),
-                    ])),
-            ]),
-        ],
-    )
+    items = Table("item_rows", key="name")
 
     def task_rows(self) -> list[dict[str, Any]]:
         return _tasks(self.source)

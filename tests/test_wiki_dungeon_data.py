@@ -34,7 +34,8 @@ def test_the_page_holds_the_dungeons_rows(extracted: Callable[[str], Version]) -
 def test_a_monster_is_a_box_and_its_zero_chances_are_left_out(extracted: Callable[[str], Version]) -> None:
     tables = json.loads(Dungeon(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
     enemies = tables["enemies"]
-    assert (enemies["template"], enemies["filters"]) == ("DungeonEnemy", ["name"])
+    # An article keeps one monster's box; Module:Dungeon draws it as {{DungeonEnemy}}.
+    assert enemies["filters"] == ["name"]
     mafioso = next(one for one in enemies["rows"] if one["name"] == "Mafioso")
     assert (mafioso["hp"], mafioso["dmg"], mafioso["dcred"], mafioso["fcred"]) == ("105", "2", "0.015", "0.0018")
     sandy = next(one for one in enemies["rows"] if one["name"] == "Sandy Pot")

@@ -25,8 +25,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.cost_formula import at, floored_below, number
 from idleonwikibot.core.wiki.curves import curve
 from idleonwikibot.core.wiki.source import Source
@@ -170,60 +168,18 @@ class RoyalGuardian(Subject):
     """The Royal Guardian's statues, shop, flairs and outposts."""
 
     # A statue's } is 1 + bonus / 100, the bonus growing from level 1.
-    statues = Table(
-        "statue_rows", key="number", caption="Royal Statues", notes=False,
-        columns=[
-            col.plain("Statue", "shown_name", id="name"),
-            col.text("Bonus", "text", id="bonus", screen="Royal Statues", fill={"}": col.per_level(field="curve")}),
-            col.item("Restore Item", "restore_item", id="restore", quantity=col.amount(field="per_try")),
-            col.chance("Restore Chance", "restore_chance", id="restoreChance"),
-            col.item("Enchant Item", "enchant_item", id="enchant", quantity=col.amount(field="per_try")),
-            col.chance("Enchant Chance", "enchant_chance", id="enchantChance", chip="big", then=[
-                col.plain(field="enchant_line", before=" at level 1<br><small>At level L: ", after="</small>")]),
-        ],
-    )
+    statues = Table("statue_rows", key="number", notes=False)
     # Glorification's row: what every purchase takes, and the three texts the shop
     # shows in place of its description.
-    orblets = Table(
-        "orblet_rows", key="position", caption="Orblet Shop", max_level="level_box", notes=False,
-        columns=[
-            col.name("Upgrade", "name"),
-            col.choose("Bonus", by=Field("kind"), id="bonus", kinds={
-                "upgrade": col.text(field="text", fill={
-                    "{": col.per_level(field="per_level"), "}": col.per_level(field="per_level", form="multi")}),
-                "glory": col.plain(field="offer", under=[
-                    col.plain(field="glorified", before="Once glorified: "),
-                    col.plain(field="no_outpost", before="On a map with no outpost: ")]),
-            }),
-            col.amount("Max Lv", "max_level", id="max", empty="&mdash;"),
-            col.choose("Cost", by=Field("kind"), id="cost", kinds={
-                "upgrade": col.costs(formula="cost_formula", max="max_level", unit=" Orblets",
-                                     today=col.amount(field="cost_to_max", empty="&mdash;")),
-                "glory": col.number(field="price", commas=True, after="x {{ItemDisplay|Orblet}} each purchase",
-                                    under=[col.plain(field="price_note", small=True)]),
-            }),
-        ],
-    )
+    orblets = Table("orblet_rows", key="position", notes=False)
     # A grid of costs compared down its columns: a table, not cards.
     flairs = Table(
-        "flair_rows", key="position", caption="Statue Flairs", form="table", sortable=True, notes=False,
-        intro="flair_intro",
-        columns=[
-            col.item("Statue", "statue"),
-            col.item("Marble", "marble"),
-            col.spread("costs", heads=lambda rows: rows[0]["tier_heads"] if rows else [], id="tier",
-                       each=col.number(field="cost", commas=True)),
-        ],
-    )
-    outposts = Table(
-        "outpost_rows", key="position", caption="Outposts", form="table", sortable=True, collapsible=True,
+        "flair_rows",
+        key="position",
         notes=False,
-        columns=[
-            col.plain("World", "world", empty="&mdash;"),
-            col.area("Map", "map"),
-            col.amount("Kills to Clear", "kills"),
-        ],
+        values={"tier_heads": lambda rows: rows[0]["tier_heads"] if rows else [], "intro": "flair_intro"},
     )
+    outposts = Table("outpost_rows", key="position", notes=False)
 
     def statue_rows(self) -> list[dict[str, Any]]:
         return [

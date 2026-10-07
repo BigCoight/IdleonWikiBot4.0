@@ -19,8 +19,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field, Noted
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.misc.event_shop_history_repo import EventShopHistoryRepo
@@ -103,20 +101,7 @@ class EventShop(Subject):
     """Every event shop upgrade, in the game's order."""
 
     # A note's image= names an upgrade's picture, its also= a line under the text.
-    shop = Table(
-        "upgrade_rows", key="name", caption="Event Shop",
-        columns=[
-            col.picture("Upgrade", file="{name}.png", id="upgrade", size=40, name="name", noted=Noted("image")),
-            # The price, with the earlier prices on hover.
-            col.amount("{{Icons|Event Point|18}} Price", "price", then=[
-                col.list_of(None, "past", col.amount(field="price", after=" in ", then=[col.plain(field="editions")]),
-                            sep="; ", before=" {{Tooltip|Sold for ", after="|*}}")]),
-            col.text("Description", "description", then=[
-                col.plain(noted=Noted("also"), before="<br>''", after="''")]),
-            col.list_of("Source", "sources", col.link(field="edition", to=Field("page"), then=[
-                col.plain(field="as_name", before=" (as ", after=")")]), id="source", sep=", "),
-        ],
-    )
+    shop = Table("upgrade_rows", key="name", files={"upgrade_file": "{name}.png"})
 
     def upgrade_rows(self) -> list[dict[str, Any]]:
         return [one | {"past": _earlier(one), "sources": _sources(one)} for one in _upgrades(self.source)]

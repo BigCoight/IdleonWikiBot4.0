@@ -11,7 +11,6 @@ gadget's language, written from the same rule.
 
 from __future__ import annotations
 
-from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.cost_formula import floored_below, number
 from idleonwikibot.core.wiki.part import shown_name
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -38,18 +37,9 @@ class ZenithMarket(Subject):
     """The Zenith Market's purchases."""
 
     purchases = Table(
-        ZenithMarketUpgradeRepo, key="shown_name", caption="Zenith Market", max_level="max_level",
-        columns=[
-            col.name("Name", "name"),
-            col.text("Bonus (per level)", "description", id="bonus", fill={
-                "{": col.per_level(field="bonus_per_level"),
-                "}": col.per_level(field="bonus_per_level", scale=0.01, before="(1 + ", after=")"),
-            }),
-            col.amount("Max Level", "max_level", id="max"),
-            col.amount("Cost to unlock", "unlock_cost", id="cost"),
-            col.costs("Cost to Max", id="total", formula="cost_formula", max="max_level",
-                      today=col.amount(field="cost_to_max")),
-        ],
+        ZenithMarketUpgradeRepo,
+        key="shown_name",
+        fields=("max_level", "name", "description", "bonus_per_level", "unlock_cost", "cost_to_max", "cost_formula"),
     )
 
     def shown_name(self, one: ZenithMarketUpgrade) -> str:

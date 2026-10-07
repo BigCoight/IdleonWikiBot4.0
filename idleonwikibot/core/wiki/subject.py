@@ -227,7 +227,9 @@ class Subject:
         names += [one for one in table.fields if one not in table.computed and one not in table.files]
         out = {}
         for one in dict.fromkeys(names):
-            value = read(row, one)
+            # A mapping's own field as it stands; a named one as a column reads it.
+            own = isinstance(row, Mapping) and one in row and one not in table.fields
+            value = row[one] if own else read(row, one)
             fields = table.records.get(one)
             out[one] = ([_published({name: entry_reader(entry, name) for name in fields}) for entry in value or []]
                         if fields else _published(value))

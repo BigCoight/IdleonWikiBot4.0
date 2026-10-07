@@ -22,12 +22,10 @@ import math
 import re
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field, Noted
 from idleonwikibot.core.wiki.cost_formula import check
 from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import AtLevel, Subject, Table
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.world2.post_office_box_cap_repo import PostOfficeBoxCapRepo
 from idleonwikibot.repos.world2.post_office_box_upgrade_repo import (
@@ -130,18 +128,9 @@ def _streaks(source: Source) -> list[dict[str, Any]]:
     return [{"streak": one.streak, "boxes": one.bonus_boxes} for one in source.repo(PostOfficeStreakFacts).as_list]
 
 
-def _streak_table(**options: Any) -> Table:
-    """The streaks, one column each as the Post Office lists them across."""
-    return Table(
-        "streak_rows", key="key", caption="Order Streaks", form="table", style="text-align: center; min-width:50%",
-        notes=False,
-        columns=[
-            col.plain("Streak", "what", bold=True),
-            col.spread("streaks", heads=lambda rows: [str(one["streak"]) for one in rows[0]["streaks"]] if rows else [],
-                       id="streak", align="center", each=col.amount(field="boxes", before="+")),
-        ],
-        **options,
-    )
+def _streak_heads(rows: list[dict[str, Any]]) -> list[str]:
+    """The streak counts the columns are headed by."""
+    return [str(one["streak"]) for one in rows[0]["streaks"]] if rows else []
 
 
 class PostOffice(Subject):
@@ -149,55 +138,21 @@ class PostOffice(Subject):
 
     # Any streak, from the formula: one box, over the call that starts at the first
     # listed streak (an article splits the streaks over several calls).
-    streaks = _streak_table(at_level=AtLevel("streaks", "Streak", (("Extra Boxes", STREAK_FORMULA),), least=0))
-    laterStreaks = _streak_table()
+    # The streaks, each with the boxes it adds; ``extra_boxes`` the formula for any streak.
+    streaks = Table("streak_rows", key="key", notes=False,
+                    values={"streak_heads": lambda rows: _streak_heads(rows), "extra_boxes": STREAK_FORMULA})
+    laterStreaks = Table("streak_rows", key="key", notes=False,  # noqa: N815 - the wiki's name for the table
+                         values={"streak_heads": lambda rows: _streak_heads(rows)})
     # The bonus by boxes spent in a box, counted from the boxes past its threshold
     # (none below it), and its value at the box's cap. A shipment's picture is the
     # wiki's: a note's picture=.
-    boxes = Table(
-        "box_rows", key="name", range="number", caption_anchor=True, sortable=True, collapsible=True,
-        style="width:100%;", placeholder="Boxes", max_level="most",
-        columns=[
-            col.picture("Image", file=lambda row: "", id="image", size=50, link=False,
-                        noted=Noted("picture", format="{}.png")),
-            col.link("Name", "name", to=Field("calculator")),
-            col.spread("bonuses", heads=["Bonus 1", "Bonus 2", "Bonus 3"], id="bonus", each=col.choose(
-                by=Field("kind"), kinds={
-                    "fill": col.per_level(field="fill", before="+", after=Field("tail"), under=[
-                        col.amount(field="at_most", before=Field("most_before"), small=True)]),
-                    "plain": col.amount(field="at_most", before="+", after=Field("tail")),
-                })),
-            col.amount("Maximum Boxes", "most"),
-        ],
-    )
-    orders = Table(
-        "order_rows", key="item", caption="Orders", filters=["company"], collapsed=True, sortable=True, notes=False,
-        columns=[col.item("Item", "item"),
-                 col.amount("Base Amount", "base", cell='style="text-align:center;"')],
-    )
-    rewards = Table(
-        "reward_rows", key="item", caption="Rewards", filters=["company"], collapsed=True, sortable=True, notes=False,
-        columns=[
-            col.item("Item", "item"),
-            col.amount("Base Amount", "quantity", cell='style="text-align:center;"'),
-            col.chance("{{Tooltip|The chance one pick lands on this reward once every reward is on offer, counted "
-                       "from the game's own pick.|Chance|symbol=?|nocolor=y}}", "chance"),
-            col.amount("{{Tooltip|Some items cannot be rolled until a minimum number of shipments have been "
-                       "completed.|Min Ship #|symbol=?|nocolor=y}}", "least"),
-        ],
-    )
+    boxes = Table("box_rows", key="name", range="number", files={"image_file": lambda row: ""})
+    orders = Table("order_rows", key="item", filters=["company"], notes=False)
+    rewards = Table("reward_rows", key="item", filters=["company"], notes=False)
 
     # One {{Boxdata}} calculator a shipment (from= to=, by its place), its
     # bonuses' curves for the gadget; its picture is the boxes' note picture=.
-    calculator = Table(
-        "calculator_rows", key="name", range="number", template="Boxdata", row_sep="\n\n",
-        columns=[
-            col.plain(None, "name"),
-            col.plain(None, "no_file", id="fileName", noted=Noted("picture", table="boxes", key="name"), empty=""),
-            col.plain(None, "max"),
-            *[col.plain(None, field) for field in CALCULATOR_FIELDS],
-        ],
-    )
+    calculator = Table("calculator_rows", key="name", range="number")
 
     def call_for(self, function: str, args: str, page: str | None = None) -> tuple[str, str]:
         """``streaks|from=<a>|to=<b>`` draws those streaks' columns, the first call

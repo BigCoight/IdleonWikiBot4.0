@@ -16,7 +16,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.equinox.equinox_bar_facts import EquinoxBarFacts
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
@@ -30,36 +29,14 @@ class Equinox(Subject):
     """The Equinox's dream upgrades, its dreams and nightmares, and its bar."""
 
     upgrades = Table(
-        EquinoxUpgradeRepo, key="name", caption="Dream Upgrades", style="text-align:center",
-        columns=[
-            col.picture("Upgrade", file="Dream Upgrade {position}.png", id="upgrade", name="name", sep="<br>"),
-            col.text("Description", "upgrade", id="description", without_totals=True,
-                     fill={"{": "+", "}": col.per_level(field="added_per_level")}),
-            col.note("Unlocks", id="unlocks"),
-        ],
+        EquinoxUpgradeRepo,
+        key="name",
+        fields=("upgrade", "added_per_level"),
+        files={"upgrade_file": "Dream Upgrade {position}.png"},
     )
-    dreams = Table(
-        "dream_challenges", key="number", caption="Dream Clouds",
-        columns=[
-            col.number("№", "number"),
-            col.text("Dream", "challenge", id="dream"),
-            col.text("Upgrade/Unlock", "reward"),
-        ],
-    )
-    nightmares = Table(
-        "nightmare_challenges", key="number", caption="Equinox Nightmares",
-        columns=[
-            col.text("Nightmare", "challenge", id="nightmare"),
-            col.text("Upgrade/Unlock", "reward"),
-        ],
-    )
-    bar = Table(
-        EquinoxBarFacts, key="upgrade_levels",
-        columns=[
-            col.number("Upgrade Number", "upgrade_levels", id="upgrade"),
-            col.amount("Requirement", "fill_required", id="fill"),
-        ],
-    )
+    dreams = Table("dream_challenges", key="number")
+    nightmares = Table("nightmare_challenges", key="number")
+    bar = Table(EquinoxBarFacts, key="upgrade_levels", fields=("fill_required",))
 
     def added_per_level(self, one: Any) -> float | None:
         """What a level adds, None where it adds nothing (its mark then stays unfilled)."""

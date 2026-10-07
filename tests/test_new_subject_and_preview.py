@@ -57,11 +57,10 @@ def test_the_notes_page_lists_each_table_and_its_columns(extracted: Callable[[st
 
 def test_a_preview_page_holds_one_bare_call_per_table() -> None:
     # What is reviewed is what an article would hold: the call, never its output.
+    # Divinity's tables are laid out by its own module: each is called there.
     text = wiki_preview.sandbox_text(Divinity, "GameTable")
-    assert "== Styles ==\n{{#invoke:GameTable|table|Divinity|styles}}" in text
-    assert text.count("{{#invoke:GameTable|table|Divinity|") == 4
-    assert "{{#invoke:GameTable/sandbox|table|Divinity|styles}}" in wiki_preview.sandbox_text(
-        Divinity, "GameTable/sandbox")
+    assert "== styles ==\n{{#invoke:Divinity|styles}}" in text
+    assert text.count("{{#invoke:Divinity|") == 4
 
 
 def test_a_subject_is_found_by_its_name_in_either_case() -> None:

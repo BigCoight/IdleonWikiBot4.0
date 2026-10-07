@@ -38,13 +38,12 @@ from __future__ import annotations
 from fractions import Fraction
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.cost_formula import check
 from idleonwikibot.core.wiki.cost_formula import geometric as cost_geometric
 from idleonwikibot.core.wiki.cost_formula import number as formula_number
 from idleonwikibot.core.wiki.curves import curve, fitted_curve, whole
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import AtLevel, Sections, Subject, Table
+from idleonwikibot.core.wiki.subject import Subject, Table, value_name
 from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world7.jelly_rules import JellyRules
@@ -303,90 +302,22 @@ def _level_effect(upgrade: dict[str, Any], marks: dict[str, str]) -> str | None:
     return "@".join(kept) if kept else None
 
 
-def _centred(head: str | None, field: str, **kw: Any) -> col.Amount:
-    """An amount in a centred cell; a dash where there is none."""
-    return col.amount(head, field, align="center", **kw)
-
-
 class JellyOperator(Subject):
     """The Jelly Operator's upgrades and their levels, obstructions, cells and cell levels."""
 
     # Every upgrade in the buying order. Typed a level, its costs from the bot's
     # formula, before discounts; one capped at 0 cannot be bought.
-    upgrades = Table(
-        "upgrade_table_rows", key="name", caption="Upgrades", max_level="max_level",
-        columns=[
-            _centred("#", "order"),
-            col.picture('colspan="2" | Upgrade', file="JellyUpg{row}.png", id="image", align="center"),
-            col.plain(None, "name", bold=True),
-            _centred("Max LV", "max_level", id="max", empty="No limit"),
-            # { the bonus, } it as a multiplier, $ what the screen fills from
-            # the upgrade's own level; then the cell a Cultivation offers.
-            col.text("Effect", "effect", without_totals=True, fill={
-                "{": col.per_level(field="curve"),
-                "}": col.per_level(field="curve", form="multi"),
-                "$": col.per_level(field="dollarCurve"),
-            }, then=[col.plain(field="offers")]),
-            _centred("Research LV", "researchLevel", id="research"),
-            col.costs("First Cost", formula="cost_formula", max="max_level", note="Before discounts.",
-                      today=col.amount(field="firstCost", empty="Cannot be bought"), id="first", align="center"),
-            _centred("Cost ×/LV", "growth"),
-            _centred("Cost to Max", "costToMax", id="total"),
-        ],
-    )
+    upgrades = Table("upgrade_table_rows", key="name", files={"image_file": "JellyUpg{row}.png"})
     # A table of each level for the upgrades with a few, each under a heading.
-    tiers = Table(
-        "tier_rows", key="key", caption="Upgrade Tiers", form="table", filters=("upgrade",),
-        sections=Sections("upgrade", heading=" {value} ", level=4),
-        columns=[
-            _centred("LV", "level"),
-            col.text("Effect", "level_text", id="effect", trim=True, fill={
-                "{": col.plain(field="bonus"), "}": col.plain(field="times"), "$": col.plain(field="dollar"),
-            }),
-            col.plain("Fever Unlocked", "fever_name", id="fever", bold=True, trim=True,
-                      then=[col.plain(field="fever_effect", before="<br>")]),
-            _centred("Cost of LV", "cost"),
-            _centred("Total Cost", "costTotal", id="total"),
-        ],
-    )
+    tiers = Table("tier_rows", key="key", filters=("upgrade",))
     obstructions = Table(
-        "obstruction_table_rows", key="name", caption="Obstructions",
-        columns=[
-            _centred("#", "number"),
-            col.picture('colspan="2" | Obstruction', file=lambda row: f"JellyOp{row['number'] - 1}.png", id="image",
-                        align="center"),
-            col.plain(None, "name", bold=True),
-            _centred("HP", "hp"),
-            _centred("Time Limit", "seconds", after=" s"),
-            _centred("Critical Condition Kill Every", "killEvery", id="kill", after=" s"),
-            col.text("Bonus for Removing It", "bonus", empty="&mdash;"),
-        ],
+        "obstruction_table_rows",
+        key="name",
+        files={"image_file": lambda row: f"JellyOp{row['number'] - 1}.png"},
     )
-    cells = Table(
-        "cell_table_rows", key="name", caption="Cells",
-        columns=[
-            col.picture('colspan="2" | Cell', file="JellyUnit{index}.png", id="image", align="center"),
-            col.plain(None, "name", bold=True),
-            col.plain("Unlocked By", "upgrade", empty="&mdash;"),
-            _centred("Slots", "slots"),
-            _centred("Base DMG", "damage"),
-            _centred("Attacks Every", "attackEvery", id="attack", after=" s"),
-            _centred("Base DPS", "dps"),
-            col.text("Passive (All Cells)", "passive", empty="&mdash;"),
-            col.text("Special", "special", empty="&mdash;", screen="Jelly Operator Cells"),
-        ],
-    )
+    cells = Table("cell_table_rows", key="name", files={"image_file": "JellyUnit{index}.png"})
     # Any level, past the listed ones, from the bot's formulas, in the box over it.
-    cellLevels = Table(  # noqa: N815 - the wiki's name for the table
-        "cell_level_table_rows", key="level", caption="Cell Levels", form="table",
-        at_level=AtLevel("cellLevels", "Cell LV", "cell_level_outputs", least=0),
-        columns=[
-            _centred("LV", "level"),
-            _centred("EXP to Next LV", "expToNext", id="next"),
-            _centred("EXP from LV 0", "expFromZero", id="total"),
-            _centred("Cell DMG Bonus", "damageBonus", id="damage", before="+", after="%"),
-        ],
-    )
+    cellLevels = Table("cell_level_table_rows", key="level", values="box_values")
 
     def _rules(self) -> JellyRules | None:
         return self.source.repo(published(JELLY_RULES)).row()
@@ -443,6 +374,10 @@ class JellyOperator(Subject):
     def cell_level_table_rows(self) -> list[dict[str, Any]]:
         rules = self._rules()
         return cell_level_rows(rules) if rules is not None else []
+
+    def box_values(self) -> dict[str, str]:
+        """The cell levels' box formulas, by the name its layout reads each by."""
+        return {value_name(label): formula for label, formula in self.cell_level_outputs()}
 
     def cell_level_outputs(self) -> tuple[tuple[str, str], ...]:
         """The box's outputs: a cell's EXP to the next level, from level 0, and its

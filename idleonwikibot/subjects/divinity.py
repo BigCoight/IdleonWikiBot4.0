@@ -16,8 +16,6 @@
 
 from __future__ import annotations
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.cost_formula import geometric
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.world5.divinity_god import DivinityGod
@@ -42,55 +40,32 @@ def said(text: object) -> str:
     return str(text or "").replace("_", " ")
 
 
-def _picture(head: str) -> col.Picture:
-    """A god's name as its picture, linked to the god's page."""
-    return col.picture(head, file="Divine Name- {god_file}.png", id="name", link=Field("name"))
-
-
 class Divinity(Subject):
     """Divinity's styles, offerings, links and blessings."""
 
     styles = Table(
-        rows=DivinityStyleRepo, key="name", caption="Styles",
-        columns=[
-            col.picture("Style", file="Divinity Style {name}.png", size=57),
-            col.amount("Level Requirement", "level_required", id="level"),
-            col.text("Description", "description", id="text"),
-        ],
+        DivinityStyleRepo,
+        key="name",
+        fields=("level_required", "description"),
+        files={"style_file": "Divinity Style {name}.png"},
     )
     offerings = Table(
-        rows=DivinityOfferingCostRepo, key="divines_pleased", caption="Sacrifice Costs",
-        collapsible=True,
-        columns=[
-            col.number("Divines Pleased Before", "divines_pleased", id="pleased"),
-            col.spread("costs", heads="odds", head=lambda odds: f"{odds * 100:g}%", each=col.amount, id="c"),
-        ],
+        DivinityOfferingCostRepo,
+        key="divines_pleased",
+        fields=("costs",),
+        values={"c_heads": lambda rows: [(lambda odds: f"{odds * 100:g}%")(one) for one in (rows[0].odds if rows else [])]},
     )
     links = Table(
-        rows="gods", key="name", wide=True,
-        columns=[
-            _picture("Name"),
-            col.text("Major Link Bonus", "granted_major", id="major"),
-            col.text(
-                "Minor Link Bonus (by Divinity Level)", "granted_passive", id="minor",
-                fill={"{": col.per_level(field="passive_curve")},
-                under=[col.amount(field="granted_passive_max", before="Approaches ", small=True)],
-            ),
-        ],
+        "gods",
+        key="name",
+        fields=("granted_major", "granted_passive", "passive_curve", "granted_passive_max"),
+        files={"name_file": "Divine Name- {god_file}.png"},
     )
     blessings = Table(
-        rows="gods", key="name", max_level="blessing_max_level", wide=True,
-        columns=[
-            _picture("Name"),
-            col.text("Blessing (by Blessing Level)", "blessing_bonus", id="blessing",
-                     fill={"{": col.per_level(field="blessing_curve")}),
-            col.costs(
-                "Blessing Cost", id="cost", formula="cost_formula", max="blessing_max_level",
-                format=Field("cost_format"), unit=Field("cost_unit"),
-                today=col.price(field="total_cost", currency=Field("blessing_currency"),
-                                before="'''Total:''' "),
-            ),
-        ],
+        "gods",
+        key="name",
+        fields=("blessing_max_level", "blessing_bonus", "blessing_curve", "cost_formula", "cost_format", "cost_unit", "total_cost", "blessing_currency"),
+        files={"name_file": "Divine Name- {god_file}.png"},
     )
 
     def gods(self) -> list[DivinityGod]:

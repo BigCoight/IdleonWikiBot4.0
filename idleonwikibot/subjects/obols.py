@@ -26,8 +26,6 @@ import re
 from collections import Counter, defaultdict
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.curves import curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -145,45 +143,23 @@ class Obols(Subject):
     """The altar's slots, each tier's combining and fragmenting, and the reroll's chances."""
 
     slots = Table(
-        "slot_rows", key="row", caption="{tab_caption}", filters=("tab",), form="table", head=False, title=False,
-        style="text-align:center; min-width:45%;",
-        columns=[
-            col.spread("slots", heads=lambda rows: [f"Slot {at}" for at in range(1, _widest(rows) + 1)],
-                       each=col.number(field="level", bold=True, under=[col.plain(field="shape")]),
-                       id="slot", align="center", trim=True),
-        ],
+        "slot_rows",
+        key="row",
+        filters=("tab",),
+        values={"slot_heads": lambda rows: [f"Slot {at}" for at in range(1, _widest(rows) + 1)]},
     )
     combining = Table(
-        "combining_rows", key="what", caption="Obol Combining", form="table",
-        columns=[
-            col.plain("", "what"),
-            col.spread("values", heads="names", id="tier", align="center",
-                       each=col.choose(by=Field("figure"), kinds={
-                           "chance": col.chance(zero="0%"), "amount": col.amount(), "coins": col.coins()})),
-        ],
+        "combining_rows",
+        key="what",
+        values={"tier_heads": lambda rows: [str(one) for one in (rows[0]["names"] if rows else [])]},
     )
     reroll = Table(
-        "reroll_rows", key="stat", caption="Obol Rerolling", form="table", style="text-align: center; width:100%;",
-        footer=lambda rows: "Tier: " + ", ".join(f"{one['name']} {one['tier']}" for one in rows[0]["tiers"]) + "."
-        if rows else "",
-        columns=[
-            col.plain("Type", "stat"),
-            col.spread("chances", heads="shapes", id="shape", align="center",
-                       each=col.number(field="chance", format="%.3g", scale=100, after="%", then=[
-                           col.number(field="low", before=": ", after=" ~ +"),
-                           col.per_level(field="high_curve"),
-                           col.plain(field="high_text"),
-                       ])),
-        ],
+        "reroll_rows",
+        key="stat",
+        values={"shape_heads": lambda rows: [str(one) for one in (rows[0]["shapes"] if rows else [])], "footer": lambda rows: "Tier: " + ", ".join(f"{one['name']} {one['tier']}" for one in rows[0]["tiers"]) + "."
+        if rows else ""},
     )
-    fragmenting = Table(
-        "tiers", key="name", caption="Obol Fragmenting",
-        columns=[
-            col.plain("Tier", "name", id="tier"),
-            col.amount("Base Fragments", "fragments", id="base"),
-            col.amount("Fragments w/ Achievement", "fragmentsWithAchievement", id="achievement"),
-        ],
-    )
+    fragmenting = Table("tiers", key="name")
 
     def tiers(self) -> list[dict[str, Any]]:
         return obol_tiers(self.source)
