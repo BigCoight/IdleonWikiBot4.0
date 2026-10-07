@@ -18,3 +18,5 @@ This module draws from the tables of [[Module:Area/data.json]], which IdleonWiki
 |-
 | problems || <code><nowiki>{{#invoke:Area|problems}}</nowiki></code>
 |}
+
+[[template:Area]]
