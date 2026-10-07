@@ -118,7 +118,6 @@ layout.items = {
 local p = T.subject('WeeklyBattles', layout)
 
 -- The module's own functions, drawing no table of the data page.
-local data = mw.loadJsonData('Module:WeeklyBattles/data.json')
 local notes
 
 local function reader()
@@ -133,7 +132,7 @@ local REQUIREMENT_KEYS = 'abcdefghijklmnopqrstuvwyz'
 --- Every boss as its {{WeeklyBoss}} box, one tab each.
 function p.bosses(frame)
     local tabs = {}
-    for _, one in ipairs(data.bosses) do
+    for _, one in ipairs(T.rows('WeeklyBattles', 'bosses')) do
         local requires = {}
         for _, at in ipairs(one.requires) do
             requires[#requires + 1] = '{{WeeklyBoss/Req|' .. REQUIREMENT_KEYS:sub(at + 1, at + 1) .. '}}'
@@ -151,7 +150,7 @@ end
 function p.ui(frame)
     local out = { '{{UI/header}}' }
     local notes = reader()
-    for _, one in ipairs(data.shop) do
+    for _, one in ipairs(T.rows('WeeklyBattles', 'shop')) do
         if one.section == 'UI' then
             local before = notes.get('ui', 'before ' .. one.name)
             if before and before.raw and before.raw ~= '' then out[#out + 1] = before.raw end

@@ -93,7 +93,6 @@ local p = T.subject('Forging', layout)
 
 -- The rule's numbers a sentence writes: {{#invoke:Forging|value|exponent}}, one
 -- of moreThanBars, fewestBars, exponent, perLevel, maxLevel, maxBonus.
-local data = mw.loadJsonData('Module:Forging/data.json')
 local VALUES = {
     moreThanBars = true, fewestBars = true, exponent = true,
     perLevel = true, maxLevel = true, maxBonus = true,
@@ -101,7 +100,7 @@ local VALUES = {
 
 function p.value(frame)
     local name = frame.args[1] or ''
-    local cards = data.cards
+    local cards = T.values('Forging', 'cards')
     if not VALUES[name] or not cards or cards[name] == nil then
         return '<span class="error">Module:Forging: no value ' .. mw.text.nowiki(name) .. '</span>'
     end

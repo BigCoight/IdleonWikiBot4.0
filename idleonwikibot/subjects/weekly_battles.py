@@ -121,6 +121,8 @@ class WeeklyBattles(Subject):
                             if rows else [], "footer": "cloud_line"},
     )
     items = Table("item_rows", key="name")
+    bosses = Table("boss_list", key="name", notes=False)
+    shop = Table("shop_list", key="name", notes=False)
 
     def task_rows(self) -> list[dict[str, Any]]:
         return _tasks(self.source)
@@ -169,6 +171,14 @@ class WeeklyBattles(Subject):
                 ] or None,
             })
         return out
+
+    def boss_list(self) -> list[dict[str, Any]]:
+        """The bosses `Module:WeeklyBattles`'s boss boxes read."""
+        return _bosses(self.source)
+
+    def shop_list(self) -> list[dict[str, Any]]:
+        """The shop rows `Module:WeeklyBattles`'s UI rows read."""
+        return _shop(self.source)
 
     def module_keys(self) -> dict[str, Any]:
         """The keys ``Module:WeeklyBattles``'s boss boxes and UI rows read."""

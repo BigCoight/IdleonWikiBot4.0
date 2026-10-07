@@ -184,6 +184,7 @@ class Laboratory(Subject):
         values={"effect_head": lambda rows: f"Effect (Base/{rows[0]['node_for_jewels']} Node)" if rows else ""},
     )
     chips = Table("chip_rows", key="name")
+    board = Table("_no_rows", key="key", notes=False, values="board_values")
 
     def node_rows(self) -> list[dict[str, Any]]:
         # The wiki writes an id's spaces as underscores (Laboratory#Animal_Farm).
@@ -207,6 +208,13 @@ class Laboratory(Subject):
 
     def chip_rows(self) -> list[dict[str, Any]]:
         return [self._priced(one) | {"text": one["text"], "value": one["value"]} for one in _chips(self.source)]
+
+    def _no_rows(self) -> list[dict[str, Any]]:
+        return []
+
+    def board_values(self) -> dict[str, Any]:
+        """The board, which `Module:Laboratory` draws."""
+        return dict(_payload(self.source)["board"])
 
     def module_keys(self) -> dict[str, Any]:
         """The board, which ``Module:Laboratory`` keeps drawing."""

@@ -85,7 +85,6 @@ layout.giftbox = {
 local p = T.subject('Guilds', layout)
 
 -- The module's own functions, drawing no table of the data page.
-local data = mw.loadJsonData('Module:Guilds/data.json')
 local function figure(value)
     return value and string.format('%.10g', value) or ''
 end
@@ -97,7 +96,7 @@ local PARAMS = { 'name', 'bonus', 'X1', 'X2', 'form', 'mlvl', 'gbR', 'gbRLvl', '
 function p.bonuses(frame)
     local notes = T.notes('Data:Guilds Notes')
     local out = {}
-    for _, one in ipairs(data.bonuses) do
+    for _, one in ipairs(T.rows('Guilds', 'bonuses')) do
         local values = {
             -- The box fills { with its calculated value; the game writes some of
             -- these values as }, which the box would show as it stands.

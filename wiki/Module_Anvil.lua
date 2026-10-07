@@ -75,7 +75,6 @@ layout.tab = {
 local p = T.subject('Anvil', layout)
 
 -- The module's own functions, drawing no table of the data page.
-local data = mw.loadJsonData('Module:Anvil/data.json')
 -- The Tasks page of each world, by the game's world number from 0.
 local WORLDS = { [0] = 'Blunder Hills', 'Yum Yum Desert', 'Frostbite Tundra', 'Hyperion Nebula',
     "Smolderin' Plateau", 'Spirited Valley', 'Shimmerfin Deep' }
@@ -153,7 +152,7 @@ local byItem
 local function recipesByItem()
     if byItem then return byItem end
     byItem = {}
-    for _, tab in ipairs(data.tabs) do
+    for _, tab in ipairs(T.rows('Anvil', 'tabs')) do
         for _, recipe in ipairs(tab.recipes) do
             byItem[recipe.item] = byItem[recipe.item] or {}
             table.insert(byItem[recipe.item], { recipe = recipe, tab = tab.tab })
@@ -177,7 +176,7 @@ end
 
 function p.usedIn(item)
     local out = {}
-    for _, tab in ipairs(data.tabs) do
+    for _, tab in ipairs(T.rows('Anvil', 'tabs')) do
         for _, recipe in ipairs(tab.recipes) do
             for _, cost in ipairs(recipe.costs) do
                 if cost.item == item then out[#out + 1] = { item = recipe.item, quantity = cost.quantity } end
@@ -225,7 +224,7 @@ end
 function p.forgeRows(frame)
     local match = frame.args.match or ''
     local out = {}
-    for _, tab in ipairs(data.tabs) do
+    for _, tab in ipairs(T.rows('Anvil', 'tabs')) do
         for _, recipe in ipairs(tab.recipes) do
             if mw.ustring.find(recipe.item, match, 1, true) then
                 out[#out + 1] = frame:expandTemplate { title = 'ForgeSlot/row', args = forgeArgs(recipe, tab.tab) }
@@ -253,7 +252,7 @@ end
 
 function p.picker(frame)
     local links = {}
-    for _, tab in ipairs(data.tabs) do
+    for _, tab in ipairs(T.rows('Anvil', 'tabs')) do
         local n = string.format('%d', tab.tab)
         links[#links + 1] = '[[File:Anvil Tab ' .. n .. '.png|50px|link=Smithing/Anvil Tab ' .. n .. ']]'
     end

@@ -52,7 +52,7 @@ class Forging(Subject):
     chance per collection for a few stack sizes."""
 
     # One call draws the three tables: the tabs, the multipliers, the chances.
-    cards = Table("tab_rows", key="tab", notes=False)
+    cards = Table("tab_rows", key="tab", notes=False, values="card_values")
     multipliers = Table("multiplier_rows", key="levels", notes=False)
     # A column per roll size at the lowest and highest multiplier, under two
     # heading rows; chances compared across: a table.
@@ -99,6 +99,11 @@ class Forging(Subject):
             head.append(f'! colspan="{len(roll["certain"])}" | {named}')
             under += [f"! &times;{{{{Numdisplay|{_figure(one['multiplier'])}}}}}" for one in roll["certain"]]
         return ["\n".join(head), "\n".join(under)]
+
+    def card_values(self) -> dict[str, Any]:
+        """The rule's numbers `Module:Forging` writes in a sentence (`value`)."""
+        rule = self._rule()
+        return {name: rule[name] for name in VALUES} if rule else {}
 
     def module_keys(self) -> dict[str, Any]:
         """The rule's numbers ``Module:Forging`` writes in a sentence (``value``)."""

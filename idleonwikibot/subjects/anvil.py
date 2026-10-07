@@ -143,6 +143,7 @@ class Anvil(Subject):
     # title). Where a recipe is unlocked: the monsters that drop it as one
     # "Dropped by" entry, then the rest.
     tab = Table("recipe_rows", key="item", filters=("tab",), notes=False)
+    tabs = Table("tab_list", key="tab", notes=False)
 
     def call_for(self, function: str, args: str, page: str | None = None) -> tuple[str, str]:
         """A tab page's call names its tab, as its title's number did."""
@@ -163,6 +164,10 @@ class Anvil(Subject):
                     "monsters": monsters, "others": others, "others_before": "; " if monsters else "",
                 })
         return out
+
+    def tab_list(self) -> list[dict[str, Any]]:
+        """The tabs, each with its tier and recipes: `Module:Anvil`'s picker reads them."""
+        return _tabs(self.source)
 
     def module_keys(self) -> dict[str, Any]:
         """The keys ``Module:Anvil`` reads: its picker, recipe templates and lookups."""

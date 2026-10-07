@@ -115,7 +115,6 @@ layout.dancing = {
 local p = T.subject('CoralReef', layout)
 
 -- The module's own functions, drawing no table of the data page.
-local data = mw.loadJsonData('Module:CoralReef/data.json')
 local PerLevel = require('Module:PerLevel')
 local notes
 
@@ -159,7 +158,7 @@ end
 
 function p.corals(frame)
     local rows = {}
-    for _, one in ipairs(data.corals) do
+    for _, one in ipairs(T.rows('CoralReef', 'corals')) do
         local key = tostring(one.index)
         -- The coral's name is the wiki's, the fish table's coralName note.
         local named = reader().get('fish', key) or {}

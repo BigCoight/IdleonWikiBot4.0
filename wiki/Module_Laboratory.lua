@@ -234,7 +234,6 @@ layout.chips = {
 local p = T.subject('Laboratory', layout)
 
 -- The module's own functions, drawing no table of the data page.
-local data = mw.loadJsonData('Module:Laboratory/data.json')
 -- A ring centred on (x, y): `range` is its radius.
 local function ring(root, x, y, range, border, title)
     root:tag('div')
@@ -253,7 +252,7 @@ local function icon(root, one, half)
 end
 
 function p.board(frame)
-    local board = data.board
+    local board = T.values('Laboratory', 'board')
     local root = mw.html.create('div')
         :css({ position = 'relative', width = board.width .. 'px', height = board.height .. 'px',
                ['max-width'] = 'none' })
@@ -265,7 +264,7 @@ function p.board(frame)
         :css({ position = 'absolute', left = board.prism.x .. 'px', top = board.prism.y .. 'px',
                ['line-height'] = '0', ['z-index'] = 2 })
         :wikitext('[[File:' .. board.prism.file .. '|link=|Prism]]')
-    for _, list in ipairs({ { data.board.nodes, board.nodeHalf }, { data.board.jewels, board.jewelHalf } }) do
+    for _, list in ipairs({ { T.values('Laboratory', 'board').nodes, board.nodeHalf }, { T.values('Laboratory', 'board').jewels, board.jewelHalf } }) do
         for _, one in ipairs(list[1]) do
             -- A fixed connection range, the same whatever bonuses connect further.
             if one.fixed then

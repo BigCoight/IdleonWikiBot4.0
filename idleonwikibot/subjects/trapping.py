@@ -90,6 +90,7 @@ class Trapping(Subject):
     # The box types a trap can choose, 1 to its own (item=, the trap's internal
     # name), for its item page: the box it adds marked, and a line saying so.
     trap = Table("trap_rows", key="name", filters=("item",), notes=False, files={"image_file": "{name}.png"})
+    traps = Table("_no_rows", key="key", notes=False, values="trap_values")
 
     def _box_row(self, box: dict[str, Any]) -> dict[str, Any]:
         tiers = box["tiers"]
@@ -127,6 +128,13 @@ class Trapping(Subject):
         if function == "item":
             return "trap", args + "|caption=Trap Data"
         return function, args
+
+    def _no_rows(self) -> list[dict[str, Any]]:
+        return []
+
+    def trap_values(self) -> dict[str, Any]:
+        """The traps `Module:Trapping` names an item page's table for, by item."""
+        return dict(_payload(self.source)["traps"])
 
     def module_keys(self) -> dict[str, Any]:
         """The traps ``Module:Trapping`` names an item page's table for."""

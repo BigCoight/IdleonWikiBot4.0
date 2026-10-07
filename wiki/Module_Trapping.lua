@@ -74,11 +74,10 @@ layout.trap = {
 local p = T.subject('Trapping', layout)
 
 -- The module's own functions, drawing no table of the data page.
-local data = mw.loadJsonData('Module:Trapping/data.json')
 --- The table for a trap item's page, or nil for an item that is no trap: the box
 --- types it can choose, 1 to its own, and a line saying whether it adds its own.
 function p.forItem(item, frame)
-    if not data.traps[item] then return nil end
+    if not T.values('Trapping', 'traps')[item] then return nil end
     frame = frame or mw.getCurrentFrame()
     return require('Module:GameTable').table(frame:newChild { title = 'Module:GameTable',
         args = { 'Trapping', 'trap', item = item, caption = 'Trap Data' } })

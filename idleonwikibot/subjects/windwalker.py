@@ -160,6 +160,7 @@ class WindWalker(Subject):
         files={"picture_file": _compass_picture, "shared_picture_file": _compass_picture, "cost_file": lambda row: f"{row['dust']}.png" if row["dust"] else None},
         optional_pictures=("shared_picture_file",),
     )
+    drops = Table("_no_rows", key="key", notes=False, values="drop_values")
 
     def abomination_rows(self) -> list[dict[str, Any]]:
         return [one | {"value": one["value"] or 0} for one in _lists(self.source)["abominations"]]
@@ -193,6 +194,13 @@ class WindWalker(Subject):
                 (opening if one["group"] == "" and tab != "Misc" else rows).append(row)
             out += opening + rows
         return out
+
+    def _no_rows(self) -> list[dict[str, Any]]:
+        return []
+
+    def drop_values(self) -> dict[str, Any]:
+        """The Tempest drops, which `Module:WindWalker` draws as tiles."""
+        return dict(_lists(self.source)["drops"])
 
     def module_keys(self) -> dict[str, Any]:
         """The Tempest drops, which ``Module:WindWalker`` keeps drawing as tiles."""

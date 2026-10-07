@@ -110,7 +110,6 @@ layout.compass = {
 local p = T.subject('WindWalker', layout)
 
 -- The module's own functions, drawing no table of the data page.
-local data = mw.loadJsonData('Module:WindWalker/data.json')
 -- A world's name compared without case, spaces or hyphens (Yum-Yum Desert).
 local function same(a, b)
     local function flat(s) return (tostring(s or ''):lower():gsub('[^%a]', '')) end
@@ -118,7 +117,7 @@ local function same(a, b)
 end
 
 local function monstersOf(world)
-    for _, one in ipairs((data.drops or {}).worlds or {}) do
+    for _, one in ipairs(T.values('WindWalker', 'drops').worlds or {}) do
         if same(one.world, world) then return one.monsters end
     end
     return {}
@@ -144,7 +143,7 @@ function p.drops(frame)
     for name in mw.text.gsplit(frame.args.also or '', ',', true) do
         if mw.text.trim(name) ~= '' then also[mw.text.trim(name)] = true end
     end
-    for _, one in ipairs((data.drops or {}).unplaced or {}) do
+    for _, one in ipairs(T.values('WindWalker', 'drops').unplaced or {}) do
         if also[one.name] then monsters[#monsters + 1] = one end
     end
     table.sort(monsters, function(a, b) return a.coins < b.coins end)

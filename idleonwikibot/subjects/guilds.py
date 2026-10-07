@@ -139,6 +139,7 @@ class Guilds(Subject):
     tasks = Table("task_rows", key="name", filters=("kind",))
     # What a Guild Giftbox rolls, in the code's order.
     giftbox = Table("giftbox_rows", key="position")
+    bonuses = Table("bonus_list", key="name", notes=False)
 
     def bonus_rows(self) -> list[dict[str, Any]]:
         return [
@@ -154,6 +155,10 @@ class Guilds(Subject):
 
     def giftbox_rows(self) -> list[dict[str, Any]]:
         return [one | {"quantity_kind": "one" if one["quantity"] else "range"} for one in _giftbox(self.source)]
+
+    def bonus_list(self) -> list[dict[str, Any]]:
+        """The bonuses `Module:Guilds`'s calculator boxes read."""
+        return _bonuses(self.source)
 
     def module_keys(self) -> dict[str, Any]:
         """The key ``Module:Guilds``'s calculator boxes read."""

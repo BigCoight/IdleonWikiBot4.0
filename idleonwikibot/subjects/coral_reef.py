@@ -178,6 +178,7 @@ class CoralReef(Subject):
     # A note's `after` is a line under the game's text.
     kid = Table("kid_rows", key="number")
     dancing = Table("dancing_rows", key="number")
+    corals = Table("coral_list", key="index", notes=False)
 
     def fish_rows(self) -> list[dict[str, Any]]:
         return _fish(self.source)
@@ -213,6 +214,10 @@ class CoralReef(Subject):
                 "bonus_after": (f" per {one['shrine']} LV above Lv.{_figure(one['bonusFrom'])}" if raised else None),
             })
         return out
+
+    def coral_list(self) -> list[dict[str, Any]]:
+        """The corals: `Module:CoralReef`'s corals table reads them."""
+        return _corals(self.source)
 
     def module_keys(self) -> dict[str, Any]:
         """The key ``Module:CoralReef``'s corals table reads."""
