@@ -219,3 +219,8 @@ chosen on.
       from their declarations in this branch.
     - Articles call `{{#invoke:<Subject>|<table>}}` again: each subject's
       hand-over publish rewrites its articles' calls.
+40. **The help page joins the Bot Data help set (asked 2026-10-07)**: it is
+    `Help:Bot Data/Modules`, not `Help:Game Tables`, and the set's other
+    pages link it. Each subject module has a `/doc` page (written by
+    `wiki-module` with the module) linking `Help:Bot Data/Modules` and
+    `Module:GameTable/doc`; the module's header comment names both.

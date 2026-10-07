@@ -1,4 +1,4 @@
-'''Module:GameTable''' draws the wiki's tables of game data. This page lists everything it can do. To learn it step by step, with worked examples, read [[Help:Game Tables]].
+'''Module:GameTable''' draws the wiki's tables of game data. This page lists everything it can do. To learn it step by step, with worked examples, read [[Help:Bot Data/Modules]].
 
 __TOC__
 

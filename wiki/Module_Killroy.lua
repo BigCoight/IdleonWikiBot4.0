@@ -3,7 +3,7 @@
 -- IdleonWikiBot writes the data page from the game's own files: the rows, and
 -- nothing about how they look. This module is the wiki's: it draws each table
 -- itself, over the bot's rows (T.rows) and values (T.values), and IdleonWikiBot
--- never rewrites it. Help:Game Tables shows how; Module:GameTable/doc lists the
+-- never rewrites it. Help:Bot Data/Modules shows how; Module:GameTable/doc lists the
 -- helpers. The wiki's own words (the tier headings, the upgrades' names, links
 -- and remarks) are TableNote calls on Data:Killroy Notes.
 --

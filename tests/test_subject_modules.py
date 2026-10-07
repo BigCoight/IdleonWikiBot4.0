@@ -12,7 +12,7 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.module_layout import layouts, lua, module_source
+from idleonwikibot.core.wiki.module_layout import layouts, lua, module_doc, module_source
 from idleonwikibot.core.wiki.notes import NoteCall, audit
 from idleonwikibot.core.wiki.subject import AtLevel, Subject, Table, Tabs
 
@@ -126,3 +126,10 @@ def test_the_notes_of_a_data_only_table_are_checked_by_row() -> None:
     tables = {"mobs": {"key": "name", "rows": MOBS}}
     calls = [NoteCall(("mobs", "Frog"), {"anything": "text"}, 3), NoteCall(("mobs", "Toad"), {}, 4)]
     assert audit(tables, calls, "Data:Pets Notes") == ["Data:Pets Notes line 4: mobs|Toad matches no row"]
+
+
+def test_a_module_s_documentation_page_links_the_help_and_the_reference() -> None:
+    text = module_doc(Drawn(None, "1.22"))  # type: ignore[arg-type]
+    assert "[[Help:Bot Data/Modules]]" in text and "[[Module:GameTable/doc]]" in text
+    assert "[[Data:Drawn Notes]]" in text
+    assert "<code><nowiki>{{#invoke:Drawn|mobs}}</nowiki></code>" in text

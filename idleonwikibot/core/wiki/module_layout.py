@@ -71,7 +71,7 @@ def module_source(built: Subject) -> str:
         "--",
         "-- IdleonWikiBot writes the data page from the game's own files: the rows, and",
         "-- nothing about how they look. This module is the wiki's: it says how each",
-        "-- table looks, and IdleonWikiBot never rewrites it. Help:Game Tables shows how",
+        "-- table looks, and IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how",
         "-- to change a table, with worked examples; Module:GameTable/doc lists every",
         "-- option.",
         "--",
@@ -92,6 +92,27 @@ def module_source(built: Subject) -> str:
         lines.append(f"{_target(table)} = {lua(layout)}")
     lines += ["", f"return T.subject({_string(name)}, layout)", ""]
     return "\n".join(lines)
+
+
+def module_doc(built: Subject) -> str:
+    """The text of ``Module:<Subject>/doc``, shown above the module's code: what the
+    module is, and links to the help, the reference and the notes page."""
+    name = built.wiki_name()
+    rows = [f"|-\n| {table} || <code><nowiki>{{{{#invoke:{name}|{table}}}}}</nowiki></code>" for table in built.tables()]
+    return "\n".join([
+        f"This module lays out the tables of [[Module:{name}/data.json]], which IdleonWikiBot writes from the "
+        "game's files. The module is the wiki's: edit it to change how a table looks.",
+        "",
+        "* How to change a table, with worked examples: [[Help:Bot Data/Modules]]",
+        "* Every option and helper: [[Module:GameTable/doc]]",
+        f"* Notes on single rows: [[{built.notes_page()}]]",
+        "",
+        '{| class="wikitable"',
+        "! Table !! On a page",
+        *rows,
+        "|}",
+        "",
+    ])
 
 
 def _target(name: str) -> str:
@@ -151,4 +172,4 @@ def lua(value: Any, indent: int = 0) -> str:
     return "{\n" + "".join(f"{pad}{entry},\n" for entry in entries) + "    " * indent + "}"
 
 
-__all__ = ["DATA", "SNAKE", "layouts", "lua", "module_source"]
+__all__ = ["DATA", "SNAKE", "layouts", "lua", "module_doc", "module_source"]

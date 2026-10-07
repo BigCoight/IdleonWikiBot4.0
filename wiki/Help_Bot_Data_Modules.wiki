@@ -1,4 +1,11 @@
-This page shows how to change the wiki's tables of game data, one worked example at a time. Every option is listed on [[Module:GameTable/doc]].
+{{MessageBox
+| label = HELP
+| class = info
+| title = Changing how a table looks
+| content = Each subject's tables are laid out by a module of its own, such as [[Module:Breeding]]. The module is yours to change. This page shows how, one worked example at a time. Every option is listed on [[Module:GameTable/doc]].
+}}
+
+'''Pages:''' [[Help:Bot Data|Overview]], [[Help:Bot Data/Notes|Notes]], [[Help:Bot Data/Sources|Sources]], [[Help:Bot Data/Tables|Tables and numbers]], '''Modules'''
 
 __TOC__
 

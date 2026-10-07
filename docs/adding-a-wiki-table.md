@@ -7,7 +7,7 @@ A table on idleon.wiki is drawn from the game's data in four pieces:
    every table's rows, key, filters and values.
 3. **Its module**, `Module:<Subject>`, the wiki's: how each table looks
    (`T.subject(subject, layouts)`, documented on `Module:GameTable/doc`, taught
-   on `Help:Game Tables`).
+   on `Help:Bot Data/Modules`).
 4. **One call on the article**: `{{#invoke:<Subject>|<table>}}`.
 
 **Data is the bot's, styling the wiki's.** A new subject starts with its

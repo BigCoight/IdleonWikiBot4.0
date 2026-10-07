@@ -6,9 +6,11 @@ layouts the subject declares in Python, and **never rewrites it**: the wiki
 maintains it after. ``--tables`` writes only the named tables' layouts, for a
 table a game update adds to a subject whose module the wiki already keeps.
 
-It writes a local file (``--out``, or the module's text on the screen) and
-sends nothing: a module goes to the wiki as a sandbox draft with the
-maintainer's go, like any page.
+It writes a local file (``--out``, or the module's text on the screen), and
+with ``--out`` the module's documentation page beside it (``<file>_doc.wiki``:
+what the module is, linking the help and the reference), and sends nothing:
+a module goes to the wiki as a sandbox draft with the maintainer's go, like
+any page.
 """
 
 from __future__ import annotations
@@ -20,7 +22,7 @@ from idleonwikibot.core.cli.common import add_archive_root, add_common, fail
 from idleonwikibot.core.cli.resolve import NotExtracted, sections_for
 from idleonwikibot.core.cli.wiki_preview import find_subject
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
-from idleonwikibot.core.wiki.module_layout import layouts, lua, module_source
+from idleonwikibot.core.wiki.module_layout import layouts, lua, module_doc, module_source
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
 
@@ -61,6 +63,10 @@ def run_wiki_module(args: argparse.Namespace) -> int:
         return 0
     args.out.write_text(text, encoding="utf-8")
     print(f"wrote {args.out}")
+    if not args.tables:
+        doc = args.out.with_name(f"{args.out.stem}_doc.wiki")
+        doc.write_text(module_doc(built), encoding="utf-8")
+        print(f"wrote {doc}")
     return 0
 
 

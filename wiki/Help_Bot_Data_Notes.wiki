@@ -5,7 +5,7 @@
 | content = A note is your own text on one row of a table that the bot draws from game data. It can be a link, a remark, a picture or a clearer wording. The row belongs to the bot. The note belongs to you. The bot never writes it.
 }}
 
-'''Pages:''' [[Help:Bot Data|Overview]], '''Notes''', [[Help:Bot Data/Sources|Sources]], [[Help:Bot Data/Tables|Tables and numbers]]
+'''Pages:''' [[Help:Bot Data|Overview]], '''Notes''', [[Help:Bot Data/Sources|Sources]], [[Help:Bot Data/Tables|Tables and numbers]], [[Help:Bot Data/Modules|Modules]]
 
 == Before you write a note ==
 * A note adds to a row or replaces its wording. It cannot add a row. If the game does not list a purchase, talent or quest, there is no row to attach a note to.

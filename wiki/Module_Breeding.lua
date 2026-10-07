@@ -2,7 +2,7 @@
 --
 -- IdleonWikiBot writes the data page from the game's own files: the rows, and
 -- nothing about how they look. This module is the wiki's: it says how each
--- table looks, and IdleonWikiBot never rewrites it. Help:Game Tables shows how
+-- table looks, and IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how
 -- to change a table, with worked examples; Module:GameTable/doc lists every
 -- option.
 --

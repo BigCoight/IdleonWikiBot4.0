@@ -1358,5 +1358,25 @@
  {
   "file": "Module_Stamps.lua",
   "title": "Module:Stamps"
+ },
+ {
+  "file": "Help_Bot_Data_Modules.wiki",
+  "title": "Help:Bot Data/Modules"
+ },
+ {
+  "file": "Module_GameTable_doc.wiki",
+  "title": "Module:GameTable/doc"
+ },
+ {
+  "file": "Module_Breeding_doc.wiki",
+  "title": "Module:Breeding/doc"
+ },
+ {
+  "file": "Module_Cooking_doc.wiki",
+  "title": "Module:Cooking/doc"
+ },
+ {
+  "file": "Module_Killroy_doc.wiki",
+  "title": "Module:Killroy/doc"
  }
 ]
