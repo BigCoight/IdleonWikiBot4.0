@@ -129,12 +129,26 @@ cap.
 - **A table stands with its notes page emptied of game facts.** A note holds
   only what the game does not: a link, a remark, a name the game lacks. A game
   fact found on a notes page moves to the data.
-- **One Python module generates one `data.json` page**, under
-  `core/wiki/subjects/`, named after its subject: the page's builder, its row
-  builders and the helpers only it uses. A subject too large for one file
-  becomes a package that still builds one page (`subjects/caverns/`).
-  `data_pages.pages()` lists the subjects. A new page never goes into a
-  shared file.
+- **One subject class generates one `data.json` page**, in
+  `idleonwikibot/subjects/`, named after its subject: its tables, each with
+  its rows, key, filters and fields, found by discovery like repositories. A
+  subject too large for one file becomes a package that still builds one page
+  (`subjects/caverns/`). `data_pages.BUILDERS` lists only the Cargo item, NPC
+  and enemy pages. A new page never goes into a shared file; `new-subject`
+  starts one, with its test and data page, and `docs/adding-a-wiki-table.md`
+  is the guide.
+- **A data page holds data only** (`_tables`: rows and values). How a table
+  looks is `Module:<Subject>`: `wiki-module` writes its first version
+  (`T.subject(<Subject>, <layouts>)`) and `/doc`, then the module is the
+  wiki's and the bot never rewrites it. A module reads its data with
+  `T.rows(<Subject>, <table>)` and `T.values(...)`, never a raw key; articles
+  call `{{#invoke:<Subject>|<table>|...}}`. `Module:GameTable` is the library
+  (`Module:GameTable/doc`; examples on `Help:Bot Data/Modules`). An old key
+  stays on a data page only while another module reads it by name.
+- **Before `wiki-update` from `main`, run a full `extract --version 1.22`**:
+  a stale `_grants.json` drops data (16 talents' books on 2026-10-07).
+  `wiki-update` renders the pages that read a data page with the new data
+  before sending it, and stops on a page that would show a new problem.
 - **Add Cargo only where it earns its cost:** rows another page queries (an
   item's sources and uses), rows stored from many pages (a note on each
   entity's page), or a filter across subjects. Name the reader that needs it.

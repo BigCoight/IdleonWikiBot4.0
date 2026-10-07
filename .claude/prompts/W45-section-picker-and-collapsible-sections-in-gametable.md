@@ -7,7 +7,7 @@
 | **Model** | **Opus** |
 | **Effort** | **`medium`** — `/effort medium` |
 | **Size** | **M** |
-| **Status** | **Waits for W34.** The Justice draft is agreed in the sandbox; the function's spec on three real lists is the first stop. |
+| **Status** | **Ready.** The Justice tab is live on its own stylesheet; the function's spec on three real lists is the first stop. |
 
 **Why this model.** Opus: a library function every subject module may call, the phone layout in CSS, and a survey of the whole wiki for lists to convert.
 
