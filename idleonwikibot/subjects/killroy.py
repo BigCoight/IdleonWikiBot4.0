@@ -156,9 +156,3 @@ class Killroy(Subject):
 
     def prime_values(self) -> dict[str, str]:
         return {"percent": PRIME_FORMULA, "damage": PRIME_DAMAGE_FORMULA}
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys the module drew from before it read the tables, kept until
-        the module reading the tables is live."""
-        return {"shop": shop(self.source), "rooms": rooms(self.source), "prime": prime(self.source),
-                "primeFormula": PRIME_FORMULA, "primeDamageFormula": PRIME_DAMAGE_FORMULA}
