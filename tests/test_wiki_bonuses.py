@@ -21,8 +21,8 @@ from idleonwikibot.subjects.bonuses import (
     _distinct,
     _filled,
     _named,
+    _payload,
     bonus_systems,
-    bonuses_data,
     place_label,
 )
 
@@ -80,8 +80,7 @@ def test_every_family_is_one_the_module_groups_by() -> None:
 
 @pytest.fixture(scope="module")
 def page(extracted: Callable[..., Version]) -> dict[str, Any]:
-    built = bonuses_data(Source.for_version(extracted("1.22")), "1.22")
-    loaded: dict[str, Any] = json.loads(built.text)
+    loaded: dict[str, Any] = _payload(Source.for_version(extracted("1.22")), "1.22")
     return loaded
 
 

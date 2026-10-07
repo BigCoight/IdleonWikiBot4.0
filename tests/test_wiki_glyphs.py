@@ -18,7 +18,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.misc.font_glyph import FontGlyph
 from idleonwikibot.repos.misc.font_glyph_repo import FontGlyphRepo
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects.glyphs import glyphs_data
+from idleonwikibot.subjects.glyphs import _payload
 
 
 def test_every_rule_is_text_or_a_file_with_alt_text() -> None:
@@ -79,7 +79,7 @@ def _fonts(tmp_path: Path, held: list[int]) -> Source:
 
 
 def test_the_page_draws_an_icon_by_file_and_a_letter_by_text(tmp_path: Path) -> None:
-    page = json.loads(glyphs_data(_fonts(tmp_path, [ord("识"), ord("潤")]), "1.22").text)
+    page = _payload(_fonts(tmp_path, [ord("识"), ord("潤")]), "1.22")
     assert page["screens"]["Sushi Station"] == 109
     assert page["fonts"]["109"]["识"] == {"file": "Sushi Fuel Text Icon.png", "alt": "Fuel"}
     assert page["fonts"]["109"]["潤"] == {"text": "&"}
@@ -88,7 +88,7 @@ def test_the_page_draws_an_icon_by_file_and_a_letter_by_text(tmp_path: Path) -> 
 def test_a_rule_whose_glyph_the_build_lacks_is_left_off_the_page(tmp_path: Path) -> None:
     # A file cut from an earlier build, drawn for a character this build no
     # longer draws that way, would publish a picture the game does not show.
-    page = json.loads(glyphs_data(_fonts(tmp_path, [ord("潤")]), "1.22").text)
+    page = _payload(_fonts(tmp_path, [ord("潤")]), "1.22")
     assert "识" not in page["fonts"]["109"]
 
 

@@ -23,7 +23,6 @@ marks and all; the module fills them.
 
 from __future__ import annotations
 
-import json
 import re
 from collections import defaultdict
 from collections.abc import Callable
@@ -32,8 +31,9 @@ from functools import cache
 from typing import Any
 
 from idleonwikibot.core.wiki.curves import curve, fitted_curve, scaling_curve
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject
 from idleonwikibot.models.common.level_curve import LevelCurve
 from idleonwikibot.models.misc.stat_bonus import StatBonus, StatBonusGrant, StatBonusPlace
 from idleonwikibot.repos.base import Repository
@@ -603,7 +603,7 @@ def _stat_list(
     return out
 
 
-def bonuses_data(source: Source, version: str) -> DataPage:
+def _payload(source: Source, version: str) -> dict[str, Any]:
     """Every bonus by name, each named stat's list of them, and each view's."""
     stats = source.repo(StatBonusRepo).as_list
     bonuses, names = bonus_entries(source, stats)
@@ -630,14 +630,18 @@ def bonuses_data(source: Source, version: str) -> DataPage:
         if not listed["places"]:
             del listed["places"]
         lists[view.name] = listed
-    payload = {
+    return {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "bonuses": bonuses,
         "stats": dict(sorted(lists.items())),
     }
-    return DataPage(
-        title="Module:Bonuses/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Bonuses-data.json",
-    )
+
+
+class Bonuses(Subject):
+    """``Module:Bonuses/data.json``'s keys as they stand: Module:Bonuses reads them by
+    name, and the page has no tables."""
+
+    def module_keys(self) -> dict[str, Any]:
+        found = _payload(self.source, self.version)
+        found.pop("_generated", None)
+        return found

@@ -37,9 +37,7 @@ from idleonwikibot.core.wiki.data_page import JSON_MODEL, DataPage
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, discover
 from idleonwikibot.subjects import (
-    bonuses,
     enemy,
-    glyphs,
     item,
     item_extras,
     item_recipe,
@@ -96,8 +94,6 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     item_recipe.item_recipe_data,
     item_extras.item_extras_data,
     enemy.enemy_data,
-    glyphs.glyphs_data,
-    bonuses.bonuses_data,
 )
 
 

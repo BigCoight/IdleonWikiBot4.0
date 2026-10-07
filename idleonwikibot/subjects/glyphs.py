@@ -14,16 +14,16 @@ would publish a picture the game does not show.
 
 from __future__ import annotations
 
-import json
 from typing import Any
 
 from idleonwikibot.core.wiki import glyphs
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject
 from idleonwikibot.repos.misc.font_glyph_repo import FontGlyphRepo, glyph_key
 
 
-def glyphs_data(source: Source, version: str) -> DataPage:
+def _payload(source: Source, version: str) -> dict[str, Any]:
     """Each screen's font, and each glyph's text or picture."""
     repo = source.repo(FontGlyphRepo)
     rules = glyphs.rules()
@@ -38,15 +38,19 @@ def glyphs_data(source: Source, version: str) -> DataPage:
         for whole in rules.wholes
         if all(repo.get(glyph_key(whole.font, ord(c))) is not None for c in whole.text)
     }
-    payload = {
+    return {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "screens": dict(sorted(rules.screens.items())),
         "fonts": {font: fonts[font] for font in sorted(fonts, key=int)},
         "wholes": wholes,
     }
-    return DataPage(
-        title="Module:Glyphs/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Glyphs-data.json",
-    )
+
+
+class Glyphs(Subject):
+    """``Module:Glyphs/data.json``'s keys as they stand: Module:GameTable reads them by
+    name, and the page has no tables."""
+
+    def module_keys(self) -> dict[str, Any]:
+        found = _payload(self.source, self.version)
+        found.pop("_generated", None)
+        return found
