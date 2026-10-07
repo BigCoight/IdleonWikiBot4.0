@@ -7,12 +7,13 @@ from typing import Any
 
 import pytest
 
-from idleonwikibot.core.extract.facts import FactNotFound, read_facts
+from idleonwikibot.core.extract.facts import FactNotFound, Record, read_facts
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
-from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.anchors import Literal, Name, canonical_of
 from idleonwikibot.facts.shapes.chain import Chain
-from idleonwikibot.facts.shapes.holes import Chance, Int, Words
+from idleonwikibot.facts.shapes.fills import Fills
+from idleonwikibot.facts.shapes.holes import Cases, Chance, Int, Words
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.world1.anvil_points import ANVIL_POINT_COSTS
 from idleonwikibot.facts.world3.tiny_cog_roll import TINY_COG_ROLL
@@ -187,3 +188,69 @@ def test_a_chain_in_two_places_is_told_apart_by_the_code_around_it() -> None:
         {"below": 4.0, "value": "ResetFrag"},
         {"below": None, "value": "PremiumGem"},
     ]
+
+
+#: A screen that reads an upgrade's text by its place ``s`` and fills its marks.
+FILLED = (
+    'function draw(){var s=0;for(;5>s;)this._DT1=""+h.string(a.engine.getGameAttribute("CustomLists").h.Up[s][5]),'
+    '2==s||3==s?this._DT1=y.replace(this._DT1,"$",""+(1e6>q._customBlock_Up("Cap",s,0)'
+    '?q._customBlock_Comma(q._customBlock_Up("Cap",s,0)):"many")):'
+    '4==s&&(this._DT1=y.replace(y.replace(this._DT1,"}","x"),"$",""+a.engine.getGameAttribute("Spelunk")[s]))'
+    ',this._DL1=[],s++}'
+)
+
+
+def fills_read(shape: Fills, source: str) -> Record:
+    raw = source.encode()
+    return shape(parse(raw).root_node, raw)
+
+
+def test_a_screens_fills_are_read_by_place_with_the_place_written_as_its_number() -> None:
+    shape = Fills(anchor=Name("Up"), start="CustomLists.h.Up[$row][5]")
+    assert fills_read(shape, FILLED) == {"dollar": {
+        # One arm tests 2 or 3; the first of its two formattings is kept.
+        "2": '""+(1e6>q._customBlock_Up("Cap",2,0)?q._customBlock_Comma(q._customBlock_Up("Cap",2,0)):"many")',
+        "3": '""+(1e6>q._customBlock_Up("Cap",3,0)?q._customBlock_Comma(q._customBlock_Up("Cap",3,0)):"many")',
+        # `s` is written as 4 where it stands whole, not inside `Spelunk`.
+        "4": '""+a.engine.getGameAttribute("Spelunk")[4]',
+    }}
+
+
+def test_each_mark_is_its_own_first_fill() -> None:
+    shape = Fills(anchor=Name("Up"), start="CustomLists.h.Up[$row][5]", marks=("}", "$"), record=lambda found: found)
+    assert fills_read(shape, FILLED)["4"] == {"}": '"x"', "$": '""+a.engine.getGameAttribute("Spelunk")[4]'}
+
+
+def test_a_place_filled_twice_is_refused() -> None:
+    twice = FILLED.replace("4==s&&", "3==s&&")
+    with pytest.raises(FactNotFound, match="3 is filled twice"):
+        fills_read(Fills(anchor=Name("Up"), start="CustomLists.h.Up[$row][5]"), twice)
+
+
+def test_two_screens_filling_after_the_same_start_are_refused() -> None:
+    # The same draw in a second function is a second screen: which one the
+    # record is would be a guess.
+    second = FILLED.replace("function draw()", "function other()")
+    with pytest.raises(FactNotFound, match="2 blocks"):
+        fills_read(Fills(anchor=Name("Up"), start="CustomLists.h.Up[$row][5]"), FILLED + second)
+
+
+def test_a_start_that_matches_nothing_names_the_nearest_code() -> None:
+    with pytest.raises(FactNotFound, match="nearest"):
+        fills_read(Fills(anchor=Name("Up"), start="CustomLists.h.Up[$row][6]"), FILLED)
+
+
+def test_a_sum_with_any_other_terms_matches_its_one_term_alone() -> None:
+    # A later build adds a term to a sum (`... * 200 + JellyOperation(...)`);
+    # `x + $$$` reads the earlier build's bare `x` and the later sum alike.
+    shape = Pieces(pieces=("$base * (1 + $_ / 100) + $$$",), holes={"base": Int(1, 1000)})
+    for code in ("function f(){return 200*(1+q/100)}", "function f(){return 200*(1+q/100)+j(41)}"):
+        assert shape.values([canonical_of(parse(code.encode()).root_node)]) == {"base": 200}
+
+
+def test_cases_reads_the_numbers_one_term_is_tested_against() -> None:
+    shape = Pieces(pieces=("$tested ? $_ : $_",), holes={"tested": Cases()})
+    code = "function f(){return 4==G[151]||18==G[151]||26==G[151]?1:2}"
+    assert shape.values([canonical_of(parse(code.encode()).root_node)]) == {"tested": [4, 18, 26]}
+    with pytest.raises(FactNotFound, match="more than one term"):
+        shape.values([canonical_of(parse(code.replace("18==G", "18==H").encode()).root_node)])

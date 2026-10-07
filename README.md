@@ -157,6 +157,10 @@ Bare `pytest` runs everything. Two markers subtract, only when asked:
 
 ## The manual
 
+- **[docs/maintaining.md](docs/maintaining.md)** -- the game updated, now what:
+  update day, the "Not yet read" lists, labelling a table, capturing a fact,
+  finding things, keeping facts healthy and releasing, in the app, with worked
+  examples on 1.22. Start here.
 - **[docs/workflow.md](docs/workflow.md)** -- a new Steam build, end to end:
   capturing, labels, reading the report, re-deriving an old build, the server's
   values, publishing, and the credentials each account needs.

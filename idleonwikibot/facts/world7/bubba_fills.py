@@ -13,53 +13,25 @@ at ``discounts``::
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.holes import Cases, Number
+from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.base import Model
 
-NUMBER = r"(\d+(?:\.\d+)?)"
-BONUS = r'm\._customBlock_Bubbastuff\("TotUpgBonus",5,0\)'
+#: The bonus of the upgrade Buyer Grin's Happiness grows with.
+BONUS = 'Bubbastuff("TotUpgBonus", 5, 0)'
 
 
-def _one(pattern: str, text: str, what: str) -> tuple[str, ...]:
-    found = set(re.findall(pattern, text))
-    if len(found) != 1:
-        raise FactNotFound(f"{what}: {len(found)} rules of the known shape")
-    one = found.pop()
-    return one if isinstance(one, tuple) else (one,)
-
-
-def read_bubba_fills(root: Node, source: bytes) -> Record:
-    """``{"pats_cap", "happiness_most", "happiness_half", "discounts"}``.
-
-    Raises:
-        FactNotFound: If a branch is missing or not the shape above.
-    """
-    text = text_of(root, source)
-    pats = _one(
-        r'"DailyPetting"==e\)return Math\.ceil\(k\._customBlock_Log2\(m\._customBlock_Bubbastuff\("RealLV",1,0\)\)'
-        r'\+Math\.min\(m\._customBlock_Bubbastuff\("RealLV",1,0\),' + NUMBER + r"\)\)",
-        text, "DailyPetting",
-    )
-    happiness = _one(
-        r'"DailyPet_HappinessFromUpg"==e\)return\(Math\.min\(1,' + BONUS + r"\)\+" + BONUS + r"/\(" + BONUS
-        + r"\+" + NUMBER + r"\)\*" + NUMBER + r"\)",
-        text, "DailyPet_HappinessFromUpg",
-    )
-    tests = _one(
-        r"((?:\d+==this\._GenINFO\[151\]\|\|)*\d+==this\._GenINFO\[151\])\?this\._DT1=y\.replace\(this\._DT1,"
-        r'"\$",""\+Math\.floor\(1e4\*\(1-1/\(1\+m\._customBlock_Bubbastuff\("TotUpgBonus"',
-        text, "Bubba's discounts",
-    )[0]
+def _record(holes: dict[str, Any]) -> Record:
+    """``{"pats_cap", "happiness_half", "happiness_most", "discounts"}``."""
     return {
-        "pats_cap": float(pats[0]),
-        "happiness_half": float(happiness[0]),
-        "happiness_most": float(happiness[1]),
-        "discounts": sorted(int(one) for one in re.findall(r"(\d+)==this", tests)),
+        "pats_cap": holes["pats_cap"],
+        "happiness_half": holes["happiness_half"],
+        "happiness_most": holes["happiness_most"],
+        "discounts": sorted(holes["discounts"]),
     }
 
 
@@ -76,6 +48,23 @@ BUBBA_FILLS = Fact(
     name="bubba_fills",
     at=WHOLE_FILE,
     about="what Happi Boi's and Buyer Grin's texts are filled with",
-    read=read_bubba_fills,
+    read=Pieces(
+        anchor=Literal("DailyPetting"),
+        pieces=(
+            Same('ceil(Log2(Bubbastuff("RealLV", 1, 0)) + min(Bubbastuff("RealLV", 1, 0), $pats_cap))'),
+            Same(f"min(1, {BONUS}) + {BONUS} / ({BONUS} + $happiness_half) * $happiness_most"),
+            Same(
+                '$discounts ? $_ = $_.replace($_, "$", "" + floor(1e4 * (1 - 1 / (1 + '
+                'Bubbastuff("TotUpgBonus", this._GenINFO[151], 0) / 100))) / 100) : $_'
+            ),
+        ),
+        holes={
+            "pats_cap": Number(0, 1000),
+            "happiness_half": Number(0, 1e6),
+            "happiness_most": Number(0, 1e6),
+            "discounts": Cases(),
+        },
+        record=_record,
+    ),
     gives=BubbaFillsRecord,
 )

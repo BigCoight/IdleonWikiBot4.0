@@ -1,0 +1,483 @@
+# Maintaining the bot
+
+What to do when the game updates, and how the local app's screens fit together
+while you do it. This guide is ordered by task. [app.md](app.md) describes
+each page; [workflow.md](workflow.md) covers capturing a build; and
+[adding-a-data-type.md](adding-a-data-type.md) covers the code. Read this one
+first.
+
+Every example below was done in the app on build 1.22. Start the app with:
+
+```bash
+python -m idleonwikibot app
+```
+
+It opens on <http://127.0.0.1:8000/>. Each section names the page it uses.
+
+## Contents
+
+1. [Update day](#1-update-day)
+2. [Working the "Not yet read" lists](#2-working-the-not-yet-read-lists)
+3. [A game table into a repository: `/label`](#3-a-game-table-into-a-repository-label)
+4. [A fact from the code: `/capture`](#4-a-fact-from-the-code-capture)
+5. [Finding things: `/find` and `/catalogue`](#5-finding-things-find-and-catalogue)
+6. [Keeping facts healthy: `/facts`](#6-keeping-facts-healthy-facts)
+7. [Releasing the change](#7-releasing-the-change)
+
+## 1. Update day
+
+### Run `update`
+
+When Steam installs a new build, run `update`, either in a terminal or from
+`/commands` in the app:
+
+```bash
+python -m idleonwikibot update
+```
+
+It reads the installed build, extracts and exports it, and archives it. It
+compares the new build with the one before and lists what nothing reads. It
+writes all of this to one report, `update_report.json`, next to the build's
+export. Expect it to take minutes.
+
+**If the build is already captured, `update` stops and writes nothing:**
+
+```
+the installed build is already captured as 1.22 (49a106e5ea60, captured 2026-09-22 09:53:48)
+Nothing was rebuilt. Pass --force to do it anyway.
+```
+
+The front page `/` shows the same thing ("Installed build … is captured as
+1.22"). In that case there is nothing to do. Do not pass `--force` just to get a
+report: it captures the build into `archive/` again.
+
+### Read "what broke" on `/report`
+
+Open `/report`. It has three parts, read top to bottom.
+
+![The update report for 1.22](images/report.png)
+
+**What broke** lists three kinds of trouble:
+
+- **Facts that refused.** A fact is a value the bot reads out of the game's code
+  (a cost, a chance, a list). A refusal comes with the reader's reason and,
+  where it has one, the code that came closest and how that code differs.
+  [Section 6](#6-keeping-facts-healthy-facts) shows how to read one.
+- **Repositories that failed to build.** A repository turns one of the game's
+  tables into exported rows. A failure here means it exported nothing for this
+  build.
+- **Repositories with new problems.** A problem is a warning a repository
+  recorded while building, such as a duplicate key or a row of the wrong width.
+  Only messages the previous build did not have are listed. If the previous
+  build's export has no `problems.json`, nothing can be compared, so every
+  problem is listed and the page says so. On 1.22 that is 25 repositories,
+  all listed because 1.21's export has no `problems.json`.
+
+**Is a break the game's change, or a reader to fix?** Open the code the
+refusal names on `/rules` or `/handlers`, and compare it with the "differs" part
+of the message:
+
+- **The same code with a renamed or moved term** is a reader to fix. The game
+  still does the same thing, so the fact should still read. Examples: a loop
+  variable that was `i` and is now `s`, a sum whose terms changed order, or a
+  sum that gained or lost a term the fact does not use. Re-capture it
+  ([section 4](#4-a-fact-from-the-code-capture)) or widen its pattern.
+- **New or different code** is a change in the game: a new branch, a new term
+  the value depends on, or a constant that changed. Look at the logic
+  comparison of `/changelog` for that function. If the game's meaning changed,
+  so must the fact.
+- **A repository problem that names a row** ("RegAchieves has 490 rows, more
+  than the 6 known worlds account for") usually means the game added rows.
+  The message says what to edit, which is usually a file under
+  `idleonwikibot/overrides/`.
+
+### Read "what's new" and "what changed"
+
+**What's new** counts each "Not yet read" list for this build and how many
+entries are new in it. Each count links to its list, already filtered to the
+new entries. On 1.22 against 1.21: 114 tables, 15 columns, 28 unnamed columns
+and 179 code entries, 37 of them new.
+
+**What changed** has one line per comparison: sections, data, logic, assets
+and maps. Each line links to that part of `/changelog`. On 1.22: 1 new
+section, 54 repositories changed, 21 rules added and 86 changed, and 210
+pictures added and 43 redrawn. Read the data and logic comparisons for each
+system you maintain. A fact whose value moved between the two builds is listed
+here as well, for review: a moved value may be a patch changing a constant, or
+a reader that has started matching the wrong code.
+
+## 2. Working the "Not yet read" lists
+
+Two pages list what a build holds that the bot does not read yet:
+
+- `/not-yet-read/tables` lists tables no repository reads, columns the game's
+  code reads that no repository exports, and exported columns whose name is
+  still a proposal.
+- `/not-yet-read/code` lists data written into the game's code that no fact
+  reads: arrays, packed number strings (`"0 6 8 11 12"`), chains of tests,
+  rules that return one constant, and runs of strings.
+
+Add `?new=1` to see only what is new against the build before
+(`/not-yet-read/code?version=1.22&new=1`). On update day, start with the new
+entries.
+
+![Not yet read: code, new in 1.22](images/not-yet-read-code.png)
+
+Each entry links to the code that reads it (`/handlers`, `/rules`) and to the
+table (`/data`). The tables list puts the tables the game's code reads most
+first; the code list puts the entries holding the most literals first.
+
+### Data, or presentation?
+
+Not every entry is game data. Something the wiki would show is data. Something
+that only tells the screen how to draw is not. On 1.22:
+
+| Entry | Data? | Why |
+| --- | --- | --- |
+| `BugNestInfo` (table, 15 × 3) | yes | each bug nest's spawn point; used as the example in section 3 |
+| `Tower2Stats.BaseTowerCost` (code, chain of 18) | yes | each tower's base cost; used as the example in section 4 |
+| `*LANG` tables, `NPCdialogue*` | no | translations and dialogue: 19 of the 114 tables |
+| `AnimationOffsets`, `ExpBarHues`, `FishItemXYcoords` | no | how the screen draws |
+| `["@TRADING@","__INTEL__",…]` (code array) | no | labels the screen draws over the Armory's shelves |
+
+About a quarter of the code list's top entries are not data. **Nothing in the
+app sets an entry aside**, so one that is not data appears again on every
+build. Leave it in the list and pass over it. Screen positions are the
+exception: an array of coordinate pairs in a handler is already set aside and
+counted ("23 lists of screen positions").
+
+## 3. A game table into a repository: `/label`
+
+The example is the 1.22 table `BugNestInfo`, from the tables list. It has 15
+rows of three numbers each.
+
+### Open it
+
+Open `/label?version=1.22&section=BugNestInfo`. You can also go to `/label` and
+pick the section from the list there, where unread sections come first.
+
+Under each column the screen shows:
+
+- its values and how often each occurs;
+- **a suggested type, with its evidence** ("all 15 values are whole numbers, 0
+  to 15"). A suggestion is only applied when you press its **use** button;
+- **Refers to**: repositories whose keys the column's values are. Links are
+  only suggested from repositories keyed by names. Every repository keyed by
+  position has the keys 0, 1, 2…, so a column of small numbers always matches
+  them all; they are shown with their share and are not suggested;
+- **Read by**: the game's code that reads this column. **This is the evidence
+  for naming it.**
+
+### Name and type the columns from the evidence
+
+Follow **Read by** to `/handlers`. `BugNestInfo` is read in
+`Design_23_23_EveryScene._event_Every005Seconds`:
+
+```
+CreateMonster(
+    "Bug" + round(r + 1),
+    CustomLists.BugNestInfo[r][0],
+    CustomLists.BugNestInfo[r][1]
+)
+save.MonsterHP[floor(CustomLists.BugNestInfo[r][2])] = 0
+```
+
+The handler alone settles columns 1 and 2. Column 0 needs the helper's own
+code: `CreateMonster(type, node, x)` reads the spawn height from `NodeY[node]`.
+That helper is neither a rule nor a handler. `/capture?find=` can reach it,
+but its list of matching functions has no names, so finding the right one
+means opening them in turn. So:
+
+| Column | Name | Type | Evidence (written into the model) |
+| --- | --- | --- | --- |
+| 0 | `spawn_node` | Count | `CreateMonster(type, node, x)` spawns the swarm at this node; its height is `NodeY[node]` |
+| 1 | `spawn_x` | Count | `CreateMonster`'s third argument: the swarm's x |
+| 2 | `monster_slot` | Count | `MonsterHP[slot]` is reset and `MapMonstersList[slot - 1]` names the bug |
+
+Name each field after what the game does with it, never `x1`. If nothing
+settles what a column is, tick **asked**. The column then goes on the list of
+questions for the game's developer, and you do not guess.
+
+Fill in the model's name (`BugNest`), one line saying what a row is ("One bug
+nest: where its swarm spawns."), its area and category. **Key** is the row's
+index unless a column is a name. **Rows the game never shows** leaves out rows
+whose field holds a given value, and records the reason with them.
+
+![Labelling BugNestInfo](images/label-columns.png)
+
+### Preview, then save
+
+**Preview** shows each file a save would write, as a diff:
+
+- the model `models/misc/bug_nest.py`;
+- the repository `repos/misc/bug_nest_repo.py`;
+- a test, `tests/test_bug_nest.py`, made from row 0;
+- a change note.
+
+It also shows the 15 rows it would export (`"0": {"spawnNode": 1, "spawnX":
+905, "monsterSlot": 17}`) and the TypeScript interface.
+
+**Save** asks you to confirm, writes those files into the checkout, and then
+checks them. Each check runs in its own process: ruff, mypy, the new test, an
+`export --only BugNestRepo`, and the wiki data pages of any wiki subject that
+reads the repository. All five passed on 1.22.
+
+### Reopen an existing repository
+
+Open `/label?version=1.22&repo=BugNestRepo`, or any repository by its class
+name. The screen opens already labelled. A save then rewrites only the field
+lines you changed, and keeps a hand-written `build()` as it is. A renamed field
+is recorded in `overrides/names/renamed.toml`. Code elsewhere that reads the
+old name is listed, not rewritten.
+
+**Restart the app after saving a new repository.** The app reads the list of
+repositories when it starts, so until it restarts, `?repo=BugNestRepo` answers
+"No repository named 'BugNestRepo'".
+
+![The repository reopened](images/label-reopened.png)
+
+### What still needs a hand edit
+
+The screen labels one table's columns. Anything else is an edit to the
+written files:
+
+- **Joining another table.** Which map a nest is on is in a second list,
+  `BugNestCurrentMap[r]`, read by the same index. Reading it in is a few lines
+  in `build()`.
+- **A computed field**, a curve or a value from a rule. See
+  [adding-a-data-type.md](adding-a-data-type.md).
+- **The change note.** Check its wording before you commit
+  ([section 7](#7-releasing-the-change)).
+
+## 4. A fact from the code: `/capture`
+
+The example is `Tower2Stats.BaseTowerCost` from the code list: a chain giving
+each tower in the Worship tower defence its base cost.
+
+### Find the code
+
+You can reach the code three ways:
+
+- **From `/rules` or `/handlers`.** Every rule and handler has a **capture**
+  link. A rule whose name repeats its function's name, such as
+  `Dungon.Dungon` or `CommaNotation.CommaNotation` (100 of the 1,722 rules on
+  1.22), does not open from that link: the page answers "no branch". Such a
+  rule can only be opened with `?find=` below, and only if it holds a string
+  few functions hold. `Dungon` holds none.
+- **By a string the code holds**: `/capture?version=1.22&find=<the string>`
+  lists the functions holding it, by size and without names, at most 40.
+  Choose a string few functions hold.
+- **From a "Not yet read: code" entry**, which names its rule or handler.
+
+Here: `/capture?version=1.22&rule=Tower2Stats.BaseTowerCost`.
+
+![The capture view](images/capture.png)
+
+### Click, choose a shape, name the holes
+
+Click a piece of the code: the innermost expression under the pointer is
+selected. Here that is the outer `?` of the chain, which selects the whole
+chain. The view offers each shape that could read the selection, already read
+on the build:
+
+- **pieces** turns the code into a pattern whose numbers are holes. On this
+  chain it makes 16 holes: `0` and `1` stay written by default, because they
+  are usually arguments, not values. Untick each tower index (2 to 8) so it
+  stays written. Name each cost hole `tower_0_cost` … `tower_8_cost`, and set
+  its range. Press **Preview with these holes**. It reads on 1.22 as
+  `{"tower_0_cost": 2, "tower_1_cost": 4, …, "tower_8_cost": 125}`;
+- **threshold chain** runs a chain of `number > input` tests. It refuses this
+  one because the tests are `==`: "compares nothing against a number".
+
+**Add another piece** keeps what you have selected and adds a second place,
+for a fact whose values are in several parts of the code.
+
+### Save
+
+Give the fact a name (`tower_base_costs`), a system (`world3`) and one line
+saying what it is, then press **Save the declaration and its test**. It writes
+`idleonwikibot/facts/world3/tower_base_costs.py` and
+`tests/test_fact_tower_base_costs.py`. Run the test, then run `extract
+--facts-only` for the build so the new fact reaches its sections:
+
+```bash
+python -m idleonwikibot extract --version 1.22 --facts-only
+```
+
+**Check where a captured rule's fact is declared.** A fact captured from a rule
+is written with `at=WHOLE_FILE` and no anchor. Read like that, it builds the
+code tree of the whole bundle: `tower_base_costs` takes 67 seconds on 1.22,
+where the slowest other fact takes 16. Until the save writes the rule's
+branch, edit the declaration to read only the rule:
+`at=Branch("Tower2Stats", "BaseTowerCost")`, imported from
+`core.extract.facts`. Declared like that, it reads the same record on 1.22 in
+under 4 seconds.
+
+### When a shape does not fit
+
+Shapes cover most facts: 106 of 184. Write a reader by hand when:
+
+- the fact is a structure built by walking the code (a list of drops built
+  in a loop, a table assembled from pushes);
+- it joins a rule with a list beside it;
+- it is one formula per branch, each branch a different shape.
+
+A hand reader goes in `idleonwikibot/facts/<system>/<name>.py`, beside the
+shape-declared facts, as a function that takes the pointed node and the bundle
+and returns the record. Copy the closest existing reader. A **screen that fills
+a text's `$` place by place** (the Sushi Station's upgrades, the Compass, Mr
+Minehead) is declared with the `Fills` shape in `facts/shapes/fills.py`. That
+is a few lines of declaration (see
+`facts/world7/sushi_upgrade_fills.py`), not a hand reader; `/capture` does not
+offer it yet.
+
+## 5. Finding things: `/find` and `/catalogue`
+
+### A value you saw in the game: `/find`
+
+Type what the game shows. `/find?version=1.22&q=Arctis nods` finds the text in
+the research-grid fact's record and in the handler that writes it, with `_`
+read as a space:
+
+![Finding a text](images/find.png)
+
+**A number is also matched as the game displays it.** "How a number is read"
+lists the forms, each a way the game turns a stored value `s` into the `x` you
+typed:
+
+- **stored**: `s = x`;
+- **complement**: `100 − s = x`;
+- **fraction**: a fraction shown as a percentage, `s × 100 = x`, so 0.001 is
+  found by `0.1%`;
+- **complement-fraction**: `(1 − s) × 100 = x`;
+- **percent**: hundredths shown as a percentage, `s ÷ 100 = x`;
+- **percent-reciprocal**: `100 ÷ s = x`;
+- **reciprocal**: `1 ÷ s = x`, so a stored 1000 is found by `0.001`;
+- **rounded**: `s` reads as `x` after rounding or truncating to `x`'s digits. Searching `0.1%` on 1.22 finds the Armory's
+`0.1` and every 0.001 drop chance in the drop tables, each under the form that
+matched it. Every hit links to the row (`/data`) or the code (`/rules`,
+`/handlers`).
+
+### Where does X live?: `/catalogue`
+
+`/catalogue?q=armory` lists every repository and fact whose name or
+description matches, with its source (a table, the code, or derived from
+other repositories), its category, and how many wiki pages read it:
+
+![The catalogue](images/catalogue.png)
+
+A repository's own page, such as `/catalogue/ArmoryUpgradeRepo`, shows:
+
+- its files and the tables it is built from;
+- its fields;
+- its row count on each exported build;
+- the wiki subjects that read it;
+- every rule and handler that reads its tables, with the columns each reads.
+
+## 6. Keeping facts healthy: `/facts`
+
+`facts-history` reads every fact on every archived build and records the
+value, or why the reader refused:
+
+```bash
+python -m idleonwikibot facts-history
+```
+
+The first run parses every archived bundle: about 50 minutes for 53 builds
+with the default 4 workers. A later run reads only what is
+missing: a fact whose declaration changed, or a build not seen before.
+`/facts` shows the result, and `/facts?fact=<name>` shows one fact's builds as
+runs, one value per run.
+
+![Facts across the archive](images/facts.png)
+
+**Refuses after reading** is the column to watch. It means the fact read on
+an earlier build and refuses on a later one. On the 53 builds up to 1.22, five
+facts do: `crop_rules`, `boss_rules`, `anvil_recipe_unlocks`,
+`summoning_discounts` and `weekly_shop_picks`, 31 builds in all.
+
+**Changed in** lists the builds where a fact's value differs from the last
+build that read it.
+
+### Reading a refusal
+
+A refusal names the piece that failed, the holes it lacks, the code that came
+closest and how it differs. This one is a draft of the Armory's declaration,
+read on 1.20b:
+
+```
+piece 14 (holes: support_row, support_base) matches nothing; holes not found:
+none; nearest at byte 11040097 (87% alike):
+`if (e == "SupportEXP" || e == "SupportCollection") {
+    return (RoyalG("ArmoryUpgBonus", 43, 0) / 100 + 1) * 200
+}`
+```
+
+"holes not found: none" means every value the fact wants is in the nearest
+code. What differs is the shape around those values: on 1.22 the same return
+has one more term added (`+ JellyOperation(...)`). So the reader was too
+narrow. The fix is a pattern that allows any other terms, `... * $support_base
++ $$$`, not a new reading of the game.
+
+### A changed value
+
+A value that changes between two builds is listed on `/facts` and in the
+update report. Open both builds' code on `/rules`:
+
+- if the constant moved, the patch changed it, and the new value is right;
+- if the code around it moved, the reader may now be matching something else.
+  Re-capture the fact, or narrow its anchor.
+
+### Re-capturing
+
+Open the fact's code with `/capture`. Select the same piece, and check that the
+holes read what the old declaration read on the builds where it worked. Save it
+under a new name, or overwrite the old declaration by hand. Then run
+`facts-history --only <name>` and compare the two.
+
+## 7. Releasing the change
+
+### The change note
+
+Every change that alters the export carries a change note: one file under
+`.claude/changes/`, named after the change, with this header:
+
+```markdown
+---
+bump: minor        # minor: a new capability; patch: a fix
+format: false      # true if the exported data's shape changed
+renderer: false    # true if the deciphered rules' text changed
+---
+- New repository `BugNestRepo` (Misc), from `BugNestInfo`: 15 rows, 3 fields.
+```
+
+`/label`'s save writes one for you. Check its wording.
+
+**`format` is measured, not judged.** Export one build with the old code and
+with the new, and compare the keys of every exported file. A new repository is
+`format: true`. Rows added to an existing repository keep its shape, so they
+are `format: false`. `renderer` is measured the same way, by comparing the
+deciphered rules' text. `release`, run on `main` after a merge, numbers the
+version from the notes; never edit `RELEASES.md` by hand.
+
+### Refreshing `latest/`
+
+`generated/exported/latest/` is the newest build's export, committed so that
+`git diff` shows what a patch changed. `update` refreshes it as part of the
+capture. A change merged between patches does not refresh it: re-export the
+newest build, and mirror it with `core.store.latest.refresh`. Then commit
+`latest/` on its own, saying what moved.
+
+```bash
+python -m idleonwikibot export --version 1.22
+python -c "from idleonwikibot.core.store.latest import refresh; from idleonwikibot.paths import EXPORTED_ROOT; print(refresh(EXPORTED_ROOT, '1.22'))"
+```
+
+### Handing a new repository to the wiki side
+
+A repository only reaches the wiki through a wiki subject: a module under
+`idleonwikibot/subjects/` that turns repository rows into a data page. A new
+repository has no subject, which is why the labelling screen's check says "No
+wiki subject reads BugNestRepo". [adding-a-wiki-table.md](adding-a-wiki-table.md)
+covers adding one. [publishing-to-the-wiki.md](publishing-to-the-wiki.md)
+covers what the bot may write to the wiki, and the commands that send it.
