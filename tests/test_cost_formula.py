@@ -680,8 +680,9 @@ def test_every_coral_cost_formula_is_the_games_rule(v122: Version) -> None:
     rules = repo.rules(fact_named("coral_cost_rules"))
     if rules is None:
         pytest.skip("1.22's facts predate coral_cost_rules: extract --facts-only --version 1.22")
-    # The corals are drawn by the module from `corals`; Coral Kid's rows are declared.
+    # The corals are drawn by the module from the corals table; Coral Kid's rows are declared.
     data = json.loads(coral_reef.CoralReef(Source.for_version(v122), "1.22").page().text)
+    data["corals"] = expanded(data["_tables"]["corals"])
     data["kid"] = [{"index": one["number"] - 1, "costFormula": one["cost_formula"]}
                    for one in expanded(data["_tables"]["kid"]) if one["cost_formula"]]
     assert data["corals"] and data["kid"]
