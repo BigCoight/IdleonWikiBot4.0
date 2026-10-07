@@ -15,6 +15,7 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki import cost_formula
+from idleonwikibot.core.wiki.curves import whole
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import expanded
 from idleonwikibot.facts.registry import fact_named
@@ -635,7 +636,7 @@ def test_every_gem_shop_cost_formula_is_the_games_rule(v122: Version) -> None:
     rules = repo.rules(fact_named("gem_cost_rule"))
     if rules is None:
         pytest.skip("1.22's facts predate gem_cost_rule: extract --facts-only --version 1.22")
-    stepped = [one for one in repo.as_list if one.sold and gemshop.whole(one.cost_increment)]
+    stepped = [one for one in repo.as_list if one.sold and whole(one.cost_increment)]
     assert len(stepped) == 42
     for one in stepped:
         formula = gemshop.cost_formula(float(one.cost), float(one.cost_increment))
