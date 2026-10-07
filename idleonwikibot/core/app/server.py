@@ -68,6 +68,12 @@ _env = Environment(
 )
 
 
+#: How much of a section no repository reads the data page draws.
+RAW_ROWS = 500
+RAW_TEXT = 200_000
+#: Wider than this, with fewer rows than columns, a section is drawn turned.
+RAW_WIDE = 12
+
 #: Which top-level section each template belongs to, so the header can mark the
 #: current one. Declared rather than derived from the URL: `/commands/update` and
 #: `/changelog/data/ItemRepo` are both sub-pages, and a nav that lit up only on
@@ -367,15 +373,45 @@ class Handler(BaseHTTPRequestHandler):
         what it found rather than choosing between them.
         """
         label = views.resolve_label(archive, version, Artefact.DATA)
+        reading = views.repositories_for_section(archive, label, section)
         body = _html(
             "data.html",
             label=label,
             repo=repo,
             section=section,
-            reading_section=views.repositories_for_section(archive, label, section),
+            reading_section=reading,
+            raw=self._raw_section(label, section) if section and not reading else None,
             versions=views.picker_versions(archive),
         )
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+
+    def _raw_section(self, label: str, section: str) -> dict[str, Any] | None:
+        """A section no repository reads, as the game ships it, for the page to show.
+
+        Rows of values come back as a grid with the column numbers; any other
+        shape as indented JSON. At most :data:`RAW_ROWS` rows are drawn.
+        """
+        path = self.server.sections_root / label / f"{section}.json"
+        if not path.resolve().is_relative_to(self.server.sections_root.resolve()) or not path.is_file():
+            return None
+        content = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(content, list) and content and all(isinstance(row, list) for row in content):
+            width = max(len(row) for row in content)
+            if width > len(content) and width > RAW_WIDE:
+                # A few very long rows read better turned: one line per column.
+                turned = [
+                    [str(row[i]) if i < len(row) else "" for row in content]
+                    for i in range(min(width, RAW_ROWS))
+                ]
+                return {"rows": turned, "width": len(content), "total": width, "turned": True}
+            return {
+                "rows": [[str(cell) for cell in row] for row in content[:RAW_ROWS]],
+                "width": width,
+                "total": len(content),
+                "turned": False,
+            }
+        text = json.dumps(content, indent=1, ensure_ascii=False)
+        return {"text": text[:RAW_TEXT], "cut": len(text) > RAW_TEXT}
 
     def _indexed(self, archive: Archive, version: str | None) -> tuple[str, list[str]]:
         """The build a search means, and the builds that have an index."""

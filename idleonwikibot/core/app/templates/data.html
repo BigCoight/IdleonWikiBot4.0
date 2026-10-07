@@ -22,6 +22,25 @@
     <a href="/label?version={{ label|urlencode }}&section={{ section|urlencode }}">Label it into a repository</a>.</p>
   {% endif %}
 </div>
+{% if raw %}
+<h2>{{ section }}, as the game ships it</h2>
+{% if raw.rows %}
+{% if raw.turned %}
+<p class="dim">{{ raw.width }} row{{ "" if raw.width == 1 else "s" }} of {{ raw.total }} values, turned: each line is one position, each column one of the game's rows.{% if raw.total > raw.rows|length %} The first {{ raw.rows|length }} shown.{% endif %}</p>
+{% else %}
+<p class="dim">{{ raw.total }} row{{ "" if raw.total == 1 else "s" }}, {{ raw.width }} column{{ "" if raw.width == 1 else "s" }}{% if raw.total > raw.rows|length %}; the first {{ raw.rows|length }} shown{% endif %}.</p>
+{% endif %}
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>{{ "position" if raw.turned else "row" }}</th>{% for i in range(raw.width) %}<th>{{ ("row " ~ i) if raw.turned else i }}</th>{% endfor %}</tr></thead>
+  <tbody>{% for row in raw.rows %}<tr><td class="dim">{{ loop.index0 }}</td>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+</table>
+</div>
+{% else %}
+<pre style="overflow-x:auto">{{ raw.text }}{% if raw.cut %}
+...{% endif %}</pre>
+{% endif %}
+{% endif %}
 {% endif %}
 
 <div class="toolbar">
