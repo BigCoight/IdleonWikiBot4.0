@@ -5,6 +5,10 @@ the deciphered rules -- 1,069 of them on 1.20d -- and the exported rows, decide
 the names nobody has confirmed, and run the project's own commands with a form
 per command.
 
+**To work through an update in it, read [maintaining.md](maintaining.md)**: the
+task-ordered guide to these pages, with worked examples on 1.22. Each page
+below links to its section there.
+
 It is a *view*: every page calls the same functions the CLI calls, and nothing
 in it recomputes game data. Two pages write, and both are named below.
 
@@ -79,6 +83,8 @@ release rather than three rows that look alike.
 
 ### The changelog — `/changelog`
 
+Guide: [reading what changed](maintaining.md#read-whats-new-and-what-changed).
+
 What one patch did, as four comparisons: the sections the bundle gained or
 lost, the rows and fields that moved, the rules that changed, and the art.
 Pick two captures with the two pickers at the top; they are in **build order,
@@ -109,6 +115,8 @@ wrong answer that looks like an answer.
 
 ### The rule browser — `/rules`
 
+Guide: [finding the code to capture](maintaining.md#find-the-code).
+
 Every deciphered rule of one capture, searchable by name, formula, what it
 calls and what it reads. Search and filtering happen in the browser: the page
 is handed its own data once, so typing does not go to the server.
@@ -120,6 +128,8 @@ picking one would be a confident wrong answer in the one form a reader goes and
 checks.
 
 ### The handler browser — `/handlers`
+
+Guide: [naming columns from the code that reads them](maintaining.md#name-and-type-the-columns-from-the-evidence).
 
 What the game does when something happens -- a screen drawn, a purchase made, a
 scene set up -- wherever that code reads a shipped table, on the rule browser's
@@ -134,6 +144,8 @@ Handlers are not archived. They are re-derived from the archived bundle by
 that have one, and says which command writes it for one that does not.
 
 ### The data browser — `/data`
+
+Guide: [finding things](maintaining.md#5-finding-things-find-and-catalogue).
 
 One capture's exported rows, a repository at a time, up to 500 at once with
 sticky headers. Beside each repository, the rules that read a section it is
@@ -173,6 +185,8 @@ a fact rather than caching a guess.
 
 ### The update report — `/report`
 
+Guide: [update day](maintaining.md#1-update-day).
+
 What the last `update` of a build found, from `update_report.json` beside its
 export: **what broke** (every fact that refused, every repository that failed to
 build, every repository with a problem the previous build did not record),
@@ -182,6 +196,8 @@ of the changelog, linked to the whole of it). An update is: run one command,
 read this page, work down it.
 
 ### Capture a fact — `/capture`
+
+Guide: [a fact from the code](maintaining.md#4-a-fact-from-the-code-capture).
 
 A fact held in the game's code, captured by clicking it. Every rule on
 `/rules` and handler on `/handlers` has a **capture** link; code in neither is
@@ -208,11 +224,15 @@ once per build and kept while the app runs, so only the first click waits.
 
 ### Facts — `/facts`
 
+Guide: [keeping facts healthy](maintaining.md#6-keeping-facts-healthy-facts).
+
 Every fact's value on every archived build, as `facts-history` last wrote it:
 the builds read, the builds refused after reading, and the builds whose value
 changed. A fact's own page shows its builds as runs of one value each.
 
 ### Not yet read — `/not-yet-read/tables` and `/not-yet-read/code`
+
+Guide: [working the lists](maintaining.md#2-working-the-not-yet-read-lists).
 
 What a build holds that the bot does not read, from `not_yet_read.json` beside
 its export. `update` writes it; `not-yet-read --version <label>` writes it again
@@ -241,6 +261,8 @@ character-creation grade).
 
 ### Commands — `/commands`
 
+Guide: [running `update`](maintaining.md#run-update).
+
 Every command the CLI has, with a form per command generated from the argument
 parser itself. A command added to `cli/` gets a form the day it lands, carrying
 the help text `--help` prints — there is no second list to keep in step.
@@ -263,6 +285,8 @@ that prints and one that touches `archive/` is the one distinction on that page
 that matters.
 
 ### The labelling screen — `/label`
+
+Guide: [a game table into a repository](maintaining.md#3-a-game-table-into-a-repository-label).
 
 A game table into a repository, by clicking. `/label` lists every row-shaped
 section of a build and which repositories read each, the ones nothing reads
@@ -305,8 +329,8 @@ Twelve names, and everything under them.
 | `/data` | GET | The data browser. `?version=`, `?repo=`, `?section=` |
 | `/label` | GET | The labelling screen. `?version=`, and `?section=` or `?repo=`; neither lists the sections. |
 | `/review` | GET | The review queue. `?version=` |
-| `/find` | GET | Find a value anywhere the game keeps one: section cells, rule and handler literals, exported rows, matched also as the game displays it. `?q=`, `?version=` (builds with a search index) |
-| `/catalogue` | GET | Every repository and fact, searchable by name and description. `?q=` |
+| `/find` | GET | ([guide](maintaining.md#a-value-you-saw-in-the-game-find)) Find a value anywhere the game keeps one: section cells, rule and handler literals, exported rows, matched also as the game displays it. `?q=`, `?version=` (builds with a search index) |
+| `/catalogue` | GET | ([guide](maintaining.md#where-does-x-live-catalogue)) Every repository and fact, searchable by name and description. `?q=` |
 | `/catalogue/<name>` | GET | One repository's page: its source, columns and the code that reads each, its health across builds, the wiki pages that read it, its files. `?version=` |
 | `/report` | GET | What the last `update` of a build found: what broke, what is new, what changed. `?version=` |
 | `/not-yet-read/tables` | GET | Tables no repository reads, columns the game reads that no repository exports, and exported columns still unnamed. `?version=`, `?new=1` for this build's new entries only |

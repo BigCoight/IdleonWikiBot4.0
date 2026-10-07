@@ -40,7 +40,7 @@ Values changed between consecutive reading builds 517 times, in 73 facts.
 | runnable rule | 48 | `rules_fact` (already a declaration) |
 | pieces, migrated | 31 | `Pieces` |
 | threshold chain, migrated | 2 | `Chain` (`anvil_point_costs`, `sailing_chest_tiers`) |
-| screen fill | 12 | own family; regex readers (brief `screen-fill-readers-read-the-canonical-tree.md`) |
+| screen fill | 12 | `Fills` (8), `Pieces` (4); see "Screen fills on the canonical tree" |
 | pushed list | 8 | own family (`pushed`, `code_literals.pushed_lists`) |
 | roll | 5 | own family (`core.extract.rolls`) |
 | custom: a structure built by walking code | 44 | hand reader |
@@ -176,3 +176,47 @@ No key of any exported repository changed.
 - A shape reads in 0.02 to 0.3 s on 1.22: its anchor is found by its bytes, and
   only the functions holding it are built into canonical trees (Tiny Cog: a
   54,924-byte function, 5,578 nodes, 0.12 s).
+
+## Screen fills on the canonical tree
+
+Measured 2026-10-07 on the 53 archived builds, main at `63946871`; each fact
+read by `read_facts` on the parsed (and, before 1.00, normalised) bundle, old
+code against new, compared as written JSON.
+
+| Fact | declared as | identical | gained (old refused) | differ | both refuse |
+|---|---|---:|---:|---:|---:|
+| `compass_fills` | `Fills` | 53 | 0 | 0 | 0 |
+| `legend_talent_fills` | `Fills` | 53 | 0 | 0 | 0 |
+| `alchemy_bubble_fills` | `Fills` | 53 | 0 | 0 | 0 |
+| `coral_fills` | `Fills` | 53 | 0 | 0 | 0 |
+| `sushi_upgrade_fills` | `Fills` | 27 | 0 | 0 | 26 |
+| `jelly_upgrade_fills` | `Fills` | 1 | 0 | 0 | 52 |
+| `minehead_upgrade_fills` | `Fills` | 0 | 0 | 35 | 18 |
+| `fountain_fills` | `Fills` | 0 | 7 | 14 | 32 |
+| `orion_fills` | `Pieces` | 9 | 44 | 0 | 0 |
+| `bubba_fills` | `Pieces` | 5 | 39 | 0 | 9 |
+| `research_grid_fills` | `Pieces` | 5 | 28 | 0 | 20 |
+| `armory_fills` | `Pieces` (+ `Fills.following`) | 5 | 2 | 0 | 46 |
+
+- **Every differ is one of two values.** `minehead_upgrade_fills` row 28 writes
+  the row as `28` where it wrote the screen's place expression (35 builds; the
+  repository's row 28 is unchanged). `fountain_fills` adds `2:2` and `2:3` (14
+  builds): the game tests `2||3||4`, which the old regex read as `4` alone; `2:4`
+  is unchanged.
+- **Every gained build reads the one value the later builds read**: orion from
+  1.00, bubba from 1.02, research_grid from 1.06, armory 1.20c and 1.20d.
+  fountain 1.14 to 1.17b read the two waters those builds have.
+- **Refusals after a first read in the twelve: 41 before, 0 after.** Each of
+  the 41 was a minifier rename: Orion's index `i` became `s` at 1.04 and `i`
+  again at 1.20c; `y.replace` became `z.replace` in 1.20c and 1.20d.
+- `tesseract_rules`, `jewel_rules` and `jelly_rules`, whose patterns hold `$$$`
+  (whose matching gained "`x + $$$` is also `x` alone"): identical on all 53.
+- 1.22's `_customblocks.json`, re-extracted with `--facts-only`: 184 records in
+  the same order; `fountain_fills` and `minehead_upgrade_fills` differ as above,
+  `weekly_shop_picks` in key order only (its reader iterates a `set`).
+- **Export of 1.22, old code against new** (`--no-typescript`, 848 files each):
+  `FountainUpgradeFillRepo` gains rows `2:2` and `2:3` with the same keys;
+  `WeeklyShopPickFacts` reorders; no exported key changed. `format: false`.
+- Read time on 1.22, the twelve together: 6.5 s old, 5.8 s new. The regex
+  readers took 0.02 to 0.08 s each and the tree readers take 0.14 to 0.98 s,
+  except `bubba_fills` (1.94 to 0.16 s) and `coral_fills` (2.55 to 0.16 s).
