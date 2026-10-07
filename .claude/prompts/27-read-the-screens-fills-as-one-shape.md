@@ -2,16 +2,16 @@
 
 | | |
 | --- | --- |
-| **Task** | 27 — Read the screens' `$` fills from the canonical tree, as one declared shape |
+| **Task** | 27 — Read the screens' `$` fills from the canonical tree as one shape, and write the maintainer's guide |
 | **Brief** | [`.claude/tasks/27-read-the-screens-fills-as-one-shape.md`](../tasks/27-read-the-screens-fills-as-one-shape.md) |
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
-| **Size** | **M** |
+| **Size** | **L** |
 | **Status** | **Ready.** Take a worktree. Builds on Task 25's shapes (merged). |
 
-**Why this model.** The record must stay the bundle's own text byte for byte where the old readers worked, while the reader moves from regex to the canonical tree; the row substitution is a design point, and 41 of the 84 refusals-after-reading in the baseline are these twelve facts.
+**Why this model.** The guide is written by a worker that has just built a shape and must use every screen as a newcomer would, reporting where the app is harder than a guide can fix. The record must stay the bundle's own text byte for byte where the old readers worked, while the reader moves from regex to the canonical tree; the row substitution is a design point, and 41 of the 84 refusals-after-reading in the baseline are these twelve facts.
 
-**Why this effort.** `high`: the judgement recurs per reader across twelve facts and 53 builds. **Size M**: one new shape and twelve declarations, each proved identical or better against the baseline.
+**Why this effort.** `high`: the judgement recurs per reader across twelve facts and 53 builds, and the guide is written by following every step in the app. **Size L**: one new shape and twelve declarations proved against the baseline, then `docs/maintaining.md` with worked 1.22 examples and screenshots.
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim — the Standardised Sub-Agent Prompt
@@ -23,7 +23,7 @@ Template from `MASTER_STATE.md` with its fields filled and no step removed.
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 27 — Read the screens' $ fills from the canonical tree, as one declared shape
+TASK: 27 — Read the screens' $ fills from the canonical tree as one shape, and write the maintainer's guide
 BRIEF: .claude/tasks/27-read-the-screens-fills-as-one-shape.md
 
 1. READ your brief and the files it names. That list is complete.
