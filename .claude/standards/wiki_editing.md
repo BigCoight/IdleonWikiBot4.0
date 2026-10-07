@@ -369,6 +369,15 @@ Decisions 17–28 in `context/decisions/look_w19.md`.
 - **A one-level purchase keeps its listed price** and gets no cost lines; a max
   past 998 gets no To Max line, because its sum overflows.
 - **A template argument holding a span with `=`** is passed as `1=`.
+- **TemplateStyles refuses `var()` in `content` and in `box-shadow`** (the save
+  fails, naming the line); write the value out (`0 0 8px rgba(0, 0, 0, 0.15)`
+  for the skin's shadow). Text cannot come from CSS: a heading of your own is
+  markup the template writes. The theme colours (`--base-2`, `--accent-1`,
+  `--note`, ...) work in plain colour properties.
+- **`{{#switch:}}` trims its result**: a class built from one keeps its
+  separating space outside the switch (`toc-box {{#switch:...}}`).
+- **A box whose head is its toggle** (`mw-collapsible-toggle` on the head) sets
+  `float: none` on it: MediaWiki floats a toggle right.
 - **A portable infobox drops a category placed inside it**: the module adds
   the gadget's category outside the infobox.
 - **Sandbox copies**: an expanded `<infobox>` reads no parameters, so a
