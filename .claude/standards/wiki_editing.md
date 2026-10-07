@@ -482,6 +482,11 @@ applied to every table of its kind.
 - **Render before handing over.** `action=parse` with `text=` renders against
   the live wiki and saves nothing. Reproduce the caller exactly: fill a
   template's parameters as the real call would, and join rows as Cargo does.
+- **A cell's text never starts with a space.** A card draws a long cell on a
+  line of its own, and a line starting with a space is preformatted (`<pre>`,
+  monospace in a box); a bare `+` after a table's `|` is a caption. Start such
+  text with `<nowiki/>`. After a publish, scan the render for `<pre` as well as
+  for errors, and check the change itself renders, not only that nothing broke.
 - **Scan the render for `class="error"` and `scribunto-error`.** A Lua error is
   not the only kind: `#ifexpr` reports `Expression error` the same way.
 - **Load a draft module without saving it:** `action=scribunto-console` with
