@@ -93,10 +93,32 @@
 .cj-none {
 	opacity: 0.7;
 }
+/* An editors' note in the theme's note colour (MediaWiki:Timeless.css's
+   --note: cyan on the dark theme, teal on the light). */
 .cj-note {
 	margin-top: 4px;
+	color: var(--note, #1f9fb0);
 	font-size: 0.85em;
 	font-style: italic;
+}
+.cj-calc {
+	margin: 0.75em 0;
+	padding: 8px 12px;
+	border: 1px solid var(--accent-1);
+	border-left-width: 4px;
+	border-radius: 6px;
+	background-color: var(--base-2);
+}
+.cj-calc-title {
+	font-weight: bold;
+	font-size: 1.1em;
+}
+.cj-calc .gt-page-input {
+	margin: 0.4em 0 !important;
+}
+.cj-calc-hint {
+	font-size: 0.85em;
+	opacity: 0.8;
 }
 .cj-needs {
 	margin-top: 2px;

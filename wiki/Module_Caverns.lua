@@ -1055,8 +1055,8 @@ function p.justiceCases(frame)
                 reject = given(note, 'reject') or verdict(case.reject, false) } }
         end
         local columns = { { id = 'text', head = 'Case', role = 'long' },
-            { id = 'approve', head = '[[File:justice_Act0.png|link=|90px|Approve]]' },
-            { id = 'reject', head = '[[File:justice_Act1.png|link=|90px|Reject]]' } }
+            { id = 'approve', head = '[[File:justice_Act0.png|link=|130px|Approve]]' },
+            { id = 'reject', head = '[[File:justice_Act1.png|link=|130px|Reject]]' } }
         -- The whole head is the block's toggle (mw-collapsible-toggle), marked
         -- open or closed by the styles.
         blocks[#blocks + 1] = '<div class="cj-npc mw-collapsible" id="' .. anchor .. '">'
@@ -1068,7 +1068,14 @@ function p.justiceCases(frame)
     end
     local out = { frame:extensionTag('templatestyles', '', { src = STYLES }),
         frame.args.caption and ("'''" .. frame.args.caption .. "'''") or nil }
-    out[#out + 1] = T.pageInput({ name = CASE, label = 'Case #', min = 1 })
+    -- The case box in a panel saying what it does: a reader meets it before
+    -- the amounts it changes.
+    out[#out + 1] = '<div class="cj-calc"><div class="cj-calc-title">Case calculator</div>'
+        .. '<div>Type the number of the case you are on. Every amount marked × below, and the coins '
+        .. 'and popularity the NPCs ask for, change to what they are at that case.</div>'
+        .. T.pageInput({ name = CASE, label = 'Case #', min = 1 })
+        .. '<div class="cj-calc-hint">Until a case is typed, the amounts are those of cases 1 to 5. '
+        .. 'They grow every 5 cases, and The Harbinger\'s Court Coins also every 13.</div></div>'
     out[#out + 1] = '<div class="cj-picker">' .. table.concat(picks) .. '</div>'
     out[#out + 1] = table.concat(blocks, '\n')
     notes_problems(out, { justice = case_keys, justicenpc = npc_keys })
