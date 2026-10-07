@@ -1,9 +1,12 @@
 <noinclude>
-One row of the table [[Template:ItemUsedIn]] draws: what the item is spent on,
-how many, and what kind of thing it is.
+One entry of what an item is spent on: what, how many, and what kind of thing
+it is. [[Template:ItemUsedIn]] draws every entry it finds through this
+template.
 
-It emits a <code>&lt;tr&gt;</code>, so it belongs inside a
-<code>&lt;table&gt;</code> its caller opened.
+'''To add an entry the game's data does not hold''', write this template on the
+item page below <code><nowiki>{{ItemUsedIn}}</nowiki></code>. Each call there is a card after
+the game's, in the order written. On its own it draws nothing, so a call
+anywhere else shows nothing.
 
 === Parameters ===
 {| class="wikitable"
@@ -21,5 +24,6 @@ It emits a <code>&lt;tr&gt;</code>, so it belongs inside a
 |}
 
 === Usage ===
-<pre>{{ItemUsedInRow|[[Copper Bar]]|4|Smithing|Icon=Copper Bar}}</pre>
-</noinclude><includeonly><tr><td>{{#if:{{{Icon|}}}|[[File:{{{Icon}}}.png|40px|link=]]&#160;}}{{{1|}}}</td><td>{{Numdisplay|{{{2|}}}}}</td><td>{{{3|}}}{{#if:{{{TooltipString|}}}|{{Tooltip|{{{TooltipString}}}}}}}</td></tr></includeonly>
+<pre>{{ItemUsedIn}}
+{{ItemUsedInRow|[[Copper Bar]]|4|Smithing|Icon=Copper Bar}}</pre>
+</noinclude><includeonly>{{#if:{{{drawn|}}}|<tr><td>{{#if:{{{Icon|}}}|[[File:{{{Icon}}}.png|40px|link=]]&#160;}}{{{1|}}}</td><td>{{Numdisplay|{{{2|}}}}}</td><td>{{{3|}}}{{#if:{{{TooltipString|}}}|{{Tooltip|{{{TooltipString}}}}}}}</td></tr>}}</includeonly>

@@ -252,6 +252,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:ItemUsedIn/sandbox",
+  "revid": 103786,
+  "summary": "Draft: ItemUsedInRow calls on the item page drawn as cards after the game's",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:JellyOperator/doc",
   "revid": 103504,
   "summary": "What this module is, and where its help is",
@@ -534,6 +540,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Template:ItemUsedInRow/sandbox",
+  "revid": 103785,
+  "summary": "Draft: draws only when the module asks; written on an item page, an entry after the game's",
+  "how": "created by the bot"
+ },
+ {
   "title": "Template:TOC",
   "revid": 103772,
   "summary": "A table of contents placed where the template is: beside the infobox, or floated left or right; width, limit, collapsed and title",
@@ -675,6 +687,12 @@
   "title": "User:BigCoight/sandbox/Help Game Tables",
   "revid": 103262,
   "summary": "Sandbox draft: subject modules laying out their own tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Item Used In",
+  "revid": 103787,
+  "summary": "Draft: entries written on an item page after its Used in cards",
   "how": "created by the bot"
  },
  {

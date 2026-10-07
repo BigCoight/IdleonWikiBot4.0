@@ -2,6 +2,11 @@ local p = {}
 
 local Lookup = require('Module:ItemLookup')
 local T = require('Module:GameTable')
+local Notes = require('Module:Notes')
+
+-- The row template, as the editors write it on an item page and as this
+-- module draws every row through.
+local ROW = 'ItemUsedInRow'
 local Alchemy = mw.loadJsonData('Module:Alchemy/data.json')
 
 -- The words the Type column uses, as `Module:Usedin` and `UsedinExtraData`
@@ -302,7 +307,12 @@ function p.render(frame)
         end
     end
 
-    if #out == 0 then
+    -- Entries an editor wrote on the item page itself, below {{ItemUsedIn}}:
+    -- each {{ItemUsedInRow|...}} there is a card after the game's, in the
+    -- order written. On its own the template draws nothing.
+    local written = Notes.read(mw.title.getCurrentTitle().prefixedText, ROW).notes
+
+    if #out == 0 and #written == 0 then
         -- Silent. Two items in three are used for nothing.
         return ''
     end
@@ -314,9 +324,15 @@ function p.render(frame)
     -- Each row as the editors' Template:ItemUsedInRow draws it.
     local drawn = {}
     for at, row in ipairs(out) do
-        local cells = T.templateCells(frame, 'ItemUsedInRow', { row.label, row.amount, row.kind,
+        local cells = T.templateCells(frame, ROW, { row.label, row.amount, row.kind, drawn = '1',
             Icon = row.icon ~= '' and row.icon or nil, TooltipString = row.tip ~= '' and row.tip or nil })
         drawn[#drawn + 1] = { key = at, cells = { name = cells[1], quantity = cells[2], type = cells[3] } }
+    end
+    for at, call in ipairs(written) do
+        local a = call.args
+        local cells = T.templateCells(frame, ROW, { a[1] or '', a[2] or '', a[3] or '', drawn = '1',
+            Icon = a.Icon, TooltipString = a.TooltipString })
+        drawn[#drawn + 1] = { key = 'page' .. at, cells = { name = cells[1], quantity = cells[2], type = cells[3] } }
     end
     return T.draw(frame, { name = 'usedIn', title = 'name', class = 'wikitable sortable mw-collapsible',
         style = 'min-width:45%', caption = 'What ' .. name .. ' is used in', rows = drawn, columns = {
