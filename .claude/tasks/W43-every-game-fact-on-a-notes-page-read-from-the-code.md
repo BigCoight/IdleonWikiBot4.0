@@ -51,6 +51,13 @@ game bonuses the stat-formula tracing missed.
   Kid's King Doot line is in the game's code (the screen swaps the upgrade text
   to Ballthezar's when companion 0 is owned); the maintainer left it to this
   task.
+- **Caverns monument Buff Type** (`Data:Caverns Notes`, 30 `type=` notes, one
+  per reward): how each reward stacks is in `MonumentROGbonuses` and its
+  callers, not in the text's `x`/`%` marks. Reward 10 (Bonuses Multi, `}x`) is
+  added to Cosmo's bonus, `1 + multi/100 + Cosmo/100`, so the notes say
+  Additive; reward 6 (Opal chance, `+{%`) is its own factor on the base chance
+  (`Bravery_OpalRewardChanceDEC` and the others), so the notes say
+  Multiplicative. The other 24 notes match the marks.
 - **The audit**: `.claude/scratch/notes_audit.py` compares each note with the
   cell its module draws with the notes page emptied (empty, links, differs,
   editors).
