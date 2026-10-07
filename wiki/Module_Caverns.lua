@@ -622,13 +622,16 @@ function p.monumentRewards(frame)
     -- The heads keep their numbers (head4 the scale, not drawn), so an
     -- article's head5= is still the cap.
     local heads = headed(frame, { 'Bonus', 'Buff Type', 'Can Appear At', 'Scale Type', 'Cap' })
+    -- The game text starts with <nowiki/>, not a space: a space would start a
+    -- card body's line as preformatted text, and a bare + after a table's | is
+    -- a caption.
     -- The reward's name leads (a card's title), its game text with the curve
     -- below it, and the buff type is a tag beside where it appears. The curve
     -- shows how it scales, so the scale has no column. The buff type comes
     -- from Data:Caverns Notes: the game's `x` and `%` marks are how the text
     -- reads, not how the bonus stacks (a monument's Bonuses Multi is added to
     -- Cosmo's bonus; its Opal chance multiplies the base chance).
-    local rows = { { key = 'Opal', cells = { name = 'Opal', bonus = ' +1 ' .. picture('Opal', 36) .. '&nbsp;Opal',
+    local rows = { { key = 'Opal', cells = { name = 'Opal', bonus = '<nowiki/>+1 ' .. picture('Opal', 36) .. '&nbsp;Opal',
         type = '', wave = 'Wave 1+', cap = '' } } }
     for at, reward in ipairs(one.rewards) do
         local cap = ''
@@ -637,7 +640,7 @@ function p.monumentRewards(frame)
                 or (written(reward.value) .. '%')
         end
         rows[#rows + 1] = { key = at, cells = { name = rewardName(reward.bonus),
-            bonus = ' ' .. curved(reward.bonus, reward.curve), type = '',
+            bonus = '<nowiki/>' .. curved(reward.bonus, reward.curve), type = '',
             wave = reward.wave and ('Wave ' .. reward.wave .. '+') or '', cap = cap } }
     end
     return T.draw(frame, { name = one.name:lower() .. 'Rewards', class = classOf(frame), notes = T.notes('Data:Caverns Notes'),
