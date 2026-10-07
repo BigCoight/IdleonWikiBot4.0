@@ -91,15 +91,25 @@ export const initFountainUpgradeFillRepo = () => {
         }),
         new FountainUpgradeFillBase(10, <FountainUpgradeFillModel>{
             "water": 2,
-            "index": 4,
+            "index": 2,
             "curve": undefined
         }),
         new FountainUpgradeFillBase(11, <FountainUpgradeFillModel>{
             "water": 2,
-            "index": 8,
+            "index": 3,
             "curve": undefined
         }),
         new FountainUpgradeFillBase(12, <FountainUpgradeFillModel>{
+            "water": 2,
+            "index": 4,
+            "curve": undefined
+        }),
+        new FountainUpgradeFillBase(13, <FountainUpgradeFillModel>{
+            "water": 2,
+            "index": 8,
+            "curve": undefined
+        }),
+        new FountainUpgradeFillBase(14, <FountainUpgradeFillModel>{
             "water": 2,
             "index": 9,
             "curve": {
@@ -112,12 +122,12 @@ export const initFountainUpgradeFillRepo = () => {
                 "round": ""
             }
         }),
-        new FountainUpgradeFillBase(13, <FountainUpgradeFillModel>{
+        new FountainUpgradeFillBase(15, <FountainUpgradeFillModel>{
             "water": 2,
             "index": 11,
             "curve": undefined
         }),
-        new FountainUpgradeFillBase(14, <FountainUpgradeFillModel>{
+        new FountainUpgradeFillBase(16, <FountainUpgradeFillModel>{
             "water": 2,
             "index": 12,
             "curve": undefined

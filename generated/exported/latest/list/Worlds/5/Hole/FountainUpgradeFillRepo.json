@@ -25,6 +25,8 @@
     "curve": {"kind": "add", "per": 5, "base": 100, "every": 0, "x1": 0, "x2": 0, "round": ""}
   },
   {"water": 1, "index": 19, "curve": null},
+  {"water": 2, "index": 2, "curve": null},
+  {"water": 2, "index": 3, "curve": null},
   {"water": 2, "index": 4, "curve": null},
   {"water": 2, "index": 8, "curve": null},
   {

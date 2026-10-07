@@ -109,24 +109,6 @@
  "SummoningUpgradeRepo": [
   "SummoningUpgradeRepo: duplicate key 'Another Slot'; keeping the first in the keyed view, both in the ordered one"
  ],
- "TalentBookRepo": [
-  "TalentBookRepo: the code grant at scripts.ActorEvents_1._event_KILL names no talent ('')",
-  "TalentBookRepo: the code grant at scripts.ActorEvents_1._event_KILL names no talent ('')",
-  "TalentBookRepo: the code grant at scripts.ActorEvents_1._event_KILL names no talent ('')",
-  "TalentBookRepo: the code grant at scripts.ActorEvents_1._event_KILL names no talent ('')",
-  "TalentBookRepo: the code grant at scripts.ActorEvents_232._customEvent_AlchShopPurchase names no talent ('')",
-  "TalentBookRepo: the code grant at scripts.ActorEvents_481._event_3dPrinterLib names no talent ('')",
-  "TalentBookRepo: the code grant at scripts.ActorEvents_498._event_4 names no talent ('')",
-  "TalentBookRepo: the code grant at scripts.ActorEvents_498._event_4 names no talent ('')",
-  "TalentBookRepo: the code grant at scripts.ActorEvents_623._event_2 names no talent ('')",
-  "TalentBookRepo: the code grant at scripts.ActorEvents_623._event_2 names no talent ('')",
-  "TalentBookRepo: the code grant at scripts.ActorEvents_623._event_Released names no talent ('')",
-  "TalentBookRepo: the code grant at scripts.ActorEvents_623._event_Released names no talent ('')",
-  "TalentBookRepo: the code grant at scripts.ActorEvents_623._event_Released names no talent ('')",
-  "TalentBookRepo: the code grant at scripts.ActorEvents_91._event_Updating2 names no talent ('')",
-  "TalentBookRepo: the code grant at scripts.SceneEvents_53.init names no talent ('')",
-  "TalentBookRepo: the code grant at scripts.SceneEvents_53.init names no talent ('')"
- ],
  "TalentRepo": [
   "Attack move 'FROM DOWNTOWN' matches no talent in TalentIconNames, so it appears only in ActiveTalentRepo"
  ],

@@ -11,5 +11,6 @@ export interface AssetModel {
     namedBy?: NamedByEnum,
     family?: string,
     index?: number,
-    frames?: number
+    frames?: number,
+    monster?: string
 }

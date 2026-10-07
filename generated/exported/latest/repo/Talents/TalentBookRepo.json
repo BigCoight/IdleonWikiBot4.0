@@ -1,4 +1,23 @@
 {
+  "615": {
+    "talent": 615,
+    "name": "Bored To Death",
+    "books": [
+      {
+        "kind": "Code",
+        "reference": "scripts.ActorEvents_623._event_2",
+        "name": "The weekly boss's shop",
+        "namedBy": "Handler",
+        "low": 4,
+        "high": 100,
+        "chance": null,
+        "table": "",
+        "cost": null,
+        "giver": "",
+        "origin": "_grants"
+      }
+    ]
+  },
   "616": {
     "talent": 616,
     "name": "Beginner Best Class",
@@ -130,6 +149,25 @@
         "cost": null,
         "giver": "Scripticus",
         "origin": "NpcRepo"
+      }
+    ]
+  },
+  "621": {
+    "talent": 621,
+    "name": "Tick Tock",
+    "books": [
+      {
+        "kind": "Code",
+        "reference": "scripts.ActorEvents_232._customEvent_AlchShopPurchase",
+        "name": "The alchemy shop",
+        "namedBy": "Handler",
+        "low": 4,
+        "high": 204,
+        "chance": null,
+        "table": "",
+        "cost": null,
+        "giver": "",
+        "origin": "_grants"
       }
     ]
   },
@@ -1880,6 +1918,25 @@
       }
     ]
   },
+  "625": {
+    "talent": 625,
+    "name": "Toilet Paper Postage",
+    "books": [
+      {
+        "kind": "Code",
+        "reference": "scripts.ActorEvents_91._event_Updating2",
+        "name": "A chat command",
+        "namedBy": "Handler",
+        "low": 1,
+        "high": 1,
+        "chance": null,
+        "table": "",
+        "cost": null,
+        "giver": "",
+        "origin": "_grants"
+      }
+    ]
+  },
   "626": {
     "talent": 626,
     "name": "Exp Converter",
@@ -1899,6 +1956,114 @@
       }
     ]
   },
+  "628": {
+    "talent": 628,
+    "name": "Cardiovascular!",
+    "books": [
+      {
+        "kind": "Code",
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "name": "Killing a monster",
+        "namedBy": "Handler",
+        "low": 20,
+        "high": 100,
+        "chance": null,
+        "table": "",
+        "cost": null,
+        "giver": "",
+        "origin": "_grants"
+      }
+    ]
+  },
+  "629": {
+    "talent": 629,
+    "name": "Pulsation",
+    "books": [
+      {
+        "kind": "Code",
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "name": "Killing a monster",
+        "namedBy": "Handler",
+        "low": 20,
+        "high": 100,
+        "chance": null,
+        "table": "",
+        "cost": null,
+        "giver": "",
+        "origin": "_grants"
+      }
+    ]
+  },
+  "631": {
+    "talent": 631,
+    "name": "Frothy Malk",
+    "books": [
+      {
+        "kind": "Code",
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "name": "Killing a monster",
+        "namedBy": "Handler",
+        "low": 20,
+        "high": 100,
+        "chance": null,
+        "table": "",
+        "cost": null,
+        "giver": "",
+        "origin": "_grants"
+      }
+    ]
+  },
+  "632": {
+    "talent": 632,
+    "name": "Just Exp",
+    "books": [
+      {
+        "kind": "Code",
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "name": "Killing a monster",
+        "namedBy": "Handler",
+        "low": 20,
+        "high": 100,
+        "chance": null,
+        "table": "",
+        "cost": null,
+        "giver": "",
+        "origin": "_grants"
+      }
+    ]
+  },
+  "633": {
+    "talent": 633,
+    "name": "Milkyway Candies",
+    "books": [
+      {
+        "kind": "FlurboShop",
+        "reference": "Milkyway Candies Talent",
+        "name": "Flurbo Shop",
+        "namedBy": "Row",
+        "low": 4,
+        "high": 100,
+        "chance": null,
+        "table": "",
+        "cost": 80,
+        "giver": "",
+        "origin": "DungeonFlurboShopRepo"
+      },
+      {
+        "kind": "FlurboShop",
+        "reference": "Milkyway Candies Talent",
+        "name": "Flurbo Shop",
+        "namedBy": "Row",
+        "low": 101,
+        "high": 101,
+        "chance": null,
+        "table": "",
+        "cost": 80,
+        "giver": "",
+        "origin": "DungeonFlurboShopRepo"
+      }
+    ]
+  },
   "635": {
     "talent": 635,
     "name": "Printer Sampling",
@@ -1915,6 +2080,128 @@
         "cost": null,
         "giver": "Hoggindaz",
         "origin": "NpcRepo"
+      },
+      {
+        "kind": "Code",
+        "reference": "scripts.ActorEvents_481._event_3dPrinterLib",
+        "name": "",
+        "namedBy": "Unnamed",
+        "low": 100,
+        "high": 100,
+        "chance": null,
+        "table": "",
+        "cost": null,
+        "giver": "",
+        "origin": "_grants"
+      },
+      {
+        "kind": "Code",
+        "reference": "scripts.SceneEvents_53.init",
+        "name": "Frostbite Towndra",
+        "namedBy": "Scene",
+        "low": 100,
+        "high": 100,
+        "chance": null,
+        "table": "",
+        "cost": null,
+        "giver": "",
+        "origin": "_grants"
+      }
+    ]
+  },
+  "636": {
+    "talent": 636,
+    "name": "Supersource",
+    "books": [
+      {
+        "kind": "FlurboShop",
+        "reference": "Supersource Talent",
+        "name": "Flurbo Shop",
+        "namedBy": "Row",
+        "low": 4,
+        "high": 100,
+        "chance": null,
+        "table": "",
+        "cost": 15,
+        "giver": "",
+        "origin": "DungeonFlurboShopRepo"
+      },
+      {
+        "kind": "FlurboShop",
+        "reference": "Supersource Talent",
+        "name": "Flurbo Shop",
+        "namedBy": "Row",
+        "low": 101,
+        "high": 101,
+        "chance": null,
+        "table": "",
+        "cost": 15,
+        "giver": "",
+        "origin": "DungeonFlurboShopRepo"
+      }
+    ]
+  },
+  "637": {
+    "talent": 637,
+    "name": "Action Frenzy",
+    "books": [
+      {
+        "kind": "FlurboShop",
+        "reference": "Action Frenzy Talent",
+        "name": "Flurbo Shop",
+        "namedBy": "Row",
+        "low": 4,
+        "high": 100,
+        "chance": null,
+        "table": "",
+        "cost": 200,
+        "giver": "",
+        "origin": "DungeonFlurboShopRepo"
+      },
+      {
+        "kind": "FlurboShop",
+        "reference": "Action Frenzy Talent",
+        "name": "Flurbo Shop",
+        "namedBy": "Row",
+        "low": 101,
+        "high": 101,
+        "chance": null,
+        "table": "",
+        "cost": 200,
+        "giver": "",
+        "origin": "DungeonFlurboShopRepo"
+      }
+    ]
+  },
+  "638": {
+    "talent": 638,
+    "name": "Dungeonic Damage",
+    "books": [
+      {
+        "kind": "FlurboShop",
+        "reference": "Dungeonic Damage Talent",
+        "name": "Flurbo Shop",
+        "namedBy": "Row",
+        "low": 4,
+        "high": 100,
+        "chance": null,
+        "table": "",
+        "cost": 50,
+        "giver": "",
+        "origin": "DungeonFlurboShopRepo"
+      },
+      {
+        "kind": "FlurboShop",
+        "reference": "Dungeonic Damage Talent",
+        "name": "Flurbo Shop",
+        "namedBy": "Row",
+        "low": 101,
+        "high": 101,
+        "chance": null,
+        "table": "",
+        "cost": 50,
+        "giver": "",
+        "origin": "DungeonFlurboShopRepo"
       }
     ]
   },
@@ -1934,6 +2221,108 @@
         "cost": null,
         "giver": "Hoggindaz",
         "origin": "NpcRepo"
+      },
+      {
+        "kind": "Code",
+        "reference": "scripts.SceneEvents_53.init",
+        "name": "Frostbite Towndra",
+        "namedBy": "Scene",
+        "low": 100,
+        "high": 100,
+        "chance": null,
+        "table": "",
+        "cost": null,
+        "giver": "",
+        "origin": "_grants"
+      }
+    ]
+  },
+  "640": {
+    "talent": 640,
+    "name": "Mega Crit",
+    "books": [
+      {
+        "kind": "FlurboShop",
+        "reference": "Mega Crit Talent",
+        "name": "Flurbo Shop",
+        "namedBy": "Row",
+        "low": 4,
+        "high": 100,
+        "chance": null,
+        "table": "",
+        "cost": 400,
+        "giver": "",
+        "origin": "DungeonFlurboShopRepo"
+      },
+      {
+        "kind": "FlurboShop",
+        "reference": "Mega Crit Talent",
+        "name": "Flurbo Shop",
+        "namedBy": "Row",
+        "low": 101,
+        "high": 101,
+        "chance": null,
+        "table": "",
+        "cost": 400,
+        "giver": "",
+        "origin": "DungeonFlurboShopRepo"
+      }
+    ]
+  },
+  "649": {
+    "talent": 649,
+    "name": "Filthy Damage",
+    "books": [
+      {
+        "kind": "Code",
+        "reference": "scripts.ActorEvents_623._event_Released",
+        "name": "Island Expeditions",
+        "namedBy": "Handler",
+        "low": 200,
+        "high": 200,
+        "chance": null,
+        "table": "",
+        "cost": null,
+        "giver": "",
+        "origin": "_grants"
+      }
+    ]
+  },
+  "650": {
+    "talent": 650,
+    "name": "Rando Event Looty",
+    "books": [
+      {
+        "kind": "Code",
+        "reference": "scripts.ActorEvents_623._event_Released",
+        "name": "Island Expeditions",
+        "namedBy": "Handler",
+        "low": 200,
+        "high": 200,
+        "chance": null,
+        "table": "",
+        "cost": null,
+        "giver": "",
+        "origin": "_grants"
+      }
+    ]
+  },
+  "653": {
+    "talent": 653,
+    "name": "Dummy Thicc Stats",
+    "books": [
+      {
+        "kind": "Code",
+        "reference": "scripts.ActorEvents_623._event_Released",
+        "name": "Island Expeditions",
+        "namedBy": "Handler",
+        "low": 200,
+        "high": 200,
+        "chance": null,
+        "table": "",
+        "cost": null,
+        "giver": "",
+        "origin": "_grants"
       }
     ]
   },
@@ -1953,6 +2342,25 @@
         "cost": null,
         "giver": "Monolith",
         "origin": "NpcRepo"
+      }
+    ]
+  },
+  "655": {
+    "talent": 655,
+    "name": "Boss Battle Spillover",
+    "books": [
+      {
+        "kind": "Code",
+        "reference": "scripts.ActorEvents_623._event_2",
+        "name": "The weekly boss's shop",
+        "namedBy": "Handler",
+        "low": 4,
+        "high": 100,
+        "chance": null,
+        "table": "",
+        "cost": null,
+        "giver": "",
+        "origin": "_grants"
       }
     ]
   },

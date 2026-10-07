@@ -10,6 +10,25 @@ export class TalentBooksBase { constructor(public index: number, public data: Ta
 export const initTalentBookRepo = () => {
     return [    
         new TalentBooksBase(0, <TalentBooksModel>{
+            "talent": 615,
+            "name": "Bored To Death",
+            "books": [
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "scripts.ActorEvents_623._event_2",
+                    "name": "The weekly boss's shop",
+                    "namedBy": SourceNamedByEnum.Handler,
+                    "low": 4,
+                    "high": 100,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "origin": "_grants"
+                }
+            ]
+        }),
+        new TalentBooksBase(1, <TalentBooksModel>{
             "talent": 616,
             "name": "Beginner Best Class",
             "books": [
@@ -28,7 +47,7 @@ export const initTalentBookRepo = () => {
                 }
             ]
         }),
-        new TalentBooksBase(1, <TalentBooksModel>{
+        new TalentBooksBase(2, <TalentBooksModel>{
             "talent": 617,
             "name": "Studious Quester",
             "books": [
@@ -47,7 +66,7 @@ export const initTalentBookRepo = () => {
                 }
             ]
         }),
-        new TalentBooksBase(2, <TalentBooksModel>{
+        new TalentBooksBase(3, <TalentBooksModel>{
             "talent": 618,
             "name": "Quest Chungus",
             "books": [
@@ -105,7 +124,7 @@ export const initTalentBookRepo = () => {
                 }
             ]
         }),
-        new TalentBooksBase(3, <TalentBooksModel>{
+        new TalentBooksBase(4, <TalentBooksModel>{
             "talent": 619,
             "name": "Crystals 4 Dayys",
             "books": [
@@ -124,7 +143,7 @@ export const initTalentBookRepo = () => {
                 }
             ]
         }),
-        new TalentBooksBase(4, <TalentBooksModel>{
+        new TalentBooksBase(5, <TalentBooksModel>{
             "talent": 620,
             "name": "Will Of The Eldest",
             "books": [
@@ -143,7 +162,26 @@ export const initTalentBookRepo = () => {
                 }
             ]
         }),
-        new TalentBooksBase(5, <TalentBooksModel>{
+        new TalentBooksBase(6, <TalentBooksModel>{
+            "talent": 621,
+            "name": "Tick Tock",
+            "books": [
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "scripts.ActorEvents_232._customEvent_AlchShopPurchase",
+                    "name": "The alchemy shop",
+                    "namedBy": SourceNamedByEnum.Handler,
+                    "low": 4,
+                    "high": 204,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "origin": "_grants"
+                }
+            ]
+        }),
+        new TalentBooksBase(7, <TalentBooksModel>{
             "talent": 622,
             "name": "Stonks!",
             "books": [
@@ -162,7 +200,7 @@ export const initTalentBookRepo = () => {
                 }
             ]
         }),
-        new TalentBooksBase(6, <TalentBooksModel>{
+        new TalentBooksBase(8, <TalentBooksModel>{
             "talent": 623,
             "name": "Roll Da Dice",
             "books": [
@@ -1026,7 +1064,7 @@ export const initTalentBookRepo = () => {
                 }
             ]
         }),
-        new TalentBooksBase(7, <TalentBooksModel>{
+        new TalentBooksBase(9, <TalentBooksModel>{
             "talent": 624,
             "name": "Attacks On Simmer",
             "books": [
@@ -1890,7 +1928,26 @@ export const initTalentBookRepo = () => {
                 }
             ]
         }),
-        new TalentBooksBase(8, <TalentBooksModel>{
+        new TalentBooksBase(10, <TalentBooksModel>{
+            "talent": 625,
+            "name": "Toilet Paper Postage",
+            "books": [
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "scripts.ActorEvents_91._event_Updating2",
+                    "name": "A chat command",
+                    "namedBy": SourceNamedByEnum.Handler,
+                    "low": 1,
+                    "high": 1,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "origin": "_grants"
+                }
+            ]
+        }),
+        new TalentBooksBase(11, <TalentBooksModel>{
             "talent": 626,
             "name": "Exp Converter",
             "books": [
@@ -1909,7 +1966,115 @@ export const initTalentBookRepo = () => {
                 }
             ]
         }),
-        new TalentBooksBase(9, <TalentBooksModel>{
+        new TalentBooksBase(12, <TalentBooksModel>{
+            "talent": 628,
+            "name": "Cardiovascular!",
+            "books": [
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "scripts.ActorEvents_1._event_KILL",
+                    "name": "Killing a monster",
+                    "namedBy": SourceNamedByEnum.Handler,
+                    "low": 20,
+                    "high": 100,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "origin": "_grants"
+                }
+            ]
+        }),
+        new TalentBooksBase(13, <TalentBooksModel>{
+            "talent": 629,
+            "name": "Pulsation",
+            "books": [
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "scripts.ActorEvents_1._event_KILL",
+                    "name": "Killing a monster",
+                    "namedBy": SourceNamedByEnum.Handler,
+                    "low": 20,
+                    "high": 100,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "origin": "_grants"
+                }
+            ]
+        }),
+        new TalentBooksBase(14, <TalentBooksModel>{
+            "talent": 631,
+            "name": "Frothy Malk",
+            "books": [
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "scripts.ActorEvents_1._event_KILL",
+                    "name": "Killing a monster",
+                    "namedBy": SourceNamedByEnum.Handler,
+                    "low": 20,
+                    "high": 100,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "origin": "_grants"
+                }
+            ]
+        }),
+        new TalentBooksBase(15, <TalentBooksModel>{
+            "talent": 632,
+            "name": "Just Exp",
+            "books": [
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "scripts.ActorEvents_1._event_KILL",
+                    "name": "Killing a monster",
+                    "namedBy": SourceNamedByEnum.Handler,
+                    "low": 20,
+                    "high": 100,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "origin": "_grants"
+                }
+            ]
+        }),
+        new TalentBooksBase(16, <TalentBooksModel>{
+            "talent": 633,
+            "name": "Milkyway Candies",
+            "books": [
+                {
+                    "kind": SourceKindEnum.FlurboShop,
+                    "reference": "Milkyway Candies Talent",
+                    "name": "Flurbo Shop",
+                    "namedBy": SourceNamedByEnum.Row,
+                    "low": 4,
+                    "high": 100,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": 80,
+                    "giver": "",
+                    "origin": "DungeonFlurboShopRepo"
+                },
+                {
+                    "kind": SourceKindEnum.FlurboShop,
+                    "reference": "Milkyway Candies Talent",
+                    "name": "Flurbo Shop",
+                    "namedBy": SourceNamedByEnum.Row,
+                    "low": 101,
+                    "high": 101,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": 80,
+                    "giver": "",
+                    "origin": "DungeonFlurboShopRepo"
+                }
+            ]
+        }),
+        new TalentBooksBase(17, <TalentBooksModel>{
             "talent": 635,
             "name": "Printer Sampling",
             "books": [
@@ -1925,10 +2090,132 @@ export const initTalentBookRepo = () => {
                     "cost": undefined,
                     "giver": "Hoggindaz",
                     "origin": "NpcRepo"
+                },
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "scripts.ActorEvents_481._event_3dPrinterLib",
+                    "name": "",
+                    "namedBy": SourceNamedByEnum.Unnamed,
+                    "low": 100,
+                    "high": 100,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "origin": "_grants"
+                },
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "scripts.SceneEvents_53.init",
+                    "name": "Frostbite Towndra",
+                    "namedBy": SourceNamedByEnum.Scene,
+                    "low": 100,
+                    "high": 100,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "origin": "_grants"
                 }
             ]
         }),
-        new TalentBooksBase(10, <TalentBooksModel>{
+        new TalentBooksBase(18, <TalentBooksModel>{
+            "talent": 636,
+            "name": "Supersource",
+            "books": [
+                {
+                    "kind": SourceKindEnum.FlurboShop,
+                    "reference": "Supersource Talent",
+                    "name": "Flurbo Shop",
+                    "namedBy": SourceNamedByEnum.Row,
+                    "low": 4,
+                    "high": 100,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": 15,
+                    "giver": "",
+                    "origin": "DungeonFlurboShopRepo"
+                },
+                {
+                    "kind": SourceKindEnum.FlurboShop,
+                    "reference": "Supersource Talent",
+                    "name": "Flurbo Shop",
+                    "namedBy": SourceNamedByEnum.Row,
+                    "low": 101,
+                    "high": 101,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": 15,
+                    "giver": "",
+                    "origin": "DungeonFlurboShopRepo"
+                }
+            ]
+        }),
+        new TalentBooksBase(19, <TalentBooksModel>{
+            "talent": 637,
+            "name": "Action Frenzy",
+            "books": [
+                {
+                    "kind": SourceKindEnum.FlurboShop,
+                    "reference": "Action Frenzy Talent",
+                    "name": "Flurbo Shop",
+                    "namedBy": SourceNamedByEnum.Row,
+                    "low": 4,
+                    "high": 100,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": 200,
+                    "giver": "",
+                    "origin": "DungeonFlurboShopRepo"
+                },
+                {
+                    "kind": SourceKindEnum.FlurboShop,
+                    "reference": "Action Frenzy Talent",
+                    "name": "Flurbo Shop",
+                    "namedBy": SourceNamedByEnum.Row,
+                    "low": 101,
+                    "high": 101,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": 200,
+                    "giver": "",
+                    "origin": "DungeonFlurboShopRepo"
+                }
+            ]
+        }),
+        new TalentBooksBase(20, <TalentBooksModel>{
+            "talent": 638,
+            "name": "Dungeonic Damage",
+            "books": [
+                {
+                    "kind": SourceKindEnum.FlurboShop,
+                    "reference": "Dungeonic Damage Talent",
+                    "name": "Flurbo Shop",
+                    "namedBy": SourceNamedByEnum.Row,
+                    "low": 4,
+                    "high": 100,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": 50,
+                    "giver": "",
+                    "origin": "DungeonFlurboShopRepo"
+                },
+                {
+                    "kind": SourceKindEnum.FlurboShop,
+                    "reference": "Dungeonic Damage Talent",
+                    "name": "Flurbo Shop",
+                    "namedBy": SourceNamedByEnum.Row,
+                    "low": 101,
+                    "high": 101,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": 50,
+                    "giver": "",
+                    "origin": "DungeonFlurboShopRepo"
+                }
+            ]
+        }),
+        new TalentBooksBase(21, <TalentBooksModel>{
             "talent": 639,
             "name": "Shrine Architect",
             "books": [
@@ -1944,10 +2231,112 @@ export const initTalentBookRepo = () => {
                     "cost": undefined,
                     "giver": "Hoggindaz",
                     "origin": "NpcRepo"
+                },
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "scripts.SceneEvents_53.init",
+                    "name": "Frostbite Towndra",
+                    "namedBy": SourceNamedByEnum.Scene,
+                    "low": 100,
+                    "high": 100,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "origin": "_grants"
                 }
             ]
         }),
-        new TalentBooksBase(11, <TalentBooksModel>{
+        new TalentBooksBase(22, <TalentBooksModel>{
+            "talent": 640,
+            "name": "Mega Crit",
+            "books": [
+                {
+                    "kind": SourceKindEnum.FlurboShop,
+                    "reference": "Mega Crit Talent",
+                    "name": "Flurbo Shop",
+                    "namedBy": SourceNamedByEnum.Row,
+                    "low": 4,
+                    "high": 100,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": 400,
+                    "giver": "",
+                    "origin": "DungeonFlurboShopRepo"
+                },
+                {
+                    "kind": SourceKindEnum.FlurboShop,
+                    "reference": "Mega Crit Talent",
+                    "name": "Flurbo Shop",
+                    "namedBy": SourceNamedByEnum.Row,
+                    "low": 101,
+                    "high": 101,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": 400,
+                    "giver": "",
+                    "origin": "DungeonFlurboShopRepo"
+                }
+            ]
+        }),
+        new TalentBooksBase(23, <TalentBooksModel>{
+            "talent": 649,
+            "name": "Filthy Damage",
+            "books": [
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "scripts.ActorEvents_623._event_Released",
+                    "name": "Island Expeditions",
+                    "namedBy": SourceNamedByEnum.Handler,
+                    "low": 200,
+                    "high": 200,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "origin": "_grants"
+                }
+            ]
+        }),
+        new TalentBooksBase(24, <TalentBooksModel>{
+            "talent": 650,
+            "name": "Rando Event Looty",
+            "books": [
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "scripts.ActorEvents_623._event_Released",
+                    "name": "Island Expeditions",
+                    "namedBy": SourceNamedByEnum.Handler,
+                    "low": 200,
+                    "high": 200,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "origin": "_grants"
+                }
+            ]
+        }),
+        new TalentBooksBase(25, <TalentBooksModel>{
+            "talent": 653,
+            "name": "Dummy Thicc Stats",
+            "books": [
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "scripts.ActorEvents_623._event_Released",
+                    "name": "Island Expeditions",
+                    "namedBy": SourceNamedByEnum.Handler,
+                    "low": 200,
+                    "high": 200,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "origin": "_grants"
+                }
+            ]
+        }),
+        new TalentBooksBase(26, <TalentBooksModel>{
             "talent": 654,
             "name": "Monolithialism",
             "books": [
@@ -1966,7 +2355,26 @@ export const initTalentBookRepo = () => {
                 }
             ]
         }),
-        new TalentBooksBase(12, <TalentBooksModel>{
+        new TalentBooksBase(27, <TalentBooksModel>{
+            "talent": 655,
+            "name": "Boss Battle Spillover",
+            "books": [
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "scripts.ActorEvents_623._event_2",
+                    "name": "The weekly boss's shop",
+                    "namedBy": SourceNamedByEnum.Handler,
+                    "low": 4,
+                    "high": 100,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "origin": "_grants"
+                }
+            ]
+        }),
+        new TalentBooksBase(28, <TalentBooksModel>{
             "talent": 657,
             "name": "Cash Money",
             "books": [
