@@ -105,9 +105,7 @@ def test_the_placements_are_the_ones_the_game_draws_at() -> None:
 
 
 def test_star_signs_carry_their_place_on_the_chart(extracted: Callable[[str], Version]) -> None:
-    page: dict[str, Any] = json.loads(
-        star_signs.star_signs_data(Source.for_version(extracted("1.22")), "1.22").text
-    )
+    page: dict[str, Any] = star_signs._payload(Source.for_version(extracted("1.22")))
     buff = page["signs"][0]
     assert (buff["name"], buff["row"], buff["x"], buff["y"]) == ("The Buff Guy", 0, 42, 45)
     assert all("row" in one for one in page["signs"])

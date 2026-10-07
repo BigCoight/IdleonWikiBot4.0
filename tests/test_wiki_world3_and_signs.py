@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 from collections.abc import Callable
 from typing import Any
 
@@ -14,14 +13,12 @@ from idleonwikibot.subjects.worship import Worship, _prayers
 
 
 def test_the_page_is_listed_once() -> None:
-    assert data_pages.BUILDERS.count(star_signs.star_signs_data) == 1
+    assert data_pages.declared().count(star_signs.StarSigns) == 1
     assert data_pages.declared().count(Worship) == 1
 
 
 def test_star_signs_on_build_122(extracted: Callable[[str], Version]) -> None:
-    page: dict[str, Any] = json.loads(
-        star_signs.star_signs_data(Source.for_version(extracted("1.22")), "1.22").text
-    )
+    page: dict[str, Any] = star_signs._payload(Source.for_version(extracted("1.22")))
     signs = page["signs"]
     # 94 in the game, less its 13 Fillerz placeholders.
     assert len(signs) == 81

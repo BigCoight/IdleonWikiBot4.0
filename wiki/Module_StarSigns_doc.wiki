@@ -1,0 +1,15 @@
+This module draws the star signs, their charts and the constellations, from the tables of [[Module:StarSigns/data.json]], which IdleonWikiBot writes from the game's files. The module is the wiki's: edit it to change how they look.
+
+* How to change a table, with worked examples: [[Help:Bot Data/Modules]]
+* Every option and helper: [[Module:GameTable/doc]]
+* Notes on single rows: [[Data:Star Signs Notes]]
+
+{| class="wikitable"
+! Function !! On a page
+|-
+| signs || <code><nowiki>{{#invoke:StarSigns|signs|chart=Chronus}}</nowiki></code>: a chart's signs as {{tl|Starsigns/row}} calls (<code>raw=1</code> returns the calls unexpanded)
+|-
+| chart || <code><nowiki>{{#invoke:StarSigns|chart|chart=Chronus}}</nowiki></code>: a chart as the game draws it
+|-
+| constellations || <code><nowiki>{{#invoke:StarSigns|constellations}}</nowiki></code>: every constellation
+|}

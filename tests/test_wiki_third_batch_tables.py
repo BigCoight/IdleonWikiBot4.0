@@ -24,7 +24,7 @@ def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
 
 
 def test_constellations(extracted: Callable[[str], Version]) -> None:
-    stars = _page(star_signs.star_signs_data, extracted("1.22"))["constellations"]
+    stars = star_signs._payload(Source.for_version(extracted("1.22")))["constellations"]
     # The game's "Filler" constellations are placeholders, left out.
     assert not [one for one in stars if one["name"].startswith("Filler")]
     assert len(stars) > 40

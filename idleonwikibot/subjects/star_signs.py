@@ -13,12 +13,11 @@
 
 from __future__ import annotations
 
-import json
 from typing import Any
 
 from idleonwikibot.core.wiki import star_charts
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.misc.star_chart_constellation_repo import (
@@ -48,10 +47,9 @@ def _constellations(source: Source) -> list[dict[str, Any]]:
         if not str(one.name).startswith(FILLER)
     ]
 
-def star_signs_data(source: Source, version: str) -> DataPage:
-    """The star signs."""
-    payload = {
-        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
+def _payload(source: Source) -> dict[str, Any]:
+    """The star signs, the charts they sit on, and the constellations."""
+    return {
         "signs": [
             {
                 "index": one.index,
@@ -83,12 +81,30 @@ def star_signs_data(source: Source, version: str) -> DataPage:
         ],
         "constellations": _constellations(source),
     }
-    return DataPage(
-        title="Module:StarSigns/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="StarSigns-data.json",
-    )
+
+
+class StarSigns(Subject):
+    """The star signs, their charts and the constellations: data-only tables, drawn
+    by ``Module:StarSigns`` itself (a chart's signs as {{Starsigns/row}} calls, a
+    chart as the game draws it, the constellations' table)."""
+
+    signs = Table("sign_rows", key="name")
+    charts = Table("chart_rows", key="chart", notes=False)
+    constellations = Table("constellation_rows", key="name")
+
+    def sign_rows(self) -> list[dict[str, Any]]:
+        return list(_payload(self.source)["signs"])
+
+    def chart_rows(self) -> list[dict[str, Any]]:
+        return list(_payload(self.source)["charts"])
+
+    def constellation_rows(self) -> list[dict[str, Any]]:
+        return list(_payload(self.source)["constellations"])
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys the module drew from before it read the tables, kept until
+        the module reading the tables is live."""
+        return _payload(self.source)
 
 
 def _placed(row: int | None, x: int, y: int) -> dict[str, int]:
