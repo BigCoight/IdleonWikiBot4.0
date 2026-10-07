@@ -2,14 +2,15 @@
 
 from __future__ import annotations
 
-import json
+import functools
 from fractions import Fraction
 from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.curves import whole
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.armory_fills import ARMORY_FILLS
 from idleonwikibot.models.misc.tiered_upgrade import ArmoryUpgrade
 from idleonwikibot.models.world7.armory_fills import ArmoryFills
@@ -167,10 +168,10 @@ def _command_ranks(ranks: list[OutpostCommandRank], row: int) -> dict[str, Any]:
     }}
 
 
-def royal_armory_data(source: Source, version: str) -> DataPage:
+def _payload(source: Source, version: str) -> dict[str, Any]:
     """The Royal Armory's upgrades and the shelves they sit on."""
     rows = royal_armory_rows(source)
-    payload = {
+    return {
         "_generated": {
             "by": "IdleonWikiBot",
             "from": version,
@@ -180,9 +181,27 @@ def royal_armory_data(source: Source, version: str) -> DataPage:
         },
         "upgrades": rows,
     }
-    return DataPage(
-        title="Module:RoyalArmory/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="RoyalArmory-data.json",
-    )
+
+
+class RoyalArmory(Subject):
+    """``Module:RoyalArmory/data.json``'s rows as data-only tables, and its other keys as
+    the values of ``values``: ``Module:RoyalArmory`` draws them itself."""
+
+    upgrades = Table("_upgrades_rows", key="name", notes=False)
+
+    @functools.cached_property
+    def _built(self) -> dict[str, Any]:
+        found = _payload(self.source, self.version)
+        found.pop("_generated", None)
+        return found
+
+    def _found(self) -> dict[str, Any]:
+        return self._built
+
+    def _upgrades_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["upgrades"])
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys the module drew from before it read the tables, kept until
+        the module reading the tables is live."""
+        return dict(self._found())

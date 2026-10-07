@@ -38,14 +38,11 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, discover
 from idleonwikibot.subjects import (
     alchemy,
-    arcade,
     area,
     bonuses,
     boss,
-    companion,
     enemy,
     farming,
-    gemshop,
     glyphs,
     item,
     item_extras,
@@ -55,14 +52,8 @@ from idleonwikibot.subjects import (
     npc,
     npc_dialogue,
     quest,
-    royal_armory,
-    skill_mastery,
-    skilling,
     sneaking,
     summoning,
-    sushi_station,
-    talent,
-    talent_tab,
     worlds,
 )
 from idleonwikibot.subjects.caverns import page as caverns_page
@@ -105,15 +96,7 @@ def only_data(pages: Sequence[DataPage]) -> list[DataPage]:
 #: subject module, in the order the manifest lists them. A declared subject is
 #: discovered (`declared`) and listed after them.
 BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
-    companion.companion_data,
-    talent.talent_data,
-    talent_tab.talent_tab_data,
-    gemshop.gem_shop_data,
-    skilling.skilling_data,
     spelunking_page.spelunking_data,
-    arcade.arcade_data,
-    royal_armory.royal_armory_data,
-    sushi_station.sushi_station_data,
     quest.quest_data,
     npc.npc_data,
     npc_dialogue.dialogue_data,
@@ -123,7 +106,6 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     item_recipe.item_recipe_data,
     item_extras.item_extras_data,
     caverns_page.caverns_data,
-    skill_mastery.skill_mastery_data,
     farming.farming_data,
     sneaking.sneaking_data,
     summoning.summoning_data,

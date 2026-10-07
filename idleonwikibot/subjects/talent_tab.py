@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-import json
+import functools
 from typing import Any
 
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.talent.talent_tree_repo import TalentTreeRepo
 
 
@@ -36,10 +37,10 @@ def talent_tab_rows(source: Source) -> list[dict[str, Any]]:
     return rows
 
 
-def talent_tab_data(source: Source, version: str) -> DataPage:
+def _payload(source: Source, version: str) -> dict[str, Any]:
     """Which talents each tab shows, and where."""
     rows = talent_tab_rows(source)
-    payload = {
+    return {
         "_generated": {
             "by": "IdleonWikiBot",
             "from": version,
@@ -49,9 +50,27 @@ def talent_tab_data(source: Source, version: str) -> DataPage:
         },
         "tabs": rows,
     }
-    return DataPage(
-        title="Module:TalentTab/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="TalentTab-data.json",
-    )
+
+
+class TalentTab(Subject):
+    """``Module:TalentTab/data.json``'s rows as data-only tables, and its other keys as
+    the values of ``values``: ``Module:TalentTab`` draws them itself."""
+
+    tabs = Table("_tabs_rows", key="position", notes=False)
+
+    @functools.cached_property
+    def _built(self) -> dict[str, Any]:
+        found = _payload(self.source, self.version)
+        found.pop("_generated", None)
+        return found
+
+    def _found(self) -> dict[str, Any]:
+        return self._built
+
+    def _tabs_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["tabs"])
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys the module drew from before it read the tables, kept until
+        the module reading the tables is live."""
+        return dict(self._found())

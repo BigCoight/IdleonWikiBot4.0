@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 from collections.abc import Callable
 from typing import Any
 
@@ -15,12 +14,11 @@ from idleonwikibot.subjects import skilling
 
 
 def _page(version: Version) -> dict[str, Any]:
-    result: dict[str, Any] = json.loads(skilling.skilling_data(Source.for_version(version), "1.22").text)
-    return result
+    return skilling._payload(Source.for_version(version), "1.22")
 
 
 def test_the_skilling_page_is_listed_once() -> None:
-    assert data_pages.BUILDERS.count(skilling.skilling_data) == 1
+    assert data_pages.declared().count(skilling.Skilling) == 1
 
 
 def test_a_node_needs_ten_times_its_defence_for_every_hit(extracted: Callable[[str], Version]) -> None:

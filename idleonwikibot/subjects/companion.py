@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-import json
+import functools
 from typing import Any
 
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.subjects.shared import name_key
 
@@ -74,14 +75,14 @@ def _said(text: object) -> str:
     return str(text).replace("_", " ").replace("{", "+")
 
 
-def companion_data(source: Source, version: str) -> DataPage:
+def _payload(source: Source, version: str) -> dict[str, Any]:
     """The companion data page, warning and all.
 
     JSON takes no comments, so the warning is a field. It leads the object so a
     person opening the page reads it before the rows.
     """
     rows = companion_rows(source)
-    payload = {
+    return {
         "_generated": {
             "by": "IdleonWikiBot",
             "from": version,
@@ -90,12 +91,6 @@ def companion_data(source: Source, version: str) -> DataPage:
         },
         "companions": rows,
     }
-    return DataPage(
-        title="Module:Companion/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Companion-data.json",
-    )
 
 
 def _cost(cost: int | None) -> int | None:
@@ -105,3 +100,27 @@ def _cost(cost: int | None) -> int | None:
     would put a cost on the page for companions Pet Mart+ does not sell.
     """
     return None if cost == NOT_FOR_SALE else cost
+
+
+class Companion(Subject):
+    """``Module:Companion/data.json``'s rows as data-only tables, and its other keys as
+    the values of ``values``: ``Module:Companion`` draws them itself."""
+
+    companions = Table("_companions_rows", key="name", notes=False)
+
+    @functools.cached_property
+    def _built(self) -> dict[str, Any]:
+        found = _payload(self.source, self.version)
+        found.pop("_generated", None)
+        return found
+
+    def _found(self) -> dict[str, Any]:
+        return self._built
+
+    def _companions_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["companions"])
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys the module drew from before it read the tables, kept until
+        the module reading the tables is live."""
+        return dict(self._found())

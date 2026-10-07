@@ -2,15 +2,16 @@
 
 from __future__ import annotations
 
-import json
+import functools
 import math
 from fractions import Fraction
 from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import geometric as cost_geometric
 from idleonwikibot.core.wiki.curves import curve, fitted_curve, whole
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.world7.sushi_upgrade_fills import SushiUpgradeFill
 from idleonwikibot.repos.world7.sushi_knowledge_bonus_repo import (
     SushiKnowledgeBonusRepo,
@@ -213,11 +214,11 @@ def _dollar(fill: SushiUpgradeFill | None) -> dict[str, Any]:
     return {"dollarCurve": fitted_curve(found)}
 
 
-def sushi_station_data(source: Source, version: str) -> DataPage:
+def _payload(source: Source, version: str) -> dict[str, Any]:
     """The sushi and the station's upgrades."""
     sushi = sushi_rows(source)
     upgrades = sushi_upgrade_rows(source)
-    payload = {
+    return {
         "_generated": {
             "by": "IdleonWikiBot",
             "from": version,
@@ -228,9 +229,31 @@ def sushi_station_data(source: Source, version: str) -> DataPage:
         "sushi": sushi,
         "upgrades": upgrades,
     }
-    return DataPage(
-        title="Module:SushiStation/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="SushiStation-data.json",
-    )
+
+
+class SushiStation(Subject):
+    """``Module:SushiStation/data.json``'s rows as data-only tables, and its other keys as
+    the values of ``values``: ``Module:SushiStation`` draws them itself."""
+
+    sushi = Table("_sushi_rows", key="name", notes=False)
+    upgrades = Table("_upgrades_rows", key="name", notes=False)
+
+    @functools.cached_property
+    def _built(self) -> dict[str, Any]:
+        found = _payload(self.source, self.version)
+        found.pop("_generated", None)
+        return found
+
+    def _found(self) -> dict[str, Any]:
+        return self._built
+
+    def _sushi_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["sushi"])
+
+    def _upgrades_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["upgrades"])
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys the module drew from before it read the tables, kept until
+        the module reading the tables is live."""
+        return dict(self._found())

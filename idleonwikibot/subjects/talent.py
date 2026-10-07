@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-import json
+import functools
 from typing import Any
 
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.talent.talent_book import TalentBook, TalentBooks
 from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.talent.talent_book_repo import TalentBookRepo
@@ -106,7 +107,7 @@ def talent_rows(source: Source) -> list[dict[str, Any]]:
     return rows
 
 
-def talent_data(source: Source, version: str) -> DataPage:
+def _payload(source: Source, version: str) -> dict[str, Any]:
     """The talents themselves, one row each.
 
     **The arrangement is a separate page.** A talent and the tabs that show it
@@ -114,7 +115,7 @@ def talent_data(source: Source, version: str) -> DataPage:
     a build that only moves a talent between tabs leaves this page untouched.
     """
     rows = talent_rows(source)
-    payload = {
+    return {
         "_generated": {
             "by": "IdleonWikiBot",
             "from": version,
@@ -123,9 +124,27 @@ def talent_data(source: Source, version: str) -> DataPage:
         },
         "talents": rows,
     }
-    return DataPage(
-        title="Module:Talent/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Talent-data.json",
-    )
+
+
+class Talent(Subject):
+    """``Module:Talent/data.json``'s rows as data-only tables, and its other keys as
+    the values of ``values``: ``Module:Talent`` draws them itself."""
+
+    talents = Table("_talents_rows", key="id", notes=False)
+
+    @functools.cached_property
+    def _built(self) -> dict[str, Any]:
+        found = _payload(self.source, self.version)
+        found.pop("_generated", None)
+        return found
+
+    def _found(self) -> dict[str, Any]:
+        return self._built
+
+    def _talents_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["talents"])
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys the module drew from before it read the tables, kept until
+        the module reading the tables is live."""
+        return dict(self._found())

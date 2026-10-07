@@ -45,7 +45,7 @@ def test_arcade_rewards_are_what_the_code_hands_out(extracted: Callable[[str], V
 
 
 def test_arcade_buckets_carry_each_rewards_grant(extracted: Callable[[str], Version]) -> None:
-    buckets = _page(arcade.arcade_data, extracted("1.22"))["buckets"]
+    buckets = arcade._payload(Source.for_version(extracted("1.22")), "1.22")["buckets"]
     assert len(buckets) == 7
     white = {one["id"]: one for one in buckets[0]["rewards"]}
     assert (white["a0"]["portal"], white["a7"]["slots"], white["a8"]["amount"]) == ("d0", [75], "50xLV")

@@ -13,11 +13,12 @@ cased and split into columns is the module's business (``Module:SkillMastery``).
 
 from __future__ import annotations
 
-import json
+import functools
 from typing import Any
 
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.misc.sneaking_mastery_repo import SneakingMasteryRepo
 from idleonwikibot.repos.world4.rift_construct_mastery_facts import (
     RiftConstructMasteryFacts,
@@ -75,12 +76,12 @@ def sneak(source: Source) -> list[dict[str, Any]]:
     ]
 
 
-def skill_mastery_data(source: Source, version: str) -> DataPage:
+def _payload(source: Source, version: str) -> dict[str, Any]:
     """The three mastery lists."""
     grid = skills(source)
     building = construct(source)
     ranks = sneak(source)
-    payload = {
+    return {
         "_generated": {
             "by": "IdleonWikiBot",
             "from": version,
@@ -93,9 +94,35 @@ def skill_mastery_data(source: Source, version: str) -> DataPage:
         "construct": building,
         "sneak": ranks,
     }
-    return DataPage(
-        title="Module:SkillMastery/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="SkillMastery-data.json",
-    )
+
+
+class SkillMastery(Subject):
+    """``Module:SkillMastery/data.json``'s rows as data-only tables, and its other keys as
+    the values of ``values``: ``Module:SkillMastery`` draws them itself."""
+
+    skills = Table("_skills_rows", key="name", notes=False)
+    construct = Table("_construct_rows", key="level", notes=False)
+    sneak = Table("_sneak_rows", key="rank", notes=False)
+
+    @functools.cached_property
+    def _built(self) -> dict[str, Any]:
+        found = _payload(self.source, self.version)
+        found.pop("_generated", None)
+        return found
+
+    def _found(self) -> dict[str, Any]:
+        return self._built
+
+    def _skills_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["skills"])
+
+    def _construct_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["construct"])
+
+    def _sneak_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["sneak"])
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys the module drew from before it read the tables, kept until
+        the module reading the tables is live."""
+        return dict(self._found())

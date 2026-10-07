@@ -14,14 +14,15 @@ its own figure.
 
 from __future__ import annotations
 
-import json
+import functools
 from collections.abc import Container
 from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import check, number, total
 from idleonwikibot.core.wiki.curves import whole
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.arcade.arcade_bonus_cost_repo import ArcadeBonusCostRepo
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
@@ -187,10 +188,10 @@ def arcade_odds(source: Source) -> list[dict[str, Any]]:
     return sorted(rewards.values(), key=lambda row: -row["perLaunch"])
 
 
-def arcade_data(source: Source, version: str) -> DataPage:
+def _payload(source: Source, version: str) -> dict[str, Any]:
     """The gold ball shop and the buckets."""
     bonuses = arcade_shop_rows(source)
-    payload = {
+    return {
         "_generated": {
             "by": "IdleonWikiBot",
             "from": version,
@@ -203,9 +204,43 @@ def arcade_data(source: Source, version: str) -> DataPage:
         # Each bonus's cost to max with the Gold Ball Stamp's most reduction, in the bonuses' order.
         "reducedCosts": [one.cost_to_max_reduced for one in source.repo(ArcadeBonusCostRepo).as_list],
     }
-    return DataPage(
-        title="Module:Arcade/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Arcade-data.json",
-    )
+
+
+class Arcade(Subject):
+    """``Module:Arcade/data.json``'s rows as data-only tables, and its other keys as
+    the values of ``values``: ``Module:Arcade`` draws them itself."""
+
+    bonuses = Table("_bonuses_rows", key="order", notes=False)
+    buckets = Table("_buckets_rows", key="tier", notes=False)
+    odds = Table("_odds_rows", key="id", notes=False)
+    values = Table("_no_rows", key="key", notes=False, values="_page_values")
+
+    @functools.cached_property
+    def _built(self) -> dict[str, Any]:
+        found = _payload(self.source, self.version)
+        found.pop("_generated", None)
+        return found
+
+    def _found(self) -> dict[str, Any]:
+        return self._built
+
+    def _bonuses_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["bonuses"])
+
+    def _buckets_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["buckets"])
+
+    def _odds_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["odds"])
+
+    def _no_rows(self) -> list[dict[str, Any]]:
+        return []
+
+    def _page_values(self) -> dict[str, Any]:
+        found = self._found()
+        return {name: found[name] for name in ("reducedCosts",)}
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys the module drew from before it read the tables, kept until
+        the module reading the tables is live."""
+        return dict(self._found())

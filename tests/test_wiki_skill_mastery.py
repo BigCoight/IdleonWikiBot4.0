@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 from collections.abc import Callable
 from types import SimpleNamespace
 from typing import Any
@@ -43,9 +42,7 @@ def _line(skill: int, word: str | None, line: int, level: int, bonus: str) -> Si
 
 
 def _page(source: Any) -> dict[str, Any]:
-    page = skill_mastery.skill_mastery_data(source, "1.22")
-    payload: dict[str, Any] = json.loads(page.text)
-    return payload
+    return skill_mastery._payload(source, "1.22")
 
 
 def test_a_skill_is_named_by_its_word_and_the_unworded_one_is_spelunking() -> None:
@@ -75,7 +72,7 @@ def test_lines_are_grouped_by_skill_in_grid_and_line_order() -> None:
 
 
 def test_the_page_is_listed_once() -> None:
-    assert data_pages.BUILDERS.count(skill_mastery.skill_mastery_data) == 1
+    assert data_pages.declared().count(skill_mastery.SkillMastery) == 1
 
 
 def test_build_122_holds_every_skill_the_rift_draws(

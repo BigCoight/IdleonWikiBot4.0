@@ -17,11 +17,12 @@
 
 from __future__ import annotations
 
-import json
+import functools
 from typing import Any
 
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.world1.anvil_point_cost_facts import AnvilPointCostFacts
 from idleonwikibot.repos.world1.forge_material_repo import ForgeOilRepo, ForgeOreRepo
@@ -79,18 +80,48 @@ def _forge(source: Source) -> dict[str, list[dict[str, Any]]]:
     }
 
 
-def skilling_data(source: Source, version: str) -> DataPage:
+def _payload(source: Source, version: str) -> dict[str, Any]:
     """The node, fish, anvil point and forge tables of World 1 and 2's skills."""
-    payload = {
+    return {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "nodes": _nodes(source),
         "fish": _fish(source),
         "anvilPoints": _anvil_points(source),
         "forge": _forge(source),
     }
-    return DataPage(
-        title="Module:Skilling/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Skilling-data.json",
-    )
+
+
+class Skilling(Subject):
+    """``Module:Skilling/data.json``'s rows as data-only tables, and its other keys as
+    the values of ``values``: ``Module:Skilling`` draws them itself."""
+
+    fish = Table("_fish_rows", key="position", notes=False)
+    anvilPoints = Table("_anvilPoints_rows", key="item", notes=False)  # noqa: N815 - the module's name for the table
+    values = Table("_no_rows", key="key", notes=False, values="_page_values")
+
+    @functools.cached_property
+    def _built(self) -> dict[str, Any]:
+        found = _payload(self.source, self.version)
+        found.pop("_generated", None)
+        return found
+
+    def _found(self) -> dict[str, Any]:
+        return self._built
+
+    def _fish_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["fish"])
+
+    def _anvilPoints_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["anvilPoints"])
+
+    def _no_rows(self) -> list[dict[str, Any]]:
+        return []
+
+    def _page_values(self) -> dict[str, Any]:
+        found = self._found()
+        return {name: found[name] for name in ("nodes", "forge")}
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys the module drew from before it read the tables, kept until
+        the module reading the tables is live."""
+        return dict(self._found())

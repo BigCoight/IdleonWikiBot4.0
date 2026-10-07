@@ -48,7 +48,7 @@ def test_clamworks_upgrades_carry_their_amount_per_level(extracted: Callable[[st
 
 
 def test_cave_nodes_follow_the_same_harvest_rule(extracted: Callable[[str], Version]) -> None:
-    caves = _page(skilling.skilling_data, extracted("1.22"))["nodes"]["Spelunking"]
+    caves = skilling._payload(Source.for_version(extracted("1.22")), "1.22")["nodes"]["Spelunking"]
     assert len(caves) == 6
     # The Fearful Tunnel's defence is 100: every hit at ten times it, two pages a hit at 160 times.
     assert (caves[0]["name"], caves[0]["everyHit"], caves[0]["twoItems"]) == ("Fearful Tunnel", 1000, 16000)

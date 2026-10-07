@@ -6,14 +6,15 @@ purchase with ``L`` bought, in the calculator gadget's language.
 
 from __future__ import annotations
 
-import json
+import functools
 import string
 from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.curves import whole
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.gem_shop_item_repo import GemShopItemRepo
 from idleonwikibot.subjects.card_pack import pack_summary
@@ -166,14 +167,14 @@ def _shop_name(name: str) -> str:
     return string.capwords(str(name).lower())
 
 
-def gem_shop_data(source: Source, version: str) -> DataPage:
+def _payload(source: Source, version: str) -> dict[str, Any]:
     """What the gem shop sells, one row each.
 
     Written to the title the wiki already uses for this data, so the module and
     the page reading it keep the names they have.
     """
     rows = gem_shop_rows(source)
-    payload = {
+    return {
         "_generated": {
             "by": "IdleonWikiBot",
             "from": version,
@@ -183,9 +184,27 @@ def gem_shop_data(source: Source, version: str) -> DataPage:
         },
         "purchasables": rows,
     }
-    return DataPage(
-        title="Module:Gemshop/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Gemshop-data.json",
-    )
+
+
+class Gemshop(Subject):
+    """``Module:Gemshop/data.json``'s rows as data-only tables, and its other keys as
+    the values of ``values``: ``Module:Gemshop`` draws them itself."""
+
+    purchasables = Table("_purchasables_rows", key="order", notes=False)
+
+    @functools.cached_property
+    def _built(self) -> dict[str, Any]:
+        found = _payload(self.source, self.version)
+        found.pop("_generated", None)
+        return found
+
+    def _found(self) -> dict[str, Any]:
+        return self._built
+
+    def _purchasables_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["purchasables"])
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys the module drew from before it read the tables, kept until
+        the module reading the tables is live."""
+        return dict(self._found())

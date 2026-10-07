@@ -1,8 +1,10 @@
 -- Draws the Rift's mastery tables from the data IdleonWikiBot publishes.
 --
--- The data lives at Module:SkillMastery/data.json and is written by the bot
--- from the game's own lists. Do not edit that page: the next run replaces it.
--- This module is safe to edit -- it is presentation.
+-- The data lives in the tables of Module:SkillMastery/data.json, which IdleonWikiBot
+-- writes from the game's own files: the rows, read with T.rows and T.values. Do
+-- not edit that page: the next run replaces it. This module is the wiki's, and
+-- IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how to change it;
+-- Module:GameTable/doc lists the helpers.
 --
 -- The wiki's own facts (a remark, a link in a bonus, a skill the game's list
 -- does not hold) live on Data:Skill Mastery Notes, one SkillMasteryNote call
@@ -17,14 +19,13 @@
 --         collapsed= anything non-empty starts the table collapsed
 
 local T = require('Module:GameTable')
-local data = mw.loadJsonData('Module:SkillMastery/data.json')
 local Numbers = require('Module:NumberFormater')
 local Notes = require('Module:Notes')
 
 local NOTES_PAGE = 'Data:Skill Mastery Notes'
 local NOTE_TEMPLATE = 'SkillMasteryNote'
 
-local p = {}
+local p = T.subject('SkillMastery', {})
 
 -- Words kept in capitals when the game's capitals are drawn in sentence case.
 local CAPITALS = { EXP = true, LV = true, DMG = true, AFK = true, XP = true }
@@ -42,7 +43,7 @@ local function amount(value)
 end
 
 local skill_names = {}
-for _, skill in ipairs(data.skills) do skill_names[skill.name:upper()] = skill.name end
+for _, skill in ipairs(T.rows('SkillMastery', 'skills')) do skill_names[skill.name:upper()] = skill.name end
 
 -- The game's capitals in sentence case: the first word's first letter capital,
 -- the rest lower, except the words in CAPITALS and the skills' names. A letter
@@ -105,9 +106,9 @@ local find_skill, kept_lines
 local function valid_keys(list)
     local lower, keys = list:lower(), {}
     if lower == 'sneak' then
-        for _, rank in ipairs(data.sneak) do keys[tostring(rank.rank)] = true end
+        for _, rank in ipairs(T.rows('SkillMastery', 'sneak')) do keys[tostring(rank.rank)] = true end
     elseif lower == 'construct' then
-        for _, line in ipairs(data.construct) do keys[tostring(line.level)] = true end
+        for _, line in ipairs(T.rows('SkillMastery', 'construct')) do keys[tostring(line.level)] = true end
     else
         local skill = find_skill(list)
         if skill then
@@ -157,11 +158,11 @@ end
 local function kept_label(name)
     local skill = name:gsub('^%l', string.upper)
     return "''Kept by the wiki's editors: the game's Rift screen does not list " ..
-        skill .. " (build " .. data._generated.from .. ").''"
+        skill .. " (build " .. mw.loadJsonData('Module:SkillMastery/data.json')._generated.from .. ").''"
 end
 
 function find_skill(name)
-    for _, skill in ipairs(data.skills) do
+    for _, skill in ipairs(T.rows('SkillMastery', 'skills')) do
         if skill.name:lower() == name:lower() or (PAGE[skill.name] or ''):lower() == name:lower() then
             return skill
         end
@@ -197,11 +198,11 @@ local function skill_table(frame, name, caption, collapsed)
         end) .. '\n' .. kept_label(name)
     end
     return "''The game's Rift screen lists no Skill Mastery for " .. mw.text.nowiki(name) ..
-        ' (build ' .. data._generated.from .. ").''"
+        ' (build ' .. mw.loadJsonData('Module:SkillMastery/data.json')._generated.from .. ").''"
 end
 
 local function construct_table(frame, caption, collapsed)
-    return level_table(frame, 'Construct', data.construct, caption, collapsed, function(line)
+    return level_table(frame, 'Construct', T.rows('SkillMastery', 'construct'), caption, collapsed, function(line)
         return bonus_text('Construct', line.level, line.bonus)
     end)
 end
@@ -211,7 +212,7 @@ end
 -- table draws `x`.
 local function sneak_table(frame, caption, collapsed)
     local rows = {}
-    for _, rank in ipairs(data.sneak) do
+    for _, rank in ipairs(T.rows('SkillMastery', 'sneak')) do
         local left, right = rank.text:match('^(.-)%s*{%s*(.*)$')
         if not left then left, right = rank.text, '' end
         right = sentence(right):gsub('(%d)#', '%1x')
@@ -253,7 +254,7 @@ end
 -- and Construct Mastery beneath.
 local function overview(frame, caption, collapsed)
     local rows = {}
-    for _, skill in ipairs(data.skills) do
+    for _, skill in ipairs(T.rows('SkillMastery', 'skills')) do
         -- A list opens its own line in its cell, or it is not read as a list.
         rows[#rows + 1] = { key = skill.name, cells = { skill = icon(skill.name), bonus = '\n' .. bullets(skill.name, skill.lines) } }
     end
@@ -271,13 +272,13 @@ local function overview(frame, caption, collapsed)
     end
     rows[#rows + 1] = { raw = "!colspan='6'|Construct Mastery" }
     rows[#rows + 1] = { raw = "|[[File:Rift Bonus 8.png|link=The Rift#Rift Bonuses|38px]]\n|colspan='5'|\n" ..
-        bullets('Construct', data.construct) }
+        bullets('Construct', T.rows('SkillMastery', 'construct')) }
     -- Three skills to a row, each its picture and its list: a table.
     local out = { T.draw(frame, { name = 'all', form = 'table', perRow = 3, class = folding(collapsed),
         caption = caption, rows = rows, columns = { { id = 'skill', head = 'Skill' },
             { id = 'bonus', head = "Bonus For Account's Skill Lv" } } }) }
     local lists = { 'Construct' }
-    for _, skill in ipairs(data.skills) do lists[#lists + 1] = skill.name end
+    for _, skill in ipairs(T.rows('SkillMastery', 'skills')) do lists[#lists + 1] = skill.name end
     for _, list in ipairs(extra) do lists[#lists + 1] = list end
     problems_after(out, lists)
     return table.concat(out, '\n')

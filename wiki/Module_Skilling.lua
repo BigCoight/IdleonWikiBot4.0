@@ -1,9 +1,12 @@
 -- Draws World 1 and 2's skilling tables from the data IdleonWikiBot publishes.
 --
--- The data lives at Module:Skilling/data.json and is written by the bot from the
--- game's own lists and rules. Do not edit that page: the next run replaces it.
--- This module is safe to edit -- it is presentation. What the game does not
--- state (a node's wiki name, an area no map holds) is on Data:Skilling Notes.
+-- The data lives in the tables of Module:Skilling/data.json, which IdleonWikiBot
+-- writes from the game's own files: the rows, read with T.rows and T.values. Do
+-- not edit that page: the next run replaces it. This module is the wiki's, and
+-- IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how to change it;
+-- Module:GameTable/doc lists the helpers.
+-- What the game does not state (a node's wiki name, an area no map holds) is on
+-- Data:Skilling Notes.
 --
 -- p.nodes        one skill's nodes (skill=Mining, Choppin, Catching or Spelunking; the
 --                page's own by default): the efficiency each yield needs, with
@@ -20,10 +23,9 @@
 --                product, card and areas; the card is the node's in the
 --                EnemyData table.
 
-local data = mw.loadJsonData('Module:Skilling/data.json')
 local T = require('Module:GameTable')
 
-local p = {}
+local p = T.subject('Skilling', {})
 
 local notes
 local function reader()
@@ -38,7 +40,7 @@ end
 
 function p.nodes(frame)
     local skill = frame.args.skill or mw.title.getCurrentTitle().text
-    local nodes = data.nodes[skill]
+    local nodes = T.values('Skilling', 'values').nodes[skill]
     if not nodes then
         return '<span class="error">Module:Skilling: skill=' .. mw.text.nowiki(skill) .. ' is not Mining, Choppin, Catching or Spelunking</span>'
     end
@@ -71,7 +73,7 @@ local DEPTHS = { 'green', 'yellow', 'red', 'purple' }
 
 function p.fish(frame)
     local rows = {}
-    for _, one in ipairs(data.fish) do
+    for _, one in ipairs(T.rows('Skilling', 'fish')) do
         local depth = DEPTHS[one.depth + 1] or whole(one.depth + 1)
         rows[#rows + 1] = { key = one.pool .. ' ' .. whole(one.depth + 1), cells = {
             fish = '{{ItemDisplay|' .. one.fish .. '}}', pool = one.pool,
@@ -87,7 +89,7 @@ end
 
 function p.anvilPoints(frame)
     local rows = {}
-    for _, one in ipairs(data.anvilPoints) do
+    for _, one in ipairs(T.rows('Skilling', 'anvilPoints')) do
         local points = whole(one.from) .. '-' .. whole(one.to)
         rows[#rows + 1] = { key = points, cells = {
             points = points, drop = '{{ItemDisplay|' .. one.item .. '}}', quantity = T.amount(one.total),
@@ -100,7 +102,7 @@ end
 
 function p.forgeTimes(frame)
     local rows = {}
-    for _, one in ipairs(data.forge.ores) do
+    for _, one in ipairs(T.values('Skilling', 'values').forge.ores) do
         rows[#rows + 1] = { key = one.ore, cells = {
             ore = T.amount(one.ores) .. 'x {{ItemDisplay|' .. one.ore .. '}}',
             time = T.amount(one.seconds) .. ' Seconds ({{#invoke:SecondsToTime|Main|Time=' .. whole(one.seconds) .. '}})',
@@ -116,7 +118,7 @@ local EFFECTS = { SpeedForge = 'Forging Speed', DoubleBarsForge = 'Extra Bar Cha
 
 function p.oils(frame)
     local rows = {}
-    for _, one in ipairs(data.forge.oils) do
+    for _, one in ipairs(T.values('Skilling', 'values').forge.oils) do
         rows[#rows + 1] = { key = one.oil, cells = {
             oil = '{{ItemDisplay|' .. one.oil .. '}}',
             boost = (EFFECTS[one.effect] or one.effect) .. ' +' .. T.amount(one.boost) .. '%',
@@ -142,7 +144,7 @@ function p.nodeInfobox(frame)
     -- The game's name first, as an item is found; the id where the page's title is the wiki's own.
     local skill, node
     for _, field in ipairs({ 'name', 'id' }) do
-        for name, list in pairs(data.nodes) do
+        for name, list in pairs(T.values('Skilling', 'values').nodes) do
             for _, one in ipairs(list) do
                 if not node and one[field] == wanted then skill, node = name, one end
             end
