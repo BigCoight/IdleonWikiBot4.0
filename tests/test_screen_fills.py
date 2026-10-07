@@ -184,27 +184,32 @@ def test_build_122_fits_the_fountains_own_share(extracted: Callable[[str], Versi
 
 
 def test_the_guild_screen_reads_its_marks_and_second_lines() -> None:
-    from idleonwikibot.facts.misc.guild_bonus_screen import _read
+    from idleonwikibot.core.extract.locate import parse
+    from idleonwikibot.facts.misc.guild_bonus_screen import GUILD_BONUS_SCREEN
 
     code = (
-        'y.replace(this._DummyText,"}",""+w._customBlock_FormatBonuses(100-x._customBlock_ArbitraryCode5Inputs(a,b,c)),'
-        'this._DummyText=y.replace(this._DummyText,"]",""+Math.round(c.asNumber(this._GenINFO[59][0|c.asNumber(this._GenINFO[64])])+10)),'
-        '0==this._GenINFO[64]?0<w._customBlock_SinTime(.6)&&(this._DummyText="...Storage_Chest_every_week._Next_in_"+w.t()):'
-        '9==this._GenINFO[64]?0<w._customBlock_SinTime(.5)&&(this._DummyText="...Upgrading_this_DECREASES_the_bonus_%@GP,_but_raises_the_Cap"):0'
+        # The screen is found by its bonus row, `_DummyList3`, as on 1.22.
+        b'function f(){x=this._DummyList3;'
+        b'y.replace(this._DummyText,"}",""+w._customBlock_FormatBonuses(100-x._customBlock_ArbitraryCode5Inputs(a,b,c)),'
+        b'this._DummyText=y.replace(this._DummyText,"]",""+Math.round(c.asNumber(this._GenINFO[59][0|c.asNumber(this._GenINFO[64])])+10)),'
+        b'0==this._GenINFO[64]?0<w._customBlock_SinTime(.6)&&(this._DummyText="...Storage_Chest_every_week._Next_in_"+w.t()):'
+        b'9==this._GenINFO[64]?0<w._customBlock_SinTime(.5)&&(this._DummyText="...Upgrading_this_DECREASES_the_bonus_%@GP,_but_raises_the_Cap"):0}'
     )
     # A line running into a readout (a timer) ends at its last sentence.
-    assert _read(code) == {"inverseOf": 100, "membersFrom": 10, "continued": {
+    assert GUILD_BONUS_SCREEN.read(parse(code).root_node, code) == {"inverseOf": 100, "membersFrom": 10, "continued": {
         "0": "...Storage Chest every week.",
         "9": "...Upgrading this DECREASES the bonus % GP, but raises the Cap"}}
 
 
 
 def test_the_justice_endings_are_the_judges_two_lines() -> None:
-    from idleonwikibot.facts.world5.hole.justice_endings import _read
+    from idleonwikibot.core.extract.locate import parse
+    from idleonwikibot.facts.world5.hole.justice_endings import JUSTICE_ENDINGS
 
-    code = ('hasOwnProperty.call(e._GenINFO[143].h,"NoRewards!")?e._GenINFO[75]="So_uh..._next_time...":'
-            'e._GenINFO[75]="Well_that_was_stressful!"')
-    assert _read(code) == {"none": "So_uh..._next_time...", "chests": "Well_that_was_stressful!"}
+    code = (b'function f(){Object.prototype.hasOwnProperty.call(e._GenINFO[143].h,"NoRewards!")'
+            b'?e._GenINFO[75]="So_uh..._next_time...":e._GenINFO[75]="Well_that_was_stressful!"}')
+    assert JUSTICE_ENDINGS.read(parse(code).root_node, code) == {
+        "none": "So_uh..._next_time...", "chests": "Well_that_was_stressful!"}
 
 
 def test_build_122_basic_cogs_reach_one_more_body_per_tier(extracted: Callable[[str], Version]) -> None:
@@ -224,32 +229,41 @@ def test_build_122_basic_cogs_reach_one_more_body_per_tier(extracted: Callable[[
 
 
 def test_the_jar_collectibles_first_page_holds_the_rolls_shorter_list() -> None:
-    from idleonwikibot.facts.world5.hole.jar_collectible_pages import _read
+    from idleonwikibot.core.extract.locate import parse
+    from idleonwikibot.facts.world5.hole.jar_collectible_pages import (
+        JAR_COLLECTIBLE_PAGES,
+    )
 
-    code = ('"JarExtraUI",2,0))for(i=0;40>i;)s=i++,0==a.engine.getGameAttribute("Holes")[24][s]'
-            '&&this._DL1.push(s);else for(i=0;16>i;)')
-    assert _read(code) == {"first": 16, "all": 40}
+    loop = 's=i++,0==a.engine.getGameAttribute("Holes")[24][s]&&this._DL1.push(s)'
+    code = (f'function f(){{if(this._DL1=[],1==k._customBlock_Holes("JarExtraUI",2,0))for(i=0;40>i;){loop};'
+            f'else for(i=0;16>i;){loop}}}').encode()
+    assert JAR_COLLECTIBLE_PAGES.read(parse(code).root_node, code) == {"first": 16, "all": 40}
 
 
 def test_the_lamps_curved_wish_costs_are_read_with_their_limit() -> None:
-    from idleonwikibot.facts.world5.hole.lamp_wish_costs import _read
+    from idleonwikibot.core.extract.locate import parse
+    from idleonwikibot.facts.world5.hole.lamp_wish_costs import LAMP_WISH_COSTS
 
     level = 'c.asNumber(a.engine.getGameAttribute("Holes")[21][0|t])'
-    code = (f'"LampWishCost"==e)return 0==t?11>{level}?Math.floor(1+(2*{level}+Math.pow({level},2))):999999'
-            f':2==t?Math.floor(1+(2*{level}+Math.pow({level},1.7)))')
-    assert _read(code) == {
+    code = (f'function f(e,t){{if("LampWishCost"==e)return 0==t?11>{level}?Math.floor(1+(2*{level}+Math.pow({level},2))):999999'
+            f':2==t?Math.floor(1+(2*{level}+Math.pow({level},1.7))):0}}').encode()
+    assert LAMP_WISH_COSTS.read(parse(code).root_node, code) == {
         "0": {"base": 1.0, "per": 2.0, "power": 2.0, "below": 11},
         "2": {"base": 1.0, "per": 2.0, "power": 1.7},
     }
 
 
 def test_a_bravery_foe_past_the_list_is_named_by_the_games_text() -> None:
-    from idleonwikibot.facts.world5.hole.bravery_overflow_name import _read
+    from idleonwikibot.core.extract.locate import parse
+    from idleonwikibot.facts.world5.hole.bravery_overflow_name import (
+        BRAVERY_OVERFLOW_NAME,
+    )
 
     counter = 'c.asNumber(n.__cast(a.engine.getGameAttribute("PixelHelperActor")[25].behaviors.getBehavior("ActorEvents_670"),Ea)._GenINFO[76])'
-    code = (f'if("Bravery_EnemyName"==e)return {counter}<a.engine.getGameAttribute("CustomLists").h.HolesInfo[33].length?'
-            f'a.engine.getGameAttribute("CustomLists").h.HolesInfo[33][0|{counter}]:";]_BORED_GAMER_"+Math.round({counter}+1)')
-    assert _read(code) == {"prefix": ";]_BORED_GAMER_", "list": 33}
+    holes = 'a.engine.getGameAttribute("CustomLists").h.HolesInfo[33]'
+    code = (f'function f(e){{if("Bravery_EnemyName"==e)return {counter}<{holes}.length?'
+            f'{holes}[0|{counter}]:";]_BORED_GAMER_"+Math.round({counter}+1-{holes}.length)}}').encode()
+    assert BRAVERY_OVERFLOW_NAME.read(parse(code).root_node, code) == {"prefix": ";]_BORED_GAMER_", "list": 33}
 
 
 def test_a_monument_reward_first_appears_where_the_highest_roll_reaches_it() -> None:

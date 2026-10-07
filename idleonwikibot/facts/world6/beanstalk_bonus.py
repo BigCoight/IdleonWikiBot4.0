@@ -14,49 +14,32 @@ and where the list is.
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
 from pydantic import Field
-from tree_sitter import Node
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
 from idleonwikibot.facts.rules import Rules
-from idleonwikibot.facts.world7.table_rules import function_body, sub_expression
+from idleonwikibot.facts.shapes.holes import Code, Int, Raw
+from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 
-LIST = re.compile(r'\.NinjaInfo\[(\d+)\]\.length/(\d+)\)')
-ITEM = re.compile(r'\.NinjaInfo\[(\d+)\]\[(\d+)\+(\d+)\*\w+\]')
-PLACE = re.compile(r'getGameAttribute\("Ninja"\)\[104\]\[(\w+)\]')
-#: A stack's size in the term: ``1e3 * Math.pow(10, tier)``.
-STACK = "1+1e3*Math.pow(10,"
+#: The Beanstalk's food list in ``NinjaInfo``, read in strides.
+FOOD = "CustomLists.h.NinjaInfo[$list]"
 
 
-def read_beanstalk_bonus(root: Node, source: bytes) -> Record:
-    """``{"block", "rules": {"Beanstalk": ...}, "list", "stride", "offset"}``.
-
-    The same term over ``EquipmentQuantity`` is a golden food held in a slot;
-    the stalk's reads ``Ninja[104]``.
+def _record(holes: dict[str, Any]) -> Record:
+    """The rule is the bonus added that reads a place's stack.
 
     Raises:
-        FactNotFound: If the term or the list is not read one way.
+        FactNotFound: If not exactly one bonus reads a place's stack.
     """
-    body = function_body(root, source, "GoldFoodBonuses")
-    text = source[body.start_byte:body.end_byte].decode("utf-8", "replace")
-    lists, items = set(LIST.findall(text)), set(ITEM.findall(text))
-    if len(lists) != 1 or len(items) != 1:
-        raise FactNotFound(f"the Beanstalk's food list is read {len(lists)} and {len(items)} ways, not one")
-    (index, stride), (index2, offset, stride2) = lists.pop(), items.pop()
-    if (index, stride) != (index2, stride2):
-        raise FactNotFound(f"the Beanstalk's list is NinjaInfo[{index}] by {stride} and NinjaInfo[{index2}] by {stride2}")
-    term = sub_expression(body, source, "the Beanstalk's bonus",
-                          "^c[.]asNumber[(]a[.]engine[.]getGameAttribute[(].DNSM.[)][.]h[.]GfoodMap[.]h[.]Amount[)].*Ninja.*2[.]14",
-                          kind="binary_expression")
-    places = set(PLACE.findall(term))
-    if len(places) != 1 or STACK not in term:
-        raise FactNotFound("the Beanstalk's bonus does not read one place's stack as 1e3 * 10^tier")
+    terms = [one for one in holes["bonus"] if "Ninja" in one and "1e3*Math.pow(10," in one]
+    if len(terms) != 1:
+        raise FactNotFound(f"{len(terms)} golden-food bonuses added read the Beanstalk's stack, not one")
     return {
         "block": "GoldFoodBonuses",
-        "rules": {"Beanstalk": {"inputs": [places.pop()], "statements": [], "expression": term}},
-        "list": int(index), "stride": int(stride), "offset": int(offset),
+        "rules": {"Beanstalk": {"inputs": [holes["place"]], "statements": [], "expression": terms[0]}},
+        "list": holes["list"], "stride": holes["stride"], "offset": holes["offset"],
     }
 
 
@@ -70,8 +53,17 @@ class BeanstalkBonusRulesRecord(Rules):
 
 BEANSTALK_BONUS = Fact(
     name="beanstalk_bonus",
-    at=WHOLE_FILE,
+    at=Block("GoldFoodBonuses"),
     about="the golden foods the Beanstalk takes and what a stack of one adds",
-    read=read_beanstalk_bonus,
+    read=Pieces(
+        pieces=(
+            Same(f"floor({FOOD}.length / $stride)"),
+            Same(f"{FOOD}[$offset + $stride * $_]"),
+            Each("DNSM.h.GfoodBonus = DNSM.h.GfoodBonus + $bonus"),
+            "getLOG(1 + 1000 * pow(10, Ninja[104][$place])) / 2.14",
+        ),
+        holes={"list": Int(0, 1000), "stride": Int(1, 100), "offset": Int(0, 100), "bonus": Raw(), "place": Code()},
+        record=_record,
+    ),
     gives=BeanstalkBonusRulesRecord,
 )

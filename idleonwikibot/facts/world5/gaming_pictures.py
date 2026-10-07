@@ -10,34 +10,29 @@ share one, and no picture past ``cap`` is drawn.
 
 from __future__ import annotations
 
-import re
-
-from tree_sitter import Node
+from typing import Any
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.holes import Int
+from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.base import Model
 
 #: The seashell's rank as the screen reads it.
-RANK = r'\w+\.asNumber\(\w+\.engine\.getGameAttribute\("GamingSprout"\)\[28\]\[2\]\)'
-PICTURE = re.compile(
-    r'"GamingItem3_"\+Math\.min\((\d+),Math\.min\((\d+),' + RANK + r'\)\+Math\.floor\(Math\.max\(0,\(' + RANK +
-    r'-(\d+)\)/(\d+)\)\)\)\+"\.png"'
-)
+RANK = "GamingSprout[28][2]"
 
 
-def read_seashell_pictures(root: Node, source: bytes) -> Record:
-    """``{"cap", "singles", "every"}``: the picture is ``min(cap, min(singles, rank) + floor(max(0, rank - singles) / every))``.
+def _record(holes: dict[str, Any]) -> Record:
+    """The holes as the record, once the single pictures end where the shared start.
 
     Raises:
-        FactNotFound: If the picture is not chosen one way, or its two thresholds differ.
+        FactNotFound: If the two thresholds differ.
     """
-    found = set(PICTURE.findall(source.decode("utf-8", "replace")))
-    if len(found) != 1:
-        raise FactNotFound(f"the seashell's picture is chosen {len(found)} ways, not one")
-    cap, singles, past, every = (int(one) for one in found.pop())
-    if singles != past:
-        raise FactNotFound(f"the seashell's single pictures end at {singles} and the shared ones start past {past}")
-    return {"cap": cap, "singles": singles, "every": every}
+    if holes["singles"] != holes["past"]:
+        raise FactNotFound(
+            f"the seashell's single pictures end at {holes['singles']} and the shared ones start past {holes['past']}"
+        )
+    return {"cap": holes["cap"], "singles": holes["singles"], "every": holes["every"]}
 
 
 class SeashellPicturesRecord(Model):
@@ -52,6 +47,13 @@ SEASHELL_PICTURES = Fact(
     name="seashell_pictures",
     at=WHOLE_FILE,
     about="which picture the Elegant Seashell is drawn with at each rank",
-    read=read_seashell_pictures,
+    read=Pieces(
+        anchor=Literal("GamingItem3_"),
+        pieces=(
+            f'"GamingItem3_" + min($cap, min($singles, {RANK}) + floor(max(0, ({RANK} - $past) / $every))) + ".png"',
+        ),
+        holes={"cap": Int(1, 1000), "singles": Int(0, 1000), "past": Int(0, 1000), "every": Int(1, 1000)},
+        record=_record,
+    ),
     gives=SeashellPicturesRecord,
 )

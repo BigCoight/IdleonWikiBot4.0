@@ -8,32 +8,17 @@ so upgrade ``t`` needs Research level
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import Block, Fact, Record
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.holes import Code, Number
+from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.base import Model
 
-NUMBER = r"(\d+(?:\.\d+)?)"
 
-
-def read_minehead_rules(root: Node, source: bytes) -> Record:
-    """``{"base", "step", "every", "every_2"}``.
-
-    Raises:
-        FactNotFound: If the branch is missing or not the shape above.
-    """
-    found = set(re.findall(
-        r'_customBlock_Minehead=function\(e,t,i\)\{if\("UpgLvREQ"==e\)return ' + NUMBER + r"\+\(" + NUMBER
-        + r"\*t\+\(Math\.floor\(t/" + NUMBER + r"\)\+Math\.floor\(t/" + NUMBER + r"\)\)\)",
-        text_of(root, source),
-    ))
-    if len(found) != 1:
-        raise FactNotFound(f"Minehead UpgLvREQ: {len(found)} rules of the known shape")
-    base, step, every, every_2 = (float(one) for one in found.pop())
-    return {"base": base, "step": step, "every": every, "every_2": every_2}
+def _record(holes: dict[str, Any]) -> Record:
+    return {"base": holes["base"], "step": holes["step"], "every": holes["every"], "every_2": holes["every_2"]}
 
 
 class MineheadRulesRecord(Model):
@@ -47,8 +32,16 @@ class MineheadRulesRecord(Model):
 
 MINEHEAD_RULES = Fact(
     name="minehead_rules",
-    at=WHOLE_FILE,
+    at=Block("Minehead"),
     about="the Research level each Minehead upgrade needs",
-    read=read_minehead_rules,
+    read=Pieces(
+        anchor=Literal("UpgLvREQ"),
+        pieces=("$base + ($step * $upgrade + (floor($upgrade / $every) + floor($upgrade / $every_2)))",),
+        holes={
+            "base": Number(0, 1e6), "step": Number(0, 1e6), "every": Number(1, 1e6), "every_2": Number(1, 1e6),
+            "upgrade": Code(),
+        },
+        record=_record,
+    ),
     gives=MineheadRulesRecord,
 )

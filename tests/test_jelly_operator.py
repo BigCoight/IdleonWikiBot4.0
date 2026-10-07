@@ -19,8 +19,8 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import jelly_operator
-from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES, read_jelly_rules
-from idleonwikibot.facts.world7.jelly_screen import JELLY_SCREEN, read_jelly_screen
+from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
+from idleonwikibot.facts.world7.jelly_screen import JELLY_SCREEN
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world7.jelly_cell_repo import SHAPES, JellyCellRepo
 from idleonwikibot.repos.world7.jelly_obstruction_repo import NAMES, JellyObstructionRepo
@@ -49,7 +49,7 @@ def rules_code(hp_first: str = "100 200 400 1000 2000 4000 6000 10000 15000 3000
         '"BossTime"==e)return 30+5*Math.floor(t/12)',
         '"BossAtkCD"==e)return Math.max(10,120-20*Math.floor(t/6))',
         f'"MainAtkCD"==e)return i={DNSM},s=1.5*c.asNumber("145 60 400".split(" ")[0|t]),i.h.JelBaseCD=s,x',
-        f'"MainAtkDMG"==e)return i={DNSM},s=c.asNumber("1 1.2 12".split(" ")[0|t]),i.h.JelBaseCD=s,5*x'
+        f'"MainAtkDMG"==e)return i={DNSM},s=c.asNumber("1 1.2 12".split(" ")[0|t]),i.h.JelBaseCD=s,5*{DNSM}.h.JelBaseCD'
         f"*(1+c.asNumber({RESEARCH}[16][0|t])*(1+{qty(17)})/100)",
         f'"FEVERunlocked"==e)return 1<={qty(16)}?1:0',
         '"OrganelleSPD"==e)return D.contains(x,t)||99==i?1.5+Math.min(.25,y):1',
@@ -61,7 +61,7 @@ def rules_code(hp_first: str = "100 200 400 1000 2000 4000 6000 10000 15000 3000
 
 def test_the_rules_are_read() -> None:
     source = rules_code()
-    record = read_jelly_rules(parse(source).root_node, source)
+    record = JELLY_RULES.read(parse(source).root_node, source)
     assert (record["research_base"], record["research_step"], record["research_every"],
             record["research_less_every"]) == (15, 2, 15, 11)
     assert (record["cost_floor"], record["cost_position_divisor"], record["cost_growth_base"],
@@ -78,16 +78,16 @@ def test_a_boss_hp_list_of_another_length_is_refused() -> None:
     # length would put the formula's HP on a listed obstruction or the reverse.
     source = rules_code("100 200")
     with pytest.raises(FactNotFound):
-        read_jelly_rules(parse(source).root_node, source)
+        JELLY_RULES.read(parse(source).root_node, source)
 
 
 def screen_code(names: str = "Amoeba Plasmid Ribosome") -> bytes:
     fever = '.split(" ")[0|c.asNumber(a.engine.getGameAttribute("Research")[7][13])]'
     parts = [
-        f'this._DT1=""+"{names}".split(" ")[0|this._DN1],1e6>{JO}("MainAtkCD",this._DN1,0)',
+        f'this._DT1=""+"{names}".split(" ")[0|this._DN1],1e6>{JO}("MainAtkCD",this._DN1,0)?x=1:x=2',
         f'this._DT2=""+("_,Boosts_by_"+{JO}("OrganelleSPD",0,99)+"x,Takes_Aggro").split(",")[0|this._DN1]',
         'this._DT1=""+"+10%_All_DMG +15%_All_SPD".split(" ")[0|this._DN1],this._DT1="PASSIVE;"+this._DT1',
-        f'this._DT1=""+"COLD RASH"{fever}',
+        f'this._DT1=""+"COLD RASH"{fever},e.drawString(this._DT1,915,239)',
         f'this._DT1=""+"{{1.01x_DMG|every_second 2.00x_DMG"{fever},this._DL2=this._DT1.split("|")',
     ]
     return ("function g(){" + ";".join(parts) + "}").encode()
@@ -95,7 +95,7 @@ def screen_code(names: str = "Amoeba Plasmid Ribosome") -> bytes:
 
 def test_the_screen_lists_are_read() -> None:
     source = screen_code()
-    record = read_jelly_screen(parse(source).root_node, source)
+    record = JELLY_SCREEN.read(parse(source).root_node, source)
     assert record["cell_names"] == ["Amoeba", "Plasmid", "Ribosome"]
     assert record["cell_specials"] == ["_", "Boosts_by_{x", "Takes_Aggro"]
     assert record["cell_passives"] == ["+10%_All_DMG", "+15%_All_SPD"]
@@ -107,7 +107,7 @@ def test_specials_out_of_step_with_the_names_are_refused() -> None:
     # A special list one short would give every later cell the next one's.
     source = screen_code("Amoeba Plasmid Ribosome Organelle")
     with pytest.raises(FactNotFound):
-        read_jelly_screen(parse(source).root_node, source)
+        JELLY_SCREEN.read(parse(source).root_node, source)
 
 
 BuildVersion = Callable[[dict[str, Any]], Version]

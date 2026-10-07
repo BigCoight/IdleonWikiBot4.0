@@ -19,66 +19,17 @@ the bonus.
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import branch_value, text_of
-from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.holes import Int, Number
+from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.base import Model
 
-NUMBER = r"(\d+(?:\.\d+)?(?:e\d+)?|\.\d+)"
 
-
-def _read(pattern: str, text: str, what: str) -> tuple[float, ...]:
-    found = re.findall(pattern, text)
-    if len(found) != 1:
-        raise FactNotFound(f"{what}: {len(found)} matches of its rule")
-    one = found[0] if isinstance(found[0], tuple) else (found[0],)
-    return tuple(float(value) for value in one)
-
-
-def read_tesseract_rules(root: Node, source: bytes) -> Record:
-    """The constants above, by name.
-
-    Raises:
-        FactNotFound: If a branch is missing or its expression is not the shape above.
-    """
-
-    def branch(key: str) -> str:
-        return text_of(branch_value(root, source, key), source)
-
-    prisma = _read(r"1/\(" + NUMBER + r"\*Math\.pow\(" + NUMBER + ",", branch("PrismaBubDropChance"),
-                   "PrismaBubDropChance")
-    mult = _read(r"^Math\.min\(" + NUMBER + "," + NUMBER + r"\+", branch("PrismaBonusMult"), "PrismaBonusMult")
-    charge = _read(
-        r"Math\.max\(" + NUMBER + "," + NUMBER + r"-\(Math\.min\(" + NUMBER + ",",
-        branch("CrystalChargeReq"),
-        "CrystalChargeReq",
-    )
-    talent = _read(r"GetTalentNumber\(1," + NUMBER + r"\)", branch("TenteyeclePCT").split(":")[0],
-                   "TenteyeclePCT")
-    # The screen's fill is outside the block: read from the whole file, where
-    # every copy of it must give one constant.
-    top = root
-    while top.parent is not None:
-        top = top.parent
-    fills = set(re.findall(r"100\*\(" + NUMBER + r"\+m\._customBlock_ArcaneType\(\"ArcaneUpgBonus\",40,0\)/100\)",
-                           text_of(top, source)))
-    if len(fills) != 1:
-        raise FactNotFound(f"the Astrology Cultism fill: constants {sorted(fills)}")
-    cosmos = (float(fills.pop()),)
-    return {
-        "prisma_base": prisma[0],
-        "prisma_growth": prisma[1],
-        "prisma_mult_cap": mult[0],
-        "prisma_mult_base": mult[1],
-        "charge_floor": charge[0],
-        "charge_start": charge[1],
-        "charge_bonus_cap": charge[2],
-        "tenteyecle_talent": int(talent[0]),
-        "cosmos_base": cosmos[0],
-    }
+def _record(holes: dict[str, Any]) -> Record:
+    return {name: value if name == "tenteyecle_talent" else float(value) for name, value in holes.items()}
 
 
 class TesseractRulesRecord(Model):
@@ -95,10 +46,27 @@ class TesseractRulesRecord(Model):
     cosmos_base: float
 
 
+#: The rules are branches of ``_customBlock_ArcaneType``; the Astrology Cultism
+#: fill is on the Tesseract screen, where every copy must give one constant.
 TESSERACT_RULES = Fact(
     name="tesseract_rules",
-    at=Block("ArcaneType"),
+    at=WHOLE_FILE,
     about="the rules the Tesseract screen fills five upgrade texts from",
-    read=read_tesseract_rules,
+    read=Pieces(
+        anchor=(Literal("PrismaBubDropChance"), Literal("Arcane_")),
+        pieces=(
+            "1 / (pow($prisma_growth, $_) * $prisma_base)",
+            'min($prisma_mult_cap, (ArcaneType("ArcaneUpgBonus", 45, 0) + $$$) / 100 + $prisma_mult_base)',
+            'ceil(max($charge_floor, $charge_start - (min($charge_bonus_cap, ArcaneType("ArcaneUpgBonus", 13, 0)) + $$$)))',
+            'min(ArcaneType("ArcaneUpgBonus", 7, 0), GetTalentNumber(1, $tenteyecle_talent))',
+            Same('100 * ($cosmos_base + ArcaneType("ArcaneUpgBonus", 40, 0) / 100)'),
+        ),
+        holes={
+            "prisma_base": Number(0, 1e9), "prisma_growth": Number(0, 100), "prisma_mult_cap": Number(0, 1000),
+            "prisma_mult_base": Number(0, 1000), "charge_floor": Number(0, 1e6), "charge_start": Number(0, 1e6),
+            "charge_bonus_cap": Number(0, 1e6), "tenteyecle_talent": Int(0, 10_000), "cosmos_base": Number(0, 1e6),
+        },
+        record=_record,
+    ),
     gives=TesseractRulesRecord,
 )

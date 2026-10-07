@@ -83,3 +83,18 @@ def test_the_report_survives_its_file(tmp_path: Path) -> None:
     report = build_report("1.22", sections, exported, _lists(), {}, None, no_changelog="first")
     write_report(report, exported)
     assert load_report("1.22", exported) == report
+
+
+def test_a_fact_whose_value_moved_is_listed_for_review(tmp_path: Path) -> None:
+    # Both builds read `tiny_cog_roll`, with a different chance: a patch moved
+    # it, or the shape now matches other code. Either wants a look.
+    sections, exported = _roots(tmp_path, {})
+    (sections / "1.21").mkdir()
+    (sections / "1.21" / "_customblocks.json").write_text(
+        json.dumps({"tiny_cog_roll": {"climbChance": 0.5}, "same": {"a": 1}, "gone": {}}), encoding="utf-8"
+    )
+    (sections / "1.22" / "_customblocks.json").write_text(
+        json.dumps({"tiny_cog_roll": {"climbChance": 0.4}, "same": {"a": 1}, "new": {}}), encoding="utf-8"
+    )
+    report = build_report("1.22", sections, exported, _lists(), {}, None)
+    assert report.changed_facts == ["tiny_cog_roll"]

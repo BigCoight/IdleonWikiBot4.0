@@ -13,34 +13,30 @@ The expression is stored with the slot's variable as its input.
 
 from __future__ import annotations
 
-from tree_sitter import Node
+from typing import Any
 
-from idleonwikibot.core.extract.code_literals import matches, text_of
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.facts.rules import RuleBranch
+from idleonwikibot.facts.shapes.anchors import Name
+from idleonwikibot.facts.shapes.holes import Named, Raw
+from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.models.base import Model
 
 
-def read_pet_arena_rules(root: Node, source: bytes) -> Record:
-    """``{"rules": {"health": {"inputs": [slot variable], ...}}}``.
+def _record(holes: dict[str, Any]) -> Record:
+    """The health, kept as the bundle writes it, as a rule of the slot: of the
+    values written into a slot's column 9, the one that is a formula.
 
     Raises:
-        FactNotFound: If the health is not computed in exactly one place.
+        FactNotFound: If not exactly one is.
     """
-    found = {
-        (text_of(one["slot"], source), text_of(one["value"], source))
-        for one in matches(
-            root,
-            "((assignment_expression left: (subscript_expression object: (_) @owner"
-            " index: (binary_expression left: (number) @first right: (binary_expression"
-            " right: (identifier) @slot))) right: (_) @value)"
-            ' (#match? @owner "TerritoryInfo.14.$") (#eq? @first "9") (#match? @value "Math[.]pow"))',
-        )
+    formulas = {
+        (slot, health) for slot, health in zip(holes["slot"], holes["health"], strict=True) if "Math.pow" in health
     }
-    if len(found) != 1:
-        raise FactNotFound(f"the arena's enemy health is computed in {len(found)} places, not one")
-    slot, expression = found.pop()
-    return {"rules": {"health": {"inputs": [slot], "statements": [], "expression": expression}}}
+    if len(formulas) != 1:
+        raise FactNotFound(f"the arena's enemy health is computed in {len(formulas)} places, not one")
+    slot, health = formulas.pop()
+    return {"rules": {"health": {"inputs": [slot], "statements": [], "expression": health}}}
 
 
 class RulesRecord(Model):
@@ -55,10 +51,17 @@ class PetArenaRulesRecord(Model):
     rules: RulesRecord
 
 
+#: Each wave writes every arena slot's health into ``TerritoryInfo[14]``, four
+#: columns a slot from column 9.
 PET_ARENA_RULES = Fact(
     name="pet_arena_rules",
     at=WHOLE_FILE,
     about="the endless pet arena's enemy health by wave, cycle and slot",
-    read=read_pet_arena_rules,
+    read=Pieces(
+        anchor=Name("TerritoryINF"),
+        pieces=(Each("CustomLists.h.TerritoryInfo[14][9 + $_ * $slot] = $health"),),
+        holes={"slot": Named(), "health": Raw()},
+        record=_record,
+    ),
     gives=PetArenaRulesRecord,
 )

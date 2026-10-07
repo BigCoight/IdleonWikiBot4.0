@@ -20,26 +20,18 @@ last full sentence: the wiki has no save to fill the readout from.
 from __future__ import annotations
 
 import re
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.facts.shapes.anchors import Name
+from idleonwikibot.facts.shapes.holes import Int, Opening
+from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.models.base import Model
 
-#: ``}``: a number less the bonus's value.
-INVERSE = re.compile(r'"\}",""\+\w+\._customBlock_FormatBonuses\((\d+)-\w+\._customBlock_ArbitraryCode5Inputs\(')
-#: ``]``: the bonus's level plus a number.
-MEMBERS = re.compile(r'"\]",""\+Math\.round\(\w+\.asNumber\(this\._GenINFO\[59\]\[0\|\w+\.asNumber\(this\._GenINFO\[64\]\)\]\)\+(\d+)\)')
-#: A bonus's second line, and whether a readout follows it.
-CONTINUED = re.compile(r'(\d+)==this\._GenINFO\[64\]\?0<\w+\._customBlock_SinTime\([.\d]+\)&&\(this\._DummyText="(\.\.\.[^"]*)"(\+?)')
-
-
-def _one(pattern: re.Pattern[str], code: str, what: str) -> re.Match[str]:
-    found = list(pattern.finditer(code))
-    if len(found) != 1:
-        raise FactNotFound(f"the guild bonus screen's {what}: {len(found)} matches of the known shape")
-    return found[0]
+#: The bonus the screen shows, by its place.
+SHOWN = "this._GenINFO[64]"
+#: The opening of a text continued from the line before.
+CONTINUES = "..."
 
 
 def _line(text: str, readout: bool) -> str:
@@ -53,26 +45,20 @@ def _line(text: str, readout: bool) -> str:
     return re.sub(r"\s+", " ", words).strip()
 
 
-def _read(code: str) -> Record:
-    """The record from the bundle's text; see :func:`read_guild_bonus_screen`."""
-    continued = {match.group(1): _line(match.group(2), bool(match.group(3)))
-                 for match in CONTINUED.finditer(code)}
-    if not continued:
-        raise FactNotFound("the guild bonus screen finishes no text in the known shape")
-    return {
-        "inverseOf": int(_one(INVERSE, code, "} fill").group(1)),
-        "membersFrom": int(_one(MEMBERS, code, "] fill").group(1)),
-        "continued": continued,
-    }
-
-
-def read_guild_bonus_screen(root: Node, source: bytes) -> Record:
-    """``{"inverseOf": n, "membersFrom": n, "continued": {"bonus index": text}}``.
+def _record(holes: dict[str, Any]) -> Record:
+    """The two fills, and every continued second line by the bonus it belongs to.
 
     Raises:
-        FactNotFound: If the screen's fills are not in the shape above.
+        FactNotFound: If the screen continues no text.
     """
-    return _read(text_of(root, source))
+    continued = {
+        str(index): _line(line, more)
+        for index, (line, more) in zip(holes["index"], holes["line"], strict=True)
+        if line.startswith(CONTINUES)
+    }
+    if not continued:
+        raise FactNotFound("the guild bonus screen finishes no text in the known shape")
+    return {"inverseOf": holes["inverse"], "membersFrom": holes["members"], "continued": continued}
 
 
 class GuildBonusScreenRecord(Model):
@@ -83,10 +69,22 @@ class GuildBonusScreenRecord(Model):
     continued: dict[str, str]
 
 
+#: The screen fills ``}`` with a number less the bonus's value, ``]`` with the
+#: bonus's level plus a number, and finishes a text cut short (``...``) on a
+#: second line, some with a readout after.
 GUILD_BONUS_SCREEN = Fact(
     name="guild_bonus_screen",
     at=WHOLE_FILE,
     about="what the guild bonus screen fills a bonus's } and ] with, and the second line of a cut text",
-    read=read_guild_bonus_screen,
+    read=Pieces(
+        anchor=Name("_DummyList3"),
+        pieces=(
+            '"" + FormatBonuses($inverse - ArbitraryCode5Inputs($$$), $$$)',
+            f'"" + round(this._GenINFO[59][{SHOWN}] + $members)',
+            Each(f"$index == {SHOWN} ? 0 < SinTime($_) && (this._DummyText = $line) : $_"),
+        ),
+        holes={"inverse": Int(0, 100_000), "members": Int(0, 100_000), "index": Int(0, 1000), "line": Opening()},
+        record=_record,
+    ),
     gives=GuildBonusScreenRecord,
 )

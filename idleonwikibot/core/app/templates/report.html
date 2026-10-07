@@ -49,5 +49,10 @@
 </table>
 <p><a href="/changelog?old={{ (R.previous or '')|urlencode }}&amp;new={{ V }}">The whole changelog</a></p>
 {% endif %}
+{% if R.changed_facts %}
+<h3>Facts whose value changed <span class="count">{{ R.changed_facts|length }}</span></h3>
+<p class="dim">Read on both builds, with different values: each is a patch that moved something, or a reader that now matches other code. Their history is on <a href="/facts">Facts</a>.</p>
+<p>{% for name in R.changed_facts %}<a class="mono" href="/facts?fact={{ name|urlencode }}">{{ name }}</a>{{ ", " if not loop.last }}{% endfor %}</p>
+{% endif %}
 {% endif %}
 {% endblock %}

@@ -10,7 +10,7 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.world2.alchemy_rules import read_alchemy_rules
+from idleonwikibot.facts.world2.alchemy_rules import ALCHEMY_RULES
 from idleonwikibot.facts.world2.alchemy_shop_rewards import read_shop_rewards
 from idleonwikibot.facts.world2.level_up_gift import read_level_up_gift
 from idleonwikibot.models.world2.alchemy_rules import AlchemyShopReward
@@ -25,14 +25,15 @@ def rules(formula: str) -> bytes:
         f'function f(e,t,i){{if("MaxCauldronQTY"==e)return e=x,0=={N}?.01:1=={N}?.15:2=={N}?.75:{formula};'
         'if("VialCosts"==e)return 0==i?a.engine.getGameAttribute("CustomLists").h.AlchemyVialQTYreq[0|c.asNumber(x[4][0|t])]'
         ':3*(c.asNumber(x[4][0|t])-1+1);}'
-        f'function g(){{if(13>c.asNumber({LEVEL}))y=1;e._VialRNG=c.randomInt(1,100);'
+        # The vial roll is found by its own "NewVial", as on 1.22.
+        f'function g(){{w="NewVial";if(13>c.asNumber({LEVEL}))y=1;e._VialRNG=c.randomInt(1,100);'
         f'z=e._VialRNG>=Math.round(100-{PCT})}}'
     ).encode()
 
 
 def test_the_rules_are_read() -> None:
     source = rules(f"1+Math.pow(3*(c.asNumber({N})-2),2.2)*Math.pow(1.3,c.asNumber({N})-2)")
-    record = read_alchemy_rules(parse(source).root_node, source)
+    record = ALCHEMY_RULES.read(parse(source).root_node, source)
     assert record["unlock_fixed"] == [0.01, 0.15, 0.75]
     assert (record["unlock_scale"], record["unlock_shift"], record["unlock_power"], record["unlock_growth"]) == (
         3.0, 2.0, 2.2, 1.3)
@@ -42,7 +43,7 @@ def test_the_rules_are_read() -> None:
 def test_a_formula_of_another_shape_is_refused() -> None:
     source = rules(f"Math.pow(2,c.asNumber({N}))")
     with pytest.raises(FactNotFound):
-        read_alchemy_rules(parse(source).root_node, source)
+        ALCHEMY_RULES.read(parse(source).root_node, source)
 
 
 SHOP = (

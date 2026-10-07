@@ -15,7 +15,7 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import zenith_market
-from idleonwikibot.facts.world7.zenith_market_cost import read_zenith_market_cost
+from idleonwikibot.facts.world7.zenith_market_cost import ZENITH_MARKET_COST
 from idleonwikibot.models.world7.zenith_market_cost import ZenithMarketCost
 from idleonwikibot.repos.version import Version
 
@@ -33,14 +33,14 @@ def code(power: str) -> bytes:
 
 def test_the_rule_is_read() -> None:
     source = code(f"Math.pow({ROW.format(2)},{LV})")
-    record = read_zenith_market_cost(parse(source).root_node, source)
+    record = ZENITH_MARKET_COST.read(parse(source).root_node, source)
     assert record == {"base_column": 1, "growth_column": 2, "floor_below": 1e6}
 
 
 def test_a_rule_of_another_shape_is_refused() -> None:
     source = code(f"Math.sqrt({LV})")
     with pytest.raises(FactNotFound):
-        read_zenith_market_cost(parse(source).root_node, source)
+        ZENITH_MARKET_COST.read(parse(source).root_node, source)
 
 
 def test_every_level_is_summed() -> None:

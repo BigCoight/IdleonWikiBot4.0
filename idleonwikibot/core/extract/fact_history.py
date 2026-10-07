@@ -1,0 +1,269 @@
+"""Every fact's value on every archived build, and where it changed.
+
+A declaration is run on every capture the archive holds a bundle for, and what
+it read -- or why it refused -- is kept per build, oldest build first. The
+history answers two questions the facts pass cannot, because it sees one build:
+
+- **does the declaration still read old builds?** A shape that reads 1.22 but
+  refuses 1.10, where the old reader worked, has lost something;
+- **when did a value change?** A changed value is listed for review: a patch
+  that moves a constant changes the fact, and so does a reader that started
+  matching the wrong code.
+
+**The history is incremental.** Each entry is keyed by the build's bundle and by
+the declaration's hash -- its module's source and the source of every module of
+this package it imports, however deep -- so changing one fact reruns that fact
+only, and a build already read is never parsed again for it. One file per fact under
+``generated/facts/history/``; a value is stored once however many builds share
+it.
+"""
+
+from __future__ import annotations
+
+import ast
+import hashlib
+import json
+import sys
+from collections.abc import Iterable
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import asdict, dataclass, field
+from functools import cache
+from pathlib import Path
+from types import ModuleType
+from typing import Any
+
+from idleonwikibot.core.extract.facts import Fact, read_facts
+from idleonwikibot.paths import GENERATED_ROOT, PACKAGE_ROOT
+
+#: Where each fact's history is written, one file per fact.
+HISTORY_ROOT = GENERATED_ROOT / "facts" / "history"
+
+
+@dataclass
+class BuildRead:
+    """What one declaration did on one build."""
+
+    label: str
+    #: The bundle's short hash.
+    bundle: str
+    #: The digest of the value read, or None where it refused.
+    value: str | None
+    refused: str | None = None
+
+
+@dataclass
+class History:
+    """One fact's reads, oldest build first, and its distinct values."""
+
+    name: str
+    declaration: str
+    builds: list[BuildRead] = field(default_factory=list)
+    values: dict[str, Any] = field(default_factory=dict)
+
+    def changes(self) -> list[tuple[str, str]]:
+        """``(earlier build, build)`` for every build whose value differs from the
+        last build that read."""
+        found: list[tuple[str, str]] = []
+        last: BuildRead | None = None
+        for one in self.builds:
+            if one.value is None:
+                continue
+            if last is not None and last.value != one.value:
+                found.append((last.label, one.label))
+            last = one
+        return found
+
+    def lost(self) -> list[str]:
+        """Builds that refused after an earlier build read."""
+        seen = False
+        lost: list[str] = []
+        for one in self.builds:
+            if one.value is not None:
+                seen = True
+            elif seen:
+                lost.append(one.label)
+        return lost
+
+    def to_json(self) -> dict[str, Any]:
+        return asdict(self)
+
+    @classmethod
+    def from_json(cls, payload: dict[str, Any]) -> History:
+        builds = [BuildRead(**one) for one in payload.get("builds", [])]
+        return cls(payload["name"], payload["declaration"], builds, dict(payload.get("values", {})))
+
+
+def digest(record: Any) -> str:
+    """A record's identity, as written: keys sorted, JSON's own spelling."""
+    text = json.dumps(record, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(text.encode()).hexdigest()[:16]
+
+
+def declaration_hash(fact: Fact[Any]) -> str:
+    """The source the fact's value depends on: its module and every module of
+    this package it imports, however deep.
+
+    A change to the shape library or the canonical tree therefore reads every
+    shaped fact again, and a change to one fact's module reads that fact alone.
+    """
+    hashed = hashlib.sha256()
+    for path in sorted(_closure(Path(declaring_module(fact).__file__ or ""))):
+        hashed.update(_file_hash(path))
+    return hashed.hexdigest()[:16]
+
+
+@cache
+def _file_hash(path: Path) -> bytes:
+    return hashlib.sha256(path.read_bytes()).digest()
+
+
+@cache
+def _closure(path: Path) -> frozenset[Path]:
+    """``path`` and every module file of this package it imports, transitively."""
+    seen: set[Path] = set()
+    stack = [path]
+    while stack:
+        one = stack.pop()
+        if one in seen:
+            continue
+        seen.add(one)
+        stack.extend(_imported_files(one))
+    return frozenset(seen)
+
+
+@cache
+def _imported_files(path: Path) -> tuple[Path, ...]:
+    found = []
+    for name in sorted(_imported(path.read_text(encoding="utf-8"))):
+        relative = Path(*name.split(".")[1:])
+        for candidate in (PACKAGE_ROOT / relative.with_suffix(".py"), PACKAGE_ROOT / relative / "__init__.py"):
+            if candidate.is_file():
+                found.append(candidate)
+                break
+    return tuple(found)
+
+
+def declaring_module(fact: Fact[Any]) -> ModuleType:
+    """The module of :mod:`facts` that declares ``fact``."""
+    for name, module in sorted(sys.modules.items()):
+        if name.startswith("idleonwikibot.facts.") and any(value is fact for value in vars(module).values()):
+            return module
+    raise LookupError(f"no module of idleonwikibot.facts declares {fact.name}")
+
+
+def _imported(source: str) -> set[str]:
+    names: set[str] = set()
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.ImportFrom) and node.module and node.module.startswith("idleonwikibot"):
+            names.add(node.module)
+        elif isinstance(node, ast.Import):
+            names.update(one.name for one in node.names if one.name.startswith("idleonwikibot"))
+    return names
+
+
+def load(name: str, root: Path = HISTORY_ROOT) -> History | None:
+    path = root / f"{name}.json"
+    if not path.is_file():
+        return None
+    return History.from_json(json.loads(path.read_text(encoding="utf-8")))
+
+
+def save(history: History, root: Path = HISTORY_ROOT) -> Path:
+    root.mkdir(parents=True, exist_ok=True)
+    path = root / f"{history.name}.json"
+    path.write_text(json.dumps(history.to_json(), indent=1, ensure_ascii=False), encoding="utf-8")
+    return path
+
+
+def wanted(
+    facts: Iterable[Fact[Any]], builds: list[tuple[str, str]], root: Path = HISTORY_ROOT, again: bool = False
+) -> dict[str, list[str]]:
+    """The facts each build still has to be read for, by build label.
+
+    Args:
+        builds: ``(label, bundle sha256)``, oldest first.
+        again: Read every fact on every build, whatever is held.
+    """
+    missing: dict[str, list[str]] = {}
+    for fact in facts:
+        held = None if again else load(fact.name, root)
+        current = held is not None and held.declaration == declaration_hash(fact)
+        done = {(one.label, one.bundle) for one in held.builds} if held is not None and current else set()
+        for label, sha in builds:
+            if (label, sha[:12]) not in done:
+                missing.setdefault(label, []).append(fact.name)
+    return missing
+
+
+def read_build(label: str, sha: str, names: list[str]) -> tuple[str, str, dict[str, Any], dict[str, str]]:
+    """Read ``names`` on one archived build: ``(label, sha, records, refusals)``.
+
+    Run in a worker process: it parses the bundle, which no two builds share.
+    """
+    from idleonwikibot.core.extract.early_output import is_early, normalise
+    from idleonwikibot.core.extract.locate import parse
+    from idleonwikibot.core.store.archive import Archive
+    from idleonwikibot.facts.registry import fact_named
+
+    source = Archive().read_bundle(sha)
+    if is_early(source):
+        source = normalise(source)
+    records, refused = read_facts(parse(source), source, tuple(fact_named(one) for one in names))
+    written = json.loads(json.dumps(records, ensure_ascii=False))
+    return label, sha, written, refused
+
+
+def update(
+    facts: tuple[Fact[Any], ...],
+    builds: list[tuple[str, str]],
+    workers: int,
+    root: Path = HISTORY_ROOT,
+    again: bool = False,
+) -> list[History]:
+    """Bring every fact's history up to date with the builds, and save it.
+
+    Args:
+        builds: ``(label, bundle sha256)``, oldest first.
+    """
+    missing = wanted(facts, builds, root, again)
+    results: dict[str, tuple[str, dict[str, Any], dict[str, str]]] = {}
+    if missing:
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            jobs = [pool.submit(read_build, label, sha, missing[label]) for label, sha in builds if label in missing]
+            for job in jobs:
+                label, sha, records, refused = job.result()
+                results[label] = (sha, records, refused)
+                print(f"  {label}: {len(records)} read, {len(refused)} refused", flush=True)
+    histories = []
+    for fact in facts:
+        histories.append(_merged(fact, builds, results, root, again))
+        save(histories[-1], root)
+    return histories
+
+
+def _merged(
+    fact: Fact[Any],
+    builds: list[tuple[str, str]],
+    results: dict[str, tuple[str, dict[str, Any], dict[str, str]]],
+    root: Path,
+    again: bool,
+) -> History:
+    declaration = declaration_hash(fact)
+    held = None if again else load(fact.name, root)
+    kept = {one.label: one for one in held.builds} if held is not None and held.declaration == declaration else {}
+    values = dict(held.values) if held is not None and kept else {}
+    history = History(fact.name, declaration)
+    for label, sha in builds:
+        if label in results and (fact.name in results[label][1] or fact.name in results[label][2]):
+            _sha, records, refused = results[label]
+            if fact.name in records:
+                key = digest(records[fact.name])
+                values.setdefault(key, records[fact.name])
+                history.builds.append(BuildRead(label, sha[:12], key))
+            else:
+                history.builds.append(BuildRead(label, sha[:12], None, refused[fact.name]))
+        elif label in kept and kept[label].bundle == sha[:12]:
+            history.builds.append(kept[label])
+    used = {one.value for one in history.builds if one.value is not None}
+    history.values = {key: value for key, value in values.items() if key in used}
+    return history

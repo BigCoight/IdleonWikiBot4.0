@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% block title %}Capture{% if context.title %} {{ context.title }}{% endif %}{% endblock %}
+{% block content %}
+<style>
+  #code span[data-n] { border-radius: 2px; cursor: pointer; }
+  #code span.hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  #code span.picked { background: color-mix(in srgb, var(--accent) 28%, transparent); outline: 1px solid var(--accent); }
+  .capture-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(18rem, 2fr); gap: var(--s-3, 1rem); align-items: start; }
+  .capture-grid pre { max-height: 75vh; overflow: auto; }
+  #side { position: sticky; top: 0.5rem; }
+  #side input[type=text] { width: 100%; min-width: 7rem; }
+  #side input[type=number] { width: 4.5rem; }
+  #side .holes td { padding: 2px 4px; }
+  #side .holes th { position: static; }
+  @media (max-width: 900px) { .capture-grid { grid-template-columns: 1fr; } }
+</style>
+<h1>Capture a fact{% if context.title %} <span class="dim">-- {{ context.title }}</span>{% endif %}</h1>
+<p class="dim">Click a piece of the code, or select across it: the innermost expression under the click is taken.
+The shapes that could read it are offered with what each reads on {{ context.label }}. Name the holes, preview, save:
+the save writes the fact's declaration and a test made from the captured values.</p>
+
+<form method="get" action="/capture" class="toolbar">
+  <input type="search" name="find" value="{{ context.query.get('find', '') }}" placeholder="a string the code holds, e.g. CogSm">
+  <input type="hidden" name="version" value="{{ context.label }}">
+  <button type="submit">Open the code holding it</button>
+</form>
+
+{% if context.found %}
+<p class="dim">{{ context.found|length }} function(s) hold that string{% if context.found|length >= 40 %} (the first 40){% endif %}:
+{% for one in context.found %}<a class="mono" href="/capture?version={{ context.label|urlencode }}&amp;find={{ context.query.find|urlencode }}&amp;at={{ one.at }}">#{{ one.at + 1 }} ({{ one.length }} bytes)</a>{{ ", " if not loop.last }}{% endfor %}</p>
+{% endif %}
+
+{% if context.error %}
+<div class="note"><p>{{ context.error }}</p></div>
+{% elif context.html %}
+<div class="capture-grid">
+  <pre class="rule" id="code">{{ context.html|safe }}</pre>
+  <div id="side" class="card">
+    <p id="picked" class="dim">Nothing selected.</p>
+    <div id="offers"></div>
+  </div>
+</div>
+{% endif %}
+
+<script>
+const QUERY = {{ context.query|tojson }};
+const LABEL = {{ context.label|tojson }};
+const NODES = {{ (context.nodes or [])|tojson }};
+const SYSTEMS = {{ systems|tojson }};
+let OFFERS = null;
+// The pieces selected, as [start, end] byte spans. A click replaces the last
+// piece unless "add another piece" was pressed, which keeps the ones before.
+let PIECES = [];
+let ADDING = false;
+
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+}
+
+// The innermost span holding both ends of a selection: the node a reader meant.
+function spanOf(selection, target) {
+  if (selection && !selection.isCollapsed) {
+    const ancestors = new Set();
+    for (let el = selection.anchorNode.parentElement; el; el = el.parentElement)
+      if (el.dataset && el.dataset.n !== undefined) ancestors.add(el);
+    for (let el = selection.focusNode.parentElement; el; el = el.parentElement)
+      if (ancestors.has(el)) return el;
+  }
+  return target.closest ? target.closest("span[data-n]") : null;
+}
+
+const code = document.getElementById("code");
+if (code) {
+  code.addEventListener("mouseover", e => {
+    code.querySelectorAll("span.hover").forEach(s => s.classList.remove("hover"));
+    const span = e.target.closest("span[data-n]");
+    if (span) span.classList.add("hover");
+  });
+  code.addEventListener("mouseup", e => {
+    const span = spanOf(window.getSelection(), e.target);
+    if (span) pick(span);
+  });
+}
+
+function pick(span) {
+  const node = NODES[Number(span.dataset.n)];
+  if (!ADDING) {
+    code.querySelectorAll("span.picked").forEach(s => s.classList.remove("picked"));
+    PIECES = [];
+  }
+  ADDING = false;
+  span.classList.add("picked");
+  PIECES.push([node.start, node.end]);
+  document.getElementById("picked").innerHTML =
+    `${PIECES.length} piece${PIECES.length === 1 ? "" : "s"} selected; the last a <strong>${esc(node.kind)}</strong>
+     at bytes ${node.start}&ndash;${node.end}.
+     <button type="button" onclick="ADDING = true; this.textContent = 'click the next piece'">Add another piece</button>`;
+  ask(null);
+}
+
+async function ask(chosen) {
+  const offers = document.getElementById("offers");
+  offers.innerHTML = "<p class='dim'>Reading the shapes on " + esc(LABEL) + "&hellip;</p>";
+  const response = await fetch("/capture/offer", {method: "POST", body: JSON.stringify(
+    {query: QUERY, pieces: PIECES, chosen: chosen})});
+  if (!response.ok) { offers.innerHTML = `<p class="warn">${esc(await response.text())}</p>`; return; }
+  OFFERS = await response.json();
+  draw();
+}
+
+function holeRow(offer, h, i) {
+  const types = ["Int", "Number", "Chance", "Text", "Words"];
+  return `<tr>
+    <td><input type="checkbox" data-i="${i}" data-f="hole" ${h.hole ? "checked" : ""}></td>
+    <td class="mono">${esc(h.code)}</td>
+    <td><input type="text" data-i="${i}" data-f="name" value="${esc(h.name)}"></td>
+    <td><select data-i="${i}" data-f="type">${types.map(t => `<option ${t === h.type ? "selected" : ""}>${t}</option>`).join("")}</select></td>
+    <td><input type="number" step="any" data-i="${i}" data-f="low" value="${h.low ?? ""}"></td>
+    <td><input type="number" step="any" data-i="${i}" data-f="high" value="${h.high ?? ""}"></td>
+  </tr>`;
+}
+
+function draw() {
+  const offers = document.getElementById("offers");
+  const existing = OFFERS.existing.length
+    ? `<p class="note">Already read by ${OFFERS.existing.map(e => `<a class="mono" href="/facts?fact=${encodeURIComponent(e.name)}">${esc(e.name)}</a>`).join(", ")}, whose record holds every value below.</p>`
+    : "";
+  offers.innerHTML = existing + OFFERS.offers.map((o, k) => `
+    <section data-k="${k}">
+      <h3>${o.kind === "chain" ? "Threshold chain, run" : "Pieces with holes"}</h3>
+      ${o.anchors.length ? `<p>anchor <select data-k="${k}" class="anchor">${o.anchors.map(([a, n]) =>
+        `<option value="${esc(a)}" ${a === o.anchor ? "selected" : ""}>"${esc(a)}" (${n} in the bundle)</option>`).join("")}</select></p>`
+        : `<p class="dim">No anchor: declared on the rule's own branch.</p>`}
+      ${o.holds ? `<p class="dim">The chain is the one giving "${esc(o.holds)}" in the function holding the anchor: that string alone is in several chains.</p>` : ""}
+      ${o.pieces.map(p => `<pre class="rule">${esc(p)}</pre>`).join("")}
+      ${o.kind === "pieces" ? `<div class="scrolls"><table class="holes"><tr><th>hole</th><th>code</th><th>name</th><th>type</th><th>low</th><th>high</th></tr>
+        ${o.holes.map((h, i) => holeRow(o, h, i)).join("")}</table></div>
+        <p><button type="button" onclick="repreview(${k})">Preview with these holes</button></p>` : ""}
+      ${o.refused ? `<p class="warn">Refuses on ${esc(LABEL)}: ${esc(o.refused)}</p>`
+        : `<p>Reads on ${esc(LABEL)} &mdash; the record <code>_customblocks.json</code> would hold:</p><pre>${esc(JSON.stringify(o.record, null, 1))}</pre>
+           <p><input type="text" placeholder="fact name, e.g. tiny_cog_roll" class="name" data-k="${k}">
+              <select class="system" data-k="${k}">${SYSTEMS.map(s => `<option>${esc(s)}</option>`).join("")}</select>
+              <input type="text" placeholder="what it is, in one line" class="about" data-k="${k}">
+              <button type="button" onclick="save(${k})">Save the declaration and its test</button></p>`}
+      <div class="saved" data-k="${k}"></div>
+    </section>`).join("<hr>");
+}
+
+function chosenHoles(k) {
+  const offer = OFFERS.offers[k];
+  const holes = offer.holes.map(h => ({...h}));
+  document.querySelectorAll(`section[data-k="${k}"] [data-i]`).forEach(input => {
+    const h = holes[Number(input.dataset.i)];
+    const f = input.dataset.f;
+    if (f === "hole") h.hole = input.checked;
+    else if (f === "low" || f === "high") h[f] = input.value === "" ? null : Number(input.value);
+    else h[f] = input.value;
+  });
+  return holes;
+}
+
+function repreview(k) {
+  const anchor = document.querySelector(`select.anchor[data-k="${k}"]`);
+  ask({holes: chosenHoles(k), anchor: anchor ? anchor.value : null});
+}
+
+// The save sends what was chosen, not what was previewed: the server reads the
+// shape again, so a hole edited after the last preview is saved as edited.
+async function save(k) {
+  const offer = OFFERS.offers[k];
+  const anchor = document.querySelector(`select.anchor[data-k="${k}"]`);
+  const value = cls => document.querySelector(`.${cls}[data-k="${k}"]`).value;
+  const response = await fetch("/capture/save", {method: "POST", body: JSON.stringify({
+    query: QUERY, pieces: PIECES, kind: offer.kind,
+    chosen: {holes: offer.kind === "pieces" ? chosenHoles(k) : null, anchor: anchor ? anchor.value : null},
+    name: value("name"), system: value("system"), about: value("about")})});
+  const answer = await response.json();
+  document.querySelector(`.saved[data-k="${k}"]`).innerHTML = answer.refused
+    ? `<p class="warn">Not saved: ${esc(answer.refused)}</p>`
+    : `<p>Written: ${answer.saved.map(p => `<code>${esc(p)}</code>`).join(", ")}</p>`;
+}
+</script>
+{% endblock %}

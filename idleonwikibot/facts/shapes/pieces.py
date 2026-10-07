@@ -1,0 +1,249 @@
+"""The pieces shape: small patterns near an anchor, with named, typed holes.
+
+``Pieces`` is a fact's reader (it is called with the pointed node and the
+bundle, as every reader is), so a fact declared with a shape is the same
+:class:`~core.extract.facts.Fact` as one with a hand-written reader.
+
+**Each piece must match exactly once, and every hole in it must read.** A piece
+that matches nowhere refuses with the candidate that came closest and the
+holes it lacks; one that matches twice refuses with both places and the holes
+whose values differ. A changed term costs the hole that held it, never the
+fact's other pieces' reasons.
+
+Two pieces say otherwise, and say it in the declaration:
+
+- :class:`Each` matches one or more times and reads each hole as a list, in
+  the code's order: a list the game writes as repeated code
+  (``119==e?JewelDesc[...]:``, one test per jewel);
+- :class:`Same` matches one or more times where every match reads the same
+  values: one formula the game copies into two handlers.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, field
+from typing import Any
+
+from tree_sitter import Node
+
+from idleonwikibot.core.extract.facts import FactNotFound, Record
+from idleonwikibot.core.logic.canonical import Canon, text
+from idleonwikibot.facts.shapes.anchors import Anchor, scopes
+from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType, Raw
+from idleonwikibot.facts.shapes.pattern import (
+    Binding,
+    holes_in,
+    matches,
+    nearest,
+    pattern,
+)
+
+#: Kinds that are a run of statements or sequenced values, matched alike.
+RUNS = frozenset({"block", "seq"})
+
+
+@dataclass(frozen=True, slots=True)
+class Found:
+    """One piece's match: where it is and what its holes read."""
+
+    node: Canon
+    values: dict[str, Any]
+
+
+@dataclass(frozen=True, slots=True)
+class Each:
+    """A piece matched one or more times: each hole is the list of its values."""
+
+    pattern: str
+    least: int = 1
+
+
+@dataclass(frozen=True, slots=True)
+class Same:
+    """A piece matched one or more times, every match reading the same values."""
+
+    pattern: str
+
+
+#: One piece of a shape.
+type Piece = str | Each | Same
+
+
+def piece_pattern(piece: Piece) -> str:
+    return piece if isinstance(piece, str) else piece.pattern
+
+
+@dataclass(frozen=True, eq=False)
+class Pieces:
+    """Patterns read near an anchor, as one record.
+
+    Compared and hashed as itself, as a reader function is: a fact holding it
+    is a key in the published repositories' cache.
+
+    Raises:
+        ValueError: At declaration, if a hole has no type or a type no hole.
+    """
+
+    pieces: tuple[Piece, ...]
+    holes: Mapping[str, HoleType]
+    #: Where to look: one anchor, or several whose scopes are searched
+    #: together; None looks in the node the fact is pointed at.
+    anchor: Anchor | tuple[Anchor, ...] | None = None
+    #: The record from the holes' values, given in the order ``holes`` lists
+    #: them; None is the values themselves.
+    record: Callable[[dict[str, Any]], Record] | None = field(default=None)
+
+    def __post_init__(self) -> None:
+        named = [name for piece in self.pieces for name in holes_in(pattern(piece_pattern(piece)))]
+        untyped = sorted(set(named) - set(self.holes))
+        unused = sorted(set(self.holes) - set(named))
+        if untyped or unused:
+            raise ValueError(f"holes without a type: {untyped}; types without a hole: {unused}")
+
+    def __call__(self, node: Node, source: bytes) -> Record:
+        values = self.values(scopes_of(node, source, self.anchor), source)
+        return self.record(values) if self.record is not None else values
+
+    def values(self, trees: list[Canon], source: bytes = b"") -> dict[str, Any]:
+        """Every hole's value, read from the scopes' canonical trees.
+
+        Raises:
+            FactNotFound: If the anchor is absent, or a piece does not match
+                exactly once.
+        """
+        values: dict[str, Any] = {}
+        for found in self.found(trees, source):
+            for name, value in found.values.items():
+                # A hole two pieces name is one value read twice: the screen
+                # that shows a rule must show the rule's own numbers.
+                if name in values and values[name] != value:
+                    raise FactNotFound(f"hole {name} reads {values[name]!r} in one piece and {value!r} in another")
+                values[name] = value
+        # In the order the holes are declared: the record is written as read.
+        return {name: values[name] for name in self.holes}
+
+    def found(self, trees: list[Canon], source: bytes = b"") -> list[Found]:
+        """Each piece's one match, in order.
+
+        Raises:
+            FactNotFound: As :meth:`values`.
+        """
+        if not trees:
+            raise FactNotFound(f"{self.anchor} is in no function of this build")
+        found: list[Found] = []
+        known: dict[str, Any] = {}
+        for index, piece in enumerate(self.pieces):
+            one = read_piece(piece, self.holes, trees, index, source, known)
+            if not isinstance(piece, Each):
+                known.update(one.values)
+            found.append(one)
+        return found
+
+
+def scopes_of(node: Node, source: bytes, anchor: Anchor | tuple[Anchor, ...] | None) -> list[Canon]:
+    """The scopes of one anchor, or of several together, each once."""
+    if not isinstance(anchor, tuple):
+        return scopes(node, source, anchor)
+    held: dict[tuple[int, int], Canon] = {}
+    for one in anchor:
+        for tree in scopes(node, source, one):
+            held.setdefault((tree.start, tree.end), tree)
+    outer = [span for span in held if not any(o != span and o[0] <= span[0] and span[1] <= o[1] for o in held)]
+    return [held[key] for key in sorted(outer)]
+
+
+def read_piece(
+    piece: Piece,
+    holes: Mapping[str, HoleType],
+    trees: list[Canon],
+    index: int = 0,
+    source: bytes = b"",
+    known: Mapping[str, Any] | None = None,
+) -> Found:
+    """The one match of ``piece`` in ``trees``; for :class:`Each`, every match.
+    A match whose holes disagree with ``known`` -- what earlier pieces read
+    into holes of the same name -- is not a match.
+
+    Raises:
+        FactNotFound: If it matches no node, or more than one where it may not,
+            naming the holes.
+    """
+    p = pattern(piece_pattern(piece))
+    found, refused = candidates(p, holes, trees, source)
+    if known and not isinstance(piece, Each):
+        # A hole an earlier piece read is that code here too.
+        found = [one for one in found if all(one.values[k] == v for k, v in known.items() if k in one.values)]
+    found.sort(key=lambda one: one.node.start)
+    if isinstance(piece, Each) and len(found) >= piece.least:
+        listed = holes_in(p)
+        return Found(found[0].node, {name: [one.values[name] for one in found] for name in listed})
+    if isinstance(piece, Same) and found and len({repr(one.values) for one in found}) == 1:
+        return found[0]
+    if len(found) == 1:
+        return found[0]
+    names = ", ".join(holes_in(p)) or "none"
+    label = f"piece {index + 1} (holes: {names})"
+    if isinstance(piece, Each) and found:
+        raise FactNotFound(f"{label} matches {len(found)} times, fewer than {piece.least}")
+    if len(found) > 1:
+        raise FactNotFound(f"{label} matches {len(found)} times, at bytes "
+                           f"{', '.join(str(one.node.start) for one in found)}{_differing(found)}")
+    if refused:
+        raise FactNotFound(f"{label} matches only where {refused[0]}")
+    near = nearest(p, trees)
+    if near is None:
+        raise FactNotFound(f"{label} matches nothing, and nothing is even a {p.kind}")
+    missed = ", ".join(near.holes_missed()) or "none"
+    raise FactNotFound(
+        f"{label} matches nothing; holes not found: {missed}; nearest at byte {near.node.start} "
+        f"({near.score:.0%} alike): `{text(near.node)[:160]}`; differs: {near.describe()}"
+    )
+
+
+def candidates(
+    p: Canon, holes: Mapping[str, HoleType], trees: list[Canon], source: bytes = b""
+) -> tuple[list[Found], list[str]]:
+    """Every match of ``p`` whose holes read, and why each other match did not."""
+    found: dict[tuple[int, int, tuple[tuple[str, bytes], ...]], Found] = {}
+    refused: list[str] = []
+    for tree in trees:
+        for node in tree.walk():
+            if node.kind != p.kind and not (node.kind in RUNS and p.kind in RUNS):
+                continue
+            for binding in matches(p, node):
+                try:
+                    values = read_holes(binding, holes, source)
+                except HoleRefused as error:
+                    refused.append(str(error))
+                    continue
+                key = (node.start, node.end, tuple(sorted((k, v.digest) for k, v in binding.items())))
+                found.setdefault(key, Found(node, values))
+    return list(found.values()), refused
+
+
+def read_holes(binding: Binding, holes: Mapping[str, HoleType], source: bytes = b"") -> dict[str, Any]:
+    """Each hole's value from the code it matched; a hole that reads the code as
+    written (:class:`~facts.shapes.holes.Raw`) is given the bundle.
+
+    Raises:
+        HoleRefused: If a hole's code is not its type, naming the hole.
+    """
+    values: dict[str, Any] = {}
+    for name, node in binding.items():
+        try:
+            hole = holes[name]
+            values[name] = hole.read_from(node, source) if isinstance(hole, Raw) else hole.read(node)
+        except HoleRefused as error:
+            raise HoleRefused(f"hole {name} holds {error}") from error
+    return values
+
+
+def _differing(found: list[Found]) -> str:
+    names = sorted({name for one in found for name in one.values})
+    differing = [name for name in names if len({repr(one.values.get(name)) for one in found}) > 1]
+    if not differing:
+        return "; the holes read the same values at each"
+    return "; holes differing: " + ", ".join(
+        f"{name} ({' / '.join(repr(one.values.get(name)) for one in found)})" for name in differing
+    )

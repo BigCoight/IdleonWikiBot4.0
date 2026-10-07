@@ -12,50 +12,36 @@ times its growth (column 2) to the power of its level, floored while below
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import (
-    WHOLE_FILE,
-    Fact,
-    FactNotFound,
-    OneRow,
-    Record,
-)
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.holes import Code, Int, Number
+from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.world7.zenith_market_cost import ZenithMarketCost
 
-NUMBER = r"(\d+(?:\.\d+)?(?:e\d+)?|\.\d+)"
-LV = r'c\.asNumber\(a\.engine\.getGameAttribute\("Spelunk"\)\[45\]\[0\|t\]\)'
-ROW = r'c\.asNumber\(a\.engine\.getGameAttribute\("CustomLists"\)\.h\.ZenithMarket\[0\|t\]\[(\d+)\]\)'
-COST = r'a\.engine\.getGameAttribute\("DNSM"\)\.h\.Zenithcost'
+#: The purchase's level, and one column of its row.
+LV = "Spelunk[45][$place]"
+ROW = "CustomLists.h.ZenithMarket[$place]"
 
 
-def read_zenith_market_cost(root: Node, source: bytes) -> Record:
-    """The rule above.
-
-    Raises:
-        FactNotFound: If the rule is missing or not the shape above.
-    """
-    text = text_of(root, source)
-    found = set(re.findall(
-        r'"ZenithMarketCost"==e\)return e=a\.engine\.getGameAttribute\("DNSM"\),r=' + LV + r"\+" + ROW
-        + r"\*Math\.pow\(" + ROW + "," + LV + r"\),e\.h\.Zenithcost=r," + NUMBER + r">c\.asNumber\(" + COST
-        + r"\)\?Math\.floor\(",
-        text,
-    ))
-    if len(found) != 1:
-        raise FactNotFound(f"ZenithMarketCost: {len(found)} different matches of its rule")
-    base, growth, floor = found.pop()
-    return {"base_column": int(base), "growth_column": int(growth), "floor_below": float(floor)}
+def _record(holes: dict[str, Any]) -> Record:
+    return {"base_column": holes["base"], "growth_column": holes["growth"], "floor_below": holes["floor_below"]}
 
 
 ZENITH_MARKET_COST = Fact(
     name="zenith_market_cost",
     at=WHOLE_FILE,
     about="what a Zenith Market level costs: its level plus base times growth to the level",
-    read=read_zenith_market_cost,
+    read=Pieces(
+        anchor=Literal("ZenithMarketCost"),
+        pieces=(
+            f"DNSM.h.Zenithcost = {LV} + {ROW}[$base] * pow({ROW}[$growth], {LV})",
+            "$floor_below > DNSM.h.Zenithcost ? floor(DNSM.h.Zenithcost) : DNSM.h.Zenithcost",
+        ),
+        holes={"base": Int(0, 50), "growth": Int(0, 50), "floor_below": Number(0, 1e15), "place": Code()},
+        record=_record,
+    ),
     gives=ZenithMarketCost,
     publish=OneRow("zenith", category="Worlds/7"),
 )
