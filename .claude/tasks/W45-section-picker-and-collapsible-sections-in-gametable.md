@@ -61,6 +61,18 @@ Answers (2026-10-07):
     Approve needs (`coincheck`, `popcheck`, `chestcheck`, `dismisscheck`); signed
     amounts green and red, × with a tooltip where they grow; the editors' 20
     `note=` notes under their case.
+- **Later the same day, live**: `Module:Caverns` 103644,
+  `Template:Caverns/styles.css` 103643, the tab text 103638. Added since the
+  draft: a **case calculator panel** (title, what it does, the box, a hint);
+  Approve and Reject heads at 130 px; editors' notes in the theme's note colour
+  (`--note` in `MediaWiki:Timeless.css` 103635: `#4fd8e8` dark, `#0e7c86`
+  light), which any table's notes can use; **sets**: cases an NPC brings with
+  the same words (Grumblo's 44–47 and 71, and 70 and 87) drawn together, the
+  words once with "One of N outcomes", later lines starting with a plain bold
+  OR, no divider inside a set (`tr.cj-in-set`). The function carries all of
+  these. `MediaWiki:Timeless.css` also gives a tab panel 2 px of room on the
+  right (the maintainer's revision 103631): a full-width table in a tab kept
+  losing its right border.
 - **The gadget**: main's copy of `Gadget-GameCalculator.js` has an addition not
   yet published (commit `b058140c`): a link to a place inside a collapsed block
   opens it. The live gadget is revision 102951. Tested by the maintainer from
