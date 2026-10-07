@@ -13,23 +13,12 @@ The quantity of that item each point costs is a formula
 
 from __future__ import annotations
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import threshold_chain
-from idleonwikibot.core.extract.facts import Branch, Fact, Record
+from idleonwikibot.core.extract.facts import Branch, Fact
+from idleonwikibot.facts.shapes.chain import Chain
 from idleonwikibot.models.base import Model
 
 #: The dispatch function and the branch the chain is.
 BLOCK, KEY = "RunCodeOfType", "Costs2TypeAnvilPA"
-
-
-def read_anvil_costs(branch: Node, source: bytes) -> Record:
-    """The chain, as the item below each threshold of points bought.
-
-    Raises:
-        FactNotFound: If the branch is not a threshold chain.
-    """
-    return threshold_chain(branch, source)
 
 
 class Step(Model):
@@ -50,6 +39,6 @@ ANVIL_POINT_COSTS = Fact(
     name="anvil_point_costs",
     at=Branch(BLOCK, KEY),
     about="the monster drop each Anvil point costs, by points already bought",
-    read=read_anvil_costs,
+    read=Chain(),
     gives=AnvilPointCostsRecord,
 )

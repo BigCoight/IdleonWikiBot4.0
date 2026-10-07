@@ -15,10 +15,10 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.extract.errors import ExtractionError
-from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.facts import FactNotFound, read_facts
 from idleonwikibot.core.extract.font_pass import read_font
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.misc.language_fonts import read_language_fonts
+from idleonwikibot.facts.misc.language_fonts import LANGUAGE_FONTS
 from idleonwikibot.repos.misc.font_glyph_repo import FontGlyphRepo
 from idleonwikibot.repos.version import Version
 
@@ -64,14 +64,22 @@ LANGUAGE = (
 )
 
 
+def read_language_fonts(source: bytes) -> object:
+    """The fact read as the facts pass reads it: pointed at its block."""
+    records, refused = read_facts(parse(source), source, (LANGUAGE_FONTS,))
+    if refused:
+        raise FactNotFound(refused["language_fonts"])
+    return records["language_fonts"]
+
+
 def test_the_language_fonts_are_every_number_the_block_asks_for() -> None:
-    assert read_language_fonts(parse(LANGUAGE).root_node, LANGUAGE) == {"fonts": [616, 621, 622]}
+    assert read_language_fonts(LANGUAGE) == {"fonts": [616, 621, 622]}
 
 
 def test_a_block_asking_for_no_font_by_number_is_refused() -> None:
     source = b"m._customBlock_LANGUAGEfont=function(){return this._Fonto}"
     with pytest.raises(FactNotFound):
-        read_language_fonts(parse(source).root_node, source)
+        read_language_fonts(source)
 
 
 def _glyph(code: int, x: int = 0) -> dict[str, int]:

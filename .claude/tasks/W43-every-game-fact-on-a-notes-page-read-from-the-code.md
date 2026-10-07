@@ -12,7 +12,7 @@
 writes or changes follows W34's final form in `idleonwikibot/subjects/`. W34's
 direction changed on 2026-10-07: the data page keeps data only, and the layout
 lives in `Module:<Subject>`, generated once by the bot and then the wiki's
-(`Module:GameTable` a library). Read W34's decisions and `Help:Game Tables`
+(`Module:GameTable` a library). Read W34's decisions and `Help:Bot Data/Modules`
 when it merges, and merge `main` first.
 
 **Facts and repositories use Task 21's pattern** (merged 2026-10-06): a new
@@ -22,6 +22,15 @@ fact is one declaration in `idleonwikibot/facts/<system>/` (`name`, `at=`,
 only from facts and rules is named `…Facts` (`renamed.toml` records a rename).
 `docs/adding-a-data-type.md` has the worked example; try one fact with
 `extract --version 1.22 --facts-only --only <fact>`.
+
+**A new fact is declared as a shape first** (Task 25, merged 2026-10-07): a
+JavaScript pattern with typed `$holes`, anchored on a string, block or name and
+matched once on the canonical tree; `Pieces` reads several patterns into one
+record, `Chain` runs a threshold chain. Draw the code with
+`/capture?find=<a string>` in the app, click the pieces, name the holes and
+save (it writes the declaration and its test); `/facts` shows a fact's value
+over every archived build after `facts-history`. A hand reader is the fallback
+where no shape fits. `docs/adding-a-data-type.md` ("Shapes") describes both.
 
 ## What the maintainer asked
 
@@ -51,6 +60,13 @@ game bonuses the stat-formula tracing missed.
   Kid's King Doot line is in the game's code (the screen swaps the upgrade text
   to Ballthezar's when companion 0 is owned); the maintainer left it to this
   task.
+- **Caverns monument Buff Type** (`Data:Caverns Notes`, 30 `type=` notes, one
+  per reward): how each reward stacks is in `MonumentROGbonuses` and its
+  callers, not in the text's `x`/`%` marks. Reward 10 (Bonuses Multi, `}x`) is
+  added to Cosmo's bonus, `1 + multi/100 + Cosmo/100`, so the notes say
+  Additive; reward 6 (Opal chance, `+{%`) is its own factor on the base chance
+  (`Bravery_OpalRewardChanceDEC` and the others), so the notes say
+  Multiplicative. The other 24 notes match the marks.
 - **The audit**: `.claude/scratch/notes_audit.py` compares each note with the
   cell its module draws with the notes page emptied (empty, links, differs,
   editors).
@@ -88,6 +104,10 @@ game bonuses the stat-formula tracing missed.
   it converts it, and the other builds on that.
 - **W40** extends `StatBonusRepo` with two Gaming stats: W43 starts on
   `StatBonusRepo` after W40 merges, or agrees the order with it.
+- **W44** (every bonus tagged with how it stacks) owns buff-type notes, such
+  as the Caverns monuments' `type=`, and the stacking tags in
+  `StatBonusRepo`: W43 leaves those notes to it and agrees the order of work
+  in `StatBonusRepo`.
 - **W35's written sources** (157 rows left) are part of this audit.
 - Messages copy the wiki agent.
 

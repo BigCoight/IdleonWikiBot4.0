@@ -20,45 +20,46 @@ The record: ``{"fromLevel": {"1": 15, ...}, "most": {"0": 1, ...}, "bodies": {"A
 from __future__ import annotations
 
 import re
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.holes import Int, Text
+from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.models.base import Model
 
-#: A tier's lowest level: the level below which the tier before it is given.
-LEVEL = re.compile(r"(\d+)>\w+\.asNumber\(this\._GenINFO\[21\]\)\?this\._dummynumber2=(\d)")
-#: A tier's highest body suffix.
-MOST = re.compile(r'"Cog(\d)A"\+Math\.min\(\w+\._customBlock_WorkbenchStuff\("CogRewardPsuffix",'
-                  r"this\._dummynumber4/\(3\+\w+\.asNumber\(this\._TRIGGEREDtext\)\),0\),(\d+)\)")
-#: The code a rating below ``3 + tier`` gives.
-BROKEN = re.compile(r'this\._DummyText="Cog(\d)(A\d\d)"')
-#: A body's code and its name in the cog naming.
-BODY = re.compile(r'"([AB]\d)"==\w+\.substring\(4,6\)\?\(\w+=[\w.]+\("DNSM"\),\w+=\w+\.string\([\w.]+\("DNSM"\)'
-                  r'\.h\.KTMdznn3\)\+"(\w*?)_?Cog"\)')
+#: A basic cog's name as the reward writes it: ``Cog`` and its tier, ``A``
+#: for a basic body, and the body's two digits once it is rolled.
+NAMED = re.compile(r"Cog(\d)A$")
+BROKEN = re.compile(r"Cog\d(A\d\d)$")
+BODY = re.compile(r"[AB]\d$")
+#: A body's name: its suffix before ``_Cog``, or ``Cog`` alone.
+BODY_NAME = re.compile(r"(\w*?)_?Cog$")
 
 
-def _read(code: str) -> Record:
-    """The record from the bundle's text; see :func:`read_basic_cog_roll`."""
-    levels = {match.group(2): int(match.group(1)) for match in LEVEL.finditer(code)}
+def _record(holes: dict[str, Any]) -> Record:
+    """The tiers, bodies and broken body read from the reward and the name list.
+
+    Raises:
+        FactNotFound: If the roll is not four tiers, ten bodies and one broken body.
+    """
+    levels = dict(zip(holes["tier"], holes["level"], strict=True))
     # Level `n` below gives tier n - 1: the tier from `n` is the next one.
-    from_level = {str(int(tier) + 1): level for tier, level in levels.items()}
-    most = {match.group(1): int(match.group(2)) for match in MOST.finditer(code)}
-    bodies = {match.group(1): match.group(2) or "Cog" for match in BODY.finditer(code)}
-    broken = {match.group(2) for match in BROKEN.finditer(code)}
+    from_level = {str(tier + 1): level for tier, level in levels.items()}
+    most = {
+        found.group(1): value
+        for prefix, value in zip(holes["prefix"], holes["most"], strict=True)
+        if (found := NAMED.match(prefix))
+    }
+    bodies = {
+        code: (named.group(1) if (named := BODY_NAME.match(suffix)) else "") or "Cog"
+        for code, suffix in zip(holes["code"], holes["suffix"], strict=True)
+        if BODY.match(code)
+    }
+    broken = {found.group(1) for text in holes["text"] if (found := BROKEN.match(text))}
     if sorted(most) != ["0", "1", "2", "3"] or sorted(from_level) != ["1", "2", "3"] or len(bodies) != 10 or len(broken) != 1:
         raise FactNotFound(f"the basic cog roll: tiers {sorted(most)}, levels {from_level}, bodies {sorted(bodies)}, broken {broken}")
     return {"fromLevel": from_level, "most": most, "bodies": bodies, "broken": broken.pop()}
-
-
-def read_basic_cog_roll(root: Node, source: bytes) -> Record:
-    """``{"fromLevel": {tier: level}, "most": {tier: suffix}, "bodies": {code: name}}``.
-
-    Raises:
-        FactNotFound: If the roll is not in the shape above.
-    """
-    return _read(text_of(root, source))
 
 
 class BasicCogRollRecord(Model):
@@ -74,6 +75,19 @@ BASIC_COG_ROLL = Fact(
     name="basic_cog_roll",
     at=WHOLE_FILE,
     about="which body a collected basic cog can take on each cog tier, and the level each tier starts at",
-    read=read_basic_cog_roll,
+    read=Pieces(
+        anchor=(Literal("ConTab"), Literal("Cog0A00"), Literal("Average_Cog")),
+        pieces=(
+            Each("$level > this._GenINFO[21] ? this._dummynumber2 = $tier : $_"),
+            Each('$prefix + min(WorkbenchStuff("CogRewardPsuffix", $_, 0), $most)'),
+            Each("$code == $_.substring(4, 6) ? $_ = DNSM.h.KTMdznn3 + $suffix : $_"),
+            Each("this._DummyText = $text"),
+        ),
+        holes={
+            "level": Int(0, 10_000), "tier": Int(0, 10), "prefix": Text(), "most": Int(0, 100),
+            "code": Text(), "suffix": Text(), "text": Text(),
+        },
+        record=_record,
+    ),
     gives=BasicCogRollRecord,
 )

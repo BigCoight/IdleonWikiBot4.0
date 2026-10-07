@@ -26,11 +26,8 @@ least the server's ``DustCost`` can be, and the price the wiki shows.
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
@@ -38,119 +35,45 @@ from idleonwikibot.core.extract.facts import (
     OneRow,
     Record,
 )
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text
+from idleonwikibot.facts.shapes.pieces import Each, Pieces
 from idleonwikibot.models.misc.windwalker_rules import WindwalkerRules
 
-NUMBER = r"(\d+(?:\.\d+)?|\.\d+)"
-ROW = r'a\.engine\.getGameAttribute\("CustomLists"\)\.h\.'
-LV = r'c\.asNumber\(a\.engine\.getGameAttribute\("Compass"\)\[0\]\[0\|t\]\)'
+#: An abomination's row, and a Compass upgrade's row and level.
+TITAN = "CustomLists.h.Titans[$titan]"
+UPGRADE = "CustomLists.h.CompassUpg[$upgrade]"
+LV = "Compass[0][$upgrade]"
+#: The screen's elements, as it writes them.
+WEAK = "WEAK_TO_"
 
 
-def _one(pattern: str, text: str, what: str) -> tuple[str, ...]:
-    found = set(re.findall(pattern, text))
-    if len(found) != 1:
-        raise FactNotFound(f"{what}: {len(found)} different matches of its rule")
-    one = found.pop()
-    return one if isinstance(one, tuple) else (one,)
-
-
-def read_windwalker_rules(root: Node, source: bytes) -> Record:
-    """The constants above.
+def _record(holes: dict[str, Any]) -> Record:
+    """The holes as the record, the screen's element names in element order.
 
     Raises:
-        FactNotFound: If a rule is missing or not the shape above.
+        FactNotFound: If the screen does not name every element the rule
+            chooses between.
     """
-    text = text_of(root, source)
-    hp = _one(
-        ROW
-        + r'Titans\[_\]\[1\]=""\+\('
-        + NUMBER
-        + r"\+\("
-        + NUMBER
-        + r"\+"
-        + NUMBER
-        + r"\*Math\.pow\(_,"
-        + NUMBER
-        + r"\)\+"
-        + NUMBER
-        + r"\*Math\.pow\(_,2\)\)\*Math\.pow\("
-        + NUMBER
-        + r",_\)\)",
-        text,
-        "InitializeTitanHP",
-    )
-    chain = _one(r'"TitanWeakness"==e\)return ([^;]*);', text, "TitanWeakness")[0]
-    map_of = r"c\.asNumber\(" + ROW + r"Titans\[0\|t\]\[2\]\)"
-    steps = re.findall(NUMBER + ">" + map_of + r"\?(\d+):", chain)
-    last = re.search(r":c\.asNumber\(" + ROW + r"Titans\[0\|t\]\[(\d+)\]\)%(\d+)$", chain)
-    if not steps or last is None:
-        raise FactNotFound(f"TitanWeakness: another shape: {chain[:120]}")
-    shown = re.findall(
-        r'(\d+)==this\._GenINFO\[10\]\[12\](?:\?|&&)\(e\.setFont\(c\.getFont\(\d+\)\),this\._DT3="WEAK_TO_(\w+)"\)',
-        text,
-    )
-    names = {int(at): name.title() for at, name in shown}
-    if sorted(names) != list(range(int(last.group(2)))):
-        raise FactNotFound(
-            f"the abomination screen names elements {sorted(names)}, not 0 to {last.group(2)}"
-        )
-    surplus = _one(
-        r'-1!=\(""\+h\.string\('
-        + ROW
-        + r'CompassUpg\[0\|t\]\[(\d+)\]\)\)\.indexOf\("(\w+)"\)&&\(e=a\.engine\.'
-        r'getGameAttribute\("DNSM"\),i=\(Math\.pow\('
-        + NUMBER
-        + r"\*"
-        + LV
-        + r",2\)\+"
-        + NUMBER
-        + r"\*"
-        + LV
-        + r"\)\*Math\.pow\("
-        + NUMBER
-        + ","
-        + LV
-        + r"\)",
-        text,
-        "CompassUpgCost's surplus",
-    )
-    cost = _one(
-        r'Math\.max\(u\.getServerVarLoad\("DustCost"\),'
-        + NUMBER
-        + r"\)\*[^;]*?\*\(c\.asNumber\("
-        + ROW
-        + r"CompassUpg\[0\|t\]\[1\]\)/"
-        + NUMBER
-        + r"\)\*Math\.max\(1,Math\.pow\("
-        + NUMBER
-        + "-"
-        + ROW
-        + r"RANDOlist\[Math\.round\((\d+)\+c\.asNumber\("
-        + ROW
-        + r"CompassUpg\[0\|t\]\[10\]\)\)\]\.length/"
-        + NUMBER,
-        text,
-        "CompassUpgCost",
-    )
+    named = {**dict(zip(holes["shown"], holes["word"], strict=True)),
+             **dict(zip(holes["last_shown"], holes["last_word"], strict=True))}
+    if sorted(named) != list(range(holes["elements"])):
+        raise FactNotFound(f"the abomination screen names elements {sorted(named)}, not 0 to {holes['elements']}")
     return {
-        "hp_base": float(hp[0]),
-        "hp_constant": float(hp[1]),
-        "hp_power_scale": float(hp[2]),
-        "hp_power": float(hp[3]),
-        "hp_square_scale": float(hp[4]),
-        "hp_growth": float(hp[5]),
-        "weakness_below": [{"below": float(below), "element": int(element)} for below, element in steps],
-        "weakness_column": int(last.group(1)),
-        "elements": [names[at] for at in sorted(names)],
-        "surplus_column": int(surplus[0]),
-        "surplus_word": surplus[1],
-        "surplus_times": float(surplus[2]),
-        "surplus_add": float(surplus[3]),
-        "surplus_growth": float(surplus[4]),
-        "dust_floor": float(cost[0]),
-        "cost_divisor": float(cost[1]),
-        "group_base": float(cost[2]),
-        "group_list": int(cost[3]),
-        "group_scale": float(cost[4]),
+        "hp_base": holes["hp_base"], "hp_constant": holes["hp_constant"],
+        "hp_power_scale": holes["hp_power_scale"], "hp_power": holes["hp_power"],
+        "hp_square_scale": holes["hp_square_scale"], "hp_growth": holes["hp_growth"],
+        "weakness_below": [
+            {"below": below, "element": element}
+            for below, element in zip(holes["below"], holes["element"], strict=True)
+        ],
+        "weakness_column": holes["weakness_column"],
+        "elements": [named[at].removeprefix(WEAK).title() for at in sorted(named)],
+        "surplus_column": holes["surplus_column"], "surplus_word": holes["surplus_word"],
+        "surplus_times": holes["surplus_times"], "surplus_add": holes["surplus_add"],
+        "surplus_growth": holes["surplus_growth"], "dust_floor": holes["dust_floor"],
+        "cost_divisor": holes["cost_divisor"], "group_base": holes["group_base"],
+        "group_list": holes["group_list"], "group_scale": holes["group_scale"],
     }
 
 
@@ -158,7 +81,34 @@ WINDWALKER_RULES = Fact(
     name="windwalker_rules",
     at=WHOLE_FILE,
     about="the Wind Walker's abomination HP and weaknesses and the Compass upgrades' cost",
-    read=read_windwalker_rules,
+    read=Pieces(
+        anchor=(Literal("InitializeTitanHP"), Literal("TitanWeakness"), Literal(WEAK + "FIRE")),
+        pieces=(
+            f'{TITAN}[1] = "" + ($hp_base + ($hp_constant + $hp_power_scale * pow($titan, $hp_power)'
+            f" + $hp_square_scale * pow($titan, 2)) * pow($hp_growth, $titan))",
+            Each("$below > CustomLists.h.Titans[$banded][2] ? $element : $_"),
+            "$_ ? $_ : CustomLists.h.Titans[$weak][$weakness_column] % $elements",
+            Each("this._GenINFO[10][12] == $shown ? ($_, this._DT3 = $word) : $_"),
+            Each("this._GenINFO[10][12] == $last_shown && ($_, this._DT3 = $last_word)"),
+            f'("" + {UPGRADE}[$surplus_column]).indexOf($surplus_word) != -1 && ($_'
+            f" = ({LV} * $surplus_add + pow({LV} * $surplus_times, 2)) * pow($surplus_growth, {LV}))",
+            "max(server.DustCost, $dust_floor)",
+            f"{UPGRADE}[1] / $cost_divisor",
+            f"pow($group_base - CustomLists.h.RANDOlist[round({UPGRADE}[10] + $group_list)].length / $group_scale, $_)",
+        ),
+        holes={
+            "hp_base": Number(0, 1e9), "hp_constant": Number(0, 1e9), "hp_power_scale": Number(0, 1e9),
+            "hp_power": Number(0, 100), "hp_square_scale": Number(0, 1e9), "hp_growth": Number(0, 100),
+            "below": Number(0, 1e6), "element": Int(0, 100), "weakness_column": Int(0, 100),
+            "elements": Int(1, 100), "shown": Int(0, 100), "word": Text(), "last_shown": Int(0, 100),
+            "last_word": Text(), "surplus_column": Int(0, 100), "surplus_word": Text(),
+            "surplus_times": Number(0, 1e6), "surplus_add": Number(0, 1e6), "surplus_growth": Number(0, 100),
+            "dust_floor": Number(0, 1e6), "cost_divisor": Number(0, 1e6), "group_base": Number(0, 1e6),
+            "group_list": Int(0, 10_000), "group_scale": Number(0, 1e6),
+            "titan": Code(), "weak": Code(), "banded": Code(), "upgrade": Code(),
+        },
+        record=_record,
+    ),
     gives=WindwalkerRules,
     publish=OneRow("windwalker", category="Misc"),
 )

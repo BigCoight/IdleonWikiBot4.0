@@ -14,7 +14,9 @@ it shows you.
 
 The labelling screen (:mod:`app.labelling_view`) turns a game table into a
 repository: it reads a build's sections, and its save writes the model, the
-repository, a test and the side lists into this checkout.
+repository, a test and the side lists into this checkout. The capture view
+(:mod:`app.capture_view`) does the same for a fact held in code: a click on the
+code, holes named, and its save writes the declaration and a test.
 
 Binds to localhost only. This is a single-user tool over a developer's own
 archive, not a service anyone else reaches, so there is no authentication and
@@ -40,9 +42,11 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from idleonwikibot import paths
 from idleonwikibot.core.app import (
     build_status,
+    capture_view,
     catalogue,
     commands,
     coverage_view,
+    facts_view,
     find,
     handlers_view,
     labelling_view,
@@ -85,6 +89,8 @@ NAV_SECTION = {
     "report.html": "/report",
     "label.html": "/label",
     "label_list.html": "/label",
+    "facts.html": "/facts",
+    "capture.html": "/facts",
 }
 
 
@@ -217,6 +223,10 @@ class Handler(BaseHTTPRequestHandler):
             self._api_data(archive, parts[2])
         elif parts[0] == "api" and len(parts) == 2 and parts[1] == "running":
             self._api_running()
+        elif parts[0] == "capture" and len(parts) == 1:
+            self._capture_page(archive, query)
+        elif parts[0] == "facts" and len(parts) == 1:
+            self._facts_page(query.get("fact"))
         elif parts[0] == "label" and len(parts) == 1:
             self._label_page(
                 archive, query.get("version"), query.get("section"), query.get("repo")
@@ -469,6 +479,19 @@ class Handler(BaseHTTPRequestHandler):
             )
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
+    def _capture_page(self, archive: Archive, query: dict[str, str]) -> None:
+        """A body drawn to click, from a rule, a handler or a string it holds."""
+        context = capture_view.page_context(archive, query) if query else {
+            "label": "", "query": {}, "error": None, "found": []}
+        body = _html("capture.html", context=context, systems=capture_view.systems(paths.REPO_ROOT))
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+
+    def _facts_page(self, fact: str | None) -> None:
+        """Every fact's history over the archived builds, or one fact's."""
+        detail = facts_view.detail(fact) if fact else None
+        body = _html("facts.html", rows=facts_view.rows(), detail=detail)
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+
     # ------------------------------------------------------------------
     # JSON APIs the page scripts search client-side
     # ------------------------------------------------------------------
@@ -561,13 +584,16 @@ class Handler(BaseHTTPRequestHandler):
         """
         split = urlsplit(self.path)
         path = split.path.rstrip("/")
-        if path not in ("/run", "/review/decide", "/label/preview", "/label/save"):
+        if path not in ("/run", "/review/decide", "/label/preview", "/label/save", "/capture/offer", "/capture/save"):
             self._send(HTTPStatus.NOT_FOUND, "text/plain; charset=utf-8", b"Not found.")
             return
         length = int(self.headers.get("Content-Length") or 0)
         body = self.rfile.read(length).decode("utf-8")
         if path.startswith("/label/"):
             self._label(path, body)
+            return
+        if path.startswith("/capture/"):
+            self._capture(path, body)
             return
         values = {k: v[0] for k, v in parse_qs(body, keep_blank_values=True).items()}
         if path == "/review/decide":
@@ -589,6 +615,24 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 answer = labelling_view.save_payload(roots, payload)
         except (KeyError, ValueError) as error:
+            self._send(HTTPStatus.BAD_REQUEST, "text/plain; charset=utf-8", _text(error))
+            return
+        self._send(HTTPStatus.OK, "application/json", _json(answer))
+
+    def _capture(self, path: str, body: str) -> None:
+        """Offer shapes for a selection, or save one, as JSON.
+
+        A save writes the declaration and its test into this checkout; a
+        refusal comes back with its reasons and writes nothing.
+        """
+        try:
+            payload = json.loads(body)
+            archive = self.server.archive
+            if path == "/capture/offer":
+                answer = capture_view.offer_payload(archive, payload)
+            else:
+                answer = capture_view.save_payload(archive, payload, paths.REPO_ROOT)
+        except (KeyError, ValueError, FileNotFoundError, MissingArtefact) as error:
             self._send(HTTPStatus.BAD_REQUEST, "text/plain; charset=utf-8", _text(error))
             return
         self._send(HTTPStatus.OK, "application/json", _json(answer))

@@ -14,7 +14,7 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.world7.clamworks_class_exp import read_clamworks_class_exp
+from idleonwikibot.facts.world7.clamworks_class_exp import CLAMWORKS_CLASS_EXP
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.clamworks import Clamworks
 
@@ -22,22 +22,24 @@ WON = 'c.asNumber(a.engine.getGameAttribute("OptionsListAccount")[464])'
 
 
 def code(shown_per: str) -> bytes:
+    # The rule is found by the class EXP total's own string, the screen by its
+    # "NEXT_LV": each is read in the function holding it.
     return (
-        f"function f(){{i=i*(1+Math.max(0,5*({WON}-8))/100)}}"
-        f'function g(){{e.drawString(y.replace(""+h.string(a.engine.getGameAttribute("CustomLists").h.Spelunky[30][i]),'
+        f'function f(){{x="classxp";i=i*(1+Math.max(0,5*({WON}-8))/100)}}'
+        f'function g(){{x="NEXT_LV";e.drawString(y.replace(""+h.string(a.engine.getGameAttribute("CustomLists").h.Spelunky[30][i]),'
         f'"}}",""+Math.round(100*(1+{shown_per}*({WON}-8)/100))/100),1,2)}}'
     ).encode()
 
 
 def test_the_rule_is_read() -> None:
     source = code("5")
-    assert read_clamworks_class_exp(parse(source).root_node, source) == {"per": 5.0, "above": 8.0}
+    assert CLAMWORKS_CLASS_EXP.read(parse(source).root_node, source) == {"per": 5.0, "above": 8.0}
 
 
 def test_a_screen_showing_another_rule_is_refused() -> None:
     source = code("4")
     with pytest.raises(FactNotFound):
-        read_clamworks_class_exp(parse(source).root_node, source)
+        CLAMWORKS_CLASS_EXP.read(parse(source).root_node, source)
 
 
 def test_build_122_carries_the_rule(extracted: Callable[[str], Version]) -> None:

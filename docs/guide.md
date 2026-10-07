@@ -50,6 +50,24 @@ comparison. Read that page and work down it.
 python -m idleonwikibot update
 ```
 
+### `facts-history`
+
+Runs every fact on every archived build and keeps what each read, or why it
+refused, per build. Two things want a look in what it prints: a fact that
+**refuses after reading** on an earlier build has lost code it once matched,
+and a **changed value** is a patch that moved something or a reader now
+matching other code. The app shows the history at `/facts`.
+
+Only what is missing is read: a build not seen before, or a fact whose
+declaration changed. The first run parses every archived bundle once, about
+five minutes a build spread over the workers; after editing one fact it reads
+that fact alone.
+
+```bash
+python -m idleonwikibot facts-history --workers 8
+python -m idleonwikibot facts-history --only tiny_cog_roll anvil_point_costs
+```
+
 ### `not-yet-read`
 
 Lists what a build holds that the bot does not read: tables no repository

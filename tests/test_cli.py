@@ -62,6 +62,7 @@ COMMANDS = (
     "app",
     "update",
     "not-yet-read",
+    "facts-history",
     "archive",
     "changelog",
     "images",

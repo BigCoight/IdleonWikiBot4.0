@@ -1,0 +1,65 @@
+"""Every fact's value per build: kept incrementally, and changes flagged."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+from idleonwikibot.core.app.facts_view import runs
+from idleonwikibot.core.extract.fact_history import (
+    BuildRead,
+    History,
+    _merged,
+    declaration_hash,
+    digest,
+    save,
+    wanted,
+)
+from idleonwikibot.facts.world3.tiny_cog_roll import TINY_COG_ROLL
+
+BUILDS = [("1.20", "a" * 64), ("1.21", "b" * 64), ("1.22", "c" * 64)]
+
+
+def test_a_changed_value_is_flagged_between_the_builds_that_read_it() -> None:
+    # 1.21 refused; the change is between the builds that read, 1.20 and 1.22.
+    history = History("x", "d", [
+        BuildRead("1.20", "a", "v1"), BuildRead("1.21", "b", None, "gone"), BuildRead("1.22", "c", "v2"),
+    ])
+    assert history.changes() == [("1.20", "1.22")]
+
+
+def test_a_refusal_after_a_read_is_a_lost_build_and_one_before_is_not() -> None:
+    # Before the first read the system was not in the game yet; after it, the
+    # reader lost code it once matched.
+    history = History("x", "d", [
+        BuildRead("1.19", "z", None, "absent"), BuildRead("1.20", "a", "v1"), BuildRead("1.21", "b", None, "moved"),
+    ])
+    assert history.lost() == ["1.21"]
+
+
+def test_only_the_builds_not_yet_read_are_wanted(tmp_path: Path) -> None:
+    held = History(TINY_COG_ROLL.name, declaration_hash(TINY_COG_ROLL), [BuildRead("1.20", "a" * 12, None, "absent")])
+    save(held, tmp_path)
+    assert wanted((TINY_COG_ROLL,), BUILDS, tmp_path) == {"1.21": ["tiny_cog_roll"], "1.22": ["tiny_cog_roll"]}
+
+
+def test_a_changed_declaration_reads_every_build_again(tmp_path: Path) -> None:
+    save(History(TINY_COG_ROLL.name, "an older declaration", [BuildRead("1.20", "a" * 12, None, "x")]), tmp_path)
+    assert set(wanted((TINY_COG_ROLL,), BUILDS, tmp_path)) == {"1.20", "1.21", "1.22"}
+
+
+def test_new_reads_merge_with_what_is_held_and_a_value_is_kept_once(tmp_path: Path) -> None:
+    record = {"startCap": 2}
+    save(History(TINY_COG_ROLL.name, declaration_hash(TINY_COG_ROLL),
+                 [BuildRead("1.20", "a" * 12, digest(record))], {digest(record): record}), tmp_path)
+    results: dict[str, tuple[str, dict[str, Any], dict[str, str]]] = {"1.21": ("b" * 64, {"tiny_cog_roll": record}, {}), "1.22": ("c" * 64, {"tiny_cog_roll": record}, {})}
+    merged = _merged(TINY_COG_ROLL, BUILDS, results, tmp_path, again=False)
+    assert [one.label for one in merged.builds] == ["1.20", "1.21", "1.22"]
+    assert list(merged.values) == [digest(record)]
+
+
+def test_the_page_shows_builds_that_read_one_value_as_one_run() -> None:
+    history = History("x", "d", [
+        BuildRead("1.20", "a", "v1"), BuildRead("1.21", "b", "v1"), BuildRead("1.22", "c", "v2"),
+    ])
+    assert [(one.first, one.last, one.value) for one in runs(history)] == [("1.20", "1.21", "v1"), ("1.22", "1.22", "v2")]

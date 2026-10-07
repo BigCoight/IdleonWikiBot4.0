@@ -500,6 +500,10 @@ applied to every table of its kind.
   value, wherever the export holds it), `/catalogue` (every repository and
   its source), and `/not-yet-read/tables` and `/not-yet-read/code` (what no
   repository reads yet). Use them before reading the bundle by hand.
+- **A new code fact is a shape first**: `/capture?find=<a string>` in the app
+  draws the code, and saving a shape writes the declaration and its test; a
+  hand reader only where no shape fits (`docs/adding-a-data-type.md`,
+  "Shapes"). `/facts` shows a fact over every archived build.
 
 - **A worker merges `main` into its own branch** whenever `main` moves, and
   before adding code on top of it. It never merges its branch into `main`;

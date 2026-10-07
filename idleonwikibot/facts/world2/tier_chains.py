@@ -20,73 +20,18 @@ each streak.
 
 from __future__ import annotations
 
-from typing import Any
-
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import literal, matches, text_of, unwrapped
-from idleonwikibot.core.extract.evaluate import parse_number
+from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
 from idleonwikibot.facts.rules import Rules
+from idleonwikibot.facts.shapes.chain import Chain, ChainRead
 from idleonwikibot.facts.world7.table_rules import sub_expression
 from idleonwikibot.models.base import Model
 
 
-def assigned_chain(node: Node, source: bytes) -> list[dict[str, Any]]:
-    """``a > r ? x = 5 : b > r ? x = 4 : x = 0`` as ``[{"below": a, "value": 5}, ..., {"below": None, "value": 0}]``.
-
-    Raises:
-        FactNotFound: If a step is not ``number > draw`` with a literal assigned.
-    """
-    steps: list[dict[str, Any]] = []
-    node = unwrapped(node)
-    while node.type == "ternary_expression":
-        condition = unwrapped(_field(node, "condition"))
-        left = unwrapped(_field(condition, "left")) if condition.type == "binary_expression" else None
-        operator = text_of(_field(condition, "operator"), source) if left is not None else ""
-        if left is None or left.type != "number" or operator != ">":
-            raise FactNotFound(f"`{text_of(condition, source)[:80]}` is not `number > draw`")
-        below = float(parse_number(text_of(left, source)))
-        steps.append({"below": below, "value": _assigned(_field(node, "consequence"), source)})
-        node = unwrapped(_field(node, "alternative"))
-    steps.append({"below": None, "value": _assigned(node, source)})
-    if len(steps) < 2:
-        raise FactNotFound(f"`{text_of(node, source)[:80]}` is not a chain")
-    return steps
-
-
-def _assigned(node: Node, source: bytes) -> Any:
-    node = unwrapped(node)
-    if node.type != "assignment_expression":
-        raise FactNotFound(f"`{text_of(node, source)[:80]}` assigns nothing")
-    return literal(unwrapped(_field(node, "right")), source)
-
-
-def _field(node: Node, name: str) -> Node:
-    child = node.child_by_field_name(name)
-    if child is None:
-        raise FactNotFound(f"a {node.type} with no {name}")
-    return child
-
-
-def read_chest_tiers(body: Node, source: bytes) -> Record:
-    """``{"tiers": [{"below", "value"}, ...]}``, the draw's thresholds from the rarest tier.
-
-    Raises:
-        FactNotFound: If no chain, or more than one, begins ``1e-8 > draw``.
-    """
-    chains = [
-        one["chain"]
-        for one in matches(
-            body,
-            '((ternary_expression condition: (binary_expression left: (number) @first)) @chain'
-            ' (#eq? @first "1e-8"))',
-        )
-    ]
-    outermost = [one for one in chains if not any(other != one and other.start_byte <= one.start_byte < other.end_byte for other in chains)]
-    if len(outermost) != 1:
-        raise FactNotFound(f"AddChest: {len(outermost)} tier chains, not one")
-    return {"tiers": assigned_chain(outermost[0], source)}
+def _tiers(chain: ChainRead) -> Record:
+    return {"tiers": [{"below": one.below, "value": one.value} for one in chain.steps]}
 
 
 class Tier(Model):
@@ -106,7 +51,8 @@ SAILING_CHEST_TIERS = Fact(
     name="sailing_chest_tiers",
     at=Block("AddChest"),
     about="the draw below which a sailing chest reaches each tier",
-    read=read_chest_tiers,
+    # The chain that tests the rarest tier first, at a draw below 1e-8.
+    read=Chain(holds=1e-8, record=_tiers),
     gives=SailingChestTiersRecord,
 )
 

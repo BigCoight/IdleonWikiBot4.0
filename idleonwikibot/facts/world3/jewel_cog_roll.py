@@ -21,41 +21,20 @@ by the game's prefix list (``"Topaz_ Ruby_ ..."``), read where it names a cog.
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.holes import Chance, Code, Int, Words
+from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.base import Model
 
-NUMBER = r"\d*\.?\d+"
-ROLL = re.compile(
-    rf'this\._DummyText="CogCry0",\w+=0;(\d+)>\w+;\)\{{var \w+=\w+\+\+;if\(!\(({NUMBER})>\w+\.randomFloat\(\)\)\)break;'
-    rf'.{{0,1200}}?({NUMBER})>\w+\.randomFloat\(\)\?[^?]{{0,120}}\.h\.h="row":({NUMBER})>\w+\.randomFloat\(\)&&'
-    rf'[^;]{{0,400}}?Math\.round\(\w+\.randomInt\((\d+),(\d+)\)\+(\d+)\*\(\w+\+1\)\)',
-    re.S,
-)
-NAMES = re.compile(r'"([A-Za-z_ ]+)"\.split\(" "\)\[0\|\w+\.asNumber\(\w+\.replace\(\w+,"CogCry",""\)\)\]')
 
-
-def read_jewel_cog_roll(root: Node, source: bytes) -> Record:
-    """``{"climbs", "climbChance", "rowChance", "columnChance", "boostLow", "boostHigh", "boostStep", "names"}``.
-
-    Raises:
-        FactNotFound: If the roll or the names are not found once.
-    """
-    text = source.decode("utf-8", "replace")
-    found = set(ROLL.findall(text))
-    if len(found) != 1:
-        raise FactNotFound(f"the Jewel Cog roll is written {len(found)} ways, not one")
-    names = set(NAMES.findall(text))
-    if len(names) != 1:
-        raise FactNotFound(f"the Jewel Cog names are written {len(names)} ways, not one")
-    climbs, chance, row, column, low, high, step = found.pop()
+def _record(holes: dict[str, Any]) -> Record:
     return {
-        "climbs": int(climbs), "climbChance": float(chance), "rowChance": float(row), "columnChance": float(column),
-        "boostLow": int(low), "boostHigh": int(high), "boostStep": int(step),
-        "names": [one.replace("_", " ").strip() for one in names.pop().split(" ")],
+        "climbs": holes["climbs"], "climbChance": holes["climbChance"], "rowChance": holes["rowChance"],
+        "columnChance": holes["columnChance"], "boostLow": holes["boostLow"], "boostHigh": holes["boostHigh"],
+        "boostStep": holes["boostStep"], "names": [one.replace("_", " ").strip() for one in holes["names"]],
     }
 
 
@@ -76,6 +55,21 @@ JEWEL_COG_ROLL = Fact(
     name="jewel_cog_roll",
     at=WHOLE_FILE,
     about="how a Jewel Cog's tier and boost are rolled, and its tiers' names",
-    read=read_jewel_cog_roll,
+    read=Pieces(
+        anchor=(Literal("CogCry0"), Literal("CogCry")),
+        pieces=(
+            'for ($_, this._DummyText = "CogCry0", $_ = 0; $climbs > $_; ) { $$$ }',
+            "if (!($climbChance > random.randomFloat())) { break }",
+            '$rowChance > random.randomFloat() ? $_.h.h = "row" : $columnChance > random.randomFloat() && ($_.h.h = "column")',
+            Same("round(($tier + 1) * $boostStep + random.randomInt($boostLow, $boostHigh))"),
+            '$names.split(" ")[engine.replace($_, "CogCry", "")]',
+        ),
+        holes={
+            "climbs": Int(1, 100), "climbChance": Chance(), "rowChance": Chance(), "columnChance": Chance(),
+            "boostLow": Int(0, 10_000), "boostHigh": Int(0, 10_000), "boostStep": Int(0, 10_000),
+            "names": Words(" ", least=2), "tier": Code(),
+        },
+        record=_record,
+    ),
     gives=JewelCogRollRecord,
 )

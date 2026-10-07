@@ -210,7 +210,12 @@ if the `_customBlock_*` engine functions ever need running rather than reading.
 Some are already read. Constants the game ships in no table live as literals
 inside these functions; each is a declared **fact** in `facts/`, and the **facts
 pass** reads every declaration off the syntax tree into a `_customblocks` section.
-A repository reads one typed, with `self.fact(DECLARATION)`. See
+A repository reads one typed, with `self.fact(DECLARATION)`. Most declarations
+are **shapes** (`facts/shapes/`): patterns with typed holes matched against a
+canonical tree of the code (`core/logic/canonical.py`), which takes the
+minifier's spelling out, or a threshold chain run through the rule runner. A
+fact is captured by clicking the code in the app (`/capture`), and
+`facts-history` reads every declaration on every archived build. See
 [adding-a-data-type.md](adding-a-data-type.md#8-a-constant-the-game-ships-in-no-table).
 
 ### Publishing to the wiki

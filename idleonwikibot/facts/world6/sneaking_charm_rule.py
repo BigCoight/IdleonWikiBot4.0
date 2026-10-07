@@ -14,62 +14,46 @@ half grown. A gemstone (``"GemstoneBonus"``) gives
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import (
-    WHOLE_FILE,
-    Fact,
-    FactNotFound,
-    OneRow,
-    Record,
-)
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.holes import Code, Number
+from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.world6.sneaking_rules import SneakingRules
 
-EQ = r'N\(s\.h\[r\]\[(\d)\]\)'
-LEVEL = r'N\(G\("Ninja"\)\[0\|t\]\[1\]\)'
+#: A charm's level, and one column of its ``NjEQ`` row.
+LEVEL = "Ninja[$charm][1]"
+EQ = "CustomMaps.h.NjEQ.h[$_]"
+#: A gemstone's level.
+GEM = "OptionsListAccount[round($gem + 233)]"
 
 
-def read_charm_rule(root: Node, source: bytes) -> Record:
-    """``{"first_half", "second_half"}``.
-
-    Raises:
-        FactNotFound: If the charm branch of ItemStat is not the shape above.
-    """
-    text = text_of(root, source)
-    start = text.find('"ItemStat"==e')
-    if start < 0:
-        raise FactNotFound("no ItemStat branch")
-    branch = text[start:start + 6000]
-    branch = branch.replace("c.asNumber(", "N(").replace('a.engine.getGameAttribute(', "G(")
-    branch = branch.replace('s=G("CustomMaps").h.NjEQ,r=""+h.string(G("Ninja")[0|t][0]),', "")
-    found = re.findall(
-        r"2==" + EQ + r"\?\(i=" + EQ + r",o=i\+" + EQ + r"\*\(" + LEVEL + r"/\(" + LEVEL + r"\+(\d+)\)\),i=Math\.min\(o,"
-        + EQ + r"\),o=" + EQ + r"\*\(" + LEVEL + r"/\(" + LEVEL + r"\+(\d+)\)\),i\+Math\.min\(o," + EQ + r"\)\)",
-        branch,
-    )
-    if len(found) != 1:
-        raise FactNotFound(f"ItemStat: {len(found)} charm rules of the known shape")
-    kind, base, growth, first, cap, growth_2, second, cap_2 = found[0]
-    if (kind, base) != ("0", "3") or len({growth, cap, growth_2, cap_2}) != 1 or growth != "5":
-        raise FactNotFound("ItemStat: the charm rule reads other columns")
-    gem = set(re.findall(
-        r'\[5\]\)\*\(c\.asNumber\(a\.engine\.getGameAttribute\("OptionsListAccount"\)\[Math\.round\(233\+t\)\]\)'
-        r"/\((\d+(?:\.\d+)?(?:e\d+)?)\+",
-        text[text.find('"GemstoneBonus"==e'):text.find('"GemstoneBonus"==e') + 1500],
-    ))
-    if len(gem) != 1:
-        raise FactNotFound(f"GemstoneBonus: {len(gem)} different halves")
-    return {"first_half": float(first), "second_half": float(second), "gem_half": float(gem.pop())}
+def _record(holes: dict[str, Any]) -> Record:
+    return {name: holes[name] for name in ("first_half", "second_half", "gem_half")}
 
 
+#: A kind-2 charm adds two halves of its growth column (5) to its base
+#: column (3), each half capped at the growth: the first saturating at
+#: ``first_half`` levels, the second at ``second_half``. A gemstone saturates at
+#: ``gem_half``.
 SNEAKING_CHARM_RULE = Fact(
     name="sneaking_charm_rule",
     at=WHOLE_FILE,
     about="how a Sneaking charm's bonus grows with its level",
-    read=read_charm_rule,
+    read=Pieces(
+        anchor=(Literal("ItemStat"), Literal("GemstoneBonus")),
+        pieces=(
+            f"$_ = {LEVEL} / ({LEVEL} + $first_half) * {EQ}[5] + {EQ}[3]",
+            f"$_ = {LEVEL} / ({LEVEL} + $second_half) * {EQ}[5]",
+            Same(f"{GEM} / ({GEM} + $gem_half) * CustomMaps.h.NjEQ.h[$_][5]"),
+        ),
+        holes={
+            "first_half": Number(0, 1e6), "second_half": Number(0, 1e6), "gem_half": Number(0, 1e9),
+            "charm": Code(), "gem": Code(),
+        },
+        record=_record,
+    ),
     gives=SneakingRules,
     publish=OneRow("sneaking", category="Worlds/6"),
 )

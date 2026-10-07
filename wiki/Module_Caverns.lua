@@ -607,25 +607,42 @@ end
 -- a reward stacks is the wiki's remark: a note on Data:Caverns Notes, one
 -- table per monument (braveryRewards, justiceRewards, wisdomRewards):
 -- TableNote <table>|<n>|type=, n the reward from 1, or Opal.
+-- A reward's name, read from the game's text: its marks (`+{%`, `}x`, `{`) and
+-- line breaks (`|`) taken out, so `}x Harp|Note Gain` is "Harp Note Gain".
+local function rewardName(text)
+    local name = mw.text.trim((tostring(text or ''):gsub('[{}%%|]', ' '):gsub('^%s*%+?%s*x?%s', ' '):gsub('%s+', ' ')))
+    return (name:gsub('^%l', string.upper))
+end
+
 function p.monumentRewards(frame)
     local one = monument(frame)
     if one == nil then return '<span class="error">Caverns monumentRewards needs monument=0, 1 or 2</span>' end
+    -- The heads keep their numbers (head4 the scale, not drawn), so an
+    -- article's head5= is still the cap.
     local heads = headed(frame, { 'Bonus', 'Buff Type', 'Can Appear At', 'Scale Type', 'Cap' })
-    local rows = { { key = 'Opal', cells = { bonus = ' +1 ' .. picture('Opal', 36) .. '&nbsp;Opal',
-        type = '', wave = 'Wave 1+', scale = '', cap = '' } } }
+    -- The reward's name leads (a card's title), its game text with the curve
+    -- below it, and the buff type is a tag beside where it appears. The curve
+    -- shows how it scales, so the scale has no column. The buff type comes
+    -- from Data:Caverns Notes: the game's `x` and `%` marks are how the text
+    -- reads, not how the bonus stacks (a monument's Bonuses Multi is added to
+    -- Cosmo's bonus; its Opal chance multiplies the base chance).
+    local rows = { { key = 'Opal', cells = { name = 'Opal', bonus = ' +1 ' .. picture('Opal', 36) .. '&nbsp;Opal',
+        type = '', wave = 'Wave 1+', cap = '' } } }
     for at, reward in ipairs(one.rewards) do
         local cap = ''
         if reward.decays then
             cap = tostring(reward.bonus):find('}', 1, true) and (written(1 + reward.value / 100) .. 'x')
                 or (written(reward.value) .. '%')
         end
-        rows[#rows + 1] = { key = at, cells = { bonus = ' ' .. curved(reward.bonus, reward.curve), type = '',
-            wave = reward.wave and ('Wave ' .. reward.wave .. '+') or '', scale = reward.decays and 'Decay' or 'Linear', cap = cap } }
+        rows[#rows + 1] = { key = at, cells = { name = rewardName(reward.bonus),
+            bonus = ' ' .. curved(reward.bonus, reward.curve), type = '',
+            wave = reward.wave and ('Wave ' .. reward.wave .. '+') or '', cap = cap } }
     end
     return T.draw(frame, { name = one.name:lower() .. 'Rewards', class = classOf(frame), notes = T.notes('Data:Caverns Notes'),
         caption = frame.args.caption, rows = rows, columns = {
-            { id = 'bonus', head = heads[1] }, { id = 'type', head = heads[2] }, { id = 'wave', head = heads[3] },
-            { id = 'scale', head = heads[4] }, { id = 'cap', head = heads[5] } } })
+            { id = 'name', head = 'Reward' }, { id = 'bonus', head = heads[1], role = 'long' },
+            { id = 'type', head = heads[2] }, { id = 'wave', head = heads[3] },
+            { id = 'cap', head = heads[5] } } })
 end
 
 local FOE_FONT = { ['['] = '%', [';'] = ':', [']'] = '/' }

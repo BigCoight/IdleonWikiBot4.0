@@ -10,7 +10,10 @@ This gathers the three questions a maintainer asks after it into one record,
   build, and every repository with a problem the previous build did not have;
 - **what is new**: the entries of both "Not yet read" lists that are new in
   this build;
-- **what changed**: one line per comparison of the changelog.
+- **what changed**: one line per comparison of the changelog, and every fact
+  whose value differs from the previous build's, for review: a patch that
+  moves a constant changes a fact, and so does a reader that began matching
+  the wrong code.
 
 **Problems are compared by message.** A repository whose problems are the
 previous build's, word for word, has nothing new to say; one with any message
@@ -72,6 +75,8 @@ class UpdateReport:
     #: Which "new" comparisons the lists could make.
     compared: list[str] = field(default_factory=list)
     changes: list[Change] = field(default_factory=list)
+    #: Facts read on both builds whose values differ, by name.
+    changed_facts: list[str] = field(default_factory=list)
     #: Why there is no changelog, when there is none.
     no_changelog: str | None = None
 
@@ -132,6 +137,8 @@ def build_report(
         "code": len(lists.code),
     }
     report.compared = list(lists.compared)
+    if lists.previous:
+        report.changed_facts = changed_facts(sections_root / lists.previous, sections_root / label)
     if changelog is not None:
         report.changes = [
             Change(one.title, summarise(one.result) if one.made else "not made", one.needs_attention)
@@ -148,6 +155,21 @@ def refused_facts(version: Version) -> dict[str, str]:
         for one in version.manifest().get("sections", [])
         if str(one.get("name", "")).startswith(prefix) and one.get("status") == "failed"
     }
+
+
+def changed_facts(before: Path, after: Path) -> list[str]:
+    """The facts both builds read whose records differ, compared as parsed."""
+    held = [_facts(one) for one in (before, after)]
+    old, new = held
+    return sorted(name for name in set(old) & set(new) if old[name] != new[name])
+
+
+def _facts(directory: Path) -> dict[str, Any]:
+    path = directory / f"{FACTS_SECTION}.json"
+    if not path.is_file():
+        return {}
+    found: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+    return found
 
 
 def summarise(result: object) -> str:

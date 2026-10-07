@@ -181,6 +181,37 @@ build, linked to them filtered), and **what changed** (one line per comparison
 of the changelog, linked to the whole of it). An update is: run one command,
 read this page, work down it.
 
+### Capture a fact — `/capture`
+
+A fact held in the game's code, captured by clicking it. Every rule on
+`/rules` and handler on `/handlers` has a **capture** link; code in neither is
+opened with `/capture?find=<a string it holds>`, which lists every function
+holding that string. The body is drawn from its canonical tree -- aliases
+resolved, temporaries gone -- so a click lands on one node exactly; the rule
+pages' own text is not changed.
+
+Click a piece of the code, or select across it, and the view offers the
+shapes that could read it, each read on the build shown:
+
+- **pieces**: the code as a pattern, its numbers holes. Each hole's name is
+  suggested from the nearest string the code gives it and its type from its
+  value; tick a literal in or out, rename, change a range, and preview again.
+  **Add another piece** keeps the pieces before, for a fact whose values sit in
+  several places;
+- **threshold chain**: where the code is a chain of `number > input` tests, the
+  chain run over its input.
+
+An offer whose values a declared fact already holds says so. **Save** writes
+`idleonwikibot/facts/<system>/<name>.py` and `tests/test_fact_<name>.py` into
+this checkout, refusing a taken name or a file in the way. The bundle is parsed
+once per build and kept while the app runs, so only the first click waits.
+
+### Facts — `/facts`
+
+Every fact's value on every archived build, as `facts-history` last wrote it:
+the builds read, the builds refused after reading, and the builds whose value
+changed. A fact's own page shows its builds as runs of one value each.
+
 ### Not yet read — `/not-yet-read/tables` and `/not-yet-read/code`
 
 What a build holds that the bot does not read, from `not_yet_read.json` beside
@@ -280,6 +311,8 @@ Twelve names, and everything under them.
 | `/report` | GET | What the last `update` of a build found: what broke, what is new, what changed. `?version=` |
 | `/not-yet-read/tables` | GET | Tables no repository reads, columns the game reads that no repository exports, and exported columns still unnamed. `?version=`, `?new=1` for this build's new entries only |
 | `/not-yet-read/code` | GET | Literal data in the game's rules and handlers that no fact reads. `?version=`, `?new=1` |
+| `/capture` | GET | The capture view: a body drawn to click. `?version=`, and `?rule=`, `?handler=`, or `?find=` a string with `?at=` the function holding it |
+| `/facts` | GET | Every fact's value over every archived build, as `facts-history` wrote it. `?fact=` for one |
 | `/commands` | GET | Every command. |
 | `/commands/<name>...` | GET | One command's form. |
 | `/api/find` | GET | A search's hits, as JSON. `?q=`, `?version=` |
@@ -295,6 +328,8 @@ Twelve names, and everything under them.
 | `/review/decide` | POST | Confirm or reject one name. |
 | `/label/preview` | POST | What saving these labels would write, as JSON; or every reason it cannot. |
 | `/label/save` | POST | Write the labelled table's files, then check them. |
+| `/capture/offer` | POST | The shapes that could read the selected code, each read on the build, as JSON. |
+| `/capture/save` | POST | Read the chosen shape again and write the fact's declaration and its test. |
 
 `GET` is everything except those two, because everything else reads.
 

@@ -12,38 +12,30 @@ Every wish but two costs ``floor(level * column 2 + column 1)`` of
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
 from pydantic import RootModel
-from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.holes import Code, Int, Number
+from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.base import Model
 
-LEVEL = r'\w+\.asNumber\(\w+\.engine\.getGameAttribute\("Holes"\)\[21\]\[0\|t\]\)'
-CURVE = rf"Math\.floor\(([\d.]+)\+\(([\d.]+)\*{LEVEL}\+Math\.pow\({LEVEL},([\d.]+)\)\)\)"
-COSTS = re.compile(rf'"LampWishCost"==e\)return (\d+)==t\?(\d+)>{LEVEL}\?{CURVE}:\d+:(\d+)==t\?{CURVE}')
+#: The wish's own count of times made.
+LEVEL = "Holes[21][$wish]"
 
 
-def _read(code: str) -> Record:
-    found = list(COSTS.finditer(code))
-    if len(found) != 1:
-        raise FactNotFound(f"the Lamp's wish costs: {len(found)} matches of the known shape")
-    g = found[0].groups()
+def _record(holes: dict[str, Any]) -> Record:
     return {
-        g[0]: {"base": float(g[2]), "per": float(g[3]), "power": float(g[4]), "below": int(g[1])},
-        g[5]: {"base": float(g[6]), "per": float(g[7]), "power": float(g[8])},
+        str(holes["first"]): {
+            "base": holes["first_base"], "per": holes["first_per"], "power": holes["first_power"],
+            "below": holes["below"],
+        },
+        str(holes["second"]): {
+            "base": holes["second_base"], "per": holes["second_per"], "power": holes["second_power"],
+        },
     }
-
-
-def read_lamp_wish_costs(root: Node, source: bytes) -> Record:
-    """``{wish: {"base", "per", "power", "below"?}}`` for the wishes whose cost is a curve.
-
-    Raises:
-        FactNotFound: If the cost rule is not in the shape above.
-    """
-    return _read(text_of(root, source))
 
 
 class WishCost(Model):
@@ -63,6 +55,20 @@ LAMP_WISH_COSTS = Fact(
     name="lamp_wish_costs",
     at=WHOLE_FILE,
     about="what the Lamp's two curved wishes cost by the times they were made",
-    read=read_lamp_wish_costs,
+    read=Pieces(
+        anchor=Literal("LampWishCost"),
+        pieces=(
+            f"$first == $wish ? $below > {LEVEL} ? floor($first_base + ($first_per * {LEVEL}"
+            f" + pow({LEVEL}, $first_power))) : $_ : $second == $wish ? floor($second_base"
+            f" + ($second_per * {LEVEL} + pow({LEVEL}, $second_power))) : $_",
+        ),
+        holes={
+            "first": Int(0, 100), "below": Int(1, 10_000), "first_base": Number(0, 1e9),
+            "first_per": Number(0, 1e9), "first_power": Number(0, 100), "second": Int(0, 100),
+            "second_base": Number(0, 1e9), "second_per": Number(0, 1e9), "second_power": Number(0, 100),
+            "wish": Code(),
+        },
+        record=_record,
+    ),
     gives=LampWishCostsRecord,
 )

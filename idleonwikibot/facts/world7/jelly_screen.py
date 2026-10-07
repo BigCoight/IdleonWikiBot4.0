@@ -19,55 +19,29 @@ the screen replaces with nothing and draws as it stands.
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.holes import Text, Words
+from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.base import Model
 
-FEVER = r'\.split\(" "\)\[0\|c\.asNumber\(a\.engine\.getGameAttribute\("Research"\)\[7\]\[13\]\)\]'
+#: The cell under the mouse, and the fever picked.
+CELL = "this._DN1"
+FEVER = "Research[7][13]"
 
 
-def _one(pattern: str, text: str, what: str) -> tuple[str, ...]:
-    found = set(re.findall(pattern, text))
-    if len(found) != 1:
-        raise FactNotFound(f"Jelly screen {what}: {len(found)} different matches")
-    one = found.pop()
-    return one if isinstance(one, tuple) else (one,)
-
-
-def read_jelly_screen(root: Node, source: bytes) -> Record:
-    """``cell_names``, ``cell_specials``, ``cell_passives``, ``fever_names`` and
-    ``fever_effects`` (each a list of lines).
+def _record(holes: dict[str, Any]) -> Record:
+    """The lists, the Organelle's special joined around ``{``, each effect split
+    into its lines.
 
     Raises:
-        FactNotFound: If a list is missing or not the shape above.
+        FactNotFound: If the cells' or fevers' lists differ in length.
     """
-    text = text_of(root, source)
-    names = _one(
-        r'this\._DT1=""\+"([A-Za-z ]+)"\.split\(" "\)\[0\|this\._DN1\],'
-        r'1e6>q\._customBlock_JellyOperation\("MainAtkCD"',
-        text,
-        "cell names",
-    )[0].split(" ")
-    special = _one(
-        r'this\._DT2=""\+\("([^"]*)"\+q\._customBlock_JellyOperation\("OrganelleSPD",0,99\)\+"([^"]*)"\)'
-        r'\.split\(","\)\[0\|this\._DN1\]',
-        text,
-        "cell specials",
-    )
-    passives = _one(
-        r'this\._DT1=""\+"([^"]+)"\.split\(" "\)\[0\|this\._DN1\],this\._DT1="PASSIVE;"\+this\._DT1',
-        text,
-        "cell passives",
-    )[0].split(" ")
-    fevers = _one(r'"([A-Z ]+)"' + FEVER, text, "fever names")[0].split(" ")
-    effects = _one(
-        r'this\._DT1=""\+"([^"]+)"' + FEVER + r',this\._DL2=this\._DT1\.split\("\|"\)', text, "fever effects"
-    )[0].split(" ")
-    specials = (special[0] + "{" + special[1]).split(",")
+    names, passives, fevers = holes["names"], holes["passives"], holes["fevers"]
+    specials = (holes["special_head"] + "{" + holes["special_tail"]).split(",")
+    effects = holes["effects"]
     if len(specials) != len(names):
         raise FactNotFound(f"Jelly screen: {len(names)} cell names and {len(specials)} specials")
     if len(passives) > len(names):
@@ -93,10 +67,27 @@ class JellyScreenRecord(Model):
     fever_effects: list[list[str]]
 
 
+#: Each list is the one the screen writes where it is drawn: the names before
+#: a cell's damage, the passives before ``PASSIVE;``, the fevers' names before
+#: they are drawn and their effects before they are split into lines.
 JELLY_SCREEN = Fact(
     name="jelly_screen",
     at=WHOLE_FILE,
     about="the Jelly Operator screen's cell names, passives and specials, and its fevers",
-    read=read_jelly_screen,
+    read=Pieces(
+        anchor=Literal("PASSIVE;"),
+        pieces=(
+            f'this._DT1 = "" + $names.split(" ")[{CELL}], 1000000 > $_ ? $_ : $_',
+            f'this._DT2 = "" + ($special_head + JellyOperation("OrganelleSPD", 0, 99) + $special_tail).split(",")[{CELL}]',
+            f'this._DT1 = "" + $passives.split(" ")[{CELL}], this._DT1 = "PASSIVE;" + this._DT1',
+            f'this._DT1 = "" + $fevers.split(" ")[{FEVER}], $_.drawString(this._DT1, $$$)',
+            f'this._DT1 = "" + $effects.split(" ")[{FEVER}], this._DL2 = this._DT1.split("|")',
+        ),
+        holes={
+            "names": Words(" "), "special_head": Text(), "special_tail": Text(), "passives": Words(" "),
+            "fevers": Words(" "), "effects": Words(" "),
+        },
+        record=_record,
+    ),
     gives=JellyScreenRecord,
 )

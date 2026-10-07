@@ -12,31 +12,17 @@ the territory table holds a row no spice comes from (``BRuh``, a boss fight).
 
 from __future__ import annotations
 
-import re
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.holes import Code, Int, Number
+from idleonwikibot.facts.shapes.pieces import Pieces, Same
 from idleonwikibot.models.base import Model
 
 
-def read_cooking_spices(root: Node, source: bytes) -> Record:
-    """``{"offset", "per"}`` of ``TerritoryID``, once the spice is shown to be the place.
-
-    Raises:
-        FactNotFound: If the trek does not give ``CookingSpice`` by place, or
-            ``TerritoryID`` is not the shape above.
-    """
-    text = text_of(root, source).replace("c.asNumber", "")
-    if not re.search(r'getGameAttribute\("Territory"\)\[i\]\[3\]="CookingSpice"\+i', text):
-        raise FactNotFound("a territory's trek does not give CookingSpice by its place")
-    found = set(re.findall(r'"TerritoryID"==e\)return [^;]*?Math\.round\(i\+Math\.floor\(\(i\+(\d+(?:\.\d+)?)\)/(\d+)\)\)',
-                           text))
-    if len(found) != 1:
-        raise FactNotFound(f"TerritoryID: {len(found)} matches of the known shape")
-    offset, per = found.pop()
-    return {"offset": float(offset), "per": int(per)}
+def _record(holes: dict[str, Any]) -> Record:
+    return {"offset": holes["offset"], "per": holes["per"]}
 
 
 class CookingSpicesRecord(Model):
@@ -46,10 +32,20 @@ class CookingSpicesRecord(Model):
     per: int
 
 
+#: The territory's place is ``i`` in both: the trek gives ``CookingSpice + i``,
+#: and ``TerritoryID`` maps a place to its territory by that formula.
 COOKING_SPICES = Fact(
     name="cooking_spices",
     at=WHOLE_FILE,
     about="which Breeding territory forages each Cooking spice",
-    read=read_cooking_spices,
+    read=Pieces(
+        anchor=(Literal("TerritoryID"), Literal("CookingSpice")),
+        pieces=(
+            Same('Territory[$_][3] = "CookingSpice" + $_'),
+            "round($place + floor(($place + $offset) / $per))",
+        ),
+        holes={"offset": Number(0, 10_000), "per": Int(1, 10_000), "place": Code()},
+        record=_record,
+    ),
     gives=CookingSpicesRecord,
 )
