@@ -1,5 +1,17 @@
 [
  {
+  "title": "Help:Bot Data/Modules",
+  "revid": 103330,
+  "summary": "How to change how a table looks",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Breeding/doc",
+  "revid": 103331,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Breeding/sandbox",
   "revid": 103254,
   "summary": "Sandbox draft: subject modules laying out their own tables",
@@ -9,6 +21,12 @@
   "title": "Module:Breeding/sandbox/data.json",
   "revid": 103255,
   "summary": "Sandbox draft: subject modules laying out their own tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Cooking/doc",
+  "revid": 103332,
+  "summary": "What this module is, and where its help is",
   "how": "created by the bot"
  },
  {
@@ -24,10 +42,22 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:GameTable/doc",
+  "revid": 103329,
+  "summary": "Every option of the game tables' layouts",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:GameTable/sandbox",
   "revid": 99571,
   "summary": "W19: candidate looks for Module:GameTable, sandbox",
   "how": "named in .claude/changes/W26-cards.md"
+ },
+ {
+  "title": "Module:Killroy/doc",
+  "revid": 103333,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
  },
  {
   "title": "Module:Killroy/sandbox",

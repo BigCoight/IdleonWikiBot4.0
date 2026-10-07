@@ -29,18 +29,23 @@ module = Path("wiki/Module_GameTable.lua").read_text(encoding="utf-8")
 load = "local data = mw.loadJsonData('Module:' .. subject .. '/data.json')"
 assert module.count(load) >= 1
 by_name = {one.wiki_name(): one for one in discover(package)}
-wanted = set(sys.argv[1:])
+wanted = {one for one in sys.argv[1:] if not one.startswith("--")}
+# --skip=A,B leaves those subjects out (a subject whose tables move to its own module).
+skipped = {name for one in sys.argv[1:] if one.startswith("--skip=") for name in one[len("--skip="):].split(",")}
+# Read-only proxies, as mw.loadJsonData hands back: `#` is 0 on them (compare_module.py's).
+helper = (Path(__file__).parent / "compare_module.py").read_text(encoding="utf-8")
+LOADED = helper[helper.index("local function loaded(t)"):helper.index('"""\n    table = table.replace')]
 found = calls(w)
 same = total = 0
 for name in sorted({subject for _page, subject, _call in found}):
     subject = by_name.get(name)
-    if subject is None or (wanted and name not in wanted):
+    if subject is None or (wanted and name not in wanted) or name in skipped:
         continue
     demo = json.dumps(subject(source, "1.22").payload(), ensure_ascii=False)
     draft = module.replace(load, f"local data = (subject == '{name}') and DEMO or "
                                  "mw.loadJsonData('Module:' .. subject .. '/data.json')")
-    draft = draft.replace("local KINDS = {}\n", "local DEMO = mw.text.jsonDecode([====[" + demo +
-                          "]====])\nlocal KINDS = {}\n", 1)
+    draft = draft.replace("local KINDS = {}\n", LOADED + "local DEMO = loaded(mw.text.jsonDecode([====[" + demo +
+                          "]====]))\nlocal KINDS = {}\n", 1)
     for page, subject_name, call in found:
         if subject_name != name:
             continue
