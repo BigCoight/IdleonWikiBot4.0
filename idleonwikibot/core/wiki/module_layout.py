@@ -49,6 +49,16 @@ def layouts(built: Subject) -> dict[str, dict[str, Any]]:
         if box:
             layout["at_level"] = box | {"outputs": [[one[0], {"value": value_name(one[0])}, *one[2:]]
                                                     for one in box["outputs"]]}
+        # What the declaration works out from the rows is read from the values.
+        computed = declared.get("values", {})
+        for column in layout.get("columns", []):
+            if f"{column.get('id')}_head" in computed:
+                column["head"] = {"value": f"{column['id']}_head"}
+            if column.get("kind") == "spread" and f"{column.get('id')}_heads" in computed:
+                column["heads"] = {"value": f"{column['id']}_heads"}
+        for option in ("head_rows", "intro", "footer"):
+            if option in computed and option in layout:
+                layout[option] = {"value": option}
         out[name] = layout
     return out
 

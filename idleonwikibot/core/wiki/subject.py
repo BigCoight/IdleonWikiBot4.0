@@ -50,7 +50,15 @@ from idleonwikibot.core.wiki.columns import Picture
 from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.notes import audit, note_calls
-from idleonwikibot.core.wiki.part import Part, Reader, UnknownField, _declared, said
+from idleonwikibot.core.wiki.part import (
+    Part,
+    Reader,
+    RowFields,
+    UnknownField,
+    _declared,
+    entry_reader,
+    said,
+)
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.table import (
     AtLevel,
@@ -189,21 +197,45 @@ class Subject:
         if notes is not None:
             out["notes"] = _notes(notes)
         if table.values:
-            out["values"] = said(getattr(self, table.values)())
+            out["values"] = self._values(table, rows)
         out["rows"] = [self._data_row(table, row, at) for at, row in enumerate(rows, 1)]
         _publish_once(table, out)
         return out
 
+    def _values(self, table: Table, rows: list[Any]) -> dict[str, Any]:
+        """A table's values: its method's, or each by its name, worked out from the rows."""
+        if isinstance(table.values, str):
+            return dict(said(getattr(self, table.values)()))
+        out = {}
+        for name, how in (table.values or {}).items():
+            if callable(how):
+                how = how(rows)
+            elif isinstance(how, str) and callable(getattr(type(self), how, None)):
+                how = getattr(self, how)(rows)
+            out[name] = said(how)
+        return out
+
     def _data_row(self, table: Table, row: Any, position: int) -> dict[str, Any]:
-        """A data-only table's row: its named fields, or every field of a mapping."""
+        """A data-only table's row: a mapping's own fields and the named ones, the
+        computed ones, and each file's name by its rule."""
         read = self.reader_at(position)
-        if table.fields:
-            names = [table.key, *table.filters, *([table.range] if table.range else []), *table.fields]
-        elif isinstance(row, Mapping):
-            names = [table.key, *row]
-        else:
+        names = [table.key, *table.filters, *([table.range] if table.range else [])]
+        if isinstance(row, Mapping):
+            names += list(row)
+        elif not (table.fields or table.computed or table.files):
             raise TypeError(f"{type(self).__name__}: a data-only table of {type(row).__name__} rows needs fields=")
-        return {one: _published(read(row, one)) for one in dict.fromkeys(names)}
+        names += [one for one in table.fields if one not in table.computed and one not in table.files]
+        out = {}
+        for one in dict.fromkeys(names):
+            value = read(row, one)
+            fields = table.records.get(one)
+            out[one] = ([_published({name: entry_reader(entry, name) for name in fields}) for entry in value or []]
+                        if fields else _published(value))
+        for one, how in table.computed.items():
+            out[one] = _published(how(row))
+        for one, rule in table.files.items():
+            out[one] = rule(row) if callable(rule) else rule.format_map(RowFields(read, row))
+        return out
 
     def _declare_drawn(self, table: Table | Board, rows: list[Any]) -> dict[str, Any]:
         """A table drawn from the data page's own layout."""
@@ -227,7 +259,10 @@ class Subject:
             if notes is not None:
                 out["notes"] = _notes(notes)
             if table.values:
-                out["values"] = said(getattr(self, table.values)())
+                out["values"] = self._values(table, rows)
+            computed = computed_values(self, table, rows)
+            if computed:
+                out["values"] = out.get("values", {}) | computed
             if table.group:
                 out["group"] = {"field": table.group.field, "title": table.group.title, "heads": table.group.heads} | (
                     {"style": table.group.style} if table.group.style else {})
@@ -310,9 +345,9 @@ class Subject:
         found: dict[str, None] = {}
         for name, table in self.tables().items():
             if isinstance(table, Table) and not table.columns:
-                if not optional:
-                    for row in expanded(self.declare(name, table)):
-                        _collect(row, set(table.pictures), found)
+                named = set(table.optional_pictures) if optional else {*table.pictures, *table.files}
+                for row in expanded(self.declare(name, table)):
+                    _collect(row, named, found)
                 continue
             fields = {part.field for part in _every_part(table.parts()) if isinstance(part, Picture) and part.field
                       and bool(part.settings.get("if_exists")) == optional}
@@ -367,6 +402,31 @@ class Subject:
                         and not part.common.get("trim")):
                     empty.append(f"{name}.{part.id}")
         return empty
+
+
+def computed_values(subject: Subject, table: Table, rows: Sequence[Any]) -> dict[str, Any]:
+    """What a drawn table's declaration works out from its rows, as the table's
+    values, by the names a module's layout reads them by: a column's heading
+    (``<id>_head``), a spread's headings (``<id>_heads``), the heading rows
+    (``head_rows``), the intro and the footer. A first version of the module
+    reads these from the data page, never as the build wrote them."""
+    out: dict[str, Any] = {}
+    reader: Reader = subject.read
+    for part in table.columns:
+        if callable(part.head):
+            out[f"{part.id}_head"] = said(part.head(rows))
+        heads = getattr(part, "heads", None)
+        if part.kind == "spread" and (callable(heads) or isinstance(heads, str)):
+            out[f"{part.id}_heads"] = part.declaration(reader, rows).get("heads")
+    if isinstance(table.head_rows, str):
+        out["head_rows"] = list(getattr(subject, table.head_rows)(rows))
+    for name in ("intro", "footer"):
+        line = getattr(table, name)
+        if callable(line) or (isinstance(line, str) and callable(getattr(type(subject), line, None))):
+            found = (line if callable(line) else getattr(subject, line))(rows)
+            if found is not None:
+                out[name] = found
+    return out
 
 
 def value_name(label: str) -> str:

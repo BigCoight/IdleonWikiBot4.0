@@ -14,8 +14,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -47,22 +45,7 @@ class BigFish(Subject):
     # A piece of advice gives max × level ÷ (half + level): { is that bonus, } a
     # multiplier the game applies as 1 + bonus ÷ 100. Its curve fills them per
     # level; without one, the curve is written out.
-    advice = Table(
-        "advice_rows", key="name", caption="Advice 4 $", notes=False,
-        columns=[
-            col.plain("Name", "name"),
-            col.text("Info", "text", id="info", fill={
-                "{": col.choose(by=Field("fill"), kinds={
-                    "curve": col.per_level(field="curve", bold=True),
-                    "text": col.plain(field="bonus_text", bold=True),
-                }),
-                "}": col.choose(by=Field("fill"), kinds={
-                    "curve": col.per_level(field="curve", form="multi", bold=True),
-                    "text": col.plain(field="multi_text", bold=True),
-                }),
-            }),
-        ],
-    )
+    advice = Table("advice_rows", key="name", notes=False)
 
     def advice_rows(self) -> list[dict[str, Any]]:
         out = []

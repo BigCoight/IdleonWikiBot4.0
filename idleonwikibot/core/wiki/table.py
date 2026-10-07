@@ -136,14 +136,26 @@ class Table:
             method returning them (filtered, joined, ordered).
         key: The field naming a row: what notes match and a level box is named by.
         columns: The parts drawn, in order; none for a table its module lays out.
-        fields: For a data-only table: the fields each row publishes, read as a
-            column reads them (a subject method, else the row's own). A row that
-            is a mapping publishes all of its own where none are named.
-        pictures: For a data-only table: the fields naming a file on the wiki,
-            which the bot checks before it publishes.
-        values: The name of a subject method returning the table's own values
-            (a formula of the build's numbers, a heading the game writes),
-            published once; a layout reads one as ``{ value = 'name' }``.
+        fields: For a data-only table: fields each row publishes beyond a
+            mapping's own, read as a column reads them (a subject method, else
+            the row's own). A row that is not a mapping publishes these alone.
+        files: For a data-only table: fields holding a file's name on the
+            wiki, each by its rule: a format over the row's fields
+            (``"{name} Walking.gif"``; ``{position}`` the row's place, from 1)
+            or a function of the row. The bot checks each file before it
+            publishes.
+        computed: For a data-only table: fields worked out from the row, each
+            by a function of the row.
+        records: For a data-only table: a list field whose entries are the
+            game's objects, published as records of these fields.
+        pictures: For a data-only table: further fields naming a file on the
+            wiki (a mapping row's own), which the bot checks before it publishes;
+            ``optional_pictures`` those drawn only where the file exists.
+        values: The table's own values, published once: a formula of the
+            build's numbers, a heading the game writes. The name of a subject
+            method returning them all, or each by its name: a function of the
+            table's rows, or the name of a subject method given them. A layout
+            reads one as ``{ value = 'name' }``.
         caption: Its title; ``{field}`` in it is filled from the first row drawn
             (a tab's own title, where the article keeps one tab), and the
             field is published. ``{{PAGENAME}}`` is the article's title.
@@ -198,8 +210,12 @@ class Table:
     key: str
     columns: Sequence[Part] = ()
     fields: Sequence[str] = ()
+    files: Mapping[str, str | Callable[[Any], str | None]] = dataclasses.field(default_factory=dict)
+    computed: Mapping[str, Callable[[Any], Any]] = dataclasses.field(default_factory=dict)
+    records: Mapping[str, Sequence[str]] = dataclasses.field(default_factory=dict)
     pictures: Sequence[str] = ()
-    values: str | None = None
+    optional_pictures: Sequence[str] = ()
+    values: str | Mapping[str, Any] | None = None
     caption: str = ""
     caption_anchor: bool = False
     filters: Sequence[str] = ()
