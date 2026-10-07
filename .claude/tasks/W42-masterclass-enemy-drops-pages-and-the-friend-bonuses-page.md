@@ -85,7 +85,7 @@ repositories and code facts.
 ## Coordination
 
 W34 (subjects declared) converts every subject; the new subjects here are
-W42's until it merges. Messages copy the wiki agent.
+W42's until it merges. Messages to the wiki agent only when it must act (ready to merge, a clash, a blocker).
 
 ## Acceptance
 

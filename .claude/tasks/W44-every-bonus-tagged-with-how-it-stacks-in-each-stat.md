@@ -111,7 +111,7 @@ Answers to the scoping round (2026-10-07):
   W43 leaves them.
 - **W34**: subjects and modules are converted to its final form; a module this
   task changes is agreed with W34 first, and `Module:GameTable` is W34's.
-- Messages copy the wiki agent.
+- Messages to the wiki agent only when it must act (ready to merge, a clash, a blocker).
 
 ## Acceptance
 

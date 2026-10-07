@@ -71,7 +71,7 @@ W39 left over when W39 merged.
 ## Coordination
 
 Tell the Architect that bot Task 20 is taken over here. W34 converts subjects;
-the Journeyman section is W41's until it merges. Messages copy the wiki agent.
+the Journeyman section is W41's until it merges. Messages to the wiki agent only when it must act (ready to merge, a clash, a blocker).
 
 ## Acceptance
 

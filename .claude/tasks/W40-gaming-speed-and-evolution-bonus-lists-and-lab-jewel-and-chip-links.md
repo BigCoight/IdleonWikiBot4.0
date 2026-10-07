@@ -77,8 +77,7 @@ W34 (subjects declared) is converting every subject and owns
 "From the notes" rows into `StatBonusRepo` after W40 merges, so keep W40's
 change to its two stats. **`StatBonusRepo`,
 the Gaming bonus tabs and `Module:ItemUsedIn`'s jewel and chip rows are
-W40's** until it merges; W34 converts them after. Messages copy the wiki
-agent.
+W40's** until it merges; W34 converts them after. Messages to the wiki agent only when it must act (ready to merge, a clash, a blocker).
 
 ## Acceptance
 
