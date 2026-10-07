@@ -497,6 +497,18 @@ python -m idleonwikibot wiki-preview Divinity --upload
 
 Builds the same pages into `generated/exported/<build>/wiki/` and sends nothing.
 
+### `wiki-module`
+
+Writes a subject's Lua module, its first version, with one table layout per
+table the subject publishes. Sends nothing; the module is then the wiki's.
+
+- `--tables` -- only these tables' layouts, to add to a module that is kept.
+- `--out` -- write to a file instead of printing.
+
+```bash
+python -m idleonwikibot wiki-module Breeding --out Module_Breeding.lua
+```
+
 ### `wiki-pages`
 
 Creates the presentation pages a subject needs -- templates, modules, notes
