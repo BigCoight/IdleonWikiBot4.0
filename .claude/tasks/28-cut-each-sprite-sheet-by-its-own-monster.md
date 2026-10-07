@@ -1,6 +1,6 @@
 # Task 28: Cut each sprite sheet by its own monster
 
-**Model:** Opus · **Effort:** `medium` · **Size:** S · **Touches:**
+**Model:** Sonnet 5.5 · **Effort:** `low` · **Size:** S · **Touches:**
 `models/misc/asset.py`, `repos/misc/asset_repo.py`, `core/store/sprites.py`,
 `tests/`
 
@@ -45,17 +45,15 @@ the only copy, and is never rewritten by hand.
    back to the display name only when **exactly one** monster has that name. An
    ambiguous name is reported and the sheet skipped: never the first match.
    This guard alone stops a wrong GIF on any capture.
-3. **Older captures, 1.22 included, get the key** by the archive's existing way
-   of reading a capture with current code (the re-derive path and its cache),
-   not by editing an archived `data.json`. If the re-derive path cannot serve
-   `sprites`, stop and bring the options to the round.
+3. **Older captures, 1.22 included, get the key** through the re-derive path
+   that already exists: `core/store/rederive.py` `rederive(archive, entry)`
+   rebuilds a capture's data with today's code into its cache (the changelog
+   uses it). When the archived `AssetRepo` rows have no `monster` field,
+   `sprites` reads the re-derived data instead. Don't edit an archived
+   `data.json`. Pass `rebuild=True` on a branch, because the cache cannot see
+   a model changed today (the docstring explains why).
 4. **Re-cut 1.22's sprites** and report each changed sheet: the four above and
    any other. Say what the three "Error" sheets need.
-
-## Questions for the round
-
-- Does `sprites` read re-derived data for every capture, or only when the
-  archived data lacks the key? Show the time each takes on 1.22.
 
 ## Acceptance
 

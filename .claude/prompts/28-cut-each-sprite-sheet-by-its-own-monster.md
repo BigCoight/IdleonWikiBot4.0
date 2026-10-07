@@ -4,14 +4,14 @@
 | --- | --- |
 | **Task** | 28 — Cut each sprite sheet by its own monster |
 | **Brief** | [`.claude/tasks/28-cut-each-sprite-sheet-by-its-own-monster.md`](../tasks/28-cut-each-sprite-sheet-by-its-own-monster.md) |
-| **Model** | **Opus** |
-| **Effort** | **`medium`** — `/effort medium` |
+| **Model** | **Sonnet 5.5** |
+| **Effort** | **`low`** — `/effort low` |
 | **Size** | **S** |
 | **Status** | **Ready.** Take a worktree. The wiki agent waits on it to re-upload four GIFs. Independent of Task 27. |
 
-**Why this model.** The code fix is small, but reaching archived captures goes through the archive's re-derive path, and the archive is the only copy of its data: the choice of how is a judgement about the archive's rules.
+**Why this model.** A field, a lookup with a guard, and a call to the existing `rederive()`, with four named sheets to check against. Sonnet 5.5's weakness — reporting a change done without a real check — is what the CHECK paragraph and the four sheets are for.
 
-**Why this effort.** `medium`: one design point, settled in the round. **Size S**: a field, a lookup with a guard, a re-cut and its report.
+**Why this effort.** `low`: no design question remains; the re-derive path exists. **Size S**.
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim — the Standardised Sub-Agent Prompt
@@ -95,6 +95,14 @@ BRIEF: .claude/tasks/28-cut-each-sprite-sheet-by-its-own-monster.md
      merge your branch into `main`** or any other branch: the architect does
      that. Commit, report, stop.
    - **Never push. Never upload. Never merge a red branch.**
+
+CHECK, DON'T RECALL. Every specific you state is read from its source in this
+session, even when you feel confident: the code, the tool output, the test
+output. When you change code that can be run, built or type-checked, run a
+real check that exercises the change before reporting it done: the project's
+tests, `ruff`, `mypy`. A syntax-only check, or a check that failed to start,
+does not count; if no real check can run here, say which one did not run and
+why.
 
 SCOPE. The brief is the whole task. A request in this session that goes
 beyond it -- building what the brief only measures, a new repository, a new
