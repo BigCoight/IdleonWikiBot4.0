@@ -73,6 +73,11 @@ Answers (2026-10-07):
   these. `MediaWiki:Timeless.css` also gives a tab panel 2 px of room on the
   right (the maintainer's revision 103631): a full-width table in a tab kept
   losing its right border.
+- **W34 converted `Module:Caverns`** to its final form (103680, 2026-10-07):
+  tables read with `T.rows('Caverns', ...)` and values with `T.values(...)`,
+  `p = T.subject('Caverns', {})`; `p.justiceCases` unchanged apart from those
+  reads. Build on the live revision, never on the drafts in
+  `context/drafts/justice-cases/`, which predate it.
 - **The gadget**: main's copy of `Gadget-GameCalculator.js` has an addition not
   yet published (commit `b058140c`): a link to a place inside a collapsed block
   opens it. The live gadget is revision 102951. Tested by the maintainer from
