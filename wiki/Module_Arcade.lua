@@ -1,8 +1,10 @@
 -- Reads the arcade data IdleonWikiBot publishes and puts it into Cargo.
 --
--- The data lives at Module:Arcade/data.json and is written by the bot from the
--- game's own files. Do not edit that page: the next run replaces it. This
--- module is safe to edit -- it is presentation and glue.
+-- The data lives in the tables of Module:Arcade/data.json, which IdleonWikiBot
+-- writes from the game's own files: the rows, read with T.rows and T.values. Do
+-- not edit that page: the next run replaces it. This module is the wiki's, and
+-- IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how to change it;
+-- Module:GameTable/doc lists the helpers.
 --
 -- p.store  emits one ArcadeShopStore per bonus. Data:Arcade calls this, and
 --          that is what fills the ArcadeShop Cargo table.
@@ -15,9 +17,8 @@
 -- p.odds   each reward's chance per ball launched, from the ball's motion
 
 local T = require('Module:GameTable')
-local data = mw.loadJsonData('Module:Arcade/data.json')
 local T = require('Module:GameTable')
-local p = {}
+local p = T.subject('Arcade', {})
 
 local function value(one)
     if one == nil then return '' end
@@ -26,7 +27,7 @@ end
 
 function p.store(frame)
     local out = {}
-    for _, one in ipairs(data.bonuses) do
+    for _, one in ipairs(T.rows('Arcade', 'bonuses')) do
         out[#out + 1] = table.concat({
             '{{ArcadeShopStore',
             '|order=', value(one.order),
@@ -46,13 +47,8 @@ function p.store(frame)
     return frame:preprocess(table.concat(out, '\n'))
 end
 
--- `#data.bonuses` is 0 here, not 72. mw.loadJsonData hands back a read-only
--- proxy table and the length operator is not implemented on it -- `ipairs`
--- walks it correctly, so the two disagree and only the count is wrong.
 function p.count()
-    local found = 0
-    for _ in ipairs(data.bonuses) do found = found + 1 end
-    return found
+    return #T.rows('Arcade', 'bonuses')
 end
 
 -- A whole number with thousands separators: 284977 -> 284,977.
@@ -179,7 +175,7 @@ function p.all(frame)
     -- The bot's own row for each bonus, by its order: the curve its level box
     -- fills the bonus from, and the formula its costs are priced by.
     local byOrder = {}
-    for _, one in ipairs(data.bonuses or {}) do byOrder[one.order] = one end
+    for _, one in ipairs(T.rows('Arcade', 'bonuses') or {}) do byOrder[one.order] = one end
     local PerLevel = require('Module:PerLevel')
 
     local drawn = {}
@@ -231,7 +227,7 @@ end
 function p.buckets(frame)
     local notes = T.notes('Data:Arcade Notes')
     local tabs = {}
-    for _, bucket in ipairs(data.buckets) do
+    for _, bucket in ipairs(T.rows('Arcade', 'buckets')) do
         local named = notes.get('buckets', bucket.tier) or {}
         local rows = {}
         for _, reward in ipairs(bucket.rewards) do
@@ -258,7 +254,7 @@ function p.buckets(frame)
             (bucket.tier + 1) .. '.png]]\n' .. drawn
     end
     -- Every bucket's and reward's note marked as read: each is read by one tab.
-    for _, bucket in ipairs(data.buckets) do
+    for _, bucket in ipairs(T.rows('Arcade', 'buckets')) do
         notes.get('buckets', bucket.tier)
         for _, reward in ipairs(bucket.rewards) do notes.get('rewards', reward.id) end
     end
@@ -275,7 +271,7 @@ end
 function p.odds(frame)
     local notes = T.notes('Data:Arcade Notes')
     local rows = {}
-    for _, one in ipairs(data.odds) do
+    for _, one in ipairs(T.rows('Arcade', 'odds')) do
         local picture = '[[File:Arcade Reward ' .. one.picture .. '.png]]'
         local name
         if one.items then
@@ -297,8 +293,8 @@ end
 function p.costs(frame)
     local T = require('Module:GameTable')
     local groups, order = {}, {}
-    for at, one in ipairs(data.bonuses) do
-        local reduced = data.reducedCosts[at]
+    for at, one in ipairs(T.rows('Arcade', 'bonuses')) do
+        local reduced = T.values('Arcade', 'values').reducedCosts[at]
         local key = string.format('%d|%d', one.costToMax, reduced or 0)
         if not groups[key] then
             groups[key] = { full = one.costToMax, reduced = reduced, names = {} }

@@ -1,10 +1,12 @@
 -- Draws the star signs from the data IdleonWikiBot publishes.
 --
--- The data lives at Module:StarSigns/data.json and is written by the bot from
--- the game's own lists. Do not edit that page: the next run replaces it. This
--- module is safe to edit -- it is presentation. The wiki's own facts live on
--- Data:Star Signs Notes (see Template:TableNote); a sign's place on its chart
--- (the # column) and the notes are among them.
+-- The data lives in the tables of Module:StarSigns/data.json, which IdleonWikiBot
+-- writes from the game's own files: the rows, read with T.rows and T.values. Do
+-- not edit that page: the next run replaces it. This module is the wiki's, and
+-- IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how to change it;
+-- Module:GameTable/doc lists the helpers.
+-- The wiki's own facts live on Data:Star Signs Notes (see Template:TableNote); a
+-- sign's place on its chart (the # column) and the notes are among them.
 --
 -- p.signs   one chart's signs (chart=Chronus, Hydron or Seraph) as
 --           {{Starsigns/row}} calls, in the game's order; raw=1 returns the calls
@@ -13,10 +15,9 @@
 --           each sign's icon at its place and its number from the notes under it.
 -- p.constellations every constellation: map, requirement, points, the editors' notes
 
-local data = mw.loadJsonData('Module:StarSigns/data.json')
 local T = require('Module:GameTable')
 
-local p = {}
+local p = T.subject('StarSigns', {})
 
 -- Each chart's signs, as the game's positions: the charts hold 34, 30 and 30.
 local CHARTS = { Chronus = { 0, 33 }, Hydron = { 34, 63 }, Seraph = { 64, 93 } }
@@ -29,7 +30,7 @@ function p.signs(frame)
     end
     local notes = T.notes('Data:Star Signs Notes')
     local out = {}
-    for _, one in ipairs(data.signs) do
+    for _, one in ipairs(T.rows('StarSigns', 'signs')) do
         if one.index >= range[1] and one.index <= range[2] then
             local note = notes.get('signs', one.name) or {}
             local function given(position, value)
@@ -42,7 +43,7 @@ function p.signs(frame)
     end
     -- The three charts read one notes table: a note on another chart's sign is
     -- not a stray here.
-    for _, one in ipairs(data.signs) do notes.get('signs', one.name) end
+    for _, one in ipairs(T.rows('StarSigns', 'signs')) do notes.get('signs', one.name) end
     for _, line in ipairs(notes.problems('signs')) do out[#out + 1] = line end
     local text = table.concat(out, '\n')
     if frame.args.raw == '1' then return text end
@@ -54,7 +55,7 @@ end
 --- number on the chart (the # column of Data:Star Signs Notes) under it.
 function p.chart(frame)
     local chart
-    for _, one in ipairs(data.charts) do
+    for _, one in ipairs(T.rows('StarSigns', 'charts')) do
         if one.chart == frame.args.chart then chart = one end
     end
     if not chart then
@@ -67,7 +68,7 @@ function p.chart(frame)
     root:tag('span')
         :css({ position = 'absolute', left = '0px', top = '0px', ['z-index'] = 0 })
         :wikitext('[[File:' .. chart.file .. '|' .. chart.width .. 'x' .. chart.height .. 'px|link=]]')
-    for _, one in ipairs(data.signs) do
+    for _, one in ipairs(T.rows('StarSigns', 'signs')) do
         if one.row and one.row >= chart.first and one.row <= chart.last then
             local icon = one.row == chart.cosmos and chart.cosmosIcon or chart.icon
             local size = one.row == chart.cosmos and { chart.cosmosWidth, chart.cosmosHeight }
@@ -113,7 +114,7 @@ end
 -- points of them all.
 function p.constellations(frame)
     local rows, total = {}, 0
-    for _, one in ipairs(data.constellations) do
+    for _, one in ipairs(T.rows('StarSigns', 'constellations')) do
         local named = constellation(one.name)
         local requirement = mw.text.trim((one.requirement:gsub('%s*@%s*Progress:.*$', '')))
         rows[#rows + 1] = { key = one.name, cells = {

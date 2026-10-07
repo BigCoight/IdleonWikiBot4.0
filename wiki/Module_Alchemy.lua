@@ -1,9 +1,11 @@
 -- Draws the cauldrons' bubbles from the data IdleonWikiBot publishes.
 --
--- The data lives at Module:Alchemy/data.json and is written by the bot from the
--- game's own lists. Do not edit that page: the next run replaces it. This
--- module is safe to edit -- it is presentation. The wiki's own facts live on
--- Data:Alchemy Notes (see Template:TableNote).
+-- The data lives in the tables of Module:Alchemy/data.json, which IdleonWikiBot
+-- writes from the game's own files: the rows, read with T.rows and T.values. Do
+-- not edit that page: the next run replaces it. This module is the wiki's, and
+-- IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how to change it;
+-- Module:GameTable/doc lists the helpers.
+-- The wiki's own facts live on Data:Alchemy Notes (see Template:TableNote).
 --
 -- p.bubbles     one cauldron's bubbles (cauldron=Power Cauldron ... Kazam Cauldron)
 --               as {{Bubble}} cards, which calculate a bubble's bonus and cost;
@@ -23,11 +25,10 @@
 -- p.sigils      the sigils: charge needed and bonus at each level
 -- p.gift        the Level Up Gift's drops
 
-local data = mw.loadJsonData('Module:Alchemy/data.json')
 local T = require('Module:GameTable')
 local PerLevel = require('Module:PerLevel')
 
-local p = {}
+local p = T.subject('Alchemy', {})
 local notes
 
 local function reader()
@@ -92,7 +93,7 @@ end
 
 function p.charge(frame)
     local rows = {}
-    for at, need in ipairs(data.charge) do
+    for at, need in ipairs(T.values('Alchemy', 'values').charge) do
         rows[#rows + 1] = { key = tostring(at - 1), cells = { unlocked = tostring(at - 1), need = T.amount(need) } }
     end
     return T.draw(frame, { name = 'charge', class = 'wikitable mw-collapsible', caption = frame.args.caption,
@@ -112,7 +113,7 @@ local SHOP_FILES = { 'Mediocre Obols', 'Weak Upg Stone', 'Distilled Water (shop)
 function p.shop(frame)
     local which = tonumber(frame.args.shop) or 1
     local rows = {}
-    for _, one in ipairs(data.shop) do
+    for _, one in ipairs(T.rows('Alchemy', 'shop')) do
         if math.floor(one.index / PER_SHOP) + 1 == which then
             local costs = {}
             for _, cost in ipairs(one.costs) do costs[#costs + 1] = liquid(cost.base, cost.liquid) end
@@ -133,7 +134,7 @@ end
 -- A purchase by its name, as the game writes it or as the table shows it.
 local function purchase(name)
     local wanted = mw.ustring.lower(mw.text.trim(name or ''))
-    for _, one in ipairs(data.shop) do
+    for _, one in ipairs(T.rows('Alchemy', 'shop')) do
         if mw.ustring.lower(one.name) == wanted then return one end
     end
     return nil
@@ -215,7 +216,7 @@ end
 
 function p.vials(frame)
     local rows = {}
-    for _, one in ipairs(data.vials) do
+    for _, one in ipairs(T.rows('Alchemy', 'vials')) do
         local name = T.name(one.name)
         local text = T.text(one.text, { ['{'] = growth(one.func, one.x1, one.x2) })
         -- The editors' note on a vial follows the game's text.
@@ -235,7 +236,7 @@ end
 
 function p.vialLevels(frame)
     local rows = {}
-    for _, one in ipairs(data.vialLevels) do
+    for _, one in ipairs(T.rows('Alchemy', 'vialLevels')) do
         local key = tostring(one.level)
         local first = one.level == 1
         rows[#rows + 1] = { key = key, cells = {
@@ -262,7 +263,7 @@ local SIGIL_LEVELS = { 'Unlock', 'Boost', 'Ionized', 'Ethereal', 'Eclectic' }
 
 function p.sigils(frame)
     local rows = {}
-    for _, one in ipairs(data.sigils) do
+    for _, one in ipairs(T.rows('Alchemy', 'sigils')) do
         local name = T.name(one.name)
         local costs, bonuses = {}, {}
         for at, cost in ipairs(one.costs) do
@@ -336,9 +337,9 @@ function p.gift(frame)
             floor = upper
         end
     end
-    add(data.gift.bands, 0, 1, '')
-    rows[#rows + 1] = { key = data.gift.also.id, cells = { type = '', name = '{{ItemDisplay|' .. data.gift.also.name .. '}}',
-        chance = 'Every gift', condition = 'While ' .. data.gift.quest .. ' is unfinished' } }
+    add(T.values('Alchemy', 'values').gift.bands, 0, 1, '')
+    rows[#rows + 1] = { key = T.values('Alchemy', 'values').gift.also.id, cells = { type = '', name = '{{ItemDisplay|' .. T.values('Alchemy', 'values').gift.also.name .. '}}',
+        chance = 'Every gift', condition = 'While ' .. T.values('Alchemy', 'values').gift.quest .. ' is unfinished' } }
     return T.draw(frame, { name = 'gift', notes = reader(),
         class = 'wikitable sortable mw-collapsible', caption = frame.args.caption,
         columns = { { id = 'type', head = 'Type' }, { id = 'name', head = 'Name' }, { id = 'chance', head = 'Chance' },
@@ -365,7 +366,7 @@ end
 local function cards(wanted)
     local notes = reader()
     local out = {}
-    for _, one in ipairs(data.cauldrons[wanted] or {}) do
+    for _, one in ipairs(T.values('Alchemy', 'values').cauldrons[wanted] or {}) do
         -- The card fills { with its bonus; the game writes some values as } or $.
         local bonus = dollarSettled(one)
         if one.dollarReadsSave then

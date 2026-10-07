@@ -4,7 +4,10 @@
 -- {{TableNotes|Skill Mastery|Sailing|...}} passes one name per notes page: the
 -- page's title without "Data:" and " Notes". {{TableNotes|note=NPCNote}} names a
 -- template the page itself carries its notes in; `what` says what that
--- template adds (note by default, or source).
+-- template adds (note by default, or source). A table drawn by
+-- {{#invoke:<Subject>|<table>}} (or {{#invoke:GameTable|table|<Subject>|<table>}})
+-- declares its notes page in its data page, and the notice names it without
+-- being told; a bare {{TableNotes}} names those alone.
 --
 -- A page can make several calls: the article's own, and one inside an infobox
 -- template. The first call draws a single notice naming every notes page and
@@ -85,6 +88,41 @@ local function expected(frame)
             out[#out + 1] = { kind = 'note', name = one.note, what = one.what }
         end
     end
+    for _, one in ipairs(p.declared(text)) do out[#out + 1] = one end
+    return out
+end
+
+--- The notes pages of the declared tables a page's text draws
+--- ({{#invoke:<Subject>|<table>}} or {{#invoke:GameTable|table|<Subject>|<table>}}),
+--- in the page's order, read from each subject's
+--- data page, where they exist: a declared table names its notes page whether
+--- or not an editor has made it.
+function p.declared(text)
+    local out, seen = {}, {}
+    text = tostring(text or '')
+    -- A table is called through the generic table, or on its subject's own
+    -- module ({{#invoke:Breeding|mobs}}); either names its subject and table.
+    local calls = {}
+    for at, subject, name in text:gmatch('(){{%s*#invoke:%s*([^|}]-)%s*|%s*([^|}]-)%s*[|}]') do
+        if subject == 'GameTable' and name == 'table' then
+            subject, name = text:match('^{{%s*#invoke:%s*GameTable%s*|%s*table%s*|%s*([^|}]-)%s*|%s*([^|}]-)%s*[|}]', at)
+        end
+        if subject then calls[#calls + 1] = { subject, name } end
+    end
+    for _, call in ipairs(calls) do
+        local subject, name = call[1], call[2]
+        local ok, data = pcall(mw.loadJsonData, 'Module:' .. subject .. '/data.json')
+        local declared = ok and data._tables and data._tables[name]
+        local page = declared and declared.notes and declared.notes.page
+        if page and not seen[page] then
+            seen[page] = true
+            local title = mw.title.new(page)
+            if title and title.exists then
+                out[#out + 1] = { kind = 'page', title = page,
+                    name = (page:gsub('^Data:', ''):gsub(' [Nn]otes$', '')) }
+            end
+        end
+    end
     return out
 end
 
@@ -96,7 +134,7 @@ local function sentence(frame, list)
     local pages, notes = {}, {}
     for _, one in ipairs(list) do
         if one.kind == 'page' then
-            pages[#pages + 1] = '[[Data:' .. one.name .. ' Notes]]'
+            pages[#pages + 1] = '[[' .. (one.title or ('Data:' .. one.name .. ' Notes')) .. ']]'
         else
             notes[#notes + 1] = 'a ' .. one.what .. ' with ' .. frame:preprocess('{{tl|' .. one.name .. '}}') ..
                 ' on this page'
@@ -117,6 +155,12 @@ end
 
 function p.notice(frame)
     local own = entries(frame:getParent().args)
+    -- A bare {{TableNotes}} names the notes pages of the declared tables the
+    -- page draws.
+    if #own == 0 then
+        local ok, text = pcall(function() return mw.title.getCurrentTitle():getContent() end)
+        own = ok and p.declared(text) or {}
+    end
     if #own == 0 then
         return '<span class="error">TableNotes needs the name of a notes page or a note template</span>'
     end

@@ -13,10 +13,12 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.breeding_tables import mobs, upgrades
-from idleonwikibot.core.wiki.subjects.dungeons import dungeons_data
-from idleonwikibot.core.wiki.subjects.gaming import palette, superbit_text, superbits
+from idleonwikibot.core.wiki.subject import expanded
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects.breeding import Breeding
+from idleonwikibot.subjects.breeding_tables import mobs, upgrades
+from idleonwikibot.subjects.dungeons import Dungeons
+from idleonwikibot.subjects.gaming import palette, superbit_text, superbits
 
 
 @pytest.fixture(scope="module")
@@ -51,6 +53,22 @@ def test_an_upgrades_formula_fills_its_text(source: Source) -> None:
     assert egg["achievement"]["atMax"] == pytest.approx(3.85)
 
 
+def test_the_mobs_carry_their_world_and_the_upgrades_leave_slot_zero_out(source: Source) -> None:
+    tables = json.loads(Breeding(source, "1.22").page().text)["_tables"]
+    # Module:Breeding draws a tab per world; the data holds no layout.
+    assert "tabs" not in tables["mobs"] and "columns" not in tables["mobs"]
+    squirrel = expanded(tables["mobs"])[1]
+    assert (squirrel["world"], squirrel["normal_file"]) == (1, "Squirrel Walking.gif")
+    # The shiny bonus split as the page splits it: the amount, then what.
+    assert (squirrel["shiny_amount"], squirrel["shiny_what"], squirrel["from"]) == (
+        "+{", "Infinite Star Signs", "Green Mushroom")
+    rows = expanded(tables["upgrades"])
+    assert rows[0]["name"] == "Gene Splicing"
+    assert (rows[0]["picture"], rows[0]["meal_unit"]) == ("Genetic Splicing Icon.png", "x Turkey of Thank")
+    egg = next(one for one in rows if one["name"] == "Rarity of the Egg")
+    assert egg["achievement_after"] == "x with the Gilded Shells achievement: Max "
+
+
 def test_superbits_sit_in_pages_of_24_rows_of_6(source: Source) -> None:
     found = superbits(source)
     # 72 rows, the last three placeholders priced 2e150: 24, 24 and 21 drawn.
@@ -79,18 +97,23 @@ def test_palette_rows_alternate_seven_and_eight(source: Source) -> None:
 
 
 def test_dungeon_ranks_run_to_the_last_icon(source: Source) -> None:
-    ranks = json.loads(dungeons_data(source, "1.22").text)["ranks"]
-    assert (len(ranks), ranks[0], ranks[-1]) == (90, {"rank": 1, "icon": "Dung_Rank1"},
-                                                 {"rank": 90, "icon": "Dung_Rank90"})
+    rows = expanded(json.loads(Dungeons(source, "1.22").page().text)["_tables"]["ranks"])
+    icons = [one["icon"] for row in rows for one in row["icons"]]
+    # Ten to a row from rank 0, which has none; ranks 72 to 79 share rank 71's picture.
+    assert (icons[0], icons[1], icons[90], icons[75]) == (None, "Dung Rank1", "Dung Rank90", "Dung Rank71")
+    assert [one["tens"] for one in rows] == [str(tens) for tens in range(0, 91, 10)]
 
 
 def test_dungeon_passives_reach_their_most_level(source: Source) -> None:
     # The game buys a Dungeon passive level under 100 and a Flurbo one under 50
     # (`dungeon_passive_caps`); at the most level the values are the screen's.
-    found = {one["source"]: one for one in json.loads(dungeons_data(source, "1.22").text)["passives"]}
-    dungeon, flurbo = found["Dungeon"], found["Flurbo"]
-    assert (dungeon["maxLevel"], flurbo["maxLevel"]) == (100, 50)
-    assert dungeon["passives"][3] == {"name": "Total Dmg", "unit": "%",
-                                      "curve": {"kind": "decay", "x1": 250, "x2": 100}, "most": 125}
-    assert [one["most"] for one in dungeon["passives"]] == [100, 100, 50, 125, 25, 35, 25, 75]
-    assert flurbo["passives"][0]["most"] == 19.2
+    rows = expanded(json.loads(Dungeons(source, "1.22").page().text)["_tables"]["passives"])
+    dungeon = [one for one in rows if one["source"] == "Dungeon"]
+    flurbo = [one for one in rows if one["source"] == "Flurbo"]
+    assert (dungeon[0]["max_level"], flurbo[0]["max_level"]) == (100, 50)
+    assert (dungeon[0]["most_head"], flurbo[0]["most_head"]) == ("At Level 100", "At Level 50")
+    total = dungeon[3]
+    assert (total["name"], total["unit"], total["curve"], total["most"]) == (
+        "Total Dmg", "%", {"kind": "decay", "x1": 250, "x2": 100}, 125)
+    assert [one["most"] for one in dungeon] == [100, 100, 50, 125, 25, 35, 25, 75]
+    assert flurbo[0]["most"] == 19.2

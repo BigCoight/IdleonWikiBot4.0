@@ -6,17 +6,16 @@ written out by hand for a few crops, not computed by the code under test.
 
 from __future__ import annotations
 
-import json
 from collections.abc import Callable
 
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.farming import farming_data
 from idleonwikibot.models.world6.farming_crop import FarmingCrop
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world6.farming_crop_repo import FarmingCropRepo
 from idleonwikibot.repos.world6.farming_event_sticker_repo import FarmingEventStickerRepo
+from idleonwikibot.subjects.farming import _payload
 
 
 @pytest.fixture(scope="module")
@@ -69,7 +68,7 @@ def test_the_depot_shows_two_event_stickers(v122: Version) -> None:
 
 
 def test_the_data_page_carries_crops_and_event_stickers(v122: Version) -> None:
-    page = json.loads(farming_data(Source.for_version(v122), "1.22").text)
+    page = _payload(Source.for_version(v122), "1.22")
     assert len(page["crops"]) == 330
     assert [one["name"] for one in page["eventStickers"]] == ["Rift Guy Sticker", "Doggie Sticker"]
     assert page["stickers"][0]["image"] == "Mega Mongo Sticker.png"

@@ -5,7 +5,7 @@
 | content = A bot called IdleonWikiBot writes many tables on this wiki from the game's own files. This page tells you which pages are the bot's and which are yours. It also explains why an edit may not show at once and what to do when a value is wrong.
 }}
 
-'''Pages:''' [[Help:Bot Data/Notes|Adding a note]], [[Help:Bot Data/Sources|Correcting an item's source]], [[Help:Bot Data/Tables|Placing a table, and numbers]]
+'''Pages:''' [[Help:Bot Data/Notes|Adding a note]], [[Help:Bot Data/Sources|Correcting an item's source]], [[Help:Bot Data/Tables|Placing a table, and numbers]], [[Help:Bot Data/Modules|Changing how a table looks]]
 
 == What to do ==
 {| class="wikitable"
@@ -17,7 +17,7 @@
 |-
 | Put a generated table on a page || Write one call of its template. See [[Help:Bot Data/Tables]].
 |-
-| Change how a generated table looks || Edit the table's template or module. See the table below.
+| Change how a generated table looks || Edit the table's template or module. See [[Help:Bot Data/Modules]] and the table below.
 |-
 | Fix a number or a name that does not match the game || See [[#A value looks wrong|A value looks wrong]].
 |}
@@ -34,7 +34,7 @@ After each game update the bot rewrites its own pages from the game's files. If 
 |-
 | <code>Template:XStore</code>, for example [[Template:CompanionStore]] || Created by the bot. || '''Do not call it by hand.''' A row saved from anywhere else is a copy that the queries cannot tell from a real row.
 |-
-| <code>Template:XTable</code> and <code>Module:X</code>, for example [[Template:CompanionTable]] || Created by the bot, then shared with editors. || '''These are yours to change.''' They control how a table looks. A change applies to every page that uses the template, so use ''Show preview'' first.
+| <code>Template:XTable</code> and <code>Module:X</code>, for example [[Template:CompanionTable]] and [[Module:Breeding]] || Created by the bot, then shared with editors. || '''These are yours to change.''' They control how a table looks. A change applies to every page that uses the template, so use ''Show preview'' first. See [[Help:Bot Data/Modules]].
 |-
 | <code>Data:X Notes</code> and the note templates, for example [[Data:Bubba Notes]] and [[Template:TableNote]] || Editors. || '''These are yours.''' Notes go here. See [[Help:Bot Data/Notes]].
 |-

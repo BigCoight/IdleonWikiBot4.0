@@ -1,28 +1,34 @@
--- Draws the Bonus Ballot's bonuses from the data IdleonWikiBot publishes.
+-- Module:BonusBallot: lays out the tables of Module:BonusBallot/data.json.
 --
--- The data lives at Module:BonusBallot/data.json and is written by the bot from
--- the game's own lists. Do not edit that page: the next run replaces it. This
--- module is safe to edit -- it is presentation. The wiki's own facts live on
--- Data:Bonus Ballot Notes (see Template:TableNote).
+-- IdleonWikiBot writes the data page from the game's own files: the rows, and
+-- nothing about how they look. This module is the wiki's: it says how each
+-- table looks, and IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how
+-- to change a table, with worked examples; Module:GameTable/doc lists every
+-- option.
 --
--- p.bonuses   every bonus the ballot offers: picture, bonus at its base value, type
+-- An article draws a table with {{#invoke:BonusBallot|<table>}}. The tables: bonuses.
 
-local data = mw.loadJsonData('Module:BonusBallot/data.json')
 local T = require('Module:GameTable')
 
-local p = {}
+local layout = {}
 
-function p.bonuses(frame)
-    local rows = {}
-    for _, one in ipairs(data.bonuses) do
-        local number = string.format('%.0f', one.index)
-        rows[#rows + 1] = { key = number, cells = {
-            image = '[[File:Vote Bonus ' .. number .. '.png|link=]]', buff = T.text(one.text, T.base(one.value)), type = '',
-        } }
-    end
-    return T.draw(frame, { name = 'bonuses', notes = T.notes('Data:Bonus Ballot Notes'),
-        columns = { { id = 'image', head = 'Image' }, { id = 'buff', head = 'Buff' }, { id = 'type', head = 'Type' } },
-        rows = rows })
-end
+layout.bonuses = {
+    caption = 'Bonuses',
+    columns = {
+        { kind = 'picture', head = 'Image', id = 'image', field = 'image_file' },
+        {
+            kind = 'text',
+            head = 'Buff',
+            id = 'buff',
+            field = 'description',
+            fill = {
+                ['{'] = { kind = 'number', field = 'bonus', format = '%.10g' },
+                ['}'] = { kind = 'number', field = 'bonus', format = '%.10g', scale = 0.01, offset = 1 },
+                ['#'] = '',
+            },
+        },
+        { kind = 'note', head = 'Type', id = 'type' },
+    },
+}
 
-return p
+return T.subject('BonusBallot', layout)

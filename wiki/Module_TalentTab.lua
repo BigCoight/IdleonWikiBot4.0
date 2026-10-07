@@ -1,3 +1,9 @@
+-- The data lives in the tables of Module:TalentTab/data.json, which IdleonWikiBot
+-- writes from the game's own files: the rows, read with T.rows and T.values. Do
+-- not edit that page: the next run replaces it. This module is the wiki's, and
+-- IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how to change it;
+-- Module:GameTable/doc lists the helpers.
+--
 -- Stores the TalentTabs Cargo table from Module:TalentTab/data.json.
 --
 -- The data page is written by IdleonWikiBot from the game's files and must not
@@ -10,8 +16,8 @@
 -- The talents themselves are Module:Talent and Data:Talents. A talent appears
 -- on up to four tabs, which is why the two are separate.
 
-local data = mw.loadJsonData('Module:TalentTab/data.json')
-local p = {}
+local T = require('Module:GameTable')
+local p = T.subject('TalentTab', {})
 
 local function value(one)
     if one == nil then return '' end
@@ -22,7 +28,7 @@ end
 
 function p.store(frame)
     local out = {}
-    for _, s in ipairs(data.tabs) do
+    for _, s in ipairs(T.rows('TalentTab', 'tabs')) do
         out[#out + 1] = table.concat({
             '{{TalentTabStore',
             '|tab=', value(s.tab),
@@ -39,7 +45,7 @@ function p.store(frame)
 end
 
 function p.slots()
-    return #data.tabs
+    return #T.rows('TalentTab', 'tabs')
 end
 
 return p

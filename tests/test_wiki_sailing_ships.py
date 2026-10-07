@@ -11,10 +11,11 @@ import pytest
 
 from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.wiki import data_pages
-from idleonwikibot.core.wiki.subjects import sailing
 from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
 from idleonwikibot.repos.world5.sailing_captain_bonus_repo import SailingCaptainBonusRepo
 from idleonwikibot.repos.world5.sailing_island_repo import SailingIslandRepo
+from idleonwikibot.subjects import sailing
+from idleonwikibot.subjects.sailing import SailingShips
 
 #: The treasure each ship slot pays in, as the article's table headers show them.
 LOOT_TYPES = [0, 0, 0, 0, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 30]
@@ -56,9 +57,7 @@ def _artifact(name: str, qty: int = 1) -> tuple[str, SimpleNamespace]:
 
 
 def _table(kind: str) -> dict[str, object]:
-    page = sailing.sailing_ships_data(EMPTY, "1.22")
-    table: dict[str, object] = json.loads(page.text)[kind]
-    return table
+    return sailing.upgrade_table(sailing.LOOT if kind == "loot" else sailing.SPEED)
 
 
 def _cost(kind: str, upgrade: int, ship: int) -> int:
@@ -100,10 +99,25 @@ def test_values_follow_the_base_of_boat_value_and_boat_speed() -> None:
 
 
 def test_the_page_is_json_data_the_bot_may_send() -> None:
-    page = sailing.sailing_ships_data(EMPTY, "1.22")
+    page = SailingShips(EMPTY, "1.22").page()
     assert data_pages.only_data([page]) == [page]
     assert page.title == "Module:SailingShips/data.json"
     assert json.loads(page.text)["_generated"]["from"] == "1.22"
+
+
+def test_an_articles_upgrade_table_call_draws_that_kinds_table() -> None:
+    ships = SailingShips(EMPTY, "1.22")
+    assert ships.call_for("table", "|upgrade=loot|caption=Loot") == ("loot", "|caption=Loot")
+    assert ships.call_for("captains", "") == ("captains", "")
+    # Upgrade 0 is drawn without costs, one empty cell a ship.
+    first = json.loads(ships.page().text)["_tables"]["speed"]["rows"][0]
+    assert (first["upgrade_shown"], first["value"], first["costs"][0]) == ("0", 10, {"cost": None})
+
+
+def test_an_artifacts_text_is_drawn_as_the_game_draws_it() -> None:
+    # The amount the brace stands for; a save's value as X; a line break at @; no running total.
+    assert sailing.game_text("+{% Coins @ Total Bonus: +}% coins", 2) == "+2% Coins"
+    assert sailing.game_text("}x Loot@also $") == "Xx Loot<br>also X"
 
 
 def test_an_island_takes_the_next_artifacts_and_the_edge_holds_four() -> None:

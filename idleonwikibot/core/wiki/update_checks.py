@@ -1,4 +1,9 @@
-"""After a data page is sent: who reads it, and whether those pages still render.
+"""Before and after a data page is sent: who reads it, and whether those pages still render.
+
+**A page is checked before it is sent.** Each reader is rendered with the new
+data in place of the live page (TemplateSandbox), and a problem it would show
+that it does not show now stops the run before anything is written: a subject
+module reading a field the new data no longer publishes says so in red.
 
 **Readers are followed, not listed.** A data page is loaded by a module; a
 template calls the module; an article calls the template. Another path goes
@@ -13,6 +18,7 @@ import re
 from collections.abc import Callable, Collection, Iterable
 
 from idleonwikibot.core.wiki.client import Wiki
+from idleonwikibot.core.wiki.data_page import DataPage
 
 #: The namespaces a reader can pass through on its way to an article. Everything
 #: else (Help, User, Talk) is a page about the data, not a use of it.
@@ -97,6 +103,24 @@ def chosen(articles: Iterable[str], system: Collection[str], everything: bool) -
     rest = [one for one in pages if one not in system_set]
     step = max(1, len(rest) // SAMPLE)
     return [one for one in pages if one in system_set] + rest[::step][:SAMPLE]
+
+
+def would_break(
+    wiki: Wiki, page: DataPage, titles: Iterable[str], note: Callable[[str], None] = lambda _: None
+) -> dict[str, list[str]]:
+    """The problems each page would show with ``page``'s new text that it does not show now, by title."""
+    found: dict[str, list[str]] = {}
+    for title in titles:
+        note(title)
+        text = wiki.read(title)
+        if text is None:
+            continue
+        now = problems(wiki.rendered(title))
+        then = problems(wiki.rendered_with(title, text, page.title, page.text, page.content_model))
+        new = [one for one in then if one not in now]
+        if new:
+            found[title] = new
+    return found
 
 
 def scan(

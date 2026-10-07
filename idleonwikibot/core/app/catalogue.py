@@ -32,7 +32,7 @@ from idleonwikibot.repos.published import published
 from idleonwikibot.repos.registry import all_repositories
 
 #: Where the wiki's Python lives; a file here that names a repository reads it.
-WIKI_SOURCES = ("core/wiki", "core/tools")
+WIKI_SOURCES = ("subjects", "core/wiki", "core/tools")
 
 _WORD = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 _CAMEL = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+")

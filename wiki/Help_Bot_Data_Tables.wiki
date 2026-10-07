@@ -5,7 +5,7 @@
 | content = A generated table is drawn by a template. You place it by writing one call where the table should go. The rows come from the bot's data, so there is nothing in the article to edit.
 }}
 
-'''Pages:''' [[Help:Bot Data|Overview]], [[Help:Bot Data/Notes|Notes]], [[Help:Bot Data/Sources|Sources]], '''Tables and numbers'''
+'''Pages:''' [[Help:Bot Data|Overview]], [[Help:Bot Data/Notes|Notes]], [[Help:Bot Data/Sources|Sources]], '''Tables and numbers''', [[Help:Bot Data/Modules|Modules]]
 
 == Placing a table ==
 # Write the call on its own line where the table should go.

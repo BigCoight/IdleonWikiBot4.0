@@ -1,3 +1,9 @@
+-- The data lives in the tables of Module:Talent/data.json, which IdleonWikiBot
+-- writes from the game's own files: the rows, read with T.rows and T.values. Do
+-- not edit that page: the next run replaces it. This module is the wiki's, and
+-- IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how to change it;
+-- Module:GameTable/doc lists the helpers.
+--
 -- Stores the Talents Cargo table from Module:Talent/data.json.
 --
 -- The data page is written by IdleonWikiBot from the game's files and must not
@@ -10,8 +16,8 @@
 --
 -- Tab membership is Module:TalentTab and Data:Talent tabs.
 
-local data = mw.loadJsonData('Module:Talent/data.json')
-local p = {}
+local T = require('Module:GameTable')
+local p = T.subject('Talent', {})
 
 local function value(one)
     if one == nil then return '' end
@@ -31,7 +37,7 @@ end
 
 function p.store(frame)
     local out = {}
-    for _, t in ipairs(data.talents) do
+    for _, t in ipairs(T.rows('Talent', 'talents')) do
         out[#out + 1] = table.concat({
             '{{TalentStore',
             '|id=', value(t.id),
@@ -95,15 +101,16 @@ function p.note(frame)
 end
 
 function p.talents()
-    return #data.talents
+    return #T.rows('Talent', 'talents')
 end
 
 -- A tab ------------------------------------------------------------------
 
--- The modules p.tab draws with. Named here so a sandbox copy can draw with the
--- sandbox copies of them.
+-- What p.tab draws with: the subject whose `tabs` table places each talent, and
+-- the modules. Named here so a sandbox copy can draw with the sandbox copies of
+-- them.
 local MODULES = {
-    tabs = 'Module:TalentTab/data.json',
+    tabs = 'TalentTab',
     table = 'Module:GameTable',
     perLevel = 'Module:PerLevel',
     autolink = 'Module:Autolink',
@@ -156,10 +163,10 @@ end
 -- the game has named. The tab is matched by its name, ignoring case.
 local function tabSlots(class, from, to)
     local byId = {}
-    for _, one in ipairs(data.talents) do byId[one.id] = one end
+    for _, one in ipairs(T.rows('Talent', 'talents')) do byId[one.id] = one end
     local wanted = mw.ustring.upper(class)
     local out = {}
-    for _, slot in ipairs(mw.loadJsonData(MODULES.tabs).tabs) do
+    for _, slot in ipairs(T.rows(MODULES.tabs, 'tabs')) do
         local one = byId[slot.talentId]
         if (mw.ustring.upper(slot.tab) == wanted or mw.ustring.upper(slot.tabName) == wanted) and
             slot.position >= from and slot.position <= to and one and one.name ~= '' then
@@ -176,7 +183,7 @@ end
 local function held(class, talents)
     local wanted = mw.ustring.upper(class)
     local special, names = false, {}
-    for _, slot in ipairs(mw.loadJsonData(MODULES.tabs).tabs) do
+    for _, slot in ipairs(T.rows(MODULES.tabs, 'tabs')) do
         if slot.special then
             names[slot.tabName] = true
             if mw.ustring.upper(slot.tab) == wanted or mw.ustring.upper(slot.tabName) == wanted then special = true end

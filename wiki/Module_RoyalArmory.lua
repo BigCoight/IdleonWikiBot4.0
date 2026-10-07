@@ -1,8 +1,10 @@
 -- Reads the Royal Armory data IdleonWikiBot publishes and puts it into Cargo.
 --
--- The data lives at Module:RoyalArmory/data.json and is written by the bot from
--- the game's own files. Do not edit that page: the next run replaces it. This
--- module is safe to edit -- it is presentation and glue.
+-- The data lives in the tables of Module:RoyalArmory/data.json, which IdleonWikiBot
+-- writes from the game's own files: the rows, read with T.rows and T.values. Do
+-- not edit that page: the next run replaces it. This module is the wiki's, and
+-- IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how to change it;
+-- Module:GameTable/doc lists the helpers.
 --
 -- p.store  emits one RoyalArmoryStore per upgrade. Data:Royal Armory calls
 --          this, and that is what fills the RoyalArmory Cargo table.
@@ -11,8 +13,7 @@
 -- p.count  how many upgrades the data holds.
 
 local T = require('Module:GameTable')
-local data = mw.loadJsonData('Module:RoyalArmory/data.json')
-local p = {}
+local p = T.subject('RoyalArmory', {})
 
 -- What the wiki calls each royal resource, by the game's index. The game names
 -- none of them: its screens draw File:RGres<N>.png and an amount, ten to a world
@@ -30,7 +31,7 @@ function p.store(frame)
     -- `expandTemplate` passes each value as it is, and one call per row keeps
     -- the store out of the post-expand limit.
     local out = {}
-    for _, one in ipairs(data.upgrades) do
+    for _, one in ipairs(T.rows('RoyalArmory', 'upgrades')) do
         out[#out + 1] = frame:expandTemplate {
             title = 'RoyalArmoryStore',
             args = {
@@ -53,12 +54,8 @@ function p.store(frame)
     return table.concat(out, '\n')
 end
 
--- `#data.upgrades` is 0: mw.loadJsonData hands back a read-only proxy whose
--- length operator is not implemented. `ipairs` walks it.
 function p.count()
-    local found = 0
-    for _ in ipairs(data.upgrades) do found = found + 1 end
-    return found
+    return #T.rows('RoyalArmory', 'upgrades')
 end
 
 -- The game's description as a page shows it. `@` is the game's line break: a
@@ -164,7 +161,7 @@ end
 -- shelf is left out, as the game leaves it out.
 function p.table(frame)
     local rows = {}
-    for _, row in ipairs(data.upgrades) do
+    for _, row in ipairs(T.rows('RoyalArmory', 'upgrades')) do
         if row.shelf ~= nil then
             local shelf = tostring(row.shelf)
             -- The game writes 999999 for no highest level: such a box has no cap.

@@ -45,7 +45,8 @@ def filled_by_data_page() -> dict[str, set[str]]:
     by_store = tables_by_store()
     found: dict[str, set[str]] = {}
     for page in handover.read():
-        if not page.title.startswith("Module:"):
+        # A module's subpages -- its /doc, a JSON page -- are not the module.
+        if not page.title.startswith("Module:") or "/" in page.title:
             continue
         stores = set(CALLS.findall(page.text))
         if not stores:

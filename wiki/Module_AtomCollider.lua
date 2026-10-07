@@ -1,68 +1,54 @@
--- Draws the Atom Collider's atoms from the data IdleonWikiBot publishes.
+-- Module:AtomCollider: lays out the tables of Module:AtomCollider/data.json.
 --
--- The data lives at Module:AtomCollider/data.json and is written by the bot
--- from the game's own lists and rules. Do not edit that page: the next run
--- replaces it. This module is safe to edit -- it is presentation. The wiki's
--- own facts live on Data:Atom Collider Notes (see Template:TableNote).
+-- IdleonWikiBot writes the data page from the game's own files: the rows, and
+-- nothing about how they look. This module is the wiki's: it says how each
+-- table looks, and IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how
+-- to change a table, with worked examples; Module:GameTable/doc lists every
+-- option.
 --
--- p.atoms   every atom: picture, name, bonus per level and the atoms its levels
---           cost to the cap; the atoms open from the start, then a row naming
---           what opens the rest, in order
+-- An article draws a table with {{#invoke:AtomCollider|<table>}}. The tables: atoms.
 
-local data = mw.loadJsonData('Module:AtomCollider/data.json')
 local T = require('Module:GameTable')
 
-local p = {}
+local layout = {}
 
-local NOTES = 'Data:Atom Collider Notes'
+-- The headings of cost were computed from the data: read them from T.values.
+layout.atoms = {
+    caption = 'Atoms',
+    max_level = 'max_level',
+    classes = 'Building',
+    group = { field = 'opened', title = '{opens_heading}', heads = {}, style = 'text-align:center' },
+    columns = {
+        {
+            kind = 'picture',
+            head = 'Atom Image',
+            id = 'image',
+            field = 'image_file',
+            noted = { note = 'file' },
+        },
+        { kind = 'plain', head = 'Name', id = 'name', field = 'name' },
+        {
+            kind = 'text',
+            head = 'Effect',
+            id = 'effect',
+            field = 'text',
+            fill = {
+                ['{'] = { kind = 'perLevel', field = 'per_level' },
+                ['~'] = { kind = 'perLevel', field = 'one_per_level' },
+            },
+            under = { { kind = 'plain', noted = { note = 'after' } } },
+        },
+        {
+            kind = 'costs',
+            head = { value = 'cost_head' },
+            id = 'cost',
+            formula = { field = 'cost_formula' },
+            max = { field = 'max_level' },
+            unit = 'x Atoms',
+            note = 'Before reductions.',
+            today = { kind = 'amount', field = 'total_cost', before = '{{Icons|Atoms}} ' },
+        },
+    },
+}
 
--- Where each opening source's feature is explained.
-local LINKS = { Compass = 'Wind Walker#Compass' }
-
--- The game's text as the table shows it: { is the bonus per level and < the
--- atom's level (1 per level); a "Total bonus" sentence reports the player's
--- own total and is left out.
-local function text(one)
-    local said = one.text:gsub('%s*Total bonus:.*$', '')
-    said = said:gsub('<', '~')
-    return T.text(said, { ['{'] = T.perLevel(one.perLevel), ['~'] = T.perLevel(1) })
-end
-
-local function opens()
-    local named = {}
-    for _, one in ipairs(data.opens) do
-        local link = '[[' .. (LINKS[one.feature] and (LINKS[one.feature] .. '|' .. one.feature) or one.feature) .. ']]'
-        named[#named + 1] = one.name and (link .. ' (' .. one.name .. ')') or link
-    end
-    return "! colspan=\"4\" style=\"text-align:center\" | The atoms below open one at a time, in this order, one for each of: " ..
-        mw.text.listToText(named)
-end
-
-function p.atoms(frame)
-    local notes = T.notes(NOTES)
-    local rows = {}
-    for at, one in ipairs(data.atoms) do
-        if at == data.available + 1 then rows[#rows + 1] = { raw = opens() } end
-        local note = notes.get('atoms', one.name) or {}
-        -- A table under the text must start a line of its own.
-        local after = ''
-        if note.after and note.after ~= '' then
-            after = (note.after:sub(1, 1) == '{' and '\n' or '<br>') .. note.after
-        end
-        rows[#rows + 1] = { key = one.name, maxLevel = data.maxLevel, cells = {
-            image = '[[File:' .. (note.file or (one.name .. '.png')) .. '|link=]]',
-            name = one.name,
-            effect = text(one) .. after,
-            -- Typed a level, the atoms it costs: the bot's formula, before reductions.
-            cost = one.costFormula and T.costs({ formula = one.costFormula, max = data.maxLevel,
-                unit = 'x Atoms', note = 'Before reductions.',
-                today = '{{Icons|Atoms}} ' .. T.amount(one.totalCost) })
-                or '{{Icons|Atoms}} ' .. T.amount(one.totalCost),
-        } }
-    end
-    return T.draw(frame, { name = 'atoms', notes = notes, class = 'wikitable Building', rows = rows, columns = {
-        { id = 'image', head = 'Atom Image' }, { id = 'name', head = 'Name' }, { id = 'effect', head = 'Effect' },
-        { id = 'cost', head = "style='width: 230px;'|Atoms to Lvl " .. string.format('%d', data.maxLevel) } } })
-end
-
-return p
+return T.subject('AtomCollider', layout)

@@ -1,49 +1,47 @@
--- Draws The Gallery's tables from the data IdleonWikiBot publishes.
+-- Module:Gallery: lays out the tables of Module:Gallery/data.json.
 --
--- The data lives at Module:Gallery/data.json and is written by the bot from the
--- game's own rules. Do not edit that page: the next run replaces it. This module
--- is safe to edit -- it is presentation. A slot type's name is on
--- Data:Gallery Notes.
+-- IdleonWikiBot writes the data page from the game's own files: the rows, and
+-- nothing about how they look. This module is the wiki's: it says how each
+-- table looks, and IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how
+-- to change a table, with worked examples; Module:GameTable/doc lists every
+-- option.
 --
--- p.grades    each showcase slot grade and the trophy effect it gives
--- p.nametags  the bonus multiplier by nametags deposited
+-- An article draws a table with {{#invoke:Gallery|<table>}}. The tables: grades, nametags.
 
-local data = mw.loadJsonData('Module:Gallery/data.json')
 local T = require('Module:GameTable')
 
-local p = {}
+local layout = {}
 
-local notes
-local function reader()
-    notes = notes or T.notes('Data:Gallery Notes')
-    return notes
-end
+layout.grades = {
+    caption = 'Showcase Slot Tier',
+    form = 'table',
+    columns = {
+        { kind = 'note', head = 'Slot Type Name', id = 'type', empty = 'n/a' },
+        { kind = 'number', head = 'Slot Tier', id = 'tier', field = 'grade', before = 'Tier ', format = '%d' },
+        {
+            kind = 'number',
+            head = 'Trophy Effect',
+            id = 'effect',
+            field = 'multiplier',
+            format = '%g%%',
+            scale = 100,
+        },
+    },
+}
 
--- A multiplier as a percentage of the trophy's bonus.
-local function percent(value)
-    return string.format('%g%%', value * 100)
-end
+layout.nametags = {
+    caption = 'Nametags deposited',
+    columns = {
+        { kind = 'number', head = '# Deposited', id = 'deposited', field = 'deposited', format = '%d' },
+        {
+            kind = 'number',
+            head = 'Bonus Multi',
+            id = 'multi',
+            field = 'multiplier',
+            format = '%g%%',
+            scale = 100,
+        },
+    },
+}
 
-function p.grades(frame)
-    local rows = {}
-    for _, one in ipairs(data.grades) do
-        rows[#rows + 1] = { key = one.grade, cells = {
-            type = 'n/a', tier = 'Tier ' .. string.format('%d', one.grade), effect = percent(one.multiplier),
-        } }
-    end
-    return T.draw(frame, { name = 'grades', notes = reader(), form = 'table', caption = 'Showcase Slot Tier', rows = rows,
-        columns = { { id = 'type', head = 'Slot Type Name' }, { id = 'tier', head = 'Slot Tier' }, { id = 'effect', head = 'Trophy Effect' } } })
-end
-
-function p.nametags(frame)
-    local rows = {}
-    for _, one in ipairs(data.nametags) do
-        rows[#rows + 1] = { key = one.deposited, cells = {
-            deposited = string.format('%d', one.deposited), multi = percent(one.multiplier),
-        } }
-    end
-    return T.draw(frame, { name = 'nametags', notes = reader(), caption = 'Nametags deposited', rows = rows,
-        columns = { { id = 'deposited', head = '# Deposited' }, { id = 'multi', head = 'Bonus Multi' } } })
-end
-
-return p
+return T.subject('Gallery', layout)

@@ -17,7 +17,6 @@ import pytest
 
 from idleonwikibot.core.wiki import handover
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import royal_armory, shared, sushi_station
 from idleonwikibot.models.misc.tiered_upgrade import ArmoryUpgrade
 from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import (
     SHELF_ORDER,
@@ -26,6 +25,7 @@ from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import (
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world7.sushi_repo import SushiRepo
 from idleonwikibot.repos.world7.sushi_station_upgrade_repo import UPGRADE_ORDER
+from idleonwikibot.subjects import royal_armory, shared, sushi_station
 
 
 def _armory_row(name: str, cost_type: int, requires: int) -> list[str]:

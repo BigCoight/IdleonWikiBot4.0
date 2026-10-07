@@ -15,41 +15,9 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki import cost_formula
+from idleonwikibot.core.wiki.curves import whole
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import (
-    arcade,
-    atom_collider,
-    boss,
-    breeding_tables,
-    bubba,
-    clamworks,
-    classes,
-    cooking,
-    coral_reef,
-    dungeon_items,
-    farming,
-    gaming,
-    gemshop,
-    grimoire,
-    jelly_operator,
-    killroy,
-    minehead,
-    minigames,
-    orion,
-    poppy,
-    post_office,
-    royal_armory,
-    sneaking,
-    sushi_station,
-    tesseract,
-    tome,
-    upgrade_vault,
-    windwalker,
-    zenith_market,
-)
-from idleonwikibot.core.wiki.subjects.caverns import camp as caverns_camp
-from idleonwikibot.core.wiki.subjects.caverns import workshop as caverns_workshop
-from idleonwikibot.core.wiki.subjects.spelunking import shop as spelunking_shop
+from idleonwikibot.core.wiki.subject import expanded
 from idleonwikibot.facts.registry import fact_named
 from idleonwikibot.facts.rules import GameRule
 from idleonwikibot.facts.world7.jelly_rules import JELLY_RULES
@@ -98,6 +66,7 @@ from idleonwikibot.repos.world7.bubba_upgrade_repo import BubbaUpgradeRepo
 from idleonwikibot.repos.world7.clamworks_upgrade_repo import ClamworksUpgradeRepo
 from idleonwikibot.repos.world7.coral_reef_upgrade_repo import CoralReefUpgradeRepo
 from idleonwikibot.repos.world7.jelly_upgrade_repo import JellyUpgradeRepo
+from idleonwikibot.repos.world7.minehead_upgrade_repo import MineheadUpgradeRepo
 from idleonwikibot.repos.world7.orion_upgrade_repo import OrionUpgradeRepo
 from idleonwikibot.repos.world7.poppy_upgrade_repo import PoppyUpgradeRepo
 from idleonwikibot.repos.world7.spelunking.spelunking_upgrade_repo import (
@@ -105,6 +74,40 @@ from idleonwikibot.repos.world7.spelunking.spelunking_upgrade_repo import (
 )
 from idleonwikibot.repos.world7.sushi_station_upgrade_repo import SushiStationUpgradeRepo
 from idleonwikibot.repos.world7.zenith_market_upgrade_repo import ZenithMarketUpgradeRepo
+from idleonwikibot.subjects import (
+    arcade,
+    atom_collider,
+    boss,
+    breeding_tables,
+    bubba,
+    clamworks,
+    classes,
+    cooking,
+    coral_reef,
+    dungeon_items,
+    farming,
+    gaming,
+    gemshop,
+    grimoire,
+    jelly_operator,
+    killroy,
+    minehead,
+    minigames,
+    orion,
+    poppy,
+    post_office,
+    royal_armory,
+    sneaking,
+    sushi_station,
+    tesseract,
+    tome,
+    upgrade_vault,
+    windwalker,
+    zenith_market,
+)
+from idleonwikibot.subjects.caverns import camp as caverns_camp
+from idleonwikibot.subjects.caverns import workshop as caverns_workshop
+from idleonwikibot.subjects.spelunking import shop as spelunking_shop
 
 SUMMONING_FACT = "summoning_cost_rules"
 VAULT_RULE = "VaultUpgCost"
@@ -169,9 +172,9 @@ def test_every_arcade_cost_formula_is_the_games_rule(v122: Version) -> None:
 
 
 def test_the_showdown_formulas_give_the_listed_rows(v122: Version) -> None:
-    payload = json.loads(boss.boss_data(Source.for_version(v122), "1.22").text)
+    payload = boss._payload(Source.for_version(v122), "1.22")
     showdowns = payload["showdowns"]
-    rows = showdowns["rows"]
+    rows = expanded(showdowns)
     for row in (rows[0], rows[47], rows[95]):
         at = row["showdown"]
         assert cost_formula.at(showdowns["healthFormula"], at) == pytest.approx(row["health"], rel=1e-12)
@@ -633,7 +636,7 @@ def test_every_gem_shop_cost_formula_is_the_games_rule(v122: Version) -> None:
     rules = repo.rules(fact_named("gem_cost_rule"))
     if rules is None:
         pytest.skip("1.22's facts predate gem_cost_rule: extract --facts-only --version 1.22")
-    stepped = [one for one in repo.as_list if one.sold and gemshop.whole(one.cost_increment)]
+    stepped = [one for one in repo.as_list if one.sold and whole(one.cost_increment)]
     assert len(stepped) == 42
     for one in stepped:
         formula = gemshop.cost_formula(float(one.cost), float(one.cost_increment))
@@ -677,7 +680,10 @@ def test_every_coral_cost_formula_is_the_games_rule(v122: Version) -> None:
     rules = repo.rules(fact_named("coral_cost_rules"))
     if rules is None:
         pytest.skip("1.22's facts predate coral_cost_rules: extract --facts-only --version 1.22")
-    data = json.loads(coral_reef.coral_reef_data(Source.for_version(v122), "1.22").text)
+    # The corals are drawn by the module from `corals`; Coral Kid's rows are declared.
+    data = json.loads(coral_reef.CoralReef(Source.for_version(v122), "1.22").page().text)
+    data["kid"] = [{"index": one["number"] - 1, "costFormula": one["cost_formula"]}
+                   for one in expanded(data["_tables"]["kid"]) if one["cost_formula"]]
     assert data["corals"] and data["kid"]
     for one in data["corals"]:
         at = one["index"]
@@ -739,7 +745,7 @@ def test_every_market_cost_formula_is_the_games_rule(v122: Version) -> None:
     rules = repo.rules(fact_named("market_cost_rule"))
     if rules is None:
         pytest.skip("1.22's facts predate market_cost_rule: extract --facts-only --version 1.22")
-    rows = json.loads(farming.farming_data(Source.for_version(v122), "1.22").text)["markets"]
+    rows = farming._payload(Source.for_version(v122), "1.22")["markets"]
     assert len(rows) == 16
     for at, one in enumerate(rows):
         market, i = divmod(at, 8)
@@ -766,7 +772,7 @@ def test_every_compass_cost_formula_is_the_games_rule(v122: Version) -> None:
     if rules is None:
         pytest.skip("1.22's facts predate compass_cost_rule: extract --facts-only --version 1.22")
     source = Source.for_version(v122)
-    rows = {one["index"]: one for one in json.loads(windwalker.windwalker_data(source, "1.22").text)["compass"]}
+    rows = {one["index"]: one for one in windwalker._lists(source)["compass"]}
     lists = {at: [str(x) for x in one.elements] for at, one in enumerate(RandoListRepo.load(v122).as_list)}
     upgrades = list(repo.as_list)
     assert len(rows) > 100
@@ -823,12 +829,14 @@ def test_every_station_cost_formula_is_the_games_rule(v122: Version) -> None:
             game = jelly["UpgCost"].run(t, 0, bindings={**none, "Research": {17: {row: level}},
                 "CustomLists": {"h": {"Research": {44: {t: row}}, "JellyUPG": {row: columns}}}})
             assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (one["name"], level)
-    data = json.loads(minehead.minehead_data(source, "1.22").text)
-    for t, one in enumerate(data["upgrades"]):
+    mine_cost = minehead.server_mine_cost(source)
+    assert mine_cost is not None
+    for t, (_key, owl) in enumerate(source.repo(MineheadUpgradeRepo).items()):
+        formula = minehead.minehead_cost_formula(t, float(owl.cost_exponent), mine_cost)
         for level in (0, 4, 15):
-            game = mine["UpgCost"].run(t, 0, bindings={**none, "server.A_MineCost": data["mineCost"],
-                "Research": {8: {t: level}}, "CustomLists": {"h": {"MineheadUPG": {t: {2: one["costExponent"]}}}}})
-            assert cost_formula.at(one["costFormula"], level) == pytest.approx(game, rel=1e-12), (one["name"], level)
+            game = mine["UpgCost"].run(t, 0, bindings={**none, "server.A_MineCost": mine_cost,
+                "Research": {8: {t: level}}, "CustomLists": {"h": {"MineheadUPG": {t: {2: float(owl.cost_exponent)}}}}})
+            assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (owl.name, level)
 
 
 def test_the_meal_level_formula_is_the_games_rule(v122: Version) -> None:
@@ -849,10 +857,9 @@ def test_the_jelly_cell_formulas_are_the_rules(v122: Version) -> None:
     rules = published(JELLY_RULES).load(v122).row()
     if rules is None:
         pytest.skip("1.22's facts predate the jelly rules")
-    data = json.loads(jelly_operator.jelly_operator_data(Source.for_version(v122), "1.22").text)
+    exp, damage = jelly_operator.cell_exp_formula(rules), jelly_operator.cell_damage_formula(rules)
     for level in (0, 13, 77):
-        assert cost_formula.at(data["cellExpFormula"], level) == pytest.approx(rules.exp_to_level(level), rel=1e-12)
-        assert cost_formula.at(data["cellDamageFormula"], level) == pytest.approx(
-            level * 100 / rules.level_damage_divisor, rel=1e-12)
-    for one in data["cellLevels"]:
-        assert cost_formula.total(data["cellExpFormula"], 0, one["level"]) == pytest.approx(one["expFromZero"], abs=0.01)
+        assert cost_formula.at(exp, level) == pytest.approx(rules.exp_to_level(level), rel=1e-12)
+        assert cost_formula.at(damage, level) == pytest.approx(level * 100 / rules.level_damage_divisor, rel=1e-12)
+    for one in jelly_operator.cell_level_rows(rules):
+        assert cost_formula.total(exp, 0, one["level"]) == pytest.approx(one["expFromZero"], abs=0.01)

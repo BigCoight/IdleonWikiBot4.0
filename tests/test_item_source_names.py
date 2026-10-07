@@ -5,8 +5,8 @@ from __future__ import annotations
 from types import SimpleNamespace
 from typing import Any
 
-from idleonwikibot.core.wiki.subjects.item_source import _presented
 from idleonwikibot.models.enums.source_kind import SourceKind
+from idleonwikibot.subjects.item_source import _presented
 
 
 def _shown(kind: SourceKind, name: str, reference: str = "", item_name: str = "") -> dict[str, Any]:

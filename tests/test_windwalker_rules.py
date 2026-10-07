@@ -14,9 +14,10 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import windwalker
+from idleonwikibot.core.wiki.subject import expanded
 from idleonwikibot.facts.misc.windwalker_rules import WINDWALKER_RULES
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects import windwalker
 
 LISTS = 'a.engine.getGameAttribute("CustomLists").h.'
 MAP = f"c.asNumber({LISTS}Titans[0|t][2])"
@@ -60,7 +61,7 @@ def test_a_rule_of_another_shape_is_refused() -> None:
 
 
 def test_build_122_draws_the_abominations_and_compass(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(windwalker.windwalker_data(Source.for_version(extracted("1.22")), "1.22").text)
+    page = windwalker._lists(Source.for_version(extracted("1.22")))
     first = page["abominations"][0]
     assert (first["name"], first["area"], first["hp"], first["weakness"], first["dust"]) == (
         "Mushgloom", "Spore Meadows", 523.0, "Fire", "Stardust")
@@ -72,8 +73,8 @@ def test_build_122_draws_the_abominations_and_compass(extracted: Callable[[str],
 
 
 def test_build_122_reads_the_tempest_drops(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(windwalker.windwalker_data(Source.for_version(extracted("1.22")), "1.22").text)
-    drops = page["drops"]
+    page = json.loads(windwalker.WindWalker(Source.for_version(extracted("1.22")), "1.22").page().text)
+    drops = page["_tables"]["drops"]["values"]
     assert drops["chances"] == {"weapon": 0.000625, "ring": 0.0005, "stone": 0.0025, "novadust": 0.0001}
     worlds = {one["world"]: one["monsters"] for one in drops["worlds"]}
     mushroom = next(one for one in worlds["Blunder Hills"] if one["name"] == "Green Mushroom")
@@ -81,3 +82,17 @@ def test_build_122_reads_the_tempest_drops(extracted: Callable[[str], Version]) 
     assert (mushroom["dust"]["name"], round(mushroom["dust"]["quantity"], 4)) == ("Stardust", round(2.5 ** 0.9, 4))
     assert mushroom["medallion"] == 1 / 5000
     assert "Baba Yaga" in {one["name"] for one in drops["unplaced"]}
+
+
+def test_build_122_declares_each_compass_tab_its_path_first(extracted: Callable[[str], Version]) -> None:
+    compass = json.loads(windwalker.WindWalker(Source.for_version(extracted("1.22")), "1.22").page().text)[
+        "_tables"]["compass"]
+    elemental = [one for one in expanded(compass) if one["group"] == "Elemental"]
+    assert (elemental[0]["name"], elemental[0]["tab_caption"], elemental[0]["level_max"]) == (
+        "Elemental Path", "Elemental Path", 24)
+    # The wiki has no Abomination Slayer pictures; a shared picture is drawn where its file exists.
+    slayer = next(one for one in expanded(compass) if one["group"] == "Abomination")
+    assert slayer["picture_file"] is None
+    assert {one["picture_check"] for one in expanded(compass)} == {"yes", "no"}
+    # A one-level purchase keeps its price: no formula to price its levels by.
+    assert all(one["cost_formula"] is None for one in expanded(compass) if one["max_shown"] == 1)

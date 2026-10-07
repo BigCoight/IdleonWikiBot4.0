@@ -1,39 +1,43 @@
--- Draws the Zenith Market from the data IdleonWikiBot publishes.
+-- Module:ZenithMarket: lays out the tables of Module:ZenithMarket/data.json.
 --
--- The data lives at Module:ZenithMarket/data.json and is written by the bot
--- from the game's own lists. Do not edit that page: the next run replaces it.
--- This module is safe to edit -- it is presentation. The wiki's own facts live
--- on Data:Zenith Market Notes (see Template:TableNote).
+-- IdleonWikiBot writes the data page from the game's own files: the rows, and
+-- nothing about how they look. This module is the wiki's: it says how each
+-- table looks, and IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how
+-- to change a table, with worked examples; Module:GameTable/doc lists every
+-- option.
 --
--- p.purchases  every purchase: name, bonus per level, most levels, cost to unlock,
---              and every level's cost summed (the game's rule, in the data)
+-- An article draws a table with {{#invoke:ZenithMarket|<table>}}. The tables: purchases.
 
-local data = mw.loadJsonData('Module:ZenithMarket/data.json')
 local T = require('Module:GameTable')
 
-local p = {}
+local layout = {}
 
-function p.purchases(frame)
-    local notes = T.notes('Data:Zenith Market Notes')
-    local rows = {}
-    for _, one in ipairs(data.purchases) do
-        -- { is the bonus per level, } the bonus as a multiplier, both computed by
-        -- the row's level box.
-        rows[#rows + 1] = { key = T.name(one.name), maxLevel = one.maxLevel, cells = {
-            name = T.name(one.name),
-            bonus = T.text(one.text, { ['{'] = T.perLevel(one.perLevel),
-                ['}'] = '(1 + ' .. T.perLevel(one.perLevel / 100) .. ')' }),
-            max = T.amount(one.maxLevel),
-            cost = T.amount(one.unlockCost),
-            -- Typed a level, the cost from it: the bot's formula.
-            total = one.costFormula and T.costs({ formula = one.costFormula, max = one.maxLevel,
-                today = T.amount(one.costToMax) }) or T.amount(one.costToMax),
-        } }
-    end
-    return T.draw(frame, { name = 'purchases', notes = notes, caption = frame.args.caption,
-        columns = { { id = 'name', head = 'Name' }, { id = 'bonus', head = 'Bonus (per level)' },
-            { id = 'max', head = 'Max Level' }, { id = 'cost', head = 'Cost to unlock' },
-            { id = 'total', head = 'Cost to Max' } }, rows = rows })
-end
+layout.purchases = {
+    caption = 'Zenith Market',
+    max_level = 'max_level',
+    columns = {
+        { kind = 'name', head = 'Name', id = 'name', field = 'name' },
+        {
+            kind = 'text',
+            head = 'Bonus (per level)',
+            id = 'bonus',
+            field = 'description',
+            fill = {
+                ['{'] = { kind = 'perLevel', field = 'bonus_per_level' },
+                ['}'] = { kind = 'perLevel', field = 'bonus_per_level', before = '(1 + ', after = ')', scale = 0.01 },
+            },
+        },
+        { kind = 'amount', head = 'Max Level', id = 'max', field = 'max_level' },
+        { kind = 'amount', head = 'Cost to unlock', id = 'cost', field = 'unlock_cost' },
+        {
+            kind = 'costs',
+            head = 'Cost to Max',
+            id = 'total',
+            formula = { field = 'cost_formula' },
+            max = { field = 'max_level' },
+            today = { kind = 'amount', field = 'cost_to_max' },
+        },
+    },
+}
 
-return p
+return T.subject('ZenithMarket', layout)

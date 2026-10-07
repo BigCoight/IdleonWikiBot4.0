@@ -45,12 +45,16 @@ STYLES_PAGE = "styles.css"
 #: data.json and named the same way (the maintainer, 2026-10-03, W26).
 TITLES_PAGE = "titles.json"
 
+#: A module's documentation. Scribunto shows Module:X/doc above the module's
+#: code, and only under that name.
+DOC_PAGE = "doc"
+
 
 def _capitalised(title: str) -> bool:
     tail = title.split(":", 1)[1] if ":" in title else title
     words = [one for one in tail.replace("/", " ").split() if one]
     return all(
-        one[0].isupper() or one[0].isdigit() or one in (DATA_PAGE, STYLES_PAGE, TITLES_PAGE)
+        one[0].isupper() or one[0].isdigit() or one in (DATA_PAGE, STYLES_PAGE, TITLES_PAGE, DOC_PAGE)
         for one in words
     )
 

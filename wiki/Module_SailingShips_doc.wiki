@@ -1,0 +1,25 @@
+This module lays out the tables of [[Module:SailingShips/data.json]], which IdleonWikiBot writes from the game's files. The module is the wiki's: edit it to change how a table looks.
+
+* How to change a table, with worked examples: [[Help:Bot Data/Modules]]
+* Every option and helper: [[Module:GameTable/doc]]
+* Notes on single rows: [[Data:Sailing Ships Notes]]
+
+{| class="wikitable"
+! Table !! On a page
+|-
+| loot || <code><nowiki>{{#invoke:SailingShips|loot}}</nowiki></code>
+|-
+| speed || <code><nowiki>{{#invoke:SailingShips|speed}}</nowiki></code>
+|-
+| islands || <code><nowiki>{{#invoke:SailingShips|islands}}</nowiki></code>
+|-
+| artifacts || <code><nowiki>{{#invoke:SailingShips|artifacts}}</nowiki></code>
+|-
+| captains || <code><nowiki>{{#invoke:SailingShips|captains}}</nowiki></code>
+|-
+| slots || <code><nowiki>{{#invoke:SailingShips|slots}}</nowiki></code>
+|-
+| frames || <code><nowiki>{{#invoke:SailingShips|frames}}</nowiki></code>
+|-
+| chests || <code><nowiki>{{#invoke:SailingShips|chests}}</nowiki></code>
+|}

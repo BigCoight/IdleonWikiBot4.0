@@ -1,26 +1,90 @@
--- Draws the guild bonuses from the data IdleonWikiBot publishes.
+-- Module:Guilds: lays out the tables of Module:Guilds/data.json.
 --
--- The data lives at Module:Guilds/data.json and is written by the bot from the
--- game's own lists. Do not edit that page: the next run replaces it. This
--- module is safe to edit -- it is presentation. The wiki's own facts live on
--- Data:Guilds Notes (see Template:TableNote).
+-- IdleonWikiBot writes the data page from the game's own files: the rows, and
+-- nothing about how they look. This module is the wiki's: it says how each
+-- table looks, and IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how
+-- to change a table, with worked examples; Module:GameTable/doc lists every
+-- option.
 --
--- p.bonuses   every guild bonus as a {{guildbonus}} box (its calculator);
---             raw=1 returns the calls unexpanded. The box's form is the name of
---             a calculator function in MediaWiki:Common.js; the game's own
---             function is drawn, and a bonus the game computes another way
---             (Bonus GP for small guilds, form=special1) keeps the wiki's.
--- p.summary   every guild bonus as one row: picture, name, most levels, effect
---             with its per-level fills, the bonus it needs first
--- p.tasks     kind=daily or weekly: the guild's tasks, with the GP each pays
--- p.giftbox   what a Guild Giftbox rolls; drawn on Guilds and on Guild Giftbox
+-- An article draws a table with {{#invoke:Guilds|<table>}}. The tables: summary, tasks, giftbox.
 
-local data = mw.loadJsonData('Module:Guilds/data.json')
 local T = require('Module:GameTable')
-local PerLevel = require('Module:PerLevel')
 
-local p = {}
+local layout = {}
 
+layout.summary = {
+    caption = 'Guild Bonuses',
+    collapsible = true,
+    sortable = true,
+    columns = {
+        { kind = 'picture', head = 'Icon', id = 'icon', field = 'icon_file', align = 'center', size = 50 },
+        { kind = 'plain', head = 'Bonus', id = 'name', field = 'name', align = 'center' },
+        { kind = 'amount', head = 'MaxLvl', id = 'max', field = 'max_level', align = 'center' },
+        {
+            kind = 'text',
+            head = 'Effect',
+            id = 'effect',
+            field = 'effect_text',
+            fill = {
+                ['{'] = { kind = 'perLevel', field = 'curve' },
+                ['}'] = { kind = 'perLevel', field = 'inverse_curve' },
+                [']'] = { kind = 'perLevel', field = 'members_curve' },
+            },
+        },
+        {
+            kind = 'plain',
+            head = 'Req',
+            id = 'needs',
+            field = 'needs',
+            empty = 'None',
+            align = 'center',
+            ['then'] = { { kind = 'number', field = 'needs_level', before = ', Level ', format = '%.10g' } },
+        },
+    },
+}
+
+layout.tasks = {
+    collapsible = true,
+    sortable = true,
+    style = 'width:75%;',
+    columns = {
+        { kind = 'plain', head = 'style="width:10%"|Task', id = 'task', field = 'name' },
+        { kind = 'amount', head = 'style="width:5%"|Objective', id = 'objective', field = 'objective' },
+        { kind = 'amount', head = 'style="width:5%"|GP', id = 'gp', field = 'gp' },
+        { kind = 'note', head = 'style="width:20%"|Notes', id = 'notes' },
+        { kind = 'note', head = 'style="width:5%"|Rotates', id = 'rotates' },
+    },
+}
+
+layout.giftbox = {
+    caption = 'Guild Giftboxes',
+    collapsible = true,
+    sortable = true,
+    columns = {
+        { kind = 'plain', head = 'Item Type', id = 'type', field = 'type' },
+        { kind = 'item', head = 'Name', id = 'item', field = 'item' },
+        {
+            kind = 'choose',
+            head = 'Quantity',
+            id = 'quantity',
+            by = { field = 'quantity_kind' },
+            kinds = {
+                one = { kind = 'amount', field = 'quantity', after = '&times;' },
+                range = {
+                    kind = 'amount',
+                    field = 'low',
+                    ['then'] = { { kind = 'amount', field = 'high', before = '~', after = '&times;' } },
+                },
+            },
+        },
+        { kind = 'chance', head = 'Chance', id = 'chance', field = 'chance' },
+        { kind = 'note', head = 'Notes', id = 'note' },
+    },
+}
+
+local p = T.subject('Guilds', layout)
+
+-- The module's own functions, drawing no table of the data page.
 local function figure(value)
     return value and string.format('%.10g', value) or ''
 end
@@ -32,7 +96,7 @@ local PARAMS = { 'name', 'bonus', 'X1', 'X2', 'form', 'mlvl', 'gbR', 'gbRLvl', '
 function p.bonuses(frame)
     local notes = T.notes('Data:Guilds Notes')
     local out = {}
-    for _, one in ipairs(data.bonuses) do
+    for _, one in ipairs(T.rows('Guilds', 'bonuses')) do
         local values = {
             -- The box fills { with its calculated value; the game writes some of
             -- these values as }, which the box would show as it stands.
@@ -52,71 +116,6 @@ function p.bonuses(frame)
     local text = table.concat(out, '\n')
     if frame.args.raw == '1' then return text end
     return frame:preprocess(text)
-end
-
---- caption=: every guild bonus in the game's order. The effect is the text the
---- screen shows, its second line joined where it cuts the first; { is the bonus,
---- } the number the screen takes it from, ] the members it allows, each by level.
-function p.summary(frame)
-    local rows = {}
-    for _, one in ipairs(data.bonuses) do
-        local fill = {
-            ['{'] = one.curve and PerLevel.text(one.curve) or nil,
-            ['}'] = one.inverseCurve and PerLevel.text(one.inverseCurve) or nil,
-            [']'] = one.membersCurve and PerLevel.text(one.membersCurve) or nil,
-        }
-        rows[#rows + 1] = { key = one.name, cells = {
-            icon = '[[File:' .. one.name .. '.png|50px|link=]]', name = one.name, max = T.amount(one.maxLevel),
-            effect = T.text(one.screenText or one.text, fill),
-            needs = one.needs and (one.needs .. ', Level ' .. figure(one.needsLevel)) or 'None',
-        } }
-    end
-    return T.draw(frame, { name = 'summary', notes = T.notes('Data:Guilds Notes'),
-        class = 'wikitable sortable mw-collapsible', caption = frame.args.caption or 'Guild Bonuses', rows = rows,
-        columns = { { id = 'icon', head = 'Icon', align = 'center' }, { id = 'name', head = 'Bonus', align = 'center' },
-            { id = 'max', head = 'MaxLvl', align = 'center' }, { id = 'effect', head = 'Effect' },
-            { id = 'needs', head = 'Req', align = 'center' } } })
-end
-
---- kind=daily or weekly, caption=: the guild's tasks of that kind: task,
---- objective, the guild points it pays, and the wiki's notes and rotation.
-function p.tasks(frame)
-    local notes = T.notes('Data:Guilds Notes')
-    local kind = frame.args.kind or 'daily'
-    local rows = {}
-    for _, one in ipairs(data.tasks) do
-        if one.kind == kind then
-            rows[#rows + 1] = { key = one.name, cells = {
-                task = one.name, objective = T.amount(one.objective), gp = T.amount(one.gp),
-                notes = '', rotates = '',
-            } }
-        end
-    end
-    -- Both kinds' rows marked as read: one page draws each kind in its own call.
-    for _, one in ipairs(data.tasks) do notes.get('tasks', one.name) end
-    return T.draw(frame, { name = 'tasks', notes = notes, class = 'wikitable sortable mw-collapsible',
-        style = 'width:75%;', caption = frame.args.caption, rows = rows, columns = {
-            { id = 'task', head = 'style="width:10%"|Task' }, { id = 'objective', head = 'style="width:5%"|Objective' },
-            { id = 'gp', head = 'style="width:5%"|GP' }, { id = 'notes', head = 'style="width:20%"|Notes' },
-            { id = 'rotates', head = 'style="width:5%"|Rotates' } } })
-end
-
---- caption=: what a Guild Giftbox rolls, in the code's order: item type, item,
---- how many (a figure or a range), chance, and the wiki's notes.
-function p.giftbox(frame)
-    local rows = {}
-    for at, one in ipairs(data.giftbox) do
-        local many = one.quantity and (T.amount(one.quantity) .. 'x')
-            or (T.amount(one.low) .. '~' .. T.amount(one.high) .. 'x')
-        rows[#rows + 1] = { key = at, cells = {
-            type = one.type or '', item = '{{ItemDisplay|' .. one.item .. '}}', quantity = many,
-            chance = T.chance(one.chance), note = '',
-        } }
-    end
-    return T.draw(frame, { name = 'giftbox', notes = T.notes('Data:Guilds Notes'), class = 'wikitable sortable mw-collapsible',
-        caption = frame.args.caption or 'Guild Giftboxes', rows = rows, columns = {
-            { id = 'type', head = 'Item Type' }, { id = 'item', head = 'Name' }, { id = 'quantity', head = 'Quantity' },
-            { id = 'chance', head = 'Chance' }, { id = 'note', head = 'Notes' } } })
 end
 
 return p

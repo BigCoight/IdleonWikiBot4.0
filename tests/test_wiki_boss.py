@@ -2,15 +2,14 @@
 
 from __future__ import annotations
 
-import json
 from collections.abc import Callable
 from typing import Any
 
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.boss import _labels, _reward, boss_data
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects.boss import _labels, _payload, _reward
 
 
 def test_the_difficulty_labels_are_what_the_game_s_names_add() -> None:
@@ -28,7 +27,7 @@ def test_a_reward_is_filled_as_the_game_s_screen_fills_it() -> None:
 
 @pytest.fixture(scope="module")
 def data(extracted: Callable[[str], Version]) -> dict[str, Any]:
-    built: dict[str, Any] = json.loads(boss_data(Source.for_version(extracted("1.22")), "1.22").text)
+    built: dict[str, Any] = _payload(Source.for_version(extracted("1.22")), "1.22")
     return built
 
 

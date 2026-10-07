@@ -9,12 +9,7 @@ from __future__ import annotations
 
 import pytest
 
-from idleonwikibot.core.wiki.subjects.shared import (
-    curve,
-    curve_text,
-    notation_figure,
-    per_level,
-)
+from idleonwikibot.core.wiki.curves import curve, curve_text, notation_figure, per_level
 
 CASES = [
     (curve("add", per=20), "value", "{20 per level}"),

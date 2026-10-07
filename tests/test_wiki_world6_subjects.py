@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 from collections.abc import Callable
 from typing import Any
 
@@ -10,26 +9,21 @@ import pytest
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import farming, sneaking, summoning
+from idleonwikibot.core.wiki.subject import Subject
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world6.jade_emporium_order_repo import JadeEmporiumOrderRepo
+from idleonwikibot.subjects import farming, sneaking, summoning
 
-BUILDERS = [
-    farming.farming_data,
-    sneaking.sneaking_data,
-    summoning.summoning_data,
-]
+SUBJECTS = [farming.Farming, sneaking.Sneaking, summoning.Summoning]
 
 
-@pytest.mark.parametrize("builder", BUILDERS, ids=lambda b: b.__name__)
-def test_each_page_is_listed_once(builder: Callable[..., Any]) -> None:
-    assert data_pages.BUILDERS.count(builder) == 1
+@pytest.mark.parametrize("subject", SUBJECTS, ids=lambda s: s.__name__)
+def test_each_subject_is_found_once(subject: type[Subject]) -> None:
+    assert data_pages.declared().count(subject) == 1
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
-    payload: dict[str, Any] = json.loads(
-        builder(Source.for_version(version), "1.22").text
-    )
+    payload: dict[str, Any] = builder(Source.for_version(version), "1.22")
     return payload
 
 
@@ -37,7 +31,7 @@ def test_build_122_holds_the_rows_the_wiki_tables_draw(
     extracted: Callable[[str], Version],
 ) -> None:
     version = extracted("1.22")
-    farm = _page(farming.farming_data, version)
+    farm = _page(farming._payload, version)
     assert [len(farm[k]) for k in ("seeds", "landRanks", "stickers")] == [7, 20, 7]
     # The Medal Seed grows crops 230 to 329.
     assert farm["seeds"][-1]["crops"] == 100
@@ -46,7 +40,7 @@ def test_build_122_holds_the_rows_the_wiki_tables_draw(
 
 def test_sneaking_on_build_122(extracted: Callable[[str], Version]) -> None:
     version = extracted("1.22")
-    page = _page(sneaking.sneaking_data, version)
+    page = _page(sneaking._payload, version)
     # A charm runs from its base to twice its growth (the game's ItemStat); a
     # gemstone's label is the collection's own.
     log = next(one for one in page["charms"] if one["name"] == "Ninja Log")
@@ -83,7 +77,7 @@ def test_the_emporium_order_names_every_place(
 
 
 def test_summoning_on_build_122(extracted: Callable[[str], Version]) -> None:
-    upgrades = _page(summoning.summoning_data, extracted("1.22"))["upgrades"]
+    upgrades = _page(summoning._payload, extracted("1.22"))["upgrades"]
     # The board draws three cost cuts as discounts (the game's code says which).
     assert sorted(one["name"] for one in upgrades if one["discount"]) == [
         "Cost Crashing", "Cost Deflation", "Sell Sell Sell"]
@@ -100,7 +94,7 @@ def test_summoning_on_build_122(extracted: Callable[[str], Version]) -> None:
 
 
 def test_summoning_battles_on_build_122(extracted: Callable[[str], Version]) -> None:
-    page = _page(summoning.summoning_data, extracted("1.22"))
+    page = _page(summoning._payload, extracted("1.22"))
     at = {one["at"]: one for one in page["battles"]}
     white = next(one for one in page["stones"] if one["stone"] == 0)
     first = at[white["opponents"][0]]

@@ -21,7 +21,7 @@ from idleonwikibot.core.wiki import data_pages, data_tables, handover
 DOC = paths.DOCS_ROOT / "publishing-to-the-wiki.md"
 
 #: The subject modules, and the literal each builder names its page with.
-SUBJECTS = paths.REPO_ROOT / "idleonwikibot" / "core" / "wiki" / "subjects"
+SUBJECTS = paths.REPO_ROOT / "idleonwikibot" / "subjects"
 TITLE = re.compile(r'title="(Module:[^"]+/data\.json)"')
 
 #: A row of the documented table: `| \`Module:X/data.json\` | \`A\`, \`B\` |`
@@ -47,12 +47,12 @@ def _documented() -> dict[str, set[str]]:
 
 
 def _built_titles() -> set[str]:
-    """Every data page the builders produce, read from the subject modules.
+    """Every data page the subjects produce, found without a build to run them against.
 
-    Each builder names its page with one `title="Module:X/data.json"` literal,
-    so the list is found without a build to run it against.
+    A builder names its page with one `title="Module:X/data.json"` literal in
+    its module; a declared subject names it by its class (`Subject.title`).
     """
-    found: set[str] = set()
+    found: set[str] = {subject.title() for subject in data_pages.declared()}
     for path in SUBJECTS.rglob("*.py"):
         found.update(TITLE.findall(path.read_text(encoding="utf-8")))
     return found
@@ -63,7 +63,7 @@ def test_the_documented_pages_are_every_page_the_bot_builds() -> None:
     # have to read Python to get. Draw-only pages are listed too: `wiki-update`
     # sends all of them.
     assert set(_documented()) == _built_titles()
-    assert len(_built_titles()) == len(data_pages.BUILDERS)
+    assert len(_built_titles()) == len(data_pages.BUILDERS) + len(data_pages.declared())
 
 
 def test_each_documented_page_fills_the_tables_it_says() -> None:

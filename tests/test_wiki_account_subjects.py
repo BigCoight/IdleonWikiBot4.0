@@ -10,33 +10,36 @@ import pytest
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import (
-    bonus_ballot,
-    equinox,
-    grimoire,
-    guilds,
-    multi_meritocracy,
-    tesseract,
-    upgrade_vault,
-    weekly_battles,
-)
+from idleonwikibot.core.wiki.subject import Subject, expanded
+from idleonwikibot.repos.equinox.equinox_upgrade_repo import EquinoxUpgradeRepo
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects.bonus_ballot import BonusBallot
+from idleonwikibot.subjects.equinox import Equinox
+from idleonwikibot.subjects.grimoire import Grimoire
+from idleonwikibot.subjects.guilds import Guilds
+from idleonwikibot.subjects.multi_meritocracy import MultiMeritocracy
+from idleonwikibot.subjects.tesseract import Tesseract
+from idleonwikibot.subjects.upgrade_vault import UpgradeVault
+from idleonwikibot.subjects.weekly_battles import WeeklyBattles
 
 BUILDERS = [
-    bonus_ballot.bonus_ballot_data,
-    multi_meritocracy.multi_meritocracy_data,
-    equinox.equinox_data,
-    weekly_battles.weekly_battles_data,
-    guilds.guilds_data,
-    upgrade_vault.upgrade_vault_data,
-    grimoire.grimoire_data,
-    tesseract.tesseract_data,
 ]
 
 
 @pytest.mark.parametrize("builder", BUILDERS, ids=lambda b: b.__name__)
 def test_each_page_is_listed_once(builder: Callable[..., Any]) -> None:
     assert data_pages.BUILDERS.count(builder) == 1
+
+
+@pytest.mark.parametrize("subject", [BonusBallot, MultiMeritocracy, Equinox, Tesseract, UpgradeVault, Grimoire, WeeklyBattles, Guilds], ids=lambda s: s.__name__)
+def test_each_declared_subject_is_found_once(subject: type[Subject]) -> None:
+    assert data_pages.declared().count(subject) == 1
+
+
+def _rows(subject: type[Subject], table: str, version: Version) -> list[dict[str, Any]]:
+    payload = json.loads(subject(Source.for_version(version), "1.22").page().text)
+    rows: list[dict[str, Any]] = payload["_tables"][table]["rows"]
+    return rows
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
@@ -47,39 +50,41 @@ def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
 
 
 def test_bonus_ballot_on_build_122(extracted: Callable[[str], Version]) -> None:
-    bonuses = _page(bonus_ballot.bonus_ballot_data, extracted("1.22"))["bonuses"]
+    bonuses = _rows(BonusBallot, "bonuses", extracted("1.22"))
     # Entry 0 is a copy of entry 1 the ballot never offers.
-    assert [one["index"] for one in bonuses][:2] == [1, 2]
+    assert [one["number"] for one in bonuses][:2] == [1, 2]
     assert len(bonuses) == 34
 
 
 def test_multi_meritocracy_on_build_122(extracted: Callable[[str], Version]) -> None:
-    bonuses = _page(multi_meritocracy.multi_meritocracy_data, extracted("1.22"))[
-        "bonuses"
-    ]
+    bonuses = _rows(MultiMeritocracy, "bonuses", extracted("1.22"))
     assert len(bonuses) == 27
-    assert (bonuses[0]["index"], bonuses[0]["value"]) == (1, 700.0)
+    assert (bonuses[0]["number"], bonuses[0]["bonus"]) == (1, 700)
 
 
 def test_equinox_on_build_122(extracted: Callable[[str], Version]) -> None:
-    page = _page(equinox.equinox_data, extracted("1.22"))
-    assert (len(page["upgrades"]), len(page["challenges"])) == (14, 77)
+    version = extracted("1.22")
+    rows = {table: _rows(Equinox, table, version) for table in ("upgrades", "dreams", "nightmares")}
+    assert len(rows["upgrades"]) == 14
+    # The game's one list of challenges, drawn as dreams to position 36 and
+    # nightmares from 37.
+    assert (len(rows["dreams"]), len(rows["nightmares"])) == (36, 41)
+    assert (rows["dreams"][-1]["number"], rows["nightmares"][0]["number"]) == (36, 37)
     # Column 2 is the highest level before clouds raise it: Equinox Dreams has 5.
-    assert (page["upgrades"][0]["name"], page["upgrades"][0]["maxLevel"]) == (
-        "Equinox Dreams",
-        5,
-    )
+    first = Source.for_version(version).repo(EquinoxUpgradeRepo).as_list[0]
+    assert (str(first.name), first.max_level) == ("Equinox Dreams", 5)
 
 
 def test_weekly_battles_on_build_122(extracted: Callable[[str], Version]) -> None:
-    page = _page(weekly_battles.weekly_battles_data, extracted("1.22"))
-    assert len(page["tasks"]) == 25
-    kinds = [one["type"] for one in page["actions"]]
+    assert len(_rows(WeeklyBattles, "tasks", extracted("1.22"))) == 25
+    kinds = [one["type"] for one in _rows(WeeklyBattles, "actions", extracted("1.22"))]
     assert [kinds.count(kind) for kind in ("ATTACK", "BUFF", "MISC")] == [9, 8, 5]
 
 
 def test_guilds_on_build_122(extracted: Callable[[str], Version]) -> None:
-    bonuses = _page(guilds.guilds_data, extracted("1.22"))["bonuses"]
+    # The bonuses' calculator boxes are drawn by the module, from the table it reads.
+    page = json.loads(Guilds(Source.for_version(extracted("1.22")), "1.22").page().text)
+    bonuses = expanded(page["_tables"]["bonuses"])
     assert len(bonuses) == 18
     # Guild Gifts needs nothing; Stat Runes needs Guild Gifts at level 2.
     assert bonuses[0]["needs"] is None
@@ -98,20 +103,17 @@ def test_guilds_on_build_122(extracted: Callable[[str], Version]) -> None:
 
 
 def test_upgrade_vault_on_build_122(extracted: Callable[[str], Version]) -> None:
-    upgrades = _page(upgrade_vault.upgrade_vault_data, extracted("1.22"))["upgrades"]
+    upgrades = _rows(UpgradeVault, "upgrades", extracted("1.22"))
     assert len(upgrades) == 90
-    assert (upgrades[0]["name"], upgrades[0]["maxLevel"], upgrades[0]["requires"]) == (
-        "Bigger Damage",
-        500,
-        0,
-    )
+    # Needing no upgrades first, it is there initially.
+    assert (upgrades[0]["name"], upgrades[0]["max_level"], upgrades[0]["requires"]) == ("Bigger Damage", 500, None)
 
 
 def test_class_systems_on_build_122(extracted: Callable[[str], Version]) -> None:
     version = extracted("1.22")
-    grim = _page(grimoire.grimoire_data, version)["upgrades"]
-    tess = _page(tesseract.tesseract_data, version)["upgrades"]
+    grim = _rows(Grimoire, "upgrades", version)
+    tess = _rows(Tesseract, "upgrades", version)
     # The Tesseract's four unwritten slots (These pages are missing...) are left out of 63.
     assert (len(grim), len(tess)) == (55, 59)
     # 999999 is the game's "no highest level".
-    assert grim[0]["maxLevel"] is None and tess[0]["maxLevel"] is None
+    assert grim[0]["max_level"] is None and tess[0]["max_level"] is None

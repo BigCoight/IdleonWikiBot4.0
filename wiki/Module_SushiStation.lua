@@ -1,8 +1,10 @@
 -- Reads the Sushi Station data IdleonWikiBot publishes and puts it into Cargo.
 --
--- The data lives at Module:SushiStation/data.json and is written by the bot
--- from the game's own files. Do not edit that page: the next run replaces it.
--- This module is safe to edit -- it is presentation and glue.
+-- The data lives in the tables of Module:SushiStation/data.json, which IdleonWikiBot
+-- writes from the game's own files: the rows, read with T.rows and T.values. Do
+-- not edit that page: the next run replaces it. This module is the wiki's, and
+-- IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how to change it;
+-- Module:GameTable/doc lists the helpers.
 --
 -- p.store     emits one SushiStore per sushi and one SushiUpgradeStore per
 --             station upgrade. Data:Sushi Station calls this, and that is
@@ -17,8 +19,7 @@
 
 local T = require('Module:GameTable')
 local PerLevel = require('Module:PerLevel')
-local data = mw.loadJsonData('Module:SushiStation/data.json')
-local p = {}
+local p = T.subject('SushiStation', {})
 
 local function value(one)
     if one == nil then return '' end
@@ -29,7 +30,7 @@ function p.store(frame)
     -- `expandTemplate` passes each value as it is, and one call per row keeps
     -- the store out of the post-expand limit.
     local out = {}
-    for _, one in ipairs(data.sushi) do
+    for _, one in ipairs(T.rows('SushiStation', 'sushi')) do
         out[#out + 1] = frame:expandTemplate {
             title = 'SushiStore',
             args = {
@@ -44,7 +45,7 @@ function p.store(frame)
             },
         }
     end
-    for _, one in ipairs(data.upgrades) do
+    for _, one in ipairs(T.rows('SushiStation', 'upgrades')) do
         out[#out + 1] = frame:expandTemplate {
             title = 'SushiUpgradeStore',
             args = {
@@ -121,7 +122,7 @@ end
 -- shares it.
 function p.sushi(frame)
     local drawn, times = {}, {}
-    for _, one in ipairs(data.sushi) do
+    for _, one in ipairs(T.rows('SushiStation', 'sushi')) do
         if named(one) then
             drawn[#drawn + 1] = { key = tostring(one.name), cells = {
                 tier = tostring(one.tier),
@@ -146,7 +147,7 @@ end
 -- The station's upgrades, in the order the game lists them.
 function p.upgrades(frame)
     local drawn = {}
-    for _, one in ipairs(data.upgrades) do
+    for _, one in ipairs(T.rows('SushiStation', 'upgrades')) do
         if named(one) then
             -- `$` is a curve of the upgrade's level, a constant (the station's
             -- multipliers on it read a save), or the station's own state.

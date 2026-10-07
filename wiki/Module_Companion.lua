@@ -1,15 +1,17 @@
 -- Reads the companion data IdleonWikiBot publishes and puts it into Cargo.
 --
--- The data lives at Module:Companion/data.json and is written by the
--- bot from the game's own files. Do not edit that page: the next run replaces
--- it. This module is safe to edit -- it is presentation and glue.
+-- The data lives in the tables of Module:Companion/data.json, which IdleonWikiBot
+-- writes from the game's own files: the rows, read with T.rows and T.values. Do
+-- not edit that page: the next run replaces it. This module is the wiki's, and
+-- IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how to change it;
+-- Module:GameTable/doc lists the helpers.
 --
 -- p.store   emits one CompanionStore per companion. Data:Companions calls
 --           this, and that is what fills the Cargo table.
 -- p.count   how many companions the data holds, for a page that wants to say.
 
-local data = mw.loadJsonData('Module:Companion/data.json')
-local p = {}
+local T = require('Module:GameTable')
+local p = T.subject('Companion', {})
 
 local function value(one)
     if one == nil then return '' end
@@ -18,7 +20,7 @@ end
 
 function p.store(frame)
     local out = {}
-    for _, c in ipairs(data.companions) do
+    for _, c in ipairs(T.rows('Companion', 'companions')) do
         local ch = c.chances or {}
         out[#out + 1] = table.concat({
             '{{CompanionStore',
@@ -50,12 +52,7 @@ function p.store(frame)
 end
 
 function p.count()
-    -- `#data.companions` is 0, not the count. mw.loadJsonData hands back a
-    -- read-only proxy whose length operator is not implemented; `ipairs`
-    -- walks it correctly, so counting by walking is the one that works.
-    local found = 0
-    for _ in ipairs(data.companions) do found = found + 1 end
-    return found
+    return #T.rows('Companion', 'companions')
 end
 
 return p

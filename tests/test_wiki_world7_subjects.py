@@ -1,4 +1,4 @@
-"""World 7's data pages (batch 4 of W6): each built from its repositories on build 1.22."""
+"""World 7's declared subjects: each built from its repositories on build 1.22."""
 
 from __future__ import annotations
 
@@ -10,102 +10,102 @@ import pytest
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import (
-    bubba,
-    button,
-    clamworks,
-    coral_reef,
-    legend_talents,
-    minehead,
-    orion,
-    poppy,
-    research,
-    zenith_market,
-)
+from idleonwikibot.core.wiki.subject import Subject, expanded
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects.bubba import Bubba
+from idleonwikibot.subjects.button import Button
+from idleonwikibot.subjects.clamworks import Clamworks
+from idleonwikibot.subjects.coral_reef import CoralReef
+from idleonwikibot.subjects.legend_talents import LegendTalents
+from idleonwikibot.subjects.minehead import Minehead
+from idleonwikibot.subjects.orion import Orion
+from idleonwikibot.subjects.poppy import Poppy
+from idleonwikibot.subjects.research import Research
+from idleonwikibot.subjects.zenith_market import ZenithMarket
 
-BUILDERS = [
-    bubba.bubba_data,
-    poppy.poppy_data,
-    orion.orion_data,
-    minehead.minehead_data,
-    button.button_data,
-    coral_reef.coral_reef_data,
-    legend_talents.legend_talents_data,
-    zenith_market.zenith_market_data,
-    clamworks.clamworks_data,
-    research.research_data,
-]
-
-
-@pytest.mark.parametrize("builder", BUILDERS, ids=lambda b: b.__name__)
-def test_each_page_is_listed_once(builder: Callable[..., Any]) -> None:
-    assert data_pages.BUILDERS.count(builder) == 1
+#: World 7's subjects declared as classes, found by discovery rather than listed.
+DECLARED = [ZenithMarket, Research, Bubba, Orion, Poppy, Minehead, Clamworks, LegendTalents, Button, CoralReef]
 
 
-def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
-    payload: dict[str, Any] = json.loads(builder(Source.for_version(version), "1.22").text)
+@pytest.mark.parametrize("subject", DECLARED, ids=lambda s: s.__name__)
+def test_each_declared_subject_is_found_once(subject: type[Subject]) -> None:
+    assert data_pages.declared().count(subject) == 1
+
+
+def _declared(subject: type[Subject], version: Version) -> dict[str, Any]:
+    payload: dict[str, Any] = json.loads(subject(Source.for_version(version), "1.22").page().text)
     return payload
 
 
 def test_build_122_holds_the_rows_the_wiki_tables_draw(extracted: Callable[[str], Version]) -> None:
     version = extracted("1.22")
-    seal = _page(bubba.bubba_data, version)
-    assert [len(seal[k]) for k in ("upgrades", "gifts", "bonuses")] == [28, 6, 7]
+    seal = _declared(Bubba, version)["_tables"]
+    assert [len(expanded(seal[k])) for k in ("upgrades", "gifts", "bonuses")] == [28, 6, 7]
     # The upgrades the screen draws a discount for, from the game's code.
-    assert seal["fills"]["discounts"] == [4, 18, 26]
-    pond = _page(poppy.poppy_data, version)
-    assert (len(pond["upgrades"]), len(pond["tarUpgrades"])) == (12, 8)
-    owl = _page(orion.orion_data, version)
-    assert len(owl["upgrades"]) == 9
-    # The screen's own per-level fills, and its restart base.
-    assert [one["fillPerLevel"] for one in owl["upgrades"][:4]] == [1, 0, 5, 10]
-    assert (owl["discountPerLevel"], owl["restartBase"]) == (10, 3)
+    upgrades = expanded(seal["upgrades"])
+    assert [at for at, one in enumerate(upgrades) if one.get("dollar") == "discount"] == [4, 18, 26]
+    pond = _declared(Poppy, version)["_tables"]
+    assert (len(expanded(pond["upgrades"])), len(expanded(pond["tarUpgrades"]))) == (12, 8)
+    owl = _declared(Orion, version)["_tables"]
+    upgrades = expanded(owl["upgrades"])
+    assert len(upgrades) == 9
+    # The screen's own per-level fills, its discount and its restart multiplier.
+    assert [one["fill_per_level"] for one in upgrades[:4]] == [1, 0, 5, 10]
+    assert (upgrades[0]["discount_per_level"], upgrades[0]["restart"]) == (10, "{3^(resets + 1)}")
     # The bonuses and the rewards are the code's: the live tables' figures.
-    assert [(one["text"], one["amount"]) for one in owl["bonuses"]][:2] == [("+{% Class XP", 5), ("+{ Base DMG", 10)]
-    assert [one["amount"] for one in pond["bonuses"]] == [3, 3, 5, 2, 2, 0.5, 3]
-    assert (len(owl["megas"]), len(pond["megas"])) == (10, 12)
-    assert owl["megas"][0]["name"] == "Maple Megafeather"
-    assert (owl["megas"][-1]["repeatFirst"], owl["megas"][-1]["repeatStep"]) == (6, 0.5)
-    assert (pond["megas"][-1]["repeatFirst"], pond["megas"][-1]["repeatStep"]) == (3.5, 0.25)
-    mine = _page(minehead.minehead_data, version)["upgrades"]
+    bonuses = expanded(owl["bonuses"])
+    assert [(one["bonus"], one["amount"]) for one in bonuses][:2] == [("+{% Class XP", 5), ("+{ Base DMG", 10)]
+    assert [one["amount"] for one in expanded(pond["bonuses"])] == [3, 3, 5, 2, 2, 0.5, 3]
+    assert (len(expanded(owl["megas"])), len(expanded(pond["megas"]))) == (10, 12)
+    assert expanded(owl["megas"])[0]["name"] == "Maple Megafeather"
+    assert (expanded(owl["megas"])[-1]["repeat_first"], expanded(pond["megas"])[-1]["repeat_first"]) == (6, 3.5)
+    mine = _declared(Minehead, version)["_tables"]["upgrades"]["rows"]
     assert len(mine) == 30
     # The Research level each upgrade needs is the game's UpgLvREQ.
     assert [one["research"] for one in mine[:4]] == [1, 4, 7, 11]
-    reef = _page(coral_reef.coral_reef_data, version)
+    reef = _declared(CoralReef, version)
     # The game writes a fish's POW as a mantissa and a power of ten: 5 x 10^3.
-    assert reef["fish"][0]["pow"] == 5000
-    talents = _page(legend_talents.legend_talents_data, version)["talents"]
+    assert expanded(reef["_tables"]["fish"])[0]["pow"] == 5000
+    talents = _declared(LegendTalents, version)["_tables"]["talents"]["rows"]
     assert len(talents) == 40
     # Listed in the screen's order (Spelunky[26]), which the wiki's pictures follow.
-    assert [one["name"] for one in talents[:2]] == ["Super Talent Points", "Super Duper Talents"]
+    assert [(one["name"], one["image_file"]) for one in talents[:2]] == [
+        ("Super Talent Points", "Legend Talent 1.png"), ("Super Duper Talents", "Legend Talent 2.png")]
     # Research Grid L6, Legendary Red Fever, raises Superb Gallerium by its level, to +3.
-    raised = {one["name"]: one["raisedBy"] for one in talents if "raisedBy" in one}
+    raised = {one["name"]: one for one in talents if one["raised_square"]}
     assert len(raised) == 20
     # Its anchor is the square's place among the grid's drawn squares, as the Research page numbers them.
-    assert raised["Superb Gallerium"] == {"square": "L6", "name": "Legendary Red Fever", "perLevel": 1,
-                                          "maxLevel": 3, "extra": 3, "anchor": "research-grid-37"}
-    assert raised["Whats in your Jar?"]["anchor"] == "research-grid-45"
-    assert len(_page(zenith_market.zenith_market_data, version)["purchases"]) == 11
-    assert len(_page(clamworks.clamworks_data, version)["promotions"]) == 9
-    lab = _page(research.research_data, version)
-    assert [len(lab[k]) for k in ("observations", "postyNotes", "shapes")] == [43, 14, 10]
+    superb = raised["Superb Gallerium"]
+    assert (superb["raised_square"], superb["raised_link"], superb["raised_extra"]) == (
+        "Research Grid L6", "Research#research-grid-37", "(+3)")
+    assert superb["raised_hover"] == "Up to +3 from Research Grid L6 (Legendary Red Fever, +1 per level, max level 3)"
+    assert raised["Whats in your Jar?"]["raised_link"] == "Research#research-grid-45"
+    assert len(_declared(ZenithMarket, version)["_tables"]["purchases"]["rows"]) == 11
+    # The game's nine promotions, then each further one to 15.
+    assert len(_declared(Clamworks, version)["_tables"]["promotions"]["rows"]) == 15
+    lab = _declared(Research, version)["_tables"]
+    assert [len(expanded(lab[k])) for k in ("observations", "postyNotes", "shapes")] == [43, 14, 10]
 
 
 
 def test_world_7s_hand_written_tables_are_drawn_from_the_game(extracted: Callable[[str], Version]) -> None:
     version = extracted("1.22")
-    mine = _page(minehead.minehead_data, version)
-    assert len(mine["opponents"]) == 32
-    first = mine["opponents"][0]
-    assert (first["name"], first["ordinal"], first["hitPoints"], first["depthCharges"]) == ("Bronzehead", "first", 5, 1)
+    mine = _declared(Minehead, version)["_tables"]["opponents"]
+    assert len(expanded(mine)) == 32
+    first = expanded(mine)[0]
+    assert (first["intro"], first["hit_points"], first["depth_charges"]) == (
+        "Your first opponent the honorable Bronzehead", 5, 1)
+    # The second Brainhead's picture is numbered: two opponents share the name.
+    assert expanded(mine)[21]["picture_file"] == "minehead Brainhead 2.png"
     # Super Bit 66, the Equinox cloud 41, Jade Emporium 45: one depth charge each.
-    assert [one["system"] for one in mine["lowers"]] == ["Super Bit", "Equinox cloud", "Jade Emporium"]
-    seal = _page(bubba.bubba_data, version)
-    assert [one["name"] for one in seal["megaflesh"]][:2] == ["GLAZED HAM", "MUTTON CHOP"]
-    clams = _page(clamworks.clamworks_data, version)["upgrades"]
+    footer = mine["values"]["footer"]
+    assert [system in footer for system in ("(Super Bit)", "(Equinox cloud)", "(Jade Emporium)")] == [True] * 3
+    seal = _declared(Bubba, version)["_tables"]
+    assert [one["name"] for one in expanded(seal["megaflesh"])][:2] == ["GLAZED HAM", "MUTTON CHOP"]
+    clams = _declared(Clamworks, version)["_tables"]["upgrades"]["rows"]
     assert [one["name"] for one in clams][:2] == ["PEARL VALUE", "CLAM COMRADES"]
-    corals = _page(coral_reef.coral_reef_data, version)["corals"]
+    # The corals are drawn by the module, from the table it reads.
+    corals = expanded(_declared(CoralReef, version)["_tables"]["corals"])
     # The game's two placeholders (Orange..., Blue...) are left out.
     assert [one["index"] for one in corals] == [0, 2, 3, 4]
     by = {one["index"]: one for one in corals}
@@ -115,23 +115,25 @@ def test_world_7s_hand_written_tables_are_drawn_from_the_game(extracted: Callabl
 
 
 def test_the_buttons_page_holds_every_press(extracted: Callable[[str], Version]) -> None:
-    page = _page(button.button_data, extracted("1.22"))
-    assert [len(page[k]) for k in ("tasks", "bonuses", "presses")] == [57, 9, 500]
+    presses = expanded(_declared(Button, extracted("1.22"))["_tables"]["presses"])
+    assert len(presses) == 500
     # The requirement as the panel rounds it, which the wiki's press 42 shows.
-    assert page["presses"][41]["requirement"] == 104_217
-    # The glyphs and line breaks of the panel's names are not a table's.
-    assert [one["label"] for one in page["bonuses"][:4]] == [
-        "}x Res. XP", "}x Minehead", "}x Sushi", "}x Arti. Odds",
-    ]
+    assert presses[41]["requirement"] == 104_217
+    # The glyphs and line breaks of the panel's names are not a table's; a
+    # multiplier's head is drawn +N×, a sum's around its figure.
+    by_bonus = {one["bonus"]: one for one in presses}
+    assert [by_bonus[at]["bonus_name"] for at in range(4)] == ["Res. XP", "Minehead", "Sushi", "Arti. Odds"]
+    assert (by_bonus[0]["head_before"], by_bonus[0]["head_after"]) == ("+", "×")
+    assert (by_bonus[8]["head_before"], by_bonus[8]["head_after"]) == ("+", "%")
 
 
 def test_build_122_fills_each_corals_marks_as_curves(extracted: Callable[[str], Version]) -> None:
-    page = _page(coral_reef.coral_reef_data, extracted("1.22"))
-    corals = {one["index"]: one for one in page["corals"]}
+    page = _declared(CoralReef, extracted("1.22"))
+    corals = {one["index"]: one for one in expanded(page["_tables"]["corals"])}
     # Brain Coral's { is the coral's own 10 a level; the Clamworks, Minehead and
     # Meritocracy shares the game adds read a save and are left out.
     assert corals[0]["fills"]["{"] == {"kind": "add", "per": 10}
     # The Gallery coral's } is a step, one slot every four levels.
     assert corals[4]["fills"]["}"] == {"kind": "ceil", "per": 1, "every": 4}
-    kid = {one["index"]: one for one in page["kid"]}
+    kid = {one["number"] - 1: one for one in expanded(page["_tables"]["kid"])}
     assert kid[2]["curve"] == {"kind": "decay", "x1": 20, "x2": 25}

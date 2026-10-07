@@ -1,121 +1,145 @@
--- Draws the Royal Guardian's statues, Orblet Shop, Statue Flairs and outposts from
--- the data IdleonWikiBot publishes.
+-- Module:RoyalGuardian: lays out the tables of Module:RoyalGuardian/data.json.
 --
--- The data lives at Module:RoyalGuardian/data.json and is written by the bot from
--- the game's own code and files. Do not edit that page: the next run replaces it.
--- This module is safe to edit -- it is presentation.
+-- IdleonWikiBot writes the data page from the game's own files: the rows, and
+-- nothing about how they look. This module is the wiki's: it says how each
+-- table looks, and IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how
+-- to change a table, with worked examples; Module:GameTable/doc lists every
+-- option.
 --
--- p.statues   the Royal Statues the game has written: bonus, restore and enchant
--- p.orblets   the Orblet Shop's upgrades, with Glorification's own price and texts
--- p.flairs    each normal statue's Statue Flair: its marble and the cost of each tier
--- p.outposts  every map with an outpost, its world, and the kills that clear it
---
--- Each takes caption= over its default title.
+-- An article draws a table with {{#invoke:RoyalGuardian|<table>}}. The tables: statues, orblets, flairs, outposts.
 
-local data = mw.loadJsonData('Module:RoyalGuardian/data.json')
 local T = require('Module:GameTable')
-local PerLevel = require('Module:PerLevel')
 
-local p = {}
+local layout = {}
 
--- An exact count the reader spends, written in full with separators.
-local function exact(value)
-    if value == nil then return '&mdash;' end
-    return mw.getContentLanguage():formatNum(tonumber(value))
-end
+layout.statues = {
+    caption = 'Royal Statues',
+    columns = {
+        { kind = 'plain', head = 'Statue', id = 'name', field = 'shown_name' },
+        {
+            kind = 'text',
+            head = 'Bonus',
+            id = 'bonus',
+            field = 'text',
+            screen = 'Royal Statues',
+            fill = { ['}'] = { kind = 'perLevel', field = 'curve' } },
+        },
+        {
+            kind = 'item',
+            head = 'Restore Item',
+            id = 'restore',
+            field = 'restore_item',
+            quantity = { kind = 'amount', field = 'per_try' },
+        },
+        { kind = 'chance', head = 'Restore Chance', id = 'restoreChance', field = 'restore_chance' },
+        {
+            kind = 'item',
+            head = 'Enchant Item',
+            id = 'enchant',
+            field = 'enchant_item',
+            quantity = { kind = 'amount', field = 'per_try' },
+        },
+        {
+            kind = 'chance',
+            head = 'Enchant Chance',
+            id = 'enchantChance',
+            field = 'enchant_chance',
+            chip = 'big',
+            ['then'] = {
+                {
+                    kind = 'plain',
+                    field = 'enchant_line',
+                    before = ' at level 1<br><small>At level L: ',
+                    after = '</small>',
+                },
+            },
+        },
+    },
+}
 
-local function item(name, many)
-    return T.amount(many or 1) .. 'x {{ItemDisplay|' .. name .. '}}'
-end
+layout.orblets = {
+    caption = 'Orblet Shop',
+    max_level = 'level_box',
+    columns = {
+        { kind = 'name', head = 'Upgrade', id = 'name', field = 'name' },
+        {
+            kind = 'choose',
+            head = 'Bonus',
+            id = 'bonus',
+            by = { field = 'kind' },
+            kinds = {
+                upgrade = {
+                    kind = 'text',
+                    field = 'text',
+                    fill = {
+                        ['{'] = { kind = 'perLevel', field = 'per_level' },
+                        ['}'] = { kind = 'perLevel', field = 'per_level', form = 'multi' },
+                    },
+                },
+                glory = {
+                    kind = 'plain',
+                    field = 'offer',
+                    under = {
+                        { kind = 'plain', field = 'glorified', before = 'Once glorified: ' },
+                        { kind = 'plain', field = 'no_outpost', before = 'On a map with no outpost: ' },
+                    },
+                },
+            },
+        },
+        { kind = 'amount', head = 'Max Lv', id = 'max', field = 'max_level', empty = '&mdash;' },
+        {
+            kind = 'choose',
+            head = 'Cost',
+            id = 'cost',
+            by = { field = 'kind' },
+            kinds = {
+                upgrade = {
+                    kind = 'costs',
+                    formula = { field = 'cost_formula' },
+                    max = { field = 'max_level' },
+                    unit = ' Orblets',
+                    today = { kind = 'amount', field = 'cost_to_max', empty = '&mdash;' },
+                },
+                glory = {
+                    kind = 'number',
+                    field = 'price',
+                    after = 'x {{ItemDisplay|Orblet}} each purchase',
+                    commas = true,
+                    under = { { kind = 'plain', field = 'price_note', small = true } },
+                },
+            },
+        },
+    },
+}
 
--- A statue's multiplier: `}` is 1 + bonus / 100, the bonus growing from level 1;
--- the data gives it as a curve in the level.
-function p.statues(frame)
-    local rows = {}
-    for _, one in ipairs(data.statues) do
-        rows[#rows + 1] = { key = tostring(one.index + 1), cells = {
-            name = one.name or ('Royal Statue ' .. tostring(one.index + 1)),
-            bonus = T.text(one.text, { ['}'] = PerLevel.text(one.curve) }, 'Royal Statues'),
-            restore = item(one.restoreItem, one.itemsPerTry),
-            restoreChance = T.chance(one.restoreChance),
-            enchant = item(one.enchantItem, one.itemsPerTry),
-            enchantChance = T.chance(one.enchantChance) .. ' at level 1<br><small>At level L: ' ..
-                one.enchantRule .. ', n = ' .. tostring(one.index) .. '</small>',
-        } }
-    end
-    return T.draw(frame, { name = 'statues', caption = frame.args.caption or 'Royal Statues', rows = rows,
-        columns = {
-            { id = 'name', head = 'Statue' }, { id = 'bonus', head = 'Bonus' },
-            { id = 'restore', head = 'Restore Item' }, { id = 'restoreChance', head = 'Restore Chance' },
-            { id = 'enchant', head = 'Enchant Item' }, { id = 'enchantChance', head = 'Enchant Chance', chip = 'big' } } })
-end
+layout.flairs = {
+    caption = 'Statue Flairs',
+    form = 'table',
+    sortable = true,
+    intro = { value = 'intro' },
+    columns = {
+        { kind = 'item', head = 'Statue', id = 'statue', field = 'statue' },
+        { kind = 'item', head = 'Marble', id = 'marble', field = 'marble' },
+        {
+            kind = 'spread',
+            id = 'tier',
+            field = 'costs',
+            each = { kind = 'number', field = 'cost', commas = true },
+            heads = { value = 'tier_heads' },
+        },
+    },
+}
 
--- Glorification's row: what every purchase takes, and the three texts the shop
--- shows in place of its description.
-local function glorification(one)
-    local g = one.glorification
-    return {
-        bonus = g.offer .. '<br>Once glorified: ' .. g.glorified .. '<br>On a map with no outpost: ' .. g.noOutpost,
-        cost = exact(g.price) .. 'x {{ItemDisplay|Orblet}} each purchase<br><small>The shop shows ' ..
-            exact(g.shownPrice) .. ' before the first; every purchase takes ' .. exact(g.price) .. '.</small>',
-        max = '&mdash;',
-    }
-end
+layout.outposts = {
+    caption = 'Outposts',
+    form = 'table',
+    collapsible = true,
+    sortable = true,
+    columns = {
+        { kind = 'plain', head = 'World', id = 'world', field = 'world', empty = '&mdash;' },
+        { kind = 'area', head = 'Map', id = 'map', field = 'map' },
+        { kind = 'amount', head = 'Kills to Clear', id = 'kills', field = 'kills' },
+    },
+}
 
-function p.orblets(frame)
-    local rows = {}
-    for at, one in ipairs(data.orblets) do
-        local most = one.maxLevel
-        local cells = {
-            name = T.name(one.name),
-            bonus = T.text(one.text, {
-                ['{'] = PerLevel.text({ kind = 'add', per = one.perLevel }),
-                ['}'] = PerLevel.text({ kind = 'add', per = one.perLevel }, 'multi') }),
-            max = T.amount(most),
-            cost = one.costFormula and T.costs({ formula = one.costFormula, max = most,
-                today = T.amount(one.costToMax), unit = ' Orblets' }) or '&mdash;',
-        }
-        if one.glorification then
-            for key, value in pairs(glorification(one)) do cells[key] = value end
-        end
-        rows[#rows + 1] = { key = tostring(at), maxLevel = not one.glorification and most or nil, cells = cells }
-    end
-    return T.draw(frame, { name = 'orblets', caption = frame.args.caption or 'Orblet Shop', rows = rows,
-        columns = {
-            { id = 'name', head = 'Upgrade' }, { id = 'bonus', head = 'Bonus' },
-            { id = 'max', head = 'Max Lv' }, { id = 'cost', head = 'Cost' } } })
-end
-
-function p.flairs(frame)
-    local flairs = data.flairs
-    local rows = {}
-    for at, one in ipairs(flairs.rows) do
-        local cells = { statue = '{{ItemDisplay|' .. one.statue .. '}}', marble = '{{ItemDisplay|' .. one.marble .. '}}' }
-        for tier, cost in ipairs(one.costs) do cells['tier' .. tier] = exact(cost) end
-        rows[#rows + 1] = { key = tostring(at), cells = cells }
-    end
-    local columns = { { id = 'statue', head = 'Statue' }, { id = 'marble', head = 'Marble' } }
-    for tier, multi in ipairs(flairs.multis) do
-        columns[#columns + 1] = { id = 'tier' .. tier,
-            head = 'Tier ' .. tier .. ' (' .. T.amount(multi) .. 'x)' }
-    end
-    local intro = "Unlocked by the Royal Armory's '''" .. tostring(flairs.unlockedBy) .. "''' upgrade. " ..
-        'Each tier is bought with the statue\'s marble, and multiplies the statue EXP of each statue of ' ..
-        'its kind deposited by the figure in its heading.\n'
-    -- A grid of costs compared down its columns: a table, not cards.
-    return intro .. T.draw(frame, { name = 'flairs', form = 'table', class = 'wikitable sortable',
-        caption = frame.args.caption or 'Statue Flairs', rows = rows, columns = columns })
-end
-
-function p.outposts(frame)
-    local rows = {}
-    for at, one in ipairs(data.outposts) do
-        rows[#rows + 1] = { key = tostring(at), cells = {
-            world = one.world or '&mdash;', map = T.area(one.map), kills = T.amount(one.kills) } }
-    end
-    return T.draw(frame, { name = 'outposts', form = 'table', class = 'wikitable sortable mw-collapsible',
-        caption = frame.args.caption or 'Outposts', rows = rows, columns = {
-            { id = 'world', head = 'World' }, { id = 'map', head = 'Map' }, { id = 'kills', head = 'Kills to Clear' } } })
-end
-
-return p
+return T.subject('RoyalGuardian', layout)

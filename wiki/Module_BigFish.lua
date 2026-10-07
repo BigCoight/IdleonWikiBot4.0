@@ -1,49 +1,46 @@
--- Draws the Big Fish's shop from the data IdleonWikiBot publishes.
+-- Module:BigFish: lays out the tables of Module:BigFish/data.json.
 --
--- The data lives at Module:BigFish/data.json and is written by the bot from the
--- game's own lists. Do not edit that page: the next run replaces it. This module
--- is safe to edit -- it is presentation.
+-- IdleonWikiBot writes the data page from the game's own files: the rows, and
+-- nothing about how they look. This module is the wiki's: it says how each
+-- table looks, and IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how
+-- to change a table, with worked examples; Module:GameTable/doc lists every
+-- option.
 --
--- p.advice  every piece of advice the Big Fish sells: its name and the game's
---           text, its bonus filled from its curve, with a level box
+-- An article draws a table with {{#invoke:BigFish|<table>}}. The tables: advice.
 
-local data = mw.loadJsonData('Module:BigFish/data.json')
 local T = require('Module:GameTable')
-local PerLevel = require('Module:PerLevel')
 
-local p = {}
+local layout = {}
 
--- A number as the curve writes it: whole where it is whole.
-local function plain(value)
-    if value == math.floor(value) then
-        return string.format('%d', value)
-    end
-    return tostring(value)
-end
+layout.advice = {
+    caption = 'Advice 4 $',
+    columns = {
+        { kind = 'plain', head = 'Name', id = 'name', field = 'name' },
+        {
+            kind = 'text',
+            head = 'Info',
+            id = 'info',
+            field = 'text',
+            fill = {
+                ['{'] = {
+                    kind = 'choose',
+                    by = { field = 'fill' },
+                    kinds = {
+                        curve = { kind = 'perLevel', field = 'curve', bold = true },
+                        text = { kind = 'plain', field = 'bonus_text', bold = true },
+                    },
+                },
+                ['}'] = {
+                    kind = 'choose',
+                    by = { field = 'fill' },
+                    kinds = {
+                        curve = { kind = 'perLevel', field = 'curve', bold = true, form = 'multi' },
+                        text = { kind = 'plain', field = 'multi_text', bold = true },
+                    },
+                },
+            },
+        },
+    },
+}
 
--- The curve in place of the game's marks. A piece of advice gives
--- max × level ÷ (half + level): `{` is that bonus, `}` a multiplier the game
--- applies as 1 + bonus ÷ 100. The data's curve fills them per level; without
--- it, the curve is written out.
-local function curve(one)
-    if one.curve then
-        return { ['{'] = "'''" .. PerLevel.text(one.curve) .. "'''",
-            ['}'] = "'''" .. PerLevel.text(one.curve, 'multi') .. "'''" }
-    end
-    local half = plain(data.half)
-    return {
-        ['{'] = "'''{" .. plain(one.max) .. ' × level ÷ (' .. half .. " + level)}'''",
-        ['}'] = "'''{1 + " .. plain(one.max / 100) .. ' × level ÷ (' .. half .. " + level)}'''",
-    }
-end
-
-function p.advice(frame)
-    local rows = {}
-    for _, one in ipairs(data.advice) do
-        rows[#rows + 1] = { key = one.name, cells = { name = one.name, info = T.text(one.text, curve(one)) } }
-    end
-    return T.draw(frame, { caption = frame.args.caption or 'Advice 4 $', rows = rows,
-        columns = { { id = 'name', head = 'Name' }, { id = 'info', head = 'Info' } } })
-end
-
-return p
+return T.subject('BigFish', layout)

@@ -220,9 +220,15 @@ fact is captured by clicking the code in the app (`/capture`), and
 
 ### Publishing to the wiki
 
-The wiki reads bot data out of Cargo tables rather than from rendered wikitext.
-Every subject gets six pages: a data page the bot writes, a module and a store
-template that put it into Cargo, and a notes table only editors write. See
+The wiki reads bot data from data pages (`Module:X/data.json`) rather than from
+rendered wikitext. A **subject** (`subjects/`, one module per page) is the step
+after the repositories: a Python class declaring its tables and columns, which
+the bot publishes as the data page's rows and declarations, and which
+`Module:GameTable` draws from one generic call; a page another page queries
+also stores its rows in Cargo. Subjects are discovered, as repositories are, and
+the machinery they use (`Subject`, `Table`, the column kinds) is
+`core/wiki/subject.py`, `table.py` and `columns.py`. See
+[adding-a-wiki-table.md](adding-a-wiki-table.md) and
 [publishing-to-the-wiki.md](publishing-to-the-wiki.md).
 
 ### Bonus formulas

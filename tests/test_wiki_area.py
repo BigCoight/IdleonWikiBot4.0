@@ -2,24 +2,21 @@
 
 from __future__ import annotations
 
-import json
 from collections.abc import Callable
 from typing import Any
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import area
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects import area
 
 
 def test_the_page_is_listed_once() -> None:
-    assert data_pages.BUILDERS.count(area.area_data) == 1
+    assert data_pages.declared().count(area.Area) == 1
 
 
 def test_area_on_build_122(extracted: Callable[[str], Version]) -> None:
-    page: dict[str, Any] = json.loads(
-        area.area_data(Source.for_version(extracted("1.22")), "1.22").text
-    )
+    page: dict[str, Any] = area._payload(Source.for_version(extracted("1.22")), "1.22")
     areas = {one["name"]: one for one in page["areas"]}
     assert len(page["areas"]) == len(areas) == 153
     # The world map draws 141 nodes with everything unlocked; fillername is not

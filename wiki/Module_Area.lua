@@ -1,21 +1,23 @@
 -- An area (a map): a link to its place on the Worlds page, with its world's map
 -- on hover.
 --
--- The data lives at Module:Area/data.json and is written by IdleonWikiBot from
--- the game's own lists: every map, its world, and where the world map draws its
--- node. Do not edit that page: the next run replaces it. This module is safe to
--- edit -- it is presentation. The wiki's own facts live on Data:Area Notes: an
--- area's label on the map (BT, B1), the page its heading links to, the wiki's
--- spelling of its name, and a marker for a map the game does not draw.
+-- The data lives in the tables of Module:Area/data.json, which IdleonWikiBot
+-- writes from the game's own files: the rows, read with T.rows and T.values. Do
+-- not edit that page: the next run replaces it. This module is the wiki's, and
+-- IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how to change it;
+-- Module:GameTable/doc lists the helpers.
+-- The wiki's own facts live on Data:Area Notes: an area's label on the map (BT,
+-- B1), the page its heading links to, the wiki's spelling of its name, and a marker
+-- for a map the game does not draw.
 --
 -- p.run                 Template:Area (name): the link, with the map on hover
 -- p.getAreaTooltipHtml  the hover map alone, for names separated by ;
 -- p.problems            the notes that match no area, for Data:Area Notes
 -- p.index               every area by name and by world, for Module:AreaMapDisplay
 
-local data = mw.loadJsonData('Module:Area/data.json')
 
-local p = {}
+local T = require('Module:GameTable')
+local p = T.subject('Area', {})
 
 local TEMPLATE_OUTER = [=[[[Worlds#%s|<span class="simple-tooltip simple-tooltip-inline tooltipstered" data-simple-tooltip="%s">%s</span>]]]=]
 local TEMPLATE_ROOT = [=[&lt;div class='Infobox Detailbox'&gt;%s%s&lt;/div&gt;]=]
@@ -57,11 +59,11 @@ function p.index()
         if one.args[1] == 'areas' and one.args[2] then noted[one.args[2]] = one.args end
     end
     local byName, byWorld, worlds = {}, {}, {}
-    for _, world in ipairs(data.worlds) do
+    for _, world in ipairs(T.rows('Area', 'worlds')) do
         worlds[world.world] = world
         byWorld[world.world] = {}
     end
-    for _, area in ipairs(data.areas) do
+    for _, area in ipairs(T.rows('Area', 'areas')) do
         local note = noted[area.name] or {}
         noted[area.name] = nil
         local one = {
@@ -94,7 +96,7 @@ function p.index()
     for _, name in ipairs(stray) do
         problems[#problems + 1] = 'Data:Area Notes: TableNote areas|' .. name .. ' matches no area'
     end
-    index = { byName = byName, byWorld = byWorld, worlds = worlds, problems = problems, nodes = data.nodes }
+    index = { byName = byName, byWorld = byWorld, worlds = worlds, problems = problems, nodes = T.values('Area', 'values').nodes }
     return index
 end
 
@@ -106,7 +108,7 @@ end
 --- The centre of an area's node on its world's picture, or nil.
 function p.centre(area)
     if not area.x then return nil end
-    local node = data.nodes[area.node]
+    local node = T.values('Area', 'values').nodes[area.node]
     return area.x + node.width / 2, area.y + node.height / 2
 end
 

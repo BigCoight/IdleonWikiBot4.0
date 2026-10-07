@@ -5,8 +5,8 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.spelunking.tables import spelunking_page_read_rows
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects.spelunking.tables import spelunking_page_read_rows
 
 
 def test_a_read_gives_one_more_level_each_breakpoint(extracted: Callable[[str], Version]) -> None:

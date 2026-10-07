@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 from collections.abc import Callable
 from typing import Any
 
@@ -11,9 +10,9 @@ import pytest
 from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.caverns import layers, villagers
-from idleonwikibot.core.wiki.subjects.caverns.page import caverns_data
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects.caverns import layers, villagers
+from idleonwikibot.subjects.caverns.page import Caverns, _payload
 
 
 def _exp(villager: int, reaching: int) -> int:
@@ -44,7 +43,7 @@ def test_every_villager_is_published_to_the_same_level() -> None:
 
 
 def test_the_page_is_json_data_the_bot_may_send(extracted: Callable[[str], Version]) -> None:
-    page = caverns_data(Source.for_version(extracted("1.22")), "1.22")
+    page = Caverns(Source.for_version(extracted("1.22")), "1.22").page()
     assert data_pages.only_data([page]) == [page]
     assert page.title == "Module:Caverns/data.json"
 
@@ -113,7 +112,7 @@ class TestTheLayerRules:
 @pytest.fixture(scope="module")
 def page(extracted: Callable[[str], Version]) -> dict[str, Any]:
     """Build 1.22's Caverns page once for the section tests below."""
-    built: dict[str, Any] = json.loads(caverns_data(Source.for_version(extracted("1.22")), "1.22").text)
+    built: dict[str, Any] = _payload(Source.for_version(extracted("1.22")), "1.22")
     return built
 
 

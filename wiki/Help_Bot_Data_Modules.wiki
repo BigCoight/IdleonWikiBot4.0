@@ -1,0 +1,191 @@
+{{MessageBox
+| label = HELP
+| class = info
+| title = Changing how a table looks
+| content = Each subject's tables are laid out by a module of its own, such as [[Module:Breeding]]. The module is yours to change. This page shows how, one worked example at a time. Every option is listed on [[Module:GameTable/doc]].
+}}
+
+'''Pages:''' [[Help:Bot Data|Overview]], [[Help:Bot Data/Notes|Notes]], [[Help:Bot Data/Sources|Sources]], [[Help:Bot Data/Tables|Tables and numbers]], '''Modules'''
+
+__TOC__
+
+== Where things are ==
+Take Breeding's ''Unlockable Mobs'' cards, drawn on the [[Breeding]] page by <code><nowiki>{{#invoke:Breeding|mobs}}</nowiki></code>.
+
+* '''[[Module:Breeding/data.json]]''' holds the rows: each mob's name, world, gene, shiny bonus. IdleonWikiBot writes it from the game's files at every update. Do not edit it: the next update replaces it.
+* '''[[Module:Breeding]]''' says how each table looks. This is the page you edit.
+* '''[[Data:Breeding Notes]]''' holds notes on single rows (see [[#Example 10: a note on one row]]).
+
+To see which fields a table's rows have, open the data page and find the table under <code>_tables</code>: its <code>fields</code> lists them all.
+
+In Module:Breeding, each table has a layout:
+<syntaxhighlight lang="lua">
+layout.mobs = {
+    caption = 'Unlockable Mobs',
+    collapsible = true,
+    tabs = { field = 'world', title = 'World {value}' },
+    columns = {
+        { kind = 'plain', head = 'Name', id = 'name', field = 'name' },
+        { kind = 'picture', head = 'Normal', id = 'normal', field = 'normal_file', size = 48, link = false },
+        ...
+    },
+}
+</syntaxhighlight>
+
+Each line in <code>columns</code> is one column (on cards: one chip, line or picture). <code>kind</code> says what it draws, <code>head</code> its heading, <code>field</code> the field it reads.
+
+== Before you save ==
+Preview first. Under the edit box of a module, ''Preview page with this template'' takes the name of a page that uses the module (Breeding). The preview shows that page drawn with your unsaved module. A mistake shows as red text, or as a ''Lua error''; click it to read what went wrong.
+
+== Example 1: a label ==
+On the mob cards, the shiny bonus had no label. A card labels each chip with its column's heading, and this column had none. Give it one:
+<syntaxhighlight lang="lua">
+{
+    kind = 'choose',
+    head = 'Shiny Bonus',          -- the new line
+    id = 'what',
+    by = { field = 'shiny_kind' },
+    kinds = { ... },
+},
+</syntaxhighlight>
+Every mob card now reads ''Shiny Bonus · Faster Shiny Mob Lv Up Rate''.
+
+== Example 2: move, hide or add a column ==
+* '''Move''': cut the column's line and paste it where it should go.
+* '''Hide''': delete its line. Or, on one page only, name the columns the page wants: <code><nowiki>{{#invoke:Breeding|mobs|columns=name,normal,gene}}</nowiki></code>.
+* '''Add''': write a new line reading a field the data page has. To show each mob's world on its card:
+<syntaxhighlight lang="lua">
+{ kind = 'plain', head = 'World', field = 'world' },
+</syntaxhighlight>
+
+== Example 3: cards or a table ==
+GameTable chooses cards or a table from what a table holds. To choose yourself, add <code>form</code>: <code>'table'</code>, <code>'upgrade'</code> (cards) or <code>'numbers'</code> (number cards).
+<syntaxhighlight lang="lua">
+layout.hearts = {
+    caption = 'Breedability',
+    form = 'table',
+    ...
+}
+</syntaxhighlight>
+One page can ask for another form without changing the module: <code><nowiki>{{#invoke:Breeding|hearts|style=upgrade}}</nowiki></code>.
+
+== Example 4: words around a value ==
+<code>before</code> and <code>after</code> put text either side of a value; <code>bold</code>, <code>italic</code> and <code>small</code> wrap it. When the row has no value, the words go too.
+<syntaxhighlight lang="lua">
+{ kind = 'amount', head = 'Multiplier', field = 'base', after = 'x' },
+{ kind = 'text', field = 'secondary', before = "<br/>'''Secondary: '''" },
+</syntaxhighlight>
+<code>empty</code> says what an empty cell shows: <code>empty = ''</code> for nothing, <code>empty = 'Initially Unlocked'</code> for words.
+
+== Example 5: draw one cell yourself ==
+The egg table shows multipliers the way the wiki always wrote them: two decimals below 100 (''1.25x''), whole and grouped from 100 (''1,379x''). No kind does that, so Module:Breeding has a function for it, and the columns use it as their <code>draw</code>:
+<syntaxhighlight lang="lua">
+-- A multiplier: to two decimals below 100 (1.25x), whole and grouped from 100 (1,379x).
+local function times(_, drawn, value)
+    if type(value) ~= 'number' then return drawn end
+    if value >= 100 then
+        return mw.language.getContentLanguage():formatNum(math.floor(value + 0.5)) .. 'x'
+    end
+    return (string.format('%.2f', value):gsub('0+$', ''):gsub('%.$', '')) .. 'x'
+end
+
+...
+{ kind = 'plain', head = 'Mob Power Cap', id = 'power', field = 'power', draw = times },
+</syntaxhighlight>
+A <code>draw</code> function gets three things: the row, the cell as GameTable would draw it, and the value. What it returns is the cell.
+
+The gene types work the same way. The game calls them Red, Green, Special and Unsure; the wiki's names are in a Lua table at the top of the module:
+<syntaxhighlight lang="lua">
+local TYPES = { Red = 'Fighter', Green = 'Forager', Special = 'Special', Unsure = '&mdash;' }
+...
+{ kind = 'plain', head = 'Type', field = 'type',
+  draw = function(row, drawn) return TYPES[row.type] or drawn end },
+</syntaxhighlight>
+
+== Example 6: lay out a card yourself ==
+To arrange a card's inside your own way, give the table a <code>card</code> function. It gets the row, every cell already drawn (by column id) and the card's level box:
+<syntaxhighlight lang="lua">
+layout.mobs.card = function(row, cells, level)
+    return level ..
+        '<div class="breeding-mob">' .. cells.normal .. cells.shiny .. '</div>' ..
+        '<div class="breeding-bonus">' .. cells.what .. ' ' .. cells.amount .. '</div>'
+end
+</syntaxhighlight>
+GameTable still draws the grid of cards, the tabs, the folding and the notes. Style the new classes in the subject's stylesheet (next example).
+
+== Example 7: your own CSS ==
+# Create '''Template:Breeding/styles.css'''. Its rules apply to Breeding's tables only if you aim them at Breeding's class names.
+# Name it in the module's last line: <code>return T.subject('Breeding', layout, { styles = 'Template:Breeding/styles.css' })</code>.
+
+Every table the module draws carries the classes <code>gt-breeding</code> and <code>gt-breeding-&lt;table&gt;</code> on the table itself (or its list of cards, or its board), and each column's cells, chips and lines carry <code>gt-col-&lt;id&gt;</code>:
+<syntaxhighlight lang="css">
+/* The shiny bonus chip on the mob cards, in gold. */
+.gt-breeding-mobs .gt-col-what .gt-value { color: #b8860b; }
+
+/* The card layout of Example 6. */
+.gt-breeding-mobs .breeding-mob { display: flex; gap: 4px; }
+.gt-breeding-mobs .breeding-bonus { font-weight: bold; }
+</syntaxhighlight>
+The stylesheet loads after GameTable's own, so its rules win where both aim at the same thing. [[Module:GameTable/doc#Styling]] lists every class name.
+
+== Example 8: a value the bot publishes ==
+Some things belong to the game but to no single row: a formula, or a text the game shows in a tooltip. The data page holds them under the table's <code>values</code>.
+
+Cooking's meal-level box computes a level's cost from the bot's formula. The layout names the formula with <code>{ value = ... }</code>, so a game update that changes the formula changes the box:
+<syntaxhighlight lang="lua">
+at_level = {
+    name = 'mealLevel',
+    label = 'Meal LV',
+    least = 1,
+    outputs = { { 'Cost', { value = 'cost' } }, { 'Total', { value = 'total' } } },
+},
+</syntaxhighlight>
+
+Cooking's ribbon headings show the game's text for each bonus on hover. <code>T.values</code> reads the values, and the module builds the headings:
+<syntaxhighlight lang="lua">
+local bonus = T.values('Cooking', 'ribbons')
+local function tip(label, text)
+    return label .. (text and ('{{Tooltip|' .. text .. '|*}}') or '')
+end
+...
+{ kind = 'amount', head = tip('With Equinox', bonus.equinox), id = 'equinox', field = 'equinox', after = 'x' },
+</syntaxhighlight>
+
+== Example 9: draw a whole table yourself ==
+When a table is unlike any other, write it in Lua. Killroy's Skull Shop is one: its offers sit on boards, a row of offers each, under headings the editors write. [[Module:Killroy]] draws it with its own function, over the bot's rows:
+<syntaxhighlight lang="lua">
+local T = require('Module:GameTable')
+local p = T.subject('Killroy', {})
+
+function p.shop(frame)
+    local notes = T.notes('Data:Killroy Notes')
+    for _, offer in ipairs(T.rows('Killroy', 'shop')) do
+        -- each offer's card: its picture, price and text, drawn by hand
+    end
+    ...
+    return T.cards(frame, { id = 'skull-shop-1', columns = 5, cards = cards })
+end
+
+return p
+</syntaxhighlight>
+* <code>T.rows(subject, table)</code> gives the rows, every field filled in.
+* <code>T.notes(page)</code> reads a notes page: <code>notes.get('Shop', 5)</code> is the note on row 5 of the table ''Shop''.
+* <code>T.cards</code>, <code>T.draw</code>, <code>T.text</code>, <code>T.amount</code> and the other helpers draw what you build ([[Module:GameTable/doc#Helpers]]).
+
+'''Count the bot's lists with <code>ipairs</code>, never with <code>#</code>.''' <code>#</code> counts nothing on data read from a data page, so a check like <code>#offer.rewards > 0</code> is always false.
+
+== Example 10: a note on one row ==
+Notes hold the wiki's own words about a row: a name the wiki uses, a link, a remark. They do not hold game facts: those come from the game, through the bot.
+
+On [[Data:Breeding Notes]], one line per note:
+<syntaxhighlight lang="wikitext">
+{{TableNote|eggs|1|egg=Normal Egg}}
+</syntaxhighlight>
+The table (<code>eggs</code>), the row (by its key: rarity 1), and the column to fill (<code>egg</code>, by its id). A column reads a note where its layout says <code>noted = { note = 'egg' }</code>. A note that names no row shows in red under the table.
+
+== When the bot changes the data ==
+A game update can rename or remove a field. A layout reading a field the data page no longer has shows a red line over the table:
+: ''Module:Breeding: the layout of mobs reads shiny_file, which Module:Breeding/data.json does not publish''
+Open the data page, find the table's <code>fields</code>, and change the layout to read the field that took its place. The bot checks every page using a subject before it publishes new data, and holds the update back when a table breaks.
+
+A new table the game adds has no layout yet. The bot writes a first one, for an editor to copy into the subject's module.

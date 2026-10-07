@@ -1,128 +1,239 @@
--- Draws the Laboratory's mainframe nodes, jewels and chips from the data IdleonWikiBot publishes.
+-- Module:Laboratory: lays out the tables of Module:Laboratory/data.json.
 --
--- The data lives at Module:Laboratory/data.json and is written by the bot from
--- the game's own lists. Do not edit that page: the next run replaces it. This
--- module is safe to edit -- it is presentation. The wiki's own facts live on
--- Data:Laboratory Notes (see Template:TableNote).
+-- IdleonWikiBot writes the data page from the game's own files: the rows, and
+-- nothing about how they look. This module is the wiki's: it says how each
+-- table looks, and IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how
+-- to change a table, with worked examples; Module:GameTable/doc lists every
+-- option.
 --
--- p.nodes   every node on the mainframe from the start: picture, name, effect
--- p.jewels  every jewel: picture, name, effect (its value, then with the node
---           that multiplies jewels connected), Jewel Spinner cost, next week on sale
--- p.chips   every chip: picture, name, effect, Chip Repository cost, next week on sale
--- p.board   the mainframe board: every node and jewel at its place, named on
---           hover and linking to its row, with the fixed connection ranges and
---           the ring the screen draws
+-- An article draws a table with {{#invoke:Laboratory|<table>}}. The tables: nodes, jewels, chips.
 
-local data = mw.loadJsonData('Module:Laboratory/data.json')
 local T = require('Module:GameTable')
 
-local p = {}
+local layout = {}
 
-function p.nodes(frame)
-    local notes = T.notes('Data:Laboratory Notes')
-    local rows = {}
-    for _, one in ipairs(data.nodes) do
-        -- A note's `after` is a line under the game's text.
-        local after = (notes.get('nodes', one.name) or {}).after
-        rows[#rows + 1] = {
-            key = one.name,
-            -- Other pages link to a node by this anchor (Laboratory#Animal_Farm).
-            attrs = { image = 'id="' .. mw.uri.anchorEncode(one.name) .. '"' },
-            cells = {
-                image = '[[File:' .. one.name .. ' Lab Bonus.png|link=]]',
-                name = '<b>' .. one.name .. '</b>',
-                effect = T.text(T.withoutTotals(one.text)) .. ((after and after ~= '') and ('<br>' .. after) or ''),
+layout.nodes = {
+    caption = 'Nodes',
+    collapsible = true,
+    columns = {
+        { kind = 'picture', head = 'Image ', id = 'image', field = 'image_file', cell = { field = 'anchor' } },
+        { kind = 'plain', head = 'Name', id = 'name', field = 'name', bold = true },
+        {
+            kind = 'text',
+            head = ' Effect',
+            id = 'effect',
+            field = 'text',
+            without_totals = true,
+            under = { { kind = 'plain', noted = { note = 'after' } } },
+        },
+    },
+}
+
+-- The headings of effect were computed from the data: read them from T.values.
+layout.jewels = {
+    caption = 'Jewel Table',
+    collapsible = true,
+    columns = {
+        {
+            kind = 'template',
+            head = 'Image',
+            id = 'picture',
+            role = 'image',
+            cell = { field = 'anchor' },
+            template = 'Icons',
+            args = { 'Console Jewel {name}' },
+            named = {},
+        },
+        { kind = 'plain', head = "style='width: 20%;' |Name", id = 'name', field = 'name', bold = true },
+        { kind = 'text', head = { value = 'effect_head' }, id = 'effect', field = 'effect_text' },
+        {
+            kind = 'choose',
+            head = "style='width: 23%;' |Jewel Spinner Cost",
+            id = 'cost',
+            by = { field = 'cost_kind' },
+            kinds = {
+                unlocked = {
+                    kind = 'plain',
+                    field = 'unlocked_by',
+                    before = 'Unlocked by the [[Arcane Cultist#The Tesseract|Tesseract]] upgrade ',
+                },
+                cost = {
+                    kind = 'item',
+                    field = 'item',
+                    quantity = { kind = 'amount', field = 'item_amount' },
+                    ['then'] = {
+                        {
+                            kind = 'amount',
+                            field = 'meal_amount',
+                            before = '<br>',
+                            after = 'x ',
+                            ['then'] = {
+                                {
+                                    kind = 'template',
+                                    id = 'icons',
+                                    noted = {
+                                        note = 'name',
+                                        table = 'meals',
+                                        key = 'meal',
+                                        page = 'Data:Cooking Notes',
+                                    },
+                                    template = 'Icons',
+                                    args = { '{meal}', '32', 'Cooking#Meals' },
+                                    named = { text = '{meal}' },
+                                },
+                            },
+                        },
+                        {
+                            kind = 'amount',
+                            field = 'spice_amount',
+                            before = '<br>',
+                            after = 'x ',
+                            ['then'] = {
+                                {
+                                    kind = 'plain',
+                                    field = 'spice_default',
+                                    noted = {
+                                        note = 'territory',
+                                        table = 'territories',
+                                        key = 'spice_territory',
+                                        format = '{{Spice|{}}}',
+                                        page = 'Data:Breeding Notes',
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
             },
-        }
-    end
-    return T.draw(frame, { name = 'nodes', notes = notes, class = 'wikitable mw-collapsible',
-        columns = { { id = 'image', head = 'Image ' }, { id = 'name', head = 'Name' }, { id = 'effect', head = ' Effect' } },
-        rows = rows })
-end
+        },
+        {
+            kind = 'choose',
+            head = 'Next Available',
+            id = 'next',
+            by = { field = 'cost_kind' },
+            kinds = {
+                unlocked = { kind = 'plain', field = 'no_date' },
+                cost = {
+                    kind = 'template',
+                    id = 'rotation',
+                    template = '#invoke:Lab Rotation',
+                    args = { 'when', '{name}' },
+                    named = {},
+                },
+            },
+        },
+    },
+}
 
-local function figure(value)
-    return string.format('%.10g', value)
-end
+layout.chips = {
+    caption = 'Chip Table',
+    collapsible = true,
+    columns = {
+        {
+            kind = 'template',
+            head = 'Image',
+            id = 'picture',
+            role = 'image',
+            cell = { field = 'anchor' },
+            template = 'Icons',
+            args = { 'Lab - {name}' },
+            named = {},
+        },
+        { kind = 'plain', head = "style='width: 17%;' | Name", id = 'name', field = 'name', bold = true },
+        {
+            kind = 'text',
+            head = 'Effect',
+            id = 'effect',
+            field = 'text',
+            fill = {
+                ['{'] = { kind = 'number', field = 'value', format = '%.10g' },
+                ['}'] = { kind = 'number', field = 'value', format = '%.10g', scale = 0.01, offset = 1 },
+                ['#'] = '',
+            },
+            under = { { kind = 'plain', noted = { note = 'after' } } },
+        },
+        {
+            kind = 'choose',
+            head = "style='width: 23%;' |Repository Cost",
+            id = 'cost',
+            by = { field = 'cost_kind' },
+            kinds = {
+                unlocked = {
+                    kind = 'plain',
+                    field = 'unlocked_by',
+                    before = 'Unlocked by the [[Arcane Cultist#The Tesseract|Tesseract]] upgrade ',
+                },
+                cost = {
+                    kind = 'item',
+                    field = 'item',
+                    quantity = { kind = 'amount', field = 'item_amount' },
+                    ['then'] = {
+                        {
+                            kind = 'amount',
+                            field = 'meal_amount',
+                            before = '<br>',
+                            after = 'x ',
+                            ['then'] = {
+                                {
+                                    kind = 'template',
+                                    id = 'icons',
+                                    noted = {
+                                        note = 'name',
+                                        table = 'meals',
+                                        key = 'meal',
+                                        page = 'Data:Cooking Notes',
+                                    },
+                                    template = 'Icons',
+                                    args = { '{meal}', '32', 'Cooking#Meals' },
+                                    named = { text = '{meal}' },
+                                },
+                            },
+                        },
+                        {
+                            kind = 'amount',
+                            field = 'spice_amount',
+                            before = '<br>',
+                            after = 'x ',
+                            ['then'] = {
+                                {
+                                    kind = 'plain',
+                                    field = 'spice_default',
+                                    noted = {
+                                        note = 'territory',
+                                        table = 'territories',
+                                        key = 'spice_territory',
+                                        format = '{{Spice|{}}}',
+                                        page = 'Data:Breeding Notes',
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
+            },
+        },
+        {
+            kind = 'choose',
+            head = 'Next Available',
+            id = 'next',
+            by = { field = 'cost_kind' },
+            kinds = {
+                unlocked = { kind = 'plain', field = 'no_date' },
+                cost = {
+                    kind = 'template',
+                    id = 'rotation',
+                    template = '#invoke:Lab Rotation',
+                    args = { 'when', '{name}' },
+                    named = {},
+                },
+            },
+        },
+    },
+}
 
--- A spice is named after the territory that forages it: the data names the
--- territory's fight, and the territory's name is the wiki's, on Data:Breeding
--- Notes.
-local breedingNotes
-local function spice(number, fight)
-    breedingNotes = breedingNotes or T.notes('Data:Breeding Notes')
-    local named = fight and (breedingNotes.get('territories', fight) or {}).territory
-    return named and ('{{Spice|' .. named .. '}}') or ('Spice ' .. figure(number + 1))
-end
+local p = T.subject('Laboratory', layout)
 
--- A meal the game renamed is drawn by its note on Data:Cooking Notes, as the
--- Cooking page's tables draw it.
-local cookingNotes
-local function meal(name)
-    cookingNotes = cookingNotes or T.notes('Data:Cooking Notes')
-    local note = cookingNotes.get('meals', name)
-    return (note and note.name) or ('{{Icons|' .. name .. '|text=' .. name .. '|32|Cooking#Meals}}')
-end
-
-local function cost(one)
-    return T.amount(one.itemAmount) .. 'x {{ItemDisplay|' .. one.item .. '}}' ..
-        '<br>' .. T.amount(one.mealAmount) .. 'x ' .. meal(one.meal) ..
-        '<br>' .. T.amount(one.spiceAmount) .. 'x ' .. spice(one.spice, one.spiceTerritory)
-end
-
--- A jewel's effect with both its values where the game writes one: "}x" is
--- "(1.5x/2.25x)", "{%" is "(40%/60%)", and "1.}x" (a multiplier written as its
--- hundredths) is "(1.10x/1.15x)". The player's running total is left out.
-local function both(text, value, withNode)
-    local said = T.withoutTotals(text):gsub('1%.([{}])x', function()
-        return '(' .. string.format('%.2f', 1 + value / 100) .. 'x/' .. string.format('%.2f', 1 + withNode / 100) .. 'x)'
-    end)
-    said = said:gsub('([{}])([x%%]?)', function(_, unit)
-        return '(' .. figure(value) .. unit .. '/' .. figure(withNode) .. unit .. ')'
-    end)
-    return T.text(said)
-end
-
--- A jewel a Tesseract upgrade unlocks is not sold at the Jewel Spinner: its cost
--- cell names the upgrade, and it has no date in the rotation.
-local function rows(list, picture, effect)
-    local out = {}
-    for _, one in ipairs(list) do
-        local unlocked = one.unlockedBy
-        out[#out + 1] = { key = one.name, attrs = { picture = 'id="' .. one.name .. '"' }, cells = {
-            picture = '{{Icons|' .. picture .. one.name .. '}}',
-            name = '<b>' .. one.name .. '</b>',
-            effect = effect(one),
-            cost = unlocked and ('Unlocked by the [[Arcane Cultist#The Tesseract|Tesseract]] upgrade ' .. unlocked) or cost(one.cost),
-            next = unlocked and '&mdash;' or ('{{#invoke:Lab Rotation|when|' .. one.name .. '}}'),
-        } }
-    end
-    return out
-end
-
-function p.jewels(frame)
-    return T.draw(frame, { name = 'jewels', notes = T.notes('Data:Laboratory Notes'), class = 'wikitable mw-collapsible',
-        caption = 'Jewel Table',
-        rows = rows(data.jewels, 'Console Jewel ', function(one) return both(one.text, one.value, one.withNode) end),
-        columns = { { id = 'picture', head = 'Image', role = 'image' }, { id = 'name', head = "style='width: 20%;' |Name" },
-            { id = 'effect', head = 'Effect (Base/' .. data.nodeForJewels .. ' Node)' },
-            { id = 'cost', head = "style='width: 23%;' |Jewel Spinner Cost" }, { id = 'next', head = 'Next Available' } } })
-end
-
-function p.chips(frame)
-    local notes = T.notes('Data:Laboratory Notes')
-    -- The notes' `after` is a line under the game's text.
-    local function effect(one)
-        local after = (notes.get('chips', one.name) or {}).after
-        return T.text(one.text, T.base(one.value)) .. ((after and after ~= '') and ('<br>' .. after) or '')
-    end
-    return T.draw(frame, { name = 'chips', notes = notes, class = 'wikitable mw-collapsible',
-        caption = 'Chip Table',
-        rows = rows(data.chips, 'Lab - ', effect),
-        columns = { { id = 'picture', head = 'Image', role = 'image' }, { id = 'name', head = "style='width: 17%;' | Name" },
-            { id = 'effect', head = 'Effect' }, { id = 'cost', head = "style='width: 23%;' |Repository Cost" },
-            { id = 'next', head = 'Next Available' } } })
-end
-
+-- The module's own functions, drawing no table of the data page.
 -- A ring centred on (x, y): `range` is its radius.
 local function ring(root, x, y, range, border, title)
     root:tag('div')
@@ -141,7 +252,7 @@ local function icon(root, one, half)
 end
 
 function p.board(frame)
-    local board = data.board
+    local board = T.values('Laboratory', 'board')
     local root = mw.html.create('div')
         :css({ position = 'relative', width = board.width .. 'px', height = board.height .. 'px',
                ['max-width'] = 'none' })
@@ -153,7 +264,7 @@ function p.board(frame)
         :css({ position = 'absolute', left = board.prism.x .. 'px', top = board.prism.y .. 'px',
                ['line-height'] = '0', ['z-index'] = 2 })
         :wikitext('[[File:' .. board.prism.file .. '|link=|Prism]]')
-    for _, list in ipairs({ { data.board.nodes, board.nodeHalf }, { data.board.jewels, board.jewelHalf } }) do
+    for _, list in ipairs({ { T.values('Laboratory', 'board').nodes, board.nodeHalf }, { T.values('Laboratory', 'board').jewels, board.jewelHalf } }) do
         for _, one in ipairs(list[1]) do
             -- A fixed connection range, the same whatever bonuses connect further.
             if one.fixed then

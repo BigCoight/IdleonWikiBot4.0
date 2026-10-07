@@ -56,6 +56,14 @@
 #
 # WRITTEN BY CODE: no. Nothing in this project writes this file.
 
+# **Glowfish is in no group, and the wiki files it under Exclusive Pets.**
+# Glowfish (`w7b8`, row 148 of `CompanionDB`) is in neither list of
+# `CompanionSetsInfo[1]` on 1.22, so the bot publishes it with no group and the
+# Exclusive tab leaves it out. A wiki editor set its group to Exclusive Pets by
+# hand on Module:Companion/data.json (revision 97609, 2026-09-24); the next run
+# replaced that edit with the game's answer. Until the rule that puts Glowfish
+# on the Exclusive tab is found and read, this is an open bug in the group
+# reading, not a settled fact.
 [[group]]
 order = 3
 name = "Exclusive Pets"

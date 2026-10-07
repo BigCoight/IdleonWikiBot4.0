@@ -13,16 +13,51 @@ import pytest
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.events import page as events
-from idleonwikibot.core.wiki.subjects.events.boxes import box_table
 from idleonwikibot.models.enums.slot_comparison import SlotComparison
 from idleonwikibot.models.misc.roll_outcome import AccountTest
 from idleonwikibot.repos.misc import event_box_counts as counts
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects.events import page as events
+from idleonwikibot.subjects.events.boxes import box_table
 
 
-def test_the_page_is_listed_once() -> None:
-    assert data_pages.BUILDERS.count(events.events_data) == 1
+def test_the_subject_is_declared_once_and_built_on_request() -> None:
+    assert data_pages.declared().count(events.Events) == 1
+    assert events.Events.on_request
+
+
+#: A box as the data page publishes it: a milestone, where it cannot be opened,
+#: a spawn with its stats, and a row whose amount depends on the count.
+BOX = {
+    "box": "Beach Oyster", "boxId": "Quest50",
+    "milestones": [{"items": [{"id": "A", "name": "Hat"}], "quantity": 1, "from": 400, "to": 400, "once": True}],
+    "notOpened": ["in the Colosseum", "in The Rift"],
+    "rows": [{"items": [{"id": "B", "name": "Coin"}, {"id": "C", "name": "Gem"}], "chance": 0.5,
+              "byCount": [{"counts": [{"from": 1, "to": 150}], "quantity": 2},
+                          {"counts": [{"after": 150, "to": None}], "low": 3, "high": 5}]}],
+    "spawns": [{"id": "frogG", "name": "Frog", "chance": 1.0}],
+    "spawned": {"hp": {"add": 0, "mul": 2, "power": 1.5}, "exp": {"add": 10, "mul": 1, "power": 1}},
+}
+
+
+def test_a_box_states_its_lines_and_draws_its_tables() -> None:
+    payload = {"currencies": [], "editions": [{"key": "Summer Break 2021", "boxes": [BOX], "uses": []}]}
+    subject = events.Events(None, "1.22")  # type: ignore[arg-type]
+    subject._events = payload
+    assert events.box_lines(BOX) == [
+        "The 400th {{ItemDisplay|Beach Oyster}} opened gives {{ItemDisplay|Hat}} in place of the roll, once.",
+        "Can't be opened in the Colosseum or in The Rift."]
+    drops = subject.drop_rows()
+    # A family is a row per member, each its share; the amount by the boxes opened.
+    assert [(one["name"], one["chance"]) for one in drops] == [("Coin", 0.25), ("Gem", 0.25)]
+    assert [band["counts"] for band in drops[0]["bands"]] == ["1st&ndash;150th", "After the 150th"]
+    assert subject.spawn_rows()[0]["spawn_line"] == (
+        "The monster has &lfloor;2 &times; level<sup>1.5</sup>&rfloor; HP and gives "
+        "&lfloor;{{Numdisplay|10}} + level<sup>1</sup>&rfloor; EXP, the level being the opening character's.")
+    # part=drops draws the lines, the rare chances and the drops, not the spawns.
+    assert subject.call_for("box", "|edition=Summer Break 2021|box=Beach Oyster|part=drops") == (
+        "box", "|edition=Summer Break 2021|box_id=Quest50|also=rare,drops")
+    assert subject.call_for("box", "|edition=Summer Break 2021|box=Quest50|part=spawns")[0] == "spawns"
 
 
 def test_every_edition_names_its_evidence_and_is_listed_once() -> None:

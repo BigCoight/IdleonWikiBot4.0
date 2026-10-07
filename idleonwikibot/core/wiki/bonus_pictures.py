@@ -19,9 +19,9 @@ from pathlib import Path
 from idleonwikibot import paths
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.bonuses import picture_candidates
 from idleonwikibot.repos.overrides import path_of
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects.bonuses import picture_candidates
 
 HEADER = """\
 # The bonus pictures the wiki holds, by file name.

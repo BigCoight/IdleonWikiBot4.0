@@ -14,11 +14,11 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import forging
 from idleonwikibot.facts.world1.forge_card_drop import read_forge_card_drop
 from idleonwikibot.models.world1.forge_card_drop import ForgeCardDrop, ForgeCardTab
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world1.forge_card_drop_repo import ForgeCardDropRepo
+from idleonwikibot.subjects import forging
 
 GA = "a.engine.getGameAttribute"
 SLOT = "Math.floor((this._ItemDragID-2)/3)"
@@ -143,7 +143,8 @@ def test_build_122_drops_a_card_on_every_tab(extracted: Callable[[str], Version]
 
 
 def test_build_122_page_works_each_tab_s_chances(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(forging.forging_data(Source.for_version(extracted("1.22")), "1.22").text)["cards"]
+    page = forging.Forging(Source.for_version(extracted("1.22")), "1.22")._rule()
+    assert page is not None
     assert [one["card"] for one in page["tabs"]] == [
         "Fire Forge Card",
         "Cinder Forge Card",
@@ -155,3 +156,11 @@ def test_build_122_page_works_each_tab_s_chances(extracted: Callable[[str], Vers
     fewest = page["examples"][0]
     assert fewest["bars"] == 4
     assert [one["chance"] for one in fewest["chances"]][:2] == [0.02, 0.06]
+
+
+def test_build_122_declares_the_three_tables_one_call_draws(extracted: Callable[[str], Version]) -> None:
+    page = json.loads(forging.Forging(Source.for_version(extracted("1.22")), "1.22").page().text)
+    # The rule's numbers a sentence writes are the cards table's values, for Module:Forging's value.
+    assert page["_tables"]["cards"]["values"]["fewestBars"] == 4
+    certain = page["_tables"]["chances"]["rows"][-1]
+    assert (certain["row_kind"], certain["cells"][0]["kind"]) == ("certain", "bars")

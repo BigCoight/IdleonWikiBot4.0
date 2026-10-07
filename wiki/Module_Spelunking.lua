@@ -1,8 +1,10 @@
 -- Reads the spelunking data IdleonWikiBot publishes and puts it into Cargo.
 --
--- The data lives at Module:Spelunking/data.json and is written by the bot from
--- the game's own files. Do not edit that page: the next run replaces it. This
--- module is safe to edit -- it is presentation and glue.
+-- The data lives in the tables of Module:Spelunking/data.json, which IdleonWikiBot
+-- writes from the game's own files: the rows, read with T.rows and T.values. Do
+-- not edit that page: the next run replaces it. This module is the wiki's, and
+-- IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how to change it;
+-- Module:GameTable/doc lists the helpers.
 --
 -- p.store   emits one SpelunkingStore per rock and one
 --           SpelunkingTunnelStore per tunnel. Data:Spelunking calls this,
@@ -18,9 +20,8 @@
 -- p.autoElixirs when Auto uses each elixir
 -- p.autoValue  one number of the Auto rule, for a sentence
 
-local data = mw.loadJsonData('Module:Spelunking/data.json')
 local T = require('Module:GameTable')
-local p = {}
+local p = T.subject('Spelunking', {})
 
 local function value(one)
     if one == nil then return '' end
@@ -29,7 +30,7 @@ end
 
 function p.store(frame)
     local out = {}
-    for _, one in ipairs(data.rocks) do
+    for _, one in ipairs(T.rows('Spelunking', 'rocks')) do
         out[#out + 1] = table.concat({
             '{{SpelunkingStore',
             '|name=', value(one.name),
@@ -46,7 +47,7 @@ function p.store(frame)
             '}}',
         })
     end
-    for _, one in ipairs(data.elixirs) do
+    for _, one in ipairs(T.rows('Spelunking', 'elixirs')) do
         out[#out + 1] = table.concat({
             '{{SpelunkingElixirStore',
             '|position=', value(one.position),
@@ -55,7 +56,7 @@ function p.store(frame)
             '}}',
         })
     end
-    for _, one in ipairs(data.amber) do
+    for _, one in ipairs(T.rows('Spelunking', 'amber')) do
         out[#out + 1] = table.concat({
             '{{SpelunkingAmberStore',
             '|tier=', value(one.tier),
@@ -65,7 +66,7 @@ function p.store(frame)
             '}}',
         })
     end
-    for _, one in ipairs(data.chapters) do
+    for _, one in ipairs(T.rows('Spelunking', 'chapters')) do
         out[#out + 1] = table.concat({
             '{{SpelunkingChapterStore',
             '|chapter=', value(one.chapter),
@@ -80,7 +81,7 @@ function p.store(frame)
             '}}',
         })
     end
-    for _, one in ipairs(data.hauls) do
+    for _, one in ipairs(T.rows('Spelunking', 'hauls')) do
         out[#out + 1] = table.concat({
             '{{SpelunkingHaulStore',
             '|position=', value(one.position),
@@ -91,7 +92,7 @@ function p.store(frame)
             '}}',
         })
     end
-    for _, one in ipairs(data.upgrades) do
+    for _, one in ipairs(T.rows('Spelunking', 'upgrades')) do
         out[#out + 1] = table.concat({
             '{{SpelunkingShopStore',
             '|name=', value(one.name),
@@ -112,7 +113,7 @@ function p.store(frame)
             '}}',
         })
     end
-    for _, one in ipairs(data.tunnels) do
+    for _, one in ipairs(T.rows('Spelunking', 'tunnels')) do
         out[#out + 1] = table.concat({
             '{{SpelunkingTunnelStore',
             '|name=', value(one.name),
@@ -133,13 +134,13 @@ end
 -- correctly.
 function p.count()
     local found = 0
-    for _ in ipairs(data.rocks) do found = found + 1 end
+    for _ in ipairs(T.rows('Spelunking', 'rocks')) do found = found + 1 end
     return found
 end
 
 function p.bosses()
     local found = 0
-    for _, one in ipairs(data.rocks) do
+    for _, one in ipairs(T.rows('Spelunking', 'rocks')) do
         if one.isBoss == 1 then found = found + 1 end
     end
     return found
@@ -147,13 +148,13 @@ end
 
 function p.upgrades()
     local found = 0
-    for _ in ipairs(data.upgrades) do found = found + 1 end
+    for _ in ipairs(T.rows('Spelunking', 'upgrades')) do found = found + 1 end
     return found
 end
 
 function p.tunnels()
     local found = 0
-    for _ in ipairs(data.tunnels) do found = found + 1 end
+    for _ in ipairs(T.rows('Spelunking', 'tunnels')) do found = found + 1 end
     return found
 end
 
@@ -296,7 +297,7 @@ function p.shop(frame)
     local ladder = rungs()
     -- The bot's own row for each upgrade, by name: the formula its costs are priced by.
     local byName = {}
-    for _, one in ipairs(data.upgrades or {}) do byName[one.name] = one end
+    for _, one in ipairs(T.rows('Spelunking', 'upgrades') or {}) do byName[one.name] = one end
     local PerLevel = require('Module:PerLevel')
     local drawn, seen = {}, nil
     for _, row in ipairs(rows) do
@@ -410,7 +411,7 @@ end
 
 function p.chapters(frame)
     local chapters, order = {}, {}
-    for _, row in ipairs(data.chapters) do
+    for _, row in ipairs(T.rows('Spelunking', 'chapters')) do
         if not chapters[row.chapter] then
             chapters[row.chapter] = {}
             order[#order + 1] = row.chapter
@@ -453,7 +454,7 @@ end
 -- it. A read gives the curve's whole part or one more, the game's draw deciding,
 -- so each count can come from a smaller stack than the one that guarantees it.
 function p.pageReads(frame)
-    local reads = data.pageReads
+    local reads = T.values('Spelunking', 'values').pageReads
     if not reads then return '' end
     local rows = {}
     for _, one in ipairs(reads.rows) do
@@ -489,7 +490,7 @@ local function seconds(n)
 end
 
 function p.auto(frame)
-    local auto = data.auto
+    local auto = T.values('Spelunking', 'values').auto
     if not auto then return '' end
     local gems = '[[Gem Shop|' .. auto.gemPurchase .. ']]'
     local drawn = {}
@@ -550,7 +551,7 @@ local function autoRule(one)
 end
 
 function p.autoElixirs(frame)
-    local auto = data.auto
+    local auto = T.values('Spelunking', 'values').auto
     if not auto then return '' end
     local drawn = {}
     for _, one in ipairs(auto.elixirs) do
@@ -566,7 +567,7 @@ local AUTO_VALUES = { spotTries = true, tutorialSteps = true, updateMs = true }
 
 function p.autoValue(frame)
     local name = frame.args[1] or ''
-    local auto = data.auto
+    local auto = T.values('Spelunking', 'values').auto
     if not AUTO_VALUES[name] or not auto or auto[name] == nil then
         return '<span class="error">Module:Spelunking: no Auto value ' .. mw.text.nowiki(name) .. '</span>'
     end

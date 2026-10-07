@@ -15,7 +15,7 @@ keyed by the upgrade's row::
 functions it calls (``UnitSpecEffect``, ``SupportEXP``, ``MarbleDrop`` ...).
 This reads the rows the chain has a branch for and each constant a branch's
 formula is built on; the formulas' shapes are the subject module's
-(:mod:`core.wiki.subjects.royal_armory`), which states them.
+(:mod:`subjects.royal_armory`), which states them.
 
 The reader matches the minified text after naming the three expressions every
 branch repeats (the row, the game-attribute call, ``c.asNumber``), and refuses

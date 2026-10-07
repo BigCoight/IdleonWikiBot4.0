@@ -1,43 +1,54 @@
--- Draws the Death Bringer's Grimoire upgrades from the data IdleonWikiBot
--- publishes.
+-- Module:Grimoire: lays out the tables of Module:Grimoire/data.json.
 --
--- The data lives at Module:Grimoire/data.json and is written by the bot from the
--- game's own lists. Do not edit that page: the next run replaces it. This
--- module is safe to edit -- it is presentation. The wiki's own facts live on
--- Data:Grimoire Notes (see Template:TableNote).
+-- IdleonWikiBot writes the data page from the game's own files: the rows, and
+-- nothing about how they look. This module is the wiki's: it says how each
+-- table looks, and IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how
+-- to change a table, with worked examples; Module:GameTable/doc lists every
+-- option.
 --
--- p.upgrades   every upgrade: picture, name, bonus, bone, upgrades needed first,
---              highest level, notes
+-- An article draws a table with {{#invoke:Grimoire|<table>}}. The tables: upgrades.
 
-local data = mw.loadJsonData('Module:Grimoire/data.json')
 local T = require('Module:GameTable')
 
-local p = {}
+local layout = {}
 
-function p.upgrades(frame)
-    local rows = {}
-    for at, one in ipairs(data.upgrades) do
-        rows[#rows + 1] = { key = one.name, maxLevel = one.maxLevel, cells = {
-            -- The game marks a name with (#) where its screen shows a count.
-            image = '[[File:GrimoireUpg' .. (at - 1) .. '.png|link=]]', name = (one.name:gsub('%s*%(#%)', '')),
-            -- } is the bonus as a multiplier; "Target: $" names the player's current target.
-            bonus = T.text(T.withoutTotals(one.text:gsub('%s*Target:%s*%$', '')), {
-                ['{'] = T.perLevel(one.perLevel),
-                ['}'] = '(1 + ' .. T.perLevel(one.perLevel / 100) .. ')',
-            }),
-            -- Typed a level, the bones it costs: the bot's formula, before discounts.
-            bone = one.costFormula and T.costs({ formula = one.costFormula, max = one.maxLevel,
-                unit = 'x ' .. one.cost.name, note = 'Before discounts.',
-                today = '{{Icons|' .. one.cost.id:lower() .. '|text=' .. one.cost.name .. '}}' })
-                or '{{Icons|' .. one.cost.id:lower() .. '|text=' .. one.cost.name .. '}}',
-            requires = T.amount(one.requires),
-            max = one.maxLevel and T.amount(one.maxLevel) or '', note = '',
-        } }
-    end
-    return T.draw(frame, { name = 'upgrades', notes = T.notes('Data:Grimoire Notes'), caption = 'All Grimoire upgrades',
-        columns = { { id = 'image', head = 'Image' }, { id = 'name', head = 'Name' }, { id = 'bonus', head = 'Bonus' },
-            { id = 'bone', head = 'Bone Type' }, { id = 'requires', head = 'Upg To Unlock' },
-            { id = 'max', head = 'Max level' }, { id = 'note', head = 'Notes' } }, rows = rows })
-end
+layout.upgrades = {
+    caption = 'All Grimoire upgrades',
+    max_level = 'max_level',
+    columns = {
+        { kind = 'picture', head = 'Image', id = 'image', field = 'image_file' },
+        { kind = 'plain', head = 'Name', id = 'name', field = 'shown' },
+        {
+            kind = 'text',
+            head = 'Bonus',
+            id = 'bonus',
+            field = 'text',
+            without_totals = true,
+            fill = {
+                ['{'] = { kind = 'perLevel', field = 'per_level' },
+                ['}'] = { kind = 'perLevel', field = 'per_level', before = '(1 + ', after = ')', scale = 0.01 },
+            },
+        },
+        {
+            kind = 'costs',
+            head = 'Bone Type',
+            id = 'bone',
+            formula = { field = 'cost_formula' },
+            max = { field = 'max_level' },
+            unit = { field = 'cost_unit' },
+            note = 'Before discounts.',
+            today = {
+                kind = 'template',
+                id = 'bone_icon',
+                template = 'Icons',
+                args = { '{cost_icon}' },
+                named = { text = '{cost_name}' },
+            },
+        },
+        { kind = 'amount', head = 'Upg To Unlock', id = 'requires', field = 'requires' },
+        { kind = 'amount', head = 'Max level', id = 'max', field = 'max_level', empty = '' },
+        { kind = 'note', head = 'Notes', id = 'note' },
+    },
+}
 
-return p
+return T.subject('Grimoire', layout)

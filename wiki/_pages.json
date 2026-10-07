@@ -1370,5 +1370,321 @@
  {
   "file": "Module_Stamps.lua",
   "title": "Module:Stamps"
+ },
+ {
+  "file": "Help_Bot_Data_Modules.wiki",
+  "title": "Help:Bot Data/Modules"
+ },
+ {
+  "file": "Module_GameTable_doc.wiki",
+  "title": "Module:GameTable/doc"
+ },
+ {
+  "file": "Module_Breeding_doc.wiki",
+  "title": "Module:Breeding/doc"
+ },
+ {
+  "file": "Module_Cooking_doc.wiki",
+  "title": "Module:Cooking/doc"
+ },
+ {
+  "file": "Module_Killroy_doc.wiki",
+  "title": "Module:Killroy/doc"
+ },
+ {
+  "file": "Module_Anvil_doc.wiki",
+  "title": "Module:Anvil/doc"
+ },
+ {
+  "file": "Module_Arcade_doc.wiki",
+  "title": "Module:Arcade/doc"
+ },
+ {
+  "file": "Module_AtomCollider_doc.wiki",
+  "title": "Module:AtomCollider/doc"
+ },
+ {
+  "file": "Module_Beanstalk_doc.wiki",
+  "title": "Module:Beanstalk/doc"
+ },
+ {
+  "file": "Module_BigFish_doc.wiki",
+  "title": "Module:BigFish/doc"
+ },
+ {
+  "file": "Module_BirthdayCard_doc.wiki",
+  "title": "Module:BirthdayCard/doc"
+ },
+ {
+  "file": "Module_BonusBallot_doc.wiki",
+  "title": "Module:BonusBallot/doc"
+ },
+ {
+  "file": "Module_Bubba_doc.wiki",
+  "title": "Module:Bubba/doc"
+ },
+ {
+  "file": "Module_Button_doc.wiki",
+  "title": "Module:Button/doc"
+ },
+ {
+  "file": "Module_CardPack_doc.wiki",
+  "title": "Module:CardPack/doc"
+ },
+ {
+  "file": "Module_Clamworks_doc.wiki",
+  "title": "Module:Clamworks/doc"
+ },
+ {
+  "file": "Module_Classes_doc.wiki",
+  "title": "Module:Classes/doc"
+ },
+ {
+  "file": "Module_Colosseum_doc.wiki",
+  "title": "Module:Colosseum/doc"
+ },
+ {
+  "file": "Module_Companion_doc.wiki",
+  "title": "Module:Companion/doc"
+ },
+ {
+  "file": "Module_Construction_doc.wiki",
+  "title": "Module:Construction/doc"
+ },
+ {
+  "file": "Module_CoralReef_doc.wiki",
+  "title": "Module:CoralReef/doc"
+ },
+ {
+  "file": "Module_Divinity_doc.wiki",
+  "title": "Module:Divinity/doc"
+ },
+ {
+  "file": "Module_Dungeon_doc.wiki",
+  "title": "Module:Dungeon/doc"
+ },
+ {
+  "file": "Module_DungeonItems_doc.wiki",
+  "title": "Module:DungeonItems/doc"
+ },
+ {
+  "file": "Module_Dungeons_doc.wiki",
+  "title": "Module:Dungeons/doc"
+ },
+ {
+  "file": "Module_Equinox_doc.wiki",
+  "title": "Module:Equinox/doc"
+ },
+ {
+  "file": "Module_EventShop_doc.wiki",
+  "title": "Module:EventShop/doc"
+ },
+ {
+  "file": "Module_Forging_doc.wiki",
+  "title": "Module:Forging/doc"
+ },
+ {
+  "file": "Module_Gallery_doc.wiki",
+  "title": "Module:Gallery/doc"
+ },
+ {
+  "file": "Module_Gaming_doc.wiki",
+  "title": "Module:Gaming/doc"
+ },
+ {
+  "file": "Module_Gemshop_doc.wiki",
+  "title": "Module:Gemshop/doc"
+ },
+ {
+  "file": "Module_Grimoire_doc.wiki",
+  "title": "Module:Grimoire/doc"
+ },
+ {
+  "file": "Module_Guilds_doc.wiki",
+  "title": "Module:Guilds/doc"
+ },
+ {
+  "file": "Module_Islands_doc.wiki",
+  "title": "Module:Islands/doc"
+ },
+ {
+  "file": "Module_JellyOperator_doc.wiki",
+  "title": "Module:JellyOperator/doc"
+ },
+ {
+  "file": "Module_Laboratory_doc.wiki",
+  "title": "Module:Laboratory/doc"
+ },
+ {
+  "file": "Module_LegendTalents_doc.wiki",
+  "title": "Module:LegendTalents/doc"
+ },
+ {
+  "file": "Module_LimitedSpecials_doc.wiki",
+  "title": "Module:LimitedSpecials/doc"
+ },
+ {
+  "file": "Module_Mechanics_doc.wiki",
+  "title": "Module:Mechanics/doc"
+ },
+ {
+  "file": "Module_Minehead_doc.wiki",
+  "title": "Module:Minehead/doc"
+ },
+ {
+  "file": "Module_Minigames_doc.wiki",
+  "title": "Module:Minigames/doc"
+ },
+ {
+  "file": "Module_MultiMeritocracy_doc.wiki",
+  "title": "Module:MultiMeritocracy/doc"
+ },
+ {
+  "file": "Module_Obols_doc.wiki",
+  "title": "Module:Obols/doc"
+ },
+ {
+  "file": "Module_Orion_doc.wiki",
+  "title": "Module:Orion/doc"
+ },
+ {
+  "file": "Module_Poppy_doc.wiki",
+  "title": "Module:Poppy/doc"
+ },
+ {
+  "file": "Module_PortalRequirements_doc.wiki",
+  "title": "Module:PortalRequirements/doc"
+ },
+ {
+  "file": "Module_PostOffice_doc.wiki",
+  "title": "Module:PostOffice/doc"
+ },
+ {
+  "file": "Module_RandomEvents_doc.wiki",
+  "title": "Module:RandomEvents/doc"
+ },
+ {
+  "file": "Module_Research_doc.wiki",
+  "title": "Module:Research/doc"
+ },
+ {
+  "file": "Module_RoyalArmory_doc.wiki",
+  "title": "Module:RoyalArmory/doc"
+ },
+ {
+  "file": "Module_RoyalGuardian_doc.wiki",
+  "title": "Module:RoyalGuardian/doc"
+ },
+ {
+  "file": "Module_SailingShips_doc.wiki",
+  "title": "Module:SailingShips/doc"
+ },
+ {
+  "file": "Module_SaltLick_doc.wiki",
+  "title": "Module:SaltLick/doc"
+ },
+ {
+  "file": "Module_SetBonuses_doc.wiki",
+  "title": "Module:SetBonuses/doc"
+ },
+ {
+  "file": "Module_Skilling_doc.wiki",
+  "title": "Module:Skilling/doc"
+ },
+ {
+  "file": "Module_SkillMastery_doc.wiki",
+  "title": "Module:SkillMastery/doc"
+ },
+ {
+  "file": "Module_StarSigns_doc.wiki",
+  "title": "Module:StarSigns/doc"
+ },
+ {
+  "file": "Module_SushiStation_doc.wiki",
+  "title": "Module:SushiStation/doc"
+ },
+ {
+  "file": "Module_Talent_doc.wiki",
+  "title": "Module:Talent/doc"
+ },
+ {
+  "file": "Module_TalentTab_doc.wiki",
+  "title": "Module:TalentTab/doc"
+ },
+ {
+  "file": "Module_Tasks_doc.wiki",
+  "title": "Module:Tasks/doc"
+ },
+ {
+  "file": "Module_Tesseract_doc.wiki",
+  "title": "Module:Tesseract/doc"
+ },
+ {
+  "file": "Module_TheRift_doc.wiki",
+  "title": "Module:TheRift/doc"
+ },
+ {
+  "file": "Module_Tome_doc.wiki",
+  "title": "Module:Tome/doc"
+ },
+ {
+  "file": "Module_Trapping_doc.wiki",
+  "title": "Module:Trapping/doc"
+ },
+ {
+  "file": "Module_UpgradeVault_doc.wiki",
+  "title": "Module:UpgradeVault/doc"
+ },
+ {
+  "file": "Module_WeeklyBattles_doc.wiki",
+  "title": "Module:WeeklyBattles/doc"
+ },
+ {
+  "file": "Module_WindWalker_doc.wiki",
+  "title": "Module:WindWalker/doc"
+ },
+ {
+  "file": "Module_Worship_doc.wiki",
+  "title": "Module:Worship/doc"
+ },
+ {
+  "file": "Module_ZenithMarket_doc.wiki",
+  "title": "Module:ZenithMarket/doc"
+ },
+ {
+  "file": "Module_Alchemy_doc.wiki",
+  "title": "Module:Alchemy/doc"
+ },
+ {
+  "file": "Module_Area_doc.wiki",
+  "title": "Module:Area/doc"
+ },
+ {
+  "file": "Module_Bosses_doc.wiki",
+  "title": "Module:Bosses/doc"
+ },
+ {
+  "file": "Module_Caverns_doc.wiki",
+  "title": "Module:Caverns/doc"
+ },
+ {
+  "file": "Module_Farming_doc.wiki",
+  "title": "Module:Farming/doc"
+ },
+ {
+  "file": "Module_Sneaking_doc.wiki",
+  "title": "Module:Sneaking/doc"
+ },
+ {
+  "file": "Module_Spelunking_doc.wiki",
+  "title": "Module:Spelunking/doc"
+ },
+ {
+  "file": "Module_Summoning_doc.wiki",
+  "title": "Module:Summoning/doc"
+ },
+ {
+  "file": "Module_Worlds_doc.wiki",
+  "title": "Module:Worlds/doc"
  }
 ]

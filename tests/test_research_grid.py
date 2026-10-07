@@ -8,8 +8,8 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects.research import grid
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects.research import grid
 
 
 @pytest.fixture(scope="module")

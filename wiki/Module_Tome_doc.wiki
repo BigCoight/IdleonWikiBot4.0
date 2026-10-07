@@ -1,0 +1,17 @@
+This module puts the tome's lines into Cargo and draws its bonuses, from the tables of [[Module:Tome/data.json]], which IdleonWikiBot writes from the game's files. The module is the wiki's: edit it to change how they look.
+
+* How to change a table, with worked examples: [[Help:Bot Data/Modules]]
+* Every option and helper: [[Module:GameTable/doc]]
+* Notes on single rows: [[Data:Tome Bonus Notes]]
+
+{| class="wikitable"
+! Function !! On a page
+|-
+| store || <code><nowiki>{{#invoke:Tome|store}}</nowiki></code>, on [[Data:Tome]]: one TomeStore a line, which fills the Cargo table
+|-
+| points || <code><nowiki>{{#invoke:Tome|points|<line's key>}}</nowiki></code>: a line's points at a typed quantity
+|-
+| count || <code><nowiki>{{#invoke:Tome|count}}</nowiki></code>: how many lines the data holds
+|-
+| bonuses || <code><nowiki>{{#invoke:Tome|bonuses}}</nowiki></code>: the Tome's bonuses
+|}

@@ -11,6 +11,7 @@ client is reached, by :mod:`idleonwikibot.core.wiki.files`.
 from __future__ import annotations
 
 import hashlib
+from collections.abc import Sequence
 from typing import Any
 
 from idleonwikibot.core.wiki.errors import Refused, WikiError
@@ -50,6 +51,23 @@ class FileCalls:
             return None
         info: dict[str, Any] = page["imageinfo"][0]
         return info
+
+    def missing_files(self, names: Sequence[str]) -> list[str]:
+        """The files of these names the wiki does not have, in the order asked.
+
+        Asked fifty at a time, the most one query takes. A redirect to a file
+        counts as having it: the page draws the file it points at.
+        """
+        wanted = list(dict.fromkeys(bare_file(one) for one in names))
+        missing: list[str] = []
+        for at in range(0, len(wanted), 50):
+            batch = wanted[at : at + 50]
+            body = self._call({"action": "query", "titles": "|".join(f"File:{one}" for one in batch)})
+            query = body.get("query", {})
+            renamed = {one["from"]: one["to"] for one in query.get("normalized", [])}
+            absent = {page["title"] for page in query.get("pages", {}).values() if "missing" in page}
+            missing += [one for one in batch if renamed.get(f"File:{one}", f"File:{one}") in absent]
+        return missing
 
     def files_with_sha1(self, sha1: str) -> list[str]:
         """Every file whose current version has these bytes, by name."""

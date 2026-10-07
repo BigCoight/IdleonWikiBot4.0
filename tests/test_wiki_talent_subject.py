@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.core.wiki.subjects.talent import _book, _books, pictures
 from idleonwikibot.models.enums.source_kind import SourceKind
 from idleonwikibot.models.talent.talent_book import TalentBook, TalentBooks
+from idleonwikibot.subjects.talent import _book, _books, pictures
 
 
 def test_a_renamed_picture_points_at_the_file_the_wiki_holds() -> None:

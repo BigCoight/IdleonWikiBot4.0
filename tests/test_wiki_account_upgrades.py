@@ -9,18 +9,19 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import (
-    arcade,
-    guilds,
-    tome,
-    upgrade_vault,
-    weekly_battles,
-)
+from idleonwikibot.core.wiki.subject import expanded
 from idleonwikibot.repos.arcade.arcade_grant_facts import ArcadeGrantFacts
 from idleonwikibot.repos.arcade.arcade_odds_repo import ArcadeOddsRepo
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.weeklyboss.weekly_shop_pick_facts import WeeklyShopPickFacts
 from idleonwikibot.repos.world3.guild_giftbox_facts import GuildGiftboxFacts
+from idleonwikibot.subjects import (
+    arcade,
+    tome,
+)
+from idleonwikibot.subjects.guilds import Guilds
+from idleonwikibot.subjects.upgrade_vault import UpgradeVault
+from idleonwikibot.subjects.weekly_battles import WeeklyBattles
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
@@ -44,7 +45,7 @@ def test_arcade_rewards_are_what_the_code_hands_out(extracted: Callable[[str], V
 
 
 def test_arcade_buckets_carry_each_rewards_grant(extracted: Callable[[str], Version]) -> None:
-    buckets = _page(arcade.arcade_data, extracted("1.22"))["buckets"]
+    buckets = arcade._payload(Source.for_version(extracted("1.22")), "1.22")["buckets"]
     assert len(buckets) == 7
     white = {one["id"]: one for one in buckets[0]["rewards"]}
     assert (white["a0"]["portal"], white["a7"]["slots"], white["a8"]["amount"]) == ("d0", [75], "50xLV")
@@ -55,7 +56,7 @@ def test_arcade_buckets_carry_each_rewards_grant(extracted: Callable[[str], Vers
 
 
 def test_guild_tasks_split_daily_from_weekly_by_their_points(extracted: Callable[[str], Version]) -> None:
-    tasks = _page(guilds.guilds_data, extracted("1.22"))["tasks"]
+    tasks = expanded(json.loads(Guilds(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]["tasks"])
     kinds = [one["kind"] for one in tasks]
     assert (kinds.count("daily"), kinds.count("weekly")) == (13, 7)
     assert all(one["name"] != "Filler" for one in tasks)
@@ -63,19 +64,22 @@ def test_guild_tasks_split_daily_from_weekly_by_their_points(extracted: Callable
 
 
 def test_weekly_bosses_and_shop(extracted: Callable[[str], Version]) -> None:
-    page = _page(weekly_battles.weekly_battles_data, extracted("1.22"))
-    lazlo = page["bosses"][0]
+    # The bosses' boxes and the UI rows are drawn by the module, from the tables it reads.
+    page = json.loads(WeeklyBattles(Source.for_version(extracted("1.22")), "1.22").page().text)
+    bosses, shop = expanded(page["_tables"]["bosses"]), expanded(page["_tables"]["shop"])
+    lazlo = bosses[0]
     assert (lazlo["name"], lazlo["requires"], lazlo["health"]) == ("Eclectic Lazlo", [2, 3, 18], 200)
-    sections = [one["section"] for one in page["shop"]]
+    sections = [one["section"] for one in shop]
     assert (sections.count("UI"), sections.count("Items")) == (12, 9)
-    assert {one["name"]: one["item"] for one in page["shop"]}["Pink Headband"] == "Pink Headband"
+    assert {one["name"]: one["item"] for one in shop}["Pink Headband"] == "Pink Headband"
 
 
 def test_glimbos_trades(extracted: Callable[[str], Version]) -> None:
-    trades = _page(upgrade_vault.upgrade_vault_data, extracted("1.22"))["glimbo"]
+    page = json.loads(UpgradeVault(Source.for_version(extracted("1.22")), "1.22").page().text)
+    trades = expanded(page["_tables"]["glimbo"])
     assert len(trades) == 22
-    assert trades[0] == {"item": "Char Coral", "vault": "Monster Tax", "bogo": True}
-    assert trades[2]["bogo"] is False
+    assert trades[0] == {"item": "Char Coral", "vault": "Monster Tax", "bogo": "Yes"}
+    assert trades[2]["bogo"] == "No"
 
 
 def test_arcade_odds_from_the_balls_motion(extracted: Callable[[str], Version]) -> None:
@@ -93,8 +97,8 @@ def test_the_guild_giftbox_rolls(extracted: Callable[[str], Version]) -> None:
     assert len(outcomes) == 20
     assert (outcomes[0].item, outcomes[0].quantity, outcomes[0].chance) == ("Trophy9", 1, pytest.approx(0.002))
     assert sum(float(one.chance or 0) for one in outcomes) == pytest.approx(1)
-    page = _page(guilds.guilds_data, extracted("1.22"))["giftbox"]
-    assert (page[11]["low"], page[11]["high"]) == (1, 4)
+    page = json.loads(Guilds(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]["giftbox"]["rows"]
+    assert (page[11]["quantity_kind"], page[11]["low"], page[11]["high"]) == ("range", 1, 4)
 
 
 def test_weekly_picks_by_progress(extracted: Callable[[str], Version]) -> None:
@@ -107,14 +111,19 @@ def test_weekly_picks_by_progress(extracted: Callable[[str], Version]) -> None:
 
 
 def test_weekly_trophies_per_difficulty(extracted: Callable[[str], Version]) -> None:
-    trophies = _page(weekly_battles.weekly_battles_data, extracted("1.22"))["trophies"]
-    # floor(6 + (difficulty + 1) / 3): the wiki's row.
-    assert trophies["perDifficulty"] == [6, 7, 7, 7, 8]
-    assert len(trophies["clouds"]) == 2
+    trophies = json.loads(WeeklyBattles(Source.for_version(extracted("1.22")), "1.22").page().text)[
+        "_tables"]["trophies"]
+    # floor(6 + (difficulty + 1) / 3): the wiki's row, a column per difficulty.
+    assert expanded(trophies)[0]["pays"] == [6, 7, 7, 7, 8]
+    assert trophies["values"]["d_heads"] == ["1st", "2nd", "3rd", "4th", "5th"]
+    # Two Equinox clouds add to every payment.
+    assert trophies["values"]["footer"].count("; ") == 1
 
 
 def test_the_tomes_bonuses_are_its_rules(extracted: Callable[[str], Version]) -> None:
-    bonuses = _page(tome.tome_data, extracted("1.22"))["bonuses"]
+    tables = json.loads(tome.Tome(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+    bonuses = {name: expanded(tables[table]) for name, table in (
+        ("pages", "bonusPages"), ("bubbles", "bonusBubbles"), ("epilogue", "bonusEpilogue"))}
     pages = {one["bonus"]: one for one in bonuses["pages"]}
     assert (pages[0]["coefficient"], pages[0]["step"], pages[0]["power"]) == (10, 100, 0.7)
     # The Red pages count from 8000 points; the wiki wrote 4000.

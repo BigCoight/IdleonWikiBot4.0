@@ -1,83 +1,94 @@
--- Draws Poppy's fish pond tables from the data IdleonWikiBot publishes.
+-- Module:Poppy: lays out the tables of Module:Poppy/data.json.
 --
--- The data lives at Module:Poppy/data.json and is written by the bot from the
--- game's own lists. Do not edit that page: the next run replaces it. This
--- module is safe to edit -- it is presentation. The wiki's own facts live on
--- Data:Poppy Notes (see Template:TableNote).
+-- IdleonWikiBot writes the data page from the game's own files: the rows, and
+-- nothing about how they look. This module is the wiki's: it says how each
+-- table looks, and IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how
+-- to change a table, with worked examples; Module:GameTable/doc lists every
+-- option.
 --
--- p.upgrades     the pond's upgrades: picture, name, effect
--- p.tarUpgrades  the Tar Pit's upgrades: picture, name, effect
--- p.bonuses      the bonuses Bonuses from Poppy grants in turn: picture, bonus per turn
--- p.megas        the Megafish Greatest Catch gives: picture, name, effect
+-- An article draws a table with {{#invoke:Poppy|<table>}}. The tables: upgrades, tarUpgrades, bonuses, megas.
 
-local data = mw.loadJsonData('Module:Poppy/data.json')
 local T = require('Module:GameTable')
 
-local p = {}
-local notes
+local layout = {}
 
-local function draw(frame, list, name, picture)
-    notes = notes or T.notes('Data:Poppy Notes')
-    local rows = {}
-    for at, one in ipairs(list) do
-        -- { is the bonus, ] 1 plus it in hundredths, ~ it as a discount.
-        local fill = {}
-        if one.perLevel and one.perLevel ~= 0 then
-            fill['{'] = T.perLevel(one.perLevel)
-            fill[']'] = '(1 + ' .. T.perLevel(one.perLevel / 100) .. ')'
-            fill['~'] = '100 × (1 − 1 ÷ (1 + ' .. T.perLevel(one.perLevel) .. ' ÷ 100))'
-        end
-        rows[#rows + 1] = { key = one.name, cells = {
-            image = '[[File:' .. picture .. at .. '.png|link=]]',
-            name = one.name,
-            -- Typed a level, its cost follows: the bot's formula, before discounts.
-            effect = T.text(one.text, fill) .. (one.costFormula and
-                T.costs({ formula = one.costFormula, note = 'Before discounts.' }) or ''),
-        } }
-    end
-    return T.draw(frame, { name = name, notes = notes, caption = frame.args.caption,
-        columns = { { id = 'image', head = 'colspan="2" | Upgrade' }, { id = 'name' },
-            { id = 'effect', head = 'Effect' } }, rows = rows })
-end
+layout.upgrades = {
+    caption = 'Upgrades',
+    columns = {
+        { kind = 'picture', head = 'colspan="2" | Upgrade', id = 'image', field = 'image_file' },
+        { kind = 'plain', field = 'name' },
+        {
+            kind = 'text',
+            head = 'Effect',
+            id = 'effect',
+            field = 'text',
+            fill = {
+                ['{'] = { kind = 'perLevel', field = 'per_level' },
+                [']'] = { kind = 'perLevel', field = 'per_level', before = '(1 + ', after = ')', scale = 0.01 },
+                ['~'] = {
+                    kind = 'perLevel',
+                    field = 'per_level',
+                    before = '100 × (1 − 1 ÷ (1 + ',
+                    after = ' ÷ 100))',
+                },
+            },
+            costs = { kind = 'costs', formula = { field = 'cost_formula' }, note = 'Before discounts.' },
+        },
+    },
+}
 
-function p.upgrades(frame)
-    return draw(frame, data.upgrades, 'upgrades', 'Poppy_Upgrade_')
-end
+layout.tarUpgrades = {
+    caption = 'Tar Fish Upgrades',
+    columns = {
+        { kind = 'picture', head = 'colspan="2" | Upgrade', id = 'image', field = 'image_file' },
+        { kind = 'plain', field = 'name' },
+        {
+            kind = 'text',
+            head = 'Effect',
+            id = 'effect',
+            field = 'text',
+            fill = {
+                ['{'] = { kind = 'perLevel', field = 'per_level' },
+                [']'] = { kind = 'perLevel', field = 'per_level', before = '(1 + ', after = ')', scale = 0.01 },
+                ['~'] = {
+                    kind = 'perLevel',
+                    field = 'per_level',
+                    before = '100 × (1 − 1 ÷ (1 + ',
+                    after = ' ÷ 100))',
+                },
+            },
+            costs = { kind = 'costs', formula = { field = 'cost_formula' }, note = 'Before discounts.' },
+        },
+    },
+}
 
-function p.tarUpgrades(frame)
-    return draw(frame, data.tarUpgrades, 'tarUpgrades', 'Poppy_Tar Upgrade_')
-end
+layout.bonuses = {
+    caption = 'Bonuses from Poppy',
+    columns = {
+        { kind = 'picture', head = 'Image', id = 'image', field = 'image_file' },
+        {
+            kind = 'text',
+            head = 'Bonus per Level',
+            id = 'bonus',
+            field = 'bonus',
+            fill = { ['{'] = { kind = 'amount', field = 'amount' } },
+        },
+    },
+}
 
-function p.bonuses(frame)
-    notes = notes or T.notes('Data:Poppy Notes')
-    local rows = {}
-    for at, one in ipairs(data.bonuses) do
-        rows[#rows + 1] = { key = tostring(at), cells = {
-            image = '[[File:Poppy_Bonus_' .. at .. '.png|link=]]',
-            bonus = T.text(one.text, { ['{'] = T.amount(one.amount) }),
-        } }
-    end
-    return T.draw(frame, { name = 'bonuses', notes = notes, caption = frame.args.caption,
-        columns = { { id = 'image', head = 'Image' }, { id = 'bonus', head = 'Bonus per Level' } },
-        rows = rows })
-end
+layout.megas = {
+    caption = 'Megafish',
+    columns = {
+        { kind = 'picture', head = 'colspan="2" | Megafish', id = 'image', field = 'image_file' },
+        { kind = 'plain', field = 'name' },
+        {
+            kind = 'text',
+            head = 'Description',
+            id = 'effect',
+            field = 'description',
+            fill = { ['{'] = { kind = 'amount', field = 'repeat_first' } },
+        },
+    },
+}
 
--- The last Megafish repeats: its { is what it gives when first given.
-function p.megas(frame)
-    notes = notes or T.notes('Data:Poppy Notes')
-    local rows = {}
-    for at, one in ipairs(data.megas) do
-        local fill = {}
-        if one.repeatFirst then fill['{'] = T.amount(one.repeatFirst) end
-        rows[#rows + 1] = { key = one.name, cells = {
-            image = '[[File:Poppy Megafish ' .. at .. '.png|link=]]',
-            name = one.name,
-            effect = T.text(one.text, fill),
-        } }
-    end
-    return T.draw(frame, { name = 'megas', notes = notes, caption = frame.args.caption,
-        columns = { { id = 'image', head = 'colspan="2" | Megafish' }, { id = 'name' },
-            { id = 'effect', head = 'Description' } }, rows = rows })
-end
-
-return p
+return T.subject('Poppy', layout)

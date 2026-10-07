@@ -8,21 +8,31 @@ from typing import Any
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import colosseum
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects.colosseum import Colosseum
 
 
-def test_the_page_is_listed_once() -> None:
-    assert data_pages.BUILDERS.count(colosseum.colosseum_data) == 1
+def test_the_subject_is_declared_once() -> None:
+    assert data_pages.declared().count(Colosseum) == 1
 
 
-def test_the_page_holds_the_games_waves_and_chests(extracted: Callable[[str], Version]) -> None:
-    page: dict[str, Any] = json.loads(
-        colosseum.colosseum_data(Source.for_version(extracted("1.22")), "1.22").text)
-    arenas = {one["name"]: one for one in page["colosseums"]}
-    assert [len(arenas[name]["waves"]) for name in ("Dewdrop", "Molten", "Whimsical")] == [15, 25, 50]
-    # Two groups of one monster stay two groups: Molten's first wave is
-    # 8 and 14 Suggma, which the wiki's table adds up to 22.
-    assert arenas["Molten"]["waves"][0] == [
-        {"enemy": "Suggma", "count": 8}, {"enemy": "Suggma", "count": 14}]
-    assert len(arenas["Astro"]["chests"]) == 8
+def _tables(version: Version) -> dict[str, Any]:
+    tables: dict[str, Any] = json.loads(Colosseum(Source.for_version(version), "1.22").page().text)["_tables"]
+    return tables
+
+
+def test_the_waves_add_a_monsters_groups_and_end_on_the_total(extracted: Callable[[str], Version]) -> None:
+    waves = _tables(extracted("1.22"))["waves"]["rows"]
+    counts = {name: sum(1 for one in waves if one["name"] == name and one["wave"] != "Total")
+              for name in ("Dewdrop", "Molten", "Whimsical")}
+    assert counts == {"Dewdrop": 15, "Molten": 25, "Whimsical": 50}
+    # Molten's first wave is two groups of Suggma, 8 and 14, drawn once as 22.
+    molten = [one for one in waves if one["name"] == "Molten"]
+    assert [(one["enemy"], one["count"]) for one in molten[0]["e1"]] == [("Suggma", 22)]
+    assert molten[-1]["wave"] == "Total" and molten[-1]["e1"][0]["total_file"] == "Molten_Colosseum.png"
+
+
+def test_the_chests_are_ordered_by_score(extracted: Callable[[str], Version]) -> None:
+    chests = [one for one in _tables(extracted("1.22"))["thresholds"]["rows"] if one["name"] == "Astro"]
+    assert len(chests) == 8
+    assert [one["score"] for one in chests] == sorted(one["score"] for one in chests)

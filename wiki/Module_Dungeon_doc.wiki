@@ -1,0 +1,23 @@
+This module lays out the tables of [[Module:Dungeon/data.json]], which IdleonWikiBot writes from the game's files. The module is the wiki's: edit it to change how a table looks.
+
+* How to change a table, with worked examples: [[Help:Bot Data/Modules]]
+* Every option and helper: [[Module:GameTable/doc]]
+* Notes on single rows: [[Data:Dungeon Notes]]
+
+{| class="wikitable"
+! Table !! On a page
+|-
+| enemies || <code><nowiki>{{#invoke:Dungeon|enemies}}</nowiki></code>
+|-
+| rooms || <code><nowiki>{{#invoke:Dungeon|rooms}}</nowiki></code>
+|-
+| jobs || <code><nowiki>{{#invoke:Dungeon|jobs}}</nowiki></code>
+|-
+| frogParts || <code><nowiki>{{#invoke:Dungeon|frogParts}}</nowiki></code>
+|-
+| grandfroggers || <code><nowiki>{{#invoke:Dungeon|grandfroggers}}</nowiki></code>
+|-
+| summonItems || <code><nowiki>{{#invoke:Dungeon|summonItems}}</nowiki></code>
+|-
+| keychains || <code><nowiki>{{#invoke:Dungeon|keychains}}</nowiki></code>
+|}

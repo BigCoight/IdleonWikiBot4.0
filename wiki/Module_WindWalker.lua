@@ -1,135 +1,115 @@
--- Draws the Wind Walker's abominations and Compass upgrades from the data
--- IdleonWikiBot publishes.
+-- Module:WindWalker: lays out the tables of Module:WindWalker/data.json.
 --
--- The data lives at Module:WindWalker/data.json and is written by the bot from
--- the game's own lists and code. Do not edit that page: the next run replaces
--- it. This module is safe to edit -- it is presentation. The wiki's own facts
--- live on Data:Wind Walker Notes (see Template:TableNote).
+-- IdleonWikiBot writes the data page from the game's own files: the rows, and
+-- nothing about how they look. This module is the wiki's: it says how each
+-- table looks, and IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how
+-- to change a table, with worked examples; Module:GameTable/doc lists every
+-- option.
 --
--- p.abominations  each abomination: map, name, HP, weakness, its upgrade's bonus and dust
--- p.compass       one tab of Compass upgrades (group=Misc, Elemental, Fighter,
---                 Survival, Nomadic or Abomination): picture, name, description,
---                 dust, cost of the first level, growth, cost to max, most levels
--- p.drops         one world's fighting monsters and what each drops in Tempest
---                 Form (world=Blunder Hills ...), by coins as the game keys them;
---                 also= names monsters on no map (bosses) the page shows there,
---                 except= monsters the page leaves out
--- p.medallion     the medallion's chance on one world's maps
+-- An article draws a table with {{#invoke:WindWalker|<table>}}. The tables: abominations, compass.
 
-local data = mw.loadJsonData('Module:WindWalker/data.json')
 local T = require('Module:GameTable')
-local PerLevel = require('Module:PerLevel')
 
-local p = {}
-local notes
+local layout = {}
 
-local function reader()
-    notes = notes or T.notes('Data:Wind Walker Notes')
-    return notes
-end
+layout.abominations = {
+    caption = 'Abominations',
+    collapsible = true,
+    columns = {
+        { kind = 'area', head = 'Area', id = 'area', field = 'area' },
+        { kind = 'plain', head = 'Name', id = 'name', field = 'name' },
+        { kind = 'amount', head = 'HP', id = 'hp', field = 'hp' },
+        { kind = 'picture', head = 'Weakness', id = 'weakness', field = 'weakness_file', name = 'weakness' },
+        {
+            kind = 'text',
+            head = 'Upgrade',
+            id = 'bonus',
+            field = 'bonus',
+            fill = { ['{'] = { kind = 'number', field = 'value', format = '%.10g' } },
+        },
+        {
+            kind = 'picture',
+            head = 'Upgrade cost',
+            id = 'dust',
+            field = 'dust_file',
+            size = 27,
+            name = 'dust',
+        },
+    },
+}
 
--- A dust as the wiki shows it: its picture and name.
-local function dust(name)
-    return '[[File:' .. name .. '.png|27px|link=]] ' .. name
-end
+layout.compass = {
+    caption = '{tab_caption}',
+    max_level = 'level_max',
+    class_name = 'wikitable sortable mw-collapsible mw-collapsed',
+    columns = {
+        {
+            kind = 'choose',
+            head = 'Name',
+            id = 'name',
+            by = { field = 'picture_check' },
+            kinds = {
+                no = { kind = 'picture', id = 'picture', field = 'picture_file', after = '<br>' },
+                yes = {
+                    kind = 'picture',
+                    id = 'shared_picture',
+                    field = 'shared_picture_file',
+                    after = '<br>',
+                    if_exists = true,
+                },
+            },
+            ['then'] = { { kind = 'plain', field = 'name' } },
+        },
+        {
+            kind = 'text',
+            head = 'Description',
+            id = 'text',
+            field = 'text',
+            without_totals = true,
+            fill = {
+                ['{'] = { kind = 'perLevel', field = 'curve' },
+                ['}'] = { kind = 'perLevel', field = 'multi_curve', form = 'multi' },
+                ['$'] = { kind = 'perLevel', field = 'dollar_curve' },
+            },
+        },
+        {
+            kind = 'picture',
+            head = 'Cost',
+            id = 'cost',
+            field = 'cost_file',
+            size = 27,
+            name = 'dust',
+            ['then'] = {
+                {
+                    kind = 'costs',
+                    formula = { field = 'cost_formula' },
+                    max = { field = 'level_max' },
+                    note = 'At the least dust price, before reductions.',
+                    today = {
+                        kind = 'amount',
+                        field = 'cost',
+                        before = "<br>'''Base Cost: '''",
+                        ['then'] = {
+                            {
+                                kind = 'number',
+                                field = 'growth',
+                                before = "<br>'''Increment: '''",
+                                after = "&times;<br>'''Total Cost: '''",
+                                format = '%.10g',
+                            },
+                            { kind = 'amount', field = 'cost_to_max', empty = '&mdash;' },
+                        },
+                    },
+                },
+            },
+        },
+        { kind = 'amount', head = 'Max Lv.', id = 'max', field = 'max_shown' },
+    },
+}
 
-function p.abominations(frame)
-    local rows = {}
-    for _, one in ipairs(data.abominations) do
-        rows[#rows + 1] = { key = one.name, cells = {
-            area = T.area(one.area), name = one.name, hp = T.amount(one.hp),
-            weakness = '[[File:Weakness ' .. one.weakness .. '.png|link=]] ' .. one.weakness,
-            bonus = T.text(one.bonus or '', { ['{'] = string.format('%.10g', one.value or 0) }),
-            dust = one.dust and dust(one.dust) or '',
-        } }
-    end
-    return T.draw(frame, { name = 'abominations', notes = reader(), class = 'wikitable mw-collapsible',
-        caption = frame.args.caption or 'Abominations',
-        columns = { { id = 'area', head = 'Area' }, { id = 'name', head = 'Name' }, { id = 'hp', head = 'HP' },
-            { id = 'weakness', head = 'Weakness' }, { id = 'bonus', head = 'Upgrade' },
-            { id = 'dust', head = 'Upgrade cost' } }, rows = rows })
-end
+local p = T.subject('WindWalker', layout)
 
--- Each tab's caption, by the game's group. The upgrades in no group are Misc,
--- except each "<group> Path", which opens its group's tab.
-local CAPTIONS = { Misc = 'Misc.', Elemental = 'Elemental Path', Fighter = 'Fighter Path',
-    Survival = 'Survival Path', Nomadic = 'Nomadic Path', Abomination = 'Abominations' }
-
-local function tabOf(one)
-    if one.group ~= '' then return one.group end
-    local path = one.name:match('^(%a+) Path$')
-    if path and CAPTIONS[path] then return path end
-    return 'Misc'
-end
-
--- A compass upgrade's text with its marks filled: `{` the bonus as a curve of
--- the upgrade's level, `}` one plus it in hundredths, `$` where the game
--- computes it from the level. Lines and sentences that only report the
--- player's state ("Total Bonus: $", "Your current element is $", "is giving
--- you $ DMG") are dropped; a `$` the game reads from the player inside a
--- sentence that states the bonus stays, as X.
-local function compassText(one)
-    local text = T.withoutTotals(one.text)
-    if one.dollarReadsSave then
-        text = text:gsub('%s*Your current [^.!@]-is %$[.!]?', ''):gsub('[^@]-is giving you %$ DMG!', '')
-    end
-    local fill = {}
-    if one.curve then
-        fill['{'] = PerLevel.text(one.curve)
-        fill['}'] = PerLevel.text(one.curve, 'multi')
-    else
-        fill['{'] = T.perLevel(one.value)
-    end
-    if one.dollarCurve then fill['$'] = PerLevel.text(one.dollarCurve) end
-    return T.text(text, fill)
-end
-
-function p.compass(frame)
-    local wanted = frame.args.group or 'Misc'
-    local rows, opening = {}, {}
-    for _, one in ipairs(data.compass) do
-        if tabOf(one) == wanted then
-            -- The upgrades' pictures are embargoed (IdleOn:Embargoes/Wind Walker):
-            -- the wiki holds those editors have uploaded, and none for the
-            -- abominations. Editors have uploaded every upgrade the game draws
-            -- with its own picture (index below 106); one it draws with a
-            -- shared picture (CompassIconz) is checked, within the page's
-            -- budget of expensive calls.
-            local shown = wanted ~= 'Abomination'
-            if shown and one.index >= 106 then
-                local file = mw.title.new('File:Compass ' .. one.name .. '.png')
-                shown = file ~= nil and file.file.exists
-            end
-            local picture = shown and ('[[File:Compass ' .. one.name .. '.png|link=]]<br>') or ''
-            local cost = dust(one.dust) .. "<br>'''Base Cost: '''" .. T.amount(one.cost) ..
-                "<br>'''Increment: '''" .. string.format('%.10g', one.growth) .. '&times;' ..
-                "<br>'''Total Cost: '''" .. T.amount(one.costToMax)
-            -- Typed a level, its costs in dust from the bot's formula: at the least
-            -- dust price, before the reductions a save gives. A one-level purchase
-            -- keeps its price as it is.
-            if one.costFormula and one.maxLevel ~= 1 then
-                cost = dust(one.dust) .. T.costs({ formula = one.costFormula, max = one.costToMax and one.maxLevel,
-                    today = "<br>'''Base Cost: '''" .. T.amount(one.cost) .. "<br>'''Increment: '''" ..
-                        string.format('%.10g', one.growth) .. '&times;' .. "<br>'''Total Cost: '''" ..
-                        T.amount(one.costToMax), note = 'At the least dust price, before reductions.' })
-            end
-            local row = { key = one.name, maxLevel = one.costToMax and one.maxLevel, cells = {
-                name = picture .. one.name,
-                text = compassText(one),
-                cost = cost,
-                max = one.costToMax and T.amount(one.maxLevel) or '&mdash;',
-            } }
-            -- A group's Path upgrade opens its tab.
-            if one.group == '' and wanted ~= 'Misc' then table.insert(opening, row) else rows[#rows + 1] = row end
-        end
-    end
-    for at = #opening, 1, -1 do table.insert(rows, 1, opening[at]) end
-    return T.draw(frame, { name = 'compass' .. wanted, notes = reader(),
-        class = 'wikitable sortable mw-collapsible mw-collapsed', caption = frame.args.caption or CAPTIONS[wanted],
-        columns = { { id = 'name', head = 'Name' }, { id = 'text', head = 'Description' },
-            { id = 'cost', head = 'Cost' }, { id = 'max', head = 'Max Lv.' } }, rows = rows })
-end
-
+-- The module's own functions, drawing no table of the data page.
 -- A world's name compared without case, spaces or hyphens (Yum-Yum Desert).
 local function same(a, b)
     local function flat(s) return (tostring(s or ''):lower():gsub('[^%a]', '')) end
@@ -137,7 +117,7 @@ local function same(a, b)
 end
 
 local function monstersOf(world)
-    for _, one in ipairs((data.drops or {}).worlds or {}) do
+    for _, one in ipairs(T.values('WindWalker', 'drops').worlds or {}) do
         if same(one.world, world) then return one.monsters end
     end
     return {}
@@ -163,7 +143,7 @@ function p.drops(frame)
     for name in mw.text.gsplit(frame.args.also or '', ',', true) do
         if mw.text.trim(name) ~= '' then also[mw.text.trim(name)] = true end
     end
-    for _, one in ipairs((data.drops or {}).unplaced or {}) do
+    for _, one in ipairs(T.values('WindWalker', 'drops').unplaced or {}) do
         if also[one.name] then monsters[#monsters + 1] = one end
     end
     table.sort(monsters, function(a, b) return a.coins < b.coins end)

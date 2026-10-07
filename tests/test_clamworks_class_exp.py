@@ -14,9 +14,9 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import clamworks
 from idleonwikibot.facts.world7.clamworks_class_exp import CLAMWORKS_CLASS_EXP
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects.clamworks import Clamworks
 
 WON = 'c.asNumber(a.engine.getGameAttribute("OptionsListAccount")[464])'
 
@@ -43,6 +43,9 @@ def test_a_screen_showing_another_rule_is_refused() -> None:
 
 
 def test_build_122_carries_the_rule(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(clamworks.clamworks_data(Source.for_version(extracted("1.22")), "1.22").text)
-    assert page["classExp"] == {"per": 5.0, "above": 8.0}
-    assert page["promotions"][-1]["text"] == "}x Class EXP multi"
+    page = json.loads(Clamworks(Source.for_version(extracted("1.22")), "1.22").page().text)
+    rows = page["_tables"]["promotions"]["rows"]
+    # The game's ninth row is the class EXP multiplier: 1 + 5% per promotion past 8,
+    # and the table goes on to promotion 15.
+    assert rows[8]["text"] == "}x Class EXP multi"
+    assert [(one["level"], one["class_exp"]) for one in rows[8::6]] == [(9, "1.05"), (15, "1.35")]

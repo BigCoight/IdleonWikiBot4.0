@@ -1,0 +1,14 @@
+This module draws from the tables of [[Module:SushiStation/data.json]], which IdleonWikiBot writes from the game's files. The module is the wiki's: edit it to change how they look.
+
+* How to change a table, with worked examples: [[Help:Bot Data/Modules]]
+* Every option and helper: [[Module:GameTable/doc]]
+
+{| class="wikitable"
+! Function !! On a page
+|-
+| store || <code><nowiki>{{#invoke:SushiStation|store}}</nowiki></code>
+|-
+| sushi || <code><nowiki>{{#invoke:SushiStation|sushi}}</nowiki></code>
+|-
+| upgrades || <code><nowiki>{{#invoke:SushiStation|upgrades}}</nowiki></code>
+|}

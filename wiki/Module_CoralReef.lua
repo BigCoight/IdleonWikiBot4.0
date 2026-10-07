@@ -1,24 +1,121 @@
--- Draws the Coral Reef, Coral Kid and Dancing Coral tables from the data
--- IdleonWikiBot publishes.
+-- Module:CoralReef: lays out the tables of Module:CoralReef/data.json.
 --
--- The data lives at Module:CoralReef/data.json and is written by the bot from
--- the game's own lists and code. Do not edit that page: the next run replaces
--- it. This module is safe to edit -- it is presentation. The wiki's own facts
--- (the corals' names: the game draws corals only as pictures) live on
--- Data:Coral Reef Notes (see Template:TableNote).
+-- IdleonWikiBot writes the data page from the game's own files: the rows, and
+-- nothing about how they look. This module is the wiki's: it says how each
+-- table looks, and IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how
+-- to change a table, with worked examples; Module:GameTable/doc lists every
+-- option.
 --
--- p.fish     the reef's fish: picture, coral unlocked, place, POW required
--- p.kid      Coral Kid's upgrades: number, effect, unlocked at, cost
--- p.dancing  the Dancing Corals: coral, cost, bonus
--- p.corals   the reef's corals: coral, bonus (Pillar's and Anemone's level lists
---            folded inside it), most levels, first cost, cost growth, the next
---            level's cost at the coral's level box
+-- An article draws a table with {{#invoke:CoralReef|<table>}}. The tables: fish, kid, dancing.
 
-local data = mw.loadJsonData('Module:CoralReef/data.json')
 local T = require('Module:GameTable')
-local PerLevel = require('Module:PerLevel')
 
-local p = {}
+local layout = {}
+
+layout.fish = {
+    caption = 'Fish',
+    columns = {
+        { kind = 'picture', head = ' Fish ', id = 'image', field = 'image_file', size = 100 },
+        {
+            kind = 'picture',
+            head = ' Coral Unlocked ',
+            id = 'coral',
+            field = 'coral_file',
+            size = 40,
+            ['then'] = { { kind = 'plain', before = ' ', noted = { note = 'coralName' } } },
+        },
+        { kind = 'area', head = ' Location ', id = 'place', field = 'place' },
+        { kind = 'amount', head = ' POW Required', id = 'pow', field = 'pow' },
+    },
+}
+
+layout.kid = {
+    caption = 'Coral Kid Upgrades',
+    columns = {
+        { kind = 'plain', head = 'Upgrade #', id = 'number', field = 'number' },
+        {
+            kind = 'text',
+            head = 'Effect',
+            id = 'effect',
+            field = 'effect_text',
+            fill = {
+                ['{'] = { kind = 'perLevel', field = 'curve' },
+                ['}'] = { kind = 'perLevel', field = 'curve', form = 'multi' },
+            },
+            under = { { kind = 'plain', noted = { note = 'after' } } },
+        },
+        {
+            kind = 'choose',
+            head = 'Unlocked at',
+            id = 'unlock',
+            by = { field = 'unlock_kind' },
+            kinds = {
+                cost = { kind = 'amount', field = 'unlock_cost', after = { field = 'unlock_after' } },
+                level = { kind = 'amount', field = 'unlock_level', before = 'Total Divinity level ' },
+            },
+        },
+        {
+            kind = 'costs',
+            head = 'Upgrade cost',
+            id = 'cost',
+            formula = { field = 'cost_formula' },
+            today = {
+                kind = 'amount',
+                field = 'cost',
+                before = "'''Base: '''",
+                ['then'] = {
+                    {
+                        kind = 'number',
+                        field = 'cost_growth',
+                        before = "<br>'''Increment: ''' ",
+                        after = 'x',
+                        format = '%.10g',
+                    },
+                },
+            },
+        },
+    },
+}
+
+layout.dancing = {
+    caption = 'Upgrades',
+    columns = {
+        {
+            kind = 'template',
+            head = 'Coral Type',
+            id = 'coral',
+            field = 'currency',
+            empty = '',
+            template = 'Icons',
+            args = { '{currency}' },
+            named = { text = '{currency}' },
+        },
+        { kind = 'amount', head = 'Cost', id = 'cost', field = 'cost' },
+        {
+            kind = 'plain',
+            head = 'Bonus',
+            id = 'bonus',
+            field = 'first_line',
+            under = {
+                {
+                    kind = 'text',
+                    field = 'text',
+                    after = { field = 'bonus_after' },
+                    fill = {
+                        ['{'] = { kind = 'perLevel', field = 'curve' },
+                        ['}'] = { kind = 'perLevel', field = 'curve', form = 'multi' },
+                    },
+                    screen = 'Coral Reef Dancing',
+                },
+            },
+        },
+    },
+}
+
+local p = T.subject('CoralReef', layout)
+
+-- The module's own functions, drawing no table of the data page.
+local PerLevel = require('Module:PerLevel')
 local notes
 
 local function reader()
@@ -30,98 +127,9 @@ local function figure(value)
     return string.format('%.10g', value)
 end
 
--- Fish i is drawn by the game as its Fishie<i> sprite, and unlocks coral i,
--- drawn as the reef's picture of it: the wiki's files of both, by i. The
--- coral's name is the wiki's (the game draws corals only as pictures): the
--- notes page's coralName.
-local FISH_FILES = { [0] = 'Coral Fishy Yellow.gif', [2] = 'Coral Fishy Purple.gif', [3] = 'Coral Fishy Green.gif',
-    [4] = 'Coral Fishy Grey.gif' }
+-- Coral i is drawn as the reef's picture of it: the wiki's file of it, by i.
 local CORAL_FILES = { [0] = 'Brain Coral.png', [2] = 'Anemone Coral.png', [3] = 'Pillar Coral.png',
     [4] = 'Paragorgia Coral.png' }
-
-function p.fish(frame)
-    local rows = {}
-    for _, one in ipairs(data.fish) do
-        local key = tostring(one.index)
-        local note = reader().get('fish', key) or {}
-        local name = note.coralName and note.coralName ~= '' and (' ' .. note.coralName) or ''
-        rows[#rows + 1] = { key = key, cells = {
-            image = FISH_FILES[one.index] and ('[[File:' .. FISH_FILES[one.index] .. '|100px|link=]]') or '',
-            coral = (CORAL_FILES[one.index] and ('[[File:' .. CORAL_FILES[one.index] .. '|40px|link=]]') or '') .. name,
-            place = T.area(one.place), pow = T.amount(one.pow),
-        } }
-    end
-    return T.draw(frame, { name = 'fish', notes = reader(), caption = frame.args.caption,
-        columns = { { id = 'image', head = ' Fish ' }, { id = 'coral', head = ' Coral Unlocked ' },
-            { id = 'place', head = ' Location ' }, { id = 'pow', head = ' POW Required' } }, rows = rows })
-end
-
--- The marks a curve fills: `{` its value, `}` one plus it in hundredths (the
--- game's own text writes the x after it).
-local function marks(curve)
-    if not curve then return {} end
-    return { ['{'] = PerLevel.text(curve), ['}'] = PerLevel.text(curve, 'multi') }
-end
-
--- The game's text without the player's running totals: a "Total Bonus: ..."
--- tail, and lines reporting the player's own figures ($, ^).
-local function withoutSaved(text)
-    local kept = {}
-    for line in mw.text.gsplit(text, '@', true) do
-        line = line:gsub('%s*Total Bonus:.*$', '')
-        if not line:find('[$%^]') then kept[#kept + 1] = line end
-    end
-    return table.concat(kept, '@')
-end
-
-function p.kid(frame)
-    local rows = {}
-    for _, one in ipairs(data.kid) do
-        local unlock, cost = '', ''
-        if one.unlockCost then
-            unlock = T.amount(one.unlockCost) .. ' Divinity PTS (' .. figure(100 * one.unlockChance) .. '% chance)'
-        elseif one.unlockLevel then
-            unlock = 'Total Divinity level ' .. T.amount(one.unlockLevel)
-        end
-        if one.cost then
-            cost = "'''Base: '''" .. T.amount(one.cost) .. "<br>'''Increment: ''' " .. figure(one.costGrowth) .. 'x'
-            -- Typed a level, its costs from the bot's formula.
-            if one.costFormula then cost = T.costs({ formula = one.costFormula, today = cost }) end
-        end
-        -- A note's `after` is a line under the game's text.
-        local after = (reader().get('kid', tostring(one.index + 1)) or {}).after
-        rows[#rows + 1] = { key = tostring(one.index + 1), cells = {
-            number = tostring(one.index + 1),
-            effect = T.text(withoutSaved(one.text), marks(one.curve)) .. ((after and after ~= '') and ('<br>' .. after) or ''),
-            unlock = unlock, cost = cost,
-        } }
-    end
-    return T.draw(frame, { name = 'kid', notes = reader(), caption = frame.args.caption,
-        columns = { { id = 'number', head = 'Upgrade #' }, { id = 'effect', head = 'Effect' },
-            { id = 'unlock', head = 'Unlocked at' }, { id = 'cost', head = 'Upgrade cost' } }, rows = rows })
-end
-
-function p.dancing(frame)
-    local rows = {}
-    for _, one in ipairs(data.dancing) do
-        local bonus = T.text(one.text, marks(one.curve), 'Coral Reef Dancing')
-        local lines
-        if one.shrineLevels then
-            lines = { '+' .. figure(one.shrineLevels) .. ' Max LV for ' .. one.shrine,
-                bonus .. ' per ' .. one.shrine .. ' LV above Lv.' .. figure(one.bonusFrom) }
-        else
-            lines = { one.shrine, bonus }
-        end
-        rows[#rows + 1] = { key = tostring(one.index + 1), cells = {
-            coral = one.currency and ('{{Icons|' .. one.currency .. '|text=' .. one.currency .. '}}') or '',
-            cost = T.amount(one.cost),
-            bonus = table.concat(lines, '<br>'),
-        } }
-    end
-    return T.draw(frame, { name = 'dancing', notes = reader(), caption = frame.args.caption,
-        columns = { { id = 'coral', head = 'Coral Type' }, { id = 'cost', head = 'Cost' },
-            { id = 'bonus', head = 'Bonus' } }, rows = rows })
-end
 
 -- A coral's levels and what each unlocks, folded into its Bonus cell.
 -- A table inside a coral's bonus: a table at every width, never cards in a card.
@@ -150,7 +158,7 @@ end
 
 function p.corals(frame)
     local rows = {}
-    for _, one in ipairs(data.corals) do
+    for _, one in ipairs(T.rows('CoralReef', 'corals')) do
         local key = tostring(one.index)
         -- The coral's name is the wiki's, the fish table's coralName note.
         local named = reader().get('fish', key) or {}

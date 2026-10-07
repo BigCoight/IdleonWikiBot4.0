@@ -1,0 +1,218 @@
+"""``Module:Breeding/data.json``: Breeding's genetics, territories and arena bonuses.
+
+- **Genetics** (`BreedingGeneRepo`): each gene, its type, ability cooldown, and its
+  fighting and secondary effects.
+- **Territories** (`BreedingTerritoryFightRepo`, `MonsterRepo`): each territory's group,
+  the foraging it needs, and its enemies by name with their health.
+- **Arena bonuses** (`BreedingArenaBonusRepo`): each reward, in the game's order, and the round it unlocks at.
+- **Mobs** and **upgrades**: the Unlockable Mobs and the Upgrade Tab, built in
+  :mod:`.breeding_tables`.
+- **Eggs** (`BreedingEggRarityFacts`): each rarity's EXP and power factors, its
+  factor on the chance to breed the next pet, and its base chance to rise a
+  rarity; the game names no rarity.
+- **Hearts** (`BreedingHeartFacts`): each breedability heart, the multiplier it
+  needs and the breedability that reaches it.
+- **Shiny levels** (`BreedingShinyLevelFacts`): the days each shiny level needs;
+  a shiny pet starts at level 1, with none.
+- **Arena waves** (`BreedingInfiniteTerritoryRepo`): the fifty waves the arena
+  repeats, their enemies by name and their health summed for each of the first
+  four cycles.
+
+Every table is data only: ``Module:Breeding`` lays each out (the Unlockable
+Mobs a tab per world). ``territories`` is published beside the tables for
+``Module:Alchemy``.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Any
+
+from idleonwikibot.core.wiki.part import said as said_value
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.world4.breeding_arena_bonus_repo import BreedingArenaBonusRepo
+from idleonwikibot.repos.world4.breeding_egg_rarity_facts import BreedingEggRarityFacts
+from idleonwikibot.repos.world4.breeding_gene_repo import BreedingGeneRepo
+from idleonwikibot.repos.world4.breeding_heart_facts import BreedingHeartFacts
+from idleonwikibot.repos.world4.breeding_infinite_territory_repo import (
+    BreedingInfiniteTerritoryRepo,
+)
+from idleonwikibot.repos.world4.breeding_shiny_level_facts import BreedingShinyLevelFacts
+from idleonwikibot.repos.world4.breeding_territory_fight_repo import (
+    BreedingTerritoryFightRepo,
+)
+from idleonwikibot.subjects.breeding_tables import mobs, upgrades
+
+
+def said(text: object) -> str:
+    """The game's text with its underscores made spaces."""
+    raw = text.raw if isinstance(text, GameText) else str(text)
+    return raw.replace("_", " ")
+
+
+def _payload(source: Source) -> dict[str, Any]:
+    """Breeding's genetics, territories, arena, mobs, upgrades, eggs, hearts and shiny levels."""
+    monsters = source.repo(MonsterRepo)
+
+    def monster(key: str) -> str:
+        one = monsters.get(key)
+        return said(one.name) if one is not None else key
+
+    return {
+        "genes": [
+            {
+                "name": said(one.name),
+                "type": one.ability_type.name,
+                "cooldown": one.ability_cooldown,
+                "fighting": said(one.description),
+                "secondary": said(one.combat_description),
+            }
+            for _key, one in source.repo(BreedingGeneRepo).items()
+        ],
+        "territories": [
+            {
+                "group": said(one.battle_name),
+                "forage": one.trek_req,
+                "enemies": [
+                    {"name": monster(enemy.id), "health": enemy.health}
+                    for enemy in one.enemies
+                ],
+            }
+            for _key, one in source.repo(BreedingTerritoryFightRepo).items()
+        ],
+        "arena": [
+            {"rank": one.rank, "text": said(one.description), "round": one.round}
+            for one in source.repo(BreedingArenaBonusRepo).as_list
+        ],
+        "mobs": mobs(source),
+        "upgrades": upgrades(source),
+        "eggs": [
+            {"rarity": one.rarity, "exp": one.exp_multiplier, "power": one.power_multiplier,
+             "nextPet": one.next_pet_multiplier, "rankUp": one.rank_up_chance}
+            for one in source.repo(BreedingEggRarityFacts).as_list
+        ],
+        "hearts": [
+            {"heart": one.heart + 1, "multi": one.multi_required, "breedability": one.breedability_required}
+            for one in source.repo(BreedingHeartFacts).as_list
+        ],
+        "shinyLevels": [{"level": 1, "days": 0}] + [
+            {"level": one.level, "days": one.days_exceeded} for one in source.repo(BreedingShinyLevelFacts).as_list
+        ],
+        "arenaWaves": [
+            {"wave": at, "enemies": [monster(enemy) for enemy in one.enemies], "health": list(one.hp_by_cycle)}
+            for at, one in enumerate(source.repo(BreedingInfiniteTerritoryRepo).as_list, start=1)
+        ],
+    }
+
+
+#: Each upgrade's picture, by the game's sprite: the wiki's own files, found by
+#: the sprite's SHA-1 (Grand Martial's is an editor's crop of PetUpg11).
+UPGRADE_PICTURES = {
+    "PetUpg0": "Genetic Splicing Icon.png", "PetUpg1": "Egg Capacity Icon.png",
+    "PetUpg2": "Breedability Pulse Icon.png", "PetUpg3": "Fence Extension Icon.png",
+    "PetUpg4": "Rarity of the Egg Icon.png", "PetUpg5": "Blooming Axe Icon.png",
+    "PetUpg6": "Pastpresent Brood Icon.png", "PetUpg7": "Paint Bucket Icon.png",
+    "PetUpg8": "Overwhelmed Golden Egg Icon.png", "PetUpg9": "Failsafe Restitution Cloud Icon.png",
+    "PetUpg10": "Shattershell Iteration Icon.png", "PetUpg11": "Grand Martial of Shinytown Icon.png",
+}
+
+#: A shiny bonus split as the game's text splits it: the amount (the word
+#: holding the game's mark), then what it is.
+SHINY = re.compile(r"^(\S*[{}]\S*)\s+(.*)$")
+
+
+class Breeding(Subject):
+    """Breeding's genetics, territories, arena, mobs, upgrades, eggs, hearts and shiny levels.
+
+    Every table is laid out by ``Module:Breeding``; the rows are data.
+    """
+
+    genetics = Table("gene_rows", key="name")
+    # A territory's name is the wiki's: a note's territory= on this table.
+    territories = Table("territory_rows", key="group")
+    # Territory i forages spice i (the game sets it to CookingSpice<i>).
+    spices = Table("territory_rows", key="group")
+    arena = Table("arena_rows", key="rank_key")
+    # A rarity's name is the wiki's: a note's egg= on this table.
+    eggs = Table("egg_rows", key="rarity", pictures=("picture",))
+    hearts = Table("heart_rows", key="heart", pictures=("picture",))
+    shinyLevels = Table("shiny_rows", key="level")
+    arenaWaves = Table("wave_rows", key="wave")
+    # A world's mobs unlock in order, each bred once the one before it is found:
+    # `from` is that mob; a world's first is its note's from=.
+    mobs = Table("mob_rows", key="name", pictures=("normal_file", "shiny_file"))
+    # The Upgrade Tab: the Breeding level each upgrade opens at, the bot's cost
+    # formulas for each currency, and its bonus: the bot's curve for the game's }.
+    upgrades = Table("upgrade_rows", key="name", pictures=("picture",))
+
+    def mob_rows(self) -> list[dict[str, Any]]:
+        out = []
+        for one in _payload(self.source)["mobs"]:
+            shiny = one.get("shiny")
+            split = SHINY.match(shiny) if shiny is not None else None
+            out.append({
+                "world": one["world"], "name": one["name"], "gene": one.get("gene"), "from": one.get("from"),
+                "normal_file": f"{one['name']} Walking.gif", "shiny_file": f"{one['name']} Shiny.gif",
+                "shiny_amount": split.group(1) if split else None, "shiny_per_level": one.get("shinyPerLevel"),
+                "shiny_kind": None if shiny is None else ("split" if split else "whole"),
+                "shiny_what": split.group(2) if split else shiny,
+            })
+        return out
+
+    def upgrade_rows(self) -> list[dict[str, Any]]:
+        out = []
+        # Slot 0 is the game's "No Upgrade Selected", not an upgrade.
+        for one in _payload(self.source)["upgrades"][1:]:
+            curved = bool(one.get("curve") and one.get("effectText"))
+            bonus = one["effectText"] if curved else one["effect"]
+            unit = re.search(r"}(.*)$", one.get("effectText") or "")
+            achievement = one.get("achievement")
+            out.append({
+                "name": one["name"], "picture": UPGRADE_PICTURES.get(one.get("sprite") or ""),
+                "unlock": one["unlock"], "max": one["max"],
+                "dna": one["dna"], "dna_formula": one.get("dnaCostFormula"),
+                "meal": one.get("meal"), "meal_cost": one.get("mealCost") if one.get("meal") else None,
+                "meal_formula": one.get("mealCostFormula") if one.get("meal") else None,
+                "meal_unit": f"x {one['meal']}" if one.get("meal") else None,
+                "description": one["description"],
+                "bonus_kind": None if bonus == "" else ("curve" if curved else "plain"), "effect": bonus,
+                "curve": one.get("curve"), "at_max": one["atMax"],
+                "bonus_formula": one.get("bonusFormula"), "bonus_unit": unit.group(1) if unit else None,
+                "achievement_times": achievement["times"] if achievement else None,
+                "achievement_after": f"x with the {achievement['name']} achievement: Max " if achievement else None,
+                "achievement_max": achievement["atMax"] if achievement else None,
+                "minehead_line": "<br/>''Max level raised by a Minehead bonus.''" if one.get("mineheadMax") else None,
+            })
+        return out
+
+    def gene_rows(self) -> list[dict[str, Any]]:
+        return list(_payload(self.source)["genes"])
+
+    def territory_rows(self) -> list[dict[str, Any]]:
+        return [one | {"health": sum(float(enemy["health"]) for enemy in one["enemies"])}
+                for one in _payload(self.source)["territories"]]
+
+    def arena_rows(self) -> list[dict[str, Any]]:
+        return [
+            one | {"rank_key": f"{float(one['rank']) + 1:.0f}", "reward": one["text"].replace("|", " ")}
+            for one in _payload(self.source)["arena"]
+        ]
+
+    def egg_rows(self) -> list[dict[str, Any]]:
+        return [one | {"picture": f"Egg_Rarity_{said_value(one['rarity'])}.png"} for one in _payload(self.source)["eggs"]]
+
+    def heart_rows(self) -> list[dict[str, Any]]:
+        return [one | {"picture": f"Breeding_Heart_{one['heart']}.png"} for one in _payload(self.source)["hearts"]]
+
+    def shiny_rows(self) -> list[dict[str, Any]]:
+        return list(_payload(self.source)["shinyLevels"])
+
+    def wave_rows(self) -> list[dict[str, Any]]:
+        return list(_payload(self.source)["arenaWaves"])
+
+    def module_keys(self) -> dict[str, Any]:
+        """The territories, which ``Module:Alchemy`` reads."""
+        return {"territories": _payload(self.source)["territories"]}

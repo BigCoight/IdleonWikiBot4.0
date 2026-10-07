@@ -1,81 +1,63 @@
--- Draws the Equinox's dream upgrades and challenges from the data IdleonWikiBot
--- publishes.
+-- Module:Equinox: lays out the tables of Module:Equinox/data.json.
 --
--- The data lives at Module:Equinox/data.json and is written by the bot from the
--- game's own lists. Do not edit that page: the next run replaces it. This
--- module is safe to edit -- it is presentation. The wiki's own facts live on
--- Data:Equinox Notes (see Template:TableNote).
+-- IdleonWikiBot writes the data page from the game's own files: the rows, and
+-- nothing about how they look. This module is the wiki's: it says how each
+-- table looks, and IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how
+-- to change a table, with worked examples; Module:GameTable/doc lists every
+-- option.
 --
--- p.upgrades     every dream upgrade: picture and name, description, unlocks
--- p.dreams       the dream clouds, numbered: challenge, reward
--- p.nightmares   the challenges after the dreams: challenge, reward
--- p.bar          what the bar takes to fill, by the upgrade levels bought
---
--- The game keeps dreams and nightmares in one list, and draws the challenges
--- from its position 36 (NIGHTMARES here, counting from 1) in its nightmare font.
+-- An article draws a table with {{#invoke:Equinox|<table>}}. The tables: upgrades, dreams, nightmares, bar.
 
-local data = mw.loadJsonData('Module:Equinox/data.json')
 local T = require('Module:GameTable')
 
-local p = {}
-local notes
+local layout = {}
 
--- The first challenge drawn as a nightmare.
-local NIGHTMARES = 37
+layout.upgrades = {
+    caption = 'Dream Upgrades',
+    style = 'text-align:center',
+    columns = {
+        {
+            kind = 'picture',
+            head = 'Upgrade',
+            id = 'upgrade',
+            field = 'upgrade_file',
+            name = 'name',
+            sep = '<br>',
+        },
+        {
+            kind = 'text',
+            head = 'Description',
+            id = 'description',
+            field = 'upgrade',
+            without_totals = true,
+            fill = { ['{'] = '+', ['}'] = { kind = 'perLevel', field = 'added_per_level' } },
+        },
+        { kind = 'note', head = 'Unlocks', id = 'unlocks' },
+    },
+}
 
-local function reader()
-    notes = notes or T.notes('Data:Equinox Notes')
-    return notes
-end
+layout.dreams = {
+    caption = 'Dream Clouds',
+    columns = {
+        { kind = 'number', head = '№', id = 'number', field = 'number' },
+        { kind = 'text', head = 'Dream', id = 'dream', field = 'challenge' },
+        { kind = 'text', head = 'Upgrade/Unlock', id = 'reward', field = 'reward' },
+    },
+}
 
-function p.upgrades(frame)
-    local rows = {}
-    for at, one in ipairs(data.upgrades) do
-        rows[#rows + 1] = { key = one.name, cells = {
-            upgrade = '[[File:Dream Upgrade ' .. at .. '.png|link=]]<br>' .. one.name,
-            -- The Equinox font draws { as a plus sign; } is the level times perLevel.
-            description = T.text(T.withoutTotals(one.text), { ['{'] = '+',
-                ['}'] = one.perLevel and one.perLevel ~= 0 and T.perLevel(one.perLevel) or nil }), unlocks = '',
-        } }
-    end
-    return T.draw(frame, { name = 'upgrades', notes = reader(), style = 'text-align:center',
-        columns = { { id = 'upgrade', head = 'Upgrade' }, { id = 'description', head = 'Description' },
-            { id = 'unlocks', head = 'Unlocks' } }, rows = rows })
-end
+layout.nightmares = {
+    caption = 'Equinox Nightmares',
+    columns = {
+        { kind = 'text', head = 'Nightmare', id = 'nightmare', field = 'challenge' },
+        { kind = 'text', head = 'Upgrade/Unlock', id = 'reward', field = 'reward' },
+    },
+}
 
-function p.dreams(frame)
-    local rows = {}
-    for at, one in ipairs(data.challenges) do
-        if at < NIGHTMARES then
-            rows[#rows + 1] = { key = tostring(at), cells = {
-                number = tostring(at), dream = T.text(one.text), reward = T.text(one.reward),
-            } }
-        end
-    end
-    return T.draw(frame, { name = 'dreams', notes = reader(),
-        columns = { { id = 'number', head = '№' }, { id = 'dream', head = 'Dream' },
-            { id = 'reward', head = 'Upgrade/Unlock' } }, rows = rows })
-end
+layout.bar = {
+    columns = {
+        { kind = 'number', head = 'Upgrade Number', id = 'upgrade', field = 'upgrade_levels' },
+        { kind = 'amount', head = 'Requirement', id = 'fill', field = 'fill_required' },
+    },
+}
 
-function p.nightmares(frame)
-    local rows = {}
-    for at, one in ipairs(data.challenges) do
-        if at >= NIGHTMARES then
-            rows[#rows + 1] = { key = tostring(at), cells = { nightmare = T.text(one.text), reward = T.text(one.reward) } }
-        end
-    end
-    return T.draw(frame, { name = 'nightmares', notes = reader(),
-        columns = { { id = 'nightmare', head = 'Nightmare' }, { id = 'reward', head = 'Upgrade/Unlock' } }, rows = rows })
-end
-
-function p.bar(frame)
-    local rows = {}
-    for _, one in ipairs(data.bar) do
-        rows[#rows + 1] = { key = tostring(one.upgrades), cells = {
-            upgrade = string.format('%d', one.upgrades), fill = T.amount(one.fill) } }
-    end
-    return T.draw(frame, { name = 'bar', notes = reader(), caption = frame.args.caption, rows = rows,
-        columns = { { id = 'upgrade', head = 'Upgrade Number' }, { id = 'fill', head = 'Requirement' } } })
-end
-
-return p
+return T.subject('Equinox', layout)

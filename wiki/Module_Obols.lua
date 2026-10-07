@@ -1,113 +1,101 @@
--- Draws the obol altar's slots and the obol tiers from the data IdleonWikiBot publishes.
+-- Module:Obols: lays out the tables of Module:Obols/data.json.
 --
--- The data lives at Module:Obols/data.json and is written by the bot from the
--- game's own lists. Do not edit that page: the next run replaces it. This module
--- is safe to edit -- it is presentation.
+-- IdleonWikiBot writes the data page from the game's own files: the rows, and
+-- nothing about how they look. This module is the wiki's: it says how each
+-- table looks, and IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how
+-- to change a table, with worked examples; Module:GameTable/doc lists every
+-- option.
 --
--- p.slots       one tab's slots (tab=personal or family), a row of the table
---               per row of the altar: each slot's level and shape
--- p.combining   each tier that combines: the chance it succeeds and loses the
---               obols, and what combining two costs
--- p.reroll      each stat's chance on one reroll roll, per obol shape, and its range
--- p.fragmenting each tier: the fragments an obol breaks into, without and with
---               the achievement
+-- An article draws a table with {{#invoke:Obols|<table>}}. The tables: slots, combining, reroll, fragmenting.
 
-local data = mw.loadJsonData('Module:Obols/data.json')
 local T = require('Module:GameTable')
-local PerLevel = require('Module:PerLevel')
 
-local p = {}
+local layout = {}
 
-local CAPTIONS = { personal = 'Personal Obol Level Reqs', family = 'Family Obol Level Reqs' }
+layout.slots = {
+    caption = '{tab_caption}',
+    form = 'table',
+    title = false,
+    head = false,
+    style = 'text-align:center; min-width:45%;',
+    columns = {
+        {
+            kind = 'spread',
+            id = 'slot',
+            field = 'slots',
+            align = 'center',
+            trim = true,
+            each = { kind = 'number', field = 'level', bold = true, under = { { kind = 'plain', field = 'shape' } } },
+            heads = { value = 'slot_heads' },
+        },
+    },
+}
 
-function p.slots(frame)
-    local tab = frame.args.tab or 'personal'
-    local rows = data.slots[tab]
-    if not rows then
-        return '<span class="error">Module:Obols: tab=' .. mw.text.nowiki(tab) .. ' is not personal or family</span>'
-    end
-    -- One row a line of slots, as the altar lays them out.
-    local most, out = 0, {}
-    for at, row in ipairs(rows) do
-        local cells = {}
-        for n, slot in ipairs(row) do
-            cells['slot' .. n] = "'''" .. string.format('%d', slot.level) .. "'''<br>" .. slot.shape
-        end
-        -- Counted as walked: # on a mw.loadJsonData table is 0.
-        for n in ipairs(row) do most = math.max(most, n) end
-        out[#out + 1] = { key = string.format('%d', at), cells = cells }
-    end
-    local columns = {}
-    for n = 1, most do columns[#columns + 1] = { id = 'slot' .. n, head = 'Slot ' .. n, align = 'center' } end
-    return T.draw(frame, { name = 'slots', form = 'table', head = false, title = false, caption = CAPTIONS[tab],
-        class = 'wikitable', style = 'text-align:center; min-width:45%;', rows = out, columns = columns })
-end
+layout.combining = {
+    caption = 'Obol Combining',
+    form = 'table',
+    columns = {
+        { kind = 'plain', head = '', id = 'what', field = 'what' },
+        {
+            kind = 'spread',
+            id = 'tier',
+            field = 'values',
+            align = 'center',
+            each = {
+                kind = 'choose',
+                by = { field = 'figure' },
+                kinds = {
+                    chance = { kind = 'chance', zero = '0%' },
+                    amount = { kind = 'amount' },
+                    coins = { kind = 'coins' },
+                },
+            },
+            heads = { value = 'tier_heads' },
+        },
+    },
+}
 
-local function percent(value)
-    return T.chance(value)
-end
+layout.reroll = {
+    caption = 'Obol Rerolling',
+    form = 'table',
+    style = 'text-align: center; width:100%;',
+    footer = { value = 'footer' },
+    columns = {
+        { kind = 'plain', head = 'Type', id = 'stat', field = 'stat' },
+        {
+            kind = 'spread',
+            id = 'shape',
+            field = 'chances',
+            align = 'center',
+            each = {
+                kind = 'number',
+                field = 'chance',
+                after = '%',
+                format = '%.3g',
+                scale = 100,
+                ['then'] = {
+                    { kind = 'number', field = 'low', before = ': ', after = ' ~ +' },
+                    { kind = 'perLevel', field = 'high_curve' },
+                    { kind = 'plain', field = 'high_text' },
+                },
+            },
+            heads = { value = 'shape_heads' },
+        },
+    },
+}
 
-function p.combining(frame)
-    local heads, success, loss, fragments, coins = { '' }, { 'Success' }, { 'Lost Obol' }, { 'Frag. Cost' }, { 'Gold Cost' }
-    for _, tier in ipairs(data.tiers) do
-        if tier.combines then
-            heads[#heads + 1] = tier.name
-            success[#success + 1] = percent(tier.success)
-            loss[#loss + 1] = tier.loss > 0 and percent(tier.loss) or '0%'
-            fragments[#fragments + 1] = T.amount(tier.fragmentCost)
-            coins[#coins + 1] = '{{Coindisplay|' .. string.format('%d', tier.coinCost) .. '}}'
-        end
-    end
-    local columns = { { id = 'what', head = '' } }
-    for at = 2, #heads do columns[#columns + 1] = { id = 'tier' .. at, head = heads[at], align = 'center' } end
-    local rows = {}
-    for _, row in ipairs({ success, loss, fragments, coins }) do
-        local cells = { what = row[1] }
-        for at = 2, #row do cells['tier' .. at] = row[at] end
-        rows[#rows + 1] = { key = row[1], cells = cells }
-    end
-    return T.draw(frame, { name = 'combining', form = 'table', class = 'wikitable', rows = rows, columns = columns })
-end
+layout.fragmenting = {
+    caption = 'Obol Fragmenting',
+    columns = {
+        { kind = 'plain', head = 'Tier', id = 'tier', field = 'name' },
+        { kind = 'amount', head = 'Base Fragments', id = 'base', field = 'fragments' },
+        {
+            kind = 'amount',
+            head = 'Fragments w/ Achievement',
+            id = 'achievement',
+            field = 'fragmentsWithAchievement',
+        },
+    },
+}
 
---- A chance as the reroll table writes it: a percentage to three figures.
-local function share(value)
-    if value == 0 then return '0%' end
-    return (string.format('%.3g', value * 100)) .. '%'
-end
-
-function p.reroll(frame)
-    local reroll = data.reroll
-    local columns = { { id = 'stat', head = 'Type' } }
-    for _, shape in ipairs(reroll.shapes) do columns[#columns + 1] = { id = shape, head = shape, align = 'center' } end
-    local rows = {}
-    for _, row in ipairs(reroll.rows) do
-        local cells = { stat = row.stat }
-        -- A roll's top is a number, or a curve of the obol's tier.
-        local high = row.highCurve and PerLevel.text(row.highCurve) or row.high
-        local range = row.low and (string.format('%d', row.low) .. ' ~ +' .. high) or nil
-        for _, shape in ipairs(reroll.shapes) do
-            local chance = row.chances[shape] or 0
-            cells[shape] = (chance > 0 and range) and (share(chance) .. ': ' .. range) or share(chance)
-        end
-        rows[#rows + 1] = { key = row.stat, cells = cells }
-    end
-    -- A roll whose top grows with the obol's tier names each tier's number.
-    local key = {}
-    for _, tier in ipairs(data.tiers) do key[#key + 1] = tier.name .. ' ' .. string.format('%d', tier.tier) end
-    return T.draw(frame, { name = 'reroll', form = 'table', class = 'wikitable', style = 'text-align: center; width:100%;',
-        caption = frame.args.caption, rows = rows, columns = columns }) ..
-        "\n''Tier: " .. table.concat(key, ', ') .. ".''"
-end
-
-function p.fragmenting(frame)
-    local rows = {}
-    for _, tier in ipairs(data.tiers) do
-        rows[#rows + 1] = { key = tier.name, cells = {
-            tier = tier.name, base = T.amount(tier.fragments), achievement = T.amount(tier.fragmentsWithAchievement),
-        } }
-    end
-    return T.draw(frame, { caption = frame.args.caption or 'Obol Fragmenting', rows = rows, columns = { { id = 'tier', head = 'Tier' },
-        { id = 'base', head = 'Base Fragments' }, { id = 'achievement', head = 'Fragments w/ Achievement' } } })
-end
-
-return p
+return T.subject('Obols', layout)

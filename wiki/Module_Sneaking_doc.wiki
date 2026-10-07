@@ -1,0 +1,30 @@
+This module draws from the tables of [[Module:Sneaking/data.json]], which IdleonWikiBot writes from the game's files. The module is the wiki's: edit it to change how they look.
+
+* How to change a table, with worked examples: [[Help:Bot Data/Modules]]
+* Every option and helper: [[Module:GameTable/doc]]
+
+{| class="wikitable"
+! Function !! On a page
+|-
+| floors || <code><nowiki>{{#invoke:Sneaking|floors}}</nowiki></code>
+|-
+| untie || <code><nowiki>{{#invoke:Sneaking|untie}}</nowiki></code>
+|-
+| upgrades || <code><nowiki>{{#invoke:Sneaking|upgrades}}</nowiki></code>
+|-
+| emporium || <code><nowiki>{{#invoke:Sneaking|emporium}}</nowiki></code>
+|-
+| scientist || <code><nowiki>{{#invoke:Sneaking|scientist}}</nowiki></code>
+|-
+| helmets || <code><nowiki>{{#invoke:Sneaking|helmets}}</nowiki></code>
+|-
+| weapons || <code><nowiki>{{#invoke:Sneaking|weapons}}</nowiki></code>
+|-
+| charms || <code><nowiki>{{#invoke:Sneaking|charms}}</nowiki></code>
+|-
+| gems || <code><nowiki>{{#invoke:Sneaking|gems}}</nowiki></code>
+|-
+| pristine || <code><nowiki>{{#invoke:Sneaking|pristine}}</nowiki></code>
+|-
+| symbols || <code><nowiki>{{#invoke:Sneaking|symbols}}</nowiki></code>
+|}

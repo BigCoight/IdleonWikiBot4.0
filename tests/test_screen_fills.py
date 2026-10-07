@@ -15,12 +15,12 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import sushi_station
 from idleonwikibot.facts.world7.sushi_upgrade_fills import _read
 from idleonwikibot.models.common.level_curve import LevelCurve, fit_level_curve
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world7.sushi_knowledge_bonus_repo import SushiKnowledgeBonusRepo
 from idleonwikibot.repos.world7.sushi_upgrade_fills_repo import SushiUpgradeFillsRepo
+from idleonwikibot.subjects import sushi_station
 
 ROW = 'a.engine.getGameAttribute("CustomLists").h.Research[32][Math.round(c.asNumber(this._GenINFO[145])+i)]'
 
@@ -290,8 +290,8 @@ def test_a_monument_reward_first_appears_where_the_highest_roll_reaches_it() -> 
 
 
 def test_build_122_caverns_data_carries_the_wishes_waves_and_foes(extracted: Callable[[str], Version]) -> None:
-    from idleonwikibot.core.wiki.subjects.caverns.buff_caverns import lamp_rows
-    from idleonwikibot.core.wiki.subjects.caverns.monuments import (
+    from idleonwikibot.subjects.caverns.buff_caverns import lamp_rows
+    from idleonwikibot.subjects.caverns.monuments import (
         bravery_lines,
         monument_rows,
     )
@@ -327,7 +327,7 @@ def test_the_amplifiers_effects_are_formulas_of_their_level() -> None:
 
 
 def test_build_122_amplifiers_fill_from_the_game(extracted: Callable[[str], Version]) -> None:
-    from idleonwikibot.core.wiki.subjects.caverns.monuments import amplifier_rows
+    from idleonwikibot.subjects.caverns.monuments import amplifier_rows
 
     rows = amplifier_rows(Source.for_version(extracted("1.22")))
     assert rows[0]["formula"] == "(5000 + 800 * L) * pow(1.25, L)"
@@ -336,7 +336,7 @@ def test_build_122_amplifiers_fill_from_the_game(extracted: Callable[[str], Vers
 
 
 def test_build_122_jewels_a_tesseract_upgrade_unlocks_name_it(extracted: Callable[[str], Version]) -> None:
-    from idleonwikibot.core.wiki.subjects.laboratory import _jewels
+    from idleonwikibot.subjects.laboratory import _jewels
 
     jewels = {one["name"]: one for one in _jewels(Source.for_version(extracted("1.22")))}
     assert jewels["North Winds Jewel"]["unlockedBy"] == "Jewel of the North Winds"

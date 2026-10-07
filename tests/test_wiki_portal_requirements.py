@@ -7,18 +7,18 @@ from collections.abc import Callable
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import portal_requirements
 from idleonwikibot.repos.version import Version
+from idleonwikibot.subjects import portal_requirements
 
 
 def test_the_portal_requirements_page_is_listed_once() -> None:
-    assert data_pages.BUILDERS.count(portal_requirements.portal_requirements_data) == 1
+    assert data_pages.declared().count(portal_requirements.PortalRequirements) == 1
 
 
 def test_blunder_hills_in_walking_order(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(portal_requirements.portal_requirements_data(Source.for_version(extracted("1.22")), "1.22").text)
-    areas = {one["name"]: one for one in page["areas"]}
-    fighting = [one["name"] for one in page["areas"] if one["world"] == "Blunder Hills" and one["kind"] == "FIGHTING"]
+    walked = portal_requirements._walked(portal_requirements._areas(Source.for_version(extracted("1.22"))))
+    areas = {one["name"]: one for one in walked}
+    fighting = [one["name"] for one in walked if one["world"] == "Blunder Hills" and one["kind"] == "FIGHTING"]
     # A side branch before the way on: Birch Enclave before Jungle Perimeter, The Roots before Hollowed Trunk.
     assert fighting[:9] == ["Spore Meadows", "Froggy Fields", "Valley Of The Beans", "Birch Enclave", "Jungle Perimeter",
                             "The Base Of The Bark", "The Roots", "Hollowed Trunk", "Where the Branches End"]
@@ -28,3 +28,15 @@ def test_blunder_hills_in_walking_order(extracted: Callable[[str], Version]) -> 
     assert {"to": "The Base Of The Bark", "kills": 3000} in areas["Jungle Perimeter"]["exits"]
     # A mine lists its node and its side node.
     assert areas["Freefall Caverns"]["targets"] == ["Iron", "Gold"]
+
+
+def test_a_worlds_areas_are_the_pages_row_calls_monster_areas_first(extracted: Callable[[str], Version]) -> None:
+    world = json.loads(portal_requirements.PortalRequirements(Source.for_version(extracted("1.22")), "1.22")
+                       .page().text)["_tables"]["world"]
+    # Module:PortalRequirements draws a section per kind, each row a {{PortalRequirementsTable/row}}.
+    assert "kind" in world["fields"]
+    kinds = [one["kind"] for one in world["rows"]]
+    assert kinds.index("MINING") > max(at for at, kind in enumerate(kinds) if kind == "FIGHTING")
+    # A skill's area names its skill, not a monster count; an exit to no area is NULL.
+    mine = next(one for one in world["rows"] if one["kind"] == "MINING")
+    assert (mine["skillname"], mine["mob_amount"]) == ("Mining", None)
