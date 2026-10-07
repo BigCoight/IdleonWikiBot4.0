@@ -412,32 +412,12 @@
   "title": "Module:Beanstalk"
  },
  {
-  "file": "Module_Bestiary.lua",
-  "title": "Module:Bestiary"
- },
- {
   "file": "Module_BigFish.lua",
   "title": "Module:BigFish"
  },
  {
-  "file": "Module_BirthdayCard.lua",
-  "title": "Module:BirthdayCard"
- },
- {
-  "file": "Module_BitDisplay.lua",
-  "title": "Module:BitDisplay"
- },
- {
-  "file": "Module_BitDisplay_bits.json",
-  "title": "Module:BitDisplay/bits.json"
- },
- {
   "file": "Module_BonusBallot.lua",
   "title": "Module:BonusBallot"
- },
- {
-  "file": "Module_Bonuses.lua",
-  "title": "Module:Bonuses"
  },
  {
   "file": "Module_Bosses.lua",
@@ -554,10 +534,6 @@
  {
   "file": "Module_GameTable.lua",
   "title": "Module:GameTable"
- },
- {
-  "file": "Module_GameTable_titles.json",
-  "title": "Module:GameTable/titles.json"
  },
  {
   "file": "Module_Gaming.lua",
@@ -732,10 +708,6 @@
   "title": "Module:RoyalArmory"
  },
  {
-  "file": "Module_RoyalGuardian.lua",
-  "title": "Module:RoyalGuardian"
- },
- {
   "file": "Module_SailingShips.lua",
   "title": "Module:SailingShips"
  },
@@ -766,10 +738,6 @@
  {
   "file": "Module_Spelunking.lua",
   "title": "Module:Spelunking"
- },
- {
-  "file": "Module_Stamps.lua",
-  "title": "Module:Stamps"
  },
  {
   "file": "Module_StarSigns.lua",
@@ -876,10 +844,6 @@
   "title": "Template:AutolinkTerm"
  },
  {
-  "file": "Template_BonusModifiers.wiki",
-  "title": "Template:BonusModifiers"
- },
- {
   "file": "Template_BossDropTable.wiki",
   "title": "Template:BossDropTable"
  },
@@ -900,12 +864,12 @@
   "title": "Template:CardTable"
  },
  {
-  "file": "Template_CavernsNote.wiki",
-  "title": "Template:CavernsNote"
- },
- {
   "file": "Template_Caverns_styles.css",
   "title": "Template:Caverns/styles.css"
+ },
+ {
+  "file": "Template_CavernsNote.wiki",
+  "title": "Template:CavernsNote"
  },
  {
   "file": "Template_CompanionNote.wiki",
@@ -978,10 +942,6 @@
  {
   "file": "Template_FishingToolkitStore.wiki",
   "title": "Template:FishingToolkitStore"
- },
- {
-  "file": "Template_GameCalculator.wiki",
-  "title": "Template:GameCalculator"
  },
  {
   "file": "Template_GameTable_styles.css",
@@ -1362,5 +1322,45 @@
  {
   "file": "Template_TrapBoxTierStore.wiki",
   "title": "Template:TrapBoxTierStore"
+ },
+ {
+  "file": "Module_GameTable_titles.json",
+  "title": "Module:GameTable/titles.json"
+ },
+ {
+  "file": "Template_GameCalculator.wiki",
+  "title": "Template:GameCalculator"
+ },
+ {
+  "file": "Module_Bestiary.lua",
+  "title": "Module:Bestiary"
+ },
+ {
+  "file": "Module_Bonuses.lua",
+  "title": "Module:Bonuses"
+ },
+ {
+  "file": "Template_BonusModifiers.wiki",
+  "title": "Template:BonusModifiers"
+ },
+ {
+  "file": "Module_BirthdayCard.lua",
+  "title": "Module:BirthdayCard"
+ },
+ {
+  "file": "Module_RoyalGuardian.lua",
+  "title": "Module:RoyalGuardian"
+ },
+ {
+  "file": "Module_BitDisplay.lua",
+  "title": "Module:BitDisplay"
+ },
+ {
+  "file": "Module_BitDisplay_bits.json",
+  "title": "Module:BitDisplay/bits.json"
+ },
+ {
+  "file": "Module_Stamps.lua",
+  "title": "Module:Stamps"
  }
 ]
