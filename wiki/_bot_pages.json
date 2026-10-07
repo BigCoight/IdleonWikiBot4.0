@@ -1,9 +1,45 @@
 [
  {
+  "title": "Module:Breeding/sandbox",
+  "revid": 103254,
+  "summary": "Sandbox draft: subject modules laying out their own tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Breeding/sandbox/data.json",
+  "revid": 103255,
+  "summary": "Sandbox draft: subject modules laying out their own tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Cooking/sandbox",
+  "revid": 103256,
+  "summary": "Sandbox draft: subject modules laying out their own tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Cooking/sandbox/data.json",
+  "revid": 103257,
+  "summary": "Sandbox draft: subject modules laying out their own tables",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:GameTable/sandbox",
   "revid": 99571,
   "summary": "W19: candidate looks for Module:GameTable, sandbox",
   "how": "named in .claude/changes/W26-cards.md"
+ },
+ {
+  "title": "Module:Killroy/sandbox",
+  "revid": 103258,
+  "summary": "Sandbox draft: subject modules laying out their own tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Killroy/sandbox/data.json",
+  "revid": 103259,
+  "summary": "Sandbox draft: subject modules laying out their own tables",
+  "how": "created by the bot"
  },
  {
   "title": "Module:Skilling/sandbox",
@@ -96,6 +132,12 @@
   "how": "named in .claude/archive/finished-tasks.md"
  },
  {
+  "title": "User:BigCoight/sandbox/GameTable doc",
+  "revid": 103263,
+  "summary": "Sandbox draft: subject modules laying out their own tables",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Gaming",
   "revid": 99227,
   "summary": "W13 sandbox: Gaming's Superbits and Palette beside drafts",
@@ -108,6 +150,12 @@
   "how": "named in .claude/context/state/wiki-table-sources.md"
  },
  {
+  "title": "User:BigCoight/sandbox/Help Game Tables",
+  "revid": 103262,
+  "summary": "Sandbox draft: subject modules laying out their own tables",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Phone Rule/styles.css",
   "revid": 99569,
   "summary": "W19: phone rule for tables, TemplateStyles copy for testing",
@@ -117,6 +165,18 @@
   "title": "User:BigCoight/sandbox/Research",
   "revid": 102984,
   "summary": "Preview of Research's declared tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Subject Modules",
+  "revid": 103260,
+  "summary": "Sandbox draft: subject modules laying out their own tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Subject Modules/Changes",
+  "revid": 103261,
+  "summary": "Sandbox draft: subject modules laying out their own tables",
   "how": "created by the bot"
  },
  {
