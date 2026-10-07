@@ -10,12 +10,15 @@ from __future__ import annotations
 
 import math
 from collections.abc import Callable
+from typing import Any
 
 import pytest
 
-from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record, read_facts
+from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.world7.sushi_upgrade_fills import _read
+from idleonwikibot.facts.world2.alchemy_bubble_fills import ALCHEMY_BUBBLE_FILLS
+from idleonwikibot.facts.world7.sushi_upgrade_fills import SUSHI_UPGRADE_FILLS
 from idleonwikibot.models.common.level_curve import LevelCurve, fit_level_curve
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world7.sushi_knowledge_bonus_repo import SushiKnowledgeBonusRepo
@@ -36,9 +39,18 @@ SCREEN = (
 )
 
 
+def read(fact: Fact[Any], code: str) -> Record:
+    """``fact`` read from ``code``, as one function of a bundle."""
+    raw = ("function screen(){" + code + ";}").encode()
+    records, refused = read_facts(parse(raw), raw, (fact,))
+    if fact.name in refused:
+        raise FactNotFound(refused[fact.name])
+    return records[fact.name]
+
+
 class TestTheScreensFills:
     def test_every_filled_row_is_read_with_its_own_number(self) -> None:
-        dollar = _read(SCREEN)["dollar"]
+        dollar = read(SUSHI_UPGRADE_FILLS, SCREEN)["dollar"]
         assert list(dollar) == ["2", "3", "6"]
         # The row expression is written as the row's number, so a repository can
         # run it without knowing where on the screen the upgrade is listed.
@@ -47,7 +59,13 @@ class TestTheScreensFills:
 
     def test_a_screen_not_in_the_shape_is_refused(self) -> None:
         with pytest.raises(FactNotFound):
-            _read(SCREEN.replace("[5]", "[6]"))
+            read(SUSHI_UPGRADE_FILLS, SCREEN.replace("[5]", "[6]"))
+
+    def test_a_renamed_build_reads_the_same(self) -> None:
+        # The minifier renames every module receiver between builds; the
+        # record is the bundle's text, so only the receivers in it move.
+        renamed = SCREEN.replace("y.replace", "z.replace").replace("D.contains", "Q.contains")
+        assert read(SUSHI_UPGRADE_FILLS, renamed) == read(SUSHI_UPGRADE_FILLS, SCREEN)
 
 
 class TestTheCurveFit:
@@ -114,7 +132,8 @@ class TestOnTheLatestBuild:
 
 class TestTheBubbleScreensDollar:
     SCREEN = (
-        'this._DummyList=a.engine.getGameAttribute("CustomLists").h.AlchemyDescription[0][0],'
+        'this._DummyList=a.engine.getGameAttribute("CustomLists").h.AlchemyDescription'
+        "[this._DummyNumber][this._DummyNumber2],"
         '0==this._DummyNumber&&5==this._DummyNumber2?this._DummyText=y.replace(this._DummyText,"$",""+f(x)):'
         '0==this._DummyNumber&&7==this._DummyNumber2?(this._DummyText=y.replace(this._DummyText,"{",""+v),'
         'this._DummyText=y.replace(this._DummyText,"$","Pickaxes_and_Fishing_Rods.")):0,'
@@ -122,9 +141,7 @@ class TestTheBubbleScreensDollar:
     )
 
     def test_a_string_is_kept_and_an_expression_reads_the_player(self) -> None:
-        from idleonwikibot.facts.world2.alchemy_bubble_fills import _read as read_bubbles
-
-        assert read_bubbles(self.SCREEN) == {
+        assert read(ALCHEMY_BUBBLE_FILLS, self.SCREEN) == {
             "literals": {"0:7": "Pickaxes and Fishing Rods."}, "from_save": ["0:5"]}
 
 

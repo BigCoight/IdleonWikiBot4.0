@@ -7,11 +7,12 @@ from typing import Any
 
 import pytest
 
-from idleonwikibot.core.extract.facts import FactNotFound, read_facts
+from idleonwikibot.core.extract.facts import FactNotFound, Record, read_facts
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
-from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.anchors import Literal, Name
 from idleonwikibot.facts.shapes.chain import Chain
+from idleonwikibot.facts.shapes.fills import Fills
 from idleonwikibot.facts.shapes.holes import Chance, Int, Words
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.world1.anvil_points import ANVIL_POINT_COSTS
@@ -187,3 +188,53 @@ def test_a_chain_in_two_places_is_told_apart_by_the_code_around_it() -> None:
         {"below": 4.0, "value": "ResetFrag"},
         {"below": None, "value": "PremiumGem"},
     ]
+
+
+#: A screen that reads an upgrade's text by its place ``s`` and fills its marks.
+FILLED = (
+    'function draw(){var s=0;for(;5>s;)this._DT1=""+h.string(a.engine.getGameAttribute("CustomLists").h.Up[s][5]),'
+    '2==s||3==s?this._DT1=y.replace(this._DT1,"$",""+(1e6>q._customBlock_Up("Cap",s,0)'
+    '?q._customBlock_Comma(q._customBlock_Up("Cap",s,0)):"many")):'
+    '4==s&&(this._DT1=y.replace(y.replace(this._DT1,"}","x"),"$",""+a.engine.getGameAttribute("Spelunk")[s]))'
+    ',this._DL1=[],s++}'
+)
+
+
+def fills_read(shape: Fills, source: str) -> Record:
+    raw = source.encode()
+    return shape(parse(raw).root_node, raw)
+
+
+def test_a_screens_fills_are_read_by_place_with_the_place_written_as_its_number() -> None:
+    shape = Fills(anchor=Name("Up"), start="CustomLists.h.Up[$row][5]")
+    assert fills_read(shape, FILLED) == {"dollar": {
+        # One arm tests 2 or 3; the first of its two formattings is kept.
+        "2": '""+(1e6>q._customBlock_Up("Cap",2,0)?q._customBlock_Comma(q._customBlock_Up("Cap",2,0)):"many")',
+        "3": '""+(1e6>q._customBlock_Up("Cap",3,0)?q._customBlock_Comma(q._customBlock_Up("Cap",3,0)):"many")',
+        # `s` is written as 4 where it stands whole, not inside `Spelunk`.
+        "4": '""+a.engine.getGameAttribute("Spelunk")[4]',
+    }}
+
+
+def test_each_mark_is_its_own_first_fill() -> None:
+    shape = Fills(anchor=Name("Up"), start="CustomLists.h.Up[$row][5]", marks=("}", "$"), record=lambda found: found)
+    assert fills_read(shape, FILLED)["4"] == {"}": '"x"', "$": '""+a.engine.getGameAttribute("Spelunk")[4]'}
+
+
+def test_a_place_filled_twice_is_refused() -> None:
+    twice = FILLED.replace("4==s&&", "3==s&&")
+    with pytest.raises(FactNotFound, match="3 is filled twice"):
+        fills_read(Fills(anchor=Name("Up"), start="CustomLists.h.Up[$row][5]"), twice)
+
+
+def test_two_screens_filling_after_the_same_start_are_refused() -> None:
+    # The same draw in a second function is a second screen: which one the
+    # record is would be a guess.
+    second = FILLED.replace("function draw()", "function other()")
+    with pytest.raises(FactNotFound, match="2 blocks"):
+        fills_read(Fills(anchor=Name("Up"), start="CustomLists.h.Up[$row][5]"), FILLED + second)
+
+
+def test_a_start_that_matches_nothing_names_the_nearest_code() -> None:
+    with pytest.raises(FactNotFound, match="nearest"):
+        fills_read(Fills(anchor=Name("Up"), start="CustomLists.h.Up[$row][6]"), FILLED)
