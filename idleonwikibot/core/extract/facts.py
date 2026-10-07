@@ -230,7 +230,7 @@ def read_facts(
             try:
                 if not isinstance(fact.at, WholeFile) and definitions is None:
                     definitions = find_definitions(tree)
-                record = fact.read(_pointed(tree, source, fact.at, definitions), source)
+                record = fact.read(pointed(tree, source, fact.at, definitions), source)
                 # Validated as it is written: JSON makes a key a string and a
                 # tuple a list, and a repository reads the written form.
                 fact.validate(json.loads(json.dumps(record, ensure_ascii=False)))
@@ -242,7 +242,7 @@ def read_facts(
     return records, refused
 
 
-def _pointed(
+def pointed(
     tree: Tree, source: bytes, at: Where, definitions: list[Definition] | None
 ) -> Node:
     """The node a reader is handed for ``at``.

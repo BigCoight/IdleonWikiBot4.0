@@ -140,6 +140,23 @@ class Fills:
         found = min(filling, key=lambda one: one[0].following[0].start if one[0].following else 0)[1]
         return dict(sorted(found.items(), key=lambda item: tuple(int(one) for one in item[0].split(":"))))
 
+    def arms(self, trees: list[Canon], source: bytes) -> list[tuple[str, Canon]]:
+        """The arm each key is filled in, as ``(key, the code it guards)``, for
+        the start :meth:`filled` reads.
+
+        Raises:
+            FactNotFound: As :meth:`filled`.
+        """
+        self.filled(trees, source)
+        starts = [one for one in self.starts(trees, source) if self.read_after(one, source)]
+        start = min(starts, key=lambda one: one.following[0].start if one.following else 0)
+        return [
+            (key, body)
+            for values, body in _arms(start.following, start.subjects)
+            if _first_fills(body, self.marks, source)
+            for key in _keys(values)
+        ]
+
     def following(self, trees: list[Canon], source: bytes) -> list[Canon]:
         """The statements after the start, for a reader of its own: the first
         start's, where every start is in one block.
