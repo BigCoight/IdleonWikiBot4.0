@@ -23,6 +23,15 @@ only from facts and rules is named `…Facts` (`renamed.toml` records a rename).
 `docs/adding-a-data-type.md` has the worked example; try one fact with
 `extract --version 1.22 --facts-only --only <fact>`.
 
+**A new fact is declared as a shape first** (Task 25, merged 2026-10-07): a
+JavaScript pattern with typed `$holes`, anchored on a string, block or name and
+matched once on the canonical tree; `Pieces` reads several patterns into one
+record, `Chain` runs a threshold chain. Draw the code with
+`/capture?find=<a string>` in the app, click the pieces, name the holes and
+save (it writes the declaration and its test); `/facts` shows a fact's value
+over every archived build after `facts-history`. A hand reader is the fallback
+where no shape fits. `docs/adding-a-data-type.md` ("Shapes") describes both.
+
 ## Source
 
 GitHub issue #4 on `BigCoight/IdleonWikiBot4.0`, filed by tomxc; the part of
