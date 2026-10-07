@@ -1,0 +1,94 @@
+/* Template:TOC: the page's table of contents, placed where the template is,
+   in a box of the template's own: its heading (title=, "Contents" by
+   default) opens and closes it, and MediaWiki's own heading is hidden. */
+
+/* By default the box starts a block of its own (flow-root), so beside a
+   right-floated infobox it sits in the space left of it instead of running
+   under it, as the enemy pages' navigation bar does. Every box is as wide
+   as its widest entry, open or closed, within the space there is. */
+.toc-box {
+	display: flow-root;
+	width: fit-content;
+	max-width: 100%;
+	margin: 0 0 1em;
+	border: 1px solid var(--contrast-3);
+	border-radius: 3px;
+	background: var(--base-2);
+	box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+}
+/* The heading is the box's toggle (mw-collapsible-toggle), set back from
+   MediaWiki's float to a full-width row, marked open or closed. */
+.toc-box-head.mw-collapsible-toggle {
+	display: flex;
+	float: none;
+	align-items: center;
+	gap: 1em;
+	padding: 0.5em 1em;
+	font-weight: bold;
+	cursor: pointer;
+}
+.toc-box-head::after {
+	content: "\25BE";
+	margin-left: auto;
+}
+.toc-box.mw-collapsed .toc-box-head::after {
+	content: "\25B8";
+}
+.toc-box .toc {
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	background: none;
+}
+.toc-box .toctitle {
+	display: none;
+}
+/* MediaWiki remembers a reader's [hide] on any contents box and hides the
+   list; its [show] is in the heading hidden above, so the box's own toggle
+   stands in for it and the list always shows inside the box. */
+.toc-box .toctogglecheckbox:checked ~ ul {
+	display: block;
+}
+/* Closed, the list keeps its place at no height, so the box keeps the width
+   of its widest entry. */
+.toc-box.mw-collapsed .mw-collapsible-content {
+	display: block !important;
+	height: 0;
+	overflow: hidden;
+	visibility: hidden;
+}
+
+/* float=left or float=right: the text runs down the other side, the box
+   at most 45% of the page. A right float sits beside a right-floated
+   infobox, on its left. */
+.toc-box-left {
+	float: left;
+	clear: left;
+	max-width: 45%;
+	margin: 0 1.5em 1em 0;
+}
+.toc-box-right {
+	float: right;
+	max-width: 45%;
+	margin: 0 1.5em 1em 1.5em;
+}
+
+/* limit=N: headings deeper than level N are left out. */
+.toc-box-limit-1 .toclevel-1 ul,
+.toc-box-limit-2 .toclevel-2 ul,
+.toc-box-limit-3 .toclevel-3 ul {
+	display: none;
+}
+
+/* A phone: no float and no set width, the box across the page. */
+@media screen and (max-width: 720px) {
+	.toc-box,
+	.toc-box-left,
+	.toc-box-right {
+		float: none;
+		width: auto !important;
+		max-width: none;
+		margin: 0 0 1em;
+	}
+}

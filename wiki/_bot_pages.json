@@ -36,6 +36,30 @@
   "how": "created by the bot"
  },
  {
+  "title": "Template:TOC",
+  "revid": 103772,
+  "summary": "A table of contents placed where the template is: beside the infobox, or floated left or right; width, limit, collapsed and title",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:TOC/sandbox",
+  "revid": 103695,
+  "summary": "Draft: a table of contents placed where the template is, beside the infobox or floated",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:TOC/styles.css",
+  "revid": 103771,
+  "summary": "Styles for Template:TOC: a placed table of contents, beside an infobox or floated",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:TOC/styles/sandbox",
+  "revid": 103694,
+  "summary": "Draft: styles for a placed table of contents",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Bonus Layouts/As published today",
   "revid": 101474,
   "summary": "Bonus list layouts for comparison",
@@ -142,6 +166,24 @@
   "revid": 99569,
   "summary": "W19: phone rule for tables, TemplateStyles copy for testing",
   "how": "named in .claude/context/state/look-mobile-css.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/TOC beside infobox",
+  "revid": 103696,
+  "summary": "Draft: Royal Guardian with {{TOC/sandbox}}",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/TOC float left",
+  "revid": 103697,
+  "summary": "Draft: Royal Guardian with {{TOC/sandbox|float=left}}",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/TOC float right",
+  "revid": 103718,
+  "summary": "Draft: Royal Guardian with {{TOC/sandbox|float=right|title=Royal Guardian's sections|width=220px}}",
+  "how": "created by the bot"
  },
  {
   "title": "User:BigCoight/sandbox/Trap Data/Cardboard Traps",

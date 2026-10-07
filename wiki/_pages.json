@@ -1260,6 +1260,14 @@
   "title": "Template:SushiUpgradeTable"
  },
  {
+  "file": "Template_TOC.wiki",
+  "title": "Template:TOC"
+ },
+ {
+  "file": "Template_TOC_styles.css",
+  "title": "Template:TOC/styles.css"
+ },
+ {
   "file": "Template_TableNote.wiki",
   "title": "Template:TableNote"
  },

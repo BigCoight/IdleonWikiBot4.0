@@ -1,0 +1,28 @@
+<includeonly><templatestyles src="Template:TOC/styles.css" /><div class="toc-box mw-collapsible {{#switch:{{{collapsed|}}}|yes|true|1=mw-collapsed}} {{#switch:{{{float|}}}|left=toc-box-left|right=toc-box-right}} {{#if:{{{limit|}}}|toc-box-limit-{{{limit}}}}}"{{#if:{{{width|}}}| style="width:{{{width}}};max-width:100%"}}><div class="toc-box-head mw-collapsible-toggle">{{{title|Contents}}}</div><div class="mw-collapsible-content">__TOC__</div></div></includeonly><noinclude>
+The page's table of contents, placed where the template is, instead of where
+MediaWiki puts it on its own. A page with <code>__NOTOC__</code> shows none:
+remove that first.
+
+=== Usage ===
+<pre>{{TOC}}
+{{TOC|float=left}}
+{{TOC|float=right|title=On this page|width=220px}}
+{{TOC|float=left|limit=1|collapsed=yes}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| ''(none)'' || The box sits beside a right-floated infobox, in the space left of it rather than under it, and the text continues below it. Every box is as wide as its widest entry, open or closed.
+|-
+| <code>float</code> || <code>left</code> or <code>right</code>: the box floats, at most 45% of the page wide, and the text runs down its other side. A right float sits beside a right-floated infobox, on its left. On a phone it does not float.
+|-
+| <code>width</code> || The box's width (<code>300px</code>, <code>30%</code>) in place of the width of its widest entry. On a phone the box is always across the page.
+|-
+| <code>limit</code> || <code>1</code>, <code>2</code> or <code>3</code>: only headings down to that level are listed (<code>1</code>: the <code>==</code> headings).
+|-
+| <code>collapsed</code> || <code>yes</code>: the box starts closed, showing only its title; its toggle opens it.
+|-
+| <code>title</code> || The box's heading in place of "Contents".
+|}
+</noinclude>
