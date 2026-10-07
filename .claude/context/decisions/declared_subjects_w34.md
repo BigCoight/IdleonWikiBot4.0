@@ -224,3 +224,18 @@ chosen on.
     pages link it. Each subject module has a `/doc` page (written by
     `wiki-module` with the module) linking `Help:Bot Data/Modules` and
     `Module:GameTable/doc`; the module's header comment names both.
+41. **The remaining subjects (asked 2026-10-07)**:
+    - Display text Python builds into rows (joined lists, formatted numbers,
+      tooltips, bold labels) stays in the rows at hand-over: each module
+      first draws exactly what the page shows today. Each subject's
+      Python-built text is listed in the changes note, to move into its
+      module one subject at a time afterwards.
+    - Going live: a batch whose every page compares the same (the class-name
+      boxes aside) goes live straight after its check, the articles drawn
+      through the drafts by TemplateSandbox; a batch with a difference gets
+      sandbox pages and a Changes page, and waits for the maintainer's go.
+    - Subjects with hand-written modules (SkillMastery, Sneaking, StarSigns,
+      Tome, Alchemy, Caverns, Farming, Summoning, the subjects with no table):
+      Python publishes their rows as data-only tables, and each module reads
+      them with T.rows and T.values, as Killroy's does, using generic
+      layouts where a table fits them and its own Lua where it does not.
