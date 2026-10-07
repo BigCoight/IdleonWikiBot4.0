@@ -95,6 +95,10 @@ game bonuses the stat-formula tracing missed.
   it converts it, and the other builds on that.
 - **W40** extends `StatBonusRepo` with two Gaming stats: W43 starts on
   `StatBonusRepo` after W40 merges, or agrees the order with it.
+- **W44** (every bonus tagged with how it stacks) owns buff-type notes, such
+  as the Caverns monuments' `type=`, and the stacking tags in
+  `StatBonusRepo`: W43 leaves those notes to it and agrees the order of work
+  in `StatBonusRepo`.
 - **W35's written sources** (157 rows left) are part of this audit.
 - Messages copy the wiki agent.
 
