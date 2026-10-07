@@ -62,6 +62,19 @@ W39 left over when W39 merged.
 2. **The section drawn from it** through `Module:GameTable`, chances through
    `{{Chancedisplay}}`, the note kept where it says what the game does not.
 
+## Added 2026-10-07 (issue #4, tomxc)
+
+> On `Talent Book Library` page, automatically generate the information about
+> minimum and maximum talent book levels and their breakdown information from
+> game code, but keep the text and visual appearance of the information the
+> same as how it looks currently (so don't put it into a table or any other
+> format)
+
+**Builds:** the least and most talent book levels and their breakdown read
+from the game's code (`TalentBookRepo` holds the books, W37), drawn into the
+page's existing text and look, not a table: the figures become data, the
+wording and appearance stay. The page compared before and after.
+
 ## How it runs
 
 1. **Read-only, a stop**: the talent's drop code with its lines, the table it

@@ -63,6 +63,17 @@ two items added 2026-10-06 by tomxc. Quoted as given.
    and link to its place on the Laboratory pages (the anchor checked against
    the live headings), the way other kinds link their source.
 
+## Added 2026-10-07 (issue #4, tomxc)
+
+> On `Module:Bonuses/data.json`, any entry with `system =` "Companions" and
+> `page =` "Companions" needs to have both values changed to "Pets" from
+> "Companions"
+
+**Builds:** the companion bonuses' system and page named Pets, at the source
+(`overrides/wiki/bonus_systems.toml` or the subject), so the data page and
+every list drawing them say Pets and link the Pets page; the entries counted
+before and after.
+
 ## How it runs
 
 1. **Read-only, a stop**: the two formulas with their code lines and what feeds

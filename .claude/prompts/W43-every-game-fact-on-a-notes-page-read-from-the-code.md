@@ -87,7 +87,10 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
      item pages you changed): three other workers publish from their own
      branches, and a full run from yours would send their pages as your
      branch builds them.
-   - **Tables through `Module:GameTable`** (`T.draw`).
+   - **Tables follow W34's form**: a subject class in
+     `idleonwikibot/subjects/`, a data page of tables, and `Module:<Subject>`
+     written once by `wiki-module` (`T.subject`), then the wiki's
+     (`docs/adding-a-wiki-table.md`, `Help:Bot Data/Modules`).
    - A behaviour the guide does not cover: state it in the report as a rule,
      and the architect adds it to the guide on `main`.
 

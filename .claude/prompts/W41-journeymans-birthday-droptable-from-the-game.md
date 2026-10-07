@@ -78,16 +78,20 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    - **CHECK, DON'T RECALL.** Read every specific from its source: the code,
      the live page, the data page. Run a real check before reporting anything
      done; a step without its check's output is not done.
-   - **The survey is read-only and a stop**: the trap tiers against
-     today's table on every trap page, the talent's drop table with its
-     code lines, and both drafted on the sandbox, before any code.
+   - **The survey is read-only and a stop**: the talent's drop table with
+     its code lines against today's 9 rows, the Talent Book Library's least
+     and most book levels with theirs, and both drafted on the sandbox,
+     before any code.
    - **Repositories**: this task builds its own (the maintainer, 2026-10-06);
      tell the Architect that bot Task 20 is taken over here.
    - **Publish only your own data pages** (`wiki-update --only` the NPC and
      item pages you changed): three other workers publish from their own
      branches, and a full run from yours would send their pages as your
      branch builds them.
-   - **Tables through `Module:GameTable`** (`T.draw`).
+   - **Tables follow W34's form**: a subject class in
+     `idleonwikibot/subjects/`, a data page of tables, and `Module:<Subject>`
+     written once by `wiki-module` (`T.subject`), then the wiki's
+     (`docs/adding-a-wiki-table.md`, `Help:Bot Data/Modules`).
    - A behaviour the guide does not cover: state it in the report as a rule,
      and the architect adds it to the guide on `main`.
 

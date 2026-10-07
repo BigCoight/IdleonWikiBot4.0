@@ -74,6 +74,21 @@ repositories and code facts.
 3. The new pages linked from their parents (Death Bringer, Arcane Cultist, and
    wherever the game's friend screen is written up).
 
+## Added 2026-10-07 (issue #4, tomxc)
+
+> The Droptable on enemy page `Verminous` needs special additions for
+> `Parchment of Enchantment` and `Parchment of Cease and Desist` describing
+> how each item can drop from the Verminous enemy (it's not a normal drop
+> table, but still include it in the drop table cards besides the other
+> drops). Then automatically update the relevant source information so that
+> the two Parchment items' own pages display that their source comes from
+> Verminous.
+
+**Builds:** how the two Parchments drop from Verminous, read from the code,
+drawn in Verminous's drop cards beside its other drops with a line saying how
+they drop; and the item sources (W35's `ItemSourceRepo`) giving Verminous as
+their source, so both Parchments' pages show it.
+
 ## How it runs
 
 1. **Read-only, a stop**: the drop rules and the friend-bonus formula with
