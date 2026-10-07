@@ -104,6 +104,7 @@ def run(args: argparse.Namespace) -> int:
             args.exported_root / args.version,
             include_suspect=args.include_suspect,
             progress=lambda done, total, what: _tick(bar, done, total, what),
+            archive=archive,
         )
         bar.finish()
     except (MissingArtefact, NoPictures, ValueError) as error:

@@ -219,6 +219,11 @@ class AssetRepo(Repository[Asset]):
                     named_by=named_by,
                     family=family,
                     frames=sources.sheet_frames.get(name),
+                    monster=(
+                        sources.sheets.get(name)
+                        if named_by is NamedBy.Sprite
+                        else None
+                    ),
                     index=index,
                 ),
             )
