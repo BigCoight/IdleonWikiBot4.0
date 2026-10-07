@@ -120,7 +120,9 @@ def test_weekly_trophies_per_difficulty(extracted: Callable[[str], Version]) -> 
 
 
 def test_the_tomes_bonuses_are_its_rules(extracted: Callable[[str], Version]) -> None:
-    bonuses = _page(tome.tome_data, extracted("1.22"))["bonuses"]
+    tables = json.loads(tome.Tome(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
+    bonuses = {name: expanded(tables[table]) for name, table in (
+        ("pages", "bonusPages"), ("bubbles", "bonusBubbles"), ("epilogue", "bonusEpilogue"))}
     pages = {one["bonus"]: one for one in bonuses["pages"]}
     assert (pages[0]["coefficient"], pages[0]["step"], pages[0]["power"]) == (10, 100, 0.7)
     # The Red pages count from 8000 points; the wiki wrote 4000.

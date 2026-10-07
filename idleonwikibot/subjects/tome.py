@@ -14,16 +14,17 @@ The bonuses come in the Tome page's three groups:
   Completion Points, with its curve;
 - **epilogue** (`TomeEpilogueBonusRepo`, `TomeRulesFacts`): each bonus, its most
   and the points it counts from, in the epilogue rule's shape.
+
+Each is a data-only table: ``Module:Tome`` draws them itself.
 """
 
 from __future__ import annotations
 
-import json
 from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import check, number
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.misc.event_shop_upgrade_repo import EventShopUpgradeRepo
 from idleonwikibot.repos.misc.tome_bonus_repo import TomeBonusRepo
@@ -146,22 +147,28 @@ def tome_bonuses(source: Source) -> dict[str, list[dict[str, Any]]]:
     return {"pages": pages, "bubbles": shown, "epilogue": epilogue}
 
 
-def tome_data(source: Source, version: str) -> DataPage:
-    """The tome's lines, one row each."""
-    rows = tome_rows(source)
-    payload = {
-        "_generated": {
-            "by": "IdleonWikiBot",
-            "from": version,
-            "notice": NOTICE,
-            "lines": len(rows),
-        },
-        "lines": rows,
-        "bonuses": tome_bonuses(source),
-    }
-    return DataPage(
-        title="Module:Tome/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Tome-data.json",
-    )
+class Tome(Subject):
+    """The tome's lines and its bonuses: data-only tables, drawn by ``Module:Tome``
+    itself (its Cargo store, a line's points box, the bonuses table)."""
+
+    lines = Table("line_rows", key="nameKey", notes=False)
+    bonusPages = Table("page_rows", key="bonus", notes=False)  # noqa: N815 - the module's name for the table
+    bonusBubbles = Table("bubble_rows", key="name", notes=False)  # noqa: N815
+    bonusEpilogue = Table("epilogue_rows", key="index", notes=False)  # noqa: N815
+
+    def line_rows(self) -> list[dict[str, Any]]:
+        return tome_rows(self.source)
+
+    def page_rows(self) -> list[dict[str, Any]]:
+        return tome_bonuses(self.source)["pages"]
+
+    def bubble_rows(self) -> list[dict[str, Any]]:
+        return tome_bonuses(self.source)["bubbles"]
+
+    def epilogue_rows(self) -> list[dict[str, Any]]:
+        return tome_bonuses(self.source)["epilogue"]
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys the module drew from before it read the tables, kept until
+        the module reading the tables is live."""
+        return {"lines": tome_rows(self.source), "bonuses": tome_bonuses(self.source)}

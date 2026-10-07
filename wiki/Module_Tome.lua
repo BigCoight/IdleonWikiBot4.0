@@ -1,8 +1,10 @@
--- Reads the tome data IdleonWikiBot publishes and puts it into Cargo.
+-- Module:Tome: puts the tome's lines into Cargo and draws its bonuses, from the
+-- tables of Module:Tome/data.json.
 --
--- The data lives at Module:Tome/data.json and is written by the bot from the
--- game's own files. Do not edit that page: the next run replaces it. This
--- module is safe to edit -- it is presentation and glue.
+-- IdleonWikiBot writes the data page from the game's own files: the rows, and
+-- nothing about how they look. This module is the wiki's: it draws each table
+-- itself, over the bot's rows (T.rows), and IdleonWikiBot never rewrites it.
+-- Help:Bot Data/Modules shows how; Module:GameTable/doc lists the helpers.
 --
 -- p.store   emits one TomeStore per line. Data:Tome calls this, and that
 --           is what fills the Cargo table.
@@ -12,9 +14,11 @@
 --           bonuses' names and how to get them are the wiki's, on
 --           Data:Tome Bonus Notes (see Template:TableNote).
 
-local data = mw.loadJsonData('Module:Tome/data.json')
 local T = require('Module:GameTable')
-local p = {}
+local p = T.subject('Tome', {})
+
+-- The tome's lines, each its name, key, place, unlock level and points.
+local function lines() return T.rows('Tome', 'lines') end
 
 local function value(one)
     if one == nil then return '' end
@@ -23,7 +27,7 @@ end
 
 function p.store(frame)
     local out = {}
-    for _, one in ipairs(data.lines) do
+    for _, one in ipairs(lines()) do
         out[#out + 1] = table.concat({
             '{{TomeStore',
             '|name=', value(one.name),
@@ -46,7 +50,7 @@ end
 -- from the bot's formula (the game's TomePTS).
 function p.points(frame)
     local key = frame.args[1]
-    for _, one in ipairs(data.lines) do
+    for _, one in ipairs(lines()) do
         if one.nameKey == key and one.pointsFormula then
             return T.levelGroup({ name = 'tome' .. tostring(one.position), minLevel = 0, digits = 8,
                 placeholder = 'Qty', body = T.costs({ formula = one.pointsFormula, format = 'full',
@@ -57,11 +61,9 @@ function p.points(frame)
 end
 
 function p.count()
-    -- `#data.lines` is 0, not the count. mw.loadJsonData hands back a
-    -- read-only proxy whose length operator is not implemented; `ipairs`
-    -- walks it correctly, so counting by walking is the one that works.
+    -- Counted by walking: `#` counts nothing on data read with mw.loadJsonData.
     local found = 0
-    for _ in ipairs(data.lines) do found = found + 1 end
+    for _ in ipairs(lines()) do found = found + 1 end
     return found
 end
 
@@ -91,7 +93,8 @@ local COLOURS = { ['Power Cauldron'] = 'Orange', ['Quicc Cauldron'] = 'Green', [
 --- the Tome bubbles, and the epilogue.
 function p.bonuses(frame)
     local notes = T.notes('Data:Tome Bonus Notes')
-    local bonuses = data.bonuses or {}
+    local bonuses = { pages = T.rows('Tome', 'bonusPages'), bubbles = T.rows('Tome', 'bonusBubbles'),
+        epilogue = T.rows('Tome', 'bonusEpilogue') }
     local rows = {}
     for _, one in ipairs(bonuses.pages or {}) do
         local formula = figure(one.coefficient) .. ' × ' .. points(one.from, one.step, one.power)
