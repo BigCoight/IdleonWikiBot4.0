@@ -1,10 +1,12 @@
 -- Draws Farming's seeds, land ranks and stickers from the data IdleonWikiBot
 -- publishes.
 --
--- The data lives at Module:Farming/data.json and is written by the bot from the
--- game's own lists. Do not edit that page: the next run replaces it. This
--- module is safe to edit -- it is presentation. The wiki's own facts live on
--- Data:Farming Notes (see Template:TableNote).
+-- The data lives in the tables of Module:Farming/data.json, which IdleonWikiBot
+-- writes from the game's own files: the rows, read with T.rows and T.values. Do
+-- not edit that page: the next run replaces it. This module is the wiki's, and
+-- IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how to change it;
+-- Module:GameTable/doc lists the helpers.
+-- The wiki's own facts live on Data:Farming Notes (see Template:TableNote).
 --
 -- p.seeds      every seed: name, base chance to evolve, crops it grows, notes
 -- p.landRanks  every land rank upgrade: picture, rank, name, value, bonus
@@ -17,11 +19,10 @@
 -- p.exotic     the Exotic Market: picture, name, the bonus over the level (the
 --              row's level box) and when it is next on sale (Module:ExoticMarket)
 
-local data = mw.loadJsonData('Module:Farming/data.json')
 local T = require('Module:GameTable')
 local PerLevel = require('Module:PerLevel')
 
-local p = {}
+local p = T.subject('Farming', {})
 local notes
 
 local function reader()
@@ -31,7 +32,7 @@ end
 
 function p.seeds(frame)
     local rows = {}
-    for _, one in ipairs(data.seeds) do
+    for _, one in ipairs(T.rows('Farming', 'seeds')) do
         local name = T.name(one.name) .. ' Seed'
         rows[#rows + 1] = { key = name, cells = {
             name = '[[File:Farm_Seed_' .. T.name(one.name) .. '.gif|link=]]<br>' .. name,
@@ -73,7 +74,7 @@ end
 
 function p.landRanks(frame)
     local rows = {}
-    for _, one in ipairs(data.landRanks) do
+    for _, one in ipairs(T.rows('Farming', 'landRanks')) do
         rows[#rows + 1] = { key = one.name, cells = {
             image = '[[File:Land Rank Icon Rank ' .. string.format('%.0f', one.rank) .. '.png|link=]]',
             rank = T.amount(one.rank), name = one.name, value = T.amount(one.value),
@@ -90,7 +91,7 @@ end
 
 function p.stickers(frame)
     local rows = {}
-    for _, one in ipairs(data.stickers) do
+    for _, one in ipairs(T.rows('Farming', 'stickers')) do
         rows[#rows + 1] = { key = one.name, cells = {
             image = '[[File:' .. one.image .. '|40px|link=]]',
             -- { is the bonus per sticker owned, } that as a multiplier (the game's StickerBonus).
@@ -99,7 +100,7 @@ function p.stickers(frame)
     end
     -- The event-shop upgrades the Sticker Depot draws after the farmed stickers.
     -- The game counts them in no sticker total.
-    for _, one in ipairs(data.eventStickers or {}) do
+    for _, one in ipairs(T.rows('Farming', 'eventStickers') or {}) do
         rows[#rows + 1] = { key = one.name, cells = {
             image = '[[File:' .. one.image .. '|40px|link=]]',
             name = one.name, seed = '[[Event Shop]]',
@@ -129,7 +130,7 @@ end
 function p.crops(frame)
     local notes = reader()
     local order, by = {}, {}
-    for _, one in ipairs(data.crops) do
+    for _, one in ipairs(T.rows('Farming', 'crops')) do
         if not by[one.seed] then
             by[one.seed] = {}
             order[#order + 1] = one.seed
@@ -183,7 +184,7 @@ end
 function p.market(frame)
     local market = frame.args.market or 'day'
     local rows = {}
-    for at, one in ipairs(data.markets) do
+    for at, one in ipairs(T.rows('Farming', 'markets')) do
         if inMarket(market, at) then
             local lines = { "'''" .. T.name(one.name) .. "'''", "''" .. marketText(one) .. "''",
                 "'''Max Lvl:''' " .. T.amount(one.maxLevel) }
@@ -217,7 +218,7 @@ end
 function p.marketCalc(frame)
     local market = frame.args.market or 'day'
     local rows = {}
-    for at, one in ipairs(data.markets) do
+    for at, one in ipairs(T.rows('Farming', 'markets')) do
         if inMarket(market, at) then
             local kind = market == 'night' and 'Night' or (at == 1 and 'First' or 'Normal')
             -- The calculator fills every { with its own result; } is the bonus as
@@ -254,7 +255,7 @@ end
 function p.exotic(frame)
     local when = require('Module:ExoticMarket')._when
     local rows = {}
-    for _, one in ipairs(data.exotic) do
+    for _, one in ipairs(T.rows('Farming', 'exotic')) do
         rows[#rows + 1] = { key = one.name, attrs = { image = 'id="' .. one.name .. '"' }, cells = {
             image = '[[File:FarmCrop' .. string.format('%d', one.cropId) .. '.png|link=]]',
             name = "'''" .. T.name(one.name) .. "'''",

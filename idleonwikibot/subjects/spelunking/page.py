@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
-import json
+import functools
+from typing import Any
 
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.subjects.spelunking.auto import spelunking_auto_rows
 from idleonwikibot.subjects.spelunking.rocks import (
     spelunking_rows,
@@ -21,7 +23,7 @@ from idleonwikibot.subjects.spelunking.tables import (
 )
 
 
-def spelunking_data(source: Source, version: str) -> DataPage:
+def _payload(source: Source, version: str) -> dict[str, Any]:
     """The spelunking rocks and the tunnels that turn them up.
 
     One page holding two lists, because they are one subject and the page is the
@@ -36,7 +38,7 @@ def spelunking_data(source: Source, version: str) -> DataPage:
     amber = spelunking_amber_rows(source)
     chapters = spelunking_chapter_rows(source)
     auto = spelunking_auto_rows(source)
-    payload = {
+    return {
         "_generated": {
             "by": "IdleonWikiBot",
             "from": version,
@@ -61,9 +63,59 @@ def spelunking_data(source: Source, version: str) -> DataPage:
         "auto": auto,
         "pageReads": spelunking_page_read_rows(source),
     }
-    return DataPage(
-        title="Module:Spelunking/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Spelunking-data.json",
-    )
+
+
+class Spelunking(Subject):
+    """``Module:Spelunking/data.json``'s rows as data-only tables, and its other keys as
+    the values of ``values``: ``Module:Spelunking`` draws them itself."""
+
+    rocks = Table("_rocks_rows", key="name", notes=False)
+    tunnels = Table("_tunnels_rows", key="name", notes=False)
+    upgrades = Table("_upgrades_rows", key="name", notes=False)
+    elixirs = Table("_elixirs_rows", key="position", notes=False)
+    hauls = Table("_hauls_rows", key="name", notes=False)
+    amber = Table("_amber_rows", key="tier", notes=False)
+    chapters = Table("_chapters_rows", key="position", notes=False)
+    values = Table("_no_rows", key="key", notes=False, values="_page_values")
+
+    @functools.cached_property
+    def _built(self) -> dict[str, Any]:
+        found = _payload(self.source, self.version)
+        found.pop("_generated", None)
+        return found
+
+    def _found(self) -> dict[str, Any]:
+        return self._built
+
+    def _rocks_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["rocks"])
+
+    def _tunnels_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["tunnels"])
+
+    def _upgrades_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["upgrades"])
+
+    def _elixirs_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["elixirs"])
+
+    def _hauls_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["hauls"])
+
+    def _amber_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["amber"])
+
+    def _chapters_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["chapters"])
+
+    def _no_rows(self) -> list[dict[str, Any]]:
+        return []
+
+    def _page_values(self) -> dict[str, Any]:
+        found = self._found()
+        return {name: found[name] for name in ("auto", "pageReads")}
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys the module drew from before it read the tables, kept until
+        the module reading the tables is live."""
+        return dict(self._found())

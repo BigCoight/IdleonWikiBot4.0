@@ -1,14 +1,15 @@
 -- Draws what the game places in each area of the Worlds page, from the data
 -- IdleonWikiBot publishes.
 --
--- The data lives at Module:Worlds/data.json and is written by the bot from the
--- game's own lists: each area's enemy, NPCs, skilling nodes, vendor and the
--- sprites its map places. Do not edit that page: the next run replaces it.
--- This module is safe to edit -- it is presentation. The wiki's own words for a
--- row (a picture, a link, a description the rule below does not give) live on
--- Data:Worlds Notes (see Template:TableNote), read once per page through
--- Module:Worlds/Notes: the page calls this once per area, and a notes page read
--- on every call runs past the time scripts are allowed.
+-- The data lives in the tables of Module:Worlds/data.json, which IdleonWikiBot
+-- writes from the game's own files: the rows, read with T.rows and T.values. Do
+-- not edit that page: the next run replaces it. This module is the wiki's, and
+-- IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how to change it;
+-- Module:GameTable/doc lists the helpers.
+-- The wiki's own words for a row (a picture, a link, a description the rule below
+-- does not give) live on Data:Worlds Notes (see Template:TableNote), read once per
+-- page through Module:Worlds/Notes: the page calls this once per area, and a notes
+-- page read on every call runs past the time scripts are allowed.
 --
 -- p.area      Area=: one area's rows, inside the table {{AreaSection}} opens
 -- p.problems  the notes on Data:Worlds Notes that match no row, once per page
@@ -27,11 +28,11 @@
 -- `name`, `info` and `anchor` replace the rule's; an `img` of `-` draws the row
 -- with no picture (the wiki has none yet); `hide` leaves a row out.
 
-local data = mw.loadJsonData('Module:Worlds/data.json')
 local worship = mw.loadJsonData('Module:Worship/data.json')
 local Area = require('Module:Area')
 
-local p = {}
+local T = require('Module:GameTable')
+local p = T.subject('Worlds', {})
 
 -- Data:Worlds Notes and Data:Worship Notes, parsed once per page.
 local NOTES = 'Module:Worlds/Notes'
@@ -49,7 +50,7 @@ local byName
 local function areas()
     if byName then return byName end
     byName = {}
-    for _, one in ipairs(data.areas) do byName[one.name] = one end
+    for _, one in ipairs(T.rows('Worlds', 'areas')) do byName[one.name] = one end
     return byName
 end
 
@@ -157,7 +158,7 @@ end
 function p.problems(frame)
     local notes, worshipNotes, read = loaded()
     local known = {}
-    for _, one in ipairs(data.areas) do
+    for _, one in ipairs(T.rows('Worlds', 'areas')) do
         for _, feature in ipairs(features(one.name, worshipNotes)) do
             known[one.name .. '/' .. (byRule(one.name, feature))] = true
         end

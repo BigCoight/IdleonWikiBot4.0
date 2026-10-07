@@ -15,12 +15,13 @@
 
 from __future__ import annotations
 
-import json
+import functools
 from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import geometric
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.world6.summoning_battle_repo import SummoningBattleRepo
@@ -37,7 +38,7 @@ def said(text: object) -> str:
     return raw.replace("_", " ")
 
 
-def summoning_data(source: Source, version: str) -> DataPage:
+def _payload(source: Source, version: str) -> dict[str, Any]:
     """Summoning's upgrades, stones and battles."""
     upgrades: list[dict[str, Any]] = [
         {
@@ -74,7 +75,7 @@ def summoning_data(source: Source, version: str) -> DataPage:
                 "difficulty": one.difficulty,
             }
         )
-    payload = {
+    return {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "upgrades": upgrades,
         "stones": [
@@ -89,9 +90,35 @@ def summoning_data(source: Source, version: str) -> DataPage:
         ],
         "battles": battles,
     }
-    return DataPage(
-        title="Module:Summoning/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Summoning-data.json",
-    )
+
+
+class Summoning(Subject):
+    """``Module:Summoning/data.json``'s rows as data-only tables, and its other keys as
+    the values of ``values``: ``Module:Summoning`` draws them itself."""
+
+    upgrades = Table("_upgrades_rows", key="position", notes=False)
+    stones = Table("_stones_rows", key="stone", notes=False)
+    battles = Table("_battles_rows", key="name", notes=False)
+
+    @functools.cached_property
+    def _built(self) -> dict[str, Any]:
+        found = _payload(self.source, self.version)
+        found.pop("_generated", None)
+        return found
+
+    def _found(self) -> dict[str, Any]:
+        return self._built
+
+    def _upgrades_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["upgrades"])
+
+    def _stones_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["stones"])
+
+    def _battles_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["battles"])
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys the module drew from before it read the tables, kept until
+        the module reading the tables is live."""
+        return dict(self._found())

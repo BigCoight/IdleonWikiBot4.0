@@ -1,0 +1,60 @@
+This module draws from the tables of [[Module:Caverns/data.json]], which IdleonWikiBot writes from the game's files. The module is the wiki's: edit it to change how they look.
+
+* How to change a table, with worked examples: [[Help:Bot Data/Modules]]
+* Every option and helper: [[Module:GameTable/doc]]
+
+{| class="wikitable"
+! Function !! On a page
+|-
+| villagerExp || <code><nowiki>{{#invoke:Caverns|villagerExp}}</nowiki></code>
+|-
+| layers || <code><nowiki>{{#invoke:Caverns|layers}}</nowiki></code>
+|-
+| grid || <code><nowiki>{{#invoke:Caverns|grid}}</nowiki></code>
+|-
+| sediments || <code><nowiki>{{#invoke:Caverns|sediments}}</nowiki></code>
+|-
+| schematics || <code><nowiki>{{#invoke:Caverns|schematics}}</nowiki></code>
+|-
+| majiks || <code><nowiki>{{#invoke:Caverns|majiks}}</nowiki></code>
+|-
+| fountain || <code><nowiki>{{#invoke:Caverns|fountain}}</nowiki></code>
+|-
+| cove || <code><nowiki>{{#invoke:Caverns|cove}}</nowiki></code>
+|-
+| measurements || <code><nowiki>{{#invoke:Caverns|measurements}}</nowiki></code>
+|-
+| studies || <code><nowiki>{{#invoke:Caverns|studies}}</nowiki></code>
+|-
+| amplifiers || <code><nowiki>{{#invoke:Caverns|amplifiers}}</nowiki></code>
+|-
+| monumentUnlocks || <code><nowiki>{{#invoke:Caverns|monumentUnlocks}}</nowiki></code>
+|-
+| monumentRewards || <code><nowiki>{{#invoke:Caverns|monumentRewards}}</nowiki></code>
+|-
+| braveryLines || <code><nowiki>{{#invoke:Caverns|braveryLines}}</nowiki></code>
+|-
+| justiceEndings || <code><nowiki>{{#invoke:Caverns|justiceEndings}}</nowiki></code>
+|-
+| harpStrings || <code><nowiki>{{#invoke:Caverns|harpStrings}}</nowiki></code>
+|-
+| harpNotes || <code><nowiki>{{#invoke:Caverns|harpNotes}}</nowiki></code>
+|-
+| lampWishes || <code><nowiki>{{#invoke:Caverns|lampWishes}}</nowiki></code>
+|-
+| rupies || <code><nowiki>{{#invoke:Caverns|rupies}}</nowiki></code>
+|-
+| jars || <code><nowiki>{{#invoke:Caverns|jars}}</nowiki></code>
+|-
+| collectibles || <code><nowiki>{{#invoke:Caverns|collectibles}}</nowiki></code>
+|-
+| gambitBonuses || <code><nowiki>{{#invoke:Caverns|gambitBonuses}}</nowiki></code>
+|-
+| bellMethods || <code><nowiki>{{#invoke:Caverns|bellMethods}}</nowiki></code>
+|-
+| bellActions || <code><nowiki>{{#invoke:Caverns|bellActions}}</nowiki></code>
+|-
+| justiceCases || <code><nowiki>{{#invoke:Caverns|justiceCases}}</nowiki></code>
+|-
+| gambitChallenges || <code><nowiki>{{#invoke:Caverns|gambitChallenges}}</nowiki></code>
+|}

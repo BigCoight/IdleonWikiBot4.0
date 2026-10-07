@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
-import json
+import functools
+from typing import Any
 
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.subjects.caverns import (
     buff_caverns,
     camp,
@@ -17,7 +19,7 @@ from idleonwikibot.subjects.caverns.scaling import grid_rows
 from idleonwikibot.subjects.caverns.villagers import MOST_LEVEL, villager_rows
 
 
-def caverns_data(source: Source, version: str) -> DataPage:
+def _payload(source: Source, version: str) -> dict[str, Any]:
     """The Caverns' data page, a key per section.
 
     - ``villagers``: the EXP each villager's levels take, levels 2 to ``MOST_LEVEL``;
@@ -32,7 +34,7 @@ def caverns_data(source: Source, version: str) -> DataPage:
       the buff caverns.
     """
     villagers, layers = villager_rows(), layer_rows()
-    payload = {
+    return {
         "_generated": {
             "by": "IdleonWikiBot",
             "from": version,
@@ -64,9 +66,87 @@ def caverns_data(source: Source, version: str) -> DataPage:
         "bellActions": buff_caverns.bell_action_rows(source),
         "bellMethods": buff_caverns.bell_method_rows(source),
     }
-    return DataPage(
-        title="Module:Caverns/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Caverns-data.json",
-    )
+
+
+class Caverns(Subject):
+    """``Module:Caverns/data.json``'s rows as data-only tables, and its other keys as
+    the values of ``values``: ``Module:Caverns`` draws them itself."""
+
+    villagers = Table("_villagers_rows", key="villager", notes=False)
+    layers = Table("_layers_rows", key="cavern", notes=False)
+    measurements = Table("_measurements_rows", key="position", notes=False)
+    studies = Table("_studies_rows", key="name", notes=False)
+    sediments = Table("_sediments_rows", key="sediment", notes=False)
+    schematics = Table("_schematics_rows", key="name", notes=False)
+    cove = Table("_cove_rows", key="name", notes=False)
+    monuments = Table("_monuments_rows", key="name", notes=False)
+    amplifiers = Table("_amplifiers_rows", key="name", notes=False)
+    justiceCases = Table("_justiceCases_rows", key="case", notes=False)  # noqa: N815 - the module's name for the table
+    lamp = Table("_lamp_rows", key="name", notes=False)
+    gambit = Table("_gambit_rows", key="bonus", notes=False)
+    bellActions = Table("_bellActions_rows", key="name", notes=False)  # noqa: N815 - the module's name for the table
+    bellMethods = Table("_bellMethods_rows", key="method", notes=False)  # noqa: N815 - the module's name for the table
+    values = Table("_no_rows", key="key", notes=False, values="_page_values")
+
+    @functools.cached_property
+    def _built(self) -> dict[str, Any]:
+        found = _payload(self.source, self.version)
+        found.pop("_generated", None)
+        return found
+
+    def _found(self) -> dict[str, Any]:
+        return self._built
+
+    def _villagers_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["villagers"])
+
+    def _layers_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["layers"])
+
+    def _measurements_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["measurements"])
+
+    def _studies_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["studies"])
+
+    def _sediments_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["sediments"])
+
+    def _schematics_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["schematics"])
+
+    def _cove_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["cove"])
+
+    def _monuments_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["monuments"])
+
+    def _amplifiers_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["amplifiers"])
+
+    def _justiceCases_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["justiceCases"])
+
+    def _lamp_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["lamp"])
+
+    def _gambit_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["gambit"])
+
+    def _bellActions_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["bellActions"])
+
+    def _bellMethods_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["bellMethods"])
+
+    def _no_rows(self) -> list[dict[str, Any]]:
+        return []
+
+    def _page_values(self) -> dict[str, Any]:
+        found = self._found()
+        return {name: found[name] for name in ("grids", "majiks", "fountain", "braveryLines", "justiceEndings", "harp", "jars")}
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys the module drew from before it read the tables, kept until
+        the module reading the tables is live."""
+        return dict(self._found())

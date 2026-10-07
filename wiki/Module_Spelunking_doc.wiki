@@ -1,0 +1,34 @@
+This module draws from the tables of [[Module:Spelunking/data.json]], which IdleonWikiBot writes from the game's files. The module is the wiki's: edit it to change how they look.
+
+* How to change a table, with worked examples: [[Help:Bot Data/Modules]]
+* Every option and helper: [[Module:GameTable/doc]]
+
+{| class="wikitable"
+! Function !! On a page
+|-
+| store || <code><nowiki>{{#invoke:Spelunking|store}}</nowiki></code>
+|-
+| count || <code><nowiki>{{#invoke:Spelunking|count}}</nowiki></code>
+|-
+| bosses || <code><nowiki>{{#invoke:Spelunking|bosses}}</nowiki></code>
+|-
+| upgrades || <code><nowiki>{{#invoke:Spelunking|upgrades}}</nowiki></code>
+|-
+| tunnels || <code><nowiki>{{#invoke:Spelunking|tunnels}}</nowiki></code>
+|-
+| elixirs || <code><nowiki>{{#invoke:Spelunking|elixirs}}</nowiki></code>
+|-
+| amber || <code><nowiki>{{#invoke:Spelunking|amber}}</nowiki></code>
+|-
+| shop || <code><nowiki>{{#invoke:Spelunking|shop}}</nowiki></code>
+|-
+| chapters || <code><nowiki>{{#invoke:Spelunking|chapters}}</nowiki></code>
+|-
+| pageReads || <code><nowiki>{{#invoke:Spelunking|pageReads}}</nowiki></code>
+|-
+| auto || <code><nowiki>{{#invoke:Spelunking|auto}}</nowiki></code>
+|-
+| autoElixirs || <code><nowiki>{{#invoke:Spelunking|autoElixirs}}</nowiki></code>
+|-
+| autoValue || <code><nowiki>{{#invoke:Spelunking|autoValue}}</nowiki></code>
+|}

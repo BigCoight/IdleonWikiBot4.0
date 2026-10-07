@@ -6,7 +6,6 @@ it; the timings against values worked by hand; the repository on build 1.22.
 
 from __future__ import annotations
 
-import json
 from collections.abc import Callable
 
 import pytest
@@ -142,7 +141,7 @@ def test_build_122_tiers_and_pauses(extracted: Callable[[str], Version]) -> None
 
 
 def test_build_122_page_lists_every_elixir(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(spelunking_page.spelunking_data(Source.for_version(extracted("1.22")), "1.22").text)
+    page = spelunking_page._payload(Source.for_version(extracted("1.22")), "1.22")
     auto = page["auto"]
     assert [one["seconds"] for one in auto["tiers"]] == [0.36, 0.18, 0.12, 0.09, 0.06]
     # Elixirs 10 to 12 are tested by no Auto rule: the game never uses them on Auto.

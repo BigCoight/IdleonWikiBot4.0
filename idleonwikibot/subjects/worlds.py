@@ -31,11 +31,12 @@ Worship totems are ``Module:Worship``'s, which ``Module:Worlds`` reads by area.
 
 from __future__ import annotations
 
-import json
+import functools
 from typing import Any
 
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.enemy.boss_rules import BOSS_RULES
 from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
@@ -143,7 +144,7 @@ def _features(source: Source, one: Any, name: str, layout: Any, npcs: list[Any],
     return out
 
 
-def worlds_data(source: Source, version: str) -> DataPage:
+def _payload(source: Source, version: str) -> dict[str, Any]:
     """Every named area's features."""
     monsters = source.repo(MonsterRepo)
     npcs = source.repo(NpcRepo).as_list
@@ -167,10 +168,28 @@ def worlds_data(source: Source, version: str) -> DataPage:
                              worlds_by_scene)
         if features:
             areas.append({"map": int(one.id), "name": name, "features": features})
-    payload = {"_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE}, "areas": areas}
-    return DataPage(
-        title="Module:Worlds/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Worlds-data.json",
-    )
+    return {"_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE}, "areas": areas}
+
+
+class Worlds(Subject):
+    """``Module:Worlds/data.json``'s rows as data-only tables, and its other keys as
+    the values of ``values``: ``Module:Worlds`` draws them itself."""
+
+    areas = Table("_areas_rows", key="name", notes=False)
+
+    @functools.cached_property
+    def _built(self) -> dict[str, Any]:
+        found = _payload(self.source, self.version)
+        found.pop("_generated", None)
+        return found
+
+    def _found(self) -> dict[str, Any]:
+        return self._built
+
+    def _areas_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["areas"])
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys the module drew from before it read the tables, kept until
+        the module reading the tables is live."""
+        return dict(self._found())

@@ -1,0 +1,30 @@
+This module draws from the tables of [[Module:Alchemy/data.json]], which IdleonWikiBot writes from the game's files. The module is the wiki's: edit it to change how they look.
+
+* How to change a table, with worked examples: [[Help:Bot Data/Modules]]
+* Every option and helper: [[Module:GameTable/doc]]
+
+{| class="wikitable"
+! Function !! On a page
+|-
+| charge || <code><nowiki>{{#invoke:Alchemy|charge}}</nowiki></code>
+|-
+| shop || <code><nowiki>{{#invoke:Alchemy|shop}}</nowiki></code>
+|-
+| shopCosts || <code><nowiki>{{#invoke:Alchemy|shopCosts}}</nowiki></code>
+|-
+| shopOdds || <code><nowiki>{{#invoke:Alchemy|shopOdds}}</nowiki></code>
+|-
+| vials || <code><nowiki>{{#invoke:Alchemy|vials}}</nowiki></code>
+|-
+| vialLevels || <code><nowiki>{{#invoke:Alchemy|vialLevels}}</nowiki></code>
+|-
+| sigils || <code><nowiki>{{#invoke:Alchemy|sigils}}</nowiki></code>
+|-
+| gift || <code><nowiki>{{#invoke:Alchemy|gift}}</nowiki></code>
+|-
+| bubbles || <code><nowiki>{{#invoke:Alchemy|bubbles}}</nowiki></code>
+|-
+| quickLook || <code><nowiki>{{#invoke:Alchemy|quickLook}}</nowiki></code>
+|-
+| chart || <code><nowiki>{{#invoke:Alchemy|chart}}</nowiki></code>
+|}

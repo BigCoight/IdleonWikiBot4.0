@@ -197,22 +197,24 @@ class Subject:
         if notes is not None:
             out["notes"] = _notes(notes)
         if table.values:
-            out["values"] = self._values(table, rows)
+            out["values"] = self._values(table, rows, _published)
         out["rows"] = [self._data_row(table, row, at) for at, row in enumerate(rows, 1)]
         _publish_once(table, out)
         return out
 
-    def _values(self, table: Table, rows: list[Any]) -> dict[str, Any]:
-        """A table's values: its method's, or each by its name, worked out from the rows."""
+    def _values(self, table: Table, rows: list[Any],
+                publish: Callable[[Any], Any] = said) -> dict[str, Any]:
+        """A table's values: its method's, or each by its name, worked out from the rows.
+        A data-only table's are published as its rows are (`_published`)."""
         if isinstance(table.values, str):
-            return dict(said(getattr(self, table.values)()))
+            return dict(publish(getattr(self, table.values)()))
         out = {}
         for name, how in (table.values or {}).items():
             if callable(how):
                 how = how(rows)
             elif isinstance(how, str) and callable(getattr(type(self), how, None)):
                 how = getattr(self, how)(rows)
-            out[name] = said(how)
+            out[name] = publish(how)
         return out
 
     def _data_row(self, table: Table, row: Any, position: int) -> dict[str, Any]:

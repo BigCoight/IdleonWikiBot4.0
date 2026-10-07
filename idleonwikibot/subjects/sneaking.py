@@ -21,14 +21,15 @@
 
 from __future__ import annotations
 
-import json
+import functools
 import math
 from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import geometric
 from idleonwikibot.core.wiki.curves import fitted_curve
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world6.sneaking_charm_rule import SNEAKING_CHARM_RULE
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world6.sneaking_item import (
@@ -144,7 +145,7 @@ def cost_formula(position: int, base: float, growth: float) -> str:
         step = 1.0
     return geometric(step * base, growth)
 
-def sneaking_data(source: Source, version: str) -> DataPage:
+def _payload(source: Source, version: str) -> dict[str, Any]:
     """Sneaking's floors, twins, upgrades, Jade Emporium and items."""
     drops = _drops(source)
     jade = {
@@ -157,7 +158,7 @@ def sneaking_data(source: Source, version: str) -> DataPage:
     # The gemstones' labels, in the gemstones' order, as the collection draws them.
     rando = source.repo(RandoListRepo).by_key.get(GEM_LABELS)
     labels = list(rando.elements) if rando is not None else []
-    payload = {
+    return {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "floors": _floors(source, gear),
         # Floor i's figure at rank r: factor * value * list[base] ** r, in floor
@@ -259,9 +260,71 @@ def sneaking_data(source: Source, version: str) -> DataPage:
             if isinstance(one, SneakingPristineCharm)
         ],
     }
-    return DataPage(
-        title="Module:Sneaking/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Sneaking-data.json",
-    )
+
+
+class Sneaking(Subject):
+    """``Module:Sneaking/data.json``'s rows as data-only tables, and its other keys as
+    the values of ``values``: ``Module:Sneaking`` draws them itself."""
+
+    floors = Table("_floors_rows", key="floor", notes=False)
+    twins = Table("_twins_rows", key="slot", notes=False)
+    upgrades = Table("_upgrades_rows", key="name", notes=False)
+    emporium = Table("_emporium_rows", key="name", notes=False)
+    hats = Table("_hats_rows", key="name", notes=False)
+    hands = Table("_hands_rows", key="name", notes=False)
+    charms = Table("_charms_rows", key="name", notes=False)
+    gems = Table("_gems_rows", key="name", notes=False)
+    symbols = Table("_symbols_rows", key="name", notes=False)
+    pristine = Table("_pristine_rows", key="name", notes=False)
+    values = Table("_no_rows", key="key", notes=False, values="_page_values")
+
+    @functools.cached_property
+    def _built(self) -> dict[str, Any]:
+        found = _payload(self.source, self.version)
+        found.pop("_generated", None)
+        return found
+
+    def _found(self) -> dict[str, Any]:
+        return self._built
+
+    def _floors_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["floors"])
+
+    def _twins_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["twins"])
+
+    def _upgrades_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["upgrades"])
+
+    def _emporium_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["emporium"])
+
+    def _hats_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["hats"])
+
+    def _hands_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["hands"])
+
+    def _charms_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["charms"])
+
+    def _gems_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["gems"])
+
+    def _symbols_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["symbols"])
+
+    def _pristine_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["pristine"])
+
+    def _no_rows(self) -> list[dict[str, Any]]:
+        return []
+
+    def _page_values(self) -> dict[str, Any]:
+        found = self._found()
+        return {name: found[name] for name in ("scaling",)}
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys the module drew from before it read the tables, kept until
+        the module reading the tables is live."""
+        return dict(self._found())

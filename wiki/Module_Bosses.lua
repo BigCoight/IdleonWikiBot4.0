@@ -11,12 +11,15 @@
 -- p.showdowns  Template:EmperorShowdowns: the Emperor's health and reward for
 --              each showdown, then each reward by times awarded
 --
--- IdleonWikiBot writes the data from the game's own files; this module is
--- presentation and is safe to edit.
+-- The data lives in the tables of Module:Bosses/data.json, which IdleonWikiBot
+-- writes from the game's own files: the rows, read with T.rows and T.values. Do
+-- not edit that page: the next run replaces it. This module is the wiki's, and
+-- IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how to change it;
+-- Module:GameTable/doc lists the helpers.
 
 local T = require('Module:GameTable')
 local PerLevel = require('Module:PerLevel')
-local p = {}
+local p = T.subject('Bosses', {})
 
 local WORLD_NUMBER = {
     ['Blunder Hills'] = 1, ['Yum-Yum Desert'] = 2, ['Yum Yum Desert'] = 2, ['Frostbite Tundra'] = 3,
@@ -71,10 +74,6 @@ local function onArticle()
     return mw.title.getCurrentTitle().namespace == 0
 end
 
-local function data()
-    return mw.loadJsonData('Module:Bosses/data.json')
-end
-
 local function failure(message)
     return '<strong class="error">' .. message .. '</strong>'
 end
@@ -82,7 +81,7 @@ end
 --- The boss drawn on a page: named by boss=, or the page's own title.
 local function bossOf(args)
     local page = given(args.boss) or mw.title.getCurrentTitle().text
-    for _, one in ipairs(data().bosses) do
+    for _, one in ipairs(T.rows('Bosses', 'bosses')) do
         if one.page == page or one.boss == page then return one end
     end
     return nil, page
@@ -194,7 +193,7 @@ local function section(boss, difficulty, index, label)
     out[#out + 1] = '<group row-items="2"><header>' .. difficulty.label .. ' Boss Stats</header>'
     local health = amount(difficulty.health)
     if boss.hit and boss.hit.kind == 'share' then
-        health = health .. ' ×' .. amount(data().showdowns.ratio) .. ' per showdown won'
+        health = health .. ' ×' .. amount(T.values('Bosses', 'values').showdowns.ratio) .. ' per showdown won'
     end
     out[#out + 1] = data_row('{{Icons|HP Icon|18|text=Health}}', health)
     out[#out + 1] = data_row('Experience', amount(difficulty.exp))
@@ -283,7 +282,7 @@ end
 function p.spawns(frame)
     local args = arguments(frame)
     local name = given(args.boss) or mw.title.getCurrentTitle().text
-    for _, one in ipairs(data().worldBosses) do
+    for _, one in ipairs(T.rows('Bosses', 'worldBosses')) do
         if one.name == name or one.id == name then
             local rows = {}
             for _, row in ipairs(one.schedule) do
@@ -317,7 +316,7 @@ local function rewards(frame, showdowns)
 end
 
 function p.showdowns(frame)
-    local showdowns = data().showdowns
+    local showdowns = T.values('Bosses', 'values').showdowns
     if not showdowns then return failure('Module:Bosses/data.json holds no showdowns.') end
     local rows = {}
     for _, row in ipairs(showdowns.rows) do

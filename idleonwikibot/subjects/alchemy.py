@@ -28,12 +28,13 @@
 
 from __future__ import annotations
 
-import json
+import functools
 from typing import Any
 
 from idleonwikibot.core.wiki.curves import scaling_curve
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world2.alchemy_rules import ALCHEMY_RULES
 from idleonwikibot.facts.world2.level_up_gift import LEVEL_UP_GIFT
 from idleonwikibot.models.types import GameText
@@ -243,12 +244,12 @@ def gift(source: Source) -> dict[str, Any] | None:
     }
 
 
-def alchemy_data(source: Source, version: str) -> DataPage:
+def _payload(source: Source, version: str) -> dict[str, Any]:
     """The cauldrons, the shop, the vials, the sigils and the gift."""
     rules = source.repo(published(ALCHEMY_RULES)).row()
     bubbles = cauldrons(source)
     longest = max((len(rows) for rows in bubbles.values()), default=0)
-    payload = {
+    return {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "cauldrons": bubbles,
         "charge": [rules.requirement(unlocked) for unlocked in range(longest)] if rules is not None else [],
@@ -259,9 +260,47 @@ def alchemy_data(source: Source, version: str) -> DataPage:
         "sigils": sigils(source),
         "gift": gift(source),
     }
-    return DataPage(
-        title="Module:Alchemy/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Alchemy-data.json",
-    )
+
+
+class Alchemy(Subject):
+    """``Module:Alchemy/data.json``'s rows as data-only tables, and its other keys as
+    the values of ``values``: ``Module:Alchemy`` draws them itself."""
+
+    shop = Table("_shop_rows", key="index", notes=False)
+    vials = Table("_vials_rows", key="name", notes=False)
+    vialLevels = Table("_vialLevels_rows", key="level", notes=False)  # noqa: N815 - the module's name for the table
+    sigils = Table("_sigils_rows", key="name", notes=False)
+    values = Table("_no_rows", key="key", notes=False, values="_page_values")
+
+    @functools.cached_property
+    def _built(self) -> dict[str, Any]:
+        found = _payload(self.source, self.version)
+        found.pop("_generated", None)
+        return found
+
+    def _found(self) -> dict[str, Any]:
+        return self._built
+
+    def _shop_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["shop"])
+
+    def _vials_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["vials"])
+
+    def _vialLevels_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["vialLevels"])
+
+    def _sigils_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["sigils"])
+
+    def _no_rows(self) -> list[dict[str, Any]]:
+        return []
+
+    def _page_values(self) -> dict[str, Any]:
+        found = self._found()
+        return {name: found[name] for name in ("cauldrons", "charge", "gift")}
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys the module drew from before it read the tables, kept until
+        the module reading the tables is live."""
+        return dict(self._found())

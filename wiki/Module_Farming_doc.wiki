@@ -1,0 +1,22 @@
+This module draws from the tables of [[Module:Farming/data.json]], which IdleonWikiBot writes from the game's files. The module is the wiki's: edit it to change how they look.
+
+* How to change a table, with worked examples: [[Help:Bot Data/Modules]]
+* Every option and helper: [[Module:GameTable/doc]]
+
+{| class="wikitable"
+! Function !! On a page
+|-
+| seeds || <code><nowiki>{{#invoke:Farming|seeds}}</nowiki></code>
+|-
+| landRanks || <code><nowiki>{{#invoke:Farming|landRanks}}</nowiki></code>
+|-
+| stickers || <code><nowiki>{{#invoke:Farming|stickers}}</nowiki></code>
+|-
+| crops || <code><nowiki>{{#invoke:Farming|crops}}</nowiki></code>
+|-
+| market || <code><nowiki>{{#invoke:Farming|market}}</nowiki></code>
+|-
+| marketCalc || <code><nowiki>{{#invoke:Farming|marketCalc}}</nowiki></code>
+|-
+| exotic || <code><nowiki>{{#invoke:Farming|exotic}}</nowiki></code>
+|}

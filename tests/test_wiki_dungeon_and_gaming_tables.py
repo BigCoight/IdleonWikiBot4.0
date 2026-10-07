@@ -16,7 +16,7 @@ from idleonwikibot.subjects.dungeons import Dungeons
 
 
 def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
-    result: dict[str, Any] = json.loads(builder(Source.for_version(version), "1.22").text)
+    result: dict[str, Any] = builder(Source.for_version(version), "1.22")
     return result
 
 
@@ -82,7 +82,7 @@ def test_frog_parts_grandfroggers_and_keychains(extracted: Callable[[str], Versi
 
 
 def test_farming_markets(extracted: Callable[[str], Version]) -> None:
-    markets = _page(farming.farming_data, extracted("1.22"))["markets"]
+    markets = _page(farming._payload, extracted("1.22"))["markets"]
     assert len(markets) == 16
     assert (markets[0]["name"], markets[0]["maxLevel"], markets[0]["cropsFound"]) == ("LAND PLOTS", 20, 0)
     assert markets[8]["name"] == "OVERGROWTH"

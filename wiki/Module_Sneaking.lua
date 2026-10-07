@@ -1,9 +1,11 @@
 -- Draws Sneaking's tables from the data IdleonWikiBot publishes.
 --
--- The data lives at Module:Sneaking/data.json and is written by the bot from the
--- game's own lists. Do not edit that page: the next run replaces it. This
--- module is safe to edit -- it is presentation. The wiki's own facts live on
--- Data:Sneaking Notes (see Template:TableNote).
+-- The data lives in the tables of Module:Sneaking/data.json, which IdleonWikiBot
+-- writes from the game's own files: the rows, read with T.rows and T.values. Do
+-- not edit that page: the next run replaces it. This module is the wiki's, and
+-- IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how to change it;
+-- Module:GameTable/doc lists the helpers.
+-- The wiki's own facts live on Data:Sneaking Notes (see Template:TableNote).
 --
 -- p.floors     every floor: boss, loot (with what a Sneak Mastery rank adds),
 --              stealth for 0% detection, door HP, coin and EXP gain
@@ -19,11 +21,10 @@
 -- p.pristine   pristine charms, two to a row: name, bonus
 -- p.symbols    symbols: name, the multiplier each puts on a slot's base chance
 
-local data = mw.loadJsonData('Module:Sneaking/data.json')
 local T = require('Module:GameTable')
 local PerLevel = require('Module:PerLevel')
 
-local p = {}
+local p = T.subject('Sneaking', {})
 local notes
 
 local function reader()
@@ -46,9 +47,9 @@ local RANKS = 8
 -- the base one are raised to its rescaled value); then the first floor is set to
 -- `first`, where the rule has one.
 local function rescaled(key, rank)
-    local rule = data.scaling[key]
+    local rule = T.values('Sneaking', 'values').scaling[key]
     local out = {}
-    for at, one in ipairs(data.floors) do out[at] = one[key] end
+    for at, one in ipairs(T.rows('Sneaking', 'floors')) do out[at] = one[key] end
     if not rule then return out end
     local base = rule.base + 1
     for at = 1, #out do
@@ -61,7 +62,7 @@ end
 -- A floor's figure: its base value, then its value at each rank where a rank
 -- changes it. `scale` turns the list's value into the figure shown.
 local function figure(key, at, scale)
-    local base = scale(data.floors[at][key])
+    local base = scale(T.rows('Sneaking', 'floors')[at][key])
     local lines, changed = {}, false
     for rank = 1, RANKS do
         local value = scale(rescaled(key, rank)[at])
@@ -116,7 +117,7 @@ end
 
 function p.floors(frame)
     local rows = { { raw = "|-class='headerRow-0'\n!#!!Boss!!Loot Table!!Stealth for 0% Detection!!Door HP!!Coin Gain!!Exp Gain" } }
-    for at, one in ipairs(data.floors) do
+    for at, one in ipairs(T.rows('Sneaking', 'floors')) do
         local loot = {}
         for _, item in ipairs(one.loot) do
             loot[#loot + 1] = '*' .. icon(item.name, PREFIX[item.kind])
@@ -142,7 +143,7 @@ end
 
 function p.untie(frame)
     local rows = {}
-    for _, one in ipairs(data.twins) do
+    for _, one in ipairs(T.rows('Sneaking', 'twins')) do
         -- The first character starts untied on the first floor.
         if one.slot > 0 then
             local character = whole(one.slot + 1)
@@ -155,7 +156,7 @@ end
 
 function p.upgrades(frame)
     local rows = {}
-    for _, one in ipairs(data.upgrades) do
+    for _, one in ipairs(T.rows('Sneaking', 'upgrades')) do
         rows[#rows + 1] = { key = one.name, cells = {
             upgrade = '[[File:' .. one.name .. '.png|link=]]<br>' .. one.name,
             -- { is the bonus, } the bonus as a multiplier.
@@ -177,7 +178,7 @@ end
 
 function p.emporium(frame)
     local rows = {}
-    for _, one in ipairs(data.emporium) do
+    for _, one in ipairs(T.rows('Sneaking', 'emporium')) do
         rows[#rows + 1] = {
             key = one.name,
             attrs = { bonus = 'id="' .. mw.uri.anchorEncode(one.name) .. '" style="text-align:center;"' },
@@ -194,7 +195,7 @@ end
 
 function p.scientist(frame)
     local rows = {}
-    for _, one in ipairs(data.emporium) do
+    for _, one in ipairs(T.rows('Sneaking', 'emporium')) do
         if one.name:find('Science', 1, true) then
             rows[#rows + 1] = { key = one.name, cells = {
                 image = '[[File:Emporium ' .. one.name .. '.png|link=]]', name = one.name, bonus = T.text(one.text),
@@ -208,7 +209,7 @@ end
 
 function p.helmets(frame)
     local rows = {}
-    for _, one in ipairs(data.hats) do
+    for _, one in ipairs(T.rows('Sneaking', 'hats')) do
         local chance, source = drops(one.drops)
         rows[#rows + 1] = { key = one.name, cells = { name = icon(one.name), drop = chance, source = source } }
     end
@@ -230,7 +231,7 @@ function p.weapons(frame)
     for _, group in ipairs(GROUPS) do
         rows[#rows + 1] = { raw = "!style='text-align: center' colspan='4'|" .. group.title ..
             '\n|-\n!Item!!' .. group.base .. '!!Drop Rate!!Source' }
-        for _, one in ipairs(data.hands) do
+        for _, one in ipairs(T.rows('Sneaking', 'hands')) do
             if one.hand == group.kind then
                 local chance, source = drops(one.drops)
                 rows[#rows + 1] = { key = one.name, cells = {
@@ -251,7 +252,7 @@ end
 
 function p.charms(frame)
     local rows = {}
-    for _, one in ipairs(data.charms) do
+    for _, one in ipairs(T.rows('Sneaking', 'charms')) do
         local chance, source = drops(one.drops, true)
         -- The charm's stat by its level (its curve, which the row's box computes),
         -- or, without one, from level 0 to its limit.
@@ -294,7 +295,7 @@ end
 
 function p.gems(frame)
     local rows, ranks = {}, {}
-    for _, one in ipairs(data.gems) do
+    for _, one in ipairs(T.rows('Sneaking', 'gems')) do
         local rank = one.drops[1] and one.drops[1].rank or 0
         ranks[rank] = ranks[rank] or {}
         table.insert(ranks[rank], one)
@@ -330,7 +331,7 @@ end
 
 function p.pristine(frame)
     local rows = { { raw = '!Pristine Charm!!Bonus!!Pristine Charm!!Bonus' } }
-    for _, one in ipairs(data.pristine) do
+    for _, one in ipairs(T.rows('Sneaking', 'pristine')) do
         rows[#rows + 1] = { key = one.name, cells = { charm = icon(one.name, 'Charm '), bonus = pristine(one) } }
     end
     return T.draw(frame, { name = 'pristine', notes = reader(), class = 'wikitable mw-collapsible', head = false,
@@ -339,7 +340,7 @@ end
 
 function p.symbols(frame)
     local rows = {}
-    for _, one in ipairs(data.symbols) do
+    for _, one in ipairs(T.rows('Sneaking', 'symbols')) do
         rows[#rows + 1] = { key = one.name, cells = {
             item = icon(one.name), bonus = string.format('%.10g', one.chance) .. 'x Base Chance',
         } }

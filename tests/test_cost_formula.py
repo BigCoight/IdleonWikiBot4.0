@@ -171,7 +171,7 @@ def test_every_arcade_cost_formula_is_the_games_rule(v122: Version) -> None:
 
 
 def test_the_showdown_formulas_give_the_listed_rows(v122: Version) -> None:
-    payload = json.loads(boss.boss_data(Source.for_version(v122), "1.22").text)
+    payload = boss._payload(Source.for_version(v122), "1.22")
     showdowns = payload["showdowns"]
     rows = expanded(showdowns)
     for row in (rows[0], rows[47], rows[95]):
@@ -744,7 +744,7 @@ def test_every_market_cost_formula_is_the_games_rule(v122: Version) -> None:
     rules = repo.rules(fact_named("market_cost_rule"))
     if rules is None:
         pytest.skip("1.22's facts predate market_cost_rule: extract --facts-only --version 1.22")
-    rows = json.loads(farming.farming_data(Source.for_version(v122), "1.22").text)["markets"]
+    rows = farming._payload(Source.for_version(v122), "1.22")["markets"]
     assert len(rows) == 16
     for at, one in enumerate(rows):
         market, i = divmod(at, 8)

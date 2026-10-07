@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 from collections.abc import Callable
 from typing import Any
 
@@ -14,7 +13,7 @@ from idleonwikibot.subjects import worlds
 
 
 def _areas(version: Version) -> dict[str, list[dict[str, Any]]]:
-    payload = json.loads(worlds.worlds_data(Source.for_version(version), "1.22").text)
+    payload = worlds._payload(Source.for_version(version), "1.22")
     return {one["name"]: one["features"] for one in payload["areas"]}
 
 
@@ -23,7 +22,7 @@ def _named(features: list[dict[str, Any]], kind: str) -> list[str]:
 
 
 def test_the_page_is_listed_once() -> None:
-    assert data_pages.BUILDERS.count(worlds.worlds_data) == 1
+    assert data_pages.declared().count(worlds.Worlds) == 1
 
 
 def test_build_122_places_each_areas_things(extracted: Callable[[str], Version]) -> None:

@@ -1,9 +1,11 @@
 -- Draws Summoning's tables from the data IdleonWikiBot publishes.
 --
--- The data lives at Module:Summoning/data.json and is written by the bot from
--- the game's own lists. Do not edit that page: the next run replaces it. This
--- module is safe to edit -- it is presentation. The wiki's own facts live on
--- Data:Summoning Notes (see Template:TableNote).
+-- The data lives in the tables of Module:Summoning/data.json, which IdleonWikiBot
+-- writes from the game's own files: the rows, read with T.rows and T.values. Do
+-- not edit that page: the next run replaces it. This module is the wiki's, and
+-- IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how to change it;
+-- Module:GameTable/doc lists the helpers.
+-- The wiki's own facts live on Data:Summoning Notes (see Template:TableNote).
 --
 -- p.upgrades   one essence colour's upgrades (colour=White ... Teal): picture,
 --              name, bonus, cost, highest level
@@ -11,10 +13,9 @@
 --              {{SummoningBattle/Row}}, which draws the opponent's attack, HP and
 --              speed; raw=1 returns the calls unexpanded
 
-local data = mw.loadJsonData('Module:Summoning/data.json')
 local T = require('Module:GameTable')
 
-local p = {}
+local p = T.subject('Summoning', {})
 local notes
 
 local function reader()
@@ -51,7 +52,7 @@ local battleAt
 local function battle(at)
     if not battleAt then
         battleAt = {}
-        for _, one in ipairs(data.battles) do battleAt[one.at] = one end
+        for _, one in ipairs(T.rows('Summoning', 'battles')) do battleAt[one.at] = one end
     end
     return battleAt[at]
 end
@@ -60,7 +61,7 @@ function p.battles(frame)
     local colour = colourOf(frame)
     if colour == nil then return notColour(frame) end
     local stone
-    for _, one in ipairs(data.stones) do
+    for _, one in ipairs(T.rows('Summoning', 'stones')) do
         if one.stone == colour then stone = one end
     end
     local shown = COLOURS[colour + 1]
@@ -116,7 +117,7 @@ function p.upgrades(frame)
     local shown = COLOURS[colour + 1]
     local essence = '[[File:Summoning_Essence_' .. shown.name .. '.png|link=]]'
     local rows, count = {}, 0
-    for _, one in ipairs(data.upgrades) do
+    for _, one in ipairs(T.rows('Summoning', 'upgrades')) do
         if one.colour == colour then
             count = count + 1
             rows[#rows + 1] = { key = one.name, maxLevel = one.maxLevel, cells = {

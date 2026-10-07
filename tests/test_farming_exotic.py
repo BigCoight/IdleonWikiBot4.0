@@ -7,7 +7,6 @@ revid 100005) for the count and order.
 
 from __future__ import annotations
 
-import json
 from collections.abc import Callable
 from typing import Any
 
@@ -15,12 +14,12 @@ import pytest
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
-from idleonwikibot.subjects.farming import farming_data
+from idleonwikibot.subjects.farming import _payload
 
 
 @pytest.fixture(scope="module")
 def exotic(extracted: Callable[..., Version]) -> list[dict[str, Any]]:
-    page = json.loads(farming_data(Source.for_version(extracted("1.22")), "1.22").text)
+    page = _payload(Source.for_version(extracted("1.22")), "1.22")
     rows: list[dict[str, Any]] = page["exotic"]
     return rows
 

@@ -26,13 +26,14 @@
 
 from __future__ import annotations
 
-import json
+import functools
 from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import floored_below, geometric
 from idleonwikibot.core.wiki.curves import fitted_curve
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.world6.exotic_market_upgrade_repo import ExoticMarketUpgradeRepo
 from idleonwikibot.repos.world6.farming_crop_repo import FarmingCropRepo
@@ -80,11 +81,11 @@ def market_cost_formula(cost: float, growth: float) -> str:
     return floored_below(geometric(cost, growth), 1e8)
 
 
-def farming_data(source: Source, version: str) -> DataPage:
+def _payload(source: Source, version: str) -> dict[str, Any]:
     """Farming's seeds, crops, land ranks, stickers and markets."""
     crops = source.repo(FarmingCropRepo).as_list
     first = {one.seed: one.evolve_chance for one in crops if one.place == 0}
-    payload = {
+    return {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "seeds": [
             {
@@ -154,9 +155,51 @@ def farming_data(source: Source, version: str) -> DataPage:
             if said(one.name) != said(EXOTIC_PLACEHOLDER)
         ],
     }
-    return DataPage(
-        title="Module:Farming/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Farming-data.json",
-    )
+
+
+class Farming(Subject):
+    """``Module:Farming/data.json``'s rows as data-only tables, and its other keys as
+    the values of ``values``: ``Module:Farming`` draws them itself."""
+
+    seeds = Table("_seeds_rows", key="name", notes=False)
+    crops = Table("_crops_rows", key="id", notes=False)
+    landRanks = Table("_landRanks_rows", key="name", notes=False)  # noqa: N815 - the module's name for the table
+    stickers = Table("_stickers_rows", key="name", notes=False)
+    eventStickers = Table("_eventStickers_rows", key="name", notes=False)  # noqa: N815 - the module's name for the table
+    markets = Table("_markets_rows", key="name", notes=False)
+    exotic = Table("_exotic_rows", key="name", notes=False)
+
+    @functools.cached_property
+    def _built(self) -> dict[str, Any]:
+        found = _payload(self.source, self.version)
+        found.pop("_generated", None)
+        return found
+
+    def _found(self) -> dict[str, Any]:
+        return self._built
+
+    def _seeds_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["seeds"])
+
+    def _crops_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["crops"])
+
+    def _landRanks_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["landRanks"])
+
+    def _stickers_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["stickers"])
+
+    def _eventStickers_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["eventStickers"])
+
+    def _markets_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["markets"])
+
+    def _exotic_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["exotic"])
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys the module drew from before it read the tables, kept until
+        the module reading the tables is live."""
+        return dict(self._found())

@@ -1,8 +1,10 @@
 -- Draws The Caverns' tables from the data IdleonWikiBot publishes.
 --
--- The data lives at Module:Caverns/data.json and is written by the bot
--- from the game's own rules. Do not edit that page: the next run replaces it.
--- This module is safe to edit -- it is presentation.
+-- The data lives in the tables of Module:Caverns/data.json, which IdleonWikiBot
+-- writes from the game's own files: the rows, read with T.rows and T.values. Do
+-- not edit that page: the next run replaces it. This module is the wiki's, and
+-- IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how to change it;
+-- Module:GameTable/doc lists the helpers.
 --
 -- p.bellActions, p.justiceCases and p.gambitChallenges join the editors' notes
 -- on Data:Caverns Notes (see the block above p.bellActions).
@@ -19,9 +21,8 @@ local T = require('Module:GameTable')
 -- The Justice cases' styles (picker, colours, a narrow screen's icons).
 local STYLES = 'Template:Caverns/styles.css'
 local PerLevel = require('Module:PerLevel')
-local data = mw.loadJsonData('Module:Caverns/data.json')
 local Numbers = require('Module:NumberFormater')
-local p = {}
+local p = T.subject('Caverns', {})
 
 -- What the wiki calls each villager, by the game's index. The game names them
 -- only by role (Explorer, Engineer, Conjuror, Measurer, Librarian). Editors
@@ -48,7 +49,7 @@ end
 local function villager(name)
     local index = NAMES[name]
     if index == nil then return nil end
-    for _, one in ipairs(data.villagers) do
+    for _, one in ipairs(T.rows('Caverns', 'villagers')) do
         if one.villager == index then return one end
     end
     return nil
@@ -95,7 +96,7 @@ function p.layers(frame)
     local last = tonumber(frame.args.to)
     local resource = frame.args.resource or ''
     local cavern
-    for _, one in ipairs(data.layers) do
+    for _, one in ipairs(T.rows('Caverns', 'layers')) do
         if one.cavern == wanted then cavern = one end
     end
     if cavern == nil or last == nil or resource == '' then
@@ -118,7 +119,7 @@ end
 -- column headings of one group, comma-separated, the step's first>,
 -- groups=<how many groups side by side>, caption=, collapsible=yes.
 function p.grid(frame)
-    local rows = data.grids[frame.args.grid or '']
+    local rows = T.values('Caverns', 'values').grids[frame.args.grid or '']
     local heads = mw.text.split(frame.args.heads or '', ',', true)
     local groups = tonumber(frame.args.groups) or 1
     if rows == nil or #heads < 2 then
@@ -451,7 +452,7 @@ end
 
 function p.sediments(frame)
     local rows = {}
-    for _, one in ipairs(data.sediments) do
+    for _, one in ipairs(T.rows('Caverns', 'sediments')) do
         local needs = one.sediment == 0 and 'Unlocked from start'
             or ('Clear ' .. figure(one.rocks) .. ' ' .. currency('Rock Layer', CURRENCY))
         rows[#rows + 1] = { resource(one.sediment), needs }
@@ -469,7 +470,7 @@ local SCHEMATIC_PICTURES = 106
 
 function p.schematics(frame)
     local rows, last = {}, false
-    for _, one in ipairs(data.schematics) do
+    for _, one in ipairs(T.rows('Caverns', 'schematics')) do
         local paid = RESOURCES[one.currency]
         local row = {
             one.position < SCHEMATIC_PICTURES and picture('Schematic' .. one.position) or '',
@@ -488,7 +489,7 @@ function p.schematics(frame)
 end
 
 function p.majiks(frame)
-    local group = data.majiks[(tonumber(frame.args.group) or 0) + 1]
+    local group = T.values('Caverns', 'values').majiks[(tonumber(frame.args.group) or 0) + 1]
     if group == nil then return '<span class="error">Caverns majiks needs group=0, 1 or 2</span>' end
     local rows = {}
     for _, one in ipairs(group) do
@@ -502,7 +503,7 @@ end
 
 function p.fountain(frame)
     local number = tonumber(frame.args.water) or 0
-    local water = data.fountain[number + 1]
+    local water = T.values('Caverns', 'values').fountain[number + 1]
     if water == nil then return '<span class="error">Caverns fountain needs water=0, 1 or 2</span>' end
     local rows = {}
     for _, one in ipairs(water) do
@@ -523,7 +524,7 @@ end
 function p.cove(frame)
     local page = tonumber(frame.args.page) or 0
     local rows = {}
-    for _, one in ipairs(data.cove) do
+    for _, one in ipairs(T.rows('Caverns', 'cove')) do
         if one.page == page then
             local cost = written(one.costBase) .. '<sup>LV</sup> + LV'
             if one.costTimes ~= 1 then cost = written(one.costTimes) .. ' &times; (' .. cost .. ')' end
@@ -540,7 +541,7 @@ end
 
 function p.measurements(frame)
     local rows = {}
-    for _, one in ipairs(data.measurements) do
+    for _, one in ipairs(T.rows('Caverns', 'measurements')) do
         local image = one.position == 0 and picture('Opal', 32)
             or (one.position < MEASURE_PICTURES and picture('Measure ' .. one.position .. ' Icon') or '')
         rows[#rows + 1] = {
@@ -558,7 +559,7 @@ end
 
 function p.studies(frame)
     local rows = {}
-    for _, one in ipairs(data.studies) do
+    for _, one in ipairs(T.rows('Caverns', 'studies')) do
         rows[#rows + 1] = { titled(one.name), perLevel(one.bonus, one.perLevel) }
     end
     return drawn(frame, classOf(frame, 'wikitable mw-collapsible mw-uncollapsed'), frame.args.caption,
@@ -577,7 +578,7 @@ end
 -- the amplifier's level (a per-level fill where the formula is linear).
 function p.amplifiers(frame)
     local rows = {}
-    for _, one in ipairs(data.amplifiers) do
+    for _, one in ipairs(T.rows('Caverns', 'amplifiers')) do
         local fill = (one.curve and PerLevel.text(one.curve)) or (one.formula and formulaFill(one.formula))
         local effect = fill and said(one.effect, nil, false, { ['{'] = fill }) or said(one.effect)
         rows[#rows + 1] = {
@@ -589,7 +590,7 @@ function p.amplifiers(frame)
 end
 
 local function monument(frame)
-    return data.monuments[(tonumber(frame.args.monument) or 0) + 1]
+    return T.rows('Caverns', 'monuments')[(tonumber(frame.args.monument) or 0) + 1]
 end
 
 function p.monumentUnlocks(frame)
@@ -653,7 +654,7 @@ end
 local FOE_FONT = { ['['] = '%', [';'] = ':', [']'] = '/' }
 
 function p.braveryLines(frame)
-    local part, lines = frame.args.part, data.braveryLines
+    local part, lines = frame.args.part, T.values('Caverns', 'values').braveryLines
     local rows, head = {}, nil
     if part == 'foes' then
         head = { 'Enemy', 'DIalogue' }
@@ -675,7 +676,7 @@ end
 -- The Justice monument's end-of-run lines: the judge's when no chest was
 -- collected, then when one was.
 function p.justiceEndings(frame)
-    local endings = data.justiceEndings
+    local endings = T.values('Caverns', 'values').justiceEndings
     local rows = {
         { said(endings.none), 'No Retirement Chests' },
         { said(endings.chests), 'Yes Retirement Chests' },
@@ -685,7 +686,7 @@ end
 
 function p.harpStrings(frame)
     local rows = {}
-    for _, one in ipairs(data.harp.strings) do
+    for _, one in ipairs(T.values('Caverns', 'values').harp.strings) do
         local names = STRINGS[one.string] or { '?', '?' }
         rows[#rows + 1] = {
             picture(names[1] .. ' String Letter'), '[[File:' .. names[2] .. '.png|link=]]',
@@ -698,7 +699,7 @@ end
 
 function p.harpNotes(frame)
     local rows = {}
-    for _, one in ipairs(data.harp.notes) do
+    for _, one in ipairs(T.values('Caverns', 'values').harp.notes) do
         local note = RESOURCES[10 + one.note]
         local cost = one.cost and (figure(one.cost) .. ' ' .. currency('Harp Note' .. (one.note - 1), NOTE))
             or 'Unlocked From Start'
@@ -745,7 +746,7 @@ end
 function p.lampWishes(frame)
     local heads = headed(frame, { 'Image', 'Name', 'Unlock<br>Cost', 'Buff', 'Cost per Wish', 'Notes' })
     local rows = {}
-    for _, one in ipairs(data.lamp) do
+    for _, one in ipairs(T.rows('Caverns', 'lamp')) do
         rows[#rows + 1] = { key = one.name, cells = {
             image = picture('Lamp Wish' .. one.wish), name = one.name,
             unlock = one.unlock and figure(one.unlock) or '-',
@@ -760,7 +761,7 @@ end
 function p.rupies(frame)
     local heads = headed(frame, { 'Rupie', 'Req' })
     local rows = {}
-    local rupies = list(data.jars.rupies)
+    local rupies = list(T.values('Caverns', 'values').jars.rupies)
     local at = 1
     while at <= #rupies do
         local jar, span = rupies[at].jar, 0
@@ -783,7 +784,7 @@ end
 
 function p.jars(frame)
     local rows = {}
-    for _, one in ipairs(data.jars.jars) do
+    for _, one in ipairs(T.values('Caverns', 'values').jars.jars) do
         rows[#rows + 1] = {
             picture('HoleJar' .. one.jar) .. '<br>' .. (JARS[one.jar] or ''),
             said(one.bonus, nil, true),
@@ -804,7 +805,7 @@ function p.collectibles(frame)
     -- (the second page's unlock) is a note on Data:Caverns Notes, `before <Name>`.
     local heads = headed(frame, { 'Name', 'Bonus', 'Page' })
     local rows = {}
-    for _, one in ipairs(data.jars.collectibles) do
+    for _, one in ipairs(T.values('Caverns', 'values').jars.collectibles) do
         local name = titled(one.name)
         local file = COLLECTIBLE_FILES[name] or (name:gsub(' ', '_'))
         rows[#rows + 1] = { key = name, cells = { name = picture(file) .. ' ' .. name, bonus = perLevel(one.bonus, one.value),
@@ -817,7 +818,7 @@ end
 
 function p.gambitBonuses(frame)
     local rows = {}
-    for _, one in ipairs(data.gambit) do
+    for _, one in ipairs(T.rows('Caverns', 'gambit')) do
         local text = T.glyphs(one.grows and said(one.text, nil, true) or said(one.text, one.value),
             'Caverns Gambit')
         rows[#rows + 1] = { figure(one.points), text, said(one.note) }
@@ -827,7 +828,7 @@ end
 
 function p.bellMethods(frame)
     local rows = {}
-    for _, one in ipairs(data.bellMethods) do
+    for _, one in ipairs(T.rows('Caverns', 'bellMethods')) do
         rows[#rows + 1] = { ' ' .. said(one.text, nil, true), (METHOD_COSTS[one.method] and METHOD_COSTS[one.method]() or '') }
     end
     return drawn(frame, classOf(frame), frame.args.caption, { 'Method', 'Cost' }, rows)
@@ -891,7 +892,7 @@ end
 -- The Bell's four actions: picture and what each does.
 function p.bellActions(frame)
     local rows, keys = {}, {}
-    for _, one in ipairs(data.bellActions) do
+    for _, one in ipairs(T.rows('Caverns', 'bellActions')) do
         keys[tostring(one.action)] = true
         local note = note_for('bell', one.action)
         local text = given(note, 'display') or one.text
@@ -1020,7 +1021,7 @@ end
 -- NPC's cases in a table of their own, collapsible.
 function p.justiceCases(frame)
     local groups, order = {}, {}
-    for _, case in ipairs(data.justiceCases) do
+    for _, case in ipairs(T.rows('Caverns', 'justiceCases')) do
         local key = case.npcIndex
         if groups[key] == nil then
             groups[key] = {}

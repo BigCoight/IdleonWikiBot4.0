@@ -26,13 +26,14 @@
 
 from __future__ import annotations
 
-import json
+import functools
 from typing import Any
 
 from idleonwikibot.core.wiki import cost_formula
 from idleonwikibot.core.wiki.curves import fitted_curve
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.values import number
 from idleonwikibot.facts.enemy.boss_rules import BOSS_RULES
 from idleonwikibot.facts.enemy.enemy_rules import ENEMY_RULES
@@ -222,13 +223,13 @@ def _world_bosses(rules: BossRules, source: Source) -> list[dict[str, Any]]:
     ]
 
 
-def boss_data(source: Source, version: str) -> DataPage:
+def _payload(source: Source, version: str) -> dict[str, Any]:
     """The boss fights, the world bosses' spawns and the Emperor's showdowns."""
     rules = source.repo(published(BOSS_RULES)).row()
     found = [_boss(fight, rules, source) for fight in rules.fights if fight.boss < len(bosses())] if rules else []
     listed = [one for one in found if one is not None]
     world_bosses = _world_bosses(rules, source) if rules else []
-    payload = {
+    return {
         "_generated": {
             "by": "IdleonWikiBot",
             "from": version,
@@ -240,10 +241,39 @@ def boss_data(source: Source, version: str) -> DataPage:
         "worldBosses": world_bosses,
         "showdowns": _showdowns(rules, source) if rules else None,
     }
-    text = json.dumps(payload, ensure_ascii=False, indent=1, allow_nan=False)
-    return DataPage(
-        title="Module:Bosses/data.json",
-        text=text + "\n",
-        content_model=JSON_MODEL,
-        filename="Bosses-data.json",
-    )
+
+
+class Bosses(Subject):
+    """``Module:Bosses/data.json``'s rows as data-only tables, and its other keys as
+    the values of ``values``: ``Module:Bosses`` draws them itself."""
+
+    bosses = Table("_bosses_rows", key="boss", notes=False)
+    worldBosses = Table("_worldBosses_rows", key="name", notes=False)  # noqa: N815 - the module's name for the table
+    values = Table("_no_rows", key="key", notes=False, values="_page_values")
+
+    @functools.cached_property
+    def _built(self) -> dict[str, Any]:
+        found = _payload(self.source, self.version)
+        found.pop("_generated", None)
+        return found
+
+    def _found(self) -> dict[str, Any]:
+        return self._built
+
+    def _bosses_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["bosses"])
+
+    def _worldBosses_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["worldBosses"])
+
+    def _no_rows(self) -> list[dict[str, Any]]:
+        return []
+
+    def _page_values(self) -> dict[str, Any]:
+        found = self._found()
+        return {name: found[name] for name in ("showdowns",)}
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys the module drew from before it read the tables, kept until
+        the module reading the tables is live."""
+        return dict(self._found())

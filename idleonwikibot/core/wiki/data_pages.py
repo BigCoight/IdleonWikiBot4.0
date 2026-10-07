@@ -37,12 +37,8 @@ from idleonwikibot.core.wiki.data_page import JSON_MODEL, DataPage
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, discover
 from idleonwikibot.subjects import (
-    alchemy,
-    area,
     bonuses,
-    boss,
     enemy,
-    farming,
     glyphs,
     item,
     item_extras,
@@ -52,12 +48,7 @@ from idleonwikibot.subjects import (
     npc,
     npc_dialogue,
     quest,
-    sneaking,
-    summoning,
-    worlds,
 )
-from idleonwikibot.subjects.caverns import page as caverns_page
-from idleonwikibot.subjects.spelunking import page as spelunking_page
 
 #: What a page this project may send has to be called. The wiki's own
 #: convention for a Lua module's data, and the check below leans on it.
@@ -96,7 +87,6 @@ def only_data(pages: Sequence[DataPage]) -> list[DataPage]:
 #: subject module, in the order the manifest lists them. A declared subject is
 #: discovered (`declared`) and listed after them.
 BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
-    spelunking_page.spelunking_data,
     quest.quest_data,
     npc.npc_data,
     npc_dialogue.dialogue_data,
@@ -105,15 +95,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     item_uses.item_uses_data,
     item_recipe.item_recipe_data,
     item_extras.item_extras_data,
-    caverns_page.caverns_data,
-    farming.farming_data,
-    sneaking.sneaking_data,
-    summoning.summoning_data,
-    alchemy.alchemy_data,
-    area.area_data,
-    worlds.worlds_data,
     enemy.enemy_data,
-    boss.boss_data,
     glyphs.glyphs_data,
     bonuses.bonuses_data,
 )

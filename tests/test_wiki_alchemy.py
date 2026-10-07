@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 from collections.abc import Callable
 
 from idleonwikibot.core.wiki import data_pages
@@ -12,11 +11,11 @@ from idleonwikibot.subjects import alchemy
 
 
 def test_the_page_is_listed_once() -> None:
-    assert data_pages.BUILDERS.count(alchemy.alchemy_data) == 1
+    assert data_pages.declared().count(alchemy.Alchemy) == 1
 
 
 def test_build_122_draws_each_cauldron(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(alchemy.alchemy_data(Source.for_version(extracted("1.22")), "1.22").text)
+    page = alchemy._payload(Source.for_version(extracted("1.22")), "1.22")
     assert list(page["cauldrons"]) == list(alchemy.CAULDRONS)
     power = page["cauldrons"]["Power Cauldron"]
     assert power[0]["number"] == 1
@@ -26,7 +25,7 @@ def test_build_122_draws_each_cauldron(extracted: Callable[[str], Version]) -> N
 
 
 def test_build_122_draws_the_shop_vials_sigils_and_gift(extracted: Callable[[str], Version]) -> None:
-    page = json.loads(alchemy.alchemy_data(Source.for_version(extracted("1.22")), "1.22").text)
+    page = alchemy._payload(Source.for_version(extracted("1.22")), "1.22")
     # The fifth bubble needs 20 (the game's own), the sixth the formula's 88.06.
     assert page["charge"][:5] == [0.01, 0.15, 0.75, 5.0, 20.0]
     assert round(page["charge"][5], 2) == 88.06
@@ -51,7 +50,7 @@ def test_build_122_draws_the_shop_vials_sigils_and_gift(extracted: Callable[[str
 def test_build_122_gives_each_bubble_its_curve_and_settles_its_dollar(
     extracted: Callable[[str], Version],
 ) -> None:
-    page = json.loads(alchemy.alchemy_data(Source.for_version(extracted("1.22")), "1.22").text)
+    page = alchemy._payload(Source.for_version(extracted("1.22")), "1.22")
     bubbles = {one["name"]: one for cauldron in page["cauldrons"].values() for one in cauldron}
     # Every bubble's scaling has a notation: decay, decayMulti, addDECAY and bigBase.
     assert all("curve" in one for one in bubbles.values())

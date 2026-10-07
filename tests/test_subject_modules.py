@@ -68,6 +68,21 @@ def test_a_data_only_table_publishes_its_rows_and_no_layout() -> None:
     assert declared["rows"][0] == MOBS[0]
 
 
+def test_a_data_only_table_s_values_are_published_as_written() -> None:
+    # An identifier keeps its underscores, as a row's text does: a module
+    # compares `pick == 'class_level'`.
+    class Gifts(Subject):
+        mobs = Table("mob_rows", key="name", values="gift_values")
+
+        def mob_rows(self) -> list[dict[str, Any]]:
+            return MOBS
+
+        def gift_values(self) -> dict[str, Any]:
+            return {"bands": [{"pick": "class_level", "per": 33.0}]}
+
+    assert _declared(Gifts)["values"] == {"bands": [{"pick": "class_level", "per": 33}]}
+
+
 def test_a_data_only_table_of_repository_rows_names_its_fields() -> None:
     class Objects(Subject):
         mobs = Table("mob_rows", key="name")

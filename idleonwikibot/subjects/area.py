@@ -19,12 +19,13 @@ repeats the file's name (``JungleZ``, ``TutorialA``), or writes a placeholder
 
 from __future__ import annotations
 
-import json
+import functools
 from typing import Any
 
 from idleonwikibot.core.wiki import star_charts, world_maps
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.misc.map_portal_repo import MapPortalRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
@@ -46,7 +47,7 @@ def said(text: object) -> str:
     return raw.replace("_", " ").strip()
 
 
-def area_data(source: Source, version: str) -> DataPage:
+def _payload(source: Source, version: str) -> dict[str, Any]:
     """Every named map, and its node on the world map."""
     per_world = maps_per_world()
     positions = source.repo(MapPortalRepo)
@@ -74,7 +75,7 @@ def area_data(source: Source, version: str) -> DataPage:
             row["constellation"] = constellations[index]
         areas.append(row)
     names = worlds()
-    payload = {
+    return {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "worlds": [
             {
@@ -98,12 +99,6 @@ def area_data(source: Source, version: str) -> DataPage:
         },
         "areas": areas,
     }
-    return DataPage(
-        title="Module:Area/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Area-data.json",
-    )
 
 
 def _glyph(glyph: world_maps.Glyph) -> dict[str, Any]:
@@ -114,3 +109,39 @@ def _constellation(key: str) -> str:
     """``A1`` as the game names it in its dialogue: ``A-1``."""
     letters = key.rstrip("0123456789")
     return f"{letters}-{key[len(letters):]}"
+
+
+class Area(Subject):
+    """``Module:Area/data.json``'s rows as data-only tables, and its other keys as
+    the values of ``values``: ``Module:Area`` draws them itself."""
+
+    worlds = Table("_worlds_rows", key="name", notes=False)
+    areas = Table("_areas_rows", key="name", notes=False)
+    values = Table("_no_rows", key="key", notes=False, values="_page_values")
+
+    @functools.cached_property
+    def _built(self) -> dict[str, Any]:
+        found = _payload(self.source, self.version)
+        found.pop("_generated", None)
+        return found
+
+    def _found(self) -> dict[str, Any]:
+        return self._built
+
+    def _worlds_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["worlds"])
+
+    def _areas_rows(self) -> list[dict[str, Any]]:
+        return list(self._found()["areas"])
+
+    def _no_rows(self) -> list[dict[str, Any]]:
+        return []
+
+    def _page_values(self) -> dict[str, Any]:
+        found = self._found()
+        return {name: found[name] for name in ("nodes",)}
+
+    def module_keys(self) -> dict[str, Any]:
+        """The keys the module drew from before it read the tables, kept until
+        the module reading the tables is live."""
+        return dict(self._found())

@@ -1642,5 +1642,41 @@
  {
   "file": "Module_ZenithMarket_doc.wiki",
   "title": "Module:ZenithMarket/doc"
+ },
+ {
+  "file": "Module_Alchemy_doc.wiki",
+  "title": "Module:Alchemy/doc"
+ },
+ {
+  "file": "Module_Area_doc.wiki",
+  "title": "Module:Area/doc"
+ },
+ {
+  "file": "Module_Bosses_doc.wiki",
+  "title": "Module:Bosses/doc"
+ },
+ {
+  "file": "Module_Caverns_doc.wiki",
+  "title": "Module:Caverns/doc"
+ },
+ {
+  "file": "Module_Farming_doc.wiki",
+  "title": "Module:Farming/doc"
+ },
+ {
+  "file": "Module_Sneaking_doc.wiki",
+  "title": "Module:Sneaking/doc"
+ },
+ {
+  "file": "Module_Spelunking_doc.wiki",
+  "title": "Module:Spelunking/doc"
+ },
+ {
+  "file": "Module_Summoning_doc.wiki",
+  "title": "Module:Summoning/doc"
+ },
+ {
+  "file": "Module_Worlds_doc.wiki",
+  "title": "Module:Worlds/doc"
  }
 ]

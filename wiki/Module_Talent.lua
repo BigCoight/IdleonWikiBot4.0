@@ -106,10 +106,11 @@ end
 
 -- A tab ------------------------------------------------------------------
 
--- The modules p.tab draws with. Named here so a sandbox copy can draw with the
--- sandbox copies of them.
+-- What p.tab draws with: the subject whose `tabs` table places each talent, and
+-- the modules. Named here so a sandbox copy can draw with the sandbox copies of
+-- them.
 local MODULES = {
-    tabs = 'Module:TalentTab/data.json',
+    tabs = 'TalentTab',
     table = 'Module:GameTable',
     perLevel = 'Module:PerLevel',
     autolink = 'Module:Autolink',
@@ -165,7 +166,7 @@ local function tabSlots(class, from, to)
     for _, one in ipairs(T.rows('Talent', 'talents')) do byId[one.id] = one end
     local wanted = mw.ustring.upper(class)
     local out = {}
-    for _, slot in ipairs(mw.loadJsonData(MODULES.tabs).tabs) do
+    for _, slot in ipairs(T.rows(MODULES.tabs, 'tabs')) do
         local one = byId[slot.talentId]
         if (mw.ustring.upper(slot.tab) == wanted or mw.ustring.upper(slot.tabName) == wanted) and
             slot.position >= from and slot.position <= to and one and one.name ~= '' then
@@ -182,7 +183,7 @@ end
 local function held(class, talents)
     local wanted = mw.ustring.upper(class)
     local special, names = false, {}
-    for _, slot in ipairs(mw.loadJsonData(MODULES.tabs).tabs) do
+    for _, slot in ipairs(T.rows(MODULES.tabs, 'tabs')) do
         if slot.special then
             names[slot.tabName] = true
             if mw.ustring.upper(slot.tab) == wanted or mw.ustring.upper(slot.tabName) == wanted then special = true end
