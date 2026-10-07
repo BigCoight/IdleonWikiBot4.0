@@ -17,18 +17,22 @@ This reads the rows the chain has a branch for and each constant a branch's
 formula is built on; the formulas' shapes are the subject module's
 (:mod:`subjects.royal_armory`), which states them.
 
-The reader matches the minified text after naming the three expressions every
-branch repeats (the row, the game-attribute call, ``c.asNumber``), and refuses
-rather than guessing when a shape is not found exactly once.
+Each constant is a piece of the canonical tree around ``"ArmoryUpgBonus"``
+(:mod:`facts.shapes.pieces`), so a renamed receiver or loop variable reads the
+same; a piece found nowhere, or found twice with different values, refuses.
+**The rows are read in the chain alone**, the statements after the screen
+reads the bonus it fills ``{`` with (:meth:`facts.shapes.fills.Fills.following`):
+the same draw tests rows for other reasons before it, and its click handler
+after.
 """
 
 from __future__ import annotations
 
 import re
+from typing import Any
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.facts import (
     WHOLE_FILE,
     Fact,
@@ -36,169 +40,171 @@ from idleonwikibot.core.extract.facts import (
     OneRow,
     Record,
 )
+from idleonwikibot.facts.shapes.anchors import Literal
+from idleonwikibot.facts.shapes.fills import Fills
+from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text, Words
+from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same, scopes_of
 from idleonwikibot.models.world7.armory_fills import ArmoryFills
 
-#: The row a drawn shelf holds, as every branch of the chain spells it.
-ROW = (
-    'c.asNumber(a.engine.getGameAttribute("CustomLists").h.Research[43]'
-    "[Math.round(s+c.asNumber(this._GenINFO[196]))])"
+#: The row a drawn shelf holds, as the chain tests it.
+ROW = "CustomLists.h.Research[43][round(this._GenINFO[196] + $_)]"
+
+#: An upgrade's bonus, as the formulas read it.
+BONUS = 'RoyalG("ArmoryUpgBonus", {}, 0)'
+
+#: Outposting's curve of the outposts held, without its most.
+CURVE = (
+    'max(1, RoyalG("TotalStatz", 4, 0) - $offset{0}) '
+    '/ (max(1, RoyalG("TotalStatz", 4, 0) - $offset{0}) + $half{0})'
 )
 
-#: Where the chain starts and stops: the bonus it fills `{` with, and the line
-#: wrapping that follows the last branch.
-START = 'this._DN3=m._customBlock_RoyalG("ArmoryUpgBonus",' + ROW
-STOP = "this._DL1.push(421)"
-
-NUMBER = r"(\d*\.?\d+(?:e\d+)?)"
-RG = r'm\._customBlock_RoyalG\('
-
-
-def _plain(text: str) -> str:
-    """The code with its repeated wrappers named: `ROW`, `GA(`, and no `c.asNumber`."""
-    return (
-        text.replace(ROW, "ROW")
-        .replace("a.engine.getGameAttribute(", "GA(")
-        .replace("c.asNumber", "")
-    )
-
-
-def _one(pattern: str, text: str, what: str) -> tuple[str, ...]:
-    found = set(re.findall(pattern, text))
-    if len(found) != 1:
-        raise FactNotFound(f"{what}: {len(found)} matches of the known shape")
-    one = found.pop()
-    return one if isinstance(one, tuple) else (one,)
-
-
-def _number(pattern: str, text: str, what: str) -> float:
-    return float(_one(pattern, text, what)[0])
+ROWS = Int(0, 999)
+#: A constant a formula is built on.
+CONSTANT = Number(0, 1e9)
 
 
 def _strings(listed: str) -> list[str]:
     return re.findall(r'"([^"]*)"', listed)
 
 
-def _chain(code: str) -> str:
-    start = code.find(START)
-    if start < 0 or code.find(START, start + 1) >= 0:
-        raise FactNotFound("the Armory screen's fill chain is not found exactly once")
-    stop = code.find(STOP, start)
-    if stop < 0:
-        raise FactNotFound("the Armory screen's fill chain has no end")
-    return _plain(code[start:stop])
+def _outposting(holes: dict[str, Any]) -> Record:
+    """Compounding Outposting's four choices and the curve each follows.
 
-
-def _rows(chain: str) -> Record:
-    """The rows with a `$` branch: single rows and inclusive ranges."""
-    single = sorted({int(one) for one in re.findall(r"(\d+)==ROW", chain)})
-    ranges = sorted(
-        (int(low), int(high))
-        for low, high in set(re.findall(r"(\d+)<=ROW&&(\d+)>=ROW", chain))
+    Raises:
+        FactNotFound: If the choices and the curves differ in number, or the
+            curves share no one offset and half.
+    """
+    names = _strings(holes["outpost_names"])
+    curves = sorted(
+        list(zip(holes["choice"], holes["offset"], holes["half"], holes["most"], strict=True))
+        + [(choice, offset, half, 1.0) for choice, offset, half in zip(
+            holes["choice_one"], holes["offset_one"], holes["half_one"], strict=True)]
     )
-    return {"rows": single, "ranges": [list(one) for one in ranges]}
-
-
-def _units(chain: str) -> Record:
-    """Kingdom Sovereignty's next unit: its kind and world at each level."""
-    kinds = _one(r'REPL\("\$",(\[[^\]]*\])\[0\|\(this\._DT2', chain.replace(
-        "y.replace(this._DT1,", "REPL("), "the unit kinds")[0]
-    return {
-        "kinds": _strings(kinds),
-        "kind_by_level": [int(one) for one in _one(r'this\._DT2="([\d,]+)"', chain, "DT2")[0].split(",")],
-        "world_by_level": [int(one) for one in _one(r'this\._DT3="([\d,]+)"', chain, "DT3")[0].split(",")],
-        "all_recruited": int(_one(r'(\d+)==GA\("RoyalG"\)\[2\]\[68\]', chain, "the last level")[0]),
-    }
-
-
-def _outposting(chain: str, code: str) -> Record:
-    """Compounding Outposting's four choices and the curve each follows."""
-    names = _one(r'(\["x_[A-Za-z_]+"(?:,"x_[A-Za-z_]+")*\])\[0\|\(GA\("RoyalG"\)\[3\]\[2\]\)\]',
-                 chain, "the outposting choices")[0]
-    body = _plain(code[code.find('if("OutpostROGbon"==e)'):][:1200])
-    curve = r'1\+Math\.max\(1,' + RG + r'"TotalStatz",4,0\)-(\d+)\)/\((\d+)\+Math\.max\(1,' + RG
-    curve += r'"TotalStatz",4,0\)-\d+\)\)'
-    found = re.findall(r"(\d)==t\?" + curve + r"(?:\*(\d+(?:\.\d+)?))?", body)
-    if len(found) != len(_strings(names)):
-        raise FactNotFound(f"OutpostROGbon: {len(found)} curves for {len(_strings(names))} choices")
-    by_choice = sorted(found)
-    offsets = {int(one[1]) for one in by_choice}
-    halves = {int(one[2]) for one in by_choice}
+    if len(curves) != len(names):
+        raise FactNotFound(f"OutpostROGbon: {len(curves)} curves for {len(names)} choices")
+    offsets = {one[1] for one in curves}
+    halves = {one[2] for one in curves}
     if len(offsets) != 1 or len(halves) != 1:
         raise FactNotFound("OutpostROGbon's curves do not share one offset and half")
     return {
-        "names": [one.removeprefix("x_").replace("_", " ") for one in _strings(names)],
-        "most": [float(one[3] or 1) for one in by_choice],
+        "names": [one.removeprefix("x_").replace("_", " ") for one in names],
+        "most": [float(one[3]) for one in curves],
         "outposts_offset": offsets.pop(),
         "half": halves.pop(),
     }
 
 
-def _scaled(name: str, lead: str, plain: str) -> Record:
-    """``base * (1 + bonus/100)``: the base, and the upgrade row whose bonus scales it."""
-    base, row = _one(lead + NUMBER + r"\*\(1\+" + RG + r'"ArmoryUpgBonus",(\d+),0\)/100\)', plain, name)
-    return {f"{name}_base": float(base), f"{name}_row": int(row)}
+def _record(holes: dict[str, Any]) -> Record:
+    """The record, in the order the subject module reads it."""
+    return {
+        "rows": sorted(set(holes["row"])),
+        "ranges": sorted([low, high] for low, high in set(zip(holes["low"], holes["high"], strict=True))),
+        "units": {
+            "kinds": _strings(holes["kinds"]),
+            "kind_by_level": [int(one) for one in holes["kind_by_level"]],
+            "world_by_level": [int(one) for one in holes["world_by_level"]],
+            "all_recruited": holes["all_recruited"],
+        },
+        "outposting": _outposting(holes),
+        "rank_line": {"text": holes["rank_head"] + "X" + holes["rank_tail"], "step_from": holes["step_from"]},
+        "rank_exp_rows": {"first": holes["first"], "rate": [int(one) for one in holes["rate"]]},
+        "rate_units": [int(one) for one in _strings(holes["rate_units"])],
+        "unit_rows": {str(unit): row for unit, row in zip(holes["unit"], holes["unit_row"], strict=True)},
+        **{
+            name: holes[name]
+            for name in (
+                "peacetime_rate", "peacetime_divisor", "worker_base", "guard_base",
+                "militia_base", "militia_row", "support_base", "support_row",
+                "savage_base", "savage_row", "purify_base", "grade_bonus",
+                "parchment_row", "parchment_chance", "surplus_row", "recycle_cap", "marble_base",
+            )
+        },  # fmt: skip
+    }
 
 
-def _parchment(plain: str) -> Record:
-    """The Parchment chance once its upgrade is bought, and the row that raises it."""
-    unlock, base, row = _one(r'"ParchmentDrop"==e\)return 1<=' + RG + r'"ArmoryUpgBonus",(\d+),0\)\?'
-                             + NUMBER + r"\*\(1\+\(" + RG + r'"ArmoryUpgBonus",(\d+),0\)', plain,
-                             "parchments")
-    return {"parchment_row": int(unlock), "parchment_chance": float(base), "surplus_row": int(row)}
+#: Where the chain starts: the bonus the screen fills ``{`` with.
+CHAIN = Fills(anchor=Literal("ArmoryUpgBonus"), start='this._DN3 = RoyalG("ArmoryUpgBonus", $row, 0)')
 
+#: The chain's rows: one row, or an inclusive range.
+ROW_TESTS = Pieces(
+    pieces=(Each(f"{ROW} == $row"), Each(f"{ROW} >= $low && $high >= {ROW} && $_")),
+    holes={"row": ROWS, "low": ROWS, "high": ROWS},
+)
 
-def _peacetime(chain: str) -> Record:
-    """Peacetime Militia's EXP/hr: one rank's rate, divided."""
-    rate, divisor = _one(r'"BarExpRate_Base",(\d+),0\)/(\d+)', chain, "Peacetime Militia")
-    return {"peacetime_rate": int(rate), "peacetime_divisor": float(divisor)}
-
-
-def _unit_rows(plain: str) -> dict[str, int]:
-    """`UnitSpecEffect(n)`'s row, for each `n` that is one upgrade's bonus alone."""
-    body = plain[plain.find('if("UnitSpecEffect"==e)'):][:900]
-    found = re.findall(r"(\d)==t\?" + RG + r'"ArmoryUpgBonus",(\d+),0\)[:;]', body)
-    if not found:
-        raise FactNotFound("UnitSpecEffect: no unit is one upgrade's bonus")
-    return {unit: int(row) for unit, row in found}
+#: The constants the chain's formulas stand on, wherever the code keeps them.
+CONSTANTS = Pieces(
+    anchor=Literal("ArmoryUpgBonus"),
+    pieces=(
+        # Kingdom Sovereignty: the next unit's kind and world, by level.
+        Same("RoyalG[2][68] == $all_recruited"),
+        Same(
+            '$_ = $kind_by_level, $_ = $world_by_level, $_ = $_.replace($_, "$", '
+            '$kinds[$_.split(",")[RoyalG[2][68]]] + ("_for_World_" + $_.split(",")[RoyalG[2][68]]))'
+        ),
+        # Compounding Outposting: the choices' names, and each one's curve.
+        # The names joined onto the multiplier, not the screen's own labels.
+        Same('$$$ + "" + $outpost_names[RoyalG[3][2]]'),
+        Each(f"$choice == $_ ? {CURVE.format('')} * $most + 1 : $_"),
+        Each(f"$choice_one == $_ ? {CURVE.format('_one')} + 1 : $_", least=0),
+        # Trading Rank's line, and the rank-EXP rows' map.
+        Same(f"$rank_head + round($step_from - {BONUS.format(71)}) + $rank_tail"),
+        Same('RoyalG("BarExpRate_Base", $rate.split("")[round($_ - $first)], 0)'),
+        Same('RoyalG("UnitSpecEffect", $rate_units[$_], 0)'),
+        Each(f"$unit == $_ ? {BONUS.format('$unit_row')} : $_"),
+        Same('RoyalG("BarExpRate_Base", $peacetime_rate, 0) / $peacetime_divisor'),
+        # The RoyalG constants each formula stands on.
+        Same(f"$_ == 0 ? {BONUS.format(19)} + $worker_base : $_"),
+        Same(f"$_ == 2 ? {BONUS.format(21)} + $guard_base : $_"),
+        Same(f"$_ == 4 ? $militia_base * (1 + {BONUS.format('$militia_row')} / 100) * $$$ : $_"),
+        Same(
+            'if ($_ == "SupportEXP" || $_ == "SupportCollection") '
+            f"{{ return $support_base * (1 + {BONUS.format('$support_row')} / 100) + $$$ }}"
+        ),
+        Same(
+            'if ($_ == "SavageCollection") '
+            f"{{ return $savage_base * (1 + {BONUS.format('$savage_row')} / 100) }}"
+        ),
+        Same(f'if ($_ == "OutpostPurifyBonus") {{ return {BONUS.format(1)} + $purify_base }}'),
+        Same('if ($_ == "ResNodes_LVUPbon") { return $grade_bonus }'),
+        Same(
+            f'if ($_ == "ParchmentDrop") {{ return {BONUS.format("$parchment_row")} >= 1 '
+            f"? $parchment_chance * (1 + ({BONUS.format('$surplus_row')} + $$$) / 100) : $_ }}"
+        ),
+        Same('if ($_ == "ParchmentRecycle") { return min($recycle_cap, $_) }'),
+        Same("1 / ($marble_base + $_ * pow($_, 2))"),
+    ),
+    holes={
+        "all_recruited": Int(0, 999),
+        "kind_by_level": Words(","), "world_by_level": Words(","), "kinds": Code(),
+        "outpost_names": Code(),
+        "choice": Int(0, 9), "offset": Int(0, 999), "half": Int(1, 9999), "most": Number(0, 1000),
+        "choice_one": Int(0, 9), "offset_one": Int(0, 999), "half_one": Int(1, 9999),
+        "rank_head": Text(), "step_from": Int(0, 999), "rank_tail": Text(),
+        "rate": Text(), "first": ROWS,
+        "rate_units": Code(),
+        "unit": Int(0, 9), "unit_row": ROWS,
+        "peacetime_rate": Int(0, 99), "peacetime_divisor": CONSTANT,
+        "worker_base": CONSTANT, "guard_base": CONSTANT,
+        "militia_base": CONSTANT, "militia_row": ROWS,
+        "support_base": CONSTANT, "support_row": ROWS,
+        "savage_base": CONSTANT, "savage_row": ROWS,
+        "purify_base": CONSTANT, "grade_bonus": CONSTANT,
+        "parchment_row": ROWS, "parchment_chance": Number(0, 1), "surplus_row": ROWS,
+        "recycle_cap": Number(0, 1), "marble_base": CONSTANT,
+    },  # fmt: skip
+)
 
 
 def read_armory_fills(root: Node, source: bytes) -> Record:
-    """The `$` rows, and each constant their formulas stand on.
+    """The ``$`` rows, and each constant their formulas stand on.
 
     Raises:
         FactNotFound: If the chain or a constant is not found once in the
             shape above.
     """
-    code = text_of(root, source)
-    chain = _chain(code)
-    plain = _plain(code)
-    rank = _one(r'"(_@_You_now_get_\+1_additional_PTS_every_)"\+Math\.round\((\d+)-' + RG
-                + r'"ArmoryUpgBonus",71,0\)\)\+"(_Ranks)"', chain, "Trading Rank's line")
-    unit_bar = _one(r'"BarExpRate_Base",\("(\d+)"\.split\(""\)\[Math\.round\(ROW-(\d+)\)\]\)', chain,
-                    "the rank-EXP rows' map")
-    bar_units = _one(r'1\+' + RG + r'"UnitSpecEffect",\((\[[^\]]*\])\[0\|t\]\),0\)/100\)', plain,
-                     "BarExpRate_Base's units")[0]
-    return {
-        **_rows(chain),
-        "units": _units(chain),
-        "outposting": _outposting(chain, code),
-        "rank_line": {"text": rank[0] + "X" + rank[2], "step_from": int(rank[1])},
-        "rank_exp_rows": {"first": int(unit_bar[1]), "rate": [int(one) for one in unit_bar[0]]},
-        "rate_units": [int(one) for one in _strings(bar_units)],
-        "unit_rows": _unit_rows(plain),
-        **_peacetime(chain),
-        "worker_base": _number(r"0==t\?(\d+)\+" + RG + r'"ArmoryUpgBonus",19,0\)', plain, "workers"),
-        "guard_base": _number(r"2==t\?(\d+)\+" + RG + r'"ArmoryUpgBonus",21,0\)', plain, "guards"),
-        **_scaled("militia", r"4==t\?", plain),
-        **_scaled("support", r'"SupportCollection"==e\)return ', plain),
-        **_scaled("savage", r'"SavageCollection"==e\)return ', plain),
-        "purify_base": _number(r'"OutpostPurifyBonus"==e\)return ' + NUMBER + r"\+" + RG
-                               + r'"ArmoryUpgBonus",1,0\)', plain, "purification"),
-        "grade_bonus": _number(r'"ResNodes_LVUPbon"==e\)return ' + NUMBER + ";", plain, "grades"),
-        **_parchment(plain),
-        "recycle_cap": _number(r'"ParchmentRecycle"==e\)return Math\.min\(' + NUMBER, plain, "recycling"),
-        "marble_base": _number(r'"MarbleDrop"==e\)return 1/\(' + NUMBER + r"\+", plain, "marbles"),
-    }
+    chain = CHAIN.following(scopes_of(root, source, CHAIN.anchor), source)
+    constants = CONSTANTS.values(scopes_of(root, source, CONSTANTS.anchor), source)
+    return _record({**ROW_TESTS.values(chain, source), **constants})
 
 
 ARMORY_FILLS = Fact(

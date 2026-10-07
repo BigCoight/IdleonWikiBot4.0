@@ -10,10 +10,10 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound, Record, read_facts
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
-from idleonwikibot.facts.shapes.anchors import Literal, Name
+from idleonwikibot.facts.shapes.anchors import Literal, Name, canonical_of
 from idleonwikibot.facts.shapes.chain import Chain
 from idleonwikibot.facts.shapes.fills import Fills
-from idleonwikibot.facts.shapes.holes import Chance, Int, Words
+from idleonwikibot.facts.shapes.holes import Cases, Chance, Int, Words
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.world1.anvil_points import ANVIL_POINT_COSTS
 from idleonwikibot.facts.world3.tiny_cog_roll import TINY_COG_ROLL
@@ -238,3 +238,19 @@ def test_two_screens_filling_after_the_same_start_are_refused() -> None:
 def test_a_start_that_matches_nothing_names_the_nearest_code() -> None:
     with pytest.raises(FactNotFound, match="nearest"):
         fills_read(Fills(anchor=Name("Up"), start="CustomLists.h.Up[$row][6]"), FILLED)
+
+
+def test_a_sum_with_any_other_terms_matches_its_one_term_alone() -> None:
+    # A later build adds a term to a sum (`... * 200 + JellyOperation(...)`);
+    # `x + $$$` reads the earlier build's bare `x` and the later sum alike.
+    shape = Pieces(pieces=("$base * (1 + $_ / 100) + $$$",), holes={"base": Int(1, 1000)})
+    for code in ("function f(){return 200*(1+q/100)}", "function f(){return 200*(1+q/100)+j(41)}"):
+        assert shape.values([canonical_of(parse(code.encode()).root_node)]) == {"base": 200}
+
+
+def test_cases_reads_the_numbers_one_term_is_tested_against() -> None:
+    shape = Pieces(pieces=("$tested ? $_ : $_",), holes={"tested": Cases()})
+    code = "function f(){return 4==G[151]||18==G[151]||26==G[151]?1:2}"
+    assert shape.values([canonical_of(parse(code.encode()).root_node)]) == {"tested": [4, 18, 26]}
+    with pytest.raises(FactNotFound, match="more than one term"):
+        shape.values([canonical_of(parse(code.replace("18==G", "18==H").encode()).root_node)])

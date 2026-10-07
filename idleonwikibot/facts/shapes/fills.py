@@ -36,6 +36,7 @@ code fills the marks. A place the screen does not fill has no entry.
 
 from __future__ import annotations
 
+import math
 import re
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
@@ -138,6 +139,21 @@ class Fills:
             )
         found = min(filling, key=lambda one: one[0].following[0].start if one[0].following else 0)[1]
         return dict(sorted(found.items(), key=lambda item: tuple(int(one) for one in item[0].split(":"))))
+
+    def following(self, trees: list[Canon], source: bytes) -> list[Canon]:
+        """The statements after the start, for a reader of its own: the first
+        start's, where every start is in one block.
+
+        Raises:
+            FactNotFound: If the start matches nowhere, or in two blocks.
+        """
+        starts = self.starts(trees, source)
+        blocks = sorted({one.block for one in starts})
+        if len(blocks) > 1:
+            raise FactNotFound(
+                f"the start is in {len(blocks)} blocks, at bytes {', '.join(str(start) for start, _end in blocks)}"
+            )
+        return list(min(starts, key=lambda one: one.following[0].start if one.following else math.inf).following)
 
     def starts(self, trees: list[Canon], source: bytes) -> list[Start]:
         """Every match of the start that has code after it.

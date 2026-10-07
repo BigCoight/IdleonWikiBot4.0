@@ -7,7 +7,7 @@ exactly as the bundle is, so ``P<5`` in a pattern meets ``5>P`` in the code:
   must hold the same code both times;
 - ``$_`` matches any one node and keeps nothing;
 - ``$$$`` matches any number of arguments, operands or statements, including
-  none;
+  none: ``x + $$$`` is ``x`` with any other terms, or ``x`` alone;
 - a bare name matches an identifier or a game attribute of that name.
 
 **Operands canonical order sorted are matched as a set**, so ``a + b`` meets
@@ -133,11 +133,23 @@ def _match(p: Canon, t: Canon, bound: Binding) -> Iterator[Binding]:
     if p.kind != t.kind or p.label != t.label:
         if t.kind == "seq" and p.kind != "seq" and t.children:
             yield from _match(p, t.children[-1], bound)
+        alone = lone_term(p)
+        if alone is not None:
+            yield from _match(alone, t, bound)
         return
     if _unordered(t):
         yield from _bag(list(p.children), list(t.children), bound)
     else:
         yield from _list(list(p.children), list(t.children), bound)
+
+
+def lone_term(p: Canon) -> Canon | None:
+    """The one term of a sum or product written ``term + $$$``: with no other
+    terms, the code is that term alone."""
+    if p.kind != "binary" or p.label not in {"+", "*"}:
+        return None
+    terms = [one for one in p.children if not (one.kind == "name" and one.label == REST)]
+    return terms[0] if len(terms) == 1 and len(p.children) > 1 else None
 
 
 def _hole(name: str, t: Canon, bound: Binding) -> Iterator[Binding]:

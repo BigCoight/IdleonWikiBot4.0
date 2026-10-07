@@ -23,87 +23,37 @@ neighbours at ``t % width`` and ``t - width``, and clamps to the last square,
 from __future__ import annotations
 
 import re
+from typing import Any
 
-from tree_sitter import Node
-
-from idleonwikibot.core.extract.code_literals import text_of
-from idleonwikibot.core.extract.facts import (
-    WHOLE_FILE,
-    Fact,
-    FactNotFound,
-    OneRow,
-    Record,
-)
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, OneRow, Record
+from idleonwikibot.facts.shapes.anchors import Literal, Name
+from idleonwikibot.facts.shapes.holes import Code, Int, Named, Number, Text
+from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.models.world7.research_grid_fills import ResearchGridFills
 
-RESEARCH = 'm._customBlock_ResearchStuff('
+#: The squares a grid has room for, as a hole's range.
+SQUARES = Int(0, 9999)
 
 
-def _plain(text: str) -> str:
-    return text.replace("a.engine.getGameAttribute(", "GA(").replace("c.asNumber", "")
-
-
-def _dollar_scales(code: str) -> dict[str, int]:
-    at = code.find('if("Grid_Bonus"==e)return 1==i?')
-    if at < 0:
-        raise FactNotFound("Grid_Bonus is not in the known shape")
-    body = code[at:at + 900]
-    found = re.findall(r'(\d+)==t\?(\d+)\*\(GA\("Research"\)\[0\]\[0\|t\]\)', body)
-    if not found:
-        raise FactNotFound("Grid_Bonus fills $ by no square's level")
-    return {square: int(scale) for square, scale in found}
-
-
-def _legend_talents(code: str) -> dict[str, list[int]]:
-    found = re.findall(r'D\.contains\(\[([^\]]*)\],""\+t\)\?Math\.floor\(' + re.escape(RESEARCH)
-                       + r'"Grid_Bonus",(\d+),1\)', code)
-    if not found:
-        raise FactNotFound("LegendTalent_MaxLV raises no talent by a grid square")
-    return {square: [int(one) for one in re.findall(r'"(\d+)"', listed)] for listed, square in found}
-
-
-def _arctis(code: str) -> Record:
-    square, companion, owned, other = _one(
-        r'(\d+)==this\._GenINFO\[1\]&&\(1==m\._customBlock_Companions\((\d+)\)\?this\._DT1=y\.replace\('
-        r'this\._DT1,"<","([^"]*)"\):this\._DT1=y\.replace\(this\._DT1,"<","([^"]*)"\)\)', code, "the < fill")
-    boost = _one(r'(\d+)\*Math\.min\(1,\(GA\("Research"\)\[0\]\[' + square + r'\]\)\*m\._customBlock_Companions\('
-                 + companion + r'\)\)', code, "Grid_Bonus_Allmulti's companion term")[0]
-    return {"square": int(square), "companion": int(companion), "owned": owned.replace("_", " "),
-            "other": other.replace("_", " "), "all_bonus": int(boost)}
-
-
-def _shape(code: str) -> Record:
-    at = code.find('if("Grid_CanWeSelect"==e)')
-    if at < 0:
-        raise FactNotFound("Grid_CanWeSelect is not in the code")
-    body = code[at:at + 1500]
-    widths = {int(one) for one in re.findall(r"t%(\d+)", body)}
-    lasts = {int(one) for one in re.findall(r"Math\.min\((\d+),Math\.round\(t", body)}
-    if len(widths) != 1 or len(lasts) != 1:
-        raise FactNotFound(f"Grid_CanWeSelect: widths {sorted(widths)}, last squares {sorted(lasts)}")
-    return {"width": widths.pop(), "size": lasts.pop() + 1}
-
-
-def _one(pattern: str, text: str, what: str) -> tuple[str, ...]:
-    found = set(re.findall(pattern, text))
-    if len(found) != 1:
-        raise FactNotFound(f"{what}: {len(found)} matches of the known shape")
-    one = found.pop()
-    return one if isinstance(one, tuple) else (one,)
-
-
-def read_research_grid_fills(root: Node, source: bytes) -> Record:
-    """``{"dollar_scales", "legend_talents", "arctis", "width", "size"}``.
-
-    Raises:
-        FactNotFound: If a rule is missing or not the shape above.
-    """
-    code = _plain(text_of(root, source))
+def _record(holes: dict[str, Any]) -> Record:
+    """``{"dollar_scales", "legend_talents", "arctis", "width", "size"}``."""
     return {
-        "dollar_scales": _dollar_scales(code),
-        "legend_talents": _legend_talents(code),
-        "arctis": _arctis(code),
-        **_shape(code),
+        "dollar_scales": {
+            str(square): int(scale) for square, scale in zip(holes["scaled"], holes["scale"], strict=True)
+        },
+        "legend_talents": {
+            str(square): [int(one) for one in re.findall(r'"(\d+)"', listed)]
+            for listed, square in zip(holes["talents"], holes["raising"], strict=True)
+        },
+        "arctis": {
+            "square": holes["square"],
+            "companion": holes["companion"],
+            "owned": holes["owned"].replace("_", " "),
+            "other": holes["other"].replace("_", " "),
+            "all_bonus": holes["all_bonus"],
+        },
+        "width": holes["width"],
+        "size": holes["last"] + 1,
     }
 
 
@@ -111,7 +61,37 @@ RESEARCH_GRID_FILLS = Fact(
     name="research_grid_fills",
     at=WHOLE_FILE,
     about="what Research's grid squares are filled with",
-    read=read_research_grid_fills,
+    read=Pieces(
+        # The grid's screen and ResearchStuff read the squares' list; the
+        # Legend Talents' Max LV is its own rule.
+        anchor=(Name("ResGridSquares"), Literal("LegendTalent_MaxLV")),
+        pieces=(
+            Each("$at == $scaled ? Research[0][$at] * $scale : $_"),
+            Each('$_.contains($talents, "" + $_) ? floor(ResearchStuff("Grid_Bonus", $raising, 1) + $_) : $_'),
+            Same(
+                "this._GenINFO[1] == $square && (Companions($companion) == 1"
+                ' ? $_ = $_.replace($_, "<", $owned) : $_ = $_.replace($_, "<", $other))'
+            ),
+            Same("min(1, Companions($companion) * Research[0][$square]) * $all_bonus"),
+            Same("$cell % $width != 0 && Research[0][max(0, min($last, round($cell - 1)))] >= 1 && $_"),
+        ),
+        holes={
+            "at": Named(),
+            "scaled": SQUARES,
+            "scale": Number(1, 1e6),
+            "talents": Code(),
+            "raising": SQUARES,
+            "square": SQUARES,
+            "companion": Int(0, 9999),
+            "owned": Text(),
+            "other": Text(),
+            "all_bonus": Int(1, 1000),
+            "cell": Named(),
+            "width": Int(2, 1000),
+            "last": SQUARES,
+        },
+        record=_record,
+    ),
     gives=ResearchGridFills,
     publish=OneRow("grid", category="Worlds/7"),
 )

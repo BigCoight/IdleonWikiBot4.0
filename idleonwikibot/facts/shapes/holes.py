@@ -216,3 +216,31 @@ class Opening:
 
     def describe(self) -> str:
         return "a text, and whether more is joined on"
+
+
+@dataclass(frozen=True, slots=True)
+class Cases:
+    """The whole numbers one term is tested against: ``G == 4 || G == 18 || G == 26``
+    reads ``[4, 18, 26]``, in the code's order (``||`` keeps it); a single
+    ``G == 4`` reads ``[4]``."""
+
+    def read(self, node: Canon) -> list[int]:
+        tests = node.children if node.kind == "binary" and node.label == "||" else (node,)
+        terms: set[bytes] = set()
+        numbers: list[int] = []
+        for test in tests:
+            sides = test.children if test.kind == "binary" and test.label in {"==", "==="} else ()
+            whole = [
+                one for one in sides
+                if one.kind == "num" and isinstance(one.value, float) and one.value.is_integer()
+            ]
+            if len(sides) != 2 or len(whole) != 1:
+                raise HoleRefused(f"`{text(test)[:60]}` is not a test against a whole number")
+            terms.update(one.digest for one in sides if one is not whole[0])
+            numbers.append(int(whole[0].value or 0))
+        if len(terms) != 1:
+            raise HoleRefused(f"`{text(node)[:60]}` tests more than one term")
+        return numbers
+
+    def describe(self) -> str:
+        return "the numbers one term is tested against"

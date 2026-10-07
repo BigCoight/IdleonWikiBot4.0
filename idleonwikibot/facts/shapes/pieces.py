@@ -34,6 +34,7 @@ from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType, Raw
 from idleonwikibot.facts.shapes.pattern import (
     Binding,
     holes_in,
+    lone_term,
     matches,
     nearest,
     pattern,
@@ -53,7 +54,8 @@ class Found:
 
 @dataclass(frozen=True, slots=True)
 class Each:
-    """A piece matched one or more times: each hole is the list of its values."""
+    """A piece matched ``least`` times or more: each hole is the list of its
+    values. ``least=0`` is a form the code may or may not write."""
 
     pattern: str
     least: int = 1
@@ -177,7 +179,9 @@ def read_piece(
     found.sort(key=lambda one: one.node.start)
     if isinstance(piece, Each) and len(found) >= piece.least:
         listed = holes_in(p)
-        return Found(found[0].node, {name: [one.values[name] for one in found] for name in listed})
+        # A piece that may match nowhere is found, as no values, at its scope.
+        where = found[0].node if found else trees[0]
+        return Found(where, {name: [one.values[name] for one in found] for name in listed})
     if isinstance(piece, Same) and found and len({repr(one.values) for one in found}) == 1:
         return found[0]
     if len(found) == 1:
@@ -207,9 +211,19 @@ def candidates(
     """Every match of ``p`` whose holes read, and why each other match did not."""
     found: dict[tuple[int, int, tuple[tuple[str, bytes], ...]], Found] = {}
     refused: list[str] = []
+    lone = lone_term(p)
     for tree in trees:
+        # `x + $$$` matches a sum holding x, or x alone; x inside that sum is
+        # the sum's match, not a second one.
+        operands = (
+            {id(child) for one in tree.walk() if one.kind == p.kind and one.label == p.label for child in one.children}
+            if lone is not None else set()
+        )
         for node in tree.walk():
-            if node.kind != p.kind and not (node.kind in RUNS and p.kind in RUNS):
+            if id(node) in operands:
+                continue
+            alone = lone is not None and not (node.kind == p.kind and node.label == p.label)
+            if node.kind != p.kind and not (node.kind in RUNS and p.kind in RUNS) and not alone:
                 continue
             for binding in matches(p, node):
                 try:

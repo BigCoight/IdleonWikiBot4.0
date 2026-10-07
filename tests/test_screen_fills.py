@@ -359,3 +359,27 @@ def test_build_122_jewels_a_tesseract_upgrade_unlocks_name_it(extracted: Callabl
     assert jewels["North Winds Jewel"]["unlockedBy"] == "Jewel of the North Winds"
     assert jewels["Deadly Wrath Jewel"]["unlockedBy"] == "Jewel of Deadly Wrath"
     assert "unlockedBy" not in jewels["Pure Opal Rhombol"]
+
+
+#: Orion's screen as 1.03c writes it, cut to the upgrade's three fills.
+ORION = (
+    'this._DT1=""+h.string(a.engine.getGameAttribute("CustomLists").h.Owlz[i][5]),'
+    'this._DT1=C.replace(this._DT1,"{",""+k._customBlock_NotateNumber(Math.pow(Math.round(3+2*'
+    'm._customBlock_Summoning("OwlMegafeather",6,0)),c.asNumber(a.engine.getGameAttribute("OptionsListAccount")[258])'
+    '+1),"Big")),this._DT1=C.replace(this._DT1,"}",""+k._customBlock_NotateNumber(c.asNumber("1 0 5 10 0 5 1 20 0"'
+    '.split(" ")[i])*c.asNumber(a.engine.getGameAttribute("OptionsListAccount")[254+i]),"Big")),'
+    'this._DT1=C.replace(this._DT1,"@",""+Math.floor(1e4*(1-1/(1+10*c.asNumber(a.engine.getGameAttribute('
+    '"OptionsListAccount")[254+i])/100)))/100)'
+)
+
+
+def test_orions_fills_read_whatever_the_upgrade_index_is_named() -> None:
+    from idleonwikibot.facts.world7.orion_fills import ORION_FILLS
+
+    # 1.04 to 1.20b name the index `s` and the receiver `B`; a reader of the
+    # text refused those 35 builds.
+    renamed = ORION.replace("[i]", "[s]").replace("+i]", "+s]").replace("C.replace", "B.replace")
+    expected = {"per_level": [1.0, 0.0, 5.0, 10.0, 0.0, 5.0, 1.0, 20.0, 0.0],
+                "discount_per_level": 10.0, "restart_base": 3.0}  # fmt: skip
+    assert read(ORION_FILLS, ORION) == expected
+    assert read(ORION_FILLS, renamed) == expected
