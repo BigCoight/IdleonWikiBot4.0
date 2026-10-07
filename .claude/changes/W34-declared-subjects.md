@@ -25,10 +25,14 @@ renderer: false
   the data page lacks draws a red error naming it. `Module:GameTable/doc` is
   the reference; `Help:Bot Data/Modules` holds worked examples.
 - Every page a builder wrote is now a subject class: its lists of records are
-  data-only tables, its other keys the values of a `values` table. The old keys
-  stay beside the tables until the subject's module reads the tables, and for
-  good where another module reads them. Glyphs and Bonuses keep their keys
-  only, byte for byte.
+  data-only tables, its other keys the values of a `values` table. A
+  hand-written module's own functions read their data the same way (Anvil,
+  CoralReef, Forging, Guilds, Laboratory, Trapping, WeeklyBattles,
+  WindWalker). A data page keeps an old key only where another module reads
+  it by name: Alchemy's `cauldrons` (Module:ItemUsedIn), Breeding's
+  `territories` (Module:Alchemy), SaltLick's `upgrades` (Module:ItemUsedIn)
+  and Worship's `totems` (Module:Worlds). Glyphs, Bonuses and Stamps have no
+  tables and keep their keys, byte for byte.
 - A data-only table's rows and values are published as the subject wrote them:
   an identifier keeps its underscores, and a whole float is written as an
   integer.

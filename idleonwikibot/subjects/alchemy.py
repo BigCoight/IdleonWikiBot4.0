@@ -301,5 +301,6 @@ class Alchemy(Subject):
         return {name: found[name] for name in ("cauldrons", "charge", "gift")}
 
     def module_keys(self) -> dict[str, Any]:
-        """The cauldrons, which Module:ItemUsedIn reads by that key."""
-        return {"cauldrons": self._found()["cauldrons"]}
+        """The cauldrons and the vial levels, which Module:ItemUsedIn reads by those keys."""
+        found = self._found()
+        return {"cauldrons": found["cauldrons"], "vialLevels": found["vialLevels"]}
