@@ -60,3 +60,31 @@ shapes and the capture view. Unnumbered: other workers are live.
   rules out renaming the exported field.
 - **The canonical tree is built only around an anchor**, found by one
   tree-sitter query; never by a Python walk of the whole bundle (10.7 M nodes).
+
+## Screen fills as one shape
+
+The maintainer's answers of 2026-10-07, taken in the question round of the
+screen-fills shape. Unnumbered: other workers are live.
+
+- **`Fills` declares the eight facts that map a place to a mark's expression**
+  (`compass_fills`, `fountain_fills`, `jelly_upgrade_fills`,
+  `legend_talent_fills`, `minehead_upgrade_fills`, `sushi_upgrade_fills`,
+  `coral_fills`, `alchemy_bubble_fills`); **`Pieces` declares the four that read
+  constants out of formulas** (`orion_fills`, `bubba_fills`, `armory_fills`,
+  `research_grid_fills`). No regular expression is left in the twelve.
+  **Why:** the four have no row-to-mark map, so a fills shape does not fit
+  them; and every one of their 41 refusals after a first read is a minifier
+  rename the canonical tree already takes out (`[i]` to `[s]` in Orion's
+  `}` fill from 1.04; `y.replace` to `z.replace` in 1.20c and 1.20d). A regex
+  with wildcards fixes those renames and no other kind.
+- **Every `Fills` fact writes the row's own number where an arm's value holds
+  the subject**, as `sushi_upgrade_fills` and `jelly_upgrade_fills` did. **Why:**
+  one rule, and the expression becomes one a repository can run. Measured cost:
+  one value, `minehead_upgrade_fills` row 28, on its 35 reading builds; the
+  repository's row 28 is unchanged.
+- **The guide's `/capture` example is a Pieces capture**; a screen's `$` chain is
+  declared by hand with `Fills`. Adding `Fills` to `/capture` is a residue
+  brief, not this task.
+- **Following `/label` and `/capture` to their saves for the guide writes
+  files that are then removed by name**, never committed: a docs task brings no
+  new repository or fact into `main`.
