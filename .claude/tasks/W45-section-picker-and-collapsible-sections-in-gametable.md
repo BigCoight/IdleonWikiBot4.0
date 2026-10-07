@@ -26,13 +26,18 @@ have the TOC", and then:
 
 Answers (2026-10-07):
 
-- **Justice waits for the shared version**: it is published on the
-  `Module:GameTable` function, not on its own stylesheet.
+- **Justice went live first** (the maintainer, 2026-10-07: "You can go live
+  with this with one more change - I want the empty reject box to say Nothing
+  ... and then let the task migrate it"): this task moves it onto the shared
+  function.
 - **Scope**: the module function, an editor template, and a rollout survey.
 
 ## What there is, measured 2026-10-07
 
-- **The Justice draft, agreed in the sandbox**:
+- **The Justice tab, live 2026-10-07**: `Module:Caverns` 103625 (`p.justiceCases`),
+  its own stylesheet `Template:Caverns/styles.css` 103624, and the tab text on
+  `The Caverns/Glowshroom Tunnels` 103626. A verdict with no effect says
+  Nothing (37 Reject boxes). Built from the draft agreed in the sandbox:
   `User:BigCoight/sandbox/Justice Cases` (with `/Changes`, the tab text red and
   green), drawn by `Module:Caverns/sandbox` and styled by
   `Template:Caverns/sandbox`. The files are in
@@ -72,8 +77,10 @@ Answers (2026-10-07):
 2. **An editor template** wrapping any hand-written section in the same block
    (head with picture, name, count line, ▾/▸; content inside), named in
    capwords.
-3. **Justice on it**: `Module:Caverns`'s `p.justiceCases` drawn through the
-   function, its own stylesheet dropped; the gain and loss colours and the case
+3. **Justice moved onto it**: `Module:Caverns`'s `p.justiceCases` drawn
+   through the function, the same on the page; `Template:Caverns/styles.css`
+   emptied of what GameTable now holds, and listed for the maintainer to
+   delete if nothing is left; the gain and loss colours and the case
    box are general enough to be GameTable's too, if the survey finds other
    users.
 4. **The rollout survey, a stop**: every long grouped list on the wiki (a table
@@ -86,8 +93,8 @@ Answers (2026-10-07):
    drafted on the Justice tab and two other real lists in the sandbox at
    375 px and desktop; the rollout list.
 2. **Publish, with a go per change**: `Module:GameTable` and its styles, the
-   template, the gadget, then `Module:Caverns` and the Justice tab text (the
-   `/Changes` page), then the rollout pages in batches.
+   template, the gadget, then `Module:Caverns` on the function, then the
+   rollout pages in batches.
 
 ## Coordination
 
@@ -98,7 +105,7 @@ blocker).
 
 ## Acceptance
 
-- The Justice tab draws as agreed in the sandbox, through the GameTable
+- The Justice tab draws as it does live today, through the GameTable
   function, with no error at 375 px or desktop.
 - A link to a section inside a collapsed block opens it.
 - The template and the function are on `Module:GameTable/doc` and

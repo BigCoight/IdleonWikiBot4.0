@@ -16,6 +16,8 @@
 --               the resource each layer takes, in two column pairs.
 
 local T = require('Module:GameTable')
+-- The Justice cases' styles (picker, colours, a narrow screen's icons).
+local STYLES = 'Template:Caverns/styles.css'
 local PerLevel = require('Module:PerLevel')
 local data = mw.loadJsonData('Module:Caverns/data.json')
 local Numbers = require('Module:NumberFormater')
@@ -908,26 +910,111 @@ local JUSTICE = {
     h = { file = 'Justice_Popularity', name = 'Popularity' },
     m = { file = 'Justice_MentalHealth', name = 'Mental Health' },
     d = { file = 'Justice Dismissal', name = 'Dismissals' },
-    r = { file = 'Monument_Chest', name = 'Chest', size = 32 },
+    r = { file = 'Monument_Chest', name = 'Chest', size = 24 },
 }
 
--- One verdict's effects: the amount, x where it grows with the case number,
--- the currency's picture and name, one per line.
-local function verdict(effects)
+-- The page's case box (Module:GameTable's page input), which every amount that
+-- grows with the case reads.
+local CASE = 'justicecase'
+
+-- How the game counts an amount at a case (JusticeAccept and JusticeReject):
+-- one marked to grow is times ceil(case / 5), and The Harbinger's Court Coins
+-- on approving are also times 1 + 0.25 * floor((case - 1) / 13). Returns the
+-- gadget's formula for the size of the amount, or nil for a fixed one.
+local function grows(effect, harbinger)
+    local size = math.abs(effect.amount)
+    local formula = effect.scaled and (written(size) .. '*ceil(' .. CASE .. '/5)') or nil
+    if harbinger then
+        formula = 'round(' .. (formula or written(size)) .. '*(1+0.25*floor((' .. CASE .. '-1)/13)))'
+    end
+    return formula
+end
+
+-- An amount's size as the page writes it: the figure at cases 1 to 5, and a
+-- field the case box recomputes where it grows.
+local function sized(size, formula)
+    if formula == nil then return written(size) end
+    return '<span class="gtc-field" data-calculator-type="plain" data-calculator-formula="' .. formula .. '">'
+        .. written(size) .. '</span>'
+end
+
+local GROWS = '{{Tooltip|Grows with the case: times ceil(case ÷ 5). Type a case number above to see it.|×}}'
+local HARBINGER = '{{Tooltip|Grows with the case: times ceil(case ÷ 5) × (1 + 0.25 × floor((case − 1) ÷ 13)). '
+    .. 'Type a case number above to see it.|×}}'
+
+-- A currency's picture, its name beside it on a wide screen and in its hover.
+local function justiceCurrency(code)
+    local one = JUSTICE[code] or { name = code }
+    if not one.file then return one.name end
+    return '[[File:' .. one.file .. '.png|link=|' .. (one.size or 17) .. 'px|' .. one.name .. ']]'
+        .. '<span class="cj-word">&nbsp;' .. one.name .. '</span>'
+end
+
+-- One verdict's effects, one a line: the amount signed and coloured (a gain
+-- green, a loss red), × where it grows with the case, then the currency. A
+-- verdict with no effect says Nothing.
+local function verdict(effects, harbinger)
     local lines = {}
     for _, one in ipairs(effects) do
-        local currency = JUSTICE[one.currency] or { name = one.currency }
-        local amount_text = (one.amount > 0 and '+' or '') .. written(one.amount) .. (one.scaled and 'x' or '')
-        local shown = currency.file
-            and ('[[File:' .. currency.file .. '.png|link=' .. (currency.size and ('|' .. currency.size .. 'px') or '') .. ']] ')
-            or ''
-        lines[#lines + 1] = amount_text .. ' ' .. shown .. currency.name
+        local paid = harbinger and one.currency == 'c'
+        local formula = grows(one, paid)
+        lines[#lines + 1] = '<span class="' .. (one.amount < 0 and 'cj-loss' or 'cj-gain') .. '">'
+            .. (one.amount < 0 and '−' or '+') .. sized(math.abs(one.amount), formula)
+            .. (formula and (paid and HARBINGER or GROWS) or '') .. '</span> ' .. justiceCurrency(one.currency)
     end
+    -- `#` counts nothing in mw.loadJsonData's tables, so an empty verdict is
+    -- told by the lines drawn.
+    if #lines == 0 then return '<span class="cj-none">Nothing</span>' end
     return table.concat(lines, '<br>')
 end
 
--- Every case the Justice monument can bring, grouped by who brings it. `{`
--- and `}` in what they say are amounts the game fills when the case is heard.
+-- What approving needs held first, from the case's check (the game greys out
+-- Approve without it): as much of the currency as approving costs, or a
+-- Dismissal left.
+local CHECKS = { coincheck = 'c', popcheck = 'h', chestcheck = 'r' }
+
+local function needs(case, harbinger)
+    if case.approveCheck == 'dismisscheck' then
+        return '<div class="cj-needs">Needs a ' .. justiceCurrency('d') .. ' left</div>'
+    end
+    local code = CHECKS[case.approveCheck]
+    if not code then return '' end
+    for _, one in ipairs(case.approve) do
+        if one.currency == code then
+            return '<div class="cj-needs">Needs ' .. sized(math.abs(one.amount), grows(one, harbinger and code == 'c'))
+                .. ' ' .. justiceCurrency(code) .. '</div>'
+        end
+    end
+    return ''
+end
+
+-- The amount the game writes for `{` (Court Coins) or `}` (Popularity) in what
+-- an NPC says: the larger of approving's and rejecting's.
+local function spoken(case, code, harbinger)
+    local best, formulas = 0, {}
+    for side, effects in pairs({ approve = case.approve, reject = case.reject }) do
+        for _, one in ipairs(effects) do
+            if one.currency == code then
+                best = math.max(best, math.abs(one.amount))
+                formulas[#formulas + 1] = grows(one, harbinger and side == 'approve' and code == 'c')
+                    or written(math.abs(one.amount))
+            end
+        end
+    end
+    if #formulas == 0 then return 'X' end
+    local formula = #formulas == 1 and formulas[1] or ('max(' .. table.concat(formulas, ',') .. ')')
+    if not formula:find(CASE, 1, true) then return '<b>' .. written(best) .. '</b>' end
+    return '<b>' .. sized(best, formula) .. '</b>'
+end
+
+local function said(case, harbinger)
+    local text = case.text:gsub('{', function () return spoken(case, 'c', harbinger) end)
+    return (text:gsub('}', function () return spoken(case, 'h', harbinger) end))
+end
+
+-- Every case the Justice monument can bring, by who brings it, in the game's
+-- order: a case box, a picture of each NPC that opens their cases, and each
+-- NPC's cases in a table of their own, collapsible.
 function p.justiceCases(frame)
     local groups, order = {}, {}
     for _, case in ipairs(data.justiceCases) do
@@ -939,28 +1026,48 @@ function p.justiceCases(frame)
         table.insert(groups[key], case)
     end
     table.sort(order)
-    local rows, case_keys, npc_keys = {}, {}, {}
+    local picks, blocks, case_keys, npc_keys = {}, {}, {}, {}
     for _, npc in ipairs(order) do
         local cases = groups[npc]
         npc_keys[tostring(npc)] = true
         local name = given(note_for('justicenpc', npc), 'display') or cases[1].npc or ('NPC ' .. npc)
-        -- Each NPC's cases under a heading: the NPC's picture and name.
-        rows[#rows + 1] = { raw = '!colspan="4"|' .. picture('Justice npc' .. npc) .. ' ' .. name }
+        local anchor = 'Justice_NPC_' .. npc
+        local count = #cases .. (#cases == 1 and ' case' or ' cases')
+        picks[#picks + 1] = '<div class="cj-pick"><div class="cj-pick-icon">[[File:Justice npc' .. npc .. '.png|x48px|link=#'
+            .. anchor .. '|' .. name .. ']]</div><div class="cj-pick-text">[[#' .. anchor .. '|' .. name .. ']]<small>'
+            .. count .. '</small></div></div>'
+        local harbinger = cases[1].npc == 'The Harbinger'
+        local rows = {}
         for _, case in ipairs(cases) do
             case_keys[tostring(case.case)] = true
             local note = note_for('justice', case.case)
+            -- An editors' note sits under what the NPC says, so a phone keeps
+            -- three columns; what approving needs is the game's, under any
+            -- editors' wording of the cell.
+            local remark = given(note, 'note')
             rows[#rows + 1] = { key = case.case, cells = {
-                text = given(note, 'text') or (case.text:gsub('[{}]', 'X')),
-                approve = given(note, 'approve') or verdict(case.approve),
-                reject = given(note, 'reject') or verdict(case.reject),
-                note = given(note, 'note') or '' } }
+                text = (given(note, 'text') or said(case, harbinger))
+                    .. (remark and ('<div class="cj-note">' .. remark .. '</div>') or ''),
+                approve = (given(note, 'approve') or verdict(case.approve, harbinger)) .. needs(case, harbinger),
+                reject = given(note, 'reject') or verdict(case.reject, false) } }
         end
+        local columns = { { id = 'text', head = 'Case', role = 'long' },
+            { id = 'approve', head = '[[File:justice_Act0.png|link=|90px|Approve]]' },
+            { id = 'reject', head = '[[File:justice_Act1.png|link=|90px|Reject]]' } }
+        -- The whole head is the block's toggle (mw-collapsible-toggle), marked
+        -- open or closed by the styles.
+        blocks[#blocks + 1] = '<div class="cj-npc mw-collapsible" id="' .. anchor .. '">'
+            .. '<div class="cj-npc-head mw-collapsible-toggle">[[File:Justice npc' .. npc .. '.png|x32px|link=]] <span>'
+            .. name .. '</span><small>' .. count .. '</small></div><div class="mw-collapsible-content">\n'
+            .. T.draw(frame, { name = 'justiceCases', title = false, form = 'table', caption = false,
+                class = 'wikitable cj-cases', rows = rows, columns = columns })
+            .. '\n</div></div>'
     end
-    local out = { T.draw(frame, { name = 'justiceCases', title = false,
-        class = classOf(frame, 'wikitable wikitable-sortable mw-collapsible'), caption = frame.args.caption,
-        rows = rows, columns = { { id = 'text', head = 'Possible Text' },
-            { id = 'approve', head = '[[File:justice_Act0.png|link=]]' },
-            { id = 'reject', head = '[[File:justice_Act1.png|link=]]' }, { id = 'note', head = 'Notes' } } }) }
+    local out = { frame:extensionTag('templatestyles', '', { src = STYLES }),
+        frame.args.caption and ("'''" .. frame.args.caption .. "'''") or nil }
+    out[#out + 1] = T.pageInput({ name = CASE, label = 'Case #', min = 1 })
+    out[#out + 1] = '<div class="cj-picker">' .. table.concat(picks) .. '</div>'
+    out[#out + 1] = table.concat(blocks, '\n')
     notes_problems(out, { justice = case_keys, justicenpc = npc_keys })
     return frame:preprocess(table.concat(out, '\n'))
 end

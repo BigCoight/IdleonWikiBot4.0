@@ -1,0 +1,134 @@
+/* The Justice monument's cases (Module:Caverns, p.justiceCases). */
+.cj-picker {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+	gap: 6px;
+	margin: 0.5em 0 1.25em;
+}
+.cj-pick {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 6px 10px;
+	border: 1px solid var(--accent-1);
+	border-radius: 6px;
+	background-color: var(--base-2);
+}
+.cj-pick-icon {
+	flex: none;
+	width: 40px;
+	text-align: center;
+}
+.cj-pick-text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	line-height: 1.25;
+}
+.cj-pick-text a {
+	font-weight: bold;
+}
+.cj-pick-text small,
+.cj-npc-head small {
+	font-weight: normal;
+	opacity: 0.8;
+}
+.cj-npc {
+	margin: 14px 0;
+	border: 1px solid var(--accent-1);
+	border-radius: 6px;
+	background-color: var(--base-2);
+	overflow: hidden;
+	scroll-margin-top: 4em;
+}
+.cj-npc:target {
+	outline: 2px solid var(--accent-1);
+}
+/* The head is the block's toggle; MediaWiki floats a toggle to the right, so
+   it is set back to a full-width bar above the table. */
+.cj-npc-head.mw-collapsible-toggle {
+	display: flex;
+	float: none;
+	justify-content: flex-start;
+	align-items: center;
+	gap: 10px;
+	width: auto;
+	padding: 6px 12px;
+	font-weight: bold;
+	cursor: pointer;
+}
+.cj-npc > .mw-collapsible-content {
+	clear: both;
+}
+.cj-npc-head::after {
+	content: "\25BE";
+	margin-left: auto;
+	font-size: 1.2em;
+}
+.cj-npc.mw-collapsed .cj-npc-head::after {
+	content: "\25B8";
+}
+.cj-npc .gt-scroll {
+	margin: 0;
+}
+.cj-npc .cj-cases {
+	width: 100%;
+	margin: 0;
+	border-width: 1px 0 0 0;
+}
+.cj-cases th:first-child {
+	width: 50%;
+}
+.cj-cases td {
+	vertical-align: top;
+}
+.cj-gain {
+	color: #3c9a4e;
+	font-weight: bold;
+}
+.cj-loss {
+	color: #d9534f;
+	font-weight: bold;
+}
+.cj-none {
+	opacity: 0.7;
+}
+.cj-note {
+	margin-top: 4px;
+	font-size: 0.85em;
+	font-style: italic;
+}
+.cj-needs {
+	margin-top: 2px;
+	font-size: 0.85em;
+	opacity: 0.85;
+}
+/* A narrow screen: each case is what the NPC says across the block, with
+   Approve and Reject side by side under it. */
+@media screen and (max-width: 850px) {
+	.cj-picker {
+		grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	}
+	.cj-word {
+		display: none;
+	}
+	.cj-npc .gt-scroll {
+		overflow: visible;
+	}
+	.cj-npc .cj-cases,
+	.cj-npc .cj-cases tbody {
+		display: block;
+		width: 100%;
+	}
+	.cj-npc .cj-cases tr {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+	}
+	.cj-npc .cj-cases th:first-child {
+		display: none;
+	}
+	.cj-npc .cj-cases td:first-child {
+		grid-column: 1 / -1;
+		border-bottom: 0;
+	}
+}
