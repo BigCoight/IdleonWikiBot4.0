@@ -101,11 +101,6 @@ class StarSigns(Subject):
     def constellation_rows(self) -> list[dict[str, Any]]:
         return list(_payload(self.source)["constellations"])
 
-    def module_keys(self) -> dict[str, Any]:
-        """The keys the module drew from before it read the tables, kept until
-        the module reading the tables is live."""
-        return _payload(self.source)
-
 
 def _placed(row: int | None, x: int, y: int) -> dict[str, int]:
     """A sign's interface row and its icon's top-left on its chart's picture."""

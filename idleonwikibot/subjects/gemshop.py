@@ -203,8 +203,3 @@ class Gemshop(Subject):
 
     def _purchasables_rows(self) -> list[dict[str, Any]]:
         return list(self._found()["purchasables"])
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys the module drew from before it read the tables, kept until
-        the module reading the tables is live."""
-        return dict(self._found())

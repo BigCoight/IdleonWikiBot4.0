@@ -6,8 +6,20 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Alchemy/doc",
+  "revid": 103684,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Anvil/doc",
   "revid": 103470,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Arcade/doc",
+  "revid": 103654,
   "summary": "What this module is, and where its help is",
   "how": "created by the bot"
  },
@@ -38,6 +50,12 @@
  {
   "title": "Module:BonusBallot/doc",
   "revid": 103353,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Bosses/doc",
+  "revid": 103687,
   "summary": "What this module is, and where its help is",
   "how": "created by the bot"
  },
@@ -74,6 +92,12 @@
  {
   "title": "Module:CardPack/doc",
   "revid": 103467,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Caverns/doc",
+  "revid": 103681,
   "summary": "What this module is, and where its help is",
   "how": "created by the bot"
  },
@@ -164,6 +188,12 @@
  {
   "title": "Module:EventShop/doc",
   "revid": 103377,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Farming/doc",
+  "revid": 103666,
   "summary": "What this module is, and where its help is",
   "how": "created by the bot"
  },
@@ -324,6 +354,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:RoyalArmory/doc",
+  "revid": 103657,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:RoyalGuardian/doc",
   "revid": 103440,
   "summary": "What this module is, and where its help is",
@@ -348,10 +384,46 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:SkillMastery/doc",
+  "revid": 103660,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Skilling/doc",
+  "revid": 103651,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Skilling/sandbox",
   "revid": 100286,
   "summary": "W26: review sheet sandbox",
   "how": "named in .claude/scratch/W26/update_sandbox.py"
+ },
+ {
+  "title": "Module:Sneaking/doc",
+  "revid": 103669,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Spelunking/doc",
+  "revid": 103678,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:StarSigns/doc",
+  "revid": 103693,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:SushiStation/doc",
+  "revid": 103663,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
  },
  {
   "title": "Module:Tasks/doc",
@@ -368,6 +440,12 @@
  {
   "title": "Module:TheRift/doc",
   "revid": 103419,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Tome/doc",
+  "revid": 103690,
   "summary": "What this module is, and where its help is",
   "how": "created by the bot"
  },
@@ -398,6 +476,12 @@
  {
   "title": "Module:WindWalker/doc",
   "revid": 103491,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Worlds/doc",
+  "revid": 103675,
   "summary": "What this module is, and where its help is",
   "how": "created by the bot"
  },
