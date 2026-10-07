@@ -35,6 +35,12 @@ where no shape fits. `docs/adding-a-data-type.md` ("Shapes") describes both.
 > guess) with a tag of additive/multiplicative or whatever it is, there may be
 > more
 
+Added the same day:
+
+> Can we add to to the bonus task ... to tag each bonus as either liner or
+> diminishing. Actually, that can be derived from what lava function is being
+> used right?
+
 Answers to the scoping round (2026-10-07):
 
 - **The tag is per bonus per stat**: one tag for each pair of a bonus and a
@@ -86,7 +92,22 @@ Answers to the scoping round (2026-10-07):
 3. **Buff types on subject cards** read from the same tags where a card's
    bonus feeds a traced stat (the Caverns monuments first). A note stating a
    buff type that the code holds is deleted once the card draws it from data.
-4. **The display**, after its stop: compact on a phone and on desktop. To weigh
+4. **A growth tag per bonus**: how it grows with its level, mapped from the
+   kind of the game's scaling function its curve is read from
+   (`LevelCurve.kind`, `models/common/level_curve.py`), not fitted from
+   values. A first mapping to check at the survey stop:
+   - **Flat**: `constant`.
+   - **Linear**: `add` and `reduce`.
+   - **Stepped**: `intervalAdd` and `ceil`.
+   - **Diminishing**, approaching a cap: `decay`, `decayMulti`, `cheaper`,
+     `charm` and `addDecay`.
+   - **Accelerating**: `addRising`, `double` and `power`.
+
+   A curve fitted from values rather than read from the function
+   (`fitted_curve`) is listed, not tagged. A bonus with no level has no growth
+   tag. On cards, this tag replaces hand-written scale columns such as the
+   Caverns monuments' old Scale Type.
+5. **The display**, after its stop: compact on a phone and on desktop. To weigh
    at the stop, on real rows: a small `+` / `×` chip with a tooltip naming the
    group; a bonus list grouped by how its rows stack; one line above a list
    giving the stat's shape (`(base + Σ added) × (1 + group) × …`).
@@ -111,12 +132,14 @@ Answers to the scoping round (2026-10-07):
   W43 leaves them.
 - **W34**: subjects and modules are converted to its final form; a module this
   task changes is agreed with W34 first, and `Module:GameTable` is W34's.
-- Messages copy the wiki agent.
+- Messages to the wiki agent only when it must act (ready to merge, a clash, a blocker).
 
 ## Acceptance
 
 - Every bonus–stat pair has a tag, or is listed as unclassified with its code
   line.
+- Every levelled bonus has a growth tag from its scaling function's kind, or is
+  listed (a fitted curve, or a kind not yet mapped).
 - The Caverns monument cards draw Bonuses Multi as added with Cosmo's bonus
   and the Opal chance as its own factor, from data, with their notes gone.
 - Every bonus list and buff-type card shows the tag, without errors at 375 px

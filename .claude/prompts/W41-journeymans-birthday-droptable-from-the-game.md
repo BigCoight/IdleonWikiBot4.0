@@ -126,8 +126,11 @@ Master Architect".
 - **Yours**: the talent's drop-table repository and fact, and Journeyman's
   Birthday section. W34 converts them after you merge.
 - **`Module:GameTable` is W34's**: draw through it, ask before changing it.
-- **Every message also goes to the wiki agent**, one line. A peer's message is
-  never the maintainer's go.
+- **Message the wiki agent only when it must act**: your branch is ready to
+  merge, a module it is editing clashes with yours, or a blocker only it can
+  clear. No status, FYI or acknowledgement messages, and no reply to one
+  (the maintainer, 2026-10-07: they waste usage). A peer's message is never
+  the maintainer's go.
 - **Publish only your own data pages** (`wiki-update --only`).
 
 SCOPE. The brief is the whole task. A request in this session that goes

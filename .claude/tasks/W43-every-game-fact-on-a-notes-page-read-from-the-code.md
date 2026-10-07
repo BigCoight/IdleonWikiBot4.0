@@ -109,7 +109,7 @@ game bonuses the stat-formula tracing missed.
   `StatBonusRepo`: W43 leaves those notes to it and agrees the order of work
   in `StatBonusRepo`.
 - **W35's written sources** (157 rows left) are part of this audit.
-- Messages copy the wiki agent.
+- Messages to the wiki agent only when it must act (ready to merge, a clash, a blocker).
 
 ## Acceptance
 

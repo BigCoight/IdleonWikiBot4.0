@@ -47,7 +47,11 @@
  *    x2 L / (900 + L), and every kind counts from the level plus data-offset; a fill counting something
  *    other than the level computes from its row's box where the row's data-gt-counter
  *    names the same thing (a card's tier); a fill with data-form="down" computes
- *    rounded down (a value the game floors).
+ *    rounded down (a value the game floors);
+ *  - a link to a place inside a collapsed block (mw-collapsible mw-collapsed) opens that
+ *    block, and every collapsed block around it, before the page goes there: a picker of
+ *    collapsed sections (the Justice monument's NPCs). An address arriving with such a
+ *    place does the same.
  * Built by IdleonWikiBot from mediawiki.org's script and these additions; a change
  * goes into that build, not here.
  */
@@ -2500,6 +2504,45 @@
 	}
 
 	CalculatorWidgets.prototype.evaluate = evaluate;
+
+	// idleon.wiki: a link to a place inside a collapsed block opens the block (and every
+	// collapsed block around it), so the place is on screen when the page goes there.
+	var openPlace = function ( hash ) {
+		if ( !hash || hash.length < 2 ) {
+			return;
+		}
+		var place;
+		try {
+			place = document.getElementById( decodeURIComponent( hash.slice( 1 ) ) );
+		} catch ( e ) {
+			return;
+		}
+		if ( !place ) {
+			return;
+		}
+		var $closed = $( place ).parents( '.mw-collapsible.mw-collapsed' ).addBack( '.mw-collapsible.mw-collapsed' );
+		if ( !$closed.length ) {
+			return;
+		}
+		mw.loader.using( 'jquery.makeCollapsible' ).then( function () {
+			$closed.each( function () {
+				var api = $( this ).data( 'mw-collapsible' );
+				if ( api ) {
+					api.expand();
+				}
+			} );
+			place.scrollIntoView();
+		} );
+	};
+	$( document ).on( 'click', 'a[href^="#"]', function () {
+		openPlace( this.getAttribute( 'href' ) );
+	} );
+	$( window ).on( 'hashchange', function () {
+		openPlace( location.hash );
+	} );
+	mw.hook( 'wikipage.collapsibleContent' ).add( function () {
+		openPlace( location.hash );
+	} );
 
 	mw.hook( 'wikipage.content' ).add( setup );
 } )();

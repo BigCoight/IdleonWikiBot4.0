@@ -414,6 +414,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Template:Caverns/sandbox",
+  "revid": 103605,
+  "summary": "Draft: styles for the Justice cases (NPC picker, gain and loss colours, icons only on a narrow screen)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Caverns/styles.css",
+  "revid": 103624,
+  "summary": "Styles for the Justice monument's cases: NPC picker, sections, gain and loss colours, a narrow screen's layout",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Bonus Layouts/As published today",
   "revid": 101474,
   "summary": "Bonus list layouts for comparison",
@@ -480,6 +492,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Caverns Notes",
+  "revid": 103639,
+  "summary": "Draft: Data:Caverns Notes without the merged-outcome notes on Justice cases 44 and 70",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Cooking",
   "revid": 99225,
   "summary": "W13 sandbox: Cooking's recipes and ribbons beside their drafts",
@@ -525,6 +543,18 @@
   "title": "User:BigCoight/sandbox/Help Game Tables",
   "revid": 103262,
   "summary": "Sandbox draft: subject modules laying out their own tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Justice Cases",
+  "revid": 103607,
+  "summary": "Draft: Monument Of Justice tab",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Justice Cases/Changes",
+  "revid": 103610,
+  "summary": "Change list: Monument Of Justice tab text",
   "how": "created by the bot"
  },
  {
