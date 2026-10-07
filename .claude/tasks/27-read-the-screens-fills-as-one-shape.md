@@ -1,4 +1,4 @@
-# Read the screens' `$` fills from the canonical tree, as one declared shape
+# Task 27: Read the screens' `$` fills from the canonical tree, as one declared shape
 
 **Model:** Opus · **Effort:** `high` · **Size:** M · **Touches:**
 `idleonwikibot/core/extract/screen_fills.py`, `idleonwikibot/facts/shapes/`,
