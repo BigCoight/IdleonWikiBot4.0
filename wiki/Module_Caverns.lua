@@ -1040,19 +1040,40 @@ function p.justiceCases(frame)
             .. anchor .. '|' .. name .. ']]</div><div class="cj-pick-text">[[#' .. anchor .. '|' .. name .. ']]<small>'
             .. count .. '</small></div></div>'
         local harbinger = cases[1].npc == 'The Harbinger'
-        local rows = {}
+        -- Cases the NPC brings with the same words are one set: the game holds
+        -- each as a case of its own, with its own outcome. A set is drawn
+        -- together where its first case falls, its words once, then a line
+        -- per case marked OR, with no divider inside the set.
+        local sets, setOf = {}, {}
         for _, case in ipairs(cases) do
-            case_keys[tostring(case.case)] = true
-            local note = note_for('justice', case.case)
-            -- An editors' note sits under what the NPC says, so a phone keeps
-            -- three columns; what approving needs is the game's, under any
-            -- editors' wording of the cell.
-            local remark = given(note, 'note')
-            rows[#rows + 1] = { key = case.case, cells = {
-                text = (given(note, 'text') or said(case, harbinger))
-                    .. (remark and ('<div class="cj-note">' .. remark .. '</div>') or ''),
-                approve = (given(note, 'approve') or verdict(case.approve, harbinger)) .. needs(case, harbinger),
-                reject = given(note, 'reject') or verdict(case.reject, false) } }
+            local words = mw.text.trim(case.text):gsub('%s+', ' '):lower()
+            if setOf[words] == nil then
+                setOf[words] = {}
+                sets[#sets + 1] = setOf[words]
+            end
+            table.insert(setOf[words], case)
+        end
+        local rows = {}
+        for _, set in ipairs(sets) do
+            for at, case in ipairs(set) do
+                case_keys[tostring(case.case)] = true
+                local note = note_for('justice', case.case)
+                -- An editors' note sits under what the NPC says, so a phone keeps
+                -- three columns; what approving needs is the game's, under any
+                -- editors' wording of the cell.
+                local remark = given(note, 'note')
+                local text
+                if at == 1 then
+                    text = (given(note, 'text') or said(case, harbinger))
+                        .. (#set > 1 and ('<div class="cj-set">One of ' .. #set .. ' outcomes</div>') or '')
+                else
+                    text = '<span class="cj-or">OR</span>'
+                end
+                rows[#rows + 1] = { key = case.case, line = at < #set and 'class="cj-in-set"' or nil, cells = {
+                    text = text .. (remark and ('<div class="cj-note">' .. remark .. '</div>') or ''),
+                    approve = (given(note, 'approve') or verdict(case.approve, harbinger)) .. needs(case, harbinger),
+                    reject = given(note, 'reject') or verdict(case.reject, false) } }
+            end
         end
         local columns = { { id = 'text', head = 'Case', role = 'long' },
             { id = 'approve', head = '[[File:justice_Act0.png|link=|130px|Approve]]' },

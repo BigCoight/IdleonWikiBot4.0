@@ -68,8 +68,6 @@ A line that matches nothing in the tables, or a call missing its closing
 {{CavernsNote|Justice|40|approve=50/50 to either get 3x [[File:Justice_CourtCoins.png|link=]] Court Coins or lose 1.95x [[File:Justice_CourtCoins.png|link=]] Court Coins}}
 {{CavernsNote|Justice|50|approve=+6x [[File:Justice_CourtCoins.png|link=]] Court Coins<br>-1 [[File:Justice_Popularity.png|link=]] Popularity every round}}
 {{CavernsNote|Justice|59|approve=+4x [[File:Justice_CourtCoins.png|link=]] Court Coins|note=Can only happen after accepting the first type of interaction}}
-{{CavernsNote|Justice|44|approve=-1x [[File:Justice_CourtCoins.png|link=]] Court Coins<br>Recieve either<br> 2 [[File:Justice_Popularity.png|link=]] Popularity<br> OR 3x [[File:Justice_Popularity.png|link=]] Popularity<br> OR 1 [[File:Justice_MentalHealth.png|link=]] Mental Health<br> OR 1 [[File:Monument_Chest.png|link= |32px]] Chest <br> OR +1 [[File:Justice Dismissal.png|link=]]Dismissal|reject=}}
-{{CavernsNote|Justice|70|approve=-3x [[File:Justice_CourtCoins.png|link=]] Court Coins<br>Recieve either<br>4x [[File:Justice_Popularity.png|link=]] Popularity<br> OR 2 [[File:Monument_Chest.png|link= |32px]] Chest}}
 {{CavernsNote|Justice|58|approve=-1x [[File:Justice_CourtCoins.png|link=]] Court Coins<br>[[File:Justice_Popularity.png|link=]] Popularity minimum is set to 5 permanently|note=Does not stack}}
 {{CavernsNote|Justice|55|approve=-1x [[File:Justice_CourtCoins.png|link=]] Court Coins<br>Next 3 Court Cases are replaced with Retirement Chester|note=Chest Magnetizer does not replace Harbinger cases}}
 {{CavernsNote|Justice|60|approve=-1x [[File:Justice_CourtCoins.png|link=]] Court Coins<br>1/4 chance to recieve 6x [[File:Justice_CourtCoins.png|link=]] Court Coins.|note=Actually 1 in 3 chance}}
