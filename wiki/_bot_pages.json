@@ -24,6 +24,12 @@
   "how": "named in .claude/scratch/w39_sandbox.py"
  },
  {
+  "title": "Template:Caverns/sandbox",
+  "revid": 103605,
+  "summary": "Draft: styles for the Justice cases (NPC picker, gain and loss colours, icons only on a narrow screen)",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Bonus Layouts/As published today",
   "revid": 101474,
   "summary": "Bonus list layouts for comparison",
@@ -106,6 +112,18 @@
   "revid": 101523,
   "summary": "Sandbox: Gaming's Fertilizer upgrades and bits as the game writes them (drafts; nothing live changes)",
   "how": "named in .claude/context/state/wiki-table-sources.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Justice Cases",
+  "revid": 103607,
+  "summary": "Draft: Monument Of Justice tab",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Justice Cases/Changes",
+  "revid": 103610,
+  "summary": "Change list: Monument Of Justice tab text",
+  "how": "created by the bot"
  },
  {
   "title": "User:BigCoight/sandbox/Phone Rule/styles.css",
