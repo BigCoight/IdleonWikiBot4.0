@@ -11,7 +11,13 @@ from pathlib import Path
 PATH = Path("idleonwikibot/core/wiki/data_pages.py")
 text = PATH.read_text(encoding="utf-8")
 for module in sys.argv[1:]:
-    imported = f"    {module},\n"
+    if "." in module:
+        # A subpackage's page module: `from idleonwikibot.subjects.<package> import <page> as <package>_<page>`.
+        package, page = module.split(".", 1)
+        imported = f"from idleonwikibot.subjects.{package} import {page} as {package}_{page}\n"
+        module = f"{package}_{page}"
+    else:
+        imported = f"    {module},\n"
     assert text.count(imported) == 1, f"{module} is not imported once"
     text = text.replace(imported, "", 1)
     builder = re.search(rf"^    {module}\.\w+,\n", text, re.M)

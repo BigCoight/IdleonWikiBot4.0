@@ -126,6 +126,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Companion/doc",
+  "revid": 103714,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Construction/doc",
   "revid": 103461,
   "summary": "What this module is, and where its help is",
@@ -420,8 +426,26 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Summoning/doc",
+  "revid": 103711,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:SushiStation/doc",
   "revid": 103663,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Talent/doc",
+  "revid": 103708,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:TalentTab/doc",
+  "revid": 103705,
   "summary": "What this module is, and where its help is",
   "how": "created by the bot"
  },

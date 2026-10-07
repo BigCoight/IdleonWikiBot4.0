@@ -29,7 +29,7 @@ renderer: false
   hand-written module's own functions read their data the same way (Anvil,
   CoralReef, Forging, Guilds, Laboratory, Trapping, WeeklyBattles,
   WindWalker). A data page keeps an old key only where another module reads
-  it by name: Alchemy's `cauldrons` (Module:ItemUsedIn), Breeding's
+  it by name: Alchemy's `cauldrons` and `vialLevels` (Module:ItemUsedIn), Breeding's
   `territories` (Module:Alchemy), SaltLick's `upgrades` (Module:ItemUsedIn)
   and Worship's `totems` (Module:Worlds). Glyphs, Bonuses and Stamps have no
   tables and keep their keys, byte for byte.
