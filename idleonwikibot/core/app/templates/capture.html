@@ -31,8 +31,6 @@ the save writes the fact's declaration and a test made from the captured values.
 <ol class="found">
 {% for one in context.found %}<li><a class="mono" href="/capture?version={{ context.label|urlencode }}&amp;find={{ context.query.find|urlencode }}&amp;at={{ one.at }}">#{{ one.at + 1 }} {{ one.name or "(no name)" }}</a> <span class="dim">{{ one.length }} bytes</span></li>
 {% endfor %}</ol>
-{% endif %}:
-{% for one in context.found %}<a class="mono" href="/capture?version={{ context.label|urlencode }}&amp;find={{ context.query.find|urlencode }}&amp;at={{ one.at }}">#{{ one.at + 1 }} ({{ one.length }} bytes)</a>{{ ", " if not loop.last }}{% endfor %}</p>
 {% endif %}
 
 {% if context.error %}
@@ -53,6 +51,7 @@ const LABEL = {{ context.label|tojson }};
 const NODES = {{ (context.nodes or [])|tojson }};
 const SYSTEMS = {{ systems|tojson }};
 let OFFERS = null;
+const KIND_TITLES = {chain: "Threshold chain, run", keyed: "Equality chain, read by key", fills: "Screen fills, by key", pieces: "Pieces with holes"};
 // The pieces selected, as [start, end] byte spans. A click replaces the last
 // piece unless "add another piece" was pressed, which keeps the ones before.
 let PIECES = [];
@@ -138,7 +137,7 @@ function draw() {
     : "";
   offers.innerHTML = existing + OFFERS.offers.map((o, k) => `
     <section data-k="${k}">
-      <h3>${{chain: "Threshold chain, run", keyed: "Equality chain, read by key", fills: "Screen fills, by key", pieces: "Pieces with holes"}[o.kind]}</h3>
+      <h3>${KIND_TITLES[o.kind]}</h3>
       ${o.anchors.length && (o.kind === "pieces" && OFFERS.located) ? `<p>anchor <select data-k="${k}" class="anchor"><option value="" ${o.anchor === null ? "selected" : ""}>none: ${esc(where())}</option>${o.anchors.map(([a, n]) =>
         `<option value="${esc(a)}" ${a === o.anchor ? "selected" : ""}>"${esc(a)}" (${n} in the bundle)</option>`).join("")}</select></p>`
         : o.anchors.length && o.anchor !== null ? `<p>anchor <select data-k="${k}" class="anchor">${o.anchors.map(([a, n]) =>
