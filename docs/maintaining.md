@@ -383,15 +383,21 @@ value, or why the reader refused:
 python -m idleonwikibot facts-history
 ```
 
-The first run parses every archived bundle. A later run reads only what is
+The first run parses every archived bundle: about 50 minutes for 53 builds
+with the default 4 workers. A later run reads only what is
 missing: a fact whose declaration changed, or a build not seen before.
 `/facts` shows the result, and `/facts?fact=<name>` shows one fact's builds as
 runs, one value per run.
 
 ![Facts across the archive](images/facts.png)
 
-**Refused after reading** is the line to watch. It means the fact read on an
-earlier build and refuses on a later one.
+**Refuses after reading** is the column to watch. It means the fact read on
+an earlier build and refuses on a later one. On the 53 builds up to 1.22, five
+facts do: `crop_rules`, `boss_rules`, `anvil_recipe_unlocks`,
+`summoning_discounts` and `weekly_shop_picks`, 31 builds in all.
+
+**Changed in** lists the builds where a fact's value differs from the last
+build that read it.
 
 ### Reading a refusal
 

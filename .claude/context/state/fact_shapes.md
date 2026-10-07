@@ -206,7 +206,11 @@ code against new, compared as written JSON.
 - **Every gained build reads the one value the later builds read**: orion from
   1.00, bubba from 1.02, research_grid from 1.06, armory 1.20c and 1.20d.
   fountain 1.14 to 1.17b read the two waters those builds have.
-- **Refusals after a first read in the twelve: 41 before, 0 after.** Each of
+- **Refusals after a first read in the twelve: 41 before, 0 after.** Across
+  all 184 facts, `facts-history` over the 53 builds in the task's worktree
+  (4 workers, about 50 min): **31**, in `crop_rules` 11, `boss_rules` 9,
+  `anvil_recipe_unlocks` 8, `summoning_discounts` 2, `weekly_shop_picks` 1;
+  the baseline's 84 less the 12 the shape migration removed and these 41. Each of
   the 41 was a minifier rename: Orion's index `i` became `s` at 1.04 and `i`
   again at 1.20c; `y.replace` became `z.replace` in 1.20c and 1.20d.
 - `tesseract_rules`, `jewel_rules` and `jelly_rules`, whose patterns hold `$$$`
