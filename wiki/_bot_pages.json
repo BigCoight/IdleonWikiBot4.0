@@ -6,6 +6,42 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Anvil/doc",
+  "revid": 103470,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:AtomCollider/doc",
+  "revid": 103347,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Beanstalk/doc",
+  "revid": 103452,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:BigFish/doc",
+  "revid": 103344,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:BirthdayCard/doc",
+  "revid": 103350,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:BonusBallot/doc",
+  "revid": 103353,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Breeding/doc",
   "revid": 103331,
   "summary": "What this module is, and where its help is",
@@ -24,9 +60,51 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Bubba/doc",
+  "revid": 103356,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Button/doc",
+  "revid": 103359,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:CardPack/doc",
+  "revid": 103467,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Caverns/sandbox",
   "revid": 103338,
   "summary": "Draft: monument reward cards titled with their bonus, buff type as a tag",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Clamworks/doc",
+  "revid": 103362,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Classes/doc",
+  "revid": 103365,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Colosseum/doc",
+  "revid": 103458,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Construction/doc",
+  "revid": 103461,
+  "summary": "What this module is, and where its help is",
   "how": "created by the bot"
  },
  {
@@ -48,6 +126,60 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:CoralReef/doc",
+  "revid": 103473,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Divinity/doc",
+  "revid": 103449,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Dungeon/doc",
+  "revid": 103368,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:DungeonItems/doc",
+  "revid": 103371,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Dungeons/doc",
+  "revid": 103455,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Equinox/doc",
+  "revid": 103374,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:EventShop/doc",
+  "revid": 103377,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Forging/doc",
+  "revid": 103498,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Gallery/doc",
+  "revid": 103380,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:GameTable/doc",
   "revid": 103329,
   "summary": "Every option of the game tables' layouts",
@@ -58,6 +190,36 @@
   "revid": 99571,
   "summary": "W19: candidate looks for Module:GameTable, sandbox",
   "how": "named in .claude/changes/W26-cards.md"
+ },
+ {
+  "title": "Module:Gaming/doc",
+  "revid": 103501,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Grimoire/doc",
+  "revid": 103383,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Guilds/doc",
+  "revid": 103476,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Islands/doc",
+  "revid": 103386,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:JellyOperator/doc",
+  "revid": 103504,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
  },
  {
   "title": "Module:Killroy/doc",
@@ -78,16 +240,178 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Laboratory/doc",
+  "revid": 103479,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:LegendTalents/doc",
+  "revid": 103389,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:LimitedSpecials/doc",
+  "revid": 103392,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Mechanics/doc",
+  "revid": 103428,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Minehead/doc",
+  "revid": 103395,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Minigames/doc",
+  "revid": 103398,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:MultiMeritocracy/doc",
+  "revid": 103401,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Obols/doc",
+  "revid": 103431,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Orion/doc",
+  "revid": 103404,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Poppy/doc",
+  "revid": 103434,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PortalRequirements/doc",
+  "revid": 103407,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PostOffice/doc",
+  "revid": 103410,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:RandomEvents/doc",
+  "revid": 103413,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Research/doc",
+  "revid": 103437,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:RoyalGuardian/doc",
+  "revid": 103440,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:SailingShips/doc",
+  "revid": 103443,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:SaltLick/doc",
+  "revid": 103482,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:SetBonuses/doc",
+  "revid": 103446,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Skilling/sandbox",
   "revid": 100286,
   "summary": "W26: review sheet sandbox",
   "how": "named in .claude/scratch/W26/update_sandbox.py"
  },
  {
+  "title": "Module:Tasks/doc",
+  "revid": 103464,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Tesseract/doc",
+  "revid": 103416,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:TheRift/doc",
+  "revid": 103419,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Trapping/doc",
+  "revid": 103485,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Trapping/sandbox",
   "revid": 102935,
   "summary": "Trap box tiers drawn as a sortable table (draft)",
   "how": "named in .claude/scratch/w39_sandbox.py"
+ },
+ {
+  "title": "Module:UpgradeVault/doc",
+  "revid": 103422,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:WeeklyBattles/doc",
+  "revid": 103488,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:WindWalker/doc",
+  "revid": 103491,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Worship/doc",
+  "revid": 103494,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:ZenithMarket/doc",
+  "revid": 103425,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
  },
  {
   "title": "User:BigCoight/sandbox/Bonus Layouts/As published today",

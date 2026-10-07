@@ -398,7 +398,7 @@ Every table a subject module draws carries class names to aim at:
 {| class="wikitable"
 ! Class !! On
 |-
-| <code>gt-subject</code>, <code>gt-&lt;subject&gt;</code>, <code>gt-&lt;subject&gt;-&lt;table&gt;</code> || A box around the whole table, in lower case: <code>gt-breeding-mobs</code>.
+| <code>gt-subject</code>, <code>gt-&lt;subject&gt;</code>, <code>gt-&lt;subject&gt;-&lt;table&gt;</code> || The table itself (or its list of cards, or its board), in lower case: <code>gt-breeding-mobs</code>.
 |-
 | <code>gt-col-&lt;id&gt;</code> || Each cell of the column; on a card, its chip, its line or its picture: <code>gt-col-what</code>.
 |-

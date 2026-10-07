@@ -5,9 +5,9 @@
 -- page's title without "Data:" and " Notes". {{TableNotes|note=NPCNote}} names a
 -- template the page itself carries its notes in; `what` says what that
 -- template adds (note by default, or source). A table drawn by
--- {{#invoke:GameTable|table|<Subject>|<table>}} declares its notes page in its
--- data page, and the notice names it without being told; a bare {{TableNotes}}
--- names those alone.
+-- {{#invoke:<Subject>|<table>}} (or {{#invoke:GameTable|table|<Subject>|<table>}})
+-- declares its notes page in its data page, and the notice names it without
+-- being told; a bare {{TableNotes}} names those alone.
 --
 -- A page can make several calls: the article's own, and one inside an infobox
 -- template. The first call draws a single notice naming every notes page and
@@ -93,13 +93,24 @@ local function expected(frame)
 end
 
 --- The notes pages of the declared tables a page's text draws
---- ({{#invoke:GameTable|table|<Subject>|<table>}}), read from each subject's
+--- ({{#invoke:<Subject>|<table>}} or {{#invoke:GameTable|table|<Subject>|<table>}}),
+--- in the page's order, read from each subject's
 --- data page, where they exist: a declared table names its notes page whether
 --- or not an editor has made it.
 function p.declared(text)
     local out, seen = {}, {}
-    local pattern = '{{%s*#invoke:%s*GameTable%s*|%s*table%s*|%s*([^|}]-)%s*|%s*([^|}]-)%s*[|}]'
-    for subject, name in tostring(text or ''):gmatch(pattern) do
+    text = tostring(text or '')
+    -- A table is called through the generic table, or on its subject's own
+    -- module ({{#invoke:Breeding|mobs}}); either names its subject and table.
+    local calls = {}
+    for at, subject, name in text:gmatch('(){{%s*#invoke:%s*([^|}]-)%s*|%s*([^|}]-)%s*[|}]') do
+        if subject == 'GameTable' and name == 'table' then
+            subject, name = text:match('^{{%s*#invoke:%s*GameTable%s*|%s*table%s*|%s*([^|}]-)%s*|%s*([^|}]-)%s*[|}]', at)
+        end
+        if subject then calls[#calls + 1] = { subject, name } end
+    end
+    for _, call in ipairs(calls) do
+        local subject, name = call[1], call[2]
         local ok, data = pcall(mw.loadJsonData, 'Module:' .. subject .. '/data.json')
         local declared = ok and data._tables and data._tables[name]
         local page = declared and declared.notes and declared.notes.page

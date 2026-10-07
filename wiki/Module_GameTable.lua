@@ -606,6 +606,7 @@ end
 local function drawTable(frame, spec, role, title, filled, cards)
     local levels, anyLevel = spec.levels or {}, spec.anyLevel
     local out = { '{| class="' .. (spec.class or 'wikitable') .. ' gt-table' .. (cards and ' gt-ncards' or '') ..
+        (spec.subjectClasses and (' ' .. spec.subjectClasses) or '') ..
         (anyLevel and ' gtc-container' or '') .. '"' ..
         (spec.style and (' style="' .. spec.style .. '"') or '') .. (spec.attrs and (' ' .. spec.attrs) or '') }
     -- A caption does not wrap (the site's caption.nowrap): a collapsed table hides
@@ -746,6 +747,7 @@ local function drawUpgrades(frame, spec, role, title, filled)
         (' mw-collapsible' .. (class:find(' mw-collapsed ', 1, true) and ' mw-collapsed' or '')) or ''
     local levels = spec.levels or {}
     local out = { '<div class="gt-up gt-pic-' .. box .. (title and '' or ' gt-up-untitled') .. folds ..
+        (spec.subjectClasses and (' ' .. spec.subjectClasses) or '') ..
         (spec.wide and ' gt-wide' or '') .. (spec.across and (' gt-across-' .. string.format('%d', spec.across)) or '') ..
         (spec.anyLevel and ' gtc-container' or '') .. '">' }
     if spec.caption and spec.caption ~= '' then
@@ -970,7 +972,7 @@ end
 ---             in place of its number (the Research Grid's coordinates) },
 ---             in the game's order, which numbers them
 function p.cards(frame, spec)
-    local compact = spec.compact and ' gt-cards-compact' or ''
+    local compact = (spec.compact and ' gt-cards-compact' or '') .. (spec.classes and (' ' .. spec.classes) or '')
     local board = {
         '<div class="gt-cards' .. compact .. '" id="' .. spec.id .. '" style="grid-template-columns: repeat(' ..
             tostring(spec.columns * 2) .. ', minmax(0, 1fr))">',
@@ -1564,7 +1566,7 @@ local function drawBoard(frame, name, declared)
     current = {}
     local caption = frame.args.caption
     local out = p.cards(frame, { id = frame.args.id or declared.id or name, columns = declared.columns or widest,
-        compact = declared.compact, cards = cards,
+        compact = declared.compact, cards = cards, classes = declared.subjectClasses,
         caption = (caption and caption ~= '') and caption or declared.caption })
     -- A box over the board computing each output at a typed level.
     if declared.atLevel then
@@ -1818,7 +1820,7 @@ local function drawDeclared(frame, args, name, declared, only)
     local drawn = p.draw(frame, { name = name, caption = caption, class = class, form = declared.form, title = declared.title, head = declared.head,
         perRow = declared.per_row, across = declared.across, wide = declared.wide, style = declared.style,
         attrs = declared.attrs, level = declared.level, notes = notes, rows = rows, columns = columns,
-        card = declared.card, hooks = declared.hooks })
+        card = declared.card, hooks = declared.hooks, subjectClasses = declared.subjectClasses })
     -- Wikitext around the table: an intro before it, a footer after it in
     -- italics, small, or as its lines stand (a list). A {field} in either is
     -- filled from the first row drawn, and a line whose fields are all empty is
@@ -2004,6 +2006,15 @@ local function drawNamed(frame, args, subject, name, layouts, settings)
     local layout = layouts and layouts[name]
     local problem = missingFields(subject, name, declared, layout)
     declared = withLayout(declared, layout)
+    -- A subject module's table carries the subject's and its own class names on
+    -- its own element (the table, the card list, the board), for the subject's
+    -- stylesheet: gt-<subject> and gt-<subject>-<table>, in lower case, anything
+    -- but letters and digits a hyphen.
+    if layout then
+        local function classed(word) return (mw.ustring.lower(word):gsub('[^%w]+', '-')) end
+        local own = 'gt-' .. classed(subject)
+        declared.subjectClasses = 'gt-subject ' .. own .. ' ' .. own .. '-' .. classed(name)
+    end
     local out = {}
     if problem then out[1] = problem end
     local drawn = drawSplit(frame, args, name, declared)
@@ -2029,14 +2040,6 @@ local function drawNamed(frame, args, subject, name, layouts, settings)
         end
     end
     local text = table.concat(out, declared.after_sep or '\n\n')
-    if not layout then return text end
-    -- A subject module's table carries the subject's and its own class names,
-    -- for the subject's stylesheet: gt-<subject> and gt-<subject>-<table>.
-    -- In lower case, anything but letters and digits a hyphen.
-    local function classed(word) return (mw.ustring.lower(word):gsub('[^%w]+', '-')) end
-    local subjectClass = 'gt-' .. classed(subject)
-    text = '<div class="gt-subject ' .. subjectClass .. ' ' .. subjectClass .. '-' .. classed(name) .. '">\n' ..
-        text .. '\n</div>'
     if settings and settings.styles then
         text = text .. frame:extensionTag('templatestyles', '', { src = settings.styles })
     end
