@@ -38,6 +38,7 @@ def running_server(tmp_path: Path) -> Iterator[str]:
     sections = tmp_path / "sections" / "1.22"
     sections.mkdir(parents=True)
     (sections / "EvolvingBundles.json").write_text(json.dumps(ROWS), encoding="utf-8")
+    (sections / "NobodyReadsThis.json").write_text(json.dumps(ROWS), encoding="utf-8")
     (sections / "KeyedThing.json").write_text(json.dumps({"not": "rows"}), encoding="utf-8")
     exported = tmp_path / "exported"
     (exported / "1.22" / "repo").mkdir(parents=True)
@@ -89,8 +90,10 @@ def test_the_list_offers_row_shaped_sections_only(running_server: str) -> None:
 
 
 def test_a_section_opens_with_every_column_undecided_and_no_type_chosen(running_server: str) -> None:
-    page = _get(running_server + "/label?version=1.22&section=EvolvingBundles")
+    # A section no repository reads: one that is read opens its repository.
+    page = _get(running_server + "/label?version=1.22&section=NobodyReadsThis")
     context = json.loads(page.split("const CTX = ", 1)[1].split(";\n", 1)[0])
+    assert context["mode"] == "new"
     assert [one["type"] for one in context["labels"]["columns"]] == ["", "", "", ""]
     assert context["evidence"]["columns"][1]["suggestion"]["type"] == "Count"
 
