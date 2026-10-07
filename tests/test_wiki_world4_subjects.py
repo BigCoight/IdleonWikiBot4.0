@@ -119,8 +119,8 @@ def test_the_laboratory_draws_its_jewels_and_chips(extracted: Callable[[str], Ve
 
 
 def test_the_mainframe_board_places_every_node_and_jewel(extracted: Callable[[str], Version]) -> None:
-    # The board is drawn by the module, from the key it reads.
-    board = _laboratory(extracted("1.22"))["board"]
+    # The board is drawn by the module, from the values it reads.
+    board = _laboratory(extracted("1.22"))["_tables"]["board"]["values"]
     assert (len(board["nodes"]), len(board["jewels"])) == (18, 24)
     # Positions are icon centres from the background's corner, attached 58 px down the screen.
     amethyst = board["jewels"][0]

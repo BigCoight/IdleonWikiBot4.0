@@ -10,7 +10,7 @@ import pytest
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Subject
+from idleonwikibot.core.wiki.subject import Subject, expanded
 from idleonwikibot.repos.equinox.equinox_upgrade_repo import EquinoxUpgradeRepo
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.bonus_ballot import BonusBallot
@@ -82,8 +82,9 @@ def test_weekly_battles_on_build_122(extracted: Callable[[str], Version]) -> Non
 
 
 def test_guilds_on_build_122(extracted: Callable[[str], Version]) -> None:
-    # The bonuses' calculator boxes are drawn by the module, from the key it reads.
-    bonuses = json.loads(Guilds(Source.for_version(extracted("1.22")), "1.22").page().text)["bonuses"]
+    # The bonuses' calculator boxes are drawn by the module, from the table it reads.
+    page = json.loads(Guilds(Source.for_version(extracted("1.22")), "1.22").page().text)
+    bonuses = expanded(page["_tables"]["bonuses"])
     assert len(bonuses) == 18
     # Guild Gifts needs nothing; Stat Runes needs Guild Gifts at level 2.
     assert bonuses[0]["needs"] is None

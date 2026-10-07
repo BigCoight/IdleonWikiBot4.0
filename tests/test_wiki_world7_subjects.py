@@ -104,8 +104,8 @@ def test_world_7s_hand_written_tables_are_drawn_from_the_game(extracted: Callabl
     assert [one["name"] for one in expanded(seal["megaflesh"])][:2] == ["GLAZED HAM", "MUTTON CHOP"]
     clams = _declared(Clamworks, version)["_tables"]["upgrades"]["rows"]
     assert [one["name"] for one in clams][:2] == ["PEARL VALUE", "CLAM COMRADES"]
-    # The corals are drawn by the module, from the key it reads.
-    corals = _declared(CoralReef, version)["corals"]
+    # The corals are drawn by the module, from the table it reads.
+    corals = expanded(_declared(CoralReef, version)["_tables"]["corals"])
     # The game's two placeholders (Orange..., Blue...) are left out.
     assert [one["index"] for one in corals] == [0, 2, 3, 4]
     by = {one["index"]: one for one in corals}
@@ -129,7 +129,7 @@ def test_the_buttons_page_holds_every_press(extracted: Callable[[str], Version])
 
 def test_build_122_fills_each_corals_marks_as_curves(extracted: Callable[[str], Version]) -> None:
     page = _declared(CoralReef, extracted("1.22"))
-    corals = {one["index"]: one for one in page["corals"]}
+    corals = {one["index"]: one for one in expanded(page["_tables"]["corals"])}
     # Brain Coral's { is the coral's own 10 a level; the Clamworks, Minehead and
     # Meritocracy shares the game adds read a save and are left out.
     assert corals[0]["fills"]["{"] == {"kind": "add", "per": 10}

@@ -159,7 +159,3 @@ class Guilds(Subject):
     def bonus_list(self) -> list[dict[str, Any]]:
         """The bonuses `Module:Guilds`'s calculator boxes read."""
         return _bonuses(self.source)
-
-    def module_keys(self) -> dict[str, Any]:
-        """The key ``Module:Guilds``'s calculator boxes read."""
-        return {"bonuses": _bonuses(self.source)}

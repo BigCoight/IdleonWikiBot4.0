@@ -218,7 +218,3 @@ class CoralReef(Subject):
     def coral_list(self) -> list[dict[str, Any]]:
         """The corals: `Module:CoralReef`'s corals table reads them."""
         return _corals(self.source)
-
-    def module_keys(self) -> dict[str, Any]:
-        """The key ``Module:CoralReef``'s corals table reads."""
-        return {"corals": _corals(self.source)}

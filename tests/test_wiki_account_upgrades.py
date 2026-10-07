@@ -64,13 +64,14 @@ def test_guild_tasks_split_daily_from_weekly_by_their_points(extracted: Callable
 
 
 def test_weekly_bosses_and_shop(extracted: Callable[[str], Version]) -> None:
-    # The bosses' boxes and the UI rows are drawn by the module, from the keys it reads.
+    # The bosses' boxes and the UI rows are drawn by the module, from the tables it reads.
     page = json.loads(WeeklyBattles(Source.for_version(extracted("1.22")), "1.22").page().text)
-    lazlo = page["bosses"][0]
+    bosses, shop = expanded(page["_tables"]["bosses"]), expanded(page["_tables"]["shop"])
+    lazlo = bosses[0]
     assert (lazlo["name"], lazlo["requires"], lazlo["health"]) == ("Eclectic Lazlo", [2, 3, 18], 200)
-    sections = [one["section"] for one in page["shop"]]
+    sections = [one["section"] for one in shop]
     assert (sections.count("UI"), sections.count("Items")) == (12, 9)
-    assert {one["name"]: one["item"] for one in page["shop"]}["Pink Headband"] == "Pink Headband"
+    assert {one["name"]: one["item"] for one in shop}["Pink Headband"] == "Pink Headband"
 
 
 def test_glimbos_trades(extracted: Callable[[str], Version]) -> None:

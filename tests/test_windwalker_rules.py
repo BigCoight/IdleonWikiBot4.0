@@ -74,7 +74,7 @@ def test_build_122_draws_the_abominations_and_compass(extracted: Callable[[str],
 
 def test_build_122_reads_the_tempest_drops(extracted: Callable[[str], Version]) -> None:
     page = json.loads(windwalker.WindWalker(Source.for_version(extracted("1.22")), "1.22").page().text)
-    drops = page["drops"]
+    drops = page["_tables"]["drops"]["values"]
     assert drops["chances"] == {"weapon": 0.000625, "ring": 0.0005, "stone": 0.0025, "novadust": 0.0001}
     worlds = {one["world"]: one["monsters"] for one in drops["worlds"]}
     mushroom = next(one for one in worlds["Blunder Hills"] if one["name"] == "Green Mushroom")

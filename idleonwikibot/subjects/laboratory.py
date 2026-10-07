@@ -215,7 +215,3 @@ class Laboratory(Subject):
     def board_values(self) -> dict[str, Any]:
         """The board, which `Module:Laboratory` draws."""
         return dict(_payload(self.source)["board"])
-
-    def module_keys(self) -> dict[str, Any]:
-        """The board, which ``Module:Laboratory`` keeps drawing."""
-        return {"board": _payload(self.source)["board"]}

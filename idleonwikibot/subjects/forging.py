@@ -105,11 +105,6 @@ class Forging(Subject):
         rule = self._rule()
         return {name: rule[name] for name in VALUES} if rule else {}
 
-    def module_keys(self) -> dict[str, Any]:
-        """The rule's numbers ``Module:Forging`` writes in a sentence (``value``)."""
-        rule = self._rule()
-        return {"cards": {name: rule[name] for name in VALUES} if rule else None}
-
 
 def card_rows(source: Source, rule: ForgeCardDrop) -> dict[str, Any]:
     """The tabs, the multiplier by upgrade level, and the worked examples."""

@@ -7,6 +7,7 @@ from collections.abc import Callable
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject import expanded
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects import anvil
 
@@ -16,7 +17,8 @@ def _recipe(tabs: list[dict[str, Any]], item: str) -> dict[str, Any]:
 
 
 def test_anvil_tabs_and_recipe_sources(extracted: Callable[[str], Version]) -> None:
-    tabs = json.loads(anvil.Anvil(Source.for_version(extracted("1.22")), "1.22").page().text)["tabs"]
+    page = json.loads(anvil.Anvil(Source.for_version(extracted("1.22")), "1.22").page().text)
+    tabs = expanded(page["_tables"]["tabs"])
     assert [(one["tab"], one["tier"], len(one["recipes"])) for one in tabs] == [
         (1, "Beginner", 84), (2, "Novice", 80), (3, "Apprentice", 72), (4, "Journeyman", 64),
         (5, "Adept", 36), (6, "Master", 52), (7, "Virtuoso", 24)]

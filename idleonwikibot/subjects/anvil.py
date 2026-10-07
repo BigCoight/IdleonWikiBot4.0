@@ -168,7 +168,3 @@ class Anvil(Subject):
     def tab_list(self) -> list[dict[str, Any]]:
         """The tabs, each with its tier and recipes: `Module:Anvil`'s picker reads them."""
         return _tabs(self.source)
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:Anvil`` reads: its picker, recipe templates and lookups."""
-        return {"tabs": _tabs(self.source)}

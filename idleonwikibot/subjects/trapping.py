@@ -135,7 +135,3 @@ class Trapping(Subject):
     def trap_values(self) -> dict[str, Any]:
         """The traps `Module:Trapping` names an item page's table for, by item."""
         return dict(_payload(self.source)["traps"])
-
-    def module_keys(self) -> dict[str, Any]:
-        """The traps ``Module:Trapping`` names an item page's table for."""
-        return {"traps": _payload(self.source)["traps"]}

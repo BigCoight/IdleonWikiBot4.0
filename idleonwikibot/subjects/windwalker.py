@@ -202,10 +202,6 @@ class WindWalker(Subject):
         """The Tempest drops, which `Module:WindWalker` draws as tiles."""
         return dict(_lists(self.source)["drops"])
 
-    def module_keys(self) -> dict[str, Any]:
-        """The Tempest drops, which ``Module:WindWalker`` keeps drawing as tiles."""
-        return {"drops": _lists(self.source)["drops"]}
-
 
 def compass_cost_formula(rules: Any, first: float, growth: float, surplus: bool) -> str:
     """A Compass upgrade's next level at level ``L``, at the least dust price and

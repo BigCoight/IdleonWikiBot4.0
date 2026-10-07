@@ -160,7 +160,7 @@ def test_build_122_page_works_each_tab_s_chances(extracted: Callable[[str], Vers
 
 def test_build_122_declares_the_three_tables_one_call_draws(extracted: Callable[[str], Version]) -> None:
     page = json.loads(forging.Forging(Source.for_version(extracted("1.22")), "1.22").page().text)
-    # The rule's numbers a sentence writes stay published for Module:Forging's value.
-    assert page["cards"]["fewestBars"] == 4
+    # The rule's numbers a sentence writes are the cards table's values, for Module:Forging's value.
+    assert page["_tables"]["cards"]["values"]["fewestBars"] == 4
     certain = page["_tables"]["chances"]["rows"][-1]
     assert (certain["row_kind"], certain["cells"][0]["kind"]) == ("certain", "bars")

@@ -179,7 +179,3 @@ class WeeklyBattles(Subject):
     def shop_list(self) -> list[dict[str, Any]]:
         """The shop rows `Module:WeeklyBattles`'s UI rows read."""
         return _shop(self.source)
-
-    def module_keys(self) -> dict[str, Any]:
-        """The keys ``Module:WeeklyBattles``'s boss boxes and UI rows read."""
-        return {"bosses": _bosses(self.source), "shop": _shop(self.source)}
