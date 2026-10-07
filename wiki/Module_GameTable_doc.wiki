@@ -8,11 +8,11 @@ Every subject (Breeding, Cooking, Killroy, ...) has three pages:
 {| class="wikitable"
 ! Page !! Who writes it !! What it holds
 |-
-| <code>Module:<Subject>/data.json</code> || IdleonWikiBot, from the game's files || The rows: names, numbers, formulas. '''Never edit it''': the next game update replaces it.
+| <code>Module:&lt;Subject&gt;/data.json</code> || IdleonWikiBot, from the game's files || The rows: names, numbers, formulas. '''Never edit it''': the next game update replaces it.
 |-
-| <code>Module:<Subject></code> || The wiki's editors || How each table looks: its caption, its columns, cards or a table, its wording. Edit it freely.
+| <code>Module:&lt;Subject&gt;</code> || The wiki's editors || How each table looks: its caption, its columns, cards or a table, its wording. Edit it freely.
 |-
-| <code>Data:<Subject> Notes</code> || The wiki's editors || Notes on single rows, written with [[Template:TableNote]].
+| <code>Data:&lt;Subject&gt; Notes</code> || The wiki's editors || Notes on single rows, written with [[Template:TableNote]].
 |}
 
 Module:GameTable does the drawing for every subject. A subject module hands it a '''layout''' for each table, and it draws the bot's rows with that layout.
@@ -37,7 +37,7 @@ The first name is the subject, the second the table. A call can add these option
 |-
 | <code>style=table</code> || Draws it as a table; <code>style=upgrade</code> as cards; <code>style=numbers</code> as number cards.
 |-
-| <code><field>=<value></code> || Keeps only the rows whose field holds that value: <code>world=3</code>. Where the data page lists the field under <code>filters</code>, a list keeps every row holding any value in it, in the list's order: <code>world=1,3</code>.
+| <code>&lt;field&gt;=&lt;value&gt;</code> || Keeps only the rows whose field holds that value: <code>world=3</code>. Where the data page lists the field under <code>filters</code>, a list keeps every row holding any value in it, in the list's order: <code>world=1,3</code>.
 |-
 | <code>from=</code>, <code>to=</code> || Keep the rows whose <code>range</code> field is between the two numbers.
 |-
@@ -69,7 +69,7 @@ return T.subject('Breeding', layout, { styles = 'Template:Breeding/styles.css' }
 * A function the module sets itself replaces the drawn one: <code>p.shop = function(frame) ... end</code> (see [[#Drawing a table yourself]]).
 
 == The data page ==
-Each table on <code>Module:<Subject>/data.json</code> is under <code>_tables</code>:
+Each table on <code>Module:&lt;Subject&gt;/data.json</code> is under <code>_tables</code>:
 
 {| class="wikitable"
 ! Key !! What it holds
@@ -392,15 +392,15 @@ return p
 |}
 
 == Styling ==
-A subject's own CSS goes on a stylesheet page, <code>Template:<Subject>/styles.css</code>, named in the module's settings: <code>T.subject('Breeding', layout, { styles = 'Template:Breeding/styles.css' })</code>. It loads after GameTable's own, so its rules win.
+A subject's own CSS goes on a stylesheet page, <code>Template:&lt;Subject&gt;/styles.css</code>, named in the module's settings: <code>T.subject('Breeding', layout, { styles = 'Template:Breeding/styles.css' })</code>. It loads after GameTable's own, so its rules win.
 
 Every table a subject module draws carries class names to aim at:
 {| class="wikitable"
 ! Class !! On
 |-
-| <code>gt-subject</code>, <code>gt-<subject></code>, <code>gt-<subject>-<table></code> || A box around the whole table, in lower case: <code>gt-breeding-mobs</code>.
+| <code>gt-subject</code>, <code>gt-&lt;subject&gt;</code>, <code>gt-&lt;subject&gt;-&lt;table&gt;</code> || A box around the whole table, in lower case: <code>gt-breeding-mobs</code>.
 |-
-| <code>gt-col-<id></code> || Each cell of the column; on a card, its chip, its line or its picture: <code>gt-col-what</code>.
+| <code>gt-col-&lt;id&gt;</code> || Each cell of the column; on a card, its chip, its line or its picture: <code>gt-col-what</code>.
 |-
 | <code>gt-item</code>, <code>gt-own</code> || Each card; <code>gt-own</code> on a card the module lays out itself.
 |-

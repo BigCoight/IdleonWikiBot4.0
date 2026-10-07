@@ -110,7 +110,7 @@ GameTable still draws the grid of cards, the tabs, the folding and the notes. St
 # Create '''Template:Breeding/styles.css'''. Its rules apply to Breeding's tables only if you aim them at Breeding's class names.
 # Name it in the module's last line: <code>return T.subject('Breeding', layout, { styles = 'Template:Breeding/styles.css' })</code>.
 
-Every table the module draws is inside a box with the classes <code>gt-breeding</code> and <code>gt-breeding-<table></code>, and each column's cells, chips and lines carry <code>gt-col-<id></code>:
+Every table the module draws is inside a box with the classes <code>gt-breeding</code> and <code>gt-breeding-&lt;table&gt;</code>, and each column's cells, chips and lines carry <code>gt-col-&lt;id&gt;</code>:
 <syntaxhighlight lang="css">
 /* The shiny bonus chip on the mob cards, in gold. */
 .gt-breeding-mobs .gt-col-what .gt-value { color: #b8860b; }
