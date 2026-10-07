@@ -39,11 +39,13 @@ from idleonwikibot.paths import PACKAGE_ROOT
 
 #: Every module allowed to start a re-derivation, and what asked for it.
 #:
-#: A comparison is the only thing that re-derives, and each of these is reached
+#: A comparison, and the `sprites` command for a capture whose sheets carry no
+#: monster key, are what re-derive, and each of these is reached
 #: by a command a person ran: `changelog` and `wiki-changes` are commands,
 #: `store/update.py` is what `update` runs, and `store/report.py` rebuilds one
 #: artefact a capture never held rather than reporting "no changes" for it.
-#: `store/rederive.py` is the module itself.
+#: `store/sprites.py` is reached by `sprites` alone and only when `AssetRepo`
+#: rows predate `monster`. `store/rederive.py` is the module itself.
 #:
 #: **`core/app/views.py` is deliberately absent.** The app serves what is cached
 #: and runs the real command through `app/runner.py` when it is not; a
@@ -52,6 +54,7 @@ from idleonwikibot.paths import PACKAGE_ROOT
 MAY_REDERIVE = {
     "core/store/rederive.py",
     "core/store/report.py",
+    "core/store/sprites.py",
     "core/store/update.py",
     "core/cli/changelog.py",
     "core/cli/wiki.py",

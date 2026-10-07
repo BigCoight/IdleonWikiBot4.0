@@ -63,6 +63,15 @@ class Asset(Model):
     #: with more frames in it, which is what the asset diff exists to notice.
     frames: int | None = None
 
+    #: The ``MonsterRepo`` key of the animation a sprite sheet holds, e.g.
+    #: ``PotG``, on the rows named by ``Sprite``; ``None`` elsewhere.
+    #:
+    #: Several monsters share one display name (two Ghosts, three Trench Fish),
+    #: so the name cannot say which monster's ``movingFrame`` and ``deathFrame``
+    #: divide the sheet. The resource table states it per sheet, and it is kept
+    #: here because the sheets are cut from the archive.
+    monster: str | None = None
+
     class Meta:
         match_on = "path"
         #: What a reader of a patch note is not reading about. ``path`` is
@@ -71,10 +80,11 @@ class Asset(Model):
         #: cutting that same name in two, which is this project's derivation and
         #: not the game's data; ``preload`` is a flag in the packer's manifest,
         #: and it moves when the packing changes rather than when the game does;
-        #: ``named_by`` is how *this project* arrived at a display name.
+        #: ``named_by`` is how *this project* arrived at a display name;
+        #: ``monster`` is the key that name was drawn from.
         #:
         #: The name and the kind stay, so a new asset still says what it is.
-        hide = ("path", "preload", "named_by", "family", "index")
+        hide = ("path", "preload", "named_by", "family", "index", "monster")
         #: A picture's byte length changing is the *assets* comparison's
         #: subject, and it answers better: it matches on the content hash, so
         #: it catches art repainted at the same size. Measured on 1.19 -> 1.20,

@@ -21,7 +21,7 @@ from idleonwikibot.core.sprites.grid import Grid, candidates
 from idleonwikibot.core.sprites.grouping import sprite_folder
 from idleonwikibot.core.store.archive import ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
-from idleonwikibot.core.store.sprites import SpriteExport, write_report
+from idleonwikibot.core.store.sprites import SpriteExport, find_sheets, write_report
 from idleonwikibot.repos import overrides
 
 
@@ -807,3 +807,67 @@ class TestWhenEveryCutHasBeenVouchedFor:
     def test_the_printed_summary_stops_warning_about_it_too(self) -> None:
         assert "not written" not in self._result(withheld=0).render()
         assert "not written" in self._result(withheld=3).render()
+
+
+class TestASheetIsCutByItsOwnMonster:
+    """`Potluck` is `luckEvent2` (4, 13) and `PotG` (11, 22): two monsters, one name."""
+
+    PATH = "assets/graphics/1x/sprite-2-232.png"
+
+    def _capture(self, tmp_path: Path, monster: str | None) -> ArchivedVersion:
+        row: dict[str, Any] = {
+            "name": "sprite-2-232",
+            "displayName": "Potluck",
+            "namedBy": "Sprite",
+            "frames": 25,
+        }
+        if monster is not None:
+            row["monster"] = monster
+        directory = tmp_path / "capture"
+        directory.mkdir()
+        (directory / Artefact.DATA.filename).write_text(
+            json.dumps(
+                {
+                    "Misc/AssetRepo": {self.PATH: row},
+                    "Enemies/MonsterRepo": {
+                        "luckEvent2": {
+                            "name": "Potluck",
+                            "movingFrame": 4,
+                            "deathFrame": 13,
+                        },
+                        "PotG": {"name": "Potluck", "movingFrame": 11, "deathFrame": 22},
+                    },
+                }
+            ),
+            encoding="utf-8",
+        )
+        entry = VersionEntry(
+            sha256="c" * 64, captured="2026-10-07 00:00:00", directory="c", label="1.22"
+        )
+        return ArchivedVersion(entry=entry, directory=directory)
+
+    def test_the_sheets_own_key_decides(self, tmp_path: Path) -> None:
+        found, refused = find_sheets(self._capture(tmp_path, "PotG"))
+        assert [(s.monster, s.moving_frame, s.death_frame) for s in found] == [
+            ("PotG", 11, 22)
+        ]
+        assert refused == {}
+
+    def test_a_shared_name_with_no_key_is_refused_not_guessed(
+        self, tmp_path: Path
+    ) -> None:
+        found, refused = find_sheets(self._capture(tmp_path, None))
+        assert found == []
+        assert "shared by 2 monsters" in refused[self.PATH]
+
+    def test_a_name_only_one_monster_has_still_cuts_without_a_key(
+        self, tmp_path: Path
+    ) -> None:
+        capture = self._capture(tmp_path, None)
+        path = capture.directory / Artefact.DATA.filename
+        data = json.loads(path.read_text(encoding="utf-8"))
+        del data["Enemies/MonsterRepo"]["luckEvent2"]
+        path.write_text(json.dumps(data), encoding="utf-8")
+        found, refused = find_sheets(capture)
+        assert [s.monster for s in found] == ["PotG"]
+        assert refused == {}

@@ -41,9 +41,10 @@ from idleonwikibot.core.sprites import animate
 from idleonwikibot.core.sprites.audit import Audit, Verdict, audit, choose
 from idleonwikibot.core.sprites.grid import Grid, candidates
 from idleonwikibot.core.sprites.grouping import sprite_folder
-from idleonwikibot.core.store.archive import ArchivedVersion
+from idleonwikibot.core.store.archive import Archive, ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.images import Pictures, picture_source
+from idleonwikibot.core.store.rederive import CannotRederive, rederive
 from idleonwikibot.repos.overrides import sprite_grids, unfilled_grids
 
 #: ``sprite-2-158`` -- a sprite id and the sheet's place among that sprite's
@@ -197,24 +198,57 @@ class SpriteExport:
         )
 
 
-def sheets(version: ArchivedVersion) -> list[Sheet]:
+def sheets(version: ArchivedVersion, archive: Archive | None = None) -> list[Sheet]:
     """Every sprite sheet in a capture that is a monster's, from the archive.
+
+    See :func:`find_sheets` for the sheets left out and why.
+    """
+    return find_sheets(version, archive)[0]
+
+
+def find_sheets(
+    version: ArchivedVersion, archive: Archive | None = None
+) -> tuple[list[Sheet], dict[str, str]]:
+    """The sheets to cut, and the sheets refused with the reason.
+
+    **A sheet is cut by its own monster.** ``AssetRepo.monster`` is the key of
+    the animation the sheet holds. Where it is absent the display name stands in
+    only if exactly one monster has that name: several share one (two Ghosts,
+    three Trench Fish), and the first match is another monster's
+    ``movingFrame`` and ``deathFrame`` on the sheet. An ambiguous name is
+    refused, never guessed.
 
     A sheet whose monster the export does not hold is left out rather than
     animated with a guessed frame layout: ``movingFrame`` and ``deathFrame`` are
     what divide the strip, and without them the three animations would be one.
+
+    Args:
+        archive: Where the capture's bundle lives. Given, a capture whose
+            ``AssetRepo`` predates ``monster`` is read from its re-derivation
+            instead; the archived ``data.json`` is never rewritten.
     """
-    data = version.read(Artefact.DATA)
+    data = _sheet_data(version, archive)
     assets = data.get("Misc/AssetRepo", {})
     monsters = data.get("Enemies/MonsterRepo", {})
     worlds = _worlds(data)
     companions = set(data.get("Misc/CompanionRepo", {}))
     found: list[Sheet] = []
+    refused: dict[str, str] = {}
     for path, row in assets.items():
         if not isinstance(row, dict) or row.get("namedBy") != "Sprite":
             continue
         display = str(row.get("displayName") or "")
-        monster = _monster(monsters, display)
+        key = row.get("monster")
+        monster = str(key) if key in monsters else None
+        if monster is None:
+            holders = _monsters_named(monsters, display)
+            if len(holders) > 1:
+                refused[str(path)] = (
+                    f"{display!r} is shared by {len(holders)} monsters "
+                    f"({', '.join(holders)}) and the sheet names none of them"
+                )
+                continue
+            monster = holders[0] if holders else None
         if monster is None or not row.get("frames"):
             continue
         found.append(
@@ -230,7 +264,27 @@ def sheets(version: ArchivedVersion) -> list[Sheet]:
                 companion=monster in companions,
             )
         )
-    return found
+    return found, refused
+
+
+def _sheet_data(version: ArchivedVersion, archive: Archive | None) -> dict[str, Any]:
+    """The capture's data, or its re-derivation if the sheets carry no key.
+
+    ``rebuild=True``: the cache cannot see a model that changed today, and the
+    key is exactly that.
+    """
+    data: dict[str, Any] = version.read(Artefact.DATA)
+    rows = data.get("Misc/AssetRepo", {})
+    if archive is None or any(
+        isinstance(row, dict) and "monster" in row for row in rows.values()
+    ):
+        return data
+    try:
+        rebuilt = rederive(archive, version.entry, rebuild=True)
+    except CannotRederive:
+        return data
+    again: dict[str, Any] = rebuilt.version.read(Artefact.DATA)
+    return again
 
 
 def _record_cut(
@@ -296,6 +350,7 @@ def export_version_sprites(
     destination: Path,
     include_suspect: bool = False,
     progress: Progress | None = None,
+    archive: Archive | None = None,
 ) -> SpriteExport:
     """Cut every monster sheet in a capture into its animations.
 
@@ -310,6 +365,8 @@ def export_version_sprites(
             real one, which is the thing this project refuses everywhere else,
             and it is indistinguishable from a good one until somebody opens it.
             On, for looking at what the detector did.
+        archive: Lets a capture whose sheets carry no monster key be read from
+            its re-derivation. See :func:`find_sheets`.
 
     Raises:
         NoPictures: If nothing on this machine holds this version's art.
@@ -322,7 +379,8 @@ def export_version_sprites(
     overrides = sprite_grids()
     root = destination / IMAGES_DIR
     result = SpriteExport(root=root)
-    found = sheets(version)
+    found, refused = find_sheets(version, archive)
+    result.unresolved.update(refused)
     result.shipped = _shipped(version, found)
     result.pictures = _pictures(root)
     names = _names(found)
@@ -480,12 +538,13 @@ def _folder(root: Path, sheet: Sheet) -> Path:
     return root / ENEMY_CATEGORY / SPRITES / folder
 
 
-def _monster(monsters: dict[str, Any], display: str) -> str | None:
-    """The registration key behind a display name, from the archived export."""
-    for key, row in monsters.items():
-        if isinstance(row, dict) and row.get("name") == display:
-            return str(key)
-    return None
+def _monsters_named(monsters: dict[str, Any], display: str) -> list[str]:
+    """Every registration key behind a display name, from the export."""
+    return [
+        str(key)
+        for key, row in monsters.items()
+        if isinstance(row, dict) and row.get("name") == display
+    ]
 
 
 def _worlds(data: dict[str, Any]) -> dict[str, str]:
