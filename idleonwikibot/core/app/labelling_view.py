@@ -14,6 +14,7 @@ runner, and like it the app binds to localhost only.
 
 from __future__ import annotations
 
+import importlib
 import json
 from contextlib import suppress
 from dataclasses import asdict, dataclass
@@ -218,6 +219,16 @@ def preview_payload(roots: Roots, payload: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def forget_repositories() -> None:
+    """Read the repository list again: a save adds or edits a module, and the
+    list, built once, would answer ``No repository named`` for it until the app
+    restarted."""
+    importlib.invalidate_caches()
+    all_repositories.cache_clear()
+    _keys.cache_clear()
+    _readers.cache_clear()
+
+
 def save_payload(roots: Roots, payload: dict[str, Any]) -> dict[str, Any]:
     """Write the save, then check it with the code now on disk."""
     try:
@@ -225,6 +236,7 @@ def save_payload(roots: Roots, payload: dict[str, Any]) -> dict[str, Any]:
     except save.Refused as refused:
         return {"ok": False, "problems": refused.reasons}
     written = save.write(plan)
+    forget_repositories()
     test = next((path for path in written if path.name.startswith("test_")), None)
     steps = check.check(
         plan.python, test, wanted.repository, str(payload["label"]),

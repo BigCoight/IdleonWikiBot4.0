@@ -48,8 +48,18 @@ Nothing was rebuilt. Pass --force to do it anyway.
 ```
 
 The front page `/` shows the same thing ("Installed build … is captured as
-1.22"). In that case there is nothing to do. Do not pass `--force` just to get a
-report: it captures the build into `archive/` again.
+1.22"). Do not pass `--force` just to get a report: it captures the build into
+`archive/` again. To write the report for a build already captured, run:
+
+```bash
+python -m idleonwikibot update-report --version 1.22
+```
+
+It reads the build's `not_yet_read.json`, compares the build with the one before
+it, and writes `update_report.json` without capturing. Which repositories failed
+to build is not kept after the capture, so the report lists none and says so.
+Where the previous build has no `problems.json`, `/report` says that every
+problem listed is listed as new.
 
 ### Read "what broke" on `/report`
 
@@ -140,11 +150,13 @@ that only tells the screen how to draw is not. On 1.22:
 | `AnimationOffsets`, `ExpBarHues`, `FishItemXYcoords` | no | how the screen draws |
 | `["@TRADING@","__INTEL__",…]` (code array) | no | labels the screen draws over the Armory's shelves |
 
-About a quarter of the code list's top entries are not data. **Nothing in the
-app sets an entry aside**, so one that is not data appears again on every
-build. Leave it in the list and pass over it. Screen positions are the
-exception: an array of coordinate pairs in a handler is already set aside and
-counted ("23 lists of screen positions").
+About a quarter of the code list's top entries are not data. **An entry that is
+not data is set aside in `idleonwikibot/overrides/names/not_data.toml`**: a
+section by name or pattern (`*LANG`, `NPCdialogue*`), a code entry by its kind
+and the beginning of its sample, each with its reason. The lists leave it out
+and count it ("listed as not data"), as they count screen positions ("23
+lists of screen positions"). Add an entry there when a new build brings one
+back; `not-yet-read --version <build>` applies the file.
 
 ## 3. A game table into a repository: `/label`
 
@@ -230,9 +242,8 @@ lines you changed, and keeps a hand-written `build()` as it is. A renamed field
 is recorded in `overrides/names/renamed.toml`. Code elsewhere that reads the
 old name is listed, not rewritten.
 
-**Restart the app after saving a new repository.** The app reads the list of
-repositories when it starts, so until it restarts, `?repo=BugNestRepo` answers
-"No repository named 'BugNestRepo'".
+A save makes the app read the list of repositories again, so
+`?repo=BugNestRepo` opens the repository just saved without a restart.
 
 ![The repository reopened](images/label-reopened.png)
 
@@ -259,14 +270,15 @@ each tower in the Worship tower defence its base cost.
 You can reach the code three ways:
 
 - **From `/rules` or `/handlers`.** Every rule and handler has a **capture**
-  link. A rule whose name repeats its function's name, such as
-  `Dungon.Dungon` or `CommaNotation.CommaNotation` (100 of the 1,722 rules on
-  1.22), does not open from that link: the page answers "no branch". Such a
-  rule can only be opened with `?find=` below, and only if it holds a string
-  few functions hold. `Dungon` holds none.
+  link. A rule whose name repeats its function's name, such as `Dungon.Dungon`
+  (100 of the 1,722 rules on 1.22), is the whole function: it opens as the
+  function's body, and a fact captured from it is declared on that function.
 - **By a string the code holds**: `/capture?version=1.22&find=<the string>`
-  lists the functions holding it, by size and without names, at most 40.
-  Choose a string few functions hold.
+  lists the functions holding it, each with its name (a handler's name, the
+  `_customBlock_` or event it is assigned to, or the variable holding it) and
+  its size. It lists the first 200 and says how many there are in all;
+  `?find=_NumberOfEnemiesTEMP` reaches 319 functions, `CreateMonster` the
+  second. Choose a string few functions hold.
 - **From a "Not yet read: code" entry**, which names its rule or handler.
 
 Here: `/capture?version=1.22&rule=Tower2Stats.BaseTowerCost`.
@@ -280,21 +292,27 @@ selected. Here that is the outer `?` of the chain, which selects the whole
 chain. The view offers each shape that could read the selection, already read
 on the build:
 
+- **equality chain, read by key** reads a chain of `S == n ? value` tests as
+  the game's own list. On this chain it reads on 1.22 as
+  `{"reads": "t", "keys": {"0": 2, "1": 4, …, "8": 125}, "otherwise": 1}`.
+  Tests joined by `&&` on two terms give keys such as `"0:8"`. An arm that
+  gives code, not a number or a text, is refused. **This is the shape for this
+  chain**; save it;
 - **pieces** turns the code into a pattern whose numbers are holes. On this
   chain it makes 16 holes: `0` and `1` stay written by default, because they
-  are usually arguments, not values. Untick each tower index (2 to 8) so it
-  stays written. Name each cost hole `tower_0_cost` … `tower_8_cost`, and set
-  its range. Press **Preview with these holes**. It reads on 1.22 as
-  `{"tower_0_cost": 2, "tower_1_cost": 4, …, "tower_8_cost": 125}`;
+  are usually arguments, not values. Use it for code that is not a chain;
 - **threshold chain** runs a chain of `number > input` tests. It refuses this
-  one because the tests are `==`: "compares nothing against a number".
+  one because the tests are `==`: "compares nothing against a number";
+- **screen fills** is offered where the selection tests a term and fills `$`
+  in a text a statement before it drew (the Sushi Station's upgrades). It reads
+  every arm after that statement, by key, and the saved test holds all of them.
 
 **Add another piece** keeps what you have selected and adds a second place,
 for a fact whose values are in several parts of the code.
 
 ### Save
 
-Give the fact a name (`tower_base_costs`), a system (`world3`) and one line
+Choose **equality chain, read by key**, give the fact a name (`tower_base_costs`), a system (`world3`) and one line
 saying what it is, then press **Save the declaration and its test**. It writes
 `idleonwikibot/facts/world3/tower_base_costs.py` and
 `tests/test_fact_tower_base_costs.py`. Run the test, then run `extract
@@ -304,14 +322,14 @@ saying what it is, then press **Save the declaration and its test**. It writes
 python -m idleonwikibot extract --version 1.22 --facts-only
 ```
 
-**Check where a captured rule's fact is declared.** A fact captured from a rule
-is written with `at=WHOLE_FILE` and no anchor. Read like that, it builds the
-code tree of the whole bundle: `tower_base_costs` takes 67 seconds on 1.22,
-where the slowest other fact takes 16. Until the save writes the rule's
-branch, edit the declaration to read only the rule:
-`at=Branch("Tower2Stats", "BaseTowerCost")`, imported from
-`core.extract.facts`. Declared like that, it reads the same record on 1.22 in
-under 4 seconds.
+**A fact captured from a rule is declared on the rule.** A rule that is one
+branch of a function is saved with `at=Branch("Tower2Stats", "BaseTowerCost")`
+and no anchor; one that is a whole function, with `at=Block("Dungon")`. The
+fact reads only that code: on 1.22 `tower_base_costs` reads in 3.5 seconds,
+where the same pieces anchored across the whole bundle took 67. The pieces'
+anchor list still offers a string, and choosing one reads the whole bundle
+again. A fact captured from a handler or a `?find=` body is saved with the
+anchor the view offers.
 
 ### When a shape does not fit
 
@@ -328,8 +346,8 @@ and returns the record. Copy the closest existing reader. A **screen that fills
 a text's `$` place by place** (the Sushi Station's upgrades, the Compass, Mr
 Minehead) is declared with the `Fills` shape in `facts/shapes/fills.py`. That
 is a few lines of declaration (see
-`facts/world7/sushi_upgrade_fills.py`), not a hand reader; `/capture` does not
-offer it yet.
+`facts/world7/sushi_upgrade_fills.py`), not a hand reader; `/capture` offers it
+as **screen fills** where the selection tests the screen's term.
 
 ## 5. Finding things: `/find` and `/catalogue`
 
@@ -465,12 +483,11 @@ version from the notes; never edit `RELEASES.md` by hand.
 `generated/exported/latest/` is the newest build's export, committed so that
 `git diff` shows what a patch changed. `update` refreshes it as part of the
 capture. A change merged between patches does not refresh it: re-export the
-newest build, and mirror it with `core.store.latest.refresh`. Then commit
-`latest/` on its own, saying what moved.
+newest build with `--latest`, which mirrors it onto `latest/` afterwards. Then
+commit `latest/` on its own, saying what moved.
 
 ```bash
-python -m idleonwikibot export --version 1.22
-python -c "from idleonwikibot.core.store.latest import refresh; from idleonwikibot.paths import EXPORTED_ROOT; print(refresh(EXPORTED_ROOT, '1.22'))"
+python -m idleonwikibot export --version 1.22 --latest
 ```
 
 ### Handing a new repository to the wiki side

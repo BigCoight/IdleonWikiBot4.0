@@ -1,0 +1,59 @@
+# What the "Not yet read" lists leave out because it is not data: text the game
+# shows, and mappings of names. An entry is left out of its list and counted.
+#
+# Every entry says why. A table is one of the game's translations or dialogue;
+# a code entry is a chain or list whose values are words a player reads, not
+# numbers a page could publish.
+#
+# ## What an entry needs
+#
+#   [[sections]]  match   a section name, or a pattern: `*` stands for any text.
+#                 why     what the table holds.
+#   [[code]]      kind    the entry's kind as the list shows it: chain, packed.
+#                 sample  how the entry's sample begins, exactly as the list
+#                         shows it (the list cuts it at 80 characters).
+#                 why     what the code holds.
+#
+# A patch that rewrites a sample brings the entry back as new, which is wanted:
+# changed code is worth one look.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file; a
+# regeneration cannot touch what you type here.
+
+[[sections]]
+match = "*LANG"
+why = "the game's text in its languages"
+
+[[sections]]
+match = "NPCdialogue*"
+why = "what the NPCs say, in each language"
+
+[[code]]
+kind = "chain"
+sample = '34==this._GenINFO[166]?this._DT1="Talk_to_Grasslands_Gary'
+why = "a tutorial's text, chosen by step"
+
+[[code]]
+kind = "chain"
+sample = '1>c.asNumber(a.engine.getGameAttribute("OptionsListAccount")[406])?this._DummyText="Constr'
+why = "a tutorial's text, chosen by step"
+
+[[code]]
+kind = "chain"
+sample = '"Samurai_Guardian"==this._DT?this._DT="Samurai"'
+why = "sprite names mapped to display names"
+
+[[code]]
+kind = "chain"
+sample = 'if("Mining_Exp"==e._GainsDisplayList[s][0])'
+why = "a skill's gain name mapped to its skill number"
+
+[[code]]
+kind = "chain"
+sample = '1.6==a.engine.getGameAttribute("Holes")[11][18]?this._DT1="..._..._'
+why = "dialogue spoken by the Hole's NPC"
+
+[[code]]
+kind = "chain"
+sample = '5999<c.asNumber(this._PlayerCreationInfo[22])?this._DummyTexto="Y"'
+why = "the grade letter a character-creation score shows"

@@ -79,6 +79,9 @@ class UpdateReport:
     changed_facts: list[str] = field(default_factory=list)
     #: Why there is no changelog, when there is none.
     no_changelog: str | None = None
+    #: True for a report written after the capture, which never learned which
+    #: repositories failed to build.
+    failed_unknown: bool = False
 
     @property
     def broke(self) -> int:

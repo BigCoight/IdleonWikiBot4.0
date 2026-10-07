@@ -83,3 +83,14 @@ def test_refreshing_from_a_capture_that_is_not_there_raises(tmp_path: Path) -> N
     refresh(tmp_path, "1.20")
     with pytest.raises(FileNotFoundError, match="1.21"):
         refresh(tmp_path, "1.21")
+
+
+def test_export_can_mirror_its_build_onto_latest() -> None:
+    import argparse
+
+    from idleonwikibot.core.cli import export
+
+    parser = argparse.ArgumentParser()
+    export.add_parser(parser.add_subparsers())
+    assert parser.parse_args(["export", "--version", "1.22", "--latest"]).latest is True
+    assert parser.parse_args(["export", "--version", "1.22"]).latest is False

@@ -2,6 +2,7 @@
 {% block title %}Capture{% if context.title %} {{ context.title }}{% endif %}{% endblock %}
 {% block content %}
 <style>
+ol.found { margin: 0; padding-left: 2.2em; columns: 2; font-size: 0.9em; }
   #code span[data-n] { border-radius: 2px; cursor: pointer; }
   #code span.hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
   #code span.picked { background: color-mix(in srgb, var(--accent) 28%, transparent); outline: 1px solid var(--accent); }
@@ -26,7 +27,11 @@ the save writes the fact's declaration and a test made from the captured values.
 </form>
 
 {% if context.found %}
-<p class="dim">{{ context.found|length }} function(s) hold that string{% if context.found|length >= 40 %} (the first 40){% endif %}:
+<p class="dim">{{ context.found_total }} function(s) hold that string{% if context.found_total > context.found|length %}; the first {{ context.found|length }} are listed, so narrow the string{% endif %}:</p>
+<ol class="found">
+{% for one in context.found %}<li><a class="mono" href="/capture?version={{ context.label|urlencode }}&amp;find={{ context.query.find|urlencode }}&amp;at={{ one.at }}">#{{ one.at + 1 }} {{ one.name or "(no name)" }}</a> <span class="dim">{{ one.length }} bytes</span></li>
+{% endfor %}</ol>
+{% endif %}:
 {% for one in context.found %}<a class="mono" href="/capture?version={{ context.label|urlencode }}&amp;find={{ context.query.find|urlencode }}&amp;at={{ one.at }}">#{{ one.at + 1 }} ({{ one.length }} bytes)</a>{{ ", " if not loop.last }}{% endfor %}</p>
 {% endif %}
 
@@ -120,6 +125,12 @@ function holeRow(offer, h, i) {
   </tr>`;
 }
 
+function where() {
+  if (OFFERS.branch) return `declared on the rule's branch ${OFFERS.branch[0]}.${OFFERS.branch[1]}, read there alone`;
+  if (OFFERS.block) return `declared on the rule's function ${OFFERS.block}, read there alone`;
+  return "declared on the code the page opened";
+}
+
 function draw() {
   const offers = document.getElementById("offers");
   const existing = OFFERS.existing.length
@@ -127,10 +138,12 @@ function draw() {
     : "";
   offers.innerHTML = existing + OFFERS.offers.map((o, k) => `
     <section data-k="${k}">
-      <h3>${o.kind === "chain" ? "Threshold chain, run" : "Pieces with holes"}</h3>
-      ${o.anchors.length ? `<p>anchor <select data-k="${k}" class="anchor">${o.anchors.map(([a, n]) =>
+      <h3>${{chain: "Threshold chain, run", keyed: "Equality chain, read by key", fills: "Screen fills, by key", pieces: "Pieces with holes"}[o.kind]}</h3>
+      ${o.anchors.length && (o.kind === "pieces" && OFFERS.located) ? `<p>anchor <select data-k="${k}" class="anchor"><option value="" ${o.anchor === null ? "selected" : ""}>none: ${esc(where())}</option>${o.anchors.map(([a, n]) =>
         `<option value="${esc(a)}" ${a === o.anchor ? "selected" : ""}>"${esc(a)}" (${n} in the bundle)</option>`).join("")}</select></p>`
-        : `<p class="dim">No anchor: declared on the rule's own branch.</p>`}
+        : o.anchors.length && o.anchor !== null ? `<p>anchor <select data-k="${k}" class="anchor">${o.anchors.map(([a, n]) =>
+        `<option value="${esc(a)}" ${a === o.anchor ? "selected" : ""}>"${esc(a)}" (${n} in the bundle)</option>`).join("")}</select></p>`
+        : `<p class="dim">No anchor: ${esc(where())}.</p>`}
       ${o.holds ? `<p class="dim">The chain is the one giving "${esc(o.holds)}" in the function holding the anchor: that string alone is in several chains.</p>` : ""}
       ${o.pieces.map(p => `<pre class="rule">${esc(p)}</pre>`).join("")}
       ${o.kind === "pieces" ? `<div class="scrolls"><table class="holes"><tr><th>hole</th><th>code</th><th>name</th><th>type</th><th>low</th><th>high</th></tr>

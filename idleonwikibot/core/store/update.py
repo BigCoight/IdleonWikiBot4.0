@@ -247,6 +247,43 @@ def _load_pak(pak_path: Path | None, progress: Progress) -> Pak | None:
         return None
 
 
+def compare_builds(
+    archive: Archive, label: str, at_the_time: bool, progress: Progress
+) -> tuple[Changelog | None, str | None]:
+    """``label`` against the build before it: the changelog, or why there is none.
+
+    Re-derives the predecessor where it needs to be; see :func:`_compare`.
+    """
+    entries = archive.in_build_order()
+    position = next(i for i, entry in enumerate(entries) if entry.label == label)
+    if position == 0:
+        return None, (
+            f"{label} is the earliest build in the archive, so there is nothing "
+            f"to compare it against."
+        )
+
+    progress("comparing")
+    previous = archive.by_label(entries[position - 1].label)
+    current = archive.by_label(label)
+    mode = AT_THE_TIME
+    why = None if at_the_time else needs_rederiving((previous, current))
+    if why is not None:
+        progress(why)
+        try:
+            previous, current = rederive_pair(
+                archive, (previous, current), progress=progress
+            )
+            mode = REDERIVED
+        except CannotRederive as error:
+            # Not fatal, for the reason `changelog` gives: three of the four
+            # comparisons cannot be distorted by a rendering, and refusing the
+            # patch its whole report to protect the fourth costs more than it
+            # saves. The report says which of the two questions it answered.
+            progress(str(error))
+
+    return build_changelog(previous, current, mode=mode), None
+
+
 def _compare(
     archive: Archive,
     label: str,
@@ -270,35 +307,9 @@ def _compare(
     as what the patch brought. A release that moved the format or the renderer
     otherwise puts this project's own changes into it under the game's name.
     """
-    entries = archive.in_build_order()
-    position = next(i for i, entry in enumerate(entries) if entry.label == label)
-    if position == 0:
-        result.no_changelog = (
-            f"{label} is the earliest build in the archive, so there is nothing "
-            f"to compare it against."
-        )
+    result.changelog, result.no_changelog = compare_builds(archive, label, at_the_time, progress)
+    if result.changelog is None:
         return
-
-    progress("comparing")
-    previous = archive.by_label(entries[position - 1].label)
-    current = archive.by_label(label)
-    mode = AT_THE_TIME
-    why = None if at_the_time else needs_rederiving((previous, current))
-    if why is not None:
-        progress(why)
-        try:
-            previous, current = rederive_pair(
-                archive, (previous, current), progress=progress
-            )
-            mode = REDERIVED
-        except CannotRederive as error:
-            # Not fatal, for the reason `changelog` gives: three of the four
-            # comparisons cannot be distorted by a rendering, and refusing the
-            # patch its whole report to protect the fourth costs more than it
-            # saves. The report says which of the two questions it answered.
-            progress(str(error))
-
-    result.changelog = build_changelog(previous, current, mode=mode)
     result.page = write_markdown(result.changelog, exported_root)
     write_new(result.changelog, exported_root)
 
