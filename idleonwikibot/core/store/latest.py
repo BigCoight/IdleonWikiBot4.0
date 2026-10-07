@@ -5,8 +5,10 @@ committed. One capture's data lives there under a fixed name, so ``git diff`` on
 it is exactly what a patch changed and history holds every previous state without
 a directory per build. JSON and TypeScript delta well between builds.
 
-**It is refreshed as a step of the capture, never by hand.** A folder whose
-freshness is somebody's habit is stale by the next capture.
+**It is refreshed by a command, never by copying.** `update` does it as a step
+of the capture; ``export --latest`` does it after an export of a build already
+captured (a merge that changed a repository or a fact). A folder whose freshness
+is somebody's habit is stale by the next capture.
 
 Four rules, and each one is a thing that goes wrong otherwise:
 

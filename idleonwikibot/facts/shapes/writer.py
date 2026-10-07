@@ -49,8 +49,12 @@ class Capture:
     holes: list[HoleOffer]
     record: Any
     matched: list[str]
-    #: ``(block, key)`` for a chain declared on a rule's branch.
+    #: ``(block, key)`` for a fact declared on a rule's branch.
     branch: tuple[str, str] | None = None
+    #: The function, for a fact declared on a whole-function rule.
+    block: str | None = None
+    #: Whether ``anchor`` is a name the compiler keeps rather than a string.
+    anchor_name: bool = False
     #: For a chain anchored on its surroundings: a string one of its arms gives.
     holds: str | None = None
     label: str = ""
@@ -134,14 +138,17 @@ def _hole_type(one: HoleOffer) -> str:
 
 def declaration_source(capture: Capture) -> str:
     """The module that declares the fact."""
-    if capture.kind == "chain":
+    if capture.kind in {"chain", "keyed"}:
         return _chain_source(capture)
+    if capture.kind == "fills":
+        return _fills_source(capture)
     holes = [one for one in capture.holes if one.hole]
     types = sorted({one.type for one in holes})
     fields = "\n".join(f"    {one.name}: {_annotation(capture.record[one.name])}" for one in holes)
     typed = "\n".join(f'            "{one.name}": {_hole_type(one)},' for one in holes)
     anchor = f"        anchor=Literal({json.dumps(capture.anchor)}),\n" if capture.anchor else ""
     imports = "from idleonwikibot.facts.shapes.anchors import Literal\n" if capture.anchor else ""
+    where, extracted = _where(capture)
     return f'''"""{_sentence(capture.about)}
 
 Captured from {capture.label or "the newest build"}'s code, where the pieces matched::
@@ -151,7 +158,7 @@ Captured from {capture.label or "the newest build"}'s code, where the pieces mat
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
+from idleonwikibot.core.extract.facts import {extracted}
 {imports}from idleonwikibot.facts.shapes.holes import {", ".join(types)}
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.base import Model
@@ -165,7 +172,7 @@ class {_model(capture.name)}(Model):
 
 {_constant(capture.name)} = Fact(
     name="{capture.name}",
-    at=WHOLE_FILE,
+    at={where},
     about={json.dumps(capture.about)},
     read=Pieces(
 {anchor}        pieces=(
@@ -180,34 +187,84 @@ class {_model(capture.name)}(Model):
 '''
 
 
-def _chain_source(capture: Capture) -> str:
-    values = [one["value"] for one in capture.record["steps"]]
-    value_type = " | ".join(sorted({_annotation(one) for one in values}))
+def _where(capture: Capture) -> tuple[str, str]:
+    """``at=`` for the capture, and the names it needs from ``core.extract.facts``."""
     if capture.branch is not None:
-        where, read = f"Branch({json.dumps(capture.branch[0])}, {json.dumps(capture.branch[1])})", "Chain()"
-        imports = "from idleonwikibot.core.extract.facts import Branch, Fact\n"
-    else:
-        holds = f", holds={json.dumps(capture.holds)}" if capture.holds else ""
-        where, read = "WHOLE_FILE", f"Chain(anchor=Literal({json.dumps(capture.anchor)}){holds})"
-        imports = (
-            "from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact\n"
-            "from idleonwikibot.facts.shapes.anchors import Literal\n"
-        )
+        return f"Branch({json.dumps(capture.branch[0])}, {json.dumps(capture.branch[1])})", "Branch, Fact"
+    if capture.block is not None:
+        return f"Block({json.dumps(capture.block)})", "Block, Fact"
+    return "WHOLE_FILE", "WHOLE_FILE, Fact"
+
+
+def _fills_source(capture: Capture) -> str:
+    """A screen's fills: the start pattern, and what each key's ``$`` is."""
+    where, extracted = _where(capture)
+    anchor_type = "Name" if capture.anchor_name else "Literal"
+    anchor = f"anchor={anchor_type}({json.dumps(capture.anchor)}), " if capture.anchor else ""
+    imports = (
+        f"from idleonwikibot.facts.shapes.anchors import {anchor_type}\n" if capture.anchor else ""
+    )
     model = _model(capture.name)
     return f'''"""{_sentence(capture.about)}
 
-Captured from {capture.label or "the newest build"}'s code, a threshold chain read by running it::
+Captured from {capture.label or "the newest build"}'s code, a screen's fills read from the tests after its start::
 
 {_indented(capture.matched)}
 """
 
 from __future__ import annotations
 
-{imports}from idleonwikibot.facts.shapes.chain import Chain
+from idleonwikibot.core.extract.facts import {extracted}
+{imports}from idleonwikibot.facts.shapes.fills import Fills
 from idleonwikibot.models.base import Model
 
 
-class {model.removesuffix("Record")}Step(Model):
+class {model}(Model):
+    """The ``{capture.name}`` record: what each key's ``$`` is, as the bundle writes it."""
+
+    dollar: dict[str, str]
+
+
+{_constant(capture.name)} = Fact(
+    name="{capture.name}",
+    at={where},
+    about={json.dumps(capture.about)},
+    read=Fills({anchor}start={json.dumps(capture.pieces[0])}),
+    gives={model},
+)
+'''
+
+
+def _chain_source(capture: Capture) -> str:
+    keyed = capture.kind == "keyed"
+    reader = "Keyed" if keyed else "Chain"
+    values = [*capture.record["keys"].values(), capture.record["otherwise"]] if keyed else [
+        one["value"] for one in capture.record["steps"]
+    ]
+    value_type = " | ".join(sorted({_annotation(one) for one in values}))
+    if capture.branch is not None:
+        where, read = f"Branch({json.dumps(capture.branch[0])}, {json.dumps(capture.branch[1])})", f"{reader}()"
+        imports = "from idleonwikibot.core.extract.facts import Branch, Fact\n"
+    else:
+        holds = f", holds={json.dumps(capture.holds)}" if capture.holds else ""
+        where, read = "WHOLE_FILE", f"{reader}(anchor=Literal({json.dumps(capture.anchor)}){holds})"
+        imports = (
+            "from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact\n"
+            "from idleonwikibot.facts.shapes.anchors import Literal\n"
+        )
+    model = _model(capture.name)
+    if keyed:
+        how = "a chain of equality tests read as its keys"
+        models = f'''class {model}(Model):
+    """The ``{capture.name}`` record: the value for each key, and for any other."""
+
+    reads: str
+    keys: dict[str, {value_type}]
+    otherwise: {value_type}'''
+    else:
+        how = "a threshold chain read by running it"
+        step = model.removesuffix("Record") + "Step"
+        models = f'''class {step}(Model):
     """One band of ``{model}.steps``: the value below ``below``; None is the last."""
 
     below: float | None
@@ -218,7 +275,21 @@ class {model}(Model):
     """The ``{capture.name}`` record."""
 
     reads: str
-    steps: list[{model.removesuffix("Record")}Step]
+    steps: list[{step}]'''
+    return f'''"""{_sentence(capture.about)}
+
+Captured from {capture.label or "the newest build"}'s code, {how}::
+
+{_indented(capture.matched)}
+"""
+
+from __future__ import annotations
+
+{imports}from idleonwikibot.facts.shapes.{reader.lower()} import {reader}
+from idleonwikibot.models.base import Model
+
+
+{models}
 
 
 {_constant(capture.name)} = Fact(
@@ -258,12 +329,20 @@ def _test_bundle(capture: Capture) -> str:
     """The smallest bundle the fact reads: each match once, in a function."""
     if capture.branch is not None:
         block, key = capture.branch
-        return f'q._customBlock_{block}=function(e,t){{if({json.dumps(key)}==e)return {capture.matched[0]}}};'
-    kept = [one for one in capture.matched if not any(one != other and one in other for other in capture.matched)]
+        code = capture.matched[0] if capture.kind in {"chain", "keyed"} else f"({','.join(_kept(capture))})"
+        return f'q._customBlock_{block}=function(e,t){{if({json.dumps(key)}==e)return {code}}};'
+    if capture.block is not None:
+        return f"q._customBlock_{capture.block}=function(e,t){{{';'.join(dict.fromkeys(_kept(capture)))}}};"
+    kept = _kept(capture)
     body = ";".join(dict.fromkeys(kept))
-    if capture.anchor is not None and json.dumps(capture.anchor) not in body:
+    if capture.anchor is not None and not capture.anchor_name and json.dumps(capture.anchor) not in body:
         body += f";{json.dumps(capture.anchor)}"
     return f"function captured(){{{body}}}"
+
+
+def _kept(capture: Capture) -> list[str]:
+    """The matched code, without a match another holds."""
+    return [one for one in capture.matched if not any(one != other and one in other for other in capture.matched)]
 
 
 def _pieces(pieces: list[str]) -> str:

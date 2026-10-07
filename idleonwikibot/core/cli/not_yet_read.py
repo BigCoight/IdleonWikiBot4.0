@@ -82,6 +82,6 @@ def summary(result: not_yet_read.NotYetRead) -> str:
             f"  exported columns still unnamed {counted(list(result.unnamed))}",
             f"  code-held data no fact reads   {counted(list(result.code))}",
             f"  set aside: {result.read_by_facts} read by a fact, "
-            f"{result.positions} screen positions",
+            f"{result.positions} screen positions, {result.not_data} not data",
         ]
     )

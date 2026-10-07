@@ -98,3 +98,23 @@ def test_a_fact_whose_value_moved_is_listed_for_review(tmp_path: Path) -> None:
     )
     report = build_report("1.22", sections, exported, _lists(), {}, None)
     assert report.changed_facts == ["tiny_cog_roll"]
+
+
+def test_a_report_written_after_the_capture_says_failures_were_not_kept(tmp_path: Path) -> None:
+    from idleonwikibot.core.store.update_report import UpdateReport
+
+    report = UpdateReport(label="1.22", previous="1.21", failed_unknown=True)
+    assert UpdateReport.from_json(report.to_json()).failed_unknown is True
+    older = report.to_json()
+    del older["failed_unknown"]
+    assert UpdateReport.from_json(older).failed_unknown is False
+
+
+def test_update_report_is_a_command() -> None:
+    import argparse
+
+    from idleonwikibot.core.cli import update_report
+
+    parser = argparse.ArgumentParser()
+    update_report.add_parser(parser.add_subparsers())
+    assert parser.parse_args(["update-report", "--version", "1.22"]).version == "1.22"

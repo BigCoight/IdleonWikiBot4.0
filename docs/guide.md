@@ -84,6 +84,20 @@ parses the bundle, runs every fact and builds every repository.
 python -m idleonwikibot not-yet-read --version 1.22
 ```
 
+### `update-report`
+
+Writes the update report, `update_report.json` beside the build's export, for a
+build already captured: `update` stops at "already captured" and writes nothing.
+It reads the build's `not_yet_read.json`, compares the build with the one before
+it, and does not capture, extract or write wiki pages.
+
+Reach for it when `/report` says no build has a report. Which repositories
+failed to build is not kept after the capture, so it lists none and says so.
+
+```bash
+python -m idleonwikibot update-report --version 1.22
+```
+
 ### `changelog`
 
 The full report between two captures, read out of the archive: the sections
@@ -174,6 +188,7 @@ and TypeScript exports under `generated/exported/<version>/`. See
 - `--only SpelunkingUpgradeRepo` -- one repository, by class name.
 - `--no-typescript` -- JSON only.
 - `--strict` -- raise on a bad value instead of warning; for verification runs.
+- `--latest` -- mirror the build onto `exported/latest/` afterwards, as `update` does.
 
 ```bash
 python -m idleonwikibot export --version 1.22

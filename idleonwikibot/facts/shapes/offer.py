@@ -7,7 +7,11 @@ that could read it and what each would read on the build loaded:
   ``1`` stays written (``ResearchStuff("Grid_Bonus", 69, 0)``: the ``0`` is an
   argument, not a value), and the person ticks any literal in or out;
 - **chain**: where the node is, or sits in, a threshold chain, the chain run
-  over its input.
+  over its input;
+- **keyed**: where it is, or sits in, a chain of equality tests, read as
+  ``{key: value}``;
+- **fills**: where it tests a term and fills ``$`` in a text drawn before it,
+  the screen's fills by key.
 
 A hole's name is suggested from the nearest string the code gives it --
 ``ResearchStuff("Grid_Bonus", 69, 0)`` names ``69`` ``grid_bonus`` -- and its
@@ -24,7 +28,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 from tree_sitter import Node
@@ -32,14 +36,19 @@ from tree_sitter import Node
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.logic.canonical import Canon
 from idleonwikibot.core.logic.canonical_render import canonical_text
-from idleonwikibot.facts.shapes.anchors import Literal, scope_of, scopes
+from idleonwikibot.facts.shapes.anchors import Anchor, Literal, Name, scope_of, scopes
 from idleonwikibot.facts.shapes.chain import Chain, chain_around
+from idleonwikibot.facts.shapes.fills import Fills
 from idleonwikibot.facts.shapes.holes import Chance, HoleType, Int, Number, Text, Words
+from idleonwikibot.facts.shapes.keyed import Keyed, read_keyed
 from idleonwikibot.facts.shapes.pattern import PatternError
-from idleonwikibot.facts.shapes.pieces import Pieces, scopes_of
+from idleonwikibot.facts.shapes.pieces import RUNS, Pieces, scopes_of
 
 #: Literals left written by default: an argument, not a value.
 WRITTEN = frozenset({0.0, 1.0})
+
+#: The most a name may occur in the bundle and still be tried as an anchor.
+RARE = 500
 
 #: How many anchors a chain offer tries before refusing.
 TRIED = 12
@@ -100,6 +109,9 @@ class Offer:
     #: The code each piece matched, as the bundle writes it: the saved test's
     #: source.
     matched: list[str] = field(default_factory=list)
+    #: For a fills offer: whether the anchor is a name the compiler keeps
+    #: (``SushiUPG``) rather than a string.
+    anchor_name: bool = False
 
 
 def snake(text: str) -> str:
@@ -183,7 +195,13 @@ def pieces_offer(
     the declaration would read them: from the anchor across the whole bundle."""
     holes = chosen if chosen is not None else hole_offers(selected)
     anchors = anchors_for(selected, body, source)
-    anchor = anchor if anchor is not None else (anchors[0][0] if anchors else None)
+    # A rule is declared on its own branch or function, which is the scope: an
+    # anchor would send the read across the whole bundle. The page may still
+    # choose one; "" is the choice of none.
+    if anchor is None:
+        anchor = None if where.located else (anchors[0][0] if anchors else None)
+    elif anchor == "":
+        anchor = None
     named = {(one.start, one.end): f"${one.name}" for one in holes if one.hole}
     patterns = [canonical_text(piece, named) for piece in selected]
     offer = Offer("pieces", anchor, anchors, patterns, holes)
@@ -202,8 +220,11 @@ def pieces_offer(
     return offer
 
 
-def chain_offer(selected: Canon, body: Canon, where: Where, source: bytes) -> Offer | None:
+def chain_offer(selected: Canon, body: Canon, where: Where, source: bytes, kind: str = "chain") -> Offer | None:
     """The threshold chain the selection is or sits in, run; None where there is none.
+
+    ``kind="keyed"`` reads the same chain as ``{key: value}`` instead
+    (:mod:`facts.shapes.keyed`), and is offered only where it reads.
 
     A chain that is the whole of a rule's value is declared on the rule's
     branch and needs no anchor; any other is anchored on its rarest string.
@@ -211,12 +232,18 @@ def chain_offer(selected: Canon, body: Canon, where: Where, source: bytes) -> Of
     chain = chain_around(body, selected.start, selected.end)
     if chain is None:
         return None
+    reader: type[Chain] | type[Keyed] = Keyed if kind == "keyed" else Chain
+    if kind == "keyed":
+        try:
+            read_keyed(chain)
+        except FactNotFound:
+            return None
     whole = (chain.start, chain.end) == (body.start, body.end) and where.branch is not None
     anchors = [] if whole else anchors_for([chain], body, source)
-    offer = Offer("chain", None, anchors, [canonical_text(chain)], matched=[_code(source, chain)])
+    offer = Offer(kind, None, anchors, [canonical_text(chain)], matched=[_code(source, chain)])
     if not anchors:
         try:
-            offer.record = Chain()(where.body, source)
+            offer.record = reader()(where.body, source)
         except FactNotFound as error:
             offer.refused = str(error)
         return offer
@@ -227,12 +254,140 @@ def chain_offer(selected: Canon, body: Canon, where: Where, source: bytes) -> Of
     tries += [(Literal(one), anchors[0][0]) for one, _count in _around(where, source)[:TRIED]]
     for scope, holds in tries:
         try:
-            offer.record = Chain(anchor=scope, holds=holds)(where.root, source)
+            offer.record = reader(anchor=scope, holds=holds)(where.root, source)
         except FactNotFound as error:
             offer.refused = offer.refused or str(error)
             continue
         offer.anchor, offer.holds, offer.refused = scope.value, holds, None
         break
+    return offer
+
+
+def fills_offer(selected: Canon, body: Canon, where: Where, source: bytes) -> Offer | None:
+    """The fills of a screen's text, where the selection tests a term and fills
+    ``$`` in the text a statement before it drew; None where it does not.
+
+    The start is that statement's right-hand side with the tested terms as the
+    holes (:mod:`facts.shapes.fills`); the terms must be names or attributes
+    the start holds, and a key names them in the order the code writes them.
+    """
+    replaced = [
+        one for one in selected.walk()
+        if one.kind == "method" and one.label == "replace" and len(one.children) == 4
+        and one.children[2].kind == "str" and one.children[2].value == "$"
+    ]
+    if not replaced:
+        return None
+    text_term = replaced[0].children[1]
+    block, at = _block_of(body, selected)
+    if block is None:
+        return None
+    tested = _tested_terms(selected)
+    for statement in reversed(block.children[:at]):
+        for assign in (one for one in statement.walk() if one.kind == "assign" and one.children):
+            if assign.children[0].digest != text_term.digest:
+                continue
+            start = assign.children[-1]
+            if any(one.kind == "method" and one.label == "replace" for one in start.walk()):
+                # Another fill of the text, not the read that draws it.
+                continue
+            subjects = _outermost([one for one in start.walk() if one.digest in tested])
+            if subjects:
+                return _fills_of(subjects, start, statement, selected, body, where, source)
+    return None
+
+
+def _arms_of(fills: Fills, node: Node, source: bytes) -> list[Canon]:
+    """The statements after the start that fill a mark: the code the record's
+    keys are read from, so a test made from it reads every key."""
+    start = min(fills.starts(scopes_of(node, source, fills.anchor), source), key=lambda one: one.block)
+    return [
+        one for one in start.following
+        if fills.read_after(replace(start, following=(one,)), source)
+    ]
+
+
+def _in(node: Canon, text: str) -> bool:
+    """Whether ``node`` holds the string ``text``."""
+    return any(one.kind == "str" and one.value == text for one in node.walk())
+
+
+def _tested_terms(selected: Canon) -> set[bytes]:
+    """The digests of the terms the selection tests: ``S == n`` and ``contains(list, S)``."""
+    found: set[bytes] = set()
+    for one in selected.walk():
+        if one.kind == "binary" and one.label in {"==", "==="} and len(one.children) == 2:
+            first, second = one.children
+            if "num" in {first.kind, second.kind} and {first.kind, second.kind} != {"num"}:
+                found.add((second if first.kind == "num" else first).digest)
+        elif one.kind == "method" and one.label == "contains" and len(one.children) == 3:
+            found.add(one.children[2].digest)
+    return found
+
+
+def _outermost(nodes: list[Canon]) -> list[Canon]:
+    """``nodes`` in the code's order, one of each term, none inside another."""
+    kept: list[Canon] = []
+    for one in sorted(nodes, key=lambda two: (two.start, -two.end)):
+        if one.kind in {"num", "str"} or any(two.start <= one.start and one.end <= two.end for two in kept):
+            continue
+        kept.append(one)
+    return kept
+
+
+def _block_of(body: Canon, selected: Canon) -> tuple[Canon | None, int]:
+    """The innermost block or sequence holding ``selected`` in one of its
+    statements, and that statement's place in it."""
+    found: tuple[Canon | None, int] = (None, 0)
+    for node in body.walk():
+        if node.kind not in RUNS:
+            continue
+        for at, child in enumerate(node.children):
+            if child.start <= selected.start and selected.end <= child.end and (
+                found[0] is None or node.end - node.start <= found[0].end - found[0].start
+            ):
+                found = (node, at)
+    return found
+
+
+def _fills_of(
+    subjects: list[Canon], start: Canon, statement: Canon, selected: Canon, body: Canon, where: Where, source: bytes
+) -> Offer:
+    names: dict[tuple[int, int], str] = {}
+    used: set[str] = set()
+    parents = {id(child): node for node in start.walk() for child in node.children}
+    for subject in subjects:
+        name = _suggested(subject, parents)
+        while name in used:
+            name += "_2"
+        used.add(name)
+        for one in start.walk():
+            if one.digest == subject.digest:
+                names[(one.start, one.end)] = f"${name}"
+    pattern_text = canonical_text(start, names)
+    offer = Offer("fills", None, [], [pattern_text], matched=[_code(source, statement), _code(source, selected)])
+    own = [one for one, _count in anchors_for([start], body, source) if _in(start, one)]
+    counts = {one.label: source.count(one.label.encode()) for one in start.walk() if one.kind == "member"}
+    named = sorted((one for one, count in counts.items() if count <= RARE), key=lambda one: (counts[one], one))
+    around = [one for one, _count in anchors_for([start], body, source)]
+    tries: list[Anchor | None] = [None] if where.located else [
+        *(Literal(one) for one in own[:TRIED]), *(Name(one) for one in named[:TRIED]),
+        *(Literal(one) for one in around[:TRIED] if one not in own),
+    ]
+    for scope in tries:
+        try:
+            fills = Fills(start=pattern_text, anchor=scope)
+            node = where.body if scope is None else where.root
+            offer.record = fills(node, source)
+        except (FactNotFound, PatternError, ValueError) as error:
+            offer.refused = offer.refused or str(error)
+            continue
+        offer.anchor = scope.value if isinstance(scope, Literal) else scope.name if scope else None
+        offer.anchor_name = isinstance(scope, Name)
+        offer.refused = None
+        offer.matched = [_code(source, statement), *(_code(source, one) for one in _arms_of(fills, node, source))]
+        break
+    offer.anchors = [(offer.anchor, source.count(offer.anchor.encode()))] if offer.anchor else []
     return offer
 
 
@@ -265,6 +420,13 @@ class Where:
     root: Node
     body: Node
     branch: tuple[str, str] | None = None
+    #: The function, for a rule that is a whole function.
+    block: str | None = None
+
+    @property
+    def located(self) -> bool:
+        """Whether the body is one a fact is declared on, so needs no anchor."""
+        return self.branch is not None or self.block is not None
 
 
 def offers(
@@ -284,9 +446,13 @@ def offers(
         if not any(other is not one and other.start <= one.start and one.end <= other.end for other in selected)
     ]
     found = [pieces_offer(outer, body, where, source, holes, anchor)]
-    chain = chain_offer(selected[-1], body, where, source)
-    if chain is not None:
-        found.append(chain)
+    for kind in ("chain", "keyed"):
+        offered = chain_offer(selected[-1], body, where, source, kind)
+        if offered is not None:
+            found.append(offered)
+    filling = fills_offer(selected[-1], body, where, source)
+    if filling is not None:
+        found.append(filling)
     return found
 
 

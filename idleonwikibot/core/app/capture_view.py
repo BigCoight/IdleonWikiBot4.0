@@ -41,12 +41,13 @@ from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.facts.registry import all_facts
 from idleonwikibot.facts.shapes.anchors import Literal, occurrences, scope_of
 from idleonwikibot.facts.shapes.chain import Chain
+from idleonwikibot.facts.shapes.keyed import Keyed
 from idleonwikibot.facts.shapes.offer import Offer, Where, body_tree, offers
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.writer import Capture, SaveRefused, write
 
-#: The most occurrences of a string listed for choosing between.
-LISTED = 40
+#: The most functions holding a string listed for choosing between.
+LISTED = 200
 
 
 class Loaded:
@@ -66,6 +67,15 @@ class Loaded:
     def handlers(self) -> dict[str, Node]:
         """Every handler's body by name: ten seconds a time, so once."""
         return {one.name: one.body for one in find_handlers(self.tree, self.source, set())}
+
+    @cached_property
+    def handler_names(self) -> dict[tuple[int, int], str]:
+        """Each handler's name by the span of the function holding its body."""
+        return {
+            (one.parent.start_byte, one.parent.end_byte): name
+            for name, one in self.handlers.items()
+            if one.parent is not None
+        }
 
 
 _lock = threading.Lock()
@@ -99,12 +109,17 @@ class Body:
     #: How the page names it: ``rule=...``, ``handler=...`` or ``find=...&at=n``.
     title: str
     node: Node
-    #: ``(block, key)`` for a rule.
+    #: ``(block, key)`` for a rule that is one branch of a dispatch function.
     branch: tuple[str, str] | None = None
+    #: The function, for a rule that is a whole function.
+    block: str | None = None
 
 
 def rule_body(load: Loaded, name: str) -> Body:
     """A rule, ``Function.Key``, as the code it returns.
+
+    ``Function.Function`` is the whole function, which has no branch to name:
+    the body is the function's own.
 
     Raises:
         KeyError: If the build has no such rule.
@@ -117,6 +132,8 @@ def rule_body(load: Loaded, name: str) -> Body:
     try:
         return Body(f"rule {name}", branch_value(body, load.source, key), (raw, key))
     except FactNotFound as error:
+        if key == function:
+            return Body(f"rule {name}", body, block=raw)
         raise KeyError(f"{name}: {error}") from error
 
 
@@ -139,6 +156,31 @@ def found_bodies(load: Loaded, text: str) -> list[Node]:
         scope = scope_of(one, root)
         scopes[(scope.start_byte, scope.end_byte)] = scope
     return [scopes[key] for key in sorted(scopes)]
+
+
+def function_name(load: Loaded, node: Node) -> str:
+    """What the bundle calls the function ``node``: its handler name, the
+    ``_customBlock_`` or event it is assigned to, or the variable holding it;
+    empty for an anonymous one."""
+    handler = load.handler_names.get((node.start_byte, node.end_byte))
+    if handler is not None:
+        return handler
+    parent = node.parent
+    while parent is not None and parent.type == "parenthesized_expression":
+        parent = parent.parent
+    if parent is None:
+        return ""
+    if parent.type == "assignment_expression":
+        left = parent.child_by_field_name("left")
+        member = left.child_by_field_name("property") if left is not None and left.type == "member_expression" else left
+        return load.source[member.start_byte : member.end_byte].decode("utf-8", "replace") if member else ""
+    if parent.type == "pair":
+        key = parent.child_by_field_name("key")
+        return load.source[key.start_byte : key.end_byte].decode("utf-8", "replace") if key else ""
+    if parent.type == "variable_declarator":
+        name = parent.child_by_field_name("name")
+        return load.source[name.start_byte : name.end_byte].decode("utf-8", "replace") if name else ""
+    return ""
 
 
 def opened(load: Loaded, query: dict[str, str]) -> Body:
@@ -191,10 +233,17 @@ def page_context(archive: Archive, query: dict[str, str]) -> dict[str, Any]:
     load = loaded(archive, label)
     context: dict[str, Any] = {"label": label, "query": query, "error": None, "found": []}
     if query.get("find"):
+        every = found_bodies(load, query["find"])
         context["found"] = [
-            {"at": at, "start": one.start_byte, "length": one.end_byte - one.start_byte}
-            for at, one in enumerate(found_bodies(load, query["find"])[:LISTED])
+            {
+                "at": at,
+                "start": one.start_byte,
+                "length": one.end_byte - one.start_byte,
+                "name": function_name(load, one),
+            }
+            for at, one in enumerate(every[:LISTED])
         ]
+        context["found_total"] = len(every)
     try:
         body = opened(load, query)
     except KeyError as error:
@@ -215,6 +264,8 @@ def offer_payload(archive: Archive, payload: dict[str, Any]) -> dict[str, Any]:
         "offers": [asdict(one) for one in found],
         "existing": _existing(loaded(archive, label), found),
         "branch": list(body.branch) if body.branch else None,
+        "block": body.block,
+        "located": body.branch is not None or body.block is not None,
     }
 
 
@@ -227,7 +278,7 @@ def _offered(archive: Archive, payload: dict[str, Any]) -> tuple[str, Body, list
     with remembering():
         tree = body_tree(body.node, load.source)
         selected = [_selected(tree, int(start), int(end)) for start, end in payload["pieces"]]
-        where = Where(load.tree.root_node, body.node, body.branch)
+        where = Where(load.tree.root_node, body.node, body.branch, body.block)
         return label, body, offers(selected, tree, where, load.source, payload.get("chosen"))
 
 
@@ -249,7 +300,7 @@ def _existing(load: Loaded, found: list[Any]) -> list[dict[str, Any]]:
     values = [_leaves(one.record) for one in found if one.record is not None]
     if not values:
         return []
-    shaped = tuple(fact for fact in all_facts() if isinstance(fact.read, (Pieces, Chain)))
+    shaped = tuple(fact for fact in all_facts() if isinstance(fact.read, (Pieces, Chain, Keyed)))
     records, _refused = read_facts(load.tree, load.source, shaped)
     return [
         {"name": name, "record": record}
@@ -289,7 +340,9 @@ def save_payload(archive: Archive, payload: dict[str, Any], root: Path) -> dict[
         holes=offer.holes,
         record=offer.record,
         matched=offer.matched,
-        branch=body.branch if offer.kind == "chain" and offer.anchor is None else None,
+        branch=body.branch if offer.anchor is None else None,
+        block=body.block if offer.anchor is None else None,
+        anchor_name=offer.anchor_name,
         holds=offer.holds,
         label=label,
     )

@@ -70,7 +70,7 @@ def read_weekly_shop_picks(root: Node, source: bytes) -> Record:
     for found in PICK.finditer(screen[start:]):
         entries[pushes.index(found.start())] = found.group(1)
     picks = {}
-    for prefix, at in set(GIVE.findall(screen)):
+    for prefix, at in dict.fromkeys(GIVE.findall(screen)):
         if int(at) not in entries:
             raise FactNotFound(f"the shop hands out {prefix} by _GenINFO[{at}], which no pick fills")
         picks[prefix] = entries[int(at)]

@@ -30,6 +30,7 @@ from typing import Any
 
 from idleonwikibot.core.coverage.column_reads import ColumnReads, record_reads
 from idleonwikibot.core.coverage.fact_reads import trace_facts
+from idleonwikibot.core.coverage.not_data import listed
 from idleonwikibot.core.coverage.structures import Structure, find_structures
 from idleonwikibot.core.extract.facts import FACTS_SECTION
 from idleonwikibot.core.logic.handlers import (
@@ -130,6 +131,8 @@ class NotYetRead:
     #: Structures found and set aside: read by a fact, or screen positions.
     read_by_facts: int = 0
     positions: int = 0
+    #: Sections and code entries ``overrides/names/not_data.toml`` sets aside.
+    not_data: int = 0
     #: Facts that refused while being traced.
     refused: dict[str, str] = field(default_factory=dict)
     #: Repositories that raised while their reads were recorded.
@@ -150,6 +153,7 @@ class NotYetRead:
             code=[CodeEntry(**one) for one in payload.get("code", [])],
             read_by_facts=int(payload.get("read_by_facts", 0)),
             positions=int(payload.get("positions", 0)),
+            not_data=int(payload.get("not_data", 0)),
             refused=dict(payload.get("refused", {})),
             failed=dict(payload.get("failed", {})),
         )
@@ -204,6 +208,9 @@ def gather(
         if held is not None
     ]
     result.sections = _unread_sections(version, reads, handlers, rules, previous)
+    kept = [one for one in result.sections if not listed().section(one.name)]
+    result.not_data = len(result.sections) - len(kept)
+    result.sections = kept
     result.columns = _unread_columns(version, reads, handlers, previous)
     result.unnamed = _unnamed_columns(version, reads, previous)
     _code(result, decipherer, version, rules, handlers, previous)
@@ -457,6 +464,9 @@ def _code(
                 continue
             if traced.reader_of(list(structure.spans), decipherer.source) is not None:
                 result.read_by_facts += 1
+                continue
+            if listed().entry(structure.kind, structure.sample):
+                result.not_data += 1
                 continue
             text = decipherer.source[structure.start : structure.end]
             key = (structure.kind, " ".join(text.decode("utf-8", "replace").split()))

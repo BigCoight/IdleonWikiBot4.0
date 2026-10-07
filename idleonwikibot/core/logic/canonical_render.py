@@ -78,6 +78,11 @@ class _Printer:
     def node(self, node: Canon, outer: int) -> None:
         """Write ``node`` where an operator of strength ``outer`` holds it."""
         start = self.length
+        if node.children and (node.start, node.end) in self.holes:
+            # A hole named for a whole term: the term is written as the hole.
+            self.write(self.holes[(node.start, node.end)])
+            self.spans.append((start, self.length, node))
+            return
         bracketed = _strength(node) < outer
         if bracketed:
             self.write("(")

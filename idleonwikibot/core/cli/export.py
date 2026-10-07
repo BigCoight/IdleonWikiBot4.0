@@ -39,6 +39,7 @@ from idleonwikibot.core.cli.resolve import NotExtracted, add_version, sections_f
 from idleonwikibot.core.export.run import export_all
 from idleonwikibot.core.export.validate import compare_repo, render
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.store.latest import refresh
 from idleonwikibot.core.store.sweep import before_renumbering
 from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.repos.version import Version
@@ -59,6 +60,11 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         "--no-typescript",
         action="store_true",
         help="Write only JSON, skipping the TypeScript interfaces and data.",
+    )
+    export.add_argument(
+        "--latest",
+        action="store_true",
+        help="Mirror the exported build onto exported/latest/ afterwards, as `update` does.",
     )
     add_exported_root(export)
     add_common(export)
@@ -129,6 +135,8 @@ def run_export(args: argparse.Namespace) -> int:
             f"{len(summary.absent)} not in {args.version}: "
             f"{', '.join(sorted(summary.absent))}"
         )
+    if args.latest:
+        print(f"mirrored to latest: {refresh(args.exported_root, resolved.label)} files")
     if version.warnings:
         print()
         print(version.warning_summary())
