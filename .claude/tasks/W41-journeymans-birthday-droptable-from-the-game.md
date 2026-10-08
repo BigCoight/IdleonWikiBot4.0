@@ -75,6 +75,16 @@ from the game's code (`TalentBookRepo` holds the books, W37), drawn into the
 page's existing text and look, not a table: the figures become data, the
 wording and appearance stay. The page compared before and after.
 
+## Added 2026-10-08 (issue #4, tomxc)
+
+> On the `Skeleton Key` item page, create a drop table from game code that
+> shows the chances of what the key can give including arcade gold balls of
+> different amounts, prisma fragments, cosmic balls etc.
+
+**Builds:** the Skeleton Key's rewards and their chances read from the code
+that opens it, drawn as a drop table on its item page (the same route as the
+Birthday Card's open-item drops).
+
 ## How it runs
 
 1. **Read-only, a stop**: the talent's drop code with its lines, the table it

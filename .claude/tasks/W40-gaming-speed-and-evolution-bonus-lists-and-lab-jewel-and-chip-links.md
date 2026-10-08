@@ -74,6 +74,19 @@ two items added 2026-10-06 by tomxc. Quoted as given.
 every list drawing them say Pets and link the Pets page; the entries counted
 before and after.
 
+## Added 2026-10-08 (issue #4, tomxc)
+
+> In Glimbo Bonuses, the automated data is missing the fact Dreadnaught
+> Captain pet also provides a discount to the price.
+
+> Link up Glimbo's Swap Meet (https://idleon.wiki/wiki/Glimbo%27s_Swap_Meet)
+> items to display in `Module:ItemUsedIn` automatically
+
+**Builds:** the Dreadnaught Captain pet traced into the Glimbo price formula
+in `StatBonusRepo`, so the Glimbo list shows it; and Glimbo's Swap Meet trades
+as "Used in" rows on the items they take, read from the game, linking the
+Swap Meet page.
+
 ## How it runs
 
 1. **Read-only, a stop**: the two formulas with their code lines and what feeds
