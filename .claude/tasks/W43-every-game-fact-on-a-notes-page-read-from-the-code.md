@@ -87,6 +87,16 @@ game bonuses the stat-formula tracing missed.
 4. **The check**: `notes_audit.py` extended to fail on a note that states a
    game fact the code holds, and run over every notes page at the end.
 
+## Added 2026-10-08 (the maintainer)
+
+> notes in invoke params, notes should ALWAYS be on a separate note page only
+
+**Builds:** every note passed in an article's call found and moved to its
+subject's notes page: `note=` and similar arguments, a `{{Tooltip}}` in a
+`headN=` (the Caverns monument tables' Cap tooltip is one), explanatory text in
+a cell argument. The module then takes no such argument, so a call cannot carry
+one again; the survey counts them per page first.
+
 ## How it runs
 
 1. **Read-only, a stop**: every note classified, with counts per page and the

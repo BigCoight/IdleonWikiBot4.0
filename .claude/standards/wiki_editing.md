@@ -126,6 +126,12 @@ cap.
   a style). A row's facts come from data; its picture from the subject's file
   mapping; the wiki's own words from the notes page. A call with a value per
   row (`page:<Name>=`, `image:<Name>=`) is a hand-written table.
+- **A note lives only on its notes page, never in an article's call** (the
+  maintainer, 2026-10-08: "notes should ALWAYS be on a separate note page
+  only"). An `{{#invoke:...}}` or table template takes no note text: no
+  `note=`, no `{{Tooltip}}` in a `headN=`, no explanatory cell text. A note
+  found in a call moves to the subject's notes page, and the module stops
+  taking it.
 - **A table stands with its notes page emptied of game facts.** A note holds
   only what the game does not: a link, a remark, a name the game lacks. A game
   fact found on a notes page moves to the data.
