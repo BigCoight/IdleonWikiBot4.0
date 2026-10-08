@@ -54,6 +54,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Bonuses/sandbox",
+  "revid": 103810,
+  "summary": "Draft: a skill page's Bonuses tabber drawn in one call",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Bosses/doc",
   "revid": 103687,
   "summary": "What this module is, and where its help is",
@@ -543,6 +549,12 @@
   "title": "Template:ItemUsedInRow/sandbox",
   "revid": 103785,
   "summary": "Draft: draws only when the module asks; written on an item page, an entry after the game's",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Skillingbonus/sandbox",
+  "revid": 103811,
+  "summary": "Draft: a skill page's Bonuses tabber drawn in one call",
   "how": "created by the bot"
  },
  {

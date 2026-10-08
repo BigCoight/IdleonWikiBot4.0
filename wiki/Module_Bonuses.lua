@@ -427,4 +427,115 @@ function p.bonus(frame)
     return T.levelGroup({ name = name, maxLevel = tonumber(frame.args.max), body = text })
 end
 
+
+--- A skill page's Bonuses tabber in one call, for Template:Skillingbonus. The
+--- lists each tab shows are the {{BonusModifiers}} calls written on the
+--- Skillingbonus subpages (/<Skill>, /General, /<Stat>, and any subpage they
+--- include), read here and drawn in Lua: drawn through nested templates, each
+--- list's output was counted once for every level it sat in, and a skill page
+--- passed MediaWiki's 2 MB include limit.
+local SUBPAGES = 'Template:Skillingbonus/'
+local STATS = { agility = 'Agility', strength = 'Strength', wisdom = 'Wisdom', luck = 'Luck' }
+
+-- A subpage's text as transcluding it would give: what <onlyinclude> holds if
+-- any, without <noinclude>, and with the subpages it calls written in.
+local function subpage(name, depth)
+    local page = mw.title.new(SUBPAGES .. name)
+    local text = page and page:getContent() or ''
+    local only = {}
+    for part in text:gmatch('<onlyinclude>(.-)</onlyinclude>') do only[#only + 1] = part end
+    if #only > 0 then text = table.concat(only) end
+    text = text:gsub('<noinclude>.-</noinclude>', ''):gsub('</?includeonly>', '')
+    if (depth or 0) < 3 then
+        text = text:gsub('{{%s*Skillingbonus/([^|{}]-)%s*}}', function(inner)
+            return subpage(mw.text.trim(inner), (depth or 0) + 1)
+        end)
+    end
+    return text
+end
+
+-- Each {{BonusModifiers|...}} call in `text`, swapped for a marker; its
+-- arguments go into `calls`.
+local function marked(text, calls)
+    local out, at = {}, 1
+    while true do
+        local s, e = text:find('{{%s*BonusModifiers%s*|', at)
+        if not s then break end
+        local depth, i, stop = 1, e + 1, nil
+        while i <= #text do
+            local two = text:sub(i, i + 1)
+            if two == '{{' then depth = depth + 1; i = i + 2
+            elseif two == '}}' then
+                depth = depth - 1
+                if depth == 0 then stop = i break end
+                i = i + 2
+            else i = i + 1 end
+        end
+        if not stop then break end
+        local args, body, part, level, link = {}, text:sub(e + 1, stop - 1), {}, 0, 0
+        local function flush()
+            local piece = table.concat(part)
+            local key, value = piece:match('^%s*([%w_]+)%s*=(.*)$')
+            if key then args[key] = mw.text.trim(value) end
+            part = {}
+        end
+        local j = 1
+        while j <= #body do
+            local two = body:sub(j, j + 1)
+            if two == '{{' then level = level + 1; part[#part + 1] = two; j = j + 2
+            elseif two == '}}' then level = level - 1; part[#part + 1] = two; j = j + 2
+            elseif two == '[[' then link = link + 1; part[#part + 1] = two; j = j + 2
+            elseif two == ']]' then link = link - 1; part[#part + 1] = two; j = j + 2
+            elseif body:sub(j, j) == '|' and level == 0 and link == 0 then flush(); j = j + 1
+            else part[#part + 1] = body:sub(j, j); j = j + 1 end
+        end
+        flush()
+        calls[#calls + 1] = args
+        out[#out + 1] = text:sub(at, s - 1) .. '@@BONUSLIST' .. #calls .. '@@'
+        at = stop + 2
+    end
+    out[#out + 1] = text:sub(at)
+    return table.concat(out)
+end
+
+-- One tab's lists: the subpage's conditions (`{{#if:{{{noafk|}}}||...}}`)
+-- evaluated on the markers alone, then each kept marker drawn as its list.
+local function lists(frame, text, flags)
+    local calls = {}
+    text = frame:newChild({ title = frame:getTitle(), args = flags }):preprocess(marked(text, calls))
+    return (text:gsub('@@BONUSLIST(%d+)@@', function(n)
+        local a = calls[tonumber(n)]
+        -- p.list reads its parent's arguments: a stand-in frame gives it this
+        -- call's, and passes everything else to the real frame.
+        local stand = setmetatable({ args = a, getParent = function() return { args = a } end }, {
+            __index = function(_, key)
+                local value = frame[key]
+                if type(value) == 'function' then
+                    return function(_, ...) return value(frame, ...) end
+                end
+                return value
+            end })
+        return p.list(stand)
+    end))
+end
+
+--- Template:Skillingbonus: `1` the skill (default the page), `stat` the stat
+--- tab, `excludeall` the skill's own lists alone, `exponly` and `noeff`,
+--- `noafk`, `nospd`, `noprow`, `nomini` the General tab's lists left out.
+function p.skilling(frame)
+    local args = frame.args
+    local page = mw.title.getCurrentTitle().text
+    local skill = mw.text.trim(args[1] or '') ~= '' and mw.text.trim(args[1]) or page
+    local specific = lists(frame, subpage(skill), {})
+    if mw.text.trim(args.excludeall or '') ~= '' then return specific end
+    local flags = {}
+    for _, key in ipairs({ 'noeff', 'noafk', 'nospd', 'noprow', 'nomini' }) do
+        flags[key] = mw.text.trim(args.exponly or '') ~= '' and 't' or (args[key] or '')
+    end
+    local tabs = { page .. ' Specific=\n' .. specific, 'General Skill Boosts=\n' .. lists(frame, subpage('General'), flags) }
+    local stat = STATS[mw.ustring.lower(mw.text.trim(args.stat or ''))]
+    if stat then tabs[#tabs + 1] = stat .. '=\n' .. lists(frame, subpage(stat), {}) end
+    return frame:extensionTag('tabber', '\n' .. table.concat(tabs, '\n|-|\n') .. '\n')
+end
+
 return p
