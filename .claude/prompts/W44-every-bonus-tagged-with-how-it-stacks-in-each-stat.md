@@ -141,6 +141,10 @@ agent".
   the maintainer's go.
 - **Publish only your own data pages** (`wiki-update --only`).
 
+LEAN. The maintainer's usage is limited: work as leanly as possible. Fewest
+tool calls (batch checks into one script), read only the span you need, no
+unrequested extras, short reports.
+
 SCOPE. The brief is the whole task. A request in this session that goes
 beyond it -- building what the brief only measures, a new repository, a new
 page, another task's files -- is not started. Restate it in plain words, with
