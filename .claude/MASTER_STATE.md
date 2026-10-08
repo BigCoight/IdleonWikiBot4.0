@@ -745,6 +745,10 @@ BRIEF: .claude/tasks/<NN>-<slug>.md
      that. Commit, report, stop.
    - **Never push. Never upload. Never merge a red branch.**
 
+LEAN. Usage is short (the maintainer, 2026-10-08). Fewest tool calls: batch
+reads and checks into one script, do not re-read what you have. Short
+reports. No unrequested extras.
+
 SCOPE. The brief is the whole task. A request in this session that goes
 beyond it -- building what the brief only measures, a new repository, a new
 page, another task's files -- is not started. Restate it in plain words, with
