@@ -26,6 +26,8 @@ if TYPE_CHECKING:
     from idleonwikibot.repos.misc.crossover_reward_facts import CrossoverRewardFacts
     from idleonwikibot.repos.misc.random_event_reward_repo import RandomEventRewardRepo
     from idleonwikibot.repos.npc.npc_repo import NpcRepo
+    from idleonwikibot.repos.talent.birthday_gift_drop_facts import BirthdayGiftDropFacts
+    from idleonwikibot.repos.talent.talent_repo import TalentRepo
     from idleonwikibot.repos.world2.alchemy_bubble_repo import AlchemyBubbleRepo
     from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo
     from idleonwikibot.repos.world3.worship_totem_repo import WorshipTotemRepo
@@ -361,6 +363,23 @@ def worship(totems: WorshipTotemRepo, map_name: Namer, item: Namer, found: Found
 
 #: Where what a talent or a star sign drops is written down.
 ABILITY_DROPS = "overrides/tables/ability_drops.toml"
+
+
+def birthday_gift(gifts: BirthdayGiftDropFacts, talents: TalentRepo, item: Namer, found: Found) -> None:
+    """What the It's Your Birthday! talent drops, named by the talent, at its band's chance."""
+    for gift in gifts.as_list:
+        talent = talents.get(str(gift.talent))
+        if talent is None or not item(gift.item)[0]:
+            continue
+        found[gift.item].append(
+            ItemSource(
+                kind=SourceKind.Talent,
+                name=str(talent.name),
+                named_by=SourceNamedBy.Row,
+                origin="BirthdayGiftDropFacts",
+                chance=float(gift.chance),
+            )
+        )
 
 
 def ability_drops(problem: Callable[[str], None], item: Namer, found: Found) -> None:

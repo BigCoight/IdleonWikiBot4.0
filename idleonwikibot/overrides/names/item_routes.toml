@@ -545,3 +545,10 @@ verdict = "Source"
 fields = "item, other_item"
 sample = 2
 reason = "the kill handler drops the Royal Guardian's Parchment at its chance and every other class's on every kill of the Parchment monster (1.22)"
+
+[[route]]
+repository = "BirthdayGiftDropFacts"
+verdict = "Source"
+fields = "item"
+sample = 9
+reason = "the It's Your Birthday! talent's Gift callback drops the item of the band its draw is under (1.22)"

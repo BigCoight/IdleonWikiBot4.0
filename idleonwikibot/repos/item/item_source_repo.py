@@ -79,6 +79,8 @@ from idleonwikibot.repos.namedlist.obol_rarity_repo import ObolRarityRepo
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.overrides import code_grant_names, worlds
+from idleonwikibot.repos.talent.birthday_gift_drop_facts import BirthdayGiftDropFacts
+from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.weeklyboss.weekly_boss_shop_repo import WeeklyBossShopRepo
 from idleonwikibot.repos.world1.forge_material_repo import ForgeOreRepo
 from idleonwikibot.repos.world1.skilling_node_repo import SkillingNodeRepo
@@ -197,6 +199,8 @@ class ItemSourceRepo(Repository[ItemSources]):
     dungeon_kills: DungeonKillFacts | None
     cards_held: CardRepo | None
     parchments: RoyalParchmentDropsFacts | None
+    gifts: BirthdayGiftDropFacts | None
+    talents: TalentRepo | None
 
     def build(self) -> None:
         found: dict[str, list[ItemSource]] = defaultdict(list)
@@ -206,6 +210,7 @@ class ItemSourceRepo(Repository[ItemSources]):
         self._random_events(found)
         self._random_event_loot(found)
         self._ability_drops(found)
+        self._birthday_gift(found)
         self._card_packs(found)
         self._obol_stacks(found)
         self._event_box_drops(found)
@@ -390,6 +395,10 @@ class ItemSourceRepo(Repository[ItemSources]):
 
     def _ability_drops(self, found: dict[str, list[ItemSource]]) -> None:
         rewards.ability_drops(self.version.problem, self._item, found)
+
+    def _birthday_gift(self, found: dict[str, list[ItemSource]]) -> None:
+        if self.gifts is not None and self.talents is not None:
+            rewards.birthday_gift(self.gifts, self.talents, self._item, found)
 
     def _quests(self, found: dict[str, list[ItemSource]]) -> None:
         rewards.quests(self.quests, found)
