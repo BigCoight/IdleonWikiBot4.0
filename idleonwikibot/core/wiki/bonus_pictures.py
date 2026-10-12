@@ -8,7 +8,8 @@ the file a bonus's system names it by (``overrides/wiki/bonus_systems.toml``'s
 ``picture``); one the wiki lacks is left out and listed, for an upload with the
 maintainer's go. A name the wiki lacks that differs from exactly one of its
 files only in case or punctuation (``Book of the Wise`` and ``Book Of The
-Wise``) is recorded as an alias of that file.
+Wise``) is recorded as an alias of that file, as is each entry of
+``overrides/wiki/bonus_picture_aliases.toml`` whose file the wiki holds.
 
     python -m idleonwikibot.core.wiki.bonus_pictures --version 1.22
 """
@@ -23,7 +24,7 @@ from pathlib import Path
 from idleonwikibot import paths
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos.overrides import path_of
+from idleonwikibot.repos.overrides import load, path_of
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.bonuses import picture_candidates
 
@@ -59,7 +60,8 @@ def loose(name: str) -> str:
 
 
 def aliases(wanted: set[str], files: set[str]) -> dict[str, str]:
-    """Each wanted name the wiki lacks, to the one file it matches loosely."""
+    """Each wanted name the wiki lacks, to the one file it matches loosely or
+    the file a hand-written entry names."""
     by_loose: dict[str, list[str]] = defaultdict(list)
     for name in files:
         by_loose[loose(name)].append(name)
@@ -68,6 +70,9 @@ def aliases(wanted: set[str], files: set[str]) -> dict[str, str]:
         matched = by_loose.get(loose(name), [])
         if len(matched) == 1:
             found[name] = matched[0]
+    for name, file in load("bonus_picture_aliases").get("aliases", {}).items():
+        if name in wanted and name not in files and file in files:
+            found[str(name)] = str(file)
     return found
 
 
@@ -96,7 +101,7 @@ def main(argv: list[str] | None = None) -> int:
     held = wanted & files
     alias = aliases(wanted, files)
     path_of("bonus_pictures").write_text(render(held, alias), encoding="utf-8")
-    print(f"{len(held)} of {len(wanted)} candidate pictures are on the wiki, {len(alias)} more by case or punctuation")
+    print(f"{len(held)} of {len(wanted)} candidate pictures are on the wiki, {len(alias)} more under another name")
     for name in sorted(wanted - files - set(alias)):
         print("  missing:", name)
     return 0
