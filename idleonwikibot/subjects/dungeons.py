@@ -73,7 +73,8 @@ def _payload(source: Source) -> dict[str, Any]:
         ],
         "shop": [
             {"id": str(one.int_id), "item": source.item_name(str(one.int_id)), "name": str(one.display_name),
-             "description": str(one.description), "cost": one.cost, "afterPrevious": bool(one.no_purchases)}
+             "description": str(one.description), "cost": one.cost, "afterPrevious": bool(one.no_purchases),
+             "lock": str(one.lock).replace("_", " ") if one.lock else None}
             for one in source.repo(DungeonFlurboShopRepo).as_list
         ],
         "enhancers": [
@@ -147,7 +148,7 @@ class Dungeons(Subject):
         return out
 
     def _group(self, group: str) -> list[dict[str, Any]]:
-        out, previous = [], None
+        out = []
         for at, one in enumerate(_payload(self.source)["shop"], 1):
             if not one["id"].startswith(GROUPS[group]):
                 continue
@@ -156,10 +157,8 @@ class Dungeons(Subject):
             out.append({
                 "at": str(at), "item_kind": kind, "item": one["item"], "name": one["name"],
                 "talent": re.sub(r" Talent$", "", one["name"]), "description": one["description"], "cost": one["cost"],
-                "unlock": None if group == "keychains" else (
-                    f"Buy {previous}" if one["afterPrevious"] and previous else "None"),
+                "unlock": None if group == "keychains" else one["lock"],
             })
-            previous = one["name"]
         return out
 
     def keychains_rows(self) -> list[dict[str, Any]]:
