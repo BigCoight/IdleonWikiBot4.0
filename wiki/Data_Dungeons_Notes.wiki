@@ -33,14 +33,6 @@ A line that matches no row, or a call missing its closing
 {{TableNote|talents|7|unlock=Buy Dungeonic Damage of Level 80+ and use it.}}
 {{TableNote|talents|8|unlock=Buy Milkyway Candies of Level 90+ and use it.}}
 {{TableNote|talents|9|unlock=Buy Action Frenzy of Level 100+ and use it.}}
-{{TableNote|gear|11|unlock=Buy Cedar}}
-{{TableNote|gear|12|unlock=Buy Fishhead}}
-{{TableNote|gear|13|unlock=Buy Deathly Cluster}}
-{{TableNote|gear|14|unlock=Buy Hallowed Tail}}
-{{TableNote|gear|16|unlock=Buy Elf Twist}}
-{{TableNote|gear|17|unlock=Buy Rex}}
-{{TableNote|gear|18|unlock=Buy Bejeweled}}
-{{TableNote|gear|19|unlock=Buy Tenacity}}
 {{TableNote|enhancerTypes|0|name=Weapon Enhancer}}
 {{TableNote|enhancerTypes|1|name=Armor Enhancer}}
 {{TableNote|enhancerTypes|2|name=Jewelry Enhancer}}

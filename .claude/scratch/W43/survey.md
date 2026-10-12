@@ -574,11 +574,14 @@ code line in its batch, in the declaration's `at=` anchor.
    column; a new fact for the Upgrade Vault hints. Done and published
    2026-10-12: 43 Tome and 29 Upgrade Vault notes removed. The 4 Caverns case
    texts go with the case outcomes (batch 3).
-2. **Values already held by a repository** (V on tables drawn today): the
-   tasks' tier thresholds (30, deleted once the render matches), merit
-   effects and unlocks, talent caps and sources, master class tasks, weekly
-   battle task requirements, Equinox dreams, Flurbo shop unlocks, Tesseract
-   bonus and max, Dungeons enhancer names, Gallery grade names.
+2. **Values the tables already draw**: done and published 2026-10-12, notes
+   only: 41 Tasks notes (tier thresholds, merit amounts per purchase) and 8
+   Dungeons gear unlocks removed; 2 Tasks notes reduced to the rule they add.
+   Measured on the data and the render: the master class tasks, Equinox total
+   levels, Flurbo talent level requirements, Tesseract maxes, Gallery grade
+   names and the Avast tier costs (a price typed on the article) are not in
+   the data, and move to batch 3. Equinox dreams' notes are the game's text
+   with the wiki's links (L).
 3. **Values needing a new field or fact**: quest and NPC requirements, star
    sign conditions and Gum Drop's chances, Caverns case outcomes, Dungeon
    Items' achievement and world, Breeding unlocks, Arcade dice ranges, guild
