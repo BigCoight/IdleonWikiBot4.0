@@ -19,6 +19,7 @@ from idleonwikibot.models.enums.source_named_by import SourceNamedBy
 from idleonwikibot.models.item.item_source import ItemSource
 
 if TYPE_CHECKING:
+    from idleonwikibot.models.world7.royal_parchment_drops import RoyalParchmentDrops
     from idleonwikibot.repos.card.card_repo import CardRepo
     from idleonwikibot.repos.dungeons.dungeon_kill_facts import DungeonKillFacts
     from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
@@ -279,3 +280,25 @@ def dungeon_kills(kills: DungeonKillFacts, cards: CardRepo, found: Found) -> Non
                     origin="DungeonKillFacts",
                 )
             )
+
+
+def parchment_drops(rule: RoyalParchmentDrops, class_name: str, monster: Namer, found: Found) -> None:
+    """The Parchment monster's two drops by the killer's class: the Royal
+    Guardian's at its chance, every other class's on every kill."""
+    name, named_by = monster(rule.monster)
+    for item, quantity, chance, condition in (
+        (rule.item, 1, rule.chance, class_name),
+        (rule.other_item, rule.other_quantity, 1.0, "Other classes"),
+    ):
+        found[item].append(
+            ItemSource(
+                kind=SourceKind.Drop,
+                reference=rule.monster,
+                name=name,
+                named_by=named_by,
+                origin="RoyalParchmentDropsFacts",
+                quantity=quantity,
+                chance=chance,
+                condition=condition,
+            )
+        )

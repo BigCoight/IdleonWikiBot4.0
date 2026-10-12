@@ -91,6 +91,9 @@ from idleonwikibot.repos.world2.fishing_pool_repo import FishingPoolRepo
 from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo
 from idleonwikibot.repos.world3.refinery_cost_repo import RefineryCostRepo
 from idleonwikibot.repos.world3.worship_totem_repo import WorshipTotemRepo
+from idleonwikibot.repos.world7.royal_parchment_drops_facts import (
+    RoyalParchmentDropsFacts,
+)
 
 #: Read from here by the item subject and `DetDropsRepo`; defined with their routes.
 __all__ = ["CUSTOM_ORIGIN", "ITEM_DROPS", "ItemSourceRepo", "rolled_chance"]
@@ -193,6 +196,7 @@ class ItemSourceRepo(Repository[ItemSources]):
     box_drops: EventBoxDropRepo | None
     dungeon_kills: DungeonKillFacts | None
     cards_held: CardRepo | None
+    parchments: RoyalParchmentDropsFacts | None
 
     def build(self) -> None:
         found: dict[str, list[ItemSource]] = defaultdict(list)
@@ -219,6 +223,7 @@ class ItemSourceRepo(Repository[ItemSources]):
         self._trapping(found)
         self._worship(found)
         self._dungeon_kills(found)
+        self._parchments(found)
         self._forge(found)
         self._obol_combining(found)
         self._shops(found)
@@ -437,6 +442,11 @@ class ItemSourceRepo(Repository[ItemSources]):
     def _dungeon_kills(self, found: dict[str, list[ItemSource]]) -> None:
         if self.dungeon_kills is not None and self.cards_held is not None:
             drops.dungeon_kills(self.dungeon_kills, self.cards_held, found)
+
+    def _parchments(self, found: dict[str, list[ItemSource]]) -> None:
+        rule = self.parchments.row() if self.parchments is not None else None
+        if rule is not None:
+            drops.parchment_drops(rule, "Royal Guardian", self._monster, found)
 
     def _liquid_shop(self, found: dict[str, list[ItemSource]]) -> None:
         if self.liquid_rewards is not None and self.liquid_purchases is not None:

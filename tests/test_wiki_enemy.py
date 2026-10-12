@@ -102,3 +102,11 @@ def test_an_item_source_says_what_it_waits_on(extracted: Callable[[str], Version
         "(Mob Cosplay Craze, and the Shogun Helmet found in the Ninja Castle)"
     assert said("Quest3", "Frog") == "([[Picnic Stowaway#Beating Up Frogs for some Sauce|Picnic Stowaway]])"
     assert said("Grasslands2", "Frog") == ""
+
+
+def test_the_parchment_monster_drops_by_class(page: dict[str, Any]) -> None:
+    rows = [(one["class"], one["name"], one["chance"], one["quantity"])
+            for one in by_page(page, "Verminous")["classDrops"] if one["class"] not in {
+                "Death Bringer", "Wind Walker", "Arcane Cultist"}]
+    assert rows == [("Royal Guardian", "Parchment of Enchantment", 0.001, 1),
+                    ("Other classes", "Parchment of Cease and Desist", 1.0, 1)]
