@@ -2021,6 +2021,15 @@ local function drawSplit(frame, args, name, declared)
     -- Sections with a picker, or collapsible: each value's table in a section
     -- of p.sections, its head the title, its count line with {n} the rows.
     if declared.sections and (split.picker or split.collapsible) then
+        -- A section's head is its table's title: the tables inside take none,
+        -- and the call's or the layout's caption stands once over the block.
+        local inner = {}
+        for key, value in pairs(declared) do inner[key] = value end
+        inner.caption, inner.title = false, false
+        local innerArgs = {}
+        for key, value in pairs(args) do innerArgs[key] = value end
+        innerArgs.caption = ''
+        local caption = (args.caption and args.caption ~= '') and args.caption or declared.caption
         local groups = {}
         for _, first in ipairs(firsts) do
             local value = first[split.field]
@@ -2033,10 +2042,11 @@ local function drawSplit(frame, args, name, declared)
             groups[#groups + 1] = { name = line(split.title or '{value}'), id = line(split.anchor),
                 image = line(split.image), count = line(split.count),
                 body = (body ~= '' and (body .. '\n') or '')
-                    .. drawDeclared(frame, args, name, declared, { field = split.field, value = value }) }
+                    .. drawDeclared(frame, innerArgs, name, inner, { field = split.field, value = value }) }
         end
-        return p.sections(frame, { groups = groups, picker = split.picker ~= false, collapsed = split.collapsed,
-            size = split.size, stack = split.stack, heading = split.heading and (split.level or 2) or nil })
+        return (caption and ("'''" .. caption .. "'''\n") or '') ..
+            p.sections(frame, { groups = groups, picker = split.picker ~= false, collapsed = split.collapsed,
+                size = split.size, stack = split.stack, heading = split.heading and (split.level or 2) or nil })
     end
     local out = {}
     for _, first in ipairs(firsts) do

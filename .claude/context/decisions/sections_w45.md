@@ -79,3 +79,23 @@ section overflows; on desktop each table fills its section. Justice through the
 function: 17 picks, 107 rows, 37 Nothing, 269 of 270 cells identical to live
 (the 270th a `<math>` marker the console cannot expand). The skin wraps a table
 in `content-table` divs, so section rules use descendant selectors.
+
+## 7. Vendors from the game's code
+
+- Each shop reads the game's name for its map (`YumYum Grotto`, not the
+  editors' `Yum Yum Grotto`).
+- One `{{#invoke:Vendors|shop}}` replaces the world blocks: a picker of the
+  nine vendors and a section per shop (No., Item, Buy Price, Daily Stock).
+- Values are the game's base: the price is `BuyPrice`'s `4 × sellPrice`
+  before the price bribe (`GetBribeBonus("2")`), the stock before
+  `ShopQtyBonus`. The page's intro and Ez Access text stay.
+
+**Why:** the maintainer, 2026-10-12. The nine shops' item counts on 1.22 equal
+the live hand rows (26, 14, 21, 13, 23, 17, 9, 13, 13).
+
+## 8. Recorded on the way
+
+- Research shapes: every card reads the screen's line, the two EXP shapes too.
+- Recipe From shows on every craftable item, `Start of the tab` included.
+- Breeding's `BRuh` is named as the game's placeholder: no column marks it
+  (every territory row has `Filler` in columns 5–7).
