@@ -88,3 +88,9 @@ one it holds (Extra Kills) from the first build that read the list.
 (`event_editions.toml` `[[currency]]`), which quotes the game's word for each
 account slot; the gold balls' ten amounts are read from the code's
 `125 * 2^⌊9.65·r⁵⌋`.
+
+**765. Talent Book Library draws every figure from data** (the maintainer,
+2026-10-12: build the multipliers here). The Summoning winner bonus is 3.5
+times its battles' sum (4 on 1.22, the rifts left out), alone (14) and with
+each multiplier at its most (89.271); Oxygen's most level is the Atom
+Collider's (70). The page's totals move from 155 and 396 to 195 and 409.
