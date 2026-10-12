@@ -37,8 +37,11 @@ function p.signs(frame)
                 local noted = note[tostring(position)]
                 return (noted and noted ~= '') and noted or value
             end
+            -- The star sign screen writes in font 75, whose & is drawn as > (If Lv&60).
+            local bonus = T.text((tostring(one.bonus):gsub('&', '>')))
             out[#out + 1] = '{{Starsigns/row|' .. given(1, '') .. '|' .. given(2, one.name) .. '|' ..
-                given(3, T.text(one.bonus)) .. '|' .. given(4, string.format('%.0f', one.cost)) .. '|' .. given(5, '') .. '}}'
+                given(3, bonus) .. '|' .. given(4, string.format('%.0f', one.cost)) .. '|' ..
+                given(5, one.startsUnlocked and 'Unlocked from the start' or '') .. '}}'
         end
     end
     -- The three charts read one notes table: a note on another chart's sign is
