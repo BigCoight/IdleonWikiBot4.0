@@ -52,3 +52,30 @@ here when built.
   in `mw-collapsible` divs), Cards 13, Spelunking 10, Vendors 9 (6–27 rows),
   Worlds 7, Armor 6, Gem Shop, Premium Armor, Quest Items, The Button and
   Weapons 5. No article splits one table by 3 or more heading rows.
+
+## 5. The rollout: Vendors, Quests/dialogue, Cards, Spelunking tunnels
+
+Each converted with its own go. Vendors is rebuilt from the game's code as a
+subject sectioned by shop (the vendor's picture on each); Quests/dialogue's
+hand-wrapped NPC blocks become Section Boxes with a picker per world; Cards'
+13 sets and Spelunking's 10 tunnels become sections.
+
+**Why:** the four longest grouped lists on the wiki (scan of 4,047 articles,
+2026-10-12). Vendors' hand tables keep their own caption and toggle inside a
+section, two toggles; rebuilding from code removes it.
+
+## 6. The Tome's nametag resets are the code's dates
+
+The game counts resets as `floor(GlobalTime / 2628e3)` (2,628,000 s). The table
+lists the interval before today's and the next 12, each dated interval ×
+2,628,000 s in UTC. The editors' table put interval 682 at 2026-10-15; the code
+puts it at 2026-10-18.
+
+## Sandbox pass (2026-10-12)
+
+`User:BigCoight/sandbox/Sections` (103919+), drawn by `Module:GameTable/sandbox`
+103912 and `Module:Caverns/sandbox` 103914: 43 sections, 0 errors; at 375 px no
+section overflows; on desktop each table fills its section. Justice through the
+function: 17 picks, 107 rows, 37 Nothing, 269 of 270 cells identical to live
+(the 270th a `<math>` marker the console cannot expand). The skin wraps a table
+in `content-table` divs, so section rules use descendant selectors.
