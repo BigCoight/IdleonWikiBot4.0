@@ -599,10 +599,14 @@ code line in its batch, in the declaration's `at=` anchor.
 4. **Rules** (Rl): talents first (level-cap boosters, skill lists, per-N-level
    steps, formula shapes, attack data), then Caverns justice conditions,
    Sneaking emporium, card packs, Kazam caps, Killroy, Laboratory, megas.
-5. **Card titles** (decisions 2, 3): Bonus Ballot `title = false`; Breeding
+5. **Card titles** (decisions 2, 3): done and published 2026-10-12: Bonus
+   Ballot untitled, Territory Fights titled by the game's group names; the
+   Classes masters table draws no titled cards and is left. Was: Bonus Ballot `title = false`; Breeding
    territories from `na.TerritoryInfo`'s names; Gallery grades from the
    screen's grade names; every note-titled table checked by render.
-6. **Article calls** (decision 4): the 10 Caverns notes moved to
+6. **Article calls** (decision 4): done and published 2026-10-12: the 10
+   notes on Data:Caverns Notes (6 row notes, 4 footers), Module:Caverns reads
+   them there, the four articles' calls carry none. Was: the 10 Caverns notes moved to
    `Data:Caverns Notes`, drawn as lines under their tables; the module stops
    taking `noteN=` and `headN=` tooltips.
 7. **Bonus lists** (B): after W40 merges, each notes row traced into

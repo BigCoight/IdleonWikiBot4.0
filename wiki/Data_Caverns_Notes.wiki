@@ -133,4 +133,14 @@ your own text in. See [[Template:TableNote]] for the parameters.
 {{TableNote|lampWishes|World 5 Things|notes=All Multiplicative}}
 {{TableNote|lampWishes|World 6 Majigers|notes=All Multiplicative}}
 {{TableNote|collectibles|before Rosemerald|raw=!The second page is unlocked from [[The Caverns#Kaipu,_Engineer_of_Schematics|Kaipu]]}}
+{{TableNote|schematics|6|note='''Capped at 14'''}}
+{{TableNote|majiks2|1|note=if you dont have [[Pets|King Doot pet]]<br>Get the link bonuses from these gods(can pick 1 god per level)<br>if you do have [[Pets|King Doot pet]]<br>+(15 per lvl)% All stat}}
+{{TableNote|studies|4|note=starts at 12% and caps at 32% (lvl 7)}}
+{{TableNote|harpStrings|2|note=This decreases each time an opal is found.}}
+{{TableNote|harpStrings|4|note=(1/4 of C)}}
+{{TableNote|harpStrings|6|note=(1/16 of C)}}
+{{TableNote|justiceRewards|footer|note='''Cap:''' Bonuses that multiply the bonuses from monuments such as Cosmo or the bonuses Multis will in turn also raise the cap by the same amount}}
+{{TableNote|braveryRewards|footer|note='''Cap:''' Bonuses that multiply the bonuses from monuments such as Cosmo or the bonuses Multis will in turn also raise the cap by the same amount}}
+{{TableNote|rupies|footer|note='''Req:''' In order to obtain the listed rupie, this amount must be held}}
+{{TableNote|wisdomRewards|footer|note='''Cap:''' Bonuses that multiply the bonuses from monuments such as Cosmo or the bonuses Multis will in turn also raise the cap by the same amount}}
 |}
