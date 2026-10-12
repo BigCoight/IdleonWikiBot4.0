@@ -192,8 +192,13 @@ class Breeding(Subject):
         return list(_payload(self.source)["genes"])
 
     def territory_rows(self) -> list[dict[str, Any]]:
+        """Every battle but the game's placeholder (``BRuh``), which the two
+        territory tables leave out; the ``territories`` list Module:Alchemy reads
+        by position keeps it."""
+        placeholders = {said(one.battle_name) for one in self.source.repo(BreedingTerritoryFightRepo).as_list
+                        if one.placeholder}
         return [one | {"health": sum(float(enemy["health"]) for enemy in one["enemies"])}
-                for one in _payload(self.source)["territories"]]
+                for one in _payload(self.source)["territories"] if one["group"] not in placeholders]
 
     def arena_rows(self) -> list[dict[str, Any]]:
         return [
