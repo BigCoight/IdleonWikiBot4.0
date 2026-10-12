@@ -365,6 +365,7 @@ sends nothing.
 | `Module:SetBonuses/data.json` | none: drawn from the JSON |
 | `Module:Skilling/data.json` | none: drawn from the JSON |
 | `Module:SkillMastery/data.json` | none: drawn from the JSON |
+| `Module:SkeletonKey/data.json` | none: drawn from the JSON |
 | `Module:Sneaking/data.json` | none: drawn from the JSON |
 | `Module:Spelunking/data.json` | `SpelunkingAmber`, `SpelunkingChapters`, `SpelunkingElixirs`, `SpelunkingHauls`, `SpelunkingRocks`, `SpelunkingShop`, `SpelunkingTunnels` |
 | `Module:StarSigns/data.json` | none: drawn from the JSON |
