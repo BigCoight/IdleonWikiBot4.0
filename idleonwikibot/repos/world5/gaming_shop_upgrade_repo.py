@@ -1,0 +1,134 @@
+"""Gaming's levelled upgrades, each as formulas of its level, from ``GamingStatType``."""
+
+from __future__ import annotations
+
+import ast
+import math
+from collections.abc import Callable, Mapping
+from typing import Any
+
+from idleonwikibot.core.logic.run_rule import RuleRefused
+from idleonwikibot.facts.world5.gaming_shop_rules import (
+    GAMING_SHOP_RULES,
+    GAMING_SHOP_TEXTS,
+)
+from idleonwikibot.models.common.level_curve import LevelCurve, fit_level_curve
+from idleonwikibot.models.world5.gaming_shop_upgrade import GamingShopUpgrade
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.rule_text import level_formula
+from idleonwikibot.repos.world5.gaming_import_repo import GamingImportRepo
+
+#: Where each shop keeps an upgrade's level, by the upgrade's place. Read from
+#: the branches: ``ImportItemBonus`` reads ``GamingSprout[25 + t][0]``,
+#: ``AcornShopBonus`` ``GamingSprout[27][2]``, ``[27][3]`` and
+#: ``OptionsListAccount[415]``, ``RatShopBonuses`` ``GamingSprout[33][t + 1]``,
+#: the Mutate upgrade ``Gaming[7]``, the Bog Log ``OptionsListAccount[497]``.
+ACORN_LEVELS = ("GamingSprout[27][2]", "GamingSprout[27][3]", "OptionsListAccount[415]")
+MUTATE_LEVEL = "Gaming[7]"
+LOG_ROUND = "OptionsListAccount[497]"
+
+#: The three shop upgrades the Acorn Shop and King Rat each sell.
+SHOP_SIZE = 3
+
+#: The import each shop belongs to, by its place among the imports.
+ACORN_IMPORT, LOG_IMPORT, RAT_IMPORT = 2, 5, 8
+
+#: The rules' inputs: the upgrade, then an unused second argument.
+INPUTS = ("t", "i")
+
+#: What a formula may call, as a calculator evaluates it.
+_FUNCTIONS: dict[str, Callable[..., float]] = {
+    "pow": math.pow, "max": max, "min": min, "floor": math.floor, "ceil": math.ceil,
+    "jsround": lambda x: math.floor(x + 0.5),
+}
+_ALLOWED = (ast.Expression, ast.BinOp, ast.UnaryOp, ast.Call, ast.Name, ast.Constant, ast.Load,
+            ast.Add, ast.Sub, ast.Mult, ast.Div, ast.Mod, ast.USub)
+
+
+def value_at(formula: str, level: float) -> float:
+    """``formula`` at ``level``, as a calculator works it.
+
+    Raises:
+        RuleRefused: If the formula holds anything but arithmetic of ``L``.
+    """
+    tree = ast.parse(formula, mode="eval")
+    for node in ast.walk(tree):
+        if not isinstance(node, _ALLOWED) or (isinstance(node, ast.Name) and node.id not in {"L", *_FUNCTIONS}):
+            raise RuleRefused(f"`{formula}` holds {type(node).__name__}")
+    return float(eval(compile(tree, "<formula>", "eval"), {"__builtins__": {}}, {"L": level, **_FUNCTIONS}))
+
+
+class GamingShopUpgradeRepo(Repository[GamingShopUpgrade]):
+    """``_customblocks.gaming_shop_rules`` run for each upgrade, keyed by name.
+
+    An import's price reads its box's two cost columns, taken from
+    :class:`GamingImportRepo`; every other term a formula reads is the upgrade's
+    own level. A formula that reads anything else is refused and reported.
+    """
+    category = "Worlds/5"
+    source = "derived"
+
+    imports: GamingImportRepo
+
+    def build(self) -> None:
+        rules = self.fact(GAMING_SHOP_RULES)
+        texts = self.fact(GAMING_SHOP_TEXTS)
+        if rules is None or texts is None:
+            return
+        code = {key: str(rule["expression"]) for key, rule in rules.model_dump()["rules"].items()}
+        imports = list(self.imports.by_key.values())
+        for one in imports:
+            level = f"GamingSprout[{25 + one.index}][0]"
+            boxes = {f"CustomLists.h.GamingBoxes[{one.index}][1]": float(one.cost_mantissa),
+                     f"CustomLists.h.GamingBoxes[{one.index}][2]": float(one.cost_exponent)}
+            self._add("import", one.index, str(one.name), str(one.bonus),
+                      code["ImportItemBonus"], code["ImportItemCOST"], {level: "L", **boxes})
+        named = {one.index: str(one.name) for one in imports}
+        for index in range(SHOP_SIZE):
+            self._add("acorn", index, f"{named.get(ACORN_IMPORT, '')} (Upgrade {index + 1})",
+                      _words(texts.acorn[index]) if index < len(texts.acorn) else "",
+                      code["AcornShopBonus"], code["AcornShopCost"], {ACORN_LEVELS[index]: "L"})
+            self._add("rat", index, f"{named.get(RAT_IMPORT, '')} (Upgrade {index + 1})",
+                      _words(texts.rat[index]) if index < len(texts.rat) else "",
+                      code["RatShopBonuses"], code["RatShopCost"], {f"GamingSprout[33][{index + 1}]": "L"})
+        self._add("mutate", 0, "Mutation (Upgrade)", "", code["SproutGrowthCHANCEperMUT"],
+                  code["MutateUpgCosts"], {MUTATE_LEVEL: "L"})
+        self._add("log", 0, f"{named.get(LOG_IMPORT, "")} (Highest Round)", "", code["LogGameMulti"], "",
+                  {LOG_ROUND: "L"})
+
+    def _add(self, shop: str, index: int, name: str, text: str, bonus: str, cost: str,
+             terms: Mapping[str, Any]) -> None:
+        arguments = (index, 0)
+        try:
+            bonus_formula = level_formula(bonus, terms, INPUTS, arguments)
+            cost_formula = level_formula(cost, terms, INPUTS, arguments) if cost else ""
+            curve = _exact(fit_level_curve(lambda level: value_at(bonus_formula, level)), bonus_formula)
+        except RuleRefused as error:
+            self.version.problem(f"{GAMING_SHOP_RULES.name} {shop} {index}: {error}")
+            return
+        self.add(name, GamingShopUpgrade(shop=shop, index=index, name=name, text=text,
+                                         bonus_formula=bonus_formula, cost_formula=cost_formula,
+                                         bonus_curve=curve))
+
+
+#: The levels a fitted curve is checked at, and how near it must come: a fit
+#: works to a screen's rounding (a twentieth), which a bonus below one passes
+#: with a line through any curve.
+CHECKED_AT = (1, 2, 3, 10, 50, 100, 700)
+NEAR = 1e-6
+
+
+def _exact(curve: LevelCurve | None, formula: str) -> LevelCurve | None:
+    """``curve`` where it gives the formula's value at every checked level, else None."""
+    if curve is None:
+        return None
+    for level in CHECKED_AT:
+        want = value_at(formula, level)
+        if abs(curve.at(level) - want) > NEAR * max(1.0, abs(want)):
+            return None
+    return curve
+
+
+def _words(drawn: str) -> str:
+    """The screen's words as text: ``_`` is a space, and ``,`` a line break it draws."""
+    return " ".join(drawn.replace("_", " ").replace(",", " ").split())

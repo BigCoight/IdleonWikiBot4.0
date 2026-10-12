@@ -1,0 +1,67 @@
+"""Gaming's levelled upgrades as formulas of their level, and the stats they feed."""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+
+import pytest
+
+from idleonwikibot.core.logic.run_rule import RuleRefused
+from idleonwikibot.repos.base import Loader
+from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+from idleonwikibot.repos.rule_text import level_formula
+from idleonwikibot.repos.version import Version
+from idleonwikibot.repos.world5.gaming_shop_upgrade_repo import (
+    GamingShopUpgradeRepo,
+    value_at,
+)
+
+LEVEL = 'c.asNumber(a.engine.getGameAttribute("GamingSprout")[25+t|0][0])'
+
+
+def test_a_choice_on_the_input_is_taken_and_its_index_worked_out() -> None:
+    code = f"1==t?Math.floor(10*{LEVEL})/10:2==t?Math.round(5*{LEVEL}):{LEVEL}"
+    terms = {"GamingSprout[27][0]": "L", "GamingSprout[26][0]": "L"}
+    assert level_formula(code, terms, ("t",), (2,)) == "jsround(5 * L)"
+    assert level_formula(code, terms, ("t",), (1,)) == "floor(10 * L) / 10"
+
+
+def test_numbers_are_written_in_full_and_constants_bound() -> None:
+    code = 'a.engine.getGameAttribute("CustomLists").h.Box[0|t][1]*Math.pow(10,5e3)/4*Math.pow(1.4,.5)'
+    assert level_formula(code, {"CustomLists.h.Box[3][1]": 15}, ("t",), (3,)) == \
+        "15 * pow(10, 5000) / 4 * pow(1.4, 0.5)"
+
+
+def test_a_term_nobody_named_is_refused() -> None:
+    with pytest.raises(RuleRefused):
+        level_formula('a.engine.getGameAttribute("Gaming")[9]+1', {"Gaming[7]": "L"})
+
+
+def test_a_formula_is_worked_as_a_calculator_works_it() -> None:
+    assert value_at("jsround(2.5 * L)", 1) == 3
+    assert value_at("max(1, pow(1.2, L - 1))", 0) == 1
+    with pytest.raises(RuleRefused):
+        value_at("__import__('os')", 1)
+
+
+def test_build_122_upgrades_are_the_games_formulas(extracted: Callable[[str], Version]) -> None:
+    rows = Loader(extracted("1.22")).get(GamingShopUpgradeRepo).by_key
+    assert rows["Autumn Squirrel (Upgrade 1)"].bonus_formula == "1 + 8 * L / (250 + L)"
+    assert rows["Autumn Squirrel (Upgrade 2)"].text == "+{% faster"
+    assert rows["King Rat of Olde (Upgrade 1)"].text == "+{% extra King Tokens/hr"
+    assert rows["King Rat of Olde (Upgrade 1)"].cost_formula == "2 * (pow(1.15, L) + L)"
+    assert rows["Kitsune Roxie"].cost_formula == "15 * pow(10, 14) / 4 * pow(1.4, L)"
+    assert rows["Mutation (Upgrade)"].bonus_formula == "0.13 + 0.11 * L / (150 + L)"
+    assert rows["Mutation (Upgrade)"].bonus_curve is None
+    assert rows["Bog Log (Highest Round)"].bonus_formula == "max(1, pow(1.2, L - 1))"
+
+
+def test_build_122_gaming_stats_read_their_upgrades(extracted: Callable[[str], Version]) -> None:
+    stats = Loader(extracted("1.22")).get(StatBonusRepo).by_key
+    speed = {one.name for one in stats["GamingStatType.SproutGrowthTime"].grants}
+    assert {"Sprout Speed", "Chartreuse", "Minty Blue", "Purrmep", "Kitsune Roxie",
+            "Autumn Squirrel (Upgrade 2)"} <= speed
+    evolution = stats["GamingStatType.SproutGrowthCHANCE"]
+    assert evolution.name == "Gaming Evolution Chance"
+    assert "Mutation (Upgrade)" in {one.name for one in evolution.grants}
+    assert "Dreadnaught Captain" in {one.name for one in stats["Minehead.Glimbo_Cost"].grants}

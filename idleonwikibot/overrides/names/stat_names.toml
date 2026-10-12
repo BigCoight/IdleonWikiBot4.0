@@ -436,6 +436,14 @@ rule = "GamingStatType.SproutGrowthCHANCE"
 name = "Gaming Evolution Chance"
 
 [[stat]]
+rule = "GamingStatType.RatCrownOdds"
+name = "King Rat Crown Chance"
+
+[[stat]]
+rule = "GamingStatType.RatCurrencyGain"
+name = "King Tokens"
+
+[[stat]]
 rule = "Summoning.SummEXPgain"
 name = "Summoning EXP"
 

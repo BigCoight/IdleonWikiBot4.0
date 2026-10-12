@@ -799,6 +799,38 @@ evidence = "GamingStatType(\"ImportItemBonus\", t) reads GamingSprout[25 + t][0]
 
 [[source]]
 call = "GamingStatType"
+dispatch = "AcornShopBonus"
+key = 1
+repository = "GamingShopUpgradeRepo"
+match = "index"
+where = "shop=acorn"
+text = "text"
+evidence = "GamingStatType(\"AcornShopBonus\", t): the Acorn Shop's upgrade t, its level in GamingSprout[27][2 + t] (OptionsListAccount[415] for t 2)."
+
+[[source]]
+call = "GamingStatType"
+dispatch = "RatShopBonuses"
+key = 1
+repository = "GamingShopUpgradeRepo"
+match = "index"
+where = "shop=rat"
+text = "text"
+evidence = "GamingStatType(\"RatShopBonuses\", t): King Rat's upgrade t, its level in GamingSprout[33][t + 1]."
+
+[[source]]
+save = "Gaming"
+key = 0
+key_min = 7
+key_max = 8
+key_offset = 7
+repository = "GamingShopUpgradeRepo"
+match = "index"
+where = "shop=mutate"
+text = "text"
+evidence = "MutateUpgCosts prices Gaming[7] and the Mutation screen draws it as the upgrade's level (\"LV.\" + Gaming[7]); SproutGrowthCHANCEperMUT reads it."
+
+[[source]]
+call = "GamingStatType"
 dispatch = "MSA_Bonus"
 key = 1
 repository = "MsaBonusFacts"
