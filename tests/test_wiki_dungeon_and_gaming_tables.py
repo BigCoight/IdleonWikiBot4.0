@@ -67,8 +67,9 @@ def test_the_dungeons_page(extracted: Callable[[str], Version]) -> None:
     assert (beginner["set"], beginner["rank"], [one["text"] for one in beginner["traits"]]) == (
         "Beginner Traits", 5, ["+5 Max HP", "+3 Base Damage", "+5 Max MP"])
     assert tables["keychains"]["rows"][0]["cost"] == 50
-    # A talent book opens once the one before it is bought.
-    assert tables["talents"]["rows"][1]["unlock"].startswith("Buy ")
+    # A talent book opens once the one before it reaches a level; the shop's own line says which.
+    assert tables["talents"]["rows"][0]["unlock"] is None
+    assert "Max Lv 70+" in tables["talents"]["rows"][1]["unlock"]
     first = tables["enhancers"]["rows"][0]
     assert (first["tier"], first["effect_name"], first["low"], first["high"]) == ("0", "CRIT CHANCE", 6, 18)
 
