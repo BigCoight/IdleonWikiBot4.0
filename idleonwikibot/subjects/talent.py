@@ -60,7 +60,7 @@ def _books(found: TalentBooks | None) -> dict[str, Any]:
     """A talent's books and the highest level they give, or nothing for no book."""
     if found is None:
         return {}
-    out = {"maxLevel": found.max_level, "books": [_book(one) for one in found.books]}
+    out: dict[str, Any] = {"maxLevel": found.max_level, "books": [_book(one) for one in found.books]}
     # What adds to the highest level without a top (the Library's win bonus), as the game words it.
     more = next((one.more for one in found.books if one.more and one.high == found.max_level), "")
     if more:
