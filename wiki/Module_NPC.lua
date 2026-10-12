@@ -13,9 +13,17 @@
 --           an infobox field: the editor's override from the NPC's
 --           {{NPCNote}} (the NPCNotes table) where one is set, else the
 --           bot's value, for Template:NPCInfobox/Box. An override is marked.
--- p.plain   the same value with no link or mark, for #seo.
+-- p.plain   the same value with no link or mark.
+-- p.description
+--           the page's search summary (#seo): where the NPC stands and how many
+--           quests it gives, an NPCNote's MapLocation standing over the bot's.
+-- p.questPage
+--           a Quests subpage: the world's NPCs with quests, under a heading per
+--           map they stand on, in the game's map order; each NPC's name shows
+--           its map on hover, then its quest table, closed.
 
 local data = mw.loadJsonData('Module:NPC/data.json')
+local T = require('Module:GameTable')
 local p = {}
 
 local function value(one)
@@ -131,6 +139,86 @@ function p.card(frame)
         end
     end
     return ''
+end
+
+local function byName(name)
+    for _, one in ipairs(data.npcs) do
+        if one.name == name or one.nameKey == name then return one end
+    end
+    return nil
+end
+
+function p.description(frame)
+    local name = mw.text.trim(frame.args[1] or '')
+    local one = byName(name)
+    if not one then return '' end
+    local where = override(name, 'MapLocation') or value(one.location)
+    return 'Location: ' .. where .. '&#10;Number of Quests: ' .. value(one.questCount)
+end
+
+-- An item in a stored reward or requirement, drawn as a small picture and a
+-- link: the hover card ItemDisplay draws is too large for a page of every
+-- NPC's quests (the NPC's own page keeps it).
+local function light(text)
+    return (tostring(text or ''):gsub('{{%s*ItemDisplay%s*|%s*([^|}]+)[^}]*}}', function(item)
+        item = mw.text.trim(item)
+        return '[[File:' .. item .. '.png|24px|link=' .. item .. ']] [[' .. item .. ']]'
+    end))
+end
+
+-- One NPC's quests from Module:Quest/data.json, in the game's order, closed.
+local function questTable(frame, name)
+    local rows = {}
+    for _, one in ipairs(mw.loadJsonData('Module:Quest/data.json').quests) do
+        if one.npc == name then
+            rows[#rows + 1] = { key = tostring(one.order), order = one.order, cells = {
+                quest = " .. one.name .. ", task = one.text ~= '' and one.text or '&mdash;',
+                needs = light(one.requirements), rewards = light(one.rewards) } }
+        end
+    end
+    table.sort(rows, function(a, b) return a.order < b.order end)
+    if #rows == 0 then return '' end
+    return T.draw(frame, { name = 'quests-' .. name, caption = name .. "'s Quests", form = 'table',
+        class = 'wikitable mw-collapsible mw-collapsed', style = 'width:100%',
+        columns = { { id = 'quest', head = 'Quest' }, { id = 'task', head = 'Task' },
+            { id = 'needs', head = 'Requirements' }, { id = 'rewards', head = 'Rewards' } },
+        rows = rows })
+end
+
+function p.questPage(frame)
+    local world = mw.text.trim(frame.args.world or '')
+    local order = {}
+    for _, area in ipairs(T.rows('Area', 'areas')) do
+        if order[area.name] == nil then order[area.name] = area.map end
+    end
+    local maps, byMap = {}, {}
+    for _, one in ipairs(data.npcs) do
+        if one.world == world and (tonumber(one.questCount) or 0) > 0 then
+            -- Several maps are written "A, B": the NPC is listed under the first.
+            local map = mw.text.trim(mw.text.split(value(one.location), ',')[1] or '')
+            if not byMap[map] then byMap[map] = {}; maps[#maps + 1] = map end
+            table.insert(byMap[map], one)
+        end
+    end
+    table.sort(maps, function(a, b) return (order[a] or math.huge) < (order[b] or math.huge) end)
+    local out = {}
+    for _, map in ipairs(maps) do
+        out[#out + 1] = '== ' .. frame:expandTemplate { title = 'Area', args = { map } } .. ' =='
+        for _, one in ipairs(byMap[map]) do
+            local named = frame:callParserFunction('#invoke', { 'Area', 'run', Area = map, text = one.name, link = one.name })
+            out[#out + 1] = '=== ' .. named .. ' ==='
+            -- The NPC's picture as its infobox chooses it: <name>.gif, else <name> (NPC).gif.
+            for _, file in ipairs({ one.name .. '.gif', one.name .. ' (NPC).gif' }) do
+                local title = mw.title.new('File:' .. file)
+                if title and title.file and title.file.exists then
+                    out[#out + 1] = '[[File:' .. file .. '|link=' .. one.name .. ']]'
+                    break
+                end
+            end
+            out[#out + 1] = questTable(frame, one.name)
+        end
+    end
+    return table.concat(out, '\n')
 end
 
 return p

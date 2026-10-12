@@ -41,7 +41,10 @@ template is the query and [[Template:NPCInfobox/Box]] is the box.
 === What happens to an NPC with no row ===
 <code>default=</code> draws the box from the page name alone, so a page for an
 NPC the bot does not know still gets a title and a picture rather than nothing.
-</noinclude><includeonly>{{#cargo_query:tables=NPCData
+</noinclude><includeonly>{{#seo:
+|image={{#ifexist:File:{{#if:{{{npc|}}}|{{{npc}}}|{{PAGENAME}}}}.gif|{{#if:{{{npc|}}}|{{{npc}}}|{{PAGENAME}}}}|{{#if:{{{npc|}}}|{{{npc}}}|{{PAGENAME}}}} (NPC)}}.gif
+|description={{#invoke:NPC|description|{{#if:{{{npc|}}}|{{{npc}}}|{{PAGENAME}}}}}}
+}}{{#cargo_query:tables=NPCData
 |fields=Name,World,MapLocation,NPCType,QuestCount,DialogueLines,BirthWeight,Starsign,MomsMaidenName
 |where=NameKey='{{#replace:{{#replace:{{#if:{{{npc|}}}|{{{npc}}}|{{PAGENAME}}}}|&#39;|}}|'|}}'
 |limit=1
