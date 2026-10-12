@@ -49,3 +49,16 @@ in a question round; each shows the reasoning it was chosen on.
   are W42's, merged with W46.
 - The bonus lists' notes rows are traced into `StatBonusRepo` after W40
   merges; the other game-fact groups go first.
+
+## Talent sources and caps (asked 2026-10-12)
+
+5. **A talent's routes and caps come from the game, books or not.** Beside
+   the books `TalentBookRepo` reads, a talent takes the other routes the
+   game gives it: the Talent Library's VIP shelf (its membership threshold),
+   a merit shop row (the merit names the talent; its cap is the amount per
+   purchase times the most purchases: Goblet of Hemoglobin 5 x 10 = 50), a
+   Dream Cloud's reward and an Upgrade Vault upgrade. The caps are worked
+   out too: the VIP cap from the Library's own formula at its highest (396
+   on the wiki today), and the 200 of Book of the Wise, Fist of Rage and
+   Quickness Boots from the bubbles and talents that raise them. Chosen over
+   sources alone so that no talent's cap stays a typed number.
