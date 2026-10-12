@@ -73,14 +73,6 @@ A line that matches no row, or a call missing its closing
  <li>Level 5 {{ItemDisplay|Inventory Bag H}}</li>
 </ul>}}
 {{TasksNote|Blunder Hills|Merit Shop|5|note=4-40% To drop 1 Key, depending on Purchase LVL}}
-{{TasksNote|Blunder Hills|Merit Shop|6|note=Requires completing '''Such Rock Very Dog Wow''' 2-6
-<ul>
- <li>Level 1 {{ItemDisplay|Amarok Paws}}</li>
- <li>Level 2 {{ItemDisplay|Amarok Hinds}}</li>
- <li>Level 3 {{ItemDisplay|Amarok Bodyplate}}</li>
- <li>Level 4 {{ItemDisplay|Amarok Helmet}}</li>
- <li>Level 5 {{ItemDisplay|Chaotic Amarok Pendant}}</li>
-</ul>}}
 {{TasksNote|Blunder Hills|Merit Shop|7|note=Although it says "higher," [[Baba Yaga]] & [[Dr Defecaus]] will not drop the books without this merit.}}
 {{TasksNote|Yum Yum Desert|Avast, Bankruptcy Ho!|1|note=Tier Cost: {{Coindisplay|{{#expr:{{#var:price}} * 5}}}}<br/>Total Cost: {{Coindisplay|{{#expr:{{#var:price}} * 5}}}}}}
 {{TasksNote|Yum Yum Desert|Avast, Bankruptcy Ho!|2|note=Tier Cost: {{Coindisplay|{{#expr:{{#var:price}} * 20}}}}<br/>Total Cost: {{Coindisplay|{{#expr:{{#var:price}} * 25}}}}}}
@@ -101,12 +93,6 @@ A line that matches no row, or a call missing its closing
 {{TasksNote|Yum Yum Desert|Lol Gottem!|1|note=Get hit by Efaunt's Lower Left Arm (Finger Gun)}}
 {{TasksNote|Yum Yum Desert|Into the Mix You Go!|1|note=You do not need to unlock the vial nor do you need any vial chances left, you just need to drop the pickle.}}
 {{TasksNote|Yum Yum Desert|Take a Breather|1|note=This was a joke about mining in w2, but the mines got removed. Now you have to fight in the w2 colloseum and get some platinum ore.}}
-{{TasksNote|Yum Yum Desert|Merit Shop|6|note=Requires completing '''Twilight Tombstone''' 2-6
-<ul><li>Level 2 {{ItemDisplay|Efaunts Broken Ankles}}</li>
-<li>Level 3 {{ItemDisplay|Efaunt Hipilium}}</li>
-<li>Level 4 {{ItemDisplay|Efaunt Ribcage}}</li>
-<li>Level 5 {{ItemDisplay|Efaunt Helmet}}</li>
-<li>Level 6 {{ItemDisplay|Efaunt Trunculus}}</li></ul>}}
 {{TasksNote|Frostbite Tundra|Chill Out Big Boy!|3|note=Unequip your helmet AND your shirt AND your pants before entering the boss room, keep them unequipped for the entire fight.}}
 {{TasksNote|Frostbite Tundra|Achievement Inuit|1|note=See [[Frostbite Tundra Achievements]] for more details.}}
 {{TasksNote|Frostbite Tundra|Achievement Inuit|8|note=There are currently 49 Frostbite Tundra achievements.}}
@@ -115,36 +101,6 @@ A line that matches no row, or a call missing its closing
 {{TasksNote|Frostbite Tundra|Critter Collector C|1|note=Must be done manually, collecting from Eagle Eye doesn't count}}
 {{TasksNote|Frostbite Tundra|Critter Collector D|1|note=Must be done manually, collecting from Eagle Eye doesn't count}}
 {{TasksNote|Frostbite Tundra|Star Spangled Bookworm|1|note=Check out the talent from the [[Construction#Talent Book Library|Talent Book Library]]}}
-{{TasksNote|Hyperion Nebula|Merit Shop|6|note=Requires completing '''Begone Troll!''' 2-5
-<ul>
- <li>Level 2 {{ItemDisplay|Soles of the Troll}}</li>
- <li>Level 3 {{ItemDisplay|Twisted Scales}}</li>
- <li>Level 4 {{ItemDisplay|Trollish Garb}}</li>
- <li>Level 5 {{ItemDisplay|Thin Veil of The Troll}}</li>
-</ul>}}
-{{TasksNote|Smolderin' Plateau|Merit Shop|6|note=Requires completing '''Cracking the Kruk!''' 2-10
-<ul>
- <li>Level 2 {{ItemDisplay|Devious Slippers of the Divine}}</li>
- <li>Level 3 {{ItemDisplay|Spiked Leggings of the Divine}}</li>
- <li>Level 4 {{ItemDisplay|Serrated Chest of the Divine}}</li>
- <li>Level 5 {{ItemDisplay|Skulled Helmet of the Divine}}</li>
-<li>Level 6 {{ItemDisplay|Skull Lance}}</li>
-<li>Level 7 {{ItemDisplay|Spine Tingler Sniper}}</li>
-<li>Level 8 {{ItemDisplay|Staff of the Undead Plague}}</li>
-<li>Level 9 {{ItemDisplay|Crackled Skull Destroyer}}</li>
-<li>Level 10 {{ItemDisplay|The Divine Scarf}}</li>
-</ul>}}
-{{TasksNote|Spirited Valley|Merit Shop|6|note=Requires completing '''Pillaging The Emperor!''' 2-5
-<ul><!-- ItemDisplay templates can be added when the items themselves are added. -->
- <li>Level 2 {{ItemDisplay|Emperor Geta}} </li>
- <li>Level 3 {{ItemDisplay|Emperor Zubon}}</li>
- <li>Level 4 {{ItemDisplay|Emperor Sokutai Ho}}</li>
- <li>Level 5 {{ItemDisplay|Emperor Kabuto}}</li>
-</ul>}}
-{{TasksNote|Shimmerfin Deep|Merit Shop|6|note=Requires completing '''Sinking the Nautilus!''' 2-5
-<ul><!-- ItemDisplay templates can be added when the items themselves are added. -->
-
-</ul>}}
 <!-- Yum Yum Desert: the daily task "I'll Get to Fighting Later" is not in the game's list; its note, kept word for word:
 A Platinum Ore node spawns in one of the [[Colosseum#Sandstone Colosseum|Sandstone Colosseum]] waves. Winning Platinum Ore in the rewards chest also completes this task.
 -->

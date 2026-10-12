@@ -108,6 +108,10 @@ layout.shop = {
                     whole = true,
                 },
             },
+            -- The anvil recipe each purchase unlocks, in purchase order.
+            under = {
+                { kind = 'list', field = 'recipes', sep = '<br>', each = { kind = 'item' } },
+            },
         },
         {
             kind = 'amount',
