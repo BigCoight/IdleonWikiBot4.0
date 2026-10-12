@@ -486,6 +486,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Tome/sandbox",
+  "revid": 103925,
+  "summary": "Draft of the next change: the game's own explanations and hints drawn from the data",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Trapping/doc",
   "revid": 103485,
   "summary": "What this module is, and where its help is",
@@ -501,6 +507,12 @@
   "title": "Module:UpgradeVault/doc",
   "revid": 103422,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:UpgradeVault/sandbox",
+  "revid": 103926,
+  "summary": "Draft of the next change: the game's own explanations and hints drawn from the data",
   "how": "created by the bot"
  },
  {
@@ -579,6 +591,18 @@
   "title": "Template:TOC/styles/sandbox",
   "revid": 103694,
   "summary": "Draft: styles for a placed table of contents",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:TomeTable/row/sandbox",
+  "revid": 103927,
+  "summary": "Draft of the next change: the game's own explanations and hints drawn from the data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:TomeTable/sandbox",
+  "revid": 103928,
+  "summary": "Draft of the next change: the game's own explanations and hints drawn from the data",
   "how": "created by the bot"
  },
  {
@@ -717,6 +741,24 @@
   "title": "User:BigCoight/sandbox/Justice Cases/Changes",
   "revid": 103610,
   "summary": "Change list: Monument Of Justice tab text",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes From The Game/Changes",
+  "revid": 103931,
+  "summary": "Sandbox: the game's own explanations and hints, and what the live change removes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes From The Game/Tome",
+  "revid": 103929,
+  "summary": "Sandbox: the game's own explanations and hints, and what the live change removes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes From The Game/Upgrade Vault",
+  "revid": 103930,
+  "summary": "Sandbox: the game's own explanations and hints, and what the live change removes",
   "how": "created by the bot"
  },
  {
