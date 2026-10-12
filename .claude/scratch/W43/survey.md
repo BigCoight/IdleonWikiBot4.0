@@ -582,7 +582,11 @@ code line in its batch, in the declaration's `at=` anchor.
    names and the Avast tier costs (a price typed on the article) are not in
    the data, and move to batch 3. Equinox dreams' notes are the game's text
    with the wiki's links (L).
-3. **Values needing a new field or fact**: quest and NPC requirements, star
+3. **Values needing a new field or fact**: done and published 2026-10-12:
+   Dungeon Items' unlocking achievement and its world (80 notes removed;
+   `DungeonItemRepo` held the achievement, its world added). The Gallery's
+   grade names are the wiki's own: the game names grades only inside artifact
+   texts, and ties only Featured to a multiplier. Still to do: quest and NPC requirements, star
    sign conditions and Gum Drop's chances, Caverns case outcomes, Dungeon
    Items' achievement and world, Breeding unlocks, Arcade dice ranges, guild
    task rotation, resource areas, Tome Bonus sources.

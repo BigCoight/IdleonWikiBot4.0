@@ -186,6 +186,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:DungeonItems/sandbox",
+  "revid": 103998,
+  "summary": "Draft of the next change: the achievement and world that unlock each item drawn from the data",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Dungeons/doc",
   "revid": 103455,
   "summary": "What this module is, and where its help is",
@@ -747,6 +753,12 @@
   "title": "User:BigCoight/sandbox/Notes From The Game/Changes",
   "revid": 103931,
   "summary": "Sandbox: the game's own explanations and hints, and what the live change removes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes From The Game/Dungeon Items",
+  "revid": 103999,
+  "summary": "Sandbox: RNG items drawn by the draft module",
   "how": "created by the bot"
  },
  {
