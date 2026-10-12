@@ -631,3 +631,13 @@ code line in its batch, in the declaration's `at=` anchor.
 Left as they are: the wiki's own (W, 1,449 plus 349 remarks); game text with
 the wiki's links (L, 116: a link is the wiki's, by the notes rule); buff types
 (W40's); Pet Mart (W42's).
+
+## Pending wiki changes (published together at the end, with one go)
+
+Each is built on the live page when the upload is prepared.
+
+- Avast, Bankruptcy Ho! (new fact `shop_task_purchases`, the shop's price
+  rule): `Module:Tasks/data.json` (`tier_cost`, `total_cost`);
+  `Module:Tasks` task layout draws them under the description; `Data:Tasks
+  Notes` loses the 10 Avast notes; `Tasks/Yum Yum Desert` loses its
+  `{{#vardefine:price|14000}}` line.

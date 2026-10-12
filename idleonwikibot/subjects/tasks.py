@@ -24,6 +24,8 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Notes, Subject, Table
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.item.shop_task_purchase_facts import ShopTaskPurchaseFacts
+from idleonwikibot.repos.item.vendor_price_facts import ONLY, VendorPriceFacts
 from idleonwikibot.repos.misc.task_repo import TaskRepo
 from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
 from idleonwikibot.repos.misc.task_unlock_repo import TaskUnlockRepo
@@ -247,6 +249,28 @@ class Tasks(Subject):
         return worlds
 
     def task_rows(self) -> list[dict[str, Any]]:
+        rows = self._task_rows()
+        # A task counting a shop purchase: each tier's price, and the price of every tier to it.
+        bought = {key: self._buy_price(one.item) for key, one in self.source.repo(ShopTaskPurchaseFacts).items()}
+        totals: dict[tuple[int, int], float] = {}
+        for row in rows:
+            price = bought.get(f"{row['world']}:{row['position']}")
+            if price is None:
+                continue
+            key = (row["world"], row["position"])
+            row["tier_cost"] = float(row["threshold"]) * price
+            totals[key] = totals.get(key, 0.0) + row["tier_cost"]
+            row["total_cost"] = totals[key]
+        return rows
+
+    def _buy_price(self, item: str) -> float | None:
+        """What a shop asks for an item: its sell price times the shops' multiplier (`VendorPriceFacts`)."""
+        rule = self.source.repo(VendorPriceFacts).by_key.get(ONLY)
+        found = self.source.repo(ItemRepo).get(item)
+        sell = getattr(found.specific, "sell_price", None) if found and found.specific else None
+        return None if rule is None or sell is None else rule.multiplier * float(sell)
+
+    def _task_rows(self) -> list[dict[str, Any]]:
         return [
             {"world": world["world"], "position": task["position"], "name": task["name"], "tier": tier["tier"],
              "tier_shown": str(tier["tier"]), "text": task["text"], "threshold": tier["threshold"],
