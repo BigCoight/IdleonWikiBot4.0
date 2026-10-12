@@ -44,6 +44,16 @@ class StatBonusGrant(Model):
     #: The monsters it counts against, where the formula says: ``boss``,
     #: ``worship``, ``bug nest``; "" for any.
     target: str = ""
+    #: How the term stacks in this stat, each place it is read
+    #: (:mod:`core.bonuses.stacking`): ``added``, ``percent``, ``percent group``,
+    #: ``multiplier``, ``multiplier group``, ``cap``, ``floor``, ``power``,
+    #: ``gate``, or ``unclassified``.
+    stacks: list[str] = []
+    #: Where it is summed with others into one factor, that sum's place in the
+    #: formula: the grants of a stat sharing it are one group. "" otherwise.
+    group: str = ""
+    #: Its factor divides the stat rather than multiplying it.
+    divides: bool = False
 
     class Meta:
         match_on = "term"

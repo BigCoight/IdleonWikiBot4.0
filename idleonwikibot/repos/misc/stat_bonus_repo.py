@@ -13,6 +13,7 @@ from idleonwikibot.core.bonuses.places import (
     rule_places,
 )
 from idleonwikibot.core.bonuses.resolve import POSITION, Resolver, Row, Rows, bonus_terms
+from idleonwikibot.core.bonuses.stacking import Stacking, term_stacking
 from idleonwikibot.core.bonuses.terms import Formulas, Term, rule_code
 from idleonwikibot.facts.misc.stat_formulas import STAT_FORMULAS
 from idleonwikibot.models.misc.stat_bonus import (
@@ -243,6 +244,7 @@ class StatBonusRepo(Repository[StatBonus]):
         unresolved: list[StatBonusTerm] = []
         percent = formulas.percent(rule)
         found = rule_places(rule_code(formulas.rules[rule]))
+        stacking = {str(term): ways for term, ways in term_stacking(rule_code(formulas.rules[rule])).items()}
 
         def wheres(term: Term) -> list[str]:
             return [str(one) if one is not None else "" for one in found.terms.get(term) or [None]]
@@ -268,9 +270,10 @@ class StatBonusRepo(Repository[StatBonus]):
                 unresolved.append(StatBonusTerm(term=str(term), reason=reason))
             else:
                 aimed = found.targets.get(term, "")
+                stacks = _stacks(stacking.get(str(term), set()), rule)
                 for where in wheres(term):
                     grants.extend(self._grant(term, row, resolver, term in percent)
-                                  .model_copy(update={"where": where, "target": aimed})
+                                  .model_copy(update={"where": where, "target": aimed, **stacks})
                                   for row in rows)
         return _Direct(grants, includes, unresolved, found)
 
@@ -305,3 +308,11 @@ class StatBonusRepo(Repository[StatBonus]):
                 "cannot build, whose terms resolve to no row: " + ", ".join(missing)
             )
         return found
+
+
+def _stacks(ways: set[Stacking], rule: str) -> dict[str, object]:
+    """A grant's stacking fields from the places its term is read in ``rule``."""
+    kinds = sorted({one.kind for one in ways}) or ["unclassified"]
+    groups = sorted({one.group for one in ways if one.group})
+    return {"stacks": kinds, "group": f"{rule}@{groups[0]}" if groups else "",
+            "divides": any(one.divides for one in ways)}
