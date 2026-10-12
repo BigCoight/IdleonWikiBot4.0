@@ -92,7 +92,10 @@ function p.render(frame)
         total[#total + 1] = '{{ItemRecipeTotalRow|' .. name .. '|' ..
             string.format('%g', sum[name]) .. '}}'
     end
-    return frame:preprocess(
+    -- What unlocks the recipe, above it (Module:Anvil's Recipe From).
+    local from = require('Module:Anvil').recipeFrom(one.Name, true)
+    local unlock = from ~= '' and ("'''Recipe From:''' " .. from .. '\n') or ''
+    return frame:preprocess(unlock ..
         '{{ItemRecipeTabs\n|recipe=\n' .. table.concat(recipe, '\n') ..
         '\n|totals=\n' .. table.concat(total, '\n') .. '\n}}')
 end

@@ -42,6 +42,9 @@ class TomeRules(Model):
 
     bonuses: list[TomeBonusRule]
     epilogue: TomeEpilogueShape
+    #: The length of one nametag claim interval in seconds
+    #: (``tome_nametag_reset``); ``None`` where the code was not read.
+    nametag_reset_seconds: float | None = None
 
     def render(self) -> str:
         return f"{len(self.bonuses)} bonuses"

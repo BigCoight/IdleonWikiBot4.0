@@ -12,7 +12,10 @@ beside ``exported/latest/``:
   (:mod:`core.store.limited_specials`);
 - ``event_shop.json`` -- the event shop's edition (:mod:`core.store.event_shop`);
 - ``event_prizes.json`` -- each box's table and the live minigame's prizes
-  (:mod:`core.store.event_prizes`).
+  (:mod:`core.store.event_prizes`);
+- ``friend_bonuses.json`` -- the friend bonuses, their curve and which the code
+  offers (the ``friend_bonuses`` fact);
+- ``event_pets.json`` -- the event pet gambles (the ``event_pet_gambles`` fact).
 
 Each file is ``{"builds": [...]}``, **one record per capture, oldest build
 first**, every capture included: one that sold nothing records an empty value
@@ -44,7 +47,7 @@ from typing import Any
 
 from idleonwikibot.core.extract.early_output import normalise
 from idleonwikibot.core.extract.errors import ExtractionError
-from idleonwikibot.core.extract.facts import read_facts
+from idleonwikibot.core.extract.facts import FACTS_SECTION, read_facts
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.sections import Extractor
 from idleonwikibot.core.store import event_prizes, event_shop, limited_specials
@@ -53,7 +56,9 @@ from idleonwikibot.core.store.entry import VersionEntry
 from idleonwikibot.core.store.published import published
 from idleonwikibot.facts.misc.event_boxes import EVENT_BOXES
 from idleonwikibot.facts.misc.event_minigames import EVENT_SCREEN
+from idleonwikibot.facts.misc.event_pet_gambles import EVENT_PET_GAMBLES
 from idleonwikibot.facts.misc.event_state import EVENT_NAMES, EVENT_STATUS
+from idleonwikibot.facts.misc.friend_bonuses import FRIEND_BONUSES
 
 #: The folder under ``exported/``.
 FOLDER = "history"
@@ -62,7 +67,13 @@ FOLDER = "history"
 LIMITED_SPECIALS = ("limited_specials.json", "lineup")
 EVENT_SHOP = ("event_shop.json", "edition")
 EVENT_PRIZES = ("event_prizes.json", "prizes")
-SUBJECTS = (LIMITED_SPECIALS, EVENT_SHOP, EVENT_PRIZES)
+FRIEND_BONUSES_FILE = ("friend_bonuses.json", "bonuses")
+EVENT_PETS = ("event_pets.json", "gambles")
+SUBJECTS = (LIMITED_SPECIALS, EVENT_SHOP, EVENT_PRIZES, FRIEND_BONUSES_FILE, EVENT_PETS)
+
+#: The facts read as a subject's value whole, by file: None where the build has
+#: no record of it.
+WHOLE_FACTS = {FRIEND_BONUSES_FILE[0]: FRIEND_BONUSES, EVENT_PETS[0]: EVENT_PET_GAMBLES}
 
 #: The subjects whose boxes are written ``{"box": id, "same": true}`` where
 #: the record before holds them unchanged, by file, with their value's key.
@@ -149,10 +160,13 @@ def record(entry: VersionEntry, key: str, value: Any) -> dict[str, Any]:
 
 def values_of_sections(directory: Path) -> dict[str, Any]:
     """Each subject's value for a build extracted into ``directory``, by file."""
+    facts_file = directory / f"{FACTS_SECTION}.json"
+    facts = json.loads(facts_file.read_text(encoding="utf-8")) if facts_file.is_file() else {}
     return {
         LIMITED_SPECIALS[0]: limited_specials.lineup_of_sections(directory) or [],
         EVENT_SHOP[0]: event_shop.edition_of_sections(directory),
         EVENT_PRIZES[0]: event_prizes.of_sections(directory),
+        **{name: facts.get(fact.name) for name, fact in WHOLE_FACTS.items()},
     }
 
 
@@ -163,7 +177,7 @@ def values_of_bundle(data: bytes) -> dict[str, Any]:
     facts, _refused = read_facts(
         tree if code is data else parse(code),
         code,
-        (EVENT_SCREEN, EVENT_STATUS, EVENT_NAMES, EVENT_BOXES),
+        (EVENT_SCREEN, EVENT_STATUS, EVENT_NAMES, EVENT_BOXES, *WHOLE_FACTS.values()),
     )
     extractor = Extractor(tree)
     sections = {
@@ -190,6 +204,7 @@ def values_of_bundle(data: bytes) -> dict[str, Any]:
         LIMITED_SPECIALS[0]: limited_specials.lineup(mtx) or [],
         EVENT_SHOP[0]: event_shop.edition(dict(facts), ninja),
         EVENT_PRIZES[0]: event_prizes.value(dict(facts), monsters),
+        **{name: facts.get(fact.name) for name, fact in WHOLE_FACTS.items()},
     }
 
 

@@ -34,6 +34,8 @@ class UseKind(StrEnum):
     Refinery = "Refinery"
     #: Fed to the salt lick.
     SaltLick = "SaltLick"
+    #: Traded to Glimbo at Minehead.
+    Glimbo = "Glimbo"
     #: Spent levelling a town building.
     Building = "Building"
     #: The soul a prayer is bought with.

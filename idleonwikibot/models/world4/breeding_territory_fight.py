@@ -19,6 +19,9 @@ class BreedingTerritoryFight(Model):
     enemy_attack: Numeric
     battle_name: DisplayText
     enemies: list[BreedingTerritoryEnemy] = []
+    #: The game's placeholder battle, named ``BRuh``: a sentinel, not a
+    #: territory. No table draws it.
+    placeholder: bool = False
 
     class Meta:
         match_on = "battle_name"

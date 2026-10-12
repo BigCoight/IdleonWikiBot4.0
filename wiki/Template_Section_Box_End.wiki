@@ -1,0 +1,3 @@
+{{#invoke:GameTable|sectionBoxEnd}}<noinclude>
+Closes a section opened by {{tl|Section Box}}.
+</noinclude>

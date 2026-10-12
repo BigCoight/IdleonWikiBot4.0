@@ -23,6 +23,8 @@ local KIND = {
     Chip = 'Chip Repository Purchase',
     SaltLick = 'Salt Lick',
     Prayer = '[[Worship#Prayers|Prayers]]',
+    Glimbo = 'Glimbo Trade',
+    AnvilPoint = 'Anvil Points',
 }
 
 -- Kinds whose `Reference` is an item's internal name, joined to `ItemData`
@@ -237,6 +239,17 @@ function p.render(frame)
                 icon = (COLOURS[cauldron] or 'Orange') .. 'Bubble' ..
                     string.format('%.0f', found.number)
             end
+        elseif (row.Kind == 'Jewel' or row.Kind == 'Chip') and reference ~= '' then
+            -- A jewel or chip links its row on the Laboratory page, with the
+            -- picture that page draws it with.
+            label = '[[Laboratory#' .. reference .. '|' .. reference .. ']]'
+            icon = (row.Kind == 'Jewel' and 'Console Jewel ' or 'Lab - ') .. reference
+        elseif row.Kind == 'Glimbo' then
+            label = "[[Glimbo's Swap Meet]]"
+        elseif row.Kind == 'AnvilPoint' and reference ~= '' then
+            -- The run of Anvil Points a monster drop buys, `first-last`.
+            local first, last = reference:match('^(%d+)%-(%d+)$')
+            label = '[[Smithing#Anvil Points|Points ' .. (first and (first .. '–' .. last) or reference) .. ']]'
         elseif row.Kind == 'SaltLick' then
             label, icon = '[[Salt Lick]]', 'Salt Lick'
         elseif row.Kind == 'PostOffice' and reference ~= '' then

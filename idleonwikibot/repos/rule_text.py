@@ -10,19 +10,30 @@ with ``·`` and a number as a person writes it (``.05`` is ``0.05``).
 **A term nobody named is refused**, as :func:`core.logic.run_rule.run_rule`
 refuses one nobody bound: a formula printed with ``a.engine.getGameAttribute``
 left in it, or with a guessed symbol, would read as the game's.
+
+:func:`level_formula` writes a rule as plain arithmetic of one level ``L``
+instead, the form a calculator evaluates: ``pow``, ``max``, ``min``, ``floor``,
+``ceil`` and the game's ``Math.round`` as ``jsround``, every number in full.
 """
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
+from decimal import Decimal
+from typing import Any
 
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.evaluate import parse_number
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.logic.run_rule import CONVERSIONS, RuleRefused, term_name
+from idleonwikibot.core.logic.run_rule import (
+    CONVERSIONS,
+    RuleRefused,
+    run_rule,
+    term_name,
+)
 
-__all__ = ["readable"]
+__all__ = ["level_formula", "readable"]
 
 #: How each operator is written. ``*`` is a centred dot.
 OPERATORS = {"*": "·", "/": "/", "+": "+", "-": "−", "%": "mod", "<": "<", ">": ">"}
@@ -107,3 +118,150 @@ def _number(node: Node) -> str:
 
 def _raw(node: Node) -> str:
     return (node.text or b"").decode("utf-8", "replace")
+
+
+#: How a calculator spells the game's ``Math`` functions.
+FUNCTIONS = {"pow": "pow", "max": "max", "min": "min", "floor": "floor", "ceil": "ceil", "round": "jsround"}
+
+#: The operators written as they are.
+ARITHMETIC = ("+", "-", "*", "/", "%")
+
+
+def level_formula(
+    expression: str,
+    terms: Mapping[str, str | float],
+    inputs: Sequence[str] = (),
+    arguments: Sequence[Any] = (),
+    others: float | None = None,
+) -> str:
+    """``expression`` as plain arithmetic, for one choice of the rule's inputs.
+
+    A choice whose test reads only the inputs is taken (``0 == t ? a : b`` at
+    ``t`` 1 is ``b``); an index computed from the inputs is worked out
+    (``GamingSprout[25 + t | 0]`` at ``t`` 4 is ``GamingSprout[29]``); an input
+    is written as its value. A choice whose test reads the level is written as
+    the calculator's own: ``24 < L ? a : b`` is ``ifless(24, L, a, b)``.
+
+    Args:
+        terms: ``term_name`` of each term the formula reads to what it is
+            written as: ``"L"`` for the level, a number for a constant.
+        inputs: The rule's parameter names, as the facts pass stored them.
+        arguments: A value per input.
+        others: Where given, what every term ``terms`` does not name is
+            written as: ``0`` reads a formula with each bonus it reads at none.
+
+    Raises:
+        RuleRefused: If the formula reads a term ``terms`` does not name, or
+            holds anything but arithmetic, ``Math`` calls and those choices.
+    """
+    tree = parse(f"({expression});".encode())
+    bound = dict(zip(inputs, arguments, strict=False))
+    node = tree.root_node.named_children[0].named_children[0]
+    while node.type == "parenthesized_expression" and node.named_children:
+        node = node.named_children[0]
+    return _plain(node, terms, bound, others)
+
+
+def _plain(node: Node, terms: Mapping[str, str | float], bound: Mapping[str, Any],
+           others: float | None = None) -> str:
+    named = _specialised(node, bound)
+    if named is not None and named in terms:
+        written = terms[named]
+        return written if isinstance(written, str) else _full(written)
+    kind = node.type
+    if kind == "parenthesized_expression":
+        return f"({_plain(node.named_children[0], terms, bound, others)})"
+    if kind == "number":
+        return _full(parse_number(_raw(node)))
+    if kind == "identifier" and _raw(node) in bound:
+        return _full(bound[_raw(node)])
+    if kind == "ternary_expression":
+        test = node.child_by_field_name("condition")
+        yes, no = node.child_by_field_name("consequence"), node.child_by_field_name("alternative")
+        if yes is None or no is None:
+            raise RuleRefused(f"`{_raw(node)[:80]}` has no branch to take")
+        try:
+            return _plain(yes if _holds(test, bound) else no, terms, bound, others)
+        except RuleRefused:
+            if test is None or test.type != "binary_expression":
+                raise
+        return _choice(test, _plain(yes, terms, bound, others), _plain(no, terms, bound, others),
+                       terms, bound, others)
+    if kind == "unary_expression" and _raw(node).startswith("-"):
+        return f"(0 - {_plain(node.named_children[0], terms, bound, others)})"
+    if kind == "binary_expression":
+        left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
+        operator = node.child_by_field_name("operator")
+        if left is None or right is None or operator is None or _raw(operator) not in ARITHMETIC:
+            raise RuleRefused(f"`{_raw(node)[:80]}` is not arithmetic")
+        return f"{_plain(left, terms, bound, others)} {_raw(operator)} {_plain(right, terms, bound, others)}"
+    if kind == "call_expression":
+        callee, arguments = node.child_by_field_name("function"), node.child_by_field_name("arguments")
+        if callee is not None and arguments is not None and callee.type == "member_expression":
+            method = _raw(callee.child_by_field_name("property") or callee)
+            receiver = _raw(callee.child_by_field_name("object") or callee)
+            if method in CONVERSIONS and len(arguments.named_children) == 1:
+                return _plain(arguments.named_children[0], terms, bound, others)
+            if receiver == "Math" and method in FUNCTIONS:
+                parts = [_plain(one, terms, bound, others) for one in arguments.named_children]
+                return f"{FUNCTIONS[method]}({', '.join(parts)})"
+    if named is not None and others is not None:
+        return _full(others)
+    raise RuleRefused(f"`{named or _raw(node)[:80]}` is a term nobody named")
+
+
+def _choice(test: Node, yes: str, no: str, terms: Mapping[str, str | float], bound: Mapping[str, Any],
+            others: float | None) -> str:
+    """A choice on a test of the level, as the calculator writes it."""
+    left, right = test.child_by_field_name("left"), test.child_by_field_name("right")
+    operator = test.child_by_field_name("operator")
+    if left is None or right is None or operator is None:
+        raise RuleRefused(f"`{_raw(test)[:80]}` is not a test")
+    a, b = _plain(left, terms, bound, others), _plain(right, terms, bound, others)
+    shapes = {"<": (a, b, yes, no), ">": (b, a, yes, no), ">=": (a, b, no, yes), "<=": (b, a, no, yes)}
+    op = _raw(operator)
+    if op in shapes:
+        x, y, then, other = shapes[op]
+        return f"ifless({x}, {y}, {then}, {other})"
+    if op in ("==", "==="):
+        return f"ifequal({a}, {b}, {yes}, {no})"
+    raise RuleRefused(f"`{_raw(test)[:80]}` is not a test the calculator writes")
+
+
+def _holds(test: Node | None, bound: Mapping[str, Any]) -> bool:
+    if test is None:
+        raise RuleRefused("a choice has no test")
+    return bool(run_rule(_raw(test), tuple(bound), tuple(bound.values())))
+
+
+def _specialised(node: Node, bound: Mapping[str, Any]) -> str | None:
+    """``term_name`` of ``node``, its indexes worked out from the inputs."""
+    while node.type == "call_expression":
+        callee, arguments = node.child_by_field_name("function"), node.child_by_field_name("arguments")
+        method = _raw(callee.child_by_field_name("property") or callee) if callee is not None else ""
+        if method not in CONVERSIONS or arguments is None or len(arguments.named_children) != 1:
+            break
+        node = arguments.named_children[0]
+    if node.type != "subscript_expression":
+        return term_name(node)
+    target, index = node.child_by_field_name("object"), node.child_by_field_name("index")
+    if target is None or index is None:
+        return None
+    owner = _specialised(target, bound)
+    if owner is None:
+        return None
+    if index.type == "number":
+        return f"{owner}[{_full(parse_number(_raw(index)))}]"
+    try:
+        value = run_rule(_raw(index), tuple(bound), tuple(bound.values()))
+    except RuleRefused:
+        return None
+    return f"{owner}[{_full(value)}]"
+
+
+def _full(value: Any) -> str:
+    """A number written out in full, as a calculator reads it: no exponent."""
+    number = float(value)
+    if number.is_integer():
+        return str(int(number))
+    return format(Decimal(repr(number)), "f")

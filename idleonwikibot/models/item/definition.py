@@ -104,6 +104,10 @@ NO_BONUS = "0"
 UNUSED_LINE = "Filler"
 
 
+#: Words the misc bonus texts keep in capitals.
+KEPT_CAPITALS = frozenset({"XP"})
+
+
 def _misc(value: float, text: str) -> str:
     """Render one of the two free-text bonus slots.
 
@@ -115,12 +119,16 @@ def _misc(value: float, text: str) -> str:
     between the value and the words as a leading ``_`` (``_BASE_DAMAGE``),
     and ``capwords`` strips leading whitespace, which glues the two into
     ``250Base Damage``. A text beginning ``%`` has no such space: ``5% Money``.
+
+    **A word in :data:`KEPT_CAPITALS` keeps the game's capitals**:
+    ``15%_XP_FROM_MONSTERS`` is ``15% XP From Monsters``.
     """
     if text == NO_BONUS:
         return ""
     words = text.replace("_", " ")
     space = " " if words.startswith(" ") else ""
-    return f"{value:g}{space}{string.capwords(words)}"
+    shown = " ".join(one.upper() if one.upper() in KEPT_CAPITALS else one for one in string.capwords(words).split(" "))
+    return f"{value:g}{space}{shown}"
 
 
 class DescriptionBlock(Model):

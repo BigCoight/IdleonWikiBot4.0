@@ -90,6 +90,11 @@ class TestBonusSlots:
         )
         assert item.misc_1 == "250 Base Damage"
 
+    def test_xp_keeps_its_capitals(self) -> None:
+        # The game writes 15%_XP_FROM_MONSTERS (61 bonus texts on 1.22).
+        item = ArmourItem.from_definition(equipment(UQ1txt="%_XP_FROM_MONSTERS", UQ1val=15))
+        assert item.misc_1 == "15% XP From Monsters"
+
 
 class TestKeychain:
     """A keychain publishes what the game says, and no wikitext."""

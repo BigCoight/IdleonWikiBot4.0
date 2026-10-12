@@ -13,6 +13,9 @@ class BreedingTerritoryFightRepo(Repository[BreedingTerritoryFight]):
 
     #: The battle's own details come first; enemies start after them.
     ENEMY_START = 8
+    #: The name the game gives its placeholder battle (row 14 in 1.22, the only
+    #: one with an enemy attack): a sentinel, not a territory.
+    PLACEHOLDER = "BRuh"
 
     def build(self) -> None:
         for index, row in enumerate(self.section()):
@@ -24,6 +27,7 @@ class BreedingTerritoryFightRepo(Repository[BreedingTerritoryFight]):
                     enemy_attack=row[3],
                     battle_name=row[4],
                     enemies=enemies_from_row(row, self.ENEMY_START),
+                    placeholder=str(row[4]) == self.PLACEHOLDER,
                 )
             except (ValueError, IndexError) as error:
                 self.version.problem(f"TerritoryInfo row {index}: {error}")

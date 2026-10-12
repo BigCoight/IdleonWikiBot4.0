@@ -817,3 +817,27 @@ Why this one is written out rather than found: neither cost's call site draws th
 `keychainn(e)` draws a keychain's two bonuses from `RANDOlist[45 + e]` for `e` of 0, 1 or 2, and the second is a copy of the first 22.5% of the time. GiveItem fills `UQ1`/`UQ2` of any item whose name contains `EquipmentKeychain` from a generated list. EquipmentKeychain0 to 24 are rolled keychains. EquipmentKeychain25 to 28 (Eye Owe Ess, Key to Desert, Mountains, Purgatory) have `UQ1txt`/`UQ2txt` of `"0"` and no `DungKEYCHAINS` row. Which `e` each keychain is generated with, and whether GiveItem's roll replaces the fixed `UQ` bonuses of EquipmentKeychain29 (`%_MONEY` 30, `%_DAMAGE_MULTI` 5), is decided by a caller that the logic export does not hold.
 
 Why this one is written out rather than found: no extracted rule calls `keychainn` or sets the generated list GiveItem reads.
+
+### In Gaming, what is the switch that makes every sprout grow 100 times slower?
+
+*About `GamingStatType("SproutGrowthTime")` and `OptionsListAccount[411]`.*
+
+A sprout's growth time is `5000 * (1 + 99 * OptionsListAccount[411])` divided by its speed bonuses, so the time is a hundred times longer while slot 411 is 1. The Gaming screen flips slot 411 between 0 and 1 when a button at (600-700, 150-190) is pressed, and on each flip runs `GardenETC` on every growing sprout. The screen draws a different glyph for each state (`D` for 0, `E` with `H` for 1). Which control this is, and what a player gains by slowing growth, is not said by any text the game holds.
+
+Why this one is written out rather than found: the slot has no label, and the button's glyphs are font characters with no text.
+
+### On what day did the friend bonus list stop offering Coins and start offering Extra Kills?
+
+*About `A_friendBons`.*
+
+Until 1.18 the friend screen offers Total Damage, Class EXP, Skill Efficiency, Drop Rate, Skill EXP and Coins. From 1.19 (21 June 2026) the list is the server value `A_friendBons`, and Extra Kills exists; on 28 September 2026 the value was `0,1,2,3,4,6`, without Coins.
+
+Why this one is written out rather than found: the list is the server's, and only one reading of it exists.
+
+### How does a tournament or raid match decide its winner?
+
+*About `parseMatchData`, `getRaidLineupList`.*
+
+The client receives each match already decided and only replays its rounds. The win chance of a pet lineup against a raid's opponents, by total pet power, needs the server's combat rule.
+
+Why this one is written out rather than found: the client holds no combat calculation.

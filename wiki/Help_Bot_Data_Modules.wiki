@@ -183,6 +183,13 @@ On [[Data:Breeding Notes]], one line per note:
 </syntaxhighlight>
 The table (<code>eggs</code>), the row (by its key: rarity 1), and the column to fill (<code>egg</code>, by its id). A column reads a note where its layout says <code>noted = { note = 'egg' }</code>. A note that names no row shows in red under the table.
 
+== Example 11: sections with a picker ==
+A long list split into groups (a shop's items, an NPC's cases) reads best as one collapsible section per group, with cards at the top linking to each. A layout asks for it on its split:
+<syntaxhighlight lang="lua">
+shop = { sections = { field = 'shop', picker = true, image = '{shop} Vendor.gif', count = '{n} items' } }
+</syntaxhighlight>
+A module that builds its own groups calls <code>T.sections</code> ([[Module:GameTable/doc#Drawing sections yourself]]); an article's own text uses {{tl|Section Box}} and {{tl|Section Picker}}.
+
 == When the bot changes the data ==
 A game update can rename or remove a field. A layout reading a field the data page no longer has shows a red line over the table:
 : ''Module:Breeding: the layout of mobs reads shiny_file, which Module:Breeding/data.json does not publish''

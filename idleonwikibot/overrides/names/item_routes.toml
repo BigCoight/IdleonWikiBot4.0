@@ -393,6 +393,13 @@ sample = 6
 reason = "salt lick cost"
 
 [[route]]
+repository = "MineheadGlimboTradeRepo"
+verdict = "Use"
+fields = "item"
+sample = 22
+reason = "the item a Glimbo trade takes, priced by Minehead(\"Glimbo_Cost\")"
+
+[[route]]
 repository = "ConstructionBuildingRepo"
 verdict = "Use"
 fields = "levelUpReq[].item"
@@ -538,3 +545,17 @@ verdict = "Source"
 fields = "items"
 sample = 21
 reason = "the dungeon's branch of _customBlock_dungeonKill drops this item; with CardRepo, a dungeon monster's card falls in that dungeon (1.22)"
+
+[[route]]
+repository = "RoyalParchmentDropsFacts"
+verdict = "Source"
+fields = "item, other_item"
+sample = 2
+reason = "the kill handler drops the Royal Guardian's Parchment at its chance and every other class's on every kill of the Parchment monster (1.22)"
+
+[[route]]
+repository = "BirthdayGiftDropFacts"
+verdict = "Source"
+fields = "item"
+sample = 9
+reason = "the It's Your Birthday! talent's Gift callback drops the item of the band its draw is under (1.22)"

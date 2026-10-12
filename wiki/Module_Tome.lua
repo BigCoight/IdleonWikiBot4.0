@@ -144,4 +144,21 @@ function p.bonuses(frame)
             { id = 'source', head = 'Source' } } })
 end
 
+
+-- The Tome's nametag claim resets: the interval the page is drawn in and the
+-- next 12, each from the moment it starts (interval x the game's length, UTC).
+function p.nametagResets(frame)
+    local row = T.rows('Tome', 'nametagReset')[1]
+    if row == nil then return '' end
+    local current = math.floor(os.time() / row.seconds)
+    local rows = {}
+    for interval = current, current + 12 do
+        rows[#rows + 1] = { key = interval, cells = { interval = tostring(interval),
+            starts = os.date('!%Y-%m-%d', interval * row.seconds) } }
+    end
+    return T.draw(frame, { name = 'nametagReset', form = 'table', rows = rows,
+        caption = frame.args.caption or 'Tome Nametag Claim Resets',
+        columns = { { id = 'interval', head = 'Interval' }, { id = 'starts', head = 'Starts (UTC)' } } })
+end
+
 return p

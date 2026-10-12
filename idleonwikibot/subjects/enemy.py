@@ -25,7 +25,8 @@ still says where a list of sources links it (``link``, ``label``):
   into ``tables`` with its chance and rolls.
 - **Class drops**: what a kill gives the Death Bringer, the Wind Walker and the
   Arcane Cultist, by the game's rules (`ClassDropsFacts`, `TempestDropsFacts`),
-  only where the game gives them.
+  only where the game gives them; and on the Parchment monster, the Royal
+  Guardian's Parchment and every other class's (`RoyalParchmentDropsFacts`).
 - **Bosses**: a boss monster's health, defence and EXP are the fight's
   (`BossDetailRepo`, `BossRulesFacts`), not ``MonsterDefinitions``', which no
   fight reads; the Emperor's health is its first showdown's (``scaled``
@@ -72,6 +73,7 @@ from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
 from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.enemy.monster_map_repo import MonsterMapRepo
+from idleonwikibot.repos.misc.game_class_repo import GameClassRepo
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.overrides import (
     bosses,
@@ -82,6 +84,9 @@ from idleonwikibot.repos.overrides import (
     worlds,
 )
 from idleonwikibot.repos.published import published
+from idleonwikibot.repos.world7.royal_parchment_drops_facts import (
+    RoyalParchmentDropsFacts,
+)
 
 #: The only monsters with a row: the ones a player fights.
 FIGHTING = "FIGHTING"
@@ -246,6 +251,8 @@ def _code_drops(rules: EnemyRules | None, source: Source) -> dict[str, list[dict
 
 #: The Master Classes, as the page names them.
 BONES, TEMPEST, ARCANE = "Death Bringer", "Wind Walker", "Arcane Cultist"
+#: The class a drop names when every class but the one the game tests gets it.
+OTHER_CLASSES = "Other classes"
 
 
 def class_drops(enemy: Enemy, source: Source) -> list[dict[str, Any]]:
@@ -304,7 +311,26 @@ def class_drops(enemy: Enemy, source: Source) -> list[dict[str, Any]]:
     tachyons = classes.tachyons
     if rolls(tachyons) and tachyons.item(coins):
         add(ARCANE, str(tachyons.item(coins)), float(tachyons.chance), tachyons.quantity(coins), tachyons.most)
+    out += parchment_drops(key, source)
     return out
+
+
+def parchment_drops(key: str, source: Source) -> list[dict[str, Any]]:
+    """The Parchment monster's drops by the killer's class: the Royal Guardian's
+    at its chance (before the Royal Armory's bonuses), every other class's on
+    every kill."""
+    rule = source.repo(RoyalParchmentDropsFacts).row()
+    if rule is None or key != rule.monster:
+        return []
+    royal = next((one for one in source.repo(GameClassRepo).as_list if int(one.index) == rule.royal_class), None)
+    if royal is None:
+        return []
+    return [
+        {"class": str(royal.name).replace("_", " ").title(), "item": rule.item, "name": source.item_name(rule.item),
+         "chance": float(rule.chance), "quantity": 1},
+        {"class": OTHER_CLASSES, "item": rule.other_item, "name": source.item_name(rule.other_item),
+         "chance": 1.0, "quantity": rule.other_quantity},
+    ]
 
 
 def _stats(

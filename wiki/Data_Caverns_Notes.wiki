@@ -94,38 +94,11 @@ your own text in. See [[Template:TableNote]] for the parameters.
 {| class="wikitable sortable"
 ! Table !! Row !! Note
 {{TableNote|braveryRewards|Opal|type=Self-Explanatory}}
-{{TableNote|braveryRewards|1|type=Additive to star sign, [[Alchemy/Vials#Void_Vial|Void vial]], [[Mining]] [[Cards]]}}
-{{TableNote|braveryRewards|2|type=Multiplicative}}
-{{TableNote|braveryRewards|3|type=Multiplicative}}
-{{TableNote|braveryRewards|4|type=Additive}}
-{{TableNote|braveryRewards|5|type=Multiplicative}}
-{{TableNote|braveryRewards|6|type=Multiplicative}}
-{{TableNote|braveryRewards|7|type=Additive}}
-{{TableNote|braveryRewards|8|type=Multiplicative}}
-{{TableNote|braveryRewards|9|type=Additive}}
-{{TableNote|braveryRewards|10|type=Multiplicative}}
+{{TableNote|braveryRewards|1|Void vial]], [[Mining]] [[Cards]]}}
 {{TableNote|justiceRewards|Opal|type=Self-Explanatory}}
-{{TableNote|justiceRewards|1|type=Additive to star sign, [[Alchemy/Vials#Ew_Gross_Gross|Mosquisnow vial]], [[Catching]] [[Cards]]}}
-{{TableNote|justiceRewards|2|type=Multiplicative}}
-{{TableNote|justiceRewards|3|type=Multiplicative}}
-{{TableNote|justiceRewards|4|type=Additive}}
-{{TableNote|justiceRewards|5|type=Multiplicative}}
-{{TableNote|justiceRewards|6|type=Multiplicative}}
-{{TableNote|justiceRewards|7|type=Additive}}
-{{TableNote|justiceRewards|8|type=Additive}}
-{{TableNote|justiceRewards|9|type=Additive}}
-{{TableNote|justiceRewards|10|type=Multiplicative}}
+{{TableNote|justiceRewards|1|Mosquisnow vial]], [[Catching]] [[Cards]]}}
 {{TableNote|wisdomRewards|Opal|type=Self-Explanatory}}
-{{TableNote|wisdomRewards|1|type=Additive to star sign, [[Alchemy/Vials#The_Spanish_Sahara|Tundra Logs vial]], [[Choppin]] [[Cards]]}}
-{{TableNote|wisdomRewards|2|type=Multiplicative}}
-{{TableNote|wisdomRewards|3|type=Multiplicative}}
-{{TableNote|wisdomRewards|4|type=Additive}}
-{{TableNote|wisdomRewards|5|type=Multiplicative}}
-{{TableNote|wisdomRewards|6|type=Multiplicative}}
-{{TableNote|wisdomRewards|7|type=Additive}}
-{{TableNote|wisdomRewards|8|type=Additive}}
-{{TableNote|wisdomRewards|9|type=Additive}}
-{{TableNote|wisdomRewards|10|type=Multiplicative}}
+{{TableNote|wisdomRewards|1|Tundra Logs vial]], [[Choppin]] [[Cards]]}}
 {{TableNote|lampWishes|More Wishes|buff=Unlocks New Wish Types|notes=First Wish counts as an Unlocked Wish for cost purposes}}
 {{TableNote|lampWishes|Another Try|buff=Reset All Invested Opals/Conjurer Points/Summoning doublers/Jar Collectibles Enchantment LVs}}
 {{TableNote|lampWishes|World 4 Stuff|notes=Cooking and Breeding - Multiplicative<br>Lab - Additive}}

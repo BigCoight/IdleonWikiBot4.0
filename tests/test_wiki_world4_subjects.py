@@ -58,15 +58,17 @@ def test_laboratory_on_build_122(extracted: Callable[[str], Version]) -> None:
 
 def test_breeding_on_build_122(extracted: Callable[[str], Version]) -> None:
     tables = json.loads(Breeding(Source.for_version(extracted("1.22")), "1.22").page().text)["_tables"]
-    assert [len(tables[k]["rows"]) for k in ("genetics", "territories", "arena")] == [34, 27, 16]
+    assert [len(tables[k]["rows"]) for k in ("genetics", "territories", "arena")] == [34, 26, 16]
     # The round each Arena bonus unlocks at is the game's RANDOlist entry.
     assert [one["round"] for one in tables["arena"]["rows"]][:4] == [2, 5, 8, 12]
     # Column 2 of a gene is its ability's cooldown: the Fighter's is 5. The type is
     # the game's (Red); Module:Breeding names it.
     genes = expanded(tables["genetics"])
     assert (genes[0]["name"], genes[0]["cooldown"], genes[0]["type"]) == ("Fighter", 5, "Red")
-    # The Nebulon Mantle's fight group is named BRuh in the game.
-    assert tables["territories"]["rows"][14]["group"] == "BRuh"
+    # The game's placeholder battle, BRuh (Filler between its name and its
+    # enemies), is left out of the territory tables.
+    assert "BRuh" not in [one["group"] for one in tables["territories"]["rows"]]
+    assert tables["territories"]["rows"][14]["group"] == "The Blue Jeans Group"
 
 
 def test_breeding_draws_its_eggs_hearts_shiny_levels_and_arena_waves(extracted: Callable[[str], Version]) -> None:

@@ -639,10 +639,12 @@ function p.monumentRewards(frame)
     -- a caption.
     -- The reward's name leads (a card's title), its game text with the curve
     -- below it, and the buff type is a tag beside where it appears. The curve
-    -- shows how it scales, so the scale has no column. The buff type comes
-    -- from Data:Caverns Notes: the game's `x` and `%` marks are how the text
-    -- reads, not how the bonus stacks (a monument's Bonuses Multi is added to
-    -- Cosmo's bonus; its Opal chance multiplies the base chance).
+    -- shows how it scales, so the scale has no column. The buff type is the
+    -- data's `stacks`: how the reward stacks in the stat it feeds, read from
+    -- that stat's formula. The game's `x` and `%` marks are how the text reads,
+    -- not how the bonus stacks (a monument's Bonuses Multi is added to Cosmo's
+    -- bonus; its Opal chance multiplies the base chance). A note's type= still
+    -- stands over it (the Opal's).
     local rows = { { key = 'Opal', cells = { name = 'Opal', bonus = '<nowiki/>+1 ' .. picture('Opal', 36) .. '&nbsp;Opal',
         type = '', wave = 'Wave 1+', cap = '' } } }
     for at, reward in ipairs(one.rewards) do
@@ -652,7 +654,7 @@ function p.monumentRewards(frame)
                 or (written(reward.value) .. '%')
         end
         rows[#rows + 1] = { key = at, cells = { name = rewardName(reward.bonus),
-            bonus = '<nowiki/>' .. curved(reward.bonus, reward.curve), type = '',
+            bonus = '<nowiki/>' .. curved(reward.bonus, reward.curve), type = reward.stacks or '',
             wave = reward.wave and ('Wave ' .. reward.wave .. '+') or '', cap = cap } }
     end
     return T.draw(frame, { name = one.name:lower() .. 'Rewards', class = classOf(frame), notes = notes,

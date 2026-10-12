@@ -2,12 +2,6 @@
 #
 # The game keeps these rolls in its code, not in a table:
 #
-# - **It's Your Birthday!** (talent 25): casting it plays the `Gift` animation,
-#   whose callback draws `randomFloatBetween(0, 100)` and takes the first band
-#   it is under --
-#     4 ResetFrag, 10 Timecandy1, 13 Timecandy2, 14.5 Timecandy3,
-#     15 Timecandy4, 30 FoodPotYe2, 40 ExpBalloon1, 46 ExpBalloon2, else PremiumGem
-#   -- and drops it twice on a second draw under 20.
 # - **Milkyway Candies** (talent 633): coming back after 29.8 hours or more,
 #   `randomFloatBetween(0, 100) < GetTalentNumber(1, 633)` drops one Time Candy,
 #   `Timecandy1` to `Timecandy5` by the hours away (30, 60, 100, 150 and up,
@@ -20,71 +14,18 @@
 # ## An entry
 #
 #   [[drop]]
-#   by       = "Its Your Birthday!"   # the talent or star sign, as the game names it
+#   by       = "Milkyway Candies"     # the talent or star sign, as the game names it
 #   kind     = "Talent"               # Talent or StarSign
 #   item     = "Timecandy1"
-#   chance   = 0.06                   # one roll's chance; left out where it moves
+#   chance   = 0.5                    # one roll's chance; left out where it moves
 #                                     # with a level or the hours away
 #
-# Evidence: build 1.22 (bundle 49a106e5ea60): the `Gift` animation branch of
-# the attack-effect behaviour, and the away-time branch of the player's
-# behaviour (`_AwayTime`). A later build changing either is read again.
+# The It's Your Birthday! talent's roll is read from the code (`birthday_gift`).
+#
+# Evidence: build 1.22 (bundle 49a106e5ea60): the away-time branch of the
+# player's behaviour (`_AwayTime`). A later build changing it is read again.
 #
 # WRITTEN BY CODE: no.
-
-[[drop]]
-by = "Its Your Birthday!"
-kind = "Talent"
-item = "ResetFrag"
-chance = 0.04
-
-[[drop]]
-by = "Its Your Birthday!"
-kind = "Talent"
-item = "Timecandy1"
-chance = 0.06
-
-[[drop]]
-by = "Its Your Birthday!"
-kind = "Talent"
-item = "Timecandy2"
-chance = 0.03
-
-[[drop]]
-by = "Its Your Birthday!"
-kind = "Talent"
-item = "Timecandy3"
-chance = 0.015
-
-[[drop]]
-by = "Its Your Birthday!"
-kind = "Talent"
-item = "Timecandy4"
-chance = 0.005
-
-[[drop]]
-by = "Its Your Birthday!"
-kind = "Talent"
-item = "FoodPotYe2"
-chance = 0.15
-
-[[drop]]
-by = "Its Your Birthday!"
-kind = "Talent"
-item = "ExpBalloon1"
-chance = 0.10
-
-[[drop]]
-by = "Its Your Birthday!"
-kind = "Talent"
-item = "ExpBalloon2"
-chance = 0.06
-
-[[drop]]
-by = "Its Your Birthday!"
-kind = "Talent"
-item = "PremiumGem"
-chance = 0.54
 
 [[drop]]
 by = "Milkyway Candies"

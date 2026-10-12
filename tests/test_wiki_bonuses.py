@@ -89,6 +89,19 @@ def test_the_maintainers_example_list_is_three_game_rows(page: dict[str, Any]) -
         assert name in page["bonuses"]
 
 
+def test_pets_winner_bonuses_and_cavern_buildings_read_as_the_wiki_names_them(page: dict[str, Any]) -> None:
+    bonuses = page["bonuses"]
+    assert not [name for name, one in bonuses.items() if one.get("system") == "Companions"]
+    assert bonuses["Dreadnaught Captain"]["page"] == "Pets"
+    assert bonuses["Dreadnaught Captain"]["picture"] == "Dreadnaught Captain Idle.gif"
+    assert not [name for name, one in bonuses.items()
+                if name.startswith("Winner Bonus") and one.get("text", "").startswith("<")]
+    assert bonuses["Anotha One"]["picture"] == "Schematic102.png"
+    assert page["stats"]["Glimbo Trade Cost"]["bonuses"] == ["Glimbo Coupon", "Dreadnaught Captain"]
+    assert bonuses["Autumn Squirrel (Upgrade 1)"]["text"] == "x{ Bits"
+    assert bonuses["Roid Ragin"]["picture"] == "OrangeBubble1.png"
+
+
 def test_a_stat_list_names_bonuses_the_page_holds(page: dict[str, Any]) -> None:
     mining = page["stats"]["Mining Efficiency"]
     assert {"Iron Ore Card", "Golden Peanut", "Bonus Ballot (Mining Efficiency)"} <= set(
@@ -254,3 +267,12 @@ def test_tiers_gemstones_and_gods(page: dict[str, Any]) -> None:
     assert page["bonuses"]["Flutterbis (Skill EXP)"]["curve"] == {"kind": "decay", "x1": 150, "x2": 60}
     assert page["bonuses"]["Omniphau (Class EXP)"]["text"] == "+{% Class EXP"
     assert page["bonuses"]["Arctis (Laboratory Connection Range)"]["text"].startswith("This character is always active")
+
+
+def test_a_stat_list_says_how_each_bonus_stacks_and_grows(page: dict[str, Any]) -> None:
+    speed = page["stats"]["Gaming Speed"]
+    stacks = dict(zip(speed["bonuses"], speed["stacks"], strict=True))
+    assert stacks["Chartreuse"] == "/%"
+    assert stacks["Autumn Squirrel (Upgrade 2)"] == stacks["Purrmep (Gaming Speed)"] == "/%1"
+    assert all(len(one["stacks"]) == len(one["bonuses"]) for one in page["stats"].values())
+    assert page["bonuses"]["Kitsune Roxie"]["growth"] == "Linear"
