@@ -1,0 +1,20 @@
+"""How a Royale plant's crown is picked once one is found."""
+
+from __future__ import annotations
+
+from idleonwikibot.facts.world5.gaming_shop_rules import GAMING_CROWNS
+from idleonwikibot.models.world5.gaming_crowns import GamingCrowns
+from idleonwikibot.repos.base import Repository
+
+#: The one row's key.
+ONLY = "crowns"
+
+
+class GamingCrownFacts(Repository[GamingCrowns]):
+    """``_customblocks.gaming_crowns``: one row, keyed ``crowns``."""
+    category = "Worlds/5"
+
+    def build(self) -> None:
+        found = self.fact(GAMING_CROWNS)
+        if found is not None:
+            self.add(ONLY, found)

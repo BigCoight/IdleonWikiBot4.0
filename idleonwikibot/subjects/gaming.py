@@ -37,6 +37,11 @@ Palette's instructions.
   Squirrel's and King Rat's three upgrades the same way, priced in acorns and
   King Tokens. ``bogLog`` adds the Bog Log's bits multiplier at each round, which
   the game counts once Pro Log Flipper is owned.
+- **Snail and crowns** (`GamingShopUpgradeRepo`, `GamingCrownFacts`): ``snails``
+  adds each level's bits multiplier and its base chances to level up and, failing,
+  to reset; ``crownOdds`` a Royale plant's base chance to find a crown by its
+  evolution, with a box for the crown chance multiplier; ``crownGrid`` where a
+  found crown lands, by plant and evolution.
 """
 
 from __future__ import annotations
@@ -55,6 +60,8 @@ from idleonwikibot.models.world5.gaming_palette_rule import GamingPaletteRule
 from idleonwikibot.models.world5.gaming_shop_upgrade import GamingShopUpgrade
 from idleonwikibot.repos.server.server_var_repo import ServerVarRepo
 from idleonwikibot.repos.world5.bog_log_guess_repo import BogLogGuessRepo
+from idleonwikibot.repos.world5.gaming_crown_facts import ONLY as CROWNS
+from idleonwikibot.repos.world5.gaming_crown_facts import GamingCrownFacts
 from idleonwikibot.repos.world5.gaming_fertilizer_repo import (
     SERVER_VAR,
     GamingFertilizerRepo,
@@ -69,7 +76,10 @@ from idleonwikibot.repos.world5.gaming_palette_rule_facts import (
 )
 from idleonwikibot.repos.world5.gaming_palette_tip_repo import GamingPaletteTipRepo
 from idleonwikibot.repos.world5.gaming_seashell_rank_facts import GamingSeashellRankFacts
-from idleonwikibot.repos.world5.gaming_shop_upgrade_repo import GamingShopUpgradeRepo
+from idleonwikibot.repos.world5.gaming_shop_upgrade_repo import (
+    GamingShopUpgradeRepo,
+    value_at,
+)
 from idleonwikibot.repos.world5.gaming_snail_rank_facts import GamingSnailRankFacts
 from idleonwikibot.repos.world5.gaming_superbit_place_repo import GamingSuperbitPlaceRepo
 from idleonwikibot.repos.world5.gaming_superbit_repo import GamingSuperbitRepo
@@ -320,6 +330,9 @@ class Gaming(Subject):
     acornShop = Table("acorn_rows", key="name")
     kingRat = Table("rat_rows", key="name")
     snails = Table("snail_rows", key="rank", notes=False)
+    crownOdds = Table("crown_rows", key="evolution", notes=False)
+    crownGrid = Table("crown_grid_rows", key="plant", notes=False, files={"plant_file": "Gaming Plant {plant}.gif"})
+    crownRules = Table("crown_rule_rows", key="rule", notes=False)
     paletteTips = Table("tip_rows", key="number")
 
     def call_for(self, function: str, args: str, page: str | None = None) -> tuple[str, str]:
@@ -438,8 +451,60 @@ class Gaming(Subject):
                 for one in self.source.repo(GamingShopUpgradeRepo).as_list if one.shop == shop]
 
     def snail_rows(self) -> list[dict[str, Any]]:
-        return [{"rank": at, "title": f"{_title(str(one.name))} Snail"}
-                for at, one in enumerate(self.source.repo(GamingSnailRankFacts).as_list)]
+        snail = {one.index: one.bonus_formula for one in self.source.repo(GamingShopUpgradeRepo).as_list
+                 if one.shop == "snail"}
+        out = []
+        for at, one in enumerate(self.source.repo(GamingSnailRankFacts).as_list):
+            row: dict[str, Any] = {"rank": at, "title": f"{_title(str(one.name))} Snail", "level": at}
+            if len(snail) == 3:
+                # A chance the game's formula takes below none (past level 25, before
+                # bonuses) is none: the level-up cannot succeed.
+                row.update({"success": max(0.0, min(1.0, value_at(snail[0], at))),
+                            "reset": max(0.0, min(1.0, value_at(snail[1], at))),
+                            "multi": float(figure(value_at(snail[2], at)))})
+            out.append(row)
+        return out
+
+    def crown_rows(self) -> list[dict[str, Any]]:
+        crown = next((one for one in self.source.repo(GamingShopUpgradeRepo).as_list if one.shop == "crown"), None)
+        picks = self.source.repo(GamingCrownFacts).by_key.get(CROWNS)
+        if crown is None or picks is None:
+            return []
+        first, growth = value_at(crown.bonus_formula, 0), value_at(crown.bonus_formula, 1) / value_at(crown.bonus_formula, 0)
+        rows = []
+        for evolution in range(picks.column_rolls + 1):
+            rows.append({"evolution": evolution, "chance": value_at(crown.bonus_formula, evolution),
+                         "with_formula": check(f"100 * min(1, {number(float(figure(first)))} * pow({number(float(figure(growth)))}, {evolution}) * L / 100)")})
+        return rows
+
+    def crown_rule_rows(self) -> list[dict[str, Any]]:
+        """How a crown is found, in words, with the game's own numbers."""
+        picks = self.source.repo(GamingCrownFacts).by_key.get(CROWNS)
+        if picks is None:
+            return []
+        return [
+            {"rule": 1, "text": "Collecting a Royale plant rolls the crown chance at the plant's evolution."},
+            {"rule": 2, "text": f"A found crown's plant is the number of rolls in a row, up to {picks.row_rolls}, "
+                                f"that each come up {figure(picks.row_chance * 100)}%; its evolution the same, up to "
+                                f"{picks.column_rolls}, at {figure(picks.column_chance * 100)}% each."},
+            {"rule": 3, "text": "The crown is kept only if the Log Book shows that plant at that evolution and it "
+                                "is not reclaimed yet; otherwise it is lost, and nothing is rolled again."},
+            {"rule": 4, "text": f"The King Rat screen's \"1 in N\" is the evolution 0 chance, multiplied by "
+                                f"{figure(picks.display_growth)} for every crown reclaimed."},
+        ]
+
+    def crown_grid_rows(self) -> list[dict[str, Any]]:
+        picks = self.source.repo(GamingCrownFacts).by_key.get(CROWNS)
+        if picks is None:
+            return []
+
+        def odds(at: int, rolls: int, chance: float) -> float:
+            return chance ** at * (1 - chance) if at < rolls else chance ** rolls
+
+        return [{"plant": row, **{f"e{column}": odds(row, picks.row_rolls, picks.row_chance)
+                                  * odds(column, picks.column_rolls, picks.column_chance)
+                                  for column in range(picks.column_rolls + 1)}}
+                for row in range(picks.row_rolls + 1)]
 
     def tip_rows(self) -> list[dict[str, Any]]:
         return [{"number": at, "tip": _said(str(one.text))}

@@ -8,6 +8,8 @@ Each is one branch of the block, on the upgrade's ``t`` and its level in the sav
     SproutGrowthCHANCEperMUT           the evolution chance the Mutate upgrade gives
     MutateUpgCosts                     the Mutate upgrade's next level's bit cost
     LogGameMulti                       the Bog Log's bit multiplier by the highest round
+    RatCrownOdds                       the chance a Royale plant finds a crown, by its evolution
+    SnailStuff                         the snail's success and reset chances and bits multiplier
 
 ``repos.world5.gaming_shop_upgrade_repo`` writes each as a formula of the level, with the
 words the screen draws it with (``gaming_shop_texts``).
@@ -20,14 +22,15 @@ from typing import Any
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.rule_expressions import rules_fact
 from idleonwikibot.facts.shapes.anchors import Literal
-from idleonwikibot.facts.shapes.holes import Code, Text, Words
+from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text, Words
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.base import Model
+from idleonwikibot.models.world5.gaming_crowns import GamingCrowns
 
 #: The branches, by the game's key.
 KEYS = ("ImportItemBonus", "ImportItemCOST", "AcornShopBonus", "AcornShopCost",
         "RatShopBonuses", "RatShopCost", "SproutGrowthCHANCEperMUT", "MutateUpgCosts",
-        "LogGameMulti")
+        "LogGameMulti", "RatCrownOdds", "SnailStuff")
 
 GAMING_SHOP_RULES = rules_fact(
     "gaming_shop_rules", "GamingStatType", KEYS,
@@ -72,4 +75,32 @@ GAMING_SHOP_TEXTS = Fact(
         record=_texts,
     ),
     gives=GamingShopTextsRecord,
+)
+
+
+#: Collecting a Royale plant (type 10) rolls the crown chance at its
+#: evolution; on a hit, a row and a column are rolled, and the crown is kept
+#: only if the Log Book (``Gaming[11]``) has that plant at that evolution and it
+#: is not reclaimed already. Nothing is rolled again.
+CROWN_PIECES = (
+    '10 == GamingSprout[$plant][1] && random.randomFloat() < GamingStatType("RatCrownOdds", GamingSprout[$plant][3], 0)',
+    "for (i = this._DN1 = 0; $row_rolls > i && (n = i++, $row_chance > random.randomFloat()); ) this._DN1 = round(n + 1)",
+    "for (i = this._DN2 = 0; $column_rolls > i && (n = i++, $column_chance > random.randomFloat()); ) "
+    "this._DN2 = round(n + 1)",
+    '1 / GamingStatType("RatCrownOdds", 0, 0) * pow($display_growth, Research[11].length)',
+)
+
+GAMING_CROWNS = Fact(
+    name="gaming_crowns",
+    at=WHOLE_FILE,
+    about="how a Royale plant's crown is picked once found",
+    read=Pieces(
+        anchor=(Literal("GamingCrownGet.png"), Literal("Reclaim_1_Crown_first...")),
+        pieces=CROWN_PIECES,
+        holes={"plant": Code(), "row_rolls": Int(1, 100), "row_chance": Number(0, 1), "column_rolls": Int(1, 100),
+               "column_chance": Number(0, 1), "display_growth": Number(1, 10)},
+        record=lambda holes: {name: holes[name] for name in
+                              ("row_rolls", "row_chance", "column_rolls", "column_chance", "display_growth")},
+    ),
+    gives=GamingCrowns,
 )

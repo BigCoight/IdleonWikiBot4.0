@@ -83,3 +83,24 @@ def test_build_122_imports_and_shops_are_tables_of_the_gaming_page(extracted: Ca
     assert tables["kingRat"]["constant"]["unit"] == " King Tokens"
     multis = [one["multi"] for one in tables["bogLog"]["rows"]]
     assert multis[:4] == [1, 1.2, 1.44, 1.728]
+
+
+def test_a_test_of_the_level_is_written_as_the_calculators_choice() -> None:
+    code = 'return 24<c.asNumber(a.engine.getGameAttribute("GamingSprout")[32][1])?1:Math.pow(2,m._customBlock_X(1))'
+    assert level_formula(code.removeprefix("return "), {"GamingSprout[32][1]": "L"}, others=0) == \
+        "ifless(24, L, 1, pow(2, 0))"
+
+
+def test_build_122_snail_and_crowns(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.core.wiki.source import Source
+    from idleonwikibot.subjects.gaming import Gaming
+
+    tables = Gaming(Source.for_version(extracted("1.22")), "1.22").payload()["_tables"]
+    snails = {one["level"]: one for one in tables["snails"]["rows"]}
+    assert (snails[1]["success"], snails[1]["multi"]) == (0.9, 2)
+    assert snails[25]["success"] == 0.4
+    odds = {one["evolution"]: one["chance"] for one in tables["crownOdds"]["rows"]}
+    assert (odds[0], odds[8]) == (0.05, 1)
+    grid = {one["plant"]: one for one in tables["crownGrid"]["rows"]}
+    assert round(grid[0]["e0"], 6) == 0.0652
+    assert "34.8%" in tables["crownRules"]["rows"][1]["text"]

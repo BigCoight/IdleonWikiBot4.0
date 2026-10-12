@@ -26,20 +26,36 @@ from idleonwikibot.repos.world5.gaming_import_repo import GamingImportRepo
 ACORN_LEVELS = ("GamingSprout[27][2]", "GamingSprout[27][3]", "OptionsListAccount[415]")
 MUTATE_LEVEL = "Gaming[7]"
 LOG_ROUND = "OptionsListAccount[497]"
+#: The snail's level, and its failed tries since its last level, which raise
+#: the next try's chance; a "base" chance is at none.
+SNAIL_LEVEL, SNAIL_TRIES = "GamingSprout[32][1]", "GamingSprout[32][2]"
+#: What the snail's three numbers are, by ``SnailStuff``'s ``t``.
+SNAIL = ("Success Chance", "Reset Chance If It Fails", "Bits Multiplier")
 
 #: The three shop upgrades the Acorn Shop and King Rat each sell.
 SHOP_SIZE = 3
 
 #: The import each shop belongs to, by its place among the imports.
-ACORN_IMPORT, LOG_IMPORT, RAT_IMPORT = 2, 5, 8
+ACORN_IMPORT, LOG_IMPORT, SNAIL_IMPORT, RAT_IMPORT = 2, 5, 7, 8
 
 #: The rules' inputs: the upgrade, then an unused second argument.
 INPUTS = ("t", "i")
 
 #: What a formula may call, as a calculator evaluates it.
+def _power(base: float, exponent: float) -> float:
+    """``Math.pow``: NaN, not an error, for a negative base to a fraction; the
+    calculator works both arms of a choice before it picks one."""
+    try:
+        return math.pow(base, exponent)
+    except (ValueError, OverflowError):
+        return math.nan if base < 0 else math.inf
+
+
 _FUNCTIONS: dict[str, Callable[..., float]] = {
-    "pow": math.pow, "max": max, "min": min, "floor": math.floor, "ceil": math.ceil,
+    "pow": _power, "max": max, "min": min, "floor": math.floor, "ceil": math.ceil,
     "jsround": lambda x: math.floor(x + 0.5),
+    "ifless": lambda a, b, then, other: then if a < b else other,
+    "ifequal": lambda a, b, then, other: then if a == b else other,
 }
 _ALLOWED = (ast.Expression, ast.BinOp, ast.UnaryOp, ast.Call, ast.Name, ast.Constant, ast.Load,
             ast.Add, ast.Sub, ast.Mult, ast.Div, ast.Mod, ast.USub)
@@ -95,13 +111,21 @@ class GamingShopUpgradeRepo(Repository[GamingShopUpgrade]):
                   code["MutateUpgCosts"], {MUTATE_LEVEL: "L"})
         self._add("log", 0, f"{named.get(LOG_IMPORT, "")} (Highest Round)", "", code["LogGameMulti"], "",
                   {LOG_ROUND: "L"})
+        # The snail's numbers by its level, before Caverns upgrades and failed tries.
+        for index, what in enumerate(SNAIL):
+            self._add("snail", index, f"{named.get(SNAIL_IMPORT, '')} ({what})", "", code["SnailStuff"], "",
+                      {SNAIL_LEVEL: "L", SNAIL_TRIES: 0}, others=0)
+        # A Royale plant's chance to find a crown by its evolution ``L``, before bonuses.
+        self._add("crown", 0, f"{named.get(RAT_IMPORT, '')} (Crown Chance)", "", code["RatCrownOdds"], "",
+                  {"t": "L"}, others=0, inputs=())
 
     def _add(self, shop: str, index: int, name: str, text: str, bonus: str, cost: str,
-             terms: Mapping[str, Any]) -> None:
-        arguments = (index, 0)
+             terms: Mapping[str, Any], others: float | None = None,
+             inputs: tuple[str, ...] = INPUTS) -> None:
+        arguments = (index, 0)[:len(inputs)]
         try:
-            bonus_formula = level_formula(bonus, terms, INPUTS, arguments)
-            cost_formula = level_formula(cost, terms, INPUTS, arguments) if cost else ""
+            bonus_formula = level_formula(bonus, terms, inputs, arguments, others)
+            cost_formula = level_formula(cost, terms, inputs, arguments, others) if cost else ""
             curve = _exact(fit_level_curve(lambda level: value_at(bonus_formula, level)), bonus_formula)
         except RuleRefused as error:
             self.version.problem(f"{GAMING_SHOP_RULES.name} {shop} {index}: {error}")
