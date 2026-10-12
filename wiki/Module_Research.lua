@@ -41,11 +41,8 @@ layout.shapes = {
             kind = 'text',
             head = 'Effect',
             id = 'effect',
-            field = 'description',
-            fill = {
-                ['{'] = { kind = 'number', field = 'bonus', format = '%.10g' },
-                ['}'] = { kind = 'number', field = 'multiplier', format = '%.10g' },
-            },
+            -- The line the screen writes under the shape picked.
+            field = 'screen_text',
         },
     },
 }
