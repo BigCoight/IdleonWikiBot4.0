@@ -72,7 +72,4 @@ Sets the page's search thumbnail and summary through WikiSEO: that
 	<data source="MomsMaidenName">
 		<label>Mother's Maiden Name</label>
 	</data>
-</infobox>{{#seo:
-|image={{#ifexist:File:{{{Name|{{PAGENAME}}}}}.gif|{{{Name|{{PAGENAME}}}}}|{{{Name|{{PAGENAME}}}}} (NPC)}}.gif
-|description=Location: {{#invoke:NPC|plain|{{{Name|{{PAGENAME}}}}}|MapLocation|{{{MapLocation|}}}}}&#10;Number of Quests: {{{QuestCount|0}}}
-}}{{#ifeq:{{NAMESPACE}}||[[Category:NPC]]}}</includeonly>
+</infobox>{{#ifeq:{{NAMESPACE}}||[[Category:NPC]]}}</includeonly>

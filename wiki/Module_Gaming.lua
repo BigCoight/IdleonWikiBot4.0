@@ -176,7 +176,7 @@ layout.bogLog = {
         { kind = 'number', head = 'Guess #', id = 'guess', field = 'guess', format = '%d' },
         { kind = 'amount', head = 'Time', id = 'time', field = 'hours', after = { field = 'hours_unit' } },
         { kind = 'chance', head = 'Chance', id = 'chance', field = 'safe' },
-        { kind = 'amount', head = 'Bits Multi With Pro Log Flipper', id = 'multi', field = 'multi', after = 'x' },
+        { kind = 'amount', head = 'Bits Multi{{Tooltip|with Pro Log Flipper from Zuperbits|*}}', id = 'multi', field = 'multi', after = 'x' },
     },
 }
 
@@ -226,6 +226,7 @@ layout.imports = {
                     formula = { field = 'bonus_formula' },
                     lines = { { 'At This Level', 'next' } },
                     format = 'full',
+                    unit = { field = 'bonus_unit' },
                 },
             },
         },
@@ -256,6 +257,7 @@ layout.acornShop = {
                     formula = { field = 'bonus_formula' },
                     lines = { { 'At This Level', 'next' } },
                     format = 'full',
+                    unit = { field = 'bonus_unit' },
                 },
             },
         },
@@ -286,6 +288,7 @@ layout.kingRat = {
                     formula = { field = 'bonus_formula' },
                     lines = { { 'At This Level', 'next' } },
                     format = 'full',
+                    unit = { field = 'bonus_unit' },
                 },
             },
         },
@@ -304,8 +307,10 @@ layout.kingRat = {
 layout.crownOdds = {
     caption = 'Crown Chance By Evolution',
     form = 'table',
+    -- The chance multiplier the reader has (100 is none), read by every row's line.
+    page_input = { name = 'crownmulti', label = 'Your Crown Chance Multiplier (%)', least = 100 },
     columns = {
-        { kind = 'number', head = 'Royale Evolution', id = 'evolution', field = 'evolution', format = '%d' },
+        { kind = 'number', head = 'Royale Evolution', id = 'evolution', field = 'stage', format = '%d' },
         {
             kind = 'chance',
             head = 'Base Chance',
@@ -315,7 +320,8 @@ layout.crownOdds = {
                 {
                     kind = 'costs',
                     formula = { field = 'with_formula' },
-                    lines = { { 'With Your Multiplier (%)', 'next' } },
+                    -- The row's box is the crowns already reclaimed.
+                    lines = { { "Next Crown, the King Rat Screen's Estimate", 'next' } },
                     format = 'full',
                     unit = '%',
                 },
@@ -330,16 +336,16 @@ layout.crownGrid = {
     collapsible = true,
     columns = {
         { kind = 'picture', head = 'Plant', id = 'plant', field = 'plant_file', role = 'image' },
-        { kind = 'chance', head = 'Evo 0', id = 'e0', field = 'e0', zero = '&mdash;' },
-        { kind = 'chance', head = 'Evo 1', id = 'e1', field = 'e1', zero = '&mdash;' },
-        { kind = 'chance', head = 'Evo 2', id = 'e2', field = 'e2', zero = '&mdash;' },
-        { kind = 'chance', head = 'Evo 3', id = 'e3', field = 'e3', zero = '&mdash;' },
-        { kind = 'chance', head = 'Evo 4', id = 'e4', field = 'e4', zero = '&mdash;' },
-        { kind = 'chance', head = 'Evo 5', id = 'e5', field = 'e5', zero = '&mdash;' },
-        { kind = 'chance', head = 'Evo 6', id = 'e6', field = 'e6', zero = '&mdash;' },
-        { kind = 'chance', head = 'Evo 7', id = 'e7', field = 'e7', zero = '&mdash;' },
-        { kind = 'chance', head = 'Evo 8', id = 'e8', field = 'e8', zero = '&mdash;' },
-        { kind = 'chance', head = 'Evo 9', id = 'e9', field = 'e9', zero = '&mdash;' },
+        { kind = 'chance', head = 'Evo 1', id = 'e0', field = 'e0', zero = '&mdash;' },
+        { kind = 'chance', head = 'Evo 2', id = 'e1', field = 'e1', zero = '&mdash;' },
+        { kind = 'chance', head = 'Evo 3', id = 'e2', field = 'e2', zero = '&mdash;' },
+        { kind = 'chance', head = 'Evo 4', id = 'e3', field = 'e3', zero = '&mdash;' },
+        { kind = 'chance', head = 'Evo 5', id = 'e4', field = 'e4', zero = '&mdash;' },
+        { kind = 'chance', head = 'Evo 6', id = 'e5', field = 'e5', zero = '&mdash;' },
+        { kind = 'chance', head = 'Evo 7', id = 'e6', field = 'e6', zero = '&mdash;' },
+        { kind = 'chance', head = 'Evo 8', id = 'e7', field = 'e7', zero = '&mdash;' },
+        { kind = 'chance', head = 'Evo 9', id = 'e8', field = 'e8', zero = '&mdash;' },
+        { kind = 'chance', head = 'Evo 10', id = 'e9', field = 'e9', zero = '&mdash;' },
     },
 }
 

@@ -20,6 +20,8 @@ local T = require('Module:GameTable')
 local p = T.subject('Area', {})
 
 local TEMPLATE_OUTER = [=[[[Worlds#%s|<span class="simple-tooltip simple-tooltip-inline tooltipstered" data-simple-tooltip="%s">%s</span>]]]=]
+-- The same tooltip on other words, linked elsewhere (an NPC's name and page).
+local TEMPLATE_LINKED = [=[[[%s|<span class="simple-tooltip simple-tooltip-inline tooltipstered" data-simple-tooltip="%s">%s</span>]]]=]
 local TEMPLATE_ROOT = [=[&lt;div class='Infobox Detailbox'&gt;%s%s&lt;/div&gt;]=]
 local TEMPLATE_TOOLTIP_ROOT = [=[&lt;div class='Infobox Detailbox'&gt;%s&lt;/div&gt;]=]
 local TEMPLATE_MAP = [=[&lt;b class='Header'&gt;%s&lt;/b&gt;%s]=]
@@ -165,6 +167,12 @@ function p.run(frame)
         return string.format(TEMPLATE_OUTER, shown, root, shown) .. '[[Category:Error Template Area]]'
     end
     local root = string.format(TEMPLATE_ROOT, mapHtml(area), enemyHtml(area))
+    -- `text` and `link`: other words carrying the area's map, linked to another page.
+    local text = mw.text.trim(frame.args.text or '')
+    if text ~= '' then
+        local link = mw.text.trim(frame.args.link or '')
+        return string.format(TEMPLATE_LINKED, link ~= '' and link or ('Worlds#' .. area.title), root, text)
+    end
     return string.format(TEMPLATE_OUTER, area.title, root, shown)
 end
 

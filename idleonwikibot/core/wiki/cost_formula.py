@@ -53,7 +53,7 @@ _FUNCTIONS: dict[str, Callable[..., float]] = {
 
 #: The page fields a formula may read besides ``L``, each a value a page asks the
 #: reader for once: a page that publishes a formula naming one draws its box.
-PAGE_INPUTS = ("promotion",)
+PAGE_INPUTS = ("promotion", "crownmulti")
 
 #: Sums longer than this are refused, as the gadget refuses them (NaN).
 MOST_LEVELS = 1_000_000

@@ -636,6 +636,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Quests/Shimmerfin Deep",
+  "revid": 104114,
+  "summary": "Quests drawn from the NPC data, by map",
+  "how": "created by the bot"
+ },
+ {
   "title": "Template:Caverns/sandbox",
   "revid": 103605,
   "summary": "Draft: styles for the Justice cases (NPC picker, gain and loss colours, icons only on a narrow screen)",
@@ -910,6 +916,54 @@
   "revid": 99569,
   "summary": "W19: phone rule for tables, TemplateStyles copy for testing",
   "how": "named in .claude/context/state/look-mobile-css.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Quests Subpages/Blunder Hills",
+  "revid": 104096,
+  "summary": "Sandbox draft: Quests pages drawn from the NPC data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Quests Subpages/Changes",
+  "revid": 104103,
+  "summary": "Sandbox draft: Quests pages drawn from the NPC data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Quests Subpages/Frostbite Tundra",
+  "revid": 104098,
+  "summary": "Sandbox draft: Quests pages drawn from the NPC data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Quests Subpages/Hyperion Nebula",
+  "revid": 104099,
+  "summary": "Sandbox draft: Quests pages drawn from the NPC data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Quests Subpages/Shimmerfin Deep",
+  "revid": 104102,
+  "summary": "Sandbox draft: Quests pages drawn from the NPC data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Quests Subpages/Smolderin' Plateau",
+  "revid": 104100,
+  "summary": "Sandbox draft: Quests pages drawn from the NPC data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Quests Subpages/Spirited Valley",
+  "revid": 104101,
+  "summary": "Sandbox draft: Quests pages drawn from the NPC data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Quests Subpages/Yum Yum Desert",
+  "revid": 104097,
+  "summary": "Sandbox draft: Quests pages drawn from the NPC data",
+  "how": "created by the bot"
  },
  {
   "title": "User:BigCoight/sandbox/Research",
