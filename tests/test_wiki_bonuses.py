@@ -267,3 +267,12 @@ def test_tiers_gemstones_and_gods(page: dict[str, Any]) -> None:
     assert page["bonuses"]["Flutterbis (Skill EXP)"]["curve"] == {"kind": "decay", "x1": 150, "x2": 60}
     assert page["bonuses"]["Omniphau (Class EXP)"]["text"] == "+{% Class EXP"
     assert page["bonuses"]["Arctis (Laboratory Connection Range)"]["text"].startswith("This character is always active")
+
+
+def test_a_stat_list_says_how_each_bonus_stacks_and_grows(page: dict[str, Any]) -> None:
+    speed = page["stats"]["Gaming Speed"]
+    stacks = dict(zip(speed["bonuses"], speed["stacks"], strict=True))
+    assert stacks["Chartreuse"] == "/%"
+    assert stacks["Autumn Squirrel (Upgrade 2)"] == stacks["Purrmep (Gaming Speed)"] == "/%1"
+    assert all(len(one["stacks"]) == len(one["bonuses"]) for one in page["stats"].values())
+    assert page["bonuses"]["Kitsune Roxie"]["growth"] == "Linear"

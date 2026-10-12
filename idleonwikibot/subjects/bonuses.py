@@ -372,6 +372,8 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
             entry["secondCurve"] = made
         elif made is not None:
             entry["curve"] = made
+            if made.get("kind") in GROWTH:
+                entry["growth"] = GROWTH[made["kind"]]
         if system.brace and marked:
             entry["brace"] = system.brace
         tiers = [_number(_field(row, one.strip(), bonus.slot)) for one in system.tiers.split(",") if one.strip()]
@@ -586,6 +588,38 @@ def _place_entries(
     return out
 
 
+#: How a bonus grows with its level, by the kind of the game's scaling its curve
+#: is read from (``LevelCurve.kind``); a fitted curve that matches none has none.
+GROWTH = {
+    "constant": "Flat", "add": "Linear", "intervalAdd": "Stepped", "ceil": "Stepped",
+    "decay": "Diminishing", "decayMulti": "Diminishing", "cheaper": "Diminishing", "charm": "Diminishing",
+    "addDecay": "Diminishing", "addRising": "Accelerating", "double": "Accelerating", "power": "Accelerating",
+}
+
+#: How each stacking kind (:mod:`core.bonuses.stacking`) is written in a list's
+#: ``stacks``; a group's kind takes its number within the stat, and a factor that
+#: divides the stat a leading ``/``.
+STACK_CODES = {
+    "added": "+", "percent": "%", "percent group": "%", "multiplier": "x", "multiplier group": "x",
+    "cap": "cap", "floor": "floor", "power": "pow", "gate": "gate", "unclassified": "?",
+}
+DIVIDING = frozenset({"percent", "percent group", "multiplier", "multiplier group"})
+
+
+def _stacks(kept: list[StatBonusGrant], listed: list[str], names: dict[_Bonus, str]) -> list[str]:
+    """How each listed bonus stacks in the stat, in the list's order: ``%2`` is
+    the second group of terms summed into one percentage factor."""
+    numbers: dict[str, int] = {}
+    codes: dict[str, set[str]] = defaultdict(set)
+    for one in kept:
+        for kind in one.stacks or ["unclassified"]:
+            code = STACK_CODES.get(kind, "?")
+            if kind.endswith("group") and one.group:
+                code += str(numbers.setdefault(one.group, len(numbers) + 1))
+            codes[names[_identity(one)]].add(("/" if one.divides and kind in DIVIDING else "") + code)
+    return [" ".join(sorted(codes.get(name) or {"?"})) for name in listed]
+
+
 def _stat_list(
     stat: StatBonus,
     grants: list[StatBonusGrant],
@@ -602,6 +636,7 @@ def _stat_list(
         "bonuses": list(dict.fromkeys(names[_identity(one)] for one in kept)),
         "includes": [by_rule.get(one) or one for one in includes],
     }
+    out["stacks"] = _stacks(kept, out["bonuses"], names)
     percent = list(dict.fromkeys(names[_identity(one)] for one in kept if one.percent))
     if percent:
         out["percent"] = percent
