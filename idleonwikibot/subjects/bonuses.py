@@ -349,6 +349,8 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
             # `&` is the game's line break; the other marks are dropped.
             kept = "".join(" " if one == "&" else "" if one in system.strip else one for one in text)
             text = re.sub(r"\s+", " ", kept).strip()
+        # `₣` is the game's picture of a bit, drawn in its font.
+        text = re.sub(r"\s*₣", " Bits", text).strip()
         if text:
             entry["text"] = text
         made = _curve(system, row, bonus.slot, source, bonus.text)

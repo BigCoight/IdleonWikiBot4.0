@@ -173,13 +173,13 @@ family = "World 2"
 repository = "HoleBuildingRepo"
 system = "The Caverns"
 page = "The Caverns"
-picture = "{name}.png"
+picture = "Schematic{position}.png"
 family = "World 5"
 
 [[system]]
 repository = "CompanionRepo"
-system = "Companions"
-page = "Companions"
+system = "Pets"
+page = "Pets"
 name = "{displayName}"
 strip = "{"
 picture = "{displayName}.png"
@@ -357,6 +357,7 @@ repository = "SummoningWinBonusRepo"
 system = "Summoning"
 page = "Summoning"
 name = "Winner Bonus"
+strip = "<"
 family = "World 6"
 
 [[system]]
@@ -558,6 +559,21 @@ page = "Atom Collider"
 curve = "bonusCurve"
 picture = "{name}.png"
 family = "World 3"
+
+[[system]]
+repository = "GamingUpgradeRepo"
+system = "Gaming Fertilizer"
+page = "Gaming"
+picture = "Gaming Fertilizer {#n}.png"
+family = "World 5"
+
+[[system]]
+repository = "GamingShopUpgradeRepo"
+system = "Gaming"
+page = "Gaming"
+curve = "bonusCurve"
+picture = "Gaming Imports {name}.png"
+family = "World 5"
 
 [[system]]
 repository = "MsaBonusFacts"

@@ -89,6 +89,17 @@ def test_the_maintainers_example_list_is_three_game_rows(page: dict[str, Any]) -
         assert name in page["bonuses"]
 
 
+def test_pets_winner_bonuses_and_cavern_buildings_read_as_the_wiki_names_them(page: dict[str, Any]) -> None:
+    bonuses = page["bonuses"]
+    assert not [name for name, one in bonuses.items() if one.get("system") == "Companions"]
+    assert bonuses["Dreadnaught Captain"]["page"] == "Pets"
+    assert not [name for name, one in bonuses.items()
+                if name.startswith("Winner Bonus") and one.get("text", "").startswith("<")]
+    assert bonuses["Anotha One"]["picture"] == "Schematic102.png"
+    assert page["stats"]["Glimbo Trade Cost"]["bonuses"] == ["Glimbo Coupon", "Dreadnaught Captain"]
+    assert bonuses["Autumn Squirrel (Upgrade 1)"]["text"] == "x{ Bits"
+
+
 def test_a_stat_list_names_bonuses_the_page_holds(page: dict[str, Any]) -> None:
     mining = page["stats"]["Mining Efficiency"]
     assert {"Iron Ore Card", "Golden Peanut", "Bonus Ballot (Mining Efficiency)"} <= set(

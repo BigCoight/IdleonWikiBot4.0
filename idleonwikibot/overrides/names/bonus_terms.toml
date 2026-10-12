@@ -792,9 +792,10 @@ evidence = "GamingStatType(\"FertilizerUpgCosts\", t) prices Gaming[1 + t], and 
 call = "GamingStatType"
 dispatch = "ImportItemBonus"
 key = 1
-repository = "GamingImportRepo"
-match = "#position"
-text = "bonus"
+repository = "GamingShopUpgradeRepo"
+match = "index"
+where = "shop=import"
+text = "text"
 evidence = "GamingStatType(\"ImportItemBonus\", t) reads GamingSprout[25 + t][0], import t's level; ImportItemCOST prices it from CustomLists.GamingBoxes[t]."
 
 [[source]]
