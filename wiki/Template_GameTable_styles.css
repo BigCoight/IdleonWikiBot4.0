@@ -621,12 +621,15 @@
 .gt-section.mw-collapsed .gt-section-head::after {
 	content: "\25B8";
 }
-/* A table in a section fills it, flush to its edges. */
-.gt-section .gt-scroll {
+/* A table in a section fills it, flush to its edges (the skin wraps a
+   table in content-table divs). */
+.gt-section .gt-scroll,
+.gt-section .content-table-wrapper {
 	margin: 0;
 }
+.gt-section .gt-scroll table.gt-table,
 .gt-section .mw-collapsible-content > table,
-.gt-section .gt-scroll > table {
+.gt-section .mw-collapsible-content > .content-table-wrapper > .content-table > table {
 	width: 100%;
 	margin: 0;
 	border-width: 1px 0 0 0;
@@ -637,26 +640,33 @@
 	}
 	/* stack (p.sections): each row's first cell across the section, the
 	   rest side by side under it. */
-	.gt-stacked .gt-section .gt-scroll {
+	.gt-stacked .gt-section .gt-scroll,
+	.gt-stacked .gt-section .content-table-wrapper,
+	.gt-stacked .gt-section .content-table {
 		overflow: visible;
 	}
-	.gt-stacked .mw-collapsible-content > .gt-scroll > table,
-	.gt-stacked .mw-collapsible-content > .gt-scroll > table > tbody {
+	.gt-stacked .gt-scroll table.gt-table,
+	.gt-stacked .gt-scroll table.gt-table > tbody {
 		display: block;
 		width: 100%;
 	}
-	.gt-stacked .mw-collapsible-content > .gt-scroll > table > tbody > tr {
+	.gt-stacked .gt-scroll table.gt-table > tbody > tr {
 		display: flex;
 		flex-wrap: wrap;
 	}
-	.gt-stacked .mw-collapsible-content > .gt-scroll > table > tbody > tr > * {
+	.gt-stacked .gt-scroll table.gt-table > tbody > tr > * {
 		flex: 1 1 0;
+		min-width: 0;
 	}
-	.gt-stacked .mw-collapsible-content > .gt-scroll > table > tbody > tr > th:first-child {
+	.gt-stacked .gt-scroll table.gt-table > tbody > tr > th:first-child {
 		display: none;
 	}
-	.gt-stacked .mw-collapsible-content > .gt-scroll > table > tbody > tr > td:first-child {
+	.gt-stacked .gt-scroll table.gt-table > tbody > tr > td:first-child {
 		flex-basis: 100%;
 		border-bottom: 0;
+	}
+	.gt-stacked .gt-scroll table.gt-table th img {
+		max-width: 100%;
+		height: auto;
 	}
 }
