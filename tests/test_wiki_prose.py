@@ -391,6 +391,8 @@ def _quest(name: str) -> Any:
             self.difficulty = 1
             self.item_requirements: list[Any] = []
             self.custom_requirements: list[Any] = []
+            self.level_requirement: int | None = None
+            self.level_type: int | None = None
             self.consume_items = False
             self.rewards: list[Any] = []
 

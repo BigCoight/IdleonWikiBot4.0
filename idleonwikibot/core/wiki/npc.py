@@ -144,11 +144,18 @@ def _condition(one: NpcCustomRequirement, source: Source) -> str:
     return f"{one.description} {sign} {one.target}"
 
 
+def _gate(quest: Quest) -> list[str]:
+    """The level the NPC asks for before offering the quest, as its line words it (``Fishing Lv. 35``)."""
+    if quest.level_requirement is None or quest.level_type is None:
+        return []
+    return [f"{ExpType(int(quest.level_type)).name} Lv. {quest.level_requirement}"]
+
+
 def _requirements(quest: Quest, source: Source) -> str:
-    """What the quest asks for: items, or conditions, never both."""
+    """What the quest asks for: the level it needs, then items or conditions, never both."""
     if quest.item_requirements:
-        return ", ".join(component(one, source) for one in quest.item_requirements)
-    return ", ".join(_condition(one, source) for one in quest.custom_requirements)
+        return ", ".join(_gate(quest) + [component(one, source) for one in quest.item_requirements])
+    return ", ".join(_gate(quest) + [_condition(one, source) for one in quest.custom_requirements])
 
 
 def quest_row(quest: Quest, prose: Prose, source: Source) -> str:
