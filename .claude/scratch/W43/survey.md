@@ -666,3 +666,12 @@ Each is built on the live page when the upload is prepared.
   and the talents' icons on the card; `Data:Talent notes` loses the "Level
   cap boosted by" text of those 12 talents' notes (13 notes: Happy Dude has
   two), each note going where nothing else is left.
+- Bonus lists (`.claude/scratch/W43/bonus_rows.json`): 25 rows the notes add
+  are bonuses the list already draws from the game under the game's name
+  (Orion Bonuses = Orion Bonus (Drop Rate), Monument of Bravery = Bravery
+  Monument (Cooking Speed), ...): the notes pages lose them (Drop Rate 6,
+  Skilling Bonus 18, 3D Printer 1). `Module:Bonuses` heads the family the
+  notes add "Not yet read from the game" (was "From the notes"). The other
+  209 rows are bonuses `StatBonusRepo` does not trace yet; 59 of them sit
+  in lists that name no stat (Skill AFK, Forging, Worship Tower Defense,
+  Crafting, DNA Gains, ...), whose stat the game does not keep as one.
