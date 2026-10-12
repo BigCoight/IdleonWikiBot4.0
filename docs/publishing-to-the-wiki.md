@@ -373,6 +373,7 @@ sends nothing.
 | `Module:StarSigns/data.json` | none: drawn from the JSON |
 | `Module:Summoning/data.json` | none: drawn from the JSON |
 | `Module:SushiStation/data.json` | `Sushi`, `SushiUpgrades` |
+| `Module:TalentBookLibrary/data.json` | none: drawn from the JSON |
 | `Module:Talent/data.json` | `Talents` |
 | `Module:TalentTab/data.json` | `TalentTabs` |
 | `Module:Tasks/data.json` | none: drawn from the JSON |
