@@ -1030,6 +1030,146 @@ local function said(case, harbinger)
     return (text:gsub('}', function () return spoken(case, 'h', harbinger) end))
 end
 
+-- The Justice rules (the data page's appears, redrawn and changes, and the
+-- justiceChanges table) in words. A rule is a list of tests, each an atom:
+-- a currency by its letter, a mark by its name, the case drawn, who speaks,
+-- the verdict, a chance as the game's expression.
+local VERDICTS = { [0] = 'Approve', [1] = 'Reject', [2] = 'Dismiss' }
+local SAYS = { ['<'] = 'below', ['>'] = 'above', ['<='] = 'at most', ['>='] = 'at least', ['=='] = 'at',
+    ['!='] = 'not at' }
+
+-- A mark's name as words: TimmyRejections is Timmy Rejections.
+local function spaced(name)
+    return (tostring(name):gsub('(%l)(%u)', '%1 %2'))
+end
+
+-- A currency's name alone, for inside an expression.
+local function currencyName(code)
+    return (JUSTICE[code] or { name = code }).name
+end
+
+-- The game's expression in words: currencies and marks named, the verdict's own
+-- amount said as such, the arithmetic signs written out, rounding left out.
+local function said_expression(expression)
+    local e = tostring(expression)
+    e = e:gsub('Math%.round%(', '('):gsub('Math%.ceil%(', '('):gsub('Math%.floor%(', 'floor(')
+        :gsub('Math%.max%(', 'max('):gsub('Math%.min%(', 'min('):gsub('Math%.abs%(', 'abs(')
+    e = e:gsub('approve_(%a)', function(code) return "\0approving's " .. currencyName(code) .. '\0' end)
+    e = e:gsub('reject_(%a)', function(code) return "\0rejecting's " .. currencyName(code) .. '\0' end)
+    e = e:gsub('%f[%w_]([chmdr])%f[^%w_]', function(code) return '\0' .. currencyName(code) .. '\0' end)
+    e = e:gsub('%f[%w_](%u%w+)', function(name) return "\0''" .. spaced(name) .. "''\0" end)
+    e = e:gsub('%+%-', ' − '):gsub('%*', ' × '):gsub('/', ' ÷ '):gsub('%+', ' + '):gsub('(%w)%-', '%1 − ')
+    e = e:gsub('%f[%w%.]%.(%d)', '0.%1')
+    return (e:gsub('%z', ''))
+end
+
+local function chance_said(expression)
+    local whole = tostring(expression)
+    local one_in = whole:match('^1/(%d+)$')
+    if one_in then return '1 in ' .. one_in end
+    local number = tonumber(whole)
+    if number then return string.format('%.10g', number * 100) .. '%' end
+    return 'a chance of ' .. said_expression(whole)
+end
+
+local atom_said
+
+local function atoms_said(atoms, context, joiner)
+    local parts = {}
+    for _, one in ipairs(atoms or {}) do parts[#parts + 1] = atom_said(one, context) end
+    return table.concat(parts, joiner or ', ')
+end
+
+-- One test in words. `context` holds the speakers' names and the cases that set each mark.
+atom_said = function(atom, context)
+    if atom.every then
+        if atom.at == 0 then return "on every " .. atom.every .. "th case (The Harbinger's turn)" end
+        return 'on the case ' .. atom.at .. ' after every ' .. atom.every .. 'th'
+    elseif atom.stat then
+        return justiceCurrency(atom.stat) .. ' ' .. (SAYS[atom.op] or atom.op) .. ' ' .. atom.value
+    elseif atom.heard then
+        return 'after ' .. (SAYS[atom.heard] or atom.heard) .. ' ' .. atom.value .. ' cases'
+    elseif atom.mark then
+        local setters = context.setBy[atom.mark]
+        local from = setters and (' (from case ' .. mw.text.listToText(setters, ', ', ' or ') .. ')')
+            or (context.setWhen[atom.mark] and (' (' .. context.setWhen[atom.mark] .. ')')) or ''
+        if atom.held ~= nil then
+            return (atom.held and 'while ' or 'unless ') .. "''" .. spaced(atom.mark) .. "''" .. from .. ' is held'
+        end
+        return "''" .. spaced(atom.mark) .. "''" .. from .. ' ' .. (SAYS[atom.op] or atom.op) .. ' ' .. atom.value
+    elseif atom.case then
+        if atom.plus then
+            return (atom.case == '!=' and 'unless it is case ' or 'when it is case ') .. atom.value .. " + ''"
+                .. spaced(atom.plus) .. "''"
+        end
+        return 'case ' .. (SAYS[atom.case] or atom.case) .. ' ' .. atom.value
+    elseif atom.npc then
+        return 'when ' .. (context.npcs[atom.npc] or ('NPC ' .. atom.npc)) .. ' arrives'
+    elseif atom.verdict then
+        return 'on ' .. (VERDICTS[atom.verdict] or atom.verdict)
+    elseif atom.chance then
+        return chance_said(atom.chance)
+    elseif atom['not'] then
+        return 'not (' .. atoms_said(atom['not'], context, ' and ') .. ')'
+    elseif atom.all then
+        return atoms_said(atom.all, context, ' and ')
+    end
+    return mw.text.nowiki(tostring(atom.code or ''))
+end
+
+-- One change: what it sets, its new value, and the tests beyond the one it is listed under.
+local function change_said(change, context)
+    local target = change.stat and justiceCurrency(change.stat) or ("''" .. spaced(change.mark) .. "''")
+    local others = {}
+    for _, atom in ipairs(change.when or {}) do
+        if atom.verdict == nil then others[#others + 1] = atom end
+    end
+    local when = #others > 0 and (' <small>(' .. atoms_said(others, context) .. ')</small>') or ''
+    return target .. ' → ' .. said_expression(change.value) .. when
+end
+
+-- The changes a verdict on a case makes beyond its effects, under that verdict's cell.
+local function changes_on(case, verdict, context)
+    local lines = {}
+    for _, change in ipairs(case.changes or {}) do
+        local on
+        for _, atom in ipairs(change.when or {}) do
+            if atom.verdict ~= nil then on = atom.verdict end
+        end
+        if on == verdict then lines[#lines + 1] = '<div class="cj-rule">' .. change_said(change, context) .. '</div>' end
+    end
+    return table.concat(lines)
+end
+
+-- How the picker brings a case: each pick that can give it, or that it is
+-- never drawn at random, or the tests under which a draw of it is drawn again.
+local function picked(case, context)
+    local lines = {}
+    for _, pick in ipairs(case.appears or {}) do
+        lines[#lines + 1] = 'Appears ' .. atoms_said(pick.when, context)
+    end
+    for _, tests in ipairs(case.redrawn or {}) do
+        local count = 0
+        for _ in ipairs(tests) do count = count + 1 end
+        lines[#lines + 1] = count == 0 and 'Never drawn at random' or ('Drawn again ' .. atoms_said(tests, context))
+    end
+    if #lines == 0 then return '' end
+    return '<div class="cj-rule">' .. table.concat(lines, '<br>') .. '</div>'
+end
+
+-- The changes no one case makes: a speaker's arrival under a mark, each case's turn.
+local function lasting(frame, context)
+    local rows = {}
+    for _, one in ipairs(T.rows('Caverns', 'justiceChanges')) do
+        rows[#rows + 1] = { key = one.at, cells = { when = atoms_said(one.when, context),
+            change = change_said({ stat = one.stat, mark = one.mark, value = one.value }, context) } }
+    end
+    if #rows == 0 then return '' end
+    return T.draw(frame, { name = 'justiceChanges', title = false, form = 'table',
+        caption = 'What marks and speakers change', class = 'wikitable cj-cases', rows = rows,
+        columns = { { id = 'when', head = 'When' }, { id = 'change', head = 'Change' } } })
+end
+
 -- Every case the Justice monument can bring, by who brings it, in the game's
 -- order: a case box, then GameTable's sections: a picture of each NPC that
 -- opens their cases, and each NPC's cases in a section of their own.
@@ -1044,6 +1184,28 @@ function p.justiceCases(frame)
         table.insert(groups[key], case)
     end
     table.sort(order)
+    local context = { npcs = {}, setBy = {}, setWhen = {} }
+    for _, npc in ipairs(order) do
+        context.npcs[npc] = given(note_for('justicenpc', npc), 'display') or groups[npc][1].npc or ('NPC ' .. npc)
+        for _, case in ipairs(groups[npc]) do
+            for _, change in ipairs(case.changes or {}) do
+                if change.mark then
+                    context.setBy[change.mark] = context.setBy[change.mark] or {}
+                    table.insert(context.setBy[change.mark], tostring(case.case))
+                end
+            end
+        end
+    end
+    -- A mark no case sets is set on a speaker's arrival or a verdict on them: said by those tests.
+    for _, one in ipairs(T.rows('Caverns', 'justiceChanges')) do
+        if one.mark and not context.setBy[one.mark] and not context.setWhen[one.mark] then
+            local tests = {}
+            for _, atom in ipairs(one.when) do
+                if atom.npc or atom.verdict then tests[#tests + 1] = atom end
+            end
+            if #tests > 0 then context.setWhen[one.mark] = atoms_said(tests, context) end
+        end
+    end
     local sections, case_keys, npc_keys = {}, {}, {}
     for _, npc in ipairs(order) do
         local cases = groups[npc]
@@ -1081,10 +1243,23 @@ function p.justiceCases(frame)
                 else
                     text = '<span class="cj-or">OR</span>'
                 end
+                -- A case costing coins that checks none can be approved without them.
+                local free = case.approveCheck == 'no' and (function ()
+                    for _, one in ipairs(case.approve) do
+                        if one.currency == 'c' and one.amount < 0 then
+                            return '<div class="cj-needs">Can be approved without the ' .. justiceCurrency('c') .. '</div>'
+                        end
+                    end
+                    return ''
+                end)() or ''
+                local dismissed = changes_on(case, 2, context)
                 rows[#rows + 1] = { key = case.case, line = at < #set and 'class="cj-in-set"' or nil, cells = {
-                    text = text .. (remark and ('<div class="cj-note">' .. remark .. '</div>') or ''),
-                    approve = (given(note, 'approve') or verdict(case.approve, harbinger)) .. needs(case, harbinger),
-                    reject = given(note, 'reject') or verdict(case.reject, false) } }
+                    text = text .. picked(case, context)
+                        .. (dismissed ~= '' and ('<div class="cj-rule">On Dismiss:</div>' .. dismissed) or '')
+                        .. (remark and ('<div class="cj-note">' .. remark .. '</div>') or ''),
+                    approve = (given(note, 'approve') or verdict(case.approve, harbinger)) .. needs(case, harbinger)
+                        .. free .. changes_on(case, 0, context),
+                    reject = (given(note, 'reject') or verdict(case.reject, false)) .. changes_on(case, 1, context) } }
             end
         end
         local columns = { { id = 'text', head = 'Case', role = 'long' },
@@ -1105,6 +1280,7 @@ function p.justiceCases(frame)
         .. '<div class="cj-calc-hint">Until a case is typed, the amounts are those of cases 1 to 5. '
         .. 'They grow every 5 cases, and The Harbinger\'s Court Coins also every 13.</div></div>'
     out[#out + 1] = T.sections(frame, { groups = sections, stack = true })
+    out[#out + 1] = lasting(frame, context)
     notes_problems(out, { justice = case_keys, justicenpc = npc_keys })
     return frame:preprocess(table.concat(out, '\n'))
 end

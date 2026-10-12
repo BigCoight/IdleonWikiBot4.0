@@ -41,12 +41,12 @@ A line that matches no row, or a call missing its closing
 {{TableNote|signs|Lucky Larry|1=7d|5=Skip unlocking this to save points.}}
 {{TableNote|signs|Fatty Doodoo|1=8}}
 {{TableNote|signs|Robinhood|1=9|5=GME is GameStop stock. In other words, this is a joke.}}
-{{TableNote|signs|Blue Hedgehog|1=9a|5=Has a 1/1M chance to drop {{ItemDisplay|Sanic Ring}} on active kills. The ring cannot drop from AFK kills.}}
+{{TableNote|signs|Blue Hedgehog|1=9a|5=The ring cannot drop from AFK kills.}}
 {{TableNote|signs|Ned Kelly|1=10}}
 {{TableNote|signs|The Fallen Titan|1=10a}}
 {{TableNote|signs|Chronus Cosmos|1=CR}}
 {{TableNote|signs|Activelius|1=11}}
-{{TableNote|signs|Gum Drop|1=11a|5=97% {{ItemDisplay|1 HR Time Candy}}<br/>2.5% {{ItemDisplay|2 HR Time Candy}}<br/>0.45% {{ItemDisplay|4 HR Time Candy}}<br/>0.05% {{ItemDisplay|12 HR Time Candy}}}}
+{{TableNote|signs|Gum Drop|1=11a}}
 {{TableNote|signs|Mount Eaterest|1=12}}
 {{TableNote|signs|Bob Build Guy|1=13}}
 {{TableNote|signs|The Big Comatose|1=14}}

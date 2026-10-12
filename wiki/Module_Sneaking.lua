@@ -176,6 +176,29 @@ function p.upgrades(frame)
             { id = 'cost', head = '{{Icons|Jade Coin|24px}} Cost' } }, rows = rows })
 end
 
+-- What an upgrade unlocks elsewhere, one line each: a lab bonus, an island's
+-- artifacts, the Jewel Spinner's jewels, an MSA bonus.
+local function unlocks(one)
+    local lines = {}
+    if one.labBonus then lines[#lines + 1] = 'Adds the [[Laboratory]] bonus ' .. one.labBonus end
+    if one.island then
+        local names = {}
+        for _, name in ipairs(one.artifacts or {}) do names[#names + 1] = name end
+        lines[#lines + 1] = one.island .. ' holds ' .. #names .. ' artifacts: ' .. mw.text.listToText(names)
+    end
+    if one.jewels then
+        local names = {}
+        for _, name in ipairs(one.jewels) do names[#names + 1] = name end
+        lines[#lines + 1] = 'Adds to the Jewel Spinner: ' .. mw.text.listToText(names)
+    end
+    if one.msaPerTenWaves then
+        lines[#lines + 1] = 'The MSA bonus: +' .. string.format('%.10g', one.msaPerTenWaves) .. '% per 10 total waves'
+            .. (one.msaWavesFrom and (' past ' .. one.msaWavesFrom) or '')
+    end
+    if #lines == 0 then return '' end
+    return "<br><small>''" .. table.concat(lines, "''<br>''") .. "''</small>"
+end
+
 function p.emporium(frame)
     local rows = {}
     for _, one in ipairs(T.rows('Sneaking', 'emporium')) do
@@ -184,7 +207,8 @@ function p.emporium(frame)
             attrs = { bonus = 'id="' .. mw.uri.anchorEncode(one.name) .. '" style="text-align:center;"' },
             cells = {
                 bonus = '[[File:Emporium ' .. one.name .. '.png|link=]]<br><b>' .. one.name .. '</b>',
-                description = T.text(one.text), price = one.price and T.amount(one.price) or '', note = '',
+                description = T.text(one.text) .. unlocks(one), price = one.price and T.amount(one.price) or '',
+                note = '',
             },
         }
     end

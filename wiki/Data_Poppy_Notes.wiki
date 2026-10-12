@@ -25,5 +25,4 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|megas|Eclectic Megafish|effect=Poppy's bonuses are now 3.5x higher than they were at first{{refn|+0.25x per subsequent upgrade of The Great Mega Reset}}}}
 |}

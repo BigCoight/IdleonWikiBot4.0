@@ -23,10 +23,6 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|CardPack1:0|Radiant Amarok Card|note=Guaranteed if the following conditions are met:* You don't have Gold Nightmare Amarok* have Silver Chaotic Amarok+* and Silver Normal Amarok+}}
-{{TableNote|CardPack2:0|Gilded Efaunt Card|note=Guaranteed if the following conditions are met:* You don't have Gold Nightmare Efaunt* have Silver Chaotic Efaunt+* and Silver Normal Efaunt+}}
-{{TableNote|CardPack3:0|Blighted Chizoar Card|note=Guaranteed if the following conditions are met:* You don't have Gold Nightmare Chizoar* have Silver Chaotic Chizoar+* and Silver Normal Chizoar+}}
-{{TableNote|CardPack3:3|Blighted Chizoar Card|note=Guaranteed if the following conditions are met:* You don't have Gold Nightmare Chizoar* have Silver Chaotic Chizoar+* and Silver Normal Chizoar+}}
 {{TableNote|CardPack4:0|Eldritch Croaker Card|note=50% chance (otherwise the following card),if you have collected at least 10k Dungeon Credits,and Eldritch Croaker Card is not yet Silver Rank.}}
 {{TableNote|CardPack4:2|Vengeful Grandfrogger Card|note=50% chance (otherwise the following card),if you have collected at least 10k Dungeon Credits,and Vengeful Grandfrogger Card is not yet Silver Rank.}}
 {{TableNote|CardPack4:2|Eldritch Croaker Card|note=50% chance (otherwise the following card),if you have collected at least 10k Dungeon Credits,and Eldritch Croaker Card is not yet Silver Rank.}}

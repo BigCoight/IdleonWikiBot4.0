@@ -42,7 +42,19 @@ layout.kid = {
                 ['{'] = { kind = 'perLevel', field = 'curve' },
                 ['}'] = { kind = 'perLevel', field = 'curve', form = 'multi' },
             },
-            under = { { kind = 'plain', noted = { note = 'after' } } },
+            under = {
+                { kind = 'plain', noted = { note = 'after' } },
+                { kind = 'plain', field = 'withCompanion', before = "''With the ", after = " companion:''", empty = '' },
+                {
+                    kind = 'text',
+                    field = 'textWithCompanion',
+                    empty = '',
+                    fill = {
+                        ['{'] = { kind = 'perLevel', field = 'curve' },
+                        ['}'] = { kind = 'perLevel', field = 'curve', form = 'multi' },
+                    },
+                },
+            },
         },
         {
             kind = 'choose',

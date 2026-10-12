@@ -378,6 +378,10 @@ local function cards(wanted)
         -- The game's font draws ] as a superscript 2 (BUG] is Bug²).
         local values = { number = figure(one.number), name = (T.name(one.name):gsub('%]', '²')), bonus = bonus,
             x1 = figure(one.x1), x2 = figure(one.x2), func = one.func or '' }
+        -- The most the bonus counts for where the game reads it; a reduction it shares with its vial says so.
+        if one.cap then
+            values.notes = 'Counts up to ' .. figure(one.cap) .. '%' .. (one.capSharedWithVial and ', with its vial' or '')
+        end
         local types, costs = {}, {}
         for at, need in ipairs(one.materials) do
             if at == 1 then

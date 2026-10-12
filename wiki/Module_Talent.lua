@@ -289,6 +289,57 @@ local function dropLine(T, drops)
     return 'Dropped by ' .. table.concat(named, ', ') .. more .. (level and (' (Max Level ' .. level .. ')') or '')
 end
 
+-- The liquids by the number the Alchemy data writes them with.
+local LIQUIDS = { 'Water Droplets', 'Liquid Nitrogen', 'Trench Seawater', 'Toxic Mercury', 'Flux Paste' }
+
+-- A book the game's code hands over, with what the code checks first: the chat
+-- phrase that unlocks it, the monsters whose kill drops it (with the merit it
+-- needs bought, its chance and what each purchase adds), the island whose shop
+-- sells it, or the Liquid Shop's first price.
+local function coded(T, book)
+    if book.phrase then return 'Type "' .. book.phrase .. '" in chat' end
+    if book.monsters then
+        local names = {}
+        for _, name in ipairs(book.monsters) do names[#names + 1] = name end
+        return 'Dropped by ' .. mw.text.listToText(names, ', ', ' or ') .. ' at ' .. T.chance(book.chance)
+            .. ' once merit ' .. book.meritRow .. ' of the World ' .. book.meritWorld .. ' merit shop is bought'
+            .. ' (+' .. string.format('%.10g', book.perPurchase) .. '% per purchase)'
+    end
+    if book.island then
+        return book.island .. ' shop' .. (book.chance and (', ' .. T.chance(book.chance) .. ' a purchase') or '')
+    end
+    if book.liquid then
+        return book.name .. ': ' .. amount(book.cost) .. ' ' .. (LIQUIDS[book.liquid] or ('Liquid ' .. book.liquid))
+            .. ' (the first purchase)'
+    end
+    return book.name
+end
+
+-- The stats a talent's bonuses add to, as one line: by bonus where both add to some.
+local function feeds(t)
+    local by = {}
+    for _, one in ipairs(t.feeds or {}) do
+        by[one.bonus] = by[one.bonus] or {}
+        table.insert(by[one.bonus], one.stat)
+    end
+    local lines = {}
+    for bonus = 1, 2 do
+        if by[bonus] then
+            lines[#lines + 1] = ((by[1] and by[2]) and ('Bonus ' .. bonus .. ' adds to: ') or 'Adds to: ')
+                .. mw.text.listToText(by[bonus])
+        end
+    end
+    return table.concat(lines, '<br>')
+end
+
+-- The talents that raise a talent's highest level.
+local function raisedBy(t)
+    if not t.capRaisedBy then return '' end
+    local icons = {}
+    for _, name in ipairs(t.capRaisedBy) do icons[#icons + 1] = '{{TalentIcon|' .. name .. '||y}}' end
+    return '<br><small>Raised by ' .. mw.text.listToText(icons) .. '</small>'
+end
+
 -- A talent's books as its card's Source lines, in what the game says of each:
 -- a quest and who gives it, the monsters that drop it, the Flurbo Shop with its
 -- price, and the route the game's own code hands it over in. A book whose
@@ -306,7 +357,7 @@ local function bookLines(T, books)
             flurbo = flurbo or { cost = book.cost, levels = {} }
             if level then flurbo.levels[#flurbo.levels + 1] = level end
         elseif book.name then
-            lines[#lines + 1] = book.name .. tail
+            lines[#lines + 1] = coded(T, book) .. tail
         end
     end
     if #drops > 0 then lines[#lines + 1] = dropLine(T, drops) end
@@ -387,13 +438,15 @@ local function cards(frame, talents, notes, caption)
                 name = t.name,
                 description = T.text(t.description, fill),
                 -- The game ships one without words (`>`), which is not text.
-                enhancement = tostring(t.enhancement or ''):find('%a') and t.enhancement or '',
-                max = max and (amount(max) .. grows(t.maxMore)) or rendered(frame, note.Max),
+                enhancement = tostring(t.enhancement or ''):find('%a') and (t.enhancement .. (t.enhancedAt and
+                    ('<br><small>On once {{TalentIcon|' .. t.enhancedAt.by .. '||y}}\'s bonus reaches '
+                    .. t.enhancedAt.bonus .. '</small>') or '')) or '',
+                max = (max and (amount(max) .. grows(t.maxMore)) or rendered(frame, note.Max)) .. raisedBy(t),
                 mana = t.manaCost and amount(t.manaCost) or '',
                 action = t.actionTime and (amount(t.actionTime) .. ' Seconds') or '',
                 cooldown = t.cooldown and duration(t.cooldown) or '',
                 source = sourceCell(frame, T, t, note),
-                note = rendered(frame, note.Note),
+                note = table.concat({ feeds(t), rendered(frame, note.Note) }, (t.feeds and note.Note) and '<br>' or ''),
             },
         }
     end

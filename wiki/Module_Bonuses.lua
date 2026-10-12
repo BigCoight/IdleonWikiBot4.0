@@ -220,7 +220,7 @@ end
 -- family's heading row.
 local FAMILIES = { 'Equipment', 'Cards', 'Talents', 'World 1', 'World 2', 'World 3', 'World 4', 'World 5',
     'World 6', 'World 7', 'Account' }
-local NOTED = 'From the notes'
+local NOTED = 'Not yet read from the game'
 local ICONS = { Equipment = 'Copper Helmet', Cards = 'Newbie Card Pack', Talents = 'Beginner Talent Book',
     Account = 'Account Wide icon', [NOTED] = 'WikiIcon' }
 for n = 1, 7 do ICONS['World ' .. n] = 'Quest Icon World' .. n end

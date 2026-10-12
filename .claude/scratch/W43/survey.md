@@ -632,7 +632,7 @@ Left as they are: the wiki's own (W, 1,449 plus 349 remarks); game text with
 the wiki's links (L, 116: a link is the wiki's, by the notes rule); buff types
 (W40's); Pet Mart (W42's).
 
-## Pending wiki changes (published together at the end, with one go)
+## Published together on 2026-10-13, with one go (was: pending wiki changes)
 
 Each is built on the live page when the upload is prepared.
 
@@ -789,3 +789,9 @@ Each is built on the live page when the upload is prepared.
   (1), Tick Tock's Dream Cloud sentence, Toilet Paper Postage's cap (as above).
 - The wiki's own: Justice 28's riddle, the master class how-tos (3), the
   Skill Mastery `(P)` marks (7).
+
+Published 2026-10-13 with the maintainer's go: the Changes page
+(`User:BigCoight/sandbox/Notes From The Game/Changes`), 10 data pages, 11
+modules, 14 notes pages and `Tasks/Yum Yum Desert`, each on the live revision
+its draft was built on; every page using a changed module purged; the
+changed articles render with no error and no stray note.

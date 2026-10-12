@@ -24,5 +24,4 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|megas|Fractal Megafeather|effect=Orion's bonuses are now 6x Higher than they were at first.{{refn|+0.5x per subsequent upgrade of The Great Mega Reset}}}}
 |}

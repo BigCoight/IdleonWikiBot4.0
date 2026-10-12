@@ -87,6 +87,8 @@ layout.megas = {
             id = 'effect',
             field = 'description',
             fill = { ['{'] = { kind = 'amount', field = 'repeat_first' } },
+            under = { { kind = 'amount', field = 'repeat_step', before = "''Each further Great Mega Reset adds +''",
+                after = "''x''", empty = '' } },
         },
     },
 }

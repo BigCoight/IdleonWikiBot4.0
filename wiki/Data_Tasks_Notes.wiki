@@ -39,7 +39,6 @@ A line that matches no row, or a call missing its closing
 {{TasksNote|Blunder Hills|Such Rock Very Dog Wow|4|note=Take 0 damage, either by dodging all attacks or having enough defense that all attacks do 0 damage to you.}}
 {{TasksNote|Blunder Hills|Such Rock Very Dog Wow|7|note=Unequip your weapon AND your helmet before entering the boss room, keep them both unequipped for the entire fight.}}
 {{TasksNote|Blunder Hills|Achievement Hunter|1|note=See [[Blunder Hills Achievements]] for more details.}}
-{{TasksNote|Blunder Hills|Achievement Hunter|9|note=There are currently 63 Blunder Hills achievements.}}
 {{TasksNote|Blunder Hills|It's a me, Regularigi!|1|note=Poops are located in the Sewers, accessible from the sewer grate in Blunder Hills town}}
 {{TasksNote|Blunder Hills|Sayin' yo to your bro|1|note=Go to Funguy in the [[Baby Boa]] area and type 'hi' into chat.}}
 {{TasksNote|Blunder Hills|Cant stop my Chop A|1|note=The Oak tree is in the [[Green Mushroom]] area}}
@@ -74,20 +73,9 @@ A line that matches no row, or a call missing its closing
 </ul>}}
 {{TasksNote|Blunder Hills|Merit Shop|5|note=4-40% To drop 1 Key, depending on Purchase LVL}}
 {{TasksNote|Blunder Hills|Merit Shop|7|note=Although it says "higher," [[Baba Yaga]] & [[Dr Defecaus]] will not drop the books without this merit.}}
-{{TasksNote|Yum Yum Desert|Avast, Bankruptcy Ho!|1|note=Tier Cost: {{Coindisplay|{{#expr:{{#var:price}} * 5}}}}<br/>Total Cost: {{Coindisplay|{{#expr:{{#var:price}} * 5}}}}}}
-{{TasksNote|Yum Yum Desert|Avast, Bankruptcy Ho!|2|note=Tier Cost: {{Coindisplay|{{#expr:{{#var:price}} * 20}}}}<br/>Total Cost: {{Coindisplay|{{#expr:{{#var:price}} * 25}}}}}}
-{{TasksNote|Yum Yum Desert|Avast, Bankruptcy Ho!|3|note=Tier Cost: {{Coindisplay|{{#expr:{{#var:price}} * 75}}}}<br/>Total Cost: {{Coindisplay|{{#expr:{{#var:price}} * 100}}}}}}
-{{TasksNote|Yum Yum Desert|Avast, Bankruptcy Ho!|4|note=Tier Cost: {{Coindisplay|{{#expr:{{#var:price}} * 200}}}}<br/>Total Cost: {{Coindisplay|{{#expr:{{#var:price}} * 300}}}}}}
-{{TasksNote|Yum Yum Desert|Avast, Bankruptcy Ho!|5|note=Tier Cost: {{Coindisplay|{{#expr:{{#var:price}} * 700}}}}<br/>Total Cost: {{Coindisplay|{{#expr:{{#var:price}} * 1000}}}}}}
-{{TasksNote|Yum Yum Desert|Avast, Bankruptcy Ho!|6|note=Tier Cost: {{Coindisplay|{{#expr:{{#var:price}} * 2200}}}}<br/>Total Cost: {{Coindisplay|{{#expr:{{#var:price}} * 3200}}}}}}
-{{TasksNote|Yum Yum Desert|Avast, Bankruptcy Ho!|7|note=Tier Cost: {{Coindisplay|{{#expr:{{#var:price}} * 6000}}}}<br/>Total Cost: {{Coindisplay|{{#expr:{{#var:price}} * 9200}}}}}}
-{{TasksNote|Yum Yum Desert|Avast, Bankruptcy Ho!|8|note=Tier Cost: {{Coindisplay|{{#expr:{{#var:price}} * 10000}}}}<br/>Total Cost: {{Coindisplay|{{#expr:{{#var:price}} * 19200}}}}}}
-{{TasksNote|Yum Yum Desert|Avast, Bankruptcy Ho!|9|note=Tier Cost: {{Coindisplay|{{#expr:{{#var:price}} * 25000}}}}<br/>Total Cost: {{Coindisplay|{{#expr:{{#var:price}} * 44200}}}}}}
-{{TasksNote|Yum Yum Desert|Avast, Bankruptcy Ho!|10|note=Tier Cost: {{Coindisplay|{{#expr:{{#var:price}} * 100000}}}}<br/>Total Cost: {{Coindisplay|{{#expr:{{#var:price}} * 144200}}}}}}
 {{TasksNote|Yum Yum Desert|Maximum Efficiency|1|note="Different skills" means that having two characters with high enough efficiency in the same skill will not count.}}
 {{TasksNote|Yum Yum Desert|Maximum Efficiency|8|note=As there are only 6 [[Skills]] with efficiency, this task is not completable.}}
 {{TasksNote|Yum Yum Desert|Achievement Cowboy|1|note=See [[Yum Yum Desert Achievements]] for more details.}}
-{{TasksNote|Yum Yum Desert|Achievement Cowboy|9|note=There are currently 55 Yum-Yum Desert achievements.}}
 {{TasksNote|Yum Yum Desert|Obol, More like Garbo!|1|note=They must be two different obols.}}
 {{TasksNote|Yum Yum Desert|Well Yes, but Actually No|1|note=Type the phrase in the [[Sand Giant]] map.}}
 {{TasksNote|Yum Yum Desert|Lol Gottem!|1|note=Get hit by Efaunt's Lower Left Arm (Finger Gun)}}
@@ -95,7 +83,6 @@ A line that matches no row, or a call missing its closing
 {{TasksNote|Yum Yum Desert|Take a Breather|1|note=This was a joke about mining in w2, but the mines got removed. Now you have to fight in the w2 colloseum and get some platinum ore.}}
 {{TasksNote|Frostbite Tundra|Chill Out Big Boy!|3|note=Unequip your helmet AND your shirt AND your pants before entering the boss room, keep them unequipped for the entire fight.}}
 {{TasksNote|Frostbite Tundra|Achievement Inuit|1|note=See [[Frostbite Tundra Achievements]] for more details.}}
-{{TasksNote|Frostbite Tundra|Achievement Inuit|8|note=There are currently 49 Frostbite Tundra achievements.}}
 {{TasksNote|Frostbite Tundra|Critter Collector A|1|note=Must be done manually, collecting from Eagle Eye doesn't count}}
 {{TasksNote|Frostbite Tundra|Critter Collector B|1|note=Must be done manually, collecting from Eagle Eye doesn't count}}
 {{TasksNote|Frostbite Tundra|Critter Collector C|1|note=Must be done manually, collecting from Eagle Eye doesn't count}}

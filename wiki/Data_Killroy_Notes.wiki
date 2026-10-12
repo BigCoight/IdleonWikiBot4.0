@@ -38,18 +38,18 @@ A line that matches no row, or a call missing its closing <code><nowiki>}}</nowi
 {{TableNote|Shop|12|link=Gaming}}
 {{TableNote|Shop|13|link=Farming}}
 {{TableNote|Shop|14|link=Sneaking}}
-{{TableNote|Shop|15|link=The Gallery|note=(using a decay formula, similar to [[File:YellowBubble33.png|28px]][[Alchemy/Kazam_Cauldron|Codfrey Rulz Ok]], caps at +10%)}}
+{{TableNote|Shop|15|link=The Gallery}}
 {{TableNote|Shop|18|link=Coral Reef}}
 {{TableNote|Readers|Summoning.AllMasterclassDropz|name=Masterclass drops}}
 {{TableNote|Readers|ResearchStuff.ResearchEXPmulti|name=Research EXP}}
 {{TableNote|Readers|Spelunk.SpelunkingExpMulti|name=Spelunking EXP}}
 {{TableNote|Readers|Gallery.PodiumsOwned_Lv2|name=Lv2 podiums}}
-{{TableNote|Rooms|106|name=+1 Second Timer|note=Increases your maximum time in room. Base time is 100 seconds.}}
-{{TableNote|Rooms|107|name=+ Talent Drops|note=Increases the chance for Talent Point drop, depends on how many Talent Point drops already got}}
-{{TableNote|Rooms|108|name=+1% Bonus Skulls|note=Increases the chance of dropping skulls by mobs'''(Caps at lvl 900)'''}}
-{{TableNote|Rooms|109|name=Faster Respawn|note=Increases the chance to spawn more mobs everytime a [[Killroy%27s_Slaughterhouse#Mob Spawn|killroy Mob]] spawns.}}
-{{TableNote|Rooms|110|name=Dungeon Drops|note=Mobs can drop [[Dungeon Credits]] now}}
-{{TableNote|Rooms|111|name=Pearl Drops|note=Mobs can drop [[Consumables#Character_Consumables|Pearls]] now}}
+{{TableNote|Rooms|106|name=+1 Second Timer}}
+{{TableNote|Rooms|107|name=+ Talent Drops}}
+{{TableNote|Rooms|108|name=+1% Bonus Skulls}}
+{{TableNote|Rooms|109|name=Faster Respawn}}
+{{TableNote|Rooms|110|name=Dungeon Drops}}
+{{TableNote|Rooms|111|name=Pearl Drops}}
 {{TableNote|Prime|caption|text=Damage Multiplier For Total Kills}}
 {{TableNote|Prime|head|text=Only Unique Amount Of First Million Total Kills Are Shown}}
 |}
