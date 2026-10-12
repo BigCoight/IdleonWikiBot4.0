@@ -708,6 +708,6 @@ Each is built on the live page when the upload is prepared.
   Edge's four), `jewels` (Laboratory Bling: the three Pure Opal jewels) and
   `msaPerTenWaves` (MSA Expander I-III: 1.75, 2 and 1.5 per ten waves; the
   notes said 1). `Module:Sneaking` draws them under the description;
-  `Data:Sneaking Notes` loses those 10 notes and Sovereign Artifacts' (the
+  `Data:Sneaking Notes` loses those 9 notes and Sovereign Artifacts' (the
   artifacts table holds each form's amount). Sailing's islands read The
   Edge's raised count from the same fact in place of a constant.
