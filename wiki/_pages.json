@@ -1694,5 +1694,13 @@
  {
   "file": "Module_SkeletonKey.lua",
   "title": "Module:SkeletonKey"
+ },
+ {
+  "file": "Module_FriendBonuses.lua",
+  "title": "Module:FriendBonuses"
+ },
+ {
+  "file": "Module_EventPets.lua",
+  "title": "Module:EventPets"
  }
 ]

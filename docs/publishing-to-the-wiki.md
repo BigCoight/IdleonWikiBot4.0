@@ -324,10 +324,12 @@ sends nothing.
 | `Module:Enemy/data.json` | `EnemyData`, `EnemyDrops` |
 | `Module:Equinox/data.json` | none: drawn from the JSON |
 | `Module:EventShop/data.json` | none: drawn from the JSON |
+| `Module:EventPets/data.json` | none: drawn from the JSON |
 | `Module:Events/data.json` | none: drawn from the JSON |
 | `Module:Farming/data.json` | none: drawn from the JSON |
 | `Module:Forging/data.json` | none: drawn from the JSON |
 | `Module:Gallery/data.json` | none: drawn from the JSON |
+| `Module:FriendBonuses/data.json` | none: drawn from the JSON |
 | `Module:Gaming/data.json` | none: drawn from the JSON |
 | `Module:Gemshop/data.json` | `GemShop` |
 | `Module:Glyphs/data.json` | none: read by Module:GameTable to draw the game's glyphs |
