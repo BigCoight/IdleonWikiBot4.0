@@ -47,3 +47,10 @@ def test_fist_of_rage_is_raised_by_three_talents(extracted: Callable[[str], Vers
     rows = {row["id"]: row for row in talent_rows(Source.for_version(extracted("1.22")))}
     assert rows[10]["capRaisedBy"] == ["STR Summore", "Overblown Testosterone", "Eternal Str"]
     assert sum("capRaisedBy" in row for row in rows.values()) == 12
+
+
+def test_a_talent_lists_the_stats_its_bonuses_add_to(extracted: Callable[[str], Version]) -> None:
+    rows = {row["name"]: row for row in talent_rows(Source.for_version(extracted("1.22")))}
+    assert rows["Brute Efficiency"]["feeds"] == [{"stat": "Cooking Efficiency", "bonus": 1},
+                                                  {"stat": "Fishing Efficiency", "bonus": 1},
+                                                  {"stat": "Mining Efficiency", "bonus": 1}]

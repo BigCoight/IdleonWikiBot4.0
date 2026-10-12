@@ -748,3 +748,13 @@ Each is built on the live page when the upload is prepared.
   text the screen shows that companion's owner: "unlocking Ballthezar who
   increases Gold Ball gain by 50%!"); `Module:CoralReef` draws it under the
   text; `Data:Coral Reef Notes` loses the kid's after-note.
+- Talents' stats (from `StatBonusRepo`, the formulas W40 traced): every
+  talent row of `Module:Talent/data.json` that a stat's formula reads gains
+  `feeds` (each stat once per bonus; 220 talents); `Module:Talent` draws
+  "Adds to:" on the card. `Data:Talent notes` loses the skill lists of Active
+  Afk'Er, Brute Efficiency, Elusive Efficiency, Focused Soul, Idle Skilling,
+  Inner Peace, Smart Efficiency, Tempestuous Emotions, Right Hand of Action,
+  Left Hand of Learning and Happy Dude's second note (11); where a note and
+  the formulas differ the data follows the formulas (Active Afk'Er feeds
+  Choppin AFK only; Tempestuous Emotions also feeds Construction EXP).
+  Idle Skilling's pointer to the crossover event stays (the wiki's).

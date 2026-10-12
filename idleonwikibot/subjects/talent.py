@@ -11,6 +11,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.talent.talent_book import TalentBook, TalentBooks
 from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.talent.talent_book_repo import TalentBookRepo
 from idleonwikibot.repos.talent.talent_cap_booster_facts import TalentCapBoosterFacts
@@ -96,6 +97,24 @@ def _item_names(source: Source) -> Callable[[str], str]:
     return name
 
 
+#: The repository a talent's stat grants name (`StatBonusRepo`).
+TALENTS = "TalentRepo"
+
+
+def _feeds(source: Source) -> dict[int, list[dict[str, Any]]]:
+    """The stats each talent's bonuses add to, by the formulas that read them (`StatBonusRepo`): each
+    named stat once per bonus (1 or 2), in name order."""
+    found: dict[int, set[tuple[str, int]]] = {}
+    for stat in source.repo(StatBonusRepo).as_list:
+        if not stat.name:
+            continue
+        for grant in stat.grants:
+            if grant.repository == TALENTS and grant.key.isdigit():
+                found.setdefault(int(grant.key), set()).add((stat.name, (grant.slot or 0) + 1))
+    return {talent: [{"stat": name, "bonus": bonus} for name, bonus in sorted(pairs)]
+            for talent, pairs in found.items()}
+
+
 def _raised_by(source: Source) -> dict[int, list[str]]:
     """Each talent whose highest level other talents raise: their names, each once (`TalentCapBoosterFacts`)."""
     names = {one.id: str(one.name) for _key, one in source.repo(TalentRepo).items()}
@@ -122,6 +141,7 @@ def talent_rows(source: Source) -> list[dict[str, Any]]:
     shelf = source.repo(TalentBookRepo)
     files = pictures()
     raised = _raised_by(source)
+    feeds = _feeds(source)
     item_name = _item_names(source)
     for _key, one in source.repo(TalentRepo).items():
         first = scaling(one.detail.first)
@@ -147,6 +167,7 @@ def talent_rows(source: Source) -> list[dict[str, Any]]:
                 "picture": files.get(str(one.name), f"{one.name}.png"),
                 **_books(shelf.get(str(one.id)), item_name),
                 **({"capRaisedBy": raised[one.id]} if one.id in raised else {}),
+                **({"feeds": feeds[one.id]} if one.id in feeds else {}),
             }
         )
     rows.sort(key=lambda row: row["id"])
