@@ -24,7 +24,7 @@ LOOP = ('for(e=0;420>e;){var t=e++;-1==a.engine.getGameAttribute("AchieveReg")[t
 
 def read(body: str) -> dict[str, object]:
     source = f"function f(){{{body}}}".encode()
-    return read_achievement_tasks(parse(source).root_node, source)
+    return dict(read_achievement_tasks(parse(source).root_node, source))
 
 
 def test_the_count_its_block_its_loop_and_its_filler() -> None:
