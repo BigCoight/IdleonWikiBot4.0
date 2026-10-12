@@ -34,6 +34,7 @@ files = [
     "Angelite.png",
     "Animal Farm Lab Bonus.png",
     "Animalistic Ferocity.png",
+    "Another Page.png",
     "Antifun Spirit.png",
     "Anvil Statue.png",
     "Apocalypse Chow.png",
@@ -101,6 +102,7 @@ files = [
     "Boat Discount.png",
     "Boat Statue.png",
     "Bobbin' Bobbers.png",
+    "Book of the Wise.png",
     "Boomy Mine Idle.gif",
     "Bored Bean Idle.gif",
     "Bored To Death.png",
@@ -489,6 +491,7 @@ files = [
     "Fashion Sense.png",
     "Fauxory Tusk.png",
     "Feasty Statue.png",
+    "Feather Flight.png",
     "Featherweight.png",
     "Fibers of Absence.png",
     "Filthy Damage.png",
@@ -692,6 +695,7 @@ files = [
     "Jawbreaker.png",
     "Jellofish Idle.gif",
     "Jman Was Better.png",
+    "Just Exp.png",
     "Just Passing By Achievement.png",
     "Justice Monument Icon.png",
     "Kachow Statue.png",
@@ -871,6 +875,7 @@ files = [
     "Oceanman Statue.png",
     "Octogonal Gem.png",
     "Octoplop.png",
+    "Odd Litearture Alchemy Sigil.png",
     "Ol Reliable Statue.png",
     "Omega Bubble.png",
     "One Step Ahead.png",
@@ -1243,6 +1248,7 @@ files = [
     "Stone of the Bulwark.png",
     "Stonks!.png",
     "Stop Right There.png",
+    "Storage Chest.png",
     "Storage Vault.png",
     "Strafe.png",
     "Strange Symbols.png",
@@ -1552,7 +1558,6 @@ files = [
 [aliases]
 "Agi Again.png" = "AGI Again.png"
 "Big Frog Big Sad Achievement.png" = "Big Frog Sad Achievement.png"
-"Book of the Wise.png" = "Book Of The Wise.png"
 "Coral Statue.png" = "Reef Coral Statue.png"
 "Divorce Cake.png" = "Wedding Cake 2.png"
 "Ehexpee Statue.png" = "EhExPee Statue.png"
@@ -1565,10 +1570,8 @@ files = [
 "Gaming Imports King Rat of Olde (Upgrade 3).png" = "Gaming Imports King Rat of Olde.png"
 "I LOVE These Mobs Achievement.png" = "Comatosed Gamer Achievement.png"
 "I Like This Mob Achievement.png" = "Smirky Souls Achievement.png"
-"Just Exp.png" = "Just EXP.png"
 "Minceraft Gem.png" = "Minecraft Gem.png"
 "No Krakens? ): Achievement.png" = "No Krakens? Achievement.png"
-"Odd Litearture Alchemy Sigil.png" = "Odd Literature Alchemy Sigil.png"
 "Quest Kapow!.png" = "Quest KAPOW!.png"
 "Silicon - Minehead Currency Printer.png" = "Silicon - Minehead Money Printer.png"
 "Str Summore.png" = "STR Summore.png"

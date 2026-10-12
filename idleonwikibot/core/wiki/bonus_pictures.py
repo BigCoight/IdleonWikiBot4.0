@@ -43,15 +43,21 @@ HEADER = """\
 
 
 def wiki_files(wiki: Wiki) -> set[str]:
-    """Every file name the wiki holds, without ``File:``, read page by page."""
+    """Every file name the wiki holds, without ``File:``, read page by page:
+    its files, and its file redirects, which a file link draws as their target."""
     names: set[str] = set()
-    params = {"action": "query", "list": "allimages", "ailimit": "500"}
-    while True:
-        got = wiki._call(params)
-        names.update(str(one["name"]).replace("_", " ") for one in got["query"]["allimages"])
-        if "continue" not in got:
-            return names
-        params = {**params, **got["continue"]}
+    for params in ({"action": "query", "list": "allimages", "ailimit": "500"},
+                   {"action": "query", "list": "allpages", "apnamespace": "6", "apfilterredir": "redirects",
+                    "aplimit": "500"}):
+        listed = str(params["list"])
+        while True:
+            got = wiki._call(params)
+            for one in got["query"][listed]:
+                names.add(str(one["name"] if listed == "allimages" else one["title"].partition(":")[2]).replace("_", " "))
+            if "continue" not in got:
+                break
+            params = {**params, **got["continue"]}
+    return names
 
 
 def loose(name: str) -> str:
