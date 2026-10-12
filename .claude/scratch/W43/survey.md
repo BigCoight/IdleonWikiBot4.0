@@ -711,3 +711,10 @@ Each is built on the live page when the upload is prepared.
   `Data:Sneaking Notes` loses those 9 notes and Sovereign Artifacts' (the
   artifacts table holds each form's amount). Sailing's islands read The
   Edge's raised count from the same fact in place of a constant.
+- Left on `Data:Sneaking Notes` (7): Revenge of the Pickle (the miniboss HP
+  rule, x1.1 per BoneJoePickle in the inventory, is read in the monster's
+  init for every `NinjaInfo[30]` miniboss with no emporium test: it belongs
+  with the minibosses' data, not this row), Level Exemption and the two Gold
+  Food Beanstalk upgrades (rules of the stamp and golden food formulas), New
+  Critter (`OptionsListAccount[47] = 11`, not yet tied to the critters), New
+  Bribes, and Crop Depot Scientist (the NPC's place: the wiki's).
