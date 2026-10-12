@@ -176,7 +176,7 @@ layout.bogLog = {
         { kind = 'number', head = 'Guess #', id = 'guess', field = 'guess', format = '%d' },
         { kind = 'amount', head = 'Time', id = 'time', field = 'hours', after = { field = 'hours_unit' } },
         { kind = 'chance', head = 'Chance', id = 'chance', field = 'safe' },
-        { kind = 'amount', head = 'Bits Multi With Pro Log Flipper', id = 'multi', field = 'multi', after = 'x' },
+        { kind = 'amount', head = 'Bits Multi{{Tooltip|with Pro Log Flipper from Zuperbits|*}}', id = 'multi', field = 'multi', after = 'x' },
     },
 }
 
