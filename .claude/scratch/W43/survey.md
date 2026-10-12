@@ -591,7 +591,9 @@ code line in its batch, in the declaration's `at=` anchor.
    line, 2 removed. Talents (decision 5, facts `talent_max_routes` and
    `library_book_max`): 14 talents take their route and most level from the
    game (5 merit shop, Dream Cloud #5, Upgrade Vault, 7 VIP shelf at 230 +x);
-   28 note arguments removed, 1 cut. The master class tasks are four rule
+   28 note arguments removed, 1 cut. Quest level gates (the `LevelReq` line
+   leading to a quest): 27 quests on 1.22, published in their requirements;
+   9 quest notes removed, 1 cut. The master class tasks are four rule
    traces and move to batch 4. The Tesseract's All Trades III `max=5` is its
    cost type misread (its max is 999999, none). The Flurbo shop's own unlock lines (new fact
    `flurbo_shop_locks`): 4 talent notes removed, the composed "Buy ..." and
