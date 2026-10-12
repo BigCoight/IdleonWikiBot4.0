@@ -588,7 +588,12 @@ code line in its batch, in the declaration's `at=` anchor.
    grade names are the wiki's own: the game names grades only inside artifact
    texts, and ties only Featured to a multiplier. Equinox upgrades' most
    levels (new fact `equinox_upgrade_max`): 13 notes lose their Total Levels
-   line, 2 removed. The Flurbo shop's own unlock lines (new fact
+   line, 2 removed. Talents (decision 5, facts `talent_max_routes` and
+   `library_book_max`): 14 talents take their route and most level from the
+   game (5 merit shop, Dream Cloud #5, Upgrade Vault, 7 VIP shelf at 230 +x);
+   28 note arguments removed, 1 cut. The master class tasks are four rule
+   traces and move to batch 4. The Tesseract's All Trades III `max=5` is its
+   cost type misread (its max is 999999, none). The Flurbo shop's own unlock lines (new fact
    `flurbo_shop_locks`): 4 talent notes removed, the composed "Buy ..." and
    "None" replaced. The Avast tier costs need a town shop repository
    (`ShopNames`, `ShopQTY`; the buy price is a rule of the shop code: 14,000

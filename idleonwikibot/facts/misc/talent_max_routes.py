@@ -49,7 +49,8 @@ def read_talent_max_routes(root: Node, source: bytes) -> Record:
             route's test is not where it should be.
     """
     routes: list[dict[str, int | str]] = []
-    for string in strings_equal_to(root, MAX):
+    # In the code's order, so a build's record does not depend on the query's.
+    for string in sorted(strings_equal_to(root, MAX), key=lambda node: node.start_byte):
         assignment = _assignment(string, source)
         if assignment is None:
             continue

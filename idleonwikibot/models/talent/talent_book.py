@@ -73,6 +73,10 @@ class TalentBook(Model):
     cost: Numeric | None = None
     #: Who gives a quest's reward: the NPC's name.
     giver: str = ""
+    #: What adds to ``high`` without a top of its own, as the game words it: a
+    #: bonus that grows with the player's progress (the Library's summoning win
+    #: bonus). ``high`` is the level without it.
+    more: str = ""
     #: The repository this was read out of, so a wrong book is traced to its route.
     origin: str = ""
 

@@ -255,10 +255,17 @@ local function duration(seconds)
 end
 
 -- The level a book gives, or its range; nil where the game does not say.
+-- What adds to a level without a top, as the game words it (`{` is the
+-- player's own amount): the Library's summoning win bonus.
+local function grows(more)
+    if more == nil or more == '' then return '' end
+    return ' ' .. (more:gsub('{', 'x'))
+end
+
 local function levels(book)
     if book.high == nil then return nil end
-    if book.low == nil or book.low == book.high then return amount(book.high) end
-    return amount(book.low) .. '&ndash;' .. amount(book.high)
+    if book.low == nil or book.low == book.high then return amount(book.high) .. grows(book.more) end
+    return amount(book.low) .. '&ndash;' .. amount(book.high) .. grows(book.more)
 end
 
 -- How many monsters a Source line names before it counts the rest.
@@ -381,7 +388,7 @@ local function cards(frame, talents, notes, caption)
                 description = T.text(t.description, fill),
                 -- The game ships one without words (`>`), which is not text.
                 enhancement = tostring(t.enhancement or ''):find('%a') and t.enhancement or '',
-                max = max and amount(max) or rendered(frame, note.Max),
+                max = max and (amount(max) .. grows(t.maxMore)) or rendered(frame, note.Max),
                 mana = t.manaCost and amount(t.manaCost) or '',
                 action = t.actionTime and (amount(t.actionTime) .. ' Seconds') or '',
                 cooldown = t.cooldown and duration(t.cooldown) or '',

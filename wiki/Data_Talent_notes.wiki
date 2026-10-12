@@ -16,14 +16,6 @@ row. See [[Template:TalentNote]] for the parameters.
 |note='''Tool swing speed, therefore only applies to skills that use tools'''
 }}
 {{TalentNote|Active Afk'Er|note='''Increases AFK Gains for Mage Specialized Skills: [[Choppin]] and [[Laboratory]]. Does not work on [[Divinity]]'''}}
-{{TalentNote|American Tipper
-|max=396
-|source=VIP [[Talent Book Library|Talent Library]] for 5 Library Books.
-}}
-{{TalentNote|Ancient Multitool
-|max=396
-|source=VIP [[Talent Book Library|Talent Library]] for 5 Library Books.
-}}
 {{TalentNote|Arcane Crystals|note=Leveling Up Arcane Crystal's Bonus Calculations are found [[#Leveling Up Arcane Crystal's Bonus|'''HERE''']].}}
 {{TalentNote|Attacks On Simmer
 |source=A drop from any [[Bestiary|mob]], [[Mining|ore]] or [[Choppin|tree]] in Blunder Hills, as well as [[Amarok|the Boss]].
@@ -52,16 +44,7 @@ row. See [[Template:TalentNote]] for the parameters.
 }}
 {{TalentNote|Chaotic Force|note='''Must have the talent leveled for it to cast. 45% chance for Fireball, 40% chance for Tornado, and 15% chance for Volcano.'''}}
 {{TalentNote|Coin Toss|note='''Manual-only skill. Click/tap to activate throwing mode, then click and drag to aim a visible flight path. Launches up to 3 coins per use.'''}}
-{{TalentNote|Coins For Charon
-|max=396
-|source=VIP [[Talent Book Library|Talent Library]] for 5 Library Books.
-}}
 {{TalentNote|Colloquial Containers|note='''Unlike most other "each level of this alchemy bubble raises this other talent's max level" cases, this particular talent does not apply across multiple presets and must be invested for all presets where a higher max level for 'Sleepin On The Job' is desired.'''}}
-{{TalentNote|Convert Better, Darnit!
-|note='''Level cap increased by buying them from the [[Tasks/Yum_Yum_Desert#Merit_Shop|Yum Yum Desert Merit Shop]] up to +50'''
-|max=50
-|source=Yum Yum Desert [[Tasks/Yum Yum Desert#Merit Shop|Merit Shop]]
-}}
 {{TalentNote|Copper Collector|note='''This is a log10 scaling bonus, which means you get efficiency for every Copper Ore in storage, not just when you hit a power of 10 breakpoint.'''}}
 {{TalentNote|Cranium Cooking|note='''Bonus time is credited upon each kill, and the total progress in seconds is stated above the character sprite once the skill effect ends. The progress score counter is reset upon changing maps.'''}}
 {{TalentNote|Crazy Concoctions|note='''A single activation of the skill lets you throw 3 potions. Hold down and drag behind your character to aim, release when the potion is the color you want to throw.'''
@@ -76,10 +59,6 @@ row. See [[Template:TalentNote]] for the parameters.
 {{TalentNote|Dimensional Wormhole|note='''Wormhole monsters have progressively larger size, HP, experience and drop rate for the primary loot table only as weaker mobs are killed, but do not trigger crystal/giant monster spawns and do not count toward death note/portal kills.''' <br>
 '''For every wormhole mob killed, one regular monster immediately respawns on the map. The respawn mechanic remains in effect even after the wormhole duration ends - regular monsters will continue to respawn at once until an equal number has been killed.'''}}
 {{TalentNote|Divine Intervention|note='''Has 100% uptime from level 1, with the skill cooldown ending before its effect wears off.'''}}
-{{TalentNote|Dreamer Damage
-|max=200
-|source=Complete Dream Cloud #5 from [[Equinox]]
-}}
 {{TalentNote|Dummy Thicc Stats
 |source=[[Island Expeditions]] Shimmer Island Shop
 }}
@@ -122,10 +101,6 @@ row. See [[Template:TalentNote]] for the parameters.
 {{TalentNote|Frothy Malk
 |source=Requires a point in the 7th [[Tasks/Blunder_Hills#Merit_Shop|Blunder Hills Merit Shop]] Merit. Drops from [[Baba Yaga]] or [[Dr Defecaus]]. Gives a random max lvl (up to 100)
 }}
-{{TalentNote|Goblet Of Hemoglobin
-|max=50
-|source=Blunder Hills [[Tasks/Blunder Hills#Merit Shop|Merit Shop]]
-}}
 {{TalentNote|Godly Creation|note='''The special bonus is up to 4 (12 with [[Stamps#Bribes|Godlier Creation Bribe]]) additional STR, AGI, WIS, or LUK.'''}}
 {{TalentNote|Happy Dude|note=*'''This talent is replaced with one for specialized skills only when you class promote to [[Warrior]], [[Archer]] or [[Mage]]. <br>Level cap boosted by {{TalentIcon|Bliss N Chips||y}} ([[Maestro#Bliss N Chips|Maestro]]).'''}}
 {{TalentNote|Happy Dude
@@ -158,10 +133,6 @@ row. See [[Template:TalentNote]] for the parameters.
 {{TalentNote|Monster Decimator|note='''Additional kills are both Active/AFK and count for opening portals, codex/Apocalypse Zow, and Death Note. Decimator kills do not give any additional exp, drops or money.'''}}
 {{TalentNote|One Step Ahead|note=Bonus Void Talent points for the Voidwalker talent tab.}}
 {{TalentNote|Orb Of Remembrance|note='''Always works while buff active, even if it visually doesn't appear on the map. Though score resets when you switch maps. That way, you can, for example, complete Colloseums without waiting for the Talent's cooldown to reset.'''}}
-{{TalentNote|Overaccurate Crit
-|max=396
-|source=VIP [[Talent Book Library|Talent Library]] for 5 Library Books.
-}}
 {{TalentNote|Overclocked Energy|note='''Level cap boosted by {{TalentIcon|Fuscia Flasks|Wizard|y}}<br>This is a log10 scaling bonus, which means you get increased damage for all of your MP, not just when you hit a power of 10 breakpoint.'''}}
 {{TalentNote|Piercing Arrow|note=Can be upgraded with buying {{Icons|Upgrade Vault Rapid Arrows|text='''Rapid Arrows Upgrade'''}} from [[Upgrade Vault]]}}
 {{TalentNote|Pirate Flag|note='''Lasts for 6 minutes. Plunderous mobs linger after the Pirate Flag buff expires and give the additional reward based on this skill's level.'''}}
@@ -185,10 +156,6 @@ row. See [[Template:TalentNote]] for the parameters.
 {{TalentNote|Pulsation
 |source=Requires a point in the 7th [[Tasks/Yum_Yum_Desert#Merit_Shop|Yum Yum Desert Merit Shop]] Merit. Drops from [[Biggie Hours]] or [[King Doot]]. Gives a random max lvl (up to 100)
 }}
-{{TalentNote|Quest KAPOW!
-|max=200
-|source=Obtained by buying [[Upgrade Vault#Quest KAPOW!|Quest KAPOW!]] Upgrade from [[Upgrade Vault]].
-}}
 {{TalentNote|Quickness Boots
 |note=*'''Level cap boosted by {{TalentIcon|AGI Again||y}} ([[Bowman#AGI Again|Bowman]]/[[Hunter#AGI Again|Hunter]]), <br> {{TalentIcon|Adaptation Revelation||y}} ([[Siege Breaker#Adaptation Revelation|Siege Breaker]]/[[Beast Master#Adaptation Revelation|Beast Master]]) and {{TalentIcon|Eternal Agi||y}} ([[Voidwalker#Eternal Agi|Voidwalker]]).<br/>
 |max=200
@@ -211,22 +178,6 @@ row. See [[Template:TalentNote]] for the parameters.
 {{TalentNote|Smeltin' Erryday|note='''Both Active and AFK kills count for [[Forging|Forge]] progress. Multikill also counts while AFK, but not active.'''}}
 {{TalentNote|Species Epoch|note='''Uses the levels of the Voidwalker and applies the bonus to all characters.}}
 {{TalentNote|Speedna|note=*'''Only works for each exact threshold of 15% passed. The displayed "Total Bonus" is bugged.'''}}
-{{TalentNote|Spice Spillage
-|max=100
-|source=[[Tasks/Hyperion Nebula#Merit_Shop|W4 Merit Shop]].
-}}
-{{TalentNote|Stat Overload
-|max=300
-|source=[[Tasks/Smolderin' Plateau#Merit_Shop|W5 Merit Shop]].
-}}
-{{TalentNote|Statue Metallurgy
-|max=396
-|source=VIP [[Talent Book Library|Talent Library]] for 5 Library Books.
-}}
-{{TalentNote|Telekinetic Storage
-|max=50
-|source=Frostbite Tundra [[Tasks/Frostbite_Tundra#Merit_Shop|Merit Shop]]
-}}
 {{TalentNote|Teleport|note='''This is an active, it must be equipped to your attack bar. Only works if you are already moving when Teleport activates.'''}}
 {{TalentNote|Tempestuous Emotions|note='''Boosts EXP for Warrior Specialized Skills: [[Mining]], [[Fishing]], [[Cooking]] and [[Gaming]]. Does not work on [[Construction]].'''}}
 {{TalentNote|Tenteyecle|note='''The cooldown reduction increases by 1 second every 200 levels. This has a hidden cap of 4 seconds, despite the in-game text. See [[Talent Book Library]] for different sources of increasing maximum talent book levels. At class level 500 or above, this can also be boosted to a Super Talent by [[Legend Talents]] to increase the level of this talent.'''}}
@@ -234,8 +185,7 @@ row. See [[Template:TalentNote]] for the parameters.
 |source=[[Alchemy|Liquid Shop]], costs 50 water droplets. Gives a random max lvl (up to 104(204 With Dream Cloud #9 at [[Equinox]])
 }}
 {{TalentNote|Tiptoe Quickness
-|max=396
-|source=VIP [[Talent Book Library|Talent Library]] for 5 Library Books. (Unlock the VIP Library via the Arena in [[Breeding]].)
+|source=Unlock the VIP Library via the Arena in [[Breeding]].
 }}
 {{TalentNote|Toilet Paper Postage
 |note='''Level cap increased by upgrading the [[Alchemy/Kazam_Cauldron#Stamp Tramp|Stamp Tramp Bubble]] (Kazam Cauldron).
@@ -243,10 +193,6 @@ row. See [[Template:TalentNote]] for the parameters.
 |source=Type "More like Poopy Pete" while standing next to [[TP Pete]]
 }}
 {{TalentNote|Tornado|note='''Applies 6 tics of damage per second to all enemies it touches. Gain 1 second of duration every 20 points.'''}}
-{{TalentNote|Ubercharged Health
-|max=396
-|source=VIP [[Talent Book Library|Talent Library]] for 5 Library Books.
-}}
 {{TalentNote|Unending Loot Search|note='''[[Elemental Sorcerer]]'s Family Bonus, [[Siege Breaker#Symbols Of Beyond ~g|Symbols Of Beyond]] Talent, [[Pets|Rift Slug Pet]] and [[Equinox|Equinox Symbols]] additional levels don't count as Invested Points. But Passive Bonus still count and will be calculated with them. <br>With this talent invested, when there is 1 empty chest space left in the loot pile, returning boats will deposit their loot and embark on a new voyage right away. Existing chests will have a chance to be upgraded to a higher rarity. If they fail, the loot value of the chest is effectively lost but captains will still gain exp. This skill is more useful for players who cannot frequently check their loot pile.'''}}
 {{TalentNote|Uwu Rawrrr|note='''Lasts for 30 seconds'''}}
 {{TalentNote|Void Trial Rerun|note=<table class='wikitable mw-collapsible mw-collapsed'>
