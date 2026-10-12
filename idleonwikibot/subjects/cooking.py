@@ -129,9 +129,14 @@ class Cooking(Subject):
         return out
 
     def ribbon_values(self) -> dict[str, Any]:
-        """The game's text for each of the three bonuses: emperor, equinox, jelly."""
-        texts = self.source.repo(CookingRibbonRepo).bonus_texts or {}
-        return {name: texts.get(name) for name in ("emperor", "equinox", "jelly")}
+        """The game's text for each of the three bonuses: emperor, equinox, jelly;
+        and what the marks in two of them stand for: ``emperorMulti`` the Emperor
+        text's ``}``, ``jellyAmount`` the Jelly text's ``{``."""
+        ribbons = self.source.repo(CookingRibbonRepo)
+        texts = ribbons.bonus_texts or {}
+        numbers = ribbons.bonus_values or {}
+        return {**{name: texts.get(name) for name in ("emperor", "equinox", "jelly")},
+                "emperorMulti": numbers.get("emperor"), "jellyAmount": numbers.get("jelly")}
 
     def ribbon_rows(self) -> list[dict[str, Any]]:
         out, before = [], None

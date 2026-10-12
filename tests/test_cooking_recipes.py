@@ -81,3 +81,9 @@ def test_ribbons_reach_rank_25_with_each_bonus(v122: Version) -> None:
         pytest.approx((5.0, 5.25, 5.02, 5.27, 5.32))
     assert ribbons[4].with_emperor == pytest.approx(1.33)
     assert ribbons[10].rank_ones == 512
+
+
+def test_ribbon_bonus_texts_carry_what_their_marks_stand_for(v122: Version) -> None:
+    repo = CookingRibbonRepo.load(v122)
+    assert "}x" in repo.bonus_texts["emperor"] and "+{%" in repo.bonus_texts["jelly"]
+    assert repo.bonus_values == pytest.approx({"emperor": 1.2, "jelly": 5.0})

@@ -1,6 +1,7 @@
 local p = {}
 
 local Lookup = require('Module:ItemLookup')
+local Sources = require('Module:ItemSources')
 
 -- An item's tooltip, as {{ItemDetails}} draws it: the values
 -- [[Template:ItemDetails/tooltipbox]] shows, read in one query.
@@ -13,7 +14,7 @@ local JOIN = 'ItemData.InternalName=CardData.Item,' ..
     'StampData.MaterialItem=Material.InternalName'
 
 local FIELDS = table.concat({
-    'ItemData.Name=Name', 'ItemData.ItemClass=Class',
+    'ItemData.Name=Name', 'ItemData.InternalName=Internal', 'ItemData.ItemClass=Class',
     'ItemData.LevelReqToEquip=Level', 'ItemData.WeaponPower=WeaponPower',
     'ItemData.SkillPower=SkillPower', 'ItemData.Speed=UseSpeed',
     'ItemData.Strength=STR', 'ItemData.Agility=AGI', 'ItemData.Wisdom=WIS',
@@ -62,6 +63,47 @@ local function unmarked(text)
     return (mw.ustring.gsub(text, '[{}@]', ''))
 end
 
+-- How many sources a tooltip names before it counts the rest.
+local SOURCES_MOST = 3
+
+-- A card is drawn at seven star tiers, the bonus times 1 to 7.
+local CARD_TIERS = 7
+
+-- A number as `{{Numdisplay}}` shows it, without its own hover: a tooltip
+-- cannot hold another.
+local function shown(frame, number)
+    local said = frame:expandTemplate { title = 'Numdisplay', args = { number } }
+    return (mw.ustring.gsub(said, '<[^>]+>', ''))
+end
+
+--- The materials one craft takes, as the anvil lists them: the recipe's own,
+-- not the materials those are made of. '' for an item no recipe makes.
+local function recipe(frame, internal)
+    local rows = mw.ext.cargo.query('ItemRecipeSteps,ItemData',
+        'ItemData.Name=Name,ItemRecipeSteps.Quantity=Quantity', {
+            join = 'ItemRecipeSteps.Item=ItemData.InternalName',
+            where = 'ItemRecipeSteps.Recipe="' .. internal .. '" AND ItemRecipeSteps.Indent=0',
+            orderBy = 'ItemRecipeSteps.Ordering', limit = '20' })
+    local out = {}
+    for _, one in ipairs(rows) do
+        out[#out + 1] = shown(frame, one.Quantity) .. ' ' .. one.Name
+    end
+    return table.concat(out, ', ')
+end
+
+--- A card's bonus with its mark filled by every star tier: `+{ Base HP` at
+-- a bonus of 12 is `+12/24/36/48/60/72/84 Base HP`.
+local function tiers(effect, bonus)
+    local rate = tonumber(bonus)
+    if rate == nil then return unmarked(effect) end
+    local each = {}
+    for tier = 1, CARD_TIERS do
+        each[#each + 1] = string.format('%g', rate * tier)
+    end
+    local said = mw.ustring.gsub(effect, '{', function() return table.concat(each, '/') end)
+    return unmarked(said)
+end
+
 local function given(value)
     return value ~= nil and not NOTHING[mw.text.trim(value)]
 end
@@ -87,12 +129,18 @@ function p.tooltip(frame)
 
     if given(row.CardEffect) then
         args.Type = (row.CardSet or '') .. ' Card'
-        args.Bonus = safe(unmarked(row.CardEffect))
-        if given(row.CardBonus) then args.BonusRate = row.CardBonus end
+        args.Bonus = safe(tiers(row.CardEffect, row.CardBonus))
         if given(row.TierReq) then args.TierReq = row.TierReq end
     elseif given(row.StampEffect) then
         args.Bonus = safe(unmarked(row.StampEffect))
         if given(row.StampMat) then args.StampMat = safe(row.StampMat) end
+    end
+
+    if given(row.Internal) then
+        local made = recipe(frame, row.Internal)
+        if made ~= '' then args.Recipe = safe(made) end
+        local from = Sources.brief(row.Internal, row.Name, SOURCES_MOST)
+        if from ~= '' then args.Sources = safe(from) end
     end
 
     return frame:expandTemplate { title = 'ItemDetails/tooltipbox', args = args }

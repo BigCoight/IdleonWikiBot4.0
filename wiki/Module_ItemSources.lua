@@ -439,17 +439,13 @@ local function sources(dropped, rest, hand, name)
     return table.concat(out, '\n')
 end
 
---- The same sources, joined into the one line an infobox has room for.
+--- Each source once, as the infobox and the tooltip name them: in the order the
+-- item lists them, drops first, then the sources an editor wrote down.
 --
 -- Built from the same rows as the tables below the box, so the two cannot
--- disagree. Each source once, in the order the item lists them, drops first.
--- A name nothing can link is still drawn: the row is a summary and the rates
--- are in the table underneath.
---
--- @param internal the item's internal name
--- @param name the item's display name, for the written rows
--- @return wikitext, or '' where nothing gives the item out
-function p.summary(internal, name)
+-- disagree. A name nothing can link is still drawn: the rates are in the table
+-- underneath.
+local function named(internal, name)
     local rows = mw.ext.cargo.query('ItemSourceData',
         'Kind,Reference,SourceName,Page,Chance',
         { where = 'Item="' .. internal .. '"', orderBy = 'Ordering', limit = '500' })
@@ -482,6 +478,16 @@ function p.summary(internal, name)
     for _, said in ipairs(hand) do
         put(written_cell(said))
     end
+    return out
+end
+
+--- The same sources, joined into the one line an infobox has room for.
+--
+-- @param internal the item's internal name
+-- @param name the item's display name, for the written rows
+-- @return wikitext, or '' where nothing gives the item out
+function p.summary(internal, name)
+    local out = named(internal, name)
     -- Capped: an item can have 224 sources and the row is one line. The
     -- overflow links the tables on the same page, which hold all of them with
     -- their rates. Not capped to hide a single source.
@@ -491,6 +497,27 @@ function p.summary(internal, name)
         out[#out + 1] = '[[#' .. ANCHOR .. '|all ' .. all .. ' sources]]'
     end
     return table.concat(out, ', ')
+end
+
+--- The same sources as words, for an item's tooltip: the first `most` named,
+-- the rest counted.
+--
+-- A tooltip is an attribute, where a link cannot be drawn, so each name is the
+-- words its link shows. Not capped to hide a single source.
+--
+-- @param internal the item's internal name
+-- @param name the item's display name, for the written rows
+-- @param most how many sources are named before the rest are counted
+-- @return the line, or '' where nothing gives the item out
+function p.brief(internal, name, most)
+    local out = {}
+    for _, said in ipairs(named(internal, name)) do
+        said = mw.ustring.gsub(said, '%[%[[^%]|]*|([^%]]*)%]%]', '%1')
+        said = mw.ustring.gsub(said, '%[%[([^%]]*)%]%]', '%1')
+        out[#out + 1] = said
+    end
+    if #out <= most + 1 then return table.concat(out, ', ') end
+    return table.concat(out, ', ', 1, most) .. ' and ' .. (#out - most) .. ' other sources'
 end
 
 --- The Source line for many items at once, for a list table.

@@ -88,7 +88,24 @@ layout.recipes = {
 }
 
 -- A heading with the game's text for its bonus on hover, where the game has one.
-local bonus = T.values('Cooking', 'ribbons')
+local values = T.values('Cooking', 'ribbons')
+
+-- One mark in a bonus text filled with its number, as the game fills it; the
+-- text as given where the data carries no number.
+local function filled(text, mark, number)
+    if text == nil or number == nil then return text end
+    return (mw.ustring.gsub(text, mark, function() return number end))
+end
+
+-- The Emperor text's `}` is the set's multiplier, written with two decimals
+-- as the game's multiplier notation writes one; the Jelly text's `{` is the
+-- bonus's amount.
+local bonus = {
+    emperor = filled(values.emperor, '}',
+        values.emperorMulti and string.format('%.2f', values.emperorMulti)),
+    equinox = values.equinox,
+    jelly = filled(values.jelly, '{', values.jellyAmount and string.format('%g', values.jellyAmount)),
+}
 local function tip(label, text)
     return label .. (text and ('{{Tooltip|' .. text .. '|*}}') or '')
 end
