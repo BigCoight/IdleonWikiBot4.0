@@ -731,3 +731,11 @@ Each is built on the live page when the upload is prepared.
   card. `Data:Card Pack Notes` loses the 4 notes of packs 1-3. Left: pack 4's
   2 notes, whose test reads `OptionsListAccount[71]`, labelled "Dungeon XP"
   only as a proposal (the notes say Dungeon Credits, which is slot 72).
+- Bubble caps (new fact `bubble_caps`: a bubble's total capped where it is
+  read, `Math.min(N, ...)` or `Math.max(M, 1 - .../100)`): `Module:Alchemy/
+  data.json`'s bubble rows gain `cap` (10 bubbles: the four Bargains 95,
+  Royal Riches 50, Anvilnomics 90, Startue EXP 50, Undeveloped Costs 95
+  shared with its vial, Gifts Abound 35, Codfrey Rulz Ok 20) and
+  `capSharedWithVial`; `Module:Alchemy` draws "Counts up to N%". `Data:Alchemy
+  Notes` loses 4 of the 5 Kazam notes; Prowessessary's (a prowess rule with
+  the Post Office's exception) is left.
