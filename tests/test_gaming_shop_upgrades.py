@@ -104,3 +104,19 @@ def test_build_122_snail_and_crowns(extracted: Callable[[str], Version]) -> None
     grid = {one["plant"]: one for one in tables["crownGrid"]["rows"]}
     assert round(grid[0]["e0"], 6) == 0.0652
     assert "34.8%" in tables["crownRules"]["rows"][1]["text"]
+
+
+def test_build_122_calculator_lines_read_as_the_words_do(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.core.wiki import cost_formula
+    from idleonwikibot.core.wiki.source import Source
+    from idleonwikibot.subjects.gaming import Gaming
+
+    tables = Gaming(Source.for_version(extracted("1.22")), "1.22").payload()["_tables"]
+    rat = {one["number"]: one for one in tables["kingRat"]["rows"]}
+    assert cost_formula.at(rat[2]["bonus_formula"], 100) == 4 and rat[2]["bonus_unit"] == "x"
+    assert round(cost_formula.at(rat[3]["bonus_formula"], 77), 2) == 2.54
+    assert rat[1]["bonus_unit"] == "%"
+    odds = {one["stage"]: one for one in tables["crownOdds"]["rows"]}
+    assert set(odds) == set(range(1, 11))
+    estimate = cost_formula.at(odds[1]["with_formula"], 2, {"crownmulti": 100})
+    assert round(estimate, 4) == round(5 / 1.111 ** 2, 4)

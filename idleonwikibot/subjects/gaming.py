@@ -282,6 +282,19 @@ def upgrade_text(one: GamingShopUpgrade) -> str:
     return _said(text.replace("\0", value).replace("\1", multi))
 
 
+def at_level(one: GamingShopUpgrade) -> tuple[str | None, str | None]:
+    """The "At This Level" line's formula and unit, as the upgrade's words draw
+    its amount: ``}`` is one plus it in hundredths, a multiplier (``x``); ``x{``
+    a multiplier already; ``{%`` a percentage. No amount in the words, no line."""
+    if not re.search(r"[{}]", one.text):
+        return None, None
+    if "}" in one.text:
+        return check(f"1 + ({one.bonus_formula}) / 100"), "x"
+    if "x{" in one.text:
+        return check(one.bonus_formula), "x"
+    return check(one.bonus_formula), "%" if "{%" in one.text else None
+
+
 def _said(text: str) -> str:
     """The game's text as the Gaming tables write it: its glyph for Bits written
     out, its ``@`` a line break, and each per-level fill (``{...}``) in bold."""
@@ -432,8 +445,8 @@ class Gaming(Subject):
             out.append({"name": said(one.name), "flavour": _said(said(one.flavour)),
                         "effect": _said(said(one.effect).replace("|", "@")),
                         "bonus": upgrade_text(upgrade),
-                        # A bonus with no amount in its words ("No bonus. It's all skill.") has no formula.
-                        "bonus_formula": check(upgrade.bonus_formula) if re.search(r"[{}]", upgrade.text) else None,
+                        # A bonus with no amount in its words ("No bonus. It's all skill.") has no line.
+                        **dict(zip(("bonus_formula", "bonus_unit"), at_level(upgrade), strict=True)),
                         "unlock_cost": float(one.cost_mantissa) * 10 ** int(one.cost_exponent),
                         "cost_formula": check(upgrade.cost_formula)})
         return out
@@ -446,8 +459,8 @@ class Gaming(Subject):
 
     def _shop_rows(self, shop: str) -> list[dict[str, Any]]:
         return [{"name": one.name, "number": one.index + 1, "bonus": upgrade_text(one),
-                 "bonus_formula": check(one.bonus_formula), "cost_formula": check(one.cost_formula),
-                 "unit": SHOP_CURRENCY[shop]}
+                 **dict(zip(("bonus_formula", "bonus_unit"), at_level(one), strict=True)),
+                 "cost_formula": check(one.cost_formula), "unit": SHOP_CURRENCY[shop]}
                 for one in self.source.repo(GamingShopUpgradeRepo).as_list if one.shop == shop]
 
     def snail_rows(self) -> list[dict[str, Any]]:
@@ -471,10 +484,15 @@ class Gaming(Subject):
         if crown is None or picks is None:
             return []
         first, growth = value_at(crown.bonus_formula, 0), value_at(crown.bonus_formula, 1) / value_at(crown.bonus_formula, 0)
+        # The King Rat screen's estimate at every evolution: the chance with the
+        # page's multiplier, divided by its growth for every crown found (L).
+        base, rise, fade = (number(float(figure(one))) for one in (first, growth, picks.display_growth))
         rows = []
         for evolution in range(picks.column_rolls + 1):
-            rows.append({"evolution": evolution, "chance": value_at(crown.bonus_formula, evolution),
-                         "with_formula": check(f"100 * min(1, {number(float(figure(first)))} * pow({number(float(figure(growth)))}, {evolution}) * L / 100)")})
+            rows.append({"evolution": evolution, "stage": evolution + 1,
+                         "chance": value_at(crown.bonus_formula, evolution),
+                         "with_formula": check(f"100 * min(1, {base} * pow({rise}, {evolution}) * crownmulti / 100)"
+                                               f" / pow({fade}, L)")})
         return rows
 
     def crown_rule_rows(self) -> list[dict[str, Any]]:
@@ -482,15 +500,24 @@ class Gaming(Subject):
         picks = self.source.repo(GamingCrownFacts).by_key.get(CROWNS)
         if picks is None:
             return []
+        row, column = figure(picks.row_chance * 100), figure(picks.column_chance * 100)
+        miss_row, miss_column = figure(100 - picks.row_chance * 100), figure(100 - picks.column_chance * 100)
+        rows, columns = picks.row_rolls + 1, picks.column_rolls + 1
         return [
-            {"rule": 1, "text": "Collecting a Royale plant rolls the crown chance at the plant's evolution."},
-            {"rule": 2, "text": f"A found crown's plant is the number of rolls in a row, up to {picks.row_rolls}, "
-                                f"that each come up {figure(picks.row_chance * 100)}%; its evolution the same, up to "
-                                f"{picks.column_rolls}, at {figure(picks.column_chance * 100)}% each."},
-            {"rule": 3, "text": "The crown is kept only if the Log Book shows that plant at that evolution and it "
+            {"rule": 1, "text": "Collecting a Royale plant rolls the crown chance for the plant's evolution "
+                                "(Crown Chance By Evolution, below)."},
+            {"rule": 2, "text": f"If it hits, the game picks the crown's plant: it rolls up to {picks.row_rolls} times, "
+                                f"stopping at the first miss, each roll hitting {row}% of the time. The plant is one "
+                                f"more than the hits: plant n is picked with chance {row}%<sup>n − 1</sup> × "
+                                f"{miss_row}%, and plant {rows} with {row}%<sup>{picks.row_rolls}</sup>."},
+            {"rule": 3, "text": f"It picks the crown's evolution the same way, each roll hitting {column}%: "
+                                f"evolution n with chance {column}%<sup>n − 1</sup> × {miss_column}%, and evolution "
+                                f"{columns} with {column}%<sup>{picks.column_rolls}</sup> (Where A Found Crown Lands)."},
+            {"rule": 4, "text": "The crown is kept only if the Log Book shows that plant at that evolution and it "
                                 "is not reclaimed yet; otherwise it is lost, and nothing is rolled again."},
-            {"rule": 4, "text": f"The King Rat screen's \"1 in N\" is the evolution 0 chance, multiplied by "
-                                f"{figure(picks.display_growth)} for every crown reclaimed."},
+            {"rule": 5, "text": f"The King Rat screen shows the chance as \"1 in N\": one over the evolution 1 chance, "
+                                f"times {figure(picks.display_growth)} for every crown reclaimed. The calculator "
+                                f"below gives the same estimate at every evolution."},
         ]
 
     def crown_grid_rows(self) -> list[dict[str, Any]]:
