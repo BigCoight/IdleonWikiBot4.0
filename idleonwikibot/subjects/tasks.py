@@ -26,6 +26,9 @@ from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.item.shop_task_purchase_facts import ShopTaskPurchaseFacts
 from idleonwikibot.repos.item.vendor_price_facts import ONLY, VendorPriceFacts
+from idleonwikibot.repos.misc.achievement_repo import AchievementRepo
+from idleonwikibot.repos.misc.achievement_task_facts import ONLY as COUNT
+from idleonwikibot.repos.misc.achievement_task_facts import AchievementTaskFacts
 from idleonwikibot.repos.misc.task_repo import TaskRepo
 from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
 from idleonwikibot.repos.misc.task_unlock_repo import TaskUnlockRepo
@@ -261,7 +264,25 @@ class Tasks(Subject):
             row["tier_cost"] = float(row["threshold"]) * price
             totals[key] = totals.get(key, 0.0) + row["tier_cost"]
             row["total_cost"] = totals[key]
+        # A world's achievement task: the achievements it can count.
+        counts = self._achievement_counts()
+        for row in rows:
+            if (row["world"], row["position"]) in counts:
+                row["achievements"] = counts[(row["world"], row["position"])]
         return rows
+
+    def _achievement_counts(self) -> dict[tuple[int, int], int]:
+        """Each achievement task's count of its world's achievements, as the game counts them (`AchievementTaskFacts`)."""
+        rule = self.source.repo(AchievementTaskFacts).by_key.get(COUNT)
+        if rule is None:
+            return {}
+        skipped = rule.skipped.replace("_", " ")
+        counts: dict[tuple[int, int], int] = {}
+        for one in self.source.repo(AchievementRepo).as_list:
+            if one.index < rule.counted and str(one.name).replace("_", " ") != skipped:
+                key = (one.index // rule.per_world, rule.task)
+                counts[key] = counts.get(key, 0) + 1
+        return counts
 
     def _buy_price(self, item: str) -> float | None:
         """What a shop asks for an item: its sell price times the shops' multiplier (`VendorPriceFacts`)."""

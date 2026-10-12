@@ -641,3 +641,10 @@ Each is built on the live page when the upload is prepared.
   `Module:Tasks` task layout draws them under the description; `Data:Tasks
   Notes` loses the 10 Avast notes; `Tasks/Yum Yum Desert` loses its
   `{{#vardefine:price|14000}}` line.
+- Achievement Hunter / Cowboy / Inuit and the later worlds' achievement
+  tasks (new fact `achievement_tasks`: task 7 of world `t // 70` counts the
+  completed achievements among the first 420, filler rows left out):
+  `Module:Tasks/data.json` (`achievements` on that task's tiers);
+  `Module:Tasks` task layout draws "There are N <world> achievements." under
+  the description; `Data:Tasks Notes` loses the 3 "There are currently N"
+  notes (Frostbite Tundra's said 49; the game counts 50).
