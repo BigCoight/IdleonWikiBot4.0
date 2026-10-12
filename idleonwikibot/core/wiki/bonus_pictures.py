@@ -6,7 +6,9 @@ is built without the wiki, so the files the wiki holds are recorded here, read
 from the wiki's own file list (``list=allimages``, read-only). Each candidate is
 the file a bonus's system names it by (``overrides/wiki/bonus_systems.toml``'s
 ``picture``); one the wiki lacks is left out and listed, for an upload with the
-maintainer's go.
+maintainer's go. A name the wiki lacks that differs from exactly one of its
+files only in case or punctuation (``Book of the Wise`` and ``Book Of The
+Wise``) is recorded as an alias of that file.
 
     python -m idleonwikibot.core.wiki.bonus_pictures --version 1.22
 """
@@ -14,6 +16,8 @@ maintainer's go.
 from __future__ import annotations
 
 import argparse
+import re
+from collections import defaultdict
 from pathlib import Path
 
 from idleonwikibot import paths
@@ -32,7 +36,8 @@ HEADER = """\
 # pictures are uploaded; an edit here is overwritten by the next run.
 #
 # Module:Bonuses/data.json names a picture only where it is listed here, so a
-# list never draws a broken file link.
+# list never draws a broken file link. `aliases` maps a name the wiki lacks to
+# the one file that differs from it only in case or punctuation.
 """
 
 
@@ -48,10 +53,36 @@ def wiki_files(wiki: Wiki) -> set[str]:
         params = {**params, **got["continue"]}
 
 
-def render(held: set[str]) -> str:
+def loose(name: str) -> str:
+    """A file name with case and everything but letters and digits dropped."""
+    return re.sub(r"[^a-z0-9]", "", name.lower())
+
+
+def aliases(wanted: set[str], files: set[str]) -> dict[str, str]:
+    """Each wanted name the wiki lacks, to the one file it matches loosely."""
+    by_loose: dict[str, list[str]] = defaultdict(list)
+    for name in files:
+        by_loose[loose(name)].append(name)
+    found = {}
+    for name in sorted(wanted - files):
+        matched = by_loose.get(loose(name), [])
+        if len(matched) == 1:
+            found[name] = matched[0]
+    return found
+
+
+def _quoted(text: str) -> str:
+    """A TOML basic string."""
+    return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def render(held: set[str], alias: dict[str, str] | None = None) -> str:
     lines = [HEADER, "files = ["]
-    lines += [f'    "{name}",' for name in sorted(held)]
+    lines += [f"    {_quoted(name)}," for name in sorted(held)]
     lines.append("]")
+    if alias:
+        lines += ["", "[aliases]"]
+        lines += [f"{_quoted(name)} = {_quoted(file)}" for name, file in sorted(alias.items())]
     return "\n".join(lines) + "\n"
 
 
@@ -63,9 +94,10 @@ def main(argv: list[str] | None = None) -> int:
     wanted = picture_candidates(Source.for_version(Version(args.version, args.sections_root)))
     files = wiki_files(Wiki(DEFAULT_API))
     held = wanted & files
-    path_of("bonus_pictures").write_text(render(held), encoding="utf-8")
-    print(f"{len(held)} of {len(wanted)} candidate pictures are on the wiki")
-    for name in sorted(wanted - files)[:40]:
+    alias = aliases(wanted, files)
+    path_of("bonus_pictures").write_text(render(held, alias), encoding="utf-8")
+    print(f"{len(held)} of {len(wanted)} candidate pictures are on the wiki, {len(alias)} more by case or punctuation")
+    for name in sorted(wanted - files - set(alias)):
         print("  missing:", name)
     return 0
 
