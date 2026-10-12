@@ -65,3 +65,21 @@ def test_build_122_gaming_stats_read_their_upgrades(extracted: Callable[[str], V
     assert evolution.name == "Gaming Evolution Chance"
     assert "Mutation (Upgrade)" in {one.name for one in evolution.grants}
     assert "Dreadnaught Captain" in {one.name for one in stats["Minehead.Glimbo_Cost"].grants}
+
+
+def test_build_122_imports_and_shops_are_tables_of_the_gaming_page(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.core.wiki.source import Source
+    from idleonwikibot.subjects.gaming import Gaming
+
+    tables = Gaming(Source.for_version(extracted("1.22")), "1.22").payload()["_tables"]
+    imports = {one["name"]: one for one in tables["imports"]["rows"]}
+    assert len(imports) == 9
+    assert imports["Kitsune Roxie"]["cost_formula"] == "15 * pow(10, 14) / 4 * pow(1.4, L)"
+    assert imports["Kitsune Roxie"]["unlock_cost"] == 15e14
+    assert imports["Little Sprinkler"]["picture_file"] == "Gaming Imports Little Splinker.png"
+    assert imports["POiNG Controller"].get("bonus_formula") is None
+    acorns = {one["name"]: one for one in tables["acornShop"]["rows"]}
+    assert acorns["Autumn Squirrel (Upgrade 2)"]["bonus"] == "+'''{(3 × level)^0.8}'''% faster"
+    assert tables["kingRat"]["constant"]["unit"] == " King Tokens"
+    multis = [one["multi"] for one in tables["bogLog"]["rows"]]
+    assert multis[:4] == [1, 1.2, 1.44, 1.728]

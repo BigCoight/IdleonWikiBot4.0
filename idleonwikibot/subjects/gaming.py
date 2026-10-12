@@ -31,6 +31,12 @@ Palette's instructions.
   game caps the effect. Costs are in bits. ``fertilizerServer`` names the
   server variable Sprout Value's price reads, its value and when it was read:
   the developer can change it without a patch.
+- **Imports, Acorn Shop, King Rat** (`GamingShopUpgradeRepo`, `GamingImportRepo`):
+  each import's texts, its bonus filled per level and as a formula of its level,
+  its unlock price and its next level's bit cost as a formula; the Autumn
+  Squirrel's and King Rat's three upgrades the same way, priced in acorns and
+  King Tokens. ``bogLog`` adds the Bog Log's bits multiplier at each round, which
+  the game counts once Pro Log Flipper is owned.
 """
 
 from __future__ import annotations
@@ -40,18 +46,20 @@ from typing import Any
 
 from idleonwikibot.core.wiki import cost_formula
 from idleonwikibot.core.wiki.cost_formula import check, number
-from idleonwikibot.core.wiki.curves import figure, per_level
+from idleonwikibot.core.wiki.curves import curve_text, figure, fitted_curve, per_level
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world5.gaming_palette import GamingPalette
 from idleonwikibot.models.world5.gaming_palette_rule import GamingPaletteRule
+from idleonwikibot.models.world5.gaming_shop_upgrade import GamingShopUpgrade
 from idleonwikibot.repos.server.server_var_repo import ServerVarRepo
 from idleonwikibot.repos.world5.bog_log_guess_repo import BogLogGuessRepo
 from idleonwikibot.repos.world5.gaming_fertilizer_repo import (
     SERVER_VAR,
     GamingFertilizerRepo,
 )
+from idleonwikibot.repos.world5.gaming_import_repo import GamingImportRepo
 from idleonwikibot.repos.world5.gaming_mutation_repo import GamingMutationRepo
 from idleonwikibot.repos.world5.gaming_palette_place_repo import GamingPalettePlaceRepo
 from idleonwikibot.repos.world5.gaming_palette_repo import GamingPaletteRepo
@@ -61,6 +69,7 @@ from idleonwikibot.repos.world5.gaming_palette_rule_facts import (
 )
 from idleonwikibot.repos.world5.gaming_palette_tip_repo import GamingPaletteTipRepo
 from idleonwikibot.repos.world5.gaming_seashell_rank_facts import GamingSeashellRankFacts
+from idleonwikibot.repos.world5.gaming_shop_upgrade_repo import GamingShopUpgradeRepo
 from idleonwikibot.repos.world5.gaming_snail_rank_facts import GamingSnailRankFacts
 from idleonwikibot.repos.world5.gaming_superbit_place_repo import GamingSuperbitPlaceRepo
 from idleonwikibot.repos.world5.gaming_superbit_repo import GamingSuperbitRepo
@@ -227,6 +236,41 @@ def shell_rank_formula(source: Source) -> str | None:
 #: with ``randomInt(0, 9)``.
 BOG_LOG_CARDS = 10
 
+#: The wiki's pictures of the imports, where the file is not `Gaming Imports
+#: <name>.png`: both listed by `list=allimages` under `Gaming_Imports_`.
+IMPORT_PICTURES = {
+    "Little Sprinkler": "Gaming Imports Little Splinker.png",
+    "POiNG Controller": "Gaming Imports Pong Controller.png",
+}
+
+#: What each shop's upgrades are bought with.
+SHOP_CURRENCY = {"acorn": " Acorns", "rat": " King Tokens"}
+
+
+def import_picture(name: str) -> str:
+    return IMPORT_PICTURES.get(name, f"Gaming Imports {name}.png")
+
+
+def readable(formula: str) -> str:
+    """A formula in the gadget's language as a reader follows it."""
+    text = re.sub(r"pow\(([^(),]+), ([^(),]+)\)",
+                  lambda found: (f"({found[1]})" if " " in found[1] else found[1]) + f"^{found[2]}", formula)
+    text = text.replace(" * ", " × ").replace(" / ", " ÷ ").replace("jsround(", "round(")
+    return re.sub(r"(?<![A-Za-z0-9_])L(?![A-Za-z0-9_])", "level", text)
+
+
+def upgrade_text(one: GamingShopUpgrade) -> str:
+    """The upgrade's words with its amount filled per level: ``{`` the amount,
+    ``}`` one plus it in hundredths; a formula where it lies on no curve."""
+    drawn = fitted_curve(one.bonus_curve)
+    if drawn is not None:
+        value, multi = curve_text(drawn), curve_text(drawn, "multi")
+    else:
+        value = "{" + readable(one.bonus_formula) + "}"
+        multi = "{1 + (" + readable(one.bonus_formula) + ") ÷ 100}"
+    text = one.text.replace("₣", " Bits").replace("{", "\0").replace("}", "\1")
+    return _said(text.replace("\0", value).replace("\1", multi))
+
 
 def _said(text: str) -> str:
     """The game's text as the Gaming tables write it: its glyph for Bits written
@@ -268,6 +312,13 @@ class Gaming(Subject):
     # the next level, what reaching it spent, from the bot's formulas.
     fertilizer = Table("fertilizer_rows", key="name", files={"picture_file": "Gaming Fertilizer {number}.png"})
     bogLog = Table("bog_rows", key="guess", notes=False)
+    # Each import: its texts, its bonus per level with a level box, its unlock
+    # price and what each level costs in Bits.
+    imports = Table("import_rows", key="name", files={"picture_file": lambda row: import_picture(row["name"])})
+    # The Autumn Squirrel's three acorn upgrades and King Rat's three, each with
+    # a level box, priced in acorns and King Tokens.
+    acornShop = Table("acorn_rows", key="name")
+    kingRat = Table("rat_rows", key="name")
     snails = Table("snail_rows", key="rank", notes=False)
     paletteTips = Table("tip_rows", key="number")
 
@@ -351,9 +402,40 @@ class Gaming(Subject):
         return out
 
     def bog_rows(self) -> list[dict[str, Any]]:
+        log = next((one for one in self.source.repo(GamingShopUpgradeRepo).as_list if one.shop == "log"), None)
+        formula = check(log.bonus_formula) if log is not None else None
         return [{"guess": one.guess, "hours": one.hours_won, "hours_unit": " Hour" if one.hours_won == 1 else " Hours",
-                 "safe": 1 - one.death_cards / BOG_LOG_CARDS}
+                 "safe": 1 - one.death_cards / BOG_LOG_CARDS,
+                 "multi": float(figure(cost_formula.at(formula, one.guess))) if formula else None}
                 for one in self.source.repo(BogLogGuessRepo).as_list]
+
+    def import_rows(self) -> list[dict[str, Any]]:
+        upgrades = {one.index: one for one in self.source.repo(GamingShopUpgradeRepo).as_list if one.shop == "import"}
+        out = []
+        for one in self.source.repo(GamingImportRepo).as_list:
+            upgrade = upgrades.get(int(one.index))
+            if upgrade is None:
+                continue
+            out.append({"name": said(one.name), "flavour": _said(said(one.flavour)),
+                        "effect": _said(said(one.effect).replace("|", "@")),
+                        "bonus": upgrade_text(upgrade),
+                        # A bonus with no amount in its words ("No bonus. It's all skill.") has no formula.
+                        "bonus_formula": check(upgrade.bonus_formula) if re.search(r"[{}]", upgrade.text) else None,
+                        "unlock_cost": float(one.cost_mantissa) * 10 ** int(one.cost_exponent),
+                        "cost_formula": check(upgrade.cost_formula)})
+        return out
+
+    def acorn_rows(self) -> list[dict[str, Any]]:
+        return self._shop_rows("acorn")
+
+    def rat_rows(self) -> list[dict[str, Any]]:
+        return self._shop_rows("rat")
+
+    def _shop_rows(self, shop: str) -> list[dict[str, Any]]:
+        return [{"name": one.name, "number": one.index + 1, "bonus": upgrade_text(one),
+                 "bonus_formula": check(one.bonus_formula), "cost_formula": check(one.cost_formula),
+                 "unit": SHOP_CURRENCY[shop]}
+                for one in self.source.repo(GamingShopUpgradeRepo).as_list if one.shop == shop]
 
     def snail_rows(self) -> list[dict[str, Any]]:
         return [{"rank": at, "title": f"{_title(str(one.name))} Snail"}
