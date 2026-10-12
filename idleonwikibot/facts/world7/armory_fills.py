@@ -44,7 +44,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.fills import Fills
 from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text, Words
 from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same, scopes_of
-from idleonwikibot.models.world7.armory_fills import ArmoryFills
+from idleonwikibot.models.world7.armory_fills import ArmoryFills, MarbleDrops
 
 #: The row a drawn shelf holds, as the chain tests it.
 ROW = "CustomLists.h.Research[43][round(this._GenINFO[196] + $_)]"
@@ -116,7 +116,7 @@ def _record(holes: dict[str, Any]) -> Record:
                 "peacetime_rate", "peacetime_divisor", "worker_base", "guard_base",
                 "militia_base", "militia_row", "support_base", "support_row",
                 "savage_base", "savage_row", "purify_base", "grade_bonus",
-                "parchment_row", "parchment_chance", "surplus_row", "recycle_cap", "marble_base",
+                "parchment_row", "parchment_chance", "surplus_row", "recycle_cap", "marble_base", "marble_growth",
             )
         },  # fmt: skip
     }
@@ -171,7 +171,7 @@ CONSTANTS = Pieces(
             f"? $parchment_chance * (1 + ({BONUS.format('$surplus_row')} + $$$) / 100) : $_ }}"
         ),
         Same('if ($_ == "ParchmentRecycle") { return min($recycle_cap, $_) }'),
-        Same("1 / ($marble_base + $_ * pow($_, 2))"),
+        Same("1 / ($marble_base + $marble_growth * pow($_, 2))"),
     ),
     holes={
         "all_recruited": Int(0, 999),
@@ -190,7 +190,7 @@ CONSTANTS = Pieces(
         "savage_base": CONSTANT, "savage_row": ROWS,
         "purify_base": CONSTANT, "grade_bonus": CONSTANT,
         "parchment_row": ROWS, "parchment_chance": Number(0, 1), "surplus_row": ROWS,
-        "recycle_cap": Number(0, 1), "marble_base": CONSTANT,
+        "recycle_cap": Number(0, 1), "marble_base": CONSTANT, "marble_growth": CONSTANT,
     },  # fmt: skip
 )
 
@@ -214,4 +214,26 @@ ARMORY_FILLS = Fact(
     read=read_armory_fills,
     gives=ArmoryFills,
     publish=OneRow("armory", category="Worlds/7"),
+)
+
+
+#: A kill rolls the Royal Marble of its map's world: ``MarbleDrop`` at
+#: ``floor(map / span)``, times ``max(1, early - marbles found)``, and drops
+#: the item named by the stem and that world.
+MARBLE_DROPS = Fact(
+    name="marble_drops",
+    at=WHOLE_FILE,
+    about="how a kill rolls a Royal Marble",
+    read=Pieces(
+        anchor=(Literal("MarbleDrop"),),
+        pieces=(
+            'random.randomFloat() < RoyalG("MarbleDrop", floor(CurrentMap / $map_span), 0)'
+            " * max(1, $early - RoyalG[3][5])",
+            "DropSomething($item_stem + floor(CurrentMap / $map_span), $$$)",
+        ),
+        holes={"map_span": Int(1, 1000), "early": Number(1, 10000), "item_stem": Text()},
+        record=lambda holes: {name: holes[name] for name in ("map_span", "early", "item_stem")},
+    ),
+    gives=MarbleDrops,
+    publish=OneRow("marbles", category="Worlds/7"),
 )

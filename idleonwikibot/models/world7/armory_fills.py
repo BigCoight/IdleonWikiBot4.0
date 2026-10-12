@@ -70,7 +70,9 @@ class ArmoryFills(Model):
     - ``parchment_chance``: the Parchment drop chance once the upgrade at
       ``parchment_row`` is bought, times ``1 + bonus/100`` of the one at
       ``surplus_row``.
-    - ``1 / marble_base``: the Marble drop chance on the screen, before bonuses.
+    - ``1 / marble_base``: the Marble drop chance on the screen, before bonuses;
+      a world's marble is ``1 / (marble_base + marble_growth * w^2)``, ``w`` the
+      world counted from 0.
     - ``recycle_cap``: Parchment Recycling's most, as a fraction.
     - A Peacetime Militia gives ``BarExpRate_Base(peacetime_rate)`` over
       ``peacetime_divisor``.
@@ -101,6 +103,23 @@ class ArmoryFills(Model):
     surplus_row: int
     recycle_cap: Numeric
     marble_base: Numeric
+    marble_growth: Numeric
 
     def render(self) -> str:
         return f"Armory fills for {len(self.rows)} rows and {len(self.ranges)} ranges"
+
+
+class MarbleDrops(Model):
+    """How a monster's kill rolls a Royal Marble (``facts.world7.armory_fills``).
+
+    The roll is the marble chance of the world the map is in, ``floor(map /
+    map_span)``, times ``max(1, early - marbles found)``: the first marbles are
+    likelier. The marble is the item ``item_stem`` and the world, from 0.
+    """
+
+    map_span: int
+    early: Numeric
+    item_stem: str
+
+    def render(self) -> str:
+        return f"{self.item_stem}<world>, worlds of {self.map_span} maps, early boost {self.early}"
