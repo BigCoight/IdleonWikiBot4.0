@@ -1686,5 +1686,17 @@
  {
   "file": "Module_Worlds_doc.wiki",
   "title": "Module:Worlds/doc"
+ },
+ {
+  "file": "Template_Section_Box.wiki",
+  "title": "Template:Section Box"
+ },
+ {
+  "file": "Template_Section_Box_End.wiki",
+  "title": "Template:Section Box/End"
+ },
+ {
+  "file": "Template_Section_Picker.wiki",
+  "title": "Template:Section Picker"
  }
 ]

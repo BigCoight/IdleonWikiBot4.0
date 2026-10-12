@@ -238,7 +238,7 @@ local STATS = {
     [6] = '[[Deathnote]] PTS',
     [7] = 'Highest Damage Dealt',
     [8] = '[[Slab]] Items',
-    [9] = '[[The Caverns/Bolaia|Studies]] done',
+    [9] = '[[The_Caverns#Bolaia,_Student_of_Cavern_Lore|Studies]] done',
     [10] = '[[Ancient Golem]] Kills',
 }
 
@@ -1017,8 +1017,8 @@ local function said(case, harbinger)
 end
 
 -- Every case the Justice monument can bring, by who brings it, in the game's
--- order: a case box, a picture of each NPC that opens their cases, and each
--- NPC's cases in a table of their own, collapsible.
+-- order: a case box, then GameTable's sections: a picture of each NPC that
+-- opens their cases, and each NPC's cases in a section of their own.
 function p.justiceCases(frame)
     local groups, order = {}, {}
     for _, case in ipairs(T.rows('Caverns', 'justiceCases')) do
@@ -1030,16 +1030,13 @@ function p.justiceCases(frame)
         table.insert(groups[key], case)
     end
     table.sort(order)
-    local picks, blocks, case_keys, npc_keys = {}, {}, {}, {}
+    local sections, case_keys, npc_keys = {}, {}, {}
     for _, npc in ipairs(order) do
         local cases = groups[npc]
         npc_keys[tostring(npc)] = true
         local name = given(note_for('justicenpc', npc), 'display') or cases[1].npc or ('NPC ' .. npc)
         local anchor = 'Justice_NPC_' .. npc
         local count = #cases .. (#cases == 1 and ' case' or ' cases')
-        picks[#picks + 1] = '<div class="cj-pick"><div class="cj-pick-icon">[[File:Justice npc' .. npc .. '.png|x48px|link=#'
-            .. anchor .. '|' .. name .. ']]</div><div class="cj-pick-text">[[#' .. anchor .. '|' .. name .. ']]<small>'
-            .. count .. '</small></div></div>'
         local harbinger = cases[1].npc == 'The Harbinger'
         -- Cases the NPC brings with the same words are one set: the game holds
         -- each as a case of its own, with its own outcome. A set is drawn
@@ -1079,14 +1076,9 @@ function p.justiceCases(frame)
         local columns = { { id = 'text', head = 'Case', role = 'long' },
             { id = 'approve', head = '[[File:justice_Act0.png|link=|130px|Approve]]' },
             { id = 'reject', head = '[[File:justice_Act1.png|link=|130px|Reject]]' } }
-        -- The whole head is the block's toggle (mw-collapsible-toggle), marked
-        -- open or closed by the styles.
-        blocks[#blocks + 1] = '<div class="cj-npc mw-collapsible" id="' .. anchor .. '">'
-            .. '<div class="cj-npc-head mw-collapsible-toggle">[[File:Justice npc' .. npc .. '.png|x32px|link=]] <span>'
-            .. name .. '</span><small>' .. count .. '</small></div><div class="mw-collapsible-content">\n'
-            .. T.draw(frame, { name = 'justiceCases', title = false, form = 'table', caption = false,
-                class = 'wikitable cj-cases', rows = rows, columns = columns })
-            .. '\n</div></div>'
+        sections[#sections + 1] = { id = anchor, name = name, image = 'Justice npc' .. npc .. '.png', count = count,
+            body = T.draw(frame, { name = 'justiceCases', title = false, form = 'table', caption = false,
+                class = 'wikitable cj-cases', rows = rows, columns = columns }) }
     end
     local out = { frame:extensionTag('templatestyles', '', { src = STYLES }),
         frame.args.caption and ("'''" .. frame.args.caption .. "'''") or nil }
@@ -1098,8 +1090,7 @@ function p.justiceCases(frame)
         .. T.pageInput({ name = CASE, label = 'Case #', min = 1 })
         .. '<div class="cj-calc-hint">Until a case is typed, the amounts are those of cases 1 to 5. '
         .. 'They grow every 5 cases, and The Harbinger\'s Court Coins also every 13.</div></div>'
-    out[#out + 1] = '<div class="cj-picker">' .. table.concat(picks) .. '</div>'
-    out[#out + 1] = table.concat(blocks, '\n')
+    out[#out + 1] = T.sections(frame, { groups = sections, stack = true })
     notes_problems(out, { justice = case_keys, justicenpc = npc_keys })
     return frame:preprocess(table.concat(out, '\n'))
 end

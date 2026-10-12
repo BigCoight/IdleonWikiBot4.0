@@ -1,0 +1,16 @@
+{{#invoke:GameTable|sectionBox}}<noinclude>
+Opens a collapsible section: its head (picture, name, count line, ▾/▸) is the toggle. Close it with {{tl|Section Box/End}}; everything between the two is the section's content, written as usual (a table keeps its own pipes). {{tl|Section Picker}} draws the cards linking to each section.
+<pre>
+{{Section Picker|Scripticus|Glumlee|image1=Scripticus.gif}}
+{{Section Box|name=Scripticus|image=Scripticus.gif|count=7 quests}}
+{{NPCDialogueTable|npc=Scripticus|expanded=1}}
+{{Section Box/End}}
+</pre>
+; name : the section's title, and its anchor (<code>[[#Scripticus]]</code>)
+; image : a picture in the head (32 px tall)
+; count : a short line after the name
+; collapsed : <code>yes</code> to start closed
+; id : an anchor other than the name's
+; heading : a heading level (2–6) to write a real heading above the section, for the page's contents
+Drawn by [[Module:GameTable]] (<code>sectionBox</code>), styled by [[Template:GameTable/styles.css]] (<code>gt-section</code>).
+</noinclude>

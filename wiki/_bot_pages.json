@@ -564,6 +564,24 @@
   "how": "created by the bot"
  },
  {
+  "title": "Template:Section Box",
+  "revid": 103936,
+  "summary": "A collapsible section with a picture, a name and a count line, its head the toggle",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Section Box/End",
+  "revid": 103938,
+  "summary": "Closes a Section Box",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Section Picker",
+  "revid": 103940,
+  "summary": "Cards linking to a page's sections",
+  "how": "created by the bot"
+ },
+ {
   "title": "Template:Skillingbonus/sandbox",
   "revid": 103811,
   "summary": "Draft: a skill page's Bonuses tabber drawn in one call",
