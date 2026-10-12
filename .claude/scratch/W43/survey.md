@@ -743,3 +743,8 @@ Each is built on the live page when the upload is prepared.
   last mega's `repeat_step` beside `repeat_first` (`MegaRewardFacts`: 6x then
   +0.5x per further Great Mega Reset; 3.5x then +0.25x); the modules draw the
   step. `Data:Orion Notes` and `Data:Poppy Notes` lose their one note each.
+- Coral Kid (new fact `coral_kid_swaps`): `Module:CoralReef/data.json`'s
+  kid row 0 gains `withCompanion` (King Doot) and `textWithCompanion` (the
+  text the screen shows that companion's owner: "unlocking Ballthezar who
+  increases Gold Ball gain by 50%!"); `Module:CoralReef` draws it under the
+  text; `Data:Coral Reef Notes` loses the kid's after-note.
