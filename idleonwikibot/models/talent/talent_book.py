@@ -88,6 +88,9 @@ class TalentBook(Model):
     per_purchase: Numeric | None = None
     island: str = ""
     phrase: str = ""
+    #: The item ``cost`` is paid in, where the shop takes more than one (the
+    #: Liquid Shop's liquids, ``Liquid1``); ``cost`` is then the first purchase's.
+    currency: str = ""
     #: The repository this was read out of, so a wrong book is traced to its route.
     origin: str = ""
 

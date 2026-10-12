@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import functools
+from collections.abc import Callable
 from typing import Any
 
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.talent.talent_book import TalentBook, TalentBooks
+from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.talent.talent_book_repo import TalentBookRepo
 from idleonwikibot.repos.talent.talent_cap_booster_facts import TalentCapBoosterFacts
@@ -39,7 +41,11 @@ def pictures() -> dict[str, str]:
     }
 
 
-def _book(one: TalentBook) -> dict[str, Any]:
+#: The internal name a liquid has, before its number.
+LIQUID = "Liquid"
+
+
+def _book(one: TalentBook, item_name: Callable[[str], str]) -> dict[str, Any]:
     """One book as the card's Source line reads it: what it is and what it gives.
 
     Fields with no value are left out, so a quest row carries no chance and a
@@ -60,20 +66,34 @@ def _book(one: TalentBook) -> dict[str, Any]:
         "perPurchase": one.per_purchase,
         "island": island_title(one.island) if one.island else None,
         "phrase": one.phrase.replace("_", " "),
+        # A liquid by its number, as the Alchemy data writes one (`Liquid1` is 1); another item by its name.
+        "liquid": int(one.currency[len(LIQUID):]) if one.currency.startswith(LIQUID) else None,
+        "currency": item_name(one.currency) if one.currency and not one.currency.startswith(LIQUID) else None,
     }
     return {key: value for key, value in row.items() if value not in (None, "")}
 
 
-def _books(found: TalentBooks | None) -> dict[str, Any]:
+def _books(found: TalentBooks | None, item_name: Callable[[str], str]) -> dict[str, Any]:
     """A talent's books and the highest level they give, or nothing for no book."""
     if found is None:
         return {}
-    out: dict[str, Any] = {"maxLevel": found.max_level, "books": [_book(one) for one in found.books]}
+    out: dict[str, Any] = {"maxLevel": found.max_level, "books": [_book(one, item_name) for one in found.books]}
     # What adds to the highest level without a top (the Library's win bonus), as the game words it.
     more = next((one.more for one in found.books if one.more and one.high == found.max_level), "")
     if more:
         out["maxMore"] = more
     return out
+
+
+def _item_names(source: Source) -> Callable[[str], str]:
+    """An item's name by its internal name (`ItemRepo`), the internal name where the item is unknown."""
+    items = source.repo(ItemRepo)
+
+    def name(internal: str) -> str:
+        found = items.get(internal)
+        return found.render().replace("_", " ") if found is not None else internal
+
+    return name
 
 
 def _raised_by(source: Source) -> dict[int, list[str]]:
@@ -102,6 +122,7 @@ def talent_rows(source: Source) -> list[dict[str, Any]]:
     shelf = source.repo(TalentBookRepo)
     files = pictures()
     raised = _raised_by(source)
+    item_name = _item_names(source)
     for _key, one in source.repo(TalentRepo).items():
         first = scaling(one.detail.first)
         second = scaling(one.detail.second)
@@ -124,7 +145,7 @@ def talent_rows(source: Source) -> list[dict[str, Any]]:
                 "manaCost": active.mana_cost if active else None,
                 "enhancement": _talent_said(one.enhancement),
                 "picture": files.get(str(one.name), f"{one.name}.png"),
-                **_books(shelf.get(str(one.id))),
+                **_books(shelf.get(str(one.id)), item_name),
                 **({"capRaisedBy": raised[one.id]} if one.id in raised else {}),
             }
         )

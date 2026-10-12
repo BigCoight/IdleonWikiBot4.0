@@ -683,3 +683,10 @@ Each is built on the live page when the upload is prepared.
   in the card's Source line; `Data:Talent notes` loses the Source of Frothy
   Malk, Just Exp, Cardiovascular!, Pulsation, Filthy Damage, Rando Event
   Looty, Dummy Thicc Stats and Toilet Paper Postage (8).
+- Tick Tock's Liquid Shop book (the shop's own row 4, Star Book): the book
+  carries its first price and its liquid (`cost` 50, `liquid` 1, the Alchemy
+  data's numbering); `Data:Talent notes` loses the price from Tick Tock's
+  Source and keeps the Dream Cloud sentence (the code's 101-204 roll reads
+  `WeeklyBoss.d_8`, not yet tied to a cloud). Roll Da Dice and Attacks On
+  Simmer lose their Source: the card lists the game's drops (every Blunder
+  Hills monster, ore and tree, and Amarok).

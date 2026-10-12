@@ -57,3 +57,9 @@ def test_the_books_carry_their_conditions(extracted: Callable[[str], Version]) -
     assert (coded[631]["monsters"], coded[631]["meritWorld"], coded[631]["meritRow"]) == (
         ["Baba Yaga", "Dr Defecaus"], 1, 7)
     assert (coded[653]["island"], coded[653]["chance"]) == ("Shimmer Island", 0.011)
+
+
+def test_the_liquid_shop_book_carries_its_first_price(extracted: Callable[[str], Version]) -> None:
+    rows = {row["id"]: row for row in talent_rows(Source.for_version(extracted("1.22")))}
+    book = next(book for book in rows[621]["books"] if book["kind"] == "Code")
+    assert (book["cost"], book["liquid"]) == (50.0, 1)

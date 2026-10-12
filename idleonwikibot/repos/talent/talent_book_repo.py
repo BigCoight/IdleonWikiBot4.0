@@ -79,6 +79,10 @@ from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRep
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.overrides import code_grant_names
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
+from idleonwikibot.repos.world2.alchemy_liquid_shop_cost_repo import (
+    AlchemyLiquidShopCostRepo,
+)
+from idleonwikibot.repos.world2.alchemy_rules_facts import AlchemyShopRewardFacts
 from idleonwikibot.repos.world2.island_expedition_facts import IslandExpeditionFacts
 from idleonwikibot.repos.world3.salt_lick_repo import SaltLickRepo
 from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
@@ -89,6 +93,8 @@ BOOK = "TalentBook1"
 
 #: The section the game's code grants are written to.
 GRANTS = "_grants"
+#: The Liquid Shop's purchase handler, which a grant names as its route.
+LIQUID_SHOP = "_customEvent_AlchShopPurchase"
 
 #: The `RANDOlist` entry the Flurbo Shop reads its books' talents from, by its
 #: name in `overrides/tables/randolist.toml`.
@@ -121,6 +127,8 @@ class TalentBookRepo(Repository[TalentBooks]):
     salts: SaltLickRepo | None
     wins: SummoningWinBonusRepo | None
     islands: IslandExpeditionFacts | None
+    liquid_rewards: AlchemyShopRewardFacts | None
+    liquid_costs: AlchemyLiquidShopCostRepo | None
 
     def build(self) -> None:
         names = {int(one.id): str(one.name) for one in self.talents.as_list}
@@ -338,8 +346,19 @@ class TalentBookRepo(Repository[TalentBooks]):
                     high=high,
                     origin="_grants",
                     **self._conditions(talent, book_slot(code)),
+                    **(self._liquid_price() if reference.endswith(LIQUID_SHOP) else {}),
                 )
             )
+
+    def _liquid_price(self) -> dict[str, Any]:
+        """The Liquid Shop row that gives a book: its first purchase's price and the liquid it is paid in."""
+        if self.liquid_rewards is None or self.liquid_costs is None:
+            return {}
+        row = next((one for one in self.liquid_rewards.as_list if one.item == BOOK), None)
+        price = self.liquid_costs.get(f"{row.index}:0") if row is not None else None
+        if price is None or not price.costs or not price.liquids:
+            return {}
+        return {"cost": price.costs[0], "currency": price.liquids[0]}
 
     def _conditions(self, talent: int, slot: int | None) -> dict[str, Any]:
         """What the code checks before it hands this book over (``talent_book_conditions``)."""
