@@ -6,7 +6,7 @@
 -- to change a table, with worked examples; Module:GameTable/doc lists every
 -- option.
 --
--- An article draws a table with {{#invoke:Gaming|<table>}}. The tables: superbits, palette, mutations, shellRanks, fertilizer, bogLog, snails, paletteTips, imports, acornShop, kingRat.
+-- An article draws a table with {{#invoke:Gaming|<table>}}. The tables: superbits, palette, mutations, shellRanks, fertilizer, bogLog, snails, paletteTips, imports, acornShop, kingRat, crownOdds, crownGrid, crownRules.
 
 local T = require('Module:GameTable')
 
@@ -184,8 +184,13 @@ layout.snails = {
     caption = 'Snail Titles',
     form = 'table',
     collapsible = true,
-    head = false,
-    columns = { { kind = 'plain', field = 'title' } },
+    columns = {
+        { kind = 'number', head = 'Level', id = 'level', field = 'level', format = '%d' },
+        { kind = 'plain', head = 'Title', id = 'title', field = 'title' },
+        { kind = 'amount', head = 'Bits Multi', id = 'multi', field = 'multi', after = 'x' },
+        { kind = 'chance', head = 'Level Up Chance', id = 'success', field = 'success', zero = '&mdash;' },
+        { kind = 'chance', head = 'Reset Chance If It Fails', id = 'reset', field = 'reset', zero = '&mdash;' },
+    },
 }
 
 layout.paletteTips = {
@@ -294,6 +299,56 @@ layout.kingRat = {
         },
         { kind = 'note', head = 'Notes', id = 'note' },
     },
+}
+
+layout.crownOdds = {
+    caption = 'Crown Chance By Evolution',
+    form = 'table',
+    columns = {
+        { kind = 'number', head = 'Royale Evolution', id = 'evolution', field = 'evolution', format = '%d' },
+        {
+            kind = 'chance',
+            head = 'Base Chance',
+            id = 'chance',
+            field = 'chance',
+            ['then'] = {
+                {
+                    kind = 'costs',
+                    formula = { field = 'with_formula' },
+                    lines = { { 'With Your Multiplier (%)', 'next' } },
+                    format = 'full',
+                    unit = '%',
+                },
+            },
+        },
+    },
+}
+
+layout.crownGrid = {
+    caption = 'Where A Found Crown Lands',
+    form = 'table',
+    collapsible = true,
+    columns = {
+        { kind = 'picture', head = 'Plant', id = 'plant', field = 'plant_file', role = 'image' },
+        { kind = 'chance', head = 'Evo 0', id = 'e0', field = 'e0', zero = '&mdash;' },
+        { kind = 'chance', head = 'Evo 1', id = 'e1', field = 'e1', zero = '&mdash;' },
+        { kind = 'chance', head = 'Evo 2', id = 'e2', field = 'e2', zero = '&mdash;' },
+        { kind = 'chance', head = 'Evo 3', id = 'e3', field = 'e3', zero = '&mdash;' },
+        { kind = 'chance', head = 'Evo 4', id = 'e4', field = 'e4', zero = '&mdash;' },
+        { kind = 'chance', head = 'Evo 5', id = 'e5', field = 'e5', zero = '&mdash;' },
+        { kind = 'chance', head = 'Evo 6', id = 'e6', field = 'e6', zero = '&mdash;' },
+        { kind = 'chance', head = 'Evo 7', id = 'e7', field = 'e7', zero = '&mdash;' },
+        { kind = 'chance', head = 'Evo 8', id = 'e8', field = 'e8', zero = '&mdash;' },
+        { kind = 'chance', head = 'Evo 9', id = 'e9', field = 'e9', zero = '&mdash;' },
+    },
+}
+
+layout.crownRules = {
+    caption = 'How A Crown Is Found',
+    form = 'table',
+    head = false,
+    style = 'width:100%',
+    columns = { { kind = 'plain', field = 'text' } },
 }
 
 return T.subject('Gaming', layout)

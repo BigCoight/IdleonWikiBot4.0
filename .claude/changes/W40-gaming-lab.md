@@ -26,6 +26,10 @@ renderer: false
   `Module:Bonuses/data.json` carries them per stat (`stacks`), and each
   levelled bonus's growth (`growth`: Linear, Stepped, Diminishing, Accelerating
   or Flat), mapped from the kind of its curve.
+- **Caverns monument rewards** carry `stacks`: "Additive" or "Multiplicative"
+  and the stat each feeds, read from that stat's formula. A factor kept in a
+  local and summed again with other terms joins that group. A term with no
+  nameable row keeps its stacking (`StatBonusTerm.stacks`).
 - **Item uses**: Glimbo's 22 trades are uses of the items they take
   (`UseKind.Glimbo`).
 - **Bonus lists**: companion bonuses are named Pets and drawn with the pet's
