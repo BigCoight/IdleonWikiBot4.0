@@ -51,10 +51,14 @@ totals and each source's "+N ×M" are drawn from the repositories holding each
 source's maximum (`minBookLv`, `maxBookLv`); the wording stays, each figure a
 module call. Chosen over drawing the totals only.
 
-**760. The Event Pet sections go on the five event pages.** RIP Tide (1.04)
-on Giftmas 2025; Glunko (1.09) on Pots o' Gold; Poppy (1.13) on the Birthday
-Ticket event; Bin Goosey (1.19) on Buried Treasure; Verminous (1.20c) on
-Singed Cards. From 1.09 the gamble screen opens above 2,999 Pet Crystals, so
+**760. The Event Pet sections go on the five event pages.** The pages are the
+editions' (`event_editions.toml`, by the event shop's server key at the
+gamble's first build): RIP Tide's wish (1.04) on `Events/Giftmas/2025`; Glunko
+(1.09) on `Events/Goldrush/2026`; Poppy (1.13) on `Events/Anniversary/2026`;
+Bin Goosey (1.19) on `Events/Summer Break/2026`; Verminous (1.20c) on
+`Events/Cropfall/2026`. Pots o' Gold, Birthday Ticket, Buried Treasure and
+Singed Cards are those editions' minigames. The wish's prize is the server's
+to choose; RIP Tide is named on `Data:Event Pets Notes`. From 1.09 the gamble screen opens above 2,999 Pet Crystals, so
 the least owned is 3,000; RIP Tide's needs only its 275 a try. Pity: 80 tries
 on RIP Tide's own counter; 60 from 1.09 on one counter that carries to the
 next event.
@@ -66,3 +70,21 @@ combat formula; the Pet Mart bundles are store ids `pet_a` to `pet_d`, their
 contents in a picture. Reported to the architect: Tournaments and Raids become
 a task once a server read is allowed; the combat formula is a developer
 question.
+
+## Rulings of the build (2026-10-12)
+
+**762. A gamble or friend bonus is dated from the committed history.** Two
+files join `generated/exported/history/`: `friend_bonuses.json` and
+`event_pets.json`, one record per capture (220), written as `fill` writes them.
+A capture before 1.00 holds neither code (its bundle has neither anchor) and
+records none. `archive capture` files each new build's record.
+
+**763. The server's friend-bonus list as last read stands for every build
+that reads it.** No older read is held, so a bonus the 2026-09-28 read leaves
+out (Coins) was last offered by the builds that listed it in their code, and
+one it holds (Extra Kills) from the first build that read the list.
+
+**764. The Skeleton Key's prizes are named by the event pages' currency table**
+(`event_editions.toml` `[[currency]]`), which quotes the game's word for each
+account slot; the gold balls' ten amounts are read from the code's
+`125 * 2^⌊9.65·r⁵⌋`.

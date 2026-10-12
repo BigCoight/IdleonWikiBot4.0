@@ -115,8 +115,8 @@ class FriendBonuses(Subject):
                 curves[-1] |= {"last": era.last}
                 continue
             curves.append({"curve": curve.model_dump(), "first": era.first, "last": era.last, "from": era.published,
-                           "formulas": {one.text.replace("{%", "").strip(): formula(curve, one.base)
-                                        for one in era.record.bonuses}})
+                           "formulas": [{"name": one.text.replace("{%", "").strip(), "formula": formula(curve, one.base)}
+                                        for one in era.record.bonuses]})
         companions = self.source.repo(CompanionRepo).as_list
         shares = [
             {"companion": self.source.enemy_name(str(companions[one.companion].id))

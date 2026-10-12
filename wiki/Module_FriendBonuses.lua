@@ -39,11 +39,8 @@ local function outputs()
     for at, curve in ipairs(values.curves or {}) do
         local label = at == 1 and '' or (' (' .. (day(curve.from) or curve.first) .. ' to ' ..
             (day((values.curves[at - 1] or {}).from) or curve.last) .. ')')
-        local names = {}
-        for name in pairs(curve.formulas) do names[#names + 1] = name end
-        table.sort(names)
-        for _, name in ipairs(names) do
-            out[#out + 1] = { name .. label, curve.formulas[name] }
+        for _, one in ipairs(curve.formulas) do
+            out[#out + 1] = { one.name .. label, one.formula }
         end
     end
     return out
