@@ -515,6 +515,7 @@ applied to every table of its kind.
 - **A data page that renames a bonus waits for the articles naming it**: `wiki-update`'s render check refuses the data while an article's `bonuses=` names the old name. Edit the article first (one error row shows until the data follows), then send the data.
 - **`#cargo_query` expands its `default=` before the query runs, and a page's first `#seo` wins**: a template that sets `#seo` never sits in a Cargo default.
 - **A page drawing many quest or item tables stays under the 2 MB include cap only without `ItemDisplay` hover cards** (one `NPCQuestTable` reaches 212 KB).
+- **A draft script never holds Lua in a Python triple-quoted string containing `'''`**: it turned `"'''" .. one.name .. "'''"` into literal code on the page. A render check scans for the module's own source text (`.. one.`, `local `), not only `class="error"`.
 - **A cell's text never starts with a space.** A card draws a long cell on a
   line of its own, and a line starting with a space is preformatted (`<pre>`,
   monospace in a box); a bare `+` after a table's `|` is a caption. Start such
