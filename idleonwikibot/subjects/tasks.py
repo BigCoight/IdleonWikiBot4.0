@@ -267,7 +267,8 @@ class Tasks(Subject):
         # A world's achievement task: the achievements it can count.
         counts = self._achievement_counts()
         for row in rows:
-            if (row["world"], row["position"]) in counts:
+            # Once a task: on its first tier.
+            if (row["world"], row["position"]) in counts and row["tier"] == 1:
                 row["achievements"] = counts[(row["world"], row["position"])]
         return rows
 
