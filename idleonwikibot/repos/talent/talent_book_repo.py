@@ -22,6 +22,13 @@ chosen from belongs to a route that names its rows -- the Flurbo Shop reads
 ``RANDOlist[44]`` by the row bought, and its rows say which talent each is --
 and the row's own name must agree with the list, or nothing is recorded.
 
+**Three routes set a talent's most levels without a book** (the
+``talent_max_routes`` fact), and are read here beside the books, each as the
+level it gives: a merit shop row (each purchase raises the talent by its
+amount, so its most is the amount times the row's most purchases), a dream
+cloud, and an Upgrade Vault upgrade whose bonus is the level (its most: the
+upgrade's amount per level times its most levels).
+
 **What is deliberately not here.** The Talent Book Library raises VIP talents
 to a cap the player's own upgrades set, which is a formula over a save rather
 than a book; and a merit shop row that raises a miniboss's chance to drop star
@@ -34,6 +41,7 @@ from __future__ import annotations
 from collections import defaultdict
 from typing import Any
 
+from idleonwikibot.facts.misc.talent_max_routes import TALENT_MAX_ROUTES
 from idleonwikibot.models.enums.component_kind import ComponentKind
 from idleonwikibot.models.enums.drop_kind import DropKind
 from idleonwikibot.models.enums.source_kind import SourceKind
@@ -58,6 +66,8 @@ from idleonwikibot.repos.item.item_source_repo import (
 )
 from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
+from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.overrides import code_grant_names
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
@@ -81,6 +91,7 @@ class TalentBookRepo(Repository[TalentBooks]):
 
     sections = ("TalentOrder",)
     category = "Talents"
+    facts_optional = True
 
     talents: TalentRepo
     enemies: MonsterDropRepo
@@ -92,6 +103,8 @@ class TalentBookRepo(Repository[TalentBooks]):
     #: None for a build older than these tables; see `Repository.optional_dependencies`.
     quests: NpcRepo | None
     flurbo: DungeonFlurboShopRepo | None
+    merits: TaskShopUpgradeRepo | None
+    vault: VaultUpgradeRepo | None
 
     def build(self) -> None:
         names = {int(one.id): str(one.name) for one in self.talents.as_list}
@@ -102,6 +115,7 @@ class TalentBookRepo(Repository[TalentBooks]):
         self._quests(found)
         self._flurbo(found, names)
         self._code(found)
+        self._raised(found)
         unknown = sorted(talent for talent in found if talent not in names)
         if unknown:
             self.version.problem(
@@ -308,6 +322,39 @@ class TalentBookRepo(Repository[TalentBooks]):
                     origin="_grants",
                 )
             )
+
+    def _raised(self, found: dict[int, list[TalentBook]]) -> None:
+        """The routes that set a talent's most levels without a book: a merit, a dream cloud, a vault upgrade."""
+        routes = self.fact(TALENT_MAX_ROUTES)
+        for route in [] if routes is None else routes.routes:
+            talent, kind = int(route["talent"]), str(route["kind"])
+            if kind == "merit" and self.merits is not None:
+                row = self.merits.get(f"{route['shop']}:{route['row']}")
+                if row is None:
+                    self.version.problem(f"TalentBookRepo: merit shop {route['shop']} has no row {route['row']}")
+                    continue
+                per = int(route["per"])
+                found[talent].append(TalentBook(
+                    kind=SourceKind.Code, reference=f"merit {route['shop']}:{route['row']}",
+                    name=f"World {int(route['shop']) + 1} Merit Shop", named_by=SourceNamedBy.World,
+                    low=per, high=per * int(float(row.max_level)), origin=TALENT_MAX_ROUTES.name))
+            elif kind == "dream":
+                level = int(route["level"])
+                found[talent].append(TalentBook(
+                    kind=SourceKind.Code, reference=f"dream {route['cloud']}", name=f"Dream Cloud #{route['cloud']}",
+                    named_by=SourceNamedBy.Row, low=level, high=level, origin=TALENT_MAX_ROUTES.name))
+            elif kind == "vault" and self.vault is not None:
+                upgrades = self.vault.as_list
+                at = int(route["upgrade"])
+                if at >= len(upgrades):
+                    self.version.problem(f"TalentBookRepo: the Upgrade Vault has no upgrade {at}")
+                    continue
+                upgrade = upgrades[at]
+                most = int(float(upgrade.value) * float(upgrade.max_level))
+                found[talent].append(TalentBook(
+                    kind=SourceKind.Code, reference=f"vault {at}", name=f"Upgrade Vault: {upgrade.name}",
+                    named_by=SourceNamedBy.Row, low=int(float(upgrade.value)), high=most,
+                    origin=TALENT_MAX_ROUTES.name))
 
     def _handler_names(self) -> dict[str, tuple[str, SourceNamedBy]]:
         """Every code handler a person or a map names, as `ItemSourceRepo` reads them."""
