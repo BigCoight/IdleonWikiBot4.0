@@ -104,6 +104,22 @@ local function units(frame, list)
             { id = 'level', head = 'Level' }, { id = 'unit', head = 'Unit' }, { id = 'world', head = 'World' } } })
 end
 
+-- Royal Marble's marbles: each one the kingdom's maps drop, its world and its
+-- base chance, closed until opened, then the early boost.
+local function marbles(frame, list, note)
+    local rows = {}
+    for _, one in ipairs(list) do
+        rows[#rows + 1] = { key = one.marble, cells = {
+            marble = '{{ItemDisplay|' .. one.marble .. '}}', world = 'World ' .. tostring(one.world),
+            chance = T.chance(one.chance) } }
+    end
+    -- A short list inside a card's text: it stays a table.
+    return T.draw(frame, { name = 'marbles', form = 'table', class = 'wikitable mw-collapsible mw-collapsed',
+        caption = 'Base drop chance of each marble', rows = rows, columns = {
+            { id = 'marble', head = 'Marble' }, { id = 'world', head = 'World' }, { id = 'chance', head = 'Base Chance' } } }) ..
+        (note and ('\n<small>' .. note .. '</small>') or '')
+end
+
 -- The Command Rank's units: the unit each rank adds over two turns of the
 -- game's order, then a row saying the order repeats, and a glorified outpost's
 -- extra unit under the table.
@@ -154,6 +170,7 @@ local function bonus(frame, row)
     end
     if row.units then out = out .. '\n' .. units(frame, row.units) end
     if row.commandRanks then out = out .. '\n' .. commandRanks(frame, row.commandRanks) end
+    if row.marbles then out = out .. '\n' .. marbles(frame, row.marbles, row.marbleNote) end
     return out
 end
 

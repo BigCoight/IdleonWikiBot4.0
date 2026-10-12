@@ -24,6 +24,9 @@
 
 local data = mw.loadJsonData('Module:NPC/data.json')
 local T = require('Module:GameTable')
+-- Module:Area's own lookup: a location it does not know is not an area (the
+-- Tutorial), and is written as plain text, not drawn as an {{Area}}.
+local Area = require('Module:Area')
 local p = {}
 
 local function value(one)
@@ -110,7 +113,7 @@ function p.area(frame)
     local links = {}
     for one in mw.text.gsplit(value, ',%s*') do
         if one ~= '' then
-            links[#links + 1] = frame:expandTemplate { title = 'Area', args = { one } }
+            links[#links + 1] = Area.find(one) and frame:expandTemplate { title = 'Area', args = { one } } or one
         end
     end
     return table.concat(links, '<br>') .. mark
@@ -172,7 +175,7 @@ local function questTable(frame, name)
     for _, one in ipairs(mw.loadJsonData('Module:Quest/data.json').quests) do
         if one.npc == name then
             rows[#rows + 1] = { key = tostring(one.order), order = one.order, cells = {
-                quest = " .. one.name .. ", task = one.text ~= '' and one.text or '&mdash;',
+                quest = one.name, task = one.text ~= '' and one.text or '&mdash;',
                 needs = light(one.requirements), rewards = light(one.rewards) } }
         end
     end
@@ -203,9 +206,11 @@ function p.questPage(frame)
     table.sort(maps, function(a, b) return (order[a] or math.huge) < (order[b] or math.huge) end)
     local out = {}
     for _, map in ipairs(maps) do
-        out[#out + 1] = '== ' .. frame:expandTemplate { title = 'Area', args = { map } } .. ' =='
+        local known = Area.find(map) ~= nil
+        out[#out + 1] = '== ' .. (known and frame:expandTemplate { title = 'Area', args = { map } } or map) .. ' =='
         for _, one in ipairs(byMap[map]) do
-            local named = frame:callParserFunction('#invoke', { 'Area', 'run', Area = map, text = one.name, link = one.name })
+            local named = known and frame:callParserFunction('#invoke', { 'Area', 'run', Area = map, text = one.name,
+                link = one.name }) or ('[[' .. one.name .. ']]')
             out[#out + 1] = '=== ' .. named .. ' ==='
             -- The NPC's picture as its infobox chooses it: <name>.gif, else <name> (NPC).gif.
             for _, file in ipairs({ one.name .. '.gif', one.name .. ' (NPC).gif' }) do
