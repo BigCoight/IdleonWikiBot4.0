@@ -33,4 +33,21 @@ layout.shop = {
     },
 }
 
-return T.subject('Vendors', layout)
+local p = T.subject('Vendors', layout)
+
+-- The shops also fill Cargo's VendorItems table, a row per item, which item
+-- pages read (their infobox's shop table, Module:SourcesQuery): stored when
+-- the page drawing the shops is saved.
+local draw = p.shop
+function p.shop(frame)
+    for _, row in ipairs(T.rows('Vendors', 'shop', frame.args)) do
+        -- The table is the parser function's first, unnamed argument.
+        local stored = { '_table=VendorItems', OrderNumber = string.format('%d', row.number), Item = row.item,
+            Vendor = row.shop, Stock = string.format('%d', row.stock) }
+        if row.price then stored.Price = string.format('%.0f', row.price) end
+        frame:callParserFunction('#cargo_store', stored)
+    end
+    return draw(frame)
+end
+
+return p
