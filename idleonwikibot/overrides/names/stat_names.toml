@@ -428,6 +428,14 @@ rule = "GamingStatType.GamingExpPCT"
 name = "Gaming EXP"
 
 [[stat]]
+rule = "GamingStatType.SproutGrowthTime"
+name = "Gaming Speed"
+
+[[stat]]
+rule = "GamingStatType.SproutGrowthCHANCE"
+name = "Gaming Evolution Chance"
+
+[[stat]]
 rule = "Summoning.SummEXPgain"
 name = "Summoning EXP"
 
@@ -546,6 +554,10 @@ name = "Guaranteed Crystal Spawns"
 [[stat]]
 rule = "Minehead.GlimboDRmulti"
 name = "Glimbo Drop Rate"
+
+[[stat]]
+rule = "Minehead.Glimbo_Cost"
+name = "Glimbo Trade Cost"
 
 [[stat]]
 rule = "Minehead.CurrencyGain"

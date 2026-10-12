@@ -27,9 +27,10 @@ from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.registry import all_repositories
 
-#: A rule is a stat when this many of its own terms read game rows: the place
-#: where bonuses meet. One such term is a lookup of one row, not a total.
-LEAST_SOURCES = 2
+#: A rule is a stat when this many of its own terms read game rows. One is
+#: enough: Gaming's evolution chance reads one row (a crop scientist bonus)
+#: besides the save's upgrade levels, and is still a stat a player looks up.
+LEAST_SOURCES = 1
 
 
 def stat_names() -> dict[str, str]:
@@ -257,7 +258,7 @@ class StatBonusRepo(Repository[StatBonus]):
                             includes.append((target, term in percent, where, against))
                 if source is None:
                     continue
-            if term.kind == "save" or term.name in GUARD_CALLS or resolver.is_working(term):
+            if (term.kind == "save" and resolver.source_of(term) is None)                     or term.name in GUARD_CALLS or resolver.is_working(term):
                 continue
             found_source, rows = resolver.rows(term)
             if found_source is None:

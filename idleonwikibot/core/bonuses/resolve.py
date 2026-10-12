@@ -59,9 +59,12 @@ NORMALISE: dict[str, Callable[[Any], str]] = {"same": _same, "misc": _misc_text}
 class Source:
     """One kind of term, and the rows its key reads."""
 
-    #: The block the term calls, or the ``DNSM`` field it reads.
+    #: The block the term calls, the ``DNSM`` field it reads, or the save list
+    #: it indexes: ``Gaming[2]`` is the level of Gaming's second fertilizer
+    #: upgrade, a bonus the stat reads straight from the save.
     call: str = ""
     table: str = ""
+    save: str = ""
     #: A dispatch key the call's first argument must equal.
     dispatch: str = ""
     #: A dispatch key the first argument starts with, the rest of it being the
@@ -134,7 +137,10 @@ class Source:
         """Whether this source describes ``term``."""
         if self.table:
             return term.kind == "table" and term.name == self.table
-        if term.kind != "call" or term.name != self.call:
+        if self.save:
+            if term.kind != "save" or term.name != self.save:
+                return False
+        elif term.kind != "call" or term.name != self.call:
             return False
         if self.dispatch and not (term.args and term.args[0] == self.dispatch):
             return False
@@ -220,8 +226,8 @@ def bonus_terms() -> tuple[tuple[Source, ...], tuple[Working, ...]]:
         if unknown:
             raise ValueError(f"bonus_terms source {entry}: unknown field(s) {sorted(unknown)}")
         source = Source(**entry)
-        if not (source.call or source.table) or not source.repository or not source.evidence:
-            raise ValueError(f"bonus_terms source {entry}: needs call or table, repository, evidence")
+        if not (source.call or source.table or source.save) or not source.repository or not source.evidence:
+            raise ValueError(f"bonus_terms source {entry}: needs call, table or save, repository, evidence")
         if source.normalise not in NORMALISE:
             raise ValueError(f"bonus_terms source {entry}: normalise must be one of {sorted(NORMALISE)}")
         sources.append(source)
