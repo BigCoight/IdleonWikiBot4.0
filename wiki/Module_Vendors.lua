@@ -14,6 +14,7 @@ local layout = {}
 
 layout.shop = {
     caption = 'Vendors',
+    form = 'table',
     sections = {
         field = 'shop',
         level = 2,
@@ -39,12 +40,22 @@ local p = T.subject('Vendors', layout)
 -- pages read (their infobox's shop table, Module:SourcesQuery): stored when
 -- the page drawing the shops is saved.
 local draw = p.shop
+
+-- A whole number written out in full from its 15 significant figures, as the
+-- game's data writes it (4e32 is 4 and 32 zeros, not the double's own digits).
+local function whole(value)
+    local mantissa, exponent = string.format('%.15g', value):match('^([%d%.]+)e%+?(%d+)$')
+    if not mantissa then return string.format('%.0f', value) end
+    local digits = mantissa:gsub('%.', '')
+    local point = mantissa:find('.', 1, true)
+    return digits .. string.rep('0', tonumber(exponent) - (point and (#mantissa - point) or 0))
+end
 function p.shop(frame)
     for _, row in ipairs(T.rows('Vendors', 'shop', frame.args)) do
         -- The table is the parser function's first, unnamed argument.
         local stored = { '_table=VendorItems', OrderNumber = string.format('%d', row.number), Item = row.item,
             Vendor = row.shop, Stock = string.format('%d', row.stock) }
-        if row.price then stored.Price = string.format('%.0f', row.price) end
+        if row.price then stored.Price = whole(row.price) end
         frame:callParserFunction('#cargo_store', stored)
     end
     return draw(frame)

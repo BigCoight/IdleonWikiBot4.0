@@ -570,9 +570,15 @@
 	background-color: var(--base-2);
 }
 .gt-pick-icon {
-	flex: none;
+	flex: 0 1 auto;
 	min-width: 40px;
+	max-width: 40%;
 	text-align: center;
+}
+/* A wide picture shrinks, so the name beside it keeps whole words. */
+.gt-pick-icon img {
+	max-width: 100%;
+	height: auto;
 }
 .gt-pick-text {
 	display: flex;
