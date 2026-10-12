@@ -690,3 +690,15 @@ Each is built on the live page when the upload is prepared.
   `WeeklyBoss.d_8`, not yet tied to a cloud). Roll Da Dice and Attacks On
   Simmer lose their Source: the card lists the game's drops (every Blunder
   Hills monster, ore and tree, and Amarok).
+- Justice cases (new fact `justice_rules`, rules as structured fields, decision
+  6): `Module:Caverns/data.json`'s `justiceCases` rows gain `appears` (each
+  pick that can bring the case, its tests as atoms), `redrawn` (the tests
+  under which a draw of it is drawn again; empty: never drawn at random) and
+  `changes` (what a verdict on it changes beyond its effects: currencies by
+  letter, marks by name, with chances); a new `justiceChanges` table holds the
+  changes no one case makes (a speaker's arrival under a mark, each case's
+  turn). `Module:Caverns` words the atoms (currencies by `justiceCurrency`,
+  a mark by the cases that set it) and says "can be approved without the
+  coins" where a case costs coins and checks none. `Data:Caverns Notes`
+  loses 19 of the 20 Justice notes (12, 13, 14, 15, 23, 24, 25, 26, 29, 48,
+  55, 58, 59, 60, 61, 62, 63, 72, 86); 28's riddle answer is the wiki's.

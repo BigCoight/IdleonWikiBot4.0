@@ -62,3 +62,13 @@ in a question round; each shows the reasoning it was chosen on.
    on the wiki today), and the 200 of Book of the Wise, Fist of Rage and
    Quickness Boots from the bubbles and talents that raise them. Chosen over
    sources alone so that no talent's cap stays a typed number.
+
+## Rules read from the code (asked 2026-10-13)
+
+6. **A rule read from the code is published as structured fields**, not as
+   a sentence: the data names the parts (how often, the chance as the
+   game's expression, each condition as a stat, a comparison and a number),
+   with the game's variables named in an override table; the subject's
+   module words them. Chosen over a bot-written sentence (the bot writes no
+   prose) and over keeping the notes and checking them (a rule note can be
+   wrong, as Justice case 25's omits the Popularity above 2 it needs).
