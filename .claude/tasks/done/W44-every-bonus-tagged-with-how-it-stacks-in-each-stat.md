@@ -1,3 +1,5 @@
+**Merged into W40 on 2026-10-12**; its brief continues there.
+
 # Task W44 — Every bonus tagged with how it stacks in each stat it feeds
 
 **Model:** Opus · **Size:** L · **Touches:** `core/bonuses/` (the stat-formula reader), `StatBonusRepo`, `Module:Bonuses/data.json` and `Module:Bonuses` (`{{BonusModifiers}}`), the subjects and modules whose cards carry a buff type, the notes that state one today

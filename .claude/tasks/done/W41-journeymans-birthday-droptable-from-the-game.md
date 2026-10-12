@@ -1,3 +1,5 @@
+**Merged into W42 on 2026-10-12**; its brief continues there.
+
 # Task W41 — Journeyman's "It's Your Birthday" droptable from the game
 
 **Model:** Opus · **Size:** S · **Touches:** a new repository and code fact for the talent's drop table, a subject or the existing `Module:BirthdayCard`, the Journeyman article's "It's Your Birthday Droptable" section

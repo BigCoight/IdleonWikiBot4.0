@@ -2,12 +2,12 @@
 
 | | |
 | --- | --- |
-| **Task** | W45 — Section picker and collapsible sections in Module:GameTable |
+| **Task** | W45 — Section picker in GameTable, and subject fixes: Caverns, Summoning, Tome, Research, Breeding, Vendors, item pages |
 | **Brief** | [`.claude/tasks/W45-section-picker-and-collapsible-sections-in-gametable.md`](../tasks/W45-section-picker-and-collapsible-sections-in-gametable.md) |
 | **Model** | **Opus** |
 | **Effort** | **`medium`** — `/effort medium` |
-| **Size** | **M** |
-| **Status** | **Ready.** The Justice tab is live on its own stylesheet; the function's spec on three real lists is the first stop. |
+| **Size** | **XL** |
+| **Status** | **Ready.** Merged with W47; one survey stop covers every part. |
 
 **Why this model.** Opus: a library function every subject module may call, the phone layout in CSS, and a survey of the whole wiki for lists to convert.
 
@@ -24,7 +24,7 @@ effort, then paste the block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0. The main checkout is
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 (branch `main`).
 
-TASK: W45 — Section picker and collapsible sections in Module:GameTable
+TASK: W45 — Section picker in GameTable, and subject fixes: Caverns, Summoning, Tome, Research, Breeding, Vendors, item pages
 BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W45-section-picker-and-collapsible-sections-in-gametable.md
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 

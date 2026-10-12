@@ -2,12 +2,12 @@
 
 | | |
 | --- | --- |
-| **Task** | W42 — Masterclass enemy drops pages, and the Friend Bonuses page |
+| **Task** | W42 — Drops and pets from the code: masterclass drops, Friend Bonuses, droptables (Birthday, Skeleton Key), Talent Book Library, event pets, Tournaments, Pet Mart |
 | **Brief** | [`.claude/tasks/W42-masterclass-enemy-drops-pages-and-the-friend-bonuses-page.md`](../tasks/W42-masterclass-enemy-drops-pages-and-the-friend-bonuses-page.md) |
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
-| **Size** | **M** |
-| **Status** | **Ready.** The drop rules, the friend-bonus formula and its builds are the first stop. |
+| **Size** | **XL** |
+| **Status** | **Ready.** Merged with W41, W46; one survey stop covers every part. |
 
 **Why this model.** Opus: masterclass drop rules and a bonus formula traced through the game's code, and a bonus's life traced across archived builds.
 
@@ -24,7 +24,7 @@ effort, then paste the block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0. The main checkout is
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 (branch `main`).
 
-TASK: W42 — Masterclass enemy drops pages, and the Friend Bonuses page
+TASK: W42 — Drops and pets from the code: masterclass drops, Friend Bonuses, droptables (Birthday, Skeleton Key), Talent Book Library, event pets, Tournaments, Pet Mart
 BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W42-masterclass-enemy-drops-pages-and-the-friend-bonuses-page.md
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 
@@ -78,7 +78,7 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    - **CHECK, DON'T RECALL.** Read every specific from its source: the code,
      the live page, the data page. Run a real check before reporting anything
      done; a step without its check's output is not done.
-   - **The survey is read-only and a stop**: the masterclass drop rules
+   - **The survey is read-only and a stop**, one for the whole merged brief: the masterclass drop rules
      and the friend-bonus formula with their code lines, the builds each
      friend bonus appears and leaves in, the Verminous parchments' drop with
      its code, and the pages drafted on the sandbox, before any code.

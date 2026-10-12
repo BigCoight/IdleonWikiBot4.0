@@ -2,12 +2,12 @@
 
 | | |
 | --- | --- |
-| **Task** | W40 — Gaming speed and evolution bonus lists, and Lab jewel and chip links |
+| **Task** | W40 — Bonus lists: Gaming stats and Imports, stacking and growth tags, Lab links, Glimbo and Skillingbonus fixes |
 | **Brief** | [`.claude/tasks/W40-gaming-speed-and-evolution-bonus-lists-and-lab-jewel-and-chip-links.md`](../tasks/W40-gaming-speed-and-evolution-bonus-lists-and-lab-jewel-and-chip-links.md) |
 | **Model** | **Opus** |
-| **Effort** | **`medium`** — `/effort medium` |
-| **Size** | **L** |
-| **Status** | **Ready.** The two formulas and the jewel and chip anchors are the first stop. |
+| **Effort** | **`high`** — `/effort high` |
+| **Size** | **XL** |
+| **Status** | **Ready.** Merged with W44; one survey stop covers every part. |
 
 **Why this model.** Opus: two stat formulas traced through the game's code into `StatBonusRepo`.
 
@@ -24,7 +24,7 @@ effort, then paste the block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0. The main checkout is
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 (branch `main`).
 
-TASK: W40 — Gaming speed and evolution bonus lists, and Lab jewel and chip links
+TASK: W40 — Bonus lists: Gaming stats and Imports, stacking and growth tags, Lab links, Glimbo and Skillingbonus fixes
 BRIEF: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\tasks\W40-gaming-speed-and-evolution-bonus-lists-and-lab-jewel-and-chip-links.md
 GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki_editing.md
 
@@ -78,7 +78,7 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    - **CHECK, DON'T RECALL.** Read every specific from its source: the code,
      the live page, the data page. Run a real check before reporting anything
      done; a step without its check's output is not done.
-   - **The survey is read-only and a stop**: the two Gaming formulas with
+   - **The survey is read-only and a stop**, one for the whole merged brief: the two Gaming formulas with
      their code lines and what feeds them, the jewel and chip anchors on the
      live pages, the `Module:Bonuses/data.json` entries under Companions, and
      the drafts on the sandbox, before any code.

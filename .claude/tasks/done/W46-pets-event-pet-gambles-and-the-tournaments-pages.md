@@ -1,3 +1,5 @@
+**Merged into W42 on 2026-10-12**; its brief continues there.
+
 # Task W46 — Pets: the event pet gambles, and the Tournaments pages
 
 **Model:** Opus · **Size:** L · **Touches:** new repositories and code facts (event pet gambles across builds, tournaments, raids and pet combat), new subjects and data pages, an "Event Pet" section on five event pages, new `Tournaments` and `Tournaments/Raids` pages with a raid calculator

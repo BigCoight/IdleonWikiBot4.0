@@ -1,3 +1,5 @@
+**Merged into W45 on 2026-10-12**; its brief continues there.
+
 # Task W47 — Issue #4 subject fixes: Caverns, Summoning, Tome, Research, Breeding, Vendors and item pages
 
 **Model:** Opus · **Size:** L · **Touches:** the subjects and modules named below, repositories and code facts where none hold the data (the maintainer's go asked at the first stop), the item pages' recipe part, the `Vendors` article
