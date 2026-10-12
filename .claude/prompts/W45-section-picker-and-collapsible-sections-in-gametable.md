@@ -81,6 +81,8 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
    - **The first stop is read-only**: the function's spec and the editor
      template's parameters, drafted on the Justice tab and two other real
      lists in the sandbox at 375 px and desktop, and the rollout list.
+   - **Repositories**: ask the maintainer at the first stop before building
+     any (the subject fixes may need some).
    - **The gadget** is published from main's copy (it holds an unpublished
      addition, commit `b058140c`), with the maintainer's go.
    - **Publish only your own data pages** (`wiki-update --only` the pages
