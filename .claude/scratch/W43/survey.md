@@ -718,3 +718,9 @@ Each is built on the live page when the upload is prepared.
   Food Beanstalk upgrades (rules of the stamp and golden food formulas), New
   Critter (`OptionsListAccount[47] = 11`, not yet tied to the critters), New
   Bribes, and Crop Depot Scientist (the NPC's place: the wiki's).
+- Killroy: `Data:Killroy Notes` loses the 6 room notes and shop offer 15's:
+  the rows already carry each upgrade's formula with its terms (run time
+  `100 + L`, Talent Point drops on the points already had, the skull chance's
+  `min(0.25, ...)`, the drop rooms' chances) and offer 15's curve
+  `0.1 L / (200 + L)` to +0.1x. Left: offer 5's weekly cap of 500 balls
+  (not yet read).
