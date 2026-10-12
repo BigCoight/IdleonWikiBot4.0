@@ -324,10 +324,12 @@ sends nothing.
 | `Module:Enemy/data.json` | `EnemyData`, `EnemyDrops` |
 | `Module:Equinox/data.json` | none: drawn from the JSON |
 | `Module:EventShop/data.json` | none: drawn from the JSON |
+| `Module:EventPets/data.json` | none: drawn from the JSON |
 | `Module:Events/data.json` | none: drawn from the JSON |
 | `Module:Farming/data.json` | none: drawn from the JSON |
 | `Module:Forging/data.json` | none: drawn from the JSON |
 | `Module:Gallery/data.json` | none: drawn from the JSON |
+| `Module:FriendBonuses/data.json` | none: drawn from the JSON |
 | `Module:Gaming/data.json` | none: drawn from the JSON |
 | `Module:Gemshop/data.json` | `GemShop` |
 | `Module:Glyphs/data.json` | none: read by Module:GameTable to draw the game's glyphs |
@@ -344,6 +346,7 @@ sends nothing.
 | `Module:Laboratory/data.json` | none: drawn from the JSON |
 | `Module:LegendTalents/data.json` | none: drawn from the JSON |
 | `Module:LimitedSpecials/data.json` | none: drawn from the JSON |
+| `Module:MasterclassDrops/data.json` | none: drawn from the JSON |
 | `Module:Mechanics/data.json` | none: drawn from the JSON |
 | `Module:Minehead/data.json` | none: drawn from the JSON |
 | `Module:Minigames/data.json` | none: drawn from the JSON |
@@ -364,11 +367,13 @@ sends nothing.
 | `Module:SetBonuses/data.json` | none: drawn from the JSON |
 | `Module:Skilling/data.json` | none: drawn from the JSON |
 | `Module:SkillMastery/data.json` | none: drawn from the JSON |
+| `Module:SkeletonKey/data.json` | none: drawn from the JSON |
 | `Module:Sneaking/data.json` | none: drawn from the JSON |
 | `Module:Spelunking/data.json` | `SpelunkingAmber`, `SpelunkingChapters`, `SpelunkingElixirs`, `SpelunkingHauls`, `SpelunkingRocks`, `SpelunkingShop`, `SpelunkingTunnels` |
 | `Module:StarSigns/data.json` | none: drawn from the JSON |
 | `Module:Summoning/data.json` | none: drawn from the JSON |
 | `Module:SushiStation/data.json` | `Sushi`, `SushiUpgrades` |
+| `Module:TalentBookLibrary/data.json` | none: drawn from the JSON |
 | `Module:Talent/data.json` | `Talents` |
 | `Module:TalentTab/data.json` | `TalentTabs` |
 | `Module:Tasks/data.json` | none: drawn from the JSON |

@@ -79,6 +79,8 @@ from idleonwikibot.repos.namedlist.obol_rarity_repo import ObolRarityRepo
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.overrides import code_grant_names, worlds
+from idleonwikibot.repos.talent.birthday_gift_drop_facts import BirthdayGiftDropFacts
+from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.weeklyboss.weekly_boss_shop_repo import WeeklyBossShopRepo
 from idleonwikibot.repos.world1.forge_material_repo import ForgeOreRepo
 from idleonwikibot.repos.world1.skilling_node_repo import SkillingNodeRepo
@@ -91,6 +93,9 @@ from idleonwikibot.repos.world2.fishing_pool_repo import FishingPoolRepo
 from idleonwikibot.repos.world2.post_office_order_repo import PostOfficeOrderRepo
 from idleonwikibot.repos.world3.refinery_cost_repo import RefineryCostRepo
 from idleonwikibot.repos.world3.worship_totem_repo import WorshipTotemRepo
+from idleonwikibot.repos.world7.royal_parchment_drops_facts import (
+    RoyalParchmentDropsFacts,
+)
 
 #: Read from here by the item subject and `DetDropsRepo`; defined with their routes.
 __all__ = ["CUSTOM_ORIGIN", "ITEM_DROPS", "ItemSourceRepo", "rolled_chance"]
@@ -193,6 +198,9 @@ class ItemSourceRepo(Repository[ItemSources]):
     box_drops: EventBoxDropRepo | None
     dungeon_kills: DungeonKillFacts | None
     cards_held: CardRepo | None
+    parchments: RoyalParchmentDropsFacts | None
+    gifts: BirthdayGiftDropFacts | None
+    talents: TalentRepo | None
 
     def build(self) -> None:
         found: dict[str, list[ItemSource]] = defaultdict(list)
@@ -202,6 +210,7 @@ class ItemSourceRepo(Repository[ItemSources]):
         self._random_events(found)
         self._random_event_loot(found)
         self._ability_drops(found)
+        self._birthday_gift(found)
         self._card_packs(found)
         self._obol_stacks(found)
         self._event_box_drops(found)
@@ -219,6 +228,7 @@ class ItemSourceRepo(Repository[ItemSources]):
         self._trapping(found)
         self._worship(found)
         self._dungeon_kills(found)
+        self._parchments(found)
         self._forge(found)
         self._obol_combining(found)
         self._shops(found)
@@ -386,6 +396,10 @@ class ItemSourceRepo(Repository[ItemSources]):
     def _ability_drops(self, found: dict[str, list[ItemSource]]) -> None:
         rewards.ability_drops(self.version.problem, self._item, found)
 
+    def _birthday_gift(self, found: dict[str, list[ItemSource]]) -> None:
+        if self.gifts is not None and self.talents is not None:
+            rewards.birthday_gift(self.gifts, self.talents, self._item, found)
+
     def _quests(self, found: dict[str, list[ItemSource]]) -> None:
         rewards.quests(self.quests, found)
 
@@ -437,6 +451,11 @@ class ItemSourceRepo(Repository[ItemSources]):
     def _dungeon_kills(self, found: dict[str, list[ItemSource]]) -> None:
         if self.dungeon_kills is not None and self.cards_held is not None:
             drops.dungeon_kills(self.dungeon_kills, self.cards_held, found)
+
+    def _parchments(self, found: dict[str, list[ItemSource]]) -> None:
+        rule = self.parchments.row() if self.parchments is not None else None
+        if rule is not None:
+            drops.parchment_drops(rule, "Royal Guardian", self._monster, found)
 
     def _liquid_shop(self, found: dict[str, list[ItemSource]]) -> None:
         if self.liquid_rewards is not None and self.liquid_purchases is not None:

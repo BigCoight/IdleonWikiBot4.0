@@ -43,6 +43,9 @@ local CLASSES = {
     { name = 'Death Bringer', colour = '252, 173, 76', link = 'Death_Bringer#Wraith Form', form = 'Wraith Form' },
     { name = 'Wind Walker', colour = '143, 207, 255', link = 'Wind_Walker#Tempest Form', form = 'Tempest Mode' },
     { name = 'Arcane Cultist', colour = '218, 105, 255', link = 'Arcane Cultist#Arcane Form', form = 'Arcane Form' },
+    { name = 'Royal Guardian', colour = '255, 215, 0', link = 'Royal Guardian' },
+    -- Every class but the one a drop names: no icon and no page.
+    { name = 'Other classes', colour = '160, 160, 160' },
 }
 --- The largest an item's icon is drawn, either way, in the drop and Master Classes tables.
 local ICON = '36x36px'
@@ -324,9 +327,11 @@ local function masterClasses(frame, rows)
         local list = byClass[class.name]
         if list then
             local bar = string.format('border-left: 4px solid rgb(%s);', class.colour)
+            local icon = class.link and string.format('[[File:%s_Class_Icon.png|28x28px|link=%s]] ',
+                (class.name:gsub(' ', '_')), class.link) or ''
+            local form = class.form and string.format(' <small>(in [[%s|%s]])</small>', class.link, class.form) or ''
             drawn[#drawn + 1] = { raw = string.format('|- class="gt-group"\n! colspan="4" style="%s background: rgba(%s, 0.35); '
-                .. 'text-align: left;" | [[File:%s_Class_Icon.png|28x28px|link=%s]] %s <small>(in [[%s|%s]])</small>',
-                bar, class.colour, (class.name:gsub(' ', '_')), class.link, class.name, class.link, class.form) }
+                .. 'text-align: left;" | %s%s%s', bar, class.colour, icon, class.name, form) }
             for _, row in ipairs(list) do
                 local quantity = row.Quantity and amount(row.Quantity) or '1'
                 if row.Most then quantity = quantity .. ' ×1–' .. row.Most end
@@ -334,7 +339,8 @@ local function masterClasses(frame, rows)
                     line = string.format(' style="background: rgba(%s, 0.12);"', class.colour),
                     attrs = { icon = string.format('style="%s text-align: center; width: 44px;"', bar) },
                     cells = { icon = string.format('[[File:%s.png|%s|link=%s]]', row.Name, ICON, row.Name),
-                        item = '[[' .. row.Name .. ']]', amount = quantity, chance = chance(row.Chance) } }
+                        item = '[[' .. row.Name .. ']]', amount = quantity,
+                        chance = tonumber(row.Chance) == 1 and 'Every kill' or chance(row.Chance) } }
             end
         end
     end

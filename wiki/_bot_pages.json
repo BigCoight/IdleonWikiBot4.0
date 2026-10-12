@@ -1,5 +1,29 @@
 [
  {
+  "title": "Arcane Cultist/Enemies Drops",
+  "revid": 103972,
+  "summary": "Arcane Cultist: each monster's tachyon drop in Arcane Form, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Data:Event Pets Notes",
+  "revid": 103955,
+  "summary": "Notes for the Event Pets tables: the pet the Giftmas 2025 wish gives",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Death Bringer/Enemies Drops",
+  "revid": 103971,
+  "summary": "Death Bringer: each monster's bone drop in Wraith Form, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Friend Bonuses",
+  "revid": 103974,
+  "summary": "Friend Bonuses: each bonus, its worth by account level and when it was offered, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
   "title": "Help:Bot Data/Modules",
   "revid": 103330,
   "summary": "How to change how a table looks",
@@ -198,6 +222,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:EventPets",
+  "revid": 103950,
+  "summary": "Event pet gambles by event, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:EventPets/data.json",
+  "revid": 103954,
+  "summary": "Data: Event pet gambles by event, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:EventShop/doc",
   "revid": 103377,
   "summary": "What this module is, and where its help is",
@@ -213,6 +249,18 @@
   "title": "Module:Forging/doc",
   "revid": 103498,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:FriendBonuses",
+  "revid": 103949,
+  "summary": "Friend bonuses: their worth by account level and when each was offered, from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:FriendBonuses/data.json",
+  "revid": 103953,
+  "summary": "Data: Friend bonuses: their worth by account level and when each was offered, from the game's data",
   "how": "created by the bot"
  },
  {
@@ -303,6 +351,18 @@
   "title": "Module:LimitedSpecials/doc",
   "revid": 103392,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:MasterclassDrops",
+  "revid": 103947,
+  "summary": "Death Bringer and Arcane Cultist drops per monster, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:MasterclassDrops/data.json",
+  "revid": 103951,
+  "summary": "Data: Death Bringer and Arcane Cultist drops per monster, drawn from the game's data",
   "how": "created by the bot"
  },
  {
@@ -402,6 +462,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:SkeletonKey",
+  "revid": 103948,
+  "summary": "Skeleton Key prizes, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:SkeletonKey/data.json",
+  "revid": 103952,
+  "summary": "Data: Skeleton Key prizes, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:SkillMastery/doc",
   "revid": 103660,
   "summary": "What this module is, and where its help is",
@@ -453,6 +525,18 @@
   "title": "Module:Talent/doc",
   "revid": 103708,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:TalentBookLibrary",
+  "revid": 103969,
+  "summary": "Talent Book Library: each least and most level figure, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:TalentBookLibrary/data.json",
+  "revid": 103970,
+  "summary": "Data: Talent Book Library's least and most level, from the game's data",
   "how": "created by the bot"
  },
  {
@@ -612,6 +696,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Birthday and Skeleton Key",
+  "revid": 103964,
+  "summary": "Sandbox: module calls to check",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Bonus Layouts/As published today",
   "revid": 101474,
   "summary": "Bonus list layouts for comparison",
@@ -702,10 +792,22 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Event Pets",
+  "revid": 103963,
+  "summary": "Sandbox: module calls to check",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Farming",
   "revid": 99126,
   "summary": "W13 sandbox: Farming's crops and stickers beside their drafts",
   "how": "named in .claude/archive/finished-tasks.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Friend Bonuses",
+  "revid": 103962,
+  "summary": "Sandbox: module calls to check",
+  "how": "created by the bot"
  },
  {
   "title": "User:BigCoight/sandbox/GameTable doc",
@@ -747,6 +849,12 @@
   "title": "User:BigCoight/sandbox/Justice Cases/Changes",
   "revid": 103610,
   "summary": "Change list: Monument Of Justice tab text",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Masterclass Drops",
+  "revid": 103961,
+  "summary": "Sandbox: module calls to check",
   "how": "created by the bot"
  },
  {

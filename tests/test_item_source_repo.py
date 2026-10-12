@@ -284,6 +284,14 @@ def _repo() -> ItemSourceRepo:
         {"1": SimpleNamespace(dungeon=1, monsters=["frogP"], items=["DungeonA1"])}
     )
     repo.cards_held = _Rows({"X0": SimpleNamespace(monster="frogP")})  # type: ignore[assignment]
+    repo.gifts = _Rows(  # type: ignore[assignment]
+        {"ResetFrag": SimpleNamespace(item="ResetFrag", chance=0.04, talent=25)}
+    )
+    repo.talents = _Rows({"25": SimpleNamespace(name="Its Your Birthday!")})  # type: ignore[assignment]
+    repo.parchments = SimpleNamespace(  # type: ignore[assignment]
+        row=lambda: SimpleNamespace(monster="fm_rat", item="RGenh", chance=0.001, other_item="RGenhB",
+                                    other_quantity=1)
+    )
     repo.stacks = _Rows(  # type: ignore[assignment]
         {"GemP25:ObolHyper0": SimpleNamespace(stack="GemP25", item="ObolHyper0", chance=0.25)}
     )
@@ -293,6 +301,8 @@ def _repo() -> ItemSourceRepo:
 #: The display names the stubbed `DisplayNameRepo` answers. A route that checks
 #: an item exists before sourcing it finds these and nothing else.
 NAMES = {
+    "ResetFrag": "Talent Point Reset Fragment",
+    "Timecandy1": "1 HR Time Candy",
     "Quest49": "Summer Cooler",
     "Quest71": "Gem Envelope",
     "CardPack1": "Newbie Card Pack",
@@ -358,6 +368,8 @@ ROUTES = (
     ("_loot_dice", "DungeonKeychainBonusRepo"),
     ("_event_box_drops", "EventBoxDropRepo"),
     ("_dungeon_kills", "DungeonKillFacts"),
+    ("_parchments", "RoyalParchmentDropsFacts"),
+    ("_birthday_gift", "BirthdayGiftDropFacts"),
 )
 
 
