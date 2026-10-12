@@ -1710,5 +1710,25 @@
  {
   "file": "Data_Event_Pets_Notes.wiki",
   "title": "Data:Event Pets Notes"
+ },
+ {
+  "file": "Template_Section_Box.wiki",
+  "title": "Template:Section Box"
+ },
+ {
+  "file": "Template_Section_Box_End.wiki",
+  "title": "Template:Section Box/End"
+ },
+ {
+  "file": "Template_Section_Picker.wiki",
+  "title": "Template:Section Picker"
+ },
+ {
+  "file": "Module_Vendors.lua",
+  "title": "Module:Vendors"
+ },
+ {
+  "file": "Module_Vendors_doc.wiki",
+  "title": "Module:Vendors/doc"
  }
 ]

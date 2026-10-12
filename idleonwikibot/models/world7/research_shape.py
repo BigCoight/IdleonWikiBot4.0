@@ -26,6 +26,10 @@ class ResearchShape(Model):
     name: DisplayText
     description: DisplayText
     bonus: Numeric
+    #: The line the screen writes under the shape when it is picked
+    #: (``research_shape_text``): ``Multiplies Grid Bonuses by 1.25x``. ``None``
+    #: where the build's code was not read.
+    screen_text: DisplayText | None = None
     #: The outline, as ``x,y`` points separated by ``;``.
     vertices: str
     #: The outline's width and height, as ``w,h``; half of each is the centre

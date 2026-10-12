@@ -165,10 +165,11 @@ function p.smithed(item)
     return recipesByItem()[item] ~= nil
 end
 
-function p.recipeFrom(item)
+-- shown: the full form (templates), for a caller that preprocesses its output.
+function p.recipeFrom(item, shown)
     local out = {}
     for _, one in ipairs(recipesByItem()[item] or {}) do
-        local text = sources(one.recipe, true)
+        local text = sources(one.recipe, not shown)
         if text ~= '' then out[#out + 1] = text end
     end
     return table.concat(out, ', ')

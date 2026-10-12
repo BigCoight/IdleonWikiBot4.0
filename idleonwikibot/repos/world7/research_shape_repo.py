@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world7.research_shape_text import RESEARCH_SHAPE_TEXT
 from idleonwikibot.models.world7.research_shape import ResearchShape
 from idleonwikibot.repos.base import Repository
 
@@ -11,10 +12,17 @@ VERTICES, SIZES, NAMES, DESCRIPTIONS, BONUSES = 0, 1, 3, 4, 5
 ENTRIES = (VERTICES, SIZES, NAMES, DESCRIPTIONS, BONUSES)
 
 
+def multiplier_info(value: float) -> str:
+    """``value`` as ``NotateNumber(value, "MultiplierInfo")`` writes it below a
+    million, less its ``#``: two decimals."""
+    return f"{round(100 * value) / 100:.2f}"
+
+
 class ResearchShapeRepo(Repository[ResearchShape]):
     """`Research[0..5]` less `[2]`, keyed by the shape's name.
 
-    Entry 2 lies between them and belongs to the Posty Notes.
+    Entry 2 lies between them and belongs to the Posty Notes. A shape's screen
+    line is the ``research_shape_text`` code fact filled with its bonus.
     """
 
     sections = ("Research",)
@@ -37,6 +45,7 @@ class ResearchShapeRepo(Repository[ResearchShape]):
                 f"{reach} are read together"
             )
 
+        text = self.fact(RESEARCH_SHAPE_TEXT)
         for index in range(reach):
             try:
                 shape = ResearchShape(
@@ -46,6 +55,9 @@ class ResearchShapeRepo(Repository[ResearchShape]):
                     bonus=section[BONUSES][index],
                     vertices=section[VERTICES][index],
                     size=section[SIZES][index],
+                    screen_text=None if text is None else (
+                        text.head + multiplier_info(1 + float(section[BONUSES][index]) / text.per) + text.tail
+                    ),
                 )
             except ValueError as error:
                 self.version.problem(f"Research[{NAMES}][{index}]: {error}")
