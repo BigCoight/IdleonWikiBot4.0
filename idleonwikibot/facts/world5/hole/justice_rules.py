@@ -110,7 +110,7 @@ def read_justice_rules(root: Node, source: bytes) -> Record:
         picks.append({**drawn, "when": [reader.atom(one) for one in reversed(tests)]})
     if not picks:
         raise FactNotFound("the Justice picker sets no case")
-    changes = _changes(root, source, reader, picker)
+    changes = _changes(root, source, reader)
     return {"letters": letters, "every": every, "picks": picks, "redraws": redraws, "changes": changes}
 
 
@@ -265,16 +265,15 @@ def _inside(guard: Guard, outer: Node) -> bool:
     return node is not None and outer.start_byte <= node.start_byte and node.end_byte <= outer.end_byte
 
 
-def _changes(root: Node, source: bytes, reader: _Atoms, picker: Node) -> list[Record]:
-    """Every change the monument's code makes to a currency or a mark under a case, speaker or verdict test.
+def _changes(root: Node, source: bytes, reader: _Atoms) -> list[Record]:
+    """Every change the monument's code makes to a currency or a mark under one of its own tests.
 
     Only code in a function that reads the cases (``HolesInfo[62]``) is the
     monument's; the screen's other tests (its map, its menu) are left out of
-    ``when``. A temporary stored into a mark (``n = mark + 1, i.h.mark = n``) is
-    read as the value it holds. A change made where the picker runs, before or
-    after it picks, happens each case: its tests may be marks alone.
+    ``when``, and a change none of the monument's tests guard is left out. A
+    temporary stored into a mark (``n = mark + 1, i.h.mark = n``) is read as
+    the value it holds.
     """
-    turn = _function_of(picker)
     out: list[Record] = []
     slots = {f"this._GenINFO[{slot}]": letter for letter, slot in reader.slots().items()}
     for function in _functions(root, source):
@@ -289,9 +288,7 @@ def _changes(root: Node, source: bytes, reader: _Atoms, picker: Node) -> list[Re
                 continue
             tests = guards(node, source)
             atoms = [atom for atom in (reader.atom(one) for one in reversed(tests)) if _about_justice(atom)]
-            each = turn is not None and (function.start_byte, function.end_byte) == (turn.start_byte, turn.end_byte) and not (picker.start_byte <= node.start_byte < picker.end_byte
-                                                              and _picks_case(node, source, reader))
-            if not any(key in atom for atom in atoms for key in ("npc", "verdict", "case")) and not (each and atoms):
+            if not atoms:
                 continue
             value = _plain(text_of(unwrapped(right), source))
             if unwrapped(right).type == "identifier":
@@ -299,18 +296,6 @@ def _changes(root: Node, source: bytes, reader: _Atoms, picker: Node) -> list[Re
             what = {"stat": slots[target]} if target in slots else {"mark": mark.group(1) if mark else ""}
             out.append({**what, "value": reader.expression(value), "when": atoms})
     return out
-
-
-def _function_of(node: Node) -> Node | None:
-    parent = node.parent
-    while parent is not None and parent.type != "function_expression":
-        parent = parent.parent
-    return parent
-
-
-def _picks_case(node: Node, source: bytes, reader: _Atoms) -> bool:
-    left = node.child_by_field_name("left")
-    return left is not None and text_of(left, source) == f"this._GenINFO[{reader.case}]"
 
 
 def _functions(root: Node, source: bytes) -> list[Node]:
