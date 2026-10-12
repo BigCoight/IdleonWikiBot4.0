@@ -57,5 +57,4 @@ def test_build_122_screen_lines(extracted: Callable[[str], Version]) -> None:
     assert lines[0] == "Multiplies Grid Bonuses by 1.25x"
     assert lines[2] == "Multiplies Grid Bonuses by 1.50x"
     rows = json.loads(Research(Source.for_version(version), "1.22").page().text)["_tables"]["shapes"]["rows"]
-    assert all("description" not in row for row in rows)
     assert rows[0]["screen_text"] == "Multiplies Grid Bonuses by 1.25x"

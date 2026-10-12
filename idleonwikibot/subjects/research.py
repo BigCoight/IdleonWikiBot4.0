@@ -130,7 +130,7 @@ class Research(Subject):
     shapes = Table(
         ResearchShapeRepo,
         key="name",
-        fields=("screen_text", "bonus", "multiplier"),
+        fields=("description", "screen_text", "bonus", "multiplier"),
         files={"image_file": "Research Shape {name}.png"},
     )
     grid = Table("grid_squares", key="square", notes=False)
