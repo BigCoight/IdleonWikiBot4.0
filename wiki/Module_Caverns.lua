@@ -385,9 +385,12 @@ local function extras(frame)
     return list
 end
 
-local function withExtras(frame, cells, k, heads)
+-- A row's note is the wiki's: Data:Caverns Notes, TableNote|<table>|<row>|note=,
+-- the row counted from 1. It follows the row's last cell (or its noteAt cell).
+local function withExtras(frame, cells, k, heads, notes, name)
     local list = extras(frame)
-    local note = frame.args['note' .. k]
+    local noted = notes and name and notes.get(name, k)
+    local note = noted and noted.note
     local at = cells.noteAt or #cells
     if note and note ~= '' and #cells > 0 then cells[at] = cells[at] .. '<br>' .. note end
     for _, one in ipairs(list) do
@@ -397,19 +400,20 @@ local function withExtras(frame, cells, k, heads)
     return cells
 end
 
--- Column headings, with the wiki's own heading (a tooltip, say) where head<i>=
--- gives one for column i.
-local function headed(frame, head)
-    for i = 1, #head do
-        local own = frame.args['head' .. i]
-        if own and own ~= '' then head[i] = own end
-    end
-    return head
+-- The line under a table: the wiki's own words about it (what a column means),
+-- from Data:Caverns Notes, TableNote|<table>|footer|note=.
+local function footer(notes, name)
+    local noted = notes.get(name, 'footer')
+    if noted and noted.note and noted.note ~= '' then return '\n' .. noted.note end
+    return ''
 end
 
 -- A table from rows of cells: head is the column names, rows a list of cells.
-local function drawn(frame, class, caption, head, rows)
-    local heads = headed(frame, withExtras(frame, head, 0, true))
+-- `name` names the table on Data:Caverns Notes, where its rows' notes and its
+-- footer are.
+local function drawn(frame, class, caption, head, rows, name)
+    local notes = name and T.notes('Data:Caverns Notes')
+    local heads = withExtras(frame, head, 0, true)
     -- A table with no headings (a list of lines) takes its columns from its
     -- widest row and draws no heading row.
     local count = #heads
@@ -422,7 +426,7 @@ local function drawn(frame, class, caption, head, rows)
         if before and before ~= '' then
             out[#out + 1] = { raw = '!colspan="' .. width .. '"|' .. before }
         end
-        local filled = withExtras(frame, cells, k)
+        local filled = withExtras(frame, cells, k, nil, notes, name)
         if cells.header then
             -- A row opening with a heading cell of its own (a level spanning
             -- rows) is written as it stands, so the table stays a table.
@@ -435,7 +439,7 @@ local function drawn(frame, class, caption, head, rows)
         end
     end
     return styled(T.draw(frame, { name = 'drawn', form = raw and 'table' or nil, class = class, caption = caption,
-        head = #heads > 0, columns = columns, rows = out }))
+        head = #heads > 0, columns = columns, rows = out })) .. (notes and footer(notes, name) or '')
 end
 
 local function list(rows)
@@ -457,7 +461,7 @@ function p.sediments(frame)
             or ('Clear ' .. figure(one.rocks) .. ' ' .. currency('Rock Layer', CURRENCY))
         rows[#rows + 1] = { resource(one.sediment), needs }
     end
-    return drawn(frame, classOf(frame), frame.args.caption, { 'Sediment', 'Rocks to Unlock' }, rows)
+    return drawn(frame, classOf(frame), frame.args.caption, { 'Sediment', 'Rocks to Unlock' }, rows, 'sediments')
 end
 
 -- How many measurements have a picture on the wiki (Measure 1 Icon to Measure
@@ -485,7 +489,7 @@ function p.schematics(frame)
         rows[#rows + 1] = row
     end
     return drawn(frame, classOf(frame, 'wikitable mw-collapsible'), frame.args.caption,
-        { 'level', 'Image', 'Name', 'Cost', 'Bonus' }, rows)
+        { 'level', 'Image', 'Name', 'Cost', 'Bonus' }, rows, 'schematics')
 end
 
 function p.majiks(frame)
@@ -498,7 +502,8 @@ function p.majiks(frame)
             noteAt = 2,
         }
     end
-    return drawn(frame, classOf(frame), frame.args.caption or 'Hole Majik', { 'Name', 'Bonus', 'Max Level' }, rows)
+    return drawn(frame, classOf(frame), frame.args.caption or 'Hole Majik', { 'Name', 'Bonus', 'Max Level' }, rows,
+        'majiks' .. (tonumber(frame.args.group) or 0))
 end
 
 function p.fountain(frame)
@@ -515,7 +520,7 @@ function p.fountain(frame)
         }
     end
     return drawn(frame, classOf(frame), frame.args.caption,
-        { 'Image', 'Name', 'Currency', 'Base Cost', 'Cost Scaling', 'Bonus/Description' }, rows)
+        { 'Image', 'Name', 'Currency', 'Base Cost', 'Cost Scaling', 'Bonus/Description' }, rows, 'fountain')
 end
 
 -- The Cove's upgrades on one page: page=0 Crystal, page=1 Jeweled. A level
@@ -536,7 +541,7 @@ function p.cove(frame)
             }
         end
     end
-    return drawn(frame, classOf(frame), frame.args.caption, { 'Name', 'Bonus', 'Currency', 'Cost' }, rows)
+    return drawn(frame, classOf(frame), frame.args.caption, { 'Name', 'Bonus', 'Currency', 'Cost' }, rows, 'cove')
 end
 
 function p.measurements(frame)
@@ -567,7 +572,7 @@ function p.studies(frame)
         rows[#rows + 1] = { titled(one.name), perLevel(one.bonus, one.perLevel) }
     end
     return drawn(frame, classOf(frame, 'wikitable mw-collapsible mw-uncollapsed'), frame.args.caption,
-        { 'Cavern', 'Bonus' }, rows)
+        { 'Cavern', 'Bonus' }, rows, 'studies')
 end
 
 -- A formula on L (the bot's plain arithmetic with pow) as a written fill:
@@ -590,7 +595,7 @@ function p.amplifiers(frame)
             '+' .. string.format('%.2f', one.scorePerLevel) .. 'x', tostring(one.maxLevel),
         }
     end
-    return drawn(frame, classOf(frame), frame.args.caption, { 'Image', 'Name', 'Buff', 'Score', 'Max Level' }, rows)
+    return drawn(frame, classOf(frame), frame.args.caption, { 'Image', 'Name', 'Buff', 'Score', 'Max Level' }, rows, 'amplifiers')
 end
 
 local function monument(frame)
@@ -602,7 +607,7 @@ function p.monumentUnlocks(frame)
     if one == nil then return '<span class="error">Caverns monumentUnlocks needs monument=0, 1 or 2</span>' end
     local rows = {}
     for _, unlock in ipairs(one.unlocks) do rows[#rows + 1] = { figure(unlock.hours), said(unlock.bonus) } end
-    return drawn(frame, classOf(frame), frame.args.caption or 'Monument Unlocks by Hours', { 'Hours', 'Bonus' }, rows)
+    return drawn(frame, classOf(frame), frame.args.caption or 'Monument Unlocks by Hours', { 'Hours', 'Bonus' }, rows, 'monumentUnlocks')
 end
 
 -- A monument's rewards: an opal, then each bonus with how it grows. A bonus
@@ -626,16 +631,20 @@ function p.monumentRewards(frame)
     if one == nil then return '<span class="error">Caverns monumentRewards needs monument=0, 1 or 2</span>' end
     -- The heads keep their numbers (head4 the scale, not drawn), so an
     -- article's head5= is still the cap.
-    local heads = headed(frame, { 'Bonus', 'Buff Type', 'Can Appear At', 'Scale Type', 'Cap' })
+    local heads = { 'Bonus', 'Buff Type', 'Can Appear At', 'Scale Type', 'Cap' }
+    local notes = T.notes('Data:Caverns Notes')
+    local below = footer(notes, one.name:lower() .. 'Rewards')
     -- The game text starts with <nowiki/>, not a space: a space would start a
     -- card body's line as preformatted text, and a bare + after a table's | is
     -- a caption.
     -- The reward's name leads (a card's title), its game text with the curve
     -- below it, and the buff type is a tag beside where it appears. The curve
-    -- shows how it scales, so the scale has no column. The buff type comes
-    -- from Data:Caverns Notes: the game's `x` and `%` marks are how the text
-    -- reads, not how the bonus stacks (a monument's Bonuses Multi is added to
-    -- Cosmo's bonus; its Opal chance multiplies the base chance).
+    -- shows how it scales, so the scale has no column. The buff type is the
+    -- data's `stacks`: how the reward stacks in the stat it feeds, read from
+    -- that stat's formula. The game's `x` and `%` marks are how the text reads,
+    -- not how the bonus stacks (a monument's Bonuses Multi is added to Cosmo's
+    -- bonus; its Opal chance multiplies the base chance). A note's type= still
+    -- stands over it (the Opal's).
     local rows = { { key = 'Opal', cells = { name = 'Opal', bonus = '<nowiki/>+1 ' .. picture('Opal', 36) .. '&nbsp;Opal',
         type = '', wave = 'Wave 1+', cap = '' } } }
     for at, reward in ipairs(one.rewards) do
@@ -645,14 +654,14 @@ function p.monumentRewards(frame)
                 or (written(reward.value) .. '%')
         end
         rows[#rows + 1] = { key = at, cells = { name = rewardName(reward.bonus),
-            bonus = '<nowiki/>' .. curved(reward.bonus, reward.curve), type = '',
+            bonus = '<nowiki/>' .. curved(reward.bonus, reward.curve), type = reward.stacks or '',
             wave = reward.wave and ('Wave ' .. reward.wave .. '+') or '', cap = cap } }
     end
-    return T.draw(frame, { name = one.name:lower() .. 'Rewards', class = classOf(frame), notes = T.notes('Data:Caverns Notes'),
+    return T.draw(frame, { name = one.name:lower() .. 'Rewards', class = classOf(frame), notes = notes,
         caption = frame.args.caption, rows = rows, columns = {
             { id = 'name', head = 'Reward' }, { id = 'bonus', head = heads[1], role = 'long' },
             { id = 'type', head = heads[2] }, { id = 'wave', head = heads[3] },
-            { id = 'cap', head = heads[5] } } })
+            { id = 'cap', head = heads[5] } } }) .. below
 end
 
 local FOE_FONT = { ['['] = '%', [';'] = ':', [']'] = '/' }
@@ -674,7 +683,7 @@ function p.braveryLines(frame)
         return '<span class="error">Caverns braveryLines needs part=foes, defeat or fled</span>'
     end
     -- A list of lines has no heading row: drawn leaves it out.
-    return drawn(frame, classOf(frame), frame.args.caption, head or {}, rows)
+    return drawn(frame, classOf(frame), frame.args.caption, head or {}, rows, 'braveryLines')
 end
 
 -- The Justice monument's end-of-run lines: the judge's when no chest was
@@ -685,7 +694,7 @@ function p.justiceEndings(frame)
         { said(endings.none), 'No Retirement Chests' },
         { said(endings.chests), 'Yes Retirement Chests' },
     }
-    return drawn(frame, classOf(frame), frame.args.caption or 'Justice Monument Dialogue', { 'Dialogue', 'Ending' }, rows)
+    return drawn(frame, classOf(frame), frame.args.caption or 'Justice Monument Dialogue', { 'Dialogue', 'Ending' }, rows, 'justiceEndings')
 end
 
 function p.harpStrings(frame)
@@ -698,7 +707,7 @@ function p.harpStrings(frame)
             noteAt = 3,
         }
     end
-    return drawn(frame, classOf(frame), frame.args.caption, { 'Letter', 'Name', 'Strum Effect', 'LV Bonus' }, rows)
+    return drawn(frame, classOf(frame), frame.args.caption, { 'Letter', 'Name', 'Strum Effect', 'LV Bonus' }, rows, 'harpStrings')
 end
 
 function p.harpNotes(frame)
@@ -709,7 +718,7 @@ function p.harpNotes(frame)
             or 'Unlocked From Start'
         rows[#rows + 1] = { picture(note.file, 36), note.text, cost }
     end
-    return drawn(frame, classOf(frame), frame.args.caption, { 'Image', 'Name', 'Cost to unlock' }, rows)
+    return drawn(frame, classOf(frame), frame.args.caption, { 'Image', 'Name', 'Cost to unlock' }, rows, 'harpNotes')
 end
 
 -- A Lamp wish's cost after the first: its base, then one more every 1/perLevel
@@ -748,7 +757,7 @@ end
 -- The Lamp's wishes. The wiki's notes (Data:Caverns Notes, TableNote
 -- lampWishes|<name>) fill the Notes column and may replace a cell: buff=.
 function p.lampWishes(frame)
-    local heads = headed(frame, { 'Image', 'Name', 'Unlock<br>Cost', 'Buff', 'Cost per Wish', 'Notes' })
+    local heads = { 'Image', 'Name', 'Unlock<br>Cost', 'Buff', 'Cost per Wish', 'Notes' }
     local rows = {}
     for _, one in ipairs(T.rows('Caverns', 'lamp')) do
         rows[#rows + 1] = { key = one.name, cells = {
@@ -763,7 +772,7 @@ function p.lampWishes(frame)
 end
 
 function p.rupies(frame)
-    local heads = headed(frame, { 'Rupie', 'Req' })
+    local heads = { 'Rupie', 'Req' }
     local rows = {}
     local rupies = list(T.values('Caverns', 'values').jars.rupies)
     local at = 1
@@ -783,7 +792,8 @@ function p.rupies(frame)
     end
     return styled(T.draw(frame, { name = 'rupies', class = classOf(frame, 'wikitable mw-collapsible'),
         caption = frame.args.caption, rows = rows,
-        columns = { { id = 'rupie', head = heads[1] }, { id = 'needs', head = heads[2] } } }))
+        columns = { { id = 'rupie', head = heads[1] }, { id = 'needs', head = heads[2] } } })) ..
+        footer(T.notes('Data:Caverns Notes'), 'rupies')
 end
 
 function p.jars(frame)
@@ -796,7 +806,7 @@ function p.jars(frame)
         }
     end
     return drawn(frame, classOf(frame, 'wikitable mw-collapsible'), frame.args.caption,
-        { 'Name', 'Bonus', 'Cost To Unlock' }, rows)
+        { 'Name', 'Bonus', 'Cost To Unlock' }, rows, 'jars')
 end
 
 -- The collectibles' pictures where the wiki's file is not the name with
@@ -807,7 +817,7 @@ function p.collectibles(frame)
     -- The page is the collectibles screen's, from the data; the picture is the
     -- wiki's file for the name. A row of the wiki's own before a collectible
     -- (the second page's unlock) is a note on Data:Caverns Notes, `before <Name>`.
-    local heads = headed(frame, { 'Name', 'Bonus', 'Page' })
+    local heads = { 'Name', 'Bonus', 'Page' }
     local rows = {}
     for _, one in ipairs(T.values('Caverns', 'values').jars.collectibles) do
         local name = titled(one.name)
@@ -827,7 +837,7 @@ function p.gambitBonuses(frame)
             'Caverns Gambit')
         rows[#rows + 1] = { figure(one.points), text, said(one.note) }
     end
-    return drawn(frame, classOf(frame), frame.args.caption, { 'Points', 'Bonus', 'Note' }, rows)
+    return drawn(frame, classOf(frame), frame.args.caption, { 'Points', 'Bonus', 'Note' }, rows, 'gambitBonuses')
 end
 
 function p.bellMethods(frame)
@@ -835,7 +845,7 @@ function p.bellMethods(frame)
     for _, one in ipairs(T.rows('Caverns', 'bellMethods')) do
         rows[#rows + 1] = { ' ' .. said(one.text, nil, true), (METHOD_COSTS[one.method] and METHOD_COSTS[one.method]() or '') }
     end
-    return drawn(frame, classOf(frame), frame.args.caption, { 'Method', 'Cost' }, rows)
+    return drawn(frame, classOf(frame), frame.args.caption, { 'Method', 'Cost' }, rows, 'bellMethods')
 end
 
 -- The wiki's own facts on the Bell, Justice and Gambit tables live on

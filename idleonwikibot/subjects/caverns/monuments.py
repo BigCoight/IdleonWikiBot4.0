@@ -18,6 +18,7 @@ from typing import Any
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.world5.hole.monument_reward import MonumentReward
+from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.world5.hole.amp_debuff_facts import AmpDebuffFacts
 from idleonwikibot.repos.world5.hole.bravery_enemy_repo import BraveryEnemyRepo
 from idleonwikibot.repos.world5.hole.bravery_line_repo import BraveryLineRepo
@@ -46,6 +47,44 @@ AMP_SCORE = (11, 9, 8, 10, 8, 7, 10, 7)
 AMP_MAX = (100, 100, 20, 100, 30, 20, 24, 40)
 
 
+#: How a stacking kind reads on a reward card: summed with others, or a factor of its own.
+BUFF_TYPES = {"added": "Additive", "percent group": "Additive", "multiplier group": "Additive",
+              "percent": "Multiplicative", "multiplier": "Multiplicative"}
+
+#: The rule a monument's rewards are worked in, which reads its own reward
+#: ``Holes("MonumentROGbonuses", t, n)`` (the Bonuses Multi) for the others.
+MONUMENT_RULE = "Holes.MonumentROGbonuses"
+SELF_READ = re.compile(r"^Holes\('MonumentROGbonuses', [^,]+, (\d+)\)$")
+
+
+def buff_types(source: Source) -> dict[str, str]:
+    """How each reward stacks in the stat it feeds, by ``<monument>:<reward>``,
+    read from the stat's formula (`StatBonusRepo`): "Additive" where it is
+    summed with other bonuses, "Multiplicative" where it is a factor of its
+    own, and the stat it feeds. A reward the monument's own rule reads (its
+    Bonuses Multi) is read there, for every monument."""
+    found: dict[str, set[tuple[str, str]]] = {}
+    own: dict[int, set[str]] = {}
+    for stat in source.repo(StatBonusRepo).as_list:
+        name = stat.name or ""
+        for grant in stat.grants:
+            if grant.repository == "MonumentRewardRepo":
+                found.setdefault(grant.key, set()).update(
+                    (BUFF_TYPES[one], name) for one in grant.stacks if one in BUFF_TYPES)
+        if stat.id == MONUMENT_RULE:
+            for term in stat.unresolved:
+                matched = SELF_READ.match(term.term)
+                if matched:
+                    own.setdefault(int(matched.group(1)), set()).update(
+                        BUFF_TYPES[one] for one in term.stacks if one in BUFF_TYPES)
+    out = {key: "; ".join(f"{word} ({where})" if where else word for word, where in sorted(ways))
+           for key, ways in found.items() if ways}
+    for reward, words in own.items():
+        for monument in range(len(MONUMENTS)):
+            out.setdefault(f"{monument}:{reward}", " / ".join(sorted(words)) + " (its sum multiplies the other rewards)")
+    return out
+
+
 def monument_rows(source: Source) -> list[dict[str, Any]]:
     """Each monument: its unlocks by hours, and its rewards with value and kind.
 
@@ -55,6 +94,7 @@ def monument_rows(source: Source) -> list[dict[str, Any]]:
     unlocks = source.repo(MonumentUnlockRepo).as_list
     rewards = source.repo(MonumentRewardRepo).as_list
     waves = source.repo(MonumentRewardWaveFacts)
+    stacking = buff_types(source)
     monuments = []
     for at, name in enumerate(MONUMENTS):
         mine = [one for one in rewards if one.monument == at]
@@ -73,6 +113,7 @@ def monument_rows(source: Source) -> list[dict[str, Any]]:
                     "value": number(one.value),
                     **({"curve": drawn} if (drawn := fitted_curve(one.bonus_curve)) is not None else {}),
                     **_wave(waves.get(f"{at}:{one.position}")),
+                    **({"stacks": stacking[key]} if (key := f"{at}:{one.position}") in stacking else {}),
                 }
                 for one in sorted(mine, key=lambda one: one.position)
             ],

@@ -15,7 +15,9 @@
 #
 #   [[source]]
 #   call       = "Windwalker"        # the block called, without _customBlock_
-#   table      = "AlchBubbles"       # or: the DNSM field read (one of the two)
+#   table      = "AlchBubbles"       # or: the DNSM field read
+#   save       = "Gaming"            # or: the save list indexed, its index the key
+#                                    #   (one of the three)
 #   dispatch   = "CompassBonus"      # the first argument, where the block dispatches
 #   prefix     = "StatueBonusGiven"  # or: the first argument starts with this and
 #                                    #     the rest of it is the key
@@ -70,8 +72,10 @@
 #
 # A term that is not a bonus: arithmetic (`getLOG`), the player's progress, a
 # value the formula computes for itself. Listed so the report can tell "nobody
-# has written this source down" from "this is not a source". Every save read
-# is the player's own state and is never a source; it needs no entry.
+# has written this source down" from "this is not a source". A save read is
+# the player's own state and needs no entry, unless the slot is the level of an
+# upgrade the game lists: then it is a `save` source (`Gaming[2]`, the Sprout
+# Speed fertilizer upgrade).
 
 # --- Calls with no dispatch -------------------------------------------------
 
@@ -772,6 +776,59 @@ repository = "GamingPaletteRepo"
 match = "#position"
 text = "bonus"
 evidence = "GamingStatType(\"PaletteBonus\", t) totals CustomLists.GamingPalette[t] by Spelunk[9][t]."
+
+[[source]]
+save = "Gaming"
+key = 0
+key_min = 1
+key_max = 4
+key_offset = 1
+repository = "GamingUpgradeRepo"
+match = "#position"
+text = "desc"
+evidence = "GamingStatType(\"FertilizerUpgCosts\", t) prices Gaming[1 + t], and SproutCapacity reads Gaming[3]: Gaming[1..3] are the levels of CustomLists.GamingUpgrade[0..2] (Sprout Value, Speed, Capacity)."
+
+[[source]]
+call = "GamingStatType"
+dispatch = "ImportItemBonus"
+key = 1
+repository = "GamingShopUpgradeRepo"
+match = "index"
+where = "shop=import"
+text = "text"
+evidence = "GamingStatType(\"ImportItemBonus\", t) reads GamingSprout[25 + t][0], import t's level; ImportItemCOST prices it from CustomLists.GamingBoxes[t]."
+
+[[source]]
+call = "GamingStatType"
+dispatch = "AcornShopBonus"
+key = 1
+repository = "GamingShopUpgradeRepo"
+match = "index"
+where = "shop=acorn"
+text = "text"
+evidence = "GamingStatType(\"AcornShopBonus\", t): the Acorn Shop's upgrade t, its level in GamingSprout[27][2 + t] (OptionsListAccount[415] for t 2)."
+
+[[source]]
+call = "GamingStatType"
+dispatch = "RatShopBonuses"
+key = 1
+repository = "GamingShopUpgradeRepo"
+match = "index"
+where = "shop=rat"
+text = "text"
+evidence = "GamingStatType(\"RatShopBonuses\", t): King Rat's upgrade t, its level in GamingSprout[33][t + 1]."
+
+[[source]]
+save = "Gaming"
+key = 0
+key_min = 7
+key_max = 8
+key_offset = 7
+repository = "GamingShopUpgradeRepo"
+match = "index"
+where = "shop=mutate"
+text = "text"
+evidence = "MutateUpgCosts prices Gaming[7] and the Mutation screen draws it as the upgrade's level (\"LV.\" + Gaming[7]); SproutGrowthCHANCEperMUT reads it."
 
 [[source]]
 call = "GamingStatType"

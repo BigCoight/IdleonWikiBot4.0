@@ -23,6 +23,7 @@ marks and all; the module fills them.
 
 from __future__ import annotations
 
+import dataclasses
 import re
 from collections import defaultdict
 from collections.abc import Callable
@@ -65,8 +66,11 @@ class System:
     #: The heading a grouped list puts the system under (Equipment, World 2).
     family: str = ""
     #: The wiki's file for a row, by the wiki's naming: ``{field}`` from the
-    #: row, ``{#i}`` its place from 0, ``{#n}`` from 1.
+    #: row, ``{field+1}`` its number plus one, ``{#i}`` its place from 0,
+    #: ``{#n}`` from 1. ``words`` maps a field's value to the word the file
+    #: name uses (a bubble's cauldron to its colour).
     picture: str = ""
+    words: dict[str, dict[str, str]] = dataclasses.field(default_factory=dict)
     #: Where a curve is a number a level, the field holding what it starts from.
     base: str = ""
     #: The curve ``}`` stands for where the row has one of its own (a talent's
@@ -149,9 +153,11 @@ def _cased(text: str) -> str:
 BLANK = "_"
 
 
-def _filled(pattern: str, row: dict[str, Any], place: int, slot: int | None = None) -> str:
-    """``pattern`` with ``{field}`` from the row (``[]`` the slot's entry),
-    ``{#i}``/``{#n}`` its place, and ``{#a}`` the amount's mark."""
+def _filled(pattern: str, row: dict[str, Any], place: int, slot: int | None = None,
+            words: dict[str, dict[str, str]] | None = None) -> str:
+    """``pattern`` with ``{field}`` from the row (``[]`` the slot's entry; a
+    ``words`` mapping applied; ``+1`` its number plus one), ``{#i}``/``{#n}``
+    its place, and ``{#a}`` the amount's mark."""
     def fill(part: str) -> str:
         field, _, rest = part.partition("}")
         if field == "#i":
@@ -160,8 +166,14 @@ def _filled(pattern: str, row: dict[str, Any], place: int, slot: int | None = No
             return str(place + 1) + rest
         if field == "#a":
             return "{" + rest
-        value = _field(row, field, slot)
-        return ("" if value is None or value == BLANK else str(value)) + rest
+        plus = field.endswith("+1")
+        name = field[:-2] if plus else field
+        value = _field(row, name, slot)
+        if value is None or value == BLANK:
+            return rest
+        if plus:
+            return str(int(float(value)) + 1) + rest
+        return (words or {}).get(name, {}).get(str(value), str(value)) + rest
 
     pieces = pattern.split("{")
     return pieces[0] + "".join(fill(one) for one in pieces[1:])
@@ -176,7 +188,7 @@ def picture_name(system: System, row: dict[str, Any], place: int) -> str:
     """The wiki file a row's picture would be, by its system's naming; "" for none."""
     if not system.picture:
         return ""
-    name = _filled(system.picture, row, place)
+    name = _filled(system.picture, row, place, words=system.words)
     stem, dot, suffix = name.rpartition(".")
     if system.case == "title":
         stem = _cased(stem)
@@ -349,6 +361,8 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
             # `&` is the game's line break; the other marks are dropped.
             kept = "".join(" " if one == "&" else "" if one in system.strip else one for one in text)
             text = re.sub(r"\s+", " ", kept).strip()
+        # `₣` is the game's picture of a bit, drawn in its font.
+        text = re.sub(r"\s*₣", " Bits", text).strip()
         if text:
             entry["text"] = text
         made = _curve(system, row, bonus.slot, source, bonus.text)
@@ -358,6 +372,8 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
             entry["secondCurve"] = made
         elif made is not None:
             entry["curve"] = made
+            if made.get("kind") in GROWTH:
+                entry["growth"] = GROWTH[made["kind"]]
         if system.brace and marked:
             entry["brace"] = system.brace
         tiers = [_number(_field(row, one.strip(), bonus.slot)) for one in system.tiers.split(",") if one.strip()]
@@ -572,6 +588,38 @@ def _place_entries(
     return out
 
 
+#: How a bonus grows with its level, by the kind of the game's scaling its curve
+#: is read from (``LevelCurve.kind``); a fitted curve that matches none has none.
+GROWTH = {
+    "constant": "Flat", "add": "Linear", "intervalAdd": "Stepped", "ceil": "Stepped",
+    "decay": "Diminishing", "decayMulti": "Diminishing", "cheaper": "Diminishing", "charm": "Diminishing",
+    "addDecay": "Diminishing", "addRising": "Accelerating", "double": "Accelerating", "power": "Accelerating",
+}
+
+#: How each stacking kind (:mod:`core.bonuses.stacking`) is written in a list's
+#: ``stacks``; a group's kind takes its number within the stat, and a factor that
+#: divides the stat a leading ``/``.
+STACK_CODES = {
+    "added": "+", "percent": "%", "percent group": "%", "multiplier": "x", "multiplier group": "x",
+    "cap": "cap", "floor": "floor", "power": "pow", "gate": "gate", "unclassified": "?",
+}
+DIVIDING = frozenset({"percent", "percent group", "multiplier", "multiplier group"})
+
+
+def _stacks(kept: list[StatBonusGrant], listed: list[str], names: dict[_Bonus, str]) -> list[str]:
+    """How each listed bonus stacks in the stat, in the list's order: ``%2`` is
+    the second group of terms summed into one percentage factor."""
+    numbers: dict[str, int] = {}
+    codes: dict[str, set[str]] = defaultdict(set)
+    for one in kept:
+        for kind in one.stacks or ["unclassified"]:
+            code = STACK_CODES.get(kind, "?")
+            if kind.endswith("group") and one.group:
+                code += str(numbers.setdefault(one.group, len(numbers) + 1))
+            codes[names[_identity(one)]].add(("/" if one.divides and kind in DIVIDING else "") + code)
+    return [" ".join(sorted(codes.get(name) or {"?"})) for name in listed]
+
+
 def _stat_list(
     stat: StatBonus,
     grants: list[StatBonusGrant],
@@ -588,6 +636,7 @@ def _stat_list(
         "bonuses": list(dict.fromkeys(names[_identity(one)] for one in kept)),
         "includes": [by_rule.get(one) or one for one in includes],
     }
+    out["stacks"] = _stacks(kept, out["bonuses"], names)
     percent = list(dict.fromkeys(names[_identity(one)] for one in kept if one.percent))
     if percent:
         out["percent"] = percent

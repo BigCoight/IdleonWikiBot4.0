@@ -13,6 +13,7 @@ from idleonwikibot.core.bonuses.places import (
     rule_places,
 )
 from idleonwikibot.core.bonuses.resolve import POSITION, Resolver, Row, Rows, bonus_terms
+from idleonwikibot.core.bonuses.stacking import Stacking, term_stacking
 from idleonwikibot.core.bonuses.terms import Formulas, Term, rule_code
 from idleonwikibot.facts.misc.stat_formulas import STAT_FORMULAS
 from idleonwikibot.models.misc.stat_bonus import (
@@ -27,9 +28,10 @@ from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.registry import all_repositories
 
-#: A rule is a stat when this many of its own terms read game rows: the place
-#: where bonuses meet. One such term is a lookup of one row, not a total.
-LEAST_SOURCES = 2
+#: A rule is a stat when this many of its own terms read game rows. One is
+#: enough: Gaming's evolution chance reads one row (a crop scientist bonus)
+#: besides the save's upgrade levels, and is still a stat a player looks up.
+LEAST_SOURCES = 1
 
 
 def stat_names() -> dict[str, str]:
@@ -242,6 +244,7 @@ class StatBonusRepo(Repository[StatBonus]):
         unresolved: list[StatBonusTerm] = []
         percent = formulas.percent(rule)
         found = rule_places(rule_code(formulas.rules[rule]))
+        stacking = {str(term): ways for term, ways in term_stacking(rule_code(formulas.rules[rule])).items()}
 
         def wheres(term: Term) -> list[str]:
             return [str(one) if one is not None else "" for one in found.terms.get(term) or [None]]
@@ -257,19 +260,21 @@ class StatBonusRepo(Repository[StatBonus]):
                             includes.append((target, term in percent, where, against))
                 if source is None:
                     continue
-            if term.kind == "save" or term.name in GUARD_CALLS or resolver.is_working(term):
+            if (term.kind == "save" and resolver.source_of(term) is None)                     or term.name in GUARD_CALLS or resolver.is_working(term):
                 continue
             found_source, rows = resolver.rows(term)
+            ways = _stacks(stacking.get(str(term), set()), rule)["stacks"]
             if found_source is None:
-                unresolved.append(StatBonusTerm(term=str(term), reason="no source"))
+                unresolved.append(StatBonusTerm(term=str(term), reason="no source", stacks=ways))
             elif not rows:
                 reason = "computed key" if found_source.key_of(term) is None else "no row"
-                unresolved.append(StatBonusTerm(term=str(term), reason=reason))
+                unresolved.append(StatBonusTerm(term=str(term), reason=reason, stacks=ways))
             else:
                 aimed = found.targets.get(term, "")
+                stacks = _stacks(stacking.get(str(term), set()), rule)
                 for where in wheres(term):
                     grants.extend(self._grant(term, row, resolver, term in percent)
-                                  .model_copy(update={"where": where, "target": aimed})
+                                  .model_copy(update={"where": where, "target": aimed, **stacks})
                                   for row in rows)
         return _Direct(grants, includes, unresolved, found)
 
@@ -304,3 +309,11 @@ class StatBonusRepo(Repository[StatBonus]):
                 "cannot build, whose terms resolve to no row: " + ", ".join(missing)
             )
         return found
+
+
+def _stacks(ways: set[Stacking], rule: str) -> dict[str, Any]:
+    """A grant's stacking fields from the places its term is read in ``rule``."""
+    kinds = sorted({one.kind for one in ways}) or ["unclassified"]
+    groups = sorted({one.group for one in ways if one.group})
+    return {"stacks": kinds, "group": f"{rule}@{groups[0]}" if groups else "",
+            "divides": any(one.divides for one in ways)}

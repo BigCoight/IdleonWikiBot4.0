@@ -27,6 +27,9 @@
 --       {{TableNote|Mining Power & Efficiency|Big Pick|name={{TalentIcon|Big Pick|Warrior|y}}|system=[[Warrior#Big Pick|Warrior Talent]]|text=A single hit with multiplied Mining Efficiency (Active)}}
 --   The cells are name, system and text, and note: a remark in a Notes column,
 --   which the list draws only where one of its rows has one.
+--   picture=<file> draws that file beside the row's name, for a bonus whose
+--   picture no rule finds; a list's own note stands over one under `all`:
+--       {{TableNote|all|Anotha One|picture=Schematic102.png}}
 --
 -- A name `bonuses=` gives that the data does not hold is drawn as an error row
 -- naming it, never dropped: a list that quietly lost a row reads as complete.
@@ -51,10 +54,60 @@ end
 
 -- The notes Data:Bonus Notes writes for every list (table `all`), by bonus.
 local shared
+-- The pictures the list being drawn sets on its own notes page, by bonus.
+local listPictures = {}
+-- How each bonus of the list being drawn stacks in its stat, by bonus: the
+-- stat's `stacks`, one code per bonus in the order of its `bonuses`.
+local listStacks = {}
+
+-- What each stacking code says, for its tooltip. A number after `%` or `x` is
+-- the group the bonus is summed in; a leading `/` is a factor that divides.
+local STACKS = {
+    ['+'] = 'Added to the stat',
+    ['%'] = 'Its own percentage factor: the stat times (1 + bonus/100)',
+    ['x'] = 'Its own multiplier: the stat times the bonus',
+    cap = 'Caps the stat: the smaller of the two counts',
+    floor = 'A floor under the stat: the larger of the two counts',
+    pow = 'A power in the stat\'s formula',
+    gate = 'Turns part of the stat on or off',
+    ['?'] = 'Not read from the formula yet',
+}
+
+-- One code as a chip with its tooltip.
+local function chip(code, sizes)
+    local divides = code:sub(1, 1) == '/'
+    local bare = divides and code:sub(2) or code
+    local kind, group = bare:match('^([%%x])(%d+)$')
+    local said
+    if kind then
+        local others = (sizes[bare] or 1) - 1
+        said = 'Summed with ' .. (others > 0 and (others .. ' other bonus' .. (others == 1 and '' or 'es') .. ' of this list')
+            or 'other terms of the formula') .. ' (group ' .. group .. '), the sum then ' ..
+            (kind == '%' and 'one percentage factor' or 'one multiplier')
+    else
+        said = STACKS[bare] or bare
+    end
+    if divides then said = said .. ', dividing the stat' end
+    local shown = (divides and '÷' or '') .. (kind and (kind == '%' and 'Σ%' or 'Σ×') .. group or
+        (bare == 'x' and '×' or bare))
+    return '<abbr title="' .. said .. '" style="cursor:help;white-space:nowrap">' .. shown .. '</abbr>'
+end
+-- A notes page read once per page render: Module:Notes parses the page on
+-- every call, and a skill's tabs draw dozens of lists from one page.
+local readNotes
+do
+    local held = {}
+    readNotes = function(title, template)
+        local key = title .. '|' .. template
+        if held[key] == nil then held[key] = Notes.read(title, template) end
+        return held[key]
+    end
+end
+
 local function sharedNotes()
     if shared then return shared end
     shared = {}
-    for _, one in ipairs(Notes.read(SHARED, 'TableNote').notes) do
+    for _, one in ipairs(readNotes(SHARED, 'TableNote').notes) do
         if mw.text.trim(one.args[1] or '') == 'all' then
             shared[mw.text.trim(one.args[2] or '')] = one.args
         end
@@ -121,7 +174,18 @@ local function row(name, data)
         system = link(bonus.page, bonus.system),
         text = textCell(bonus),
     }
+    if listStacks[name] then
+        local sizes = listStacks['\0sizes'] or {}
+        local chips = {}
+        for code in listStacks[name]:gmatch('%S+') do chips[#chips + 1] = chip(code, sizes) end
+        cells.stack = table.concat(chips, ' ') ..
+            (bonus.growth and ('<br><small>' .. bonus.growth .. '</small>') or '')
+    end
     local note = sharedNotes()[name]
+    local picture = listPictures[name] or (note and note.picture)
+    if picture and mw.text.trim(picture) ~= '' then
+        cells.name = '[[File:' .. mw.text.trim(picture) .. '|32px|link=]] ' .. (bonus.item or name)
+    end
     if note then
         for _, column in ipairs({ 'name', 'system', 'text' }) do
             if note[column] and note[column] ~= '' then cells[column] = note[column] end
@@ -134,11 +198,13 @@ end
 -- list does not have. Its cells come from the note itself.
 local function added(page, title, seen)
     local out = {}
-    for _, one in ipairs(Notes.read(page, 'TableNote').notes) do
+    for _, one in ipairs(readNotes(page, 'TableNote').notes) do
         local key = mw.text.trim(one.args[2] or '')
         if mw.text.trim(one.args[1] or '') == title and key ~= '' and not seen[key] then
             seen[key] = true
-            out[#out + 1] = { key = key, cells = { name = key, system = '', text = '' } }
+            local picture = mw.text.trim(one.args.picture or '')
+            out[#out + 1] = { key = key, cells = { name = picture ~= '' and
+                ('[[File:' .. picture .. '|32px|link=]] ' .. key) or key, system = '', text = '' } }
         end
     end
     return out
@@ -162,7 +228,7 @@ for n = 1, 7 do ICONS['World ' .. n] = 'Quest Icon World' .. n end
 --- The columns with fixed widths: a family opening or closing leaves the table
 --- as wide as it was.
 local function fixedWidths(columns)
-    local widths = { name = '28%', system = '16%', note = '20%' }
+    local widths = { name = '28%', system = '16%', stack = '10%', note = '20%' }
     local out = {}
     for i, column in ipairs(columns) do
         local width = widths[column.id]
@@ -293,6 +359,31 @@ function p.list(frame)
         page = 'Data:' .. mw.title.getCurrentTitle().rootText .. ' Notes'
     end
     local reader = T.notes(page)
+    -- How the stat's bonuses stack, and the size of each group.
+    listStacks = {}
+    local sizes = {}
+    for _, stat in ipairs(split(args.stat)) do
+        local listed = data.stats[stat]
+        if listed and listed.stacks then
+            for at, name in ipairs(listed.bonuses) do
+                local code = listed.stacks[at]
+                if code and not listStacks[name] then
+                    listStacks[name] = code
+                    for one in code:gmatch('%S+') do
+                        local group = one:gsub('^/', ''):match('^[%%x]%d+$')
+                        if group then sizes[group] = (sizes[group] or 0) + 1 end
+                    end
+                end
+            end
+        end
+    end
+    if next(listStacks) then listStacks['\0sizes'] = sizes end
+    listPictures = {}
+    for _, one in ipairs(readNotes(page, 'TableNote').notes) do
+        if mw.text.trim(one.args[1] or '') == title and mw.text.trim(one.args.picture or '') ~= '' then
+            listPictures[mw.text.trim(one.args[2] or '')] = one.args.picture
+        end
+    end
     -- One list: cards where `style=cards`, otherwise a table in families. A
     -- Notes column only where a note on that list says something there.
     -- The bonuses some of these stats read for a hit on some monsters only, and
@@ -305,7 +396,8 @@ function p.list(frame)
     local function draw(name, listed, shown, sections)
         local columns = { { id = 'name', head = 'Name' }, { id = 'system', head = 'Category' },
             { id = 'text', head = 'Description' } }
-        for _, one in ipairs(Notes.read(page, 'TableNote').notes) do
+        if next(listStacks) then columns[#columns + 1] = { id = 'stack', head = 'Stacks' } end
+        for _, one in ipairs(readNotes(page, 'TableNote').notes) do
             if mw.text.trim(one.args[1] or '') == name and (one.args.note or '') ~= '' then
                 columns[#columns + 1] = { id = 'note', head = 'Notes' }
                 break
@@ -354,15 +446,65 @@ function p.list(frame)
         if places[id].replaces then outside[#outside + 1] = places[id].label end
     end
     local out, heads = {}, {}
+    -- A list with no rows is not drawn: a heading over nothing reads as a
+    -- table that failed. What raises it through other stats is still said.
+    -- `added` marks what it finds as seen, so it is asked on a copy.
+    local probe = {}
+    for key, value in pairs(seen) do probe[key] = value end
+    local drawn = #names > 0 or #added(page, title, probe) > 0
     if only then heads[#heads + 1] = 'These count only against ' .. only .. '.' end
     if #outside > 0 then
         heads[#heads + 1] = 'These count everywhere except ' .. spoken(outside) .. '; what counts there is below.'
     end
-    if #heads > 0 then out[#out + 1] = "<small>''" .. table.concat(heads, ' ') .. "''</small>" end
-    out[#out + 1] = draw(title, names, seen)
+    if drawn and next(listStacks) then
+        local count, groups, divides = {}, {}, 0
+        for name, code in pairs(listStacks) do
+            if name ~= '\0sizes' then
+                for one in code:gmatch('%S+') do
+                    if one:sub(1, 1) == '/' then divides = divides + 1 end
+                    local bare = one:gsub('^/', '')
+                    local kind, group = bare:match('^([%%x])(%d+)$')
+                    if kind then groups[bare] = true else count[bare] = (count[bare] or 0) + 1 end
+                end
+            end
+        end
+        local parts = {}
+        local function say(n, one, many) if n and n > 0 then parts[#parts + 1] = n .. ' ' .. (n == 1 and one or many) end end
+        say(count['+'], 'added', 'added')
+        local sizes = listStacks['\0sizes'] or {}
+        local named = {}
+        for group in pairs(groups) do named[#named + 1] = group end
+        table.sort(named)
+        -- Each kind of group once: how many bonuses, in how many groups, and each group's size.
+        for _, kind in ipairs({ '%', 'x' }) do
+            local each, total = {}, 0
+            for _, group in ipairs(named) do
+                if group:sub(1, 1) == kind then each[#each + 1] = sizes[group]; total = total + sizes[group] end
+            end
+            table.sort(each, function(a, b) return a > b end)
+            if #each > 0 then
+                parts[#parts + 1] = total .. ' summed into ' .. (#each == 1 and 'one ' or (#each .. ' ')) ..
+                    (kind == '%' and 'percentage factor' or 'multiplier') .. (#each == 1 and '' or 's') ..
+                    (#each > 1 and (' (' .. table.concat(each, ', ') .. ')') or '')
+            end
+        end
+        say(count['%'], 'own percentage factor', 'own percentage factors')
+        say(count['x'], 'own multiplier', 'own multipliers')
+        say(count.cap, 'cap', 'caps')
+        say(count.floor, 'floor', 'floors')
+        say(count.pow, 'power', 'powers')
+        say(count.gate, 'switch', 'switches')
+        say(count['?'], 'not read yet', 'not read yet')
+        if #parts > 0 then
+            heads[#heads + 1] = 'How these stack: ' .. table.concat(parts, '; ') .. '.' ..
+                (divides > 0 and (' ' .. divides .. ' of the factors divide the stat.') or '')
+        end
+    end
+    if drawn and #heads > 0 then out[#out + 1] = "<small>''" .. table.concat(heads, ' ') .. "''</small>" end
+    if drawn then out[#out + 1] = draw(title, names, seen) end
     if #also > 0 then
-        out[#out + 1] = '<small>Also raised by everything that raises: ' ..
-            table.concat(also, ', ') .. '.</small>'
+        out[#out + 1] = '<small>' .. (drawn and 'Also raised' or (mw.text.nowiki(title) .. ' is raised')) ..
+            ' by everything that raises: ' .. table.concat(also, ', ') .. '.</small>'
     end
     -- A place that replaces the stat is a list of its own, opened by what it
     -- says; the places that add share one list, a section each.
@@ -532,9 +674,16 @@ function p.skilling(frame)
     for _, key in ipairs({ 'noeff', 'noafk', 'nospd', 'noprow', 'nomini' }) do
         flags[key] = mw.text.trim(args.exponly or '') ~= '' and 't' or (args[key] or '')
     end
-    local tabs = { page .. ' Specific=\n' .. specific, 'General Skill Boosts=\n' .. lists(frame, subpage('General'), flags) }
+    -- A tab whose lists all drew nothing is left out.
+    local tabs = {}
+    local function tab(name, text)
+        if mw.text.trim(text) ~= '' then tabs[#tabs + 1] = name .. '=\n' .. text end
+    end
+    tab(page .. ' Specific', specific)
+    tab('General Skill Boosts', lists(frame, subpage('General'), flags))
     local stat = STATS[mw.ustring.lower(mw.text.trim(args.stat or ''))]
-    if stat then tabs[#tabs + 1] = stat .. '=\n' .. lists(frame, subpage(stat), {}) end
+    if stat then tab(stat, lists(frame, subpage(stat), {})) end
+    if #tabs == 0 then return '' end
     return frame:extensionTag('tabber', '\n' .. table.concat(tabs, '\n|-|\n') .. '\n')
 end
 

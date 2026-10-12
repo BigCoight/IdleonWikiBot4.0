@@ -15,6 +15,9 @@
 #   name       = "{displayName}"         # the row's name: {field} from the row
 #                                        #   as the export writes it ("{name}" if
 #                                        #   left out)
+#   words      = {cauldron = {"Power Cauldron" = "Orange"}}
+#                                        # a field's value as the picture's name
+#                                        #   writes it (written [system.words.<field>])
 #   case       = "title"                 # "title": the game's capitals and
 #                                        #   underscores read as the wiki writes
 #                                        #   names (HEARTY_DIGGY -> Hearty Diggy)
@@ -142,8 +145,14 @@ system = "Alchemy Bubbles"
 page = "Alchemy"
 case = "title"
 curve = "bonusCurve"
-picture = "{name}.png"
+picture = "{cauldron}Bubble{index+1}.png"
 family = "World 2"
+
+[system.words.cauldron]
+"Power Cauldron" = "Orange"
+"Quicc Cauldron" = "Green"
+"High-IQ Cauldron" = "Purple"
+"Kazam Cauldron" = "Yellow"
 
 [[system]]
 repository = "CompassUpgradeRepo"
@@ -173,16 +182,16 @@ family = "World 2"
 repository = "HoleBuildingRepo"
 system = "The Caverns"
 page = "The Caverns"
-picture = "{name}.png"
+picture = "Schematic{position}.png"
 family = "World 5"
 
 [[system]]
 repository = "CompanionRepo"
-system = "Companions"
-page = "Companions"
+system = "Pets"
+page = "Pets"
 name = "{displayName}"
 strip = "{"
-picture = "{displayName}.png"
+picture = "{displayName} Idle.gif"
 family = "Account"
 
 [[system]]
@@ -199,6 +208,7 @@ system = "Arcade"
 page = "Arcade"
 name = "Arcade Bonus"
 curve = "bonusCurve"
+picture = "Arcade Ball.png"
 family = "World 2"
 
 [[system]]
@@ -357,6 +367,7 @@ repository = "SummoningWinBonusRepo"
 system = "Summoning"
 page = "Summoning"
 name = "Winner Bonus"
+strip = "<"
 family = "World 6"
 
 [[system]]
@@ -558,6 +569,21 @@ page = "Atom Collider"
 curve = "bonusCurve"
 picture = "{name}.png"
 family = "World 3"
+
+[[system]]
+repository = "GamingUpgradeRepo"
+system = "Gaming Fertilizer"
+page = "Gaming"
+picture = "Gaming Fertilizer {#n}.png"
+family = "World 5"
+
+[[system]]
+repository = "GamingShopUpgradeRepo"
+system = "Gaming"
+page = "Gaming"
+curve = "bonusCurve"
+picture = "Gaming Imports {name}.png"
+family = "World 5"
 
 [[system]]
 repository = "MsaBonusFacts"

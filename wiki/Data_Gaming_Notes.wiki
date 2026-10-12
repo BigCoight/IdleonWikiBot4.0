@@ -18,6 +18,7 @@ The tables and their columns:
 * <code>mutations</code>: row = the plant's picture number, from 1 (Fungi); <code>plant</code> is its name (the game names none); <code>before 1</code> holds the Sprout, the plant before any mutation; columns <code>name</code>, <code>effect</code>
 * <code>paletteTips</code>: row = the tip, from 1; column <code>tip</code>
 * <code>fertilizer</code>: row = the upgrade's name as the game spells it (Sprout Value, Sprout Speed, Sprout Capacity); column <code>note</code>
+* <code>imports</code>, <code>acornShop</code>, <code>kingRat</code>: row = the import's or upgrade's name as the bot writes it (Little Sprinkler, Autumn Squirrel (Upgrade 1)); column <code>note</code>
 * <code>shellRanks</code>, <code>bogLog</code>, <code>snails</code>: drawn from the game alone
 
 A line that matches no row, or a call missing its closing
@@ -37,5 +38,8 @@ A line that matches no row, or a call missing its closing
 {{TableNote|mutations|8|plant=Chemical}}
 {{TableNote|mutations|9|plant=Royale}}
 {{TableNote|fertilizer|Sprout Speed|note=This value is without any other sources of speed increase.}}
+{{TableNote|imports|Little Sprinkler|note=The Sprinkler icon might not appear until upgrading it to at least Level 1.<br><br>Though the [[Gem_Shop#World_5|Golden Sprinkler]] gem shop purchase states "Each additional purchase boosts this chance by 1.5x", each upgrade actually provides a 30%, 43%, 53% or 60% chance to not use its charge. This value is additive with the Palette bonus and caps at 82%.}}
+{{TableNote|imports|Bog Log|note=Capped at 80% Total Chance}}
+{{TableNote|imports|POiNG Controller|note=There are 3 ways to gain points in pong:<br> 1. Score a goal in the enemy's side<br> 2. Hit the wall with the ball<br> 3. Hit the ball back with your paddle<br> Scoring a goal gives: 50 * (1 + goals so far)<br> Hitting the ball with your paddle gives: 5 * (1 + goals so far)<br> Hitting the wall gives: 2 * (1 + goals so far)<br> <math> {\mathrm{PongMultiplier}} = \left( 1 + \frac{\sqrt{\mathrm{HighScore}}}{100} \right) </math> <math> {\mathrm{Speed}} = 2.3 + \frac{ \min \big( 15, 9 + 0.5 \cdot {\mathrm{Goals}} \big) \cdot \big( 20 + {\mathrm{PaddleReturn}} \big) }{ {\mathrm{PaddleReturn}} + 100 } </math>}}
 {{TableNote|paletteTips|1|tip=YOU HAVE NO COLOURS ON YOUR PALETTE!!! Double click a colour to start growing colourful plants! <small>''(Only displayed if no colours are selected.)''</small>}}
 |}

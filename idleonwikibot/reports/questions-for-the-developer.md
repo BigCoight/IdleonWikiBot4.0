@@ -818,6 +818,14 @@ Why this one is written out rather than found: neither cost's call site draws th
 
 Why this one is written out rather than found: no extracted rule calls `keychainn` or sets the generated list GiveItem reads.
 
+### In Gaming, what is the switch that makes every sprout grow 100 times slower?
+
+*About `GamingStatType("SproutGrowthTime")` and `OptionsListAccount[411]`.*
+
+A sprout's growth time is `5000 * (1 + 99 * OptionsListAccount[411])` divided by its speed bonuses, so the time is a hundred times longer while slot 411 is 1. The Gaming screen flips slot 411 between 0 and 1 when a button at (600-700, 150-190) is pressed, and on each flip runs `GardenETC` on every growing sprout. The screen draws a different glyph for each state (`D` for 0, `E` with `H` for 1). Which control this is, and what a player gains by slowing growth, is not said by any text the game holds.
+
+Why this one is written out rather than found: the slot has no label, and the button's glyphs are font characters with no text.
+
 ### On what day did the friend bonus list stop offering Coins and start offering Extra Kills?
 
 *About `A_friendBons`.*
