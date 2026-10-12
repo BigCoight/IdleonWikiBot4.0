@@ -763,3 +763,29 @@ Each is built on the live page when the upload is prepared.
   `enhancedAt` (Enhancement Eclipse's first bonus, 25 to 250, the best across
   the account's characters); `Module:Talent` draws it beside the
   enhancement. `Data:Talent notes` loses Enhancement Eclipse's table note.
+
+## Left after the tracing (rules each held in their own actor or event code)
+
+- Talents (about 40): attack behaviour, the "+1 target/meteor/bounce every N
+  levels" steps (each in its attack's own script; `ActiveTalentRepo`'s
+  unnamed `K`, `D`, `s` are not the steps), durations, log10 and breakpoint
+  shapes, the Upgrade Vault links (Mini Fireball, Piercing Arrow, Whirl), the
+  preset rules (Blocky Bottles, Colloquial Containers), Crystal Countdown's
+  and Skillage Damage's skill counts, Polytheism, Speedna, Godly Creation's
+  bribe, Printer Go Brrr, Tenteyecle. The wiki's own among them stay
+  (Coin Toss, Crazy Concoctions, Cranium Cooking, Bubble Breakthrough,
+  Bored To Death, Dungeonic Damage, Robbinghood, Void Trial Rerun's warning,
+  Arcane Crystals' and It's Your Birthday's links).
+- Guild tasks (5): what counts is in 37 `TaskProgress(w, t, "Guild", n)`
+  calls inside different event handlers; reading them needs a label per
+  handler.
+- Laboratory (5): the chips' "cannot be doubled" and the nodes' rules.
+- Megas, Meritocracy, Bubba (2): Multi Meritocracy 15's doubled crystal mobs,
+  More Sides' `$` (the highest roll).
+- NPCs (3): appearance conditions in each NPC's scene code.
+- Sailing (2), Skill Mastery (1): The Endercaptain's account-wide line, the
+  Deathskull's gallery slot, Sneak 5's coral.
+- Emporium (7), Killroy offer 5 (1), card pack 4 (2), Kazam Prowessessary
+  (1), Tick Tock's Dream Cloud sentence, Toilet Paper Postage's cap (as above).
+- The wiki's own: Justice 28's riddle, the master class how-tos (3), the
+  Skill Mastery `(P)` marks (7).
