@@ -23,6 +23,7 @@ from idleonwikibot.repos.world3.salt_lick_repo import SaltLickRepo
 from idleonwikibot.repos.world3.worship_prayer_repo import WorshipPrayerRepo
 from idleonwikibot.repos.world4.lab_chip_repo import LabChipRepo
 from idleonwikibot.repos.world4.lab_jewel_repo import LabJewelRepo
+from idleonwikibot.repos.world7.minehead_glimbo_trade_repo import MineheadGlimboTradeRepo
 
 
 def _vials_cauldron() -> str:
@@ -85,6 +86,7 @@ class ItemUsageRepo(Repository[ItemUses]):
     buildings: ConstructionBuildingRepo
     prayers: WorshipPrayerRepo
     anvil_points: AnvilPointCostFacts
+    glimbo: MineheadGlimboTradeRepo
 
     def build(self) -> None:
         found: dict[str, list[ItemUsage]] = defaultdict(list)
@@ -97,6 +99,7 @@ class ItemUsageRepo(Repository[ItemUses]):
         self._chips(found)
         self._refinery(found)
         self._salt_lick(found)
+        self._glimbo(found)
         self._buildings(found)
         self._prayers(found)
         self._anvil_points(found)
@@ -229,6 +232,14 @@ class ItemUsageRepo(Repository[ItemUses]):
                     key=str(lick.desc),
                     quantity=lick.base_cost,
                 )
+            )
+
+    def _glimbo(self, found: dict[str, list[ItemUsage]]) -> None:
+        """The item each of Glimbo's trades takes. Its price rises with every
+        trade made and has no last trade, so no quantity is given."""
+        for trade in self.glimbo.as_list:
+            found[str(trade.item)].append(
+                ItemUsage(kind=UseKind.Glimbo, repository="MineheadGlimboTradeRepo", key=str(trade.index))
             )
 
     def _anvil_points(self, found: dict[str, list[ItemUsage]]) -> None:

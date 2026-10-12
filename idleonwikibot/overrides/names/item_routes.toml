@@ -393,6 +393,13 @@ sample = 6
 reason = "salt lick cost"
 
 [[route]]
+repository = "MineheadGlimboTradeRepo"
+verdict = "Use"
+fields = "item"
+sample = 22
+reason = "the item a Glimbo trade takes, priced by Minehead(\"Glimbo_Cost\")"
+
+[[route]]
 repository = "ConstructionBuildingRepo"
 verdict = "Use"
 fields = "levelUpReq[].item"
