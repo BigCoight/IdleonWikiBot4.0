@@ -204,6 +204,9 @@ def _kinds(node: Node, walk: _Walk) -> set[Stacking]:
                 if any(_is_one(one, source) for one in leaves):
                     inverted = _divides(top, source)
                     kind = "percent" if hundredths else "multiplier"
+                    joined = _joined(top, walk)
+                    if joined:
+                        return {Stacking(f"{kind} group", group=joined, divides=inverted)}
                     if len(terms) > 1 or members > 1:
                         return {Stacking(f"{kind} group", group=f"{top.start_byte if len(terms) > 1 else group}",
                                          divides=inverted)}
@@ -236,6 +239,27 @@ def _kinds(node: Node, walk: _Walk) -> set[Stacking]:
         if parent.type == "ternary_expression":
             return {Stacking("gate")}
         return {Stacking("unclassified", code=text_of(parent, source)[:160])}
+
+
+def _joined(factor: Node, walk: _Walk, seen: frozenset[str] = frozenset()) -> str:
+    """Where a factor kept in a local is summed with other terms when it is read
+    back (``s = 1 + a/100; t.h.X = s; s = t.h.X + b/100``): that sum's place; ""
+    otherwise. A read that is copied whole into another local is followed."""
+    local = _local(_up(factor, walk.source), walk.source, walk.aliases)
+    if local is None or local in seen:
+        return ""
+    for read in walk.reads.get(local, []):
+        if read.start_byte <= factor.end_byte:
+            continue
+        widened = _up(read, walk.source)
+        top = _sum_top(widened, walk.source)
+        if top != widened and len([one for one in _leaves(top, walk.source) if not _number(one)]) > 1:
+            return f"{top.start_byte}"
+        if top == widened:
+            found = _joined(read, walk, seen | {local})
+            if found:
+                return found
+    return ""
 
 
 def _through(outer: Stacking, members: int, group: int) -> Stacking:

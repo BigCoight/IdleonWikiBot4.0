@@ -55,3 +55,20 @@ def test_build_122_monument_and_gaming_terms(extracted: Callable[[str], Version]
     assert speed["Chartreuse"].stacks == ["percent"] and speed["Chartreuse"].divides
     vibes = {one.name: one for one in stats["Holes.MonumentROGbonuses"].grants}["Monumental Vibes"]
     assert "multiplier group" in vibes.stacks and vibes.group
+
+
+def test_a_factor_kept_and_summed_again_joins_that_group() -> None:
+    code = (f'var e=a.engine.getGameAttribute("DNSM");s=1+{A}/100;e.h.Held=s;'
+            f's=c.asNumber(a.engine.getGameAttribute("DNSM").h.Held)+{B}/100;e.h.Held=s;'
+            f'return 10*c.asNumber(a.engine.getGameAttribute("DNSM").h.Held)')
+    assert _kinds(code)["A"] == {("percent group", False)}
+
+
+def test_build_122_monument_cards_say_how_each_reward_stacks(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.core.wiki.source import Source
+    from idleonwikibot.subjects.caverns.monuments import monument_rows
+
+    bravery = monument_rows(Source.for_version(extracted("1.22")))[0]["rewards"]
+    assert bravery[9]["stacks"].startswith("Additive")
+    assert bravery[5]["stacks"] == "Multiplicative"
+    assert bravery[0]["stacks"] == "Additive (Mining Efficiency)"

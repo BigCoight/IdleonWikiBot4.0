@@ -73,6 +73,9 @@ class StatBonusTerm(Model):
     #: ``no row``: one does, and no row of its repository has the key.
     #: ``computed key``: the key is computed while the game runs.
     reason: str
+    #: How the term stacks in the stat, as a grant's ``stacks``: a term whose
+    #: row cannot be named still has a place in the formula.
+    stacks: list[str] = []
 
     class Meta:
         match_on = "term"

@@ -263,11 +263,12 @@ class StatBonusRepo(Repository[StatBonus]):
             if (term.kind == "save" and resolver.source_of(term) is None)                     or term.name in GUARD_CALLS or resolver.is_working(term):
                 continue
             found_source, rows = resolver.rows(term)
+            ways = _stacks(stacking.get(str(term), set()), rule)["stacks"]
             if found_source is None:
-                unresolved.append(StatBonusTerm(term=str(term), reason="no source"))
+                unresolved.append(StatBonusTerm(term=str(term), reason="no source", stacks=ways))
             elif not rows:
                 reason = "computed key" if found_source.key_of(term) is None else "no row"
-                unresolved.append(StatBonusTerm(term=str(term), reason=reason))
+                unresolved.append(StatBonusTerm(term=str(term), reason=reason, stacks=ways))
             else:
                 aimed = found.targets.get(term, "")
                 stacks = _stacks(stacking.get(str(term), set()), rule)
@@ -310,7 +311,7 @@ class StatBonusRepo(Repository[StatBonus]):
         return found
 
 
-def _stacks(ways: set[Stacking], rule: str) -> dict[str, object]:
+def _stacks(ways: set[Stacking], rule: str) -> dict[str, Any]:
     """A grant's stacking fields from the places its term is read in ``rule``."""
     kinds = sorted({one.kind for one in ways}) or ["unclassified"]
     groups = sorted({one.group for one in ways if one.group})
