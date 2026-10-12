@@ -550,3 +550,113 @@
 		font-variant-numeric: tabular-nums;
 	}
 }
+/* Sections (p.sections, {{Section Box}}, {{Section Picker}}): a picker of
+   cards, each a link to its section, and one collapsible section per group.
+   The section's head is its toggle; MediaWiki floats a toggle right, so it is
+   set back to a full-width bar above the content. */
+.gt-picker {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+	gap: 6px;
+	margin: 0.5em 0 1.25em;
+}
+.gt-pick {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 6px 10px;
+	border: 1px solid var(--accent-1);
+	border-radius: 6px;
+	background-color: var(--base-2);
+}
+.gt-pick-icon {
+	flex: none;
+	min-width: 40px;
+	text-align: center;
+}
+.gt-pick-text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	line-height: 1.25;
+}
+.gt-pick-text a {
+	font-weight: bold;
+}
+.gt-pick-text small,
+.gt-section-head small {
+	font-weight: normal;
+	opacity: 0.8;
+}
+.gt-section {
+	margin: 14px 0;
+	border: 1px solid var(--accent-1);
+	border-radius: 6px;
+	background-color: var(--base-2);
+	overflow: hidden;
+	scroll-margin-top: 4em;
+}
+.gt-section:target {
+	outline: 2px solid var(--accent-1);
+}
+.gt-section-head.mw-collapsible-toggle {
+	display: flex;
+	float: none;
+	justify-content: flex-start;
+	align-items: center;
+	gap: 10px;
+	width: auto;
+	padding: 6px 12px;
+	font-weight: bold;
+	cursor: pointer;
+}
+.gt-section > .mw-collapsible-content {
+	clear: both;
+}
+.gt-section-head::after {
+	content: "\25BE";
+	margin-left: auto;
+	font-size: 1.2em;
+}
+.gt-section.mw-collapsed .gt-section-head::after {
+	content: "\25B8";
+}
+/* A table in a section fills it, flush to its edges. */
+.gt-section .gt-scroll {
+	margin: 0;
+}
+.gt-section .mw-collapsible-content > table,
+.gt-section .gt-scroll > table {
+	width: 100%;
+	margin: 0;
+	border-width: 1px 0 0 0;
+}
+@media screen and (max-width: 850px) {
+	.gt-picker {
+		grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	}
+	/* stack (p.sections): each row's first cell across the section, the
+	   rest side by side under it. */
+	.gt-stacked .gt-section .gt-scroll {
+		overflow: visible;
+	}
+	.gt-stacked .mw-collapsible-content > .gt-scroll > table,
+	.gt-stacked .mw-collapsible-content > .gt-scroll > table > tbody {
+		display: block;
+		width: 100%;
+	}
+	.gt-stacked .mw-collapsible-content > .gt-scroll > table > tbody > tr {
+		display: flex;
+		flex-wrap: wrap;
+	}
+	.gt-stacked .mw-collapsible-content > .gt-scroll > table > tbody > tr > * {
+		flex: 1 1 0;
+	}
+	.gt-stacked .mw-collapsible-content > .gt-scroll > table > tbody > tr > th:first-child {
+		display: none;
+	}
+	.gt-stacked .mw-collapsible-content > .gt-scroll > table > tbody > tr > td:first-child {
+		flex-basis: 100%;
+		border-bottom: 0;
+	}
+}
