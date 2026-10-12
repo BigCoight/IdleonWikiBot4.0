@@ -13,6 +13,7 @@ from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.talent.talent_book_repo import TalentBookRepo
 from idleonwikibot.repos.talent.talent_cap_booster_facts import TalentCapBoosterFacts
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
+from idleonwikibot.subjects.islands import island_title
 from idleonwikibot.subjects.shared import name_key, scaling
 
 
@@ -53,6 +54,12 @@ def _book(one: TalentBook) -> dict[str, Any]:
         "chance": one.chance,
         "cost": one.cost,
         "more": one.more,
+        "monsters": one.monsters or None,
+        "meritWorld": None if one.merit_shop is None else one.merit_shop + 1,
+        "meritRow": None if one.merit_row is None else one.merit_row + 1,
+        "perPurchase": one.per_purchase,
+        "island": island_title(one.island) if one.island else None,
+        "phrase": one.phrase.replace("_", " "),
     }
     return {key: value for key, value in row.items() if value not in (None, "")}
 

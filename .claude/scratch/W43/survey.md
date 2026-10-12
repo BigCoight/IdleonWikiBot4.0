@@ -675,3 +675,11 @@ Each is built on the live page when the upload is prepared.
   208 rows are bonuses `StatBonusRepo` does not trace yet; 59 of them sit
   in lists that name no stat (Skill AFK, Forging, Worship Tower Defense,
   Crafting, DNA Gains, ...), which no stat of the bot covers.
+- Talent books the code hands over (new fact `talent_book_conditions`): the
+  miniboss books (the monsters, the merit row, 5% each, +30% per purchase),
+  the island shops' books (Trash, Rando, Shimmer at 1.1%) and the chat
+  phrase: `Module:Talent/data.json` (a book's `monsters`, `meritWorld`,
+  `meritRow`, `perPurchase`, `island`, `phrase`); `Module:Talent` draws them
+  in the card's Source line; `Data:Talent notes` loses the Source of Frothy
+  Malk, Just Exp, Cardiovascular!, Pulsation, Filthy Damage, Rando Event
+  Looty, Dummy Thicc Stats and Toilet Paper Postage (8).

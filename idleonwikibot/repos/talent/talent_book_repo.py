@@ -47,6 +47,7 @@ from collections import defaultdict
 from typing import Any
 
 from idleonwikibot.facts.misc.library_book_max import LIBRARY_BOOK_MAX
+from idleonwikibot.facts.misc.talent_book_conditions import TALENT_BOOK_CONDITIONS
 from idleonwikibot.facts.misc.talent_max_routes import TALENT_MAX_ROUTES
 from idleonwikibot.models.enums.component_kind import ComponentKind
 from idleonwikibot.models.enums.drop_kind import DropKind
@@ -78,6 +79,7 @@ from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRep
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.overrides import code_grant_names
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
+from idleonwikibot.repos.world2.island_expedition_facts import IslandExpeditionFacts
 from idleonwikibot.repos.world3.salt_lick_repo import SaltLickRepo
 from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
 from idleonwikibot.repos.world6.summoning_win_bonus_repo import SummoningWinBonusRepo
@@ -118,6 +120,7 @@ class TalentBookRepo(Repository[TalentBooks]):
     artifacts: SailingArtifactRepo | None
     salts: SaltLickRepo | None
     wins: SummoningWinBonusRepo | None
+    islands: IslandExpeditionFacts | None
 
     def build(self) -> None:
         names = {int(one.id): str(one.name) for one in self.talents.as_list}
@@ -334,8 +337,32 @@ class TalentBookRepo(Repository[TalentBooks]):
                     low=low,
                     high=high,
                     origin="_grants",
+                    **self._conditions(talent, book_slot(code)),
                 )
             )
+
+    def _conditions(self, talent: int, slot: int | None) -> dict[str, Any]:
+        """What the code checks before it hands this book over (``talent_book_conditions``)."""
+        fact = self.fact(TALENT_BOOK_CONDITIONS)
+        if fact is None:
+            return {}
+        for one in fact.chat:
+            if int(str(one["talent"])) == talent:
+                return {"phrase": str(one["phrase"])}
+        for one in fact.kills:
+            codes = [book_slot(str(code)) for code in one["codes"]]  # type: ignore[attr-defined]
+            if slot is not None and slot in codes:
+                names = [self._monster(str(each))[0] or str(each) for each in one["monsters"]]  # type: ignore[attr-defined]
+                return {"monsters": names, "merit_shop": int(str(one["shop"])), "merit_row": int(str(one["row"])),
+                        "chance": float(str(one["chance"])) / len(codes),
+                        "per_purchase": float(str(one["per_purchase"]))}
+        for one in fact.islands:
+            if slot is not None and book_slot(str(one["code"])) == slot:
+                chance = one.get("chance")
+                island = self.islands.get(str(one["island"])) if self.islands is not None else None
+                return {"island": str(island.name) if island is not None else ""} | (
+                    {"chance": float(str(chance))} if chance else {})
+        return {}
 
     def _raised(self, found: dict[int, list[TalentBook]]) -> None:
         """The routes that set a talent's most levels without a book: a merit, a dream cloud, a vault upgrade."""
