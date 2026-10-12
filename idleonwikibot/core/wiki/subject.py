@@ -280,7 +280,10 @@ class Subject:
             if table.sections:
                 sections = table.sections
                 out["sections"] = {"field": sections.field, "level": sections.level, "sep": sections.sep} | {
-                    name: getattr(sections, name) for name in ("heading", "intro", "outro") if getattr(sections, name)}
+                    name: getattr(sections, name)
+                    for name in ("heading", "intro", "outro", "picker", "title", "image", "count", "anchor",
+                                 "collapsed", "stack")
+                    if getattr(sections, name)}
             if table.head_rows:
                 heads = table.head_rows
                 out["head_rows"] = list(getattr(self, heads)(rows) if isinstance(heads, str) else heads)
@@ -518,8 +521,11 @@ def _row_fields(table: Table | Board) -> list[str]:
             if split is not None:
                 named.append(split.field)
                 for line in (getattr(split, "title", None), getattr(split, "heading", None),
-                             getattr(split, "intro", None), getattr(split, "outro", None)):
-                    named += re.findall(r"(?<!\{)\{(\w+)\}(?!\})", (line or "").replace("{value}", ""))
+                             getattr(split, "intro", None), getattr(split, "outro", None),
+                             getattr(split, "image", None), getattr(split, "count", None),
+                             getattr(split, "anchor", None)):
+                    # {n} in a section's count line is its number of rows, no field.
+                    named += re.findall(r"(?<!\{)\{(\w+)\}(?!\})", (line or "").replace("{value}", "").replace("{n}", ""))
         if table.range:
             named.append(table.range)
         # A column heading's {field} is filled from the first row drawn.

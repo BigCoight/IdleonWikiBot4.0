@@ -1,0 +1,27 @@
+"""The least and most Talent Book Library level, from ``minBookLv`` and ``maxBookLv``."""
+
+from __future__ import annotations
+
+from idleonwikibot.facts.misc.talent_book_levels import (
+    TALENT_BOOK_LEVELS,
+    TalentBookLevelsRecord,
+)
+from idleonwikibot.repos.base import Repository
+
+#: The one row's key.
+KEY = "levels"
+
+
+class TalentBookLevelFacts(Repository[TalentBookLevelsRecord]):
+    """`_customblocks.talent_book_levels`, one row: both formulas and the winner bonus's multipliers."""
+
+    category = "Talents"
+
+    def build(self) -> None:
+        found = self.fact(TALENT_BOOK_LEVELS)
+        if found is not None:
+            self.add(KEY, found)
+
+    def row(self) -> TalentBookLevelsRecord | None:
+        """The row, or None for a build that predates the fact."""
+        return self.get(KEY)

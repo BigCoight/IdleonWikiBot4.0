@@ -141,6 +141,8 @@ A table's layout is a Lua table of these options. Only <code>columns</code> is n
 |-
 | <code>sections = { field = 'upgrade', heading = ' {value} ', level = 4 }</code> || One table per value. <code>heading</code> is each section's heading (<code>{value}</code> the value; no heading without it), at <code>level</code> (2 without it). Also: <code>intro</code> (a line under the heading, left out when its fields are empty), <code>outro</code> (a line after the table), <code>sep</code> (what stands between sections; a blank line). <code>{@name}</code> in a line is the call's option <code>name</code>.
 |-
+| <code>sections = { field = 'shop', picker = true, image = '{shop} Vendor.gif', count = '{n} items' }</code> || One collapsible section per value, its head the toggle, with a picker of cards linking to each (<code>picker</code> or <code>collapsible = true</code> turns it on). <code>title</code> is the head's text (<code>{value}</code> without it), <code>anchor</code> its anchor (the title's without it), <code>image</code> a picture in the head and on the card, <code>count</code> a line after the name (<code>{n}</code> the section's rows). Also: <code>collapsed = true</code> (start closed), <code>size</code> (the cards' pictures' height, 48 px), <code>stack = true</code> (on a phone, each row's first cell across the section and the rest under it), <code>heading</code> with <code>level</code> (a real heading above each section). See [[#Sections]].
+|-
 | <code>group = { field = 'hand', title = '{hand}' }</code> || A heading row before each run of rows with the same value. Also: <code>heads</code> (a column id to the heading it takes under this group), <code>style</code> (CSS on the heading cell). A run whose title is empty takes no heading.
 |-
 | <code>after_tables = { 'multipliers', 'chances' }</code> || Tables of the same subject drawn after this one, with the same call's options. <code>after_sep</code> is what stands between them (a blank line).
@@ -359,6 +361,34 @@ end
 return p
 </syntaxhighlight>
 '''Count a list from the data page with <code>ipairs</code>, never with <code>#</code>''': <code>#</code> counts nothing on data read with <code>mw.loadJsonData</code>.
+
+=== Drawing sections yourself ===
+<code>T.sections(frame, spec)</code> draws groups as a picker and one collapsible section each: the section's head (picture, name, count line, ▾/▸) is its toggle, and a table inside fills it.
+<syntaxhighlight lang="lua">
+return T.sections(frame, { stack = true, groups = {
+    { id = 'Justice_NPC_0', name = 'Little Timmy', image = 'Justice npc0.png', count = '11 cases',
+      body = T.draw(frame, { ... }) },
+    ...
+} })
+</syntaxhighlight>
+{| class="wikitable"
+! Option !! What it does
+|-
+| <code>groups</code> || <code>{ id, name, image, count, body }</code> per section; <code>body</code> is any wikitext (a <code>T.draw</code> table).
+|-
+| <code>picker</code> || <code>false</code> draws no picker.
+|-
+| <code>collapsed</code> || Every section starts closed.
+|-
+| <code>size</code> || The picker's pictures' height (48 px).
+|-
+| <code>stack</code> || On a phone, each row of a section's table draws its first cell across the section and the rest side by side under it.
+|-
+| <code>heading</code> || A heading level written above each section.
+|-
+| <code>class</code> || A class of your own on the block.
+|}
+A section's anchor is its <code>id</code>, else its name's, so a link to a group's old heading still lands on it, and a link into a closed section opens it. Editors write the same block by hand with {{tl|Section Box}}, {{tl|Section Box/End}} and {{tl|Section Picker}}; <code>T.sectionStart</code>, <code>T.sectionEnd</code> and <code>T.picker</code> are the pieces.
 
 == Helpers ==
 {| class="wikitable"

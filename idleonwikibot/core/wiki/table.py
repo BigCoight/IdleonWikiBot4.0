@@ -47,7 +47,14 @@ class Sections:
     (``heading`` filled as a tab's title; None for none), with an ``intro`` line
     between, left out where every field it names is empty (a period's banner),
     and an ``outro`` line after; ``sep`` between sections. ``{@name}`` in a
-    line is the call's argument ``name``."""
+    line is the call's argument ``name``.
+
+    ``picker`` draws GameTable's sections instead (``T.sections``): a card per
+    value linking to it, and one collapsible section each, its head the toggle.
+    Then ``title`` is the head's text, ``image`` a picture in the head and on
+    the card, ``count`` a line after the name (``{n}`` its rows), ``anchor``
+    the section's anchor, ``collapsed`` starts it closed and ``stack`` lays a
+    row out down a phone; a ``heading`` writes a real heading above each."""
 
     field: str
     heading: str | None = "{value}"
@@ -55,6 +62,13 @@ class Sections:
     outro: str | None = None
     level: int = 2
     sep: str = "\n\n"
+    picker: bool = False
+    title: str | None = None
+    image: str | None = None
+    count: str | None = None
+    anchor: str | None = None
+    collapsed: bool = False
+    stack: bool = False
 
 
 @dataclass(frozen=True, slots=True)

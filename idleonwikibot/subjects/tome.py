@@ -155,6 +155,9 @@ class Tome(Subject):
     bonusPages = Table("page_rows", key="bonus", notes=False)  # noqa: N815 - the module's name for the table
     bonusBubbles = Table("bubble_rows", key="name", notes=False)  # noqa: N815
     bonusEpilogue = Table("epilogue_rows", key="index", notes=False)  # noqa: N815
+    # One row: the nametag claim interval's length; Module:Tome dates the
+    # intervals around the day a page is drawn.
+    nametagReset = Table("nametag_rows", key="seconds", notes=False)  # noqa: N815
 
     def line_rows(self) -> list[dict[str, Any]]:
         return tome_rows(self.source)
@@ -167,3 +170,8 @@ class Tome(Subject):
 
     def epilogue_rows(self) -> list[dict[str, Any]]:
         return tome_bonuses(self.source)["epilogue"]
+
+    def nametag_rows(self) -> list[dict[str, Any]]:
+        rules = self.source.repo(TomeRulesFacts).by_key.get("tome")
+        seconds = None if rules is None else rules.nametag_reset_seconds
+        return [] if seconds is None else [{"seconds": seconds}]

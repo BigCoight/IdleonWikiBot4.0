@@ -1031,6 +1031,123 @@ function p.levelGroup(spec)
         '[[Category:Pages using gadget GameCalculator]]'
 end
 
+-- Sections: groups of rows drawn as a picker and one collapsible section each
+-- (Template:GameTable/styles.css, the gt-section classes). A section's head is
+-- its toggle; MediaWiki floats a toggle right, so the styles set it back.
+
+local function sectionId(group, prefix, at)
+    if group.id then return group.id end
+    if group.name then return mw.uri.anchorEncode(group.name) end
+    return (prefix or 'section') .. '_' .. at
+end
+
+local function picture(file, size)
+    if not file or file == '' then return '' end
+    return '[[File:' .. file .. '|x' .. size .. 'px|link=]]'
+end
+
+--- One section's opening markup: its head (picture, name, count line, ▾/▸)
+--- and the start of its content; p.sectionEnd closes it.
+---   id         the section's anchor (default: the name's)
+---   name, image, count  what its head shows
+---   collapsed  start closed
+---   heading    a heading level (2 to 6) to write a real heading above it
+function p.sectionStart(spec)
+    local id = sectionId(spec, nil, 1)
+    local marks = tonumber(spec.heading)
+    local heading = marks and (string.rep('=', marks) .. spec.name .. string.rep('=', marks) .. '\n') or ''
+    return heading .. '<div class="gt-section mw-collapsible' .. (spec.collapsed and ' mw-collapsed' or '') ..
+        '" id="' .. id .. '"><div class="gt-section-head mw-collapsible-toggle">' ..
+        (spec.image and spec.image ~= '' and (picture(spec.image, spec.headSize or 32) .. ' ') or '') ..
+        '<span>' .. (spec.name or '') .. '</span>' ..
+        (spec.count and spec.count ~= '' and ('<small>' .. spec.count .. '</small>') or '') ..
+        '</div><div class="mw-collapsible-content">\n'
+end
+
+function p.sectionEnd()
+    return '\n</div></div>'
+end
+
+--- The picker: a card per section (picture, name, count line), each a link to
+--- its section.
+---   groups  { { id, name, image, count }, ... }
+---   size    the pictures' height in px (default 48)
+function p.picker(spec)
+    local cards = {}
+    for at, group in ipairs(spec.groups) do
+        local id = sectionId(group, spec.id, at)
+        local name = group.name or id
+        cards[#cards + 1] = '<div class="gt-pick">' ..
+            (group.image and group.image ~= '' and ('<div class="gt-pick-icon">[[File:' .. group.image .. '|x' ..
+                (spec.size or 48) .. 'px|link=#' .. id .. '|' .. name .. ']]</div>') or '') ..
+            '<div class="gt-pick-text">[[#' .. id .. '|' .. name .. ']]' ..
+            (group.count and group.count ~= '' and ('<small>' .. group.count .. '</small>') or '') .. '</div></div>'
+    end
+    return '<div class="gt-picker">' .. table.concat(cards) .. '</div>'
+end
+
+--- Groups of rows as a picker and one collapsible section each.
+---   groups     { { id, name, image, count, body }, ... }: body is the
+---              section's content (a T.draw table, any wikitext)
+---   id         the anchors' prefix for a group with neither id nor name
+---   picker     draw the picker (default true)
+---   collapsed  start every section closed (default false)
+---   size       the picker's pictures' height in px (default 48)
+---   heading    a heading level to write above each section (default none)
+---   class      a class of the caller's on the block
+---   stack      on a phone, each row of a section's table draws its first cell
+---              across the section and the rest side by side under it
+--- A table in a section fills it, flush to its edges.
+function p.sections(frame, spec)
+    local out = { frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/styles.css' }),
+        '<div class="gt-sections' .. (spec.stack and ' gt-stacked' or '') .. (spec.class and (' ' .. spec.class) or '') .. '">' }
+    if spec.picker ~= false then out[#out + 1] = p.picker(spec) end
+    for at, group in ipairs(spec.groups) do
+        out[#out + 1] = p.sectionStart({ id = sectionId(group, spec.id, at), name = group.name, image = group.image,
+            count = group.count, collapsed = spec.collapsed, heading = spec.heading })
+            .. (group.body or '') .. p.sectionEnd()
+    end
+    out[#out + 1] = '</div>'
+    return table.concat(out, '\n')
+end
+
+local function yes(value)
+    value = mw.text.trim(tostring(value or '')):lower()
+    return value ~= '' and value ~= 'no' and value ~= '0' and value ~= 'false'
+end
+
+local function given(value)
+    value = value and mw.text.trim(value)
+    return value ~= '' and value or nil
+end
+
+--- {{Section Box|name=|image=|count=|collapsed=|id=|heading=}} opens a
+--- section; {{Section Box/End}} closes it. Whatever sits between is its
+--- content.
+function p.sectionBox(frame)
+    local args = frame:getParent().args
+    return frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/styles.css' }) ..
+        p.sectionStart({ id = given(args.id), name = given(args.name) or given(args[1]), image = given(args.image),
+            count = given(args.count), collapsed = yes(args.collapsed), heading = given(args.heading) })
+end
+
+function p.sectionBoxEnd()
+    return p.sectionEnd()
+end
+
+--- {{Section Picker|<name>|<name>|...|image1=|count1=|id1=|size=}}: a card per
+--- name, each a link to the section of that name (or to idN).
+function p.sectionPicker(frame)
+    local args = frame:getParent().args
+    local groups = {}
+    for at, name in ipairs(args) do
+        groups[#groups + 1] = { name = mw.text.trim(name), id = given(args['id' .. at]),
+            image = given(args['image' .. at]), count = given(args['count' .. at]) }
+    end
+    return frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/styles.css' }) ..
+        p.picker({ groups = groups, size = tonumber(args.size) })
+end
+
 -- Declared tables ------------------------------------------------------------
 --
 -- A subject declares its tables in the bot's Python, and its data page
@@ -1890,13 +2007,46 @@ local function drawSplit(frame, args, name, declared)
     if not split then return drawDeclared(frame, args, name, declared) end
     local filters = {}
     for _, field in ipairs(declared.filters or {}) do filters[field] = true end
-    local firsts, seen = {}, {}
+    local firsts, seen, counts = {}, {}, {}
     for _, row in ipairs(expandedRows(declared)) do
         local value = row[split.field]
-        if value ~= nil and not seen[tostring(value)] and kept_row(row, args, declared.range, filters) then
-            seen[tostring(value)] = true
-            firsts[#firsts + 1] = row
+        if value ~= nil and kept_row(row, args, declared.range, filters) then
+            counts[tostring(value)] = (counts[tostring(value)] or 0) + 1
+            if not seen[tostring(value)] then
+                seen[tostring(value)] = true
+                firsts[#firsts + 1] = row
+            end
         end
+    end
+    -- Sections with a picker, or collapsible: each value's table in a section
+    -- of p.sections, its head the title, its count line with {n} the rows.
+    if declared.sections and (split.picker or split.collapsible) then
+        -- A section's head is its table's title: the tables inside take none,
+        -- and the call's or the layout's caption stands once over the block.
+        local inner = {}
+        for key, value in pairs(declared) do inner[key] = value end
+        inner.caption, inner.title = false, false
+        local innerArgs = {}
+        for key, value in pairs(args) do innerArgs[key] = value end
+        innerArgs.caption = ''
+        local caption = (args.caption and args.caption ~= '') and args.caption or declared.caption
+        local groups = {}
+        for _, first in ipairs(firsts) do
+            local value = first[split.field]
+            local function line(text)
+                if not text then return nil end
+                text = tostring(text):gsub('{n}', tostring(counts[tostring(value)]))
+                return filledLine(text, first, split.field, args)
+            end
+            local body = split.intro and frame:preprocess(line(split.intro)) or ''
+            groups[#groups + 1] = { name = line(split.title or '{value}'), id = line(split.anchor),
+                image = line(split.image), count = line(split.count),
+                body = (body ~= '' and (body .. '\n') or '')
+                    .. drawDeclared(frame, innerArgs, name, inner, { field = split.field, value = value }) }
+        end
+        return (caption and ("'''" .. caption .. "'''\n") or '') ..
+            p.sections(frame, { groups = groups, picker = split.picker ~= false, collapsed = split.collapsed,
+                size = split.size, stack = split.stack, heading = split.heading and (split.level or 2) or nil })
     end
     local out = {}
     for _, first in ipairs(firsts) do

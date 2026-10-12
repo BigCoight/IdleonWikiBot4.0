@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import as_record
+from idleonwikibot.facts.misc.tome_nametag_reset import TOME_NAMETAG_RESET
 from idleonwikibot.facts.misc.tome_rules import TOME_RULES
 from idleonwikibot.models.misc.tome_rules import (
     TomeBonusRule,
@@ -16,7 +17,8 @@ ONLY = "tome"
 
 
 class TomeRulesFacts(Repository[TomeRules]):
-    """One row, ``tome``, from the ``tome_rules`` code fact."""
+    """One row, ``tome``, from the ``tome_rules`` and ``tome_nametag_reset``
+    code facts."""
     category = "Misc"
 
     def build(self) -> None:
@@ -29,4 +31,6 @@ class TomeRulesFacts(Repository[TomeRules]):
                              "beside": beside.get(int(one.bonus))})
             for one in fact.bonuses
         ]
-        self.add(ONLY, TomeRules(bonuses=bonuses, epilogue=TomeEpilogueShape(**as_record(fact.epilogue))))
+        reset = self.fact(TOME_NAMETAG_RESET)
+        self.add(ONLY, TomeRules(bonuses=bonuses, epilogue=TomeEpilogueShape(**as_record(fact.epilogue)),
+                                 nametag_reset_seconds=None if reset is None else reset.seconds))

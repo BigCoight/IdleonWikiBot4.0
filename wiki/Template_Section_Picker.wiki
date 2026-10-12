@@ -1,0 +1,3 @@
+{{#invoke:GameTable|sectionPicker}}<noinclude>
+Cards linking to the sections of a page, each with a picture, a name and a count line: <code><nowiki>{{Section Picker|<name>|<name>|...|image1=|count1=|id1=|size=}}</nowiki></code>. Each name links to the section of that name ({{tl|Section Box}}), or to <code>idN</code>; <code>size</code> is the pictures' height (48 px).
+</noinclude>
