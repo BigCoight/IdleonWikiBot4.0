@@ -547,7 +547,11 @@ function p.measurements(frame)
         rows[#rows + 1] = {
             tostring(one.position + 1), image,
             T.glyphs(curved(titled(one.bonus), one.curve), 'Caverns Measurements'),
-            STATS[one.statIndex] or titled(one.stat),
+            -- A quantity of the stat typed, the multiplier it gives (the game's
+            -- MeasurementMulti, on the bot's formula).
+            (STATS[one.statIndex] or titled(one.stat)) .. (one.multiFormula and T.atLevel({
+                name = 'measure' .. one.position, label = 'Qty', min = 0,
+                outputs = { { label = 'Multi', formula = one.multiFormula } } }) or ''),
             -- Typed a level, its costs from the bot's formula, before the Fountain's cut.
             resource(one.currency) .. (one.costFormula and T.costs({ formula = one.costFormula,
                 note = "Before the Fountain's cut." }) or ''),
