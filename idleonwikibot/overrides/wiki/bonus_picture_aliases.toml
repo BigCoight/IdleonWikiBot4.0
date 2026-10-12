@@ -22,3 +22,9 @@
 "Gaming Imports King Rat of Olde (Upgrade 1).png" = "Gaming Imports King Rat of Olde.png"
 "Gaming Imports King Rat of Olde (Upgrade 2).png" = "Gaming Imports King Rat of Olde.png"
 "Gaming Imports King Rat of Olde (Upgrade 3).png" = "Gaming Imports King Rat of Olde.png"
+# The game draws these with a sprite another entry shares, byte for byte the
+# wiki's file.
+"Divorce Cake.png" = "Wedding Cake 2.png"
+"Big Frog Big Sad Achievement.png" = "Big Frog Sad Achievement.png"
+"I Like This Mob Achievement.png" = "Smirky Souls Achievement.png"
+"I LOVE These Mobs Achievement.png" = "Comatosed Gamer Achievement.png"
