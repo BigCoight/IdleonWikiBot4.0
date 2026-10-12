@@ -11,10 +11,11 @@ from idleonwikibot.core.wiki.curves import whole
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.facts.world7.armory_fills import ARMORY_FILLS
+from idleonwikibot.facts.world7.armory_fills import ARMORY_FILLS, MARBLE_DROPS
 from idleonwikibot.models.misc.tiered_upgrade import ArmoryUpgrade
 from idleonwikibot.models.world7.armory_fills import ArmoryFills
 from idleonwikibot.models.world7.outpost_command_rank import OutpostCommandRank
+from idleonwikibot.repos.item.statue_flair_repo import StatueFlairRepo
 from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world7.outpost_command_rank_facts import OutpostCommandRankFacts
@@ -135,6 +136,7 @@ def royal_armory_rows(source: Source) -> list[dict[str, Any]]:
                 "costFormula": _armory_cost_formula(one, at),
                 **_filled(fills, shelves, at),
                 **_command_ranks(ranks, at),
+                **(_marbles(source, fills) if at == MARBLE_ROW else {}),
             }
         )
     rows.sort(
@@ -154,6 +156,28 @@ def _filled(fills: ArmoryFills | None, shelves: Shelves, row: int) -> dict[str, 
     if got.units:
         out["units"] = got.units
     return out
+
+
+#: The upgrade ``MarbleDrop`` reads (``ArmoryUpgBonus`` 41): Royal Marble's row.
+MARBLE_ROW = 41
+
+
+def _marbles(source: Source, fills: ArmoryFills | None) -> dict[str, Any]:
+    """Each marble the kingdom's maps drop, its world and its base chance, and
+    the early boost, for the Royal Marble card; nothing on a build without them."""
+    drops = source.repo(published(MARBLE_DROPS)).row()
+    if fills is None or drops is None:
+        return {}
+    reached = {one.marble for one in source.repo(StatueFlairRepo).as_list if one.obtainable}
+    rows = []
+    for world in range(len(reached) + 10):
+        item = f"{drops.item_stem}{world}"
+        if item in reached:
+            rows.append({"marble": source.item_name(item), "world": world + 1,
+                         "chance": 1 / (float(fills.marble_base) + float(fills.marble_growth) * world ** 2)})
+    early = int(float(drops.early))
+    return {"marbles": rows, "marbleNote": f"The first marble found is {early}x as likely, each one after "
+                                            f"1x less, until the {early - 1}th."}
 
 
 def _command_ranks(ranks: list[OutpostCommandRank], row: int) -> dict[str, Any]:
