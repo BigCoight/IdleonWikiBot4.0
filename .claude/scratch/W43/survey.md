@@ -528,3 +528,76 @@ task's.
 - The Caverns/Shallow Caverns: `Caverns` `head5=` Cap{{Tooltip|Bonuses that multiply the bonuses from monuments such as Cosmo or the bonuses
 - The Caverns/Underground Overgrowth: `Caverns` `head3=` Req{{Tooltip|In order to obtain the listed rupie, this amount must be held|*}}
 - The Caverns/Underground Overgrowth: `Caverns` `head5=` Cap{{Tooltip|Bonuses that multiply the bonuses from monuments such as Cosmo or the bonuses
+
+## Free-text remarks, read note by note (decision 1: values and rules)
+
+Classes: **V** a value the code holds; **Rl** a rule the code applies, readable
+as a number, step, cap, chance or list; **T** the game's own text; **W** the
+wiki's own (strategy, places, controls, explanations of names). A behaviour
+that emerges from play and is no code expression (a preset quirk, a hitbox)
+is W.
+
+| Group | Notes | Split | Where the code holds it |
+|---|---|---|---|
+| Talent `note` | 96 | W 16, V 3, Rl 77 | level-cap boosters (Bliss N Chips, merit shops, bubbles): the talent max formula beside `TalentCalc`; class skill lists ("Archer Specialized Skills"); skills counted; per-N-levels steps (Meteor Shower +1 per 10, Daggerang +1 per 30); formula shape (log10, breakpoints, hidden caps); attack data (`ActiveTalentRepo`); Upgrade Vault links; enhancement unlocks (`TalentEnhancementRepo`) |
+| Talent `max` | 18 | V 18 | talent max levels (`TalentRepo`, `TalentCalc`) |
+| Talent `source` | 27 | V 27 | Library VIP shelf (`TalentLibraryVipRepo`), merit shops (`TaskShopUpgradeRepo`), quests, chat codes |
+| Tasks `note` | 112 | V 49, W 63 | 30 tier thresholds already drawn by the task table (`TaskRepo`); merit effects and unlocks (`TaskShopUpgradeRepo`); achievement counts (`db.RegAchieves`); the rest hints |
+| Quest `note` | 118 | V 14, W 104 | level and class requirements (`MainQuestRepo`); the rest hints, places, videos |
+| NPC `note` | 73 | V 6, W 67 | NPC prices and level requirements; the rest places and introductions |
+| Tome `note` | 44 | T 35, W 9 | `na.Tome`'s explanation column (`TomeLineRepo`, a new field) |
+| Upgrade Vault `note` | 29 | T 26, W 3 | the screen's hint, `this._DT1` by `this._GenINFO[166]` (a new code fact) |
+| Caverns justice `note` | 20 | Rl 18, W 2 | case conditions in `na.HolesInfo` and the case code |
+| Caverns `approve`/`reject` | 30 | V 30 | case outcomes, `na.HolesInfo`, `na.HolesBuildings` |
+| Caverns `text`/`description`/`challenge` | 16 | T 16 | `na.HolesInfo`; gambit lines |
+| Star Signs `5` | 18 | V 5, Rl 7, W 6 | initial unlocks, level conditions (Major signs), Gum Drop's candy chances |
+| Sneaking emporium `note` | 17 | Rl 17 | emporium upgrade effects (`NinjaUpg` and its callers) |
+| Guilds tasks `notes` | 14 | Rl 5, W 9 | boss lists, what counts (`GuildTaskRepo`'s callers) |
+| Alchemy (Kazam, shops, vials, gift) | 16 | Rl 5, W 11 | bubble caps in the bubble formulas |
+| Card Pack `note` | 7 | Rl 7 | guaranteed-card conditions in the card-pack code |
+| Laboratory `after` | 5 | Rl 4, W 1 | node and chip rules |
+| Killroy Rooms and Shop `note` | 8 | Rl 8 | `KillroyRoomUpgradeFacts` formulas; shop caps |
+| Drop Rate equipment `note` | 7 | V 7 | item sources (`ItemSource`) |
+| Coral Reef kid `after` | 1 | Rl 1 | the King Doot swap |
+| Orion, Poppy, Bubba, Multi Meritocracy text | 4 | Rl 4 | the mega multipliers and the doubled crystal mobs |
+| Sailing, Skill Mastery `display` | 3 | Rl 3 | account-wide captain, trophy slots, coral |
+| Dungeon jobs, Classes masters, Construction, Grimoire, Worship sizes, Event Shop, Gaming, Rift, Weekly items, Skill Mastery marks, Atom | 51 | W 51 | |
+
+## Plan of new fields, facts and repositories
+
+Each batch: repositories and facts with their tests, then the subject
+publishing the field, then the module drawing it and the note deleted, page
+set by page set with the maintainer's go. Every note converted carries its own
+code line in its batch, in the declaration's `at=` anchor.
+
+1. **The game's own text** (T, 93): `TomeLineRepo` gains the explanation
+   column; a new fact for the Upgrade Vault hints; Caverns case and gambit
+   text from `na.HolesInfo`.
+2. **Values already held by a repository** (V on tables drawn today): the
+   tasks' tier thresholds (30, deleted once the render matches), merit
+   effects and unlocks, talent caps and sources, master class tasks, weekly
+   battle task requirements, Equinox dreams, Flurbo shop unlocks, Tesseract
+   bonus and max, Dungeons enhancer names, Gallery grade names.
+3. **Values needing a new field or fact**: quest and NPC requirements, star
+   sign conditions and Gum Drop's chances, Caverns case outcomes, Dungeon
+   Items' achievement and world, Breeding unlocks, Arcade dice ranges, guild
+   task rotation, resource areas, Tome Bonus sources.
+4. **Rules** (Rl): talents first (level-cap boosters, skill lists, per-N-level
+   steps, formula shapes, attack data), then Caverns justice conditions,
+   Sneaking emporium, card packs, Kazam caps, Killroy, Laboratory, megas.
+5. **Card titles** (decisions 2, 3): Bonus Ballot `title = false`; Breeding
+   territories from `na.TerritoryInfo`'s names; Gallery grades from the
+   screen's grade names; every note-titled table checked by render.
+6. **Article calls** (decision 4): the 10 Caverns notes moved to
+   `Data:Caverns Notes`, drawn as lines under their tables; the module stops
+   taking `noteN=` and `headN=` tooltips.
+7. **Bonus lists** (B): after W40 merges, each notes row traced into
+   `StatBonusRepo` and drawn in its family; what stays is headed "Not yet read
+   from the game".
+8. **The check**: `notes_audit.py` rebuilt on the declared subjects
+   (`core/wiki/notes.audit`): it fails on a note whose group this survey
+   classes G, V, T or Rl, and runs over every notes page at the end.
+
+Left as they are: the wiki's own (W, 1,449 plus 349 remarks); game text with
+the wiki's links (L, 116: a link is the wiki's, by the notes rule); buff types
+(W40's); Pet Mart (W42's).
