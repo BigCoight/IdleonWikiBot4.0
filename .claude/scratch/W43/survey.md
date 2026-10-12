@@ -656,3 +656,13 @@ Each is built on the live page when the upload is prepared.
   under the bonus; `Data:Star Signs Notes` loses Gum Drop's note (its
   97 / 2.5 / 0.45 / 0.05% is not the game's) and Blue Hedgehog's is cut to
   "The ring cannot drop from AFK kills."
+- `Data:Talent notes` loses the Source of Exp Converter and Beginner Best
+  Class: the card's Source already lists the game's book for each (quest The
+  Impossible Task from Glumlee; quest Becoming the Best Beginner from
+  Rocklyte), and the quests' level requirements are published.
+- Level caps raised by other talents (new fact `talent_cap_boosters`, the
+  `SkillLevelsMAX[t] = 100 + ...` assignments): `Module:Talent/data.json`
+  (`capRaisedBy`, 12 talents); `Module:Talent` draws "Max level raised by"
+  and the talents' icons on the card; `Data:Talent notes` loses the "Level
+  cap boosted by" text of those 12 talents' notes (13 notes: Happy Dude has
+  two), each note going where nothing else is left.

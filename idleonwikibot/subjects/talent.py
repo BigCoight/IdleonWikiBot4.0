@@ -11,6 +11,7 @@ from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.talent.talent_book import TalentBook, TalentBooks
 from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.talent.talent_book_repo import TalentBookRepo
+from idleonwikibot.repos.talent.talent_cap_booster_facts import TalentCapBoosterFacts
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.subjects.shared import name_key, scaling
 
@@ -68,6 +69,15 @@ def _books(found: TalentBooks | None) -> dict[str, Any]:
     return out
 
 
+def _raised_by(source: Source) -> dict[int, list[str]]:
+    """Each talent whose highest level other talents raise: their names, each once (`TalentCapBoosterFacts`)."""
+    names = {one.id: str(one.name) for _key, one in source.repo(TalentRepo).items()}
+    out: dict[int, list[str]] = {}
+    for one in source.repo(TalentCapBoosterFacts).as_list:
+        out[one.talent] = list(dict.fromkeys(names[each] for each in one.boosters if each in names))
+    return out
+
+
 def talent_rows(source: Source) -> list[dict[str, Any]]:
     """Every talent the game defines, by the id it indexes them with.
 
@@ -84,6 +94,7 @@ def talent_rows(source: Source) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     shelf = source.repo(TalentBookRepo)
     files = pictures()
+    raised = _raised_by(source)
     for _key, one in source.repo(TalentRepo).items():
         first = scaling(one.detail.first)
         second = scaling(one.detail.second)
@@ -107,6 +118,7 @@ def talent_rows(source: Source) -> list[dict[str, Any]]:
                 "enhancement": _talent_said(one.enhancement),
                 "picture": files.get(str(one.name), f"{one.name}.png"),
                 **_books(shelf.get(str(one.id))),
+                **({"capRaisedBy": raised[one.id]} if one.id in raised else {}),
             }
         )
     rows.sort(key=lambda row: row["id"])
