@@ -841,3 +841,20 @@ Why this one is written out rather than found: the list is the server's, and onl
 The client receives each match already decided and only replays its rounds. The win chance of a pet lineup against a raid's opponents, by total pet power, needs the server's combat rule.
 
 Why this one is written out rather than found: the client holds no combat calculation.
+
+### What does the game draw for a `{` or `}` that has no number to stand for?
+
+*About `ItemDefinitions` descriptions and `TalentDescriptions` enhancements.*
+
+Five texts hold a mark where no number goes, or where the number is the player's own:
+
+- Dungeon Loot Dice: "You need to be Dungeon Rank 10{ to get Tier 2 Keychains, and Rank 20{ to get Tier 3 keychains."
+- Damaged Cog: "IF you have a construction LV of 75{."
+- The premium hat reset: "give it {1 all stat and 5 Premium Upgrade Slots".
+- Blood Berserker's Apocalypse Chow enhancement ends "Each one gives 1.1x cooking spd on all characters. {".
+- Maestro's Lucky Charms enhancement: "Skill EXP equal to the Class EXP that LUK gives you, which is }%".
+
+Are the first four drawn as written, drawn as a symbol, or filled? Which value fills the last?
+
+Why this one is written out rather than found: the marks are in the text alone, and no replacement of them was found where the item tooltip draws a description.
+
