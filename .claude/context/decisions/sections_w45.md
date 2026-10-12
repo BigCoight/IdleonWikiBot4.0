@@ -99,3 +99,13 @@ the live hand rows (26, 14, 21, 13, 23, 17, 9, 13, 13).
 - Recipe From shows on every craftable item, `Start of the tab` included.
 - Breeding's `BRuh` is named as the game's placeholder: no column marks it
   (every territory row has `Filler` in columns 5–7).
+
+## 9. Published (2026-10-12)
+
+Sections in GameTable and the three editor templates; Justice, Vendors,
+Quests/dialogue (27 NPCs), Cards (13 sets) and Spelunking (10 tunnels) drawn
+with them. Subject fixes live: Research shapes, Breeding's BRuh, the Tome's
+resets, the Trench layers, item XP, Recipe From, Vendors from code, Minau's
+multiplier boxes (17). Summoning's max levels were already live. The
+calculator boxes could not be exercised in the browser pane (its scripts stall
+while hidden); the formulas are checked in the tests.
