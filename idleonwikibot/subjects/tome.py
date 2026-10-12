@@ -2,6 +2,8 @@
 
 Each line carries ``pointsFormula``: its points with ``L`` its quantity, for a
 calculator.
+Where the screen explains a line when it is tapped, the line carries
+``explanation``: the game's text, its glyphs left for ``Module:Tome`` to draw.
 
 The bonuses come in the Tome page's three groups:
 
@@ -79,6 +81,8 @@ def tome_rows(source: Source) -> list[dict[str, Any]]:
                 "scalingId": one.scaling_id,
             }
         )
+        if str(one.explanation):
+            rows[-1]["explanation"] = said(one.explanation)
         formula = points_formula(int(one.scaling_id), float(one.key_quantity), float(one.total_value))
         if formula is not None:
             rows[-1]["pointsFormula"] = formula

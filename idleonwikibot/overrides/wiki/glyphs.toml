@@ -51,6 +51,7 @@
 "Bubba Gifts" = 109
 "Spelunking Shop" = 360
 "Royal Statues" = 652
+"Tome" = 109
 
 [[glyph]]
 font = 109
@@ -147,3 +148,9 @@ font = 652
 character = "千"
 text = "x"
 seen = "Royal Statues: '}千 TOTAL DAMAGE', the multiplier then this -- a multiplication x (cut 2026-10-05)"
+
+[[glyph]]
+font = 109
+character = "贫"
+text = "_"
+seen = "Tome's Lava Dev Streams watched: 'Twitch.tv/ Lava贫Flame2' -- an underscore, drawn where the font's own _ is blank (cut 2026-10-12)"

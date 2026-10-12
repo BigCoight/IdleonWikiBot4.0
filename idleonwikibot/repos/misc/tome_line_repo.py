@@ -17,6 +17,13 @@ UI_ORDER = 32
 #: icon the game draws, not a word, so it is taken out rather than spelled.
 TOOLTIP_MARK = "膛"
 
+#: What a line's text column holds where the screen draws no text for it.
+NO_EXPLANATION = "filler"
+
+#: The line whose text is the screen's score banner, not an explanation: the
+#: screen fills its `#` and `$` from the player's own score when it draws it.
+SCORE_LINE = 0
+
 
 def _said(name: object) -> str:
     """A tome line's name as a reader sees it.
@@ -57,9 +64,17 @@ class TomeLineRepo(Repository[TomeLine]):
                     total_value=row[TOTAL_VALUE],
                     decimal_display=row[DECIMAL_DISPLAY],
                     description=row[DESCRIPTION],
+                    explanation=self._explanation(index, row[DESCRIPTION]),
                     ui_position=order.get(index, len(order) + index),
                 ),
             )
+
+    @staticmethod
+    def _explanation(index: int, text: object) -> str:
+        """The text the screen shows when the line is tapped, or empty where it shows none."""
+        if index == SCORE_LINE or str(text) == NO_EXPLANATION:
+            return ""
+        return str(text)
 
     def _ui_order(self) -> dict[int, int]:
         """Tome line index to its place in the interface's order."""
