@@ -218,6 +218,8 @@ class CoralReef(Subject):
                 "unlock_after": (f" Divinity PTS ({_figure(100 * chance)}% chance)"
                                  if unlock == "cost" and chance is not None else None),
                 "cost": one.get("cost"), "cost_growth": one.get("costGrowth"), "cost_formula": one.get("costFormula"),
+                "withCompanion": one.get("withCompanion"),
+                "textWithCompanion": _without_saved(one["textWithCompanion"]) if one.get("textWithCompanion") else None,
             })
         return out
 
