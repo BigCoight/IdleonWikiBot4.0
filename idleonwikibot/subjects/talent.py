@@ -45,7 +45,7 @@ def pictures() -> dict[str, str]:
 LIQUID = "Liquid"
 
 
-def _book(one: TalentBook, item_name: Callable[[str], str]) -> dict[str, Any]:
+def _book(one: TalentBook, item_name: Callable[[str], str] = str) -> dict[str, Any]:
     """One book as the card's Source line reads it: what it is and what it gives.
 
     Fields with no value are left out, so a quest row carries no chance and a
@@ -73,7 +73,7 @@ def _book(one: TalentBook, item_name: Callable[[str], str]) -> dict[str, Any]:
     return {key: value for key, value in row.items() if value not in (None, "")}
 
 
-def _books(found: TalentBooks | None, item_name: Callable[[str], str]) -> dict[str, Any]:
+def _books(found: TalentBooks | None, item_name: Callable[[str], str] = str) -> dict[str, Any]:
     """A talent's books and the highest level they give, or nothing for no book."""
     if found is None:
         return {}
