@@ -6,7 +6,7 @@
 -- to change a table, with worked examples; Module:GameTable/doc lists every
 -- option.
 --
--- An article draws a table with {{#invoke:BirthdayCard|<table>}}. The tables: drops.
+-- An article draws a table with {{#invoke:BirthdayCard|<table>}}. The tables: drops, talent.
 
 local T = require('Module:GameTable')
 
@@ -30,4 +30,23 @@ layout.drops = {
     },
 }
 
-return T.subject('BirthdayCard', layout)
+layout.talent = {
+    caption = "It's Your Birthday Droptable",
+    form = 'table',
+    columns = {
+        { kind = 'item', head = 'Drop', id = 'item', field = 'item' },
+        { kind = 'chance', head = 'Chance', id = 'chance', field = 'chance' },
+    },
+}
+
+local p = T.subject('BirthdayCard', layout)
+
+-- The talent's table, then how often a gift drops more than once.
+local talent = p.talent
+p.talent = function(frame)
+    local values = T.values('BirthdayCard', 'talent')
+    return talent(frame) .. frame:preprocess("\n\nEach roll drops its item {{Numdisplay|" .. values.double_times ..
+        "}} times at a {{Chancedisplay|" .. values.double_chance .. "}} chance, once otherwise.")
+end
+
+return p

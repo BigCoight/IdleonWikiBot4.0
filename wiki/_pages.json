@@ -1686,5 +1686,29 @@
  {
   "file": "Module_Worlds_doc.wiki",
   "title": "Module:Worlds/doc"
+ },
+ {
+  "file": "Module_MasterclassDrops.lua",
+  "title": "Module:MasterclassDrops"
+ },
+ {
+  "file": "Module_SkeletonKey.lua",
+  "title": "Module:SkeletonKey"
+ },
+ {
+  "file": "Module_FriendBonuses.lua",
+  "title": "Module:FriendBonuses"
+ },
+ {
+  "file": "Module_EventPets.lua",
+  "title": "Module:EventPets"
+ },
+ {
+  "file": "Module_TalentBookLibrary.lua",
+  "title": "Module:TalentBookLibrary"
+ },
+ {
+  "file": "Data_Event_Pets_Notes.wiki",
+  "title": "Data:Event Pets Notes"
  }
 ]
