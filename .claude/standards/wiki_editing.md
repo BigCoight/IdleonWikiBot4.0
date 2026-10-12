@@ -511,6 +511,7 @@ applied to every table of its kind.
 - **Render before handing over.** `action=parse` with `text=` renders against
   the live wiki and saves nothing. Reproduce the caller exactly: fill a
   template's parameters as the real call would, and join rows as Cargo does.
+- **A module stores Cargo rows with** `frame:callParserFunction('#cargo_store', { '_table=<Table>', Field = ... })`: the table is the first, unnamed argument.
 - **A cell's text never starts with a space.** A card draws a long cell on a
   line of its own, and a line starting with a space is preformatted (`<pre>`,
   monospace in a box); a bare `+` after a table's `|` is a caption. Start such
