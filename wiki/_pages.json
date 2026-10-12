@@ -1686,5 +1686,9 @@
  {
   "file": "Module_Worlds_doc.wiki",
   "title": "Module:Worlds/doc"
+ },
+ {
+  "file": "Module_MasterclassDrops.lua",
+  "title": "Module:MasterclassDrops"
  }
 ]
