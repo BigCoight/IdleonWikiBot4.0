@@ -63,3 +63,25 @@ the Winner Bonus texts only; Caverns buildings take `Schematic{n}.png`;
 `Module:Bonuses` draws nothing for a list with no rows; `/Sneaking` gains
 Sneaking EXP; the growth-tag mapping is the brief's; the tags are built after
 the rest, and their display is a stop of its own.
+
+## Answers, 2026-10-12 (later)
+
+5. **Pets pictures** (the maintainer, through the wiki agent): a pet bonus is drawn
+   with `<Name> Idle.gif`, the picture the Pets page draws; the sprite sheets
+   (Dreadnaught Captain 720x400, Mantaray 840x560, ...) are not used.
+6. **Module:Bonuses reads each notes page once per render.** The larger data
+   page took Fishing and Choppin past the script time limit (7.8 s); reading
+   `Module:Notes` once per page brought them to 4.5 s.
+7. **Stacking tags show as A + C**: a chip per row (`+`, `x%`, `S%` with a
+   tooltip naming its group, `x`, a divide mark, cap, floor, gate) with the
+   growth tag beside it, and one line above each list giving the stat's shape.
+   The family headings stay. Rejected: grouping rows by stacking.
+8. **Crown chance as generated tables** under King Rat: the base chance per
+   Royale evolution (`0.05 x 1.5^E`, capped at 1) with a box for the
+   multiplier, and the 10x10 grid of where a found crown lands (row: plant,
+   continuing at 0.348; column: evolution, continuing at 0.9), gated by the Log
+   Book (`Gaming[11]`) and with no reroll on a crown already reclaimed.
+9. **Built in this task** (the maintainer overruled the scope rule for these):
+   the snail table's level, bits multiplier and success and fail chances;
+   bubble bonuses drawn with the bubble's picture and Arcade bonuses with the
+   Arcade icon; and `picture=` on a bonus's note setting its picture.
