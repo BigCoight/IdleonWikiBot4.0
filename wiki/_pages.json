@@ -1722,5 +1722,13 @@
  {
   "file": "Template_Section_Picker.wiki",
   "title": "Template:Section Picker"
+ },
+ {
+  "file": "Module_Vendors.lua",
+  "title": "Module:Vendors"
+ },
+ {
+  "file": "Module_Vendors_doc.wiki",
+  "title": "Module:Vendors/doc"
  }
 ]
