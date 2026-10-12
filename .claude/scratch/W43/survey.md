@@ -588,7 +588,11 @@ code line in its batch, in the declaration's `at=` anchor.
    grade names are the wiki's own: the game names grades only inside artifact
    texts, and ties only Featured to a multiplier. Equinox upgrades' most
    levels (new fact `equinox_upgrade_max`): 13 notes lose their Total Levels
-   line, 2 removed. Still to do: quest and NPC requirements, star
+   line, 2 removed. The Flurbo shop's own unlock lines (new fact
+   `flurbo_shop_locks`): 4 talent notes removed, the composed "Buy ..." and
+   "None" replaced. The Avast tier costs need a town shop repository
+   (`ShopNames`, `ShopQTY`; the buy price is a rule of the shop code: 14,000
+   for a 3,500 sell price) and wait for it. Still to do: quest and NPC requirements, star
    sign conditions and Gum Drop's chances, Caverns case outcomes, Dungeon
    Items' achievement and world, Breeding unlocks, Arcade dice ranges, guild
    task rotation, resource areas, Tome Bonus sources.
