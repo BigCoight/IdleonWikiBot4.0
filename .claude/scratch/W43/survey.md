@@ -758,3 +758,8 @@ Each is built on the live page when the upload is prepared.
   the formulas differ the data follows the formulas (Active Afk'Er feeds
   Choppin AFK only; Tempestuous Emotions also feeds Construction EXP).
   Idle Skilling's pointer to the crossover event stays (the wiki's).
+- Talent enhancements (new fact `talent_enhancement_thresholds`, `TalentEnh`'s
+  `N <= getbonus2(1, 49, -1)` tests): the 10 enhanced talents' rows gain
+  `enhancedAt` (Enhancement Eclipse's first bonus, 25 to 250, the best across
+  the account's characters); `Module:Talent` draws it beside the
+  enhancement. `Data:Talent notes` loses Enhancement Eclipse's table note.

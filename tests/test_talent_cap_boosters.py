@@ -54,3 +54,9 @@ def test_a_talent_lists_the_stats_its_bonuses_add_to(extracted: Callable[[str], 
     assert rows["Brute Efficiency"]["feeds"] == [{"stat": "Cooking Efficiency", "bonus": 1},
                                                   {"stat": "Fishing Efficiency", "bonus": 1},
                                                   {"stat": "Mining Efficiency", "bonus": 1}]
+
+
+def test_an_enhanced_talent_names_the_bonus_that_turns_it_on(extracted: Callable[[str], Version]) -> None:
+    rows = {row["id"]: row for row in talent_rows(Source.for_version(extracted("1.22")))}
+    assert rows[42]["enhancedAt"] == {"by": "Enhancement Eclipse", "bonus": 25}
+    assert sum("enhancedAt" in row for row in rows.values()) == 10

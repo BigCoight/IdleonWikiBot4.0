@@ -15,6 +15,9 @@ from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.talent.talent_book_repo import TalentBookRepo
 from idleonwikibot.repos.talent.talent_cap_booster_facts import TalentCapBoosterFacts
+from idleonwikibot.repos.talent.talent_enhancement_threshold_facts import (
+    TalentEnhancementThresholdFacts,
+)
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.subjects.islands import island_title
 from idleonwikibot.subjects.shared import name_key, scaling
@@ -101,6 +104,14 @@ def _item_names(source: Source) -> Callable[[str], str]:
 TALENTS = "TalentRepo"
 
 
+def _enhanced_at(source: Source) -> dict[int, dict[str, Any]]:
+    """Each enhanced talent: the talent whose first bonus turns the enhancement on, and the bonus it needs
+    (`TalentEnhancementThresholdFacts`)."""
+    names = {one.id: str(one.name) for _key, one in source.repo(TalentRepo).items()}
+    return {one.talent: {"by": names.get(one.by, str(one.by)), "bonus": one.bonus}
+            for one in source.repo(TalentEnhancementThresholdFacts).as_list}
+
+
 def _feeds(source: Source) -> dict[int, list[dict[str, Any]]]:
     """The stats each talent's bonuses add to, by the formulas that read them (`StatBonusRepo`): each
     named stat once per bonus (1 or 2), in name order."""
@@ -142,6 +153,7 @@ def talent_rows(source: Source) -> list[dict[str, Any]]:
     files = pictures()
     raised = _raised_by(source)
     feeds = _feeds(source)
+    enhanced = _enhanced_at(source)
     item_name = _item_names(source)
     for _key, one in source.repo(TalentRepo).items():
         first = scaling(one.detail.first)
@@ -168,6 +180,7 @@ def talent_rows(source: Source) -> list[dict[str, Any]]:
                 **_books(shelf.get(str(one.id)), item_name),
                 **({"capRaisedBy": raised[one.id]} if one.id in raised else {}),
                 **({"feeds": feeds[one.id]} if one.id in feeds else {}),
+                **({"enhancedAt": enhanced[one.id]} if one.id in enhanced else {}),
             }
         )
     rows.sort(key=lambda row: row["id"])

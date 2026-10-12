@@ -1,0 +1,28 @@
+"""The bonus of the enhancing talent at which each talent's enhancement turns on, from the game's code."""
+
+from __future__ import annotations
+
+from idleonwikibot.facts.misc.talent_enhancement_thresholds import (
+    TALENT_ENHANCEMENT_THRESHOLDS,
+)
+from idleonwikibot.models.talent.talent_enhancement_threshold import (
+    TalentEnhancementThreshold,
+)
+from idleonwikibot.repos.base import Repository
+
+
+class TalentEnhancementThresholdFacts(Repository[TalentEnhancementThreshold]):
+    """The ``talent_enhancement_thresholds`` code fact, keyed by the enhanced talent's id.
+
+    A build extracted before the fact existed holds nothing here.
+    """
+
+    category = "Talents"
+
+    def build(self) -> None:
+        found = self.fact(TALENT_ENHANCEMENT_THRESHOLDS)
+        if found is None:
+            return
+        for one in found.thresholds:
+            row = TalentEnhancementThreshold(talent=one["talent"], bonus=one["at"], by=one["by"])
+            self.add(str(row.talent), row)
