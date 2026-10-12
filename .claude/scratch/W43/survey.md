@@ -739,3 +739,7 @@ Each is built on the live page when the upload is prepared.
   `capSharedWithVial`; `Module:Alchemy` draws "Counts up to N%". `Data:Alchemy
   Notes` loses 4 of the 5 Kazam notes; Prowessessary's (a prowess rule with
   the Post Office's exception) is left.
+- Megas: `Module:Orion/data.json` and `Module:Poppy/data.json` publish the
+  last mega's `repeat_step` beside `repeat_first` (`MegaRewardFacts`: 6x then
+  +0.5x per further Great Mega Reset; 3.5x then +0.25x); the modules draw the
+  step. `Data:Orion Notes` and `Data:Poppy Notes` lose their one note each.
