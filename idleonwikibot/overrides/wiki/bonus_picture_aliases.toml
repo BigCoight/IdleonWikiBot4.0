@@ -1,4 +1,6 @@
-# A bonus picture name the wiki holds under another name, written by hand.
+# A bonus picture name the wiki holds under another name.
+#
+# WRITTEN BY CODE: no. Each entry is checked by hand against the wiki's file.
 #
 # Read by `python -m idleonwikibot.core.wiki.bonus_pictures`, which records each
 # entry whose file the wiki holds in bonus_pictures.toml's `aliases`. Names that

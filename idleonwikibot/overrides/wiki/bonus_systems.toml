@@ -1,5 +1,7 @@
 # How the wiki shows a bonus from each of the game's systems.
 #
+# WRITTEN BY CODE: no. Nothing in this project writes this file.
+#
 # `StatBonusRepo` says which game rows feed each stat; `Module:Bonuses` draws
 # them. This file says how a row of each repository reads on the wiki: what the
 # row is called, the system it belongs to and the page that system lives on,
