@@ -28,6 +28,9 @@ class StarSign(Model):
     #: `DNSM.StarSigns["MiningEff"]`. Written in code, not in `StarSigns`
     #: (the `star_sign_keys` fact). Empty for a sign the code keys by number.
     keys: list[str] = []
+    #: Whether a new player starts with the sign unlocked (the
+    #: ``starting_star_signs`` fact).
+    starts_unlocked: bool = False
 
     x: Count = 0
     y: Count = 0

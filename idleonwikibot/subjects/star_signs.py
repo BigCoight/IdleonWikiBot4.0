@@ -56,6 +56,7 @@ def _payload(source: Source) -> dict[str, Any]:
                 "name": said(one.name),
                 "bonus": " ".join(said(line) for line in one.bonuses),
                 "cost": one.cost,
+                "startsUnlocked": one.starts_unlocked,
                 **_placed(one.interface_row, one.x, one.y),
             }
             for one in source.repo(StarSignRepo).as_list
