@@ -19,6 +19,7 @@ from idleonwikibot.core.wiki import star_charts
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.misc.star_chart_constellation_repo import (
     StarChartConstellationRepo,
@@ -47,6 +48,23 @@ def _constellations(source: Source) -> list[dict[str, Any]]:
         if not str(one.name).startswith(FILLER)
     ]
 
+def _drops(source: Source, sign: Any) -> dict[str, Any]:
+    """The sign's Time Candy roll and its kill drop, by the items' names."""
+    out: dict[str, Any] = {}
+    if sign.candy_hours is not None:
+        out["candyHours"] = sign.candy_hours
+        out["candy"] = [{"item": _item(source, item), "chance": chance} for item, chance in sign.candy]
+    if sign.drop_item is not None:
+        out["drop"] = _item(source, sign.drop_item)
+        out["dropOneIn"] = sign.drop_one_in
+    return out
+
+
+def _item(source: Source, name: str) -> str:
+    found = source.repo(ItemRepo).get(name)
+    return said(found.render()) if found is not None else name
+
+
 def _payload(source: Source) -> dict[str, Any]:
     """The star signs, the charts they sit on, and the constellations."""
     return {
@@ -57,6 +75,7 @@ def _payload(source: Source) -> dict[str, Any]:
                 "bonus": " ".join(said(line) for line in one.bonuses),
                 "cost": one.cost,
                 "startsUnlocked": one.starts_unlocked,
+                **_drops(source, one),
                 **_placed(one.interface_row, one.x, one.y),
             }
             for one in source.repo(StarSignRepo).as_list

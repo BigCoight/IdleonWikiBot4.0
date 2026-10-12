@@ -648,3 +648,11 @@ Each is built on the live page when the upload is prepared.
   `Module:Tasks` task layout draws "There are N <world> achievements." under
   the description; `Data:Tasks Notes` loses the 3 "There are currently N"
   notes (Frostbite Tundra's said 49; the game counts 50).
+- Gum Drop, Gum Drop Major and Blue Hedgehog (new fact `star_sign_drops`:
+  a claim of 7.9+ hours rolls the sign's chance, then 80 / 17 / 2.5 / 0.5% for
+  the 1 / 2 / 4 / 12 HR candy; Major 39.8+ hours, 60 / 22 / 18% for 2 / 4 / 12
+  HR; the ring one kill in 1,000,000): `Module:StarSigns/data.json`
+  (`candyHours`, `candy`, `drop`, `dropOneIn`); `Module:StarSigns` draws them
+  under the bonus; `Data:Star Signs Notes` loses Gum Drop's note (its
+  97 / 2.5 / 0.45 / 0.05% is not the game's) and Blue Hedgehog's is cut to
+  "The ring cannot drop from AFK kills."

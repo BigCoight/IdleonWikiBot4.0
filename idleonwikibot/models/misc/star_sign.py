@@ -31,6 +31,14 @@ class StarSign(Model):
     #: Whether a new player starts with the sign unlocked (the
     #: ``starting_star_signs`` fact).
     starts_unlocked: bool = False
+    #: The shortest AFK claim that rolls the sign's Time Candy chance, in hours
+    #: (the ``star_sign_drops`` fact). `None` for a sign with no candy roll.
+    candy_hours: float | None = None
+    #: Each candy the roll can give (internal name) and its chance in percent.
+    candy: list[tuple[str, float]] = []
+    #: The item a kill can drop while the sign is equipped, and one time in how many kills.
+    drop_item: str | None = None
+    drop_one_in: Count | None = None
 
     x: Count = 0
     y: Count = 0
