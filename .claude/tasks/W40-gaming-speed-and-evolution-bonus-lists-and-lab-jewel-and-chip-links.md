@@ -87,6 +87,16 @@ in `StatBonusRepo`, so the Glimbo list shows it; and Glimbo's Swap Meet trades
 as "Used in" rows on the items they take, read from the game, linking the
 Swap Meet page.
 
+## Added 2026-10-12 (issue #4, tomxc), quoted in short
+
+- Gaming, Imports: Bog Log Time Forward gets a column of the bit multiplier per highest round (Pro Log Flipper, Zuperbits).
+- Gaming, Imports, King Rat of Olde row: its three upgrades (King Tokens/hr, Palette Luck multi, crown chance) with a per-level calculator; how crown-back chance and King Tokens/hr are computed (every source, the formula) and any hidden or soft caps.
+- Gaming, Imports, Squirrel row: a calculator for each of the 3 acorn upgrades (bit multi, faster growth, palette luck).
+- Gaming, Imports: a column of upgrade costs with a calculator for the bit cost of every Import's levels.
+- `Template:Skillingbonus`: no list drawn with a heading and no rows (`/Breeding`, `/Forging`, `stat=Agility|exponly=t`, and any other); `/Sneaking` gains a Sneaking EXP list.
+- `Module:Bonuses/data.json`: Winner Bonus texts starting `<x` lose the `<`.
+- Hole Bonuses, Bucket Fill Rate: "Anotha One" (The Caverns) uses the Guild Bonus picture of the same name; it gets its own.
+
 ## How it runs
 
 1. **Read-only, a stop**: the two formulas with their code lines and what feeds

@@ -61,6 +61,12 @@ two items added by tomxc and found 2026-10-07. Quoted as given.
    from the game's pet combat formulas, an estimate stated as one, with the
    method on the page.
 
+## Added 2026-10-12 (issue #4, tomxc)
+
+> Find and generate a list of Pet Mart bundles with their cost and contents (gems, pet crystals, pet) and added it as a Pet Mart section in `Gem Shop` page.
+
+**Builds:** the Pet Mart bundles read from the code (cost and contents) as a Pet Mart section on Gem Shop.
+
 ## How it runs
 
 1. **Read-only, a stop**: the gamble code and its builds per pet, the

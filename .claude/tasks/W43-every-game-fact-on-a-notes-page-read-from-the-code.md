@@ -97,6 +97,12 @@ subject's notes page: `note=` and similar arguments, a `{{Tooltip}}` in a
 a cell argument. The module then takes no such argument, so a call cannot carry
 one again; the survey counts them per page first.
 
+## Added 2026-10-12 (issue #4, tomxc)
+
+> Cards in Bonus Ballot page's table are using editor notes as the title display. Check what other tables are using notes as titles.
+
+**Builds:** every table whose card title comes from a note found and drawn from the game's name instead.
+
 ## How it runs
 
 1. **Read-only, a stop**: every note classified, with counts per page and the
