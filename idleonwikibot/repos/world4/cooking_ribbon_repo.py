@@ -22,7 +22,9 @@ class CookingRibbonRepo(Repository[CookingRibbon]):
     `JellyObstructionRepo`'s amount at the place the fact names.
 
     ``bonus_texts`` holds the game's text for the three terms: the set's
-    description, the dream's reward and the Jelly bonus.
+    description, the dream's reward and the Jelly bonus. ``bonus_values`` holds
+    what the marks in two of them stand for: ``emperor``, the set's ``}``, is
+    ``1 + bonus / 100``, and ``jelly``, the Jelly bonus's ``{``, is its amount.
 
     A build extracted before the fact existed holds nothing here.
     """
@@ -33,9 +35,11 @@ class CookingRibbonRepo(Repository[CookingRibbon]):
     jelly: JellyObstructionRepo
 
     bonus_texts: dict[str, str]
+    bonus_values: dict[str, float]
 
     def build(self) -> None:
         self.bonus_texts = {}
+        self.bonus_values = {}
         rules = self.fact(RIBBON_RULES)
         if rules is None:
             return
@@ -51,6 +55,7 @@ class CookingRibbonRepo(Repository[CookingRibbon]):
         }
         emperor = float(found.bonus_value) / rules.emperor_share
         jelly = float(obstruction.bonus_amount)
+        self.bonus_values = {"emperor": 1 + float(found.bonus_value) / 100, "jelly": jelly}
         for rank in range(1, rules.max_rank + 1):
             base = math.floor(rules.base * rank + rank // rules.pair
                               * (rules.pair_base + rules.pair_step * (rank // rules.step)))
