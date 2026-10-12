@@ -6,7 +6,10 @@ Presentation only; safe to edit.
 The bot publishes '''the game's name'''. Where the page should show something
 else — a link, the wiki's own wording, a tidied leftover — a
 [[Template:TomeNote|TomeNotes]] row supplies <code>display</code> and it is
-shown instead. 91 of the lines have one.
+shown instead.
+
+=== The Notes column ===
+The game's own explanation of the line, the text the Tome screen shows when the line is tapped ([[Module:Tome]]'s <code>explanation</code>), then the line's [[Template:TomeNote|TomeNotes]] <code>note</code> on a line under it. 91 of the lines have one.
 
 The join is on <code>NameKey</code>, the game's name with apostrophes removed,
 so '''changing what the page displays never breaks the match'''.
@@ -38,5 +41,5 @@ and <code><nowiki><td></nowiki></code> do not care where they sit, which is why
 <td>{{Numdisplay|{{{KeyQuantity|}}}}}</td>
 <td>{{{TotalValue|}}}{{#invoke:Tome|points|{{{NameKey|}}}}}</td>
 <td>{{{ScalingId|}}}{{#if:{{{Scaling|}}}|&#32;<small>({{{Scaling}}})</small>}}</td>
-<td>{{#cargo_query:tables=TomeNotes|fields=Note|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Note LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}{{#if:{{#cargo_query:tables=TomeNotes|fields=Source|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Source LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}|<br/><small>'''Source''': {{#cargo_query:tables=TomeNotes|fields=Source|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Source LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}</small>}}</td>
+<td>{{#invoke:Tome|explanation|{{{NameKey|}}}|then={{#cargo_query:tables=TomeNotes|fields=Note|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Note LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}}}{{#if:{{#cargo_query:tables=TomeNotes|fields=Source|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Source LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}|<br/><small>'''Source''': {{#cargo_query:tables=TomeNotes|fields=Source|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Source LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}</small>}}</td>
 </tr>}}</includeonly>

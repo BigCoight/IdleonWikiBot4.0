@@ -60,6 +60,22 @@ function p.points(frame)
     return ''
 end
 
+-- The screen's own explanation of a line (the text it shows when the line is
+-- tapped), its glyphs drawn, with `then` (the line's note) on a line under it.
+-- Template:TomeTable/row calls it with the row's NameKey.
+function p.explanation(frame)
+    local key, after = frame.args[1], mw.text.trim(frame.args['then'] or '')
+    local said = ''
+    for _, one in ipairs(lines()) do
+        if one.nameKey == key then
+            said = T.glyphs(one.explanation or '', 'Tome')
+            break
+        end
+    end
+    if said ~= '' and after ~= '' then return said .. '<br>' .. after end
+    return said .. after
+end
+
 function p.count()
     -- Counted by walking: `#` counts nothing on data read with mw.loadJsonData.
     local found = 0
@@ -112,7 +128,7 @@ function p.bonuses(frame)
     for _, one in ipairs(bonuses.bubbles or {}) do
         local name = T.name(one.name)
         rows[#rows + 1] = { key = name, cells = {
-            bonus = '[[File:' .. (COLOURS[one.cauldron] or 'Orange') .. 'Bubble' .. one.number .. '.png|20px|link=]] ' .. name,
+            bonus = '[[File:' .. (COLOURS[one.cauldron] or 'Orange') .. 'Bubble' .. one.number .. '.png|30px|link=]] ' .. name,
             effect = T.text(one.text, { ['{'] = curve(one) }), source = '' } }
     end
     rows[#rows + 1] = { raw = "| colspan=\"3\" align=\"center\" |'''Tome Epilogue'''" }

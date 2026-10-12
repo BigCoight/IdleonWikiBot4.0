@@ -549,7 +549,7 @@ is W.
 | Upgrade Vault `note` | 29 | T 26, W 3 | the screen's hint, `this._DT1` by `this._GenINFO[166]` (a new code fact) |
 | Caverns justice `note` | 20 | Rl 18, W 2 | case conditions in `na.HolesInfo` and the case code |
 | Caverns `approve`/`reject` | 30 | V 30 | case outcomes, `na.HolesInfo`, `na.HolesBuildings` |
-| Caverns `text`/`description`/`challenge` | 16 | T 16 | `na.HolesInfo`; gambit lines |
+| Caverns `text`/`description`/`challenge` | 16 | T 4, W 12 | case text in `na.HolesInfo` (`JusticeCaseRepo` draws it; the notes replace it); the Gambit lines are in no part of the bundle |
 | Star Signs `5` | 18 | V 5, Rl 7, W 6 | initial unlocks, level conditions (Major signs), Gum Drop's candy chances |
 | Sneaking emporium `note` | 17 | Rl 17 | emporium upgrade effects (`NinjaUpg` and its callers) |
 | Guilds tasks `notes` | 14 | Rl 5, W 9 | boss lists, what counts (`GuildTaskRepo`'s callers) |
@@ -570,9 +570,10 @@ publishing the field, then the module drawing it and the note deleted, page
 set by page set with the maintainer's go. Every note converted carries its own
 code line in its batch, in the declaration's `at=` anchor.
 
-1. **The game's own text** (T, 93): `TomeLineRepo` gains the explanation
-   column; a new fact for the Upgrade Vault hints; Caverns case and gambit
-   text from `na.HolesInfo`.
+1. **The game's own text** (T, 81): `TomeLineRepo` gains the explanation
+   column; a new fact for the Upgrade Vault hints. Done and published
+   2026-10-12: 43 Tome and 29 Upgrade Vault notes removed. The 4 Caverns case
+   texts go with the case outcomes (batch 3).
 2. **Values already held by a repository** (V on tables drawn today): the
    tasks' tier thresholds (30, deleted once the render matches), merit
    effects and unlocks, talent caps and sources, master class tasks, weekly
