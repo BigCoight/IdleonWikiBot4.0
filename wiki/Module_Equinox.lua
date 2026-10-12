@@ -32,6 +32,33 @@ layout.upgrades = {
             without_totals = true,
             fill = { ['{'] = '+', ['}'] = { kind = 'perLevel', field = 'added_per_level' } },
         },
+        {
+            kind = 'number',
+            head = 'Max Level',
+            id = 'max',
+            field = 'max_level',
+            format = '%.0f',
+            under = {
+                {
+                    kind = 'list',
+                    field = 'max_clouds',
+                    each = {
+                        kind = 'number',
+                        field = 'max',
+                        format = '%.0f',
+                        ['then'] = { { kind = 'number', field = 'cloud', format = '%.0f', before = ' with Dream Cloud #' } },
+                    },
+                },
+                {
+                    kind = 'number',
+                    field = 'max_super_bit_levels',
+                    format = '%.0f',
+                    before = '+',
+                    ['then'] = { { kind = 'plain', field = 'max_super_bit', before = ' with the super bit ' } },
+                },
+                { kind = 'text', field = 'max_win_bonus', fill = { ['{'] = 'x' }, after = ' (Summoning winner bonus)' },
+            },
+        },
         { kind = 'note', head = 'Unlocks', id = 'unlocks' },
     },
 }
@@ -48,6 +75,7 @@ layout.dreams = {
 layout.nightmares = {
     caption = 'Equinox Nightmares',
     columns = {
+        { kind = 'number', head = '№', id = 'number', field = 'number' },
         { kind = 'text', head = 'Nightmare', id = 'nightmare', field = 'challenge' },
         { kind = 'text', head = 'Upgrade/Unlock', id = 'reward', field = 'reward' },
     },

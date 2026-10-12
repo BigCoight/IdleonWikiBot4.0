@@ -586,7 +586,9 @@ code line in its batch, in the declaration's `at=` anchor.
    Dungeon Items' unlocking achievement and its world (80 notes removed;
    `DungeonItemRepo` held the achievement, its world added). The Gallery's
    grade names are the wiki's own: the game names grades only inside artifact
-   texts, and ties only Featured to a multiplier. Still to do: quest and NPC requirements, star
+   texts, and ties only Featured to a multiplier. Equinox upgrades' most
+   levels (new fact `equinox_upgrade_max`): 13 notes lose their Total Levels
+   line, 2 removed. Still to do: quest and NPC requirements, star
    sign conditions and Gum Drop's chances, Caverns case outcomes, Dungeon
    Items' achievement and world, Breeding unlocks, Arcade dice ranges, guild
    task rotation, resource areas, Tome Bonus sources.
