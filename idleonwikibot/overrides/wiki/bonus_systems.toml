@@ -182,7 +182,7 @@ system = "Pets"
 page = "Pets"
 name = "{displayName}"
 strip = "{"
-picture = "{displayName}.png"
+picture = "{displayName} Idle.gif"
 family = "Account"
 
 [[system]]

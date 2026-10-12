@@ -51,10 +51,22 @@ end
 
 -- The notes Data:Bonus Notes writes for every list (table `all`), by bonus.
 local shared
+-- A notes page read once per page render: Module:Notes parses the page on
+-- every call, and a skill's tabs draw dozens of lists from one page.
+local readNotes
+do
+    local held = {}
+    readNotes = function(title, template)
+        local key = title .. '|' .. template
+        if held[key] == nil then held[key] = Notes.read(title, template) end
+        return held[key]
+    end
+end
+
 local function sharedNotes()
     if shared then return shared end
     shared = {}
-    for _, one in ipairs(Notes.read(SHARED, 'TableNote').notes) do
+    for _, one in ipairs(readNotes(SHARED, 'TableNote').notes) do
         if mw.text.trim(one.args[1] or '') == 'all' then
             shared[mw.text.trim(one.args[2] or '')] = one.args
         end
@@ -134,7 +146,7 @@ end
 -- list does not have. Its cells come from the note itself.
 local function added(page, title, seen)
     local out = {}
-    for _, one in ipairs(Notes.read(page, 'TableNote').notes) do
+    for _, one in ipairs(readNotes(page, 'TableNote').notes) do
         local key = mw.text.trim(one.args[2] or '')
         if mw.text.trim(one.args[1] or '') == title and key ~= '' and not seen[key] then
             seen[key] = true
@@ -305,7 +317,7 @@ function p.list(frame)
     local function draw(name, listed, shown, sections)
         local columns = { { id = 'name', head = 'Name' }, { id = 'system', head = 'Category' },
             { id = 'text', head = 'Description' } }
-        for _, one in ipairs(Notes.read(page, 'TableNote').notes) do
+        for _, one in ipairs(readNotes(page, 'TableNote').notes) do
             if mw.text.trim(one.args[1] or '') == name and (one.args.note or '') ~= '' then
                 columns[#columns + 1] = { id = 'note', head = 'Notes' }
                 break
@@ -354,15 +366,21 @@ function p.list(frame)
         if places[id].replaces then outside[#outside + 1] = places[id].label end
     end
     local out, heads = {}, {}
+    -- A list with no rows is not drawn: a heading over nothing reads as a
+    -- table that failed. What raises it through other stats is still said.
+    -- `added` marks what it finds as seen, so it is asked on a copy.
+    local probe = {}
+    for key, value in pairs(seen) do probe[key] = value end
+    local drawn = #names > 0 or #added(page, title, probe) > 0
     if only then heads[#heads + 1] = 'These count only against ' .. only .. '.' end
     if #outside > 0 then
         heads[#heads + 1] = 'These count everywhere except ' .. spoken(outside) .. '; what counts there is below.'
     end
-    if #heads > 0 then out[#out + 1] = "<small>''" .. table.concat(heads, ' ') .. "''</small>" end
-    out[#out + 1] = draw(title, names, seen)
+    if drawn and #heads > 0 then out[#out + 1] = "<small>''" .. table.concat(heads, ' ') .. "''</small>" end
+    if drawn then out[#out + 1] = draw(title, names, seen) end
     if #also > 0 then
-        out[#out + 1] = '<small>Also raised by everything that raises: ' ..
-            table.concat(also, ', ') .. '.</small>'
+        out[#out + 1] = '<small>' .. (drawn and 'Also raised' or (mw.text.nowiki(title) .. ' is raised')) ..
+            ' by everything that raises: ' .. table.concat(also, ', ') .. '.</small>'
     end
     -- A place that replaces the stat is a list of its own, opened by what it
     -- says; the places that add share one list, a section each.
@@ -532,9 +550,16 @@ function p.skilling(frame)
     for _, key in ipairs({ 'noeff', 'noafk', 'nospd', 'noprow', 'nomini' }) do
         flags[key] = mw.text.trim(args.exponly or '') ~= '' and 't' or (args[key] or '')
     end
-    local tabs = { page .. ' Specific=\n' .. specific, 'General Skill Boosts=\n' .. lists(frame, subpage('General'), flags) }
+    -- A tab whose lists all drew nothing is left out.
+    local tabs = {}
+    local function tab(name, text)
+        if mw.text.trim(text) ~= '' then tabs[#tabs + 1] = name .. '=\n' .. text end
+    end
+    tab(page .. ' Specific', specific)
+    tab('General Skill Boosts', lists(frame, subpage('General'), flags))
     local stat = STATS[mw.ustring.lower(mw.text.trim(args.stat or ''))]
-    if stat then tabs[#tabs + 1] = stat .. '=\n' .. lists(frame, subpage(stat), {}) end
+    if stat then tab(stat, lists(frame, subpage(stat), {})) end
+    if #tabs == 0 then return '' end
     return frame:extensionTag('tabber', '\n' .. table.concat(tabs, '\n|-|\n') .. '\n')
 end
 

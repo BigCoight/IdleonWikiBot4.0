@@ -93,6 +93,7 @@ def test_pets_winner_bonuses_and_cavern_buildings_read_as_the_wiki_names_them(pa
     bonuses = page["bonuses"]
     assert not [name for name, one in bonuses.items() if one.get("system") == "Companions"]
     assert bonuses["Dreadnaught Captain"]["page"] == "Pets"
+    assert bonuses["Dreadnaught Captain"]["picture"] == "Dreadnaught Captain Idle.gif"
     assert not [name for name, one in bonuses.items()
                 if name.startswith("Winner Bonus") and one.get("text", "").startswith("<")]
     assert bonuses["Anotha One"]["picture"] == "Schematic102.png"

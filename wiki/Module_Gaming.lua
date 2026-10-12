@@ -6,7 +6,7 @@
 -- to change a table, with worked examples; Module:GameTable/doc lists every
 -- option.
 --
--- An article draws a table with {{#invoke:Gaming|<table>}}. The tables: superbits, palette, mutations, shellRanks, fertilizer, bogLog, snails, paletteTips.
+-- An article draws a table with {{#invoke:Gaming|<table>}}. The tables: superbits, palette, mutations, shellRanks, fertilizer, bogLog, snails, paletteTips, imports, acornShop, kingRat.
 
 local T = require('Module:GameTable')
 
@@ -176,6 +176,7 @@ layout.bogLog = {
         { kind = 'number', head = 'Guess #', id = 'guess', field = 'guess', format = '%d' },
         { kind = 'amount', head = 'Time', id = 'time', field = 'hours', after = { field = 'hours_unit' } },
         { kind = 'chance', head = 'Chance', id = 'chance', field = 'safe' },
+        { kind = 'amount', head = 'Bits Multi With Pro Log Flipper', id = 'multi', field = 'multi', after = 'x' },
     },
 }
 
@@ -194,6 +195,105 @@ layout.paletteTips = {
     head = false,
     style = 'width:100%',
     columns = { { kind = 'plain', field = 'tip' } },
+}
+
+layout.imports = {
+    caption = 'Imports',
+    columns = {
+        { kind = 'picture', head = 'Image', id = 'picture', field = 'picture_file', role = 'image' },
+        { kind = 'plain', head = 'Import', id = 'name', field = 'name' },
+        {
+            kind = 'plain',
+            head = 'Effect',
+            id = 'effect',
+            field = 'flavour',
+            italic = true,
+            ['then'] = { { kind = 'plain', field = 'effect', before = '<br>' } },
+        },
+        {
+            kind = 'plain',
+            head = 'Bonus Per Level',
+            id = 'bonus',
+            field = 'bonus',
+            ['then'] = {
+                {
+                    kind = 'costs',
+                    formula = { field = 'bonus_formula' },
+                    lines = { { 'At This Level', 'next' } },
+                    format = 'full',
+                },
+            },
+        },
+        {
+            kind = 'costs',
+            head = 'Cost',
+            id = 'cost',
+            formula = { field = 'cost_formula' },
+            format = 'bits',
+            today = { kind = 'bits', field = 'unlock_cost', before = "'''Unlock:''' " },
+        },
+        { kind = 'note', head = 'Notes', id = 'note' },
+    },
+}
+
+layout.acornShop = {
+    caption = "Acorn Shop",
+    columns = {
+        { kind = 'plain', head = 'Upgrade', id = 'name', field = 'name' },
+        {
+            kind = 'plain',
+            head = 'Bonus',
+            id = 'bonus',
+            field = 'bonus',
+            ['then'] = {
+                {
+                    kind = 'costs',
+                    formula = { field = 'bonus_formula' },
+                    lines = { { 'At This Level', 'next' } },
+                    format = 'full',
+                },
+            },
+        },
+        {
+            kind = 'costs',
+            head = 'Cost',
+            id = 'cost',
+            formula = { field = 'cost_formula' },
+            format = 'full',
+            unit = { field = 'unit' },
+        },
+        { kind = 'note', head = 'Notes', id = 'note' },
+    },
+}
+
+layout.kingRat = {
+    caption = "King Rat's Upgrades",
+    columns = {
+        { kind = 'plain', head = 'Upgrade', id = 'name', field = 'name' },
+        {
+            kind = 'plain',
+            head = 'Bonus',
+            id = 'bonus',
+            field = 'bonus',
+            ['then'] = {
+                {
+                    kind = 'costs',
+                    formula = { field = 'bonus_formula' },
+                    lines = { { 'At This Level', 'next' } },
+                    format = 'full',
+                },
+            },
+        },
+        {
+            kind = 'costs',
+            head = 'Cost',
+            id = 'cost',
+            formula = { field = 'cost_formula' },
+            format = 'full',
+            unit = { field = 'unit' },
+        },
+        { kind = 'note', head = 'Notes', id = 'note' },
+    },
 }
 
 return T.subject('Gaming', layout)
