@@ -6,7 +6,7 @@
 | **Brief** | [`.claude/tasks/W40-gaming-speed-and-evolution-bonus-lists-and-lab-jewel-and-chip-links.md`](../tasks/W40-gaming-speed-and-evolution-bonus-lists-and-lab-jewel-and-chip-links.md) |
 | **Model** | **Opus** |
 | **Effort** | **`medium`** — `/effort medium` |
-| **Size** | **S** |
+| **Size** | **L** |
 | **Status** | **Ready.** The two formulas and the jewel and chip anchors are the first stop. |
 
 **Why this model.** Opus: two stat formulas traced through the game's code into `StatBonusRepo`.
