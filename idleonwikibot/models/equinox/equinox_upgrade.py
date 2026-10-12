@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pydantic import Field
+
 from idleonwikibot.models.base import Model, column
 from idleonwikibot.models.types import Count, DisplayText, MaybeNumeric
 
@@ -15,6 +17,14 @@ class EquinoxUpgrade(Model):
     max_level: Count = column(2)
     #: What each level adds: written as `level * this` where the description has `}`.
     bonus_per_level: MaybeNumeric = column(3)
+    #: From the game's code (``facts.misc.equinox_upgrade_max``): ``[cloud,
+    #: levels]``, each dream cloud whose completion adds levels to the most,
+    #: numbered as the screen numbers them; empty where none does.
+    max_clouds: list[list[int]] = Field(default_factory=list)
+    #: The summoning win bonus whose value adds to the most, by its number.
+    max_win_bonus: Count | None = None
+    #: ``[super bit, levels]``: the Gaming super bit whose owning adds levels.
+    max_super_bit: list[int] | None = None
 
     class Meta:
         width = 4
