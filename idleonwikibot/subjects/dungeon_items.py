@@ -51,6 +51,8 @@ def _items(source: Source) -> list[dict[str, Any]]:
             "perLevel": one.increment,
             "maxLevel": one.max_level,
             "costFormula": cost_formula(RARITIES.index(str(one.rarity))),
+            "achievement": said(one.unlock_achievement) if one.unlock_achievement else None,
+            "world": one.unlock_world,
         }
         for one in source.repo(DungeonItemRepo).as_list
     ]
@@ -61,8 +63,8 @@ class DungeonItems(Subject):
 
     # One rarity's items (rarity=). An item's { is its value: its level-1 value
     # and what each level adds, counted from level 1, computed by its own level
-    # box with its cost lines (the bot's formula). The achievement and world
-    # that unlock it are a note's achievement= and world=.
+    # box with its cost lines (the bot's formula), and the achievement that
+    # unlocks it with its world (none for an item the dungeons start with).
     items = Table("item_rows", key="name", filters=("rarity",))
 
     def item_rows(self) -> list[dict[str, Any]]:
@@ -70,6 +72,7 @@ class DungeonItems(Subject):
             {"name": one["name"], "rarity": one["rarity"], "text": one["text"], "max_level": one["maxLevel"],
              "curve": {"kind": "add", "per": one["perLevel"], "base": one["base"], "offset": -1},
              "cost_formula": one["costFormula"], "per_level": one["perLevel"],
-             "increment": re.sub(r"^\s*Next Lv:\s*", "", one["levelText"])}
+             "increment": re.sub(r"^\s*Next Lv:\s*", "", one["levelText"]),
+             "achievement": one["achievement"], "world": one["world"]}
             for one in _items(self.source)
         ]

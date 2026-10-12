@@ -21,6 +21,8 @@ class DungeonItem(BonusCurved):
     #: `None` for an item no achievement unlocks: the table holds 0 there, and
     #: the game then says only "How TF should I know".
     unlock_achievement: DisplayText | None = None
+    #: The world whose achievements hold :attr:`unlock_achievement`; `None` with it.
+    unlock_world: str | None = None
 
     class Meta:
         match_on = "name"
