@@ -306,6 +306,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:ItemDetails/sandbox",
+  "revid": 104161,
+  "summary": "Sandbox draft: item tooltip recipe, sources and card tiers",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:ItemUsedIn/sandbox",
   "revid": 103786,
   "summary": "Draft: ItemUsedInRow calls on the item page drawn as cards after the game's",
@@ -1023,6 +1029,18 @@
   "title": "User:BigCoight/sandbox/TOC float right",
   "revid": 103718,
   "summary": "Draft: Royal Guardian with {{TOC/sandbox|float=right|title=Royal Guardian's sections|width=220px}}",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Tooltip Marks",
+  "revid": 104159,
+  "summary": "Item tooltip and ribbon text drafts",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Tooltip Marks/Changes",
+  "revid": 104160,
+  "summary": "Changes of the item tooltip and ribbon text drafts",
   "how": "created by the bot"
  },
  {
