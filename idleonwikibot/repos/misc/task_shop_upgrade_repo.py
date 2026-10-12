@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.misc.merit_recipe_unlocks import MERIT_RECIPE_UNLOCKS
 from idleonwikibot.models.misc.task_shop_entry import TaskShopEntry
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.repos.misc.rando_list_repo import listed
 
 #: The respawn merits, by shop and position, and the `RANDOlist` entry naming
@@ -31,6 +33,8 @@ class TaskShopUpgradeRepo(Repository[TaskShopEntry]):
 
     sections = ("TaskShopDesc",)
     category = "Misc"
+    facts_optional = True
+    anvil: AnvilRecipeRepo | None
 
     def build(self) -> None:
         for shop, rows in enumerate(self.section()):
@@ -45,7 +49,28 @@ class TaskShopUpgradeRepo(Repository[TaskShopEntry]):
                 listing = RESPAWN_MONSTERS.get((shop, position))
                 if listing is not None:
                     entry = entry.model_copy(update={"monsters": listed(self, listing)})
+                recipes = self._recipes().get((shop, position))
+                if recipes:
+                    entry = entry.model_copy(update={"recipes": recipes})
                 self.add(f"{shop}:{position}", entry)
+
+    def _recipes(self) -> dict[tuple[int, int], list[str]]:
+        """Each row's recipes, in purchase order, by the anvil's tab and place (both from 1 on a `Recipe`)."""
+        cached: dict[tuple[int, int], list[str]] | None = getattr(self, "_recipe_cache", None)
+        if cached is not None:
+            return cached
+        found = self.fact(MERIT_RECIPE_UNLOCKS)
+        by_place = {} if self.anvil is None else {
+            (int(one.tab), int(one.craft_number)): str(one.internal_name) for one in self.anvil.as_list}
+        out: dict[tuple[int, int], list[str]] = {}
+        for unlock in sorted([] if found is None else found.unlocks, key=lambda one: one["level"]):
+            item = by_place.get((unlock["tab"] + 1, unlock["recipe"] + 1))
+            if item is None:
+                self.version.problem(f"TaskShopUpgradeRepo: anvil tab {unlock['tab']} has no recipe {unlock['recipe']}")
+                continue
+            out.setdefault((unlock["shop"], unlock["row"]), []).append(item)
+        self._recipe_cache = out
+        return out
 
     def is_placeholder(self, key: str, value: TaskShopEntry) -> bool:
         """Rows the game has not written yet.

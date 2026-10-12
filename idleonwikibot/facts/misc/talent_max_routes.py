@@ -96,13 +96,21 @@ def _tests(node: Node, source: bytes) -> list[str]:
     out: list[str] = []
     child, parent = node, node.parent
     while parent is not None:
-        if parent.type == "if_statement" and parent.child_by_field_name("condition") != child:
-            out.append(text_of(unwrapped(_field(parent, "condition")), source))
+        # An if's condition guards its own branch only, never its else.
+        if parent.type == "if_statement" and parent.child_by_field_name("consequence") == child:
+            out += _conjoined(unwrapped(_field(parent, "condition")), source)
         elif (parent.type == "binary_expression" and text_of(_field(parent, "operator"), source) == "&&"
               and parent.child_by_field_name("right") == child):
-            out.append(text_of(unwrapped(_field(parent, "left")), source))
+            out += _conjoined(unwrapped(_field(parent, "left")), source)
         child, parent = parent, parent.parent
     return out
+
+
+def _conjoined(node: Node, source: bytes) -> list[str]:
+    """The tests an ``&&`` chain joins, each on its own (one test where there is no ``&&``)."""
+    if node.type == "binary_expression" and text_of(_field(node, "operator"), source) == "&&":
+        return _conjoined(unwrapped(_field(node, "left")), source) + _conjoined(unwrapped(_field(node, "right")), source)
+    return [text_of(node, source)]
 
 
 def _field(node: Node, name: str) -> Node:

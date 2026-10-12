@@ -151,6 +151,8 @@ def merit_shops(source: Source, worlds: list[dict[str, Any]]) -> dict[int, list[
                 # name) or the game's picture of that id.
                 "reward": None if str(one.reward) == "Blank" else str(one.reward),
                 "rewardName": reward_name(source, str(one.reward)),
+                # The anvil recipe each purchase unlocks, in purchase order.
+                "recipes": [source.item_name(item) for item in one.recipes] if one.recipes else None,
             }
         )
     return shops
@@ -275,6 +277,7 @@ class Tasks(Subject):
                     "needs_before": f"<br><small>''Requires [[#{needs}|{needs}]] tier " if needs else None,
                     "cost": one["cost"], "merit": _merit(world["world"]), "max_purchases": one["maxPurchases"],
                     "world_name": WORLDS[world["world"]], "list": "Merit Shop", "row": one["position"] + 1,
+                    "recipes": one["recipes"],
                 })
         return out
 
