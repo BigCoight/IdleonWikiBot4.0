@@ -11,9 +11,11 @@ import pytest
 
 from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.wiki import data_pages
+from idleonwikibot.models.world6.emporium_unlock import EmporiumUnlock
 from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
 from idleonwikibot.repos.world5.sailing_captain_bonus_repo import SailingCaptainBonusRepo
 from idleonwikibot.repos.world5.sailing_island_repo import SailingIslandRepo
+from idleonwikibot.repos.world6.emporium_unlock_facts import EmporiumUnlockFacts
 from idleonwikibot.subjects import sailing
 from idleonwikibot.subjects.sailing import SailingShips
 
@@ -126,11 +128,13 @@ def test_an_island_takes_the_next_artifacts_and_the_edge_holds_four() -> None:
     source: Any = _Source({
         SailingIslandRepo: islands,
         SailingArtifactRepo: [_artifact(name) for name in names],
+        EmporiumUnlockFacts: [("34", EmporiumUnlock(upgrade=34, set_list="IslandInfobox", set_at=[14, 2],
+                                                     set_value=4))],
     })
     drawn = sailing.islands(source)
     assert drawn[0]["artifacts"] == ["A0"]
     assert drawn[0]["treasures"] == [1, 2]
-    assert drawn[sailing.THE_EDGE]["artifacts"] == ["A14", "A15", "A16", "A17"]
+    assert drawn[14]["artifacts"] == ["A14", "A15", "A16", "A17"]
     assert drawn[-1]["artifacts"] == ["A18", "A19"]
     assert drawn[-1]["treasures"] == [31, 32]
 

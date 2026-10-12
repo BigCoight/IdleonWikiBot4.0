@@ -702,3 +702,12 @@ Each is built on the live page when the upload is prepared.
   coins" where a case costs coins and checks none. `Data:Caverns Notes`
   loses 19 of the 20 Justice notes (12, 13, 14, 15, 23, 24, 25, 26, 29, 48,
   55, 58, 59, 60, 61, 62, 63, 72, 86); 28's riddle answer is the wiki's.
+- Jade Emporium (new fact `emporium_unlocks`, and `MsaBonusFacts`):
+  `Module:Sneaking/data.json`'s emporium rows gain `labBonus` (the four
+  Matrix upgrades), `island` and `artifacts` (Brighter Lighthouse Bulb: The
+  Edge's four), `jewels` (Laboratory Bling: the three Pure Opal jewels) and
+  `msaPerTenWaves` (MSA Expander I-III: 1.75, 2 and 1.5 per ten waves; the
+  notes said 1). `Module:Sneaking` draws them under the description;
+  `Data:Sneaking Notes` loses those 10 notes and Sovereign Artifacts' (the
+  artifacts table holds each form's amount). Sailing's islands read The
+  Edge's raised count from the same fact in place of a constant.
