@@ -588,6 +588,24 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Vendors",
+  "revid": 104032,
+  "summary": "Vendors: a section per shop with a picker, from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Vendors/data.json",
+  "revid": 104030,
+  "summary": "Generated from 1.22",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Vendors/doc",
+  "revid": 104033,
+  "summary": "Vendors module's documentation",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:WeeklyBattles/doc",
   "revid": 103488,
   "summary": "What this module is, and where its help is",
