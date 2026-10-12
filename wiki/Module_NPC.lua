@@ -172,7 +172,7 @@ local function questTable(frame, name)
     for _, one in ipairs(mw.loadJsonData('Module:Quest/data.json').quests) do
         if one.npc == name then
             rows[#rows + 1] = { key = tostring(one.order), order = one.order, cells = {
-                quest = " .. one.name .. ", task = one.text ~= '' and one.text or '&mdash;',
+                quest = one.name, task = one.text ~= '' and one.text or '&mdash;',
                 needs = light(one.requirements), rewards = light(one.rewards) } }
         end
     end
