@@ -724,3 +724,10 @@ Each is built on the live page when the upload is prepared.
   `min(0.25, ...)`, the drop rooms' chances) and offer 15's curve
   `0.1 L / (200 + L)` to +0.1x. Left: offer 5's weekly cap of 500 balls
   (not yet read).
+- Card packs: `Module:CardPack/data.json`'s odds rows gain `states`, a card's
+  chance under each player state its outcomes test (a card's level by the
+  card's name, an account slot with its confirmed save-index name), read from
+  `CardPackFacts`' outcome states; `Module:CardPack` draws them under the
+  card. `Data:Card Pack Notes` loses the 4 notes of packs 1-3. Left: pack 4's
+  2 notes, whose test reads `OptionsListAccount[71]`, labelled "Dungeon XP"
+  only as a proposal (the notes say Dungeon Credits, which is slot 72).
