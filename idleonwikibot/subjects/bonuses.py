@@ -23,6 +23,7 @@ marks and all; the module fills them.
 
 from __future__ import annotations
 
+import dataclasses
 import re
 from collections import defaultdict
 from collections.abc import Callable
@@ -65,8 +66,11 @@ class System:
     #: The heading a grouped list puts the system under (Equipment, World 2).
     family: str = ""
     #: The wiki's file for a row, by the wiki's naming: ``{field}`` from the
-    #: row, ``{#i}`` its place from 0, ``{#n}`` from 1.
+    #: row, ``{field+1}`` its number plus one, ``{#i}`` its place from 0,
+    #: ``{#n}`` from 1. ``words`` maps a field's value to the word the file
+    #: name uses (a bubble's cauldron to its colour).
     picture: str = ""
+    words: dict[str, dict[str, str]] = dataclasses.field(default_factory=dict)
     #: Where a curve is a number a level, the field holding what it starts from.
     base: str = ""
     #: The curve ``}`` stands for where the row has one of its own (a talent's
@@ -149,9 +153,11 @@ def _cased(text: str) -> str:
 BLANK = "_"
 
 
-def _filled(pattern: str, row: dict[str, Any], place: int, slot: int | None = None) -> str:
-    """``pattern`` with ``{field}`` from the row (``[]`` the slot's entry),
-    ``{#i}``/``{#n}`` its place, and ``{#a}`` the amount's mark."""
+def _filled(pattern: str, row: dict[str, Any], place: int, slot: int | None = None,
+            words: dict[str, dict[str, str]] | None = None) -> str:
+    """``pattern`` with ``{field}`` from the row (``[]`` the slot's entry; a
+    ``words`` mapping applied; ``+1`` its number plus one), ``{#i}``/``{#n}``
+    its place, and ``{#a}`` the amount's mark."""
     def fill(part: str) -> str:
         field, _, rest = part.partition("}")
         if field == "#i":
@@ -160,8 +166,14 @@ def _filled(pattern: str, row: dict[str, Any], place: int, slot: int | None = No
             return str(place + 1) + rest
         if field == "#a":
             return "{" + rest
-        value = _field(row, field, slot)
-        return ("" if value is None or value == BLANK else str(value)) + rest
+        plus = field.endswith("+1")
+        name = field[:-2] if plus else field
+        value = _field(row, name, slot)
+        if value is None or value == BLANK:
+            return rest
+        if plus:
+            return str(int(float(value)) + 1) + rest
+        return (words or {}).get(name, {}).get(str(value), str(value)) + rest
 
     pieces = pattern.split("{")
     return pieces[0] + "".join(fill(one) for one in pieces[1:])
@@ -176,7 +188,7 @@ def picture_name(system: System, row: dict[str, Any], place: int) -> str:
     """The wiki file a row's picture would be, by its system's naming; "" for none."""
     if not system.picture:
         return ""
-    name = _filled(system.picture, row, place)
+    name = _filled(system.picture, row, place, words=system.words)
     stem, dot, suffix = name.rpartition(".")
     if system.case == "title":
         stem = _cased(stem)

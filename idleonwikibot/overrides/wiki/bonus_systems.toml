@@ -15,6 +15,9 @@
 #   name       = "{displayName}"         # the row's name: {field} from the row
 #                                        #   as the export writes it ("{name}" if
 #                                        #   left out)
+#   words      = {cauldron = {"Power Cauldron" = "Orange"}}
+#                                        # a field's value as the picture's name
+#                                        #   writes it (written [system.words.<field>])
 #   case       = "title"                 # "title": the game's capitals and
 #                                        #   underscores read as the wiki writes
 #                                        #   names (HEARTY_DIGGY -> Hearty Diggy)
@@ -142,8 +145,14 @@ system = "Alchemy Bubbles"
 page = "Alchemy"
 case = "title"
 curve = "bonusCurve"
-picture = "{name}.png"
+picture = "{cauldron}Bubble{index+1}.png"
 family = "World 2"
+
+[system.words.cauldron]
+"Power Cauldron" = "Orange"
+"Quicc Cauldron" = "Green"
+"High-IQ Cauldron" = "Purple"
+"Kazam Cauldron" = "Yellow"
 
 [[system]]
 repository = "CompassUpgradeRepo"
@@ -199,6 +208,7 @@ system = "Arcade"
 page = "Arcade"
 name = "Arcade Bonus"
 curve = "bonusCurve"
+picture = "Arcade Ball.png"
 family = "World 2"
 
 [[system]]

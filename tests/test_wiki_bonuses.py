@@ -99,6 +99,7 @@ def test_pets_winner_bonuses_and_cavern_buildings_read_as_the_wiki_names_them(pa
     assert bonuses["Anotha One"]["picture"] == "Schematic102.png"
     assert page["stats"]["Glimbo Trade Cost"]["bonuses"] == ["Glimbo Coupon", "Dreadnaught Captain"]
     assert bonuses["Autumn Squirrel (Upgrade 1)"]["text"] == "x{ Bits"
+    assert bonuses["Roid Ragin"]["picture"] == "OrangeBubble1.png"
 
 
 def test_a_stat_list_names_bonuses_the_page_holds(page: dict[str, Any]) -> None:
