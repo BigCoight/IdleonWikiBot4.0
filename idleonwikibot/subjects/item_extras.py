@@ -7,10 +7,26 @@ from typing import Any
 
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.models.enums.source_kind import SourceKind
 from idleonwikibot.repos.item.equipment_set_member_repo import EquipmentSetMemberRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.item.item_source_repo import ItemSourceRepo
+from idleonwikibot.subjects.item_source import published_name
 from idleonwikibot.subjects.shared import item_field
 
+
+def _drop_source(source: Source, item: str, held: dict[str, Any]) -> str:
+    """Where a card's chance comes from, where it is not the card's own monster:
+    the name that source's row carries in the item's sources list."""
+    reference, kind = held.get("dropSource") or "", held.get("dropSourceKind") or ""
+    if not reference:
+        return ""
+    found = source.repo(ItemSourceRepo).get(item)
+    for one in found.sources if found is not None else []:
+        if (kind == SourceKind.Dungeon.value and one.kind == SourceKind.Dungeon) or (
+                one.kind == SourceKind.Drop and one.reference == reference):
+            return published_name(source, item, one)
+    return ""
 
 def item_extras_data(source: Source, version: str) -> DataPage:
     """The kind-specific blocks, which Cargo cannot hold on the item itself.
@@ -63,6 +79,7 @@ def item_extras_data(source: Source, version: str) -> DataPage:
                           "category", "order"):
                 row.update(item_field(field, card.get(field)))
             row.update(item_field("dropChance", held.get("dropChance")))
+            row.update(item_field("dropSource", _drop_source(source, item, held)))
             cards.append(row)
 
         stamp = held.get("stampData")

@@ -20,7 +20,6 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.template import Parameter
 from idleonwikibot.core.wiki.values import number
 from idleonwikibot.models.common.scaling import Scaling
-from idleonwikibot.models.enums.source_kind import SourceKind
 from idleonwikibot.models.item.item import Item
 from idleonwikibot.models.item.specific.base_item import BaseItem
 from idleonwikibot.models.item.specific.bonus_item import BonusItem
@@ -41,7 +40,6 @@ from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.anvil_production_repo import AnvilProductionRepo
 from idleonwikibot.repos.item.det_drops_repo import DetDropsRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
-from idleonwikibot.repos.item.item_source_repo import ItemSourceRepo
 from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
 
 #: Which template opens the page, for the kinds that are not an item box.
@@ -116,7 +114,7 @@ def _kind_rows(item: BaseItem, source: Source) -> list[Parameter]:
     lands after the statistics every equippable shares.
     """
     if isinstance(item, CardItem):
-        return _card_rows(item, source)
+        return _card_rows(item)
     if isinstance(item, StampItem):
         return [
             ("bonus", _placeholders(item.bonus)),
@@ -159,31 +157,13 @@ def _kind_rows(item: BaseItem, source: Source) -> list[Parameter]:
     return rows
 
 
-def _drop_source(item: CardItem, source: Source) -> str:
-    """The name of the source a card's chance comes from, where it is not the
-    card's own monster: the name that source's row carries on the item's page."""
-    if not item.drop_source:
-        return ""
-    from idleonwikibot.subjects.item_source import published_name
-
-    held = source.repo(ItemSourceRepo).get(item.internal_name)
-    for one in held.sources if held is not None else []:
-        if item.drop_source_kind == SourceKind.Dungeon.value and one.kind == SourceKind.Dungeon:
-            return published_name(source, item.internal_name, one)
-        if one.kind == SourceKind.Drop and one.reference == item.drop_source:
-            return published_name(source, item.internal_name, one)
-    return ""
-
-
-def _card_rows(item: CardItem, source: Source) -> list[Parameter]:
+def _card_rows(item: CardItem) -> list[Parameter]:
     data = item.card_data
     if data is None:
-        return [("title", item.display_name), ("dropchance", item.drop_chance),
-                ("dropsource", _drop_source(item, source))]
+        return [("title", item.display_name), ("dropchance", item.drop_chance)]
     return [
         ("title", item.display_name),
         ("dropchance", item.drop_chance),
-        ("dropsource", _drop_source(item, source)),
         ("order", data.order),
         ("category", data.category),
         ("effect", _placeholders(str(data.effect))),
