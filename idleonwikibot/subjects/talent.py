@@ -13,6 +13,7 @@ from idleonwikibot.models.talent.talent_book import TalentBook, TalentBooks
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.talent.talent_bonus_rule_facts import TalentBonusRuleFacts
 from idleonwikibot.repos.talent.talent_book_repo import TalentBookRepo
 from idleonwikibot.repos.talent.talent_cap_booster_facts import TalentCapBoosterFacts
 from idleonwikibot.repos.talent.talent_cap_bubble_facts import TalentCapBubbleFacts
@@ -143,6 +144,28 @@ def _cap_from(source: Source) -> dict[int, dict[str, Any]]:
             for one in source.repo(TalentCapBubbleFacts).as_list}
 
 
+def _rules(source: Source) -> dict[int, dict[str, Any]]:
+    """Each talent's bounds, buff time and the attacks its cast picks, names for ids (`TalentBonusRuleFacts`)."""
+    names = {one.id: str(one.name) for _key, one in source.repo(TalentRepo).items()}
+    out: dict[int, dict[str, Any]] = {}
+    for one in source.repo(TalentBonusRuleFacts).as_list:
+        row: dict[str, Any] = {}
+        if one.bounds:
+            row["bounds"] = [{key: value for key, value in bound.model_dump().items() if value is not None}
+                             for bound in one.bounds]
+        if one.buff is not None:
+            buff = one.buff
+            row["buff"] = {key: value for key, value in {
+                "seconds": buff.seconds, "bonus": buff.bonus,
+                "raisedBy": names.get(int(buff.raised_by)) if buff.raised_by is not None else None,
+                "raisedBonus": buff.raised_bonus}.items() if value is not None}
+        if one.casts:
+            row["casts"] = [{"talent": names.get(int(cast.talent), str(cast.talent)), "chance": cast.chance}
+                            for cast in one.casts]
+        out[int(one.talent)] = row
+    return out
+
+
 def talent_rows(source: Source) -> list[dict[str, Any]]:
     """Every talent the game defines, by the id it indexes them with.
 
@@ -161,6 +184,7 @@ def talent_rows(source: Source) -> list[dict[str, Any]]:
     files = pictures()
     raised = _raised_by(source)
     cap_from = _cap_from(source)
+    rules = _rules(source)
     feeds = _feeds(source)
     enhanced = _enhanced_at(source)
     item_name = _item_names(source)
@@ -189,6 +213,7 @@ def talent_rows(source: Source) -> list[dict[str, Any]]:
                 **_books(shelf.get(str(one.id)), item_name),
                 **({"capRaisedBy": raised[one.id]} if one.id in raised else {}),
                 **({"capFrom": cap_from[one.id]} if one.id in cap_from else {}),
+                **rules.get(one.id, {}),
                 **({"feeds": feeds[one.id]} if one.id in feeds else {}),
                 **({"enhancedAt": enhanced[one.id]} if one.id in enhanced else {}),
             }

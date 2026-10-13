@@ -42,3 +42,27 @@ def test_the_talent_rows_on_1_22(extracted: Callable[[str], Version]) -> None:
     shop = [(one["low"], one["high"], one.get("chance"), one.get("dream")) for one in rows[621]["books"]]
     assert shop == [(4, 104, None, None), (101, 150, 0.1875, 9), (151, 204, 0.0625, 9)]
     assert rows[621]["maxLevel"] == 204
+
+
+def test_bounds_buffs_and_casts_on_1_22(extracted: Callable[[str], Version]) -> None:
+    rows = {row["id"]: row for row in talent_rows(Source.for_version(extracted("1.22")))}
+    assert rows[483]["bounds"] == [{"bonus": 2, "most": 4}]
+    assert rows[59]["bounds"] == [{"bonus": 1, "most": 1.2}]
+    assert rows[318]["buff"] == {"seconds": 360}
+    assert rows[302]["buff"] == {"seconds": 30, "raisedBy": "Some Commandments", "raisedBonus": 1}
+    assert rows[499]["casts"] == [{"talent": "Mini Fireball", "chance": 0.45}, {"talent": "Floor Is Lava", "chance": 0.33},
+                                  {"talent": "Tornado", "chance": 0.22}]
+
+
+def test_a_bound_on_a_bonus_read_bare_elsewhere_is_not_kept() -> None:
+    from idleonwikibot.facts.misc.talent_bonus_rules import read_talent_bonus_rules
+
+    source = (b"function f(){a=Math.min(4,k._customBlock_GetTalentNumber(2,483));b=k._customBlock_GetTalentNumber(1,9);"
+              b"c=Math.max(1,k._customBlock_GetTalentNumber(1,9));if(0<k._customBlock_GetTalentNumber(2,483))d=1;"
+              b"x._customBlock_AddBuffType(318,360);if(499==e).45>c.randomFloat()?Ye._customBlock_CastAttackofID1(451):"
+              b"Ye._customBlock_CastAttackofID1(467)}")
+    record = read_talent_bonus_rules(parse(source).root_node, source)
+    assert record["bounds"] == {"483": [{"bonus": 2, "most": 4.0}]}
+    assert record["partial"] == ["9:1"]
+    assert record["buffs"] == {"318": {"seconds": 360.0}}
+    assert record["casts"] == {"499": [{"talent": 451, "chance": 0.45}, {"talent": 467, "chance": 0.55}]}
