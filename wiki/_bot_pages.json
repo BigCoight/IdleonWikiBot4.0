@@ -696,6 +696,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Template:Skillingbonus/Spelunking",
+  "revid": 104190,
+  "summary": "Spelunking's bonus lists: EXP, Speed, Efficiency, POW Multi and Amber Multi",
+  "how": "created by the bot"
+ },
+ {
   "title": "Template:Skillingbonus/sandbox",
   "revid": 103811,
   "summary": "Draft: a skill page's Bonuses tabber drawn in one call",
@@ -792,6 +798,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Card Chances",
+  "revid": 104194,
+  "summary": "Card drop chances and source rows, before and after",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Caverns Monument Rewards",
   "revid": 103339,
   "summary": "Review page: monument reward cards, live and draft",
@@ -808,6 +820,12 @@
   "revid": 99225,
   "summary": "W13 sandbox: Cooking's recipes and ribbons beside their drafts",
   "how": "named in .claude/archive/finished-tasks.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Cooking Mastery",
+  "revid": 104192,
+  "summary": "Cooking Mastery table drafts",
+  "how": "created by the bot"
  },
  {
   "title": "User:BigCoight/sandbox/Declared Tables/Changes",
@@ -999,6 +1017,12 @@
   "title": "User:BigCoight/sandbox/Sections",
   "revid": 103919,
   "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Spelunking Bonuses",
+  "revid": 104193,
+  "summary": "Spelunking bonus list draft",
   "how": "created by the bot"
  },
  {
