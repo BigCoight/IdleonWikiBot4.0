@@ -21,6 +21,7 @@ from idleonwikibot.repos.talent.talent_enhancement_threshold_facts import (
     TalentEnhancementThresholdFacts,
 )
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
+from idleonwikibot.repos.talent.talent_total_bonus_facts import TalentTotalBonusFacts
 from idleonwikibot.subjects.islands import island_title
 from idleonwikibot.subjects.shared import name_key, scaling
 
@@ -145,7 +146,8 @@ def _cap_from(source: Source) -> dict[int, dict[str, Any]]:
 
 
 def _rules(source: Source) -> dict[int, dict[str, Any]]:
-    """Each talent's bounds, buff time and the attacks its cast picks, names for ids (`TalentBonusRuleFacts`)."""
+    """Each talent's bounds, buff time and the attacks its cast picks, names for ids (`TalentBonusRuleFacts`),
+    and how the talent screen totals its bonus (`TalentTotalBonusFacts`)."""
     names = {one.id: str(one.name) for _key, one in source.repo(TalentRepo).items()}
     out: dict[int, dict[str, Any]] = {}
     for one in source.repo(TalentBonusRuleFacts).as_list:
@@ -163,6 +165,9 @@ def _rules(source: Source) -> dict[int, dict[str, Any]]:
             row["casts"] = [{"talent": names.get(int(cast.talent), str(cast.talent)), "chance": cast.chance}
                             for cast in one.casts]
         out[int(one.talent)] = row
+    for total in source.repo(TalentTotalBonusFacts).as_list:
+        out.setdefault(int(total.talent), {})["screenTotal"] = {
+            key: value for key, value in {"scale": total.scale, "per": total.per}.items() if value is not None}
     return out
 
 

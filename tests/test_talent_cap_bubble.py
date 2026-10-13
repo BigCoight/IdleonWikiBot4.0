@@ -66,3 +66,11 @@ def test_a_bound_on_a_bonus_read_bare_elsewhere_is_not_kept() -> None:
     assert record["partial"] == ["9:1"]
     assert record["buffs"] == {"318": {"seconds": 360.0}}
     assert record["casts"] == {"499": [{"talent": 451, "chance": 0.45}, {"talent": 467, "chance": 0.55}]}
+
+
+def test_the_screen_totals_on_1_22(extracted: Callable[[str], Version]) -> None:
+    rows = {row["id"]: row for row in talent_rows(Source.for_version(extracted("1.22")))}
+    assert rows[86]["screenTotal"] == {"scale": "log10"}
+    assert rows[101]["screenTotal"] == {"scale": "log10"}
+    assert rows[530]["screenTotal"] == {"scale": "steps", "per": 10}
+    assert sum("screenTotal" in row for row in rows.values()) >= 54

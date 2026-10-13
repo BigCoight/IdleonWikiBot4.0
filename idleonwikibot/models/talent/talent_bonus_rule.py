@@ -41,3 +41,15 @@ class TalentBonusRule(Model):
 
     def render(self) -> str:
         return f"talent {self.talent}: {len(self.bounds)} bounds, buff {self.buff}, {len(self.casts)} casts"
+
+
+class TalentTotalBonus(Model):
+    """How the talent screen totals talent ``talent``'s bonus 1 in a quantity: ``log10``, ``steps`` of
+    ``per``, ``linear`` per ``per`` or ``power``."""
+
+    talent: Count
+    scale: str
+    per: Numeric | None = None
+
+    def render(self) -> str:
+        return f"talent {self.talent}: {self.scale} {self.per or ''}".strip()
