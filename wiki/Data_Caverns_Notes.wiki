@@ -5,12 +5,12 @@
 | content = Anything The Caverns' tables need that the game does not state. [[Module:Caverns]] reads this page's text: saving it updates every table that draws the row.
 }}
 
-One <code>{{tl|CavernsNote}}</code> per line. The first argument is the table
+One <code>{{tl|TableNote}}</code> per line. The first argument is the table
 (<code>Bell</code>, <code>Justice</code>, <code>JusticeNpc</code> or
 <code>Gambit</code>); the second is the row: the Bell action's number (0 is
 Ring), the Justice case's number, the number of the person bringing cases, or
 the Gambit challenge's name. That pair is what the tables join on. See
-[[Template:CavernsNote]] for the parameters.
+[[Template:TableNote]] for the parameters.
 
 == How to add a note ==
 # Edit this page.
@@ -23,7 +23,7 @@ the Gambit challenge's name. That pair is what the tables join on. See
 # Save. Every table that draws that row shows the note.
 
 Example from this page:
-<pre>{{CavernsNote|Justice|48|note=Can approve without the necessary coins}}</pre>
+<pre>{{TableNote|Justice|48|note=Can approve without the necessary coins}}</pre>
 
 A line that matches nothing in the tables, or a call missing its closing
 <code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
@@ -31,20 +31,20 @@ A line that matches nothing in the tables, or a call missing its closing
 {| class="wikitable sortable"
 ! Table !! Row !! Display !! Text !! Approve !! Reject !! Note !! Description !! Challenge
 <!-- The Bell's actions: the editors' wording, with icons and the tables of bonuses and chances. -->
-{{CavernsNote|Bell|0|display=Ring the bell to get +1 LV of a random bonus!{{Tooltip|Bonuses scale linearly|*}} <table><tr><td>+10% Bucket Fill Rate</td><td>+10% Harp Note Gains</td><td>+0.5% Extra Rupie Chance</td></tr><tr><td>+0.5% All Villager EXP</td><td>+0.3% Daily Lamp Wished</td><td>+2% Double Torch Chance</td></tr></table>}}
-{{CavernsNote|Bell|1|display=Ping the bell to find an {{CurrencyIcon|Opal|text=Opal}} instantly!}}
-{{CavernsNote|Bell|2|display=Clean the bell for a % chance to unlock a new improvement method!<br><table><tr><td colspan = "3"><u>Base Chances<u></td></tr><tr><td></td><td>60%</td><td>33%</td></tr><tr><td>23%</td><td>17%</td><td>14%</td></tr></table>}}
-{{CavernsNote|Bell|3|display=Renew the bell to reset all bonuses... but you keep improvement methods and opals! (Only Resets Ring cost, used after you get +2 ping from schematic)}}
+{{TableNote|Bell|0|display=Ring the bell to get +1 LV of a random bonus!{{Tooltip|Bonuses scale linearly|*}} <table><tr><td>+10% Bucket Fill Rate</td><td>+10% Harp Note Gains</td><td>+0.5% Extra Rupie Chance</td></tr><tr><td>+0.5% All Villager EXP</td><td>+0.3% Daily Lamp Wished</td><td>+2% Double Torch Chance</td></tr></table>}}
+{{TableNote|Bell|1|display=Ping the bell to find an {{CurrencyIcon|Opal|text=Opal}} instantly!}}
+{{TableNote|Bell|2|display=Clean the bell for a % chance to unlock a new improvement method!<br><table><tr><td colspan = "3"><u>Base Chances<u></td></tr><tr><td></td><td>60%</td><td>33%</td></tr><tr><td>23%</td><td>17%</td><td>14%</td></tr></table>}}
+{{TableNote|Bell|3|display=Renew the bell to reset all bonuses... but you keep improvement methods and opals! (Only Resets Ring cost, used after you get +2 ping from schematic)}}
 <!-- The Justice monument: names the wiki spells differently, and each case's cells the editors wrote. -->
-{{CavernsNote|JusticeNpc|1|display=Reanimated Hand}}
-{{CavernsNote|Justice|28|note=The answer to the riddle is to [[File:Justice Act2.png|link=]]}}
+{{TableNote|JusticeNpc|1|display=Reanimated Hand}}
+{{TableNote|Justice|28|note=The answer to the riddle is to [[File:Justice Act2.png|link=]]}}
 <!-- The Gambit cavern's challenges: the game writes none of this table. -->
-{{CavernsNote|Gambit|King's Gambit|description=Survive as long as you can...|challenge=Survive for as long as you can}}
-{{CavernsNote|Gambit|Horsey's Gambit|description=You have but a single HP...|challenge=You have 1 HP}}
-{{CavernsNote|Gambit|Bishop's Gambit|description=Damage done to me is done to thee...|challenge=Damaging the enemy does damage to you}}
-{{CavernsNote|Gambit|Queen's Gambit|description=Jewels everywhere...|challenge=Every card is jeweled}}
-{{CavernsNote|Gambit|Castle's Gambit|description=One lane, one outcome|challenge=Only one lane}}
-{{CavernsNote|Gambit|Noob's Gambit|description=I like the grey ones!!!|challenge=You only have the normal gray slimes}}
+{{TableNote|Gambit|King's Gambit|description=Survive as long as you can...|challenge=Survive for as long as you can}}
+{{TableNote|Gambit|Horsey's Gambit|description=You have but a single HP...|challenge=You have 1 HP}}
+{{TableNote|Gambit|Bishop's Gambit|description=Damage done to me is done to thee...|challenge=Damaging the enemy does damage to you}}
+{{TableNote|Gambit|Queen's Gambit|description=Jewels everywhere...|challenge=Every card is jeweled}}
+{{TableNote|Gambit|Castle's Gambit|description=One lane, one outcome|challenge=Only one lane}}
+{{TableNote|Gambit|Noob's Gambit|description=I like the grey ones!!!|challenge=You only have the normal gray slimes}}
 |}
 
 == Table notes ==

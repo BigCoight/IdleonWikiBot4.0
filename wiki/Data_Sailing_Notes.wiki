@@ -5,11 +5,11 @@
 | content = Anything Sailing's islands, artifacts and captains tables need that the game does not state. [[Module:SailingShips]] reads this page's text: saving it updates every table that draws the row.
 }}
 
-One <code>{{tl|SailingNote}}</code> per line. The first argument is the table
+One <code>{{tl|TableNote}}</code> per line. The first argument is the table
 (<code>Islands</code>, <code>Artifacts</code> or <code>Captains</code>); the
 second is the row: an island's or artifact's name as the game spells it, or a
 captain bonus's number. That pair is what the tables join on. See
-[[Template:SailingNote]] for the parameters.
+[[Template:TableNote]] for the parameters.
 
 == How to add a note ==
 # Edit this page.
@@ -20,14 +20,14 @@ captain bonus's number. That pair is what the tables join on. See
 # Save. Every table that draws that row shows the note.
 
 Example from this page:
-<pre>{{SailingNote|Captains|after|display=The Endercaptain has account-wide +25% Loot Multi and Artifact Find Chance}}</pre>
+<pre>{{TableNote|Captains|after|display=The Endercaptain has account-wide +25% Loot Multi and Artifact Find Chance}}</pre>
 
 A line that matches nothing in the tables, or a call missing its closing
 <code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
 
 {| class="wikitable sortable"
 ! Table !! Row !! Display !! Note
-{{SailingNote|Captains|after|display=The Endercaptain has account-wide +25% Loot Multi and Artifact Find Chance}}
+{{TableNote|Captains|after|display=The Endercaptain has account-wide +25% Loot Multi and Artifact Find Chance}}
 <!-- Deathskull: the game's island screen replaces its $ with a line of its own for each form. -->
-{{SailingNote|Artifacts|Deathskull|display=Gives +1 Gallery Slots for Trophies in World 7!}}
+{{TableNote|Artifacts|Deathskull|display=Gives +1 Gallery Slots for Trophies in World 7!}}
 |}
