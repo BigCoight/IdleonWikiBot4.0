@@ -17,5 +17,13 @@ renderer: false
   two rows.
 - Five game texts whose mark takes no number a page can give are published as
   written and asked on the developer question list.
+- **Bonus lists draw about 290 more pictures**: the wiki's own naming for
+  Sushi Station, Sneaking charms and gems, Legend Talents, Sigils and Lab
+  chips; `bonus_pictures` records names that differ from a wiki file only in
+  case or punctuation, file redirects, and the hand-checked
+  `overrides/wiki/bonus_picture_aliases.toml` (new). A vial row carries
+  `vial`, its item, and `Module:Bonuses` layers the game's bottle, the item
+  and the glass. Ten Divinity gods, eight meals, a talent and the vial bottle
+  and glass were uploaded from the game's sprites.
 - Tests ran in the worktree against the main checkout's 1.22 extract. The
   touched test files pass; the whole suite was not run.

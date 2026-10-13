@@ -858,3 +858,11 @@ Are the first four drawn as written, drawn as a symbol, or filled? Which value f
 
 Why this one is written out rather than found: the marks are in the text alone, and no replacement of them was found where the item tooltip draws a description.
 
+### Which icon does the Royal Armory draw for upgrades 70 to 80?
+
+*About `ArmoryUpgBonus` and `Research[43]`.*
+
+The Royal Armory screen draws an upgrade's icon as `RAupg` followed by the upgrade's entry in `Research[43]`. That list has 69 entries, and the armory has 81 upgrades (Resource Replenish, the five Ranks, Farmer Joe, State-Wide Propoganda, Statue Flair, Compounding Outposting and Prismatic Guardian come after it).
+
+Why this one is written out rather than found: the list ends before the upgrades do, and no other icon rule for them was found.
+
