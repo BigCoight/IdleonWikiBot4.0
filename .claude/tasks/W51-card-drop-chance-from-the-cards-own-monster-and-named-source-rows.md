@@ -16,6 +16,8 @@ The maintainer, 2026-10-13, from a player's report: W3 cards' infobox drop rate 
 - **Neyeptune Card**: infobox 1 in 100 is the Glacial Basement dungeon version's card chance; the overworld Neyeptune drops it 1 in 10K; the sources table shows the Glacial Basement row with no chance ("—").
 - **Amarok Card**: infobox 1 in 22.2 comes from a shared drop table Amarok also rolls, shown in the sources table as a row named "Drop" (the shared table has no name drawn); Amarok's own row is 1 in 25.
 
+- **`Module:ItemSources` changed at revision 104157** (W50: the summary's rows moved into a local `named()`; `p.brief` added for `Module:ItemDetails`). Build on the live revision and keep `p.brief`.
+
 ## What it builds
 
 1. **The infobox's drop chance is the card's own monster's** (the overworld monster the card is named for, `CardData.Monster`), read from that monster's drop list; only where it has none, the next source by a stated rule (never a card pack); a card with no monster source shows none.
