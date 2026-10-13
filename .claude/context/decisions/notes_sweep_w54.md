@@ -1,0 +1,31 @@
+# Notes sweep: Cargo note templates, wiki names, kept notes (W54)
+
+Answered by the maintainer on 2026-10-14, after the survey (`.claude/scratch/W54/survey.md`).
+
+1. **Skilling Bonus's 164 hand rows are measured here and the rest filed.** The rows the bonus code
+   already holds under another stat are drawn and their notes deleted; the remainder is listed for a
+   new task.
+   *Reason*: drawing every row is several times the rest of the sweep; measuring first finds the rows
+   already held.
+2. **A name the game writes outside the table's list is drawn too.** Worship totems 1-5 come from
+   `RANDOlist[10]`; totems 6 and 7, where that list holds `Tower_Defence_6/7`, take the names the
+   achievements give them (`RegAchieves`: Citric Conflict, Breezy Battle); the catching nests come
+   from `BugNest1`-`15`'s `Name`. Totem 8 has no game name and keeps its note.
+   *Reason*: the achievements are the game's own text for those totems; a placeholder is not a name.
+   Chosen over lists only.
+3. **Every unread rule remark is traced fully**, through the actor and event code, until it is found
+   or ruled out. A rule found becomes structured fields (the W43 rule); one ruled out stays with the
+   place it was looked for.
+   *Reason*: the maintainer wants as much as possible of what notes hold to come from the code.
+   Chosen over one search per remark.
+4. **Pictures leave the notes pages for the subjects' file mappings**: Post Office's 24, the 9
+   single pictures and Worlds' 130 `img` values. A link a Worlds picture carries stays a note where
+   the module cannot draw it from the row. `hide` flags stay (the wiki's choice of features).
+   *Reason*: the guide's rule, a row's picture comes from its subject's file mapping. Chosen over
+   moving Post Office and the singles only.
+
+## Applied without a question (earlier decisions)
+
+- A note rewording game text is deleted (notes_reduced_w52 decision 1): Tome "Drop Rarity", the five
+  Area names, the three Killroy room names, the link-free Tome displays.
+- A Cargo note value the data now covers (Talent `max`, `source`) is deleted.
