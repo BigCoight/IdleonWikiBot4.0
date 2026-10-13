@@ -211,4 +211,71 @@ layout.plates = {
     },
 }
 
-return T.subject('Cooking', layout)
+-- Cooking Mastery's yellow points: a meal's multiplier for each number of
+-- points spent on it, read down by points: a table.
+layout.mastery_points = {
+    caption = 'Cooking Mastery: Meal Multiplier by Yellow Points',
+    form = 'table',
+    collapsible = true,
+    columns = {
+        { kind = 'plain', head = 'Yellow Points', id = 'points', field = 'points', align = 'center' },
+        { kind = 'amount', head = 'Meal Multiplier', id = 'multiplier', field = 'multiplier', after = 'x' },
+    },
+}
+
+-- Cooking Mastery's pink flavors: the rank that unlocks each and its effect,
+-- the game's `{` the amount at the flavor's level and `$` SMOKY's chance.
+layout.mastery_flavours = {
+    caption = 'Cooking Mastery: Flavors',
+    columns = {
+        { kind = 'plain', head = 'Flavor', id = 'flavour', field = 'flavour' },
+        { kind = 'plain', head = 'Mastery Rank', id = 'rank', field = 'rank' },
+        {
+            kind = 'text',
+            head = 'Effect',
+            id = 'effect',
+            field = 'text',
+            fill = {
+                ['{'] = { kind = 'perLevel', field = 'per_level' },
+                ['$'] = { kind = 'perLevel', field = 'curve' },
+            },
+        },
+    },
+}
+
+local p = T.subject('Cooking', layout)
+
+-- The yellow points' table with a box above it: a meal's multiplier at any
+-- number of points, from the game's rule.
+local drawPoints = p.mastery_points
+function p.mastery_points(frame)
+    local values = T.values('Cooking', 'mastery_points')
+    local box = ''
+    if values.multiplier then
+        box = T.atLevel({ name = 'cookingMastery', label = 'Yellow points', min = 1,
+            outputs = { { label = 'Meal multiplier', formula = values.multiplier } } }) .. '\n'
+    end
+    return box .. drawPoints(frame)
+end
+
+-- The flavors' table with the calculator combining the EXP flavors under it:
+-- a box for each flavor's level and each quantity they multiply by, and the
+-- product of their multipliers, from the game's rule.
+local drawFlavours = p.mastery_flavours
+function p.mastery_flavours(frame)
+    local values = T.values('Cooking', 'mastery_flavours')
+    local out = { drawFlavours(frame) }
+    if values.combined and values.inputs then
+        local parts = { '<div class="gtc-container" style="margin:0.5em 0">' }
+        for _, one in ipairs(values.inputs) do
+            parts[#parts + 1] = T.pageInput({ name = one[1], label = one[2], min = 0 })
+        end
+        parts[#parts + 1] = '<b>Combined EXP multiplier:</b> <span class="gtc-field" id="gtc-field-masteryExp"' ..
+            ' data-calculator-type="plain" data-calculator-formula="' .. mw.text.encode(values.combined) ..
+            '" data-calculator-format="game"></span>x</div>'
+        out[#out + 1] = table.concat(parts)
+    end
+    return table.concat(out, '\n')
+end
+
+return p

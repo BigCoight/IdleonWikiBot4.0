@@ -28,6 +28,7 @@ Run '''Create data''' after changing the declaration: [[Special:RecreateCargoDat
  |Category=String
  |Ordering=Integer
  |DropChance=Float
+ |DropSource=String
 }}</noinclude><includeonly>{{#cargo_store:_table=CardData
  |Item={{{item|}}}
  |CardId={{{cardId|}}}
@@ -38,4 +39,5 @@ Run '''Create data''' after changing the declaration: [[Special:RecreateCargoDat
  |Category={{{category|}}}
  |Ordering={{{order|}}}
  |DropChance={{{dropChance|}}}
+ |DropSource={{{dropSource|}}}
 }}</includeonly>

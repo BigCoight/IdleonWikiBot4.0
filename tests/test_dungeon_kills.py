@@ -72,3 +72,14 @@ def test_a_dungeon_monsters_card_and_its_harder_variants_fall_in_its_dungeon() -
     assert {(one.kind, one.reference) for sources in found.values() for one in sources} == {
         (SourceKind.Dungeon, "Dungeon1")
     }
+
+
+def test_a_cards_dungeon_row_carries_the_dungeons_card_chance() -> None:
+    kills = SimpleNamespace(as_list=[SimpleNamespace(dungeon=3, monsters=["eye"], items=[])])
+    cards = SimpleNamespace(items=lambda: {"E11": SimpleNamespace(monster="eye")}.items())
+    found = _Found()
+    dungeon_kills(kills, cards, found, {"CardsE11": 0.01})  # type: ignore[arg-type]
+    assert [(one.kind, one.reference, one.chance) for one in found["CardsE11"]] == [
+        (SourceKind.Dungeon, "Dungeon3", 0.01)
+    ]
+

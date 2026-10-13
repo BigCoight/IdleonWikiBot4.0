@@ -24,6 +24,10 @@ class CardItem(BaseItem):
 
     card_data: Card | None = None
     drop_chance: Numeric | None = None
+    #: Where the chance comes from, where it is not the card's own monster: the
+    #: source's reference and kind (`CardDropChance.source`, `source_kind`).
+    drop_source: str = ""
+    drop_source_kind: str = ""
 
     class Meta:
         #: **A card is compared as a card.** `CardRepo` publishes all 273 of
@@ -38,6 +42,8 @@ class CardItem(BaseItem):
         definition: ItemDefinition,
         card: Card | None = None,
         drop_chance: float | None = None,
+        drop_source: str = "",
+        drop_source_kind: str = "",
     ) -> Self:
         # No `display_name` argument: a card's name is `DisplayNameRepo`'s
         # answer and is filled in as the row is recorded, like every other
@@ -48,4 +54,6 @@ class CardItem(BaseItem):
             **base.model_dump(),
             card_data=card,
             drop_chance=drop_chance,
+            drop_source=drop_source,
+            drop_source_kind=drop_source_kind,
         )

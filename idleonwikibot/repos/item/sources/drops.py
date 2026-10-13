@@ -251,7 +251,8 @@ def trapping(critters: TrappingCritterRepo, item: Namer, found: Found) -> None:
 DUNGEON = "Dungeon"
 
 
-def dungeon_kills(kills: DungeonKillFacts, cards: CardRepo, found: Found) -> None:
+def dungeon_kills(kills: DungeonKillFacts, cards: CardRepo, found: Found,
+                  chances: dict[str, float] | None = None) -> None:
     """What a dungeon's kills drop, and each of its monsters' cards, by dungeon.
 
     `DungeonKillFacts` gives each dungeon's monsters and the items its branch of
@@ -259,7 +260,8 @@ def dungeon_kills(kills: DungeonKillFacts, cards: CardRepo, found: Found) -> Non
     or a harder variant's: a variant is its monster's id with a number after it
     (``frogGR2``), and its card falls in the same dungeon. Referenced by the
     dungeon (``Dungeon1``) and unnamed: the game has no name for a dungeon
-    beyond its number.
+    beyond its number. A card's row carries the dungeon's card chance from
+    ``chances`` (`CardDropChanceRepo.dungeon_chances`) where it has one.
     """
     by_monster: dict[str, list[str]] = {}
     for key, card in cards.items():
@@ -278,6 +280,7 @@ def dungeon_kills(kills: DungeonKillFacts, cards: CardRepo, found: Found) -> Non
                     reference=reference,
                     named_by=SourceNamedBy.Unnamed,
                     origin="DungeonKillFacts",
+                    chance=(chances or {}).get(item),
                 )
             )
 

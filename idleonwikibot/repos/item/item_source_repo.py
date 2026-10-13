@@ -49,6 +49,7 @@ from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.anvil_production_repo import AnvilProductionRepo
 from idleonwikibot.repos.item.anvil_recipe_repo import AnvilRecipeRepo
+from idleonwikibot.repos.item.card_drop_chance_repo import CardDropChanceRepo
 from idleonwikibot.repos.item.item_code_grant_repo import ItemCodeGrantRepo
 from idleonwikibot.repos.item.obol_stack_repo import ObolStackRepo
 from idleonwikibot.repos.item.sources import (
@@ -198,6 +199,7 @@ class ItemSourceRepo(Repository[ItemSources]):
     box_drops: EventBoxDropRepo | None
     dungeon_kills: DungeonKillFacts | None
     cards_held: CardRepo | None
+    card_chances: CardDropChanceRepo | None
     parchments: RoyalParchmentDropsFacts | None
     gifts: BirthdayGiftDropFacts | None
     talents: TalentRepo | None
@@ -450,7 +452,8 @@ class ItemSourceRepo(Repository[ItemSources]):
 
     def _dungeon_kills(self, found: dict[str, list[ItemSource]]) -> None:
         if self.dungeon_kills is not None and self.cards_held is not None:
-            drops.dungeon_kills(self.dungeon_kills, self.cards_held, found)
+            chances = self.card_chances.dungeon_chances if self.card_chances is not None else None
+            drops.dungeon_kills(self.dungeon_kills, self.cards_held, found, chances)
 
     def _parchments(self, found: dict[str, list[ItemSource]]) -> None:
         rule = self.parchments.row() if self.parchments is not None else None

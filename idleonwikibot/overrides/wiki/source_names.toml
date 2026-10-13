@@ -40,3 +40,17 @@ page = "Dungeons/Crypt of Snakenhotep"
 reference = "Dungeon3"
 name = "Glacial Basement"
 page = "Dungeons/Glacial Basement"
+
+# `MonsterDrops.GrasslandsBoss` holds Amarok's own card (CardsZ2), its hat and
+# its obol: the Amarok boss's list, which no monster definition names.
+[[source]]
+reference = "GrasslandsBoss"
+name = "Amarok (boss drop table)"
+page = "Amarok"
+
+# `EfauntArm` is the arm the Efaunt fight spawns (`addNewMonster("EfauntArm",
+# {Name:"Error", ...})`), counted in the Efaunt kill branch on map 66.
+[[source]]
+reference = "EfauntArm"
+name = "Efaunt (arm)"
+page = "Efaunt"
