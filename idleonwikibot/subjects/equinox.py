@@ -24,6 +24,7 @@ from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.equinox.equinox_bar_facts import EquinoxBarFacts
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
 from idleonwikibot.repos.equinox.equinox_upgrade_repo import EquinoxUpgradeRepo
+from idleonwikibot.repos.talent.talent_book_repo import TalentBookRepo
 from idleonwikibot.repos.world5.gaming_superbit_repo import GamingSuperbitRepo
 from idleonwikibot.repos.world6.summoning_win_bonus_repo import SummoningWinBonusRepo
 
@@ -83,8 +84,11 @@ class Equinox(Subject):
         return said(found[0].description) if found else None
 
     def challenges(self) -> list[dict[str, Any]]:
-        """Every challenge with its place in the game's list, from 1."""
-        return [{"number": at, "challenge": one.challenge, "reward": one.reward}
+        """Every challenge with its place in the game's list, from 1, and the talent whose levels its
+        cloud opens (`TalentBookRepo`'s ``dream <n>`` route), where one does."""
+        talents = {book.reference: said(one.name) for one in self.source.repo(TalentBookRepo).as_list
+                   for book in one.books if str(book.reference).startswith("dream ")}
+        return [{"number": at, "challenge": one.challenge, "reward": one.reward, "talent": talents.get(f"dream {at}")}
                 for at, one in enumerate(self.source.repo(EquinoxChallengeRepo).as_list, 1)]
 
     def dream_challenges(self) -> list[dict[str, Any]]:

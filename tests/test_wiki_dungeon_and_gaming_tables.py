@@ -98,3 +98,10 @@ def test_gaming_mutate_chance_and_cost(extracted: Callable[[str], Version]) -> N
     costs = [cost_formula.at(row["cost_formula"], level) for level in (0, 1, 10)]
     assert chances == [13.0, 13.07, 13.68]
     assert costs == pytest.approx([36, 63.7, 256 * 1.3 ** 10])
+
+
+def test_medal_seeds_wait_on_a_lore_boss(extracted: Callable[[str], Version]) -> None:
+    seeds = _page(farming._payload, extracted("1.22"))["seeds"]
+    # min(50, DoWeHaveLoreN1(3)): tunnel 3's lore boss, its discovery at the boss depth.
+    assert [(one["name"], one["lore"]) for one in seeds if one["lore"]] == [
+        ("MEDAL", {"tunnel": "Blushpit", "boss": "Greg"})]

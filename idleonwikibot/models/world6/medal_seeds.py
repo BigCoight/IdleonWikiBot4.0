@@ -1,0 +1,16 @@
+"""The Spelunking tunnel whose lore boss opens Farming's Medal seeds."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.base import Model
+from idleonwikibot.models.types import Count
+
+
+class MedalSeeds(Model):
+    """``min(cap, DoWeHaveLoreN1(tunnel))``: Medal seeds open with ``tunnel``'s lore boss."""
+
+    cap: Count
+    tunnel: Count
+
+    def render(self) -> str:
+        return f"tunnel {self.tunnel}"
