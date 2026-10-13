@@ -36,3 +36,15 @@
    subject table, and a section on `Cooking`.
 6. **Spelunking gets five lists**: EXP, Efficiency, POW, Amber Gain, and a new
    Spelunking Speed stat; a one-off edit adds the section to the article.
+
+## The maintainer's answers at the publish plan, 2026-10-13
+
+7. **The combined Cooking Mastery calculator is built here**: a box per
+   flavour level and the five quantities the EXP flavours multiply by.
+8. **Spelunking's section is `{{Skillingbonus}}`**: its five lists and the
+   General Skill Boosts tab, as other skills show.
+9. **`Module:ItemExtras/data.json` moves to 1.22** to carry the card label;
+   only its card rows change.
+10. MonsterDropRepo is not changed: it leaves out Boss6, Boss6B and Boss6C on
+    purpose (no fight rolls them); their cards fall back to the Emperor's
+    Boss6A list, labelled.
