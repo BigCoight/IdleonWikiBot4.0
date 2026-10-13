@@ -28,6 +28,7 @@ forages it, a renamed meal by its Meals note).
 from __future__ import annotations
 
 import math
+import re
 from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import check
@@ -35,6 +36,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.world4.cooking_kitchen_facts import CookingKitchenFacts
+from idleonwikibot.repos.world4.cooking_mastery_repo import CookingMasteryRepo
 from idleonwikibot.repos.world4.cooking_meal_level_cost_repo import (
     CookingMealLevelCostRepo,
 )
@@ -82,6 +84,20 @@ def _times(value: float) -> float:
     return math.floor(value * 100 + 0.5) / 100
 
 
+#: The yellow points a meal's multiplier is drawn to.
+MASTERY_POINTS = 20
+
+#: The clause of a flavour's hover that reads the player's own progress back
+#: (", which is currently $ ladles used"): a page has no player to read.
+READOUT = re.compile(r",\s*which is currently[^.]*")
+
+
+def _flavour_text(text: str) -> str:
+    """A flavour's hover as a page says it: its first line, without the clause
+    that reads the player's progress back."""
+    return READOUT.sub("", text.split("@")[0]).strip()
+
+
 #: The combinations a recipe row compares, by the field naming each.
 COMBOS = ("luck", "fire", "earliest")
 
@@ -107,6 +123,13 @@ class Cooking(Subject):
     # A plate per meal level: level 1 is where a meal starts and costs nothing.
     # ``values`` holds a level-up's cost and the total to a level, as formulas.
     plates = Table("plate_rows", key="plate", values="plate_values", pictures=("picture",))
+    # Cooking Mastery's yellow points: a meal's multiplier for each number of
+    # points spent on it, to 20; ``values`` holds it as a formula of ``L``.
+    mastery_points = Table("mastery_point_rows", key="points", notes=False, values="mastery_point_values")
+    # Cooking Mastery's pink flavours: the screen's rank that unlocks each, what
+    # a level adds, and the game's hover; ``formula`` is the bonus at level
+    # ``L`` where it is not simply the amount times ``L`` (SMOKY's rank-up chance).
+    mastery_flavours = Table("mastery_flavour_rows", key="flavour", notes=False)
 
     def call_for(self, function: str, args: str, page: str | None = None) -> tuple[str, str]:
         """The meal levels' board is ``plates``, as its notes name it."""
@@ -159,6 +182,40 @@ class Cooking(Subject):
             for name, index in (("speed", one.speed_spice), ("fire", one.fire_spice), ("luck", one.luck_spice)):
                 row[f"{name}_fight"] = said(spices[index].fight) if index < len(spices) else None
                 row[f"{name}_fallback"] = f"Spice {index + 1}"
+            out.append(row)
+        return out
+
+    def mastery_point_values(self) -> dict[str, Any]:
+        """A meal's multiplier for ``L`` yellow points, as a formula."""
+        rules = self.source.repo(CookingMasteryRepo).meal_rules
+        if rules is None:
+            return {}
+        return {"multiplier": check(f"1 + {rules.pct:g} * L / (L + {rules.soften:g}) / {rules.pct:g}")}
+
+    def mastery_point_rows(self) -> list[dict[str, Any]]:
+        mastery = self.source.repo(CookingMasteryRepo)
+        out = []
+        for points in range(1, MASTERY_POINTS + 1):
+            multiplier = mastery.meal_multiplier(points)
+            if multiplier is None:
+                return []
+            out.append({"points": points, "multiplier": math.floor(multiplier * 1000 + 0.5) / 1000})
+        return out
+
+    def mastery_flavour_rows(self) -> list[dict[str, Any]]:
+        mastery = self.source.repo(CookingMasteryRepo)
+        scaling = mastery.scaling
+        out = []
+        for one in mastery.as_list:
+            row: dict[str, Any] = {
+                # The screen draws the rank as the requirement plus one.
+                "flavour": one.name, "rank": int(one.rank) + 1, "per_level": one.per_level,
+                "text": _flavour_text(one.text),
+            }
+            if "$" in row["text"] and scaling is not None:
+                amount = f"{float(one.per_level):g} * L"
+                row["formula"] = check(
+                    f"{scaling.smoky_scale:g} * {amount} / ({scaling.smoky_soften:g} + {amount})")
             out.append(row)
         return out
 
