@@ -46,6 +46,7 @@ def test_a_term_of_no_known_kind_is_refused() -> None:
 def test_fist_of_rage_is_raised_by_three_talents(extracted: Callable[[str], Version]) -> None:
     rows = {row["id"]: row for row in talent_rows(Source.for_version(extracted("1.22")))}
     assert rows[10]["capRaisedBy"] == ["STR Summore", "Overblown Testosterone", "Eternal Str"]
+    assert rows[10]["capBase"] == 100
     assert sum("capRaisedBy" in row for row in rows.values()) == 12
 
 

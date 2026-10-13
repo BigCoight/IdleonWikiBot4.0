@@ -130,12 +130,14 @@ def _feeds(source: Source) -> dict[int, list[dict[str, Any]]]:
             for talent, pairs in found.items()}
 
 
-def _raised_by(source: Source) -> dict[int, list[str]]:
-    """Each talent whose highest level other talents raise: their names, each once (`TalentCapBoosterFacts`)."""
+def _raised_by(source: Source) -> dict[int, dict[str, Any]]:
+    """Each talent whose highest level other talents raise: the level they raise it from and their names,
+    each once (`TalentCapBoosterFacts`)."""
     names = {one.id: str(one.name) for _key, one in source.repo(TalentRepo).items()}
-    out: dict[int, list[str]] = {}
+    out: dict[int, dict[str, Any]] = {}
     for one in source.repo(TalentCapBoosterFacts).as_list:
-        out[one.talent] = list(dict.fromkeys(names[each] for each in one.boosters if each in names))
+        out[one.talent] = {"capBase": int(one.base),
+                           "capRaisedBy": list(dict.fromkeys(names[each] for each in one.boosters if each in names))}
     return out
 
 
@@ -216,7 +218,7 @@ def talent_rows(source: Source) -> list[dict[str, Any]]:
                 "enhancement": _talent_said(one.enhancement),
                 "picture": files.get(str(one.name), f"{one.name}.png"),
                 **_books(shelf.get(str(one.id)), item_name),
-                **({"capRaisedBy": raised[one.id]} if one.id in raised else {}),
+                **raised.get(one.id, {}),
                 **({"capFrom": cap_from[one.id]} if one.id in cap_from else {}),
                 **rules.get(one.id, {}),
                 **({"feeds": feeds[one.id]} if one.id in feeds else {}),
