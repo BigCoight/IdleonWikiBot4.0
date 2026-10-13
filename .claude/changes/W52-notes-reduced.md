@@ -22,17 +22,34 @@ renderer: false
   bits each level costs, from `GamingShopUpgradeRepo`. 13% and 36 bits at
   level 0, 13.68% and 3,529 bits at level 10. The Gaming page's Mutation
   section has the calculator.
+- **Bonus rows only an inline rule reads come from the game.** A new code
+  fact, `screen_formulas`, holds five stats the game computes inside a
+  screen's or an event's code (Alchemy bubble slots, a shrine's EXP away from
+  its map and when moved, a crafted item's stats, Worship Tower Defence's
+  starting points); `StatBonusRepo` reads them beside `stat_formulas`. A new
+  fact, `fractal_island`, and `FractalIslandBonusFacts` (Worlds/2) hold
+  Fractal Island's eight bonuses and the hours each needs. New term sources:
+  merit shop purchases (`Tasks[2][shop][item]`, both description lines),
+  the Gem Shop's Richelin Kitchen (`GemItemsPurchased[120]`), Clamworks
+  promotions and Fractal Island; a source's `dispatch` matches a save read's
+  first index, and its `text` joins fields with `+`. Newly named stats: Cog
+  Inventory Slots, Minimum Book Level, Worship Totem HP and the five screen
+  stats. `Module:Bonuses/data.json` gains 58 rows (30 of them merit
+  purchases), renaming none in use.
+- **Equinox dreams name the talent their cloud opens** (`talent`: dream 5,
+  Dreamer Damage), and **Medal seeds name the lore boss they wait on**
+  (`lore`: Blushpit's Greg, from the new `medal_seeds` fact).
 - **Sailing's notes are TableNote calls** (`NOTE_TEMPLATE`), as Caverns' and
   Skill Mastery's now are on the wiki.
 - **Notes checked against the game's own cells**: the notes check draws
   every article reading a notes page with that page emptied and fails a note
   that repeats, or gives numbers apart from, the cell it replaces. On the
-  wiki, 28 notes repeating or contradicting the game and 27 written item
-  sources repeating a game source were removed; 150 notes pages and 2,977
-  note values remain, every flagged one kept with its reason.
+  wiki, the notes pages went from 3,005 note values to 2,868 (150 pages),
+  and 27 written item sources repeating a game source were removed; every
+  note the check still flags (70) is kept with its reason.
 - Tests ran in a worktree against its own 1.22 extract (`extract --version
   1.22`, facts included); run `extract --version 1.22 --facts-only` on the
   main checkout after merging. The touched test files and the fact and
-  export tests pass (177 tests); the whole suite was not run.
+  export tests pass; the whole suite was not run.
   `test_ts_export.py::test_no_column_reaches_the_typescript_as_a_position`
   fails on `JusticeRule.picks` with or without this change.

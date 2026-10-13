@@ -21,3 +21,17 @@ Answered by the maintainer on 2026-10-13, after the survey (`.claude/scratch/W52
    NPCNote, QuestNote, CompanionNote, EnemyNote, GemShopNote, SpelunkingNote) stay; their notes are
    checked like any other.
    *Reason*: other pages may query the Cargo tables; the page-text ones do nothing `TableNote` does not.
+
+## Later answers (2026-10-14)
+
+5. **Bonus-list rows no stat formula reads come from the code, not from a list kept in the bot.**
+   Each was traced to the code that reads it: a formula the bot already read but had not named
+   (`CogSlots`, `minBookLv`, `TotemHPtotal`), a term with no source (merit and gem purchases,
+   Clamworks promotions, Fractal Island), or a rule computed inline in screen or event code
+   (`screen_formulas`). Every row is read from where the game reads it.
+6. **The merit shop source reads every merit purchase**, not only the item a list needed: the
+   rows are the game's, no live name changes, and they replace merit notes rows on other lists.
+   The gem shop source stays limited to the Richelin Kitchen: every other gem purchase would
+   rename the rows it collides with ("Carry Capacity" in the Upgrade Vault), which lists name.
+7. **A note on a drawn row keeps only what the game lacks**: the Hard Resources set's name and
+   picture over the game's card-set row, whose repository carries no set name.
