@@ -148,13 +148,6 @@
  },
  {
   "page": "Data:Skilling Bonus Notes",
-  "template": "Choppin Prowess, Multi-Log Chance",
-  "row": "Taped Up Timber (Bonus 2)",
-  "field": "text",
-  "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
- },
- {
-  "page": "Data:Skilling Bonus Notes",
   "template": "Shrines",
   "row": "Shrine Collective Bargaining Agreement",
   "field": "text",
@@ -169,22 +162,8 @@
  },
  {
   "page": "Data:Skilling Bonus Notes",
-  "template": "Library",
-  "row": "Library Double Agent Bribe",
-  "field": "text",
-  "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
- },
- {
-  "page": "Data:Skilling Bonus Notes",
   "template": "Printer and Samples",
   "row": "W3 Merit Shop",
-  "field": "text",
-  "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
- },
- {
-  "page": "Data:Skilling Bonus Notes",
-  "template": "Cogs",
-  "row": "Taxidermied Cog Pouches Bribe",
   "field": "text",
   "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
  },
@@ -260,13 +239,6 @@
  },
  {
   "page": "Data:Skilling Bonus Notes",
-  "template": "Mining Prowess, Multi-Ore Chance",
-  "row": "Dwarven Supplies (Bonus 2)",
-  "field": "text",
-  "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
- },
- {
-  "page": "Data:Skilling Bonus Notes",
   "template": "Mining EXP Gain",
   "row": "Taco Chain",
   "field": "text",
@@ -295,13 +267,6 @@
  },
  {
   "page": "Data:Skilling Bonus Notes",
-  "template": "Trapping Power & Efficiency",
-  "row": "Box Statue",
-  "field": "text",
-  "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
- },
- {
-  "page": "Data:Skilling Bonus Notes",
   "template": "Worship Tower Defense",
   "row": "Crate of the Creator (Bonus 3)",
   "field": "text",
@@ -318,13 +283,6 @@
   "page": "Data:Skilling Bonus Notes",
   "template": "Worship Tower Defense",
   "row": "Gaming Superbit (2)",
-  "field": "text",
-  "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
- },
- {
-  "page": "Data:Skilling Bonus Notes",
-  "template": "Worship Power & Efficiency",
-  "row": "Twosoul Statue",
   "field": "text",
   "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
  },
