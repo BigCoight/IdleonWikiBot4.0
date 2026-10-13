@@ -46,3 +46,12 @@ def test_the_rows_only_an_inline_rule_reads_are_grants(extracted: Callable[[str]
     assert keys("Artifact Chance", "FractalIslandBonusFacts") == ["3"]
     assert len(keys("Worship Totem HP", "GamingSuperbitRepo")) == 2
     assert keys("Cooking Speed", "GemShopItemRepo") == keys("Cooking Fire Speed", "GemShopItemRepo") != []
+
+
+def test_a_merit_bonus_reads_both_of_its_lines(extracted: Callable[[str], Version]) -> None:
+    repo = Source.for_version(extracted("1.22")).repo(StatBonusRepo)
+    rule = {name: key for key, name in stat_names().items()}
+    found = repo.get(rule["Printer Sample Size"])
+    assert found is not None
+    merit = [one.text for one in found.grants if one.repository == "TaskShopUpgradeRepo"]
+    assert merit == ["+0.5% Printer Sample Size per purchase. Make the Federal Reserve jealous!"]

@@ -47,6 +47,7 @@
 #   text       = "description"       # the field with the game's words for this
 #                                    #   effect: "bonus,curse" picks by slot,
 #                                    #   "bonuses[].bonus" takes the slot's entry,
+#                                    #   "a+b" joins two fields the game writes as one text,
 #                                    #   "#match" is the value the key matched
 #   evidence   = "..."               # the read in the game's code that shows it
 #
@@ -1259,9 +1260,7 @@ dispatch = "2"
 key = [1, 2]
 repository = "TaskShopUpgradeRepo"
 match = "#key"
-# Only the W3 merit shop's Printer Sample Size item for now.
-where = "reward=TaskSc4"
-text = "description1"
+text = "description1+description2"
 evidence = "WorkbenchStuff(\"SampleSizeBONUS\") adds min(5, .5 * Tasks[2][2][4]); Tasks[2][shop][item] is the merit shop item's purchases, TaskShopUpgradeRepo's key shop:item (2:4 is +0.5% Printer Sample Size per purchase)."
 
 [[source]]

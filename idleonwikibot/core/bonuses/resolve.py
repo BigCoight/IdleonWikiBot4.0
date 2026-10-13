@@ -264,6 +264,10 @@ def _text(source: Source, row: Mapping[str, Any], slot: int | None, matched: Any
     path = paths[slot] if len(paths) > 1 and slot is not None and slot < len(paths) else paths[0]
     if path == "#match":
         return "" if matched is None else str(matched)
+    # Fields joined with "+" are one text the game writes over several lines (a merit's two).
+    if "+" in path:
+        parts = [_values(row, one.strip()) for one in path.split("+")]
+        return " ".join(str(found[0][0]) for found in parts if found and found[0][0] not in (None, "")).strip()
     values = _values(row, path)
     if "[]" in path and slot is not None:
         values = [pair for pair in values if pair[1] == slot] or values
