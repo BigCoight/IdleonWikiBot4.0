@@ -521,6 +521,8 @@ applied to every table of its kind.
 - **`#cargo_query` expands its `default=` before the query runs, and a page's first `#seo` wins**: a template that sets `#seo` never sits in a Cargo default.
 - **A page drawing many quest or item tables stays under the 2 MB include cap only without `ItemDisplay` hover cards** (one `NPCQuestTable` reaches 212 KB).
 - **A draft script never holds Lua in a Python triple-quoted string containing `'''`**: it turned `"'''" .. one.name .. "'''"` into literal code on the page. A render check scans for the module's own source text (`.. one.`, `local `), not only `class="error"`.
+- **The bot account recreates a Cargo table itself**: API `action=cargorecreatetables` with `template=<the store template>`, then a null edit of the storing page refills it.
+- **`wiki-update`'s pre-send check on `Module:ItemSource` or `Module:ItemExtras` data takes 35 to 50+ minutes.** A guarded edit that compares the parsed values (only the intended fields change) plus a render of the storing `Data:` page is the faster check.
 - **A cell's text never starts with a space.** A card draws a long cell on a
   line of its own, and a line starting with a space is preformatted (`<pre>`,
   monospace in a box); a bare `+` after a table's `|` is a caption. Start such
