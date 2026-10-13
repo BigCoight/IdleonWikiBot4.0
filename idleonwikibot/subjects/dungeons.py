@@ -8,7 +8,8 @@
   traits.
 - **Shop** (`DungeonFlurboShopRepo`): each Flurbo shop item in the game's order,
   its item id, name, description, cost and whether it waits on the one before.
-- **Enhancers** (`DungeonEnhancementRepo`): each enhancer tier's stats and ranges.
+- **Enhancers** (`DungeonEnhancementRepo`): each enhancer tier's stats and ranges, under the
+  name of the tier's item (``DungEnhancer<tier>``).
 - **Passives** (`DungeonPassiveRepo`): the Dungeon's and the Flurbo shop's
   passive stats: each set's most level, and each passive's name, unit, curve
   (`DungeonPassive.bonus_curve`) and value at the most level, rounded to a
@@ -93,6 +94,9 @@ SAME = {f"Dung_Rank{rank}": "Dung_Rank71" for rank in range(72, 80)}
 GROUPS = {"keychains": "Key", "talents": "TalentBook", "gear": "Equipment"}
 
 
+#: The item each enhancer tier is, followed by the tier.
+ENHANCER = "DungEnhancer"
+
 class Dungeons(Subject):
     """The Dungeon ranks, party sizes, traits, Flurbo shop and enhancers, and the passives."""
 
@@ -110,8 +114,7 @@ class Dungeons(Subject):
     keychains = Table("keychains_rows", key="at")
     talents = Table("talents_rows", key="at")
     gear = Table("gear_rows", key="at")
-    # Each enhancer stat, under its tier's picture and the wiki's name for the
-    # tier: a note's name= on the enhancerTypes table.
+    # Each enhancer stat, under its tier's picture and name: the tier's item, DungEnhancer<tier>.
     enhancers = Table("enhancer_rows", key="key", files={"icon_file": "DungEnhancer{tier}.png"})
     # One source's passive stats (source=), as the dungeon screen writes them: the
     # bonus by level, which the row's box computes, and its value at the most
@@ -173,7 +176,7 @@ class Dungeons(Subject):
     def enhancer_rows(self) -> list[dict[str, Any]]:
         return [
             {"key": f"{int(one['tier'])} {one['effect']}", "tier": f"{int(one['tier'])}",
-             "type_name": f"Enhancer {int(one['tier'])}", "low": one["range"][0], "high": one["range"][1],
+             "type_name": self.source.item_name(f"{ENHANCER}{int(one['tier'])}"), "low": one["range"][0], "high": one["range"][1],
              "effect_name": re.sub(r"^%", "", one["effect"]).strip()}
             for one in _payload(self.source)["enhancers"]
         ]

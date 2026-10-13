@@ -1,4 +1,4 @@
-"""The names the game gives outside a table's own list: Worship totems and catching nests, on 1.22."""
+"""The names the game gives outside a table's own list: Worship totems, catching nests and enhancer tiers, on 1.22."""
 
 from __future__ import annotations
 
@@ -25,3 +25,11 @@ def test_each_catching_node_is_named_by_its_nest(extracted: Callable[[str], Vers
     assert nests["Bug1"] == "Fly Nest"
     assert nests["Bug15"] == "Litter Nest"
     assert not version.problems_by_repository().get("SkillingNodeRepo")
+
+
+def test_each_enhancer_tier_is_named_by_its_item(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.subjects.dungeons import Dungeons
+
+    rows = Dungeons(Source.for_version(extracted("1.22")), "1.22").enhancer_rows()
+    assert {one["tier"]: one["type_name"] for one in rows} == {
+        "0": "Weapon Enhancer", "1": "Armor Enhancer", "2": "Jewelry Enhancer"}
