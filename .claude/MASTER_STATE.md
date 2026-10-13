@@ -832,5 +832,3 @@ narrative and stays. **Titles never narrate** -- a residue brief is
     prove the same thing.
   - It applies to output too. Say the number and what it means. A table beats a
     paragraph; a paragraph restating the table is waste.
-
-| W52 | [Notes reduced further, and incorrect note values found](tasks/W52-notes-reduced-further-and-incorrect-note-values-found.md) | [dispatch](prompts/W52-notes-reduced-further-and-incorrect-note-values-found.md) | **Opus** | **high** | L | ✅ **Ready.** The maintainer, 2026-10-13: "Search for incorrect values too, try reduce as many notes as possible". From W43's audit: 31 bonus rows and 3 facts still in notes, 38 names, ~60 rule remarks; the audit extended to catch notes that contradict the game Also (issue #5): Gold Pocketwatch's duplicate weekly boss battle source, and every written source repeating the game's. **Merged with W53:** the Gaming Mutation calculator (level, % chance to evolve, bit costs). | `notes_audit.py`, `StatBonusRepo`, facts, subjects, every notes page |
