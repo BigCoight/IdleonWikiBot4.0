@@ -127,8 +127,8 @@ class Cooking(Subject):
     # points spent on it, to 20; ``values`` holds it as a formula of ``L``.
     mastery_points = Table("mastery_point_rows", key="points", notes=False, values="mastery_point_values")
     # Cooking Mastery's pink flavours: the screen's rank that unlocks each, what
-    # a level adds, and the game's hover; ``formula`` is the bonus at level
-    # ``L`` where it is not simply the amount times ``L`` (SMOKY's rank-up chance).
+    # a level adds, and the game's hover; ``curve`` is the bonus by level where it
+    # is not simply the amount times the level (SMOKY's rank-up chance, a decay).
     mastery_flavours = Table("mastery_flavour_rows", key="flavour", notes=False)
 
     def call_for(self, function: str, args: str, page: str | None = None) -> tuple[str, str]:
@@ -213,9 +213,9 @@ class Cooking(Subject):
                 "text": _flavour_text(one.text),
             }
             if "$" in row["text"] and scaling is not None:
-                amount = f"{float(one.per_level):g} * L"
-                row["formula"] = check(
-                    f"{scaling.smoky_scale:g} * {amount} / ({scaling.smoky_soften:g} + {amount})")
+                # scale * a*L / (soften + a*L) is scale * L / (soften/a + L).
+                row["curve"] = {"kind": "decay", "x1": scaling.smoky_scale,
+                                "x2": scaling.smoky_soften / float(one.per_level)}
             out.append(row)
         return out
 
