@@ -65,7 +65,7 @@ class Source:
     call: str = ""
     table: str = ""
     save: str = ""
-    #: A dispatch key the call's first argument must equal.
+    #: A dispatch key the call's first argument must equal; for a save read, its first index.
     dispatch: str = ""
     #: A dispatch key the first argument starts with, the rest of it being the
     #: row's key: ``ArbitraryCode("StatueBonusGiven2")`` reads statue 2.
@@ -142,7 +142,8 @@ class Source:
                 return False
         elif term.kind != "call" or term.name != self.call:
             return False
-        if self.dispatch and not (term.args and term.args[0] == self.dispatch):
+        # Compared as text: a save read's first index is a number (``Tasks[2]`` is dispatch "2").
+        if self.dispatch and not (term.args and _same(term.args[0]) == _same(self.dispatch)):
             return False
         if self.prefix:
             first = term.args[0] if term.args else None
