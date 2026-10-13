@@ -550,7 +550,6 @@ So a landed decision keeps three things and drops the rest:
 | --- | --- |
 | The rule, stated once, in bold | Implementation directions -- the code holds them |
 | Why, including the measurement that proved it | The rejected alternatives, restated |
-| W43 | [Every game fact on a notes page read from the code](tasks/W43-every-game-fact-on-a-notes-page-read-from-the-code.md) | [dispatch](prompts/W43-every-game-fact-on-a-notes-page-read-from-the-code.md) | **Opus** | **high** | XL | ✅ **Ready** (W34 merged 2026-10-07). The maintainer: "as much that is note bound to be from the code, for everything on the wiki". 68 notes pages, 2,360 note calls, plus Cargo note tables (written sources 157, talents 121, quests 119, Tome 110, NPCs 74, companions 50); the bonus lists' "From the notes" rows (~244) traced into `StatBonusRepo`; every note classified (code, save, wiki's own), the game facts read from the code and the notes deleted; `notes_audit.py` made a check Also (10-12): card titles drawn from notes (Bonus Ballot and others). | repositories, subjects, modules, notes pages |
 | W51 | [Card drop chance from the card's own monster, and every card source row named with its chance](tasks/W51-card-drop-chance-from-the-cards-own-monster-and-named-source-rows.md) | [dispatch](prompts/W51-card-drop-chance-from-the-cards-own-monster-and-named-source-rows.md) | **Opus** | **medium** | M | ✅ **Ready.** The maintainer, 2026-10-13: infobox drop chance from the card's own monster (Neyeptune 1 in 10K, not the dungeon's 1 in 100; Amarok 1 in 25, not a shared table's 1 in 22.2), never a card pack; source rows named, dungeon rows with their chance Also (issue #5): a Cooking Mastery section with calculators; a Spelunking Bonuses section. | `CardDropChanceRepo`, card pages' sources |
 | Any limit that still binds | The quote that prompted it, once the rule says the same thing |
 | | "This folds into Task N", once N has landed |
@@ -834,3 +833,5 @@ narrative and stays. **Titles never narrate** -- a residue brief is
     prove the same thing.
   - It applies to output too. Say the number and what it means. A table beats a
     paragraph; a paragraph restating the table is waste.
+
+| W52 | [Notes reduced further, and incorrect note values found](tasks/W52-notes-reduced-further-and-incorrect-note-values-found.md) | [dispatch](prompts/W52-notes-reduced-further-and-incorrect-note-values-found.md) | **Opus** | **high** | L | ✅ **Ready.** The maintainer, 2026-10-13: "Search for incorrect values too, try reduce as many notes as possible". From W43's audit: 31 bonus rows and 3 facts still in notes, 38 names, ~60 rule remarks; the audit extended to catch notes that contradict the game | `notes_audit.py`, `StatBonusRepo`, facts, subjects, every notes page |
