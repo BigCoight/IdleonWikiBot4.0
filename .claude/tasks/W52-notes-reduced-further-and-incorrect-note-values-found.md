@@ -26,6 +26,12 @@
 3. **Fewer notes overall**: a wiki name kept only where the game has no name or the game's is unusable (a placeholder, an internal key), and dropped where it repeats the game's; a gloss kept only where it says what the game does not. A subject's own note template kept only where it does more than `{{TableNote}}` now does (cell, tooltip, note, hide, row, before); otherwise its notes move to TableNote and the template is listed for the maintainer to delete.
 4. **The check made complete**: `notes_audit.py` fails on a note that states a game fact the code holds or contradicts the game, runs over every notes page and Cargo note table, and passes at the end. Before and after counts reported.
 
+## Added 2026-10-13 (issue #5, tomxc)
+
+> On Gold Pocketwatch page in `Sources for Gold Pocketwatch`, 2 of the sources mentioning weekly boss battle are the same thing. Figure out which one came from user notes and remove that one in favor of the game code source.
+
+Every item source written by editors (`ItemWrittenSourceStore`, `WrittenSourceData`) that repeats a source the game gives is one of this task's notes to remove.
+
 ## How it runs
 
 1. **Read-only, a stop**: the extended audit's results (incorrect values, game facts, names, remarks, templates), with counts per page and the plan.
