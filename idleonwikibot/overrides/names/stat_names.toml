@@ -592,6 +592,10 @@ rule = "Spelunk.POW_multi"
 name = "Spelunking POW"
 
 [[stat]]
+rule = "Spelunk.SpelunkingSpeed"
+name = "Spelunking Speed"
+
+[[stat]]
 rule = "TrappingStuffs.TotalQTY"
 name = "Critter Quantity"
 

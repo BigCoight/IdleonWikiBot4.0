@@ -292,3 +292,8 @@ def test_a_vial_row_names_the_item_its_picture_layers(page: dict[str, Any]) -> N
     assert bonuses["Copper Corona"]["vial"] == "Copper Ore"
     assert "vial" in bonuses["Flavorgil"] and "picture" not in bonuses["Flavorgil"]
     assert "vial" not in bonuses["Roid Ragin"]
+
+
+def test_spelunking_has_its_five_lists(page: dict[str, Any]) -> None:
+    for stat in ("Spelunking EXP", "Spelunking Speed", "Spelunking Efficiency", "Spelunking POW", "Amber Gain"):
+        assert page["stats"][stat]["bonuses"], stat
