@@ -14,6 +14,8 @@ local layout = {}
 
 layout.bonuses = {
     caption = 'Bonuses',
+    -- A ballot bonus has no name in the game, and its Type is not one: no card title.
+    title = false,
     columns = {
         { kind = 'picture', head = 'Image', id = 'image', field = 'image_file' },
         {

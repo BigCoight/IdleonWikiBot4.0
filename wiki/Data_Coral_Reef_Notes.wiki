@@ -28,6 +28,8 @@ A line that matches no row, or a call missing its closing
 {{TableNote|fish|3|coralName=Pillar Coral}}
 {{TableNote|fish|2|coralName=Anemone Coral}}
 {{TableNote|fish|4|coralName=Paragoria Coral}}
-{{TableNote|kid|1|after=If player has the [[companions|King Doot Companion]], this upgrade instead unlocks Ballthezar who increases Gold Ball gain by 50%!}}
 {{TableNote|dancing|1|coral={{Icons|Daily Coral|text=Reef Coral|link=Coral Reef}}}}
+{{TableNote|Daily Coral|More coral|name=[[File:Daily Coral.png|36px]] More coral|system=[[Gem Shop]]|text=Boosts the amount of coral you get for the [[Coral Reef]] every day by 1.20x! Buying all ten would thus give a total bonus of 3.00x coral!}}
+{{TableNote|Daily Coral|Clamworks 6|name=Clamworks 6|system=[[The Clamworks]]|text=+20% extra daily Coral}}
+{{TableNote|Daily Coral|Billroy's shop|name=Billroy's shop|system=[[Killroy's Slaughterhouse]]|text=Permanently boosts Daily Coral gain by +%}}
 |}

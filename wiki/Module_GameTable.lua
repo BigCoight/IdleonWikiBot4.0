@@ -360,11 +360,21 @@ end
 local function noted(spec, row)
     local note = spec.notes and spec.notes.get(spec.name, row.noteKey or row.key) or nil
     if not note then return row.cells, nil end
-    local cells = {}
+    local cells, hasNote = {}, false
     for _, column in ipairs(spec.columns) do
+        if column.id == 'note' then hasNote = true end
         local cell = row.cells[column.id]
+        -- <column>= replaces the cell (a title, a picture, a value);
+        -- <column>_tip= adds a tooltip to it.
         if note[column.id] and note[column.id] ~= '' then cell = note[column.id] end
+        local tip = note[column.id .. '_tip']
+        if tip and tip ~= '' then cell = (cell or '') .. '{{Tooltip|' .. tip .. '|*}}' end
         cells[column.id] = cell
+    end
+    -- note= with no Notes column: under the row's first cell.
+    if not hasNote and note.note and note.note ~= '' and spec.columns[1] then
+        local first = spec.columns[1].id
+        cells[first] = (cells[first] or '') .. '<div class="gt-note">' .. note.note .. '</div>'
     end
     return cells, note
 end
@@ -898,6 +908,15 @@ end
 --- A note's argument named after a column replaces that cell; `note` fills a
 --- column whose id is `note`; `row` is written on the row's own |- line.
 function p.draw(frame, spec)
+    -- A row an editor's note hides (hide=yes) is left out; its data stays.
+    if spec.notes then
+        local kept = {}
+        for _, row in ipairs(spec.rows) do
+            local note = not row.raw and spec.notes.get(spec.name, row.noteKey or row.key) or nil
+            if not (note and note.hide and note.hide ~= '') then kept[#kept + 1] = row end
+        end
+        spec.rows = kept
+    end
     if not spec.caption or spec.caption == '' then spec.caption = defaultTitle(frame, spec.name) end
     local role, title, filled = roles(spec)
     if spec.title == false then title = nil elseif spec.title then title = spec.title end
@@ -1645,12 +1664,18 @@ local function groupHead(group, row, columns)
 end
 
 -- A board (p.cards) from its declaration: each row a card at its place.
+-- A subject's own notes page, read by a table that names none: Data:<Subject> Notes
+-- (words spaced: FriendBonuses is Data:Friend Bonuses Notes), TableNote calls.
+-- Set by drawNamed for the table it draws.
+local defaultNotes
+
 local function drawBoard(frame, name, declared)
     local cards, widest = {}, 0
     -- The board's notes, where it declares them: a part reads a card's note, and
     -- a note naming no card is reported under the board.
-    local notes = declared.notes and p.notes(declared.notes.page,
-        declared.notes.template ~= 'TableNote' and declared.notes.template or nil) or nil
+    local declaredNotes = declared.notes or defaultNotes
+    local notes = declaredNotes and p.notes(declaredNotes.page,
+        declaredNotes.template ~= 'TableNote' and declaredNotes.template or nil) or nil
     if notes then
         for _, row in ipairs(declared.rows) do notes.mark(name, row[declared.key]) end
     end
@@ -1773,8 +1798,9 @@ local function drawDeclared(frame, args, name, declared, only)
         keyCount = 0
         for _ in ipairs(keys) do keyCount = keyCount + 1 end
     end
-    local notes = declared.notes and p.notes(declared.notes.page,
-        declared.notes.template ~= 'TableNote' and declared.notes.template or nil, keyCount) or nil
+    local declaredNotes = declared.notes or defaultNotes
+    local notes = declaredNotes and p.notes(declaredNotes.page,
+        declaredNotes.template ~= 'TableNote' and declaredNotes.template or nil, keyCount) or nil
     -- A row's note is named by its key, or by the fields the notes name it by.
     local function noteKey(row)
         if not keys then return row[declared.key] end
@@ -2156,6 +2182,7 @@ local function drawNamed(frame, args, subject, name, layouts, settings)
     local layout = layouts and layouts[name]
     local problem = missingFields(subject, name, declared, layout)
     declared = withLayout(declared, layout)
+    defaultNotes = { page = 'Data:' .. (subject:gsub('(%l)(%u)', '%1 %2')) .. ' Notes' }
     -- A subject module's table carries the subject's and its own class names on
     -- its own element (the table, the card list, the board), for the subject's
     -- stylesheet: gt-<subject> and gt-<subject>-<table>, in lower case, anything

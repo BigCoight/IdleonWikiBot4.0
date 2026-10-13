@@ -66,7 +66,7 @@ class Orion(Subject):
     megas = Table(
         "mega_rows",
         key="name",
-        fields=("description", "repeat_first"),
+        fields=("description", "repeat_first", "repeat_step"),
         files={"image_file": "Orion Megafeather {position}.png"},
     )
 

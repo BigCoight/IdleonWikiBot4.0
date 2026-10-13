@@ -31,6 +31,12 @@ layout.task = {
                 ['{'] = { kind = 'amount', field = 'threshold', whole = true },
                 ['}'] = { kind = 'plain', field = 'word' },
             },
+            under = {
+                { kind = 'coins', field = 'tier_cost', before = "''This tier costs'' ", empty = '' },
+                { kind = 'coins', field = 'total_cost', before = "''Every tier to here costs'' ", empty = '' },
+                { kind = 'amount', field = 'achievements', whole = true,
+                    before = "''Achievements this task can count:'' ", empty = '' },
+            },
         },
         {
             kind = 'amount',
@@ -107,6 +113,10 @@ layout.shop = {
                     after = ", one more for each purchase''</small>",
                     whole = true,
                 },
+            },
+            -- The anvil recipe each purchase unlocks, in purchase order.
+            under = {
+                { kind = 'list', field = 'recipes', sep = '<br>', each = { kind = 'item' } },
             },
         },
         {

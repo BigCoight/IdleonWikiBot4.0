@@ -88,9 +88,9 @@ class TestDungeonItemUnlocks:
     def test_an_item_carries_the_achievement_that_unlocks_it(
         self, v122: Version
     ) -> None:
-        assert DungeonItemRepo.load(v122).require("Handy Icepick").unlock_achievement == (
-            "Copper Quipment"
-        )
+        item = DungeonItemRepo.load(v122).require("Handy Icepick")
+        assert item.unlock_achievement == "Copper Quipment"
+        assert item.unlock_world == "Blunder Hills"
 
     def test_zero_is_no_achievement(self, v122: Version) -> None:
         # The game shows "How TF should I know" for these, never achievement 0.

@@ -262,3 +262,12 @@ def test_the_quest_order_names_the_same_quests_the_dialogue_does(
 
     assert asked <= titled, sorted(asked - titled)
     assert titled - asked == {"Scripticus1", "Desert_Davey1"}
+
+
+def test_a_quest_carries_the_level_its_npc_asks_for(extracted: Callable[[str], Version]) -> None:
+    # The gate leads to the quest directly (Omar) or through a line that asks nothing (Hamish).
+    npcs = {str(one.name): one for one in NpcRepo.load(extracted("1.22")).as_list}
+    omar = [(quest.level_requirement, quest.level_type) for quest in npcs["Omar Da Ogar"].quests]
+    assert omar[:3] == [(None, None), (35, 4), (40, 4)]
+    hamish = [(quest.level_requirement, quest.level_type) for quest in npcs["Hamish"].quests]
+    assert hamish[2] == (7, 3)

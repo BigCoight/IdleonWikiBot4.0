@@ -676,3 +676,12 @@
 		height: auto;
 	}
 }
+
+/* An editor's note under a row's first cell (a note= on a table with no
+   Notes column), in the theme's note colour. */
+.gt-note {
+	margin-top: 4px;
+	color: var(--note, #1f9fb0);
+	font-size: 0.85em;
+	font-style: italic;
+}

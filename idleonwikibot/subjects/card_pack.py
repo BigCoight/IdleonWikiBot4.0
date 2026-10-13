@@ -38,6 +38,7 @@ from idleonwikibot.models.misc.roll_outcome import RollOutcome
 from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.misc.card_pack_facts import CardPackFacts
 from idleonwikibot.repos.misc.event_box_facts import EventBoxFacts
+from idleonwikibot.repos.overrides import save_indexes
 from idleonwikibot.subjects.shared import chance_text
 
 #: Every term a pack's state tests read, at a new account's value: no card
@@ -97,6 +98,36 @@ def _depends_on(source: Source, test: str) -> str:
     return test
 
 
+#: A test comparing a number with a card's level or an account slot: ``4>...CardLv","wolfC")``.
+COMPARED = re.compile(r"^(\d+(?:\.\d+)?|\d+e\d+)\s*(<|>|<=|>=|==)\s*(.+)$")
+FLIP = {"<": ">", ">": "<", "<=": ">=", ">=": "<=", "==": "=="}
+NEGATE = {"<": ">=", ">": "<=", "<=": ">", ">=": "<", "==": "!="}
+
+
+def _atom(source: Source, test: str) -> dict[str, Any]:
+    """A player test as an atom: a card's level or an account slot compared with a number.
+
+    ``N > x`` is read as ``x < N``; ``!( ... )`` negates the comparison. An
+    account slot carries its name where the save index confirms one. A test of
+    no known kind is kept as written.
+    """
+    negated = test.startswith("!(") and test.endswith(")")
+    said = test[2:-1] if negated else test
+    found = COMPARED.match(said.replace(" ", ""))
+    if found is None:
+        return {"code": test}
+    number, op, subject = float(found.group(1)), FLIP[found.group(2)], found.group(3)
+    op = NEGATE[op] if negated else op
+    value: float | int = int(number) if number == int(number) else number
+    if (card := CARD_LEVEL.search(subject)) is not None:
+        return {"card": source.enemy_name(card.group(1)), "op": op, "level": value}
+    if (slot := ACCOUNT_SLOT.search(subject)) is not None:
+        named = save_indexes().get(("OptionsListAccount", (int(slot.group(1)),)))
+        name = named.name if named is not None and named.verdict == "confirmed" else None
+        return {"account": int(slot.group(1)), "name": name, "op": op, "value": value}
+    return {"code": test}
+
+
 #: A name a quantity rule reads, other than ``Math``: the card's first-star
 #: requirement, which the pack's code reads into it just before
 #: (``_ = c.asNumber(DummyList2[2])``, the card's ``CardStuff`` column 2).
@@ -148,6 +179,7 @@ def _rolls(source: Source, outcomes: list[RollOutcome], passes: int | None) -> l
     for at in range(passes or (max(named) + 1 if named else 1)):
         chance: dict[str, float] = defaultdict(float)
         given: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
+        states: dict[str, dict[tuple[str, ...], float]] = defaultdict(lambda: defaultdict(float))
         reads: set[str] = set()
         for one in outcomes:
             cards = _cards(one)
@@ -156,13 +188,20 @@ def _rolls(source: Source, outcomes: list[RollOutcome], passes: int | None) -> l
                 for card in cards:
                     chance[card] += (one.chance or 0) / len(cards)
                     given[card][_amount_rule(one)] += (one.chance or 0) / len(cards)
+            # The card's chance under the player states the outcome tests, this pass.
+            tested = tuple(_player_tests(one))
+            if tested and all(_holds(test, at) for test in one.states if PASS_TEST.search(test)):
+                for card in cards:
+                    states[card][tested] += (one.chance or 0) / len(cards)
         # A card this pass can give under some player state: its pass tests hold.
         here = [one for one in outcomes
                 if all(_holds(test, at) for test in one.states if PASS_TEST.search(test))]
         rows = [
             {"card": source.item_name(card), "item": card, "chance": chance.get(card, 0.0),
              "set": _set(cards_held, card),
-             "given": _given(cards_held, card, given[card], chance.get(card, 0.0))}
+             "given": _given(cards_held, card, given[card], chance.get(card, 0.0)),
+             **({"states": [{"when": [_atom(source, test) for test in tested], "chance": share}
+                            for tested, share in states[card].items()]} if states.get(card) else {})}
             for card in dict.fromkeys([c for one in here for c in _cards(one)])
             if chance.get(card, 0.0) > 0 and source.item_name(card) != card
         ]
@@ -318,7 +357,8 @@ class CardPack(Subject):
                 out += [{"pack": pack["pack"], "roll": rolled["passes"][0], "card": card["card"],
                          "chance": card["chance"], "given": [{"cards": one["cards"]} for one in card["given"]],
                          "shares": shares, "note_list": f"{pack['pack']}:{rolled['passes'][0]}",
-                         "depends": _listed(rolled["dependsOn"])}
+                         "depends": _listed(rolled["dependsOn"]),
+                         **({"states": card["states"]} if "states" in card else {})}
                         for card in rolled["cards"]]
         return out
 

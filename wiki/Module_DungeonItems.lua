@@ -39,8 +39,8 @@ layout.items = {
         },
         { kind = 'plain', field = 'rarity' },
         { kind = 'number', id = 'maxlvl', field = 'max_level', format = '%.0f' },
-        { kind = 'note', id = 'achievement' },
-        { kind = 'note', id = 'world' },
+        { kind = 'plain', id = 'achievement', field = 'achievement' },
+        { kind = 'plain', id = 'world', field = 'world' },
     },
 }
 

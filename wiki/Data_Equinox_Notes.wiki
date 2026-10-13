@@ -24,19 +24,17 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|upgrades|Equinox Dreams|unlocks='''Total Levels: 5'''<br>Unlocks Clouds #1, #2, #3, #4 and #5. Unlocking more clouds allows completing multiple tasks at once.}}
-{{TableNote|upgrades|Equinox Resources|unlocks='''Total Levels: 4'''<br>Unlocks gathering {{ItemDisplay|Marble Ore}}, {{ItemDisplay|Willow Logs}}, {{ItemDisplay|Equinox Fish}} and {{ItemDisplay|Dream Particulate}}<br>Vials: [[Alchemy/Vials#MARBLE_MOCHA|Marble Mocha]], [[Alchemy/Vials#WILLOW_SIPPY|Willow Sippy]], [[Alchemy/Vials#SHINYFIN_STEW|Shinyfin Stew]] and [[Alchemy/Vials#DREAMY_DRINK|Dreamy Drink]]}}
-{{TableNote|upgrades|Shades of K|unlocks='''Total Levels: 3'''<br>Adds ''Faster Respawn'', ''Dungeon Drops'' and ''Pearl Drops'' choices after completing [[Killroy's Slaughterhouse]]}}
-{{TableNote|upgrades|Liquidvestment|unlocks='''Total Levels: 4/7/11/11 (With Dream Clouds #7, #16)'''<br>When Liquid at its cap, excess ''(up to 99%)'' would be invested into Cauldron's Capacity and Liquid Regen Rate}}
-{{TableNote|upgrades|Matching Scims|unlocks='''Total Levels: 8/13/23/33/33+x (With Dream Clouds #13, #19, #35, with Endless Summoning)'''<br>Gives multiplicative damage, up to 330%. Multiplicative means 50% would be 1.5x damage, so 330% means 4.3x damage.}}
-{{TableNote|upgrades|Slow Roast Wiz|unlocks='''Total Levels: 5/11/11+x (With Dream Cloud #33, with Endless Summoning)'''<br>Gives damage every second to Towers in [[Worship]]'s Tower Defense, up to 11%}}
-{{TableNote|upgrades|Laboratory Fuse|unlocks='''Total Levels: 10'''<br>Gives longer connection range for [[Laboratory]]'s Bonuses and Jewels, up to 10px}}
-{{TableNote|upgrades|Metal Detector|unlocks='''Total Levels: 6/6+x (with Endless Summoning)'''<br>Increases [[Gaming|golden nuggets]] amount for each failed new best nugget size, up to 6% per fail and resets after success}}
-{{TableNote|upgrades|Faux Jewels|unlocks='''Total Levels: 6/21/21+x (With Dream Clouds #22, #27, with Endless Summoning)'''<br>Gives Drop Rate, up to 105%}}
-{{TableNote|upgrades|Food Lust|unlocks='''Total Levels: 10/14/14+x (With Dream Cloud #26, with Endless Summoning)'''<br>Defeating [[Random Events]]' Boss reduces [[Cooking|Meal]] upgrade cost by 20%, stacks up to 14x times and resets after meal's upgrade}}
-{{TableNote|upgrades|Equinox Symbols|unlocks='''Total Levels: 5/9/9+x (With Dream Cloud #31, with Endless Summoning)'''<br>Gives additional levels to talents, up to 9. Works as Symbols of Beyond or similar additional Talent Levels bonuses.}}
-{{TableNote|upgrades|Voter Rights|unlocks='''Total Levels: 15/30/30+x (With Dream Cloud #36, with Endless Summoning)'''<br> Gives a higher bonus from the [[Bonus Ballot]], up to 30%}}
-{{TableNote|upgrades|Nonstop Studies|unlocks=Nothing yet.}}
+{{TableNote|upgrades|Equinox Dreams|unlocks=Unlocks Clouds #1, #2, #3, #4 and #5. Unlocking more clouds allows completing multiple tasks at once.}}
+{{TableNote|upgrades|Equinox Resources|unlocks=Unlocks gathering {{ItemDisplay|Marble Ore}}, {{ItemDisplay|Willow Logs}}, {{ItemDisplay|Equinox Fish}} and {{ItemDisplay|Dream Particulate}}<br>Vials: [[Alchemy/Vials#MARBLE_MOCHA|Marble Mocha]], [[Alchemy/Vials#WILLOW_SIPPY|Willow Sippy]], [[Alchemy/Vials#SHINYFIN_STEW|Shinyfin Stew]] and [[Alchemy/Vials#DREAMY_DRINK|Dreamy Drink]]}}
+{{TableNote|upgrades|Shades of K|unlocks=Adds ''Faster Respawn'', ''Dungeon Drops'' and ''Pearl Drops'' choices after completing [[Killroy's Slaughterhouse]]}}
+{{TableNote|upgrades|Liquidvestment|unlocks=When Liquid at its cap, excess ''(up to 99%)'' would be invested into Cauldron's Capacity and Liquid Regen Rate}}
+{{TableNote|upgrades|Matching Scims|unlocks=Gives multiplicative damage. Multiplicative means 50% would be 1.5x damage, so 330% means 4.3x damage.}}
+{{TableNote|upgrades|Slow Roast Wiz|unlocks=Gives damage every second to Towers in [[Worship]]'s Tower Defense.}}
+{{TableNote|upgrades|Laboratory Fuse|unlocks=Gives longer connection range for [[Laboratory]]'s Bonuses and Jewels, up to 10px.}}
+{{TableNote|upgrades|Metal Detector|unlocks=Increases [[Gaming|golden nuggets]] amount for each failed new best nugget size and resets after success. Legend Talent <em>Obsolete No More</em> allows this bonus to increase infinitely without reset.}}
+{{TableNote|upgrades|Food Lust|unlocks=Defeating [[Random Events]]' Boss reduces [[Cooking|Meal]] upgrade cost by 20%, stacks up to # times and resets after meal's upgrade.}}
+{{TableNote|upgrades|Equinox Symbols|unlocks=Gives additional levels to talents. Works as Symbols of Beyond or similar additional Talent Levels bonuses.}}
+{{TableNote|upgrades|Voter Rights|unlocks=Gives a higher bonus from the [[Bonus Ballot]].}}
 {{TableNote|upgrades|Hmm...|unlocks=Nothing yet.}}
 {{TableNote|dreams|5|reward=Unlocks [[File:Dreamer Damage.png|link=Special Talents#Dreamer Damage|36px]] Dreamer Damage Special Talent Book}}
 {{TableNote|dreams|13|dream=Get 100,000 sec of instant progress from a single use of {{Icons|Cranium Cooking|text=[[Cranium Cooking]]}} talent}}

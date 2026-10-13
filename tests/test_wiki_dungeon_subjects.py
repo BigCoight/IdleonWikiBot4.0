@@ -35,3 +35,6 @@ def test_an_item_is_a_box_its_value_counted_from_level_one(extracted: Callable[[
     first = items["rows"][0]
     assert first["curve"]["offset"] == -1
     assert not first["increment"].startswith("Next Lv")
+    unlocked = [row for row in items["rows"] if row["achievement"]]
+    assert len(unlocked) == 32
+    assert all(row["world"] for row in unlocked)

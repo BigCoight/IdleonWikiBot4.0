@@ -1,117 +1,206 @@
-"""Which notes stand in for the game's data: each note against the cell the module draws without notes.
+"""The notes check: every note on the wiki, failing on one that states a game fact the bot can publish.
 
-For every subject: the data page is built, its module drafted with an empty
-notes page (the game alone), and each note on its notes page compared with the
-drafted cell it replaces. A note is one of:
+    python .claude/scratch/notes_audit.py [--version 1.22] [--sections-root DIR] [--out REPORT.json]
 
-    empty      the module draws nothing there: the value is only on the notes page
-    links      the note is the drawn text with links or icons added
-    differs    the note's text is not the drawn text
-    editors    a column the table declares the editors' (notes, pictures)
+Read-only: pages are read through api.php, nothing is written and no login is
+made. Every ``Data:`` notes page and every page calling a Cargo note template
+is read, and three tests run:
 
-    python .claude/scratch/notes_audit.py SCRATCH OUT.json
+- **rule**: each declared subject's ``notes_problems`` (``core.wiki.notes.audit``):
+  a ``TableNote`` filling a cell the data leaves empty, or naming a row or a
+  column its table does not have.
+- **game string**: a note whose whole value is a string of the game (the
+  bundle or the build's sections), with nothing of the wiki's added (no link,
+  icon or template): the value belongs in the data. A game string with the
+  wiki's links is the wiki's (a link is the notes page's to add).
+- **bonus row**: a row a bonus list's notes add although the list draws the
+  same bonus from the game (``.claude/scratch/W43/bonus_rows.json``,
+  ``duplicates``).
+
+A flagged note kept on purpose is listed in ``.claude/scratch/W43/notes_left.json``
+(``page``, ``template``, ``row``, ``field``, ``reason``). The check fails on
+any flagged note that file does not list; a listed note no longer flagged is
+reported as stale. Exit status 1 on a failure.
 """
 
 from __future__ import annotations
 
-import collections
-import importlib
+import argparse
 import json
 import pathlib
-import subprocess
+import re
 import sys
+from collections.abc import Iterator
+from typing import Any
 
-HERE = pathlib.Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(HERE))
-import table_swap  # noqa: E402
-from notes_inventory import calls, split  # noqa: E402
-from stage1_all import SUBJECTS, local_file  # noqa: E402
-from table_swap import plain, split_rows, table_rows  # noqa: E402
 
+import idleonwikibot.subjects  # noqa: E402
+from idleonwikibot.core.extract.source import load_bundle  # noqa: E402
+from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki  # noqa: E402
+from idleonwikibot.core.wiki.notes import note_calls  # noqa: E402
 from idleonwikibot.core.wiki.source import Source  # noqa: E402
+from idleonwikibot.core.wiki.subject import discover  # noqa: E402
 from idleonwikibot.repos.version import Version  # noqa: E402
 
+W43 = ROOT / ".claude" / "scratch" / "W43"
+LEFT = W43 / "notes_left.json"
+BONUS_ROWS = W43 / "bonus_rows.json"
+#: The note templates: ``TableNote`` names its table first, the Cargo ones are the table.
+TEMPLATES = ("TableNote", "CompanionNote", "EnemyNote", "GemShopNote", "NPCNote", "QuestNote", "SpelunkingNote",
+             "TalentNote", "TomeNote", "TasksNote", "CavernsNote", "SkillMasteryNote", "SailingNote",
+             "WrittenSource")
+CARGO = ("CompanionNote", "EnemyNote", "GemShopNote", "NPCNote", "QuestNote", "SpelunkingNote", "TalentNote",
+         "TomeNote", "TasksNote", "WrittenSource")
+#: Fields that are the wiki's by what they hold: pictures, placement, markup.
+PRESENTATION = {"img", "image", "picture", "file", "normal", "shiny", "x", "y", "anchor", "hide", "link", "raw",
+                "header", "colour", "mark", "form", "page"}
+#: Markup that makes a value the wiki's: a link, a template, HTML.
+MARKUP = re.compile(r"\[\[|\{\{|<\w|'''|''")
+BATCH = 50
 
-def collect(subject: str, data_path: pathlib.Path):
-    table_swap.COLLECT = True
-    table_swap.COLLECTED.clear()
-    table_swap.COLLECTED_KEYS.clear()
-    saved = sys.argv
-    sys.argv = ["swap", str(data_path), "unused.json"]
-    try:
-        module = importlib.import_module(f"swap_{subject}")
-        importlib.reload(module)
-    finally:
-        sys.argv = saved
-        table_swap.COLLECT = False
-    return table_swap.COLLECTED[-1], table_swap.COLLECTED_KEYS[-1]
+
+def plain(value: str) -> str:
+    return re.sub(r"\s+", " ", value).strip()
 
 
-def main() -> None:
-    scratch, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
-    only = sys.argv[3].split(",") if len(sys.argv) > 3 else None
-    source = Source.for_version(Version("1.22", ROOT / "generated" / "sections"))
-    empty = scratch / "empty_notes.wiki"
-    empty.write_text('{| class="wikitable sortable"\n! Table !! Row !! Note\n|}\n', encoding="utf-8")
-    report = {}
-    for subject in SUBJECTS + ["alchemy"]:
-        if only and subject not in only:
+def notes_pages(wiki: Wiki) -> list[str]:
+    """Every ``Data:`` page whose title ends in notes, and every page calling a Cargo note template."""
+    spaces = wiki._call({"action": "query", "meta": "siteinfo", "siprop": "namespaces",
+                         "format": "json"})["query"]["namespaces"]
+    data = next(key for key, one in spaces.items() if one.get("*") == "Data")
+    titles: list[str] = []
+    more: dict[str, str] = {}
+    while True:
+        got = wiki._call({"action": "query", "list": "allpages", "apnamespace": data, "aplimit": "500",
+                          "format": "json", **more})
+        titles += [one["title"] for one in got["query"]["allpages"]]
+        if "continue" not in got:
+            break
+        more = {"apcontinue": got["continue"]["apcontinue"]}
+    found = {title for title in titles if title.lower().endswith("notes")}
+    for template in CARGO:
+        found.update(wiki.embedded_in("Template:" + template))
+    return sorted(found)
+
+
+def read_all(wiki: Wiki, titles: list[str]) -> dict[str, str]:
+    texts: dict[str, str] = {}
+    for at in range(0, len(titles), BATCH):
+        texts.update({k: v for k, v in wiki.read_many(titles[at:at + BATCH]).items() if v is not None})
+    return texts
+
+
+def game_strings(sections: pathlib.Path) -> set[str]:
+    """Every whole string of the game: the bundle's string literals and the build's sections' strings,
+    lower-cased, underscores as spaces."""
+    def norm(text: str) -> str:
+        return re.sub(r"\s+", " ", text.replace("_", " ")).strip().lower()
+
+    bundle = load_bundle().data.decode("utf-8", "replace")
+    literals = re.findall(r'"((?:[^"\\\n]|\\.){3,200})"', bundle)
+    # A row the game writes as one space-separated string holds its strings as words.
+    found = {norm(word) for one in literals for word in [one, *one.split(" ")]}
+
+    def walk(value: Any) -> None:
+        if isinstance(value, str):
+            found.update(norm(word) for word in [value, *value.split(" ")])
+        elif isinstance(value, list):
+            for one in value:
+                walk(one)
+        elif isinstance(value, dict):
+            for one in value.values():
+                walk(one)
+
+    for one in sections.glob("*.json"):
+        try:
+            walk(json.loads(one.read_text(encoding="utf-8")))
+        except ValueError:
             continue
-        config = importlib.import_module(f"swap_{subject}_config")
-        builder = getattr(importlib.import_module(f"idleonwikibot.core.wiki.subjects.{subject}"), config.BUILDER)
-        page = builder(source, "1.22")
-        data = scratch / page.filename
-        data.write_text(page.text, encoding="utf-8", newline="\n")
-        (name, notes_page, tables), keys = collect(subject, data)
-        drafts_path = scratch / f"audit_{subject}_draft.json"
-        lua = ROOT / "wiki" / (config.MODULE.replace(":", "_") + ".lua")
-        subprocess.run([sys.executable, str(scratch / "draft_any.py"), config.MODULE, str(lua), str(data),
-                        str(empty), str(drafts_path), *config.CALLS], check=True, capture_output=True)
-        drafts = {k: v["wikitext"] for k, v in json.loads(drafts_path.read_text(encoding="utf-8")).items()}
-        by_name = {t.name: t for t in tables}
-        drawn: dict[tuple[str, str], dict[str, str]] = {}
-        for table in tables:
-            rows = split_rows(table_rows(drafts[table.draft], table), table)
-            for key, cells in zip(keys.get(table.draft) or keys[table.name], rows):
-                drawn[(table.name, plain(key))] = dict(zip(table.columns, cells))
-        text = local_file(notes_page).read_text(encoding="utf-8")
-        found = []
-        for body in calls(text, "TableNote"):
-            parts = split(body)
-            positional = [p for p in parts if "=" not in p.split("[[")[0].split("{{")[0]]
-            if not positional or positional[0] == "table":
-                continue
-            table_name, row = positional[0], positional[1] if len(positional) > 1 else ""
-            table = by_name.get(table_name)
-            for part in parts:
-                if part in positional:
-                    continue
-                column, value = part.split("=", 1)
-                column = column.strip()
-                cell = drawn.get((table_name, plain(row)), {}).get(column)
-                if table is None or column in ("row", "raw") or column not in table.columns:
-                    kind = "other"
-                elif column not in table.game:
-                    kind = "editors"
-                elif cell is None or not plain(cell):
-                    kind = "empty"
-                elif plain(cell) == plain(value):
-                    kind = "links"
-                else:
-                    kind = "differs"
-                found.append({"table": table_name, "row": row, "column": column, "kind": kind,
-                              "note": value[:200], "drawn": (cell or "")[:200]})
-        editor_columns = {t.name: [c for c in t.columns if c not in t.game] for t in tables}
-        report[subject] = {
-            "editor_columns": editor_columns,
-            "counts": dict(collections.Counter(f"{one['table']}.{one['column']}:{one['kind']}" for one in found)),
-            "notes": found,
-        }
-        print(subject, dict(collections.Counter(one["kind"] for one in found)), editor_columns)
-    out.write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
+    return found
+
+
+def notes(texts: dict[str, str]) -> Iterator[dict[str, Any]]:
+    """Every filled named argument of every note call: page, template, row, field, value."""
+    for page, text in texts.items():
+        for template in TEMPLATES:
+            for call in note_calls(text, template)[0]:
+                table = call.args[0] if template == "TableNote" and call.args else template
+                row = call.args[1] if template == "TableNote" and len(call.args) > 1 else "|".join(call.args[:2])
+                for field, value in call.named.items():
+                    if value and value.strip():
+                        yield {"page": page, "template": table, "row": row, "field": field, "value": value,
+                               "line": call.line}
+
+
+def rule_problems(label: str, sections_root: pathlib.Path, read: Any) -> tuple[list[str], list[str]]:
+    """Each declared subject's ``notes_problems``; the subjects that could not be built, with why."""
+    found: list[str] = []
+    skipped: list[str] = []
+    source = Source.for_version(Version(label, sections_root))
+    for subject in discover(idleonwikibot.subjects):
+        try:
+            found += subject(source, label).notes_problems(read)
+        except Exception as error:  # noqa: BLE001 -- a subject this build cannot make is reported, not fatal
+            skipped.append(f"{subject.__name__}: {type(error).__name__}: {str(error)[:120]}")
+    return found, skipped
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--version", default="1.22")
+    parser.add_argument("--sections-root", type=pathlib.Path, default=ROOT / "generated" / "sections")
+    parser.add_argument("--out", type=pathlib.Path)
+    args = parser.parse_args()
+
+    wiki = Wiki(DEFAULT_API)
+    texts = read_all(wiki, notes_pages(wiki))
+    strings = game_strings(args.sections_root / args.version)
+    duplicates = {(one["page"], one["list"], one["row"]) for one in
+                  json.loads(BONUS_ROWS.read_text(encoding="utf-8"))["duplicates"]} if BONUS_ROWS.exists() else set()
+    left = json.loads(LEFT.read_text(encoding="utf-8")) if LEFT.exists() else []
+    allowed = {(one["page"], one["template"], one["row"], one["field"]) for one in left}
+
+    flagged: list[dict[str, Any]] = []
+    for one in notes(texts):
+        said = plain(one["value"])
+        if one["field"] in PRESENTATION:
+            continue
+        if (one["page"], one["template"], one["row"]) in duplicates:
+            flagged.append(one | {"test": "bonus row", "why": "the list draws this bonus from the game"})
+        elif not MARKUP.search(said) and len(said) >= 8 and " " in said and re.sub(r"\s+", " ", said.replace("_", " ")).lower() in strings:
+            flagged.append(one | {"test": "game string", "why": "the value is the game's own string"})
+
+    cache: dict[str, str | None] = {}
+
+    def read(title: str) -> str | None:
+        if title not in cache:
+            cache[title] = texts.get(title) if title in texts else wiki.read(title)
+        return cache[title]
+
+    rules, skipped = rule_problems(args.version, args.sections_root, read)
+
+    failures = [one for one in flagged if (one["page"], one["template"], one["row"], one["field"]) not in allowed]
+    seen = {(one["page"], one["template"], one["row"], one["field"]) for one in flagged}
+    stale = [one for one in left if (one["page"], one["template"], one["row"], one["field"]) not in seen]
+    report = {"pages": len(texts), "notes": sum(1 for _ in notes(texts)), "flagged": len(flagged),
+              "kept": len(flagged) - len(failures), "failures": failures, "rules": rules, "stale": stale,
+              "skipped": skipped}
+    if args.out:
+        args.out.write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"{report['pages']} pages, {report['notes']} note values; {len(flagged)} flagged, {report['kept']} kept "
+          f"on purpose; {len(failures)} failing; {len(rules)} breaking the notes rule; {len(stale)} stale; "
+          f"{len(skipped)} subjects not built")
+    for one in failures[:40]:
+        print(f"  FAIL {one['test']}: {one['page']} | {one['template']} | {one['row']} | {one['field']}: "
+              f"{plain(one['value'])[:80]}")
+    for line in rules[:40]:
+        print(f"  RULE {line}")
+    for line in skipped:
+        print(f"  NOT BUILT {line}")
+    return 1 if failures or rules else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -5,7 +5,8 @@
   bought first, its base cost and cost growth per level, the cost of a level as
   a formula on ``L`` (``costFormula``, in the calculator gadget's language) and
   the total cost summed from it, and from the game's code the Vault Mastery
-  that boosts it and any extra levels its bonus has.
+  that boosts it, any extra levels its bonus has, and the hint its screen
+  writes under it when tapped (``hints``: one, or one per class).
 - **Glimbo** (`MineheadGlimboTradeRepo`): each of Glimbo's trades: the item it
   takes, the vault upgrade whose most levels it raises, and whether that raise
   is doubled by the Glimbo VIP Pass (``bogo``).
@@ -100,6 +101,7 @@ class UpgradeVault(Subject):
                 "cost_formula": cost_formula(one), "base_cost": one.base_cost, "cost_scaling": one.cost_scaling,
                 "total_cost": total,
                 "requires": one.unlock_requirement or None, "mastery": one.mastery,
+                "hints": [said(hint) for hint in one.hints] if one.hints else None,
             })
         return out
 

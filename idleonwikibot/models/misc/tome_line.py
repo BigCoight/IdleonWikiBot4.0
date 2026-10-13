@@ -28,6 +28,9 @@ class TomeLine(Model):
     #: `filler` on most rows, a number on the rest.
     decimal_display: MaybeNumeric = None
     description: DisplayText = ""
+    #: What the screen says about the line when it is tapped; empty where it
+    #: says nothing.
+    explanation: DisplayText = ""
     ui_position: Count = 0
 
     class Meta:

@@ -48,6 +48,7 @@ from idleonwikibot.repos.world2.alchemy_rules_facts import AlchemyShopRewardFact
 from idleonwikibot.repos.world2.alchemy_sigil_repo import AlchemySigilRepo
 from idleonwikibot.repos.world2.alchemy_vial_level_repo import AlchemyVialLevelRepo
 from idleonwikibot.repos.world2.alchemy_vial_repo import AlchemyVialRepo
+from idleonwikibot.repos.world2.bubble_cap_facts import BubbleCapFacts
 
 #: The cauldrons whose bubbles the cauldron pages draw.
 CAULDRONS = ("Power Cauldron", "Quicc Cauldron", "High-IQ Cauldron", "Kazam Cauldron")
@@ -85,6 +86,7 @@ def cauldrons(source: Source) -> dict[str, list[dict[str, Any]]]:
     """
     items = source.repo(ItemRepo)
     fills = {(one.cauldron, one.position): one for one in source.repo(AlchemyBubbleFillFacts).as_list}
+    caps = source.repo(BubbleCapFacts).by_key
     found: dict[str, list[dict[str, Any]]] = {name: [] for name in CAULDRONS}
     for one in source.repo(AlchemyBubbleRepo).as_list:
         if one.cauldron not in found:
@@ -120,6 +122,12 @@ def cauldrons(source: Source) -> dict[str, list[dict[str, Any]]]:
         fill = fills.get((CAULDRONS.index(one.cauldron), int(one.index)))
         if fill is not None:
             row.update({"dollar": fill.text} if fill.text is not None else {"dollarReadsSave": True})
+        # The most its bonus counts for where the game uses it (`BubbleCapFacts`); a vial sharing it named.
+        cap = caps.get(one.bonus_key)
+        if cap is not None:
+            row["cap"] = cap.most
+            if cap.shared_with:
+                row["capSharedWithVial"] = any(other.startswith("AlchVials.") for other in cap.shared_with)
     return found
 
 

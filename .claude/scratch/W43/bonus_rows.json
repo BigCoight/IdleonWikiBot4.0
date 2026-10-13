@@ -1,0 +1,1202 @@
+{
+ "duplicates": [
+  {
+   "page": "Data:3D Printer Notes",
+   "list": "Sample Size Bonuses",
+   "row": "Arcade's Golden Ball Bonuses",
+   "game": "Arcade Bonus (Printer Sample Size)"
+  },
+  {
+   "page": "Data:Drop Rate Notes",
+   "list": "Drop Rate: Misc",
+   "row": "Crystal Custard Pet",
+   "game": "Crystal Custard"
+  },
+  {
+   "page": "Data:Drop Rate Notes",
+   "list": "Drop Rate: Misc",
+   "row": "Mallay Pet",
+   "game": "Mallay"
+  },
+  {
+   "page": "Data:Drop Rate Notes",
+   "list": "Drop Rate: Misc",
+   "row": "Orion Bonuses",
+   "game": "Orion Bonus (Drop Rate)"
+  },
+  {
+   "page": "Data:Drop Rate Notes",
+   "list": "Drop Rate: Misc",
+   "row": "The Tome",
+   "game": "Tome Bonus (Drop Rate)"
+  },
+  {
+   "page": "Data:Drop Rate Notes",
+   "list": "Drop Rate: Misc",
+   "row": "Measurement 16",
+   "game": "Measurement (Drop Rate)"
+  },
+  {
+   "page": "Data:Drop Rate Notes",
+   "list": "Drop Rate: Misc",
+   "row": "Summoning_Skill_Icon",
+   "game": "Winner Bonus (Drop Rate)"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Liquid Cauldrons",
+   "row": "Arcade's Golden Ball Bonuses",
+   "game": "Arcade Bonus (Liquid Capacity)"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Egg Cap & Incubator Time",
+   "row": "Potato Pea Pastry",
+   "game": "Potato P Pastry"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Breedability & Fenceyard Slots",
+   "row": "I Like This Pet",
+   "game": "I Like This Mob"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Catching Prowess, Multi-Bug Chance",
+   "row": "Ch-4c (Shoe Fly)",
+   "game": "Shoe Fly (Bonus 2)"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Catching EXP Gain",
+   "row": "Arcade's Gold Ball Bonuses",
+   "game": "Arcade Bonus (Catching EXP)"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Catching Power & Efficiency",
+   "row": "Ch-4c (Shoe Fly)",
+   "game": "Shoe Fly (Bonus 1)"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Shrines",
+   "row": "Shrine Speed (Superbit)",
+   "game": "Shrine Speed"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Printer and Samples",
+   "row": "Arcade's Golden Ball Bonuses",
+   "game": "Arcade Bonus (Printer Sample Size)"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Cooking Speed",
+   "row": "Monument of Bravery",
+   "game": "Bravery Monument (Cooking Speed)"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Gallery Bonus Multi",
+   "row": "Lab - Silkrode Motherboard",
+   "game": "Silkrode Motherboard"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Gaming Bits",
+   "row": "Monument of Bravery",
+   "game": "Bravery Monument (Gaming Bits)"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Laboratory Connection Range",
+   "row": "Viral Connection Lab Bonus",
+   "game": "Viral Connection"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Laboratory Connection Range",
+   "row": "Console Jewel Pyrite Rhombol",
+   "game": "Pyrite Rhombol"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Laboratory EXP",
+   "row": "Lab - Conductive Nanochip",
+   "game": "Conductive Nanochip"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Laboratory EXP",
+   "row": "Console Jewel Purple Rhombol",
+   "game": "Purple Rhombol"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Minimum Sailing Time",
+   "row": "Siege Breaker",
+   "game": "Siege Breaker Family Bonus"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Artifact Chance",
+   "row": "Monument of Justice",
+   "game": "Justice Monument (Artifact Chance)"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Bucket Fill Rate",
+   "row": "Monument Buff",
+   "game": "Bravery Monument (Bucket Fill Rate)"
+  },
+  {
+   "page": "Data:Drop Rate Notes",
+   "list": "Drop Rate: Misc",
+   "row": "Land Ranks",
+   "game": "Seed of Loot"
+  }
+ ],
+ "not_read": [
+  {
+   "page": "Data:3D Printer Notes",
+   "list": "Sample Output",
+   "row": "Harriep"
+  },
+  {
+   "page": "Data:3D Printer Notes",
+   "list": "Sample Output",
+   "row": "Skill Mastery"
+  },
+  {
+   "page": "Data:3D Printer Notes",
+   "list": "Sample Size Bonuses",
+   "row": "More Sample Spaces"
+  },
+  {
+   "page": "Data:3D Printer Notes",
+   "list": "Sample Size Bonuses",
+   "row": "W3 Merit Shop"
+  },
+  {
+   "page": "Data:Coins Notes",
+   "list": "Coins",
+   "row": "Flurbo Shop Upgrade"
+  },
+  {
+   "page": "Data:Coral Reef Notes",
+   "list": "Daily Coral",
+   "row": "More coral"
+  },
+  {
+   "page": "Data:Coral Reef Notes",
+   "list": "Daily Coral",
+   "row": "Clamworks 6"
+  },
+  {
+   "page": "Data:Coral Reef Notes",
+   "list": "Daily Coral",
+   "row": "Billroy's shop"
+  },
+  {
+   "page": "Data:Crystal Monster Notes",
+   "list": "Guaranteed Crystal Spawns",
+   "row": "W4 Merit"
+  },
+  {
+   "page": "Data:Crystal Monster Notes",
+   "list": "Guaranteed Crystal Spawns",
+   "row": "Skull Shop"
+  },
+  {
+   "page": "Data:Drop Rate Notes",
+   "list": "Drop Rate: Misc",
+   "row": "Faux Jewels"
+  },
+  {
+   "page": "Data:Drop Rate Notes",
+   "list": "Drop Rate: Misc",
+   "row": "Deathbringer Pack"
+  },
+  {
+   "page": "Data:Drop Rate Notes",
+   "list": "Drop Rate: Misc",
+   "row": "Island Explorer Pack"
+  },
+  {
+   "page": "Data:Drop Rate Notes",
+   "list": "Drop Rate: Misc",
+   "row": "Sneaking Mastery"
+  },
+  {
+   "page": "Data:Drop Rate Notes",
+   "list": "Drop Rate: Equipment",
+   "row": "Relic Chain"
+  },
+  {
+   "page": "Data:Drop Rate Notes",
+   "list": "Drop Rate: Laboratory",
+   "row": "Silkrode Nanochip"
+  },
+  {
+   "page": "Data:Drop Rate Notes",
+   "list": "Drop Rate: Laboratory",
+   "row": "Silkrode Software"
+  },
+  {
+   "page": "Data:Drop Rate Notes",
+   "list": "Drop Rate: Talents",
+   "row": "Rares Everywhere!"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Percentage AGI",
+   "row": "Garb Of Un'Agi'Ng Quality"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Percentage AGI",
+   "row": "Shoeful Of Obol"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Percentage AGI",
+   "row": "Shoeful Of Obol (2)"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Percentage AGI",
+   "row": "Sushi Chain"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Percentage AGI",
+   "row": "Keychains"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "General AGI",
+   "row": "Dumbphone Chain"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "General AGI",
+   "row": "Keychains"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Sigil Speed",
+   "row": "Sigil Supercharge"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Liquid Cauldrons",
+   "row": "Cranium Cooking"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Liquid Cauldrons",
+   "row": "Bleach Liquid Cauldrons"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Bubble Cauldrons",
+   "row": "Cranium Cooking"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Bubble Cauldrons",
+   "row": "Ch-13 (Bob Build Guy)"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Bubble Cauldrons",
+   "row": "Ivory Bubble Cauldrons"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Bubble Cauldrons",
+   "row": "Changing the Code Bribe"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Alchemy EXP Gain",
+   "row": "Sharing Some Smarts"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "% All Stats",
+   "row": "BobGoldPickle Chain"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "% All Stats",
+   "row": "Keychains"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "% All Stats",
+   "row": "Strung Tooth of the Divine"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "% All Stats",
+   "row": "Slush Skull"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "% All Stats",
+   "row": "Dreadnaught Skull"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "% All Stats",
+   "row": "Hyper Pyre Obol"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "% All Stats",
+   "row": "Magma Core Wavemaille"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "% All Stats",
+   "row": "Magma Core Lavarunners"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "General All Stat",
+   "row": "Will Of The Eldest"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Egg Cap & Incubator Time",
+   "row": "Royal Egg Cap"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Egg Cap & Incubator Time",
+   "row": "W4 Merit Shop Upgrade"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Egg Cap & Incubator Time",
+   "row": "Egg Capacity"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Breedability & Fenceyard Slots",
+   "row": "Breedability Pulse"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Breedability & Fenceyard Slots",
+   "row": "Breedabilli"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Breedability & Fenceyard Slots",
+   "row": "Fenceyard Extension"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Breedability & Fenceyard Slots",
+   "row": "Fenceyard Space"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "DNA Gains",
+   "row": "Genetic Splicing"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "DNA Gains",
+   "row": "DNA Stamp"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Shiny Chance/Speed",
+   "row": "Paint Bucket"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Shiny Chance/Speed",
+   "row": "Giant's Eye"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Shiny Chance/Speed",
+   "row": "Breedabilli"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Breeding XP",
+   "row": "Breeding Upgrade"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "New Pet Odds",
+   "row": "Royal Egg Cap"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Catching EXP Gain",
+   "row": "Yea I Already Know"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Choppin Prowess, Multi-Log Chance",
+   "row": "Log On Logs"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Choppin Prowess, Multi-Log Chance",
+   "row": "Taped Up Timber (Bonus 2)"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Choppin AFK Gain and Capacity",
+   "row": "Choppin' Bag Stamp"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Shrines",
+   "row": "Shrine Collective Bargaining Agreement"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Shrines",
+   "row": "Shrine World Order Bill"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Library",
+   "row": "Talent Book Library"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Library",
+   "row": "Burning Bad Books"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Library",
+   "row": "Superbit Upgrade"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Library",
+   "row": "Skull Shop Purchase"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Library",
+   "row": "Library Double Agent Bribe"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Library",
+   "row": "Burning Bad Books (2)"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Library",
+   "row": "Merit Shop Bonus"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Printer and Samples",
+   "row": "More Sample Spaces"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Printer and Samples",
+   "row": "W3 Merit Shop"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Printer and Samples",
+   "row": "Harriep"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Printer and Samples",
+   "row": "Printer Go Brrr"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Printer and Samples",
+   "row": "Skill Mastery"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Buildings",
+   "row": "Redox Rates"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Buildings",
+   "row": "Tower Building Slots"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Cogs",
+   "row": "Zen Cogs"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Cogs",
+   "row": "Cog Inventory Space"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Cogs",
+   "row": "Fluorescent Flaggies"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Cogs",
+   "row": "Taxidermied Cog Pouches Bribe"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Refinery",
+   "row": "Frostbite Merit"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Refinery",
+   "row": "Consturction Mastery"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Refinery",
+   "row": "Skull Shop Purchase"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Construction EXP Gain",
+   "row": "Hy-9 (Sawsaw Salala)"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Construction EXP Gain",
+   "row": "Geared for Success"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Cooking New Recipe Speed",
+   "row": "Richelin Kitchen"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Cooking Speed",
+   "row": "Cook SPD multi"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Cooking Speed",
+   "row": "Richelin Kitchen"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Meal Bonuses",
+   "row": "Summoning_Skill_Icon"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Divinity Gain",
+   "row": "Divinity Sparkie"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Divinity EXP",
+   "row": "W5 Merit"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Divinity EXP",
+   "row": "Divinity Sparkie"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Crop Value",
+   "row": "Value GMO"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "OverGrowth",
+   "row": "Overgrowth"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "OverGrowth",
+   "row": "OG Fertilizer"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "OverGrowth",
+   "row": "W6 Merit"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Farming Speed",
+   "row": "Speed GMO"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Crop EVO",
+   "row": "Evolution GMO"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Crop EVO",
+   "row": "Skull Shop"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Utility & Minigame",
+   "row": "Fuscismatia"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Multi-Fish Chance & Prowess",
+   "row": "Sealed Fishheads (Bonus 2)"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Fishing EXP Gain",
+   "row": "Whatamelon Chain"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Fishing EXP Gain",
+   "row": "Keychains"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Fishing EXP Gain",
+   "row": "Fishing EXP"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Forge Cap and Speed",
+   "row": "Forge Upgrades"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Forging",
+   "row": "Smeltin' Erryday"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Forging",
+   "row": "Forge Upgrades"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Forging",
+   "row": "Brimstone Forge Slot"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Forging",
+   "row": "Forge Conveyor Belt"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Forging",
+   "row": "Crude Oil"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Forging",
+   "row": "Eco Friendly Oil"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Forging",
+   "row": "Radioactive Waste"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Forging",
+   "row": "Glumlee's Special Tutorial Oil"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Forging",
+   "row": "Toxic Sludge"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Forging",
+   "row": "Magma Barrel"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Forging",
+   "row": "Plasma Barrel"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Forging",
+   "row": "Fossil Fuel Legislation Bribe"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Gallery Bonus Multi",
+   "row": "Paragorgia Coral"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Gallery Bonus Multi",
+   "row": "Worker's Comp Lvl 8"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Gaming EXP",
+   "row": "W5 Merit"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Prowess",
+   "row": "Prowesessary"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Prowess",
+   "row": "Leek"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Skilling Speed (Tool swing speed)",
+   "row": "Diamond Honker Chain"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Skilling Speed (Tool swing speed)",
+   "row": "Keychains"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Skilling Efficiency",
+   "row": "Skill Mastery"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Skill AFK",
+   "row": "Amarok Card"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Skill AFK",
+   "row": "Bunny Card"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Skill AFK",
+   "row": "Hard Resources Set"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Skill AFK",
+   "row": "Time Candy Chain"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Skill AFK",
+   "row": "Keychains"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Skill AFK",
+   "row": "Persephones Bouquet"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Skill AFK",
+   "row": "Blunder Hero"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Skill AFK",
+   "row": "Zerg Rushogen"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Skill AFK",
+   "row": "Comatose Major (Hy-16)"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Skill AFK",
+   "row": "AFK Gains"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Skill AFK",
+   "row": "AFKeylogging Bribe"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Skill AFK",
+   "row": "Flurbo Shop Stats"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Skill AFK",
+   "row": "Sleepy Skiller"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Skill AFK",
+   "row": "AFK Gains Merit"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Skilling EXP Gain",
+   "row": "Crystal Countdown"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Skilling EXP Gain",
+   "row": "Salt Lick (Bonus 4)"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Skilling EXP Gain",
+   "row": "Flurbo Shop Stats"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Skilling EXP Gain",
+   "row": "Double EXP Scheme"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Skilling EXP Gain",
+   "row": "Salt Lick Bonus"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Skilling EXP Gain",
+   "row": "Black Pearl"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Laboratory Connection Range",
+   "row": "W4 Merit Shop"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Laboratory Connection Range",
+   "row": "Dream_Upgrade_7"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Laboratory Line Width",
+   "row": "Console Jewel Sapphire Rhombol"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Laboratory Line Width",
+   "row": "Lab - Conductive Motherboard"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Laboratory Line Width",
+   "row": "Laboratory"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Laboratory Line Width",
+   "row": "Wild Boar"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Mining Prowess, Multi-Ore Chance",
+   "row": "Dwarven Supplies (Bonus 2)"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Mining EXP Gain",
+   "row": "Taco Chain"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Mining EXP Gain",
+   "row": "Keychains"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Mining EXP Gain",
+   "row": "Mining EXP"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Mining AFK Gain and Capacity",
+   "row": "Lil' Mining Baggy Stamp"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Mining Power & Efficiency",
+   "row": "Big Pick"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Artifact Chance",
+   "row": "Ender Captain"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Artifact Chance",
+   "row": "Fractal Island"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Artifact Chance",
+   "row": "Skull Shop"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Anvil Production",
+   "row": "Infinity Hammer"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Anvil Production",
+   "row": "Anvil Production Pipeline"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Anvil Production",
+   "row": "Acme Anvil"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Crafting",
+   "row": "Godly Creation"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Crafting",
+   "row": "Blacksmith Box (Bonus 3)"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Crafting",
+   "row": "Godlier Creation"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Smithing EXP",
+   "row": "Yea I Already Know"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Percentage STR",
+   "row": "'Str'Ess Tested Garb"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Percentage STR",
+   "row": "Fistful Of Obol"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Percentage STR",
+   "row": "Fistful Of Obol (2)"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Percentage STR",
+   "row": "Sushi Chain"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Percentage STR",
+   "row": "Keychains"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "General STR",
+   "row": "Dumbphone Chain"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "General STR",
+   "row": "Keychains"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Bonuses Multipliers",
+   "row": "W6 Merit"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Bonuses Multipliers",
+   "row": "Emperor Bonuses"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Critter Percentage, Utility",
+   "row": "Eagle Eye"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Critter Percentage, Utility",
+   "row": "Trapper Drone"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Shiny Critters",
+   "row": "Shiny Chance"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Shiny Critters",
+   "row": "Shiny Snitch"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Shiny Critters",
+   "row": "Come 'ere Critters!"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Trapping EXP Gain",
+   "row": "Yea I Already Know"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Trapping Power & Efficiency",
+   "row": "Trapping Obols"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Trapping Power & Efficiency",
+   "row": "Arcade Bonus"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Percentage WIS",
+   "row": "Unt'Wis'Ted Robes"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Percentage WIS",
+   "row": "Occult Obols"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Percentage WIS",
+   "row": "Occult Obols (2)"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Percentage WIS",
+   "row": "Mmm Donut Chain"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Percentage WIS",
+   "row": "Keychains"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "General WIS",
+   "row": "Horn Chain"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "General WIS",
+   "row": "Keychains"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Utility",
+   "row": "Miniature Soul Apparatus"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Utility",
+   "row": "Prayer Slots"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Worship Tower Defense",
+   "row": "Dream_Upgrade_6"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Worship Tower Defense",
+   "row": "Carbon"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Worship Tower Defense",
+   "row": "Rooted Soul Card"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Worship Tower Defense",
+   "row": "Dune Soul Card"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Worship Tower Defense",
+   "row": "Crab Juice"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Worship Tower Defense",
+   "row": "Calcium Carbonate"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Worship Tower Defense",
+   "row": "Cannoli"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Worship Tower Defense",
+   "row": "Crate of the Creator (Bonus 3)"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Worship Tower Defense",
+   "row": "Banked Pts Stamp"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Worship Tower Defense",
+   "row": "Arcade Gold Ball Shop"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Worship Tower Defense",
+   "row": "Fat Souls"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Worship Tower Defense",
+   "row": "Gaming Superbit"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Worship Tower Defense",
+   "row": "Gaming Superbit (2)"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Worship Power & Efficiency",
+   "row": "Worship Obols"
+  },
+  {
+   "page": "Data:Skilling Bonus Notes",
+   "list": "Bucket Fill Rate",
+   "row": "Infinite Resources"
+  }
+ ]
+}

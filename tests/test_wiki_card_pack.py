@@ -74,3 +74,13 @@ def test_a_chance_is_written_as_the_table_writes_it() -> None:
     assert card_pack.chance_text(0.25) == "{{Chancedisplay|0.25}}"
     assert card_pack.chance_text(1.5e-05) == "{{Chancedisplay|0.000015}}"
     assert card_pack.chance_text(0) == "&mdash;"
+
+
+def test_a_card_s_chance_under_the_player_states_its_outcomes_test(extracted: Callable[[str], Version]) -> None:
+    rows = card_pack.CardPack(Source.for_version(extracted("1.22")), "1.22").odds_rows()
+    radiant = next(row for row in rows if row["pack"] == "CardPack1" and row["roll"] == 0
+                   and row["card"] == "Radiant Amarok Card")
+    assert radiant["states"][0]["when"] == [{"card": "Radiant Amarok", "op": "<", "level": 4},
+                                            {"card": "Amarok", "op": ">", "level": 2},
+                                            {"card": "Chaotic Amarok", "op": ">", "level": 2}]
+    assert radiant["states"][0]["chance"] == pytest.approx(0.0455)

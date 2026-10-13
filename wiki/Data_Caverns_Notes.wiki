@@ -37,43 +37,7 @@ A line that matches nothing in the tables, or a call missing its closing
 {{CavernsNote|Bell|3|display=Renew the bell to reset all bonuses... but you keep improvement methods and opals! (Only Resets Ring cost, used after you get +2 ping from schematic)}}
 <!-- The Justice monument: names the wiki spells differently, and each case's cells the editors wrote. -->
 {{CavernsNote|JusticeNpc|1|display=Reanimated Hand}}
-{{CavernsNote|Justice|48|note=Can approve without the necessary coins}}
-{{CavernsNote|Justice|62|note=+4 [[File:Justice_CourtCoins.png|link=]] Court Coins<br>-2 [[File:Justice_Popularity.png|link=]] Popularity<br> every time you see the Reanimated Hand}}
-{{CavernsNote|Justice|53|approve=-1 [[File:Monument_Chest.png|link= |32px]] Chest<br>+2 [[File:Justice_CourtCoins.png|link=]] Court Coins per day for 10 days (20 [[File:Justice_CourtCoins.png|link=]] Court Coins total)}}
-{{CavernsNote|Justice|3|approve=-All your [[File:Justice_Popularity.png|link=]] Popularity<br>+2 Coins per [[File:Justice_Popularity.png|link=]] Popularity you had}}
-{{CavernsNote|Justice|36|approve=-5x [[File:Justice_CourtCoins.png|link=]] Court Coins<br>+250% return of lost coins in 15 cases}}
-{{CavernsNote|Justice|43|approve=-6 [[File:Justice_CourtCoins.png|link=]] Court Coins<br>+1 [[File:Justice_CourtCoins.png|link=]] Court Coins each day for 15 days<br>-1 [[File:Justice_Popularity.png|link=]] Popularity}}
-{{CavernsNote|Justice|2|approve=-3x [[File:Justice_CourtCoins.png|link=]] Court Coins<br>-1 [[File:Justice_Popularity.png|link=]] Popularity<br>Money doubled next time you see Head Honcho of Big Biz LLC}}
-{{CavernsNote|Justice|72|note=Sets all currencies except dismisals to 1}}
-{{CavernsNote|Justice|63|note=Accepting the bribe counts as the first day}}
-{{CavernsNote|Justice|13|note=Only happens after rejecting Little Timmy 3 times}}
-{{CavernsNote|Justice|12|note=Only happens if you have 0 [[File:Justice_Popularity.png|link=]] Popularity}}
-{{CavernsNote|Justice|14|note=Only appears if you have 0 [[File:Justice_CourtCoins.png|link=]] Court Coins, the next harbinger case with 0 coins will be the one you lose a [[File:Justice_MentalHealth.png|link=]] Mental Health Either choices}}
-{{CavernsNote|Justice|15|note=Only happens if you have 0 [[File:Justice_CourtCoins.png|link=]] Court Coins twice, the next harbinger case with 0 coins will be the [[File:Justice_Popularity.png|link=]] Popularity cost one}}
-{{CavernsNote|Justice|33|approve=-1 [[File:Justice_MentalHealth.png|link=]] Mental Health (if more than 1 remaining)<br>+1 [[File:Monument_Chest.png|link= |32px]] Chest}}
-{{CavernsNote|Justice|34|approve=-2x [[File:Justice_CourtCoins.png|link=]] Court Coins<br>+1x [[File:Justice_Popularity.png|link=]] Popularity<br> + 2.5x coins [[File:Justice_CourtCoins.png|link=]] Court Coins}}
-{{CavernsNote|Justice|24|note=You lose 1 [[File:Justice_MentalHealth.png|link=]] Mental Health if you break your promise to Scripticus by Dismissing or Rejecting the next case.}}
-{{CavernsNote|Justice|23|note=Can approve with 0 [[File:Justice_CourtCoins.png|link=]] Court Coins}}
 {{CavernsNote|Justice|28|note=The answer to the riddle is to [[File:Justice Act2.png|link=]]}}
-{{CavernsNote|Justice|27|approve=-Half your [[File:Justice_CourtCoins.png|link=]] Court Coins<br>+1 [[File:Justice_MentalHealth.png|link=]] Mental Health}}
-{{CavernsNote|Justice|29|approve=+4 [[File:Justice_CourtCoins.png|link=]] Court Coins for each approval until Dismissal<br>Infinite Unpopularity upon 2 rejections|note=Sets [[File:Justice_Popularity.png|link=]] Popularity to 0 upon two Rejections (can still gain new Popularity) and cancels the +4 [[File:Justice_CourtCoins.png|link=]] Court Coin deal}}
-{{CavernsNote|Justice|26|approve=+12 [[File:Justice_Popularity.png|link=]] Popularity<br>-All your [[File:Justice_CourtCoins.png|link=]] Court Coins<br>All your [[File:Justice_CourtCoins.png|link=]] Court Coins upon next Esquire Bored Bean encounter|note=Has a 15% chance to reappear every case until he does so}}
-{{CavernsNote|Justice|61|note=Happens immediately after accepting a 3rd Fizarre Drink}}
-{{CavernsNote|Justice|25|note=Has a <math> \left(\frac{40\ *\ POP}{POP\ +\ 20}\right)\ </math> % chance to arrive every harbinger case}}
-{{CavernsNote|Justice|41|approve=50/50 to either get 2x [[File:Justice_Popularity.png|link=]] Popularity or lose 1.3x [[File:Justice_Popularity.png|link=]] Popularity}}
-{{CavernsNote|Justice|54|approve=50/50 to either get 2 [[File:Justice_MentalHealth.png|link=]] Mental Health or lose 1 [[File:Justice_MentalHealth.png|link=]] Mental Health}}
-{{CavernsNote|Justice|42|approve=50/50 to either get 2 [[File:Monument_Chest.png|link= |32px]] Chests or lose 1 [[File:Monument_Chest.png|link= |32px]] Chest}}
-{{CavernsNote|Justice|40|approve=50/50 to either get 3x [[File:Justice_CourtCoins.png|link=]] Court Coins or lose 1.95x [[File:Justice_CourtCoins.png|link=]] Court Coins}}
-{{CavernsNote|Justice|50|approve=+6x [[File:Justice_CourtCoins.png|link=]] Court Coins<br>-1 [[File:Justice_Popularity.png|link=]] Popularity every round}}
-{{CavernsNote|Justice|59|note=Can only happen after accepting the first type of interaction}}
-{{CavernsNote|Justice|58|approve=-1x [[File:Justice_CourtCoins.png|link=]] Court Coins<br>[[File:Justice_Popularity.png|link=]] Popularity minimum is set to 5 permanently|note=Does not stack}}
-{{CavernsNote|Justice|55|approve=-1x [[File:Justice_CourtCoins.png|link=]] Court Coins<br>Next 3 Court Cases are replaced with Retirement Chester|note=Chest Magnetizer does not replace Harbinger cases}}
-{{CavernsNote|Justice|60|approve=-1x [[File:Justice_CourtCoins.png|link=]] Court Coins<br>1/4 chance to recieve 6x [[File:Justice_CourtCoins.png|link=]] Court Coins.|note=Actually 1 in 3 chance}}
-{{CavernsNote|Justice|65|approve=Removes some popularity and gives coins in return}}
-{{CavernsNote|Justice|66|approve=Removes some coins and gives popularity in return}}
-{{CavernsNote|Justice|86|note=swaps your coins and popularity}}
-{{CavernsNote|Justice|74|approve=sets your [[File:Justice_Popularity.png|link=]] Popularity to 1, you get back more next time you meet Poppy}}
-{{CavernsNote|Justice|80|approve=2-3 [[File:Monument_Chest.png|link= |32px]] Chest <br> OR <br> +2 [[File:Justice Dismissal.png|link=]] Dismissal <br> OR <br> +1 [[File:Justice_CourtCoins.png|link=]] Court Coins}}
 <!-- The Gambit cavern's challenges: the game writes none of this table. -->
 {{CavernsNote|Gambit|King's Gambit|description=Survive as long as you can...|challenge=Survive for as long as you can}}
 {{CavernsNote|Gambit|Horsey's Gambit|description=You have but a single HP...|challenge=You have 1 HP}}

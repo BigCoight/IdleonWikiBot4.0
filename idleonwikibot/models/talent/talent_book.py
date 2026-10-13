@@ -73,6 +73,24 @@ class TalentBook(Model):
     cost: Numeric | None = None
     #: Who gives a quest's reward: the NPC's name.
     giver: str = ""
+    #: What adds to ``high`` without a top of its own, as the game words it: a
+    #: bonus that grows with the player's progress (the Library's summoning win
+    #: bonus). ``high`` is the level without it.
+    more: str = ""
+    #: What the code checks before a coded book is handed over (the
+    #: ``talent_book_conditions`` fact): the monsters a kill drop needs, by name;
+    #: the merit row it needs bought (shop = world, from 0; row from 0) and how
+    #: much each purchase multiplies ``chance`` by, in percent; the island whose
+    #: shop sells it, by the game's name (``TRASH``); the chat phrase that unlocks it.
+    monsters: list[str] = []
+    merit_shop: int | None = None
+    merit_row: int | None = None
+    per_purchase: Numeric | None = None
+    island: str = ""
+    phrase: str = ""
+    #: The item ``cost`` is paid in, where the shop takes more than one (the
+    #: Liquid Shop's liquids, ``Liquid1``); ``cost`` is then the first purchase's.
+    currency: str = ""
     #: The repository this was read out of, so a wrong book is traced to its route.
     origin: str = ""
 

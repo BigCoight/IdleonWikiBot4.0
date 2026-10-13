@@ -240,6 +240,15 @@ A table reads its notes from `Data:<Subject> Notes` by default: one
 editor's text in that cell. A note holds only what the game does not say: a
 link, a remark, a name the game lacks. A subject whose notes are a template of
 its own (`{{TalentNote|...}}`) declares it: `Notes(page=..., template="TalentNote")`.
+
+`Module:GameTable` reads that page for every subject table whose data page and
+layout name none (the subject's words spaced: `FriendBonuses` reads
+`Data:Friend Bonuses Notes`), so an editor can note any table without setup. A
+note's arguments: a column's id replaces that cell (title, picture, value);
+`<column>_tip=` adds a tooltip to it; `note=` fills the Notes column, or sits
+under the row's first cell where there is none; `hide=yes` leaves the row out;
+`row=` sets the row's attributes; a `before <row>` note with `raw=` adds a row.
+`Template:TableNote` and `Module:GameTable/doc` list them for editors.
 A note named by several of a row's fields (`{{TasksNote|<world>|<task>|<tier>}}`)
 gives them in order: `Notes(page=..., template="TasksNote", keys=("world", "task", "tier"))`.
 

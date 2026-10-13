@@ -52,7 +52,7 @@ def _shop(text: str, cost: str, shop: int = 0, **rest: Any) -> SimpleNamespace:
     return SimpleNamespace(**({"description_1": text, "description_2": "", "requires_task": 0, "required_task": 0,
                                "required_task_count": 0, "max_level": 10, "cost": cost, "bonus_per_level": 2,
                                "shop": shop, "level_text": "Blank420q",
-                               "reward": "Blank"} | rest))
+                               "reward": "Blank", "recipes": None} | rest))
 
 
 def test_the_task_rules_are_the_games() -> None:

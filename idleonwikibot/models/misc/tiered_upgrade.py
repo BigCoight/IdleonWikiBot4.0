@@ -153,6 +153,10 @@ class VaultUpgrade(TieredUpgrade):
     every_levels: list[float] | None = None
     #: What the game multiplies this upgrade's cost by for its position.
     cost_multiplier: Numeric | None = None
+    #: The line the screen writes under the upgrade when it is tapped, one per
+    #: class where it depends on the player's class (Beginner, Warrior, Archer,
+    #: Mage); ``None`` where it writes none (``facts.misc.upgrade_vault_hints``).
+    hints: list[DisplayText] | None = None
 
     class Meta:
         width = 11

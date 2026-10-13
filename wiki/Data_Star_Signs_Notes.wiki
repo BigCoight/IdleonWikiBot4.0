@@ -23,10 +23,10 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|signs|The Book Worm|1=1|5=Intially unlocked.}}
-{{TableNote|signs|The Buff Guy|1=1a|5=Intially unlocked.}}
-{{TableNote|signs|The Fuzzy Dice|1=1b|5=Intially unlocked.}}
-{{TableNote|signs|Flexo Bendo|1=2|5=Intially unlocked.}}
+{{TableNote|signs|The Book Worm|1=1}}
+{{TableNote|signs|The Buff Guy|1=1a}}
+{{TableNote|signs|The Fuzzy Dice|1=1b}}
+{{TableNote|signs|Flexo Bendo|1=2}}
 {{TableNote|signs|Dwarfo Beardus|1=3}}
 {{TableNote|signs|Hipster Logger|1=4}}
 {{TableNote|signs|Pie Seas|1=4a}}
@@ -41,12 +41,12 @@ A line that matches no row, or a call missing its closing
 {{TableNote|signs|Lucky Larry|1=7d|5=Skip unlocking this to save points.}}
 {{TableNote|signs|Fatty Doodoo|1=8}}
 {{TableNote|signs|Robinhood|1=9|5=GME is GameStop stock. In other words, this is a joke.}}
-{{TableNote|signs|Blue Hedgehog|1=9a|5=Has a 1/1M chance to drop {{ItemDisplay|Sanic Ring}} on active kills. The ring cannot drop from AFK kills.}}
+{{TableNote|signs|Blue Hedgehog|1=9a|5=The ring cannot drop from AFK kills.}}
 {{TableNote|signs|Ned Kelly|1=10}}
 {{TableNote|signs|The Fallen Titan|1=10a}}
 {{TableNote|signs|Chronus Cosmos|1=CR}}
 {{TableNote|signs|Activelius|1=11}}
-{{TableNote|signs|Gum Drop|1=11a|5=97% {{ItemDisplay|1 HR Time Candy}}<br/>2.5% {{ItemDisplay|2 HR Time Candy}}<br/>0.45% {{ItemDisplay|4 HR Time Candy}}<br/>0.05% {{ItemDisplay|12 HR Time Candy}}}}
+{{TableNote|signs|Gum Drop|1=11a}}
 {{TableNote|signs|Mount Eaterest|1=12}}
 {{TableNote|signs|Bob Build Guy|1=13}}
 {{TableNote|signs|The Big Comatose|1=14}}
@@ -64,7 +64,7 @@ A line that matches no row, or a call missing its closing
 {{TableNote|signs|Agitagi|1=4B}}
 {{TableNote|signs|Wispommo|1=5}}
 {{TableNote|signs|Lukiris|1=5B}}
-{{TableNote|signs|Pokaminni|1=6|5=(Outside of Dungeons)}}
+{{TableNote|signs|Pokaminni|1=6}}
 {{TableNote|signs|Gor Bowzor|1=7}}
 {{TableNote|signs|Hydron Cosmos|1=8}}
 {{TableNote|signs|Trapezoidburg|1=8B}}
@@ -72,14 +72,14 @@ A line that matches no row, or a call missing its closing
 {{TableNote|signs|Preys Bea|1=9B}}
 {{TableNote|signs|Cullingo|1=10}}
 {{TableNote|signs|Gum Drop Major|1=10B}}
-{{TableNote|signs|Grim Reaper Major|1=11|5=(If Lv>60)}}
-{{TableNote|signs|Sir Savvy Major|1=12|5=(If Lv>70)}}
+{{TableNote|signs|Grim Reaper Major|1=11}}
+{{TableNote|signs|Sir Savvy Major|1=12}}
 {{TableNote|signs|The Bulwark|1=13}}
-{{TableNote|signs|Big Brain Major|1=14|5=(If Lv>80)}}
+{{TableNote|signs|Big Brain Major|1=14}}
 {{TableNote|signs|The Fiesty|1=15}}
 {{TableNote|signs|The Overachiever|1=15B}}
-{{TableNote|signs|Comatose Major|1=16|5=(If Lv>90)}}
-{{TableNote|signs|S. Snoozer Major|1=17|5=(If Lv>100)}}
+{{TableNote|signs|Comatose Major|1=16}}
+{{TableNote|signs|S. Snoozer Major|1=17}}
 {{TableNote|signs|Breedabilli|1=18}}
 {{TableNote|signs|Gordonius Major|1=19}}
 {{TableNote|signs|Power Bowower|1=19b}}

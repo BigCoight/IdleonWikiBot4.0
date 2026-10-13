@@ -49,6 +49,7 @@ from idleonwikibot.repos.world5.sailing_chest_tier_facts import SailingChestTier
 from idleonwikibot.repos.world5.sailing_island_repo import SailingIslandRepo
 from idleonwikibot.repos.world5.sailing_ship_frame_facts import SailingShipFrameFacts
 from idleonwikibot.repos.world5.sailing_slot_cost_facts import SailingSlotCostFacts
+from idleonwikibot.repos.world6.emporium_unlock_facts import EmporiumUnlockFacts
 
 #: How many ships there are. The game creates `Boats` with a loop to 20.
 SHIPS = 20
@@ -124,10 +125,9 @@ def upgrade_table(kind: int) -> dict[str, Any]:
     return {"costTypes": [cost_type(ship, kind) for ship in range(SHIPS)], "rows": rows}
 
 
-#: The Edge's position among the islands, and how many artifacts it holds once
-#: the Jade Emporium's Brighter Lighthouse Bulb is owned: the game sets
-#: `IslandInfobox[14][2]` to 4 when `EmporiumBonus` 34 is 1.
-THE_EDGE, THE_EDGE_WITH_BULB = 14, 4
+#: The list whose column 2 holds an island's artifact count: a Jade Emporium
+#: upgrade raises one (`EmporiumUnlockFacts`; The Edge's to 4).
+ISLAND_COUNTS, COUNT_COLUMN = "IslandInfobox", 2
 
 #: The five forms an artifact takes after its base, in the order the game lists them.
 FORMS = ("ancient", "eldritch", "sovereign", "omnipotent", "transcendent")
@@ -145,13 +145,15 @@ def islands(source: Source) -> list[dict[str, Any]]:
     ``SailT(1+2*island)``, and `TreasureGoldBarConvert` pairs treasure *t* with
     island ``floor(t/2)``. Its artifacts are the next ``count`` rows of
     `SailingArtifactRepo` after every earlier island's, as every Sailing screen counts
-    them, with The Edge's count as the Brighter Lighthouse Bulb raises it.
+    them, with an island's count as a Jade Emporium upgrade raises it (`EmporiumUnlockFacts`).
     """
     names = [name for name, _ in source.repo(SailingArtifactRepo).items()]
+    raised = {one.set_at[0]: one.set_value for one in source.repo(EmporiumUnlockFacts).as_list
+              if one.set_list == ISLAND_COUNTS and one.set_at[1:] == [COUNT_COLUMN] and one.set_value is not None}
     out: list[dict[str, Any]] = []
     at = 0
     for index, (name, island) in enumerate(source.repo(SailingIslandRepo).items()):
-        count = THE_EDGE_WITH_BULB if index == THE_EDGE else int(island.artifacts)
+        count = int(raised.get(index, island.artifacts))
         out.append(
             {
                 "index": index,
