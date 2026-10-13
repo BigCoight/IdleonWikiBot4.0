@@ -110,3 +110,9 @@ def test_the_parchment_monster_drops_by_class(page: dict[str, Any]) -> None:
                 "Death Bringer", "Wind Walker", "Arcane Cultist"}]
     assert rows == [("Royal Guardian", "Parchment of Enchantment", 0.001, 1),
                     ("Other classes", "Parchment of Cease and Desist", 1.0, 1)]
+
+
+def test_a_monster_its_scene_spawns_is_placed_by_the_game(page: dict[str, Any]) -> None:
+    # Verminous is no map's AFK target: the Royal Castle's scene script (GrasslandsH) spawns it.
+    rat = next(one for one in page["enemies"] if one["id"] == "fm_rat")
+    assert (rat["area"], rat["world"], rat["placedBy"]) == ("The Royal Castle", "Blunder Hills", "game")

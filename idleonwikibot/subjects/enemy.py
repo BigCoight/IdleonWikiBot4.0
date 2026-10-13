@@ -44,6 +44,9 @@ page's (an item's, an area's). A boss difficulty past the first has none (the
 bosses are drawn elsewhere), nor a second monster sharing a title, where the
 one in the card order keeps it.
 
+**A monster no map fights is placed by the scene that spawns it** (`SceneSpawnFacts`),
+where the wiki places it nowhere: Verminous in the Royal Castle's cellar.
+
 **A monster the game places on no map takes the wiki's place for it.**
 Minibosses, the Rift's and the Caverns' monsters and the event monsters are
 spawned by their maps' own scripts, which no table records. Their area and
@@ -73,6 +76,7 @@ from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
 from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.enemy.monster_map_repo import MonsterMapRepo
+from idleonwikibot.repos.enemy.scene_spawn_facts import SceneSpawnFacts
 from idleonwikibot.repos.misc.game_class_repo import GameClassRepo
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.overrides import (
@@ -175,6 +179,16 @@ def _areas(source: Source) -> dict[str, list[str]]:
         listed = found.setdefault(str(entry.enemy), [])
         if name not in listed:
             listed.append(name)
+    return found
+
+
+def _spawned(source: Source) -> dict[str, tuple[list[str], str]]:
+    """Each monster a map's scene script spawns: its maps in scene order, and the first one's world."""
+    found: dict[str, tuple[list[str], str]] = {}
+    for one in source.repo(SceneSpawnFacts).as_list:
+        maps, world = found.setdefault(str(one.enemy), ([], str(one.world)))
+        if str(one.map.name) not in maps:
+            maps.append(str(one.map.name))
     return found
 
 
@@ -416,6 +430,7 @@ def enemy_rows(source: Source) -> tuple[list[dict[str, Any]], dict[str, list[dic
     ]
     pages = _pages(source, fought)
     areas = _areas(source)
+    spawned = _spawned(source)
     wiki_places = _places()
     cards = {str(card.monster): card for _, card in source.repo(CardRepo).items()}
     by_set = crystals()
@@ -452,6 +467,9 @@ def enemy_rows(source: Source) -> tuple[list[dict[str, Any]], dict[str, list[dic
             else _world_of_crystal(key if key.startswith(rules.crystal.prefix) else crystal_id, rules)
             if rules is not None else None
         )
+        # A monster no map fights and the wiki places nowhere: the maps whose scene spawns it.
+        if not places and not placed and key in spawned:
+            places, world = spawned[key][0], world or spawned[key][1]
         coins = _coins(enemy)
         attack = float(details.damages[0]) if details.damages else 0.0
         scaled = (
