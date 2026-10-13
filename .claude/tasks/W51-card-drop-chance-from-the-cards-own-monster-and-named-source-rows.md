@@ -1,6 +1,6 @@
 # Task W51 — Card drop chance from the card's own monster, and every card source row named with its chance
 
-**Model:** Opus · **Size:** S · **Touches:** `CardDropChanceRepo` and the card item's `dropchance` (this task may change that repository), the card pages' sources table (`Module:ItemSources` and the source rows it reads)
+**Model:** Opus · **Size:** M · **Touches:** `CardDropChanceRepo` and the card item's `dropchance` (this task may change that repository), the card pages' sources table (`Module:ItemSources` and the source rows it reads)
 
 **Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first.** **Lean**: fewest calls, short reports.
 
@@ -23,6 +23,13 @@ The maintainer, 2026-10-13, from a player's report: W3 cards' infobox drop rate 
 1. **The infobox's drop chance is the card's own monster's** (the overworld monster the card is named for, `CardData.Monster`), read from that monster's drop list; only where it has none, the next source by a stated rule (never a card pack); a card with no monster source shows none.
 2. **The sources table**: the card's monster's row first; a shared table's row named for the table (never a bare "Drop"); a dungeon row carries its card chance.
 3. Every card page checked: infobox chance and the monster row agree.
+
+## Added 2026-10-13 (issue #5, tomxc)
+
+The Amarok "Drop" row and the Neyeptune drop rate are on issue #5 too (tick them on merge). Two more, quoted in short:
+
+- **Cooking Mastery section on `Cooking`**: a table of the meal multiplier for each level of yellow mastery points spent on a meal, up to 20, with a calculator for any level; a table of every pink mastery flavor, its effect and scaling, with a calculator each; and one calculator combining all the pink flavors' multipliers.
+- **Bonuses section on `Spelunking`**: bonus lists for Spelunking EXP, Speed, Efficiency, POW Multi and Amber Multi (from `StatBonusRepo`, through `{{Skillingbonus}}`/`{{BonusModifiers}}`).
 
 ## How it runs
 

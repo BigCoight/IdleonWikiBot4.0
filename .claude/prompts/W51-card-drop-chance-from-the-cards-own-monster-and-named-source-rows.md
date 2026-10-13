@@ -6,7 +6,7 @@
 | **Brief** | [`.claude/tasks/W51-card-drop-chance-from-the-cards-own-monster-and-named-source-rows.md`](../tasks/W51-card-drop-chance-from-the-cards-own-monster-and-named-source-rows.md) |
 | **Model** | **Opus** |
 | **Effort** | **`medium`** — `/effort medium` |
-| **Size** | **S** |
+| **Size** | **M** |
 | **Status** | **Ready.** May change `CardDropChanceRepo` (the maintainer, 2026-10-13). |
 
 **Why this model.** Opus: a repository's rule changed and every card page re-checked against its monster.
