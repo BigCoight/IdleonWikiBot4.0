@@ -126,6 +126,11 @@ cap.
   a style). A row's facts come from data; its picture from the subject's file
   mapping; the wiki's own words from the notes page. A call with a value per
   row (`page:<Name>=`, `image:<Name>=`) is a hand-written table.
+- **Every subject table reads `Data:<Subject> Notes` by default** (words spaced),
+  and a `{{TableNote}}` can replace any cell, add a tooltip (`<column>_tip=`),
+  add a note (`note=`, under the first cell where there is no Notes column),
+  hide a row (`hide=yes`), style a row (`row=`) or add one (`before <row>`). A
+  new subject needs no notes setup; a module never reinvents these.
 - **A note lives only on its notes page, never in an article's call** (the
   maintainer, 2026-10-08: "notes should ALWAYS be on a separate note page
   only"). An `{{#invoke:...}}` or table template takes no note text: no

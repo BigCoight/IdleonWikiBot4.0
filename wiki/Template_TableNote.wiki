@@ -16,16 +16,27 @@ updates every table that draws the row.
 
 === Parameters ===
 {| class="wikitable"
-! Parameter !! Notes
+! Argument !! What it does
 |-
-| <code>1</code> || The table, as the notes page lists them (<code>upgrades</code>, <code>gifts</code>, ...). Required.
+| <code>1</code> || The table (as the notes page or the article's call names it). Required.
 |-
-| <code>2</code> || The row: the name as the game spells it, or its number, as the notes page says. Required.
+| <code>2</code> || The row, by its key: the name as the game spells it, or its number. Required.
 |-
-| any column's id || Shown instead of the game's text in that column; the notes page lists each table's columns.
+| any column's id || Shown instead of that cell: the title (<code>name=</code>), the picture, a value, a date.
 |-
-| <code>note</code> || The Notes cell, on a table that has one.
+| <code>&lt;column&gt;_tip</code> || A tooltip on that cell (<code>name_tip=</code>).
+|-
+| <code>note</code> || The Notes cell where the table has one; otherwise a note under the row's first cell.
+|-
+| <code>hide</code> || <code>yes</code> leaves the row out of the table; its data stays.
+|-
+| <code>row</code> || Attributes on the row itself (<code>row=style="opacity:0.6"</code>).
+|-
+| row <code>before &lt;row&gt;</code> with <code>raw=</code> || A row of your own wikitext drawn before that row.
 |}
+
+=== Where a note goes ===
+On the subject's notes page, <code>Data:&lt;Subject&gt; Notes</code>, with the subject's words spaced (<code>FriendBonuses</code> is <code>Data:Friend Bonuses Notes</code>). Every table drawn by a subject module reads it, unless its data page names another notes page. A note naming a row the table does not have shows an error under the table.
 
 === A template in a note ===
 A template inside a note keeps its own pipes: <code><nowiki>{{TableNote|paletteTips|1|tip=Some text{{Tooltip|More text|*}}}}</nowiki></code>.
