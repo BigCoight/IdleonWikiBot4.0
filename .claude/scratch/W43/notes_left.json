@@ -481,19 +481,5 @@
   "row": "5",
   "field": "totem",
   "reason": "the name the wiki shows for the row; the row's key is another name, so the note is the wiki's choice"
- },
- {
-  "page": "Verminous",
-  "template": "EnemyNote",
-  "row": "",
-  "field": "area",
-  "reason": "a game fact not yet read from the game's code"
- },
- {
-  "page": "Verminous",
-  "template": "EnemyNote",
-  "row": "",
-  "field": "world",
-  "reason": "a game fact not yet read from the game's code"
  }
 ]
