@@ -1,6 +1,6 @@
 """The notes check: every note on the wiki, failing on one that states a game fact the bot can publish.
 
-    python .claude/scratch/notes_audit.py [--version 1.22] [--sections-root DIR] [--out REPORT.json]
+    python .claude/scratch/notes_audit.py [--version 1.22] [--sections-root DIR] [--out REPORT.json] [--render]
 
 Read-only: pages are read through api.php, nothing is written and no login is
 made. Every ``Data:`` notes page and every page calling a Cargo note template
@@ -16,6 +16,9 @@ is read, and three tests run:
 - **bonus row**: a row a bonus list's notes add although the list draws the
   same bonus from the game (``.claude/scratch/W43/bonus_rows.json``,
   ``duplicates``).
+- **drawn** (``--render``, ``notes_drawn.py``): each note against the cell the
+  module draws with the notes page emptied; a note repeating that cell, or
+  giving numbers it does not hold, fails.
 
 A flagged note kept on purpose is listed in ``.claude/scratch/W43/notes_left.json``
 (``page``, ``template``, ``row``, ``field``, ``reason``). The check fails on
@@ -35,6 +38,9 @@ from typing import Any
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+
+from notes_drawn import drawn_flags  # noqa: E402
 
 import idleonwikibot.subjects  # noqa: E402
 from idleonwikibot.core.extract.source import load_bundle  # noqa: E402
@@ -47,6 +53,8 @@ from idleonwikibot.repos.version import Version  # noqa: E402
 W43 = ROOT / ".claude" / "scratch" / "W43"
 LEFT = W43 / "notes_left.json"
 BONUS_ROWS = W43 / "bonus_rows.json"
+#: Notes kept on purpose after the drawn test, a row of ``*`` standing for every row of the column.
+KEPT = ROOT / ".claude" / "scratch" / "W52" / "notes_kept.json"
 #: The note templates: ``TableNote`` names its table first, the Cargo ones are the table.
 TEMPLATES = ("TableNote", "CompanionNote", "EnemyNote", "GemShopNote", "NPCNote", "QuestNote", "SpelunkingNote",
              "TalentNote", "TomeNote", "TasksNote", "CavernsNote", "SkillMasteryNote", "SailingNote",
@@ -152,6 +160,8 @@ def main() -> int:
     parser.add_argument("--version", default="1.22")
     parser.add_argument("--sections-root", type=pathlib.Path, default=ROOT / "generated" / "sections")
     parser.add_argument("--out", type=pathlib.Path)
+    parser.add_argument("--render", action="store_true",
+                        help="also compare every note with the cell the game draws (about 15 minutes)")
     args = parser.parse_args()
 
     wiki = Wiki(DEFAULT_API)
@@ -160,7 +170,8 @@ def main() -> int:
     duplicates = {(one["page"], one["list"], one["row"]) for one in
                   json.loads(BONUS_ROWS.read_text(encoding="utf-8"))["duplicates"]} if BONUS_ROWS.exists() else set()
     left = json.loads(LEFT.read_text(encoding="utf-8")) if LEFT.exists() else []
-    allowed = {(one["page"], one["template"], one["row"], one["field"]) for one in left}
+    kept = json.loads(KEPT.read_text(encoding="utf-8")) if KEPT.exists() else []
+    allowed = {(one["page"], one["template"], one["row"], one["field"]) for one in left + kept}
 
     flagged: list[dict[str, Any]] = []
     for one in notes(texts):
@@ -172,6 +183,9 @@ def main() -> int:
         elif not MARKUP.search(said) and len(said) >= 8 and " " in said and re.sub(r"\s+", " ", said.replace("_", " ")).lower() in strings:
             flagged.append(one | {"test": "game string", "why": "the value is the game's own string"})
 
+    if args.render:
+        flagged += drawn_flags(wiki, texts)
+
     cache: dict[str, str | None] = {}
 
     def read(title: str) -> str | None:
@@ -181,7 +195,8 @@ def main() -> int:
 
     rules, skipped = rule_problems(args.version, args.sections_root, read)
 
-    failures = [one for one in flagged if (one["page"], one["template"], one["row"], one["field"]) not in allowed]
+    failures = [one for one in flagged if (one["page"], one["template"], one["row"], one["field"]) not in allowed
+                and (one["page"], one["template"], "*", one["field"]) not in allowed]
     seen = {(one["page"], one["template"], one["row"], one["field"]) for one in flagged}
     stale = [one for one in left if (one["page"], one["template"], one["row"], one["field"]) not in seen]
     report = {"pages": len(texts), "notes": sum(1 for _ in notes(texts)), "flagged": len(flagged),

@@ -7,13 +7,6 @@
   "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
  },
  {
-  "page": "Data:Area Notes",
-  "template": "areas",
-  "row": "KattleKruk's Volcano",
-  "field": "name",
-  "reason": "the name the wiki shows for the row; the row's key is another name, so the note is the wiki's choice"
- },
- {
   "page": "Data:Breeding Notes",
   "template": "mobs",
   "row": "Sandy Pot",

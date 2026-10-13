@@ -1,0 +1,12 @@
+[
+ {"page": "Data:Area Notes", "template": "areas", "row": "*", "field": "id", "reason": "the wiki's map labels (B2, KM1, D16); the game names no label"},
+ {"page": "Data:Dungeon Notes", "template": "rooms", "row": "*", "field": "pass", "reason": "what the room's score counts and how to reach it; the game draws only the number"},
+ {"page": "Data:Dungeon Notes", "template": "rooms", "row": "*", "field": "wazam", "reason": "what the room's score counts and how to reach it; the game draws only the number"},
+ {"page": "Data:Worship Notes", "template": "ranks", "row": "*", "field": "name", "reason": "the wiki's rank names; the game draws Rank N, a placeholder"},
+ {"page": "Data:Caverns Notes", "template": "Bell", "row": "2", "field": "display", "reason": "the bell's improvement chances, not yet read from the game"},
+ {"page": "Data:Caverns Notes", "template": "Bell", "row": "3", "field": "display", "reason": "a remark on what renewing keeps, beside the game's text"},
+ {"page": "Data:Guilds Notes", "template": "tasks", "row": "*", "field": "notes", "reason": "what a guild task counts; each rule sits in its own event handler, not yet read"},
+ {"page": "Data:Killroy Notes", "template": "Shop", "row": "tier 3", "field": "header", "reason": "where the Billroy errand's step is; the game's text says only the step"},
+ {"page": "Data:Killroy Notes", "template": "Rooms", "row": "*", "field": "name", "reason": "the room names the bot shows are its own hand-written labels, not the game's"},
+ {"page": "Data:Card Pack Notes", "template": "sets", "row": "Yum Yum Desert", "field": "set", "reason": "the star marks the page's footnote"}
+]

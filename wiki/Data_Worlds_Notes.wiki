@@ -123,7 +123,7 @@ A line that matches no row, or a call missing its closing <code><nowiki>}}</nowi
 {{TableNote|features|Outer World Town/Tome|img=[[File:Tome.gif]]|name=[[The Tome]]|info=[[The Tome]] Interface}}
 {{TableNote|features|Outer World Town/Chest|img=[[File:Storage Chest.gif|link=Storage]]|name=[[Storage Chest]]|info=Account-wide Item Storage}}
 {{TableNote|features|Outer World Town/Nebula Neddy|info=NPC / [[Tasks/Hyperion Nebula|Hyperion Nebula Taskboard]]}}
-{{TableNote|features|Outer World Town/Toucan|img=[[File:Architect Toucan.gif]]|name=[[Architect Toucan]]|info=NPC}}
+{{TableNote|features|Outer World Town/Toucan|img=[[File:Architect Toucan.gif]]|name=[[Architect Toucan]]}}
 {{TableNote|features|Spaceway Raceway/Purp Mushroom|name=[[Purp_Mushroom|Purp Mushroom]]}}
 {{TableNote|features|Spaceway Raceway/Mutated Mush|info=[[Secrets|Secret]] [[Bosses|MiniBoss]]}}
 {{TableNote|features|TV Outpost/Colosseum|img=[[File:Astro Colosseum Sprite.png]]|name=[[Colosseum/Astro|Astro Colosseum]]|info=Requires 6x {{ItemDisplay|Colosseum Ticket}} to enter.|anchor=Astro Colosseum}}
@@ -142,7 +142,7 @@ A line that matches no row, or a call missing its closing <code><nowiki>}}</nowi
 {{TableNote|features|Magma Rivertown/Computer|img=[[File:Gaming Skill Icon.png]]|name=[[Gaming|Gaming Console]]|info=[[Gaming]] Interface}}
 {{TableNote|features|Magma Rivertown/Altare|img=[[File:Divinity Skill Icon.png]]|name=[[Divinity|Divinity Altar]]|info=[[Divinity]] Interface}}
 {{TableNote|features|Magma Rivertown/Chest|img=[[File:Storage Chest.gif|link=Storage]]|name=[[Storage Chest]]|info=Account-wide Item Storage}}
-{{TableNote|features|Magma Rivertown/Toucan2|img=[[File:Portale Peacock.gif]]|name=[[Portale Peacock]]|info=NPC}}
+{{TableNote|features|Magma Rivertown/Toucan2|img=[[File:Portale Peacock.gif]]|name=[[Portale Peacock]]}}
 {{TableNote|features|Magma Rivertown/Lava Larry|info=NPC / [[Tasks/Smolderin' Plateau|Smolderin' Plateau Taskboard]]}}
 {{TableNote|features|Niagrilled Falls/Colosseum|img=[[File:Molten Colosseum Sprite.png]]|name=[[Colosseum/Molten |Molten Colosseum]]|info=Requires 10x {{ItemDisplay|Colosseum Ticket}} to enter.|anchor=Molten Colosseum}}
 {{TableNote|features|The Killer Roundabout/Domeo Magmus|info=[[Secrets|Secret]] [[Bosses|Miniboss]]}}
@@ -187,7 +187,7 @@ A line that matches no row, or a call missing its closing <code><nowiki>}}</nowi
 {{TableNote|features|The Clamworks/Musselini|img=[[File:Mr._Musselini.png]]|name=[[The Clamworks]]|info=NPC / [[The Clamworks]]}}
 {{TableNote|features|Plastic Basin/Litterfish|img=[[File:World 7 Embargo.gif]]}}
 {{TableNote|features|Plastic Basin/Litterbug|img=[[File:Litterbug Nest.png]]|name=[[Catching|Litterbug Nest (Catching)]]}}
-{{TableNote|features|Plastic Basin/Skull|img=[[File:Billroy.gif]]|name=[[Billroy]]|info=NPC}}
+{{TableNote|features|Plastic Basin/Skull|img=[[File:Billroy.gif]]|name=[[Billroy]]}}
 {{TableNote|features|Puffpuff Overpass/Pufferblob|img=[[File:World 7 Embargo.gif]]}}
 {{TableNote|features|Puffpuff Overpass/Pufferblob Brawl|info=[[Worship]] Totem (Tower Defence)
 Source for {{ItemDisplay|Deepsea Soul}}}}
