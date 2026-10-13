@@ -334,6 +334,9 @@ class Gaming(Subject):
     # The three Fertilizer upgrades: typed a level, the effect at it, the cost of
     # the next level, what reaching it spent, from the bot's formulas.
     fertilizer = Table("fertilizer_rows", key="name", files={"picture_file": "Gaming Fertilizer {number}.png"})
+    # The Mutation upgrade: typed a level, a sprout's chance to evolve each growth
+    # cycle as the screen shows it (to 0.01%), and the bits each level costs.
+    mutate = Table("mutate_rows", key="name")
     bogLog = Table("bog_rows", key="guess", notes=False)
     # Each import: its texts, its bonus per level with a level box, its unlock
     # price and what each level costs in Bits.
@@ -426,6 +429,18 @@ class Gaming(Subject):
                         "effect_unit": None if bits else f" {one['effectUnit']}", "cost_formula": one["costFormula"],
                         "first_cost": one["firstCost"], "server_note": note})
         return out
+
+    def mutate_rows(self) -> list[dict[str, Any]]:
+        """``SproutGrowthCHANCEperMUT`` at the Mutate level, floored to 0.01% as the screen draws
+        it, and ``MutateUpgCosts`` for the next level (`GamingShopUpgradeRepo`)."""
+        found = next((one for one in self.source.repo(GamingShopUpgradeRepo).as_list if one.shop == "mutate"), None)
+        if found is None:
+            return []
+        chance = check(f"floor(10000 * ({found.bonus_formula})) / 100")
+        cost = check(found.cost_formula)
+        return [{"name": said(found.name), "effect_formula": chance, "effect_format": "full", "effect_unit": "%",
+                 "cost_formula": cost, "first_cost": cost_formula.at(cost, 0),
+                 "first_effect": cost_formula.at(chance, 0)}]
 
     def bog_rows(self) -> list[dict[str, Any]]:
         log = next((one for one in self.source.repo(GamingShopUpgradeRepo).as_list if one.shop == "log"), None)
