@@ -54,6 +54,11 @@ class Quest(Model):
     #: What the quest asks for. An `ItemsAndSpaceRequired` quest lists items; a
     #: `Custom` one lists conditions. No quest has both.
     item_requirements: list[Component] = []
+    #: The level the NPC asks for before it offers the quest: the `LevelReq`
+    #: line whose ``NextIndex`` is this quest's line, and the track it is in
+    #: (`ExpType`'s number). ``None`` where no such line leads to it.
+    level_requirement: Count | None = None
+    level_type: Count | None = None
     custom_requirements: list[NpcCustomRequirement] = []
 
     rewards: list[Component] = []

@@ -206,6 +206,20 @@ class NpcRepo(Repository[Npc]):
             )
             if kind in QUEST_KINDS:
                 quests.append(self._quest(index, args, titled, name, marks))
+        # A level gate is the line the NPC says until the level is reached; it
+        # leads (NextIndex), through any lines that ask nothing, to the quest it gates.
+        gates = {}
+        for one in dialogue:
+            if one.kind != "LevelReq" or one.level_requirement is None:
+                continue
+            at, seen = int(one.next_index), set()
+            while 0 <= at < len(dialogue) and dialogue[at].kind == "None" and at not in seen:
+                seen.add(at)
+                at = int(dialogue[at].next_index)
+            gates[at] = one
+        quests = [quest.model_copy(update={"level_requirement": gates[quest.index].level_requirement,
+                                           "level_type": gates[quest.index].level_type})
+                  if quest.index in gates else quest for quest in quests]
         return Npc(
             internal_name=internal_name,
             name=name,

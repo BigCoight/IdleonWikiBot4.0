@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.facts.misc.star_sign_drops import STAR_SIGN_DROPS
 from idleonwikibot.facts.misc.star_sign_keys import STAR_SIGN_KEYS
+from idleonwikibot.facts.misc.starting_star_signs import STARTING_STAR_SIGNS
 from idleonwikibot.models.misc.star_sign import StarSign
 from idleonwikibot.repos.base import Repository
 
@@ -31,6 +33,11 @@ class StarSignRepo(Repository[StarSign]):
         rows = self._rows()
         found = self.fact(STAR_SIGN_KEYS)
         keys = found.signs if found is not None else {}
+        starting = self.fact(STARTING_STAR_SIGNS)
+        starts = set(starting.signs) if starting is not None else set()
+        drops = self.fact(STAR_SIGN_DROPS)
+        candy = {str(one["key"]): one for one in drops.candy} if drops is not None else {}
+        items = {str(one["key"]): one for one in drops.items} if drops is not None else {}
         for index, row in enumerate(self.section("StarSigns")):
             ui = placement.get(str(index))
             if ui is None:
@@ -47,6 +54,8 @@ class StarSignRepo(Repository[StarSign]):
                     # other two slots with it.
                     bonuses=[str(v) for v in row[1:] if str(v) != "_"],
                     keys=list(keys.get(str(index), [])),
+                    starts_unlocked=str(row[0]) in starts,
+                    **_drops(keys.get(str(index), []), candy, items),
                     x=ui[UI_X] if ui else 0,
                     y=ui[UI_Y] if ui else 0,
                     interface_row=rows.get(str(index)),
@@ -74,3 +83,19 @@ class StarSignRepo(Repository[StarSign]):
                 continue
             found[key] = row
         return found
+
+
+def _drops(keys: list[str], candy: dict[str, Any], items: dict[str, Any]) -> dict[str, Any]:
+    """The candy roll and the item drop the sign's keys feed, each chance its share of the roll."""
+    out: dict[str, Any] = {}
+    for key in keys:
+        if key in candy:
+            odds, before = [], 0.0
+            for one in candy[key]["odds"]:
+                below = 100.0 if one["below"] is None else float(one["below"])
+                odds.append((str(one["item"]), round(below - before, 6)))
+                before = below
+            out.update(candy_hours=float(candy[key]["hours"]), candy=odds)
+        if key in items:
+            out.update(drop_item=str(items[key]["item"]), drop_one_in=int(items[key]["one_in"]))
+    return out

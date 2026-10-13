@@ -1,7 +1,11 @@
 """``Module:Equinox/data.json``: the Equinox's dream upgrades and challenges.
 
 - **Upgrades** (`EquinoxUpgradeRepo`): each dream upgrade, in the game's order, with
-  its text, its highest level before dream clouds raise it, and what a level adds.
+  its text, what a level adds, and its most levels: its own (``max_level``),
+  then the most after each dream cloud that raises it (``max_clouds``), the
+  Gaming super bit that adds levels (``max_super_bit``, ``max_super_bit_levels``)
+  and the summoning win bonus whose value adds to it (``max_win_bonus``, the
+  game's text, its ``{`` the player's value).
   The Equinox font draws ``{`` as a plus sign; ``}`` is the level times what a
   level adds, where it adds anything.
 - **Dreams** and **Nightmares** (`EquinoxChallengeRepo`): every dream cloud
@@ -20,9 +24,16 @@ from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.repos.equinox.equinox_bar_facts import EquinoxBarFacts
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
 from idleonwikibot.repos.equinox.equinox_upgrade_repo import EquinoxUpgradeRepo
+from idleonwikibot.repos.world5.gaming_superbit_repo import GamingSuperbitRepo
+from idleonwikibot.repos.world6.summoning_win_bonus_repo import SummoningWinBonusRepo
 
 #: The first challenge the game draws as a nightmare, counted from 1.
 NIGHTMARES = 37
+
+
+def said(text: object) -> str:
+    """The game's text with its underscores made spaces."""
+    return str(text).replace("_", " ")
 
 
 class Equinox(Subject):
@@ -31,7 +42,8 @@ class Equinox(Subject):
     upgrades = Table(
         EquinoxUpgradeRepo,
         key="name",
-        fields=("upgrade", "added_per_level"),
+        fields=("upgrade", "added_per_level", "max_level", "max_clouds", "max_super_bit", "max_super_bit_levels",
+                "max_win_bonus"),
         files={"upgrade_file": "Dream Upgrade {position}.png"},
     )
     dreams = Table("dream_challenges", key="number")
@@ -41,6 +53,34 @@ class Equinox(Subject):
     def added_per_level(self, one: Any) -> float | None:
         """What a level adds, None where it adds nothing (its mark then stays unfilled)."""
         return one.bonus_per_level or None
+
+    def max_clouds(self, one: Any) -> list[dict[str, int]] | None:
+        """Each dream cloud that raises the most levels, with the most once it is completed (and every
+        cloud before it in this list); None where no cloud does."""
+        steps, most = [], int(one.max_level)
+        for cloud, levels in one.max_clouds:
+            most += levels
+            steps.append({"cloud": cloud, "max": most})
+        return steps or None
+
+    def max_super_bit(self, one: Any) -> str | None:
+        """The name of the Gaming super bit whose owning raises the most levels."""
+        if not one.max_super_bit:
+            return None
+        bits = self.source.repo(GamingSuperbitRepo).as_list
+        index = one.max_super_bit[0]
+        return said(bits[index].name) if index < len(bits) else None
+
+    def max_super_bit_levels(self, one: Any) -> int | None:
+        return one.max_super_bit[1] if one.max_super_bit else None
+
+    def max_win_bonus(self, one: Any) -> str | None:
+        """The summoning win bonus whose value adds to the most, as the game words it."""
+        if one.max_win_bonus is None:
+            return None
+        found = [bonus for bonus in self.source.repo(SummoningWinBonusRepo).as_list
+                 if int(bonus.index) == one.max_win_bonus]
+        return said(found[0].description) if found else None
 
     def challenges(self) -> list[dict[str, Any]]:
         """Every challenge with its place in the game's list, from 1."""

@@ -225,3 +225,24 @@ class TestTome:
             NinjaInfo=[[]] * 32 + [[]],
         )
         assert TomeLineRepo.load(version).require("Button Presses").name == "Button Presses"
+
+    def test_a_line_explains_itself_unless_its_text_is_filler(self, build: BuildVersion) -> None:
+        version = build(
+            Tome=[
+                ["Score", "10", "0", "1000", "filler", "Your_Tome_Score_of_#_PTS"],
+                ["Told", "10", "0", "1000", "filler", "Counts_every_one."],
+                ["Silent", "10", "0", "1000", "filler", "filler"],
+            ],
+            NinjaInfo=[[]] * 32 + [[]],
+        )
+        tome = TomeLineRepo.load(version)
+        assert str(tome.require("Told").explanation) == "Counts every one."
+        assert str(tome.require("Silent").explanation) == ""
+
+    def test_the_first_line_s_text_is_the_score_banner_not_an_explanation(self, build: BuildVersion) -> None:
+        # The screen fills its # and $ from the player's own score.
+        version = build(
+            Tome=[["Score", "10", "0", "1000", "filler", "Your_Tome_Score_of_#_PTS"]],
+            NinjaInfo=[[]] * 32 + [[]],
+        )
+        assert str(TomeLineRepo.load(version).require("Score").explanation) == ""

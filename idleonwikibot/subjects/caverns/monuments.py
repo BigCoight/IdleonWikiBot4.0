@@ -28,6 +28,8 @@ from idleonwikibot.repos.world5.hole.bravery_overflow_name_facts import (
 from idleonwikibot.repos.world5.hole.den_amplifier_repo import DenAmplifierRepo
 from idleonwikibot.repos.world5.hole.justice_case_repo import JusticeCaseRepo
 from idleonwikibot.repos.world5.hole.justice_ending_facts import JusticeEndingFacts
+from idleonwikibot.repos.world5.hole.justice_rule_facts import ONLY as RULES
+from idleonwikibot.repos.world5.hole.justice_rule_facts import JusticeRuleFacts
 from idleonwikibot.repos.world5.hole.monument_reward_repo import MonumentRewardRepo
 from idleonwikibot.repos.world5.hole.monument_reward_wave_facts import (
     MonumentRewardWaveFacts,
@@ -195,6 +197,7 @@ def justice_case_rows(source: Source) -> list[dict[str, Any]]:
     (`approveCheck`: ``coincheck``, ``popcheck``, ``chestcheck``,
     ``dismisscheck`` or ``no``).
     """
+    rules = source.repo(JusticeRuleFacts).by_key.get(RULES)
     rows: list[dict[str, Any]] = []
     for _key, one in sorted(source.repo(JusticeCaseRepo).items(), key=lambda item: item[1].index):
         rows.append(
@@ -206,9 +209,59 @@ def justice_case_rows(source: Source) -> list[dict[str, Any]]:
                 "approve": effects(one.approve_effects, one.scaled_currencies),
                 "reject": effects(one.reject_effects, one.scaled_currencies),
                 "approveCheck": one.approve_check,
+                **(_chosen(one.index, rules.picks, rules.redraws) if rules is not None else {}),
+                **(_changed(one.index, rules.changes) if rules is not None else {}),
             }
         )
     return rows
+
+
+def _chosen(case: int, picks: list[dict[str, Any]], redraws: list[dict[str, Any]]) -> dict[str, Any]:
+    """How the picker brings a case (`JusticeRuleFacts`): ``appears``, the tests of each pick that can
+    give it; ``redrawn``, the tests under which a draw of it is drawn again (empty: always).
+    A case no pick names is drawn at random among the rest."""
+    appears = [{"when": one["when"]} for one in picks
+               if case in one.get("cases", []) or one.get("from", case + 1) <= case <= one.get("to", case - 1)]
+    redrawn = []
+    for one in redraws:
+        plain = [atom for atom in one["when"] if "case" in atom and "plus" not in atom]
+        if plain and all(_holds(case, atom["case"], atom["value"]) for atom in plain):
+            redrawn.append([atom for atom in one["when"] if atom not in plain])
+    out: dict[str, Any] = {}
+    if appears:
+        out["appears"] = appears
+    if redrawn:
+        out["redrawn"] = redrawn
+    return out
+
+
+def _changed(case: int, changes: list[dict[str, Any]]) -> dict[str, Any]:
+    """The changes a verdict on this case makes beyond its own effects: ``changes``, each a currency
+    (``stat``, a letter) or a mark, its new ``value`` and its other tests."""
+    out = []
+    for one in changes:
+        about = [atom for atom in one["when"] if "case" in atom and "plus" not in atom]
+        if about and all(_holds(case, atom["case"], atom["value"]) for atom in about):
+            out.append({key: value for key, value in one.items() if key != "when"}
+                       | {"when": [atom for atom in one["when"] if atom not in about]})
+    return {"changes": out} if out else {}
+
+
+def _holds(case: int, op: str, value: float) -> bool:
+    return {"==": case == value, "!=": case != value, "<": case < value, "<=": case <= value,
+            ">": case > value, ">=": case >= value}[op]
+
+
+def justice_change_rows(source: Source) -> list[dict[str, Any]]:
+    """The Justice monument's changes tied to no one case (`JusticeRuleFacts`): those a speaker's
+    arrival, a mark held or each case makes. Each: a currency (``stat``, a letter) or a mark, its new
+    ``value`` (the game's expression, currencies by letter and marks by name), and its tests."""
+    rules = source.repo(JusticeRuleFacts).by_key.get(RULES)
+    if rules is None:
+        return []
+    loose = [one for one in rules.changes
+             if not any("case" in atom and "plus" not in atom for atom in one["when"])]
+    return [{"at": at, **one} for at, one in enumerate(loose, start=1)]
 
 
 def amplifier_rows(source: Source) -> list[dict[str, Any]]:

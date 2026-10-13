@@ -22,6 +22,33 @@ local p = T.subject('StarSigns', {})
 -- Each chart's signs, as the game's positions: the charts hold 34, 30 and 30.
 local CHARTS = { Chronus = { 0, 33 }, Hydron = { 34, 63 }, Seraph = { 64, 93 } }
 
+-- A chance in percent as the page writes it: up to two decimals, no trailing zeros.
+local function percent(chance)
+    return (string.format('%.2f', chance):gsub('%.?0+$', '')) .. '%'
+end
+
+-- The fifth column: what the sign gives beyond its bonus, then the sign's note.
+-- A Time Candy roll (a claim of at least candyHours hours rolls the sign's
+-- chance, then one candy by these odds) and an item a kill drops while the
+-- sign is equipped (one kill in dropOneIn).
+local function gives(one, noted)
+    local lines = {}
+    if one.startsUnlocked then lines[#lines + 1] = 'Unlocked from the start' end
+    if one.candy then
+        local odds = {}
+        for _, candy in ipairs(one.candy) do
+            odds[#odds + 1] = percent(candy.chance) .. ' {{ItemDisplay|' .. candy.item .. '}}'
+        end
+        lines[#lines + 1] = 'A claim of ' .. one.candyHours .. '+ hours rolls for:<br>' .. table.concat(odds, '<br>')
+    end
+    if one.drop then
+        lines[#lines + 1] = 'Each kill: 1 in ' .. mw.getContentLanguage():formatNum(one.dropOneIn)
+            .. ' to drop {{ItemDisplay|' .. one.drop .. '}}'
+    end
+    if noted and noted ~= '' then lines[#lines + 1] = noted end
+    return table.concat(lines, '<br>')
+end
+
 function p.signs(frame)
     local range = CHARTS[frame.args.chart or '']
     if not range then
@@ -37,8 +64,11 @@ function p.signs(frame)
                 local noted = note[tostring(position)]
                 return (noted and noted ~= '') and noted or value
             end
+            -- The star sign screen writes in font 75, whose & is drawn as > (If Lv&60).
+            local bonus = T.text((tostring(one.bonus):gsub('&', '>')))
             out[#out + 1] = '{{Starsigns/row|' .. given(1, '') .. '|' .. given(2, one.name) .. '|' ..
-                given(3, T.text(one.bonus)) .. '|' .. given(4, string.format('%.0f', one.cost)) .. '|' .. given(5, '') .. '}}'
+                given(3, bonus) .. '|' .. given(4, string.format('%.0f', one.cost)) .. '|' ..
+                gives(one, note['5']) .. '}}'
         end
     end
     -- The three charts read one notes table: a note on another chart's sign is

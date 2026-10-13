@@ -33,9 +33,11 @@ from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world7.coral_rules import CORAL_RULES
 from idleonwikibot.models.types import GameText
 from idleonwikibot.models.world7.coral_rules import CoralRules
+from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
+from idleonwikibot.repos.world7.coral_kid_swap_facts import CoralKidSwapFacts
 from idleonwikibot.repos.world7.coral_kid_upgrade_repo import CoralKidUpgradeRepo
 from idleonwikibot.repos.world7.coral_reef_fill_facts import CoralReefFillFacts
 from idleonwikibot.repos.world7.coral_reef_fish_repo import CoralReefFishRepo
@@ -128,9 +130,25 @@ def _fish(source: Source) -> list[dict[str, Any]]:
 def _kid(source: Source) -> list[dict[str, Any]]:
     rules = source.repo(published(CORAL_RULES)).row()
     return [
-        _with_cost({"index": one.index, "text": said(one.description), **kid_rules(rules, one.index)})
+        _with_cost({"index": one.index, "text": said(one.description), **kid_rules(rules, one.index),
+                    **_swapped(source, one.index, str(one.description))})
         for _key, one in source.repo(CoralKidUpgradeRepo).items()
     ]
+
+
+def _swapped(source: Source, index: int, text: str) -> dict[str, Any]:
+    """The text the screen shows an owner of a companion instead (`CoralKidSwapFacts`), and the companion."""
+    swap = source.repo(CoralKidSwapFacts).by_key.get(str(index))
+    companions = source.repo(CompanionRepo).as_list
+    if swap is None or not 0 <= swap.companion < len(companions):
+        return {}
+    # The screen swaps the game's text with its underscores; the description reads with spaces.
+    phrase, replacement = swap.phrase.replace("_", " "), swap.replacement.replace("_", " ")
+    if phrase not in text:
+        return {}
+    owner = companions[swap.companion]
+    return {"withCompanion": said(owner.display_name or owner.id),
+            "textWithCompanion": said(text.replace(phrase, replacement))}
 
 
 def _dancing(source: Source) -> list[dict[str, Any]]:
@@ -200,6 +218,8 @@ class CoralReef(Subject):
                 "unlock_after": (f" Divinity PTS ({_figure(100 * chance)}% chance)"
                                  if unlock == "cost" and chance is not None else None),
                 "cost": one.get("cost"), "cost_growth": one.get("costGrowth"), "cost_formula": one.get("costFormula"),
+                "withCompanion": one.get("withCompanion"),
+                "textWithCompanion": _without_saved(one["textWithCompanion"]) if one.get("textWithCompanion") else None,
             })
         return out
 

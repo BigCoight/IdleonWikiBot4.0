@@ -61,8 +61,9 @@ layout.territories = {
     caption = 'Territory Fights',
     collapsed = true,
     columns = {
-        { kind = 'note', head = 'Territory Name', id = 'territory' },
+        -- The game's name for the territory first: it is the card's title.
         { kind = 'plain', head = 'Group Name', id = 'group', field = 'group' },
+        { kind = 'note', head = 'Territory Name', id = 'territory' },
         { kind = 'amount', head = 'Total Health', id = 'health', field = 'health' },
         {
             kind = 'list', head = 'Enemies', id = 'enemies', field = 'enemies', sep = ', ',

@@ -22,9 +22,21 @@ chosen from belongs to a route that names its rows -- the Flurbo Shop reads
 ``RANDOlist[44]`` by the row bought, and its rows say which talent each is --
 and the row's own name must agree with the list, or nothing is recorded.
 
-**What is deliberately not here.** The Talent Book Library raises VIP talents
-to a cap the player's own upgrades set, which is a formula over a save rather
-than a book; and a merit shop row that raises a miniboss's chance to drop star
+**Three routes set a talent's most levels without a book** (the
+``talent_max_routes`` fact), and are read here beside the books, each as the
+level it gives: a merit shop row (each purchase raises the talent by its
+amount, so its most is the amount times the row's most purchases), a dream
+cloud, and an Upgrade Vault upgrade whose bonus is the level (its most: the
+upgrade's amount per level times its most levels).
+
+**The Talent Book Library's VIP shelf** lends each of its talents' books
+once the player's VIP membership reaches the shelf's threshold for it
+(`TalentLibraryVipRepo`), at the Library's highest book level: the
+``library_book_max`` fact's base and terms, each at its own highest (an
+artifact at its best form, a Salt Lick upgrade and a merit at their most
+levels), with the summoning win bonus, which grows with wins, as ``more``.
+
+**What is deliberately not here.** A merit shop row that raises a miniboss's chance to drop star
 talents is a bonus to a drop, not a source of one -- the drops themselves are
 code grants on the kill handler.
 """
@@ -34,6 +46,9 @@ from __future__ import annotations
 from collections import defaultdict
 from typing import Any
 
+from idleonwikibot.facts.misc.library_book_max import LIBRARY_BOOK_MAX
+from idleonwikibot.facts.misc.talent_book_conditions import TALENT_BOOK_CONDITIONS
+from idleonwikibot.facts.misc.talent_max_routes import TALENT_MAX_ROUTES
 from idleonwikibot.models.enums.component_kind import ComponentKind
 from idleonwikibot.models.enums.drop_kind import DropKind
 from idleonwikibot.models.enums.source_kind import SourceKind
@@ -44,7 +59,7 @@ from idleonwikibot.models.talent.talent_book import (
     book_level,
     book_slot,
 )
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.base import Loader, Repository
 from idleonwikibot.repos.dungeons.dungeon_flurbo_shop_repo import DungeonFlurboShopRepo
 from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
 from idleonwikibot.repos.enemy.drop_table_source_repo import DropTableSourceRepo
@@ -58,15 +73,28 @@ from idleonwikibot.repos.item.item_source_repo import (
 )
 from idleonwikibot.repos.misc.map_repo import MapRepo
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.misc.talent_library_vip_repo import TalentLibraryVipRepo
+from idleonwikibot.repos.misc.task_shop_upgrade_repo import TaskShopUpgradeRepo
+from idleonwikibot.repos.misc.upgrades.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.overrides import code_grant_names
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
+from idleonwikibot.repos.world2.alchemy_liquid_shop_cost_repo import (
+    AlchemyLiquidShopCostRepo,
+)
+from idleonwikibot.repos.world2.alchemy_rules_facts import AlchemyShopRewardFacts
+from idleonwikibot.repos.world2.island_expedition_facts import IslandExpeditionFacts
+from idleonwikibot.repos.world3.salt_lick_repo import SaltLickRepo
+from idleonwikibot.repos.world5.sailing_artifact_repo import SailingArtifactRepo
+from idleonwikibot.repos.world6.summoning_win_bonus_repo import SummoningWinBonusRepo
 
 #: The item every talent book is.
 BOOK = "TalentBook1"
 
 #: The section the game's code grants are written to.
 GRANTS = "_grants"
+#: The Liquid Shop's purchase handler, which a grant names as its route.
+LIQUID_SHOP = "_customEvent_AlchShopPurchase"
 
 #: The `RANDOlist` entry the Flurbo Shop reads its books' talents from, by its
 #: name in `overrides/tables/randolist.toml`.
@@ -81,6 +109,7 @@ class TalentBookRepo(Repository[TalentBooks]):
 
     sections = ("TalentOrder",)
     category = "Talents"
+    facts_optional = True
 
     talents: TalentRepo
     enemies: MonsterDropRepo
@@ -92,6 +121,14 @@ class TalentBookRepo(Repository[TalentBooks]):
     #: None for a build older than these tables; see `Repository.optional_dependencies`.
     quests: NpcRepo | None
     flurbo: DungeonFlurboShopRepo | None
+    merits: TaskShopUpgradeRepo | None
+    vault: VaultUpgradeRepo | None
+    artifacts: SailingArtifactRepo | None
+    salts: SaltLickRepo | None
+    wins: SummoningWinBonusRepo | None
+    islands: IslandExpeditionFacts | None
+    liquid_rewards: AlchemyShopRewardFacts | None
+    liquid_costs: AlchemyLiquidShopCostRepo | None
 
     def build(self) -> None:
         names = {int(one.id): str(one.name) for one in self.talents.as_list}
@@ -102,6 +139,8 @@ class TalentBookRepo(Repository[TalentBooks]):
         self._quests(found)
         self._flurbo(found, names)
         self._code(found)
+        self._raised(found)
+        self._library(found)
         unknown = sorted(talent for talent in found if talent not in names)
         if unknown:
             self.version.problem(
@@ -306,8 +345,122 @@ class TalentBookRepo(Repository[TalentBooks]):
                     low=low,
                     high=high,
                     origin="_grants",
+                    **self._conditions(talent, book_slot(code)),
+                    **(self._liquid_price() if reference.endswith(LIQUID_SHOP) else {}),
                 )
             )
+
+    def _liquid_price(self) -> dict[str, Any]:
+        """The Liquid Shop row that gives a book: its first purchase's price and the liquid it is paid in."""
+        if self.liquid_rewards is None or self.liquid_costs is None:
+            return {}
+        row = next((one for one in self.liquid_rewards.as_list if one.item == BOOK), None)
+        price = self.liquid_costs.get(f"{row.index}:0") if row is not None else None
+        if price is None or not price.costs or not price.liquids:
+            return {}
+        return {"cost": price.costs[0], "currency": price.liquids[0]}
+
+    def _conditions(self, talent: int, slot: int | None) -> dict[str, Any]:
+        """What the code checks before it hands this book over (``talent_book_conditions``)."""
+        fact = self.fact(TALENT_BOOK_CONDITIONS)
+        if fact is None:
+            return {}
+        for one in fact.chat:
+            if int(str(one["talent"])) == talent:
+                return {"phrase": str(one["phrase"])}
+        for one in fact.kills:
+            codes = [book_slot(str(code)) for code in one["codes"]]  # type: ignore[attr-defined]
+            if slot is not None and slot in codes:
+                names = [self._monster(str(each))[0] or str(each) for each in one["monsters"]]  # type: ignore[attr-defined]
+                return {"monsters": names, "merit_shop": int(str(one["shop"])), "merit_row": int(str(one["row"])),
+                        "chance": float(str(one["chance"])) / len(codes),
+                        "per_purchase": float(str(one["per_purchase"]))}
+        for one in fact.islands:
+            if slot is not None and book_slot(str(one["code"])) == slot:
+                chance = one.get("chance")
+                island = self.islands.get(str(one["island"])) if self.islands is not None else None
+                return {"island": str(island.name) if island is not None else ""} | (
+                    {"chance": float(str(chance))} if chance else {})
+        return {}
+
+    def _raised(self, found: dict[int, list[TalentBook]]) -> None:
+        """The routes that set a talent's most levels without a book: a merit, a dream cloud, a vault upgrade."""
+        routes = self.fact(TALENT_MAX_ROUTES)
+        for route in [] if routes is None else routes.routes:
+            talent, kind = int(route["talent"]), str(route["kind"])
+            if kind == "merit" and self.merits is not None:
+                row = self.merits.get(f"{route['shop']}:{route['row']}")
+                if row is None:
+                    self.version.problem(f"TalentBookRepo: merit shop {route['shop']} has no row {route['row']}")
+                    continue
+                per = int(route["per"])
+                found[talent].append(TalentBook(
+                    kind=SourceKind.Code, reference=f"merit {route['shop']}:{route['row']}",
+                    name=f"World {int(route['shop']) + 1} Merit Shop", named_by=SourceNamedBy.World,
+                    low=per, high=per * int(float(row.max_level)), origin=TALENT_MAX_ROUTES.name))
+            elif kind == "dream":
+                level = int(route["level"])
+                found[talent].append(TalentBook(
+                    kind=SourceKind.Code, reference=f"dream {route['cloud']}", name=f"Dream Cloud #{route['cloud']}",
+                    named_by=SourceNamedBy.Row, low=level, high=level, origin=TALENT_MAX_ROUTES.name))
+            elif kind == "vault" and self.vault is not None:
+                upgrades = self.vault.as_list
+                at = int(route["upgrade"])
+                if at >= len(upgrades):
+                    self.version.problem(f"TalentBookRepo: the Upgrade Vault has no upgrade {at}")
+                    continue
+                upgrade = upgrades[at]
+                most = int(float(upgrade.value) * float(upgrade.max_level))
+                found[talent].append(TalentBook(
+                    kind=SourceKind.Code, reference=f"vault {at}", name=f"Upgrade Vault: {upgrade.name}",
+                    named_by=SourceNamedBy.Row, low=int(float(upgrade.value)), high=most,
+                    origin=TALENT_MAX_ROUTES.name))
+
+    def _library(self, found: dict[int, list[TalentBook]]) -> None:
+        """The VIP shelf's books, at the Library's highest book level."""
+        rule = self.fact(LIBRARY_BOOK_MAX)
+        if rule is None:
+            return
+        # Built only where the rule is read: an older build's lists lack the shelf.
+        vip = Loader.for_version(self.version).get(TalentLibraryVipRepo)
+        most, more = rule.base, ""
+        for term in rule.terms:
+            highest = self._highest(term)
+            if highest is None:
+                more = more or self._grows(term)
+            else:
+                most += highest
+        for shelf in vip.as_list:
+            found[int(shelf.talent_id)].append(TalentBook(
+                kind=SourceKind.Code, reference=f"vip {shelf.index}",
+                name=f"Talent Book Library, VIP shelf at {float(shelf.membership_required):g}% VIP membership",
+                named_by=SourceNamedBy.Row, low=None, high=most, more=more, origin=LIBRARY_BOOK_MAX.name))
+
+    def _highest(self, term: dict[str, int | str]) -> int | None:
+        """A term of the Library's highest book level at its own highest; None for one with no top."""
+        kind, index = term["kind"], int(term.get("index", 0))
+        if kind in ("atom", "achievement"):
+            return int(term["levels"])
+        if kind == "salt_lick" and self.salts is not None and index < len(self.salts.as_list):
+            lick = self.salts.as_list[index]
+            return int(float(lick.base_bonus) * int(lick.max_level))
+        if kind == "merit" and self.merits is not None:
+            row = self.merits.get(f"{term['shop']}:{term['row']}")
+            return None if row is None else int(float(row.bonus_per_level) * float(row.max_level))
+        if kind == "artifact" and self.artifacts is not None and index < len(self.artifacts.as_list):
+            artifact = self.artifacts.as_list[index]
+            return int(float(artifact.base_bonus) * _best_form(artifact))
+        if kind != "win_bonus":
+            self.version.problem(f"TalentBookRepo: the Library's {kind} term has no highest read")
+        return None
+
+    def _grows(self, term: dict[str, int | str]) -> str:
+        """How the game words a term with no top: the summoning win bonus's own text."""
+        if term["kind"] == "win_bonus" and self.wins is not None:
+            for bonus in self.wins.as_list:
+                if int(bonus.index) == int(term["index"]):
+                    return str(bonus.description).replace("_", " ")
+        return str(term["kind"])
 
     def _handler_names(self) -> dict[str, tuple[str, SourceNamedBy]]:
         """Every code handler a person or a map names, as `ItemSourceRepo` reads them."""
@@ -369,6 +522,21 @@ def _numbered(handler: str) -> int | None:
             number = handler[len(prefix) :].split(".", 1)[0]
             return int(number) if number.isdigit() else None
     return None
+
+
+#: What each form's main-bonus line multiplies the artifact's bonus by.
+FORM_TIMES = {"doubled": 2, "tripled": 3, "quadrupled": 4, "quintupled": 5, "sixtupled": 6}
+
+
+def _best_form(artifact: Any) -> int:
+    """The most an artifact's forms multiply its main bonus by, as their lines say (1 for none)."""
+    best = 1
+    for form in ("ancient", "eldritch", "sovereign", "omnipotent", "transcendent"):
+        line = str(getattr(artifact, f"{form}_bonus", "") or "")
+        for word, times in FORM_TIMES.items():
+            if f"main bonus is {word}" in line.replace("_", " "):
+                best = max(best, times)
+    return best
 
 
 def _unique(books: list[TalentBook]) -> list[TalentBook]:

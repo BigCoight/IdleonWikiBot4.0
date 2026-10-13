@@ -30,6 +30,7 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
     - ``monuments``, ``braveryLines``, ``amplifiers``;
     - ``justiceCases``: every case the Justice monument can bring;
     - ``justiceEndings``: its judge's two end-of-run lines, with no chest and with some;
+    - ``justiceChanges``: the Justice changes no one case makes (a speaker's arrival, a mark, each case);
     - ``harp``, ``lamp``, ``jars``, ``gambit``, ``bellActions``, ``bellMethods``:
       the buff caverns.
     """
@@ -59,6 +60,7 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
         "amplifiers": monuments.amplifier_rows(source),
         "justiceCases": monuments.justice_case_rows(source),
         "justiceEndings": monuments.justice_endings(source),
+        "justiceChanges": monuments.justice_change_rows(source),
         "harp": buff_caverns.harp_rows(source),
         "lamp": buff_caverns.lamp_rows(source),
         "jars": buff_caverns.jar_rows(source),
@@ -82,6 +84,7 @@ class Caverns(Subject):
     monuments = Table("_monuments_rows", key="name", notes=False)
     amplifiers = Table("_amplifiers_rows", key="name", notes=False)
     justiceCases = Table("_justiceCases_rows", key="case", notes=False)  # noqa: N815 - the module's name for the table
+    justiceChanges = Table("_justiceChanges_rows", key="at", notes=False)  # noqa: N815 - the module's name for the table
     lamp = Table("_lamp_rows", key="name", notes=False)
     gambit = Table("_gambit_rows", key="bonus", notes=False)
     bellActions = Table("_bellActions_rows", key="name", notes=False)  # noqa: N815 - the module's name for the table
@@ -126,6 +129,9 @@ class Caverns(Subject):
 
     def _justiceCases_rows(self) -> list[dict[str, Any]]:
         return list(self._found()["justiceCases"])
+
+    def _justiceChanges_rows(self) -> list[dict[str, Any]]:  # noqa: N802 - the table's name
+        return list(self._found()["justiceChanges"])
 
     def _lamp_rows(self) -> list[dict[str, Any]]:
         return list(self._found()["lamp"])

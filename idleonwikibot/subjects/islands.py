@@ -22,7 +22,12 @@ SHIMMERS, MOST = 10, 40
 
 def island(one: Any) -> str:
     """An island's name as the wiki titles it: ``Trash Island``."""
-    return str(one.name).replace("_", " ").title() + " Island"
+    return island_title(str(one.name))
+
+
+def island_title(name: str) -> str:
+    """The game's island name (``TRASH``) as the wiki titles it: ``Trash Island``."""
+    return name.replace("_", " ").title() + " Island"
 
 
 def cost_heads(rows: Sequence[Any]) -> list[str]:

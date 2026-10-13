@@ -3,15 +3,23 @@
 from __future__ import annotations
 
 import functools
+from collections.abc import Callable
 from typing import Any
 
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.talent.talent_book import TalentBook, TalentBooks
+from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.talent.talent_book_repo import TalentBookRepo
+from idleonwikibot.repos.talent.talent_cap_booster_facts import TalentCapBoosterFacts
+from idleonwikibot.repos.talent.talent_enhancement_threshold_facts import (
+    TalentEnhancementThresholdFacts,
+)
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
+from idleonwikibot.subjects.islands import island_title
 from idleonwikibot.subjects.shared import name_key, scaling
 
 
@@ -37,7 +45,11 @@ def pictures() -> dict[str, str]:
     }
 
 
-def _book(one: TalentBook) -> dict[str, Any]:
+#: The internal name a liquid has, before its number.
+LIQUID = "Liquid"
+
+
+def _book(one: TalentBook, item_name: Callable[[str], str] = str) -> dict[str, Any]:
     """One book as the card's Source line reads it: what it is and what it gives.
 
     Fields with no value are left out, so a quest row carries no chance and a
@@ -51,15 +63,76 @@ def _book(one: TalentBook) -> dict[str, Any]:
         "high": one.high,
         "chance": one.chance,
         "cost": one.cost,
+        "more": one.more,
+        "monsters": one.monsters or None,
+        "meritWorld": None if one.merit_shop is None else one.merit_shop + 1,
+        "meritRow": None if one.merit_row is None else one.merit_row + 1,
+        "perPurchase": one.per_purchase,
+        "island": island_title(one.island) if one.island else None,
+        "phrase": one.phrase.replace("_", " "),
+        # A liquid by its number, as the Alchemy data writes one (`Liquid1` is 1); another item by its name.
+        "liquid": int(one.currency[len(LIQUID):]) if one.currency.startswith(LIQUID) else None,
+        "currency": item_name(one.currency) if one.currency and not one.currency.startswith(LIQUID) else None,
     }
     return {key: value for key, value in row.items() if value not in (None, "")}
 
 
-def _books(found: TalentBooks | None) -> dict[str, Any]:
+def _books(found: TalentBooks | None, item_name: Callable[[str], str] = str) -> dict[str, Any]:
     """A talent's books and the highest level they give, or nothing for no book."""
     if found is None:
         return {}
-    return {"maxLevel": found.max_level, "books": [_book(one) for one in found.books]}
+    out: dict[str, Any] = {"maxLevel": found.max_level, "books": [_book(one, item_name) for one in found.books]}
+    # What adds to the highest level without a top (the Library's win bonus), as the game words it.
+    more = next((one.more for one in found.books if one.more and one.high == found.max_level), "")
+    if more:
+        out["maxMore"] = more
+    return out
+
+
+def _item_names(source: Source) -> Callable[[str], str]:
+    """An item's name by its internal name (`ItemRepo`), the internal name where the item is unknown."""
+    items = source.repo(ItemRepo)
+
+    def name(internal: str) -> str:
+        found = items.get(internal)
+        return found.render().replace("_", " ") if found is not None else internal
+
+    return name
+
+
+#: The repository a talent's stat grants name (`StatBonusRepo`).
+TALENTS = "TalentRepo"
+
+
+def _enhanced_at(source: Source) -> dict[int, dict[str, Any]]:
+    """Each enhanced talent: the talent whose first bonus turns the enhancement on, and the bonus it needs
+    (`TalentEnhancementThresholdFacts`)."""
+    names = {one.id: str(one.name) for _key, one in source.repo(TalentRepo).items()}
+    return {one.talent: {"by": names.get(one.by, str(one.by)), "bonus": one.bonus}
+            for one in source.repo(TalentEnhancementThresholdFacts).as_list}
+
+
+def _feeds(source: Source) -> dict[int, list[dict[str, Any]]]:
+    """The stats each talent's bonuses add to, by the formulas that read them (`StatBonusRepo`): each
+    named stat once per bonus (1 or 2), in name order."""
+    found: dict[int, set[tuple[str, int]]] = {}
+    for stat in source.repo(StatBonusRepo).as_list:
+        if not stat.name:
+            continue
+        for grant in stat.grants:
+            if grant.repository == TALENTS and grant.key.isdigit():
+                found.setdefault(int(grant.key), set()).add((stat.name, (grant.slot or 0) + 1))
+    return {talent: [{"stat": name, "bonus": bonus} for name, bonus in sorted(pairs)]
+            for talent, pairs in found.items()}
+
+
+def _raised_by(source: Source) -> dict[int, list[str]]:
+    """Each talent whose highest level other talents raise: their names, each once (`TalentCapBoosterFacts`)."""
+    names = {one.id: str(one.name) for _key, one in source.repo(TalentRepo).items()}
+    out: dict[int, list[str]] = {}
+    for one in source.repo(TalentCapBoosterFacts).as_list:
+        out[one.talent] = list(dict.fromkeys(names[each] for each in one.boosters if each in names))
+    return out
 
 
 def talent_rows(source: Source) -> list[dict[str, Any]]:
@@ -78,6 +151,10 @@ def talent_rows(source: Source) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     shelf = source.repo(TalentBookRepo)
     files = pictures()
+    raised = _raised_by(source)
+    feeds = _feeds(source)
+    enhanced = _enhanced_at(source)
+    item_name = _item_names(source)
     for _key, one in source.repo(TalentRepo).items():
         first = scaling(one.detail.first)
         second = scaling(one.detail.second)
@@ -100,7 +177,10 @@ def talent_rows(source: Source) -> list[dict[str, Any]]:
                 "manaCost": active.mana_cost if active else None,
                 "enhancement": _talent_said(one.enhancement),
                 "picture": files.get(str(one.name), f"{one.name}.png"),
-                **_books(shelf.get(str(one.id))),
+                **_books(shelf.get(str(one.id)), item_name),
+                **({"capRaisedBy": raised[one.id]} if one.id in raised else {}),
+                **({"feeds": feeds[one.id]} if one.id in feeds else {}),
+                **({"enhancedAt": enhanced[one.id]} if one.id in enhanced else {}),
             }
         )
     rows.sort(key=lambda row: row["id"])

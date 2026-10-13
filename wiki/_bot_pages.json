@@ -1,29 +1,5 @@
 [
  {
-  "title": "Arcane Cultist/Enemies Drops",
-  "revid": 103972,
-  "summary": "Arcane Cultist: each monster's tachyon drop in Arcane Form, drawn from the game's data",
-  "how": "created by the bot"
- },
- {
-  "title": "Data:Event Pets Notes",
-  "revid": 103955,
-  "summary": "Notes for the Event Pets tables: the pet the Giftmas 2025 wish gives",
-  "how": "created by the bot"
- },
- {
-  "title": "Death Bringer/Enemies Drops",
-  "revid": 103971,
-  "summary": "Death Bringer: each monster's bone drop in Wraith Form, drawn from the game's data",
-  "how": "created by the bot"
- },
- {
-  "title": "Friend Bonuses",
-  "revid": 103974,
-  "summary": "Friend Bonuses: each bonus, its worth by account level and when it was offered, drawn from the game's data",
-  "how": "created by the bot"
- },
- {
   "title": "Help:Bot Data/Modules",
   "revid": 103330,
   "summary": "How to change how a table looks",
@@ -133,8 +109,8 @@
  },
  {
   "title": "Module:Caverns/sandbox",
-  "revid": 103914,
-  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
+  "revid": 103338,
+  "summary": "Draft: monument reward cards titled with their bonus, buff type as a tag",
   "how": "created by the bot"
  },
  {
@@ -210,6 +186,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:DungeonItems/sandbox",
+  "revid": 103998,
+  "summary": "Draft of the next change: the achievement and world that unlock each item drawn from the data",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Dungeons/doc",
   "revid": 103455,
   "summary": "What this module is, and where its help is",
@@ -222,15 +204,9 @@
   "how": "created by the bot"
  },
  {
-  "title": "Module:EventPets",
-  "revid": 103950,
-  "summary": "Event pet gambles by event, drawn from the game's data",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:EventPets/data.json",
-  "revid": 103954,
-  "summary": "Data: Event pet gambles by event, drawn from the game's data",
+  "title": "Module:Equinox/sandbox",
+  "revid": 104012,
+  "summary": "Draft of the next change: each upgrade's most levels drawn from the data",
   "how": "created by the bot"
  },
  {
@@ -249,18 +225,6 @@
   "title": "Module:Forging/doc",
   "revid": 103498,
   "summary": "What this module is, and where its help is",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:FriendBonuses",
-  "revid": 103949,
-  "summary": "Friend bonuses: their worth by account level and when each was offered, from the game's data",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:FriendBonuses/data.json",
-  "revid": 103953,
-  "summary": "Data: Friend bonuses: their worth by account level and when each was offered, from the game's data",
   "how": "created by the bot"
  },
  {
@@ -360,18 +324,6 @@
   "how": "created by the bot"
  },
  {
-  "title": "Module:MasterclassDrops",
-  "revid": 103947,
-  "summary": "Death Bringer and Arcane Cultist drops per monster, drawn from the game's data",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:MasterclassDrops/data.json",
-  "revid": 103951,
-  "summary": "Data: Death Bringer and Arcane Cultist drops per monster, drawn from the game's data",
-  "how": "created by the bot"
- },
- {
   "title": "Module:Mechanics/doc",
   "revid": 103428,
   "summary": "What this module is, and where its help is",
@@ -468,18 +420,6 @@
   "how": "created by the bot"
  },
  {
-  "title": "Module:SkeletonKey",
-  "revid": 103948,
-  "summary": "Skeleton Key prizes, drawn from the game's data",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:SkeletonKey/data.json",
-  "revid": 103952,
-  "summary": "Data: Skeleton Key prizes, drawn from the game's data",
-  "how": "created by the bot"
- },
- {
   "title": "Module:SkillMastery/doc",
   "revid": 103660,
   "summary": "What this module is, and where its help is",
@@ -534,18 +474,6 @@
   "how": "created by the bot"
  },
  {
-  "title": "Module:TalentBookLibrary",
-  "revid": 103969,
-  "summary": "Talent Book Library: each least and most level figure, drawn from the game's data",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:TalentBookLibrary/data.json",
-  "revid": 103970,
-  "summary": "Data: Talent Book Library's least and most level, from the game's data",
-  "how": "created by the bot"
- },
- {
   "title": "Module:TalentTab/doc",
   "revid": 103705,
   "summary": "What this module is, and where its help is",
@@ -576,6 +504,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Tome/sandbox",
+  "revid": 103925,
+  "summary": "Draft of the next change: the game's own explanations and hints drawn from the data",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Trapping/doc",
   "revid": 103485,
   "summary": "What this module is, and where its help is",
@@ -594,21 +528,9 @@
   "how": "created by the bot"
  },
  {
-  "title": "Module:Vendors",
-  "revid": 104032,
-  "summary": "Vendors: a section per shop with a picker, from the game's data",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:Vendors/data.json",
-  "revid": 104030,
-  "summary": "Generated from 1.22",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:Vendors/doc",
-  "revid": 104033,
-  "summary": "Vendors module's documentation",
+  "title": "Module:UpgradeVault/sandbox",
+  "revid": 103926,
+  "summary": "Draft of the next change: the game's own explanations and hints drawn from the data",
   "how": "created by the bot"
  },
  {
@@ -654,45 +576,15 @@
   "how": "created by the bot"
  },
  {
-  "title": "Template:Caverns/sandbox/styles.css",
-  "revid": 103915,
-  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
-  "how": "created by the bot"
- },
- {
   "title": "Template:Caverns/styles.css",
   "revid": 103624,
   "summary": "Styles for the Justice monument's cases: NPC picker, sections, gain and loss colours, a narrow screen's layout",
   "how": "created by the bot"
  },
  {
-  "title": "Template:GameTable/sandbox/styles.css",
-  "revid": 103913,
-  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
-  "how": "created by the bot"
- },
- {
   "title": "Template:ItemUsedInRow/sandbox",
   "revid": 103785,
   "summary": "Draft: draws only when the module asks; written on an item page, an entry after the game's",
-  "how": "created by the bot"
- },
- {
-  "title": "Template:Section Box",
-  "revid": 103936,
-  "summary": "A collapsible section with a picture, a name and a count line, its head the toggle",
-  "how": "created by the bot"
- },
- {
-  "title": "Template:Section Box/End",
-  "revid": 103938,
-  "summary": "Closes a Section Box",
-  "how": "created by the bot"
- },
- {
-  "title": "Template:Section Picker",
-  "revid": 103940,
-  "summary": "Cards linking to a page's sections",
   "how": "created by the bot"
  },
  {
@@ -726,9 +618,15 @@
   "how": "created by the bot"
  },
  {
-  "title": "User:BigCoight/sandbox/Birthday and Skeleton Key",
-  "revid": 103964,
-  "summary": "Sandbox: module calls to check",
+  "title": "Template:TomeTable/row/sandbox",
+  "revid": 103927,
+  "summary": "Draft of the next change: the game's own explanations and hints drawn from the data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:TomeTable/sandbox",
+  "revid": 103928,
+  "summary": "Draft of the next change: the game's own explanations and hints drawn from the data",
   "how": "created by the bot"
  },
  {
@@ -822,22 +720,10 @@
   "how": "created by the bot"
  },
  {
-  "title": "User:BigCoight/sandbox/Event Pets",
-  "revid": 103963,
-  "summary": "Sandbox: module calls to check",
-  "how": "created by the bot"
- },
- {
   "title": "User:BigCoight/sandbox/Farming",
   "revid": 99126,
   "summary": "W13 sandbox: Farming's crops and stickers beside their drafts",
   "how": "named in .claude/archive/finished-tasks.md"
- },
- {
-  "title": "User:BigCoight/sandbox/Friend Bonuses",
-  "revid": 103962,
-  "summary": "Sandbox: module calls to check",
-  "how": "created by the bot"
  },
  {
   "title": "User:BigCoight/sandbox/GameTable doc",
@@ -856,36 +742,6 @@
   "revid": 101523,
   "summary": "Sandbox: Gaming's Fertilizer upgrades and bits as the game writes them (drafts; nothing live changes)",
   "how": "named in .claude/context/state/wiki-table-sources.md"
- },
- {
-  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Changes",
-  "revid": 104005,
-  "summary": "Sandbox draft: Gaming imports and bonus lists",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Gaming Bonuses",
-  "revid": 104002,
-  "summary": "Sandbox draft: Gaming imports and bonus lists",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Gaming Imports",
-  "revid": 104001,
-  "summary": "Sandbox draft: Gaming imports and bonus lists",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Glimbo Bonuses",
-  "revid": 104004,
-  "summary": "Sandbox draft: Gaming imports and bonus lists",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Sneaking Bonuses",
-  "revid": 104003,
-  "summary": "Sandbox draft: Gaming imports and bonus lists",
-  "how": "created by the bot"
  },
  {
   "title": "User:BigCoight/sandbox/Help Game Tables",
@@ -912,9 +768,39 @@
   "how": "created by the bot"
  },
  {
-  "title": "User:BigCoight/sandbox/Masterclass Drops",
-  "revid": 103961,
-  "summary": "Sandbox: module calls to check",
+  "title": "User:BigCoight/sandbox/Notes From The Game/Caverns Notes",
+  "revid": 104044,
+  "summary": "Sandbox: the Caverns notes page as the change leaves it",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes From The Game/Changes",
+  "revid": 103931,
+  "summary": "Sandbox: the game's own explanations and hints, and what the live change removes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes From The Game/Dungeon Items",
+  "revid": 103999,
+  "summary": "Sandbox: RNG items drawn by the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes From The Game/Equinox",
+  "revid": 104013,
+  "summary": "Sandbox: dream upgrades drawn by the draft module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes From The Game/Tome",
+  "revid": 103929,
+  "summary": "Sandbox: the game's own explanations and hints, and what the live change removes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Notes From The Game/Upgrade Vault",
+  "revid": 103930,
+  "summary": "Sandbox: the game's own explanations and hints, and what the live change removes",
   "how": "created by the bot"
  },
  {
@@ -975,30 +861,6 @@
   "title": "User:BigCoight/sandbox/Research",
   "revid": 102984,
   "summary": "Preview of Research's declared tables",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Section Box",
-  "revid": 103916,
-  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Section Box/End",
-  "revid": 103917,
-  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Section Picker",
-  "revid": 103918,
-  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Sections",
-  "revid": 103919,
-  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
   "how": "created by the bot"
  },
  {
@@ -1107,6 +969,222 @@
   "title": "User:BigCoight/sandbox/ZenithMarket",
   "revid": 102986,
   "summary": "Preview of ZenithMarket's declared tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Arcane Cultist/Enemies Drops",
+  "revid": 103972,
+  "summary": "Arcane Cultist: each monster's tachyon drop in Arcane Form, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Data:Event Pets Notes",
+  "revid": 103955,
+  "summary": "Notes for the Event Pets tables: the pet the Giftmas 2025 wish gives",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Death Bringer/Enemies Drops",
+  "revid": 103971,
+  "summary": "Death Bringer: each monster's bone drop in Wraith Form, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Friend Bonuses",
+  "revid": 103974,
+  "summary": "Friend Bonuses: each bonus, its worth by account level and when it was offered, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Caverns/sandbox",
+  "revid": 103914,
+  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:EventPets",
+  "revid": 103950,
+  "summary": "Event pet gambles by event, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:EventPets/data.json",
+  "revid": 103954,
+  "summary": "Data: Event pet gambles by event, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:FriendBonuses",
+  "revid": 103949,
+  "summary": "Friend bonuses: their worth by account level and when each was offered, from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:FriendBonuses/data.json",
+  "revid": 103953,
+  "summary": "Data: Friend bonuses: their worth by account level and when each was offered, from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:MasterclassDrops",
+  "revid": 103947,
+  "summary": "Death Bringer and Arcane Cultist drops per monster, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:MasterclassDrops/data.json",
+  "revid": 103951,
+  "summary": "Data: Death Bringer and Arcane Cultist drops per monster, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:SkeletonKey",
+  "revid": 103948,
+  "summary": "Skeleton Key prizes, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:SkeletonKey/data.json",
+  "revid": 103952,
+  "summary": "Data: Skeleton Key prizes, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:TalentBookLibrary",
+  "revid": 103969,
+  "summary": "Talent Book Library: each least and most level figure, drawn from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:TalentBookLibrary/data.json",
+  "revid": 103970,
+  "summary": "Data: Talent Book Library's least and most level, from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Vendors",
+  "revid": 104032,
+  "summary": "Vendors: a section per shop with a picker, from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Vendors/data.json",
+  "revid": 104030,
+  "summary": "Generated from 1.22",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Vendors/doc",
+  "revid": 104033,
+  "summary": "Vendors module's documentation",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Caverns/sandbox/styles.css",
+  "revid": 103915,
+  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:GameTable/sandbox/styles.css",
+  "revid": 103913,
+  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Section Box",
+  "revid": 103936,
+  "summary": "A collapsible section with a picture, a name and a count line, its head the toggle",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Section Box/End",
+  "revid": 103938,
+  "summary": "Closes a Section Box",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:Section Picker",
+  "revid": 103940,
+  "summary": "Cards linking to a page's sections",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Birthday and Skeleton Key",
+  "revid": 103964,
+  "summary": "Sandbox: module calls to check",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Event Pets",
+  "revid": 103963,
+  "summary": "Sandbox: module calls to check",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Friend Bonuses",
+  "revid": 103962,
+  "summary": "Sandbox: module calls to check",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Changes",
+  "revid": 104005,
+  "summary": "Sandbox draft: Gaming imports and bonus lists",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Gaming Bonuses",
+  "revid": 104002,
+  "summary": "Sandbox draft: Gaming imports and bonus lists",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Gaming Imports",
+  "revid": 104001,
+  "summary": "Sandbox draft: Gaming imports and bonus lists",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Glimbo Bonuses",
+  "revid": 104004,
+  "summary": "Sandbox draft: Gaming imports and bonus lists",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Sneaking Bonuses",
+  "revid": 104003,
+  "summary": "Sandbox draft: Gaming imports and bonus lists",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Masterclass Drops",
+  "revid": 103961,
+  "summary": "Sandbox: module calls to check",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Section Box",
+  "revid": 103916,
+  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Section Box/End",
+  "revid": 103917,
+  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Section Picker",
+  "revid": 103918,
+  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Sections",
+  "revid": 103919,
+  "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
   "how": "created by the bot"
  }
 ]

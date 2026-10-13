@@ -11,9 +11,14 @@ class DungeonFlurboShop(Model):
 
     int_id: DisplayText = column(0)
     cost: Count = column(1)
+    #: 1 where the shop sells the item only after the one before it.
     no_purchases: Count = column(2)
     display_name: DisplayText = column(3)
     description: DisplayText = column(4)
+    #: What the shop draws in place of the price while it will not sell the
+    #: item yet, its level filled (``facts.dungeons.flurbo_shop_locks``); None
+    #: for an item it sells from the start.
+    lock: DisplayText | None = None
 
     class Meta:
         width = 5

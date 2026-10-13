@@ -114,6 +114,13 @@ layout.upgrades = {
             field = 'requires',
             empty = 'Initially',
         },
+        {
+            kind = 'list',
+            head = 'Hint',
+            id = 'hints',
+            field = 'hints',
+            each = { kind = 'text' },
+        },
         { kind = 'note', head = 'Notes', id = 'note' },
     },
 }

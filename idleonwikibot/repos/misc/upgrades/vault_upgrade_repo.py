@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.facts.misc.upgrade_vault_hints import UPGRADE_VAULT_HINTS
 from idleonwikibot.facts.misc.upgrade_vault_rules import UPGRADE_VAULT_RULES
 from idleonwikibot.models.misc.tiered_upgrade import TieredUpgrade, VaultUpgrade
 from idleonwikibot.repos.misc.upgrades.base import TieredUpgradeRepo
@@ -13,8 +14,9 @@ class VaultUpgradeRepo(TieredUpgradeRepo):
     """`UpgradeVault`, whose rows carry a second description line.
 
     Each row also takes, from the game's code, the Vault Mastery that boosts it,
-    any extra levels its bonus has, and its cost's position multiplier. A build
-    extracted before the fact existed leaves them ``None``.
+    any extra levels its bonus has, its cost's position multiplier, and the hint
+    the screen writes under it when tapped. A build extracted before a fact
+    existed leaves its fields ``None``.
     """
 
     sections = ("UpgradeVault",)
@@ -24,12 +26,14 @@ class VaultUpgradeRepo(TieredUpgradeRepo):
 
     def build(self) -> None:
         self._rules = self.fact(UPGRADE_VAULT_RULES)
+        self._hints = self.fact(UPGRADE_VAULT_HINTS)
         super().build()
 
     def placed(self, index: int) -> dict[str, Any]:
+        hints = {} if self._hints is None else {"hints": self._hints.hints.get(str(index))}
         rules = self._rules
         if rules is None:
-            return {}
+            return hints
         special = rules.special.get(str(index))
         mastery = None
         if index not in rules.plain:
@@ -42,4 +46,5 @@ class VaultUpgradeRepo(TieredUpgradeRepo):
             "extra_levels": special.extra if special else None,
             "every_levels": special.every if special else None,
             "cost_multiplier": rules.cost_growth ** max(0, index - rules.cost_growth_after),
+            **hints,
         }

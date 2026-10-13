@@ -30,11 +30,7 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|Kazam Cauldron|STARTUE EXP|notes=Capped at 50%}}
 {{TableNote|Kazam Cauldron|PROWESESSARY|notes=Prowess effects are capped at 2x, except from Post Office}}
-{{TableNote|Kazam Cauldron|UNDEVELOPED COSTS|notes=Capped at 95%}}
-{{TableNote|Kazam Cauldron|GIFTS ABOUND|notes=Capped at 35%}}
-{{TableNote|Kazam Cauldron|CODFREY RULZ OK|notes=Capped at 20%}}
 {{TableNote|shop1|5|note=Tick Tock [[Special Talents|Special Talent]], Level 4-204}}
 {{TableNote|shop1|7|note=This is used for a quest (need to buy it 4 times).}}
 {{TableNote|shop1|8|note=This can give either a bronze or a silver obol}}

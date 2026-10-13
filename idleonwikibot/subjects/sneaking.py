@@ -43,6 +43,10 @@ from idleonwikibot.models.world6.sneaking_item import (
 )
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.published import published
+from idleonwikibot.repos.world4.lab_bonus_repo import LabBonusRepo
+from idleonwikibot.repos.world4.lab_jewel_repo import LabJewelRepo
+from idleonwikibot.repos.world5.msa_bonus_facts import MsaBonusFacts
+from idleonwikibot.repos.world6.emporium_unlock_facts import EmporiumUnlockFacts
 from idleonwikibot.repos.world6.jade_emporium_order_repo import JadeEmporiumOrderRepo
 from idleonwikibot.repos.world6.jade_emporium_upgrade_repo import JadeEmporiumUpgradeRepo
 from idleonwikibot.repos.world6.sneaking_floor_repo import SneakingFloorRepo
@@ -53,6 +57,7 @@ from idleonwikibot.repos.world6.sneaking_mastery_scaling_facts import (
 )
 from idleonwikibot.repos.world6.sneaking_twin_repo import SneakingTwinRepo
 from idleonwikibot.repos.world6.sneaking_upgrade_repo import SneakingUpgradeRepo
+from idleonwikibot.subjects.sailing import COUNT_COLUMN, ISLAND_COUNTS, islands
 
 #: The data page's key for each floor figure.
 FIGURE_KEYS = {
@@ -145,6 +150,36 @@ def cost_formula(position: int, base: float, growth: float) -> str:
         step = 1.0
     return geometric(step * base, growth)
 
+
+def _unlocks(source: Source, upgrade: int | None) -> dict[str, Any]:
+    """What a Jade Emporium upgrade unlocks elsewhere (`EmporiumUnlockFacts`, `MsaBonusFacts`): the lab
+    bonus it adds, the island whose artifact count it raises (and those artifacts), the jewels the
+    spinner gives once it is owned, and the MSA bonus it turns on (per ten waves, counted from)."""
+    if upgrade is None:
+        return {}
+    out: dict[str, Any] = {}
+    found = source.repo(EmporiumUnlockFacts).by_key.get(str(upgrade))
+    if found is not None and found.lab_bonus is not None:
+        bonuses = source.repo(LabBonusRepo).as_list
+        if 0 <= found.lab_bonus < len(bonuses):
+            out["labBonus"] = said(bonuses[found.lab_bonus].name)
+    if found is not None and found.set_list == ISLAND_COUNTS and found.set_at[1:] == [COUNT_COLUMN]:
+        island = next((one for one in islands(source) if one["index"] == found.set_at[0]), None)
+        if island is not None:
+            out["island"] = said(island["name"])
+            out["artifacts"] = [said(name) for name in island["artifacts"]]
+    if found is not None and found.range_from is not None and found.range_to is not None:
+        jewels = source.repo(LabJewelRepo).as_list
+        out["jewels"] = [said(one.name) for one in jewels[found.range_from:found.range_to + 1]]
+    msa = next((one for one in source.repo(MsaBonusFacts).as_list
+                if one.gate == "emporium" and one.gate_index == upgrade), None)
+    if msa is not None:
+        out["msaPerTenWaves"] = msa.per_ten_waves
+        if msa.waves_before:
+            out["msaWavesFrom"] = msa.waves_before
+    return out
+
+
 def _payload(source: Source, version: str) -> dict[str, Any]:
     """Sneaking's floors, twins, upgrades, Jade Emporium and items."""
     drops = _drops(source)
@@ -152,6 +187,7 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
         said(one.name): said(one.bonus)
         for _key, one in source.repo(JadeEmporiumUpgradeRepo).items()
     }
+    jade_index = {said(one.name): at for at, (_key, one) in enumerate(source.repo(JadeEmporiumUpgradeRepo).items())}
     items = source.repo(SneakingItemRepo).items()
     gear = dict(items)
     rules = source.repo(published(SNEAKING_CHARM_RULE)).row()
@@ -192,6 +228,7 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
                 "name": said(slot.upgrade),
                 "text": jade.get(said(slot.upgrade), ""),
                 "price": slot.price,
+                **_unlocks(source, jade_index.get(said(slot.upgrade))),
             }
             for slot in source.repo(JadeEmporiumOrderRepo).as_list
             if slot.upgrade is not None

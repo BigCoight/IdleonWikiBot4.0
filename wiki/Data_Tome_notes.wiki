@@ -20,28 +20,20 @@ other, so the join keeps working whatever the page calls a metric.
 
 {| class="wikitable sortable"
 ! Metric (game) !! Page !! Display !! Note !! Source !! Hidden
-{{TomeNote|Average kills for a Crystal Spawn|note=This tracks your Crystal Mob spawn chance! While this is capped at 1 in 100, you get BONUS Exp and Drops if your Crystal Spawn is better! For example, if your average kills is 20, you're getting 5x Exp and Drops from Crystals!}}
-{{TomeNote|Best Arcane Cultist Max Damage in Arcanist Mode|note=Arcane Cultist is the Bubonic Conjuror's Master Class, given by Masterius NPC in World 6. You need to open your Tesseract to register damage.}}
-{{TomeNote|Best Bravery Monument Round|display=Best [[Bravery Monument]] Round|note=Bravery Monument is the 4th Cavern in The Hole. The Hole is found in World 5.}}
-{{TomeNote|Best Dawg Den score|note=The Dawg Den is the 3rd Cavern in The Hole. The Hole is found in World 5.}}
-{{TomeNote|Best Deathbringer Max Damage in Wraith Mode|note=Deathbringer is the Blood Berserker's Master Class, given by Masterius NPC in World 6. You need to open your grimoire to register damage.}}
+{{TomeNote|Best Bravery Monument Round|display=Best [[Bravery Monument]] Round}}
 {{TomeNote|Best Gold Nugget|display=Best [[Gaming|Gold Nugget]]}}
-{{TomeNote|Best Justice Monument Round|display=Best [[Justice Monument]] Round|note=Justice Monument is the 10th Cavern in The Hole. 'Best Round' here means your highest Court Case reached in a run.}}
-{{TomeNote|Best Non Duplicate Goblin Gorefest Wave|display=Best Non Duplicate [[Worship|Goblin Gorefest]] Wave|note=Non Duplicate means you can only place 1 of each Wizard Type, 2 or more invalidates the attempt.}}
-{{TomeNote|Best Pure Memory Round Reached|note=Yea nah I aint snitchin'. This is a SECRET mode.}}
+{{TomeNote|Best Justice Monument Round|display=Best [[Justice Monument]] Round}}
+{{TomeNote|Best Non Duplicate Goblin Gorefest Wave|display=Best Non Duplicate [[Worship|Goblin Gorefest]] Wave}}
 {{TomeNote|Best Spiketrap Surprise round|display=Best [[Secrets#Spikes_Minigame|Spiketrap Surprise]] round}}
-{{TomeNote|Best Windwalker Max Damage in Tempest Mode|note=Windwalker is the Beast Masters's Master Class, given by Masterius NPC in World 6. You need to open your Compass to register damage.}}
-{{TomeNote|Best Wisdom Monument Round|display=Best [[The Caverns/Underground Overgrowth#tabber-tabpanel-Monument_Of_Wisdom-2|Wisdom]] Monument Round|note=Wisdom Monument is the 13th Cavern in The Hole.}}
-{{TomeNote|Biggest Haul in a single Delve|note=This is for the Spelunking skill, it's just the most amount of Amber you've gotten in a single attempt.}}
-{{TomeNote|Button Presses|display=[[The_Button|Button]] Presses|note=This is referring to THE BUTTON, found in the Mantaray map in World 7! This map is the 12th map away from town, to give you an idea of where this map is.}}
+{{TomeNote|Best Wisdom Monument Round|display=Best [[The Caverns/Underground Overgrowth#tabber-tabpanel-Monument_Of_Wisdom-2|Wisdom]] Monument Round}}
+{{TomeNote|Button Presses|display=[[The_Button|Button]] Presses}}
 {{TomeNote|Cards Total LV|display=[[Cards]] Total LV}}
 {{TomeNote|Constellations Completed|display=[[Constellations]] Completed}}
 {{TomeNote|DPS Record on Shimmer Island|display=DPS Record on [[Island Expeditions|Shimmer Island]]}}
-{{TomeNote|Deepest Depth reached in a single Delve|note=This is for the Spelunking skill, it's just the deepest you've gone in a single attempt.}}
 {{TomeNote|Dungeon Rank|display=[[Dungeons|Dungeon]] Rank}}
 {{TomeNote|Equinox Clouds Completed|display=[[Equinox]] Clouds Completed}}
-{{TomeNote|Familiars Owned in Summoning|display=[[Summoning|Familiars]] Owned in Summoning|note=Measured in terms of Grey Slime, so a Vrumbi would count as 3, Bloomy as 12, and so on.}}
-{{TomeNote|Farming Stickers Found|display=[[Farming|Farming Stickers]] Found|note=You need to unlock the Sticker Depot from Research in World 7, and grow some Megacrops to find Stickers!}}
+{{TomeNote|Familiars Owned in Summoning|display=[[Summoning|Familiars]] Owned in Summoning}}
+{{TomeNote|Farming Stickers Found|display=[[Farming|Farming Stickers]] Found}}
 {{TomeNote|Fastest Time reaching Round 100 Arena (in Seconds)|display=Fastest Time reaching Round 100 [[Breeding|Arena]] (in Seconds)}}
 {{TomeNote|Fastest Time to Kill 200 Tremor Wurms (in Seconds)|display=Fastest Time to Kill 200 [[Tremor Wurm]]s (in Seconds)}}
 {{TomeNote|Fastest Time to kill Chaotic Efaunt (in Seconds)|display=Fastest Time to kill [[Efaunt|Chaotic Efaunt]] (in Seconds)}}
@@ -54,8 +46,7 @@ other, so the join keeps working whatever the page calls a metric.
 {{TomeNote|Highest Killroy Score on a Mage|display=Highest [[Killroy's Slaughterhouse|Killroy]] Score on a [[Mage]]}}
 {{TomeNote|Highest Killroy Score on a Warrior|display=Highest [[Killroy's Slaughterhouse|Killroy]] Score on a [[Warrior]]}}
 {{TomeNote|Highest Killroy Score on an Archer|display=Highest [[Killroy's Slaughterhouse|Killroy]] Score on an [[Archer]]}}
-{{TomeNote|Highest Power Mob|display=Highest Power [[Breeding|Pet]]}}
-{{TomeNote|Highest leveled Spelunker|note=In other words, this is the Spelunking LV of the highest leveled spelunker in your account.}}
+{{TomeNote|Highest Power Mob|display=Highest Power [[Breeding|Mob]]}}
 {{TomeNote|Items Found|display=[[The Slab|Items Found]]}}
 {{TomeNote|Jackpots Hit in Arcade|display=Jackpots Hit in [[Arcade]]}}
 {{TomeNote|Jade Emporium Upgrades Purchased|display=[[Sneaking|Jade Emporium]] Upgrades Purchased}}
@@ -65,69 +56,62 @@ other, so the join keeps working whatever the page calls a metric.
 {{TomeNote|Largest Magic Bean Trade|display=Largest [[Farming|Magic Bean]] Trade}}
 {{TomeNote|Largest Oak Log Printer Sample|display=Largest {{ItemDisplay|Oak Logs}} [[3D Printer]] Sample}}
 {{TomeNote|Largest Spore Cap Printer Sample|display=Largest {{ItemDisplay|Spore Cap}} [[3D Printer]] Sample}}
-{{TomeNote|Lava Dev Streams watched|note=Hey this one's about me! In order to get credit for watching one of my streams, you need to get a gem drop from me while I'm live on twitch at Twitch.tv/lava_flame2}}
 {{TomeNote|Megafeathers Earned from Orion|display=Megafeathers Earned from [[Orion_the_Great_Horned_Owl%27s_Feather_Enterprise|Orion]]}}
 {{TomeNote|Megafish Earned from Poppy|display=Megafish Earned from [[Poppy_the_Kangaroo_Mouse%27s_Fish_Pond|Poppy]]}}
 {{TomeNote|Megaflesh Earned from Bubba|display=Megaflesh Earned from [[Bubba|Bubba]]}}
-{{TomeNote|Minehead Opponents Defeated|display=[[Minehead|Minehead]] Opponents Defeated|note=Haven't heard of Mr Minehead's Depth Charge game yet? It's great, you'll find it deep in World 7!}}
-{{TomeNote|Most Balls earned from LBoFaF|display=Most Balls earned from [[Arcade|LBoFaF]]|note=LBoFaF means Lava's Ballpit of Fire and Fury, the bonus round in Arcade}}
-{{TomeNote|Most DMG Dealt to Gravestone in a Weekly Battle|display=Most DMG Dealt to Gravestone in a [[Weekly Battles|Weekly Battle]]|note=Gravestone appears when you defeat all weekly bosses. This is the negative number shown after.}}
+{{TomeNote|Minehead Opponents Defeated|display=[[Minehead|Minehead]] Opponents Defeated}}
+{{TomeNote|Most Balls earned from LBoFaF|display=Most Balls earned from [[Arcade|LBoFaF]]}}
+{{TomeNote|Most DMG Dealt to Gravestone in a Weekly Battle|display=Most DMG Dealt to Gravestone in a [[Weekly Battles|Weekly Battle]]}}
 {{TomeNote|Most Gaming Bits Owned|display=Most [[Gaming]] Bits Owned}}
 {{TomeNote|Most Giants Killed in a Single Week|display=Most [[Giant Monsters|Giants]] Killed in a Single Week}}
-{{TomeNote|Most Greenstacks in Storage|note=Greenstack is when you have 10,000,000 or more of a single item in your Storage Chest.}}
 {{TomeNote|Most Spore Caps held in Inventory at once|display=Most {{ItemDisplay|Spore Cap}}s held in Inventory at once}}
-{{TomeNote|Most Tottoise in Storage|display=Most {{ItemDisplay|Tottoise}} in Storage|note=Tottoise is the 11th Shiny Critter unlocked from the Jade Emporium in World 6}}
-{{TomeNote|Nametags Found|display=[[Nametag|Nametags]] Found|note=This only counts the amount of unique nametags you found...but don't throw away your duplicate nametags! You'll need them for The Gallery in World 7!}}
+{{TomeNote|Most Tottoise in Storage|display=Most {{ItemDisplay|Tottoise}} in Storage}}
+{{TomeNote|Nametags Found|display=[[Nametag|Nametags]] Found}}
 {{TomeNote|Ninja Floors Unlocked|display=[[Sneaking|Ninja Floors]] Unlocked}}
 {{TomeNote|Post Office PO Boxes Earned|display=[[Post Office]] PO Boxes Earned}}
-{{TomeNote|Rat King Crowns Reclaimed|display=[[Gaming|Rat King]] Crowns Reclaimed|note=The Rat King is one of the last Import Items you buy in Gaming, and he unlocks the ROYALE sprout mutation, which, when harvested, has a chance to reclaim Crowns!}}
+{{TomeNote|Rat King Crowns Reclaimed|display=[[Gaming|Rat King]] Crowns Reclaimed}}
 {{TomeNote|Rift Levels Completed|display=[[Rift]] Levels Completed}}
-{{TomeNote|Spirited Valley Emperor Boss Kills|display=Spirited Valley [[Emperor]] Boss Kills|note=This counts your current Showdown for the Emperor boss in World 6, not the total amount of kills.}}
+{{TomeNote|Spirited Valley Emperor Boss Kills|display=Spirited Valley [[Emperor]] Boss Kills}}
 {{TomeNote|Stamp Total LV|display=[[Stamp]] Total LV}}
 {{TomeNote|Statue Total LV|display=[[Statue]] Total LV}}
 {{TomeNote|Total Achievements Completed|display=Total [[Achievements]] Completed}}
 {{TomeNote|Total Arcade Gold Ball Shop Upgrade LV|display=Total [[Arcade]] Gold Ball Shop Upgrade LV}}
-{{TomeNote|Total Artifacts Found|display=Total [[Sailing|Artifacts]] Found|note=Rarer versions of an artifact count for more, so Ancient would count as 2 Artifacts.}}
+{{TomeNote|Total Artifacts Found|display=Total [[Sailing|Artifacts]] Found}}
 {{TomeNote|Total Atom Upgrade LV|display=Total [[Atom Collider|Atom]] Upgrade LV}}
 {{TomeNote|Total Best Wave in Worship|display=Total Best Wave in [[Worship]]}}
 {{TomeNote|Total Boat Upgrade LV|display=Total [[Sailing|Boat]] Upgrade LV}}
 {{TomeNote|Total Bubble LV|display=Total [[Alchemy|Bubble]] LV}}
-{{TomeNote|Total Career Summoning Wins|display=Total Career [[Summoning]] Wins|note=Rack up those wins! Endless Summoning wins count for this too of course!}}
+{{TomeNote|Total Career Summoning Wins|display=Total Career [[Summoning]] Wins}}
 {{TomeNote|Total Colosseum Score|display=Total [[Colosseum]] Score}}
 {{TomeNote|Total Construct Buildings LV|display=Total [[Construction|Construct]] Buildings LV}}
 {{TomeNote|Total Cooking Meals LV|display=Total [[Cooking]] Meals LV}}
-{{TomeNote|Total Coral Reef upgrades|display=Total Coral Reef Upgrades|note=The Coral Reef is a feature in World 7 town, unlocked by rescuing Humble Hugh's missing Fishies!}}
+{{TomeNote|Total Coral Reef upgrades|display=Total Coral Reef Upgrades}}
 {{TomeNote|Total Crops Discovered|display=Total [[Farming|Crops]] Discovered}}
-{{TomeNote|Total Digits of all Cavern Resources|display=Total Digits of all [[Cavern]] Resources|note=For example if you had 1273 gravel and 422 gold dust thats 7 Digits. If you then got 23 quaver notes from harp thats another 2 digits making your total 9 Digits.}}
-{{TomeNote|Total Digits of all Deathnote Kills|display=Total Digits of all [[Deathnote]] Kills|note=For example, 1,520 kills would be 4 digits, and this is for all monster types.}}
-{{TomeNote|Total Gambit Time (in Seconds)|note=Gambit is the 14th Cavern in The Hole.}}
+{{TomeNote|Total Digits of all Cavern Resources|display=Total Digits of all [[Cavern]] Resources}}
+{{TomeNote|Total Digits of all Deathnote Kills|display=Total Digits of all [[Deathnote]] Kills}}
 {{TomeNote|Total Gaming Plants Evolved|display=Total [[Gaming]] Plants Evolved}}
-{{TomeNote|Total Glimbo Trades|display=Total [[Glimbo]] Trades|note=Glimbo can be found deep in World 7, he increases your Upgrade Vault max LV's in exchange for valuable items!}}
-{{TomeNote|Total Golden Food Beanstacks|display=Total [[Sneaking|Golden Food Beanstacks]]|note=Supersized Gold Food Beanstacks count as 2 Beanstacks.}}
+{{TomeNote|Total Glimbo Trades|display=Total [[Glimbo]] Trades}}
+{{TomeNote|Total Golden Food Beanstacks|display=Total [[Sneaking|Golden Food Beanstacks]]}}
 {{TomeNote|Total Kitchen Upgrade LV|display=Total [[Cooking|Kitchen]] Upgrade LV}}
 {{TomeNote|Total LV of Cavern Villagers|display=Total LV of [[Cavern]] Villagers}}
 {{TomeNote|Total Lab Chips Owned|display=Total [[Laboratory|Lab Chips]] Owned}}
-{{TomeNote|Total Land Rank|display=Total [[Farming|Land Rank]]|note=Land Ranks are from the farming skill, in world 6. Unlocked from the Night Market!}}
-{{TomeNote|Total Minigame Highscore|note=This is Choppin game, Mining Cart game, Fishing game, Catching Hoops game, and Trapping game}}
-{{TomeNote|Total Mob Breedability LV|display=Total [[Breeding|Pet Breedability]] LV}}
-{{TomeNote|Total Ninja Knowledge Upgrades LV|display=Total Ninja Knowledge [[Sneaking|Upgrades]] LV|note=Ninja Knowledge is the upgrade tree accessed within Sneaking. This includes mini knowledge upgrades, but you'll unlock those later...}}
+{{TomeNote|Total Land Rank|display=Total [[Farming|Land Rank]]}}
+{{TomeNote|Total Mob Breedability LV|display=Total [[Breeding|Mob Breedability]] LV}}
+{{TomeNote|Total Ninja Knowledge Upgrades LV|display=Total Ninja Knowledge [[Sneaking|Upgrades]] LV}}
 {{TomeNote|Total Onyx Statues|display=Total Onyx [[Statues]]}}
 {{TomeNote|Total Opals Found|display=Total [[Cavern|Opals]] Found}}
 {{TomeNote|Total Prayer Upgrade LV|display=Total [[Worship#Prayers|Prayer]] Upgrade LV}}
 {{TomeNote|Total Refinery Rank|display=Total [[Construction|Refinery]] Rank}}
-{{TomeNote|Total Research Grid Upgrades|display=Total [[Research|Research Grid]] Upgrades|note=Research is a World 7 skill, you need to progress past the Ballonfish Map to unlock it!}}
-{{TomeNote|Total Resource Layers Destroyed|note=Destroying Layers includes the following caverns... Motherlode, Eternal Hive, and Evertree Cavern, with more added later!}}
-{{TomeNote|Total Shiny Mob LV|display=Total [[Breeding|Shiny Pet]] LV}}
+{{TomeNote|Total Research Grid Upgrades|display=Total [[Research|Research Grid]] Upgrades}}
+{{TomeNote|Total Shiny Mob LV|display=Total [[Breeding|Shiny Mob]] LV}}
 {{TomeNote|Total Sigil LV|display=Total [[Alchemy#Sigils|Sigil]] LV}}
-{{TomeNote|Total Spelunk Discoveries made|note=A Discovery is when you destroy a rock for the first time in a cave. It's basically how many unique 'things' you've encountered while spelunking!}}
-{{TomeNote|Total Summoning Boss Stone victories|display=Total [[Summoning]] Boss Stone victories|note=This is the TOTAL wins you have against all Summoning Bosses combined. These are the bossfights from the stones, like the one next to Tribal Shaman NPC!}}
+{{TomeNote|Total Summoning Boss Stone victories|display=Total [[Summoning]] Boss Stone victories}}
 {{TomeNote|Total Summoning Upgrades LV|display=Total [[Summoning]] Upgrades LV}}
-{{TomeNote|Total Talent Max LV (Tap for more info)|display=Total Talent Max LV|note=For each talent, the tome counts the highest Max LV out of all your players.(This includes [[Star Talents]])}}
+{{TomeNote|Total Talent Max LV (Tap for more info)|display=Total Talent Max LV|note=(This includes [[Star Talents]])}}
 {{TomeNote|Total Tasks Completed|display=Total [[Tasks]] Completed}}
 {{TomeNote|Total Vial LV|display=Total [[Alchemy/Vials|Vial]] LV}}
-{{TomeNote|Tournaments Registrations|display=[[Tournament|Tournaments]] Registrations|note=This metric tracks how many days you've registered for a Tournament! It currently caps at 365, so you aren't permanently behind if you miss a day!}}
+{{TomeNote|Tournaments Registrations|display=[[Tournament|Tournaments]] Registrations}}
 {{TomeNote|Trophies Found|display=[[Trophies]] Found}}
 {{TomeNote|Unique Obols Found|display=Unique [[Obols]] Found}}
-{{TomeNote|Unique Quests Completed|note=Doing the same quest on multiple players doesn't count for this.}}
-{{TomeNote|Unique Sushi Created|display=Unique [[Sushi_Station|Sushi]] Created|note=Basically, the highest Tier of Sushi you've created over at the Sushi Station in World 7!}}
+{{TomeNote|Unique Sushi Created|display=Unique [[Sushi_Station|Sushi]] Created}}
 |}
