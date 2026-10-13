@@ -6,6 +6,8 @@ import json
 from collections.abc import Callable
 from typing import Any
 
+import pytest
+
 from idleonwikibot.core.wiki import cost_formula
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
@@ -87,3 +89,19 @@ def test_farming_markets(extracted: Callable[[str], Version]) -> None:
     assert len(markets) == 16
     assert (markets[0]["name"], markets[0]["maxLevel"], markets[0]["cropsFound"]) == ("LAND PLOTS", 20, 0)
     assert markets[8]["name"] == "OVERGROWTH"
+
+
+def test_gaming_mutate_chance_and_cost(extracted: Callable[[str], Version]) -> None:
+    row = gaming.Gaming(Source.for_version(extracted("1.22")), "1.22").mutate_rows()[0]
+    # 0.13 + 0.11 L / (150 + L), floored to 0.01% as the screen draws it; bits (25 + 10(L+1) + (L+1)^2) * 1.3^L.
+    chances = [cost_formula.at(row["effect_formula"], level) for level in (0, 1, 10)]
+    costs = [cost_formula.at(row["cost_formula"], level) for level in (0, 1, 10)]
+    assert chances == [13.0, 13.07, 13.68]
+    assert costs == pytest.approx([36, 63.7, 256 * 1.3 ** 10])
+
+
+def test_medal_seeds_wait_on_a_lore_boss(extracted: Callable[[str], Version]) -> None:
+    seeds = _page(farming._payload, extracted("1.22"))["seeds"]
+    # min(50, DoWeHaveLoreN1(3)): tunnel 3's lore boss, its discovery at the boss depth.
+    assert [(one["name"], one["lore"]) for one in seeds if one["lore"]] == [
+        ("MEDAL", {"tunnel": "Blushpit", "boss": "Greg"})]

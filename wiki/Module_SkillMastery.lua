@@ -7,7 +7,7 @@
 -- Module:GameTable/doc lists the helpers.
 --
 -- The wiki's own facts (a remark, a link in a bonus, a skill the game's list
--- does not hold) live on Data:Skill Mastery Notes, one SkillMasteryNote call
+-- does not hold) live on Data:Skill Mastery Notes, one TableNote call
 -- per note, read through Module:Notes.
 --
 -- p.draw  one table, chosen by the first argument:
@@ -23,7 +23,7 @@ local Numbers = require('Module:NumberFormater')
 local Notes = require('Module:Notes')
 
 local NOTES_PAGE = 'Data:Skill Mastery Notes'
-local NOTE_TEMPLATE = 'SkillMasteryNote'
+local NOTE_TEMPLATE = 'TableNote'
 
 local p = T.subject('SkillMastery', {})
 

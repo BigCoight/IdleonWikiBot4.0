@@ -65,7 +65,7 @@ class Source:
     call: str = ""
     table: str = ""
     save: str = ""
-    #: A dispatch key the call's first argument must equal.
+    #: A dispatch key the call's first argument must equal; for a save read, its first index.
     dispatch: str = ""
     #: A dispatch key the first argument starts with, the rest of it being the
     #: row's key: ``ArbitraryCode("StatueBonusGiven2")`` reads statue 2.
@@ -142,7 +142,8 @@ class Source:
                 return False
         elif term.kind != "call" or term.name != self.call:
             return False
-        if self.dispatch and not (term.args and term.args[0] == self.dispatch):
+        # Compared as text: a save read's first index is a number (``Tasks[2]`` is dispatch "2").
+        if self.dispatch and not (term.args and _same(term.args[0]) == _same(self.dispatch)):
             return False
         if self.prefix:
             first = term.args[0] if term.args else None
@@ -263,6 +264,10 @@ def _text(source: Source, row: Mapping[str, Any], slot: int | None, matched: Any
     path = paths[slot] if len(paths) > 1 and slot is not None and slot < len(paths) else paths[0]
     if path == "#match":
         return "" if matched is None else str(matched)
+    # Fields joined with "+" are one text the game writes over several lines (a merit's two).
+    if "+" in path:
+        parts = [_values(row, one.strip()) for one in path.split("+")]
+        return " ".join(str(found[0][0]) for found in parts if found and found[0][0] not in (None, "")).strip()
     values = _values(row, path)
     if "[]" in path and slot is not None:
         values = [pair for pair in values if pair[1] == slot] or values

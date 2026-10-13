@@ -5,11 +5,11 @@
 | content = Anything the Rift's mastery tables need that the game does not state. [[Module:SkillMastery]] reads this page's text: saving it updates every table that draws the line.
 }}
 
-One <code>{{tl|SkillMasteryNote}}</code> per line. The first argument is the list
+One <code>{{tl|TableNote}}</code> per line. The first argument is the list
 (a skill's name as the game spells it, <code>Construct</code> or
 <code>Sneak</code>); the second is the line's total level, or its rank for
 Sneak. That pair is what the tables join on. See
-[[Template:SkillMasteryNote]] for the parameters.
+[[Template:TableNote]] for the parameters.
 
 == How to add a note ==
 # Edit this page.
@@ -20,8 +20,8 @@ Sneak. That pair is what the tables join on. See
 # Save. Every table that draws that line shows the note: the skill's own page and [[The Rift]].
 
 Examples from this page:
-<pre>{{SkillMasteryNote|Mining|300|note=(''P'')}}
-{{SkillMasteryNote|Sneak|5|display=+10% Daily [[Coral Reef|Coral]]}}</pre>
+<pre>{{TableNote|Mining|300|note=(''P'')}}
+{{TableNote|Sneak|5|display=+10% Daily [[Coral Reef|Coral]]}}</pre>
 
 A line that matches nothing in the game's lists, or a call missing its closing
 <code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
@@ -31,25 +31,25 @@ with <code>display=</code>, as Research has below.
 {| class="wikitable sortable"
 ! List !! Line !! Display !! Skill !! Note
 <!-- Remarks on the card lines. -->
-{{SkillMasteryNote|Mining|300|note=(''P'')}}
-{{SkillMasteryNote|Chopping|300|note=(''P'')}}
-{{SkillMasteryNote|Fishing|300|note=(''P'')}}
-{{SkillMasteryNote|Catching|300|note=(''P'')}}
-{{SkillMasteryNote|Trapping|300|note=(''P'')}}
-{{SkillMasteryNote|Worship|300|note=(''P'')}}
-{{SkillMasteryNote|Spelunking|300|note=(P)}}
+{{TableNote|Mining|300|note=(''P'')}}
+{{TableNote|Chopping|300|note=(''P'')}}
+{{TableNote|Fishing|300|note=(''P'')}}
+{{TableNote|Catching|300|note=(''P'')}}
+{{TableNote|Trapping|300|note=(''P'')}}
+{{TableNote|Worship|300|note=(''P'')}}
+{{TableNote|Spelunking|300|note=(P)}}
 <!-- Sneak Mastery: the link in rank V's account bonus. -->
-{{SkillMasteryNote|Sneak|5|display=+10% Daily [[Coral Reef|Coral]]}}
+{{TableNote|Sneak|5|display=+10% Daily [[Coral Reef|Coral]]}}
 <!-- Research: blanked. The game's Rift screen lists no Skill Mastery for
 Research (build 1.22), and the developer has been asked whether it should.
 The lines the wiki carried are kept here; remove this comment's markers to
 show them again.
-{{SkillMasteryNote|Research|150|display=+25% Research EXP gain}}
-{{SkillMasteryNote|Research|200|display=+10% Research Efficiency}}
-{{SkillMasteryNote|Research|300|display=+5% Total Damage}}
-{{SkillMasteryNote|Research|400|display=+10% All skill EXP}}
-{{SkillMasteryNote|Research|500|display=+5% All skill efficiency}}
-{{SkillMasteryNote|Research|750|display=+1% Printer output}}
-{{SkillMasteryNote|Research|1000|display=+25% All skill EXP}}
+{{TableNote|Research|150|display=+25% Research EXP gain}}
+{{TableNote|Research|200|display=+10% Research Efficiency}}
+{{TableNote|Research|300|display=+5% Total Damage}}
+{{TableNote|Research|400|display=+10% All skill EXP}}
+{{TableNote|Research|500|display=+5% All skill efficiency}}
+{{TableNote|Research|750|display=+1% Printer output}}
+{{TableNote|Research|1000|display=+25% All skill EXP}}
 -->
 |}

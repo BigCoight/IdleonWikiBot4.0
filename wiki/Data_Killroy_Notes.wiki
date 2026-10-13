@@ -22,8 +22,6 @@ A line that matches no row, or a call missing its closing <code><nowiki>}}</nowi
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|Shop|tier 1|header=Unlocked at the beginning}}
-{{TableNote|Shop|tier 2|header=After unlocking Killroy Prime from [[The Rift]] you will have access to these 5 additional upgrades}}
 {{TableNote|Shop|tier 3|header=Reach the [[Worlds#Plastic Basin|Plastic Basin]] map in [[Shimmerfin Deep]], then speak to Billroy and speak to Killroy to unlock these 5 additional upgrades}}
 {{TableNote|Shop|0|link=Time Candies}}
 {{TableNote|Shop|1|link=Black Pearl}}

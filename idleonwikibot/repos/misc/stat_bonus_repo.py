@@ -15,6 +15,7 @@ from idleonwikibot.core.bonuses.places import (
 from idleonwikibot.core.bonuses.resolve import POSITION, Resolver, Row, Rows, bonus_terms
 from idleonwikibot.core.bonuses.stacking import Stacking, term_stacking
 from idleonwikibot.core.bonuses.terms import Formulas, Term, rule_code
+from idleonwikibot.facts.misc.screen_formulas import SCREEN_FORMULAS
 from idleonwikibot.facts.misc.stat_formulas import STAT_FORMULAS
 from idleonwikibot.models.misc.stat_bonus import (
     StatBonus,
@@ -116,7 +117,13 @@ class StatBonusRepo(Repository[StatBonus]):
         record = self.fact(STAT_FORMULAS)
         if record is None:
             return
-        formulas = Formulas.from_record(record.model_dump())
+        # The stats a screen or an event computes inline are read like the stat blocks' own.
+        merged = record.model_dump()
+        screens = self.fact(SCREEN_FORMULAS)
+        if screens is not None:
+            merged["blocks"].update(screens.model_dump()["blocks"])
+            merged["refused"].update(screens.refused)
+        formulas = Formulas.from_record(merged)
         sources, working = bonus_terms()
         resolver = Resolver(self._repositories({one.repository for one in sources}
                                                | {one.via_repository for one in sources}),

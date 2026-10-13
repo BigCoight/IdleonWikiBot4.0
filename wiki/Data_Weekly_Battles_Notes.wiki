@@ -25,11 +25,6 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|tasks|18|description=Requires {{Numdisplay|100000}} [[Crabcake|Crabcakes]] Kills}}
-{{TableNote|tasks|20|description=Requires {{Numdisplay|100000}} [[Green Mushroom|Green Mushrooms]] Kills}}
-{{TableNote|tasks|21|description=Requires {{Numdisplay|100000}} [[Dedotated Ram|Rams]] Kills}}
-{{TableNote|tasks|22|description=Requires {{Numdisplay|100000}} [[Stiltmole|Stiltmoles]] Kills}}
-{{TableNote|tasks|24|description=Requires {{Numdisplay|100000}} [[Choccie|Choccies]] Kills}}
 {{TableNote|ui|before Galaxy UI|raw={{UI/row|Default UI|—}}}}
 {{TableNote|items|Gold Food|also=(in-game)}}
 {{TableNote|items|Statues|also=(in-game)}}

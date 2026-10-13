@@ -516,6 +516,14 @@ rule = "WorkbenchStuff.BookReqTime"
 name = "Library Checkout Speed"
 
 [[stat]]
+rule = "WorkbenchStuff.CogSlots"
+name = "Cog Inventory Slots"
+
+[[stat]]
+rule = "WorkbenchStuff.minBookLv"
+name = "Minimum Book Level"
+
+[[stat]]
 rule = "WorkbenchStuff.maxBookLv"
 name = "Max Book Level"
 
@@ -647,3 +655,28 @@ rule = "CreateDmgPixel.CreateDmgPixel"
 target = "boss"
 name = "Boss Damage"
 evidence = "CreateDmgPixel multiplies dummyDamageDealt by DamageMultipliers(\"Boss\")[0] and 1+(StarSigns.BossDamage+StampBonusOfTypeX(\"BossDmg\")+Summoning(\"VaultUpgBonus\",22))/100 where the monster hit has SpecialType holding \"a\" and the player is outside a dungeon; the game's texts call these Boss Damage (star signs, vault upgrade 22)."
+
+[[stat]]
+rule = "WorshipStuff.TotemHPtotal"
+name = "Worship Totem HP"
+
+
+[[stat]]
+rule = "Screen.BubbleSlots"
+name = "Alchemy Bubble Slots"
+
+[[stat]]
+rule = "Screen.ShrineAwayExp"
+name = "Shrine EXP Away From Its Map"
+
+[[stat]]
+rule = "Screen.ShrineMoveExp"
+name = "Shrine EXP When Moved"
+
+[[stat]]
+rule = "Screen.CraftedStatRoll"
+name = "Crafted Item Stats"
+
+[[stat]]
+rule = "Screen.WorshipStartPoints"
+name = "Worship Tower Defence Starting Points"

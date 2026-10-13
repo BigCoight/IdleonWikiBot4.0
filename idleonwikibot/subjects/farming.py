@@ -34,7 +34,9 @@ from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.facts.world6.medal_seeds import MEDAL_SEEDS
 from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.published import published
 from idleonwikibot.repos.world6.exotic_market_upgrade_repo import ExoticMarketUpgradeRepo
 from idleonwikibot.repos.world6.farming_crop_repo import FarmingCropRepo
 from idleonwikibot.repos.world6.farming_event_sticker_repo import FarmingEventStickerRepo
@@ -46,6 +48,12 @@ from idleonwikibot.repos.world6.farming_market_upgrade_repo import (
 )
 from idleonwikibot.repos.world6.farming_seed_repo import FarmingSeedRepo
 from idleonwikibot.repos.world6.farming_sticker_repo import FarmingStickerRepo
+from idleonwikibot.repos.world7.spelunking.spelunking_discovery_repo import (
+    SpelunkingDiscoveryRepo,
+)
+from idleonwikibot.repos.world7.spelunking.spelunking_tunnel_repo import (
+    SpelunkingTunnelRepo,
+)
 
 
 def said(text: object) -> str:
@@ -81,10 +89,24 @@ def market_cost_formula(cost: float, growth: float) -> str:
     return floored_below(geometric(cost, growth), 1e8)
 
 
+def _medal_lore(source: Source) -> dict[str, str | None] | None:
+    """The Spelunking tunnel whose lore boss opens Medal seeds (`MEDAL_SEEDS`), and that boss: the
+    tunnel's discovery at its boss depth."""
+    found = source.repo(published(MEDAL_SEEDS)).row()
+    tunnels = source.repo(SpelunkingTunnelRepo).as_list
+    if found is None or found.tunnel >= len(tunnels):
+        return None
+    tunnel = tunnels[found.tunnel]
+    boss = next((one for one in source.repo(SpelunkingDiscoveryRepo).as_list
+                 if one.tunnel == found.tunnel and one.minimum_depth == tunnel.boss_depth), None)
+    return {"tunnel": said(tunnel.name), "boss": said(boss.name) if boss is not None else None}
+
+
 def _payload(source: Source, version: str) -> dict[str, Any]:
     """Farming's seeds, crops, land ranks, stickers and markets."""
     crops = source.repo(FarmingCropRepo).as_list
     first = {one.seed: one.evolve_chance for one in crops if one.place == 0}
+    medal = _medal_lore(source)
     return {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "seeds": [
@@ -94,6 +116,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
                 "crops": one.crop_id_max - one.crop_id_min + 1,
                 "level": one.level_req,
                 "evolve": first.get(str(one.name), one.next_crop_chance),
+                # Medal seeds also wait on a Spelunking lore boss (FarmingStuffs("MedalSeedsAvailable")).
+                "lore": medal if str(one.name).upper() == "MEDAL" else None,
             }
             for _key, one in source.repo(FarmingSeedRepo).items()
         ],

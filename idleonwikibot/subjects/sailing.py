@@ -218,9 +218,9 @@ def captains(source: Source) -> list[dict[str, Any]]:
     return out
 
 
-#: The wiki's notes on the islands, artifacts and captains: one SailingNote call
+#: The wiki's notes on the islands, artifacts and captains: one TableNote call
 #: per note (list, row, display= and note=), read through Module:Notes.
-NOTES_PAGE, NOTE_TEMPLATE = "Data:Sailing Notes", "SailingNote"
+NOTES_PAGE, NOTE_TEMPLATE = "Data:Sailing Notes", "TableNote"
 
 #: Where an artifact's icon is filed under another name than its own.
 ARTIFACT_ICON = {"Genie Lamp": "Genie Lamp (Sailing)"}

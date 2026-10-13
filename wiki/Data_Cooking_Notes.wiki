@@ -23,14 +23,6 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|meals|Turkey of Thank|name={{Icons|Turkey a la Thank|text=Turkey a la Thank}}}}
-{{TableNote|meals|Garlicles Bread|name={{Icons|Garlicless Bread|text=Garlicless Bread}}}}
-{{TableNote|meals|Potato P Pastry|name={{Icons|Potato Pea Pastry|text=Potato Pea Pastry}}}}
-{{TableNote|meals|Chocala Truffle|name={{Icons|Chocolate Truffle|text=Chocolate Truffle}}}}
-{{TableNote|meals|Chef Geustloaf|name={{Icons|Head Chef Bread|text=Head Chef Bread}}}}
-{{TableNote|meals|MrLoin Steak|name={{Icons|Misterloin Steak|text=Misterloin Steak}}}}
-{{TableNote|meals|Bill Jack Pep|name={{Icons|Bill Jack Pepper|text=Bill Jack Pepper}}}}
-{{TableNote|meals|Burned Mello|name={{Icons|Burned Marshmallow|text=Burned Marshmallow}}}}
 {{TableNote|meals|Divorce Cake|name={{Icons|Wedding Cake 2|text=Divorce Cake}}}}
 {{TableNote|plates|0|name=White}}
 {{TableNote|plates|1|name=Copper 1}}

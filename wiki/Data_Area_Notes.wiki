@@ -123,7 +123,7 @@ The table and its fields:
 {{TableNote|areas|Miner Mole Outskirts|id=S11}}
 {{TableNote|areas|Crawly Catacombs|id=S12}}
 {{TableNote|areas|The Worm Nest|id=S13}}
-{{TableNote|areas|KattleKruk's Volcano|id=SB|name=Kattlekruk's Volcano}}
+{{TableNote|areas|KattleKruk's Volcano|id=SB}}
 {{TableNote|areas|Spirit Village|id=VT}}
 {{TableNote|areas|Gooble Goop Creek|id=V1}}
 {{TableNote|areas|Picnic Bridgeways|id=V2}}

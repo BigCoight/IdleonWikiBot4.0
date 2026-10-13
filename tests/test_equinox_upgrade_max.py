@@ -7,7 +7,8 @@ them; the published rows on build 1.22.
 from __future__ import annotations
 
 import json
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
+from typing import Any
 
 import pytest
 
@@ -21,7 +22,7 @@ from idleonwikibot.subjects.equinox import Equinox
 OWN = 'c.asNumber(a.engine.getGameAttribute("CustomLists").h.DreamUpg[0|t][2])'
 
 
-def read(arms: str) -> dict[str, object]:
+def read(arms: str) -> Mapping[str, Any]:
     source = f'p._customBlock_Dreamstuff=function(e,t){{if("UpgMaxLV"==e)return {arms}}}'.encode()
     return read_equinox_upgrade_max(parse(source).root_node, source)
 
@@ -53,3 +54,10 @@ def test_each_upgrade_publishes_its_most_after_each_cloud(extracted: Callable[[s
     assert scims["max_super_bit_levels"] == 10
     assert scims["max_win_bonus"] == "+{ Equinox Max LV"
     assert rows["Equinox Dreams"]["max_clouds"] is None
+
+
+def test_a_dream_names_the_talent_its_cloud_opens(extracted: Callable[[str], Version]) -> None:
+    rows = Equinox(Source.for_version(extracted("1.22")), "1.22").challenges()
+    # Dream 5's reward is the game's "New Star Talent"; the talent's book route is that cloud.
+    assert [(one["number"], one["reward"], one["talent"]) for one in rows if one["talent"]] == [
+        (5, "New Star Talent", "Dreamer Damage")]

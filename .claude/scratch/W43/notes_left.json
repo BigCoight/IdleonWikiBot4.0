@@ -1,19 +1,5 @@
 [
  {
-  "page": "Data:3D Printer Notes",
-  "template": "Sample Size Bonuses",
-  "row": "W3 Merit Shop",
-  "field": "text",
-  "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
- },
- {
-  "page": "Data:Area Notes",
-  "template": "areas",
-  "row": "KattleKruk's Volcano",
-  "field": "name",
-  "reason": "the name the wiki shows for the row; the row's key is another name, so the note is the wiki's choice"
- },
- {
   "page": "Data:Breeding Notes",
   "template": "mobs",
   "row": "Sandy Pot",
@@ -47,13 +33,6 @@
   "row": "ChestB",
   "field": "name",
   "reason": "the name the wiki shows for the row; the row's key is another name, so the note is the wiki's choice"
- },
- {
-  "page": "Data:Coral Reef Notes",
-  "template": "Daily Coral",
-  "row": "Clamworks 6",
-  "field": "text",
-  "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
  },
  {
   "page": "Data:Dungeon Notes",
@@ -134,13 +113,6 @@
  },
  {
   "page": "Data:Skilling Bonus Notes",
-  "template": "Bubble Cauldrons",
-  "row": "Changing the Code Bribe",
-  "field": "text",
-  "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
- },
- {
-  "page": "Data:Skilling Bonus Notes",
   "template": "% All Stats",
   "row": "BobGoldPickle Chain",
   "field": "text",
@@ -150,62 +122,6 @@
   "page": "Data:Skilling Bonus Notes",
   "template": "% All Stats",
   "row": "Keychains",
-  "field": "text",
-  "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
- },
- {
-  "page": "Data:Skilling Bonus Notes",
-  "template": "Choppin Prowess, Multi-Log Chance",
-  "row": "Taped Up Timber (Bonus 2)",
-  "field": "text",
-  "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
- },
- {
-  "page": "Data:Skilling Bonus Notes",
-  "template": "Shrines",
-  "row": "Shrine Collective Bargaining Agreement",
-  "field": "text",
-  "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
- },
- {
-  "page": "Data:Skilling Bonus Notes",
-  "template": "Shrines",
-  "row": "Shrine World Order Bill",
-  "field": "text",
-  "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
- },
- {
-  "page": "Data:Skilling Bonus Notes",
-  "template": "Library",
-  "row": "Library Double Agent Bribe",
-  "field": "text",
-  "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
- },
- {
-  "page": "Data:Skilling Bonus Notes",
-  "template": "Printer and Samples",
-  "row": "W3 Merit Shop",
-  "field": "text",
-  "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
- },
- {
-  "page": "Data:Skilling Bonus Notes",
-  "template": "Cogs",
-  "row": "Taxidermied Cog Pouches Bribe",
-  "field": "text",
-  "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
- },
- {
-  "page": "Data:Skilling Bonus Notes",
-  "template": "Cooking New Recipe Speed",
-  "row": "Richelin Kitchen",
-  "field": "text",
-  "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
- },
- {
-  "page": "Data:Skilling Bonus Notes",
-  "template": "Cooking Speed",
-  "row": "Richelin Kitchen",
   "field": "text",
   "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
  },
@@ -240,13 +156,6 @@
  {
   "page": "Data:Skilling Bonus Notes",
   "template": "Skill AFK",
-  "row": "Hard Resources Set",
-  "field": "text",
-  "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
- },
- {
-  "page": "Data:Skilling Bonus Notes",
-  "template": "Skill AFK",
   "row": "Time Candy Chain",
   "field": "text",
   "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
@@ -255,20 +164,6 @@
   "page": "Data:Skilling Bonus Notes",
   "template": "Skill AFK",
   "row": "Keychains",
-  "field": "text",
-  "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
- },
- {
-  "page": "Data:Skilling Bonus Notes",
-  "template": "Skill AFK",
-  "row": "AFK Gains",
-  "field": "text",
-  "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
- },
- {
-  "page": "Data:Skilling Bonus Notes",
-  "template": "Mining Prowess, Multi-Ore Chance",
-  "row": "Dwarven Supplies (Bonus 2)",
   "field": "text",
   "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
  },
@@ -283,55 +178,6 @@
   "page": "Data:Skilling Bonus Notes",
   "template": "Mining EXP Gain",
   "row": "Keychains",
-  "field": "text",
-  "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
- },
- {
-  "page": "Data:Skilling Bonus Notes",
-  "template": "Artifact Chance",
-  "row": "Fractal Island",
-  "field": "text",
-  "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
- },
- {
-  "page": "Data:Skilling Bonus Notes",
-  "template": "Crafting",
-  "row": "Godlier Creation",
-  "field": "text",
-  "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
- },
- {
-  "page": "Data:Skilling Bonus Notes",
-  "template": "Trapping Power & Efficiency",
-  "row": "Box Statue",
-  "field": "text",
-  "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
- },
- {
-  "page": "Data:Skilling Bonus Notes",
-  "template": "Worship Tower Defense",
-  "row": "Crate of the Creator (Bonus 3)",
-  "field": "text",
-  "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
- },
- {
-  "page": "Data:Skilling Bonus Notes",
-  "template": "Worship Tower Defense",
-  "row": "Gaming Superbit",
-  "field": "text",
-  "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
- },
- {
-  "page": "Data:Skilling Bonus Notes",
-  "template": "Worship Tower Defense",
-  "row": "Gaming Superbit (2)",
-  "field": "text",
-  "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
- },
- {
-  "page": "Data:Skilling Bonus Notes",
-  "template": "Worship Power & Efficiency",
-  "row": "Twosoul Statue",
   "field": "text",
   "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
  },
@@ -488,19 +334,5 @@
   "row": "5",
   "field": "totem",
   "reason": "the name the wiki shows for the row; the row's key is another name, so the note is the wiki's choice"
- },
- {
-  "page": "Verminous",
-  "template": "EnemyNote",
-  "row": "",
-  "field": "area",
-  "reason": "a game fact not yet read from the game's code"
- },
- {
-  "page": "Verminous",
-  "template": "EnemyNote",
-  "row": "",
-  "field": "world",
-  "reason": "a game fact not yet read from the game's code"
  }
 ]

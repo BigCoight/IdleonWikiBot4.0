@@ -68,7 +68,11 @@ layout.dreams = {
     columns = {
         { kind = 'number', head = '№', id = 'number', field = 'number' },
         { kind = 'text', head = 'Dream', id = 'dream', field = 'challenge' },
-        { kind = 'text', head = 'Upgrade/Unlock', id = 'reward', field = 'reward' },
+        {
+            kind = 'text', head = 'Upgrade/Unlock', id = 'reward', field = 'reward',
+            -- The talent a dream's cloud opens, where it opens one.
+            ['then'] = { { kind = 'plain', field = 'talent', before = ': ' } },
+        },
     },
 }
 

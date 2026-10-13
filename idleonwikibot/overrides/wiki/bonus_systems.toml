@@ -851,3 +851,32 @@ page = "Breeding"
 name = "Shiny {displayName}"
 curve = "shinyBonus.bonusCurve"
 family = "World 4"
+
+[[system]]
+repository = "TaskShopUpgradeRepo"
+system = "Merit Shops"
+page = "Tasks"
+name = "Merit Shop"
+family = "Account"
+
+[[system]]
+repository = "GemShopItemRepo"
+system = "Gem Shop"
+page = "Gem Shop"
+name = "{shopName}"
+case = "title"
+family = "Account"
+
+[[system]]
+repository = "ClamworksPromotionRepo"
+system = "The Clamworks"
+page = "The Clamworks"
+name = "Clamworks {index}"
+family = "World 7"
+
+[[system]]
+repository = "FractalIslandBonusFacts"
+system = "Island Expeditions"
+page = "Island Expeditions"
+name = "Fractal Island"
+family = "World 2"

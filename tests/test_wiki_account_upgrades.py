@@ -132,3 +132,12 @@ def test_the_tomes_bonuses_are_its_rules(extracted: Callable[[str], Version]) ->
     assert [one["name"] for one in bonuses["bubbles"]] == [
         "TOME STRENGTH", "TOME AGILITY", "TOME WISDOM", "CROP CHAPTER", "STEALTH CHAPTER", "ESSENCE CHAPTER"]
     assert (len(bonuses["epilogue"]), bonuses["epilogue"][0]["most"], bonuses["epilogue"][0]["half"]) == (10, 420, 25)
+
+
+def test_weekly_digit_tasks_carry_the_least_count(extracted: Callable[[str], Version]) -> None:
+    tasks = json.loads(WeeklyBattles(Source.for_version(extracted("1.22")), "1.22").page().text)[
+        "_tables"]["tasks"]["rows"]
+    least = {at: one["least"] for at, one in enumerate(tasks) if one.get("least") is not None}
+    # ceil(ln(n) / 2.30259) >= 5: exactly 10,000 reads 4 digits, so five start at 10,001.
+    assert least == {17: 10001, 19: 10001, 20: 10001, 21: 10001, 22: 1000030, 23: 10001}
+    assert "Crabcake" in tasks[17]["requirement"] and tasks[17]["level"] == 5

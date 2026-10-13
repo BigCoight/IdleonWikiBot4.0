@@ -849,14 +849,14 @@ function p.bellMethods(frame)
 end
 
 -- The wiki's own facts on the Bell, Justice and Gambit tables live on
--- Data:Caverns Notes, one CavernsNote call per note, read through Module:Notes:
---   CavernsNote|Bell|<action>        display= replaces the action's text; note= follows it
---   CavernsNote|JusticeNpc|<npc>     display= replaces the name the game gives
---   CavernsNote|Justice|<case>       text=, approve=, reject= replace those cells; note= fills Notes
---   CavernsNote|Gambit|<name>        description=, challenge=: a row of the challenges table
+-- Data:Caverns Notes, one TableNote call per note, read through Module:Notes:
+--   TableNote|Bell|<action>        display= replaces the action's text; note= follows it
+--   TableNote|JusticeNpc|<npc>     display= replaces the name the game gives
+--   TableNote|Justice|<case>       text=, approve=, reject= replace those cells; note= fills Notes
+--   TableNote|Gambit|<name>        description=, challenge=: a row of the challenges table
 local Notes = require('Module:Notes')
 local NOTES_PAGE = 'Data:Caverns Notes'
-local NOTE_TEMPLATE = 'CavernsNote'
+local NOTE_TEMPLATE = 'TableNote'
 
 local notes_cache
 local function notes()

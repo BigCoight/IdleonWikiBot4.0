@@ -25,7 +25,6 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|seeds|Medal Seed|note=Requires Farming Lv. 120 and defeating [[Spelunking#Lore Bosses|Greg Lore Boss in Spelunking]].}}
 {{TableNote|crops|0|crop=Apple}}
 {{TableNote|crops|1|crop=Orange}}
 {{TableNote|crops|2|crop=Lemon}}
