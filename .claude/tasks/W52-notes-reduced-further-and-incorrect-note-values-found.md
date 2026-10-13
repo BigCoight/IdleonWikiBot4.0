@@ -1,5 +1,7 @@
 # Task W52 — Notes reduced further, and incorrect note values found
 
+**Merged 2026-10-13** (the maintainer): this brief also holds W53, the Gaming Mutation calculator, below as it was written. One survey stop covers both.
+
 **Model:** Opus · **Size:** L · **Touches:** `.claude/scratch/notes_audit.py`, `StatBonusRepo` and code facts (new fields and facts where none hold the data), subjects and modules whose notes go, every notes page, note templates
 
 **Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first**, its notes rules ("notes are not a data source"; "a note lives only on its notes page"; "every subject table reads `Data:<Subject> Notes` by default").
@@ -48,3 +50,27 @@ W51 (card drop chance) touches `Module:ItemSources`; agree before changing it. M
 - The notes count is reduced, with every kept note's reason.
 - `notes_audit.py` fails on a note standing in for, or contradicting, the code, and passes at the end.
 - **CHECK, DON'T RECALL**: every count re-read from its source.
+
+
+---
+
+## Merged in: W53 — Gaming: the Mutation calculator
+
+**Model:** Opus · **Size:** S · **Touches:** the Gaming subject and `Module:Gaming` (Mutation section), facts for the mutation's levels, chance and bit costs where none hold them
+
+**Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first.** **Lean**: fewest calls, short reports. A new fact is a shape first (`/capture`).
+
+### Source
+
+GitHub issue #5 (tomxc), found 2026-10-13:
+
+> Add a calculator under Gaming page Mutation section for level and % chance to evolve, showing bit costs, similar to the calculator in cards format under Fertilizer section.
+
+### How it runs
+
+1. **Read-only, a stop**: the mutation upgrade's level, evolve-chance and bit-cost formulas with their code lines; the cards drafted on the sandbox at 375 px and desktop, in the Fertilizer section's shape.
+2. **Publish** with the maintainer's go.
+
+### Acceptance
+
+The Mutation section has a card calculator: at any level, the % chance to evolve and the bit cost, matching the game at three levels. Issue #5's box ticked on merge. **CHECK, DON'T RECALL.**

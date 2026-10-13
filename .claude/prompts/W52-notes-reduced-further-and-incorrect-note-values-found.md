@@ -7,7 +7,7 @@
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
-| **Status** | **Ready.** The extended audit (incorrect values included) is the first stop. Start it in a fresh session. |
+| **Status** | **Ready.** Merged with W53 (Gaming Mutation calculator); one survey stop covers both. Start it in a fresh session. |
 
 **Why this model.** Opus: every note compared with the game's own value, and rules traced from talents, shops and NPCs into the code.
 

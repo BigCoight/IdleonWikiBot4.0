@@ -1,3 +1,5 @@
+**Merged into W52 on 2026-10-13**; its brief continues there.
+
 # Task W53 — Gaming: the Mutation calculator
 
 **Model:** Opus · **Size:** S · **Touches:** the Gaming subject and `Module:Gaming` (Mutation section), facts for the mutation's levels, chance and bit costs where none hold them
