@@ -1,7 +1,7 @@
 """``Module:WeeklyBattles/data.json``: Weekly Battles' tasks and actions.
 
 - **Tasks** (`WeeklyTaskRepo`): each task's text and requirement, in the game's
-  order.
+  order; a task counting digits gives the smallest count it accepts (`least`).
 - **Actions** (`WeeklyBossActionRepo`): each action, in the game's order, with its
   type (ATTACK, BUFF, MISC) and text.
 - **Bosses** (`WeeklyBossRepo`): each boss's name, health, health growth and
@@ -26,6 +26,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.facts.weeklyboss.weekly_digit_tasks import WEEKLY_DIGIT_TASKS
 from idleonwikibot.facts.weeklyboss.weekly_trophies import WEEKLY_TROPHIES
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.equinox.equinox_challenge_repo import EquinoxChallengeRepo
@@ -72,9 +73,14 @@ def _trophies(source: Source) -> dict[str, Any] | None:
 
 
 def _tasks(source: Source) -> list[dict[str, Any]]:
+    """Each task; a task counting digits (`WEEKLY_DIGIT_TASKS`) carries ``least``, the smallest
+    count the game reads as its digits."""
+    digits = source.repo(published(WEEKLY_DIGIT_TASKS)).row()
+    counted = set(digits.tasks) if digits is not None else set()
     return [
-        {"text": said(one.desc), "requirement": said(one.requirement), "level": one.req_for50}
-        for one in source.repo(WeeklyTaskRepo).as_list
+        {"text": said(one.desc), "requirement": said(one.requirement), "level": one.req_for50,
+         "least": digits.least(int(one.req_for50)) if digits is not None and at in counted else None}
+        for at, one in enumerate(source.repo(WeeklyTaskRepo).as_list)
     ]
 
 
