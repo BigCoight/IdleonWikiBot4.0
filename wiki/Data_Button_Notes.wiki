@@ -27,8 +27,6 @@ A line that matches no row, or a call missing its closing
 {{TableNote|bonuses|0|name=Research XP}}
 {{TableNote|bonuses|1|name=Minehead Currency}}
 {{TableNote|bonuses|2|name=Sushi Bucks}}
-{{TableNote|bonuses|3|name=Artifact Odds}}
 {{TableNote|bonuses|4|name=Xtra Masterclass Drops}}
 {{TableNote|bonuses|5|name=Spelunk POW}}
-{{TableNote|bonuses|8|name=Class EXP}}
 |}

@@ -23,6 +23,8 @@ layout.tasks = {
             id = 'description',
             field = 'requirement',
             fill = { ['{'] = { kind = 'amount', field = 'level' } },
+            -- A task counting digits: the smallest count the game reads as that many.
+            ['then'] = { { kind = 'number', field = 'least', commas = true, empty = '', before = ' (', after = '+)' } },
         },
     },
 }

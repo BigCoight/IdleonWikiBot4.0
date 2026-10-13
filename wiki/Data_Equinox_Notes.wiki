@@ -38,10 +38,6 @@ A line that matches no row, or a call missing its closing
 {{TableNote|upgrades|Hmm...|unlocks=Nothing yet.}}
 {{TableNote|dreams|5|reward=Unlocks [[File:Dreamer Damage.png|link=Special Talents#Dreamer Damage|36px]] Dreamer Damage Special Talent Book}}
 {{TableNote|dreams|13|dream=Get 100,000 sec of instant progress from a single use of {{Icons|Cranium Cooking|text=[[Cranium Cooking]]}} talent}}
-{{TableNote|dreams|16|dream=Fill half of your cog board, at least 48 slots, with {{Icons|Double Ultimate|text=Double Ultimate Cogs}}.}}
-{{TableNote|dreams|17|dream=Get a {{ItemDisplay|Lucky Lad}} trophy drop on a beginner type character<br>''Not equipping. Getting it from dropped by mob or skilling.''|reward=New Recipe in [[Smithing/Anvil_Tab_3|Anvil III]] for the {{ItemDisplay|Luckier Lad}} trophy}}
-{{TableNote|dreams|21|dream=Reach round 115 in the [[Breeding#Pet_Arena|Pet Arena]], but only using a team of 4 Pets or less}}
+{{TableNote|dreams|17|dream=Get a {{ItemDisplay|Lucky Lad}} trophy drop on a beginner type character<br>''Not equipping. Getting it from dropped by mob or skilling.''}}
 {{TableNote|dreams|22|dream=Upgrade the {{Icons|BobJoePickle}} [[Alchemy/Vials#Pickle Jar|Bobjoepickle]] vial to Lv 2. It will still do nothing, but one can dream!}}
-{{TableNote|dreams|25|dream=Get 2000 kills in a single [[Killroy's Slaughterhouse]] run. Seems like a lot, but compared to your deathnote, it really isn't huh...}}
-{{TableNote|dreams|36|dream=Get at least 100 [[Killroy%27s_Slaughterhouse|Killroy]] kills on half of all monsters in World 1, 2, 3, 4, 5, and 6, as shown in Killroy Prime in Rift}}
 |}
