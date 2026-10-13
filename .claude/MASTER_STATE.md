@@ -93,6 +93,7 @@ open questions before writing code.
 
 | # | Task | Prompt | Model | Effort | Size | Status | Files |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| W54 | [Notes sweep: Cargo note templates, wiki names, and the notes W52 kept](tasks/W54-notes-sweep-cargo-note-templates-wiki-names-and-kept-notes.md) | [dispatch](prompts/W54-notes-sweep-cargo-note-templates-wiki-names-and-kept-notes.md) | **Opus** | **high** | L | ✅ **Ready.** The maintainer, 2026-10-14: "Do another note sweep". After W52 (2,868 values, 70 kept): Cargo note templates (Talent, Tome, Tasks, NPC, Quest, Companion), 470+ wiki names, rule remarks, hidden rows; the check extended to Cargo templates | `notes_audit.py`, facts, subjects, notes pages, note templates |
 
 
 Effort: S under an hour, M a session, L more than one session.
