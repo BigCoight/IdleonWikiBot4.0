@@ -866,3 +866,11 @@ The Royal Armory screen draws an upgrade's icon as `RAupg` followed by the upgra
 
 Why this one is written out rather than found: the list ends before the upgrades do, and no other icon rule for them was found.
 
+
+### What opens the first breedable mob of World 2 and World 3?
+
+*About `Breeding[1]` and `PetStats`.*
+
+`Breeding[1][w]` counts the mobs open in world `w`. A new mob in an open world opens at `Breeding[1][w] = max(found + 2, Breeding[1][w])`, and World 4's first opens when the Massive Troll falls (`TrollDed`: `Breeding[1][3] = 1` where it is 0). Nothing sets `Breeding[1][1]` or `Breeding[1][2]` by number, and `PetStats` rows (`mushR 3 2 10 3 5`, `jarSand 16 2 10 3 7`) carry no column naming a mob that opens another world. Players report Sandy Pot opening with Red Mushroom, and Sheepie with Pincermin.
+
+Why this one is written out rather than found: the value is written through a world number computed elsewhere, and no rule ties it to a mob.
