@@ -120,10 +120,26 @@ local function link(page, words)
     return '[[' .. page .. '|' .. words .. ']]'
 end
 
+-- A vial as the game draws one: the bottle, the vial's item 22 of the bottle's
+-- 120 pixels lower and centred in its round body, and the glass over both,
+-- scaled to a list's 32px picture.
+local VIAL = { bottle = 'Vial Bottle 1.png', overlay = 'Vial Overlay 1.png', width = 32, height = 37,
+    item = 22, drop = 7, inset = 3 }
+
+local function vialPicture(item)
+    local layer = '<span style="position:absolute;left:%dpx;top:%dpx">[[File:%s|%dpx|link=]]</span>'
+    return string.format('<span style="position:relative;display:inline-block;width:%dpx;height:%dpx;' ..
+        'vertical-align:middle">', VIAL.width, VIAL.height) ..
+        string.format(layer, 0, 0, VIAL.bottle, VIAL.width) ..
+        string.format(layer, VIAL.inset, VIAL.drop, item .. '.png', VIAL.item) ..
+        string.format(layer, 0, 0, VIAL.overlay, VIAL.width) .. '</span>'
+end
+
 -- The name cell: the wiki's own picture template where the system has one.
 local function nameCell(name, bonus)
     local shown = bonus.item or name
     if bonus.icon == 'item' then return '{{ItemDisplay|' .. shown .. '}}' end
+    if bonus.vial then return vialPicture(bonus.vial) .. ' ' .. shown end
     if bonus.picture then return '[[File:' .. bonus.picture .. '|32px|link=]] ' .. shown end
     return shown
 end
@@ -220,7 +236,7 @@ end
 -- family's heading row.
 local FAMILIES = { 'Equipment', 'Cards', 'Talents', 'World 1', 'World 2', 'World 3', 'World 4', 'World 5',
     'World 6', 'World 7', 'Account' }
-local NOTED = 'From the notes'
+local NOTED = 'Not yet read from the game'
 local ICONS = { Equipment = 'Copper Helmet', Cards = 'Newbie Card Pack', Talents = 'Beginner Talent Book',
     Account = 'Account Wide icon', [NOTED] = 'WikiIcon' }
 for n = 1, 7 do ICONS['World ' .. n] = 'Quest Icon World' .. n end

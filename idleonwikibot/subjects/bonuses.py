@@ -198,7 +198,38 @@ def picture_name(system: System, row: dict[str, Any], place: int) -> str:
 @cache
 def wiki_pictures() -> frozenset[str]:
     """The picture files ``overrides/wiki/bonus_pictures.toml`` records the wiki holds."""
-    return frozenset(str(one) for one in load("bonus_pictures").get("files", []))
+    held = load("bonus_pictures")
+    return frozenset(str(one) for one in [*held.get("files", []), *held.get("aliases", {}).values()])
+
+
+@cache
+def _aliases() -> dict[str, str]:
+    """A system's name for a picture, to the wiki file that differs from it only
+    in case or punctuation (``bonus_pictures.toml``'s ``aliases``)."""
+    return {str(name): str(file) for name, file in load("bonus_pictures").get("aliases", {}).items()}
+
+
+def held_picture(name: str) -> str:
+    """The wiki file a picture name stands for: itself where the wiki holds it,
+    the file it differs from only in case or punctuation, or ""."""
+    if name in _aliases():
+        return _aliases()[name]
+    return name if name in wiki_pictures() else ""
+
+
+#: Vials are rows of the bubble repository. The game draws a vial as its item
+#: inside a bottle, and a list layers the same files from ``vial``, the item.
+VIAL_CAULDRON = "Vials"
+
+
+def _vial_item(source: Source, row: dict[str, Any]) -> str | None:
+    """The item a vial row holds, by its shown name; None for any other row."""
+    if row.get("cauldron") != VIAL_CAULDRON:
+        return None
+    for need in row.get("requirements") or []:
+        if need.get("kind") == "Item":
+            return source.item_name(str(need["item"]))
+    return None
 
 
 def _number(value: Any) -> float | None:
@@ -404,9 +435,12 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
         amount = _field(row, system.amount, bonus.slot) if system.amount else None
         if isinstance(amount, int | float) and not isinstance(amount, bool):
             entry["amount"] = amount
-        picture = picture_name(system, row, places.get(bonus.repository, {}).get(bonus.key, 0))
-        if picture and picture in wiki_pictures():
+        picture = held_picture(picture_name(system, row, places.get(bonus.repository, {}).get(bonus.key, 0)))
+        if picture:
             entry["picture"] = picture
+        vial = _vial_item(source, row)
+        if vial:
+            entry["vial"] = vial
         drawn[bonus] = entry
     names = _distinct(drawn, feeds)
     out = {}

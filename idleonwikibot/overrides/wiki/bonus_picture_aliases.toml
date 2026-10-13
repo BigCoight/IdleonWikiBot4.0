@@ -1,0 +1,30 @@
+# A bonus picture name the wiki holds under another name.
+#
+# WRITTEN BY CODE: no. Each entry is checked by hand against the wiki's file.
+#
+# Read by `python -m idleonwikibot.core.wiki.bonus_pictures`, which records each
+# entry whose file the wiki holds in bonus_pictures.toml's `aliases`. Names that
+# differ only in case or punctuation are found there without an entry here.
+
+[aliases]
+# The game's sprite is byte for byte the wiki's file, under the wiki's spelling.
+"Odd Litearture Alchemy Sigil.png" = "Odd Literature Alchemy Sigil.png"
+"Silicon - Minehead Currency Printer.png" = "Silicon - Minehead Money Printer.png"
+"Minceraft Gem.png" = "Minecraft Gem.png"
+"Tabula Rasastone.png" = "Tabule Rasastone.png"
+# A statue's file is named by its item.
+"Exp Statue.png" = "Exp Book Statue.png"
+"Coral Statue.png" = "Reef Coral Statue.png"
+# An import's upgrades are drawn with the import's picture.
+"Gaming Imports Autumn Squirrel (Upgrade 1).png" = "Gaming Imports Autumn Squirrel.png"
+"Gaming Imports Autumn Squirrel (Upgrade 2).png" = "Gaming Imports Autumn Squirrel.png"
+"Gaming Imports Autumn Squirrel (Upgrade 3).png" = "Gaming Imports Autumn Squirrel.png"
+"Gaming Imports King Rat of Olde (Upgrade 1).png" = "Gaming Imports King Rat of Olde.png"
+"Gaming Imports King Rat of Olde (Upgrade 2).png" = "Gaming Imports King Rat of Olde.png"
+"Gaming Imports King Rat of Olde (Upgrade 3).png" = "Gaming Imports King Rat of Olde.png"
+# The game draws these with a sprite another entry shares, byte for byte the
+# wiki's file.
+"Divorce Cake.png" = "Wedding Cake 2.png"
+"Big Frog Big Sad Achievement.png" = "Big Frog Sad Achievement.png"
+"I Like This Mob Achievement.png" = "Smirky Souls Achievement.png"
+"I LOVE These Mobs Achievement.png" = "Comatosed Gamer Achievement.png"

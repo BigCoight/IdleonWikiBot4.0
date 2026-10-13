@@ -36,3 +36,29 @@
 Defaults not overruled: a crafted item's Sources row keeps its anvil source
 beside the Recipe row; numbers in a tooltip are Numdisplay's short form only,
 since a hover cannot hold another hover.
+
+## Bonus pictures (relayed request), 2026-10-13
+
+Measured: 458 bonus rows drew no picture. None were cauldron bubbles; 80 were
+vials (`VialsBubble<n>.png`, a name the wiki does not use). The game has no
+per-vial art: it draws `aVials<level>`, the vial's item 22 px lower, then
+`aVialsOverlay<level>`.
+
+The maintainer's answers:
+
+1. **A vial's picture is layered in `Module:Bonuses` with CSS**: the game's
+   level-1 bottle and glass (uploaded once as `Vial Bottle 1.png` and `Vial
+   Overlay 1.png`) and the vial's item, centred in the bottle's round body.
+   The data page carries the item as `vial`; a new vial needs nothing more.
+2. **The other missing pictures are surveyed and fixed too**: the wiki's own
+   naming where it already holds the art (Sushi Station, Sneaking charms and
+   gems, Legend Talents, Sigils, Lab chips); names differing only in case or
+   punctuation, and file redirects, count as held; hand-checked aliases where
+   the wiki holds the same sprite under another name; 21 uploads from the
+   game's sprites (10 Divinity gods, 8 meals under their 1.22 names, one
+   talent, the vial bottle and glass).
+
+Left without a picture: Star Signs and Bribes (no art in the game), the
+Research grid (no per-bonus art found), Royal Armory upgrades 70 to 80 (the
+game's icon list stops at 69; asked on the developer list), and the Gaming
+Mutation upgrade.

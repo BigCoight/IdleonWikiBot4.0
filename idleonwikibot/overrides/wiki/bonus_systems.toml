@@ -1,5 +1,7 @@
 # How the wiki shows a bonus from each of the game's systems.
 #
+# WRITTEN BY CODE: no. Nothing in this project writes this file.
+#
 # `StatBonusRepo` says which game rows feed each stat; `Module:Bonuses` draws
 # them. This file says how a row of each repository reads on the wiki: what the
 # row is called, the system it belongs to and the page that system lives on,
@@ -239,7 +241,7 @@ repository = "SushiRepo"
 system = "Sushi Station"
 page = "Sushi Station"
 fixed = "unlockBonus"
-picture = "{name}.png"
+picture = "Sushi Station Sushi {index+1}.png"
 family = "World 7"
 
 [[system]]
@@ -343,8 +345,18 @@ mark_where = "kind=gemstone"
 counter = "gem"
 fixed = "bonusValue"
 curve = "bonusCurve"
-picture = "{name}.png"
+picture = "{kind}{name}.png"
 family = "World 6"
+
+# A charm's file is `Charm <name>.png` and a gemstone's `Gem <name>.png`; the
+# other kinds are named alone.
+[system.words.kind]
+charm = "Charm "
+pristineCharm = "Charm "
+gemstone = "Gem "
+hat = ""
+hand = ""
+symbol = ""
 
 [[system]]
 repository = "StatueRepo"
@@ -384,7 +396,7 @@ system = "Legend Talents"
 page = "Legend Talents"
 curve = "bonusCurve"
 dollar = "dollarCurve"
-picture = "{name}.png"
+picture = "Legend Talent {#n}.png"
 family = "Talents"
 
 [[system]]
@@ -491,7 +503,7 @@ repository = "LabChipRepo"
 system = "Lab Chips"
 page = "Laboratory"
 fixed = "baseValue"
-picture = "{name}.png"
+picture = "Lab - {name}.png"
 family = "World 4"
 
 [[system]]
@@ -793,7 +805,7 @@ system = "Sigils"
 page = "Alchemy"
 case = "title"
 tiers = "unlockBonus,boostBonus,level2Bonus,level3Bonus,level4Bonus"
-picture = "{name} Sigil.png"
+picture = "{name} Alchemy Sigil.png"
 family = "World 2"
 
 [[system]]

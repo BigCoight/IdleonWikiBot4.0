@@ -276,3 +276,19 @@ def test_a_stat_list_says_how_each_bonus_stacks_and_grows(page: dict[str, Any]) 
     assert stacks["Autumn Squirrel (Upgrade 2)"] == stacks["Purrmep (Gaming Speed)"] == "/%1"
     assert all(len(one["stacks"]) == len(one["bonuses"]) for one in page["stats"].values())
     assert page["bonuses"]["Kitsune Roxie"]["growth"] == "Linear"
+
+
+def test_a_name_the_wiki_holds_in_other_case_or_punctuation_is_an_alias() -> None:
+    from idleonwikibot.core.wiki.bonus_pictures import aliases
+
+    files = {"Book Of The Wise.png", "Upgrade Vault Mining Payday.png", "Gold Ore.png", "GOLD ORE.png"}
+    wanted = {"Book of the Wise.png", "Upgrade Vault Mining Payday$.png", "Gold Ore!.png", "Nothing.png"}
+    assert aliases(wanted, files) == {"Book of the Wise.png": "Book Of The Wise.png",
+                                      "Upgrade Vault Mining Payday$.png": "Upgrade Vault Mining Payday.png"}
+
+
+def test_a_vial_row_names_the_item_its_picture_layers(page: dict[str, Any]) -> None:
+    bonuses = page["bonuses"]
+    assert bonuses["Copper Corona"]["vial"] == "Copper Ore"
+    assert "vial" in bonuses["Flavorgil"] and "picture" not in bonuses["Flavorgil"]
+    assert "vial" not in bonuses["Roid Ragin"]
