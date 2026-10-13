@@ -49,6 +49,7 @@ from typing import Any
 from idleonwikibot.facts.misc.library_book_max import LIBRARY_BOOK_MAX
 from idleonwikibot.facts.misc.talent_book_conditions import TALENT_BOOK_CONDITIONS
 from idleonwikibot.facts.misc.talent_max_routes import TALENT_MAX_ROUTES
+from idleonwikibot.facts.world2.liquid_shop_book_levels import LIQUID_SHOP_BOOK_LEVELS
 from idleonwikibot.models.enums.component_kind import ComponentKind
 from idleonwikibot.models.enums.drop_kind import DropKind
 from idleonwikibot.models.enums.source_kind import SourceKind
@@ -336,6 +337,10 @@ class TalentBookRepo(Repository[TalentBooks]):
                 continue
             low, high = _levels(grant)
             name, named_by = handlers.get(reference, ("", SourceNamedBy.Unnamed))
+            climbs = self._liquid_climbs(name, named_by) if reference.endswith(LIQUID_SHOP) else []
+            if climbs:
+                low, high = climbs[0].low, climbs[0].high
+                climbs = climbs[1:]
             found[talent].append(
                 TalentBook(
                     kind=SourceKind.Code,
@@ -349,6 +354,28 @@ class TalentBookRepo(Repository[TalentBooks]):
                     **(self._liquid_price() if reference.endswith(LIQUID_SHOP) else {}),
                 )
             )
+            found[talent].extend(climbs)
+
+    def _liquid_climbs(self, name: str, named_by: SourceNamedBy) -> list[TalentBook]:
+        """The Liquid Shop book's levels (``liquid_shop_book_levels``): its own range first, then each
+        climb a completed dream allows, with the chance of a purchase landing in it. Empty for a build
+        that predates the fact."""
+        fact = self.fact(LIQUID_SHOP_BOOK_LEVELS)
+        if fact is None:
+            return []
+        climb, top = fact.climb_chance / 100, fact.top_chance / 100
+        dream = fact.dream + 1
+
+        def book(reference: str, low: int, high: int, chance: float | None = None) -> TalentBook:
+            return TalentBook(kind=SourceKind.Code, reference=reference, name=name, named_by=named_by, low=low,
+                              high=high, chance=chance, dream=None if chance is None else dream,
+                              origin=LIQUID_SHOP_BOOK_LEVELS.name)
+
+        return [
+            book(LIQUID_SHOP, fact.step, fact.step * fact.rolls),
+            book(f"{LIQUID_SHOP} dream", fact.climb_low, fact.climb_high, round(climb * (1 - top), 6)),
+            book(f"{LIQUID_SHOP} dream top", fact.top_low, fact.top_high, round(climb * top, 6)),
+        ]
 
     def _liquid_price(self) -> dict[str, Any]:
         """The Liquid Shop row that gives a book: its first purchase's price and the liquid it is paid in."""

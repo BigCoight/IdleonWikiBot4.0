@@ -15,6 +15,7 @@ from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.talent.talent_book_repo import TalentBookRepo
 from idleonwikibot.repos.talent.talent_cap_booster_facts import TalentCapBoosterFacts
+from idleonwikibot.repos.talent.talent_cap_bubble_facts import TalentCapBubbleFacts
 from idleonwikibot.repos.talent.talent_enhancement_threshold_facts import (
     TalentEnhancementThresholdFacts,
 )
@@ -70,6 +71,7 @@ def _book(one: TalentBook, item_name: Callable[[str], str] = str) -> dict[str, A
         "perPurchase": one.per_purchase,
         "island": island_title(one.island) if one.island else None,
         "phrase": one.phrase.replace("_", " "),
+        "dream": one.dream,
         # A liquid by its number, as the Alchemy data writes one (`Liquid1` is 1); another item by its name.
         "liquid": int(one.currency[len(LIQUID):]) if one.currency.startswith(LIQUID) else None,
         "currency": item_name(one.currency) if one.currency and not one.currency.startswith(LIQUID) else None,
@@ -135,6 +137,12 @@ def _raised_by(source: Source) -> dict[int, list[str]]:
     return out
 
 
+def _cap_from(source: Source) -> dict[int, dict[str, Any]]:
+    """Each talent whose highest level is a bubble's level plus a meal's bonus (`TalentCapBubbleFacts`)."""
+    return {int(one.talent): {"least": int(one.least), "bubble": one.bubble, "meal": one.meal}
+            for one in source.repo(TalentCapBubbleFacts).as_list}
+
+
 def talent_rows(source: Source) -> list[dict[str, Any]]:
     """Every talent the game defines, by the id it indexes them with.
 
@@ -152,6 +160,7 @@ def talent_rows(source: Source) -> list[dict[str, Any]]:
     shelf = source.repo(TalentBookRepo)
     files = pictures()
     raised = _raised_by(source)
+    cap_from = _cap_from(source)
     feeds = _feeds(source)
     enhanced = _enhanced_at(source)
     item_name = _item_names(source)
@@ -179,6 +188,7 @@ def talent_rows(source: Source) -> list[dict[str, Any]]:
                 "picture": files.get(str(one.name), f"{one.name}.png"),
                 **_books(shelf.get(str(one.id)), item_name),
                 **({"capRaisedBy": raised[one.id]} if one.id in raised else {}),
+                **({"capFrom": cap_from[one.id]} if one.id in cap_from else {}),
                 **({"feeds": feeds[one.id]} if one.id in feeds else {}),
                 **({"enhancedAt": enhanced[one.id]} if one.id in enhanced else {}),
             }
