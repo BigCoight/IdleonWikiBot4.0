@@ -168,6 +168,31 @@ layout.fertilizer = {
     },
 }
 
+layout.mutate = {
+    caption = 'Mutation Upgrade',
+    columns = {
+        { kind = 'plain', head = 'Upgrade', id = 'name', field = 'name' },
+        {
+            kind = 'costs',
+            head = 'Chance To Evolve',
+            id = 'effect',
+            formula = { field = 'effect_formula' },
+            lines = { { 'Each Growth Cycle', 'next' } },
+            format = { field = 'effect_format' },
+            unit = { field = 'effect_unit' },
+        },
+        {
+            kind = 'costs',
+            head = 'Cost',
+            id = 'cost',
+            formula = { field = 'cost_formula' },
+            format = 'bits',
+            today = { kind = 'bits', field = 'first_cost', before = "'''Level 0:''' " },
+        },
+        { kind = 'note', head = 'Notes', id = 'note' },
+    },
+}
+
 layout.bogLog = {
     caption = 'Time Forward For Guesses',
     form = 'table',
