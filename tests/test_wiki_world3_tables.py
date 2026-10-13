@@ -122,7 +122,8 @@ def test_worship_draws_its_totems_towers_ranks_and_sizes(extracted: Callable[[st
     page = {"totems": worship._totems(source, worship._soul(source)), "towers": worship._towers(source),
             "ranks": worship._enemies(source, "rank"), "sizes": worship._enemies(source, "size")}
     assert [one["soul"] for one in page["totems"]][:2] == ["Forest Soul", "Dune Soul"]
-    assert page["totems"][0] == {"area": "Forest Outskirts", "level": 1, "charge": 25, "soul": "Forest Soul"}
+    assert page["totems"][0] == {"area": "Forest Outskirts", "name": "Goblin Gorefest", "level": 1, "charge": 25,
+                                 "soul": "Forest Soul"}
     assert page["towers"][0]["name"] == "Pulse Mage"
     assert page["towers"][0]["materials"] == ["Redox Salts"]
     assert page["towers"][0]["traits"][0] == {"text": "+{% chance to multi hit", "value": 25}
@@ -139,7 +140,8 @@ def test_a_prayer_grows_a_tenth_of_its_first_level_value_each_level(extracted: C
     assert brain["bonus_curve"] == {"kind": "add", "per": 3, "base": 30, "offset": -1}
     assert (brain["bonus_range"], brain["max_level"]) == ("30 - 177", 50)
     # A totem is named by its note: the game names it only in its picture.
-    assert expanded(tables["totems"])[0]["default_name"] == "Totem 1"
+    assert expanded(tables["totems"])[0]["default_name"] == "Goblin Gorefest"
+    assert expanded(tables["totems"])[7]["default_name"] == "Totem 8"
 
 
 def test_a_new_tiny_cog_halves_its_chance_each_tier(extracted: Callable[[str], Version]) -> None:

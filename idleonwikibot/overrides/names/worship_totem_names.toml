@@ -1,0 +1,24 @@
+# The Worship totems whose name the game's totem list leaves as a placeholder.
+#
+# WHAT THIS IS FOR. The game names its totems in a list (`RANDOlist` "td_areas":
+# Goblin_Gorefest, Wakawaka_War ...), but writes `Tower_Defence_6` and
+# `Tower_Defence_7` for the sixth and seventh. Their names are in the game's own
+# text elsewhere: the achievement for each one's wave 50. A person picks the
+# achievement; `WorshipTotemRepo` takes the name only if that achievement's
+# description still holds it, and reports the entry otherwise.
+#
+# AN ENTRY.
+#
+#   index         the totem's position, from 0.
+#   achievement   the achievement's name, exactly as `RegAchieves` writes it.
+#   name          the totem's name as that description writes it.
+
+[[totem]]
+index = 5
+achievement = "No_Krakens?_):"
+name = "Citric_Conflict"
+
+[[totem]]
+index = 6
+achievement = "Penta_Defence"
+name = "Breezy_Battle"

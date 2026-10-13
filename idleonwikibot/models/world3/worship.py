@@ -20,6 +20,8 @@ class WorshipTotem(Model):
     index: Count
     #: The map this totem stands on, from `WorshipMapType`.
     map_index: Count = 0
+    #: The game's name for the totem, "" where it gives none (`WorshipTotemRepo`).
+    name: str = ""
 
     #: The trial monster's HP is this times the wave's base HP.
     monster_hp_multiplier: Numeric = at(0)

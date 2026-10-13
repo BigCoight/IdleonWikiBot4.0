@@ -68,6 +68,7 @@ FOLDER_OF: dict[str, str] = {
     "renamed": "names",
     "repo_identity": "names",
     "royal_statue_names": "names",
+    "worship_totem_names": "names",
     "save_containers": "names",
     "save_indexes": "names",
     "section_indexes": "names",

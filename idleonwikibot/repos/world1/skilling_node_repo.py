@@ -54,8 +54,21 @@ def _reaches(measure: Callable[[int], float], least: float, strictly: bool = Fal
     return reaches
 
 
+#: A catching node's id and its nest monster's, each followed by the same number.
+BUG, NEST = "Bug", "BugNest"
+#: The ``afkType`` of a catching node.
+CATCHING = "CATCHING"
+
+
 class SkillingNodeRepo(Repository[SkillingNode]):
-    """One row per node of the four skills, keyed by its monster id, in the game's order."""
+    """One row per node of the four skills, keyed by its monster id, in the game's order.
+
+    A catching node ``Bug<n>`` is drawn as nest ``BugNest<n>``, a monster of its own; the nest's name is
+    the node's ``nest``. The game pairs them by number and puts nest ``n`` on the map ``BugNestCurrentMap``
+    gives it, which is checked to be one of the node's own maps where both are known.
+    """
+
+    sections = ("BugNestCurrentMap",)
     category = "Worlds/1"
 
     monsters: MonsterRepo
@@ -88,4 +101,19 @@ class SkillingNodeRepo(Repository[SkillingNode]):
             except (RuleRefused, ValueError) as error:
                 self.version.problem(f"{HARVEST_RULES.name} {node}: {error}")
                 continue
+            if row.skill == CATCHING:
+                row = row.model_copy(update={"nest": self._nest(node, row.areas)})
             self.add(node, row)
+
+    def _nest(self, node: str, areas: list[str]) -> str:
+        """The name of catching node ``node``'s nest, "" where the game has none."""
+        number = node.removeprefix(BUG)
+        nest = self.monsters.get(f"{NEST}{number}") if number.isdigit() else None
+        if nest is None:
+            return ""
+        nest_maps = self.section("BugNestCurrentMap")
+        maps = self.maps.as_list
+        at = int(nest_maps[int(number) - 1]) if int(number) <= len(nest_maps) else -1
+        if areas and 0 <= at < len(maps) and str(maps[at].name).replace("_", " ") not in areas:
+            self.version.problem(f"SkillingNodeRepo: nest {NEST}{number} stands on map {at}, not on {node}'s maps")
+        return str(nest.name).replace("_", " ")
