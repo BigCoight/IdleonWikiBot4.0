@@ -1,4 +1,4 @@
-"""How often each card drops, gathered from every table that mentions one."""
+"""How often each card drops: from its own monster, or the best other source."""
 
 from __future__ import annotations
 
@@ -7,11 +7,8 @@ from typing import Any
 from idleonwikibot.models.item.card_drop_chance import CardDropChance
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.card.card_repo import CardRepo
+from idleonwikibot.repos.enemy.monster_drop_repo import MonsterDropRepo
 from idleonwikibot.repos.names import NameSource
-
-#: Columns of a `MonsterDrops` row: what drops, how often, how many, and a
-#: fourth the tables fill with `N/A`.
-DROP_ITEM, DROP_CHANCE = 0, 1
 
 #: Which lists of a `FishPools` entry hold the cards and their chances. The
 #: entry is six parallel lists -- fish, three ladders of numbers, then these two
@@ -27,52 +24,62 @@ DUNGEON_CHANCE = 7
 #: ordinary loot, and there is nothing else marking one.
 CARD_PREFIX = "Cards"
 
+#: The kinds of source a chance is read from, as `SourceKind` names them.
+DROP, DUNGEON = "Drop", "Dungeon"
+
 
 class CardDropChanceRepo(Repository[CardDropChance]):
     """Card drop chances, keyed by the card item's internal name.
 
-    Three tables list cards and they disagree with each other, so the highest
-    chance wins -- see :class:`CardDropChance` for why, and for what an answer
-    that depends on read order costs. Gathering into a dictionary first also
-    keeps the base class's duplicate-key reporting quiet: a card appearing in
-    several tables is ordinary, not a fault in the game's data.
+    The card's own monster's row in `MonsterDropRepo` (which holds what each
+    fight really rolls) where it has one; otherwise the highest chance of the
+    other drop lists, the fishing pools and the dungeons, with that source
+    recorded. See :class:`CardDropChance`.
+
+    ``dungeon_chances`` holds each card's dungeon card chance by card item,
+    for the source rows that draw a dungeon.
     """
 
-    sections = ("MonsterDrops", "FishPools", "DungMobs")
+    sections = ("FishPools", "DungMobs")
     category = "Item"
     ts_keyed = True
     names_from = NameSource.ITEM
 
     cards: CardRepo
+    drops: MonsterDropRepo
+
+    dungeon_chances: dict[str, float]
 
     def build(self) -> None:
-        best: dict[str, float] = {}
-        self._read_monsters(best)
-        self._read_fish_pools(best)
-        self._read_dungeons(best)
-        for name, chance in best.items():
-            self.add(name, CardDropChance(drop_chance=chance))
+        offers: dict[str, list[tuple[float, str, str]]] = {}
+        own: dict[str, float] = {}
+        monster_of = {f"{CARD_PREFIX}{key}": str(card.monster) for key, card in self.cards.items()}
+        for table in self.drops.as_list:
+            for drop in table.drops:
+                item = str(drop.item)
+                if not item.startswith(CARD_PREFIX) or item.startswith("CardPack"):
+                    continue
+                if monster_of.get(item) == str(table.monster) and float(drop.chance) > 0:
+                    own.setdefault(item, float(drop.chance))
+                else:
+                    self._offer(offers, item, drop.chance, str(table.monster), DROP)
+        self._read_fish_pools(offers)
+        self.dungeon_chances = self._read_dungeons(offers)
+        for item in sorted(set(own) | set(offers)):
+            if item in own:
+                self.add(item, CardDropChance(drop_chance=own[item]))
+                continue
+            chance, reference, kind = max(offers[item], key=lambda one: one[0])
+            self.add(item, CardDropChance(drop_chance=chance, source=reference, source_kind=kind))
 
     @staticmethod
-    def _offer(best: dict[str, float], name: str, chance: Any) -> None:
+    def _offer(offers: dict[str, list[tuple[float, str, str]]], item: str, chance: Any, reference: str,
+               kind: str) -> None:
         value = float(chance)
-        if value > best.get(name, -1.0):
-            best[name] = value
+        if value > 0:
+            offers.setdefault(item, []).append((value, reference, kind))
 
-    def _read_monsters(self, best: dict[str, float]) -> None:
-        for monster, drops in self.section("MonsterDrops").items():
-            for index, row in enumerate(drops):
-                if len(row) <= DROP_CHANCE:
-                    self.version.problem(
-                        f"MonsterDrops[{monster}][{index}] has {len(row)} "
-                        f"column(s), too few to hold a drop chance"
-                    )
-                    continue
-                if not str(row[DROP_ITEM]).startswith(CARD_PREFIX):
-                    continue
-                self._offer(best, row[DROP_ITEM], row[DROP_CHANCE])
-
-    def _read_fish_pools(self, best: dict[str, float]) -> None:
+    def _read_fish_pools(self, offers: dict[str, list[tuple[float, str, str]]]) -> None:
         for pool, lists in self.section("FishPools").items():
             if len(lists) <= POOL_CHANCES:
                 self.version.problem(
@@ -88,13 +95,14 @@ class CardDropChanceRepo(Repository[CardDropChance]):
                     f"{len(chances)} chance(s)"
                 )
             for name, chance in zip(names, chances, strict=False):
-                self._offer(best, name, chance)
+                self._offer(offers, str(name), chance, str(pool), DROP)
 
-    def _read_dungeons(self, best: dict[str, float]) -> None:
+    def _read_dungeons(self, offers: dict[str, list[tuple[float, str, str]]]) -> dict[str, float]:
         # The dungeon table is keyed by monster, not by card, so it needs the
         # card list to say which card each monster drops. Monsters with no card
         # -- 9 of the 49 in 1.19 -- are simply not carded, which is not a fault.
         by_monster = {card.monster: card.id for _, card in self.cards.items()}
+        found: dict[str, float] = {}
         for monster, row in self.section("DungMobs").items():
             card = by_monster.get(monster)
             if card is None:
@@ -105,4 +113,8 @@ class CardDropChanceRepo(Repository[CardDropChance]):
                     f"card chance at [{DUNGEON_CHANCE}]"
                 )
                 continue
-            self._offer(best, f"{CARD_PREFIX}{card}", row[DUNGEON_CHANCE])
+            item = f"{CARD_PREFIX}{card}"
+            self._offer(offers, item, row[DUNGEON_CHANCE], str(monster), DUNGEON)
+            if float(row[DUNGEON_CHANCE]) > 0:
+                found[item] = float(row[DUNGEON_CHANCE])
+        return found

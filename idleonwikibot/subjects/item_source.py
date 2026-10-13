@@ -9,6 +9,7 @@ from typing import Any
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.enums.source_kind import SourceKind
+from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.item_source_repo import ItemSourceRepo
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
@@ -181,6 +182,22 @@ def _presented(source: Source, item: str, one: Any, said: dict[str, Any]) -> Non
         said["name"], said["page"] = _unnamed_sources()[one.reference]
 
 
+def published_name(source: Source, item: str, one: Any) -> str:
+    """A source's name as the item's sources list publishes it."""
+    said: dict[str, Any] = {"name": _source_name(source, one)}
+    _presented(source, item, one, said)
+    return str(said.get("name") or "")
+
+
+def _own_monster_first(source: Source, item: str, held: list[Any]) -> list[Any]:
+    """A card's list with its own monster's drop row first, the rest in order."""
+    card = source.repo(CardRepo).get(item.removeprefix("Cards")) if item.startswith("Cards") else None
+    if card is None:
+        return held
+    monster = str(card.monster)
+    return sorted(held, key=lambda one: not (one.kind == SourceKind.Drop and one.reference == monster))
+
+
 def _unnamed_sources() -> dict[str, tuple[str, str]]:
     """`overrides/wiki/source_names.toml`: a drop reference to its name and page."""
     return {
@@ -205,7 +222,7 @@ def item_source_data(source: Source, version: str) -> DataPage:
 
     `ordering` is the source's place in that item's list, published so a page
     can draw them in the order the bot found them rather than whatever order
-    Cargo hands back.
+    Cargo hands back. A card's own monster's drop row comes first.
 
     `origin` says **which part of the bot claimed this**, and it is the one
     column here that is not about the game: a row saying `DropTableRepo` is a
@@ -227,7 +244,8 @@ def item_source_data(source: Source, version: str) -> DataPage:
     for item, held in source.repo(ItemSourceRepo).items():
         # Filtered before numbering: `ordering` is the source's place in the
         # item's list, and skipping mid-count would leave gaps in it.
-        from_game = [one for one in held.sources if one.kind not in NOT_PUBLISHED]
+        from_game = _own_monster_first(
+            source, item, [one for one in held.sources if one.kind not in NOT_PUBLISHED])
         for at, one in enumerate(from_game, start=1):
             said = one.model_dump(by_alias=True)
             said["name"] = _source_name(source, one)

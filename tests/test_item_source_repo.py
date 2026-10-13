@@ -284,6 +284,7 @@ def _repo() -> ItemSourceRepo:
         {"1": SimpleNamespace(dungeon=1, monsters=["frogP"], items=["DungeonA1"])}
     )
     repo.cards_held = _Rows({"X0": SimpleNamespace(monster="frogP")})  # type: ignore[assignment]
+    repo.card_chances = SimpleNamespace(dungeon_chances={"CardsX0": 0.004})  # type: ignore[assignment]
     repo.gifts = _Rows(  # type: ignore[assignment]
         {"ResetFrag": SimpleNamespace(item="ResetFrag", chance=0.04, talent=25)}
     )

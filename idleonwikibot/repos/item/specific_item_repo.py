@@ -283,4 +283,6 @@ class SpecificItemRepo(Repository[BaseItem]):
             definition,
             card=card,
             drop_chance=None if chance is None else chance.drop_chance,
+            drop_source="" if chance is None else chance.source,
+            drop_source_kind="" if chance is None else chance.source_kind,
         )

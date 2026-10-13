@@ -178,16 +178,27 @@ class TestCardDropChance:
         version: Version = build(**{**base, **extra})
         return version
 
-    def test_the_highest_chance_across_sources_wins(self, build: BuildVersion) -> None:
-        # Keeping whichever is read last publishes 20 cards at 0, because the
-        # dungeon pass comes last and a dungeon entry of 0 overwrites the
-        # overworld monster that really does drop them.
+    def test_the_cards_own_monster_wins_over_a_better_dungeon(self, build: BuildVersion) -> None:
+        # Neyeptune drops its card 1 in 10,000 overworld and 1 in 100 in the
+        # Glacial Basement; the card's chance is the monster's own.
         version = self.make(
             build,
-            MonsterDrops={"frogG": [["CardsA2", "0.01", "1", "N/A"]]},
-            DungMobs={"frogG": [6, 0, 0.01, 0.0015, -1, 3, 0.1, 0]},
+            MonsterDrops={"frogG": [["CardsA2", "0.003", "1", "N/A"]]},
+            DungMobs={"frogG": [6, 0, 0.01, 0.0015, -1, 3, 0.1, 0.007]},
         )
-        assert CardDropChanceRepo.load(version).require("CardsA2").drop_chance == 0.01
+        chance = CardDropChanceRepo.load(version).require("CardsA2")
+        assert (chance.drop_chance, chance.source) == (0.003, "")
+
+    def test_without_its_monster_the_best_other_source_is_named(self, build: BuildVersion) -> None:
+        # A dungeon of 0 is no source, and the higher of the rest is kept with
+        # the reference it came from.
+        version = self.make(
+            build,
+            MonsterDrops={"frogBoss": [["CardsA2", "0.002", "1", "N/A"]]},
+            DungMobs={"frogG": [6, 0, 0.01, 0.0015, -1, 3, 0.1, 0.004]},
+        )
+        chance = CardDropChanceRepo.load(version).require("CardsA2")
+        assert (chance.drop_chance, chance.source, chance.source_kind) == (0.004, "frogG", "Dungeon")
 
     def test_a_card_pack_is_not_a_card(self, build: BuildVersion) -> None:
         # Testing the first four characters gives `CardPack6` -- a pack, not a

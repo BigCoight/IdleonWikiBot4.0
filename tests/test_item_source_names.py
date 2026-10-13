@@ -40,7 +40,8 @@ def test_a_bubble_links_its_cauldron_page_at_its_heading() -> None:
 def test_a_drop_the_game_leaves_unnamed_takes_the_wikis_name_where_listed() -> None:
     said = _shown(SourceKind.Drop, "", reference="GiantMobzz69")
     assert (said["name"], said["page"]) == ("Giant Monsters", "Giant Monsters")
-    assert _shown(SourceKind.Drop, "", reference="GrasslandsBoss")["name"] == ""
+    assert _shown(SourceKind.Drop, "", reference="GrasslandsBoss")["name"] == "Amarok (boss drop table)"
+    assert _shown(SourceKind.Drop, "", reference="BirchTree2")["name"] == ""
 
 
 def test_an_offer_titled_only_with_the_shops_name_shows_no_title() -> None:
