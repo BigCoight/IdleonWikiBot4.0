@@ -98,6 +98,22 @@ def _flavour_text(text: str) -> str:
     return READOUT.sub("", text.split("@")[0]).strip()
 
 
+#: The flavours that multiply Cooking Mastery EXP, by their place in the game's
+#: order, each with the page box of its level and what its amount is multiplied
+#: by (``BonusAmountcook``'s branches): the ladles' log, the account's Cooking LV
+#: above a floor, Divorce Cake's level above a floor, the ribbons' total rank,
+#: and the mastery rank as the screen shows it. SMOKY (3) is a rank-up chance.
+EXP_FLAVOURS = {0: "masterySalty", 1: "masterySpicy", 2: "masterySweet", 4: "masterySour", 5: "masterySavory"}
+
+#: The page boxes the combined calculator reads, with their labels.
+MASTERY_INPUTS = (
+    ("masterySalty", "SALTY LV"), ("masterySpicy", "SPICY LV"), ("masterySweet", "SWEET LV"),
+    ("masterySour", "SOUR LV"), ("masterySavory", "SAVORY LV"), ("masteryLadles", "Ladles used"),
+    ("masteryCookingLv", "Account Cooking LV"), ("masteryCakeLv", "Divorce Cake LV"),
+    ("masteryRibbons", "Total ribbon ranks"), ("masteryRank", "Mastery Rank"),
+)
+
+
 #: The combinations a recipe row compares, by the field naming each.
 COMBOS = ("luck", "fire", "earliest")
 
@@ -129,7 +145,7 @@ class Cooking(Subject):
     # Cooking Mastery's pink flavours: the screen's rank that unlocks each, what
     # a level adds, and the game's hover; ``curve`` is the bonus by level where it
     # is not simply the amount times the level (SMOKY's rank-up chance, a decay).
-    mastery_flavours = Table("mastery_flavour_rows", key="flavour", notes=False)
+    mastery_flavours = Table("mastery_flavour_rows", key="flavour", notes=False, values="mastery_flavour_values")
 
     def call_for(self, function: str, args: str, page: str | None = None) -> tuple[str, str]:
         """The meal levels' board is ``plates``, as its notes name it."""
@@ -201,6 +217,25 @@ class Cooking(Subject):
                 return []
             out.append({"points": points, "multiplier": math.floor(multiplier * 1000 + 0.5) / 1000})
         return out
+
+    def mastery_flavour_values(self) -> dict[str, Any]:
+        """The calculator combining the EXP flavours: each page box, and the product
+        of their multipliers as a formula of the boxes."""
+        mastery = self.source.repo(CookingMasteryRepo)
+        scaling = mastery.scaling
+        held = {one.index: one for one in mastery.as_list}
+        if scaling is None or any(index not in held for index in EXP_FLAVOURS):
+            return {}
+        by = {
+            0: "log(max(masteryLadles, 1)) / log(10)",
+            1: f"max(0, masteryCookingLv - {scaling.spicy_above:g})",
+            2: f"max(0, masteryCakeLv - {scaling.sweet_above:g})",
+            4: "masteryRibbons",
+            5: "masteryRank",
+        }
+        terms = [f"(1 + {float(held[index].per_level):g} * {box} * {by[index]} / 100)"
+                 for index, box in EXP_FLAVOURS.items()]
+        return {"combined": check(" * ".join(terms)), "inputs": [list(one) for one in MASTERY_INPUTS]}
 
     def mastery_flavour_rows(self) -> list[dict[str, Any]]:
         mastery = self.source.repo(CookingMasteryRepo)

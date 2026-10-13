@@ -51,3 +51,10 @@ def test_a_meals_multiplier_reaches_one_point_eight_at_twenty_points() -> None:
     formula = "1 + 100 * L / (L + 5) / 100"
     assert round(at(formula, 20), 3) == 1.8
     assert round(at(formula, 5), 3) == 1.5
+
+
+def test_the_combined_calculator_multiplies_the_exp_flavours() -> None:
+    formula = ("(1 + 200 * masterySalty * log(max(masteryLadles, 1)) / log(10) / 100)"
+               " * (1 + 20 * masterySavory * masteryRank / 100)")
+    boxes = {"masterySalty": 1, "masteryLadles": 1000, "masterySavory": 1, "masteryRank": 3}
+    assert round(at(formula, 1, boxes), 6) == round(7 * 1.6, 6)
