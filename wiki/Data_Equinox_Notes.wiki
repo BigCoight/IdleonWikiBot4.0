@@ -36,7 +36,6 @@ A line that matches no row, or a call missing its closing
 {{TableNote|upgrades|Equinox Symbols|unlocks=Gives additional levels to talents. Works as Symbols of Beyond or similar additional Talent Levels bonuses.}}
 {{TableNote|upgrades|Voter Rights|unlocks=Gives a higher bonus from the [[Bonus Ballot]].}}
 {{TableNote|upgrades|Hmm...|unlocks=Nothing yet.}}
-{{TableNote|dreams|5|reward=Unlocks [[File:Dreamer Damage.png|link=Special Talents#Dreamer Damage|36px]] Dreamer Damage Special Talent Book}}
 {{TableNote|dreams|13|dream=Get 100,000 sec of instant progress from a single use of {{Icons|Cranium Cooking|text=[[Cranium Cooking]]}} talent}}
 {{TableNote|dreams|17|dream=Get a {{ItemDisplay|Lucky Lad}} trophy drop on a beginner type character<br>''Not equipping. Getting it from dropped by mob or skilling.''}}
 {{TableNote|dreams|22|dream=Upgrade the {{Icons|BobJoePickle}} [[Alchemy/Vials#Pickle Jar|Bobjoepickle]] vial to Lv 2. It will still do nothing, but one can dream!}}
