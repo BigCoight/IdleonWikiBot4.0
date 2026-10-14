@@ -122,6 +122,16 @@ amount = "specific.goldenFoodData.amount"
 family = "Equipment"
 
 [[system]]
+repository = "DungeonKeychainBonusRepo"
+system = "Keychains"
+page = "Keychains"
+name = "{displayName}"
+icon = "item"
+text = "+{#a} {bonuses[].bonus}"
+tiers = "bonuses[].lvl1,bonuses[].lvl2,bonuses[].lvl3"
+family = "Equipment"
+
+[[system]]
 repository = "CardRepo"
 system = "Cards"
 page = "Cards"

@@ -139,6 +139,18 @@ normalise = "misc"
 evidence = "EtcBonuses(e) returns DNSM.TotalStatsETCmap[IDforETCbonus[e]]; TotalStats(\"calcEtcBonuses\") fills that map from each equipped item's misc text (TotalStatsDT2) and its UQ value."
 
 [[source]]
+call = "EtcBonuses"
+key = 0
+repository = "DungeonKeychainBonusRepo"
+match = "bonuses[].bonus"
+text = "#match"
+via_repository = "EtcBonusRepo"
+via_match = "id"
+via_value = "bonus"
+normalise = "misc"
+evidence = "A keychain's definition holds no misc text of its own (UQ1txt \"0\"): calcEtcBonuses reads the equipped copy's rolled UQ1txt/UQ2txt instead, drawn from the DungKEYCHAINS rows of its tier (DungeonKeychainBonusRepo). EtcBonuses(\"52\") (AGI) counts Dumbphone Chain's \"Agi\"."
+
+[[source]]
 call = "CardBonusREAL"
 key = 0
 repository = "CardRepo"
