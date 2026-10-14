@@ -41,7 +41,7 @@ layout.pool = {
     form = 'table',
     sortable = true,
     columns = {
-        { kind = 'picture', id = 'picture', field = 'picture_file', size = 40, name = 'name' },
+        { kind = 'picture', head = 'Pet', id = 'picture', field = 'picture_file', size = 40, name = 'name' },
         {
             kind = 'number',
             head = 'Full Price',
@@ -59,7 +59,7 @@ layout.stats = {
     form = 'table',
     sortable = true,
     columns = {
-        { kind = 'picture', id = 'picture', field = 'picture_file', size = 40, name = 'name' },
+        { kind = 'picture', head = 'Pet', id = 'picture', field = 'picture_file', size = 40, name = 'name' },
         { kind = 'number', head = 'Full Price', id = 'base', field = 'base', commas = true },
         { kind = 'amount', head = 'Days Seen', id = 'seen', field = 'seen' },
         { kind = 'chance', head = 'Share of Days', id = 'share', field = 'share' },

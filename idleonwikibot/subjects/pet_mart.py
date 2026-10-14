@@ -66,7 +66,7 @@ class PetMart(Subject):
         "pool_rows", key="name", filters=("mart",), caption="Offered Since {since}", sortable=True,
         form="table",
         columns=[
-            col.picture(None, file=PICTURE, size=40, name="name", id="picture"),
+            col.picture("Pet", file=PICTURE, size=40, name="name", id="picture"),
             col.number("Full Price", "base", commas=True, after=CURRENCY),
             col.plain("First Seen", "first"),
         ],
@@ -75,7 +75,7 @@ class PetMart(Subject):
         "stat_rows", key="name", filters=("mart",), caption="{days} Recorded Days", sortable=True,
         form="table", values="stat_values",
         columns=[
-            col.picture(None, file=PICTURE, size=40, name="name", id="picture"),
+            col.picture("Pet", file=PICTURE, size=40, name="name", id="picture"),
             col.number("Full Price", "base", commas=True),
             col.amount("Days Seen", "seen"),
             col.chance("Share of Days", "share"),
