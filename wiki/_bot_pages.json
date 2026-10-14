@@ -780,6 +780,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Pet Mart",
+  "revid": 104392,
+  "summary": "Create Pet Mart",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Pet Mart/History",
+  "revid": 104393,
+  "summary": "Create Pet Mart/History",
+  "how": "created by the bot"
+ },
+ {
   "title": "Quests/Shimmerfin Deep",
   "revid": 104114,
   "summary": "Quests drawn from the NPC data, by map",
@@ -885,6 +897,24 @@
   "title": "Template:TomeTable/sandbox",
   "revid": 103928,
   "summary": "Draft of the next change: the game's own explanations and hints drawn from the data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tournament",
+  "revid": 104394,
+  "summary": "Create Tournament",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tournament Shop",
+  "revid": 104396,
+  "summary": "Redirect to Pet Mart",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tournament/Raids",
+  "revid": 104395,
+  "summary": "Create Tournament/Raids",
   "how": "created by the bot"
  },
  {
@@ -1218,6 +1248,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Pet Mart",
+  "revid": 104388,
+  "summary": "Sandbox draft: Pet Mart",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pet Mart/History",
+  "revid": 104389,
+  "summary": "Sandbox draft: Pet Mart/History",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Phone Rule/styles.css",
   "revid": 99569,
   "summary": "W19: phone rule for tables, TemplateStyles copy for testing",
@@ -1347,6 +1389,18 @@
   "title": "User:BigCoight/sandbox/Tooltip Marks/Changes",
   "revid": 104160,
   "summary": "Changes of the item tooltip and ribbon text drafts",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Tournament",
+  "revid": 104390,
+  "summary": "Sandbox draft: Tournament",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Tournament/Raids",
+  "revid": 104391,
+  "summary": "Sandbox draft: Tournament/Raids",
   "how": "created by the bot"
  },
  {
