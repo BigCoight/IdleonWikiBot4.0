@@ -1,5 +1,7 @@
 # The Worship totems whose name the game's totem list leaves as a placeholder.
 #
+# WRITTEN BY CODE: no. A person writes each entry; a regeneration cannot touch it.
+#
 # WHAT THIS IS FOR. The game names its totems in a list (`RANDOlist` "td_areas":
 # Goblin_Gorefest, Wakawaka_War ...), but writes `Tower_Defence_6` and
 # `Tower_Defence_7` for the sixth and seventh. Their names are in the game's own

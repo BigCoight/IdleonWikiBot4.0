@@ -17,11 +17,11 @@
 container = "OptionsListAccount"
 index = 71
 name = "Dungeon XP"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_customBlock_WhenUPressPlayButton`, `_customBlock_ItemUsed` and 1 more; the slot is stepped from its own contents, so it is a running count"
-evidence = "`dungeons.xp = optionList[71]`, data/domain/dungeons.tsx:270. The next line compares it against a rank requirement table."
+evidence = "`dungeons.xp = optionList[71]`, data/domain/dungeons.tsx:270. The next line compares it against a rank requirement table. · the game adds every Dungeon Credit collected to it: the `DungCredits1` drop and `_customBlock_ItemUsed(\"DungCredits1\")`, `Math.round(OptionsListAccount[71] + amount)`"
 
 [[entry]]
 container = "OptionsListAccount"
