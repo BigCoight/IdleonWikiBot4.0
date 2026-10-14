@@ -754,6 +754,22 @@ python -m idleonwikibot server fetch
 | `--game-dir` | no | The game's install directory. |
 | `--server-archive` | no | Where snapshots are kept. Default `./archive-server`. |
 
+The credentials file holds `refresh_token = "..."`, or `email` and `password`
+(at the top or under `[server]`); with both, the refresh token is used. The
+game cannot create accounts, so the token belongs to an existing, Google-linked
+account. Take it once, by hand:
+
+1. Sign into the game's web version with Google in a browser.
+2. Open the developer tools, then Application, then IndexedDB, then
+   `firebaseLocalStorageDb`, then `firebaseLocalStorage`.
+3. Copy `stsTokenManager.refreshToken` into the file.
+4. Keep the file private; it is refused inside a working tree. The token signs
+   in as the account: if it leaks, change the account's password or sign out of
+   all sessions to revoke it. A rejected token is reported by Firebase's reason
+   with a request for a fresh one; a rotated token is written back to the file.
+
+`server fetch` only reads: the client raises on any non-`GET` request to Firestore.
+
 ### `server show`
 
 *reaches `archive/`, which has no second copy.*

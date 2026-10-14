@@ -112,7 +112,84 @@ def test_the_credentials_file_holds_an_email_and_a_password(tmp_path: Path) -> N
     path.write_text(
         '﻿[server]\nemail = "bot@example.com"\npassword = "p"\n', encoding="utf-8"
     )
-    assert auth.read_credentials(path) == ("bot@example.com", "p")
+    held = auth.read_credentials(path)
+    assert (held.email, held.password, held.refresh_token) == ("bot@example.com", "p", "")
+
+
+class TokenService:
+    """A fake token service: answers an exchange, or rejects it."""
+
+    def __init__(self, answer: dict[str, Any], status: int = 200) -> None:
+        self.answer, self.status = answer, status
+        self.requests: list[urllib.request.Request] = []
+
+    def __call__(self, request: urllib.request.Request) -> tuple[int, bytes]:
+        self.requests.append(request)
+        assert "securetoken.googleapis.com" in request.full_url
+        return self.status, json.dumps(self.answer).encode()
+
+
+def refresh_file(tmp_path: Path, extra: str = "") -> Path:
+    path = tmp_path / auth.CREDENTIALS
+    path.write_text(f'# kept\n{extra}refresh_token = "old-secret"\n', encoding="utf-8")
+    return path
+
+
+def test_a_refresh_token_is_exchanged_and_wins_over_a_password(tmp_path: Path) -> None:
+    path = refresh_file(tmp_path, 'email = "a@b.c"\npassword = "p"\n')
+    held = auth.read_credentials(path)
+    service = TokenService({"id_token": "id-1", "refresh_token": "old-secret"})
+    assert auth.id_token(held, service) == "id-1"
+    assert b"grant_type=refresh_token" in bytes(service.requests[0].data or b"")  # type: ignore[arg-type]
+    assert path.read_text(encoding="utf-8").count("old-secret") == 1
+
+
+def test_a_rotated_refresh_token_is_written_back_keeping_the_file(tmp_path: Path) -> None:
+    path = refresh_file(tmp_path, 'email = "a@b.c"\n')
+    service = TokenService({"id_token": "id-1", "refresh_token": "new-secret"})
+    auth.id_token(auth.read_credentials(path), service)
+    text = path.read_text(encoding="utf-8")
+    assert 'refresh_token = "new-secret"' in text
+    assert "old-secret" not in text
+    assert text.startswith("# kept\n") and 'email = "a@b.c"' in text
+
+
+def test_a_rejected_refresh_token_says_to_take_a_fresh_one_and_quotes_nothing(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    path = refresh_file(tmp_path)
+    service = TokenService({"error": {"message": "TOKEN_EXPIRED"}}, status=400)
+    with pytest.raises(auth.SignInRefused, match="TOKEN_EXPIRED") as refused:
+        auth.id_token(auth.read_credentials(path), service)
+    assert "fresh" in str(refused.value)
+    assert "old-secret" not in str(refused.value)
+    assert "old-secret" not in repr(auth.read_credentials(path))
+    out = capsys.readouterr()
+    assert "old-secret" not in out.out + out.err
+
+
+def test_a_file_with_neither_form_names_both(tmp_path: Path) -> None:
+    path = tmp_path / auth.CREDENTIALS
+    path.write_text('email = "a@b.c"\n', encoding="utf-8")
+    with pytest.raises(CredentialsProblem, match="refresh_token"):
+        auth.read_credentials(path)
+
+
+def test_the_client_refuses_a_write_to_firestore() -> None:
+    reached: list[str] = []
+
+    def network(request: urllib.request.Request) -> tuple[int, bytes]:
+        reached.append(request.full_url)
+        return 200, b"{}"
+
+    guarded = firestore.read_only(network)
+    for method in ("PATCH", "POST", "DELETE", "PUT"):
+        write = urllib.request.Request(firestore.url("_vars/_vars"), method=method)
+        with pytest.raises(firestore.ServerError):
+            guarded(write)
+    guarded(urllib.request.Request(firestore.url("_vars/_vars"), method="GET"))
+    guarded(urllib.request.Request(auth.REFRESH_URL, data=b"x", method="POST"))
+    assert len(reached) == 2
 
 
 def test_a_missing_key_is_named_and_no_value_is_quoted(tmp_path: Path) -> None:
@@ -156,7 +233,9 @@ def _now() -> datetime:
 
 def test_a_signed_in_run_reads_each_document_once_with_the_token(tmp_path: Path) -> None:
     server = Server()
-    taken = fetch.run(_installed(), tmp_path, ("bot@example.com", "p"), server, _now)
+    taken = fetch.run(
+        _installed(), tmp_path, auth.Credentials(tmp_path, "bot@example.com", "p"), server, _now
+    )
     addresses = [one.full_url for one in server.requests]
     assert len(addresses) == 1 + len(fetch.DOCUMENTS)
     assert "signInWithPassword" in addresses[0]
