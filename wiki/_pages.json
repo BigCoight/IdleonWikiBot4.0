@@ -1746,5 +1746,13 @@
  {
   "file": "Module_Tournament_doc.wiki",
   "title": "Module:Tournament/doc"
+ },
+ {
+  "file": "Module_Leaderboards.lua",
+  "title": "Module:Leaderboards"
+ },
+ {
+  "file": "Module_Leaderboards_doc.wiki",
+  "title": "Module:Leaderboards/doc"
  }
 ]

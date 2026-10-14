@@ -95,3 +95,20 @@ def test_a_raid_is_listed_under_each_season_that_held_its_newest_loot_and_roster
         TournamentSeasonRepo.load(version).as_list,
     )
     assert found == {0: [5, 6]}
+
+
+def test_the_leaderboards_count_each_player_s_days_and_places() -> None:
+    from idleonwikibot.models.server.leaderboard_history import LeaderboardHistory
+    from idleonwikibot.subjects.leaderboards import Leaderboards
+
+    def place(day: int, number: int, name: str, score: float) -> LeaderboardHistory:
+        return LeaderboardHistory(board="T0", kind="tournament", index=0, day=day, place=number, name=name,
+                                  score=score, taken="2026-10-14T06:00:00Z")
+
+    board = Leaderboards.__new__(Leaderboards)
+    board.__dict__["_rows"] = [place(1, 1, "Ann", 10), place(1, 2, "Bo", 9), place(2, 1, "Bo", 12), place(2, 2, "Ann", 11)]
+    board.__dict__["_names"] = {"T0": "Bronze"}
+    players = {row["name"]: row for row in board.player_rows()}
+    assert (players["Ann"]["placed"], players["Ann"]["best"], players["Ann"]["firsts"], players["Ann"]["top_score"]) == (2, 1, 1, 11)
+    assert players["Bo"]["firsts"] == 1
+    assert [row["first"] for row in board.history_rows()] == ["Bo (12)", "Ann (10)"]

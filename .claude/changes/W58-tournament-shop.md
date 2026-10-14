@@ -12,3 +12,11 @@ renderer: false
 - New facts for the shop's rules (discount badges, slots, Pet Mart+) and the
   raid names; new repositories for the level-up history, raid loot and
   lineups, seasons and divisions.
+- The Tournament page's Seasons table has columns for the Major Championship
+  winner, the Gold Division winner and the raid first places, filled by editors
+  on the Tournament notes page; a new table lists the seasons each raid was
+  held.
+- A Leaderboards page shows the top three of each tournament division and raid
+  tier as the game's public leaderboards list them, with the pets each entered,
+  each player's days placed and best place, and the top three by day; a graph
+  of the first-place score appears from 7 recorded days.
