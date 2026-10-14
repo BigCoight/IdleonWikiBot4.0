@@ -5,13 +5,15 @@
   .fact-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(16rem, 1fr); gap: var(--s-3, 1rem); align-items: start; }
   .fact-grid pre { max-height: 75vh; overflow: auto; }
   #side { position: sticky; top: 0.5rem; }
-  #code span.m-piece { outline: 1px dashed var(--accent); outline-offset: 1px; }
-  #code span.m-hole, #code span.m-step, #code span.m-key, #code span.m-arm { background: color-mix(in srgb, var(--accent) 30%, transparent); border-radius: 2px; }
-  #code span.m-chain { outline: 1px solid var(--accent); outline-offset: 1px; }
+  #code span[data-label] { --mc: var(--accent); }
+  #code span.m-piece { outline: 1px dashed var(--mc); outline-offset: 1px; }
+  #code span.m-hole, #code span.m-step, #code span.m-key, #code span.m-arm { background: color-mix(in srgb, var(--mc) 30%, transparent); border-radius: 2px; }
+  #code span.m-chain { outline: 1px solid var(--mc); outline-offset: 1px; }
   #code span.m-near { background: color-mix(in srgb, orange 30%, transparent); outline: 1px solid orange; }
   #code span.m-hole::after, #code span.m-step::after, #code span.m-key::after, #code span.m-arm::after {
     content: attr(data-label); font-size: 0.75em; font-weight: bold; margin-left: 0.3em; padding: 0 0.3em;
-    border-radius: 2px; background: var(--accent); color: var(--bg, #fff); white-space: nowrap; }
+    border-radius: 2px; background: var(--mc); color: #fff; white-space: nowrap; }
+  #marks li .swatch { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 2px; margin-right: 0.4em; vertical-align: middle; background: var(--mc); }
   #code span.picked { box-shadow: 0 0 0 2px var(--accent); }
   @media (max-width: 900px) { .fact-grid { grid-template-columns: 1fr; } }
 </style>
@@ -59,6 +61,9 @@
 </div>
 <script>
 const MARKS = {{ context.marks|tojson }};
+// Distinct, readable hues on both themes, cycled by the mark's number.
+const HUES = ["#d9534f", "#2e86de", "#27ae60", "#e67e22", "#8e44ad", "#16a085", "#c0392b", "#2c3e50", "#d35400", "#7f8c8d"];
+function hue(n) { return HUES[Number(n) % HUES.length]; }
 const code = document.getElementById("code");
 // Outer spans first, so an inner mark's label is written last and shows.
 for (const m of MARKS) {
@@ -66,7 +71,16 @@ for (const m of MARKS) {
   if (!span) continue;
   span.classList.add("m-" + m.kind);
   span.dataset.label = m.label;
-  span.title = m.label;
+  span.title = m.label + " (" + m.kind + ")";
+  if (m.kind !== "piece" && m.kind !== "chain") {
+    // Each captured value its own colour, matched by its entry in the list.
+    span.style.setProperty("--mc", hue(m.n));
+    const item = document.querySelector(`#marks a[data-n="${m.n}"]`);
+    if (item) {
+      item.parentElement.style.setProperty("--mc", hue(m.n));
+      item.insertAdjacentHTML("beforebegin", '<span class="swatch"></span>');
+    }
+  }
 }
 // Open on the first mark: a function is long, and the marks are what is asked for.
 const first = MARKS.length ? code.querySelector(`span[data-n="${MARKS[0].n}"]`) : null;

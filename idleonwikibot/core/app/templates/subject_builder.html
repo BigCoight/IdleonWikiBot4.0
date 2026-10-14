@@ -9,6 +9,9 @@
   .sb-hits { max-height: 16rem; overflow-y: auto; margin: var(--s-2) 0 0; padding: 0; list-style: none; }
   .sb-hits li { display: flex; gap: var(--s-2); align-items: baseline; padding: 0.15rem 0; }
   .sb-cols td { vertical-align: top; }
+  /* The table scrolls in its own box, so its header sticks to the box's top,
+     not under the page's bar. */
+  .sb-cols th { top: 0; }
   .sb-cols td:first-child .actions { flex-wrap: nowrap; white-space: nowrap; }
   .sb-cols input[type="text"], .sb-cols select { min-width: 8rem; }
   .sb-sample { font-family: var(--mono); font-size: var(--step--1); color: var(--dim); max-width: 22rem; overflow-wrap: anywhere; }
