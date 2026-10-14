@@ -56,7 +56,7 @@ class PetMart(Subject):
         "offer_rows", key="name", filters=("mart",), caption="Shop Day {day} ({date})",
         values="offer_values",
         columns=[
-            col.picture(None, file=PICTURE, size=60, name="name", id="picture"),
+            col.picture("Pet", file=PICTURE, size=60, name="name", id="picture"),
             col.number("Price", "price", commas=True, after=CURRENCY,
                        under=[col.number(field="was", commas=True, before="<s>", after="</s>", empty="")]),
             col.amount("Discount", "discount", after="% off", empty=""),

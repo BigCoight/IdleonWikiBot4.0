@@ -15,7 +15,7 @@ local layout = {}
 layout.offer = {
     caption = 'Shop Day {day} ({date})',
     columns = {
-        { kind = 'picture', id = 'picture', field = 'picture_file', size = 60, name = 'name' },
+        { kind = 'picture', head = 'Pet', id = 'picture', field = 'picture_file', size = 60, name = 'name' },
         {
             kind = 'number',
             head = 'Price',
