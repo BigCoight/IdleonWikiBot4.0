@@ -98,6 +98,11 @@ RULES that hold throughout:
 - Build every edit on the live page; guard the revid; write saved text back
   to the local file.
 - A request beyond this prompt is restated to the maintainer and not built.
+- **A new code fact is a shape** (declared, or captured in `/capture`). A
+  hand-written reader only where no shape fits, building its record through
+  the shared helpers in `core/extract/code_literals.py`. `facts/` is moving
+  under you (new shapes, hand readers migrated): merge `main` before touching
+  a fact, and say in your report which facts you added and how.
 - Message the wiki agent only when it must act (merge-ready, a clash, a
   blocker only it can clear). Never ask a peer to make a write that was
   refused in your session.
