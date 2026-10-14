@@ -41,3 +41,9 @@ archive found no 404 and no 5xx.
 
 `export --version 1.22` builds 457 repositories. The job runner keeps the
 newest 100 logs; `jobs.py` is 397 lines, `server.py` 849 (858 before).
+
+## Export shape
+
+`export --version 1.22 --no-typescript` from the same sections, with main
+(`e2fad1e7`) and with this branch merged with it: 912 files each, 912
+byte-identical. `format: false`.
