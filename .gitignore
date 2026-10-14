@@ -105,3 +105,6 @@ archive-old/
 # One-off backup of an artefact re-derived by hand (decision 90). Delete once
 # the archive has a real off-machine backup.
 .rederive-backup/
+
+# One-off scripts and outputs. Never committed; a tool the docs name lives in the package.
+.claude/scratch/
