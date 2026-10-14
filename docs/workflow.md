@@ -195,6 +195,23 @@ The bot's own email-and-password account for the game. `server fetch` signs it
 in once per run and keeps no token. `$IDLEON_SERVER_CREDENTIALS` or
 `--credentials` names another file.
 
+### The daily tournament record
+
+`.github/workflows/tournament-record.yml` runs `server record` every six hours
+and by hand, never on a pull request, and commits
+`archive-server/tournament-history.jsonl` when a new shop day was added. To set
+it up, once:
+
+1. Take the refresh token as `server fetch` describes (`docs/commands.md`).
+2. In the repository's Settings, Secrets and variables, Actions, add a secret
+   `IDLEON_REFRESH_TOKEN` holding it.
+3. Push the workflow, then run it once from the Actions tab (Run workflow).
+
+A run that fails with a refused sign-in means the token was revoked or expired:
+take a fresh one and replace the secret. A missed day stays absent from the
+history. The workflow cannot save a rotated token back to the secret, so a token
+the server rotates must be replaced by hand.
+
 ### Steam
 
 `recover --run` and `sweep` fetch old builds with steamcmd, which must have been

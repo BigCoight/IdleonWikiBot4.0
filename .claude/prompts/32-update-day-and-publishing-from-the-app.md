@@ -7,7 +7,7 @@
 | **Model** | **Opus** |
 | **Effort** | **`medium`** — `/effort medium` |
 | **Size** | **L** |
-| **Status** | **After Task 31 merges.** Take a worktree. |
+| **Status** | **Ready** (Task 31 merged). Take a worktree. |
 
 **Why this model.** Publishing to the wiki from buttons must keep the maintainer's standing rules (sandbox, change list, a go per batch, stop at the first failure): a wrong default writes the live wiki.
 

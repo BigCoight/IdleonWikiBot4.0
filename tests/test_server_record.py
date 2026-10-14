@@ -1,0 +1,172 @@
+"""``server record``: one line per shop day, from a fake server, with no token in any output."""
+
+from __future__ import annotations
+
+import copy
+import json
+import re
+import urllib.request
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+import pytest
+from test_server_fetch import TOURNAMENT_DOCUMENT
+
+from idleonwikibot.core.cli import main
+from idleonwikibot.core.extract.server_pass import HISTORY_SECTION, server_pass
+from idleonwikibot.core.server import auth, record
+from idleonwikibot.repos.server.tournament_shop_history_repo import (
+    TournamentShopHistoryRepo,
+)
+from idleonwikibot.repos.version import Version
+
+TOKEN = "refresh-secret-value"
+WORKFLOW = Path(__file__).parent.parent / ".github" / "workflows" / "tournament-record.yml"
+
+
+def _document(day: int, price: int = 90) -> dict[str, Any]:
+    document = copy.deepcopy(TOURNAMENT_DOCUMENT)
+    document["fields"]["S"] = {"integerValue": str(day)}
+    document["fields"]["A"]["arrayValue"]["values"][0] = {"integerValue": str(price)}
+    return document
+
+
+class Fake:
+    """Answers the token exchange and the tournament document; keeps every request."""
+
+    def __init__(self, document: dict[str, Any], refuse: bool = False) -> None:
+        self.document = document
+        self.refuse = refuse
+        self.requests: list[urllib.request.Request] = []
+
+    def __call__(self, request: urllib.request.Request) -> tuple[int, bytes]:
+        self.requests.append(request)
+        if "securetoken" in request.full_url:
+            if self.refuse:
+                return 400, json.dumps({"error": {"message": "TOKEN_EXPIRED"}}).encode()
+            return 200, json.dumps({"id_token": "id", "refresh_token": TOKEN}).encode()
+        assert request.get_method() == "GET"
+        return 200, json.dumps(self.document).encode()
+
+
+def _credentials(tmp_path: Path) -> auth.Credentials:
+    return auth.Credentials(tmp_path / "c.toml", refresh_token=TOKEN)
+
+
+def _now(hour: int = 6) -> Any:
+    return lambda: datetime(2026, 10, 14, hour, 11, 46, tzinfo=UTC)
+
+
+def test_a_day_is_appended_once_and_a_new_day_adds_a_line(tmp_path: Path) -> None:
+    path = tmp_path / record.HISTORY
+    credentials = _credentials(tmp_path)
+    first = record.run(credentials, path, Fake(_document(3)), _now())
+    again = record.run(credentials, path, Fake(_document(3)), _now(12))
+    later = record.run(credentials, path, Fake(_document(4)), _now(18))
+    assert (first.added, again.added, later.added) == (True, False, True)
+    lines = record.read_lines(path)
+    assert [one["day"] for one in lines] == [3, 4]
+    assert lines[0] == {
+        "day": 3,
+        "at": "2026-10-14T06:11:46Z",
+        "upd": "2026-09-29T00:00:00Z",
+        "shop": [[1, 100, 90], [2, 200, 100]],
+        "lvl": [],
+    }
+    assert len(path.read_text(encoding="utf-8").splitlines()) == 2
+
+
+def test_a_missed_day_is_absent(tmp_path: Path) -> None:
+    path = tmp_path / record.HISTORY
+    for day in (3, 5):
+        record.run(_credentials(tmp_path), path, Fake(_document(day)), _now())
+    assert [one["day"] for one in record.read_lines(path)] == [3, 5]
+
+
+def test_a_refused_sign_in_writes_nothing_and_names_no_token(tmp_path: Path) -> None:
+    path = tmp_path / record.HISTORY
+    with pytest.raises(auth.SignInRefused) as refused:
+        record.run(_credentials(tmp_path), path, Fake(_document(3), refuse=True), _now())
+    assert TOKEN not in str(refused.value)
+    assert not path.exists()
+
+
+def test_the_command_reports_the_day_and_a_refusal_without_the_token(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    secret = tmp_path / "c.toml"
+    secret.write_text(f'refresh_token = "{TOKEN}"\n', encoding="utf-8")
+    monkeypatch.setattr(auth, "read_credentials", lambda path: _credentials(tmp_path))
+    arguments = ["server", "record", "--credentials", str(secret)]
+    arguments += ["--server-archive", str(tmp_path)]
+
+    monkeypatch.setattr(record, "run", lambda *a, **k: record.Recorded(3, True))
+    assert main(arguments) == 0
+    assert "shop day 3: added" in capsys.readouterr().out
+
+    def refuse(*_: Any, **__: Any) -> record.Recorded:
+        raise auth.SignInRefused("TOKEN_EXPIRED")
+
+    monkeypatch.setattr(record, "run", refuse)
+    assert main(arguments) != 0
+    shown = capsys.readouterr()
+    assert "TOKEN_EXPIRED" in shown.err
+    assert TOKEN not in shown.out + shown.err
+
+
+def test_a_document_whose_columns_disagree_is_refused() -> None:
+    document = _document(3)
+    document["fields"]["A"]["arrayValue"]["values"].pop()
+    with pytest.raises(record.RecordRefused):
+        record.line_for(document, _now()())
+
+
+# -- the repository -----------------------------------------------------------
+
+
+def test_the_repository_has_one_row_per_day_per_companion(tmp_path: Path) -> None:
+    path = tmp_path / "server" / record.HISTORY
+    record.run(_credentials(tmp_path), path, Fake(_document(3, 90)), _now())
+    record.run(_credentials(tmp_path), path, Fake(_document(4, 100)), _now(18))
+    sections = tmp_path / "sections" / "1.00"
+    sections.mkdir(parents=True)
+    companions = [[f"pet{n}", "", 0, 0, 0, 0, 0, 0] for n in range(3)]
+    (sections / "CompanionDB.json").write_text(json.dumps(companions), encoding="utf-8")
+    results = server_pass("ab" * 32, sections, 1, path.parent)
+    assert [one.name for one in results] == [HISTORY_SECTION]
+    found = TournamentShopHistoryRepo.load(Version("1.00", tmp_path / "sections"))
+    assert sorted(found.by_key) == ["3:pet1", "3:pet2", "4:pet1", "4:pet2"]
+    assert found.get("3:pet1").discounted is True
+    assert found.get("4:pet1").discounted is False
+    assert found.get("3:pet1").base_price == 100
+    assert found.get("3:pet1").price == 90
+    assert found.get("3:pet1").updated == "2026-09-29T00:00:00Z"
+
+
+# -- the workflow --------------------------------------------------------------
+
+
+def _workflow_body() -> str:
+    text = WORKFLOW.read_text(encoding="utf-8")
+    return "\n".join(
+        line for line in text.splitlines() if not line.lstrip().startswith("#")
+    )
+
+
+def test_the_workflow_runs_only_on_schedule_and_by_hand_with_least_permissions() -> None:
+    body = _workflow_body()
+    triggers = re.search(r"^on:\n((?:[ ]+.*\n?)+)", body, re.MULTILINE)
+    assert triggers is not None
+    names = set(re.findall(r"^  ([a-z_]+):", triggers.group(1), re.MULTILINE))
+    assert names == {"schedule", "workflow_dispatch"}
+    assert "pull_request" not in body
+    assert re.search(r"^permissions:\n  contents: write\n(?!  )", body, re.MULTILINE)
+
+
+def test_the_workflow_reads_the_secret_once_into_an_env_and_never_prints_it() -> None:
+    body = _workflow_body()
+    assert body.count("secrets.") == 1
+    assert "secrets.IDLEON_REFRESH_TOKEN" in body
+    assert 'echo "$IDLEON_REFRESH_TOKEN' not in body
+    assert "$RUNNER_TEMP/idleon-server-credentials.toml" in body

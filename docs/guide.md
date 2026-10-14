@@ -431,6 +431,18 @@ server account; see *Credentials* in [workflow.md](workflow.md).
 python -m idleonwikibot server fetch
 ```
 
+### `server record`
+
+Signs in and adds the tournament shop's current shop day to
+`archive-server/tournament-history.jsonl`, unless that day is already there. It
+needs no game install; the daily GitHub Actions run uses it. Setup (the
+`IDLEON_REFRESH_TOKEN` secret, the first run, what a failed run means) is in
+*The daily tournament record* in [workflow.md](workflow.md).
+
+```bash
+python -m idleonwikibot server record
+```
+
 ### `server show`
 
 Describes the newest server snapshot, or the one named.

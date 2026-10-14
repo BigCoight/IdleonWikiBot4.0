@@ -82,3 +82,22 @@ snapshot taken against the bundle.**
   with a warning that quotes nothing.
 - The read-only guarantee is `firestore.read_only(opener)`: a non-`GET` to
   `firestore.googleapis.com` raises; Auth POSTs pass. `fetch.run` wraps its opener.
+
+## Task 34: recording the tournament shop
+
+*The maintainer, 2026-10-14, answering the question round.*
+- **A line stores the `CompanionDB` index**, as the server sends it. The id
+  behind an index is the build's to say, so `TournamentShopHistoryRepo` maps it
+  and the runner needs no generated data.
+- **A discount is derived** (`price < base`), not stored: the flag repeats two
+  numbers already in the line.
+- **The workflow runs every six hours**, with the shop day as the dedupe key.
+  The reset time is not known to the minute (one signed-in snapshot: `S` 238 read
+  06:11 UTC, document `updateTime` 2026-10-13 20:27 UTC); `at` and `upd` on the
+  recorded lines settle it.
+- **Both times are stored**: `at`, the run's time, and `upd`, the document's
+  `updateTime`.
+- **`server record` reads only `_TOURNAMENT` and writes no snapshot**, because a
+  snapshot needs the installed game (`fetch.installed`) that the runner lacks.
+- **The history repository covers the shop only.** A level-up can name a
+  companion the shop also offers, so one `day:companionId` key cannot hold both.
