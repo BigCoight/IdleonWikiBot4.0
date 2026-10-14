@@ -29,7 +29,7 @@ print(f"revid {base}: section {b - a} -> {len(guide) + 1} bytes; page {len(live)
 if GO:
     if revid() != base:
         raise SystemExit("moved")
-    w.edit(TITLE, new, "Pack Mule Crafter Guide: the materials each list takes in all")
+    w.edit(TITLE, new, "Pack Mule Crafter Guide: the tables drawn from the recipes by a module")
     assert (w.read(TITLE) or "").replace("\r\n", "\n").strip() == new.strip()
     w.purge([TITLE])
     print("saved")

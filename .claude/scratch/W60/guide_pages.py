@@ -1,0 +1,54 @@
+"""The Pack Mule Crafter Guide pages: a parent with the levels, and one page for each list.
+
+    python .claude/scratch/W60/guide_pages.py <module> <base title> [--go]
+
+``module`` is PackMule or PackMule/sandbox; ``base title`` is the parent page's title
+(``Tasks/Pack Mule`` live, ``User:<account>/sandbox/Pack Mule`` for review). Creates three pages,
+refusing any that exists unless it is under the account's sandbox.
+"""
+import sys
+
+sys.path.insert(0, ".")
+from idleonwikibot.core.wiki import upload
+from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki
+
+MODULE, BASE = sys.argv[1], sys.argv[2]
+GO = "--go" in sys.argv
+LISTS = {
+    "Fewest Materials": "Recipes ordered by the number of raw materials each takes in all.",
+    "Lowest Level First": "Recipes ordered by the Smithing level each needs.",
+}
+
+parent = f"""''Worked out from the game's anvil recipes; the game does not list these.''
+
+The [[Tasks/Blunder Hills#Pack Mule Crafter|Pack Mule Crafter]] task counts the different items crafted. The table gives the count each of its levels needs, and the Smithing level the recipes up to that count need in each of the two lists. The task's text adds that the Storage Chest, leaving town and dropping items are not allowed. In the game's code the count goes back to zero when the Storage Chest is opened and when an item is crafted with Quick Craft, and it shows 0 after any item that is not a card is picked up, until the next new item is crafted. An ingredient that is itself an anvil recipe is crafted first, and counts as an item.
+
+{{{{#invoke:{MODULE}|levels}}}}
+
+==Lists==
+""" + "".join(f"* [[{BASE}/{name}|{name}]]: {text}\n" for name, text in LISTS.items())
+
+
+def child(name: str, text: str) -> str:
+    return f"""Part of the [[{BASE}|Pack Mule Crafter Guide]]. {text} The items are in the order to craft, and the list stops at the last level's count. A material that is itself an item of this list is the one crafted there, and is crafted again only as many times as the recipes after it take it. The materials needed add every craft of the list, counting each recipe once at least.
+
+{{{{#invoke:{MODULE}|crafts|list={name}}}}}
+
+{{{{#invoke:{MODULE}|materials|list={name}}}}}
+"""
+
+
+pages = {BASE: parent, **{f"{BASE}/{name}": child(name, text) for name, text in LISTS.items()}}
+w = Wiki(DEFAULT_API)
+w.log_in(*upload.credentials(None, None))
+sandbox = BASE.startswith(f"User:{w.account.split('@')[0]}/sandbox/")
+for title, text in pages.items():
+    g = w._call({"action": "query", "format": "json", "titles": title})
+    exists = "missing" not in next(iter(g["query"]["pages"].values()))
+    print(title, "EXISTS" if exists else "new", len(text))
+    if exists and not sandbox:
+        raise SystemExit(f"{title} exists")
+    if GO:
+        w.edit(title, text, "Review draft" if sandbox else "Pack Mule Crafter Guide")
+        assert (w.read(title) or "").replace("\r\n", "\n").strip() == text.strip()
+        print("  saved")

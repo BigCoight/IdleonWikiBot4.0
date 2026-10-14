@@ -32,7 +32,9 @@ LISTS: tuple[tuple[str, Order], ...] = (
     ("Lowest Level First", lambda name, one, cost: (one.level_req_to_craft, cost, name)),
 )
 
-#: A material of a recipe: its quantity before its name.
+#: A material of a recipe: its quantity before a link to its page. An item display carries a
+#: hover card that costs about 4.6 KB of the wiki's 2 MB include cap, so the recipe's own
+#: ingredients are links; the items to craft and the materials needed are item displays.
 MATERIAL = col.amount(field="quantity", after="x&#32;", then=[col.link(field="item")])
 
 
@@ -49,19 +51,19 @@ class PackMule(Subject):
         ],
     )
     crafts = Table(
-        "craft_rows", key="item", filters=("list",), caption="Items to Craft", form="table",
+        "craft_rows", key="item", filters=("list",), caption="Items to Craft", form="upgrade",
         columns=[
+            col.item("Item", "item"),
             col.amount("#", "order"),
-            col.link("Item", "item"),
             col.amount("Smithing Level", "smithing"),
-            col.list_of("Materials", "materials", MATERIAL, sep=", "),
             col.amount("Task Level", "reaches", empty=""),
+            col.list_of("Materials", "materials", MATERIAL, sep="<br>"),
         ],
     )
     materials = Table(
-        "material_rows", key="item", filters=("list",), caption="Materials Needed", form="table", sortable=True,
+        "material_rows", key="item", filters=("list",), caption="Materials Needed", form="upgrade",
         columns=[
-            col.link("Material", "item"),
+            col.item("Material", "item"),
             col.number("Quantity", "quantity", commas=True),
         ],
     )
@@ -158,14 +160,14 @@ class PackMule(Subject):
             for order, key in enumerate(crafted, 1):
                 reached = [at + 1 for at, count in enumerate(self._thresholds) if count == order]
                 one = self._recipes[key]
-                parts = one.detailed_recipe.totals if one.detailed_recipe else one.components
                 rows.append({
                     "list": title,
                     "order": order,
                     "item": self._name(key),
                     "smithing": one.level_req_to_craft,
                     "materials": [
-                        {"item": self.source.item_name(part.item), "quantity": int(part.quantity)} for part in parts
+                        {"item": self.source.item_name(part.item), "quantity": int(part.quantity)}
+                        for part in one.components
                     ],
                     "reaches": reached[0] if reached else None,
                 })
