@@ -74,3 +74,10 @@ def test_the_screen_totals_on_1_22(extracted: Callable[[str], Version]) -> None:
     assert rows[101]["screenTotal"] == {"scale": "log10"}
     assert rows[530]["screenTotal"] == {"scale": "steps", "per": 10}
     assert sum("screenTotal" in row for row in rows.values()) >= 54
+
+
+def test_crystal_countdown_and_polytheism_on_1_22(extracted: Callable[[str], Version]) -> None:
+    rows = {row["id"]: row for row in talent_rows(Source.for_version(extracted("1.22")))}
+    assert rows[41]["skills"] == ["Mining", "Smithing", "Chopping", "Fishing", "Alchemy", "Catching", "Trapping",
+                                  "Construction", "Worship"]
+    assert rows[505]["godByLevelModulo"] == 10

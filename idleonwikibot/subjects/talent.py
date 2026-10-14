@@ -11,6 +11,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.talent.talent_book import TalentBook, TalentBooks
 from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.misc.skill_repo import SkillRepo
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.talent.talent_bonus_rule_facts import TalentBonusRuleFacts
@@ -20,6 +21,7 @@ from idleonwikibot.repos.talent.talent_cap_bubble_facts import TalentCapBubbleFa
 from idleonwikibot.repos.talent.talent_enhancement_threshold_facts import (
     TalentEnhancementThresholdFacts,
 )
+from idleonwikibot.repos.talent.talent_pick_facts import TalentPickFacts
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.talent.talent_total_bonus_facts import TalentTotalBonusFacts
 from idleonwikibot.subjects.islands import island_title
@@ -149,7 +151,8 @@ def _cap_from(source: Source) -> dict[int, dict[str, Any]]:
 
 def _rules(source: Source) -> dict[int, dict[str, Any]]:
     """Each talent's bounds, buff time and the attacks its cast picks, names for ids (`TalentBonusRuleFacts`),
-    and how the talent screen totals its bonus (`TalentTotalBonusFacts`)."""
+    how the talent screen totals its bonus (`TalentTotalBonusFacts`), and the skills Crystal Countdown
+    picks from and the modulo Polytheism's god is picked by (`TalentPickFacts`)."""
     names = {one.id: str(one.name) for _key, one in source.repo(TalentRepo).items()}
     out: dict[int, dict[str, Any]] = {}
     for one in source.repo(TalentBonusRuleFacts).as_list:
@@ -167,6 +170,12 @@ def _rules(source: Source) -> dict[int, dict[str, Any]]:
             row["casts"] = [{"talent": names.get(int(cast.talent), str(cast.talent)), "chance": cast.chance}
                             for cast in one.casts]
         out[int(one.talent)] = row
+    picks = source.repo(TalentPickFacts).row()
+    if picks is not None:
+        skills = [str(one.name).replace("_", " ") for one in source.repo(SkillRepo).as_list]
+        # The pick indexes `Lv0`, whose slot 0 is the class level: skill n is `SkillNames[n - 1]`.
+        out.setdefault(picks.skill_talent, {})["skills"] = skills[picks.first_skill - 1:picks.last_skill]
+        out.setdefault(picks.god_talent, {})["godByLevelModulo"] = picks.digits
     for total in source.repo(TalentTotalBonusFacts).as_list:
         out.setdefault(int(total.talent), {})["screenTotal"] = {
             key: value for key, value in {"scale": total.scale, "per": total.per}.items() if value is not None}
