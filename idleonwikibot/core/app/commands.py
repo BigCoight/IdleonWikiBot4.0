@@ -65,6 +65,9 @@ class Tier(StrEnum):
     WRITES_GENERATED = "writes-generated"
     #: Reaches ``archive/`` -- no second copy, ever. Takes typed confirmation.
     WRITES_ARCHIVE = "writes-archive"
+    #: Writes the live wiki with ``--upload``, and only then takes typed
+    #: confirmation: without it the command plans or writes its own sandbox.
+    WRITES_WIKI = "writes-wiki"
 
 
 class Group(StrEnum):
@@ -216,6 +219,9 @@ CLASSIFIED: dict[str, Classification] = {
     # is the review view's job and it writes one entry at a time.
     "naming": Classification(Tier.WRITES_GENERATED, Group.INSPECT),
     "new-repo": Classification(Tier.WRITES_GENERATED, Group.EXPORT),
+    "new-fact": Classification(Tier.WRITES_GENERATED, Group.EXPORT),
+    # The typed phrase is the batch: the go is one batch's.
+    "wiki-publish": Classification(Tier.WRITES_WIKI, Group.WIKI, ("batch",)),
     # Writes one history per fact under `generated/facts/history/`, and reads
     # the archived bundles without writing to them.
     "facts-history": Classification(Tier.WRITES_GENERATED, Group.EXPORT),

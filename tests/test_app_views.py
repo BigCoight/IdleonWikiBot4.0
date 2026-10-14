@@ -12,7 +12,7 @@ from unittest import mock
 
 import pytest
 
-from idleonwikibot.core.app import views
+from idleonwikibot.core.app import page_cache, views
 from idleonwikibot.core.diff.presentation import words
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.core.store.blobs import ImageCache
@@ -216,12 +216,35 @@ def test_a_repository_is_linked_to_the_rules_reading_its_section(
 # ----------------------------------------------------------------------
 
 
+
+@pytest.fixture(autouse=True)
+def _pages_kept_in(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Each test keeps its comparisons in its own directory."""
+    monkeypatch.setattr(page_cache, "PAGES_ROOT", tmp_path / "app-pages")
+
+
+def _kept_context(archive: Archive, old: str, new: str) -> views.ChangelogContext:
+    """The changelog page's context once the job has kept the pair's comparison."""
+    pair = views.comparable(archive, old, new)
+    views.keep_comparison(archive, *pair)
+    return views.changelog_context(archive, old, new)
+
+
+def test_a_comparison_not_kept_is_never_built_inside_the_request(tmp_path: Path) -> None:
+    seed(tmp_path, "1.18", manifest=MANIFEST)
+    archive = seed(tmp_path, "1.19", manifest=MANIFEST)
+    with pytest.raises(views.NeedsRederiving) as pending:
+        views.changelog_context(archive, "1.18", "1.19")
+    assert pending.value.pending.rederive is False
+    assert _kept_context(archive, "1.18", "1.19").changelog.new.label == "1.19"
+
+
 def test_changelog_context_reports_no_asset_diff_when_one_side_lacks_it(
     tmp_path: Path,
 ) -> None:
     seed(tmp_path, "1.18", manifest=MANIFEST)
     archive = seed(tmp_path, "1.19", manifest=MANIFEST, assets=[])
-    context = views.changelog_context(archive, "1.18", "1.19")
+    context = _kept_context(archive, "1.18", "1.19")
     assert context.asset_diff is None
     assert context.asset_previews == []
 
@@ -334,7 +357,7 @@ class TestTheBrowsersDefaultToTheNewestBuild:
             )
         expected = ["1.20b", "1.20", "1.19"]
         assert [v.label for v in views.picker_versions(archive)] == expected
-        changelog = views.changelog_context(archive, "1.19", "1.20b")
+        changelog = _kept_context(archive, "1.19", "1.20b")
         assert [v.label for v in changelog.versions] == expected
         rules = views.rule_browser_context(archive, "1.20b")
         assert [v.label for v in rules.versions] == expected
@@ -382,7 +405,7 @@ def _redrawn(
     archive = seed(tmp_path, "1.19", manifest=MANIFEST, assets=new)
     archive.blobs.add("ee11", ".png", gzip.compress(was))
     archive.blobs.add("ff22", ".png", gzip.compress(now))
-    return views.changelog_context(archive, "1.18", "1.19").asset_previews[0]
+    return _kept_context(archive, "1.18", "1.19").asset_previews[0]
 
 
 def test_a_same_size_pair_gets_a_third_pane_and_a_count(
@@ -435,7 +458,7 @@ def test_a_pair_with_only_one_side_here_gets_no_pane_and_no_claim(
     seed(tmp_path, "1.18", manifest=MANIFEST, assets=old)
     archive = seed(tmp_path, "1.19", manifest=MANIFEST, assets=new)
     archive.blobs.add("ff22", ".png", gzip.compress(_real_png((4, 4), (0, 0, 0, 255))))
-    preview = views.changelog_context(archive, "1.18", "1.19").asset_previews[0]
+    preview = _kept_context(archive, "1.18", "1.19").asset_previews[0]
     assert preview.diff_src is None
     assert preview.pixels == ""
     assert preview.aligned
@@ -458,7 +481,7 @@ def test_a_files_name_heads_its_entry_and_cannot_wrap_below_its_pictures(
     new = [_asset("assets/data/Thing.png", "IMAGE", "p2")]
     seed(tmp_path, "1.18", manifest=MANIFEST, assets=old)
     archive = seed(tmp_path, "1.19", manifest=MANIFEST, assets=new)
-    context = views.changelog_context(archive, "1.18", "1.19")
+    context = _kept_context(archive, "1.18", "1.19")
     html = str(_env.get_template("changelog.html").render(context=context))
 
     entry = html[html.index('<figure class="redrawn">') :]
@@ -629,7 +652,7 @@ def test_a_font_is_previewed_as_the_glyphs_its_metrics_measure(tmp_path: Path) -
     ]
     seed(tmp_path, "1.18", manifest=MANIFEST, assets=old)
     archive = seed(tmp_path, "1.19", manifest=MANIFEST, assets=new)
-    context = views.changelog_context(archive, "1.18", "1.19")
+    context = _kept_context(archive, "1.18", "1.19")
 
     preview = next(one for one in context.asset_previews if one.change.id.endswith(".fnt"))
     assert preview.kind == "TEXT"
@@ -649,7 +672,7 @@ def test_a_redrawn_font_says_its_glyphs_moved_too(tmp_path: Path) -> None:
     ]
     seed(tmp_path, "1.18", manifest=MANIFEST, assets=old)
     archive = seed(tmp_path, "1.19", manifest=MANIFEST, assets=new)
-    context = views.changelog_context(archive, "1.18", "1.19")
+    context = _kept_context(archive, "1.18", "1.19")
 
     preview = next(one for one in context.asset_previews if one.change.id.endswith(".fnt"))
     assert "redrawn" in preview.note
@@ -663,7 +686,7 @@ def test_a_scene_is_named_rather_than_shown(tmp_path: Path) -> None:
     data = {"Misc/AssetRepo": {"assets/data/scene-78.mbs": {"displayName": "xSpaceaaTown"}}}
     seed(tmp_path, "1.18", manifest=MANIFEST, assets=old, data=data)
     archive = seed(tmp_path, "1.19", manifest=MANIFEST, assets=new, data=data)
-    context = views.changelog_context(archive, "1.18", "1.19")
+    context = _kept_context(archive, "1.18", "1.19")
 
     preview = context.asset_previews[0]
     assert preview.kind == "BINARY"
@@ -685,7 +708,7 @@ def test_an_unchanged_byte_count_is_not_printed_twice(tmp_path: Path) -> None:
     new = [_asset("assets/data/scene-3.mbs", "BINARY", "s2", size=1324)]
     seed(tmp_path, "1.18", manifest=MANIFEST, assets=old)
     archive = seed(tmp_path, "1.19", manifest=MANIFEST, assets=new)
-    context = views.changelog_context(archive, "1.18", "1.19")
+    context = _kept_context(archive, "1.18", "1.19")
 
     note = context.asset_previews[0].note
     assert "Still 1,324 bytes, so the size did not move" in note
@@ -724,7 +747,7 @@ def test_a_table_names_the_section_it_decodes_into(tmp_path: Path) -> None:
     ]
     seed(tmp_path, "1.18", manifest=manifest, assets=old)
     archive = seed(tmp_path, "1.19", manifest=grown, assets=new)
-    context = views.changelog_context(archive, "1.18", "1.19")
+    context = _kept_context(archive, "1.18", "1.19")
     notes = {
         Path(one.change.id).stem: one.note for one in context.asset_previews
     }
@@ -754,7 +777,7 @@ def test_a_picture_that_cannot_be_unpacked_names_the_remedy(tmp_path: Path) -> N
     new = [_asset("assets/data/Thing.png", "IMAGE", "p2")]
     seed(tmp_path, "1.18", manifest=MANIFEST, assets=old)
     archive = seed(tmp_path, "1.19", manifest=MANIFEST, assets=new)
-    context = views.changelog_context(archive, "1.18", "1.19")
+    context = _kept_context(archive, "1.18", "1.19")
 
     note = context.asset_previews[0].note
     assert "images --version 1.19" in note

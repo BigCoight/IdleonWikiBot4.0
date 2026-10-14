@@ -16,7 +16,7 @@ local lang = mw.language.getContentLanguage()
 
 local function day(iso)
     if not iso or iso == '' then return nil end
-    return lang:formatDate('j F Y', iso)
+    return lang:formatDate('F j, Y', iso)
 end
 
 -- The days a bonus was offered: from its first build's day to the day the next
@@ -33,17 +33,48 @@ local function server(row)
     return (row.in_server_list and 'Offered' or 'Not offered') .. ' at the ' .. day(row.server_read) .. ' read'
 end
 
--- One output per bonus for each formula: the newest unlabelled, an older one by its days.
-local function outputs()
-    local out = {}
-    for at, curve in ipairs(values.curves or {}) do
-        local label = at == 1 and '' or (' (' .. (day(curve.from) or curve.first) .. ' to ' ..
-            (day((values.curves[at - 1] or {}).from) or curve.last) .. ')')
+-- The Account Level box over a table of each bonus at that level: one column
+-- per formula, the newest headed "Now", an older one by its days. The box and
+-- the table share one calculator container, so every cell reads the box.
+local BOX = 'atfriendLevel'
+
+local function levelBox()
+    return '<span class="gt-level"><b>Account Level</b> <span class="gtc-field" id="gtc-field-' .. BOX ..
+        '" data-calculator-type="number" data-calculator-placeholder="N" data-calculator-min="0" data-calculator-size="6"' ..
+        ' style="font:inherit;font-weight:bold;color:inherit;background-color:var(--base-1);' ..
+        'border:1px solid var(--contrast-3);border-radius:12px;padding:1px 4px 1px 8px;line-height:1.4"></span></span>'
+end
+
+local notes = T.notes('Data:Friend Bonuses Notes')
+
+local function levelTable()
+    local curves, names, seen = values.curves or {}, {}, {}
+    local heads, by = {}, {}
+    for at, curve in ipairs(curves) do
+        by[at] = {}
         for _, one in ipairs(curve.formulas) do
-            out[#out + 1] = { one.name .. label, one.formula }
+            by[at][one.name] = one.formula
+            if not seen[one.name] then seen[one.name] = true; names[#names + 1] = one.name end
+        end
+        heads[at] = at == 1 and 'Now' or ((day(curve.from) or curve.first) .. ' &ndash; ' ..
+            (day((curves[at - 1] or {}).from) or curve.last))
+    end
+    local out = { '{| class="wikitable" style="text-align:center"', '! Bonus at your level' }
+    for _, head in ipairs(heads) do out[#out + 1] = '! ' .. head end
+    for row, name in ipairs(names) do
+        out[#out + 1] = '|-'
+        -- A note's name= on the bonuses table names the row here too.
+        local note = notes.get('bonuses', name)
+        out[#out + 1] = '| style="text-align:left" | ' .. (note and note.name or name)
+        for at = 1, #heads do
+            local formula = by[at][name]
+            out[#out + 1] = '| ' .. (formula and ('<span class="gtc-field" id="gtc-field-' .. BOX .. '_' .. at .. '_' .. row ..
+                '" data-calculator-type="plain" data-calculator-formula="atlevel(' .. BOX .. ', ' ..
+                mw.text.encode(formula) .. ')" data-calculator-format="game"></span>%') or '&ndash;')
         end
     end
-    return out
+    out[#out + 1] = '|}'
+    return table.concat(out, '\n')
 end
 
 local layout = {}
@@ -51,17 +82,22 @@ local layout = {}
 layout.bonuses = {
     caption = 'Friend Bonuses',
     form = 'table',
-    at_level = { name = 'friendLevel', label = 'Account Level', least = 0, outputs = outputs() },
     columns = {
         { kind = 'plain', head = 'Bonus', id = 'name', field = 'name' },
         { kind = 'amount', head = 'Base', id = 'base', field = 'base', after = '%' },
         { kind = 'amount', head = 'Most', id = 'most', field = 'most', after = '%' },
         { kind = 'plain', head = 'Offered', id = 'offered', field = 'from_build', draw = offered },
-        { kind = 'plain', head = 'Server', id = 'server', field = 'name', draw = server },
     },
 }
 
 local p = T.subject('FriendBonuses', layout)
+
+-- The bonuses table, then the level box over the table of each bonus at that level.
+local drawBonuses = p.bonuses
+function p.bonuses(frame)
+    return drawBonuses(frame) .. '\n<div class="gtc-container">\n' .. levelBox() .. '\n' ..
+        frame:preprocess(levelTable()) .. '\n</div>[[Category:Pages using gadget GameCalculator]]'
+end
 
 function p.formulas(frame)
     local out = {}

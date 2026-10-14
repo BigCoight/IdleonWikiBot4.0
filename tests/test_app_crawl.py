@@ -48,6 +48,7 @@ POSTS = (
     "/run", "/jobs/cancel", "/review/decide", "/label/preview", "/label/save",
     "/capture/offer", "/capture/save", "/commit", "/commit/undo", "/commit/push",
     "/commit/tests", "/subjects/draft", "/subjects/preview", "/subjects/write",
+    "/updates/tick", "/questions/add",
 )
 
 #: An address a page links to, loads, or sends a form to. A template literal

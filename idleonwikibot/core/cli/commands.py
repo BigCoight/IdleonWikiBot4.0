@@ -45,6 +45,7 @@ TIERS = {
     "reads": "reads and prints; safe to run on a whim",
     "writes-generated": "writes under `generated/`, which two commands rebuild",
     "writes-archive": "reaches `archive/`, which has no second copy",
+    "writes-wiki": "writes the live wiki with `--upload`, after the batch is typed back",
 }
 
 

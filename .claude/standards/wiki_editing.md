@@ -549,7 +549,11 @@ applied to every table of its kind.
 - **A new code fact is a shape first**: `/capture?find=<a string>` in the app
   draws the code, and saving a shape writes the declaration and its test; a
   hand reader only where no shape fits (`docs/adding-a-data-type.md`,
-  "Shapes"). `/facts` shows a fact over every archived build.
+  "Shapes"), and it builds its record through the shared helpers in
+  `core/extract/code_literals.py`. Hand readers break across builds far more
+  often than shapes, and show nothing on `/facts/code`. `/facts` shows a fact
+  over every archived build. The shapes and `facts/` are moving (Collect,
+  PerBranch, Join, Run): merge `main` before touching a fact.
 
 - **A worker merges `main` into its own branch** whenever `main` moves, and
   before adding code on top of it. It never merges its branch into `main`;

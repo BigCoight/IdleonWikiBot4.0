@@ -15,14 +15,17 @@ from test_server_fetch import TOURNAMENT_DOCUMENT
 
 from idleonwikibot.core.cli import main
 from idleonwikibot.core.extract.server_pass import HISTORY_SECTION, server_pass
-from idleonwikibot.core.server import auth, record
+from idleonwikibot.core.server import auth, leaderboards, record
+from idleonwikibot.repos.server.leaderboard_history_repo import LeaderboardHistoryRepo
 from idleonwikibot.repos.server.tournament_shop_history_repo import (
     TournamentShopHistoryRepo,
 )
 from idleonwikibot.repos.version import Version
 
 TOKEN = "refresh-secret-value"
-WORKFLOW = Path(__file__).parent.parent / ".github" / "workflows" / "tournament-record.yml"
+WORKFLOW = (
+    Path(__file__).parent.parent / ".github" / "workflows" / "tournament-record.yml"
+)
 
 
 def _document(day: int, price: int = 90) -> dict[str, Any]:
@@ -43,13 +46,18 @@ VARS_DOCUMENT = {
 
 
 class Fake:
-    """Answers the token exchange, the tournament document and the server
-    variables (or refuses them); keeps every request."""
+    """Answers the token exchange, the tournament document, the server
+    variables (or refuses them) and any leaderboards; keeps every request."""
 
     def __init__(
-        self, document: dict[str, Any], refuse: bool = False, variables: dict[str, Any] | None = VARS_DOCUMENT
+        self,
+        document: dict[str, Any],
+        refuse: bool = False,
+        boards: dict[str, dict[str, Any]] | None = None,
+        variables: dict[str, Any] | None = VARS_DOCUMENT,
     ) -> None:
         self.document = document
+        self.boards = boards or {}
         self.refuse = refuse
         self.variables = variables
         self.requests: list[urllib.request.Request] = []
@@ -65,6 +73,9 @@ class Fake:
             if self.variables is None:
                 return 403, json.dumps({"error": {"status": "PERMISSION_DENIED"}}).encode()
             return 200, json.dumps(self.variables).encode()
+        for path, board in self.boards.items():
+            if f"/{path}?" in request.full_url:
+                return 200, json.dumps(board).encode()
         return 200, json.dumps(self.document).encode()
 
 
@@ -164,6 +175,128 @@ def test_a_document_whose_columns_disagree_is_refused() -> None:
         record.line_for(document, _now()())
 
 
+# -- the leaderboards ---------------------------------------------------------
+
+
+def _str(text: str) -> dict[str, Any]:
+    return {"stringValue": text}
+
+
+def _board(*entries: str) -> dict[str, Any]:
+    return {"fields": {"d": {"arrayValue": {"values": [_str(one) for one in entries]}}}}
+
+
+def _boards_document(day: int = 7, raid_day: int = 9) -> dict[str, Any]:
+    document = _document(3)
+    document["fields"]["T"] = {"integerValue": str(day)}
+    document["fields"]["RD"] = {"integerValue": str(raid_day)}
+    document["fields"]["RC"] = {"booleanValue": False}
+    return document
+
+
+def _tournament_board(first: int = 900) -> dict[str, Any]:
+    return _board(f"Ann,{first},13,37", "Bob,800", "Cy,700", "Di,600")
+
+
+def _raid_board() -> dict[str, Any]:
+    return _board("Eve:4,12742:a;b;c", "Fay:3,900:d;e", "Gil:3,800:f")
+
+
+def _read(path: Path) -> list[dict[str, Any]]:
+    return leaderboards.read_lines(path.with_name(leaderboards.HISTORY))
+
+
+def test_six_boards_are_read_and_a_changed_top_three_appends(tmp_path: Path) -> None:
+    path = tmp_path / record.HISTORY
+    boards = {f"_T_LEAD/T{n}": _tournament_board() for n in range(3)}
+    boards |= {f"_RD_LEAD/R{n}": _raid_board() for n in range(3)}
+    first = record.run(
+        _credentials(tmp_path), path, Fake(_boards_document(), boards=boards), _now()
+    )
+    assert first.boards == ("T0", "T1", "T2", "R0", "R1", "R2")
+    lines = _read(path)
+    assert lines[0] == {
+        "board": "T0",
+        "day": 7,
+        "at": "2026-10-14T06:11:46Z",
+        "top": [
+            ["Ann", 900, [1, 2]],
+            ["Bob", 800, []],
+            ["Cy", 700, []],
+        ],
+    }
+    assert lines[3]["day"] == 9
+    assert lines[3]["top"][0] == ["Eve", 4, [3, 4, 5], 12742]
+    assert leaderboards.read_pets(path.with_name(leaderboards.PETS)) == {
+        "1": "13",
+        "2": "37",
+        "3": "a",
+        "4": "b",
+        "5": "c",
+        "6": "d",
+        "7": "e",
+        "8": "f",
+    }
+
+    boards["_T_LEAD/T1"] = _tournament_board(first=950)
+    later = record.run(
+        _credentials(tmp_path), path, Fake(_boards_document(), boards=boards), _now(12)
+    )
+    assert later.boards == ("T1",)
+    assert len(_read(path)) == 7
+
+
+def test_an_unchanged_top_three_adds_nothing_even_on_a_new_day(tmp_path: Path) -> None:
+    path = tmp_path / record.HISTORY
+    boards = {"_T_LEAD/T0": _tournament_board()}
+    record.run(
+        _credentials(tmp_path), path, Fake(_boards_document(7), boards=boards), _now()
+    )
+    again = record.run(
+        _credentials(tmp_path), path, Fake(_boards_document(8), boards=boards), _now(12)
+    )
+    assert again.boards == ()
+    assert len(_read(path)) == 1
+
+
+def test_an_unreadable_or_closed_board_is_skipped(tmp_path: Path) -> None:
+    path = tmp_path / record.HISTORY
+    broken = _board("Ann")
+    boards = {"_T_LEAD/T0": broken, "_T_LEAD/T1": _board(), "_RD_LEAD/R0": _raid_board()}
+    closed = _boards_document()
+    closed["fields"]["RC"] = {"booleanValue": True}
+    taken = record.run(_credentials(tmp_path), path, Fake(closed, boards=boards), _now())
+    assert taken.boards == ()
+    assert not path.with_name(leaderboards.HISTORY).exists()
+
+
+def test_a_day_with_two_lines_keeps_the_last_in_the_repository(tmp_path: Path) -> None:
+    path = tmp_path / "server" / record.HISTORY
+    boards = {"_T_LEAD/T0": _tournament_board()}
+    record.run(
+        _credentials(tmp_path), path, Fake(_boards_document(), boards=boards), _now()
+    )
+    boards = {"_T_LEAD/T0": _tournament_board(first=1000)}
+    record.run(
+        _credentials(tmp_path), path, Fake(_boards_document(), boards=boards), _now(12)
+    )
+    sections = tmp_path / "sections" / "1.00"
+    sections.mkdir(parents=True)
+    (sections / "CompanionDB.json").write_text("[]", encoding="utf-8")
+    server_pass("ab" * 32, sections, 1, path.parent)
+    found = LeaderboardHistoryRepo.load(Version("1.00", tmp_path / "sections"))
+    assert sorted(found.by_key) == ["T0:7:1", "T0:7:2", "T0:7:3"]
+    first = found.get("T0:7:1")
+    assert (first.name, first.score, first.kind, first.index) == (
+        "Ann",
+        1000,
+        "tournament",
+        0,
+    )
+    assert first.pets == ["13", "37"]
+    assert first.pet_power is None
+
+
 # -- the repository -----------------------------------------------------------
 
 
@@ -212,3 +345,11 @@ def test_the_workflow_reads_the_secret_once_into_an_env_and_never_prints_it() ->
     assert "secrets.IDLEON_REFRESH_TOKEN" in body
     assert 'echo "$IDLEON_REFRESH_TOKEN' not in body
     assert "$RUNNER_TEMP/idleon-server-credentials.toml" in body
+
+
+def test_the_workflow_commits_the_leaderboard_history_too() -> None:
+    body = _workflow_body()
+    assert (
+        "git add archive-server/tournament-history.jsonl archive-server/leaderboard-history.jsonl archive-server/leaderboard-pets.json"
+        in body
+    )

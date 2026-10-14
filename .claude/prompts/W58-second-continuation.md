@@ -3,14 +3,14 @@
 | | |
 | --- | --- |
 | **Task** | W58 — Tournament shop: how it works, and its history |
-| **Model** | **Sonnet 5.5** |
-| **Effort** | **`medium`** — `/effort medium` |
-| **Size** | **S** |
+| **Model** | **Opus** |
+| **Effort** | **`high`** — `/effort high` |
+| **Size** | **M** |
 | **Status** | **Ready.** Start it in a fresh session: the last one's permission checks refuse nearly every call. |
 
-**Why this model.** Sonnet 5.5: the code is committed; what is left is a fixed sequence, each step with its command and its check.
+**Why this model.** Opus: page 2 and the leaderboards are new design (question round, data shaped in the bot), beyond the fixed steps.
 
-**Why this effort.** `medium`: render checks at two widths, and stops for two gos.
+**Why this effort.** `high`: two new pages designed with the maintainer, render checks at two widths, stops for gos.
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim.
@@ -50,7 +50,8 @@ and seasons are part of this task (decision 774).
    missing page, `wiki-pages` refuses `User:`), so the route is the one every
    earlier task used: a script of its own, modelled on main's
    `.claude/scratch/W54/sandbox.py`, written to
-   `.claude/scratch/W58/sandbox.py` in the worktree. A script that logs in is
+   `.claude/scratch/W58/sandbox.py` in the worktree (scratch is not committed;
+   if `wiki-sandbox --write` exists on `main` when you start, use it instead). A script that logs in is
    allowed; it is how sandbox pages are made.
    - Without `--go` it only prints each of the four titles
      (`User:BigCoight/sandbox/Pet Mart`, `.../Pet Mart/History`,
@@ -68,6 +69,14 @@ and seasons are part of this task (decision 774).
      leaked `{{`/`}}` (the four TemplateStyles `}}` are not a leak), `<pre`,
      `<BAD NUMBER>`, `1 in INF`, and check it at 375 px (browser pane `mobile`
      preset) and at desktop width. Report the counts.
+
+3b. PAGE 2 AND LEADERBOARDS (added to the brief 2026-10-14, read its
+   "Added" section): `TournamentShopHistoryRepo` and `LeaderboardHistoryRepo`
+   are on `main` (1c7e203c). Merge `main` into the branch first. Page 2 (shop
+   history) is live; build the leaderboards as the brief says, data and modules,
+   with a short question round first (where the leaderboards go; which
+   statistics). Then sandbox them as in step 3, one listing and one go for all
+   new sandbox pages.
 
 4. ARTICLES: as step 3, the article titles in place of the sandbox titles;
    the redirect `Tournament Shop` → `Pet Mart` included.
@@ -98,6 +107,11 @@ RULES that hold throughout:
 - Build every edit on the live page; guard the revid; write saved text back
   to the local file.
 - A request beyond this prompt is restated to the maintainer and not built.
+- **A new code fact is a shape** (declared, or captured in `/capture`). A
+  hand-written reader only where no shape fits, building its record through
+  the shared helpers in `core/extract/code_literals.py`. `facts/` is moving
+  under you (new shapes, hand readers migrated): merge `main` before touching
+  a fact, and say in your report which facts you added and how.
 - Message the wiki agent only when it must act (merge-ready, a clash, a
   blocker only it can clear). Never ask a peer to make a write that was
   refused in your session.

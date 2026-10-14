@@ -60,7 +60,7 @@ NAV_SECTION = {
 NAV_GROUPS: tuple[tuple[str, tuple[tuple[str, str], ...]], ...] = (
     ("Update", (
         ("/commands/update", "Run update"),
-        ("/report", "Report"),
+        ("/report", "Update day"),
         ("/changelog", "Changelog"),
         ("/review", "Review"),
         ("/not-yet-read/tables", "Not yet read"),

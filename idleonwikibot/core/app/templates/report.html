@@ -1,25 +1,61 @@
 {% extends "base.html" %}
 {% import "_coverage.html" as c %}
-{% block title %}Update report{% endblock %}
+{% from "_job.html" import job_panel %}
+{% block title %}Update day{% endblock %}
 {% block content %}
-<h1>Update report{% if page.label %} -- {{ page.label }}{% endif %}</h1>
+<h1>Update day{% if page.label %} -- {{ page.label }}{% endif %}</h1>
+
+{% if status and status.found and not status.up_to_date %}
+<div class="destructive">
+  <p><strong>Installed build <code>{{ status.sha256[:12] }}</code> is not yet captured.</strong></p>
+  <p>Download the patch in Steam, then run the whole update; it names the build itself.</p>
+  <p class="actions"><a class="button" href="/commands/update">Run update</a>
+     <span class="dim">or <code>python -m idleonwikibot update</code> in a terminal</span></p>
+</div>
+{% endif %}
+
 {{ c.picker("/report", page) }}
+<p class="dim"><a href="/report">Update day</a> &middot; <a href="/not-yet-read/tables">Not yet read: tables</a>
+  &middot; <a href="/not-yet-read/code">code</a> &middot; <a href="/changelog">Changelog</a></p>
 {% if page.missing %}{{ c.missing(page) }}{% else %}
 {% set R = page.report %}
+{% set U = update %}
 {% set V = page.label|urlencode %}
+{% set PAIR = "old=" ~ ((R.previous or "")|urlencode) ~ "&new=" ~ V %}
+
+{% if U %}
+<h2>Checklist <span class="count">{{ U.done }} of {{ U.steps|length }} done</span></h2>
+<table class="checklist">
+<tr><th></th><th>Step</th><th>State</th><th></th></tr>
+{% for step in U.steps %}
+<tr{% if step.key == U.next_step %} class="next"{% endif %}>
+  <td>{% if step.measured %}<span title="measured">{{ "&#10003;"|safe if step.done else "&#9675;"|safe }}</span>
+      {% else %}<input type="checkbox" data-step="{{ step.key }}" {% if step.done %}checked{% endif %} title="Tick by hand">{% endif %}</td>
+  <td>{% if step.key == U.next_step %}<strong>{{ step.title }}</strong> <span class="tag">next</span>{% else %}{{ step.title }}{% endif %}</td>
+  <td class="dim">{{ step.note }}{% if step.when %} -- {{ step.when }}{% endif %}</td>
+  <td><a href="{{ step.href }}">{{ "Open" if step.done else "Do it" }}</a></td>
+</tr>
+{% endfor %}
+</table>
+{% for one in U.missing %}<p class="dim">{{ one }}</p>{% endfor %}
+{% endif %}
 
 <h2>What broke <span class="count">{{ R.broke }}</span></h2>
 {% if not R.broke %}<p class="card">Nothing: every fact was read, every repository built, and no repository has a new problem.</p>{% endif %}
 {% if R.refused_facts %}
 <h3>Facts that refused <span class="count">{{ R.refused_facts|length }}</span></h3>
 <table><tr><th>Fact</th><th>Why</th></tr>
-{% for name, why in R.refused_facts.items() %}<tr><td class="mono">{{ name }}</td><td class="dim">{{ why }}</td></tr>{% endfor %}
+{% for name, why in R.refused_facts.items() %}<tr><td class="mono"><a href="/facts/code?fact={{ name|urlencode }}&amp;version={{ V }}">{{ name }}</a></td><td class="dim">{{ why }}</td></tr>{% endfor %}
 </table>
+{% endif %}
+{% if U and U.lost_facts %}
+<h3>Facts read before and refused on {{ page.label }} <span class="count">{{ U.lost_facts|length }}</span></h3>
+<p>{% for name in U.lost_facts %}<a class="mono" href="/facts/code?fact={{ name|urlencode }}&amp;version={{ V }}">{{ name }}</a>{{ ", " if not loop.last }}{% endfor %}</p>
 {% endif %}
 {% if R.failed_repositories %}
 <h3>Repositories that failed to build <span class="count">{{ R.failed_repositories|length }}</span></h3>
 <table><tr><th>Repository</th><th>Error</th></tr>
-{% for name, why in R.failed_repositories.items() %}<tr><td class="mono">{{ name }}</td><td class="dim">{{ why }}</td></tr>{% endfor %}
+{% for name, why in R.failed_repositories.items() %}<tr><td class="mono"><a href="/data?version={{ V }}&amp;repo={{ name|urlencode }}">{{ name }}</a></td><td class="dim">{{ why }}</td></tr>{% endfor %}
 </table>
 {% endif %}
 {% if R.failed_unknown %}<p class="dim">This report was written for a build already captured, and which repositories failed to build was not kept: none are listed.</p>{% endif %}
@@ -40,20 +76,211 @@
   <tr><td><a href="/not-yet-read/tables?version={{ V }}&amp;new=1">Exported columns still unnamed</a></td><td class="mono">{{ R.new_unnamed|length }}</td><td class="mono">{{ R.totals.unnamed }}</td></tr>
   <tr><td><a href="/not-yet-read/code?version={{ V }}&amp;new=1">Code-held data no fact reads</a></td><td class="mono">{{ R.new_code|length }}</td><td class="mono">{{ R.totals.code }}</td></tr>
 </table>
-{% if R.new_sections %}<p>New tables: {% for s in R.new_sections %}{{ c.section_link(page.label, s) }}{{ ", " if not loop.last }}{% endfor %}</p>{% endif %}
-{% if R.new_columns %}<p>New columns: <span class="mono">{{ R.new_columns|join(", ") }}</span></p>{% endif %}
+{% if U and U.lists %}{% set L = U.lists %}
+{% set new_sections = L.sections|selectattr("new")|list %}
+{% if new_sections %}
+<h3>New tables <span class="count">{{ new_sections|length }}</span></h3>
+<table><tr><th>Table</th><th>Rows</th><th></th></tr>
+{% for one in new_sections %}<tr><td class="mono">{{ c.section_link(page.label, one.name) }}</td><td class="mono">{{ one.rows }}</td>
+<td><a href="/label?version={{ V }}&amp;section={{ one.name|urlencode }}">Label</a></td></tr>{% endfor %}
+</table>
+{% endif %}
+{% set new_columns = L.columns|selectattr("new")|list %}
+{% if new_columns %}
+<h3>New columns <span class="count">{{ new_columns|length }}</span></h3>
+<table><tr><th>Column</th><th>Rows</th><th></th></tr>
+{% for one in new_columns %}<tr><td class="mono">{{ one.spelling }}</td><td class="mono">{{ one.rows }}</td>
+<td><a href="/label?version={{ V }}&amp;section={{ one.section|urlencode }}">Label</a>
+  &middot; <button type="button" class="link ask" data-about="{{ one.section }} column {{ one.index }}">Ask the developer</button></td></tr>{% endfor %}
+</table>
+{% endif %}
+{% set new_code = L.code|selectattr("new")|list %}
+{% if new_code %}
+<h3>New code-held data <span class="count">{{ new_code|length }}</span></h3>
+<table><tr><th>What</th><th>Where</th><th></th></tr>
+{% for one in new_code %}<tr><td>{{ one.kind }} of {{ one.literals }}<br><span class="mono dim">{{ one.sample[:120] }}</span></td>
+<td class="mono">{% for r in one.rules[:3] %}<a href="/capture?version={{ V }}&amp;rule={{ r|urlencode }}">{{ r }}</a> {% endfor %}{% for h in one.handlers[:3] %}<a href="/capture?version={{ V }}&amp;handler={{ h|urlencode }}">{{ h }}</a> {% endfor %}</td>
+<td><a href="/commands/new-fact">Draft a fact</a></td></tr>{% endfor %}
+</table>
+{% endif %}
+{% endif %}
 
 <h2>What changed</h2>
 {% if R.no_changelog %}<p class="dim">{{ R.no_changelog }}</p>{% else %}
 <table><tr><th>Comparison</th><th>Outcome</th></tr>
 {% for one in R.changes %}<tr><td>{{ one.title }}</td><td>{{ one.summary }}{% if one.needs_attention %} <span class="tag">look</span>{% endif %}</td></tr>{% endfor %}
 </table>
-<p><a href="/changelog?old={{ (R.previous or '')|urlencode }}&amp;new={{ V }}">The whole changelog</a></p>
+<p><a href="/changelog?{{ PAIR }}">The whole changelog</a></p>
 {% endif %}
-{% if R.changed_facts %}
-<h3>Facts whose value changed <span class="count">{{ R.changed_facts|length }}</span></h3>
-<p class="dim">Read on both builds, with different values: each is a patch that moved something, or a reader that now matches other code. Their history is on <a href="/facts">Facts</a>.</p>
-<p>{% for name in R.changed_facts %}<a class="mono" href="/facts?fact={{ name|urlencode }}">{{ name }}</a>{{ ", " if not loop.last }}{% endfor %}</p>
+{% if R.changed_repositories %}
+<h3>Repositories that changed <span class="count">{{ R.changed_repositories|length }}</span></h3>
+<p>{% for name in R.changed_repositories %}<a class="mono" href="/changelog/data/{{ name|urlencode }}?{{ PAIR }}">{{ name }}</a>{{ ", " if not loop.last }}{% endfor %}</p>
 {% endif %}
+{% set facts_changed = (U.changed_facts if U else []) or R.changed_facts %}
+{% if facts_changed %}
+<h3>Facts whose value changed <span class="count">{{ facts_changed|length }}</span></h3>
+<p class="dim">From the fact histories: each is a patch that moved something, or a reader that now matches other code.</p>
+<p>{% for name in facts_changed %}<a class="mono" href="/facts?fact={{ name|urlencode }}">{{ name }}</a>
+   <button type="button" class="link ask" data-about="">ask</button>{{ ", " if not loop.last }}{% endfor %}</p>
+{% endif %}
+{% if U %}{% set S = U.plans.subjects %}
+<h3>Wiki subjects that changed {% if S %}<span class="count">{{ S.pages|length }}, against the live wiki at {{ S.written }}</span>{% endif %}</h3>
+{% if S %}
+<table><tr><th>Data page</th><th>Lines</th><th></th></tr>
+{% for one in S.pages %}<tr><td class="mono"><a href="{{ wiki }}{{ one.title|urlencode }}">{{ one.title }}</a></td>
+<td class="mono">{% if one.new %}new{% else %}&minus;{{ one.removed }} +{{ one.added }}{% endif %}</td><td class="dim">{{ one.note }}</td></tr>{% endfor %}
+</table>
+{% for one in S.held %}<p class="dim">Held: {{ one }}</p>{% endfor %}
+{% else %}<p class="dim">Not checked against the wiki yet.</p>{% endif %}
+<p><button type="button" class="secondary run" data-batch="subjects" data-mode="">Check against the wiki</button></p>
+{% endif %}
+
+{% if U %}
+<h2 id="publish">Publish to the wiki</h2>
+<p class="dim">Each batch: plan, then the sandbox pass, then read its change list on the wiki, then publish.
+   Publishing asks for the batch typed back: that is the go. A chain stops at the first batch that fails.
+   The account is the one in the credentials file beside the checkout.</p>
+<table>
+<tr><th>Batch</th><th>Plan</th><th>Sandbox</th><th></th></tr>
+{% for batch in ["changelog", "subjects", "images"] %}
+{% set P = U.plans[batch] %}{% set B = U.sandboxes[batch] %}
+<tr id="publish-{{ batch }}">
+  <td><strong>{{ batch|capitalize }}</strong></td>
+  <td>{% if P %}{{ P.pages|length }} page(s), {{ P.written }}{% elif batch == "images" %}<span class="dim">the red file links of the changelog's sandbox copies</span>{% else %}<span class="dim">not planned</span>{% endif %}</td>
+  <td>{% if B %}<a href="{{ wiki }}{{ B.changes|urlencode }}">Change list</a> <span class="dim">{{ B.written }}</span>{% elif batch == "images" %}<span class="dim">none: File: pages are shared</span>{% else %}<span class="dim">no sandbox pass</span>{% endif %}</td>
+  <td class="actions">
+    <button type="button" class="secondary run" data-batch="{{ batch }}" data-mode="">Plan</button>
+    {% if batch != "images" %}<button type="button" class="secondary run" data-batch="{{ batch }}" data-mode="sandbox">Sandbox pass</button>{% endif %}
+    <button type="button" class="danger publish" data-batch="{{ batch }}"
+      {% if batch != "images" and not B %}disabled title="Run the sandbox pass first"{% endif %}
+      {% if batch == "images" and not U.sandboxes.changelog %}disabled title="Run the changelog's sandbox pass first"{% endif %}>Publish&hellip;</button>
+  </td>
+</tr>
+{% endfor %}
+</table>
+<p><button type="button" class="danger publish" data-batch="changelog,subjects,images"
+   {% if not (U.sandboxes.changelog and U.sandboxes.subjects) %}disabled title="Run both sandbox passes first"{% endif %}>Publish all three, in order&hellip;</button></p>
+{{ job_panel("job") }}
+
+<dialog id="go-dialog">
+  <form method="dialog" id="go-form">
+    <h3>Publish <span id="go-batch" class="mono"></span> to the live wiki</h3>
+    <div id="go-what"></div>
+    <p>Type <code id="go-phrase"></code> to give the go for this batch.</p>
+    <input type="text" id="go-confirm" autocomplete="off" style="max-width: 18rem">
+    <p class="actions"><button type="submit" value="go" class="danger">Publish</button>
+       <button type="submit" value="cancel" class="secondary">Cancel</button></p>
+  </form>
+</dialog>
+
+<dialog id="ask-dialog">
+  <form method="dialog" id="ask-form">
+    <h3>Ask the developer</h3>
+    <p class="dim">Goes to someone who has never seen this project: the game's own names only.</p>
+    <label>About <input type="text" name="about"></label>
+    <label>The question <textarea name="ask" rows="2"></textarea></label>
+    <label>What is known already <textarea name="known" rows="3"></textarea></label>
+    <label>Why nothing here can derive it <textarea name="underived" rows="2"></textarea></label>
+    <p class="actions"><button type="submit" value="file">File it</button>
+       <button type="submit" value="cancel" class="secondary">Cancel</button></p>
+  </form>
+</dialog>
+{% endif %}
+{% endif %}
+{% endblock %}
+{% block scripts %}
+{% if update %}
+<script>
+const LABEL = {{ page.label|tojson }};
+const PLANS = {{ update.plans|tojson }};
+const SANDBOXES = {{ update.sandboxes|tojson }};
+const WIKI = {{ wiki|tojson }};
+const panel = document.getElementById("job");
+
+function form(batch, mode, confirm) {
+  const body = new URLSearchParams({command: "wiki-publish", version: LABEL, batch});
+  if (mode) body.set(mode, "on");
+  if (confirm !== undefined) body.set("confirm", confirm);
+  return body;
+}
+
+for (const button of document.querySelectorAll("button.run")) {
+  button.addEventListener("click", () =>
+    startJob(panel, "/run", form(button.dataset.batch, button.dataset.mode), () => location.reload()));
+}
+
+// The go: what will change, the sandbox change list, and the batch typed back.
+const dialog = document.getElementById("go-dialog");
+let going = null;
+for (const button of document.querySelectorAll("button.publish")) {
+  button.addEventListener("click", () => {
+    going = button.dataset.batch;
+    document.getElementById("go-batch").textContent = going;
+    document.getElementById("go-phrase").textContent = going;
+    document.getElementById("go-confirm").value = "";
+    const what = document.getElementById("go-what");
+    what.replaceChildren();
+    for (const batch of going.split(",")) {
+      const plan = PLANS[batch], sandbox = SANDBOXES[batch];
+      const part = document.createElement("div");
+      const head = document.createElement("h4");
+      head.textContent = batch;
+      part.append(head);
+      if (sandbox) {
+        const link = document.createElement("a");
+        link.href = WIKI + encodeURIComponent(sandbox.changes);
+        link.textContent = "The change list in the sandbox (" + sandbox.written + ")";
+        link.target = "_blank";
+        part.append(link);
+      }
+      const list = document.createElement("ul");
+      for (const page of (plan ? plan.pages : [])) {
+        const item = document.createElement("li");
+        item.textContent = page.title + (page.new ? " (new)" : " (-" + page.removed + " +" + page.added + ")")
+          + (page.note ? " -- " + page.note : "");
+        list.append(item);
+      }
+      if (!plan) {
+        const item = document.createElement("li");
+        item.textContent = batch === "images" ? "the files wiki-files plans, printed as the job runs" : "not planned";
+        list.append(item);
+      }
+      part.append(list);
+      what.append(part);
+    }
+    dialog.showModal();
+  });
+}
+dialog.addEventListener("close", () => {
+  if (dialog.returnValue !== "go" || !going) return;
+  startJob(panel, "/run", form(going, "upload", document.getElementById("go-confirm").value.trim()),
+           () => location.reload());
+});
+
+// Steps ticked by hand: the publishes tick themselves, but one may be done elsewhere.
+for (const box of document.querySelectorAll("input[data-step]")) {
+  box.addEventListener("change", async () => {
+    const response = await fetch("/updates/tick", {method: "POST",
+      body: JSON.stringify({label: LABEL, step: box.dataset.step, done: box.checked})});
+    if (!response.ok) { alert(await response.text()); box.checked = !box.checked; return; }
+    location.reload();
+  });
+}
+
+const ask = document.getElementById("ask-dialog");
+for (const button of document.querySelectorAll("button.ask")) {
+  button.addEventListener("click", () => {
+    document.getElementById("ask-form").reset();
+    ask.querySelector("[name=about]").value = button.dataset.about;
+    ask.showModal();
+  });
+}
+ask.addEventListener("close", async () => {
+  if (ask.returnValue !== "file") return;
+  const data = Object.fromEntries(new FormData(document.getElementById("ask-form")));
+  const response = await fetch("/questions/add", {method: "POST", body: JSON.stringify(data)});
+  alert(response.ok ? "Filed on the developer question list." : await response.text());
+});
+</script>
 {% endif %}
 {% endblock %}

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "_job.html" import job_panel %}
-{% block title %}Re-deriving {{ pending.old_label }} -> {{ pending.new_label }}{% endblock %}
+{% block title %}{{ "Re-deriving" if pending.rederive else "Comparing" }} {{ pending.old_label }} -> {{ pending.new_label }}{% endblock %}
 {% block content %}
 {#
   The page you land on when the comparison you asked for is not this code's
@@ -16,15 +16,21 @@
   patch's 25 pages into the export is a thing you ask for, not a thing that
   happens because a page was opened.
 #}
-<h1>Re-deriving {{ pending.old_label }} &rarr; {{ pending.new_label }}</h1>
+<h1>{{ "Re-deriving" if pending.rederive else "Comparing" }} {{ pending.old_label }} &rarr; {{ pending.new_label }}</h1>
 
 <p class="note">{{ pending.why }}.</p>
 
+{% if not pending.rederive %}
+<p>The comparison of these two captures is built once, by a job, and kept: about
+   {{ pending.seconds }} seconds. Every later view of this pair, and of each of its
+   pages, reads what was kept.</p>
+{% else %}
 <p>Both captures are being rebuilt from their archived bundles with today's
    code, so this comparison is about the game rather than about what our own
    models and renderer gained since. It is the whole pipeline over 23.5 MB of
    JavaScript, twice: <strong>about {{ (pending.seconds / 60)|round|int }}
    minutes</strong>, measured. Every later view of this pair is immediate.</p>
+{% endif %}
 
 {{ job_panel("job") }}
 <p id="after" class="dim">Leaving this page does not stop the run: it is a job,
@@ -32,14 +38,14 @@
 {% endblock %}
 {% block scripts %}
 <script>
-const WHERE = {{ ("/changelog?old=" ~ pending.old_label ~ "&new=" ~ pending.new_label)|tojson }};
 const OLD = {{ pending.old_label|tojson }};
 const NEW = {{ pending.new_label|tojson }};
 const panel = document.getElementById("job");
 
 function ended(job) {
   if (job.status === "done") {
-    window.location.replace(WHERE);
+    // The page asked for is drawn from what the job kept.
+    window.location.reload();
     return;
   }
   document.getElementById("after").textContent =
@@ -58,7 +64,7 @@ function ended(job) {
     followJob(panel, mine.id, ended);
     return;
   }
-  const body = new URLSearchParams({command: "changelog", old: OLD, new: NEW, no_markdown: "on"});
+  const body = new URLSearchParams({command: "changelog", old: OLD, new: NEW, no_markdown: "on", app_cache: "on"});
   const answer = await startJob(panel, "/run", body, ended);
   if (!answer) {
     document.getElementById("after").textContent =

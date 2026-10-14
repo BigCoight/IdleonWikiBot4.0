@@ -1,1 +1,0 @@
-<includeonly>{{#invoke:BitDisplay|main}}</includeonly><noinclude>{{Bitsdisplay|1000000000000000000}}</noinclude>

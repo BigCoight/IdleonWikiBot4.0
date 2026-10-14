@@ -122,6 +122,11 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
 
 COORDINATION. No other W task runs. Find peers with `ListAgents`; the wiki agent
 is "Wiki agent".
+- **A new code fact is a shape** (declared, or captured in `/capture`). A
+  hand-written reader only where no shape fits, building its record through
+  the shared helpers in `core/extract/code_literals.py`. `facts/` is moving
+  under you (new shapes, hand readers migrated): merge `main` before touching
+  a fact, and say in your report which facts you added and how.
 - **Message the wiki agent only when it must act**: your branch is ready to
   merge, a module it is editing clashes with yours, or a blocker only it can
   clear. No status, FYI or acknowledgement messages, and no reply to one

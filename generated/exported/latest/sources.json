@@ -1047,6 +1047,10 @@
   "source": "table",
   "category": "Worlds/5/Hole"
  },
+ "LeaderboardHistoryRepo": {
+  "source": "table",
+  "category": "Server"
+ },
  "LegendTalentFillRepo": {
   "source": "derived",
   "category": "Worlds/7"
@@ -1725,6 +1729,10 @@
  },
  "TournamentLevelUpRepo": {
   "source": "server",
+  "category": "Server"
+ },
+ "TournamentShopHistoryRepo": {
+  "source": "table",
   "category": "Server"
  },
  "TournamentShopItemRepo": {
