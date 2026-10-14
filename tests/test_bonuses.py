@@ -520,3 +520,55 @@ def test_the_talents_that_raise_a_max_level_are_a_stat_of_their_own(extracted: C
     left = {one.name for one in points.grants}
     assert not left & {one.name for one in raised.grants}
     assert {"FAST BOI TALENT", "BUFF BOI TALENT", "SMART BOI TALENT"} <= left
+
+
+# ----------------------------------------------------------------------
+# Branches chosen by a number
+# ----------------------------------------------------------------------
+
+NUMBERED = (
+    'x._customBlock_ExpMulti=function(e){if(0==e){var t=1;return t+w._customBlock_EtcBonuses("4")}'
+    'return 9==e?m._customBlock_Summoning("WinBonus",23,0):'
+    '(a.engine.getGameAttribute("DNSM").h.Z=0,1==e?x._customBlock_SkillStats("MiningEXPmulti"):'
+    '5==e?1+k._customBlock_StampBonusOfTypeX("AlchExp")/100:1)};'
+    'x._customBlock_ForgeStats=function(e){return 0==e?a.engine.getGameAttribute("FurnaceLevels")[0]:'
+    '2==e?5*c.asNumber(a.engine.getGameAttribute("FurnaceLevels")[2])+30*x._customBlock_RunCodeOfTypeXforThingY("CardLv","Godshard")+100:1};'
+)
+
+
+def test_a_block_chosen_by_a_number_has_one_rule_per_number() -> None:
+    from idleonwikibot.facts.misc.stat_formulas import numeric_branches
+
+    source = NUMBERED.encode()
+    bodies = function_bodies(parse(source).root_node, source)
+    exp = numeric_branches(bodies["ExpMulti"], source)
+    assert set(exp) == {"0", "9", "1", "5"}
+    # The statements a comma sequence holds run for the links after it.
+    assert exp["5"]["statements"] == ['a.engine.getGameAttribute("DNSM").h.Z=0']
+    assert "AlchExp" in str(exp["5"]["expression"]) and "AlchExp" not in str(exp["1"]["expression"])
+    forge = numeric_branches(bodies["ForgeStats"], source)
+    assert set(forge) == {"0", "2"} and "Godshard" in str(forge["2"]["expression"])
+
+
+def test_a_call_with_a_number_names_the_branch_it_asks_for() -> None:
+    from idleonwikibot.core.bonuses.terms import Formulas, Term
+
+    formulas = Formulas(rules={"ExpMulti.5": {"statements": [], "expression": "1"}})
+    assert formulas.reference(Term("call", "ExpMulti", (5.0,))) == "ExpMulti.5"
+    assert formulas.reference(Term("call", "ExpMulti", (None,))) is None
+
+
+def test_exp_and_forge_stats_are_split_by_branch(extracted: Callable[..., Version]) -> None:
+    from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+
+    repo = StatBonusRepo.load(extracted("1.22"))
+    alchemy = repo.require("ExpMulti.5")
+    assert alchemy.name == "Alchemy EXP"
+    assert {"Brainstew Stamps", "Happy Dude", "Cauldron"} <= {one.name for one in alchemy.grants}
+    classes = {one.name for one in repo.require("ExpMulti.0").grants}
+    assert not classes & {one.name for one in alchemy.grants}
+    speed = {one.name for one in repo.require("ForgeSpeeed.ForgeSpeeed").grants}
+    bars = {one.name for one in repo.require("ForgeEtcDetails.BarsMade").grants}
+    assert {"Crude Oil", "Radioactive Waste", "Godshard Ore Card"} <= speed
+    assert {"Toxic Sludge", "Magma Barrel", "Plasma Barrel"} <= bars
+    assert "Crude Oil" not in bars and "Toxic Sludge" not in speed

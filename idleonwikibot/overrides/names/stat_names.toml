@@ -316,8 +316,12 @@ rule = "ArbitraryCode.GiantMob"
 name = "Giant Monster Chance"
 
 [[stat]]
-rule = "ExpMulti.ExpMulti"
+rule = "ExpMulti.0"
 name = "Class EXP"
+
+[[stat]]
+rule = "ExpMulti.5"
+name = "Alchemy EXP"
 
 [[stat]]
 rule = "DamageDealed.Max"
@@ -640,8 +644,16 @@ rule = "AnvilProduceStats.ProdSpdBonus"
 name = "Anvil Production Speed"
 
 [[stat]]
-rule = "ForgeStats.ForgeStats"
+rule = "ForgeStats.1"
 name = "Forge Capacity"
+
+[[stat]]
+rule = "ForgeSpeeed.ForgeSpeeed"
+name = "Forge Speed"
+
+[[stat]]
+rule = "ForgeEtcDetails.BarsMade"
+name = "Extra Bar Chance"
 
 [[stat]]
 rule = "Windwalker.ExtraDust"

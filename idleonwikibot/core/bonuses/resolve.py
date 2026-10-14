@@ -104,7 +104,9 @@ class Source:
     slot_from: int = 0
     repository: str = ""
     #: The field the key is compared with: a path (``bonuses[].bonusKey``),
-    #: ``#position`` for the row's place, or ``#key`` for the repository's key.
+    #: ``#position`` for the row's place, ``#key`` for the repository's key, or
+    #: ``#all`` for every row ``where`` keeps, whatever the key (a key computed
+    #: from the row, as the forge's is from the item in its slot).
     #: Paths joined with ``|`` are each compared (an item's ``misc1`` or ``misc2``).
     match: str = "#position"
     #: Where the key first finds another repository's row whose ``via_value``
@@ -118,6 +120,11 @@ class Source:
     #: tables, and a key is only ever read in its own. Values joined with ``|``
     #: are each compared (``skill!=0|2|18``).
     where: str = ""
+    #: Only terms read in this rule (``ForgeSpeeed.ForgeSpeeed``), where the
+    #: same call means different things in different rules. ``FoodBonuses(·)``
+    #: with a computed argument is the effect of whichever item sits in a forge
+    #: slot, and each forge stat asks for its own effect.
+    rule: str = ""
     #: The field holding the game's words for this effect, as the export
     #: writes it. ``a,b`` picks by the slot (a prayer's ``bonus,curse``); a
     #: ``[]`` takes the slot's entry (``bonuses[].bonus``); ``#match`` is the
@@ -134,8 +141,10 @@ class Source:
         held = {_same(one) for one, _ in _values(row, path.strip())}
         return any(one.strip() in held for one in value.split("|")) != negate
 
-    def reads(self, term: Term) -> bool:
-        """Whether this source describes ``term``."""
+    def reads(self, term: Term, rule: str = "") -> bool:
+        """Whether this source describes ``term``, read in ``rule``."""
+        if self.rule and self.rule != rule:
+            return False
         if self.table:
             return term.kind == "table" and term.name == self.table
         if self.save:
@@ -323,14 +332,14 @@ class Resolver:
         self.working = tuple(working)
         self._indexes: dict[tuple[str, str, str, str], dict[str, list[tuple[str, int | None, Any]]]] = {}
 
-    def source_of(self, term: Term) -> Source | None:
-        """The first source that describes ``term``, or None."""
-        return next((one for one in self.sources if one.reads(term)), None)
+    def source_of(self, term: Term, rule: str = "") -> Source | None:
+        """The first source that describes ``term`` read in ``rule``, or None."""
+        return next((one for one in self.sources if one.reads(term, rule)), None)
 
-    def sources_of(self, term: Term) -> list[Source]:
+    def sources_of(self, term: Term, rule: str = "") -> list[Source]:
         """Every source that describes ``term``: one table may be read in two
         repositories, each for its own keys."""
-        return [one for one in self.sources if one.reads(term)]
+        return [one for one in self.sources if one.reads(term, rule)]
 
     def is_working(self, term: Term) -> bool:
         return any(one.reads(term) for one in self.working)
@@ -346,8 +355,10 @@ class Resolver:
             for position, (key, row) in enumerate(rows.items()):
                 if where is not None and not where.keeps(row):
                     continue
-                if match == "#position":
-                    pairs: list[tuple[Any, int | None]] = [(row.get(POSITION, position), None)]
+                if match == "#all":
+                    pairs: list[tuple[Any, int | None]] = [("*", None)]
+                elif match == "#position":
+                    pairs = [(row.get(POSITION, position), None)]
                 elif match == "#key":
                     pairs = [(key, None)]
                 else:
@@ -359,21 +370,21 @@ class Resolver:
             self._indexes[wanted] = index
         return self._indexes[wanted]
 
-    def rows(self, term: Term) -> tuple[Source | None, list[Row]]:
+    def rows(self, term: Term, rule: str = "") -> tuple[Source | None, list[Row]]:
         """The first source that describes ``term`` and the rows every
         describing source reads.
 
         A source whose key argument is computed rather than literal reads no
         row that can be named, and adds none.
         """
-        sources = self.sources_of(term)
+        sources = self.sources_of(term, rule)
         found: list[Row] = []
         for source in sources:
             found.extend(self._rows_of(source, term))
         return (sources[0] if sources else None), list(dict.fromkeys(found))
 
     def _rows_of(self, source: Source, term: Term) -> list[Row]:
-        key = source.key_of(term)
+        key = "*" if source.match == "#all" else source.key_of(term)
         if key is None:
             return []
         slot = source.slot_of(term)

@@ -1402,3 +1402,23 @@ repository = "FractalIslandBonusFacts"
 match = "index"
 text = "text"
 evidence = "RandomEvent(\"FractalIslandBonus\", t) is DNSM.FracIsBn[t], which the island's screen fills with 1 for each bonus whose hours OptionsListAccount[184] has reached (fractal_island)."
+
+# --- The forge's oil barrels ------------------------------------------------
+
+[[source]]
+call = "FoodBonuses"
+rule = "ForgeSpeeed.ForgeSpeeed"
+match = "#all"
+repository = "ItemRepo"
+where = "specific.key=SpeedForge"
+text = "specific.description"
+evidence = "ForgeSpeeed: if (ItemDefinitionsGET[ForgeItemOrder[3e+1]].Effect == 'SpeedForge') speed *= 1 + Amount * FoodBonuses(Effect + 'EffectBonus') / 100, and FoodBonuses returns 1 for any key containing 'ForgeEffectBonus'. The slot's item is any item whose effect key is SpeedForge (the oil barrels)."
+
+[[source]]
+call = "FoodBonuses"
+rule = "ForgeEtcDetails.BarsMade"
+match = "#all"
+repository = "ItemRepo"
+where = "specific.key=DoubleBarsForge"
+text = "specific.description"
+evidence = "ForgeEtcDetails('BarsMade'): if (ItemDefinitionsGET[ForgeItemOrder[3t+1]].Effect == 'DoubleBarsForge') chance *= 1 + Amount * FoodBonuses(Effect + 'EffectBonus') / 100, and FoodBonuses returns 1 for any key containing 'ForgeEffectBonus'. The slot's item is any item whose effect key is DoubleBarsForge (the oil barrels)."

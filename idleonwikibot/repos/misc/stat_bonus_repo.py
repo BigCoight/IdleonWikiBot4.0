@@ -332,7 +332,7 @@ class StatBonusRepo(Repository[StatBonus]):
             return [str(one) if one is not None else "" for one in found.terms.get(term) or [None]]
 
         for term in formulas.terms(rule):
-            source = resolver.source_of(term)
+            source = resolver.source_of(term, rule)
             target = formulas.reference(term)
             if target is not None and (source is None or source.descends):
                 if target != rule:
@@ -342,15 +342,15 @@ class StatBonusRepo(Repository[StatBonus]):
                             includes.append((target, term in percent, where, against))
                 if source is None:
                     continue
-            if (term.kind == "save" and resolver.source_of(term) is None)                     or term.name in GUARD_CALLS or resolver.is_working(term):
+            if (term.kind == "save" and resolver.source_of(term, rule) is None)                     or term.name in GUARD_CALLS or resolver.is_working(term):
                 continue
             if _stacks(stacking.get(str(term), set()), rule)["stacks"] == ["stored"]:
                 for into in sorted({one.into for one in stacking_of(str(term)) if one.kind == "stored"}):
                     stored.extend(self._grant(term, row, resolver, False)
                                   .model_copy(update={"into": into, "stacks": ["stored"]})
-                                  for row in resolver.rows(term)[1])
+                                  for row in resolver.rows(term, rule)[1])
                 continue
-            found_source, rows = resolver.rows(term)
+            found_source, rows = resolver.rows(term, rule)
             ways = _stacks(stacking.get(str(term), set()), rule)["stacks"]
             if found_source is None:
                 unresolved.append(StatBonusTerm(term=str(term), reason="no source", stacks=ways))

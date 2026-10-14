@@ -416,6 +416,6 @@ def term_stacking(code: str) -> dict[Term, set[Stacking]]:
         for one in places:
             found.setdefault(term, set()).add(Stacking("added") if one.kind == "whole" else one)
     for places in found.values():
-        if len(places) > 1:
-            places.discard(Stacking("stored"))
+        if any(one.kind != "stored" for one in places):
+            places.difference_update({one for one in places if one.kind == "stored"})
     return found
