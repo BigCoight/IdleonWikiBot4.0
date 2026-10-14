@@ -141,7 +141,8 @@ class Worship(Subject):
     # A prayer is held at level 1 or more: its box starts there.
     prayers = Table("prayer_rows", key="name", files={"prayer_file": "{name}.png"})
     # The game's name for a totem, from its list and achievements; a note's totem= names one it does not.
-    totems = Table("totem_rows", key="number", files={"image_file": lambda _row: None})
+    totems = Table("totem_rows", key="number",
+                   files={"image_file": lambda row: f"{row['name']} Totem.gif" if row.get("name") else None})
     towers = Table("tower_rows", key="name", files={"image_file": "{name}.png"})
     # A note's name= names a rank.
     ranks = Table("rank_rows", key="number", files={"skull_file": "Status Skull{number}.png"})

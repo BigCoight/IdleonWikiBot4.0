@@ -389,3 +389,10 @@ table = "calculator"
 row = "Gaming Lootcrate"
 field = "image_file"
 file = "Gaming Shipment.png"
+
+[[picture]]
+subject = "Worship"
+table = "totems"
+row = "1"
+field = "image_file"
+file = "Goblin Gorfest Totem.gif"
