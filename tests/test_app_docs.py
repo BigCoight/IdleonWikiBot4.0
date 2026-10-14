@@ -118,6 +118,7 @@ def test_the_table_is_actually_being_read() -> None:
     gets, posts = _described()
     assert len(gets) >= 8
     # `/run` and `/jobs/cancel`, `/review/decide`, the labelling screen's
-    # preview and save, the capture view's offer and save, and the commit
-    # view's commit, undo, push and tests.
-    assert len(posts) == 11
+    # preview and save, the capture view's offer and save, the commit
+    # view's commit, undo, push and tests, and the subject builder's draft,
+    # preview and write.
+    assert len(posts) == 14
