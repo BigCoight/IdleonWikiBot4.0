@@ -29,3 +29,11 @@ Answered by the maintainer on 2026-10-14, after the survey (`.claude/scratch/W54
 - A note rewording game text is deleted (notes_reduced_w52 decision 1): Tome "Drop Rarity", the five
   Area names, the three Killroy room names, the link-free Tome displays.
 - A Cargo note value the data now covers (Talent `max`, `source`) is deleted.
+
+## Later answer (2026-10-14)
+
+5. **The rule remarks outside Talents are traced system by system**: each through its own system's code,
+   starting from the repository that reads that system, until found or ruled out; one with no code
+   expression stays with the place searched. Then the wiki changes are prepared.
+   *Reason*: these remarks share no pattern, so a generic reader does not reach them; chosen over
+   stopping the tracing or tracing only the numeric ones.
