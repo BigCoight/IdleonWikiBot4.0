@@ -4,14 +4,14 @@
 | --- | --- |
 | **Task** | W57 — Bonus stats split by branch and item, and issue #5's notes page names and Mutation default |
 | **Brief** | [`.claude/tasks/W57-bonus-stats-split-by-branch-and-item-and-issue-5-notes-page-names.md`](../tasks/W57-bonus-stats-split-by-branch-and-item-and-issue-5-notes-page-names.md) |
-| **Model** | **Opus** |
+| **Model** | **Sonnet 5.5** |
 | **Effort** | **`high`** — `/effort high` |
-| **Size** | **L** |
+| **Size** | **M** |
 | **Status** | **Ready.** The code lines and the pages to move are the first stop. Start it in a fresh session. |
 
-**Why this model.** Opus: stat formulas split by branch, and the store the max-level talents write traced in the code.
+**Why this model.** Sonnet 5.5: each item is named with its stat and code area; W55 built the value-flow reader the splits use; page moves are a scripted check.
 
-**Why this effort.** `high`: bonus data across every list, and page moves that must break nothing.
+**Why this effort.** `high`: stat splits across every bonus list must keep every row.
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim.

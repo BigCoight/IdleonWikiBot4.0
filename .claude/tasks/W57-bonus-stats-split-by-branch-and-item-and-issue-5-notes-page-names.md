@@ -1,6 +1,6 @@
 # Task W57 — Bonus stats split by branch and item, and issue #5's notes page names and Mutation default
 
-**Model:** Opus · **Size:** L · **Touches:** `StatBonusRepo`, `core/bonuses/`, `stat_formulas` and facts, `Module:Bonuses/data.json` and its notes pages, `Module:Gaming`, every `Data:… notes` page title and its readers
+**Model:** Sonnet 5.5 · **Size:** M · **Touches:** `StatBonusRepo`, `core/bonuses/`, `stat_formulas` and facts, `Module:Bonuses/data.json` and its notes pages, `Module:Gaming`, every `Data:… notes` page title and its readers
 
 **Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first.** **This task builds its own repositories and code facts** (the maintainer, 2026-10-14). **Lean**: fewest calls, batched scripts, short reports. A new fact is a shape first (`/capture`).
 
