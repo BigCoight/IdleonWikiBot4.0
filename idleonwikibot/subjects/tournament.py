@@ -52,7 +52,9 @@ class Tournament(Subject):
             col.amount("Season", "season"),
             col.plain("Start (UTC)", "start", empty="Not recorded"),
             col.plain("End (UTC)", "end"),
-            col.plain("Winner", "winner", empty=""),
+            col.plain("Major Championship Winner", "major_winner", empty=""),
+            col.plain("Gold Division Winner", "gold_winner", empty=""),
+            col.plain("Raid First Places", "raid_first", empty=""),
         ],
     )
     raid_seasons = Table(

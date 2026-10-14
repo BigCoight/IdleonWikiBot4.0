@@ -19,7 +19,9 @@ layout.seasons = {
         { kind = 'amount', head = 'Season', id = 'season', field = 'season' },
         { kind = 'plain', head = 'Start (UTC)', id = 'start', field = 'start', empty = 'Not recorded' },
         { kind = 'plain', head = 'End (UTC)', id = 'end', field = 'end' },
-        { kind = 'plain', head = 'Winner', id = 'winner', field = 'winner', empty = '' },
+        { kind = 'plain', head = 'Major Championship Winner', id = 'major_winner', field = 'major_winner', empty = '' },
+        { kind = 'plain', head = 'Gold Division Winner', id = 'gold_winner', field = 'gold_winner', empty = '' },
+        { kind = 'plain', head = 'Raid First Places', id = 'raid_first', field = 'raid_first', empty = '' },
     },
 }
 
