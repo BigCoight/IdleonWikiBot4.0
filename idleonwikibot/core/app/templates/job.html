@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "_job.html" import job_panel %}
+{% block title %}Job {{ job_id }}{% endblock %}
+{% block content %}
+<p class="dim"><a href="/jobs">&larr; Jobs</a></p>
+{% if job %}
+<h1><code>{{ job.title }}</code></h1>
+{{ job_panel("job") }}
+{% else %}
+<h1>Job <code>{{ job_id }}</code></h1>
+<p class="dim">This job ran before the app last started; its log is below.
+   <a href="/jobs/{{ job_id }}/log">Plain text</a>.</p>
+<pre class="stream job-log" id="log">{{ log }}</pre>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script>
+{% if job %}
+followJob(document.getElementById("job"), {{ job.id|tojson }});
+{% else %}
+const pre = document.getElementById("log");
+const lines = pre.textContent.split("\n");
+pre.textContent = "";
+lines.forEach((line) => pre.appendChild(Object.assign(document.createElement("span"),
+  {className: lineClass(line), textContent: line + "\n"})));
+{% endif %}
+</script>
+{% endblock %}

@@ -14,10 +14,15 @@ from __future__ import annotations
 
 import argparse
 
+from idleonwikibot.core.cli import progress
 from idleonwikibot.core.cli.common import add_archive_root, fail
 from idleonwikibot.core.extract.fact_history import HISTORY_ROOT, History, update
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.facts.registry import all_facts, fact_named
+
+#: What a run reports. The histories are written as the last build is merged,
+#: so reading the builds is the whole of the wait.
+STAGES = ("reading the builds",)
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -39,9 +44,13 @@ def run(args: argparse.Namespace) -> int:
         facts = tuple(fact_named(one) for one in args.only) if args.only else all_facts()
     except KeyError as error:
         return fail(error)
+    progress.stages(*STAGES)
     archive = Archive(args.archive_root)
     builds = [(one.label, one.sha256) for one in archive.in_build_order() if archive.has_bundle(one.sha256)]
-    histories = update(facts, builds, args.workers, HISTORY_ROOT, args.again)
+    progress.stage(STAGES[0])
+    histories = update(
+        facts, builds, args.workers, HISTORY_ROOT, args.again, count=progress.counter("builds")
+    )
     print(summary(histories, len(builds)))
     print(f"Written to {HISTORY_ROOT}")
     return 0

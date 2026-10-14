@@ -590,7 +590,9 @@ def test_no_page_in_the_app_asks_the_archive_in_capture_order() -> None:
     So `views.picker_versions` is the app's one answer to *what order are the
     captures in*, and this refuses a second. Matched on the call in the syntax
     tree rather than on the text, so the sentence in `_default_version`'s
-    docstring recording the defect stays readable.
+    docstring recording the defect stays readable. `catalogue.entries()` is
+    another function of the same name -- every repository and fact, not the
+    captures -- and is not counted.
     """
     app = Path(views.__file__).parent
     offending = [
@@ -600,6 +602,7 @@ def test_no_page_in_the_app_asks_the_archive_in_capture_order() -> None:
         if isinstance(node, ast.Call)
         and isinstance(node.func, ast.Attribute)
         and node.func.attr == "entries"
+        and not (isinstance(node.func.value, ast.Name) and node.func.value.id == "catalogue")
     ]
     assert offending == [], (
         f"{offending} calls Archive.entries(). Every list of captures the app "

@@ -129,8 +129,8 @@ const opened = new URLSearchParams(location.search).get("q");
 if (opened) document.getElementById("q").value = opened;
 
 Promise.all([
-  fetch(`/api/data/${encodeURIComponent(LABEL)}`).then(r => r.json()),
-  fetch(`/api/data/${encodeURIComponent(LABEL)}/links`).then(r => r.json()),
+  fetchReady(`/api/data/${encodeURIComponent(LABEL)}`).then(r => r.json()),
+  fetchReady(`/api/data/${encodeURIComponent(LABEL)}/links`).then(r => r.json()),
 ]).then(([data, links]) => {
   DATA = data;
   LINKS = links;

@@ -22,6 +22,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from idleonwikibot.core.cli import progress
 from idleonwikibot.core.cli.common import (
     add_archive_root,
     add_common,
@@ -32,7 +33,7 @@ from idleonwikibot.core.extract.source import GameNotFound
 from idleonwikibot.core.store.archive import Archive, LabelConflict
 from idleonwikibot.core.store.capture import CaptureError
 from idleonwikibot.core.store.naming import CannotName
-from idleonwikibot.core.store.update import UpdateResult, run_update
+from idleonwikibot.core.store.update import STAGES, UpdateResult, run_update
 
 #: Exit code for a run whose work is on disk and whose report failed. Distinct
 #: from `common.fail`'s 2, which means what the arguments named is not there,
@@ -96,6 +97,8 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
 
 def run(args: argparse.Namespace) -> int:
     archive = Archive(args.archive_root)
+    progress.stages(*STAGES)
+    exported = progress.counter("repositories")
     try:
         result = run_update(
             label=args.version,
@@ -107,7 +110,8 @@ def run(args: argparse.Namespace) -> int:
             pak_path=args.pak,
             force=args.force,
             at_the_time=args.at_the_time,
-            progress=lambda step: print(f"  {step} ...", flush=True),
+            progress=progress.stage,
+            count=exported,
         )
     except (
         GameNotFound,

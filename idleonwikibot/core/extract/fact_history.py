@@ -24,7 +24,7 @@ import ast
 import hashlib
 import json
 import sys
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict, dataclass, field
 from functools import cache
@@ -219,21 +219,25 @@ def update(
     workers: int,
     root: Path = HISTORY_ROOT,
     again: bool = False,
+    count: Callable[[int, int, str], None] | None = None,
 ) -> list[History]:
     """Bring every fact's history up to date with the builds, and save it.
 
     Args:
         builds: ``(label, bundle sha256)``, oldest first.
+        count: Called with ``(done, total, label)`` as each build is read.
     """
     missing = wanted(facts, builds, root, again)
     results: dict[str, tuple[str, dict[str, Any], dict[str, str]]] = {}
     if missing:
         with ProcessPoolExecutor(max_workers=workers) as pool:
             jobs = [pool.submit(read_build, label, sha, missing[label]) for label, sha in builds if label in missing]
-            for job in jobs:
+            for done, job in enumerate(jobs, start=1):
                 label, sha, records, refused = job.result()
                 results[label] = (sha, records, refused)
                 print(f"  {label}: {len(records)} read, {len(refused)} refused", flush=True)
+                if count is not None:
+                    count(done, len(jobs), label)
     histories = []
     for fact in facts:
         histories.append(_merged(fact, builds, results, root, again))

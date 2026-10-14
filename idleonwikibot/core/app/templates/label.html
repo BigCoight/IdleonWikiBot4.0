@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_job.html" import job_panel %}
 {% block title %}Label {{ context.section }}{% endblock %}
 {% block head %}
 <style>
@@ -53,6 +54,7 @@
   <span id="status" class="count"></span>
 </div>
 <div id="result"></div>
+{{ job_panel("check") }}
 
 <h2>The first rows</h2>
 <div class="scrolls"><table id="rows"></table></div>
@@ -232,7 +234,7 @@ document.addEventListener("click", event => {
 async function send(what) {
   if (what === "save" && !confirm("Write these files into the checkout?")) return;
   const status = document.getElementById("status");
-  status.textContent = what === "save" ? "saving, then checking (ruff, mypy, the test, the export)..." : "previewing...";
+  status.textContent = what === "save" ? "saving..." : "previewing...";
   if (!LABELS.route || !LABELS.route.verdict) LABELS.route = null;
   const response = await fetch(`/label/${what}`, {
     method: "POST",
@@ -273,11 +275,13 @@ function previewHtml(answer) {
     <h2>TypeScript</h2><pre>${esc(p.typescript)}</pre>`;
 }
 
+// The files are written; the check -- ruff, mypy, the test, the export, the
+// wiki data -- runs as a job, followed in the panel under the result.
 function savedHtml(answer) {
-  const steps = answer.steps.map(s => `<h3>${s.ok ? "&#10003;" : "&#10007;"} ${esc(s.name)} <span class="count">${esc(s.command)}</span></h3>
-    <pre class="diff ${s.ok ? "" : "warn"}">${esc(s.output)}</pre>`).join("");
-  return `<div class="note"><p><strong>${answer.ok ? "Saved and checked." : "Saved; a check failed."}</strong></p>
-    <pre>${esc(answer.written.join("\n"))}</pre></div>${readersHtml(answer.readers)}${steps}`;
+  if (answer.job) followJob(document.getElementById("check"), answer.job.id);
+  return `<div class="note"><p><strong>Saved.</strong> The check runs below; the
+    files are listed on <a href="/commit">Commit</a>.</p>
+    <pre>${esc(answer.written.join("\n"))}</pre></div>${readersHtml(answer.readers)}`;
 }
 
 render();
