@@ -15,12 +15,12 @@ renderer: false
   bonuses or the skill-EXP includes of other branches; Alchemy EXP is its own stat. Forge Capacity,
   Forge Speed and Extra Bar Chance are three stats; `ForgeSpeeed` and `ForgeEtcDetails` are stat blocks,
   and the oil barrels are read from the items whose effect key is the forge's.
-- **All Skill AFK Gains** is the away gain every skill shares (97 grants, 80 bonuses).
+- **All Skill AFK Gains** is the away gain every skill shares (97 grants, 80 bonuses). The Skill AFK list on the skill articles keeps its own rows: drawn from the stat it fills the Spelunking article's template include size.
 - **What the game sums over what is worn is listed item by item**: STR, AGI, WIS, LUK, Defence and
   Weapon Power list every item that carries the stat, with its stat line (783 new bonuses). A name a list
   already used does not move; the item's stat line is `Name (Stats)` where the name is taken. The
   obols, Accuracy, Dung Power and the skill Power stats are not read.
-- **Bonus data page**: 4,591 bonuses to 5,373, 173 stats to 178, 1,458,318 bytes to 1,741,267 of the
+- **Bonus data page**: 4,591 bonuses to 5,373, 173 stats to 178, 1,458,318 bytes to 1,740,333 of the
   2,097,152 a page may hold. A stat's list may say what its rows raise (`aim`, `targets`) and has no
   Stacks column where it lists what a rule stores.
 - **Notes pages named Notes**: `Data:Companion Notes`, `Data:Gem Shop Notes`, `Data:Talent Notes` and
