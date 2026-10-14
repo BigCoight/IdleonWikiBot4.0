@@ -35,7 +35,7 @@ layout.loot = {
     caption = '{raid} Loot',
     form = 'table',
     columns = {
-        { kind = 'picture', id = 'picture', field = 'picture_file', size = 48, name = 'name' },
+        { kind = 'picture', head = 'Pet', id = 'picture', field = 'picture_file', size = 48, name = 'name' },
         { kind = 'chance', head = 'Chance per Win', id = 'chance', field = 'chance' },
     },
 }
@@ -44,7 +44,7 @@ layout.roster = {
     caption = '{raid} Roster',
     form = 'table',
     columns = {
-        { kind = 'picture', id = 'picture', field = 'picture_file', size = 40, name = 'entry' },
+        { kind = 'picture', head = 'Pet', id = 'picture', field = 'picture_file', size = 40, name = 'entry' },
         { kind = 'amount', head = 'Count', id = 'count', field = 'count' },
     },
 }

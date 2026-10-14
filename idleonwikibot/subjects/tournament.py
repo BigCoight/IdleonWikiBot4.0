@@ -64,14 +64,14 @@ class Tournament(Subject):
         "loot_rows", key="name", filters=("difficulty",), caption="{raid} Loot", form="table",
         values="raid_values",
         columns=[
-            col.picture(None, file=PICTURE, size=48, name="name", id="picture"),
+            col.picture("Pet", file=PICTURE, size=48, name="name", id="picture"),
             col.chance("Chance per Win", "chance"),
         ],
     )
     roster = Table(
         "roster_rows", key="entry", filters=("difficulty",), caption="{raid} Roster", form="table",
         columns=[
-            col.picture(None, file=PICTURE, size=40, name="entry", id="picture"),
+            col.picture("Pet", file=PICTURE, size=40, name="entry", id="picture"),
             col.amount("Count", "count"),
         ],
     )
