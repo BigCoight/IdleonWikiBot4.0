@@ -196,3 +196,13 @@ def test_each_ported_rule_still_reads_as_copied(
 ) -> None:
     # A patch that changes one of these fails here, before the old numbers reach the wiki.
     assert PORTED[(function, rule)] in real_decipherer.decipher(function, rule).formula
+
+
+def test_the_bell_s_ring_bonuses_and_clean_odds(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.core.wiki.source import Source
+    from idleonwikibot.subjects.caverns import buff_caverns
+
+    source = Source.for_version(extracted("1.22"))
+    bonuses = buff_caverns.bell_bonus_rows(source)
+    assert (bonuses[0]["text"], bonuses[0]["perLevel"]) == ("+{% BUCKET|FILL RATE", 10)
+    assert buff_caverns.bell_odds(source) == {"base": 0.6, "per": 0.8, "most": 0.9}
