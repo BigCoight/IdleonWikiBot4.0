@@ -1,0 +1,114 @@
+"""The tournament's raids and seasons: the last reading's and every recorded day's."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+from idleonwikibot.core.extract.server_pass import HISTORY_SECTION
+from idleonwikibot.repos.server.tournament_raid_history_repo import (
+    TournamentRaidLineupHistoryRepo,
+    TournamentRaidLootHistoryRepo,
+)
+from idleonwikibot.repos.server.tournament_raid_repo import (
+    TournamentRaidLineupRepo,
+    TournamentRaidLootRepo,
+    packed,
+    runs,
+)
+from idleonwikibot.repos.server.tournament_season_repo import TournamentSeasonRepo
+from idleonwikibot.repos.server.tournament_shop_item_repo import TOURNAMENT
+from idleonwikibot.repos.version import Version
+
+LOOT = ["170,20", "170,15;172,30", "170,10;172,25;173,50"]
+LINEUP = ["170,0;170,0;170,0", "170,0;171,0;171,0", "172,1;173,1;173,1"]
+
+
+def _version(tmp_path: Path, days: list[dict[str, Any]] | None = None) -> Version:
+    sections = tmp_path / "sections" / "1.00"
+    sections.mkdir(parents=True)
+    companions = [[f"pet{n}", "", 0, 0, 0, 0, 0, 0] for n in range(174)]
+    (sections / "CompanionDB.json").write_text(json.dumps(companions), encoding="utf-8")
+    reading = {"taken": "2026-10-14T06:11:46Z", "fields": {"S": 238, "RD": 114, "RR": LOOT, "RL": LINEUP}}
+    (sections / f"{TOURNAMENT}.json").write_text(json.dumps(reading), encoding="utf-8")
+    (sections / f"{HISTORY_SECTION}.json").write_text(json.dumps({"days": days or []}), encoding="utf-8")
+    return Version("1.00", tmp_path / "sections")
+
+
+def test_a_packed_raid_string_is_its_pairs_and_a_roster_its_runs() -> None:
+    assert packed("170,10;172,25") == [(170, 10), (172, 25)]
+    assert packed("") == []
+    assert runs([(170, 0), (170, 0), (171, 0), (170, 0)]) == [(170, 0, 2), (171, 0, 1), (170, 0, 1)]
+
+
+def test_the_last_reading_gives_each_difficulty_s_loot_and_roster(tmp_path: Path) -> None:
+    version = _version(tmp_path)
+    loot = TournamentRaidLootRepo.load(version)
+    assert [(one.difficulty, one.companion_id, one.one_in) for one in loot.as_list] == [
+        (0, "pet170", 20), (1, "pet170", 15), (1, "pet172", 30),
+        (2, "pet170", 10), (2, "pet172", 25), (2, "pet173", 50),
+    ]
+    assert loot.get("2:pet173").raid_day == 114
+    lineup = TournamentRaidLineupRepo.load(version)
+    assert [(one.difficulty, one.companion_id, one.plus, one.count) for one in lineup.as_list] == [
+        (0, "pet170", False, 3), (1, "pet170", False, 1), (1, "pet171", False, 2),
+        (2, "pet172", True, 1), (2, "pet173", True, 2),
+    ]
+
+
+def test_the_history_keeps_only_days_recorded_with_raids(tmp_path: Path) -> None:
+    days = [
+        {"day": 238, "at": "2026-10-14T06:47:34Z", "shop": [], "lvl": []},
+        {"day": 239, "at": "2026-10-15T06:47:34Z", "shop": [], "lvl": [], "rd": 115, "rr": LOOT[:1], "rl": LINEUP[:1]},
+    ]
+    version = _version(tmp_path, days)
+    assert sorted(TournamentRaidLootHistoryRepo.load(version).by_key) == ["239:0:pet170"]
+    assert sorted(TournamentRaidLineupHistoryRepo.load(version).by_key) == ["239:0:1"]
+
+
+def test_a_season_starts_at_the_previous_season_s_end(tmp_path: Path) -> None:
+    days = [
+        {"day": 238, "at": "2026-10-14T06:47:34Z", "season": "5", "eos": 1792353600, "req": [0, 150]},
+        {"day": 239, "at": "2026-10-15T06:47:34Z", "season": "5", "eos": 1792353600, "req": [0, 150]},
+        {"day": 244, "at": "2026-10-20T06:47:34Z", "season": "6", "eos": 1795000000, "r": [0, 16, 70]},
+    ]
+    seasons = TournamentSeasonRepo.load(_version(tmp_path, days))
+    five, six = seasons.get("5"), seasons.get("6")
+    assert (five.start, five.end, five.first_day, five.last_day) == (None, "2026-10-18T20:00:00Z", 238, 239)
+    assert six.start == "2026-10-18T20:00:00Z"
+    assert six.division_points == [0, 16, 70]
+
+
+def test_a_raid_is_listed_under_each_season_that_held_its_newest_loot_and_roster(tmp_path: Path) -> None:
+    from idleonwikibot.subjects.tournament import raid_seasons
+
+    def day(number: int, season: str, loot: list[str]) -> dict[str, Any]:
+        return {"day": number, "at": "2026-10-14T06:47:34Z", "season": season, "eos": 1792353600 + int(season),
+                "rd": number, "rr": loot, "rl": LINEUP[:1]}
+
+    days = [day(238, "4", ["170,30"]), day(239, "5", ["170,20"]), day(240, "5", ["170,20"]), day(241, "6", ["170,20"])]
+    version = _version(tmp_path, days)
+    found = raid_seasons(
+        TournamentRaidLootHistoryRepo.load(version).as_list,
+        TournamentRaidLineupHistoryRepo.load(version).as_list,
+        TournamentSeasonRepo.load(version).as_list,
+    )
+    assert found == {0: [5, 6]}
+
+
+def test_the_leaderboards_count_each_player_s_days_and_places() -> None:
+    from idleonwikibot.models.server.leaderboard_history import LeaderboardHistory
+    from idleonwikibot.subjects.leaderboards import Leaderboards
+
+    def place(day: int, number: int, name: str, score: float) -> LeaderboardHistory:
+        return LeaderboardHistory(board="T0", kind="tournament", index=0, day=day, place=number, name=name,
+                                  score=score, taken="2026-10-14T06:00:00Z")
+
+    board = Leaderboards.__new__(Leaderboards)
+    board.__dict__["_rows"] = [place(1, 1, "Ann", 10), place(1, 2, "Bo", 9), place(2, 1, "Bo", 12), place(2, 2, "Ann", 11)]
+    board.__dict__["_names"] = {"T0": "Bronze"}
+    players = {row["name"]: row for row in board.player_rows()}
+    assert (players["Ann"]["placed"], players["Ann"]["best"], players["Ann"]["firsts"], players["Ann"]["top_score"]) == (2, 1, 1, 11)
+    assert players["Bo"]["firsts"] == 1
+    assert [row["first"] for row in board.history_rows()] == ["Bo (12)", "Ann (10)"]

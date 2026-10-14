@@ -1,0 +1,13 @@
+The '''Tournament''' pits each player's whole pet collection against other players', once a day. Wins earn points that last the whole season; enough points move a player up a division, and the best division reached sets the season's rewards. The tournament also holds daily [[Tournament/Raids|Raids]] and the [[Pet Mart]].
+
+==Seasons==
+The game gives each season's end. A season's start is the previous season's end, shown once both are recorded.
+{{#invoke:Tournament|seasons}}
+
+==Divisions==
+{{#invoke:Tournament|divisions}}
+
+==See Also==
+* [[Tournament/Raids]]
+* [[Tournament/Leaderboards]]
+* [[Pet Mart]]

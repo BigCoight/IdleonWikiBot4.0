@@ -10,6 +10,8 @@ the wiki can be restored.
 
 | Page | Written by | Purpose |
 |---|---|---|
+| `Module:PetMart/data.json` | none: drawn from the JSON |
+| `Module:Tournament/data.json` | none: drawn from the JSON |
 | `Module:X/data.json` | the bot | the data, as JSON |
 | `Module:X` | a person, once | reads the JSON, emits one store call per row |
 | `Data:X` | a person, once | invokes the module; fills the table |

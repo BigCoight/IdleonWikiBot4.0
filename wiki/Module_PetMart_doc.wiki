@@ -1,0 +1,21 @@
+This module lays out the tables of [[Module:PetMart/data.json]], which IdleonWikiBot writes from the game's files. The module is the wiki's: edit it to change how a table looks.
+
+* How to change a table, with worked examples: [[Help:Bot Data/Modules]]
+* Every option and helper: [[Module:GameTable/doc]]
+* Notes on single rows: [[Data:Pet Mart Notes]]
+
+{| class="wikitable"
+! Table !! On a page
+|-
+| offer || <code><nowiki>{{#invoke:PetMart|offer}}</nowiki></code>
+|-
+| pool || <code><nowiki>{{#invoke:PetMart|pool}}</nowiki></code>
+|-
+| stats || <code><nowiki>{{#invoke:PetMart|stats}}</nowiki></code>
+|-
+| discounts || <code><nowiki>{{#invoke:PetMart|discounts}}</nowiki></code>
+|-
+| value || <code><nowiki>{{#invoke:PetMart|value|offer|slots}}</nowiki></code>: a table's value, for an article's text
+|-
+| bars || <code><nowiki>{{#invoke:PetMart|bars|mart=Pet Mart}}</nowiki></code>: each pet's share of recorded days as a bar, once the history holds the stats table's graphFrom days
+|}

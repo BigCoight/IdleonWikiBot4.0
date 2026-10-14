@@ -1,0 +1,22 @@
+The '''Pet Mart''' is the [[Tournament]]'s shop for [[Pets]]. Each day it offers {{#invoke:PetMart|value|offer|slots}} pets, chosen by the game's server, each for [[Pet Crystal]]s.
+
+==Prices==
+Every pet has a full price. On some days the server lowers it; the shop shows the full price struck through beside the new one, and marks a discount of {{#invoke:PetMart|value|offer|badges}}% with a badge.
+
+==Pet Mart+==
+A player who owns every pet in the day's offer and holds at least {{#invoke:PetMart|value|offer|leastCompanions}} pets sees '''Pet Mart+''' instead. It sells the upgraded (+) version of {{#invoke:PetMart|value|offer|slots}} pets a day, at the upgrade cost in the [[Pets#List of Pets|List of Pets]], discounted the same way.
+
+==Latest Offer==
+<tabber>Pet Mart=
+{{#invoke:PetMart|offer|mart=Pet Mart}}
+|-|Pet Mart+=
+{{#invoke:PetMart|offer|mart=Pet Mart+}}
+</tabber>
+
+==Pets Offered==
+Every pet the shop has offered since its offers began to be recorded, with its full price. How often each appears is on [[Pet Mart/History]].
+<tabber>Pet Mart=
+{{#invoke:PetMart|pool|mart=Pet Mart}}
+|-|Pet Mart+=
+{{#invoke:PetMart|pool|mart=Pet Mart+}}
+</tabber>

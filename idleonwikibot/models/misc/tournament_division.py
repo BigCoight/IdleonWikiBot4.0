@@ -1,0 +1,15 @@
+"""TournamentDivision."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.base import Model
+from idleonwikibot.models.types import Count
+
+
+class TournamentDivision(Model):
+    """One tournament division, by its place from the lowest."""
+
+    #: The division's place, from 0 for the lowest.
+    index: Count
+    #: The division's name.
+    name: str

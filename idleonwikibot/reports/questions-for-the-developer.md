@@ -432,7 +432,7 @@ levels, a list of ids into another table -- any of those would be an answer.
 
 ## 11. Questions added by hand
 
-**47** questions that reading the data cannot raise, because the answer is not in it. The 10 above are found by sweeping the shipped tables and the shipped code; these were written out one at a time, and each says below why nothing could find it.
+**49** questions that reading the data cannot raise, because the answer is not in it. The 10 above are found by sweeping the shipped tables and the shipped code; these were written out one at a time, and each says below why nothing could find it.
 
 ### What does each of the Qindicator pictures mean, and Qindicator6 in particular?
 
@@ -899,3 +899,19 @@ Each bonus is described as raising a stat, and the formula that computes that st
 - **Hyper Pyre Obol**: no item of that name.
 
 Why this one is written out rather than found: each is described on the wiki and absent from the formula it describes.
+
+### When does the Pet Mart's shop day change, and how are its five companions, their prices and their discounts chosen each day?
+
+*About `_TOURNAMENT/_TOURNAMENT (S, I, B, A, LI, LB, LA)`.*
+
+The server sends the day's shop as three columns: the companion (`I`), the full price (`B`) and the price asked (`A`), and the same three for the level-ups (`LI`, `LB`, `LA`). The client draws them and shows a discount badge where the price is 90, 85, 80, 70 or 50 percent of the full price. The level-ups' full price equals the companion's upgrade cost; the shop's full price is in no file the game ships. On 2026-10-14 the document read shop day 238 and was last changed at 20:27 UTC the day before.
+
+Why this one is written out rather than found: the choice is made on the server, and nothing the client ships holds the pool, the shop's full prices, the discount rule or the hour of the change.
+
+### Does the Pet Mart+ requirement of 50 companions count each companion once, or every copy owned?
+
+*About `getCompanionInfoMe().length >= 50 (Pet Mart+)`.*
+
+The screen shows Pet Mart+ when every companion in the day's shop is owned and `getCompanionInfoMe().length` is 50 or more. Each entry of that list is one owned companion record, and a player may hold more than one copy of a companion, tradeable and untradeable.
+
+Why this one is written out rather than found: the list's length is clear in the code; whether a second copy is meant to count toward 50 is a question of intent.

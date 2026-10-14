@@ -1,0 +1,9 @@
+The '''Leaderboards''' list the top three players of each [[Tournament]] division and each [[Tournament/Raids|Raid]] tier, with the pets each entered. Names and pets are as the game's public leaderboards show them. Every figure is counted from the days recorded: a day not recorded is left out, and a graph is drawn from {{#invoke:Leaderboards|value|scores|graphFrom}} recorded days.
+
+==Boards==
+{{#invoke:Leaderboards|boards}}
+
+==See Also==
+* [[Tournament]]
+* [[Tournament/Raids]]
+* [[Pet Mart]]

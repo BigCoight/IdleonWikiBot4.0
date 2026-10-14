@@ -35,18 +35,31 @@ def _document(day: int, price: int = 90) -> dict[str, Any]:
     return document
 
 
+VARS_DOCUMENT = {
+    "fields": {
+        "tgt_season": {"stringValue": "5"},
+        "tgt_EoS": {"integerValue": "1792353600"},
+        "tgt_req": {"arrayValue": {"values": [{"integerValue": "0"}, {"integerValue": "150"}]}},
+        "GemD1_LvMAX": {"integerValue": "42"},
+    }
+}
+
+
 class Fake:
-    """Answers the token exchange and the tournament document; keeps every request."""
+    """Answers the token exchange, the tournament document, the server
+    variables (or refuses them) and any leaderboards; keeps every request."""
 
     def __init__(
         self,
         document: dict[str, Any],
         refuse: bool = False,
         boards: dict[str, dict[str, Any]] | None = None,
+        variables: dict[str, Any] | None = VARS_DOCUMENT,
     ) -> None:
         self.document = document
         self.boards = boards or {}
         self.refuse = refuse
+        self.variables = variables
         self.requests: list[urllib.request.Request] = []
 
     def __call__(self, request: urllib.request.Request) -> tuple[int, bytes]:
@@ -56,6 +69,10 @@ class Fake:
                 return 400, json.dumps({"error": {"message": "TOKEN_EXPIRED"}}).encode()
             return 200, json.dumps({"id_token": "id", "refresh_token": TOKEN}).encode()
         assert request.get_method() == "GET"
+        if "_vars" in request.full_url:
+            if self.variables is None:
+                return 403, json.dumps({"error": {"status": "PERMISSION_DENIED"}}).encode()
+            return 200, json.dumps(self.variables).encode()
         for path, board in self.boards.items():
             if f"/{path}?" in request.full_url:
                 return 200, json.dumps(board).encode()
@@ -85,8 +102,32 @@ def test_a_day_is_appended_once_and_a_new_day_adds_a_line(tmp_path: Path) -> Non
         "upd": "2026-09-29T00:00:00Z",
         "shop": [[1, 100, 90], [2, 200, 100]],
         "lvl": [],
+        "t": 5,
+        "season": "5",
+        "eos": 1792353600,
+        "req": [0, 150],
     }
     assert len(path.read_text(encoding="utf-8").splitlines()) == 2
+
+
+def test_the_raids_are_kept_as_the_server_packs_them(tmp_path: Path) -> None:
+    document = _document(3)
+    document["fields"]["RD"] = {"integerValue": "114"}
+    document["fields"]["RR"] = {"arrayValue": {"values": [{"stringValue": "170,20"}, {"stringValue": "170,15;172,30"}]}}
+    document["fields"]["RL"] = {"arrayValue": {"values": [{"stringValue": "170,0;170,0"}, {"stringValue": "170,0;171,1"}]}}
+    path = tmp_path / record.HISTORY
+    record.run(_credentials(tmp_path), path, Fake(document), _now())
+    line = record.read_lines(path)[0]
+    assert line["rd"] == 114
+    assert line["rr"] == ["170,20", "170,15;172,30"]
+    assert line["rl"] == ["170,0;170,0", "170,0;171,1"]
+
+
+def test_refused_server_variables_leave_the_season_out_but_keep_the_day(tmp_path: Path) -> None:
+    path = tmp_path / record.HISTORY
+    assert record.run(_credentials(tmp_path), path, Fake(_document(3), variables=None), _now()).added
+    line = record.read_lines(path)[0]
+    assert "season" not in line and line["shop"]
 
 
 def test_a_missed_day_is_absent(tmp_path: Path) -> None:

@@ -1,0 +1,21 @@
+This module lays out the tables of [[Module:Tournament/data.json]], which IdleonWikiBot writes from the game's files. The module is the wiki's: edit it to change how a table looks.
+
+* How to change a table, with worked examples: [[Help:Bot Data/Modules]]
+* Every option and helper: [[Module:GameTable/doc]]
+* Notes on single rows: [[Data:Tournament Notes]]
+
+{| class="wikitable"
+! Table !! On a page
+|-
+| seasons || <code><nowiki>{{#invoke:Tournament|seasons}}</nowiki></code>
+|-
+| divisions || <code><nowiki>{{#invoke:Tournament|divisions}}</nowiki></code>
+|-
+| loot || <code><nowiki>{{#invoke:Tournament|loot}}</nowiki></code>
+|-
+| roster || <code><nowiki>{{#invoke:Tournament|roster}}</nowiki></code>
+|-
+| changes || <code><nowiki>{{#invoke:Tournament|changes}}</nowiki></code>
+|-
+| raids || <code><nowiki>{{#invoke:Tournament|raids}}</nowiki></code>: every raid difficulty in a tab, with its loot, roster and loot changes
+|}
