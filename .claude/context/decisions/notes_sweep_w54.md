@@ -37,3 +37,14 @@ Answered by the maintainer on 2026-10-14, after the survey (`.claude/scratch/W54
    expression stays with the place searched. Then the wiki changes are prepared.
    *Reason*: these remarks share no pattern, so a generic reader does not reach them; chosen over
    stopping the tracing or tracing only the numeric ones.
+
+## Outcomes (2026-10-14, published)
+
+- **Area display names stay the wiki's for now.** The five Area name notes (Amarok Arena, The Ol Straightaway,
+  Efaunts Tomb, Castle Interior, Chillsnap Colosseum) were deleted and restored the same hour: the Worlds article
+  and Constellation Locations use them as area identifiers (`AreaSection`, `Area=`, anchors), and Module:AreaMapDisplay
+  failed on four. Renaming them to the game's names needs those pages moved first; asked in the report.
+- **Skilling Bonus**: 13 of the 164 hand rows are rows the bonus data holds by name; the other 151 are filed for a new
+  task (decision 1). The 13 were not changed: whether a notes row naming a held bonus draws the data's row is
+  Module:Bonuses' behaviour, not checked in this sweep.
+

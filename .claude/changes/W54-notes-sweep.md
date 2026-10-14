@@ -35,4 +35,6 @@ renderer: false
   Worlds features (file, link, or none yet).
 - **The notes check reads Cargo note templates** (`notes_cargo.py`): TalentNote against the talent data,
   TomeNote against the Tome lines; `--data` checks a branch's data before it publishes.
-- Suite: the test files the change touches, in the W54 worktree on 1.22; the whole suite was not run.
+- Suite: the 62 test files the change touches or that import a changed module, in a worktree on 1.22: 1,231 passed,
+  69 skipped, 1 failed (`test_cli.py::test_the_stated_commands_are_all_of_them`, failing on `main` as well). The
+  whole suite was not run.
