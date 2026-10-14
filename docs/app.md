@@ -112,6 +112,14 @@ into a page per function, at `/changelog/<kind>/<slug>` — one subject per page
 the shape the wiki's own patch pages take. A page exists exactly when something
 changed, so asking for one that does not answers 404.
 
+**A pair's comparison is built once, by a job, and kept.** The first visit to a
+pair shows a progress bar while `changelog <old> <new> --no-markdown
+--app-cache` runs (24 s on 1.21 to 1.22, after the builds are re-derived);
+it keeps the comparison under `generated/cache/app-pages/`, keyed by the two
+bundles' hashes, the comparison's mode and this code's format and renderer
+versions. Every later visit, and every page of the pair, reads it: 0.1 to
+0.2 s measured.
+
 On a repository's page: two columns, because a row a patch added and a row it
 changed are different news. Each entity folds, titled by the name the game
 gives it with the internal id beside it. A field whose value is a container is

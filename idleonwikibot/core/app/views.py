@@ -17,6 +17,7 @@ from typing import Any
 from urllib.parse import quote
 
 from idleonwikibot import paths
+from idleonwikibot.core.app import page_cache
 from idleonwikibot.core.app.crossref import (
     repositories_by_section,
     rules_reading,
@@ -615,6 +616,9 @@ class Rederiving:
     #: an estimate: the three stages are unequal enough that counting them would
     #: fill a bar at a rate unrelated to the wait.
     seconds: int
+    #: False when the builds are already re-derived and only the comparison
+    #: itself is to be built and kept.
+    rederive: bool = True
 
 
 class NeedsRederiving(Exception):
@@ -654,15 +658,71 @@ def comparable(
     return ready[0], ready[1], REDERIVED
 
 
+#: Building one pair's comparison, measured on 1.21 to 1.22: 31.6 s.
+SECONDS_TO_COMPARE = 35
+
+
+@dataclass(frozen=True)
+class Comparison:
+    """One pair's comparison as the changelog pages draw it: built by a job, kept on disk."""
+
+    changelog: Changelog
+    asset_diff: AssetDiff | None
+    asset_previews: list[AssetPreview]
+    pages: PatchPages
+
+
+def comparison_key(old: ArchivedVersion, new: ArchivedVersion, mode: str) -> str:
+    return page_cache.key("changelog", old.entry.sha256, new.entry.sha256, mode)
+
+
+def kept_comparison(
+    archive: Archive, old_label: str | None, new_label: str | None
+) -> tuple[Comparison, ArchivedVersion, ArchivedVersion, str]:
+    """The pair's kept comparison; never built inside a request.
+
+    Raises:
+        NeedsRederiving: If the pair is behind, or its comparison is not kept
+            yet; the page then runs the job that builds it.
+        KeyError, ValueError: See :func:`comparable`.
+    """
+    old, new, mode = comparable(archive, old_label, new_label)
+    held = page_cache.load(comparison_key(old, new, mode))
+    if not isinstance(held, Comparison):
+        raise NeedsRederiving(Rederiving(
+            old.label, new.label, "this comparison is built once and kept",
+            SECONDS_TO_COMPARE, rederive=False,
+        ))
+    return held, old, new, mode
+
+
+def keep_comparison(archive: Archive, old: ArchivedVersion, new: ArchivedVersion, mode: str) -> Comparison:
+    """Build the pair's comparison and keep it for the pages. The slow part, run by a job."""
+    built = build_comparison(archive, old, new, mode)
+    page_cache.store(comparison_key(old, new, mode), built)
+    return built
+
+
 def changelog_context(
     archive: Archive, old_label: str | None, new_label: str | None
 ) -> ChangelogContext:
-    """Everything the changelog page shows for one pair of captures.
+    """Everything the changelog page shows for one pair of captures, from the kept comparison.
 
     Raises:
-        NeedsRederiving, KeyError, ValueError: See :func:`comparable`.
+        NeedsRederiving, KeyError, ValueError: See :func:`kept_comparison`.
     """
-    old, new, mode = comparable(archive, old_label, new_label)
+    held, _old, _new, _mode = kept_comparison(archive, old_label, new_label)
+    return ChangelogContext(
+        changelog=held.changelog,
+        asset_diff=held.asset_diff,
+        asset_previews=held.asset_previews,
+        versions=picker_versions(archive),
+        pages=held.pages,
+    )
+
+
+def build_comparison(archive: Archive, old: ArchivedVersion, new: ArchivedVersion, mode: str) -> Comparison:
+    """The pair's changelog, its asset comparison and previews, and its pages."""
     changelog = build_changelog(old, new, mode=mode)
 
     # `build_changelog` already ran this same comparison as one of its four.
@@ -694,14 +754,7 @@ def changelog_context(
         )
     except MissingArtefact:
         pass
-
-    return ChangelogContext(
-        changelog=changelog,
-        asset_diff=asset_diff,
-        asset_previews=previews,
-        versions=picker_versions(archive),
-        pages=changelog.pages(),
-    )
+    return Comparison(changelog, asset_diff, previews, changelog.pages())
 
 
 def changelog_page_context(
@@ -718,8 +771,8 @@ def changelog_page_context(
             pair as the index, so a page and the index it was linked from can
             never be answering different questions.
     """
-    old, new, mode = comparable(archive, old_label, new_label)
-    pages = build_changelog(old, new, mode=mode).pages()
+    held, old, new, mode = kept_comparison(archive, old_label, new_label)
+    pages = held.pages
     page = pages.find(kind, slug)
     if page is None:
         raise KeyError(f"{new.label} has no {kind} page for {slug!r}")

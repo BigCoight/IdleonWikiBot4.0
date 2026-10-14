@@ -36,6 +36,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+from idleonwikibot.core.cli import progress
 from idleonwikibot.core.cli.common import add_archive_root, add_exported_root, fail
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.new import write_new
@@ -52,6 +53,8 @@ from idleonwikibot.core.store.report import (
     write_markdown,
 )
 
+#: What a run with ``--app-cache`` reports to the app's progress bar.
+APP_CACHE_STAGES = ("re-deriving the builds where they are behind", "comparing and keeping the comparison")
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
     changelog = subcommands.add_parser(
@@ -116,12 +119,20 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     changelog.add_argument(
         "--strict", action="store_true", help="Exit non-zero when anything changed."
     )
+    changelog.add_argument(
+        "--app-cache",
+        action="store_true",
+        help="Also build the comparison the app's changelog pages draw, and keep it, "
+        "so they open at once. The app runs this when a page asks for a pair it has not kept.",
+    )
     add_exported_root(changelog)
     add_archive_root(changelog)
     changelog.set_defaults(handler=run)
 
 
 def run(args: argparse.Namespace) -> int:
+    if args.app_cache:
+        progress.stages(*APP_CACHE_STAGES)
     archive = Archive(args.archive_root)
     try:
         old, new = archive.resolve_pair(args.old, args.new)
@@ -130,6 +141,8 @@ def run(args: argparse.Namespace) -> int:
 
     mode = AT_THE_TIME
     why = needs_rederiving((old, new))
+    if args.app_cache:
+        progress.stage(APP_CACHE_STAGES[0])
     if not args.at_the_time and (why is not None or args.rebuild):
         if why is not None:
             print(f"  {why}")
@@ -156,6 +169,16 @@ def run(args: argparse.Namespace) -> int:
                 "made; the count of changed rules below is not the game's and "
                 "must not be read as it"
             )
+
+    if args.app_cache:
+        from idleonwikibot.core.app import views
+
+        progress.stage(APP_CACHE_STAGES[1])
+        kept = views.keep_comparison(archive, old, new, mode)
+        print(f"kept the app's comparison of {old.label} -> {new.label}")
+        if args.no_markdown:
+            print(kept.changelog.render())
+            return 1 if args.strict and kept.changelog.needs_attention else 0
 
     # The pictures are linked from the index, so they are drawn beside it --
     # which means the destination has to be settled before the report is built
