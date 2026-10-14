@@ -19,7 +19,7 @@ The tournament shop on the wiki, as two pages:
 
 ## Added 2026-10-14: leaderboard history (the maintainer, through the Master Architect)
 
-Page 2 is unblocked: bot Task 34 is merged, `TournamentShopHistoryRepo` is on `main`. Also on `main` (1c7e203c):
+Page 2 is live (Pet Mart/History). Also on `main` (1c7e203c):
 `LeaderboardHistoryRepo` (`repo/Server/LeaderboardHistoryRepo.json`): the top three of the three tournament divisions (T0–T2) and three raid tiers (R0–R2), one row per board per day per place, keyed `board:day:place`; fields `board`, `kind` (tournament/raid), `index`, `day`, `place`, `name`, `score` (tournament points; raid pets survived), `petPower` (raid tiebreak; null for tournaments), `pets`, `taken`. A 6-hourly workflow adds readings.
 
 3. **Leaderboards**: the latest top three per board, and their history (who placed, scores over days), on the Tournament page or a subpage (ask). Players' names are published as the game's public leaderboard shows them; nothing else about a player. Statistics counted in the bot, as for page 2. Data gaps go to the Master Architect.

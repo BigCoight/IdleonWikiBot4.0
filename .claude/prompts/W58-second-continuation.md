@@ -72,8 +72,8 @@ and seasons are part of this task (decision 774).
 
 3b. PAGE 2 AND LEADERBOARDS (added to the brief 2026-10-14, read its
    "Added" section): `TournamentShopHistoryRepo` and `LeaderboardHistoryRepo`
-   are on `main` (1c7e203c). Merge `main` into the branch first. Build page 2
-   (shop history) and the leaderboards as the brief says, data and modules,
+   are on `main` (1c7e203c). Merge `main` into the branch first. Page 2 (shop
+   history) is live; build the leaderboards as the brief says, data and modules,
    with a short question round first (where the leaderboards go; which
    statistics). Then sandbox them as in step 3, one listing and one go for all
    new sandbox pages.
