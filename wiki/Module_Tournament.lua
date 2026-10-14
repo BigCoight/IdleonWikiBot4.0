@@ -79,8 +79,10 @@ function module.raids(frame)
     for _, raid in ipairs(T.values('Tournament', 'loot').raids or {}) do
         local parts = {}
         for _, name in ipairs({ 'loot', 'roster', 'changes' }) do
-            parts[#parts + 1] = frame:preprocess(
-                '{{#invoke:Tournament|' .. name .. '|difficulty=' .. raid.difficulty .. '}}')
+            -- A table with no rows yet (no loot change recorded) is left out.
+            local any = next(T.rows('Tournament', name, { difficulty = raid.difficulty })) ~= nil
+            parts[#parts + 1] = any and frame:preprocess(
+                '{{#invoke:Tournament|' .. name .. '|difficulty=' .. raid.difficulty .. '}}') or ''
         end
         tabs[#tabs + 1] = raid.raid .. ' (' .. raid.difficulty .. ')=' .. table.concat(parts, '\n')
     end
