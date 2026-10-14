@@ -12,6 +12,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Data:Skilling Mechanics Notes",
+  "revid": 104451,
+  "summary": "Rows of the bonus lists that are no bonus to the list's stat, moved off Data:Skilling Bonus Notes",
+  "how": "created by the bot"
+ },
+ {
   "title": "Data:Tournament Notes",
   "revid": 104414,
   "summary": "Notes page for the Tournament tables",
@@ -1000,6 +1006,30 @@
   "revid": 101472,
   "summary": "Bonus list layouts for comparison",
   "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Split/Changes",
+  "revid": 104452,
+  "summary": "Bonus lists: review pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Split/Lists",
+  "revid": 104455,
+  "summary": "Bonus lists: review pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Split/Skilling Bonus Notes",
+  "revid": 104453,
+  "summary": "Bonus lists: review pages",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Split/Skilling Mechanics Notes",
+  "revid": 104454,
+  "summary": "Bonus lists: review pages",
+  "how": "created by the bot"
  },
  {
   "title": "User:BigCoight/sandbox/Breeding",

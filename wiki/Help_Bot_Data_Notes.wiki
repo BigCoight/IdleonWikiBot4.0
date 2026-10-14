@@ -320,3 +320,30 @@ The box at the top of an article names the notes page that its tables read. Ever
 | {{tl|TableNote}}
 | [[Zenith Market]]
 |}
+
+== What a note can change on any generated table ==
+Every table a subject module draws reads its subject's notes page, <code>Data:&lt;Subject&gt; Notes</code> (for example [[Data:Friend Bonuses Notes]]), even if the page does not exist yet: create it and add a line per note.
+
+<pre>{{TableNote|bonuses|more Coins|offered=4 March 2021 – 2 October 2026}}
+{{TableNote|bonuses|Drop Rate|name=Drop Rate (Friends)|name_tip=Counts each friend once|note=Changed in the October update}}
+{{TableNote|bonuses|Extra Kills|hide=yes}}</pre>
+
+{| class="wikitable"
+! Argument !! What it does
+|-
+| <code>1</code> || The table (as the notes page or the article's call names it). Required.
+|-
+| <code>2</code> || The row, by its key: the name as the game spells it, or its number. Required.
+|-
+| any column's id || Shown instead of that cell: the title (<code>name=</code>), the picture, a value, a date.
+|-
+| <code>&lt;column&gt;_tip</code> || A tooltip on that cell (<code>name_tip=</code>).
+|-
+| <code>note</code> || The Notes cell where the table has one; otherwise a note under the row's first cell.
+|-
+| <code>hide</code> || <code>yes</code> leaves the row out of the table; its data stays.
+|-
+| <code>row</code> || Attributes on the row itself (<code>row=style="opacity:0.6"</code>).
+|-
+| row <code>before &lt;row&gt;</code> with <code>raw=</code> || A row of your own wikitext drawn before that row.
+|}

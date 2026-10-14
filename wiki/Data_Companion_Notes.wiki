@@ -8,13 +8,7 @@
 Add an entry by copying a line and editing it. A companion needing nothing has
 no row. See [[Template:CompanionNote]] for the parameters.
 
-== The embargo ==
-
-An <code>image</code> row holds a companion behind the embargo picture. The
-embargo covers companions whose internal name begins <code>w7b</code>. Remove a
-row when the companion is cleared.
-
-== Released + versions ==
+==Released + versions==
 
 The game holds an upgraded copy for every companion and marks none of them as
 released. <code>hasUpgrade</code> is that list: without it a companion shows no
@@ -23,28 +17,54 @@ upgraded bonus, no upgraded power and no upgrade cost.
 {| class="wikitable sortable"
 ! Companion !! Page !! Note !! Source !! Image !! Colour !! + released !! Pet Mart !! Pet Mart price
 {{CompanionNote|Abacus Frog|hasUpgrade=y}}
-{{CompanionNote|Ancient Golem|hasUpgrade=y}}
-{{CompanionNote|Bloque|hasUpgrade=y}}
-{{CompanionNote|Bored Bean|hasUpgrade=y}}
+{{CompanionNote|Ancient Golem|hasUpgrade=y|inPetMart=y|petMartPrice=3800}}
+{{CompanionNote|Baby Boa|inPetMart=y|petMartPrice=125}}
+{{CompanionNote|Balloonfish|inPetMart=y|petMartPrice=3100}}
+{{CompanionNote|Biggole Mole|inPetMart=y|petMartPrice=1150}}
+{{CompanionNote|Bloque|hasUpgrade=y|inPetMart=y|petMartPrice=250}}
+{{CompanionNote|Boomy Mine|hasUpgrade=y}}
+{{CompanionNote|Bored Bean|hasUpgrade=y|inPetMart=y|petMartPrice=325}}
 {{CompanionNote|Bubba the Seal|hasUpgrade=y}}
 {{CompanionNote|Clammie|hasUpgrade=y}}
 {{CompanionNote|Cool Bird|hasUpgrade=y}}
-{{CompanionNote|Crystal Custard|hasUpgrade=y}}
+{{CompanionNote|Crystal Capybara|inPetMart=y|petMartPrice=1200}}
+{{CompanionNote|Crystal Custard|hasUpgrade=y|inPetMart=y|petMartPrice=1250}}
+{{CompanionNote|Crystal Cuttlefish|inPetMart=y|petMartPrice=1200}}
 {{CompanionNote|Crystal Glunko|hasUpgrade=y}}
-{{CompanionNote|Dedotated Ram|hasUpgrade=y}}
-{{CompanionNote|Frog|hasUpgrade=y}}
+{{CompanionNote|Dedotated Ram|hasUpgrade=y|inPetMart=y|petMartPrice=1600}}
+{{CompanionNote|Eamsy Earl|inPetMart=y|petMartPrice=1150}}
+{{CompanionNote|Equinox Broadbass|inPetMart=y|petMartPrice=500}}
+{{CompanionNote|Flying Worm|inPetMart=y|petMartPrice=500}}
+{{CompanionNote|Frog|hasUpgrade=y|inPetMart=y|petMartPrice=240}}
 {{CompanionNote|Gelatinous Cuboid|hasUpgrade=y}}
-{{CompanionNote|Glunko Supreme|colour=Blue}}
+{{CompanionNote|Gigafrog|inPetMart=y|petMartPrice=600}}
+{{CompanionNote|Glunko Supreme|colour=Blue|note=Despite the in-game description, far more than 100 exist now.}}
+{{CompanionNote|Green Mushroom|inPetMart=y|petMartPrice=100}}
 {{CompanionNote|King Doot|hasUpgrade=y}}
-{{CompanionNote|Leek Spirit|hasUpgrade=y}}
-{{CompanionNote|Molti|hasUpgrade=y}}
+{{CompanionNote|Leek Spirit|hasUpgrade=y|inPetMart=y|petMartPrice=1250}}
+{{CompanionNote|Litterfish|inPetMart=y|petMartPrice=600}}
+{{CompanionNote|Lucky Slug|inPetMart=y|petMartPrice=1500}}
+{{CompanionNote|Mafioso|inPetMart=y|petMartPrice=150}}
+{{CompanionNote|Mashed Potato|inPetMart=y|petMartPrice=550}}
+{{CompanionNote|Molti|hasUpgrade=y|inPetMart=y|petMartPrice=350}}
 {{CompanionNote|Mr Pig|hasUpgrade=y}}
-{{CompanionNote|Pufferblob|hasUpgrade=y}}
-{{CompanionNote|Purp Mushroom|hasUpgrade=y}}
+{{CompanionNote|Poisonic Frog|inPetMart=y|petMartPrice=150}}
+{{CompanionNote|Pufferblob|hasUpgrade=y|inPetMart=y|petMartPrice=2750}}
+{{CompanionNote|Purp Mushroom|hasUpgrade=y|inPetMart=y|petMartPrice=100}}
+{{CompanionNote|Quenchie|inPetMart=y|petMartPrice=125}}
 {{CompanionNote|Rift Hivemind|hasUpgrade=y}}
-{{CompanionNote|Sandy Pot|hasUpgrade=y}}
+{{CompanionNote|Rift Jocund|inPetMart=y|petMartPrice=2900}}
+{{CompanionNote|Rift Slug|inPetMart=y|petMartPrice=3500}}
+{{CompanionNote|Royal Egg|hasUpgrade=y}}
+{{CompanionNote|Samurai Guardian|inPetMart=y|petMartPrice=3300}}
+{{CompanionNote|Sandy Pot|hasUpgrade=y|inPetMart=y|petMartPrice=260}}
 {{CompanionNote|Santa Snake|hasUpgrade=y}}
+{{CompanionNote|Sheepie|inPetMart=y|petMartPrice=375}}
+{{CompanionNote|Shellslug|inPetMart=y|petMartPrice=1250}}
+{{CompanionNote|Slime|inPetMart=y|petMartPrice=275}}
 {{CompanionNote|Smoke Devil|hasUpgrade=y}}
+{{CompanionNote|Spearfish|inPetMart=y|petMartPrice=550}}
 {{CompanionNote|Squirrel|hasUpgrade=y}}
-{{CompanionNote|Valenslime|hasUpgrade=y}}
+{{CompanionNote|Valenslime|hasUpgrade=y|inPetMart=y|petMartPrice=1400}}
+{{CompanionNote|Whallamus|inPetMart=y|petMartPrice=3400}}
 |}
