@@ -93,7 +93,7 @@ open questions before writing code.
 
 | # | Task | Prompt | Model | Effort | Size | Status | Files |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| W54 | [Notes sweep: Cargo note templates, wiki names, and the notes W52 kept](tasks/W54-notes-sweep-cargo-note-templates-wiki-names-and-kept-notes.md) | [dispatch](prompts/W54-notes-sweep-cargo-note-templates-wiki-names-and-kept-notes.md) | **Opus** | **high** | L | ✅ **Ready.** The maintainer, 2026-10-14: "Do another note sweep". After W52 (2,868 values, 70 kept): Cargo note templates (Talent, Tome, Tasks, NPC, Quest, Companion), 470+ wiki names, rule remarks, hidden rows; the check extended to Cargo templates | `notes_audit.py`, facts, subjects, notes pages, note templates |
+| W55 | [Skilling Bonus hand rows read from the game](tasks/W55-skilling-bonus-hand-rows-read-from-the-game.md) | [dispatch](prompts/W55-skilling-bonus-hand-rows-read-from-the-game.md) | **Opus** | **high** | L | ✅ **Ready.** From W54: `Data:Skilling Bonus Notes` holds 151 hand rows for bonus sources no list reads; each traced into `StatBonusRepo` and drawn, the hand row deleted | `StatBonusRepo`, facts, `Module:Bonuses/data.json`, Skilling Bonus notes |
 
 
 Effort: S under an hour, M a session, L more than one session.
