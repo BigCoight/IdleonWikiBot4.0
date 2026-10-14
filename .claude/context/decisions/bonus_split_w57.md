@@ -51,7 +51,7 @@ Answered by the maintainer on 2026-10-15, after the survey (build 1.22 and the l
   bonus a list already named keeps its name and the item's stat line is `Name (Stats)`. Not read: the
   obols (no obol reaches this loop), Accuracy, Dung_Power and the six skill Power stats (the loop tests the
   equipped item's internal name against `PowerSuffixes`, which no repository holds).
-- **The data page** grows from 1,458,318 to 1,755,783 bytes of the 2,097,152 the wiki allows.
+- **The data page** grows from 1,458,318 to 1,740,333 bytes of the 2,097,152 the wiki allows. Worn items are plain names: a hover card for each filled the include size of eight skill articles.
 - **Mechanic rows** (31) move to `Data:Skilling Mechanics Notes`; 15 hand rows go because their list now
   draws the bonus from the data (Sharing Some Smarts, the Brimstone Forge Slot, 7 barrels, 6 AFK rows).
-  Three lists switch to the new stats: Alchemy EXP Gain, Forging, Skill AFK.
+  Two lists switch to the new stats: Alchemy EXP Gain and Forging. Skill AFK stays on its own rows: drawn from All Skill AFK Gains (88 rows, 18 before) it filled the template include size of the Spelunking article (1.90 MB of 2.10 MB before); the six rows dropped for it are restored.
