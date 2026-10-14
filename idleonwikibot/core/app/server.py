@@ -64,6 +64,7 @@ from idleonwikibot.core.app import (
     runner,
     views,
 )
+from idleonwikibot.core.app.subject_routes import SubjectRoutes
 from idleonwikibot.core.app.work_routes import WorkRoutes
 from idleonwikibot.core.diff import pictures
 from idleonwikibot.core.export.find_index import INDEX_FILE
@@ -138,7 +139,7 @@ class ArchiveServer(ThreadingHTTPServer):
         return labelling_view.Roots(self.sections_root, self.exported_root, self.archive.root)
 
 
-class Handler(WorkRoutes):
+class Handler(SubjectRoutes, WorkRoutes):
     #: Narrows the base class's more general `socketserver.BaseServer` type --
     #: an `ArchiveServer` is the only kind this handler is ever attached to.
     server: ArchiveServer
@@ -270,6 +271,8 @@ class Handler(WorkRoutes):
             self._commands_page()
         elif parts[0] == "commands":
             self._command_page(archive, [unquote(p) for p in parts[1:]])
+        elif parts[0] == "subjects" or parts[:2] == ["api", "subjects"]:
+            self._subjects_get(parts, query)
         elif parts[0] == "blob" and len(parts) == 2:
             self._blob(archive, parts[1])
         elif parts[0] == "diff" and len(parts) == 3:
@@ -657,6 +660,7 @@ class Handler(WorkRoutes):
             "/run", "/jobs/cancel", "/review/decide", "/label/preview", "/label/save",
             "/capture/offer", "/capture/save",
             "/commit", "/commit/undo", "/commit/push", "/commit/tests",
+            "/subjects/draft", "/subjects/preview", "/subjects/write",
         ):
             self._send(HTTPStatus.NOT_FOUND, "text/plain; charset=utf-8", b"Not found.")
             return
@@ -666,6 +670,9 @@ class Handler(WorkRoutes):
             self._post(path, body)
 
     def _post(self, path: str, body: str) -> None:
+        if path.startswith("/subjects/"):
+            self._subjects_post(path, body)
+            return
         if path.startswith("/commit"):
             self._commit_post(path, body)
             return

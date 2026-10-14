@@ -384,6 +384,33 @@ this page -- only when that commit was made by the app and is on no remote
 branch. The page refuses on a detached HEAD or during a merge, rebase or
 cherry-pick.
 
+### New subject — `/subjects/new`
+
+A wiki subject drafted from repositories, in the Wiki group's menu. Search the
+repositories by name or field and **Add** one: its table arrives as
+`new-subject` would draft it -- a column per field, a record opened into its
+sub-fields, a list of records one column -- with **rows 0 to 4 beside each
+column**. Each column is chosen, ordered, renamed and given a kind and the
+kind's options (every kind in [adding-a-wiki-table.md](adding-a-wiki-table.md),
+typed by `core/wiki/draft_schema.py`); each table its key and options.
+
+**Save draft** keeps the choices in `generated/subject_drafts/<Subject>.json`,
+offered again under *Saved drafts*. **Preview** saves them and runs
+`wiki-preview <Subject> --draft ... --render ...` as a job: the tables drawn by
+the live `Module:GameTable` through `action=parse` with the draft's data page
+swapped in, **nothing saved on the wiki**. When it ends the page shows what the
+render shows wrong (an error, `<BAD NUMBER>`, `1 in INF`, a leaked `{{`, a
+`<pre>`), the pictures the wiki lacks, and the render itself at 375 px and at
+desktop width, with the site's `MediaWiki:Timeless.css` and `Mobile.css`.
+
+**Write the subject** writes what `new-subject <Subject> --draft <file>`
+writes, through the same function: the subject's module, its test, its notes
+page, its `wiki/_pages.json` entry and its row in
+[publishing-to-the-wiki.md](publishing-to-the-wiki.md). A file that exists is a
+refusal naming it, and nothing is written. The draft is then removed -- the
+module is the subject from here -- and the written test runs as a job.
+Publishing is not on this page.
+
 ## Every route it answers
 
 Fourteen names, and everything under them.
@@ -412,6 +439,13 @@ Fourteen names, and everything under them.
 | `/jobs/<id>` | GET | One job, followed live; a job from before the app started shows its log. |
 | `/jobs/<id>/log` | GET | One job's whole log, as plain text. |
 | `/commit` | GET | The commit view. |
+| `/subjects/new` | GET | The subject builder. |
+| `/subjects/rendered/<Subject>` | GET | The draft's last render with the site's styles, as a page of its own for the builder's frames. |
+| `/api/subjects/repos` | GET | Every repository with its model's fields, as JSON; 202 while it is prepared. |
+| `/api/subjects/repo` | GET | One repository's first-guess table and rows 0 to 4 of each field, as JSON. `?version=`, `?name=`; 202 while it is prepared |
+| `/api/subjects/schema` | GET | Every column kind's and table's options, typed, as JSON. |
+| `/api/subjects/draft/<Subject>` | GET | A saved draft, as JSON. |
+| `/api/subjects/report/<Subject>` | GET | The last render's report: rows, problems, missing pictures. |
 | `/api/find` | GET | A search's hits, as JSON. `?q=`, `?version=` |
 | `/api/find-row` | GET | The exported row a search hit names, flattened. `?version=`, `?repo=`, `?key=` |
 | `/api/rules/<label>` | GET | That capture's rules, as JSON, for the rule browser's own search. |
@@ -434,6 +468,9 @@ Fourteen names, and everything under them.
 | `/commit/undo` | POST | Take back the app's last commit, keeping its changes. `{"confirm": "undo"}` |
 | `/commit/push` | POST | Push the branch, as a job. `{"confirm": "push"}` |
 | `/commit/tests` | POST | Run the touched tests as a job, once per set of changes. `{"start": true}` |
+| `/subjects/draft` | POST | Save a draft, refused where it cannot make a subject. The draft's JSON |
+| `/subjects/preview` | POST | Save a draft and render it as a job (`wiki-preview --draft`); nothing is written to the wiki. The draft's JSON |
+| `/subjects/write` | POST | Write the subject a draft makes, as `new-subject --draft` does, and run its test as a job; 409 naming a file in the way. The draft's JSON |
 
 `GET` is everything except those eleven, because everything else reads. Each
 POST refuses an empty body, so nothing reached by following a link can run,

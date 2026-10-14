@@ -1,0 +1,395 @@
+{% extends "base.html" %}
+{% from "_job.html" import job_panel %}
+{% block title %}New subject{% endblock %}
+{% block head %}
+<style>
+  .sb-grid { display: grid; gap: var(--s-4); }
+  .sb-row { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: end; }
+  .sb-row label { display: grid; gap: 0.2rem; font-size: var(--step--1); }
+  .sb-hits { max-height: 16rem; overflow-y: auto; margin: var(--s-2) 0 0; padding: 0; list-style: none; }
+  .sb-hits li { display: flex; gap: var(--s-2); align-items: baseline; padding: 0.15rem 0; }
+  .sb-cols td { vertical-align: top; }
+  .sb-cols input[type="text"], .sb-cols select { min-width: 8rem; }
+  .sb-sample { font-family: var(--mono); font-size: var(--step--1); color: var(--dim); max-width: 22rem; overflow-wrap: anywhere; }
+  .sb-opts { display: grid; gap: var(--s-2); padding: var(--s-2) 0 0 var(--s-3); border-left: 2px solid var(--border); }
+  .sb-opt { display: grid; grid-template-columns: minmax(7rem, 11rem) 1fr; gap: var(--s-2); align-items: start; }
+  .sb-opt > span { font-family: var(--mono); font-size: var(--step--1); overflow-wrap: anywhere; }
+  .sb-opt textarea { min-height: 3rem; width: 100%; }
+  .sb-part { border: 1px dashed var(--border); padding: var(--s-2); border-radius: 4px; display: grid; gap: var(--s-2); }
+  .sb-frames { display: grid; grid-template-columns: 395px 1fr; gap: var(--s-3); align-items: start; }
+  .sb-frames figure { margin: 0; }
+  .sb-frames iframe { width: 100%; height: 70vh; border: 1px solid var(--border); background: #fff; }
+  .sb-frames .phone iframe { width: 375px; }
+  @media (max-width: 900px) { .sb-frames { grid-template-columns: 1fr; } }
+</style>
+{% endblock %}
+{% block content %}
+<h1>New subject</h1>
+<p class="dim">A wiki subject from repositories: pick them, shape each table, preview it as the wiki
+   draws it, then write it. <strong>Nothing here writes to the wiki</strong>: the preview renders
+   through <code>action=parse</code> and saves nothing; publishing is a separate, approved step.</p>
+
+<section class="card sb-grid" id="subject"
+         data-posts="{{ posts|join(' ') }}">
+  <div class="sb-row">
+    <label>Subject (the wiki module's name, CamelCase)
+      <input type="text" id="sb-name" placeholder="GuildBonuses" autocomplete="off"></label>
+    <label>Build
+      <select id="sb-build">
+        {% for one in versions %}<option value="{{ one.label }}">{{ one.label }}</option>{% endfor %}
+      </select></label>
+    {% if saved %}
+    <label>Saved drafts
+      <select id="sb-saved"><option value="">—</option>
+        {% for one in saved %}<option value="{{ one }}">{{ one }}</option>{% endfor %}
+      </select></label>
+    {% endif %}
+  </div>
+  {% if not versions %}
+  <div class="empty"><p><strong>No build is captured yet.</strong> A table is drawn from a build's
+    repositories; <a href="/commands/update">run update</a> first.</p></div>
+  {% endif %}
+</section>
+
+<h2>1. Pick the repositories</h2>
+<section class="card">
+  <input type="search" id="sb-search" placeholder="Search repositories: Guild, Bubble, Card…" autocomplete="off">
+  <p class="dim" id="sb-repos-state">Loading the repositories…</p>
+  <ul class="sb-hits" id="sb-hits"></ul>
+</section>
+
+<h2>2. Shape each table</h2>
+<div id="sb-tables" class="sb-grid"><p class="dim">No table yet: add a repository above.</p></div>
+
+<h2>3. Preview, and write</h2>
+<section class="card">
+  <div class="actions">
+    <button type="button" class="secondary" id="sb-save">Save draft</button>
+    <button type="button" id="sb-preview">Preview</button>
+    <button type="button" class="danger" id="sb-write">Write the subject</button>
+  </div>
+  <p id="sb-said" class="dim"></p>
+  {{ job_panel("sb-job") }}
+  <div id="sb-report" hidden></div>
+  <div class="sb-frames" id="sb-frames" hidden>
+    <figure class="phone"><figcaption class="dim">Phone, 375 px</figcaption><iframe title="Phone width"></iframe></figure>
+    <figure><figcaption class="dim">Desktop</figcaption><iframe title="Desktop width"></iframe></figure>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+const POST = Object.fromEntries(document.getElementById("subject").dataset.posts.split(" ")
+  .map((one) => [one.split("/").pop(), one]));
+const $ = (id) => document.getElementById(id);
+const el = (tag, attrs = {}, ...kids) => {
+  const made = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs)) {
+    if (key.startsWith("on")) made.addEventListener(key.slice(2), value);
+    else if (value !== undefined && value !== null && value !== false) made.setAttribute(key, value === true ? "" : value);
+  }
+  for (const kid of kids.flat()) made.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  return made;
+};
+
+let schema = null;
+let repos = [];
+const draft = {name: "", build: "", tables: []};
+const samples = [];   // per table: {field path: [row 0..4]}
+
+// A prepared value answers 202 until it is made; ask again until it is.
+async function prepared(url, said) {
+  for (;;) {
+    const response = await fetch(url);
+    if (response.status === 202) {
+      said.textContent = "Preparing: " + (await response.json()).preparing + "…";
+      await new Promise((done) => setTimeout(done, 1500));
+      continue;
+    }
+    if (!response.ok) throw new Error(await response.text());
+    return response.json();
+  }
+}
+
+// ---------------------------------------------------------------- options
+
+// One option's editor, from its type in the schema; `set(value)` stores it,
+// undefined for "not set".
+function optionEditor(name, spec, value, set) {
+  const row = el("div", {class: "sb-opt", title: spec.doc}, el("span", {}, name + (spec.required ? " *" : "")));
+  const text = (shown, parse) => el("input", {type: "text", value: shown ?? "", placeholder: spec.doc,
+    oninput: (event) => set(event.target.value === "" ? undefined : parse(event.target.value))});
+  const num = (raw) => (raw.trim() !== "" && !Number.isNaN(Number(raw)) ? Number(raw) : raw);
+  const scalar = (raw) => (raw === "true" ? true : raw === "false" ? false : num(raw));
+  const lines = (shown, parse) => el("textarea", {placeholder: spec.doc,
+    oninput: (event) => set(event.target.value.trim() === "" ? undefined : parse(event.target.value))}, shown);
+  let editor;
+  switch (spec.type) {
+    case "bool":
+      editor = el("input", {type: "checkbox", checked: value === true,
+        onchange: (event) => set(event.target.checked ? true : undefined)});
+      break;
+    case "int": case "number":
+      editor = text(value, num); break;
+    case "value": case "target": case "noted": {
+      const modes = spec.type === "noted" ? ["note"] : spec.type === "target" ? ["text", "field", "note"] : ["text", "field"];
+      let mode = value && typeof value === "object" ? ("noted" in value ? "note" : "field") : modes[0];
+      const shown = value && typeof value === "object" ? (value.field ?? value.noted) : value;
+      const box = text(shown, (raw) => (mode === "field" ? {field: raw} : mode === "note" ? {noted: raw} : raw));
+      const pick = el("select", {onchange: (event) => { mode = event.target.value; box.dispatchEvent(new Event("input")); }},
+        modes.map((one) => el("option", {value: one, selected: one === mode}, one === "field" ? "each row's field" : one === "note" ? "note argument" : "written once")));
+      editor = el("div", {class: "sb-row"}, pick, box);
+      break;
+    }
+    case "texts":
+      editor = text((value || []).join(", "), (raw) => raw.split(",").map((one) => one.trim()).filter(Boolean)); break;
+    case "heads":
+      editor = text(Array.isArray(value) ? value.join(", ") : value,
+        (raw) => (raw.includes(",") ? raw.split(",").map((one) => one.trim()) : raw)); break;
+    case "rows":
+      editor = lines((value || []).map((one) => one.join(" | ")).join("\n"),
+        (raw) => raw.split("\n").filter((one) => one.trim()).map((one) => one.split("|").map((part) => part.trim())));
+      break;
+    case "text_map":
+      editor = lines(Object.entries(value || {}).map(([k, v]) => `${k}=${v}`).join("\n"),
+        (raw) => Object.fromEntries(raw.split("\n").filter((one) => one.includes("=")).map((one) => [one.slice(0, one.indexOf("=")).trim(), one.slice(one.indexOf("=") + 1).trim()])));
+      break;
+    case "record": {
+      const held = value && typeof value === "object" ? {...value} : {};
+      editor = el("div", {class: "sb-opts"}, spec.fields.map((field) => el("div", {class: "sb-opt"}, el("span", {}, field),
+        el("input", {type: "text", value: held[field] === undefined ? "" : (field === "outputs" ? JSON.stringify(held[field]) : held[field]),
+          placeholder: field === "outputs" ? '[["Label", "formula"]]' : "",
+          oninput: (event) => {
+            const raw = event.target.value;
+            if (raw === "") delete held[field];
+            else held[field] = field === "outputs" ? (() => { try { return JSON.parse(raw); } catch { return raw; } })() : scalar(raw);
+            set(Object.keys(held).length ? {...held} : undefined);
+          }}))));
+      break;
+    }
+    case "part":
+      editor = partSlot(value, set); break;
+    case "parts": {
+      const held = Array.isArray(value) ? value.slice() : [];
+      const list = el("div", {class: "sb-grid"});
+      const draw = () => {
+        list.replaceChildren(...held.map((one, at) => partEditor(one, (changed) => {
+          if (changed === undefined) held.splice(at, 1); else held[at] = changed;
+          set(held.length ? held.slice() : undefined); if (changed === undefined) draw();
+        })), el("button", {type: "button", class: "secondary", onclick: () => { held.push({kind: "plain"}); set(held.slice()); draw(); }}, "Add a part"));
+      };
+      draw(); editor = list; break;
+    }
+    case "part_map": {
+      const held = value && typeof value === "object" ? {...value} : {};
+      const list = el("div", {class: "sb-grid"});
+      const draw = () => {
+        list.replaceChildren(...Object.entries(held).map(([key, one]) => el("div", {class: "sb-part"},
+          el("div", {class: "sb-row"}, el("code", {}, key),
+            el("button", {type: "button", class: "secondary", onclick: () => { delete held[key]; set(Object.keys(held).length ? {...held} : undefined); draw(); }}, "Remove")),
+          typeof one === "string"
+            ? el("input", {type: "text", value: one, oninput: (event) => { held[key] = event.target.value; set({...held}); }})
+            : partEditor(one, (changed) => { if (changed === undefined) delete held[key]; else held[key] = changed; set({...held}); }))),
+        el("div", {class: "sb-row"},
+          el("button", {type: "button", class: "secondary", onclick: () => { const key = prompt("The mark or name:"); if (key) { held[key] = {kind: "plain"}; set({...held}); draw(); } }}, "Add a part"),
+          el("button", {type: "button", class: "secondary", onclick: () => { const key = prompt("The mark or name:"); if (key) { held[key] = ""; set({...held}); draw(); } }}, "Add a text")));
+      };
+      draw(); editor = list; break;
+    }
+    default:
+      editor = text(value, (raw) => raw);
+  }
+  row.append(editor);
+  return row;
+}
+
+function optionsBlock(specs, options, onEmpty) {
+  return Object.entries(specs).map(([name, spec]) => optionEditor(name, spec, options[name], (value) => {
+    if (value === undefined) delete options[name]; else options[name] = value;
+    if (onEmpty) onEmpty();
+  }));
+}
+
+function kindSelect(current, onChange) {
+  return el("select", {onchange: (event) => onChange(event.target.value)},
+    Object.entries(schema.kinds).map(([name, one]) => el("option", {value: name, selected: name === current, title: one.doc}, name)));
+}
+
+// A part inside another (an entry's kind, a fill): its kind, field, heading and options.
+function partEditor(part, set) {
+  part.options = part.options || {};
+  const box = el("div", {class: "sb-part"});
+  const draw = () => {
+    const specs = {...schema.kinds[part.kind].options, ...schema.common};
+    box.replaceChildren(
+      el("div", {class: "sb-row"},
+        kindSelect(part.kind, (kind) => { part.kind = kind; part.options = {}; set(part); draw(); }),
+        el("input", {type: "text", value: part.field ?? "", placeholder: "field",
+          oninput: (event) => { part.field = event.target.value || null; set(part); }}),
+        el("button", {type: "button", class: "secondary", onclick: () => set(undefined)}, "Remove")),
+      el("details", {}, el("summary", {}, "Options"), el("div", {class: "sb-opts"}, optionsBlock(specs, part.options, () => set(part)))));
+  };
+  draw();
+  return box;
+}
+
+function partSlot(value, set) {
+  const slot = el("div");
+  const draw = (held) => slot.replaceChildren(held
+    ? partEditor(held, (changed) => { set(changed); if (changed === undefined) draw(undefined); })
+    : el("button", {type: "button", class: "secondary", onclick: () => { const made = {kind: "plain"}; set(made); draw(made); }}, "Add a part"));
+  draw(value && typeof value === "object" ? value : undefined);
+  return slot;
+}
+
+// ---------------------------------------------------------------- tables
+
+function drawTables() {
+  const holder = $("sb-tables");
+  if (!draft.tables.length) {
+    holder.replaceChildren(el("p", {class: "dim"}, "No table yet: add a repository above."));
+    return;
+  }
+  holder.replaceChildren(...draft.tables.map((table, at) => tableCard(table, at)));
+}
+
+function tableCard(table, at) {
+  const seen = samples[at] || {};
+  const fields = Object.keys(seen);
+  const move = (from, to) => {
+    if (to < 0 || to >= table.columns.length) return;
+    table.columns.splice(to, 0, table.columns.splice(from, 1)[0]); drawTables();
+  };
+  const rows = table.columns.map((column, index) => {
+    column.options = column.options || {};
+    const specs = {...schema.kinds[column.kind].options, ...schema.common};
+    return el("tr", {},
+      el("td", {}, el("div", {class: "actions"},
+        el("button", {type: "button", class: "secondary", title: "Up", onclick: () => move(index, index - 1)}, "↑"),
+        el("button", {type: "button", class: "secondary", title: "Down", onclick: () => move(index, index + 1)}, "↓"),
+        el("button", {type: "button", class: "secondary", title: "Remove", onclick: () => { table.columns.splice(index, 1); drawTables(); }}, "×"))),
+      el("td", {}, el("input", {type: "text", value: column.head ?? "", placeholder: "(under the heading before)",
+        oninput: (event) => { column.head = event.target.value === "" ? null : event.target.value; }})),
+      el("td", {}, el("select", {onchange: (event) => { column.field = event.target.value || null; drawTables(); }},
+        el("option", {value: ""}, "—"),
+        [...new Set([...fields, column.field].filter(Boolean))].map((one) => el("option", {value: one, selected: one === column.field}, one)))),
+      el("td", {}, kindSelect(column.kind, (kind) => { column.kind = kind; column.options = {}; drawTables(); }),
+        el("details", {}, el("summary", {}, "Options"), el("div", {class: "sb-opts"}, optionsBlock(specs, column.options)))),
+      el("td", {class: "sb-sample"}, (seen[column.field] || [column.sample || ""]).join(" · ")));
+  });
+  return el("section", {class: "card"},
+    el("div", {class: "sb-row"},
+      el("label", {}, "Table", el("input", {type: "text", value: table.name, oninput: (event) => { table.name = event.target.value; }})),
+      el("label", {}, "Repository", el("code", {}, table.repo)),
+      el("label", {}, "Key (names a row; notes match it)", el("select", {onchange: (event) => { table.key = event.target.value; }},
+        fields.filter((one) => !one.includes(".")).map((one) => el("option", {value: one, selected: one === table.key}, one)))),
+      el("button", {type: "button", class: "secondary", onclick: () => { draft.tables.splice(at, 1); samples.splice(at, 1); drawTables(); }}, "Remove the table")),
+    table.left_out && table.left_out.length ? el("p", {class: "warn"}, "Left out, no kind draws them as they stand: " + table.left_out.join(", ")) : "",
+    el("details", {}, el("summary", {}, "Table options"), el("div", {class: "sb-opts"}, optionsBlock(schema.table, table.options))),
+    el("div", {class: "scrolls"}, el("table", {class: "sb-cols"},
+      el("tr", {}, el("th", {}, ""), el("th", {}, "Heading"), el("th", {}, "Field"), el("th", {}, "Kind"), el("th", {}, "Rows 0–4")),
+      rows)),
+    el("div", {class: "actions"},
+      el("button", {type: "button", class: "secondary", onclick: () => { table.columns.push({kind: "plain", head: "", field: fields[0] || null, options: {}}); drawTables(); }}, "Add a column")));
+}
+
+async function addRepository(name) {
+  const said = $("sb-said");
+  said.textContent = `Reading ${name} on ${$("sb-build").value}…`;
+  try {
+    const got = await prepared(`/api/subjects/repo?version=${encodeURIComponent($("sb-build").value)}&name=${encodeURIComponent(name)}`, said);
+    let table = got.table, suffix = 2;
+    while (draft.tables.some((one) => one.name === table.name)) table.name = `${got.table.name.replace(/_\d+$/, "")}_${suffix++}`;
+    draft.tables.push(table);
+    samples.push(got.samples);
+    draft.build = got.build;
+    said.textContent = `${name}: ${got.count} rows on ${got.build}; each column's kind is a first guess, read the rows beside it.`;
+    drawTables();
+  } catch (error) {
+    said.textContent = String(error.message || error);
+  }
+}
+
+// ---------------------------------------------------------------- the picker
+
+function drawHits() {
+  const wanted = $("sb-search").value.trim().toLowerCase();
+  const hits = repos.filter((one) => !wanted || one.name.toLowerCase().includes(wanted)
+    || one.fields.some((field) => field.toLowerCase().includes(wanted))).slice(0, 40);
+  $("sb-hits").replaceChildren(...hits.map((one) => el("li", {},
+    el("button", {type: "button", class: "secondary", onclick: () => addRepository(one.name)}, "Add"),
+    el("code", {}, one.name), el("span", {class: "dim"}, one.fields.join(", ")))));
+}
+
+// ---------------------------------------------------------------- actions
+
+function body() {
+  draft.name = $("sb-name").value.trim();
+  draft.build = draft.build || $("sb-build").value;
+  return JSON.stringify(draft);
+}
+
+async function send(url) {
+  const response = await fetch(url, {method: "POST", body: body()});
+  const text = await response.text();
+  if (!response.ok) throw new Error(text);
+  return JSON.parse(text);
+}
+
+async function showPreview(job) {
+  if (job.status !== "done" && job.status !== "failed") return;
+  const name = draft.name;
+  try {
+    const report = await (await fetch(`/api/subjects/report/${name}`)).json();
+    const listed = (items, said) => items.length ? el("p", {class: "warn"}, said + items.join(", ")) : "";
+    $("sb-report").replaceChildren(
+      el("p", {}, `Build ${report.build}: ${Object.entries(report.rows).map(([t, n]) => `${t} ${n} rows`).join(", ")}; data page ${report.bytes.toLocaleString()} bytes.`),
+      report.problems.length ? listed(report.problems, "The render shows: ") : el("p", {class: "dim"}, "The render shows no error, no bad number and no leaked markup."),
+      listed(report.missing, "Not on the wiki (upload before publishing): "),
+      listed(report.optional_missing, "Not on the wiki, drawn once uploaded: "));
+    $("sb-report").hidden = false;
+    const stamp = Date.now();
+    document.querySelectorAll("#sb-frames iframe").forEach((frame) => { frame.src = `/subjects/rendered/${name}?at=${stamp}`; });
+    $("sb-frames").hidden = false;
+  } catch (error) {
+    $("sb-said").textContent = "No render to show: " + error;
+  }
+}
+
+$("sb-save").addEventListener("click", async () => {
+  try { $("sb-said").textContent = "Saved " + (await send(POST.draft)).saved; }
+  catch (error) { $("sb-said").textContent = error.message; }
+});
+$("sb-preview").addEventListener("click", async () => {
+  $("sb-said").textContent = "";
+  const answer = await startJob($("sb-job"), POST.preview, body(), showPreview);
+  if (answer && !answer.job) $("sb-said").textContent = JSON.stringify(answer);
+});
+$("sb-write").addEventListener("click", async () => {
+  if (!confirm(`Write ${$("sb-name").value} into this checkout? Its module, test and notes page are written, and nothing is overwritten.`)) return;
+  const answer = await startJob($("sb-job"), POST.write, body(), () => {});
+  if (answer && answer.written) $("sb-said").textContent = "Wrote " + answer.written.join(", ") + "; its test runs below.";
+});
+$("sb-search").addEventListener("input", drawHits);
+if ($("sb-saved")) $("sb-saved").addEventListener("change", async (event) => {
+  if (!event.target.value) return;
+  const loaded = await (await fetch(`/api/subjects/draft/${event.target.value}`)).json();
+  Object.assign(draft, loaded);
+  samples.length = 0;
+  $("sb-name").value = draft.name;
+  drawTables();
+  $("sb-said").textContent = `Loaded ${draft.name}; add a repository again to see its rows beside the columns.`;
+});
+
+(async () => {
+  try {
+    schema = await (await fetch("/api/subjects/schema")).json();
+    repos = await prepared("/api/subjects/repos", $("sb-repos-state"));
+    $("sb-repos-state").textContent = `${repos.length} repositories; search by name or field.`;
+    drawHits();
+  } catch (error) {
+    $("sb-repos-state").textContent = "Could not list the repositories: " + error;
+  }
+})();
+</script>
+{% endblock %}

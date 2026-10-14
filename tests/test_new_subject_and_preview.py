@@ -7,13 +7,16 @@ writes pass ruff, mypy and pytest as written is checked by running the command
 
 from __future__ import annotations
 
+import argparse
 from collections.abc import Callable
 from pathlib import Path
 
 import pytest
 
 from idleonwikibot.core.cli import new_subject, wiki_preview
+from idleonwikibot.core.wiki import draft_guess
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subject_draft import SubjectDraft
 from idleonwikibot.models.types import Count, DisplayText
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world5.divinity_style_repo import DivinityStyleRepo
@@ -21,11 +24,11 @@ from idleonwikibot.subjects.divinity import Divinity
 
 
 def test_a_draft_has_a_column_per_field_with_row_0_beside_it(extracted: Callable[[str], Version]) -> None:
-    drafted = new_subject._draft("Divinity", DivinityStyleRepo, Source.for_version(extracted("1.22")))
+    drafted = draft_guess.draft_table("Divinity", DivinityStyleRepo, Source.for_version(extracted("1.22")))
     assert (drafted.name, drafted.key) == ("style", "name")
     # The key first: it names the row.
     assert [one.field for one in drafted.columns] == ["name", "description", "level_required"]
-    text = new_subject._subject_module("Divinity", [drafted], "1.22")
+    text = new_subject._subject_module(SubjectDraft("Divinity", "1.22", [drafted]))
     assert "# Row 0: 'Kinesis'" in text
     assert 'col.text("Description", "description")' in text
     assert 'col.amount("Level Required", "level_required")' in text
@@ -35,10 +38,10 @@ def test_a_draft_has_a_column_per_field_with_row_0_beside_it(extracted: Callable
 def test_a_kind_is_guessed_from_the_type() -> None:
     # A first guess, marked as one: whether an amount is a chance or a price is
     # read off the value beside it.
-    assert new_subject._kind(Count | None, "level") == "amount"
-    assert new_subject._kind(DisplayText, "name") == "plain"
-    assert new_subject._kind(DisplayText, "description") == "text"
-    assert new_subject._kind(list[int], "costs") == "list_of"
+    assert draft_guess.kind_of(Count | None, "level") == "amount"
+    assert draft_guess.kind_of(DisplayText, "name") == "plain"
+    assert draft_guess.kind_of(DisplayText, "description") == "text"
+    assert draft_guess.kind_of(list[int], "costs") == "list_of"
 
 
 def test_nothing_is_overwritten(tmp_path: Path) -> None:
@@ -49,7 +52,7 @@ def test_nothing_is_overwritten(tmp_path: Path) -> None:
 
 
 def test_the_notes_page_lists_each_table_and_its_columns(extracted: Callable[[str], Version]) -> None:
-    drafted = new_subject._draft("Divinity", DivinityStyleRepo, Source.for_version(extracted("1.22")))
+    drafted = draft_guess.draft_table("Divinity", DivinityStyleRepo, Source.for_version(extracted("1.22")))
     page = new_subject._notes_page("Divinity", [drafted])
     assert "* <code>style</code>: row = the row's name; columns <code>name</code>" in page
     assert "IdleonWikiBot never writes this page" in page
@@ -67,3 +70,18 @@ def test_a_subject_is_found_by_its_name_in_either_case() -> None:
     assert wiki_preview.find_subject("divinity") is Divinity
     with pytest.raises(LookupError, match="Divinity"):
         wiki_preview.find_subject("Nowhere")
+
+
+def test_a_render_is_scanned_for_what_the_guide_forbids() -> None:
+    # GameTable's own TemplateStyles close their rules with braces inside
+    # <style>; reporting those would make every render read as broken.
+    clean = '<style>.gt-card{color:red}}</style><div class="gt-card">1.14 B</div>'
+    assert wiki_preview.render_problems(clean) == []
+    broken = '<span class="error">x</span>&lt;BAD NUMBER&gt; {{Tooltip|a}} <pre>x</pre>'
+    assert wiki_preview.render_problems(broken) == ["error", "<BAD NUMBER>", "leaked {{", "leaked }}", "<pre>"]
+
+
+def test_a_draft_render_needs_a_folder(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    args = argparse.Namespace(draft=tmp_path / "Divinity.json", render=None, subject="Divinity")
+    assert wiki_preview.run_wiki_preview(args) == 2
+    assert "--draft needs --render" in capsys.readouterr().err
