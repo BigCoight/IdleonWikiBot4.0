@@ -33,15 +33,33 @@ local function server(row)
     return (row.in_server_list and 'Offered' or 'Not offered') .. ' at the ' .. day(row.server_read) .. ' read'
 end
 
--- One output per bonus for each formula: the newest unlabelled, an older one by its days.
-local function outputs()
+-- The Account Level box, and one column per formula giving each bonus at that
+-- level: the newest headed "At your level", an older one by its days. The box
+-- and the table share one calculator container, so every cell reads the box.
+local BOX = 'atfriendLevel'
+
+local function levelBox()
+    return '<span class="gt-level"><b>Account Level</b> <span class="gtc-field" id="gtc-field-' .. BOX ..
+        '" data-calculator-type="number" data-calculator-placeholder="N" data-calculator-min="0" data-calculator-size="6"' ..
+        ' style="font:inherit;font-weight:bold;color:inherit;background-color:var(--base-1);' ..
+        'border:1px solid var(--contrast-3);border-radius:12px;padding:1px 4px 1px 8px;line-height:1.4"></span></span>'
+end
+
+local function levelColumns()
     local out = {}
     for at, curve in ipairs(values.curves or {}) do
-        local label = at == 1 and '' or (' (' .. (day(curve.from) or curve.first) .. ' to ' ..
-            (day((values.curves[at - 1] or {}).from) or curve.last) .. ')')
-        for _, one in ipairs(curve.formulas) do
-            out[#out + 1] = { one.name .. label, one.formula }
-        end
+        local by = {}
+        for _, one in ipairs(curve.formulas) do by[one.name] = one.formula end
+        local head = at == 1 and 'At your level (%)' or ('At your level (%), ' .. (day(curve.from) or curve.first) ..
+            ' &ndash; ' .. (day((values.curves[at - 1] or {}).from) or curve.last))
+        out[#out + 1] = { kind = 'plain', head = head, id = 'at' .. at, field = 'name', draw = function(row)
+            local formula = by[row.name]
+            if not formula then return '&ndash;' end
+            local id = BOX .. '_' .. at .. '_' .. row.name:gsub('[^%w]', '_')
+            return '<span class="gtc-field" id="gtc-field-' .. id .. '" data-calculator-type="plain"' ..
+                ' data-calculator-formula="atlevel(' .. BOX .. ', ' .. mw.text.encode(formula) .. ')"' ..
+                ' data-calculator-format="game"></span>'
+        end }
     end
     return out
 end
@@ -51,17 +69,25 @@ local layout = {}
 layout.bonuses = {
     caption = 'Friend Bonuses',
     form = 'table',
-    at_level = { name = 'friendLevel', label = 'Account Level', least = 0, outputs = outputs() },
     columns = {
         { kind = 'plain', head = 'Bonus', id = 'name', field = 'name' },
         { kind = 'amount', head = 'Base', id = 'base', field = 'base', after = '%' },
         { kind = 'amount', head = 'Most', id = 'most', field = 'most', after = '%' },
         { kind = 'plain', head = 'Offered', id = 'offered', field = 'from_build', draw = offered },
-        { kind = 'plain', head = 'Server', id = 'server', field = 'name', draw = server },
     },
 }
+for _, column in ipairs(levelColumns()) do
+    table.insert(layout.bonuses.columns, #layout.bonuses.columns, column)
+end
 
 local p = T.subject('FriendBonuses', layout)
+
+-- The table inside one calculator container with its level box above it.
+local drawBonuses = p.bonuses
+function p.bonuses(frame)
+    return '<div class="gtc-container">' .. levelBox() .. '\n' .. drawBonuses(frame) ..
+        '</div>[[Category:Pages using gadget GameCalculator]]'
+end
 
 function p.formulas(frame)
     local out = {}
