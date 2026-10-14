@@ -450,6 +450,24 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:PetMart",
+  "revid": 104384,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PetMart/data.json",
+  "revid": 104382,
+  "summary": "Generated from 1.22",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PetMart/doc",
+  "revid": 104385,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Poppy/doc",
   "revid": 103434,
   "summary": "What this module is, and where its help is",
@@ -651,6 +669,24 @@
   "title": "Module:Tome/sandbox",
   "revid": 103925,
   "summary": "Draft of the next change: the game's own explanations and hints drawn from the data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Tournament",
+  "revid": 104386,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Tournament/data.json",
+  "revid": 104383,
+  "summary": "Generated from 1.22",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Tournament/doc",
+  "revid": 104387,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
   "how": "created by the bot"
  },
  {
