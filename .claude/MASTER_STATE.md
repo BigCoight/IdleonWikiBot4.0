@@ -95,6 +95,7 @@ open questions before writing code.
 | # | Task | Prompt | Model | Effort | Size | Status | Files |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | W55 | [Skilling Bonus hand rows read from the game](tasks/W55-skilling-bonus-hand-rows-read-from-the-game.md) | [dispatch](prompts/W55-skilling-bonus-hand-rows-read-from-the-game.md) | **Opus** | **high** | L | ✅ **Ready.** From W54: `Data:Skilling Bonus Notes` holds 151 hand rows for bonus sources no list reads; each traced into `StatBonusRepo` and drawn, the hand row deleted; also 3D Printer, Coins and Crystal Monster's 4 hand rows and the 584 `?` stacking tags | `StatBonusRepo`, facts, `Module:Bonuses/data.json`, Skilling Bonus notes |
+| W56 | [Subject builder in the app, with a wiki preview](tasks/W56-subject-builder-in-the-app-with-a-wiki-preview.md) | [dispatch](prompts/W56-subject-builder-in-the-app-with-a-wiki-preview.md) | **Opus** | **high** | L | ⏸ **Blocked on bot Task 31.** The maintainer, 2026-10-14: make a subject from repositories in the app, with a preview of the table as the wiki draws it (no wiki write); writes what `new-subject` writes; publishing through Task 32's buttons | `core/app/`, `new_subject.py`, docs |
 
 
 Effort: S under an hour, M a session, L more than one session.
