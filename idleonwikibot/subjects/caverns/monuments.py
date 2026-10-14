@@ -13,10 +13,12 @@ The Bravery monument's foes and lines are `BraveryEnemyRepo` and
 from __future__ import annotations
 
 import re
+from collections.abc import Sequence
 from typing import Any
 
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.models.base import Model
 from idleonwikibot.models.world5.hole.monument_reward import MonumentReward
 from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.world5.hole.amp_debuff_facts import AmpDebuffFacts
@@ -209,11 +211,16 @@ def justice_case_rows(source: Source) -> list[dict[str, Any]]:
                 "approve": effects(one.approve_effects, one.scaled_currencies),
                 "reject": effects(one.reject_effects, one.scaled_currencies),
                 "approveCheck": one.approve_check,
-                **(_chosen(one.index, rules.picks, rules.redraws) if rules is not None else {}),
-                **(_changed(one.index, rules.changes) if rules is not None else {}),
+                **(_chosen(one.index, _plain(rules.picks), _plain(rules.redraws)) if rules is not None else {}),
+                **(_changed(one.index, _plain(rules.changes)) if rules is not None else {}),
             }
         )
     return rows
+
+
+def _plain(rows: Sequence[Model]) -> list[dict[str, Any]]:
+    """The rule's rows as the game's facts write them: each test's set keys only."""
+    return [one.model_dump(by_alias=True, exclude_none=True) for one in rows]
 
 
 def _chosen(case: int, picks: list[dict[str, Any]], redraws: list[dict[str, Any]]) -> dict[str, Any]:
@@ -259,7 +266,7 @@ def justice_change_rows(source: Source) -> list[dict[str, Any]]:
     rules = source.repo(JusticeRuleFacts).by_key.get(RULES)
     if rules is None:
         return []
-    loose = [one for one in rules.changes
+    loose = [one for one in _plain(rules.changes)
              if not any("case" in atom and "plus" not in atom for atom in one["when"])]
     return [{"at": at, **one} for at, one in enumerate(loose, start=1)]
 
