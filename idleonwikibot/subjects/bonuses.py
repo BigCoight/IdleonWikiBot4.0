@@ -386,7 +386,9 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
             entry["family"] = family
         if page:
             entry["page"] = page
-        if system.icon:
+        # A worn item is one of hundreds a stat's list draws: its name is plain
+        # text, since a hover card for each would fill the page's include size.
+        if system.icon and bonus not in worn:
             entry["icon"] = system.icon
         text = _filled(system.text, row, 0, bonus.slot).strip() if system.text else bonus.text
         if bonus in worn and not text:
