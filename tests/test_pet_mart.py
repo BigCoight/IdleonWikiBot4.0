@@ -22,9 +22,11 @@ def test_one_appearance_has_no_gap() -> None:
 def test_build_122_bundles_follow_the_servers_order(extracted: Callable[[str], Version]) -> None:
     version = extracted("1.22")
     rows = PetMart(Source.for_version(version), "1.22").bundle_rows()
-    # The server's order names 14 of the game's 18 bundles; the other four are never offered.
-    assert [one["offered"] for one in rows] == list(range(1, 15))
-    assert len({one["bundle"] for one in rows}) == 14
+    # The server's order names 14 of the game's 18 bundles. Of the other four, Glowing Pack's pet is
+    # released and is listed without an order; the other three pets are "Not officially in the game".
+    assert [one["offered"] for one in rows] == [*range(1, 15), None]
+    assert rows[-1]["bundle"] == "Glowing Pack"
+    assert len({one["bundle"] for one in rows}) == 15
     assert rows[0] == {
         "bundle": "Pirate Pack", "pet": "Pirate Deckhand", "gems": 5500, "crystals": 3100,
         "price": 29.99, "offered": 1,

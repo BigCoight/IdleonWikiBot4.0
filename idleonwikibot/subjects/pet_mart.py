@@ -56,6 +56,8 @@ BUNDLE_ORDER = "GemEvoOrder"
 #: The cents of a bundle's price: the panel draws a `*` after the dollars, which the Gem Shop's
 #: other prices show as .99.
 BUNDLE_CENTS = 0.99
+#: How the game's own text opens for a companion it has not released.
+UNRELEASED = "Not officially in the game"
 CURRENCY = "x {{ItemDisplay|Pet Crystal}}"
 
 
@@ -183,18 +185,18 @@ class PetMart(Subject):
         }
 
     def bundle_rows(self) -> list[dict[str, Any]]:
-        """Each evolving bundle the server offers, with its pet, gems, Pet Crystals and price, and its
-        place in the order the server offers them (`offered`, from 1). A bundle the server's order
-        omits is never offered and is left out; with no order read, every bundle is listed in the
-        game's order."""
+        """Each evolving bundle whose pet the game has opened, with its pet, gems, Pet Crystals and
+        price, and its place in the order the server offers them (`offered`, from 1), or none where
+        the server's order does not name it. A bundle whose pet the game's own text calls "Not
+        officially in the game" is left out. Offered bundles come first, in the server's order."""
         var = self.source.repo(ServerVarRepo).get(BUNDLE_ORDER)
         order = [int(part) for part in str(var.value).split(",") if part.strip()] if var is not None else []
         companions = {one.order: one for one in self.source.repo(CompanionRepo).as_list}
         rows: list[dict[str, Any]] = []
         for position, bundle in enumerate(self.source.repo(GemShopEvolvingBundleRepo).as_list):
-            if order and position not in order:
-                continue
             pet = companions.get(bundle.companion)
+            if pet is not None and str(pet.desc).startswith(UNRELEASED):
+                continue
             rows.append({
                 "bundle": str(bundle.name).rstrip(":").title(),
                 "pet": str(pet.display_name or pet.id) if pet is not None else "",
@@ -203,7 +205,7 @@ class PetMart(Subject):
                 "price": bundle.price_dollars - 1 + BUNDLE_CENTS,
                 "offered": order.index(position) + 1 if position in order else None,
             })
-        return sorted(rows, key=lambda one: one["offered"] or 0)
+        return sorted(rows, key=lambda one: (one["offered"] is None, one["offered"] or 0))
 
     def pool_rows(self) -> list[dict[str, Any]]:
         rows: list[dict[str, Any]] = []
