@@ -142,7 +142,32 @@ def table(title, how, crafted, recipes, names, raw, tiers, existing, source):  #
                       f"| colspan=\"4\" | Level {tier + 1}: {tiers[tier]} items, Smithing level {level_needed}"]
             tier += 1
     lines.append("|}")
+    lines += totals(crafted[: tiers[-1]], recipes, source, existing, title)
     return "\n".join(lines)
+
+
+def totals(crafted, recipes, source, existing, title):  # type: ignore[no-untyped-def]
+    """The raw materials the whole list takes, each summed once over the crafts.
+
+    A recipe is crafted as many times as its parents ask for it (at least once, to count it); an
+    ingredient that is not a recipe is a raw material. The list is deepest first, so walking it
+    backwards meets every recipe before the recipes it takes.
+    """
+    demand: dict[str, int] = {}
+    raw: dict[str, int] = {}
+    for key in reversed(crafted):
+        crafts = max(1, demand.get(key, 0))
+        for c in recipes[key].components:
+            if c.item in recipes:
+                demand[c.item] = demand.get(c.item, 0) + crafts * c.quantity
+            else:
+                raw[c.item] = raw.get(c.item, 0) + crafts * c.quantity
+    lines = [f"====Materials, {title}====", '{| class="wikitable sortable"', "! Material !! Quantity"]
+    for item, quantity in sorted(raw.items(), key=lambda one: (-one[1], source.item_name(one[0]))):
+        lines += ["|-", f"| {link(source.item_name(item), existing)} || {quantity:,}"]
+    lines.append("|}")
+    print(f"  {len(crafted)} items, {len(raw)} materials, {sum(raw.values()):,} units")
+    return lines
 
 
 if __name__ == "__main__":
