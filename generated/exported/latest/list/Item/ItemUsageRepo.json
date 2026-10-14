@@ -768,6 +768,20 @@
     ]
   },
   {
+    "item": "Coral3",
+    "displayName": "Char Coral",
+    "uses": [
+      {"kind": "Glimbo", "repository": "MineheadGlimboTradeRepo", "key": "0", "quantity": null}
+    ]
+  },
+  {
+    "item": "Coral4",
+    "displayName": "Neon Coral",
+    "uses": [
+      {"kind": "Glimbo", "repository": "MineheadGlimboTradeRepo", "key": "7", "quantity": null}
+    ]
+  },
+  {
     "item": "CraftMat1",
     "displayName": "Thread",
     "uses": [
@@ -1062,7 +1076,8 @@
         "repository": "LabJewelRepo",
         "key": "Black Diamond Ulthurite",
         "quantity": 10000
-      }
+      },
+      {"kind": "Glimbo", "repository": "MineheadGlimboTradeRepo", "key": "16", "quantity": null}
     ]
   },
   {
@@ -1071,7 +1086,8 @@
     "uses": [
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagTr11", "quantity": 1500000},
       {"kind": "Vial", "repository": "AlchemyVialRepo", "key": "TURTLE TISANE", "quantity": null},
-      {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery7", "quantity": 1}
+      {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery7", "quantity": 1},
+      {"kind": "Glimbo", "repository": "MineheadGlimboTradeRepo", "key": "18", "quantity": null}
     ]
   },
   {
@@ -1298,6 +1314,7 @@
     "item": "Critter7A",
     "displayName": "Purbunni",
     "uses": [
+      {"kind": "Glimbo", "repository": "MineheadGlimboTradeRepo", "key": "5", "quantity": null},
       {
         "kind": "Quest",
         "repository": "NpcRepo",
@@ -1371,6 +1388,7 @@
     "displayName": "Diamond Duck",
     "uses": [
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentHats66", "quantity": 1},
+      {"kind": "Glimbo", "repository": "MineheadGlimboTradeRepo", "key": "9", "quantity": null},
       {
         "kind": "Quest",
         "repository": "NpcRepo",
@@ -4959,6 +4977,13 @@
     ]
   },
   {
+    "item": "Ladle",
+    "displayName": "Cooking Ladle",
+    "uses": [
+      {"kind": "Glimbo", "repository": "MineheadGlimboTradeRepo", "key": "17", "quantity": null}
+    ]
+  },
+  {
     "item": "LavaA1",
     "displayName": "Suggma Ashes",
     "uses": [
@@ -5704,6 +5729,13 @@
     ]
   },
   {
+    "item": "Pearl6",
+    "displayName": "Divinity Pearl",
+    "uses": [
+      {"kind": "Glimbo", "repository": "MineheadGlimboTradeRepo", "key": "1", "quantity": null}
+    ]
+  },
+  {
     "item": "Plat",
     "displayName": "Platinum Ore",
     "uses": [
@@ -5870,6 +5902,13 @@
         "key": "Scripticus: Certified Swinger, of Pickaxes of course!",
         "quantity": 1
       }
+    ]
+  },
+  {
+    "item": "Quest110",
+    "displayName": "Zenith Cluster",
+    "uses": [
+      {"kind": "Glimbo", "repository": "MineheadGlimboTradeRepo", "key": "14", "quantity": null}
     ]
   },
   {
@@ -6455,6 +6494,7 @@
         "key": "+{% Liquid rate and Capacity for all liquids in Alchemy.",
         "quantity": 10
       },
+      {"kind": "Glimbo", "repository": "MineheadGlimboTradeRepo", "key": "2", "quantity": null},
       {
         "kind": "Building",
         "repository": "ConstructionBuildingRepo",
@@ -6562,6 +6602,7 @@
         "key": "+{% Movement Speed. Doesn't work if you're above 170% move speed already.",
         "quantity": 10
       },
+      {"kind": "Glimbo", "repository": "MineheadGlimboTradeRepo", "key": "3", "quantity": null},
       {
         "kind": "Building",
         "repository": "ConstructionBuildingRepo",
@@ -6600,6 +6641,7 @@
         "key": "+{% Total Damage dealt.",
         "quantity": 10
       },
+      {"kind": "Glimbo", "repository": "MineheadGlimboTradeRepo", "key": "6", "quantity": null},
       {
         "kind": "Building",
         "repository": "ConstructionBuildingRepo",
@@ -6664,6 +6706,7 @@
         "key": "+{% Cooking Mastery EXP gain, a feature unlocked via Rift 61 deep in World 4.",
         "quantity": 100
       },
+      {"kind": "Glimbo", "repository": "MineheadGlimboTradeRepo", "key": "8", "quantity": null},
       {
         "kind": "Building",
         "repository": "ConstructionBuildingRepo",
@@ -6688,14 +6731,23 @@
     "item": "Refinery7",
     "displayName": "Crosslink Salt",
     "uses": [
-      {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery8", "quantity": 2}
+      {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery8", "quantity": 2},
+      {"kind": "Glimbo", "repository": "MineheadGlimboTradeRepo", "key": "11", "quantity": null}
     ]
   },
   {
     "item": "Refinery8",
     "displayName": "Propagated Salt",
     "uses": [
-      {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery9", "quantity": 2}
+      {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery9", "quantity": 2},
+      {"kind": "Glimbo", "repository": "MineheadGlimboTradeRepo", "key": "12", "quantity": null}
+    ]
+  },
+  {
+    "item": "Refinery9",
+    "displayName": "Anionic Salt",
+    "uses": [
+      {"kind": "Glimbo", "repository": "MineheadGlimboTradeRepo", "key": "21", "quantity": null}
     ]
   },
   {
@@ -6799,6 +6851,13 @@
         "key": "Meel: Waitin' for the Cards to Drop",
         "quantity": 777
       }
+    ]
+  },
+  {
+    "item": "SilverPen",
+    "displayName": "Silver Pen",
+    "uses": [
+      {"kind": "Glimbo", "repository": "MineheadGlimboTradeRepo", "key": "20", "quantity": null}
     ]
   },
   {
@@ -7433,7 +7492,8 @@
         "quantity": 300
       },
       {"kind": "Vial", "repository": "AlchemyVialRepo", "key": "OCTOSODA", "quantity": null},
-      {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery9", "quantity": 5}
+      {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery9", "quantity": 5},
+      {"kind": "Glimbo", "repository": "MineheadGlimboTradeRepo", "key": "13", "quantity": null}
     ]
   },
   {
@@ -7466,6 +7526,13 @@
     "displayName": "Chapter Three 'This is Gospel'",
     "uses": [
       {"kind": "Vial", "repository": "AlchemyVialRepo", "key": "PAPER PINT", "quantity": null}
+    ]
+  },
+  {
+    "item": "Spelunking4",
+    "displayName": "Chapter Five 'Sunken Plunder'",
+    "uses": [
+      {"kind": "Glimbo", "repository": "MineheadGlimboTradeRepo", "key": "19", "quantity": null}
     ]
   },
   {
@@ -7944,6 +8011,13 @@
     "displayName": "12 HR Time Candy",
     "uses": [
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "Timecandy5", "quantity": 2}
+    ]
+  },
+  {
+    "item": "Timecandy5",
+    "displayName": "24 HR Time Candy",
+    "uses": [
+      {"kind": "Glimbo", "repository": "MineheadGlimboTradeRepo", "key": "10", "quantity": null}
     ]
   },
   {
@@ -8617,10 +8691,24 @@
     ]
   },
   {
+    "item": "w7B11b",
+    "displayName": "Pirate Anchor",
+    "uses": [
+      {"kind": "Glimbo", "repository": "MineheadGlimboTradeRepo", "key": "15", "quantity": null}
+    ]
+  },
+  {
     "item": "w7B12b",
     "displayName": "Pirate Ship Figurine",
     "uses": [
       {"kind": "Vial", "repository": "AlchemyVialRepo", "key": "SHIPINABOTTLE", "quantity": null}
+    ]
+  },
+  {
+    "item": "w7B1b",
+    "displayName": "Immaculate Eye",
+    "uses": [
+      {"kind": "Glimbo", "repository": "MineheadGlimboTradeRepo", "key": "4", "quantity": null}
     ]
   },
   {

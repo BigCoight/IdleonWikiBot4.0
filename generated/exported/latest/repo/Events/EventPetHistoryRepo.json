@@ -1,0 +1,83 @@
+{
+  "wish 1.04": {
+    "kind": "wish",
+    "first": "1.04",
+    "last": "1.22",
+    "published": "2025-12-08",
+    "event": "SummerSummer",
+    "wish": {"box": 501, "cost": 275, "base": 80, "divide": 100, "pity": 80},
+    "pet": null
+  },
+  "pet 1.09": {
+    "kind": "pet",
+    "first": "1.09",
+    "last": "1.12a",
+    "published": "2026-03-17",
+    "event": "NowayyyYes",
+    "wish": null,
+    "pet": {
+      "box": 601,
+      "pet": 160,
+      "cost": 290,
+      "least": 3000,
+      "base": 100,
+      "cap": 99,
+      "divide": 2,
+      "pity": 60
+    }
+  },
+  "pet 1.13": {
+    "kind": "pet",
+    "first": "1.13",
+    "last": "1.18c",
+    "published": "2026-04-17",
+    "event": "EventioG",
+    "wish": null,
+    "pet": {
+      "box": 601,
+      "pet": 161,
+      "cost": 295,
+      "least": 3000,
+      "base": 100,
+      "cap": 99,
+      "divide": 2,
+      "pity": 60
+    }
+  },
+  "pet 1.19": {
+    "kind": "pet",
+    "first": "1.19",
+    "last": "1.20b",
+    "published": "2026-06-21",
+    "event": "SummerFunner",
+    "wish": null,
+    "pet": {
+      "box": 601,
+      "pet": 169,
+      "cost": 295,
+      "least": 3000,
+      "base": 100,
+      "cap": 99,
+      "divide": 2,
+      "pity": 60
+    }
+  },
+  "pet 1.20c": {
+    "kind": "pet",
+    "first": "1.20c",
+    "last": "1.22",
+    "published": null,
+    "event": "CropFun",
+    "wish": null,
+    "pet": {
+      "box": 601,
+      "pet": 174,
+      "cost": 375,
+      "least": 3000,
+      "base": 100,
+      "cap": 99,
+      "divide": 2,
+      "pity": 60
+    }
+  }
+}

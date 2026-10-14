@@ -3,8 +3,8 @@
   "by": "IdleonWikiBot",
   "from": "1.22",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there.",
-  "items": 613,
-  "uses": 1778
+  "items": 624,
+  "uses": 1800
  },
  "uses": [
   {
@@ -1389,6 +1389,20 @@
    "quantity": 1
   },
   {
+   "item": "Coral3",
+   "ordering": 1,
+   "kind": "Glimbo",
+   "key": "0",
+   "repository": "MineheadGlimboTradeRepo"
+  },
+  {
+   "item": "Coral4",
+   "ordering": 1,
+   "kind": "Glimbo",
+   "key": "7",
+   "repository": "MineheadGlimboTradeRepo"
+  },
+  {
    "item": "CraftMat1",
    "ordering": 1,
    "kind": "Recipe",
@@ -1882,6 +1896,13 @@
    "quantity": 10000
   },
   {
+   "item": "Critter10A",
+   "ordering": 5,
+   "kind": "Glimbo",
+   "key": "16",
+   "repository": "MineheadGlimboTradeRepo"
+  },
+  {
    "item": "Critter11",
    "ordering": 1,
    "kind": "Recipe",
@@ -1903,6 +1924,13 @@
    "key": "Refinery7",
    "repository": "RefineryCostRepo",
    "quantity": 1
+  },
+  {
+   "item": "Critter11",
+   "ordering": 4,
+   "kind": "Glimbo",
+   "key": "18",
+   "repository": "MineheadGlimboTradeRepo"
   },
   {
    "item": "Critter11A",
@@ -2279,6 +2307,13 @@
   {
    "item": "Critter7A",
    "ordering": 1,
+   "kind": "Glimbo",
+   "key": "5",
+   "repository": "MineheadGlimboTradeRepo"
+  },
+  {
+   "item": "Critter7A",
+   "ordering": 2,
    "kind": "Quest",
    "key": "Lord of the Hunt: Bunny you Should Say That!",
    "repository": "NpcRepo",
@@ -2390,6 +2425,13 @@
   {
    "item": "Critter9A",
    "ordering": 2,
+   "kind": "Glimbo",
+   "key": "9",
+   "repository": "MineheadGlimboTradeRepo"
+  },
+  {
+   "item": "Critter9A",
+   "ordering": 3,
    "kind": "Quest",
    "key": "Lord of the Hunt: Untitled Quest",
    "repository": "NpcRepo",
@@ -2397,7 +2439,7 @@
   },
   {
    "item": "Critter9A",
-   "ordering": 3,
+   "ordering": 4,
    "kind": "Quest",
    "key": "Lord of the Hunt: To Trap or not to Trap",
    "repository": "NpcRepo",
@@ -2584,7 +2626,7 @@
    "ordering": 6,
    "kind": "AnvilPoint",
    "key": "86-100",
-   "repository": "AnvilPointCostRepo",
+   "repository": "AnvilPointCostFacts",
    "quantity": 14844
   },
   {
@@ -2727,7 +2769,7 @@
    "ordering": 3,
    "kind": "AnvilPoint",
    "key": "101-115",
-   "repository": "AnvilPointCostRepo",
+   "repository": "AnvilPointCostFacts",
    "quantity": 18449
   },
   {
@@ -2855,7 +2897,7 @@
    "ordering": 3,
    "kind": "AnvilPoint",
    "key": "116-130",
-   "repository": "AnvilPointCostRepo",
+   "repository": "AnvilPointCostFacts",
    "quantity": 22302
   },
   {
@@ -2903,7 +2945,7 @@
    "ordering": 2,
    "kind": "AnvilPoint",
    "key": "131-150",
-   "repository": "AnvilPointCostRepo",
+   "repository": "AnvilPointCostFacts",
    "quantity": 36119
   },
   {
@@ -2951,7 +2993,7 @@
    "ordering": 3,
    "kind": "AnvilPoint",
    "key": "151-175",
-   "repository": "AnvilPointCostRepo",
+   "repository": "AnvilPointCostFacts",
    "quantity": 56115
   },
   {
@@ -2983,7 +3025,7 @@
    "ordering": 2,
    "kind": "AnvilPoint",
    "key": "176-200",
-   "repository": "AnvilPointCostRepo",
+   "repository": "AnvilPointCostFacts",
    "quantity": 69153
   },
   {
@@ -3071,7 +3113,7 @@
    "ordering": 1,
    "kind": "AnvilPoint",
    "key": "201-225",
-   "repository": "AnvilPointCostRepo",
+   "repository": "AnvilPointCostFacts",
    "quantity": 83052
   },
   {
@@ -6335,7 +6377,7 @@
    "ordering": 4,
    "kind": "AnvilPoint",
    "key": "56-70",
-   "repository": "AnvilPointCostRepo",
+   "repository": "AnvilPointCostFacts",
    "quantity": 8443
   },
   {
@@ -6406,7 +6448,7 @@
    "ordering": 5,
    "kind": "AnvilPoint",
    "key": "71-85",
-   "repository": "AnvilPointCostRepo",
+   "repository": "AnvilPointCostFacts",
    "quantity": 11503
   },
   {
@@ -6533,7 +6575,7 @@
    "ordering": 4,
    "kind": "AnvilPoint",
    "key": "376-410",
-   "repository": "AnvilPointCostRepo",
+   "repository": "AnvilPointCostFacts",
    "quantity": 286469
   },
   {
@@ -6644,7 +6686,7 @@
    "ordering": 3,
    "kind": "AnvilPoint",
    "key": "411-440",
-   "repository": "AnvilPointCostRepo",
+   "repository": "AnvilPointCostFacts",
    "quantity": 276091
   },
   {
@@ -6676,7 +6718,7 @@
    "ordering": 2,
    "kind": "AnvilPoint",
    "key": "441-470",
-   "repository": "AnvilPointCostRepo",
+   "repository": "AnvilPointCostFacts",
    "quantity": 305321
   },
   {
@@ -6684,7 +6726,7 @@
    "ordering": 1,
    "kind": "AnvilPoint",
    "key": "471-500",
-   "repository": "AnvilPointCostRepo",
+   "repository": "AnvilPointCostFacts",
    "quantity": 335497
   },
   {
@@ -6731,7 +6773,7 @@
    "ordering": 2,
    "kind": "AnvilPoint",
    "key": "501-540",
-   "repository": "AnvilPointCostRepo",
+   "repository": "AnvilPointCostFacts",
    "quantity": 495864
   },
   {
@@ -6762,7 +6804,7 @@
    "ordering": 1,
    "kind": "AnvilPoint",
    "key": "541-600",
-   "repository": "AnvilPointCostRepo",
+   "repository": "AnvilPointCostFacts",
    "quantity": 852041
   },
   {
@@ -6912,7 +6954,7 @@
    "ordering": 5,
    "kind": "AnvilPoint",
    "key": "601-700",
-   "repository": "AnvilPointCostRepo",
+   "repository": "AnvilPointCostFacts",
    "quantity": 1725270
   },
   {
@@ -7293,7 +7335,7 @@
    "ordering": 9,
    "kind": "AnvilPoint",
    "key": "1-5",
-   "repository": "AnvilPointCostRepo",
+   "repository": "AnvilPointCostFacts",
    "quantity": 38
   },
   {
@@ -7333,7 +7375,7 @@
    "ordering": 4,
    "kind": "AnvilPoint",
    "key": "6-15",
-   "repository": "AnvilPointCostRepo",
+   "repository": "AnvilPointCostFacts",
    "quantity": 446
   },
   {
@@ -7404,7 +7446,7 @@
    "ordering": 7,
    "kind": "AnvilPoint",
    "key": "16-25",
-   "repository": "AnvilPointCostRepo",
+   "repository": "AnvilPointCostFacts",
    "quantity": 1129
   },
   {
@@ -7787,7 +7829,7 @@
    "ordering": 7,
    "kind": "AnvilPoint",
    "key": "26-40",
-   "repository": "AnvilPointCostRepo",
+   "repository": "AnvilPointCostFacts",
    "quantity": 3342
   },
   {
@@ -7850,7 +7892,7 @@
    "ordering": 1,
    "kind": "AnvilPoint",
    "key": "41-55",
-   "repository": "AnvilPointCostRepo",
+   "repository": "AnvilPointCostFacts",
    "quantity": 5710
   },
   {
@@ -8075,6 +8117,13 @@
    "key": "EquipmentRings35",
    "repository": "AnvilRecipeRepo",
    "quantity": 10
+  },
+  {
+   "item": "Ladle",
+   "ordering": 1,
+   "kind": "Glimbo",
+   "key": "17",
+   "repository": "MineheadGlimboTradeRepo"
   },
   {
    "item": "LavaA1",
@@ -9047,6 +9096,13 @@
    "quantity": 5
   },
   {
+   "item": "Pearl6",
+   "ordering": 1,
+   "kind": "Glimbo",
+   "key": "1",
+   "repository": "MineheadGlimboTradeRepo"
+  },
+  {
    "item": "Plat",
    "ordering": 1,
    "kind": "Recipe",
@@ -9579,6 +9635,13 @@
    "key": "Scripticus: Certified Swinger, of Pickaxes of course!",
    "repository": "NpcRepo",
    "quantity": 1
+  },
+  {
+   "item": "Quest110",
+   "ordering": 1,
+   "kind": "Glimbo",
+   "key": "14",
+   "repository": "MineheadGlimboTradeRepo"
   },
   {
    "item": "Quest12",
@@ -10469,6 +10532,13 @@
   {
    "item": "Refinery3",
    "ordering": 14,
+   "kind": "Glimbo",
+   "key": "2",
+   "repository": "MineheadGlimboTradeRepo"
+  },
+  {
+   "item": "Refinery3",
+   "ordering": 15,
    "kind": "Building",
    "key": "Cost Cruncher",
    "repository": "ConstructionBuildingRepo",
@@ -10476,7 +10546,7 @@
   },
   {
    "item": "Refinery3",
-   "ordering": 15,
+   "ordering": 16,
    "kind": "Building",
    "key": "Trapper Drone",
    "repository": "ConstructionBuildingRepo",
@@ -10484,7 +10554,7 @@
   },
   {
    "item": "Refinery3",
-   "ordering": 16,
+   "ordering": 17,
    "kind": "Building",
    "key": "Automation Arm",
    "repository": "ConstructionBuildingRepo",
@@ -10492,7 +10562,7 @@
   },
   {
    "item": "Refinery3",
-   "ordering": 17,
+   "ordering": 18,
    "kind": "Building",
    "key": "Stormcaller",
    "repository": "ConstructionBuildingRepo",
@@ -10500,7 +10570,7 @@
   },
   {
    "item": "Refinery3",
-   "ordering": 18,
+   "ordering": 19,
    "kind": "Building",
    "key": "Party Starter",
    "repository": "ConstructionBuildingRepo",
@@ -10508,7 +10578,7 @@
   },
   {
    "item": "Refinery3",
-   "ordering": 19,
+   "ordering": 20,
    "kind": "Building",
    "key": "Clover Shrine",
    "repository": "ConstructionBuildingRepo",
@@ -10516,7 +10586,7 @@
   },
   {
    "item": "Refinery3",
-   "ordering": 20,
+   "ordering": 21,
    "kind": "Building",
    "key": "Summereading Shrine",
    "repository": "ConstructionBuildingRepo",
@@ -10797,6 +10867,13 @@
   {
    "item": "Refinery4",
    "ordering": 35,
+   "kind": "Glimbo",
+   "key": "3",
+   "repository": "MineheadGlimboTradeRepo"
+  },
+  {
+   "item": "Refinery4",
+   "ordering": 36,
    "kind": "Building",
    "key": "Kraken Cosplayer",
    "repository": "ConstructionBuildingRepo",
@@ -10804,7 +10881,7 @@
   },
   {
    "item": "Refinery4",
-   "ordering": 36,
+   "ordering": 37,
    "kind": "Building",
    "key": "Crescent Shrine",
    "repository": "ConstructionBuildingRepo",
@@ -10892,6 +10969,13 @@
   {
    "item": "Refinery5",
    "ordering": 11,
+   "kind": "Glimbo",
+   "key": "6",
+   "repository": "MineheadGlimboTradeRepo"
+  },
+  {
+   "item": "Refinery5",
+   "ordering": 12,
    "kind": "Building",
    "key": "Poisonic Elder",
    "repository": "ConstructionBuildingRepo",
@@ -10899,7 +10983,7 @@
   },
   {
    "item": "Refinery5",
-   "ordering": 12,
+   "ordering": 13,
    "kind": "Building",
    "key": "Undead Shrine",
    "repository": "ConstructionBuildingRepo",
@@ -11116,6 +11200,13 @@
   {
    "item": "Refinery6",
    "ordering": 27,
+   "kind": "Glimbo",
+   "key": "8",
+   "repository": "MineheadGlimboTradeRepo"
+  },
+  {
+   "item": "Refinery6",
+   "ordering": 28,
    "kind": "Building",
    "key": "Atom Collider",
    "repository": "ConstructionBuildingRepo",
@@ -11123,7 +11214,7 @@
   },
   {
    "item": "Refinery6",
-   "ordering": 28,
+   "ordering": 29,
    "kind": "Building",
    "key": "Voidinator",
    "repository": "ConstructionBuildingRepo",
@@ -11131,7 +11222,7 @@
   },
   {
    "item": "Refinery6",
-   "ordering": 29,
+   "ordering": 30,
    "kind": "Building",
    "key": "Primordial Shrine",
    "repository": "ConstructionBuildingRepo",
@@ -11146,12 +11237,33 @@
    "quantity": 2
   },
   {
+   "item": "Refinery7",
+   "ordering": 2,
+   "kind": "Glimbo",
+   "key": "11",
+   "repository": "MineheadGlimboTradeRepo"
+  },
+  {
    "item": "Refinery8",
    "ordering": 1,
    "kind": "Refinery",
    "key": "Refinery9",
    "repository": "RefineryCostRepo",
    "quantity": 2
+  },
+  {
+   "item": "Refinery8",
+   "ordering": 2,
+   "kind": "Glimbo",
+   "key": "12",
+   "repository": "MineheadGlimboTradeRepo"
+  },
+  {
+   "item": "Refinery9",
+   "ordering": 1,
+   "kind": "Glimbo",
+   "key": "21",
+   "repository": "MineheadGlimboTradeRepo"
   },
   {
    "item": "ResetFrag",
@@ -11320,6 +11432,13 @@
    "quantity": 777
   },
   {
+   "item": "SilverPen",
+   "ordering": 1,
+   "kind": "Glimbo",
+   "key": "20",
+   "repository": "MineheadGlimboTradeRepo"
+  },
+  {
    "item": "SmithingHammerChisel",
    "ordering": 1,
    "kind": "Quest",
@@ -11411,7 +11530,7 @@
    "ordering": 6,
    "kind": "AnvilPoint",
    "key": "226-250",
-   "repository": "AnvilPointCostRepo",
+   "repository": "AnvilPointCostFacts",
    "quantity": 97751
   },
   {
@@ -11499,7 +11618,7 @@
    "ordering": 1,
    "kind": "AnvilPoint",
    "key": "351-375",
-   "repository": "AnvilPointCostRepo",
+   "repository": "AnvilPointCostFacts",
    "quantity": 181978
   },
   {
@@ -11523,7 +11642,7 @@
    "ordering": 2,
    "kind": "AnvilPoint",
    "key": "251-280",
-   "repository": "AnvilPointCostRepo",
+   "repository": "AnvilPointCostFacts",
    "quantity": 137768
   },
   {
@@ -11633,7 +11752,7 @@
    "ordering": 2,
    "kind": "AnvilPoint",
    "key": "281-310",
-   "repository": "AnvilPointCostRepo",
+   "repository": "AnvilPointCostFacts",
    "quantity": 161274
   },
   {
@@ -11711,7 +11830,7 @@
    "ordering": 4,
    "kind": "AnvilPoint",
    "key": "311-350",
-   "repository": "AnvilPointCostRepo",
+   "repository": "AnvilPointCostFacts",
    "quantity": 253626
   },
   {
@@ -12474,6 +12593,13 @@
    "quantity": 5
   },
   {
+   "item": "Soul8",
+   "ordering": 9,
+   "kind": "Glimbo",
+   "key": "13",
+   "repository": "MineheadGlimboTradeRepo"
+  },
+  {
    "item": "Spelunking0",
    "ordering": 1,
    "kind": "Recipe",
@@ -12502,6 +12628,13 @@
    "kind": "Vial",
    "key": "PAPER PINT",
    "repository": "AlchemyVialRepo"
+  },
+  {
+   "item": "Spelunking4",
+   "ordering": 1,
+   "kind": "Glimbo",
+   "key": "19",
+   "repository": "MineheadGlimboTradeRepo"
   },
   {
    "item": "Spelunking5",
@@ -13177,6 +13310,13 @@
    "key": "Timecandy5",
    "repository": "AnvilRecipeRepo",
    "quantity": 2
+  },
+  {
+   "item": "Timecandy5",
+   "ordering": 1,
+   "kind": "Glimbo",
+   "key": "10",
+   "repository": "MineheadGlimboTradeRepo"
   },
   {
    "item": "ToiletTree",
@@ -14106,11 +14246,25 @@
    "quantity": 50
   },
   {
+   "item": "w7B11b",
+   "ordering": 1,
+   "kind": "Glimbo",
+   "key": "15",
+   "repository": "MineheadGlimboTradeRepo"
+  },
+  {
    "item": "w7B12b",
    "ordering": 1,
    "kind": "Vial",
    "key": "SHIPINABOTTLE",
    "repository": "AlchemyVialRepo"
+  },
+  {
+   "item": "w7B1b",
+   "ordering": 1,
+   "kind": "Glimbo",
+   "key": "4",
+   "repository": "MineheadGlimboTradeRepo"
   },
   {
    "item": "w7B2",

@@ -286,6 +286,15 @@ def test_a_star_signs_keys_are_read_in_its_bonuses_order() -> None:
     assert record["signs"] == {"4": ["MiningEff", "MultiOre"]}
 
 
+def test_a_star_signs_key_read_by_a_quoted_name_is_kept() -> None:
+    # Breedabilli adds to StarSigns.h["57a"] and ["57b"]: a key starting with a
+    # digit is written quoted, and was missed, so its sign fed no stat.
+    source = (f'function f(){{if(D.contains({DNSM}.h.StarSignsDL,"57")){{var T={DNSM}.h.StarSigns,'
+              f'M=35+c.asNumber({DNSM}.h.StarSigns.h["57a"]);T.h["57a"]=M;'
+              f'var S=15+c.asNumber({DNSM}.h.StarSigns.h["57b"])}}return 0}}').encode()
+    assert read_star_sign_keys(parse(source).root_node, source)["signs"] == {"57": ["57a", "57b"]}
+
+
 def test_no_star_sign_block_refuses_the_fact() -> None:
     source = b"function f(){return 1}"
     with pytest.raises(FactNotFound):

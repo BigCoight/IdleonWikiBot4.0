@@ -1,6 +1,7 @@
 export interface WorshipTotemModel {
     index: number,
     mapIndex?: number,
+    name?: string,
     monsterHpMultiplier: number,
     monsterHue: number,
     monster: string,

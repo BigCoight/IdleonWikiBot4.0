@@ -71,3 +71,14 @@ snapshot taken against the bundle.**
 - **A build's derivation therefore reads `archive-server/` as well as its bundle
   and pak.** It stays a function of its inputs -- two runs over the same inputs
   agree -- but a new snapshot for a build changes that build's next derivation.
+
+**Sign-in by refresh token (the maintainer, 2026-10-14).**
+- `read_credentials` returns a `Credentials` dataclass (path, email, password,
+  refresh_token; `repr` shows none), so the token-wins rule and the write-back
+  path live in one place.
+- `refresh_token` is accepted at the top or under `[server]`; alone it is a valid file.
+- A rotated token replaces the `refresh_token` line by regex and an atomic
+  `os.replace`, keeping comments and key order; on failure the run continues
+  with a warning that quotes nothing.
+- The read-only guarantee is `firestore.read_only(opener)`: a non-`GET` to
+  `firestore.googleapis.com` raises; Auth POSTs pass. `fetch.run` wraps its opener.

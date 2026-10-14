@@ -1,0 +1,30 @@
+{
+  "Woodsman": {
+    "npc": "Woodsman",
+    "firstLevel": 11,
+    "highestLevel": null,
+    "classes": [],
+    "talkLevel": null
+  },
+  "Nebulyte": {
+    "npc": "Nebulyte",
+    "firstLevel": null,
+    "highestLevel": null,
+    "classes": ["Maestro", "Voidwalker", "Infinilyte"],
+    "talkLevel": 150
+  },
+  "Obol_Altar": {
+    "npc": "Obol_Altar",
+    "firstLevel": null,
+    "highestLevel": 30,
+    "classes": [],
+    "talkLevel": null
+  },
+  "Postboy_Pablob": {
+    "npc": "Postboy_Pablob",
+    "firstLevel": null,
+    "highestLevel": 50,
+    "classes": [],
+    "talkLevel": null
+  }
+}

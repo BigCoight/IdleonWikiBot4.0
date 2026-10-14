@@ -28,5 +28,6 @@ export interface ArmoryFillsModel {
     parchmentChance: number,
     surplusRow: number,
     recycleCap: number,
-    marbleBase: number
+    marbleBase: number,
+    marbleGrowth: number
 }

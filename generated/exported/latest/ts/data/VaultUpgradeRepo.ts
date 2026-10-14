@@ -46,7 +46,8 @@ export const initVaultUpgradeRepo = () => {
                 ]
             ],
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(1, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -73,7 +74,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": [
+                new GameText("These_talent_points_are_just_for_the_1st_Tab.")
+            ]
         }),
         new VaultUpgradeBase(2, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -100,7 +104,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 32,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(3, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -127,7 +132,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 32,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(4, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -154,7 +160,13 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 32,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": [
+                new GameText("As_a_Beginner_you..._wait,_why_are_you_a_beginner?_Go_get_a_class!"),
+                new GameText("As_a_Warrior,_you_get_most_of_your_Accuracy_from_the_WIS_stat!"),
+                new GameText("As_an_Archer,_you_get_most_of_your_Accuracy_from_the_STR_stat!"),
+                new GameText("As_a_Mage,_you_get_most_of_your_Accuracy_from_the_AGI_stat!")
+            ]
         }),
         new VaultUpgradeBase(5, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -181,7 +193,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 32,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(6, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -208,7 +221,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": [
+                new GameText("These_talent_points_are_just_for_the_2nd_Tab.")
+            ]
         }),
         new VaultUpgradeBase(7, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -235,7 +251,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(8, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -262,7 +279,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(9, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -289,7 +307,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(10, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -316,7 +335,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 32,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": [
+                new GameText("You_can_actually_craft_from_ANYWHERE!_Open_your_Codex,_go_to_Quik_Ref_tab,_then_click_Anvil!_Boom!")
+            ]
         }),
         new VaultUpgradeBase(11, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -343,7 +365,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 32,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": [
+                new GameText("Seriously,_craft_the_Max_Carry_Bags_at_the_anvil_whenever_you_can!_Being_able_to_carry_1000s_of_items_in_each_slot_is_baller!")
+            ]
         }),
         new VaultUpgradeBase(12, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -370,7 +395,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 32,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": [
+                new GameText("Create_more_characters_at_the_Main_Menu!_Open_MENU\\SWAP_PLAYERS\\_PLAYER_MENU_in_the_top_left_corner!_Ez_Pz!")
+            ]
         }),
         new VaultUpgradeBase(13, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -397,7 +425,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(14, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -424,7 +453,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 32,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": [
+                new GameText("POW_10_means_Power_of_10._So_you_get_more_bonus_at_100,_1000,_and_so_on!_ALSO,_this_counts_kills_from_ALL_your_players!")
+            ]
         }),
         new VaultUpgradeBase(15, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -451,7 +483,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 32,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": [
+                new GameText("A_Knockout,_or_KO,_is_when_you_kill_the_target_monster_in_a_single_hit_using_your_bare_hands,_no_weapon_equipped!")
+            ]
         }),
         new VaultUpgradeBase(16, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -478,7 +513,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 32,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(17, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -505,7 +541,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 32,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": [
+                new GameText("This_bonus_INCREASES_for_every_ore_you_mine!_It_also_counts_ores_mined_from_any_player,_so_go_make_a_2nd_player!")
+            ]
         }),
         new VaultUpgradeBase(18, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -532,7 +571,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 32,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(19, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -559,7 +599,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 32,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": [
+                new GameText("He_a_happy_boi!")
+            ]
         }),
         new VaultUpgradeBase(20, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -586,7 +629,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 32,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": [
+                new GameText("POW_10_means_Power_of_10._So_you_get_more_bonus_at_100,_1000,_and_so_on!_ALSO,_this_counts_kills_from_ALL_your_players!")
+            ]
         }),
         new VaultUpgradeBase(21, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -613,7 +659,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 32,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": [
+                new GameText("Orion_the_Owl_can_be_found_in_the_SECRET_portal_on_the_Bored_Beans_map!_Ok,_it's_not_really_a_secret,_but_like_whatever...")
+            ]
         }),
         new VaultUpgradeBase(22, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -640,7 +689,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 32,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(23, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -667,7 +717,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 32,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(24, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -694,7 +745,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 32,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": [
+                new GameText("Click_the_PRODUCE_tab_at_the_anvil,_it_will_flash_if_you_haven't_found_it_yet!")
+            ]
         }),
         new VaultUpgradeBase(25, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -721,7 +775,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 32,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(26, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -748,7 +803,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 32,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(27, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -775,7 +831,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 32,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": [
+                new GameText("POW_10_means_Power_of_10._So_you_get_more_bonus_at_100,_1000,_and_so_on!_ALSO,_this_counts_kills_from_ALL_your_players!")
+            ]
         }),
         new VaultUpgradeBase(28, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -802,7 +861,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 32,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(29, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -829,7 +889,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 32,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(30, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -856,7 +917,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 32,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(31, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -883,7 +945,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 32,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": [
+                new GameText("Can't_find_poops?__The_sewer_entrance_is_literally_where_you_started_the_game!")
+            ]
         }),
         new VaultUpgradeBase(32, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -910,7 +975,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(33, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -937,7 +1003,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(34, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -964,7 +1031,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 61,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": [
+                new GameText("Talk_to_Grasslands_Gary_in_World_1_town,_then_UNLOCKS_in_the_top_right._Spend_trophies_from_completing_tasks_to_get_new_Anvil_Recipes!")
+            ]
         }),
         new VaultUpgradeBase(35, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -991,7 +1061,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 61,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": [
+                new GameText("You_don't_know_how_to_fish?_World_2_my_friend,_left_of_town_can't_miss_it!")
+            ]
         }),
         new VaultUpgradeBase(36, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1018,7 +1091,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(37, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1045,7 +1119,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 61,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": [
+                new GameText("This_bonus_only_counts_the_first_100_Levels_of_each_bubble._Sorry_endgamers,_those_big_ahh_bubbles_you_got_dont_count!")
+            ]
         }),
         new VaultUpgradeBase(38, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1072,7 +1149,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 61,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(39, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1099,7 +1177,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 61,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(40, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1126,7 +1205,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(41, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1153,7 +1233,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 61,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(42, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1180,7 +1261,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": [
+                new GameText("Find_vials_in_the_3rd_tab_at_the_top_of_ALCHEMY!")
+            ]
         }),
         new VaultUpgradeBase(43, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1207,7 +1291,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(44, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1234,7 +1319,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": [
+                new GameText("These_are_the_first_of_MANY_cards_you_will_turn_passive!_You'll_find_more_ways_in_the_RIFT_in_World_4!")
+            ]
         }),
         new VaultUpgradeBase(45, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1261,7 +1349,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 61,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": [
+                new GameText("Poppy_the_Kangaroo_Mouse_is_over_at_the_SECRET_oasis,_buy_the_Map_from_the_bottom_of_the_World_2_town_shop_to_go_find_them!!!")
+            ]
         }),
         new VaultUpgradeBase(46, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1288,7 +1379,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 61,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(47, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1315,7 +1407,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 61,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(48, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1342,7 +1435,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 61,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": [
+                new GameText("Construction_is_a_World_3_feature._Sheepies_are_also_World_3._Just_tellin'_ya_incase_you're_still_in_World_2!")
+            ]
         }),
         new VaultUpgradeBase(49, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1369,7 +1465,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": [
+                new GameText("This_star_talent_tracks_how_many_different_quests_you've_done_on_ANY_player._No_need_to_do_the_same_quest_twice!!!")
+            ]
         }),
         new VaultUpgradeBase(50, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1396,7 +1495,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 61,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": [
+                new GameText("These_will_become_a_LOT_easier_to_collect_after_building_the_Automation_Arm_in_Construction!_A_LOT_less_running_around!")
+            ]
         }),
         new VaultUpgradeBase(51, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1423,7 +1525,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(52, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1450,7 +1553,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(53, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1477,7 +1581,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(54, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1504,7 +1609,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 61,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(55, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1531,7 +1637,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 61,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(56, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1558,7 +1665,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 61,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(57, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1585,7 +1693,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(58, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1612,7 +1721,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 61,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(59, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1639,7 +1749,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 61,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(60, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1698,7 +1809,8 @@ export const initVaultUpgradeRepo = () => {
                 25,
                 5
             ],
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(61, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1725,7 +1837,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1
+            "costMultiplier": 1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(62, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1752,7 +1865,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 89,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1.1
+            "costMultiplier": 1.1,
+            "hints": undefined
         }),
         new VaultUpgradeBase(63, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1779,7 +1893,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 89,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1.2100000000000002
+            "costMultiplier": 1.2100000000000002,
+            "hints": undefined
         }),
         new VaultUpgradeBase(64, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1806,7 +1921,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1.3310000000000004
+            "costMultiplier": 1.3310000000000004,
+            "hints": undefined
         }),
         new VaultUpgradeBase(65, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1833,7 +1949,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 89,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1.4641000000000004
+            "costMultiplier": 1.4641000000000004,
+            "hints": undefined
         }),
         new VaultUpgradeBase(66, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1860,7 +1977,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 89,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1.6105100000000006
+            "costMultiplier": 1.6105100000000006,
+            "hints": undefined
         }),
         new VaultUpgradeBase(67, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1887,7 +2005,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 89,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1.7715610000000008
+            "costMultiplier": 1.7715610000000008,
+            "hints": undefined
         }),
         new VaultUpgradeBase(68, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1914,7 +2033,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 89,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 1.9487171000000012
+            "costMultiplier": 1.9487171000000012,
+            "hints": undefined
         }),
         new VaultUpgradeBase(69, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1941,7 +2061,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 89,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 2.1435888100000016
+            "costMultiplier": 2.1435888100000016,
+            "hints": undefined
         }),
         new VaultUpgradeBase(70, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1968,7 +2089,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 2.357947691000002
+            "costMultiplier": 2.357947691000002,
+            "hints": undefined
         }),
         new VaultUpgradeBase(71, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -1995,7 +2117,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 89,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 2.5937424601000023
+            "costMultiplier": 2.5937424601000023,
+            "hints": undefined
         }),
         new VaultUpgradeBase(72, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -2022,7 +2145,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 89,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 2.8531167061100025
+            "costMultiplier": 2.8531167061100025,
+            "hints": undefined
         }),
         new VaultUpgradeBase(73, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -2049,7 +2173,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 3.138428376721003
+            "costMultiplier": 3.138428376721003,
+            "hints": undefined
         }),
         new VaultUpgradeBase(74, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -2076,7 +2201,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 3.452271214393104
+            "costMultiplier": 3.452271214393104,
+            "hints": undefined
         }),
         new VaultUpgradeBase(75, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -2103,7 +2229,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 89,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 3.7974983358324144
+            "costMultiplier": 3.7974983358324144,
+            "hints": [
+                new GameText("Captains_gain_EXP_at_the_end_of_each_sailing_voyage,_based_on_how_far_the_trip_was._Leveling_them_up_increases_their_bonuses,_as_shown_in_the_CREW_tab.")
+            ]
         }),
         new VaultUpgradeBase(76, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -2130,7 +2259,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 4.177248169415656
+            "costMultiplier": 4.177248169415656,
+            "hints": [
+                new GameText("Divinity_Blessings_are_the_passive,_permanent_upgrades_that_each_Divinity_has._You'll_see_them_underneath_the_MINOR_bonus_description_of_each_Divinity.")
+            ]
         }),
         new VaultUpgradeBase(77, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -2157,7 +2289,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 89,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 4.594972986357222
+            "costMultiplier": 4.594972986357222,
+            "hints": undefined
         }),
         new VaultUpgradeBase(78, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -2184,7 +2317,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 89,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 5.054470284992945
+            "costMultiplier": 5.054470284992945,
+            "hints": [
+                new GameText("Crop_Evo_chance_is_the_chance_that_a_crop_evolves_to_the_next_type._You_want_this_to_happen_so_you_can_collect_more_and_more_crop_types,_for_bigger_bonuses!")
+            ]
         }),
         new VaultUpgradeBase(79, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -2211,7 +2347,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 5.55991731349224
+            "costMultiplier": 5.55991731349224,
+            "hints": [
+                new GameText("The_Crop_Depot_bonuses_can_be_found_by_clicking_on_the_Scientist_Blobulyte._He's_the_one_with_the_giant_pencil,_left_of_the_Farmer's_Market!")
+            ]
         }),
         new VaultUpgradeBase(80, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -2238,7 +2377,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 89,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 6.115909044841464
+            "costMultiplier": 6.115909044841464,
+            "hints": undefined
         }),
         new VaultUpgradeBase(81, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -2265,7 +2405,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 89,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 6.727499949325611
+            "costMultiplier": 6.727499949325611,
+            "hints": undefined
         }),
         new VaultUpgradeBase(82, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -2292,7 +2433,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 89,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 7.400249944258173
+            "costMultiplier": 7.400249944258173,
+            "hints": undefined
         }),
         new VaultUpgradeBase(83, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -2319,7 +2461,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 89,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 8.14027493868399
+            "costMultiplier": 8.14027493868399,
+            "hints": [
+                new GameText("You_can_find_the_Summoning_Upgrades_by_clicking_on_the_floating_White_Stone._It's_on_the_left_side_of_the_World_6_town_map!")
+            ]
         }),
         new VaultUpgradeBase(84, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -2346,7 +2491,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 89,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 8.95430243255239
+            "costMultiplier": 8.95430243255239,
+            "hints": undefined
         }),
         new VaultUpgradeBase(85, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -2373,7 +2519,10 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 9.84973267580763
+            "costMultiplier": 9.84973267580763,
+            "hints": [
+                new GameText("Get_Magic_Beans_by_buying_the_'Crop_Transfer_Ticket'_from_W6_Town_Shop,_and_dropping_it_on_Legumulyte_found_in_the_Mama_Troll_map_deep_in_the_Bamboo_Forest_of_World_6!")
+            ]
         }),
         new VaultUpgradeBase(86, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -2400,7 +2549,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 10.834705943388395
+            "costMultiplier": 10.834705943388395,
+            "hints": undefined
         }),
         new VaultUpgradeBase(87, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -2427,7 +2577,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": 89,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 11.918176537727234
+            "costMultiplier": 11.918176537727234,
+            "hints": undefined
         }),
         new VaultUpgradeBase(88, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -2454,7 +2605,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 13.10999419149996
+            "costMultiplier": 13.10999419149996,
+            "hints": undefined
         }),
         new VaultUpgradeBase(89, <VaultUpgradeModel>{
             "bonusCurve": {
@@ -2481,7 +2633,8 @@ export const initVaultUpgradeRepo = () => {
             "mastery": undefined,
             "extraLevels": undefined,
             "everyLevels": undefined,
-            "costMultiplier": 14.420993610649957
+            "costMultiplier": 14.420993610649957,
+            "hints": undefined
         })    
 ]
 }

@@ -108,6 +108,9 @@ class StatBonusRepo(Repository[StatBonus]):
 
     A term that reaches no row is kept on its stat under ``unresolved`` with
     the reason, never dropped: an empty list reads as "nothing feeds this".
+    A term the rule only stores where it never reads it back (``stored``) is
+    not the stat's and is left out: Talent Points also writes each talent's
+    max level, and those bonuses add no points.
     """
     category = "Misc"
     #: It reaches other repositories through the loader.
@@ -268,6 +271,8 @@ class StatBonusRepo(Repository[StatBonus]):
                 if source is None:
                     continue
             if (term.kind == "save" and resolver.source_of(term) is None)                     or term.name in GUARD_CALLS or resolver.is_working(term):
+                continue
+            if _stacks(stacking.get(str(term), set()), rule)["stacks"] == ["stored"]:
                 continue
             found_source, rows = resolver.rows(term)
             ways = _stacks(stacking.get(str(term), set()), rule)["stacks"]

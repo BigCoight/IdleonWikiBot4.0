@@ -12,5 +12,14 @@ export interface TalentBookModel {
     table?: string,
     cost?: number,
     giver?: string,
+    more?: string,
+    monsters?: string[],
+    meritShop?: number,
+    meritRow?: number,
+    perPurchase?: number,
+    island?: string,
+    phrase?: string,
+    dream?: number,
+    currency?: string,
     origin?: string
 }

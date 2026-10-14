@@ -11,5 +11,7 @@ export interface CardItemModel {
     kind?: string,
     craftCategory?: string,
     cardData?: CardModel,
-    dropChance?: number
+    dropChance?: number,
+    dropSource?: string,
+    dropSourceKind?: string
 }

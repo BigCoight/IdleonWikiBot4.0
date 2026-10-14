@@ -1,0 +1,62 @@
+[
+  {
+    "talent": 10,
+    "base": 100,
+    "boosters": [81, 143, 51]
+  },
+  {
+    "talent": 11,
+    "base": 100,
+    "boosters": [293, 368, 52]
+  },
+  {
+    "talent": 12,
+    "base": 100,
+    "boosters": [488, 533, 53]
+  },
+  {
+    "talent": 75,
+    "base": 100,
+    "boosters": [38]
+  },
+  {
+    "talent": 23,
+    "base": 100,
+    "boosters": [38, 54]
+  },
+  {
+    "talent": 87,
+    "base": 100,
+    "boosters": [114]
+  },
+  {
+    "talent": 86,
+    "base": 100,
+    "boosters": [129]
+  },
+  {
+    "talent": 266,
+    "base": 100,
+    "boosters": [294]
+  },
+  {
+    "talent": 267,
+    "base": 100,
+    "boosters": [309]
+  },
+  {
+    "talent": 446,
+    "base": 100,
+    "boosters": [474]
+  },
+  {
+    "talent": 447,
+    "base": 100,
+    "boosters": [489]
+  },
+  {
+    "talent": 79,
+    "base": 100,
+    "boosters": [39]
+  }
+]

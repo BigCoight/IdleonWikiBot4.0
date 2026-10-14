@@ -1,0 +1,368 @@
+[
+  {
+    "talent": 32,
+    "bounds": [
+      {"bonus": 2, "most": 70, "least": null}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 40,
+    "bounds": [],
+    "buff": {"seconds": 600, "raisedBy": null, "raisedBonus": null, "bonus": null},
+    "casts": []
+  },
+  {
+    "talent": 46,
+    "bounds": [],
+    "buff": {"seconds": 20, "raisedBy": null, "raisedBonus": null, "bonus": null},
+    "casts": []
+  },
+  {
+    "talent": 59,
+    "bounds": [
+      {"bonus": 1, "most": 1.2, "least": null}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 107,
+    "bounds": [],
+    "buff": {"seconds": null, "raisedBy": null, "raisedBonus": null, "bonus": 2},
+    "casts": []
+  },
+  {
+    "talent": 108,
+    "bounds": [],
+    "buff": {"seconds": 120, "raisedBy": null, "raisedBonus": null, "bonus": null},
+    "casts": []
+  },
+  {
+    "talent": 122,
+    "bounds": [],
+    "buff": {"seconds": 10, "raisedBy": null, "raisedBonus": null, "bonus": null},
+    "casts": []
+  },
+  {
+    "talent": 124,
+    "bounds": [],
+    "buff": {"seconds": 240, "raisedBy": null, "raisedBonus": null, "bonus": null},
+    "casts": []
+  },
+  {
+    "talent": 135,
+    "bounds": [],
+    "buff": {"seconds": null, "raisedBy": null, "raisedBonus": null, "bonus": 1},
+    "casts": []
+  },
+  {
+    "talent": 167,
+    "bounds": [],
+    "buff": {"seconds": 60, "raisedBy": null, "raisedBonus": null, "bonus": null},
+    "casts": []
+  },
+  {
+    "talent": 198,
+    "bounds": [],
+    "buff": {"seconds": 300, "raisedBy": null, "raisedBonus": null, "bonus": null},
+    "casts": []
+  },
+  {
+    "talent": 205,
+    "bounds": [
+      {"bonus": 1, "most": null, "least": 1}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 207,
+    "bounds": [
+      {"bonus": 1, "most": null, "least": 1}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 230,
+    "bounds": [
+      {"bonus": 1, "most": null, "least": 1}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 231,
+    "bounds": [
+      {"bonus": 1, "most": null, "least": 1}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 232,
+    "bounds": [
+      {"bonus": 1, "most": null, "least": 1}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 236,
+    "bounds": [
+      {"bonus": 2, "most": null, "least": 1}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 237,
+    "bounds": [
+      {"bonus": 1, "most": null, "least": 1}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 238,
+    "bounds": [
+      {"bonus": 1, "most": null, "least": 1}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 270,
+    "bounds": [
+      {"bonus": 1, "most": null, "least": 10}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 286,
+    "bounds": [
+      {"bonus": 2, "most": null, "least": 20}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 302,
+    "bounds": [],
+    "buff": {"seconds": 30, "raisedBy": 424, "raisedBonus": 1, "bonus": null},
+    "casts": []
+  },
+  {
+    "talent": 310,
+    "bounds": [
+      {"bonus": 2, "most": 99, "least": null}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 313,
+    "bounds": [
+      {"bonus": 1, "most": null, "least": 1}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 316,
+    "bounds": [
+      {"bonus": 2, "most": null, "least": 1}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 317,
+    "bounds": [],
+    "buff": {"seconds": 18, "raisedBy": null, "raisedBonus": null, "bonus": null},
+    "casts": []
+  },
+  {
+    "talent": 318,
+    "bounds": [
+      {"bonus": 1, "most": null, "least": 10}
+    ],
+    "buff": {"seconds": 360, "raisedBy": null, "raisedBonus": null, "bonus": null},
+    "casts": []
+  },
+  {
+    "talent": 319,
+    "bounds": [],
+    "buff": {"seconds": null, "raisedBy": null, "raisedBonus": null, "bonus": 1},
+    "casts": []
+  },
+  {
+    "talent": 373,
+    "bounds": [
+      {"bonus": 1, "most": null, "least": 1}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 423,
+    "bounds": [],
+    "buff": {"seconds": 300, "raisedBy": null, "raisedBonus": null, "bonus": null},
+    "casts": []
+  },
+  {
+    "talent": 429,
+    "bounds": [
+      {"bonus": 1, "most": null, "least": 1}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 431,
+    "bounds": [
+      {"bonus": 2, "most": null, "least": 1}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 432,
+    "bounds": [
+      {"bonus": 1, "most": null, "least": 1}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 451,
+    "bounds": [
+      {"bonus": 1, "most": null, "least": 20}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 466,
+    "bounds": [
+      {"bonus": 2, "most": null, "least": 20}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 467,
+    "bounds": [
+      {"bonus": 1, "most": null, "least": 10},
+      {"bonus": 2, "most": null, "least": 0.2}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 468,
+    "bounds": [],
+    "buff": {"seconds": null, "raisedBy": null, "raisedBonus": null, "bonus": 2},
+    "casts": []
+  },
+  {
+    "talent": 469,
+    "bounds": [],
+    "buff": {"seconds": 90, "raisedBy": null, "raisedBonus": null, "bonus": null},
+    "casts": []
+  },
+  {
+    "talent": 475,
+    "bounds": [],
+    "buff": {"seconds": 60, "raisedBy": null, "raisedBonus": null, "bonus": null},
+    "casts": []
+  },
+  {
+    "talent": 478,
+    "bounds": [
+      {"bonus": 1, "most": null, "least": 1}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 483,
+    "bounds": [
+      {"bonus": 2, "most": 4, "least": null}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 498,
+    "bounds": [],
+    "buff": {"seconds": null, "raisedBy": null, "raisedBonus": null, "bonus": 2},
+    "casts": []
+  },
+  {
+    "talent": 499,
+    "bounds": [],
+    "buff": null,
+    "casts": [
+      {"talent": 451, "chance": 0.45},
+      {"talent": 466, "chance": 0.33},
+      {"talent": 467, "chance": 0.22}
+    ]
+  },
+  {
+    "talent": 525,
+    "bounds": [],
+    "buff": {"seconds": null, "raisedBy": null, "raisedBonus": null, "bonus": 1},
+    "casts": []
+  },
+  {
+    "talent": 596,
+    "bounds": [
+      {"bonus": 1, "most": null, "least": 1}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 599,
+    "bounds": [
+      {"bonus": 1, "most": null, "least": 1},
+      {"bonus": 2, "most": 10, "least": null}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 615,
+    "bounds": [],
+    "buff": {"seconds": 15, "raisedBy": null, "raisedBonus": null, "bonus": null},
+    "casts": []
+  },
+  {
+    "talent": 624,
+    "bounds": [
+      {"bonus": 1, "most": 25, "least": null}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 625,
+    "bounds": [
+      {"bonus": 1, "most": null, "least": 1}
+    ],
+    "buff": null,
+    "casts": []
+  },
+  {
+    "talent": 630,
+    "bounds": [
+      {"bonus": 1, "most": null, "least": 1}
+    ],
+    "buff": null,
+    "casts": []
+  }
+]

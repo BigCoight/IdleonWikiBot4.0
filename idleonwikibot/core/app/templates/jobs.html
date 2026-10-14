@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% from "_job.html" import job_panel %}
+{% block title %}Jobs{% endblock %}
+{% block content %}
+<h1>Jobs</h1>
+<p class="dim">Every long action runs here, one at a time. A job asked for while
+   another runs waits its turn; <code>update</code> never waits, and is refused
+   until the queue is empty.</p>
+
+<h2>Running</h2>
+{% if current %}
+{{ job_panel("current") }}
+{% else %}
+<div class="empty">
+  <p><strong>Nothing is running.</strong></p>
+  <p>Start one from <a href="/commands">Commands</a>, or <a href="/commands/update">run update</a>.</p>
+</div>
+{% endif %}
+
+{% if waiting %}
+<h2>Waiting <span class="count">{{ waiting|length }}</span></h2>
+<table>
+<tr><th>Asked for</th><th>Job</th><th></th></tr>
+{% for job in waiting %}
+<tr>
+  <td class="mono">{{ job.queued }}</td>
+  <td class="mono"><a href="/jobs/{{ job.id }}">{{ job.command_line }}</a></td>
+  <td><button type="button" class="secondary" data-cancel="{{ job.id }}">Cancel</button></td>
+</tr>
+{% endfor %}
+</table>
+{% endif %}
+
+<h2>Since the app started</h2>
+{% if not held %}
+<div class="empty"><p>No job has run since the app started.</p></div>
+{% else %}
+<table>
+<tr><th>Asked for</th><th>Job</th><th>State</th><th>Took</th></tr>
+{% for job in held %}
+<tr>
+  <td class="mono">{{ job.queued }}</td>
+  <td class="mono"><a href="/jobs/{{ job.id }}">{{ job.command_line }}</a></td>
+  <td><span class="state state-{{ job.status.value }}">{{ job.status.value }}</span></td>
+  <td class="dim">{% if job.elapsed is not none %}{{ job.elapsed }}s{% endif %}</td>
+</tr>
+{% endfor %}
+</table>
+{% endif %}
+
+<h2>Recent runs</h2>
+{% if not runs %}
+<div class="empty"><p>Nothing has been run from the app yet. Every finished job
+   is recorded in <code>generated/runs.jsonl</code>.</p></div>
+{% else %}
+<table>
+<tr><th>Started</th><th>Command</th><th>Ended</th><th>Took</th></tr>
+{% for run in runs %}
+<tr>
+  <td class="mono">{{ run.started }}</td>
+  <td class="mono">{% if run.log in logs %}<a href="/jobs/{{ run.log[:-4] }}">{{ run.command }}</a>{% else %}{{ run.command }}{% endif %}</td>
+  <td class="{{ 'warn' if run.exit_code else 'dim' }}">{{ run.status or ("exit " ~ run.exit_code) }}</td>
+  <td class="dim">{{ run.elapsed }}s</td>
+</tr>
+{% endfor %}
+</table>
+<p class="dim">The newest {{ kept }} logs are kept, under <code>generated/jobs/</code>.</p>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script>
+{% if current %}
+followJob(document.getElementById("current"), {{ current.id|tojson }}, () => location.reload());
+{% endif %}
+document.querySelectorAll("[data-cancel]").forEach((button) => button.addEventListener("click", async () => {
+  await fetch("/jobs/cancel", {method: "POST", body: new URLSearchParams({job: button.dataset.cancel})});
+  location.reload();
+}));
+</script>
+{% endblock %}

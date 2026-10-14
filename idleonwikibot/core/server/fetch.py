@@ -19,7 +19,7 @@ from pathlib import Path
 
 from idleonwikibot.core.extract.source import AsarArchive, find_game, load_bundle
 from idleonwikibot.core.server import firestore, snapshot
-from idleonwikibot.core.server.auth import sign_in
+from idleonwikibot.core.server.auth import Credentials, id_token
 from idleonwikibot.core.server.bridge import HANDLERS, TOURNAMENT, VARS, handler_names
 from idleonwikibot.core.server.firestore import Opener, urlopen
 
@@ -69,7 +69,7 @@ class Taken:
 def run(
     installed: Installed,
     root: Path,
-    credentials: tuple[str, str] | None,
+    credentials: Credentials | None,
     opener: Opener = urlopen,
     now: Callable[[], datetime] = lambda: datetime.now(UTC),
 ) -> Taken:
@@ -78,7 +78,7 @@ def run(
     Args:
         installed: The bundle's hash and the ``firebase.js`` beside it.
         root: The server archive.
-        credentials: The bot account's email and password, or None to read
+        credentials: The bot account's refresh token or email and password, or None to read
             as nobody -- which the security rules answer for ``_vars`` and
             refuse for ``_TOURNAMENT``.
         opener: The network.
@@ -89,7 +89,8 @@ def run(
             and nothing is written.
         FileExistsError: If a snapshot was already taken this minute.
     """
-    token = sign_in(*credentials, opener=opener) if credentials else None
+    opener = firestore.read_only(opener)
+    token = id_token(credentials, opener) if credentials else None
     readings: dict[str, snapshot.Reading] = {}
     for path in DOCUMENTS:
         status, body = firestore.get(path, token, opener)

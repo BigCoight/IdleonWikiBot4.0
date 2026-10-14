@@ -12,5 +12,6 @@ export interface TaskShopEntryModel {
     reward: string,
     bonusPerLevel: number,
     shop?: number,
-    monsters?: string[]
+    monsters?: string[],
+    recipes?: string[]
 }

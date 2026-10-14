@@ -240,6 +240,32 @@ python -m idleonwikibot new-repo <name> --section <section>
 | `--sections-root` | no | Directory holding one subdirectory of extracted JSON per version. Default `./generated/sections`. |
 | `--archive-root` | no | The version archive. Holds one directory per capture, plus the content-addressed image store. Default `./archive`. |
 
+### `facts-history`
+
+``facts-history`` -- run every fact on every archived build, and list changes.
+
+Writes one history per fact under ``generated/facts/history/``, which the app's
+``/facts`` page reads: what each build read or why it refused, and each build
+whose value differs from the last build that read. Only what is missing is
+read -- a fact whose declaration changed, a build not seen before -- so a
+second run after editing one fact takes the time of that fact.
+
+A first run parses every archived bundle once, about 5 minutes a build across
+the workers given.
+
+*writes under `generated/`, which two commands rebuild.*
+
+```bash
+python -m idleonwikibot facts-history
+```
+
+| Argument | Required | What it is |
+| --- | --- | --- |
+| `--only` | no | Only these facts, by name. Default `()`. |
+| `--workers` | no | Builds read at once (about 1 GB each). Default `4`. |
+| `--again` | no | Read every build again, whatever is held. |
+| `--archive-root` | no | The version archive. Holds one directory per capture, plus the content-addressed image store. Default `./archive`. |
+
 ### `images`
 
 *writes under `generated/`, which two commands rebuild.*
@@ -366,7 +392,7 @@ python -m idleonwikibot archive list
 | --- | --- | --- |
 | `--archive-root` | no | The version archive. Holds one directory per capture, plus the content-addressed image store. Default `./archive`. |
 
-## Maintain
+## Wiki
 
 ### `wiki`
 
@@ -719,6 +745,8 @@ python -m idleonwikibot wiki-sandbox
 | `--backfill` | no | Enter the bot's earlier pages in the local ledger and print how each was matched. Writes no wiki page. |
 | `--delete` | no | Delete the named pages. Without this nothing is deleted. |
 
+## Maintain
+
 ### `new-subject`
 
 *reaches `archive/`, which has no second copy.*
@@ -753,6 +781,22 @@ python -m idleonwikibot server fetch
 | `--anonymous` | no | Read without signing in. The server answers `_vars` and refuses `_TOURNAMENT`; the refusal is kept in the snapshot as the server gave it. |
 | `--game-dir` | no | The game's install directory. |
 | `--server-archive` | no | Where snapshots are kept. Default `./archive-server`. |
+
+The credentials file holds `refresh_token = "..."`, or `email` and `password`
+(at the top or under `[server]`); with both, the refresh token is used. The
+game cannot create accounts, so the token belongs to an existing, Google-linked
+account. Take it once, by hand:
+
+1. Sign into the game's web version with Google in a browser.
+2. Open the developer tools, then Application, then IndexedDB, then
+   `firebaseLocalStorageDb`, then `firebaseLocalStorage`.
+3. Copy `stsTokenManager.refreshToken` into the file.
+4. Keep the file private; it is refused inside a working tree. The token signs
+   in as the account: if it leaks, change the account's password or sign out of
+   all sessions to revoke it. A rejected token is reported by Firebase's reason
+   with a request for a fresh one; a rotated token is written back to the file.
+
+`server fetch` only reads: the client raises on any non-`GET` request to Firestore.
 
 ### `server show`
 
@@ -795,32 +839,6 @@ python -m idleonwikibot update-report --version <version>
 | `--exported-root` | no | Directory holding one subdirectory of exported JSON per version. Default `./generated/exported`. |
 | `--archive-root` | no | The version archive. Holds one directory per capture, plus the content-addressed image store. Default `./archive`. |
 | `--sections-root` | no | Directory holding one subdirectory of extracted JSON per version. Default `./generated/sections`. |
-
-### `facts-history`
-
-``facts-history`` -- run every fact on every archived build, and list changes.
-
-Writes one history per fact under ``generated/facts/history/``, which the app's
-``/facts`` page reads: what each build read or why it refused, and each build
-whose value differs from the last build that read. Only what is missing is
-read -- a fact whose declaration changed, a build not seen before -- so a
-second run after editing one fact takes the time of that fact.
-
-A first run parses every archived bundle once, about 5 minutes a build across
-the workers given.
-
-*reaches `archive/`, which has no second copy.*
-
-```bash
-python -m idleonwikibot facts-history
-```
-
-| Argument | Required | What it is |
-| --- | --- | --- |
-| `--only` | no | Only these facts, by name. Default `()`. |
-| `--workers` | no | Builds read at once (about 1 GB each). Default `4`. |
-| `--again` | no | Read every build again, whatever is held. |
-| `--archive-root` | no | The version archive. Holds one directory per capture, plus the content-addressed image store. Default `./archive`. |
 
 ### `archive capture`
 

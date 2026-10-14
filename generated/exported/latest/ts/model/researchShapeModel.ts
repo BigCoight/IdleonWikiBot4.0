@@ -5,6 +5,7 @@ export interface ResearchShapeModel {
     name: GameText,
     description: GameText,
     bonus: number,
+    screenText?: string,
     vertices: string,
     size: string
 }

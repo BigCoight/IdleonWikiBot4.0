@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Preparing{% endblock %}
+{% block head %}<meta http-equiv="refresh" content="2">{% endblock %}
+{% block content %}
+<h1>Preparing</h1>
+<div class="progress" style="display: block">
+  <div class="progress-head"><span class="what">{{ what }}</span></div>
+  <div class="progress-track waiting"><div class="progress-fill"></div></div>
+</div>
+<p class="dim">This is made once, in the background, and kept. The page reloads
+   itself every two seconds and opens as soon as it is ready.</p>
+{% endblock %}

@@ -1,0 +1,56 @@
+[
+  {
+    "upgrade": 8,
+    "labBonus": 14,
+    "setList": "",
+    "setAt": [],
+    "setValue": null,
+    "rangeFrom": null,
+    "rangeTo": null
+  },
+  {
+    "upgrade": 9,
+    "labBonus": 15,
+    "setList": "",
+    "setAt": [],
+    "setValue": null,
+    "rangeFrom": null,
+    "rangeTo": null
+  },
+  {
+    "upgrade": 10,
+    "labBonus": 16,
+    "setList": "",
+    "setAt": [],
+    "setValue": null,
+    "rangeFrom": null,
+    "rangeTo": null
+  },
+  {
+    "upgrade": 11,
+    "labBonus": 17,
+    "setList": "",
+    "setAt": [],
+    "setValue": null,
+    "rangeFrom": null,
+    "rangeTo": null
+  },
+  {
+    "upgrade": 34,
+    "labBonus": null,
+    "setList": "IslandInfobox",
+    "setAt": [14, 2],
+    "setValue": 4,
+    "rangeFrom": null,
+    "rangeTo": null
+  },
+  {
+    "upgrade": 37,
+    "labBonus": null,
+    "setList": "",
+    "setAt": [],
+    "setValue": null,
+    "rangeFrom": 18,
+    "rangeTo": 20
+  }
+]

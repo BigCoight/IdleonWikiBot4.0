@@ -22,7 +22,7 @@ import argparse
 from pathlib import Path
 
 from idleonwikibot.core.cli.common import add_archive_root, add_exported_root, fail
-from idleonwikibot.core.cli.progress import Bar
+from idleonwikibot.core.cli.progress import counter
 from idleonwikibot.core.cli.resolve import add_version, resolve
 from idleonwikibot.core.extract.manifest import read_manifest
 from idleonwikibot.core.extract.pak import PakError, load_pak
@@ -97,16 +97,15 @@ def run(args: argparse.Namespace) -> int:
         manifest = read_manifest(source.data)
 
     try:
-        bar = Bar("sheets", total=0)
+        bar = counter("sheets")
         result = export_version_sprites(
             Pictures(archive, ImageCache(), pak, manifest),
             version,
             args.exported_root / args.version,
             include_suspect=args.include_suspect,
-            progress=lambda done, total, what: _tick(bar, done, total, what),
+            progress=bar,
             archive=archive,
         )
-        bar.finish()
     except (MissingArtefact, NoPictures, ValueError) as error:
         return fail(error)
     print(result.render())
@@ -114,25 +113,15 @@ def run(args: argparse.Namespace) -> int:
         print(f"report -> {write_report(args.version, result)}")
 
     try:
-        bar = Bar("npcs", total=0)
+        bar = counter("npcs")
         npcs = export_version_npcs(
             Pictures(archive, ImageCache(), pak, manifest),
             version,
             args.exported_root / args.version,
-            progress=lambda done, total, what: _tick(bar, done, total, what),
+            progress=bar,
         )
-        bar.finish()
     except (MissingArtefact, NoPictures, NoNpcs, ValueError) as error:
         return fail(error)
     print(npcs.render())
     return 0
 
-
-def _tick(bar: Bar, done: int, total: int, name: str) -> None:
-    """Advance the bar, taking the total from the first call.
-
-    A real count: the sheet list, enumerated before anything is cut.
-    """
-    bar.total = total
-    bar.done = done - 1
-    bar.step(name)

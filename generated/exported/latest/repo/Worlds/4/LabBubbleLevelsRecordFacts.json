@@ -1,0 +1,12 @@
+{
+  "bubbles": {
+    "leastBubbles": 3,
+    "mostBubbles": 10,
+    "firstBubbles": 15,
+    "wideBubbles": 30,
+    "wideChance": 0.15,
+    "node": 3,
+    "leastLevel": 2,
+    "belowLevel": 10000
+  }
+}

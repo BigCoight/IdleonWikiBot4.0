@@ -1,4 +1,5 @@
 export interface StatBonusTermModel {
     term: string,
-    reason: string
+    reason: string,
+    stacks?: string[]
 }

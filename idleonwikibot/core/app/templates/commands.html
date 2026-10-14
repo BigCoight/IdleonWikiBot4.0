@@ -8,19 +8,21 @@ added to <code>cli/</code> appears here with no other change, carrying the same
 help text <code>--help</code> prints. Run
 <code>python -m idleonwikibot commands</code> for the same thing in a terminal.</p>
 
-{% if running %}
-<div class="destructive">
-  <p><strong>Running now:</strong> <code>{{ running.command_line }}</code>, since
-     {{ running.started }}.</p>
-  <p>One run at a time. A second one is refused rather than queued: a queued
-     <code>update</code> starting twenty minutes later, against a Steam install
-     that has since changed, is worse than one that never started.</p>
+<p class="dim">Each command runs as a job, one at a time; one asked for while
+another runs waits its turn. <code>update</code> never waits: it is refused until
+nothing runs or waits. A command with nothing to fill in and nothing to confirm
+runs straight from its button here; the rest open their form.</p>
+
+{% if current %}
+<div class="note">
+  <p><strong>Running now:</strong> <a href="/jobs/{{ current.id }}"><code>{{ current.command_line }}</code></a>,
+     since {{ current.started }}{% if waiting %}; {{ waiting|length }} waiting{% endif %}.</p>
 </div>
 {% endif %}
 
 {% for group, specs in groups %}
 {% if specs %}
-<h2>{{ group.value }}</h2>
+<h2 id="{{ group.name|lower }}">{{ group.value }}</h2>
 <table>
 {% for spec in specs %}
 <tr>
@@ -34,6 +36,13 @@ help text <code>--help</code> prints. Run
     {% if spec.unclassified %}<span class="tier tier-archive" title="Nothing has recorded what this writes, so it is treated as the most dangerous kind.">unclassified</span>{% endif %}
   </td>
   <td class="dim">{{ spec.args|length }} argument{{ "" if spec.args|length == 1 else "s" }}</td>
+  <td style="text-align: right; white-space: nowrap">
+    {% if spec.tier.value != "writes-archive" and not spec.args|selectattr("required")|list %}
+    <button type="button" data-run="{{ spec.name }}">Run</button>
+    {% else %}
+    <a class="button secondary" href="/commands/{{ spec.slug }}">Open</a>
+    {% endif %}
+  </td>
 </tr>
 {% endfor %}
 </table>
@@ -53,23 +62,36 @@ The terminal still runs all three.</p>
 {% if not runs %}
 <div class="empty">
   <p><strong>Nothing has been run from here yet.</strong></p>
-  <p>Every run is appended to <code>generated/runs.jsonl</code> as it happens.
-     A terminal has scrollback; a page that puts these actions one click away
-     has nothing unless it keeps a record.</p>
+  <p>Press a command's button above. Every finished job is recorded in
+     <code>generated/runs.jsonl</code> and listed on <a href="/jobs">Jobs</a>.</p>
 </div>
 {% else %}
 <table>
-<tr><th>Started</th><th>Command</th><th>Exit</th><th>Elapsed</th></tr>
-{% for run in runs %}
+<tr><th>Started</th><th>Command</th><th>Ended</th><th>Took</th></tr>
+{% for run in runs[:10] %}
 <tr>
   <td class="mono">{{ run.started }}</td>
   <td class="mono">{{ run.command }}</td>
-  <td class="{{ 'warn' if run.exit_code else 'dim' }}">{{ run.exit_code }}</td>
+  <td class="{{ 'warn' if run.exit_code else 'dim' }}">{{ run.status or ("exit " ~ run.exit_code) }}</td>
   <td class="dim">{{ run.elapsed }}s</td>
 </tr>
 {% endfor %}
 </table>
-<p class="dim">From <code>generated/runs.jsonl</code>. A terminal has scrollback; this
-   is the app's.</p>
+<p class="dim">Every job, with its log, is on <a href="/jobs">Jobs</a>.</p>
 {% endif %}
+{% endblock %}
+{% block scripts %}
+<script>
+document.querySelectorAll("[data-run]").forEach((button) => button.addEventListener("click", async () => {
+  button.disabled = true;
+  const response = await fetch("/run", {method: "POST", body: new URLSearchParams({command: button.dataset.run})});
+  if (!response.ok) {
+    alert(await response.text());
+    button.disabled = false;
+    return;
+  }
+  const answer = await response.json();
+  location.href = `/jobs/${answer.job.id}`;
+}));
+</script>
 {% endblock %}

@@ -24,6 +24,15 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "_grants"
                 }
             ]
@@ -43,6 +52,15 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": undefined,
                     "giver": "Rocklyte",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "NpcRepo"
                 }
             ]
@@ -62,6 +80,15 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": undefined,
                     "giver": "Royal Worm",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "NpcRepo"
                 }
             ]
@@ -81,6 +108,15 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "MonsterDropRepo"
                 },
                 {
@@ -94,6 +130,15 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "MonsterDropRepo"
                 },
                 {
@@ -107,6 +152,15 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "MonsterDropRepo"
                 },
                 {
@@ -120,6 +174,15 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "MonsterDropRepo"
                 }
             ]
@@ -139,6 +202,15 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": undefined,
                     "giver": "Picnic Stowaway",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "NpcRepo"
                 }
             ]
@@ -158,6 +230,15 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": undefined,
                     "giver": "Scripticus",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "NpcRepo"
                 }
             ]
@@ -172,12 +253,65 @@ export const initTalentBookRepo = () => {
                     "name": "The alchemy shop",
                     "namedBy": SourceNamedByEnum.Handler,
                     "low": 4,
-                    "high": 204,
+                    "high": 104,
                     "chance": undefined,
+                    "table": "",
+                    "cost": 50,
+                    "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "Liquid1",
+                    "origin": "_grants"
+                },
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "_customEvent_AlchShopPurchase dream",
+                    "name": "The alchemy shop",
+                    "namedBy": SourceNamedByEnum.Handler,
+                    "low": 101,
+                    "high": 150,
+                    "chance": 0.1875,
                     "table": "",
                     "cost": undefined,
                     "giver": "",
-                    "origin": "_grants"
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": 9,
+                    "currency": "",
+                    "origin": "liquid_shop_book_levels"
+                },
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "_customEvent_AlchShopPurchase dream top",
+                    "name": "The alchemy shop",
+                    "namedBy": SourceNamedByEnum.Handler,
+                    "low": 151,
+                    "high": 204,
+                    "chance": 0.0625,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": 9,
+                    "currency": "",
+                    "origin": "liquid_shop_book_levels"
                 }
             ]
         }),
@@ -196,6 +330,15 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": undefined,
                     "giver": "Wellington",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "NpcRepo"
                 }
             ]
@@ -215,6 +358,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable1",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -228,6 +380,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable1",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -241,6 +402,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable1",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -254,6 +424,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable1",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -267,6 +446,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable1",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -280,6 +468,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable1",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -293,6 +490,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable1",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -306,6 +512,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable1",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -319,6 +534,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable1",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -332,6 +556,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable1",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -345,6 +578,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable2",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -358,6 +600,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable2",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -371,6 +622,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable2",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -384,6 +644,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable2",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -397,6 +666,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable2",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -410,6 +688,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable2",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -423,6 +710,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable2",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -436,6 +732,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable2",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -449,6 +754,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable2",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -462,6 +776,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -475,6 +798,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -488,6 +820,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -501,6 +842,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -514,6 +864,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -527,6 +886,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -540,6 +908,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -553,6 +930,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -566,6 +952,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -579,6 +974,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -592,6 +996,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -605,6 +1018,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -618,6 +1040,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3b",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -631,6 +1062,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3b",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -644,6 +1084,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3c",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -657,6 +1106,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3c",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -670,6 +1128,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3c",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -683,6 +1150,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -696,6 +1172,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -709,6 +1194,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -722,6 +1216,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -735,6 +1238,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -748,6 +1260,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -761,6 +1282,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -774,6 +1304,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -787,6 +1326,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -800,6 +1348,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -813,6 +1370,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -826,6 +1392,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -839,6 +1414,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -852,6 +1436,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -865,6 +1458,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -878,6 +1480,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -891,6 +1502,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -904,6 +1524,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -917,6 +1546,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -930,6 +1568,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -943,6 +1590,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -956,6 +1612,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -969,6 +1634,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -982,6 +1656,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable5",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -995,6 +1678,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable5",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1008,6 +1700,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable5",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1021,6 +1722,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable5",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1034,6 +1744,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable5",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1047,6 +1766,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable5",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1060,6 +1788,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable5",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 }
             ]
@@ -1079,6 +1816,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable1",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1092,6 +1838,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable1",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1105,6 +1860,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable1",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1118,6 +1882,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable1",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1131,6 +1904,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable1",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1144,6 +1926,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable1",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1157,6 +1948,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable1",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1170,6 +1970,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable1",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1183,6 +1992,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable1",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1196,6 +2014,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable1",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1209,6 +2036,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable2",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1222,6 +2058,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable2",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1235,6 +2080,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable2",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1248,6 +2102,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable2",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1261,6 +2124,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable2",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1274,6 +2146,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable2",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1287,6 +2168,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable2",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1300,6 +2190,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable2",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1313,6 +2212,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable2",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1326,6 +2234,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1339,6 +2256,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1352,6 +2278,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1365,6 +2300,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1378,6 +2322,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1391,6 +2344,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1404,6 +2366,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1417,6 +2388,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1430,6 +2410,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1443,6 +2432,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1456,6 +2454,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1469,6 +2476,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1482,6 +2498,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3b",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1495,6 +2520,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3b",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1508,6 +2542,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3c",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1521,6 +2564,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3c",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1534,6 +2586,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable3c",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1547,6 +2608,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1560,6 +2630,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1573,6 +2652,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1586,6 +2674,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1599,6 +2696,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1612,6 +2718,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1625,6 +2740,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1638,6 +2762,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1651,6 +2784,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1664,6 +2806,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1677,6 +2828,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1690,6 +2850,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1703,6 +2872,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1716,6 +2894,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1729,6 +2916,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1742,6 +2938,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1755,6 +2960,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1768,6 +2982,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1781,6 +3004,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1794,6 +3026,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1807,6 +3048,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1820,6 +3070,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1833,6 +3092,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable4",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1846,6 +3114,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable5",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1859,6 +3136,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable5",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1872,6 +3158,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable5",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1885,6 +3180,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable5",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1898,6 +3202,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable5",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1911,6 +3224,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable5",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 },
                 {
@@ -1924,6 +3246,15 @@ export const initTalentBookRepo = () => {
                     "table": "DropTable5",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DropTableRepo"
                 }
             ]
@@ -1943,6 +3274,15 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "More_like_Poopy_Pete",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "_grants"
                 }
             ]
@@ -1962,11 +3302,48 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": undefined,
                     "giver": "Glumlee",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "NpcRepo"
                 }
             ]
         }),
         new TalentBooksBase(12, <TalentBooksModel>{
+            "talent": 627,
+            "name": "Goblet Of Hemoglobin",
+            "books": [
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "merit 0:3",
+                    "name": "World 1 Merit Shop",
+                    "namedBy": SourceNamedByEnum.World,
+                    "low": 5,
+                    "high": 50,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
+                    "origin": "talent_max_routes"
+                }
+            ]
+        }),
+        new TalentBooksBase(13, <TalentBooksModel>{
             "talent": 628,
             "name": "Cardiovascular!",
             "books": [
@@ -1977,15 +3354,27 @@ export const initTalentBookRepo = () => {
                     "namedBy": SourceNamedByEnum.Handler,
                     "low": 20,
                     "high": 100,
-                    "chance": undefined,
+                    "chance": 0.05,
                     "table": "",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [
+                        "Biggie Hours",
+                        "King Doot"
+                    ],
+                    "meritShop": 1,
+                    "meritRow": 6,
+                    "perPurchase": 30,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "_grants"
                 }
             ]
         }),
-        new TalentBooksBase(13, <TalentBooksModel>{
+        new TalentBooksBase(14, <TalentBooksModel>{
             "talent": 629,
             "name": "Pulsation",
             "books": [
@@ -1996,15 +3385,55 @@ export const initTalentBookRepo = () => {
                     "namedBy": SourceNamedByEnum.Handler,
                     "low": 20,
                     "high": 100,
-                    "chance": undefined,
+                    "chance": 0.05,
                     "table": "",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [
+                        "Biggie Hours",
+                        "King Doot"
+                    ],
+                    "meritShop": 1,
+                    "meritRow": 6,
+                    "perPurchase": 30,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "_grants"
                 }
             ]
         }),
-        new TalentBooksBase(14, <TalentBooksModel>{
+        new TalentBooksBase(15, <TalentBooksModel>{
+            "talent": 630,
+            "name": "Convert Better, Darnit!",
+            "books": [
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "merit 1:3",
+                    "name": "World 2 Merit Shop",
+                    "namedBy": SourceNamedByEnum.World,
+                    "low": 5,
+                    "high": 50,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
+                    "origin": "talent_max_routes"
+                }
+            ]
+        }),
+        new TalentBooksBase(16, <TalentBooksModel>{
             "talent": 631,
             "name": "Frothy Malk",
             "books": [
@@ -2015,15 +3444,27 @@ export const initTalentBookRepo = () => {
                     "namedBy": SourceNamedByEnum.Handler,
                     "low": 20,
                     "high": 100,
-                    "chance": undefined,
+                    "chance": 0.05,
                     "table": "",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [
+                        "Baba Yaga",
+                        "Dr Defecaus"
+                    ],
+                    "meritShop": 0,
+                    "meritRow": 6,
+                    "perPurchase": 30,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "_grants"
                 }
             ]
         }),
-        new TalentBooksBase(15, <TalentBooksModel>{
+        new TalentBooksBase(17, <TalentBooksModel>{
             "talent": 632,
             "name": "Just Exp",
             "books": [
@@ -2034,15 +3475,27 @@ export const initTalentBookRepo = () => {
                     "namedBy": SourceNamedByEnum.Handler,
                     "low": 20,
                     "high": 100,
-                    "chance": undefined,
+                    "chance": 0.05,
                     "table": "",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [
+                        "Baba Yaga",
+                        "Dr Defecaus"
+                    ],
+                    "meritShop": 0,
+                    "meritRow": 6,
+                    "perPurchase": 30,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "_grants"
                 }
             ]
         }),
-        new TalentBooksBase(16, <TalentBooksModel>{
+        new TalentBooksBase(18, <TalentBooksModel>{
             "talent": 633,
             "name": "Milkyway Candies",
             "books": [
@@ -2057,6 +3510,15 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": 80,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DungeonFlurboShopRepo"
                 },
                 {
@@ -2070,11 +3532,48 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": 80,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DungeonFlurboShopRepo"
                 }
             ]
         }),
-        new TalentBooksBase(17, <TalentBooksModel>{
+        new TalentBooksBase(19, <TalentBooksModel>{
+            "talent": 634,
+            "name": "Telekinetic Storage",
+            "books": [
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "merit 2:3",
+                    "name": "World 3 Merit Shop",
+                    "namedBy": SourceNamedByEnum.World,
+                    "low": 5,
+                    "high": 50,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
+                    "origin": "talent_max_routes"
+                }
+            ]
+        }),
+        new TalentBooksBase(20, <TalentBooksModel>{
             "talent": 635,
             "name": "Printer Sampling",
             "books": [
@@ -2089,6 +3588,15 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": undefined,
                     "giver": "Hoggindaz",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "NpcRepo"
                 },
                 {
@@ -2102,6 +3610,15 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "_grants"
                 },
                 {
@@ -2115,11 +3632,20 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "_grants"
                 }
             ]
         }),
-        new TalentBooksBase(18, <TalentBooksModel>{
+        new TalentBooksBase(21, <TalentBooksModel>{
             "talent": 636,
             "name": "Supersource",
             "books": [
@@ -2134,6 +3660,15 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": 15,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DungeonFlurboShopRepo"
                 },
                 {
@@ -2147,11 +3682,20 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": 15,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DungeonFlurboShopRepo"
                 }
             ]
         }),
-        new TalentBooksBase(19, <TalentBooksModel>{
+        new TalentBooksBase(22, <TalentBooksModel>{
             "talent": 637,
             "name": "Action Frenzy",
             "books": [
@@ -2166,6 +3710,15 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": 200,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DungeonFlurboShopRepo"
                 },
                 {
@@ -2179,11 +3732,20 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": 200,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DungeonFlurboShopRepo"
                 }
             ]
         }),
-        new TalentBooksBase(20, <TalentBooksModel>{
+        new TalentBooksBase(23, <TalentBooksModel>{
             "talent": 638,
             "name": "Dungeonic Damage",
             "books": [
@@ -2198,6 +3760,15 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": 50,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DungeonFlurboShopRepo"
                 },
                 {
@@ -2211,11 +3782,20 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": 50,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DungeonFlurboShopRepo"
                 }
             ]
         }),
-        new TalentBooksBase(21, <TalentBooksModel>{
+        new TalentBooksBase(24, <TalentBooksModel>{
             "talent": 639,
             "name": "Shrine Architect",
             "books": [
@@ -2230,6 +3810,15 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": undefined,
                     "giver": "Hoggindaz",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "NpcRepo"
                 },
                 {
@@ -2243,11 +3832,20 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "_grants"
                 }
             ]
         }),
-        new TalentBooksBase(22, <TalentBooksModel>{
+        new TalentBooksBase(25, <TalentBooksModel>{
             "talent": 640,
             "name": "Mega Crit",
             "books": [
@@ -2262,6 +3860,15 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": 400,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DungeonFlurboShopRepo"
                 },
                 {
@@ -2275,11 +3882,216 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": 400,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "DungeonFlurboShopRepo"
                 }
             ]
         }),
-        new TalentBooksBase(23, <TalentBooksModel>{
+        new TalentBooksBase(26, <TalentBooksModel>{
+            "talent": 641,
+            "name": "Tiptoe Quickness",
+            "books": [
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "vip 0",
+                    "name": "Talent Book Library, VIP shelf at 1% VIP membership",
+                    "namedBy": SourceNamedByEnum.Row,
+                    "low": undefined,
+                    "high": 230,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "more": "+{ Library Max",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
+                    "origin": "library_book_max"
+                }
+            ]
+        }),
+        new TalentBooksBase(27, <TalentBooksModel>{
+            "talent": 642,
+            "name": "Ubercharged Health",
+            "books": [
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "vip 1",
+                    "name": "Talent Book Library, VIP shelf at 10% VIP membership",
+                    "namedBy": SourceNamedByEnum.Row,
+                    "low": undefined,
+                    "high": 230,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "more": "+{ Library Max",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
+                    "origin": "library_book_max"
+                }
+            ]
+        }),
+        new TalentBooksBase(28, <TalentBooksModel>{
+            "talent": 643,
+            "name": "Coins For Charon",
+            "books": [
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "vip 2",
+                    "name": "Talent Book Library, VIP shelf at 30% VIP membership",
+                    "namedBy": SourceNamedByEnum.Row,
+                    "low": undefined,
+                    "high": 230,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "more": "+{ Library Max",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
+                    "origin": "library_book_max"
+                }
+            ]
+        }),
+        new TalentBooksBase(29, <TalentBooksModel>{
+            "talent": 644,
+            "name": "American Tipper",
+            "books": [
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "vip 3",
+                    "name": "Talent Book Library, VIP shelf at 75% VIP membership",
+                    "namedBy": SourceNamedByEnum.Row,
+                    "low": undefined,
+                    "high": 230,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "more": "+{ Library Max",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
+                    "origin": "library_book_max"
+                }
+            ]
+        }),
+        new TalentBooksBase(30, <TalentBooksModel>{
+            "talent": 645,
+            "name": "Overaccurate Crit",
+            "books": [
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "vip 4",
+                    "name": "Talent Book Library, VIP shelf at 125% VIP membership",
+                    "namedBy": SourceNamedByEnum.Row,
+                    "low": undefined,
+                    "high": 230,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "more": "+{ Library Max",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
+                    "origin": "library_book_max"
+                }
+            ]
+        }),
+        new TalentBooksBase(31, <TalentBooksModel>{
+            "talent": 646,
+            "name": "Ancient Multitool",
+            "books": [
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "vip 5",
+                    "name": "Talent Book Library, VIP shelf at 500% VIP membership",
+                    "namedBy": SourceNamedByEnum.Row,
+                    "low": undefined,
+                    "high": 230,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "more": "+{ Library Max",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
+                    "origin": "library_book_max"
+                }
+            ]
+        }),
+        new TalentBooksBase(32, <TalentBooksModel>{
+            "talent": 647,
+            "name": "Statue Metallurgy",
+            "books": [
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "vip 6",
+                    "name": "Talent Book Library, VIP shelf at 1000% VIP membership",
+                    "namedBy": SourceNamedByEnum.Row,
+                    "low": undefined,
+                    "high": 230,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "more": "+{ Library Max",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
+                    "origin": "library_book_max"
+                }
+            ]
+        }),
+        new TalentBooksBase(33, <TalentBooksModel>{
             "talent": 649,
             "name": "Filthy Damage",
             "books": [
@@ -2294,11 +4106,20 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "TRASH",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "_grants"
                 }
             ]
         }),
-        new TalentBooksBase(24, <TalentBooksModel>{
+        new TalentBooksBase(34, <TalentBooksModel>{
             "talent": 650,
             "name": "Rando Event Looty",
             "books": [
@@ -2313,11 +4134,76 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "RANDO",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "_grants"
                 }
             ]
         }),
-        new TalentBooksBase(25, <TalentBooksModel>{
+        new TalentBooksBase(35, <TalentBooksModel>{
+            "talent": 651,
+            "name": "Spice Spillage",
+            "books": [
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "merit 3:3",
+                    "name": "World 4 Merit Shop",
+                    "namedBy": SourceNamedByEnum.World,
+                    "low": 20,
+                    "high": 100,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
+                    "origin": "talent_max_routes"
+                }
+            ]
+        }),
+        new TalentBooksBase(36, <TalentBooksModel>{
+            "talent": 652,
+            "name": "Stat Overload",
+            "books": [
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "merit 4:3",
+                    "name": "World 5 Merit Shop",
+                    "namedBy": SourceNamedByEnum.World,
+                    "low": 30,
+                    "high": 300,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
+                    "origin": "talent_max_routes"
+                }
+            ]
+        }),
+        new TalentBooksBase(37, <TalentBooksModel>{
             "talent": 653,
             "name": "Dummy Thicc Stats",
             "books": [
@@ -2328,15 +4214,24 @@ export const initTalentBookRepo = () => {
                     "namedBy": SourceNamedByEnum.Handler,
                     "low": 200,
                     "high": 200,
-                    "chance": undefined,
+                    "chance": 0.011,
                     "table": "",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "SHIMMER",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "_grants"
                 }
             ]
         }),
-        new TalentBooksBase(26, <TalentBooksModel>{
+        new TalentBooksBase(38, <TalentBooksModel>{
             "talent": 654,
             "name": "Monolithialism",
             "books": [
@@ -2351,11 +4246,20 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": undefined,
                     "giver": "Monolith",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "NpcRepo"
                 }
             ]
         }),
-        new TalentBooksBase(27, <TalentBooksModel>{
+        new TalentBooksBase(39, <TalentBooksModel>{
             "talent": 655,
             "name": "Boss Battle Spillover",
             "books": [
@@ -2370,11 +4274,48 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "_grants"
                 }
             ]
         }),
-        new TalentBooksBase(28, <TalentBooksModel>{
+        new TalentBooksBase(40, <TalentBooksModel>{
+            "talent": 656,
+            "name": "Dreamer Damage",
+            "books": [
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "dream 5",
+                    "name": "Dream Cloud #5",
+                    "namedBy": SourceNamedByEnum.Row,
+                    "low": 200,
+                    "high": 200,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
+                    "origin": "talent_max_routes"
+                }
+            ]
+        }),
+        new TalentBooksBase(41, <TalentBooksModel>{
             "talent": 657,
             "name": "Cash Money",
             "books": [
@@ -2389,6 +4330,15 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "MonsterDropRepo"
                 },
                 {
@@ -2402,6 +4352,15 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "MonsterDropRepo"
                 },
                 {
@@ -2415,6 +4374,15 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "MonsterDropRepo"
                 },
                 {
@@ -2428,6 +4396,15 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "MonsterDropRepo"
                 },
                 {
@@ -2441,7 +4418,44 @@ export const initTalentBookRepo = () => {
                     "table": "",
                     "cost": undefined,
                     "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
                     "origin": "MonsterDropRepo"
+                }
+            ]
+        }),
+        new TalentBooksBase(42, <TalentBooksModel>{
+            "talent": 658,
+            "name": "Quest KAPOW!",
+            "books": [
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "vault 49",
+                    "name": "Upgrade Vault: Quest KAPOW!",
+                    "namedBy": SourceNamedByEnum.Row,
+                    "low": 1,
+                    "high": 200,
+                    "chance": undefined,
+                    "table": "",
+                    "cost": undefined,
+                    "giver": "",
+                    "more": "",
+                    "monsters": [],
+                    "meritShop": undefined,
+                    "meritRow": undefined,
+                    "perPurchase": undefined,
+                    "island": "",
+                    "phrase": "",
+                    "dream": undefined,
+                    "currency": "",
+                    "origin": "talent_max_routes"
                 }
             ]
         })    

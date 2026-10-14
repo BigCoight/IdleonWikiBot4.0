@@ -1,0 +1,42 @@
+[
+  {
+    "companion": 38,
+    "basePrice": 3100,
+    "price": 3100,
+    "companionId": "w7a5",
+    "shopDay": 238,
+    "taken": "2026-10-14T06:11:46Z"
+  },
+  {
+    "companion": 7,
+    "basePrice": 275,
+    "price": 275,
+    "companionId": "slimeG",
+    "shopDay": 238,
+    "taken": "2026-10-14T06:11:46Z"
+  },
+  {
+    "companion": 18,
+    "basePrice": 600,
+    "price": 600,
+    "companionId": "frogBIG",
+    "shopDay": 238,
+    "taken": "2026-10-14T06:11:46Z"
+  },
+  {
+    "companion": 23,
+    "basePrice": 100,
+    "price": 100,
+    "companionId": "mushG",
+    "shopDay": 238,
+    "taken": "2026-10-14T06:11:46Z"
+  },
+  {
+    "companion": 40,
+    "basePrice": 1250,
+    "price": 1125,
+    "companionId": "w7a4",
+    "shopDay": 238,
+    "taken": "2026-10-14T06:11:46Z"
+  }
+]

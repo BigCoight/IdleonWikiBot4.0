@@ -330,6 +330,9 @@ def model_source(
     """
     imports: set[str] = set()
     body = _interface_body(model, imports)
+    # A model holding itself (a test's `all`, `not`) names its own interface,
+    # which its own file declares.
+    imports.discard(f"model/{model.__name__}Model")
     if union_members:
         imports |= {
             f"model/{member.__name__}Model"

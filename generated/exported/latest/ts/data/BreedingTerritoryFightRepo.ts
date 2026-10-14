@@ -33,7 +33,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 0,
                     "size": 300
                 }
-            ]
+            ],
+            "placeholder": false
         }),
         new BreedingTerritoryFightBase(1, <BreedingTerritoryFightModel>{
             "image": "5bg.png",
@@ -66,7 +67,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 0,
                     "size": 300
                 }
-            ]
+            ],
+            "placeholder": false
         }),
         new BreedingTerritoryFightBase(2, <BreedingTerritoryFightModel>{
             "image": "10bg.png",
@@ -93,7 +95,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 0,
                     "size": 400
                 }
-            ]
+            ],
+            "placeholder": false
         }),
         new BreedingTerritoryFightBase(3, <BreedingTerritoryFightModel>{
             "image": "4bg.png",
@@ -126,7 +129,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 324,
                     "size": 400
                 }
-            ]
+            ],
+            "placeholder": false
         }),
         new BreedingTerritoryFightBase(4, <BreedingTerritoryFightModel>{
             "image": "1bg.png",
@@ -147,7 +151,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 0,
                     "size": 100
                 }
-            ]
+            ],
+            "placeholder": false
         }),
         new BreedingTerritoryFightBase(5, <BreedingTerritoryFightModel>{
             "image": "9bg.png",
@@ -186,7 +191,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 280,
                     "size": 300
                 }
-            ]
+            ],
+            "placeholder": false
         }),
         new BreedingTerritoryFightBase(6, <BreedingTerritoryFightModel>{
             "image": "PetFightBG4.png",
@@ -201,7 +207,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 15,
                     "size": 600
                 }
-            ]
+            ],
+            "placeholder": false
         }),
         new BreedingTerritoryFightBase(7, <BreedingTerritoryFightModel>{
             "image": "14bg.png",
@@ -234,7 +241,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 300,
                     "size": 300
                 }
-            ]
+            ],
+            "placeholder": false
         }),
         new BreedingTerritoryFightBase(8, <BreedingTerritoryFightModel>{
             "image": "PetFightBG1.png",
@@ -261,7 +269,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 0,
                     "size": 100
                 }
-            ]
+            ],
+            "placeholder": false
         }),
         new BreedingTerritoryFightBase(9, <BreedingTerritoryFightModel>{
             "image": "20bg.png",
@@ -282,7 +291,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 0,
                     "size": 200
                 }
-            ]
+            ],
+            "placeholder": false
         }),
         new BreedingTerritoryFightBase(10, <BreedingTerritoryFightModel>{
             "image": "PetFightBG2.png",
@@ -321,7 +331,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 0,
                     "size": 100
                 }
-            ]
+            ],
+            "placeholder": false
         }),
         new BreedingTerritoryFightBase(11, <BreedingTerritoryFightModel>{
             "image": "PetFightBG3.png",
@@ -342,7 +353,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 50,
                     "size": 400
                 }
-            ]
+            ],
+            "placeholder": false
         }),
         new BreedingTerritoryFightBase(12, <BreedingTerritoryFightModel>{
             "image": "18bg.png",
@@ -369,7 +381,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 0,
                     "size": 200
                 }
-            ]
+            ],
+            "placeholder": false
         }),
         new BreedingTerritoryFightBase(13, <BreedingTerritoryFightModel>{
             "image": "17bg.png",
@@ -408,7 +421,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 0,
                     "size": 100
                 }
-            ]
+            ],
+            "placeholder": false
         }),
         new BreedingTerritoryFightBase(14, <BreedingTerritoryFightModel>{
             "image": "PetFightBGz.png",
@@ -435,7 +449,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 0,
                     "size": 300
                 }
-            ]
+            ],
+            "placeholder": true
         }),
         new BreedingTerritoryFightBase(15, <BreedingTerritoryFightModel>{
             "image": "8bg.png",
@@ -468,7 +483,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 250,
                     "size": 200
                 }
-            ]
+            ],
+            "placeholder": false
         }),
         new BreedingTerritoryFightBase(16, <BreedingTerritoryFightModel>{
             "image": "21bg.png",
@@ -483,7 +499,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 0,
                     "size": 500
                 }
-            ]
+            ],
+            "placeholder": false
         }),
         new BreedingTerritoryFightBase(17, <BreedingTerritoryFightModel>{
             "image": "22bg.png",
@@ -504,7 +521,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 240,
                     "size": 500
                 }
-            ]
+            ],
+            "placeholder": false
         }),
         new BreedingTerritoryFightBase(18, <BreedingTerritoryFightModel>{
             "image": "24bg.png",
@@ -537,7 +555,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 0,
                     "size": 300
                 }
-            ]
+            ],
+            "placeholder": false
         }),
         new BreedingTerritoryFightBase(19, <BreedingTerritoryFightModel>{
             "image": "25bg.png",
@@ -570,7 +589,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 300,
                     "size": 200
                 }
-            ]
+            ],
+            "placeholder": false
         }),
         new BreedingTerritoryFightBase(20, <BreedingTerritoryFightModel>{
             "image": "3bg.png",
@@ -609,7 +629,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 300,
                     "size": 300
                 }
-            ]
+            ],
+            "placeholder": false
         }),
         new BreedingTerritoryFightBase(21, <BreedingTerritoryFightModel>{
             "image": "27bg.png",
@@ -636,7 +657,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 0,
                     "size": 300
                 }
-            ]
+            ],
+            "placeholder": false
         }),
         new BreedingTerritoryFightBase(22, <BreedingTerritoryFightModel>{
             "image": "28bg.png",
@@ -675,7 +697,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 0,
                     "size": 200
                 }
-            ]
+            ],
+            "placeholder": false
         }),
         new BreedingTerritoryFightBase(23, <BreedingTerritoryFightModel>{
             "image": "29bg.png",
@@ -714,7 +737,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 290,
                     "size": 200
                 }
-            ]
+            ],
+            "placeholder": false
         }),
         new BreedingTerritoryFightBase(24, <BreedingTerritoryFightModel>{
             "image": "29bg.png",
@@ -735,7 +759,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 85,
                     "size": 200
                 }
-            ]
+            ],
+            "placeholder": false
         }),
         new BreedingTerritoryFightBase(25, <BreedingTerritoryFightModel>{
             "image": "32bg.png",
@@ -774,7 +799,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 310,
                     "size": 200
                 }
-            ]
+            ],
+            "placeholder": false
         }),
         new BreedingTerritoryFightBase(26, <BreedingTerritoryFightModel>{
             "image": "33bg.png",
@@ -807,7 +833,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 210,
                     "size": 200
                 }
-            ]
+            ],
+            "placeholder": false
         }),
         new BreedingTerritoryFightBase(27, <BreedingTerritoryFightModel>{
             "image": "3bg.png",
@@ -846,7 +873,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 180,
                     "size": 400
                 }
-            ]
+            ],
+            "placeholder": false
         }),
         new BreedingTerritoryFightBase(28, <BreedingTerritoryFightModel>{
             "image": "3bg.png",
@@ -885,7 +913,8 @@ export const initBreedingTerritoryFightRepo = () => {
                     "colour": 180,
                     "size": 400
                 }
-            ]
+            ],
+            "placeholder": false
         })    
 ]
 }

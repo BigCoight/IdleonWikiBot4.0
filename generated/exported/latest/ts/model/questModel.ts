@@ -12,6 +12,8 @@ export interface QuestModel {
     inventorySpacesNeeded?: number,
     noSpaceIndex?: number,
     itemRequirements?: ComponentModel[],
+    levelRequirement?: number,
+    levelType?: number,
     customRequirements?: NpcCustomRequirementModel[],
     rewards?: ComponentModel[],
     accountWide?: boolean,

@@ -1965,7 +1965,7 @@
    "bonus": 10,
    "category": "Blunder Hills",
    "order": 3,
-   "dropChance": 0.007
+   "dropChance": 0.003
   },
   {
    "item": "CardsA3",
@@ -2338,7 +2338,7 @@
    "bonus": 5,
    "category": "Easy Resources",
    "order": 7,
-   "dropChance": 0.01
+   "dropChance": 0.00021
   },
   {
    "item": "CardsC7",
@@ -2360,7 +2360,8 @@
    "bonus": 3,
    "category": "Easy Resources",
    "order": 9,
-   "dropChance": 0.002
+   "dropChance": 0.002,
+   "dropSource": "Fishing Small Fish"
   },
   {
    "item": "CardsC9",
@@ -2371,7 +2372,8 @@
    "bonus": 5,
    "category": "Easy Resources",
    "order": 10,
-   "dropChance": 0.0018
+   "dropChance": 0.0018,
+   "dropSource": "Fishing Small Fish"
   },
   {
    "item": "CardsC10",
@@ -2382,7 +2384,8 @@
    "bonus": 5,
    "category": "Easy Resources",
    "order": 11,
-   "dropChance": 0.0016
+   "dropChance": 0.0016,
+   "dropSource": "Fishing Small Fish"
   },
   {
    "item": "CardsC11",
@@ -2535,7 +2538,8 @@
    "bonus": 2,
    "category": "Medium Resources",
    "order": 13,
-   "dropChance": 0.0014
+   "dropChance": 0.0014,
+   "dropSource": "Fishing Small Fish"
   },
   {
    "item": "CardsD16",
@@ -2617,7 +2621,7 @@
    "bonus": 7,
    "category": "Frostbite Tundra",
    "order": 2,
-   "dropChance": 0.01
+   "dropChance": 0.008
   },
   {
    "item": "CardsE2",
@@ -2650,7 +2654,7 @@
    "bonus": 3.5,
    "category": "Frostbite Tundra",
    "order": 5,
-   "dropChance": 0.01
+   "dropChance": 0.001
   },
   {
    "item": "CardsE5",
@@ -2661,7 +2665,7 @@
    "bonus": 3,
    "category": "Frostbite Tundra",
    "order": 6,
-   "dropChance": 0.01
+   "dropChance": 0.0005
   },
   {
    "item": "CardsE6",
@@ -2683,7 +2687,7 @@
    "bonus": 4,
    "category": "Frostbite Tundra",
    "order": 8,
-   "dropChance": 0.01
+   "dropChance": 0.0001
   },
   {
    "item": "CardsE8",
@@ -2727,7 +2731,7 @@
    "bonus": 5,
    "category": "Frostbite Tundra",
    "order": 12,
-   "dropChance": 0.01
+   "dropChance": 0.0001
   },
   {
    "item": "CardsE12",
@@ -2970,7 +2974,8 @@
    "bonus": 8,
    "category": "Medium Resources",
    "order": 14,
-   "dropChance": 0.001
+   "dropChance": 0.001,
+   "dropSource": "Fishing Medium Fish"
   },
   {
    "item": "CardsF21",
@@ -2981,7 +2986,8 @@
    "bonus": 4,
    "category": "Medium Resources",
    "order": 15,
-   "dropChance": 0.0004
+   "dropChance": 0.0004,
+   "dropSource": "Fishing Medium Fish"
   },
   {
    "item": "CardsF22",
@@ -2992,7 +2998,8 @@
    "bonus": 10,
    "category": "Medium Resources",
    "order": 16,
-   "dropChance": 0.0001
+   "dropChance": 0.0001,
+   "dropSource": "Fishing Medium Fish"
   },
   {
    "item": "CardsF23",
@@ -3003,7 +3010,8 @@
    "bonus": 3,
    "category": "Medium Resources",
    "order": 17,
-   "dropChance": 2.5e-05
+   "dropChance": 2.5e-05,
+   "dropSource": "Fishing Medium Fish"
   },
   {
    "item": "CardsF24",
@@ -3079,7 +3087,8 @@
    "bonus": 15,
    "category": "Hard Resources",
    "order": 10,
-   "dropChance": 0.001
+   "dropChance": 0.001,
+   "dropSource": "Fishing Large Fish"
   },
   {
    "item": "CardsF31",
@@ -3090,7 +3099,8 @@
    "bonus": 12,
    "category": "Hard Resources",
    "order": 11,
-   "dropChance": 0.0004
+   "dropChance": 0.0004,
+   "dropSource": "Fishing Large Fish"
   },
   {
    "item": "CardsF32",
@@ -3101,7 +3111,8 @@
    "bonus": 3.5,
    "category": "Hard Resources",
    "order": 12,
-   "dropChance": 0.0001
+   "dropChance": 0.0001,
+   "dropSource": "Fishing Large Fish"
   },
   {
    "item": "CardsF33",
@@ -3112,7 +3123,8 @@
    "bonus": 7,
    "category": "Hard Resources",
    "order": 13,
-   "dropChance": 2.5e-05
+   "dropChance": 2.5e-05,
+   "dropSource": "Fishing Large Fish"
   },
   {
    "item": "CardsF34",
@@ -3199,7 +3211,8 @@
    "bonus": 4,
    "category": "Hard Resources",
    "order": 30,
-   "dropChance": 0.0002
+   "dropChance": 0.0002,
+   "dropSource": "Spelunking Fearful Tunnel"
   },
   {
    "item": "CardsF42",
@@ -3210,7 +3223,8 @@
    "bonus": 8,
    "category": "Hard Resources",
    "order": 31,
-   "dropChance": 8e-05
+   "dropChance": 8e-05,
+   "dropSource": "Spelunking Decaying Crevasse"
   },
   {
    "item": "CardsF43",
@@ -3221,7 +3235,8 @@
    "bonus": 2,
    "category": "Hard Resources",
    "order": 32,
-   "dropChance": 3e-05
+   "dropChance": 3e-05,
+   "dropSource": "Spelunking Buried Church"
   },
   {
    "item": "CardsF44",
@@ -3253,7 +3268,8 @@
    "bonus": 8,
    "category": "Hard Resources",
    "order": 19,
-   "dropChance": 1e-06
+   "dropChance": 1e-06,
+   "dropSource": "Catching Litterbug"
   },
   {
    "item": "CardsF47",
@@ -3274,7 +3290,8 @@
    "bonus": 8,
    "category": "Hard Resources",
    "order": 33,
-   "dropChance": 5e-06
+   "dropChance": 5e-06,
+   "dropSource": "Spelunking One Way Opening"
   },
   {
    "item": "CardsF49",
@@ -3285,7 +3302,8 @@
    "bonus": 2,
    "category": "Hard Resources",
    "order": 34,
-   "dropChance": 1e-06
+   "dropChance": 1e-06,
+   "dropSource": "Spelunking Plunder Cranny"
   },
   {
    "item": "CardsF50",
@@ -3296,7 +3314,8 @@
    "bonus": 15,
    "category": "Hard Resources",
    "order": 35,
-   "dropChance": 3e-07
+   "dropChance": 3e-07,
+   "dropSource": "Spelunking Kelp Forest"
   },
   {
    "item": "CardsG1",
@@ -4088,7 +4107,8 @@
    "bonus": 2,
    "category": "Dungeons",
    "order": 1,
-   "dropChance": 0.004
+   "dropChance": 0.004,
+   "dropSource": "Grandfrog's Gazebo"
   },
   {
    "item": "CardsX1",
@@ -4099,7 +4119,8 @@
    "bonus": 2,
    "category": "Dungeons",
    "order": 2,
-   "dropChance": 0.0025
+   "dropChance": 0.0025,
+   "dropSource": "Grandfrog's Gazebo"
   },
   {
    "item": "CardsX2",
@@ -4110,7 +4131,8 @@
    "bonus": 1.5,
    "category": "Dungeons",
    "order": 3,
-   "dropChance": 0.0025
+   "dropChance": 0.0025,
+   "dropSource": "Grandfrog's Gazebo"
   },
   {
    "item": "CardsX3",
@@ -4121,7 +4143,8 @@
    "bonus": 15,
    "category": "Dungeons",
    "order": 7,
-   "dropChance": 0.04
+   "dropChance": 0.04,
+   "dropSource": "Grandfrog's Gazebo"
   },
   {
    "item": "CardsX4",
@@ -4162,7 +4185,8 @@
    "bonus": 20,
    "category": "Dungeons",
    "order": 6,
-   "dropChance": 0.004
+   "dropChance": 0.004,
+   "dropSource": "Grandfrog's Gazebo"
   },
   {
    "item": "CardsX6",
@@ -4173,7 +4197,8 @@
    "bonus": 2,
    "category": "Dungeons",
    "order": 11,
-   "dropChance": 0.005
+   "dropChance": 0.005,
+   "dropSource": "Crypt of Snakenhotep"
   },
   {
    "item": "CardsX7",
@@ -4184,7 +4209,8 @@
    "bonus": 8,
    "category": "Dungeons",
    "order": 12,
-   "dropChance": 0.008
+   "dropChance": 0.008,
+   "dropSource": "Crypt of Snakenhotep"
   },
   {
    "item": "CardsX8",
@@ -4195,7 +4221,8 @@
    "bonus": 3,
    "category": "Dungeons",
    "order": 15,
-   "dropChance": 0.0025
+   "dropChance": 0.0025,
+   "dropSource": "Crypt of Snakenhotep"
   },
   {
    "item": "CardsX9",
@@ -4206,7 +4233,8 @@
    "bonus": 6,
    "category": "Dungeons",
    "order": 13,
-   "dropChance": 0.0025
+   "dropChance": 0.0025,
+   "dropSource": "Crypt of Snakenhotep"
   },
   {
    "item": "CardsX10",
@@ -4217,7 +4245,8 @@
    "bonus": 5,
    "category": "Dungeons",
    "order": 16,
-   "dropChance": 0.0025
+   "dropChance": 0.0025,
+   "dropSource": "Crypt of Snakenhotep"
   },
   {
    "item": "CardsX11",
@@ -4228,7 +4257,8 @@
    "bonus": 4,
    "category": "Dungeons",
    "order": 17,
-   "dropChance": 0.02
+   "dropChance": 0.02,
+   "dropSource": "Crypt of Snakenhotep"
   },
   {
    "item": "CardsX12",
@@ -4259,7 +4289,8 @@
    "bonus": 6,
    "category": "Dungeons",
    "order": 4,
-   "dropChance": 0.0025
+   "dropChance": 0.0025,
+   "dropSource": "Grandfrog's Gazebo"
   },
   {
    "item": "CardsX15",
@@ -4270,7 +4301,8 @@
    "bonus": 2.5,
    "category": "Dungeons",
    "order": 5,
-   "dropChance": 0.0025
+   "dropChance": 0.0025,
+   "dropSource": "Grandfrog's Gazebo"
   },
   {
    "item": "CardsX16",
@@ -4281,7 +4313,8 @@
    "bonus": 10,
    "category": "Dungeons",
    "order": 14,
-   "dropChance": 0.07
+   "dropChance": 0.07,
+   "dropSource": "Crypt of Snakenhotep"
   },
   {
    "item": "CardsX17",
@@ -4292,7 +4325,8 @@
    "bonus": 8,
    "category": "Dungeons",
    "order": 20,
-   "dropChance": 0.017
+   "dropChance": 0.017,
+   "dropSource": "Glacial Basement"
   },
   {
    "item": "CardsX18",
@@ -4303,7 +4337,8 @@
    "bonus": 15,
    "category": "Dungeons",
    "order": 21,
-   "dropChance": 0.02
+   "dropChance": 0.02,
+   "dropSource": "Glacial Basement"
   },
   {
    "item": "CardsX19",
@@ -4355,7 +4390,8 @@
    "bonus": 3,
    "category": "Event",
    "order": 3,
-   "dropChance": 0.05
+   "dropChance": 0.05,
+   "dropSource": "Summer Spirit"
   },
   {
    "item": "CardsY3",
@@ -4551,8 +4587,7 @@
    "effect": "+{% Catching Away Gains",
    "bonus": 2,
    "category": "Event",
-   "order": 22,
-   "dropChance": 0
+   "order": 22
   },
   {
    "item": "CardsY22",
@@ -4615,7 +4650,7 @@
    "bonus": 2.5,
    "category": "Bosses",
    "order": 5,
-   "dropChance": 0.045
+   "dropChance": 0.04
   },
   {
    "item": "CardsZ3",
@@ -4835,7 +4870,8 @@
    "bonus": 8,
    "category": "Bosses",
    "order": 27,
-   "dropChance": 0.001
+   "dropChance": 0.0005,
+   "dropSource": "Emperor"
   },
   {
    "item": "CardsZ23",
@@ -4846,7 +4882,8 @@
    "bonus": 20,
    "category": "Bosses",
    "order": 28,
-   "dropChance": 0.001
+   "dropChance": 0.0001,
+   "dropSource": "Emperor"
   },
   {
    "item": "CardsZ24",

@@ -65,6 +65,24 @@ from idleonwikibot.repos.version import Version
 #: minutes reads as a hang.
 Progress = Callable[[str], None]
 
+#: Called with ``(done, total, name)`` as each repository is exported.
+Count = Callable[[int, int, str], None]
+
+#: The stages :func:`run_update` reports through ``progress``, in the order it
+#: runs them. Anything else it passes to ``progress`` is a message.
+STAGES = (
+    "naming the build",
+    "extracting",
+    "exporting",
+    "deciphering logic",
+    "rendering the handlers that read the game's tables",
+    "archiving",
+    "comparing",
+    "writing the wiki's changelog pages",
+    "listing what this build holds that nothing reads",
+    "refreshing latest",
+)
+
 
 def _quiet(_: str) -> None:
     return None
@@ -119,6 +137,7 @@ def run_update(
     force: bool = False,
     at_the_time: bool = False,
     progress: Progress = _quiet,
+    count: Count | None = None,
 ) -> UpdateResult:
     """Extract, export, decipher, archive, and compare against the last capture.
 
@@ -141,7 +160,10 @@ def run_update(
             changes counted
             as the game's -- which is the ordinary case on patch day, because a
             release nearly always moved one of the two.
-        progress: Called with each step as it starts.
+        progress: Called with each of :data:`STAGES` as it starts, and with
+            messages between them.
+        count: Called with ``(done, total, name)`` as each repository is
+            exported.
 
     Raises:
         GameNotFound: If no bundle could be found.
@@ -172,7 +194,7 @@ def run_update(
 
     progress("exporting")
     result.export = export_all(
-        Version(label, sections_root), exported_root / label
+        Version(label, sections_root), exported_root / label, progress=count
     )
 
     progress("deciphering logic")

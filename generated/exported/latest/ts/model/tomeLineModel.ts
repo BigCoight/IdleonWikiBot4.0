@@ -8,5 +8,6 @@ export interface TomeLineModel {
     totalValue: number,
     decimalDisplay?: number,
     description?: GameText,
+    explanation?: GameText,
     uiPosition?: number
 }

@@ -25,6 +25,7 @@
 #                                        #   names (HEARTY_DIGGY -> Hearty Diggy)
 #   icon       = "item"                  # "item": {{ItemDisplay|<name>}}, the
 #                                        #   wiki's own picture and link
+#   (a path's "[]" takes the slot's entry, "[n]" entry n)
 #   curve      = "bonusCurve"            # the row's curve as its repository holds
 #                                        #   it (`BonusCurved.bonus_curve`); "a,b"
 #                                        #   picks by slot, "a@field,b@field" by the
@@ -119,6 +120,16 @@ name = "{displayName}"
 icon = "item"
 curve = "specific.stampData.bonusCurve"
 amount = "specific.goldenFoodData.amount"
+family = "Equipment"
+
+[[system]]
+repository = "DungeonKeychainBonusRepo"
+system = "Keychains"
+page = "Keychains"
+name = "{displayName}"
+icon = "item"
+text = "+{#a} {bonuses[].bonus}"
+tiers = "bonuses[].lvl1,bonuses[].lvl2,bonuses[].lvl3"
 family = "Equipment"
 
 [[system]]
@@ -866,6 +877,39 @@ page = "Gem Shop"
 name = "{shopName}"
 case = "title"
 family = "Account"
+
+[[system]]
+repository = "KillroySkullShopRepo"
+system = "Skull Shop"
+page = "Killroy"
+name = "Skull Shop"
+curve = "bonus.bonusCurve"
+counter = "purchase"
+family = "World 2"
+
+[[system]]
+repository = "EquinoxUpgradeRepo"
+system = "Equinox"
+page = "Equinox"
+name = "{name}"
+curve = "bonusPerLevel"
+cut_from = "Total Bonus"
+family = "World 3"
+
+[[system]]
+repository = "ConstructionBuildingRepo"
+system = "Construction"
+page = "Construction"
+name = "{name}"
+curve = "bonusIncrement[0]"
+family = "World 3"
+
+[[system]]
+repository = "SailingCaptainBonusRepo"
+system = "Captains"
+page = "Sailing"
+name = "Captain Bonus"
+family = "World 5"
 
 [[system]]
 repository = "ClamworksPromotionRepo"

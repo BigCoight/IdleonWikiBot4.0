@@ -16,7 +16,6 @@ answer is computed on that build -- the newest unless the page names another
 from __future__ import annotations
 
 import html
-import threading
 from dataclasses import asdict, dataclass
 from functools import cached_property
 from pathlib import Path
@@ -24,6 +23,7 @@ from typing import Any
 
 from tree_sitter import Node, Tree
 
+from idleonwikibot.core.app import preparing
 from idleonwikibot.core.extract.code_literals import branch_value
 from idleonwikibot.core.extract.early_output import is_early, normalise
 from idleonwikibot.core.extract.facts import (
@@ -78,20 +78,27 @@ class Loaded:
         }
 
 
-_lock = threading.Lock()
-_held: dict[str, Loaded] = {}
-
-
 def loaded(archive: Archive, label: str) -> Loaded:
-    """``label``'s bundle, parsed once and kept until another build is asked for."""
-    with _lock:
-        if label not in _held:
-            source = archive.read_bundle(archive.by_label(label).entry.sha256)
-            if is_early(source):
-                source = normalise(source)
-            _held.clear()
-            _held[label] = Loaded(label, source, parse(source))
-        return _held[label]
+    """``label``'s bundle, parsed once and kept until another build is asked for.
+
+    Parsed in the background with its definitions and handlers found, which
+    takes tens of seconds; until then this raises :class:`preparing.Preparing`.
+    """
+
+    def make() -> Loaded:
+        source = archive.read_bundle(archive.by_label(label).entry.sha256)
+        if is_early(source):
+            source = normalise(source)
+        found = Loaded(label, source, parse(source))
+        # The two slow walks, made here rather than in the request that first
+        # reads them.
+        _ = found.definitions, found.handlers
+        return found
+
+    return preparing.ready(
+        "bundle", (str(archive.root), label), f"Reading and parsing the bundle of {label}", make,
+        holds=True,
+    )
 
 
 def newest(archive: Archive) -> str:

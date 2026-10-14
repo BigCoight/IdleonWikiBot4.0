@@ -1,0 +1,52 @@
+{
+  "AnvilProdCost": {
+    "key": "AnvilProdCost",
+    "most": 90,
+    "sharedWith": []
+  },
+  "BubbleCostOr": {
+    "key": "BubbleCostOr",
+    "most": 95,
+    "sharedWith": []
+  },
+  "BubbleCostGr": {
+    "key": "BubbleCostGr",
+    "most": 95,
+    "sharedWith": []
+  },
+  "BubbleCostPu": {
+    "key": "BubbleCostPu",
+    "most": 95,
+    "sharedWith": []
+  },
+  "BubbleCostYe": {
+    "key": "BubbleCostYe",
+    "most": 95,
+    "sharedWith": []
+  },
+  "BubbleCost": {
+    "key": "BubbleCost",
+    "most": 95,
+    "sharedWith": ["AlchVials.AlchBubbleCost"]
+  },
+  "StatueStartEXP": {
+    "key": "StatueStartEXP",
+    "most": 50,
+    "sharedWith": []
+  },
+  "Y4": {
+    "key": "Y4",
+    "most": 35,
+    "sharedWith": []
+  },
+  "Y13": {
+    "key": "Y13",
+    "most": 20,
+    "sharedWith": []
+  },
+  "W14": {
+    "key": "W14",
+    "most": 50,
+    "sharedWith": []
+  }
+}

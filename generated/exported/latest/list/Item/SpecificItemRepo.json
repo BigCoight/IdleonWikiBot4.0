@@ -1332,7 +1332,7 @@
     "wisdom": 0,
     "luck": 20,
     "defence": 50,
-    "misc1": "15% Xp From Monsters",
+    "misc1": "15% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 5,
     "skill": "",
@@ -2114,7 +2114,7 @@
     "wisdom": 0,
     "luck": 5,
     "defence": 10,
-    "misc1": "5% Xp From Monsters",
+    "misc1": "5% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 5,
     "skill": "",
@@ -2321,7 +2321,7 @@
     "wisdom": 15,
     "luck": 0,
     "defence": 5,
-    "misc1": "7% Xp From Monsters",
+    "misc1": "7% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 6,
     "skill": "",
@@ -2344,7 +2344,7 @@
     "wisdom": 1,
     "luck": 0,
     "defence": 0,
-    "misc1": "5% Xp From Monsters",
+    "misc1": "5% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 3,
     "skill": "",
@@ -2367,7 +2367,7 @@
     "wisdom": 3,
     "luck": 3,
     "defence": 15,
-    "misc1": "10% Xp From Monsters",
+    "misc1": "10% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 3,
     "skill": "",
@@ -2413,7 +2413,7 @@
     "wisdom": 1,
     "luck": 0,
     "defence": 0,
-    "misc1": "5% Xp From Monsters",
+    "misc1": "5% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 3,
     "skill": "",
@@ -2436,7 +2436,7 @@
     "wisdom": 1,
     "luck": 1,
     "defence": 0,
-    "misc1": "3% Xp From Monsters",
+    "misc1": "3% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 0,
     "skill": "",
@@ -2459,7 +2459,7 @@
     "wisdom": 0,
     "luck": 0,
     "defence": 5,
-    "misc1": "4% Xp From Monsters",
+    "misc1": "4% XP From Monsters",
     "misc2": "3% Drop Rate",
     "upgradeSlotsLeft": 3,
     "skill": "",
@@ -2482,7 +2482,7 @@
     "wisdom": 0,
     "luck": 0,
     "defence": 0,
-    "misc1": "4% Xp From Monsters",
+    "misc1": "4% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 3,
     "skill": "",
@@ -2505,7 +2505,7 @@
     "wisdom": 0,
     "luck": 0,
     "defence": 0,
-    "misc1": "5% Xp From Monsters",
+    "misc1": "5% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 3,
     "skill": "",
@@ -2643,7 +2643,7 @@
     "wisdom": 0,
     "luck": 0,
     "defence": 3,
-    "misc1": "5% Xp From Monsters",
+    "misc1": "5% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 5,
     "skill": "",
@@ -2689,7 +2689,7 @@
     "wisdom": 5,
     "luck": 5,
     "defence": 5,
-    "misc1": "5% Xp From Monsters",
+    "misc1": "5% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 5,
     "skill": "",
@@ -2712,7 +2712,7 @@
     "wisdom": 5,
     "luck": 5,
     "defence": 5,
-    "misc1": "5% Xp From Monsters",
+    "misc1": "5% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 5,
     "skill": "",
@@ -4460,7 +4460,7 @@
     "wisdom": 5,
     "luck": 0,
     "defence": 7,
-    "misc1": "15% Xp From Monsters",
+    "misc1": "15% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 2,
     "skill": "",
@@ -4943,7 +4943,7 @@
     "wisdom": 0,
     "luck": 25,
     "defence": 40,
-    "misc1": "15% Xp From Monsters",
+    "misc1": "15% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 4,
     "skill": "",
@@ -6323,7 +6323,7 @@
     "wisdom": 0,
     "luck": 0,
     "defence": 0,
-    "misc1": "2% Xp From Monsters",
+    "misc1": "2% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 2,
     "skill": "",
@@ -6921,7 +6921,7 @@
     "wisdom": 1,
     "luck": 1,
     "defence": 0,
-    "misc1": "1% Xp From Monsters",
+    "misc1": "1% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 0,
     "skill": "",
@@ -6944,7 +6944,7 @@
     "wisdom": 1,
     "luck": 1,
     "defence": 0,
-    "misc1": "2% Xp From Monsters",
+    "misc1": "2% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 0,
     "skill": "",
@@ -6967,7 +6967,7 @@
     "wisdom": 2,
     "luck": 2,
     "defence": 0,
-    "misc1": "3% Xp From Monsters",
+    "misc1": "3% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 1,
     "skill": "",
@@ -6990,7 +6990,7 @@
     "wisdom": 2,
     "luck": 2,
     "defence": 0,
-    "misc1": "4% Xp From Monsters",
+    "misc1": "4% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 1,
     "skill": "",
@@ -7013,7 +7013,7 @@
     "wisdom": 3,
     "luck": 3,
     "defence": 0,
-    "misc1": "5% Xp From Monsters",
+    "misc1": "5% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 1,
     "skill": "",
@@ -7059,7 +7059,7 @@
     "wisdom": 4,
     "luck": 4,
     "defence": 0,
-    "misc1": "8% Xp From Monsters",
+    "misc1": "8% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 2,
     "skill": "",
@@ -7082,7 +7082,7 @@
     "wisdom": 5,
     "luck": 5,
     "defence": 0,
-    "misc1": "10% Xp From Monsters",
+    "misc1": "10% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 3,
     "skill": "",
@@ -7358,7 +7358,7 @@
     "wisdom": 0,
     "luck": 0,
     "defence": 0,
-    "misc1": "15% Fishing Xp Gain",
+    "misc1": "15% Fishing XP Gain",
     "misc2": "15 Purple Depth",
     "upgradeSlotsLeft": 2,
     "skill": "",
@@ -7542,7 +7542,7 @@
     "wisdom": 10,
     "luck": 10,
     "defence": 10,
-    "misc1": "42% Xp From Monsters",
+    "misc1": "42% XP From Monsters",
     "misc2": "5% Mob Respawn",
     "upgradeSlotsLeft": 0,
     "skill": "",
@@ -8232,7 +8232,7 @@
     "wisdom": 0,
     "luck": 7,
     "defence": 4,
-    "misc1": "5% Xp From Monsters",
+    "misc1": "5% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 3,
     "skill": "",
@@ -9267,7 +9267,7 @@
     "wisdom": 12,
     "luck": 12,
     "defence": 30,
-    "misc1": "50% Xp From Monsters",
+    "misc1": "50% XP From Monsters",
     "misc2": "50% Skill Exp",
     "upgradeSlotsLeft": 0,
     "skill": "",
@@ -9336,7 +9336,7 @@
     "wisdom": 2,
     "luck": 0,
     "defence": 0,
-    "misc1": "15% Xp From Monsters",
+    "misc1": "15% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 0,
     "skill": "",
@@ -19558,7 +19558,7 @@
     "wisdom": 0,
     "luck": 0,
     "defence": 0,
-    "misc1": "1% Xp From Monsters",
+    "misc1": "1% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 0,
     "family": "Experience",
@@ -19583,7 +19583,7 @@
     "wisdom": 1,
     "luck": 0,
     "defence": 0,
-    "misc1": "1% Xp From Monsters",
+    "misc1": "1% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 0,
     "family": "Experience",
@@ -19608,7 +19608,7 @@
     "wisdom": 2,
     "luck": 0,
     "defence": 0,
-    "misc1": "2% Xp From Monsters",
+    "misc1": "2% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 0,
     "family": "Experience",
@@ -19633,7 +19633,7 @@
     "wisdom": 3,
     "luck": 0,
     "defence": 0,
-    "misc1": "3% Xp From Monsters",
+    "misc1": "3% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 0,
     "family": "Experience",
@@ -19658,7 +19658,7 @@
     "wisdom": 5,
     "luck": 0,
     "defence": 0,
-    "misc1": "4% Xp From Monsters",
+    "misc1": "4% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 0,
     "family": "Experience",
@@ -32784,7 +32784,7 @@
     "wisdom": 0,
     "luck": 5,
     "defence": 5,
-    "misc1": "3% Xp From Monsters",
+    "misc1": "3% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 0,
     "skill": "",
@@ -32876,7 +32876,7 @@
     "wisdom": 2,
     "luck": 2,
     "defence": 0,
-    "misc1": "2% Xp From Monsters",
+    "misc1": "2% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 0,
     "skill": "",
@@ -32899,7 +32899,7 @@
     "wisdom": 3,
     "luck": 3,
     "defence": 0,
-    "misc1": "20% Xp From Monsters",
+    "misc1": "20% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 0,
     "skill": "",
@@ -33382,7 +33382,7 @@
     "wisdom": 0,
     "luck": 5,
     "defence": 5,
-    "misc1": "3% Xp From Monsters",
+    "misc1": "3% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 0,
     "skill": "",
@@ -33474,7 +33474,7 @@
     "wisdom": 2,
     "luck": 2,
     "defence": 0,
-    "misc1": "2% Xp From Monsters",
+    "misc1": "2% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 0,
     "skill": "",
@@ -33497,7 +33497,7 @@
     "wisdom": 3,
     "luck": 3,
     "defence": 0,
-    "misc1": "20% Xp From Monsters",
+    "misc1": "20% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 0,
     "skill": "",
@@ -33911,7 +33911,7 @@
     "wisdom": 8,
     "luck": 8,
     "defence": 0,
-    "misc1": "50% Xp From Monsters",
+    "misc1": "50% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 0,
     "skill": "",
@@ -34026,7 +34026,7 @@
     "wisdom": 0,
     "luck": 0,
     "defence": 0,
-    "misc1": "200% Fishing Xp Gain",
+    "misc1": "200% Fishing XP Gain",
     "misc2": "",
     "upgradeSlotsLeft": 0,
     "skill": "",
@@ -34072,7 +34072,7 @@
     "wisdom": 4,
     "luck": 4,
     "defence": 0,
-    "misc1": "15% Xp From Monsters",
+    "misc1": "15% XP From Monsters",
     "misc2": "4% All Stats",
     "upgradeSlotsLeft": 0,
     "skill": "",
@@ -34095,7 +34095,7 @@
     "wisdom": 0,
     "luck": 0,
     "defence": 0,
-    "misc1": "25% Mining Xp Gain",
+    "misc1": "25% Mining XP Gain",
     "misc2": "3% Skill Afk Gain",
     "upgradeSlotsLeft": 0,
     "skill": "",
@@ -34579,7 +34579,7 @@
     "luck": 0,
     "defence": 0,
     "misc1": "25% Bonus Class Exp",
-    "misc2": "80% Xp From Monsters",
+    "misc2": "80% XP From Monsters",
     "upgradeSlotsLeft": 0,
     "skill": "",
     "skillPower": 0
@@ -34624,7 +34624,7 @@
     "wisdom": 0,
     "luck": 0,
     "defence": 0,
-    "misc1": "25% Xp From Monsters",
+    "misc1": "25% XP From Monsters",
     "misc2": "10% Drop Rate",
     "upgradeSlotsLeft": 0,
     "skill": "",
@@ -34762,7 +34762,7 @@
     "wisdom": 0,
     "luck": 50,
     "defence": 0,
-    "misc1": "250% Xp From Monsters",
+    "misc1": "250% XP From Monsters",
     "misc2": "50% Class Exp Multi",
     "upgradeSlotsLeft": 0,
     "skill": "",
@@ -34831,7 +34831,7 @@
     "wisdom": 8,
     "luck": 8,
     "defence": 0,
-    "misc1": "50% Xp From Monsters",
+    "misc1": "50% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 0,
     "skill": "",
@@ -34946,7 +34946,7 @@
     "wisdom": 0,
     "luck": 0,
     "defence": 0,
-    "misc1": "200% Fishing Xp Gain",
+    "misc1": "200% Fishing XP Gain",
     "misc2": "",
     "upgradeSlotsLeft": 0,
     "skill": "",
@@ -34992,7 +34992,7 @@
     "wisdom": 4,
     "luck": 4,
     "defence": 0,
-    "misc1": "15% Xp From Monsters",
+    "misc1": "15% XP From Monsters",
     "misc2": "4% All Stats",
     "upgradeSlotsLeft": 0,
     "skill": "",
@@ -35015,7 +35015,7 @@
     "wisdom": 0,
     "luck": 0,
     "defence": 0,
-    "misc1": "25% Mining Xp Gain",
+    "misc1": "25% Mining XP Gain",
     "misc2": "3% Skill Afk Gain",
     "upgradeSlotsLeft": 0,
     "skill": "",
@@ -35499,7 +35499,7 @@
     "luck": 0,
     "defence": 0,
     "misc1": "25% Bonus Class Exp",
-    "misc2": "80% Xp From Monsters",
+    "misc2": "80% XP From Monsters",
     "upgradeSlotsLeft": 0,
     "skill": "",
     "skillPower": 0
@@ -35544,7 +35544,7 @@
     "wisdom": 0,
     "luck": 0,
     "defence": 0,
-    "misc1": "25% Xp From Monsters",
+    "misc1": "25% XP From Monsters",
     "misc2": "10% Drop Rate",
     "upgradeSlotsLeft": 0,
     "skill": "",
@@ -35751,7 +35751,7 @@
     "wisdom": 0,
     "luck": 50,
     "defence": 0,
-    "misc1": "250% Xp From Monsters",
+    "misc1": "250% XP From Monsters",
     "misc2": "50% Class Exp Multi",
     "upgradeSlotsLeft": 0,
     "skill": "",
@@ -36142,7 +36142,7 @@
     "wisdom": 1,
     "luck": 1,
     "defence": 0,
-    "misc1": "10% Xp From Monsters",
+    "misc1": "10% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 5,
     "skill": "",
@@ -36165,7 +36165,7 @@
     "wisdom": 1,
     "luck": 1,
     "defence": 0,
-    "misc1": "11% Xp From Monsters",
+    "misc1": "11% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 5,
     "skill": "",
@@ -36188,7 +36188,7 @@
     "wisdom": 1,
     "luck": 1,
     "defence": 0,
-    "misc1": "11% Xp From Monsters",
+    "misc1": "11% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 5,
     "skill": "",
@@ -36211,7 +36211,7 @@
     "wisdom": 1,
     "luck": 1,
     "defence": 0,
-    "misc1": "15% Xp From Monsters",
+    "misc1": "15% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 5,
     "skill": "",
@@ -36855,7 +36855,7 @@
     "wisdom": 1,
     "luck": 0,
     "defence": 0,
-    "misc1": "5% Xp From Monsters",
+    "misc1": "5% XP From Monsters",
     "misc2": "",
     "upgradeSlotsLeft": 5,
     "skill": "",
@@ -37647,7 +37647,9 @@
       "category": "Blunder Hills",
       "order": 1
     },
-    "dropChance": 0.002
+    "dropChance": 0.002,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsA1",
@@ -37668,7 +37670,9 @@
       "category": "Blunder Hills",
       "order": 2
     },
-    "dropChance": 0.1
+    "dropChance": 0.1,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsA2",
@@ -37689,7 +37693,9 @@
       "category": "Blunder Hills",
       "order": 3
     },
-    "dropChance": 0.007
+    "dropChance": 0.003,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsA3",
@@ -37710,7 +37716,9 @@
       "category": "Blunder Hills",
       "order": 4
     },
-    "dropChance": 0.004
+    "dropChance": 0.004,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsA4",
@@ -37731,7 +37739,9 @@
       "category": "Blunder Hills",
       "order": 5
     },
-    "dropChance": 0.05
+    "dropChance": 0.05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsA5",
@@ -37752,7 +37762,9 @@
       "category": "Blunder Hills",
       "order": 6
     },
-    "dropChance": 0.023
+    "dropChance": 0.023,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsA6",
@@ -37773,7 +37785,9 @@
       "category": "Blunder Hills",
       "order": 7
     },
-    "dropChance": 0.02
+    "dropChance": 0.02,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsA7",
@@ -37794,7 +37808,9 @@
       "category": "Blunder Hills",
       "order": 8
     },
-    "dropChance": 0.018
+    "dropChance": 0.018,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsA8",
@@ -37815,7 +37831,9 @@
       "category": "Blunder Hills",
       "order": 9
     },
-    "dropChance": 0.02
+    "dropChance": 0.02,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsA9",
@@ -37836,7 +37854,9 @@
       "category": "Blunder Hills",
       "order": 10
     },
-    "dropChance": 0.01
+    "dropChance": 0.01,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsA10",
@@ -37857,7 +37877,9 @@
       "category": "Blunder Hills",
       "order": 11
     },
-    "dropChance": 6e-05
+    "dropChance": 6e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsA11",
@@ -37878,7 +37900,9 @@
       "category": "Blunder Hills",
       "order": 12
     },
-    "dropChance": 5e-05
+    "dropChance": 5e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsA12",
@@ -37899,7 +37923,9 @@
       "category": "Blunder Hills",
       "order": 13
     },
-    "dropChance": 6e-05
+    "dropChance": 6e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsA13",
@@ -37920,7 +37946,9 @@
       "category": "Blunder Hills",
       "order": 14
     },
-    "dropChance": 5e-05
+    "dropChance": 5e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsA14",
@@ -37941,7 +37969,9 @@
       "category": "Blunder Hills",
       "order": 15
     },
-    "dropChance": 0.01
+    "dropChance": 0.01,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsA15",
@@ -37962,7 +37992,9 @@
       "category": "Bosses",
       "order": 4
     },
-    "dropChance": 0.0015
+    "dropChance": 0.0015,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsA16",
@@ -37983,7 +38015,9 @@
       "category": "Blunder Hills",
       "order": 16
     },
-    "dropChance": 0.0001
+    "dropChance": 0.0001,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsB1",
@@ -38004,7 +38038,9 @@
       "category": "Yum Yum Desert",
       "order": 1
     },
-    "dropChance": 0.01
+    "dropChance": 0.01,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsB2",
@@ -38025,7 +38061,9 @@
       "category": "Yum Yum Desert",
       "order": 2
     },
-    "dropChance": 0.009
+    "dropChance": 0.009,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsB3",
@@ -38046,7 +38084,9 @@
       "category": "Yum Yum Desert",
       "order": 3
     },
-    "dropChance": 0.008
+    "dropChance": 0.008,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsB4",
@@ -38067,7 +38107,9 @@
       "category": "Yum Yum Desert",
       "order": 4
     },
-    "dropChance": 0.007
+    "dropChance": 0.007,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsB5",
@@ -38088,7 +38130,9 @@
       "category": "Yum Yum Desert",
       "order": 5
     },
-    "dropChance": 0.006
+    "dropChance": 0.006,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsB6",
@@ -38109,7 +38153,9 @@
       "category": "Yum Yum Desert",
       "order": 6
     },
-    "dropChance": 0.005
+    "dropChance": 0.005,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsB7",
@@ -38130,7 +38176,9 @@
       "category": "Yum Yum Desert",
       "order": 7
     },
-    "dropChance": 0.004
+    "dropChance": 0.004,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsB8",
@@ -38151,7 +38199,9 @@
       "category": "Yum Yum Desert",
       "order": 8
     },
-    "dropChance": 0.002
+    "dropChance": 0.002,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsB9",
@@ -38172,7 +38222,9 @@
       "category": "Yum Yum Desert",
       "order": 9
     },
-    "dropChance": 0.001
+    "dropChance": 0.001,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsB10",
@@ -38193,7 +38245,9 @@
       "category": "Yum Yum Desert",
       "order": 10
     },
-    "dropChance": 0.001
+    "dropChance": 0.001,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsB11",
@@ -38214,7 +38268,9 @@
       "category": "Yum Yum Desert",
       "order": 11
     },
-    "dropChance": 0.001
+    "dropChance": 0.001,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsB12",
@@ -38235,7 +38291,9 @@
       "category": "Yum Yum Desert",
       "order": 12
     },
-    "dropChance": 0.04
+    "dropChance": 0.04,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsB13",
@@ -38256,7 +38314,9 @@
       "category": "Yum Yum Desert",
       "order": 13
     },
-    "dropChance": 0.008
+    "dropChance": 0.008,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsB14",
@@ -38277,7 +38337,9 @@
       "category": "Yum Yum Desert",
       "order": 14
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsC1",
@@ -38298,7 +38360,9 @@
       "category": "Easy Resources",
       "order": 1
     },
-    "dropChance": 0.0002
+    "dropChance": 0.0002,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsC2",
@@ -38319,7 +38383,9 @@
       "category": "Easy Resources",
       "order": 2
     },
-    "dropChance": 0.00013
+    "dropChance": 0.00013,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsC3",
@@ -38340,7 +38406,9 @@
       "category": "Easy Resources",
       "order": 3
     },
-    "dropChance": 0.00011
+    "dropChance": 0.00011,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsC4",
@@ -38361,7 +38429,9 @@
       "category": "Easy Resources",
       "order": 5
     },
-    "dropChance": 0.0004
+    "dropChance": 0.0004,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsC5",
@@ -38382,7 +38452,9 @@
       "category": "Easy Resources",
       "order": 6
     },
-    "dropChance": 0.00029
+    "dropChance": 0.00029,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsC6",
@@ -38403,7 +38475,9 @@
       "category": "Easy Resources",
       "order": 7
     },
-    "dropChance": 0.01
+    "dropChance": 0.00021,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsC7",
@@ -38424,7 +38498,9 @@
       "category": "Easy Resources",
       "order": 8
     },
-    "dropChance": 0.00017
+    "dropChance": 0.00017,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsC8",
@@ -38445,7 +38521,9 @@
       "category": "Easy Resources",
       "order": 9
     },
-    "dropChance": 0.002
+    "dropChance": 0.002,
+    "dropSource": "FishSmall",
+    "dropSourceKind": "Drop"
   },
   {
     "internalName": "CardsC9",
@@ -38466,7 +38544,9 @@
       "category": "Easy Resources",
       "order": 10
     },
-    "dropChance": 0.0018
+    "dropChance": 0.0018,
+    "dropSource": "FishSmall",
+    "dropSourceKind": "Drop"
   },
   {
     "internalName": "CardsC10",
@@ -38487,7 +38567,9 @@
       "category": "Easy Resources",
       "order": 11
     },
-    "dropChance": 0.0016
+    "dropChance": 0.0016,
+    "dropSource": "FishSmall",
+    "dropSourceKind": "Drop"
   },
   {
     "internalName": "CardsC11",
@@ -38508,7 +38590,9 @@
       "category": "Easy Resources",
       "order": 12
     },
-    "dropChance": 0.00042
+    "dropChance": 0.00042,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsC12",
@@ -38529,7 +38613,9 @@
       "category": "Easy Resources",
       "order": 13
     },
-    "dropChance": 0.0003
+    "dropChance": 0.0003,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsC13",
@@ -38540,7 +38626,9 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": null,
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsC14",
@@ -38551,7 +38639,9 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": null,
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsC15",
@@ -38562,7 +38652,9 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": null,
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsC16",
@@ -38583,7 +38675,9 @@
       "category": "Easy Resources",
       "order": 4
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsD1",
@@ -38604,7 +38698,9 @@
       "category": "Medium Resources",
       "order": 2
     },
-    "dropChance": 6e-05
+    "dropChance": 6e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsD2",
@@ -38625,7 +38721,9 @@
       "category": "Medium Resources",
       "order": 1
     },
-    "dropChance": 8e-05
+    "dropChance": 8e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsD3",
@@ -38646,7 +38744,9 @@
       "category": "Medium Resources",
       "order": 3
     },
-    "dropChance": 6e-05
+    "dropChance": 6e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsD4",
@@ -38667,7 +38767,9 @@
       "category": "Medium Resources",
       "order": 4
     },
-    "dropChance": 6e-05
+    "dropChance": 6e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsD5",
@@ -38688,7 +38790,9 @@
       "category": "Medium Resources",
       "order": 7
     },
-    "dropChance": 0.00012
+    "dropChance": 0.00012,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsD6",
@@ -38709,7 +38813,9 @@
       "category": "Medium Resources",
       "order": 8
     },
-    "dropChance": 0.00013
+    "dropChance": 0.00013,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsD7",
@@ -38730,7 +38836,9 @@
       "category": "Medium Resources",
       "order": 6
     },
-    "dropChance": 0.00011
+    "dropChance": 0.00011,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsD8",
@@ -38751,7 +38859,9 @@
       "category": "Medium Resources",
       "order": 9
     },
-    "dropChance": 0.0001
+    "dropChance": 0.0001,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsD9",
@@ -38772,7 +38882,9 @@
       "category": "Medium Resources",
       "order": 19
     },
-    "dropChance": 0.00025
+    "dropChance": 0.00025,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsD10",
@@ -38793,7 +38905,9 @@
       "category": "Medium Resources",
       "order": 18
     },
-    "dropChance": 0.00028
+    "dropChance": 0.00028,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsD11",
@@ -38814,7 +38928,9 @@
       "category": "Medium Resources",
       "order": 13
     },
-    "dropChance": 0.0014
+    "dropChance": 0.0014,
+    "dropSource": "FishSmall",
+    "dropSourceKind": "Drop"
   },
   {
     "internalName": "CardsD12",
@@ -38825,7 +38941,9 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": null,
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsD13",
@@ -38836,7 +38954,9 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": null,
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsD16",
@@ -38857,7 +38977,9 @@
       "category": "Medium Resources",
       "order": 5
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsD17",
@@ -38878,7 +39000,9 @@
       "category": "Medium Resources",
       "order": 23
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsD18",
@@ -38899,7 +39023,9 @@
       "category": "Medium Resources",
       "order": 24
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsD19",
@@ -38920,7 +39046,9 @@
       "category": "Medium Resources",
       "order": 27
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsD20",
@@ -38941,7 +39069,9 @@
       "category": "Medium Resources",
       "order": 28
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsD21",
@@ -38962,7 +39092,9 @@
       "category": "Medium Resources",
       "order": 29
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsE0",
@@ -38983,7 +39115,9 @@
       "category": "Frostbite Tundra",
       "order": 1
     },
-    "dropChance": 0.01
+    "dropChance": 0.01,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsE1",
@@ -39004,7 +39138,9 @@
       "category": "Frostbite Tundra",
       "order": 2
     },
-    "dropChance": 0.01
+    "dropChance": 0.008,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsE2",
@@ -39025,7 +39161,9 @@
       "category": "Frostbite Tundra",
       "order": 3
     },
-    "dropChance": 0.004
+    "dropChance": 0.004,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsE3",
@@ -39046,7 +39184,9 @@
       "category": "Frostbite Tundra",
       "order": 4
     },
-    "dropChance": 0.002
+    "dropChance": 0.002,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsE4",
@@ -39067,7 +39207,9 @@
       "category": "Frostbite Tundra",
       "order": 5
     },
-    "dropChance": 0.01
+    "dropChance": 0.001,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsE5",
@@ -39088,7 +39230,9 @@
       "category": "Frostbite Tundra",
       "order": 6
     },
-    "dropChance": 0.01
+    "dropChance": 0.0005,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsE6",
@@ -39109,7 +39253,9 @@
       "category": "Frostbite Tundra",
       "order": 7
     },
-    "dropChance": 0.0003
+    "dropChance": 0.0003,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsE7",
@@ -39130,7 +39276,9 @@
       "category": "Frostbite Tundra",
       "order": 8
     },
-    "dropChance": 0.01
+    "dropChance": 0.0001,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsE8",
@@ -39151,7 +39299,9 @@
       "category": "Frostbite Tundra",
       "order": 9
     },
-    "dropChance": 0.0001
+    "dropChance": 0.0001,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsE9",
@@ -39172,7 +39322,9 @@
       "category": "Frostbite Tundra",
       "order": 10
     },
-    "dropChance": 0.0001
+    "dropChance": 0.0001,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsE10",
@@ -39193,7 +39345,9 @@
       "category": "Frostbite Tundra",
       "order": 11
     },
-    "dropChance": 0.0001
+    "dropChance": 0.0001,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsE11",
@@ -39214,7 +39368,9 @@
       "category": "Frostbite Tundra",
       "order": 12
     },
-    "dropChance": 0.01
+    "dropChance": 0.0001,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsE12",
@@ -39235,7 +39391,9 @@
       "category": "Frostbite Tundra",
       "order": 14
     },
-    "dropChance": 0.01
+    "dropChance": 0.01,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsE13",
@@ -39256,7 +39414,9 @@
       "category": "Frostbite Tundra",
       "order": 15
     },
-    "dropChance": 0.0001
+    "dropChance": 0.0001,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsE14",
@@ -39277,7 +39437,9 @@
       "category": "Frostbite Tundra",
       "order": 13
     },
-    "dropChance": 0.0001
+    "dropChance": 0.0001,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsE15",
@@ -39298,7 +39460,9 @@
       "category": "Frostbite Tundra",
       "order": 16
     },
-    "dropChance": 0.008
+    "dropChance": 0.008,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF1",
@@ -39309,7 +39473,9 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": null,
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF2",
@@ -39330,7 +39496,9 @@
       "category": "Medium Resources",
       "order": 10
     },
-    "dropChance": 0.0001
+    "dropChance": 0.0001,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF3",
@@ -39351,7 +39519,9 @@
       "category": "Medium Resources",
       "order": 25
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF4",
@@ -39372,7 +39542,9 @@
       "category": "Medium Resources",
       "order": 30
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF5",
@@ -39393,7 +39565,9 @@
       "category": "Medium Resources",
       "order": 31
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF6",
@@ -39414,7 +39588,9 @@
       "category": "Hard Resources",
       "order": 20
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF7",
@@ -39435,7 +39611,9 @@
       "category": "Hard Resources",
       "order": 21
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF8",
@@ -39456,7 +39634,9 @@
       "category": "Medium Resources",
       "order": 20
     },
-    "dropChance": 0.00025
+    "dropChance": 0.00025,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF9",
@@ -39477,7 +39657,9 @@
       "category": "Medium Resources",
       "order": 21
     },
-    "dropChance": 0.00025
+    "dropChance": 0.00025,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF10",
@@ -39498,7 +39680,9 @@
       "category": "Medium Resources",
       "order": 26
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF11",
@@ -39519,7 +39703,9 @@
       "category": "Hard Resources",
       "order": 26
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF12",
@@ -39540,7 +39726,9 @@
       "category": "Medium Resources",
       "order": 12
     },
-    "dropChance": 4e-05
+    "dropChance": 4e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF13",
@@ -39561,7 +39749,9 @@
       "category": "Medium Resources",
       "order": 11
     },
-    "dropChance": 1e-05
+    "dropChance": 1e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF14",
@@ -39582,7 +39772,9 @@
       "category": "Medium Resources",
       "order": 22
     },
-    "dropChance": 5e-05
+    "dropChance": 5e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF15",
@@ -39603,7 +39795,9 @@
       "category": "Hard Resources",
       "order": 14
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF16",
@@ -39624,7 +39818,9 @@
       "category": "Hard Resources",
       "order": 1
     },
-    "dropChance": 3e-05
+    "dropChance": 3e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF17",
@@ -39645,7 +39841,9 @@
       "category": "Hard Resources",
       "order": 22
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF18",
@@ -39666,7 +39864,9 @@
       "category": "Hard Resources",
       "order": 23
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF19",
@@ -39687,7 +39887,9 @@
       "category": "Hard Resources",
       "order": 24
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF20",
@@ -39708,7 +39910,9 @@
       "category": "Medium Resources",
       "order": 14
     },
-    "dropChance": 0.001
+    "dropChance": 0.001,
+    "dropSource": "FishMed",
+    "dropSourceKind": "Drop"
   },
   {
     "internalName": "CardsF21",
@@ -39729,7 +39933,9 @@
       "category": "Medium Resources",
       "order": 15
     },
-    "dropChance": 0.0004
+    "dropChance": 0.0004,
+    "dropSource": "FishMed",
+    "dropSourceKind": "Drop"
   },
   {
     "internalName": "CardsF22",
@@ -39750,7 +39956,9 @@
       "category": "Medium Resources",
       "order": 16
     },
-    "dropChance": 0.0001
+    "dropChance": 0.0001,
+    "dropSource": "FishMed",
+    "dropSourceKind": "Drop"
   },
   {
     "internalName": "CardsF23",
@@ -39771,7 +39979,9 @@
       "category": "Medium Resources",
       "order": 17
     },
-    "dropChance": 2.5e-05
+    "dropChance": 2.5e-05,
+    "dropSource": "FishMed",
+    "dropSourceKind": "Drop"
   },
   {
     "internalName": "CardsF24",
@@ -39792,7 +40002,9 @@
       "category": "Hard Resources",
       "order": 5
     },
-    "dropChance": 1e-05
+    "dropChance": 1e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF25",
@@ -39813,7 +40025,9 @@
       "category": "Hard Resources",
       "order": 6
     },
-    "dropChance": 5e-06
+    "dropChance": 5e-06,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF26",
@@ -39834,7 +40048,9 @@
       "category": "Hard Resources",
       "order": 15
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF27",
@@ -39855,7 +40071,9 @@
       "category": "Hard Resources",
       "order": 16
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF28",
@@ -39876,7 +40094,9 @@
       "category": "Hard Resources",
       "order": 27
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF29",
@@ -39897,7 +40117,9 @@
       "category": "Hard Resources",
       "order": 2
     },
-    "dropChance": 3e-05
+    "dropChance": 3e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF30",
@@ -39918,7 +40140,9 @@
       "category": "Hard Resources",
       "order": 10
     },
-    "dropChance": 0.001
+    "dropChance": 0.001,
+    "dropSource": "FishBig",
+    "dropSourceKind": "Drop"
   },
   {
     "internalName": "CardsF31",
@@ -39939,7 +40163,9 @@
       "category": "Hard Resources",
       "order": 11
     },
-    "dropChance": 0.0004
+    "dropChance": 0.0004,
+    "dropSource": "FishBig",
+    "dropSourceKind": "Drop"
   },
   {
     "internalName": "CardsF32",
@@ -39960,7 +40186,9 @@
       "category": "Hard Resources",
       "order": 12
     },
-    "dropChance": 0.0001
+    "dropChance": 0.0001,
+    "dropSource": "FishBig",
+    "dropSourceKind": "Drop"
   },
   {
     "internalName": "CardsF33",
@@ -39981,7 +40209,9 @@
       "category": "Hard Resources",
       "order": 13
     },
-    "dropChance": 2.5e-05
+    "dropChance": 2.5e-05,
+    "dropSource": "FishBig",
+    "dropSourceKind": "Drop"
   },
   {
     "internalName": "CardsF34",
@@ -40002,7 +40232,9 @@
       "category": "Hard Resources",
       "order": 7
     },
-    "dropChance": 4e-08
+    "dropChance": 4e-08,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF35",
@@ -40023,7 +40255,9 @@
       "category": "Hard Resources",
       "order": 8
     },
-    "dropChance": 4e-08
+    "dropChance": 4e-08,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF36",
@@ -40044,7 +40278,9 @@
       "category": "Hard Resources",
       "order": 28
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF37",
@@ -40065,7 +40301,9 @@
       "category": "Hard Resources",
       "order": 17
     },
-    "dropChance": 5e-06
+    "dropChance": 5e-06,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF38",
@@ -40086,7 +40324,9 @@
       "category": "Hard Resources",
       "order": 18
     },
-    "dropChance": 1e-06
+    "dropChance": 1e-06,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF39",
@@ -40107,7 +40347,9 @@
       "category": "Hard Resources",
       "order": 3
     },
-    "dropChance": 2e-06
+    "dropChance": 2e-06,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF40",
@@ -40128,7 +40370,9 @@
       "category": "Hard Resources",
       "order": 9
     },
-    "dropChance": 1e-08
+    "dropChance": 1e-08,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF41",
@@ -40149,7 +40393,9 @@
       "category": "Hard Resources",
       "order": 30
     },
-    "dropChance": 0.0002
+    "dropChance": 0.0002,
+    "dropSource": "Spelunking0",
+    "dropSourceKind": "Drop"
   },
   {
     "internalName": "CardsF42",
@@ -40170,7 +40416,9 @@
       "category": "Hard Resources",
       "order": 31
     },
-    "dropChance": 8e-05
+    "dropChance": 8e-05,
+    "dropSource": "Spelunking1",
+    "dropSourceKind": "Drop"
   },
   {
     "internalName": "CardsF43",
@@ -40191,7 +40439,9 @@
       "category": "Hard Resources",
       "order": 32
     },
-    "dropChance": 3e-05
+    "dropChance": 3e-05,
+    "dropSource": "Spelunking2",
+    "dropSourceKind": "Drop"
   },
   {
     "internalName": "CardsF44",
@@ -40212,7 +40462,9 @@
       "category": "Hard Resources",
       "order": 4
     },
-    "dropChance": 1e-06
+    "dropChance": 1e-06,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF45",
@@ -40233,7 +40485,9 @@
       "category": "Hard Resources",
       "order": 29
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF46",
@@ -40254,7 +40508,9 @@
       "category": "Hard Resources",
       "order": 19
     },
-    "dropChance": 1e-06
+    "dropChance": 1e-06,
+    "dropSource": "Bug15",
+    "dropSourceKind": "Drop"
   },
   {
     "internalName": "CardsF47",
@@ -40275,7 +40531,9 @@
       "category": "Hard Resources",
       "order": 25
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsF48",
@@ -40296,7 +40554,9 @@
       "category": "Hard Resources",
       "order": 33
     },
-    "dropChance": 5e-06
+    "dropChance": 5e-06,
+    "dropSource": "Spelunking3",
+    "dropSourceKind": "Drop"
   },
   {
     "internalName": "CardsF49",
@@ -40317,7 +40577,9 @@
       "category": "Hard Resources",
       "order": 34
     },
-    "dropChance": 1e-06
+    "dropChance": 1e-06,
+    "dropSource": "Spelunking4",
+    "dropSourceKind": "Drop"
   },
   {
     "internalName": "CardsF50",
@@ -40338,7 +40600,9 @@
       "category": "Hard Resources",
       "order": 35
     },
-    "dropChance": 3e-07
+    "dropChance": 3e-07,
+    "dropSource": "Spelunking5",
+    "dropSourceKind": "Drop"
   },
   {
     "internalName": "CardsF51",
@@ -40349,7 +40613,9 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": null,
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsG1",
@@ -40370,7 +40636,9 @@
       "category": "Hyperion Nebula",
       "order": 1
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsG2",
@@ -40391,7 +40659,9 @@
       "category": "Hyperion Nebula",
       "order": 2
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsG3",
@@ -40412,7 +40682,9 @@
       "category": "Hyperion Nebula",
       "order": 3
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsG4",
@@ -40433,7 +40705,9 @@
       "category": "Hyperion Nebula",
       "order": 4
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsG5",
@@ -40454,7 +40728,9 @@
       "category": "Hyperion Nebula",
       "order": 6
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsG6",
@@ -40475,7 +40751,9 @@
       "category": "Hyperion Nebula",
       "order": 5
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsG7",
@@ -40496,7 +40774,9 @@
       "category": "Hyperion Nebula",
       "order": 7
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsG8",
@@ -40517,7 +40797,9 @@
       "category": "Hyperion Nebula",
       "order": 8
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsG9",
@@ -40538,7 +40820,9 @@
       "category": "Hyperion Nebula",
       "order": 9
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsG10",
@@ -40559,7 +40843,9 @@
       "category": "Hyperion Nebula",
       "order": 10
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsG11",
@@ -40580,7 +40866,9 @@
       "category": "Hyperion Nebula",
       "order": 11
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsG12",
@@ -40601,7 +40889,9 @@
       "category": "Hyperion Nebula",
       "order": 12
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsG13",
@@ -40622,7 +40912,9 @@
       "category": "Hyperion Nebula",
       "order": 13
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsG14",
@@ -40643,7 +40935,9 @@
       "category": "Hyperion Nebula",
       "order": 14
     },
-    "dropChance": 0.008
+    "dropChance": 0.008,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsH1",
@@ -40664,7 +40958,9 @@
       "category": "Smolderin' Plateau",
       "order": 1
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsH2",
@@ -40685,7 +40981,9 @@
       "category": "Smolderin' Plateau",
       "order": 2
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsH3",
@@ -40706,7 +41004,9 @@
       "category": "Smolderin' Plateau",
       "order": 3
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsH4",
@@ -40727,7 +41027,9 @@
       "category": "Smolderin' Plateau",
       "order": 4
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsH5",
@@ -40748,7 +41050,9 @@
       "category": "Smolderin' Plateau",
       "order": 5
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsH6",
@@ -40769,7 +41073,9 @@
       "category": "Smolderin' Plateau",
       "order": 6
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsH7",
@@ -40790,7 +41096,9 @@
       "category": "Smolderin' Plateau",
       "order": 7
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsH8",
@@ -40811,7 +41119,9 @@
       "category": "Smolderin' Plateau",
       "order": 8
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsH9",
@@ -40832,7 +41142,9 @@
       "category": "Smolderin' Plateau",
       "order": 9
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsH10",
@@ -40853,7 +41165,9 @@
       "category": "Smolderin' Plateau",
       "order": 10
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsH11",
@@ -40874,7 +41188,9 @@
       "category": "Smolderin' Plateau",
       "order": 11
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsH12",
@@ -40895,7 +41211,9 @@
       "category": "Smolderin' Plateau",
       "order": 12
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsH13",
@@ -40916,7 +41234,9 @@
       "category": "Smolderin' Plateau",
       "order": 13
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsH14",
@@ -40937,7 +41257,9 @@
       "category": "Smolderin' Plateau",
       "order": 17
     },
-    "dropChance": 0.006
+    "dropChance": 0.006,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsH15",
@@ -40958,7 +41280,9 @@
       "category": "Smolderin' Plateau",
       "order": 14
     },
-    "dropChance": 5e-05
+    "dropChance": 5e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsH16",
@@ -40979,7 +41303,9 @@
       "category": "Smolderin' Plateau",
       "order": 15
     },
-    "dropChance": 5e-05
+    "dropChance": 5e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsH17",
@@ -41000,7 +41326,9 @@
       "category": "Smolderin' Plateau",
       "order": 16
     },
-    "dropChance": 0.05
+    "dropChance": 0.05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsI1",
@@ -41021,7 +41349,9 @@
       "category": "Spirited Valley",
       "order": 1
     },
-    "dropChance": 2.5e-05
+    "dropChance": 2.5e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsI2",
@@ -41042,7 +41372,9 @@
       "category": "Spirited Valley",
       "order": 2
     },
-    "dropChance": 2e-05
+    "dropChance": 2e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsI3",
@@ -41063,7 +41395,9 @@
       "category": "Spirited Valley",
       "order": 3
     },
-    "dropChance": 1.5e-05
+    "dropChance": 1.5e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsI4",
@@ -41084,7 +41418,9 @@
       "category": "Spirited Valley",
       "order": 4
     },
-    "dropChance": 1e-05
+    "dropChance": 1e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsI5",
@@ -41105,7 +41441,9 @@
       "category": "Spirited Valley",
       "order": 5
     },
-    "dropChance": 8e-06
+    "dropChance": 8e-06,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsI6",
@@ -41126,7 +41464,9 @@
       "category": "Spirited Valley",
       "order": 6
     },
-    "dropChance": 6e-06
+    "dropChance": 6e-06,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsI7",
@@ -41147,7 +41487,9 @@
       "category": "Spirited Valley",
       "order": 7
     },
-    "dropChance": 5e-06
+    "dropChance": 5e-06,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsI8",
@@ -41168,7 +41510,9 @@
       "category": "Spirited Valley",
       "order": 8
     },
-    "dropChance": 3e-06
+    "dropChance": 3e-06,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsI9",
@@ -41189,7 +41533,9 @@
       "category": "Spirited Valley",
       "order": 9
     },
-    "dropChance": 2e-06
+    "dropChance": 2e-06,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsI10",
@@ -41210,7 +41556,9 @@
       "category": "Spirited Valley",
       "order": 10
     },
-    "dropChance": 1e-06
+    "dropChance": 1e-06,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsI11",
@@ -41231,7 +41579,9 @@
       "category": "Spirited Valley",
       "order": 11
     },
-    "dropChance": 8e-07
+    "dropChance": 8e-07,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsI12",
@@ -41252,7 +41602,9 @@
       "category": "Spirited Valley",
       "order": 12
     },
-    "dropChance": 6e-07
+    "dropChance": 6e-07,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsI13",
@@ -41273,7 +41625,9 @@
       "category": "Spirited Valley",
       "order": 13
     },
-    "dropChance": 5e-07
+    "dropChance": 5e-07,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsI14",
@@ -41294,7 +41648,9 @@
       "category": "Spirited Valley",
       "order": 14
     },
-    "dropChance": 4e-07
+    "dropChance": 4e-07,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsI15",
@@ -41315,7 +41671,9 @@
       "category": "Spirited Valley",
       "order": 15
     },
-    "dropChance": 0.002
+    "dropChance": 0.002,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsJ1",
@@ -41336,7 +41694,9 @@
       "category": "Shimmerfin Deep",
       "order": 1
     },
-    "dropChance": 1e-05
+    "dropChance": 1e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsJ2",
@@ -41357,7 +41717,9 @@
       "category": "Shimmerfin Deep",
       "order": 2
     },
-    "dropChance": 6e-06
+    "dropChance": 6e-06,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsJ3",
@@ -41378,7 +41740,9 @@
       "category": "Shimmerfin Deep",
       "order": 3
     },
-    "dropChance": 2.5e-06
+    "dropChance": 2.5e-06,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsJ4",
@@ -41399,7 +41763,9 @@
       "category": "Shimmerfin Deep",
       "order": 4
     },
-    "dropChance": 1.5e-06
+    "dropChance": 1.5e-06,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsJ5",
@@ -41420,7 +41786,9 @@
       "category": "Shimmerfin Deep",
       "order": 5
     },
-    "dropChance": 1e-06
+    "dropChance": 1e-06,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsJ6",
@@ -41441,7 +41809,9 @@
       "category": "Shimmerfin Deep",
       "order": 6
     },
-    "dropChance": 1e-05
+    "dropChance": 1e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsJ7",
@@ -41462,7 +41832,9 @@
       "category": "Shimmerfin Deep",
       "order": 7
     },
-    "dropChance": 5e-07
+    "dropChance": 5e-07,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsJ8",
@@ -41483,7 +41855,9 @@
       "category": "Shimmerfin Deep",
       "order": 8
     },
-    "dropChance": 4e-07
+    "dropChance": 4e-07,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsJ9",
@@ -41504,7 +41878,9 @@
       "category": "Shimmerfin Deep",
       "order": 9
     },
-    "dropChance": 3e-07
+    "dropChance": 3e-07,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsJ10",
@@ -41525,7 +41901,9 @@
       "category": "Shimmerfin Deep",
       "order": 10
     },
-    "dropChance": 2e-07
+    "dropChance": 2e-07,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsJ11",
@@ -41546,7 +41924,9 @@
       "category": "Shimmerfin Deep",
       "order": 11
     },
-    "dropChance": 1.5e-07
+    "dropChance": 1.5e-07,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsJ12",
@@ -41567,7 +41947,9 @@
       "category": "Shimmerfin Deep",
       "order": 12
     },
-    "dropChance": 1e-07
+    "dropChance": 1e-07,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsJ13",
@@ -41588,7 +41970,9 @@
       "category": "Shimmerfin Deep",
       "order": 13
     },
-    "dropChance": 1e-05
+    "dropChance": 1e-05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsJ14",
@@ -41609,7 +41993,9 @@
       "category": "Shimmerfin Deep",
       "order": 14
     },
-    "dropChance": 7e-06
+    "dropChance": 7e-06,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsJ15",
@@ -41630,7 +42016,9 @@
       "category": "Shimmerfin Deep",
       "order": 15
     },
-    "dropChance": 5e-06
+    "dropChance": 5e-06,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsJ16",
@@ -41651,7 +42039,9 @@
       "category": "Shimmerfin Deep",
       "order": 16
     },
-    "dropChance": 3e-06
+    "dropChance": 3e-06,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsJ17",
@@ -41672,7 +42062,9 @@
       "category": "Shimmerfin Deep",
       "order": 17
     },
-    "dropChance": 1.5e-06
+    "dropChance": 1.5e-06,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsJ18",
@@ -41693,7 +42085,9 @@
       "category": "Shimmerfin Deep",
       "order": 18
     },
-    "dropChance": 7e-07
+    "dropChance": 7e-07,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsJ19",
@@ -41714,7 +42108,9 @@
       "category": "Shimmerfin Deep",
       "order": 19
     },
-    "dropChance": 5e-07
+    "dropChance": 5e-07,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsJ20",
@@ -41735,7 +42131,9 @@
       "category": "Shimmerfin Deep",
       "order": 20
     },
-    "dropChance": 2e-07
+    "dropChance": 2e-07,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsJ21",
@@ -41756,7 +42154,9 @@
       "category": "Shimmerfin Deep",
       "order": 21
     },
-    "dropChance": 1.5e-07
+    "dropChance": 1.5e-07,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsJ22",
@@ -41777,7 +42177,9 @@
       "category": "Shimmerfin Deep",
       "order": 22
     },
-    "dropChance": 1e-07
+    "dropChance": 1e-07,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsJ23",
@@ -41798,7 +42200,9 @@
       "category": "Shimmerfin Deep",
       "order": 23
     },
-    "dropChance": 1e-07
+    "dropChance": 1e-07,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsJ24",
@@ -41819,7 +42223,9 @@
       "category": "Shimmerfin Deep",
       "order": 24
     },
-    "dropChance": 3e-08
+    "dropChance": 3e-08,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsJ99",
@@ -41840,7 +42246,9 @@
       "category": "Shimmerfin Deep",
       "order": 25
     },
-    "dropChance": 1e-06
+    "dropChance": 1e-06,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsX0",
@@ -41861,7 +42269,9 @@
       "category": "Dungeons",
       "order": 1
     },
-    "dropChance": 0.004
+    "dropChance": 0.004,
+    "dropSource": "frogP",
+    "dropSourceKind": "Dungeon"
   },
   {
     "internalName": "CardsX1",
@@ -41882,7 +42292,9 @@
       "category": "Dungeons",
       "order": 2
     },
-    "dropChance": 0.0025
+    "dropChance": 0.0025,
+    "dropSource": "frogD",
+    "dropSourceKind": "Dungeon"
   },
   {
     "internalName": "CardsX2",
@@ -41903,7 +42315,9 @@
       "category": "Dungeons",
       "order": 3
     },
-    "dropChance": 0.0025
+    "dropChance": 0.0025,
+    "dropSource": "frogY",
+    "dropSourceKind": "Dungeon"
   },
   {
     "internalName": "CardsX3",
@@ -41924,7 +42338,9 @@
       "category": "Dungeons",
       "order": 7
     },
-    "dropChance": 0.04
+    "dropChance": 0.04,
+    "dropSource": "frogGR",
+    "dropSourceKind": "Dungeon"
   },
   {
     "internalName": "CardsX4",
@@ -41945,7 +42361,9 @@
       "category": "Dungeons",
       "order": 8
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsX5",
@@ -41966,7 +42384,9 @@
       "category": "Dungeons",
       "order": 9
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsX21",
@@ -41987,7 +42407,9 @@
       "category": "Dungeons",
       "order": 10
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsX22",
@@ -42008,7 +42430,9 @@
       "category": "Dungeons",
       "order": 6
     },
-    "dropChance": 0.004
+    "dropChance": 0.004,
+    "dropSource": "frogGG",
+    "dropSourceKind": "Dungeon"
   },
   {
     "internalName": "CardsX6",
@@ -42029,7 +42453,9 @@
       "category": "Dungeons",
       "order": 11
     },
-    "dropChance": 0.005
+    "dropChance": 0.005,
+    "dropSource": "target",
+    "dropSourceKind": "Dungeon"
   },
   {
     "internalName": "CardsX7",
@@ -42050,7 +42476,9 @@
       "category": "Dungeons",
       "order": 12
     },
-    "dropChance": 0.008
+    "dropChance": 0.008,
+    "dropSource": "rocky",
+    "dropSourceKind": "Dungeon"
   },
   {
     "internalName": "CardsX8",
@@ -42071,7 +42499,9 @@
       "category": "Dungeons",
       "order": 15
     },
-    "dropChance": 0.0025
+    "dropChance": 0.0025,
+    "dropSource": "cactus",
+    "dropSourceKind": "Dungeon"
   },
   {
     "internalName": "CardsX9",
@@ -42092,7 +42522,9 @@
       "category": "Dungeons",
       "order": 13
     },
-    "dropChance": 0.0025
+    "dropChance": 0.0025,
+    "dropSource": "steakR",
+    "dropSourceKind": "Dungeon"
   },
   {
     "internalName": "CardsX10",
@@ -42113,7 +42545,9 @@
       "category": "Dungeons",
       "order": 16
     },
-    "dropChance": 0.0025
+    "dropChance": 0.0025,
+    "dropSource": "potatoB",
+    "dropSourceKind": "Dungeon"
   },
   {
     "internalName": "CardsX11",
@@ -42134,7 +42568,9 @@
       "category": "Dungeons",
       "order": 17
     },
-    "dropChance": 0.02
+    "dropChance": 0.02,
+    "dropSource": "snakeZ",
+    "dropSourceKind": "Dungeon"
   },
   {
     "internalName": "CardsX12",
@@ -42155,7 +42591,9 @@
       "category": "Dungeons",
       "order": 18
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsX13",
@@ -42176,7 +42614,9 @@
       "category": "Dungeons",
       "order": 19
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsX14",
@@ -42197,7 +42637,9 @@
       "category": "Dungeons",
       "order": 4
     },
-    "dropChance": 0.0025
+    "dropChance": 0.0025,
+    "dropSource": "frogR",
+    "dropSourceKind": "Dungeon"
   },
   {
     "internalName": "CardsX15",
@@ -42218,7 +42660,9 @@
       "category": "Dungeons",
       "order": 5
     },
-    "dropChance": 0.0025
+    "dropChance": 0.0025,
+    "dropSource": "frogW",
+    "dropSourceKind": "Dungeon"
   },
   {
     "internalName": "CardsX16",
@@ -42239,7 +42683,9 @@
       "category": "Dungeons",
       "order": 14
     },
-    "dropChance": 0.07
+    "dropChance": 0.07,
+    "dropSource": "totem",
+    "dropSourceKind": "Dungeon"
   },
   {
     "internalName": "CardsX17",
@@ -42260,7 +42706,9 @@
       "category": "Dungeons",
       "order": 20
     },
-    "dropChance": 0.017
+    "dropChance": 0.017,
+    "dropSource": "iceknight",
+    "dropSourceKind": "Dungeon"
   },
   {
     "internalName": "CardsX18",
@@ -42281,7 +42729,9 @@
       "category": "Dungeons",
       "order": 21
     },
-    "dropChance": 0.02
+    "dropChance": 0.02,
+    "dropSource": "iceBossZ",
+    "dropSourceKind": "Dungeon"
   },
   {
     "internalName": "CardsX19",
@@ -42302,7 +42752,9 @@
       "category": "Dungeons",
       "order": 22
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsX20",
@@ -42323,7 +42775,9 @@
       "category": "Dungeons",
       "order": 23
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsY0",
@@ -42344,7 +42798,9 @@
       "category": "Event",
       "order": 1
     },
-    "dropChance": 0.05
+    "dropChance": 0.05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsY1",
@@ -42365,7 +42821,9 @@
       "category": "Event",
       "order": 2
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsY2",
@@ -42386,7 +42844,9 @@
       "category": "Event",
       "order": 3
     },
-    "dropChance": 0.05
+    "dropChance": 0.05,
+    "dropSource": "SummerEvent2",
+    "dropSourceKind": "Drop"
   },
   {
     "internalName": "CardsY3",
@@ -42407,7 +42867,9 @@
       "category": "Event",
       "order": 4
     },
-    "dropChance": 0.085
+    "dropChance": 0.085,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsY4",
@@ -42428,7 +42890,9 @@
       "category": "Event",
       "order": 5
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsY5",
@@ -42449,7 +42913,9 @@
       "category": "Event",
       "order": 6
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsY6",
@@ -42470,7 +42936,9 @@
       "category": "Event",
       "order": 8
     },
-    "dropChance": 0.05
+    "dropChance": 0.05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsY7",
@@ -42491,7 +42959,9 @@
       "category": "Event",
       "order": 9
     },
-    "dropChance": 0.05
+    "dropChance": 0.05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsY8",
@@ -42512,7 +42982,9 @@
       "category": "Event",
       "order": 10
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsY9",
@@ -42533,7 +43005,9 @@
       "category": "Event",
       "order": 11
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsY10",
@@ -42554,7 +43028,9 @@
       "category": "Event",
       "order": 13
     },
-    "dropChance": 0.03
+    "dropChance": 0.03,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsY11",
@@ -42575,7 +43051,9 @@
       "category": "Event",
       "order": 14
     },
-    "dropChance": 0.05
+    "dropChance": 0.05,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsY12",
@@ -42596,7 +43074,9 @@
       "category": "Event",
       "order": 15
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsY13",
@@ -42617,7 +43097,9 @@
       "category": "Event",
       "order": 12
     },
-    "dropChance": 0.03
+    "dropChance": 0.03,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsY14",
@@ -42638,7 +43120,9 @@
       "category": "Event",
       "order": 16
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsY15",
@@ -42659,7 +43143,9 @@
       "category": "Event",
       "order": 7
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsY16",
@@ -42680,7 +43166,9 @@
       "category": "Event",
       "order": 17
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsY17",
@@ -42701,7 +43189,9 @@
       "category": "Event",
       "order": 18
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsY18",
@@ -42722,7 +43212,9 @@
       "category": "Event",
       "order": 19
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsY19",
@@ -42743,7 +43235,9 @@
       "category": "Event",
       "order": 20
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsY20",
@@ -42764,7 +43258,9 @@
       "category": "Event",
       "order": 21
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsY21",
@@ -42785,7 +43281,9 @@
       "category": "Event",
       "order": 22
     },
-    "dropChance": 0
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsY22",
@@ -42806,7 +43304,9 @@
       "category": "Event",
       "order": 23
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsY23",
@@ -42827,7 +43327,9 @@
       "category": "Event",
       "order": 24
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsY24",
@@ -42848,7 +43350,9 @@
       "category": "Event",
       "order": 25
     },
-    "dropChance": null
+    "dropChance": null,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsZ0",
@@ -42869,7 +43373,9 @@
       "category": "Bosses",
       "order": 2
     },
-    "dropChance": 0.03
+    "dropChance": 0.03,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsZ1",
@@ -42890,7 +43396,9 @@
       "category": "Bosses",
       "order": 3
     },
-    "dropChance": 0.03
+    "dropChance": 0.03,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsZ2",
@@ -42911,7 +43419,9 @@
       "category": "Bosses",
       "order": 5
     },
-    "dropChance": 0.045
+    "dropChance": 0.04,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsZ3",
@@ -42932,7 +43442,9 @@
       "category": "Bosses",
       "order": 10
     },
-    "dropChance": 0.025
+    "dropChance": 0.025,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsZ4",
@@ -42953,7 +43465,9 @@
       "category": "Bosses",
       "order": 6
     },
-    "dropChance": 0.02
+    "dropChance": 0.02,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsZ5",
@@ -42974,7 +43488,9 @@
       "category": "Bosses",
       "order": 8
     },
-    "dropChance": 0.024
+    "dropChance": 0.024,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsZ6",
@@ -42995,7 +43511,9 @@
       "category": "Bosses",
       "order": 9
     },
-    "dropChance": 0.04
+    "dropChance": 0.04,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsZ7",
@@ -43016,7 +43534,9 @@
       "category": "Bosses",
       "order": 11
     },
-    "dropChance": 0.016
+    "dropChance": 0.016,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsZ8",
@@ -43037,7 +43557,9 @@
       "category": "Bosses",
       "order": 14
     },
-    "dropChance": 0.007
+    "dropChance": 0.007,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsZ9",
@@ -43058,7 +43580,9 @@
       "category": "Bosses",
       "order": 15
     },
-    "dropChance": 0.004
+    "dropChance": 0.004,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsZ10",
@@ -43079,7 +43603,9 @@
       "category": "Bosses",
       "order": 18
     },
-    "dropChance": 0.004
+    "dropChance": 0.004,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsZ11",
@@ -43100,7 +43626,9 @@
       "category": "Bosses",
       "order": 19
     },
-    "dropChance": 0.002
+    "dropChance": 0.002,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsZ12",
@@ -43121,7 +43649,9 @@
       "category": "Bosses",
       "order": 13
     },
-    "dropChance": 0.2
+    "dropChance": 0.2,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsZ13",
@@ -43142,7 +43672,9 @@
       "category": "Bosses",
       "order": 17
     },
-    "dropChance": 0.2
+    "dropChance": 0.2,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsZ14",
@@ -43163,7 +43695,9 @@
       "category": "Bosses",
       "order": 7
     },
-    "dropChance": 0.02
+    "dropChance": 0.02,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsZ15",
@@ -43184,7 +43718,9 @@
       "category": "Bosses",
       "order": 12
     },
-    "dropChance": 0.02
+    "dropChance": 0.02,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsZ16",
@@ -43205,7 +43741,9 @@
       "category": "Bosses",
       "order": 16
     },
-    "dropChance": 0.002
+    "dropChance": 0.002,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsZ17",
@@ -43226,7 +43764,9 @@
       "category": "Bosses",
       "order": 20
     },
-    "dropChance": 0.003
+    "dropChance": 0.003,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsZ18",
@@ -43247,7 +43787,9 @@
       "category": "Bosses",
       "order": 22
     },
-    "dropChance": 0.0008
+    "dropChance": 0.0008,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsZ19",
@@ -43268,7 +43810,9 @@
       "category": "Bosses",
       "order": 23
     },
-    "dropChance": 0.0008
+    "dropChance": 0.0008,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsZ20",
@@ -43289,7 +43833,9 @@
       "category": "Bosses",
       "order": 24
     },
-    "dropChance": 0.0008
+    "dropChance": 0.0008,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsZ21",
@@ -43310,7 +43856,9 @@
       "category": "Bosses",
       "order": 26
     },
-    "dropChance": 0.001
+    "dropChance": 0.001,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsZ22",
@@ -43331,7 +43879,9 @@
       "category": "Bosses",
       "order": 27
     },
-    "dropChance": 0.001
+    "dropChance": 0.0005,
+    "dropSource": "Boss6A",
+    "dropSourceKind": "Drop"
   },
   {
     "internalName": "CardsZ23",
@@ -43352,7 +43902,9 @@
       "category": "Bosses",
       "order": 28
     },
-    "dropChance": 0.001
+    "dropChance": 0.0001,
+    "dropSource": "Boss6A",
+    "dropSourceKind": "Drop"
   },
   {
     "internalName": "CardsZ24",
@@ -43373,7 +43925,9 @@
       "category": "Bosses",
       "order": 21
     },
-    "dropChance": 0.001
+    "dropChance": 0.001,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsZ25",
@@ -43394,7 +43948,9 @@
       "category": "Bosses",
       "order": 25
     },
-    "dropChance": 0.001
+    "dropChance": 0.001,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsZ26",
@@ -43415,7 +43971,9 @@
       "category": "Bosses",
       "order": 1
     },
-    "dropChance": 0.99
+    "dropChance": 0.99,
+    "dropSource": "",
+    "dropSourceKind": ""
   },
   {
     "internalName": "CardsZ27",
@@ -43436,6 +43994,8 @@
       "category": "Bosses",
       "order": 29
     },
-    "dropChance": 1e-07
+    "dropChance": 1e-07,
+    "dropSource": "",
+    "dropSourceKind": ""
   }
 ]

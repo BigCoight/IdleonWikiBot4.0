@@ -117,6 +117,7 @@ def test_the_table_is_actually_being_read() -> None:
     # both of them pass over an empty set and prove nothing.
     gets, posts = _described()
     assert len(gets) >= 8
-    # `/run`, `/review/decide`, the labelling screen's preview and save, and
-    # the capture view's offer and save.
-    assert len(posts) == 6
+    # `/run` and `/jobs/cancel`, `/review/decide`, the labelling screen's
+    # preview and save, the capture view's offer and save, and the commit
+    # view's commit, undo, push and tests.
+    assert len(posts) == 11

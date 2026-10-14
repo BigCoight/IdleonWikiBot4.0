@@ -1,0 +1,23 @@
+{# One job, followed live by `followJob` in base.html: its state, a bar for how
+   far it is, cancel, and its output as it arrives. Hidden until a job is
+   attached. #}
+{% macro job_panel(id="job") %}
+<section class="job-panel" id="{{ id }}" hidden>
+  <div class="job-head">
+    <span class="job-title"></span>
+    <span class="job-state state"></span>
+    <span class="actions">
+      <button type="button" class="secondary job-cancel" hidden>Cancel</button>
+      <a class="job-open" href="/jobs">Open the job</a>
+      <a class="job-logfile" href="/jobs">Full log</a>
+    </span>
+  </div>
+  <p class="job-command mono dim"></p>
+  <div class="progress">
+    <div class="progress-head"><span class="what"></span><span class="count"></span></div>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+    <div class="progress-now"></div>
+  </div>
+  <pre class="stream job-log"></pre>
+</section>
+{% endmacro %}

@@ -1,0 +1,52 @@
+[
+  {
+    "key": "AnvilProdCost",
+    "most": 90,
+    "sharedWith": []
+  },
+  {
+    "key": "BubbleCostOr",
+    "most": 95,
+    "sharedWith": []
+  },
+  {
+    "key": "BubbleCostGr",
+    "most": 95,
+    "sharedWith": []
+  },
+  {
+    "key": "BubbleCostPu",
+    "most": 95,
+    "sharedWith": []
+  },
+  {
+    "key": "BubbleCostYe",
+    "most": 95,
+    "sharedWith": []
+  },
+  {
+    "key": "BubbleCost",
+    "most": 95,
+    "sharedWith": ["AlchVials.AlchBubbleCost"]
+  },
+  {
+    "key": "StatueStartEXP",
+    "most": 50,
+    "sharedWith": []
+  },
+  {
+    "key": "Y4",
+    "most": 35,
+    "sharedWith": []
+  },
+  {
+    "key": "Y13",
+    "most": 20,
+    "sharedWith": []
+  },
+  {
+    "key": "W14",
+    "most": 50,
+    "sharedWith": []
+  }
+]

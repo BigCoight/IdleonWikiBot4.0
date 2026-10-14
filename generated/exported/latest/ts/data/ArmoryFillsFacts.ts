@@ -189,7 +189,8 @@ export const initArmoryFillsFacts = () => {
             "parchmentChance": 0.001,
             "surplusRow": 38,
             "recycleCap": 0.75,
-            "marbleBase": 1000
+            "marbleBase": 1000,
+            "marbleGrowth": 300
         })    
 ]
 }

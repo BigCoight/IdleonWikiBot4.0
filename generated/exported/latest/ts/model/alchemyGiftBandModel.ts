@@ -1,5 +1,3 @@
-import { AlchemyGiftBandModel } from './alchemyGiftBandModel';
-
 export interface AlchemyGiftBandModel {
     below?: number,
     items?: string[],

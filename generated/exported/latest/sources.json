@@ -7,6 +7,10 @@
   "source": "table",
   "category": "Misc"
  },
+ "AchievementTaskFacts": {
+  "source": "code",
+  "category": "Misc"
+ },
  "ActiveTalentRepo": {
   "source": "table",
   "category": "Talents"
@@ -139,6 +143,10 @@
   "source": "table",
   "category": "Worlds/5/Hole"
  },
+ "BellMethodOddsRecordFacts": {
+  "source": "code",
+  "category": "Worlds/5/Hole"
+ },
  "BellMethodRepo": {
   "source": "table",
   "category": "Worlds/5/Hole"
@@ -150,6 +158,10 @@
  "BirthdayCardRepo": {
   "source": "derived",
   "category": "Item"
+ },
+ "BirthdayGiftDropFacts": {
+  "source": "code",
+  "category": "Talents"
  },
  "BogLogGuessRepo": {
   "source": "derived",
@@ -254,6 +266,10 @@
  "BubbaUpgradeRepo": {
   "source": "derived",
   "category": "Worlds/7"
+ },
+ "BubbleCapFacts": {
+  "source": "code",
+  "category": "Worlds/2"
  },
  "ButtonBonusFacts": {
   "source": "code",
@@ -395,6 +411,10 @@
   "source": "code",
   "category": "Worlds/4"
  },
+ "CookingMasteryRepo": {
+  "source": "derived",
+  "category": "Worlds/4"
+ },
  "CookingMealLevelCostRepo": {
   "source": "derived",
   "category": "Worlds/4"
@@ -418,6 +438,10 @@
  "CookingSpiceRepo": {
   "source": "derived",
   "category": "Worlds/4"
+ },
+ "CoralKidSwapFacts": {
+  "source": "code",
+  "category": "Worlds/7"
  },
  "CoralKidUpgradeRepo": {
   "source": "derived",
@@ -524,7 +548,7 @@
   "category": "Dungeon"
  },
  "DungeonFlurboShopRepo": {
-  "source": "table",
+  "source": "derived",
   "category": "Dungeon"
  },
  "DungeonItemRepo": {
@@ -571,6 +595,10 @@
   "source": "table",
   "category": "Worlds/6"
  },
+ "EmporiumUnlockFacts": {
+  "source": "derived",
+  "category": "Worlds/6"
+ },
  "EnemyNavRepo": {
   "source": "derived",
   "category": "Enemies"
@@ -592,7 +620,7 @@
   "category": "Misc/Equinox"
  },
  "EquinoxUpgradeRepo": {
-  "source": "table",
+  "source": "derived",
   "category": "Misc/Equinox"
  },
  "EquipmentSetMemberRepo": {
@@ -620,6 +648,10 @@
   "category": "Events"
  },
  "EventMinigamePrizeFacts": {
+  "source": "code",
+  "category": "Events"
+ },
+ "EventPetHistoryRepo": {
   "source": "code",
   "category": "Events"
  },
@@ -707,6 +739,14 @@
   "source": "table",
   "category": "Worlds/5/Hole"
  },
+ "FractalIslandBonusFacts": {
+  "source": "code",
+  "category": "Worlds/2"
+ },
+ "FriendBonusHistoryRepo": {
+  "source": "code",
+  "category": "Misc"
+ },
  "FrogCauldronStageFacts": {
   "source": "code",
   "category": "Dungeon"
@@ -739,6 +779,10 @@
   "source": "table",
   "category": "Worlds/5"
  },
+ "GamingCrownFacts": {
+  "source": "code",
+  "category": "Worlds/5"
+ },
  "GamingFertilizerRepo": {
   "source": "derived",
   "category": "Worlds/5"
@@ -769,6 +813,10 @@
  },
  "GamingSeashellRankFacts": {
   "source": "code",
+  "category": "Worlds/5"
+ },
+ "GamingShopUpgradeRepo": {
+  "source": "derived",
   "category": "Worlds/5"
  },
  "GamingSnailRankFacts": {
@@ -825,6 +873,10 @@
  },
  "HarpNoteRepo": {
   "source": "hand",
+  "category": "Worlds/5/Hole"
+ },
+ "HarpRulesRecordFacts": {
+  "source": "code",
   "category": "Worlds/5/Hole"
  },
  "HarpStringRepo": {
@@ -943,11 +995,19 @@
   "source": "code",
   "category": "Worlds/5/Hole"
  },
+ "JusticeRuleFacts": {
+  "source": "code",
+  "category": "Worlds/5/Hole"
+ },
  "KillroyPrimeFacts": {
   "source": "code",
   "category": "Misc"
  },
  "KillroyRoomUpgradeFacts": {
+  "source": "code",
+  "category": "Misc"
+ },
+ "KillroyShopLimitRecordFacts": {
   "source": "code",
   "category": "Misc"
  },
@@ -965,6 +1025,10 @@
  },
  "LabBonusRepo": {
   "source": "table",
+  "category": "Worlds/4"
+ },
+ "LabBubbleLevelsRecordFacts": {
+  "source": "code",
   "category": "Worlds/4"
  },
  "LabChipRepo": {
@@ -1023,9 +1087,21 @@
   "source": "table",
   "category": "Misc"
  },
+ "MarbleDropsFacts": {
+  "source": "code",
+  "category": "Worlds/7"
+ },
  "MasterClassTaskFacts": {
   "source": "code",
   "category": "Misc"
+ },
+ "MeasurementRulesFacts": {
+  "source": "code",
+  "category": "Worlds/5"
+ },
+ "MedalSeedsFacts": {
+  "source": "code",
+  "category": "Worlds/6"
  },
  "MegaRewardFacts": {
   "source": "code",
@@ -1098,6 +1174,10 @@
  "NametagDepositFacts": {
   "source": "code",
   "category": "Worlds/7"
+ },
+ "NpcAppearanceFacts": {
+  "source": "derived",
+  "category": "NPCs"
  },
  "NpcHeadRepo": {
   "source": "derived",
@@ -1256,7 +1336,7 @@
   "category": "Worlds/7"
  },
  "ResearchShapeRepo": {
-  "source": "table",
+  "source": "derived",
   "category": "Worlds/7"
  },
  "RiftBonusDetailRepo": {
@@ -1289,6 +1369,10 @@
  },
  "RoyalOutpostRepo": {
   "source": "derived",
+  "category": "Worlds/7"
+ },
+ "RoyalParchmentDropsFacts": {
+  "source": "code",
   "category": "Worlds/7"
  },
  "RoyalResourceRepo": {
@@ -1339,6 +1423,10 @@
   "source": "derived",
   "category": "Misc"
  },
+ "SceneSpawnFacts": {
+  "source": "derived",
+  "category": "Enemies"
+ },
  "ServerVarRepo": {
   "source": "server",
   "category": "Server"
@@ -1346,6 +1434,10 @@
  "ShimmerChallengeFacts": {
   "source": "code",
   "category": "Worlds/2"
+ },
+ "ShopTaskPurchaseFacts": {
+  "source": "code",
+  "category": "Item"
  },
  "SkillRepo": {
   "source": "table",
@@ -1523,7 +1615,23 @@
   "source": "derived",
   "category": "Worlds/7"
  },
+ "TalentBonusRuleFacts": {
+  "source": "code",
+  "category": "Talents"
+ },
+ "TalentBookLevelFacts": {
+  "source": "code",
+  "category": "Talents"
+ },
  "TalentBookRepo": {
+  "source": "derived",
+  "category": "Talents"
+ },
+ "TalentCapBoosterFacts": {
+  "source": "code",
+  "category": "Talents"
+ },
+ "TalentCapBubbleFacts": {
   "source": "derived",
   "category": "Talents"
  },
@@ -1535,12 +1643,24 @@
   "source": "table",
   "category": "Talents"
  },
+ "TalentEnhancementThresholdFacts": {
+  "source": "code",
+  "category": "Talents"
+ },
  "TalentLibraryVipRepo": {
   "source": "derived",
   "category": "Misc"
  },
+ "TalentPickFacts": {
+  "source": "code",
+  "category": "Talents"
+ },
  "TalentRepo": {
   "source": "derived",
+  "category": "Talents"
+ },
+ "TalentTotalBonusFacts": {
+  "source": "code",
   "category": "Talents"
  },
  "TalentTreeRepo": {
@@ -1552,7 +1672,7 @@
   "category": "Misc"
  },
  "TaskShopUpgradeRepo": {
-  "source": "table",
+  "source": "derived",
   "category": "Misc"
  },
  "TaskUnlockRepo": {
@@ -1603,6 +1723,14 @@
   "source": "code",
   "category": "Misc"
  },
+ "TournamentLevelUpRepo": {
+  "source": "server",
+  "category": "Server"
+ },
+ "TournamentShopItemRepo": {
+  "source": "server",
+  "category": "Server"
+ },
  "TrappingCritterRepo": {
   "source": "table",
   "category": "Item"
@@ -1614,6 +1742,10 @@
  "VaultUpgradeRepo": {
   "source": "derived",
   "category": "Misc"
+ },
+ "VendorPriceFacts": {
+  "source": "code",
+  "category": "Item"
  },
  "VendorRepo": {
   "source": "table",
@@ -1629,6 +1761,10 @@
  },
  "WeeklyBossShopRepo": {
   "source": "table",
+  "category": "Misc/WeeklyBoss"
+ },
+ "WeeklyDigitTasksFacts": {
+  "source": "code",
   "category": "Misc/WeeklyBoss"
  },
  "WeeklyShopPickFacts": {
@@ -1668,7 +1804,7 @@
   "category": "Worlds/3"
  },
  "WorshipTotemRepo": {
-  "source": "table",
+  "source": "derived",
   "category": "Worlds/3"
  },
  "WorshipTowerTraitRepo": {

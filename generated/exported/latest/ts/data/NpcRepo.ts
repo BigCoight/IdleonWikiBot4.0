@@ -198,6 +198,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 3,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Poops_Defeated:"),
@@ -248,6 +250,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -280,6 +284,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": 45,
+                    "levelType": ExpTypeEnum.Class,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -395,6 +401,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -767,6 +775,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -798,6 +808,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 7,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Unclothed_Kills:"),
@@ -852,6 +864,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -884,6 +898,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -989,6 +1005,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -1069,6 +1087,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -1269,6 +1289,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -1306,6 +1328,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -1338,6 +1362,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": 10,
+                    "levelType": ExpTypeEnum.Choppin,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -1370,6 +1396,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -1979,6 +2007,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 7,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Defeat_Green_Spores:"),
@@ -2017,6 +2047,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 10,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Craft_Boxing_Gloves:"),
@@ -2056,6 +2088,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 14,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Reach_map_2:"),
@@ -2101,6 +2135,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 0,
                     "noSpaceIndex": 18,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Spend_Talent_Points:"),
@@ -2140,6 +2176,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -2171,6 +2209,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 26,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Farmer_Brim_Crafted:"),
@@ -2215,6 +2255,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 50,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Reach_Map_3:"),
@@ -2271,6 +2313,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -2297,6 +2341,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 40,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Reach_Boss_Room:"),
@@ -2341,6 +2387,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 43,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Amarok_Boss_Defeated:"),
@@ -2401,6 +2449,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": 50,
+                    "levelType": ExpTypeEnum.Class,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -2422,6 +2472,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 53,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Claim_AFK_on_2nd_Char:"),
@@ -2660,6 +2712,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -2707,6 +2761,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -2754,6 +2810,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -3079,6 +3137,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -3111,6 +3171,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -3137,6 +3199,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 10,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Upgrades_Bought:"),
@@ -3181,6 +3245,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": 11,
+                    "levelType": ExpTypeEnum.Mining,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -3213,6 +3279,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -3768,6 +3836,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -3810,6 +3880,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -3836,6 +3908,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 13,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Mushrooms_Defeated:"),
@@ -3880,6 +3954,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -3922,6 +3998,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -3969,6 +4047,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -4000,6 +4080,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 31,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Teacup_Retrieved:"),
@@ -4061,6 +4143,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -4093,6 +4177,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -4130,6 +4216,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -4167,6 +4255,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -4199,6 +4289,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -4389,6 +4481,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -4421,6 +4515,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -4458,6 +4554,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": 7,
+                    "levelType": ExpTypeEnum.Choppin,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -4709,6 +4807,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 0,
                     "noSpaceIndex": 6,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Buy_Stamp_from_Shop:"),
@@ -5010,6 +5110,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 0,
                     "noSpaceIndex": 3,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Achieve_Level_10:"),
@@ -5043,6 +5145,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 24,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Select_a_New_Class:"),
@@ -5081,6 +5185,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 18,
                     "itemRequirements": [],
+                    "levelRequirement": 40,
+                    "levelType": ExpTypeEnum.Class,
                     "customRequirements": [
                         {
                             "description": new GameText("House_Monster_Found:"),
@@ -5119,6 +5225,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 21,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Baba_Yaga_Defeated:"),
@@ -5331,6 +5439,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -5363,6 +5473,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -5395,6 +5507,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -5565,6 +5679,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -5597,6 +5713,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -5623,6 +5741,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 9,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Become_a_Journeyman:"),
@@ -5859,6 +5979,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 6,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Mining_Lv"),
@@ -5904,6 +6026,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 9,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Fishing_Lv"),
@@ -5950,6 +6074,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -5981,6 +6107,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 16,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Become_a_Maestro:"),
@@ -6392,6 +6520,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 6,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Slimes_Defeated"),
@@ -6442,6 +6572,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -6484,6 +6616,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -6515,6 +6649,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 24,
                     "itemRequirements": [],
+                    "levelRequirement": 30,
+                    "levelType": ExpTypeEnum.Class,
                     "customRequirements": [
                         {
                             "description": new GameText("AFK_at_Spores:"),
@@ -6548,6 +6684,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 27,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("AFK_at_Frogs:"),
@@ -6581,6 +6719,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 30,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("AFK_at_Slimes:"),
@@ -6828,6 +6968,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -6859,6 +7001,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 7,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Choppin_Score:"),
@@ -6903,6 +7047,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -6929,6 +7075,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 0,
                     "noSpaceIndex": 13,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Meet_New_People:"),
@@ -6979,6 +7127,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -7219,6 +7369,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": 60,
+                    "levelType": ExpTypeEnum.Class,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -7245,6 +7397,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 9,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Rich_Guy_Invited:"),
@@ -7290,6 +7444,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 12,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Goblins_Defeated:"),
@@ -7329,6 +7485,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 15,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Boss_Kills:"),
@@ -7587,6 +7745,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -7614,6 +7774,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -7699,6 +7861,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -7799,6 +7963,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -8014,6 +8180,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -8046,6 +8214,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -8093,6 +8263,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -8124,6 +8296,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 14,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Total_Stamp_Lv:"),
@@ -8271,6 +8445,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": 50,
+                    "levelType": ExpTypeEnum.Class,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -8501,6 +8677,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -8538,6 +8716,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": 21,
+                    "levelType": ExpTypeEnum.Class,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -8575,6 +8755,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -8617,6 +8799,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -8857,6 +9041,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -8888,6 +9074,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 0,
                     "noSpaceIndex": 8,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Select_a_Sub_Class:"),
@@ -9065,6 +9253,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -9091,6 +9281,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 9,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Cans_In-a-row:"),
@@ -9318,6 +9510,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -9349,6 +9543,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 6,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Fish_Caught:"),
@@ -9394,6 +9590,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -9579,6 +9777,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -9610,6 +9810,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 5,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Fish_Minigame_Score:"),
@@ -9648,6 +9850,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 8,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Fishing_Score_Total:"),
@@ -9686,6 +9890,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 11,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Catch_the_Whale:"),
@@ -9833,6 +10039,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -10133,6 +10341,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -10170,6 +10380,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -10196,6 +10408,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 15,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Plan-It_Express_Orders:"),
@@ -10235,6 +10449,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": 42,
+                    "levelType": ExpTypeEnum.Class,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -10479,6 +10695,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 6,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Potato_Kills:"),
@@ -10517,6 +10735,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 10,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Bullets_Crafted:"),
@@ -10561,6 +10781,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 14,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Epic_KO:"),
@@ -10594,6 +10816,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 18,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Players_spoken_to:"),
@@ -10851,6 +11075,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -10872,6 +11098,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 6,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Moonmen_Defeated:"),
@@ -10922,6 +11150,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -11241,6 +11471,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 5,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Coins_Collected:"),
@@ -11274,6 +11506,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 9,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Hoops_In-A-Row:"),
@@ -11334,6 +11568,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -11366,6 +11602,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -11392,6 +11630,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 18,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Wear_All_Gold"),
@@ -11430,6 +11670,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 25,
                     "itemRequirements": [],
+                    "levelRequirement": 61,
+                    "levelType": ExpTypeEnum.Class,
                     "customRequirements": [
                         {
                             "description": new GameText("Defeat_Sandcastles:"),
@@ -11698,6 +11940,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -11740,6 +11984,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": 35,
+                    "levelType": ExpTypeEnum.Fishing,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -11777,6 +12023,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": 40,
+                    "levelType": ExpTypeEnum.Fishing,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -11814,6 +12062,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": 50,
+                    "levelType": ExpTypeEnum.Fishing,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -11856,6 +12106,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": 70,
+                    "levelType": ExpTypeEnum.Fishing,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -11893,6 +12145,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": 90,
+                    "levelType": ExpTypeEnum.Fishing,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -12032,6 +12286,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 4,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Boops_Bopped:"),
@@ -12066,6 +12322,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -12373,6 +12631,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -12405,6 +12665,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -12431,6 +12693,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 10,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Survive_being_Eaten:"),
@@ -12475,6 +12739,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 17,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Other_players_lured:"),
@@ -12722,6 +12988,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -12753,6 +13021,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 7,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Blue_Alch_Vials:"),
@@ -12791,6 +13061,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 11,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Reach_Ol'_Straightaway:"),
@@ -12829,6 +13101,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 16,
                     "itemRequirements": [],
+                    "levelRequirement": 70,
+                    "levelType": ExpTypeEnum.Class,
                     "customRequirements": [
                         {
                             "description": new GameText("Secret_Boss_Defeated:"),
@@ -13070,6 +13344,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 4,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Platform_1_Found:"),
@@ -13131,6 +13407,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -13162,6 +13440,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 11,
                     "itemRequirements": [],
+                    "levelRequirement": 70,
+                    "levelType": ExpTypeEnum.Class,
                     "customRequirements": [
                         {
                             "description": new GameText("Up's_Given:"),
@@ -13195,6 +13475,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 16,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Puzzle_Complete:"),
@@ -13387,6 +13669,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -13424,6 +13708,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -14093,6 +14379,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 2,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Kill_Pots:"),
@@ -14126,6 +14414,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 5,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("No-Hat_Kill:"),
@@ -14164,6 +14454,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 8,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Characters_Created:"),
@@ -14203,6 +14495,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -14234,6 +14528,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 20,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Bubble_Unlocked:"),
@@ -14278,6 +14574,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 0,
                     "noSpaceIndex": 23,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Vials_Unlocked:"),
@@ -14306,6 +14604,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 25,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Criminal_Found:"),
@@ -14350,6 +14650,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -14387,6 +14689,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -14413,6 +14717,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 39,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Steal_from_Goldric:"),
@@ -14446,6 +14752,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 45,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Resold_Dubloons:"),
@@ -14479,6 +14787,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 48,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Donations_Made:"),
@@ -14512,6 +14822,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 51,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Geezers_Helped:"),
@@ -14540,6 +14852,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 55,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Efaunt_Defeated:"),
@@ -14600,6 +14914,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -14704,6 +15020,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 3,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Frogs_Defeated:"),
@@ -15100,6 +15418,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 3,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Mimics_Defeated:"),
@@ -15145,6 +15465,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": 45,
+                    "levelType": ExpTypeEnum.Class,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -15176,6 +15498,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 12,
                     "itemRequirements": [],
+                    "levelRequirement": 55,
+                    "levelType": ExpTypeEnum.Class,
                     "customRequirements": [
                         {
                             "description": new GameText("Colosseum_Score:"),
@@ -15209,6 +15533,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 16,
                     "itemRequirements": [],
+                    "levelRequirement": 65,
+                    "levelType": ExpTypeEnum.Class,
                     "customRequirements": [
                         {
                             "description": new GameText("Waves_Completed:"),
@@ -15253,6 +15579,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 20,
                     "itemRequirements": [],
+                    "levelRequirement": 75,
+                    "levelType": ExpTypeEnum.Class,
                     "customRequirements": [
                         {
                             "description": new GameText("1st_Colosseum:"),
@@ -15303,6 +15631,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 26,
                     "itemRequirements": [],
+                    "levelRequirement": 130,
+                    "levelType": ExpTypeEnum.Class,
                     "customRequirements": [
                         {
                             "description": new GameText("Win_W4_Colosseum:"),
@@ -15336,6 +15666,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 29,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Win_W5_Colosseum:"),
@@ -15374,6 +15706,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 32,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Win_W6_Colosseum:"),
@@ -15575,6 +15909,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 4,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Mafiosos_Defeated:"),
@@ -15614,6 +15950,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 7,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Mafiosos_Defeated:"),
@@ -15675,6 +16013,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": 55,
+                    "levelType": ExpTypeEnum.Class,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -15864,6 +16204,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 5,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Ghosts_Defeated:"),
@@ -15913,6 +16255,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -15939,6 +16283,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 12,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Mobs_Defeated:"),
@@ -16054,6 +16400,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 5,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Constellation_A-2:"),
@@ -16211,6 +16559,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -16237,6 +16587,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 6,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Defeat_Heart_Slimes:"),
@@ -16387,6 +16739,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 4,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Open_Egg_Capsule:"),
@@ -16425,6 +16779,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 8,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Find_New_Gold_Egg:"),
@@ -16536,6 +16892,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -17010,6 +17368,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 4,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Refinery_Turned_On:"),
@@ -17044,6 +17404,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 8,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Buy_Trap_from_Shop:"),
@@ -17083,6 +17445,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 11,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("3D_Printer_Built:"),
@@ -17128,6 +17492,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 16,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Summon_Goblin_Gorefest:"),
@@ -17167,6 +17533,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 20,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Take_Samples:"),
@@ -17206,6 +17574,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -17233,6 +17603,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -17260,6 +17632,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -17281,6 +17655,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 37,
                     "itemRequirements": [],
+                    "levelRequirement": 80,
+                    "levelType": ExpTypeEnum.Class,
                     "customRequirements": [
                         {
                             "description": new GameText("Chizoar_Defeated:"),
@@ -17335,6 +17711,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -17619,6 +17997,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 3,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Odd_Dmg_in_a_Row:"),
@@ -17652,6 +18032,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 6,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Frog_Defeated:"),
@@ -17685,6 +18067,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 10,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Cryo_Kills:"),
@@ -17719,6 +18103,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 13,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Coin_Collected:"),
@@ -17763,6 +18149,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -17784,6 +18172,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 19,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Orbs_Shattered:"),
@@ -17818,6 +18208,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 22,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("C._Chizoar_Killed:"),
@@ -18004,6 +18396,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 2,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Neyeptunes_Killed:"),
@@ -18032,6 +18426,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 5,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Single_Kill_XP:"),
@@ -18060,6 +18456,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 8,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Giant_Eye's_Killed:"),
@@ -18099,6 +18497,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -18293,6 +18693,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 7,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Cryosnake:"),
@@ -18337,6 +18739,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 10,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Monsters_Defeated:"),
@@ -18381,6 +18785,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 13,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Monsters_Defeated:"),
@@ -18698,6 +19104,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 4,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Shrines_Placed:"),
@@ -18726,6 +19134,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 7,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Coins_on_Ground:"),
@@ -18754,6 +19164,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 10,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Pen_Sample_Size:"),
@@ -18788,6 +19200,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -18814,6 +19228,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 17,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Idle_with_Snouts:"),
@@ -18847,6 +19263,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 20,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Idle_with_LH:"),
@@ -18880,6 +19298,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 23,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Idle_with_Bill:"),
@@ -19036,6 +19456,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 5,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Jobs_Completed:"),
@@ -19069,6 +19491,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 8,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Guards_Defeated:"),
@@ -19370,6 +19794,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 4,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Tusks_Dropped:"),
@@ -19415,6 +19841,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -19452,6 +19880,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -19479,6 +19909,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -19505,6 +19937,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 16,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Shovels_in_Place:"),
@@ -19538,6 +19972,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 19,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Shovels_in_Place:"),
@@ -19571,6 +20007,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 22,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Shovels_in_Place:"),
@@ -19753,6 +20191,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -19779,6 +20219,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 6,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Xylobones_Defeated:"),
@@ -19812,6 +20254,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 9,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Bronze_Chests:"),
@@ -19926,6 +20370,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -20371,6 +20817,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -20408,6 +20856,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -20445,6 +20895,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -20477,6 +20929,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -20514,6 +20968,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -20546,6 +21002,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -20578,6 +21036,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -20615,6 +21075,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -20647,6 +21109,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -20679,6 +21143,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -20721,6 +21187,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -20961,6 +21429,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -20988,6 +21458,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -21014,6 +21486,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 13,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Defeat_Giant_Stache_Mob:"),
@@ -21053,6 +21527,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -21182,6 +21658,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 3,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Open_Summer_Coolers:"),
@@ -21215,6 +21693,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 6,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Defeat_Plasti_Dougs:"),
@@ -21401,6 +21881,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 2,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Steps_Completed:"),
@@ -21440,6 +21922,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 5,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Steps_Completed:"),
@@ -21484,6 +21968,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 8,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Steps_Completed:"),
@@ -21528,6 +22014,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 11,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Steps_Completed:"),
@@ -21725,6 +22213,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 5,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Create_a_Party:"),
@@ -21759,6 +22249,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 8,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Be_in_Party_of_3:"),
@@ -21792,6 +22284,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 11,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Defeat_Grandfrogger:"),
@@ -21988,6 +22482,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 3,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Dungeon_Attempted:"),
@@ -22021,6 +22517,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 6,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Defeat_Snakenhotep:"),
@@ -22054,6 +22552,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 11,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Defeat_Snakenhotep_2:"),
@@ -22295,6 +22795,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 4,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Defeat_monsters:"),
@@ -22328,6 +22830,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 7,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Play_a_Party_Dungeon:"),
@@ -22367,6 +22871,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 10,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Defeat_Monsters:"),
@@ -22400,6 +22906,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 13,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Say_'Boo'_to_People:"),
@@ -22433,6 +22941,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 16,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Defeat_mobs_in_Party:"),
@@ -22593,6 +23103,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 3,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Party_Points:"),
@@ -22626,6 +23138,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 6,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Party_Points:"),
@@ -22659,6 +23173,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 9,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Party_Points:"),
@@ -22830,6 +23346,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 3,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Lv.2_Meals:"),
@@ -22868,6 +23386,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 6,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Genetic_Splicing_LV:"),
@@ -22918,6 +23438,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 9,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Croissant_Discovered:"),
@@ -23169,6 +23691,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 4,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Breed_Green_Mushroom:"),
@@ -23202,6 +23726,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 7,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Pet_Battle_Won:"),
@@ -23235,6 +23761,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 10,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Breed_Squirrel:"),
@@ -23279,6 +23807,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 13,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Start_Recipe:"),
@@ -23324,6 +23854,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 17,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Upload_Player_to_Lab:"),
@@ -23462,6 +23994,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -23504,6 +24038,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -23619,6 +24155,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -23753,6 +24291,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 0,
                     "noSpaceIndex": 2,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Defeat_the_Greenie_Gang:"),
@@ -23781,6 +24321,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 0,
                     "noSpaceIndex": 4,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Select_an_Elite_Class:"),
@@ -23912,6 +24454,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 0,
                     "noSpaceIndex": 2,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Inner_Voice_Followed:"),
@@ -23940,6 +24484,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 0,
                     "noSpaceIndex": 4,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Select_a_Master_Class:"),
@@ -24151,6 +24697,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 4,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Defeat_Suggmas:"),
@@ -24179,6 +24727,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 7,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Defeat_Maccies:"),
@@ -24207,6 +24757,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 10,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Defeat_Mr_BSs:"),
@@ -24240,6 +24792,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 13,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Defeat_Cheese_Nubs:"),
@@ -24451,6 +25005,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 3,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Sailing_Gold_Bars:"),
@@ -24479,6 +25035,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 6,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Lightning_Treasure:"),
@@ -24507,6 +25065,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 9,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Multishroom_Treasure:"),
@@ -24535,6 +25095,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 12,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Rarest_Treasure:"),
@@ -24686,6 +25248,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 2,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Divinity_Lv:"),
@@ -24724,6 +25288,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 5,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Divinity_Lv:"),
@@ -24762,6 +25328,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 8,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Divinity_Lv:"),
@@ -24953,6 +25521,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 3,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Listen_to_Muhmuguh:"),
@@ -24986,6 +25556,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 7,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Upgrade_Gaming_Garden:"),
@@ -25019,6 +25591,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 11,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Unlock_1st_Divinity:"),
@@ -25141,6 +25715,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -25256,6 +25832,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -25371,6 +25949,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -25516,6 +26096,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -25720,6 +26302,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 4,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Deathnote_1M_Kills:"),
@@ -25754,6 +26338,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 7,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Defeat_Chaotic_Chizoar:"),
@@ -25787,6 +26373,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 10,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Mushroom_kills:"),
@@ -25820,6 +26408,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 13,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Become_a_Voidwalker:"),
@@ -25921,6 +26511,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 3,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Open_Spring_Baggies:"),
@@ -26081,6 +26673,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 3,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Defeat_Biggole_Moles:"),
@@ -26114,6 +26708,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 6,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Defeat_Crawlers:"),
@@ -26147,6 +26743,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 9,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Equip_the_Divine_Scarf:"),
@@ -26309,6 +26907,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 2,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Total_Statue_LV:"),
@@ -26354,6 +26954,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -26385,6 +26987,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 8,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Statues_Looted:"),
@@ -26796,6 +27400,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 5,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Space_filled:"),
@@ -26834,6 +27440,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 8,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Mutated_Mush_Spawnkills:"),
@@ -26867,6 +27475,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 11,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Colosseum_Score:"),
@@ -26900,6 +27510,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 14,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Kill_Stilters_without_respawn:"),
@@ -26939,6 +27551,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 17,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Clash_of_Cans_wave:"),
@@ -26984,6 +27598,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {
@@ -27010,6 +27626,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 23,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Blitzkrieg_Troll_Defeated:"),
@@ -27043,6 +27661,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 29,
                     "itemRequirements": [],
+                    "levelRequirement": 300,
+                    "levelType": ExpTypeEnum.Class,
                     "customRequirements": [
                         {
                             "description": new GameText("W4_Quests_Done:"),
@@ -27076,6 +27696,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 33,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Crystal_Kills:"),
@@ -27337,6 +27959,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 3,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Seed_planted:"),
@@ -27365,6 +27989,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 6,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Apples_Picked:"),
@@ -27404,6 +28030,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 9,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Find_Jade_Coins:"),
@@ -27449,6 +28077,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 12,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Emporium_Purchases:"),
@@ -27482,6 +28112,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 15,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Open_Summoner's_Table:"),
@@ -27516,6 +28148,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 18,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Buy_Summon_Upgrades:"),
@@ -27743,6 +28377,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 3,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Sneaking_LV:"),
@@ -27776,6 +28412,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 6,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Ninja_Twin_Stealth:"),
@@ -27809,6 +28447,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 9,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Sneaking_LV:"),
@@ -27842,6 +28482,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 12,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Sneaking_LV:"),
@@ -28068,6 +28710,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 3,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Woodlin_Kills:"),
@@ -28096,6 +28740,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 3,
                     "noSpaceIndex": 6,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("2nd_Char_Unlock:"),
@@ -28134,6 +28780,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 9,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("50_Exactly:"),
@@ -28162,6 +28810,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 12,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("150_Exactly:"),
@@ -28190,6 +28840,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 15,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("333_Exactly:"),
@@ -28433,6 +29085,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 4,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("1st_Thing:"),
@@ -28478,6 +29132,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 7,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("1st_Thing:"),
@@ -28523,6 +29179,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 10,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("1st_Thing:"),
@@ -28878,6 +29536,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 4,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Emperor_Defeated:"),
@@ -28911,6 +29571,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 7,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Floor_reached:"),
@@ -28944,6 +29606,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 10,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Crops_Found:"),
@@ -28977,6 +29641,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 13,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("W6_Constellations:"),
@@ -29010,6 +29676,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 16,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Summoning_Boss_Wins:"),
@@ -29043,6 +29711,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 2,
                     "noSpaceIndex": 19,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Godshard_Set_Complete:"),
@@ -29076,6 +29746,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 22,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Showdown_Defeated:"),
@@ -29281,6 +29953,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 5,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("1M_Gfood_stack:"),
@@ -29442,6 +30116,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 3,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Find_Pommsie:"),
@@ -29470,6 +30146,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 6,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Blue_Amber_Found:"),
@@ -29498,6 +30176,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 9,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Find_Mister_Jazzie:"),
@@ -29619,6 +30299,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 2,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Reach_Pinpoint_Summit:"),
@@ -29647,6 +30329,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 5,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Demonblub_full_clear:"),
@@ -29863,6 +30547,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 5,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Pommsie_Defeated:"),
@@ -29897,6 +30583,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 8,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Spelunking_LV:"),
@@ -29925,6 +30613,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 11,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Read_Spelunker_Pages:"),
@@ -29959,6 +30649,8 @@ export const initNpcRepo = () => {
                     "inventorySpacesNeeded": 1,
                     "noSpaceIndex": 14,
                     "itemRequirements": [],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [
                         {
                             "description": new GameText("Find_Observation:"),
@@ -30186,6 +30878,8 @@ export const initNpcRepo = () => {
                             "kind": ComponentKindEnum.Item
                         }
                     ],
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
                     "customRequirements": [],
                     "rewards": [
                         {

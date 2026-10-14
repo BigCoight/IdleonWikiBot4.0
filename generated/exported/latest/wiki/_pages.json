@@ -1,7 +1,7 @@
 [
   {
-    "title": "Module:ItemSource/data.json",
-    "file": "ItemSource-data.json",
+    "title": "Module:ItemExtras/data.json",
+    "file": "ItemExtras-data.json",
     "contentModel": "json"
   }
 ]

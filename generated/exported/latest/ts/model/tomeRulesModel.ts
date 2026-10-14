@@ -3,5 +3,6 @@ import { TomeEpilogueShapeModel } from './tomeEpilogueShapeModel';
 
 export interface TomeRulesModel {
     bonuses: TomeBonusRuleModel[],
-    epilogue: TomeEpilogueShapeModel
+    epilogue: TomeEpilogueShapeModel,
+    nametagResetSeconds?: number
 }

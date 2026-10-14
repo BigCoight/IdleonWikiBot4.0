@@ -141,17 +141,9 @@
   header {
     display: flex;
     align-items: center;
-    gap: var(--s-6);
+    gap: var(--s-5);
     padding: 0 var(--s-5);
-    height: 52px;
-    /* The nav is seven links and is what pushed every page 156px wider
-       than a 375px viewport, so every page scrolled sideways -- on a
-       browser window nobody narrows to that, and on a phone always. It
-       scrolls inside its own strip instead: the alternative is wrapping
-       it, and a 52px sticky bar that becomes 100px is the whole top of
-       a small screen spent on navigation. */
-    overflow-x: auto;
-    scrollbar-width: none;
+    min-height: 52px;
     background: var(--panel);
     border-bottom: 1px solid var(--border);
     position: sticky;
@@ -163,24 +155,67 @@
     text-decoration: none;
     font-weight: 650;
     letter-spacing: -0.01em;
+    white-space: nowrap;
   }
+  /* Five groups by task, each a menu. <details>, so a menu opens with
+     JavaScript off; the script below only closes the others. */
   header nav { display: flex; gap: var(--s-1); }
-  header nav a {
+  .nav-group { position: relative; }
+  .nav-group > summary {
+    list-style: none;
+    cursor: pointer;
     color: var(--dim);
-    text-decoration: none;
     font-size: var(--step--1);
-    font-weight: 550;
+    font-weight: 600;
     padding: var(--s-1) var(--s-3);
     border-radius: var(--radius-sm);
     line-height: 1.9;
     white-space: nowrap;
   }
-  header nav a:hover { color: var(--ink); background: var(--bg); }
-  /* Which page you are on, which the plain link list never said. */
-  header nav a[aria-current="page"] {
+  .nav-group > summary::-webkit-details-marker { display: none; }
+  .nav-group > summary::after { content: " \25BE"; font-size: 0.8em; opacity: 0.6; }
+  .nav-group > summary:hover, .nav-group[open] > summary { color: var(--ink); background: var(--bg); }
+  /* The group holding the page you are on. */
+  .nav-group.here > summary {
     color: var(--accent);
     background: var(--bg);
     box-shadow: inset 0 0 0 1px var(--border);
+  }
+  .nav-group .menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 13rem;
+    max-height: 70vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    padding: var(--s-2);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lift);
+    z-index: 25;
+  }
+  .nav-group .menu a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: var(--step--1);
+    padding: var(--s-2) var(--s-3);
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+  }
+  .nav-group .menu a:hover { background: var(--panel); }
+  .nav-group .menu a[aria-current="page"] { color: var(--accent); font-weight: 650; background: var(--panel); }
+  /* A phone: the brand on its own line and the five groups under it, each
+     menu as wide as the screen. */
+  @media (max-width: 720px) {
+    header { flex-wrap: wrap; gap: 0 var(--s-3); padding: var(--s-2) var(--s-3); }
+    header nav { width: 100%; justify-content: space-between; }
+    .nav-group { position: static; }
+    .nav-group .menu { left: var(--s-3); right: var(--s-3); top: 100%; }
+    main { padding: var(--s-4) var(--s-3) var(--s-7); }
+    th { top: 0; }
   }
 
   main {
@@ -344,6 +379,18 @@
     transform: none;
   }
   button.danger { background: var(--danger); }
+  button.danger:disabled { background: var(--dim); }
+  /* The quiet button: cancel, refresh, open a form. One loud button per
+     place, and it is the one that does the thing. */
+  button.secondary, .button.secondary {
+    color: var(--ink);
+    background: var(--bg);
+    border-color: var(--border);
+    box-shadow: none;
+  }
+  a.button { display: inline-block; text-decoration: none; }
+  a.button:hover { filter: brightness(1.08); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
 
   /* --- Tiers --------------------------------------------------------- */
   .tier {
@@ -391,6 +438,13 @@
      out of the command's own streamed output, so the terminal and the
      page are reading the same number. */
   .progress { margin: var(--s-4) 0; display: none; }
+  /* A job that has not said how far it is: the bar moves without claiming
+     a number. */
+  .progress-track.waiting .progress-fill {
+    width: 30% !important;
+    animation: slide 1.4s ease-in-out infinite;
+  }
+  @keyframes slide { 0% { margin-left: -30%; } 100% { margin-left: 100%; } }
   .progress-head {
     display: flex;
     justify-content: space-between;
@@ -433,7 +487,8 @@
     left: 0; right: 0; bottom: 0;
     display: none;
     align-items: center;
-    gap: var(--s-4);
+    gap: var(--s-3) var(--s-4);
+    flex-wrap: wrap;
     padding: var(--s-3) var(--s-5);
     background: var(--panel);
     border-top: 1px solid var(--border);
@@ -447,13 +502,37 @@
     animation: pulse 1.4s ease-in-out infinite;
     flex: none;
   }
+  #run-strip .what { font-family: var(--mono); font-weight: 600; }
+  #run-strip .stage { color: var(--dim); }
+  #run-strip .progress-track { flex: 1; min-width: 8rem; max-width: 22rem; }
+  #run-strip .progress-fill { display: block; }
+  #run-strip .since { color: var(--dim); margin-left: auto; }
   @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
   @media (prefers-reduced-motion: reduce) {
-    #run-strip .spinner { animation: none; }
+    #run-strip .spinner, .progress-track.waiting .progress-fill { animation: none; }
     .progress-fill { transition: none; }
   }
-  #run-strip .what { font-family: var(--mono); font-weight: 600; }
-  #run-strip .since { color: var(--dim); margin-left: auto; }
+
+  /* --- A job --------------------------------------------------------- */
+  .job-panel {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--s-4);
+    margin: var(--s-4) 0;
+    background: var(--bg);
+  }
+  .job-panel .progress { display: block; }
+  .job-head { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; }
+  .job-title { font-weight: 650; font-family: var(--mono); }
+  .job-head .actions { margin-left: auto; }
+  .job-command { font-size: var(--step--1); margin: var(--s-2) 0 0; overflow-wrap: anywhere; }
+  .job-log { max-height: 55vh; overflow-y: auto; margin: var(--s-3) 0 0; }
+  .state { font-size: var(--step--1); font-weight: 650; padding: 0.05rem 0.5rem; border-radius: 999px; border: 1px solid; }
+  .state-queued { color: var(--generated); background: var(--generated-bg); }
+  .state-running { color: var(--accent); }
+  .state-done { color: var(--safe); background: var(--safe-bg); }
+  .state-failed { color: var(--danger); background: var(--danger-bg); }
+  .state-cancelled { color: var(--dim); }
 
   /* --- Streamed output ----------------------------------------------- */
   pre.stream .line-error { color: var(--danger); font-weight: 600; }
@@ -801,19 +880,32 @@
   .colour-key pre.marked-rule { background: none; border: 0; padding: 0; }
   .colour-key code.rule { white-space: pre; }
 </style>
+<script>
+// An /api route answers 202 while what it reads is being prepared in the
+// background; ask again until it is ready.
+async function fetchReady(url) {
+  for (;;) {
+    const response = await fetch(url);
+    if (response.status !== 202) return response;
+    await new Promise((done) => setTimeout(done, 1000));
+  }
+}
+</script>
 {% block head %}{% endblock %}
 </head>
 <body>
 <header>
   <a class="brand" href="/">IdleonWikiBot</a>
-  <nav>
-    {% for href, name in [("/changelog", "Changelog"), ("/rules", "Rules"),
-                          ("/handlers", "Handlers"), ("/facts", "Facts"),
-                          ("/not-yet-read/tables", "Not yet read"), ("/data", "Data"), ("/label", "Label"), ("/capture", "Capture"), ("/find", "Find"), ("/catalogue", "Catalogue"),
-                          ("/review", "Review"),
-                          ("/commands", "Commands")] %}
-    <a href="{{ href }}"
-       {% if nav_section == href %}aria-current="page"{% endif %}>{{ name }}</a>
+  <nav aria-label="Sections">
+    {% for group, links in nav_groups %}
+    <details class="nav-group{% if nav_section in links|map(attribute=0)|list %} here{% endif %}">
+      <summary>{{ group }}</summary>
+      <div class="menu">
+        {% for href, title in links %}
+        <a href="{{ href }}" {% if nav_section == href %}aria-current="page"{% endif %}>{{ title }}</a>
+        {% endfor %}
+      </div>
+    </details>
     {% endfor %}
   </nav>
 </header>
@@ -821,42 +913,181 @@
 {% block content %}{% endblock %}
 </main>
 
-<div id="run-strip">
+<div id="run-strip" role="status">
   <span class="spinner"></span>
-  <span class="what" id="run-what"></span>
-  <span class="progress-track" style="flex: 1; max-width: 22rem; display: none"
-        id="run-track"><span class="progress-fill" id="run-fill"></span></span>
+  <a class="what" id="run-what" href="/jobs"></a>
+  <span class="stage" id="run-stage"></span>
+  <span class="progress-track" id="run-track"><span class="progress-fill" id="run-fill"></span></span>
   <span class="since" id="run-since"></span>
 </div>
 
 <script>
-// One run at a time is enforced across every tab and the terminal, so a run
-// started anywhere blocks one started anywhere else. Polling rather than
-// waiting to be told: there is no push channel here, and 100 bytes every two
-// seconds against a local stdlib server is not close to mattering.
-const RUN_POLL_MS = 2000;
+// ---------------------------------------------------------------------
+// Navigation: one menu open at a time; a click outside or Escape closes it.
+// ---------------------------------------------------------------------
+const NAV_GROUPS = document.querySelectorAll(".nav-group");
+NAV_GROUPS.forEach((group) => group.addEventListener("toggle", () => {
+  if (group.open) NAV_GROUPS.forEach((other) => { if (other !== group) other.open = false; });
+}));
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".nav-group")) NAV_GROUPS.forEach((group) => { group.open = false; });
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") NAV_GROUPS.forEach((group) => { group.open = false; });
+});
 
+// ---------------------------------------------------------------------
+// Jobs. Every long action is a job the server runs; a page follows one over
+// server-sent events and draws its bar from the progress the command reports.
+// ---------------------------------------------------------------------
+function esc(text) {
+  return String(text).replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+}
+
+// An error, a warning and an ending read differently in a log. Classified from
+// what the command wrote: `error:` is what `cli.common.fail` prints.
+function lineClass(line) {
+  if (line.startsWith("[exit ")) return line.startsWith("[exit 0,") ? "line-exit-ok" : "line-exit-bad";
+  if (/^\s*error:/.test(line) || line.startsWith("Traceback") || line.startsWith("FAIL ")) return "line-error";
+  if (line.startsWith("!") || /^\s*WARNING/.test(line)) return "line-warn";
+  if (/^\s*\[[#-]+\]/.test(line)) return "line-bar";
+  return "";
+}
+
+// How far a job is, in words and as a fraction, from its reported progress:
+// stage n of N, and a count inside the stage when there is one.
+function progressOf(job) {
+  const p = job.progress || {};
+  let fraction = null;
+  const words = [];
+  if (p.n && p.of) {
+    const inside = p.total ? Math.min(1, p.done / p.total) : 0;
+    fraction = (p.n - 1 + inside) / p.of;
+    words.push(`Stage ${p.n} of ${p.of}: ${p.stage}`);
+  } else if (p.stage) {
+    words.push(p.stage);
+  }
+  if (p.total) {
+    if (fraction === null) fraction = Math.min(1, p.done / p.total);
+    words.push(`${p.done} / ${p.total} ${p.unit || ""}`.trim());
+  }
+  if (job.status === "done") fraction = 1;
+  return {fraction, words, now: p.now || ""};
+}
+
+function drawBar(track, fill, fraction) {
+  track.classList.toggle("waiting", fraction === null);
+  fill.style.width = fraction === null ? "" : `${Math.round(fraction * 1000) / 10}%`;
+}
+
+// Follow one job in a `.job-panel`. Reattaching is the same call: the server
+// sends every line it holds from the start, then each change as it happens.
+function followJob(panel, jobId, onEnd) {
+  const log = panel.querySelector(".job-log");
+  const cancel = panel.querySelector(".job-cancel");
+  panel.hidden = false;
+  log.textContent = "";
+  let shown = 0;
+  panel.querySelector(".job-open").href = `/jobs/${jobId}`;
+  panel.querySelector(".job-logfile").href = `/jobs/${jobId}/log`;
+  cancel.onclick = async () => {
+    if (!confirm("Cancel this job? A running command is stopped where it is.")) return;
+    await fetch("/jobs/cancel", {method: "POST", body: new URLSearchParams({job: jobId})});
+  };
+  const source = new EventSource(`/api/jobs/${jobId}/events?from=0`);
+  let last = null;
+  source.onmessage = (event) => {
+    const update = JSON.parse(event.data);
+    if (update.start > shown) {
+      log.appendChild(Object.assign(document.createElement("span"), {
+        className: "line-warn", textContent: `... ${update.start - shown} earlier lines are in the full log\n`}));
+      shown = update.start;
+    }
+    const near = log.scrollTop + log.clientHeight >= log.scrollHeight - 40;
+    update.lines.slice(shown - update.start).forEach((line) => {
+      const span = document.createElement("span");
+      span.className = lineClass(line);
+      span.textContent = line + "\n";
+      log.appendChild(span);
+    });
+    shown = Math.max(shown, update.start + update.lines.length);
+    if (near) log.scrollTop = log.scrollHeight;
+    last = update.job;
+    drawJob(panel, update.job);
+  };
+  source.addEventListener("end", () => {
+    source.close();
+    if (onEnd && last) onEnd(last);
+  });
+  source.onerror = () => {
+    if (source.readyState === EventSource.CLOSED) panel.querySelector(".job-state").textContent = "disconnected";
+  };
+  return source;
+}
+
+function drawJob(panel, job) {
+  const state = panel.querySelector(".job-state");
+  state.className = `job-state state state-${job.status}`;
+  state.textContent = job.status;
+  panel.querySelector(".job-title").textContent = job.title;
+  panel.querySelector(".job-command").textContent = job.command;
+  panel.querySelector(".job-cancel").hidden = !(job.status === "running" || job.status === "queued");
+  const {fraction, words, now} = progressOf(job);
+  panel.querySelector(".progress-head .what").textContent =
+    job.status === "queued" ? "Waiting for the job before it" : (words[0] || (job.status === "running" ? "Running" : ""));
+  panel.querySelector(".progress-head .count").textContent = words.slice(1).join(" ");
+  panel.querySelector(".progress-now").textContent = now;
+  drawBar(panel.querySelector(".progress-track"), panel.querySelector(".progress-fill"),
+          job.status === "running" ? fraction : (job.status === "done" ? 1 : fraction || 0));
+}
+
+// Ask the server to run something and follow it in `panel`. A refusal is
+// shown in the panel's place rather than lost.
+async function startJob(panel, url, body, onEnd) {
+  let response;
+  try {
+    response = await fetch(url, {method: "POST", body});
+  } catch (err) {
+    alert("Could not reach the server: " + err);
+    return null;
+  }
+  if (!response.ok) {
+    alert(await response.text());
+    return null;
+  }
+  const answer = await response.json();
+  if (!answer.job) return answer;
+  followJob(panel, answer.job.id, onEnd);
+  return answer;
+}
+
+// The strip at the foot of every page: what runs now, wherever it was started.
+const RUN_POLL_MS = 2000;
 async function pollRun() {
   const strip = document.getElementById("run-strip");
   try {
-    const response = await fetch("/api/running", {cache: "no-store"});
+    const response = await fetch("/api/jobs", {cache: "no-store"});
     if (!response.ok) return;
-    const running = await response.json();
-    if (!running.command) {
-      strip.style.display = "none";
-      return;
-    }
+    const jobs = await response.json();
+    const job = jobs.current;
+    if (!job) { strip.style.display = "none"; return; }
     strip.style.display = "flex";
-    document.getElementById("run-what").textContent = running.command;
-    document.getElementById("run-since").textContent = "since " + running.started;
+    const what = document.getElementById("run-what");
+    what.textContent = job.title;
+    what.href = `/jobs/${job.id}`;
+    const {fraction, words} = progressOf(job);
+    document.getElementById("run-stage").textContent = words.join(" -- ");
+    drawBar(document.getElementById("run-track"), document.getElementById("run-fill"), fraction);
+    const waiting = jobs.waiting.length ? `, ${jobs.waiting.length} waiting` : "";
+    document.getElementById("run-since").textContent = `since ${job.started}${waiting}`;
   } catch (err) {
-    // The server going away is the ordinary end of a local session, not
-    // something to shout about on every page.
+    // The server going away is the ordinary end of a local session.
     strip.style.display = "none";
   }
 }
 pollRun();
 setInterval(pollRun, RUN_POLL_MS);
 </script>
+{% block scripts %}{% endblock %}
 </body>
 </html>

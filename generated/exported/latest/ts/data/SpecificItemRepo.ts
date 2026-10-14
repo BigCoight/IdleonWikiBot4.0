@@ -1351,7 +1351,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 20,
             "defence": 50,
-            "misc1": "15% Xp From Monsters",
+            "misc1": "15% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 5,
             "skill": "",
@@ -2133,7 +2133,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 5,
             "defence": 10,
-            "misc1": "5% Xp From Monsters",
+            "misc1": "5% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 5,
             "skill": "",
@@ -2340,7 +2340,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 15,
             "luck": 0,
             "defence": 5,
-            "misc1": "7% Xp From Monsters",
+            "misc1": "7% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 6,
             "skill": "",
@@ -2363,7 +2363,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 1,
             "luck": 0,
             "defence": 0,
-            "misc1": "5% Xp From Monsters",
+            "misc1": "5% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 3,
             "skill": "",
@@ -2386,7 +2386,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 3,
             "luck": 3,
             "defence": 15,
-            "misc1": "10% Xp From Monsters",
+            "misc1": "10% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 3,
             "skill": "",
@@ -2432,7 +2432,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 1,
             "luck": 0,
             "defence": 0,
-            "misc1": "5% Xp From Monsters",
+            "misc1": "5% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 3,
             "skill": "",
@@ -2455,7 +2455,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 1,
             "luck": 1,
             "defence": 0,
-            "misc1": "3% Xp From Monsters",
+            "misc1": "3% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 0,
             "skill": "",
@@ -2478,7 +2478,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 0,
             "defence": 5,
-            "misc1": "4% Xp From Monsters",
+            "misc1": "4% XP From Monsters",
             "misc2": "3% Drop Rate",
             "upgradeSlotsLeft": 3,
             "skill": "",
@@ -2501,7 +2501,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 0,
             "defence": 0,
-            "misc1": "4% Xp From Monsters",
+            "misc1": "4% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 3,
             "skill": "",
@@ -2524,7 +2524,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 0,
             "defence": 0,
-            "misc1": "5% Xp From Monsters",
+            "misc1": "5% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 3,
             "skill": "",
@@ -2662,7 +2662,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 0,
             "defence": 3,
-            "misc1": "5% Xp From Monsters",
+            "misc1": "5% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 5,
             "skill": "",
@@ -2708,7 +2708,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 5,
             "luck": 5,
             "defence": 5,
-            "misc1": "5% Xp From Monsters",
+            "misc1": "5% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 5,
             "skill": "",
@@ -2731,7 +2731,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 5,
             "luck": 5,
             "defence": 5,
-            "misc1": "5% Xp From Monsters",
+            "misc1": "5% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 5,
             "skill": "",
@@ -4479,7 +4479,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 5,
             "luck": 0,
             "defence": 7,
-            "misc1": "15% Xp From Monsters",
+            "misc1": "15% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 2,
             "skill": "",
@@ -4962,7 +4962,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 25,
             "defence": 40,
-            "misc1": "15% Xp From Monsters",
+            "misc1": "15% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 4,
             "skill": "",
@@ -6342,7 +6342,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 0,
             "defence": 0,
-            "misc1": "2% Xp From Monsters",
+            "misc1": "2% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 2,
             "skill": "",
@@ -6940,7 +6940,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 1,
             "luck": 1,
             "defence": 0,
-            "misc1": "1% Xp From Monsters",
+            "misc1": "1% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 0,
             "skill": "",
@@ -6963,7 +6963,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 1,
             "luck": 1,
             "defence": 0,
-            "misc1": "2% Xp From Monsters",
+            "misc1": "2% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 0,
             "skill": "",
@@ -6986,7 +6986,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 2,
             "luck": 2,
             "defence": 0,
-            "misc1": "3% Xp From Monsters",
+            "misc1": "3% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 1,
             "skill": "",
@@ -7009,7 +7009,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 2,
             "luck": 2,
             "defence": 0,
-            "misc1": "4% Xp From Monsters",
+            "misc1": "4% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 1,
             "skill": "",
@@ -7032,7 +7032,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 3,
             "luck": 3,
             "defence": 0,
-            "misc1": "5% Xp From Monsters",
+            "misc1": "5% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 1,
             "skill": "",
@@ -7078,7 +7078,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 4,
             "luck": 4,
             "defence": 0,
-            "misc1": "8% Xp From Monsters",
+            "misc1": "8% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 2,
             "skill": "",
@@ -7101,7 +7101,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 5,
             "luck": 5,
             "defence": 0,
-            "misc1": "10% Xp From Monsters",
+            "misc1": "10% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 3,
             "skill": "",
@@ -7377,7 +7377,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 0,
             "defence": 0,
-            "misc1": "15% Fishing Xp Gain",
+            "misc1": "15% Fishing XP Gain",
             "misc2": "15 Purple Depth",
             "upgradeSlotsLeft": 2,
             "skill": "",
@@ -7561,7 +7561,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 10,
             "luck": 10,
             "defence": 10,
-            "misc1": "42% Xp From Monsters",
+            "misc1": "42% XP From Monsters",
             "misc2": "5% Mob Respawn",
             "upgradeSlotsLeft": 0,
             "skill": "",
@@ -8251,7 +8251,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 7,
             "defence": 4,
-            "misc1": "5% Xp From Monsters",
+            "misc1": "5% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 3,
             "skill": "",
@@ -9286,7 +9286,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 12,
             "luck": 12,
             "defence": 30,
-            "misc1": "50% Xp From Monsters",
+            "misc1": "50% XP From Monsters",
             "misc2": "50% Skill Exp",
             "upgradeSlotsLeft": 0,
             "skill": "",
@@ -9355,7 +9355,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 2,
             "luck": 0,
             "defence": 0,
-            "misc1": "15% Xp From Monsters",
+            "misc1": "15% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 0,
             "skill": "",
@@ -21625,7 +21625,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 0,
             "defence": 0,
-            "misc1": "1% Xp From Monsters",
+            "misc1": "1% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 0,
             "family": "Experience",
@@ -21650,7 +21650,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 1,
             "luck": 0,
             "defence": 0,
-            "misc1": "1% Xp From Monsters",
+            "misc1": "1% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 0,
             "family": "Experience",
@@ -21675,7 +21675,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 2,
             "luck": 0,
             "defence": 0,
-            "misc1": "2% Xp From Monsters",
+            "misc1": "2% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 0,
             "family": "Experience",
@@ -21700,7 +21700,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 3,
             "luck": 0,
             "defence": 0,
-            "misc1": "3% Xp From Monsters",
+            "misc1": "3% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 0,
             "family": "Experience",
@@ -21725,7 +21725,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 5,
             "luck": 0,
             "defence": 0,
-            "misc1": "4% Xp From Monsters",
+            "misc1": "4% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 0,
             "family": "Experience",
@@ -35379,7 +35379,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 5,
             "defence": 5,
-            "misc1": "3% Xp From Monsters",
+            "misc1": "3% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 0,
             "skill": "",
@@ -35471,7 +35471,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 2,
             "luck": 2,
             "defence": 0,
-            "misc1": "2% Xp From Monsters",
+            "misc1": "2% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 0,
             "skill": "",
@@ -35494,7 +35494,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 3,
             "luck": 3,
             "defence": 0,
-            "misc1": "20% Xp From Monsters",
+            "misc1": "20% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 0,
             "skill": "",
@@ -35977,7 +35977,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 5,
             "defence": 5,
-            "misc1": "3% Xp From Monsters",
+            "misc1": "3% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 0,
             "skill": "",
@@ -36069,7 +36069,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 2,
             "luck": 2,
             "defence": 0,
-            "misc1": "2% Xp From Monsters",
+            "misc1": "2% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 0,
             "skill": "",
@@ -36092,7 +36092,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 3,
             "luck": 3,
             "defence": 0,
-            "misc1": "20% Xp From Monsters",
+            "misc1": "20% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 0,
             "skill": "",
@@ -36506,7 +36506,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 8,
             "luck": 8,
             "defence": 0,
-            "misc1": "50% Xp From Monsters",
+            "misc1": "50% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 0,
             "skill": "",
@@ -36621,7 +36621,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 0,
             "defence": 0,
-            "misc1": "200% Fishing Xp Gain",
+            "misc1": "200% Fishing XP Gain",
             "misc2": "",
             "upgradeSlotsLeft": 0,
             "skill": "",
@@ -36667,7 +36667,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 4,
             "luck": 4,
             "defence": 0,
-            "misc1": "15% Xp From Monsters",
+            "misc1": "15% XP From Monsters",
             "misc2": "4% All Stats",
             "upgradeSlotsLeft": 0,
             "skill": "",
@@ -36690,7 +36690,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 0,
             "defence": 0,
-            "misc1": "25% Mining Xp Gain",
+            "misc1": "25% Mining XP Gain",
             "misc2": "3% Skill Afk Gain",
             "upgradeSlotsLeft": 0,
             "skill": "",
@@ -37174,7 +37174,7 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 0,
             "misc1": "25% Bonus Class Exp",
-            "misc2": "80% Xp From Monsters",
+            "misc2": "80% XP From Monsters",
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37219,7 +37219,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 0,
             "defence": 0,
-            "misc1": "25% Xp From Monsters",
+            "misc1": "25% XP From Monsters",
             "misc2": "10% Drop Rate",
             "upgradeSlotsLeft": 0,
             "skill": "",
@@ -37357,7 +37357,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 50,
             "defence": 0,
-            "misc1": "250% Xp From Monsters",
+            "misc1": "250% XP From Monsters",
             "misc2": "50% Class Exp Multi",
             "upgradeSlotsLeft": 0,
             "skill": "",
@@ -37426,7 +37426,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 8,
             "luck": 8,
             "defence": 0,
-            "misc1": "50% Xp From Monsters",
+            "misc1": "50% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 0,
             "skill": "",
@@ -37541,7 +37541,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 0,
             "defence": 0,
-            "misc1": "200% Fishing Xp Gain",
+            "misc1": "200% Fishing XP Gain",
             "misc2": "",
             "upgradeSlotsLeft": 0,
             "skill": "",
@@ -37587,7 +37587,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 4,
             "luck": 4,
             "defence": 0,
-            "misc1": "15% Xp From Monsters",
+            "misc1": "15% XP From Monsters",
             "misc2": "4% All Stats",
             "upgradeSlotsLeft": 0,
             "skill": "",
@@ -37610,7 +37610,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 0,
             "defence": 0,
-            "misc1": "25% Mining Xp Gain",
+            "misc1": "25% Mining XP Gain",
             "misc2": "3% Skill Afk Gain",
             "upgradeSlotsLeft": 0,
             "skill": "",
@@ -38094,7 +38094,7 @@ export const initSpecificItemRepo = () => {
             "luck": 0,
             "defence": 0,
             "misc1": "25% Bonus Class Exp",
-            "misc2": "80% Xp From Monsters",
+            "misc2": "80% XP From Monsters",
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38139,7 +38139,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 0,
             "defence": 0,
-            "misc1": "25% Xp From Monsters",
+            "misc1": "25% XP From Monsters",
             "misc2": "10% Drop Rate",
             "upgradeSlotsLeft": 0,
             "skill": "",
@@ -38346,7 +38346,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 0,
             "luck": 50,
             "defence": 0,
-            "misc1": "250% Xp From Monsters",
+            "misc1": "250% XP From Monsters",
             "misc2": "50% Class Exp Multi",
             "upgradeSlotsLeft": 0,
             "skill": "",
@@ -38737,7 +38737,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 1,
             "luck": 1,
             "defence": 0,
-            "misc1": "10% Xp From Monsters",
+            "misc1": "10% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 5,
             "skill": "",
@@ -38760,7 +38760,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 1,
             "luck": 1,
             "defence": 0,
-            "misc1": "11% Xp From Monsters",
+            "misc1": "11% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 5,
             "skill": "",
@@ -38783,7 +38783,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 1,
             "luck": 1,
             "defence": 0,
-            "misc1": "11% Xp From Monsters",
+            "misc1": "11% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 5,
             "skill": "",
@@ -38806,7 +38806,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 1,
             "luck": 1,
             "defence": 0,
-            "misc1": "15% Xp From Monsters",
+            "misc1": "15% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 5,
             "skill": "",
@@ -39450,7 +39450,7 @@ export const initSpecificItemRepo = () => {
             "wisdom": 1,
             "luck": 0,
             "defence": 0,
-            "misc1": "5% Xp From Monsters",
+            "misc1": "5% XP From Monsters",
             "misc2": "",
             "upgradeSlotsLeft": 5,
             "skill": "",
@@ -40250,7 +40250,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Blunder Hills",
                 "order": 1
             },
-            "dropChance": 0.002
+            "dropChance": 0.002,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsA1", <CardItemModel>{
             "internalName": "CardsA1",
@@ -40279,7 +40281,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Blunder Hills",
                 "order": 2
             },
-            "dropChance": 0.1
+            "dropChance": 0.1,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsA2", <CardItemModel>{
             "internalName": "CardsA2",
@@ -40308,7 +40312,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Blunder Hills",
                 "order": 3
             },
-            "dropChance": 0.007
+            "dropChance": 0.003,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsA3", <CardItemModel>{
             "internalName": "CardsA3",
@@ -40337,7 +40343,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Blunder Hills",
                 "order": 4
             },
-            "dropChance": 0.004
+            "dropChance": 0.004,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsA4", <CardItemModel>{
             "internalName": "CardsA4",
@@ -40366,7 +40374,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Blunder Hills",
                 "order": 5
             },
-            "dropChance": 0.05
+            "dropChance": 0.05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsA5", <CardItemModel>{
             "internalName": "CardsA5",
@@ -40395,7 +40405,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Blunder Hills",
                 "order": 6
             },
-            "dropChance": 0.023
+            "dropChance": 0.023,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsA6", <CardItemModel>{
             "internalName": "CardsA6",
@@ -40424,7 +40436,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Blunder Hills",
                 "order": 7
             },
-            "dropChance": 0.02
+            "dropChance": 0.02,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsA7", <CardItemModel>{
             "internalName": "CardsA7",
@@ -40453,7 +40467,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Blunder Hills",
                 "order": 8
             },
-            "dropChance": 0.018
+            "dropChance": 0.018,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsA8", <CardItemModel>{
             "internalName": "CardsA8",
@@ -40482,7 +40498,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Blunder Hills",
                 "order": 9
             },
-            "dropChance": 0.02
+            "dropChance": 0.02,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsA9", <CardItemModel>{
             "internalName": "CardsA9",
@@ -40511,7 +40529,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Blunder Hills",
                 "order": 10
             },
-            "dropChance": 0.01
+            "dropChance": 0.01,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsA10", <CardItemModel>{
             "internalName": "CardsA10",
@@ -40540,7 +40560,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Blunder Hills",
                 "order": 11
             },
-            "dropChance": 6e-05
+            "dropChance": 6e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsA11", <CardItemModel>{
             "internalName": "CardsA11",
@@ -40569,7 +40591,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Blunder Hills",
                 "order": 12
             },
-            "dropChance": 5e-05
+            "dropChance": 5e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsA12", <CardItemModel>{
             "internalName": "CardsA12",
@@ -40598,7 +40622,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Blunder Hills",
                 "order": 13
             },
-            "dropChance": 6e-05
+            "dropChance": 6e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsA13", <CardItemModel>{
             "internalName": "CardsA13",
@@ -40627,7 +40653,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Blunder Hills",
                 "order": 14
             },
-            "dropChance": 5e-05
+            "dropChance": 5e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsA14", <CardItemModel>{
             "internalName": "CardsA14",
@@ -40656,7 +40684,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Blunder Hills",
                 "order": 15
             },
-            "dropChance": 0.01
+            "dropChance": 0.01,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsA15", <CardItemModel>{
             "internalName": "CardsA15",
@@ -40685,7 +40715,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 4
             },
-            "dropChance": 0.0015
+            "dropChance": 0.0015,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsA16", <CardItemModel>{
             "internalName": "CardsA16",
@@ -40714,7 +40746,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Blunder Hills",
                 "order": 16
             },
-            "dropChance": 0.0001
+            "dropChance": 0.0001,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsB1", <CardItemModel>{
             "internalName": "CardsB1",
@@ -40743,7 +40777,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Yum Yum Desert",
                 "order": 1
             },
-            "dropChance": 0.01
+            "dropChance": 0.01,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsB2", <CardItemModel>{
             "internalName": "CardsB2",
@@ -40772,7 +40808,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Yum Yum Desert",
                 "order": 2
             },
-            "dropChance": 0.009
+            "dropChance": 0.009,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsB3", <CardItemModel>{
             "internalName": "CardsB3",
@@ -40801,7 +40839,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Yum Yum Desert",
                 "order": 3
             },
-            "dropChance": 0.008
+            "dropChance": 0.008,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsB4", <CardItemModel>{
             "internalName": "CardsB4",
@@ -40830,7 +40870,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Yum Yum Desert",
                 "order": 4
             },
-            "dropChance": 0.007
+            "dropChance": 0.007,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsB5", <CardItemModel>{
             "internalName": "CardsB5",
@@ -40859,7 +40901,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Yum Yum Desert",
                 "order": 5
             },
-            "dropChance": 0.006
+            "dropChance": 0.006,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsB6", <CardItemModel>{
             "internalName": "CardsB6",
@@ -40888,7 +40932,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Yum Yum Desert",
                 "order": 6
             },
-            "dropChance": 0.005
+            "dropChance": 0.005,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsB7", <CardItemModel>{
             "internalName": "CardsB7",
@@ -40917,7 +40963,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Yum Yum Desert",
                 "order": 7
             },
-            "dropChance": 0.004
+            "dropChance": 0.004,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsB8", <CardItemModel>{
             "internalName": "CardsB8",
@@ -40946,7 +40994,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Yum Yum Desert",
                 "order": 8
             },
-            "dropChance": 0.002
+            "dropChance": 0.002,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsB9", <CardItemModel>{
             "internalName": "CardsB9",
@@ -40975,7 +41025,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Yum Yum Desert",
                 "order": 9
             },
-            "dropChance": 0.001
+            "dropChance": 0.001,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsB10", <CardItemModel>{
             "internalName": "CardsB10",
@@ -41004,7 +41056,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Yum Yum Desert",
                 "order": 10
             },
-            "dropChance": 0.001
+            "dropChance": 0.001,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsB11", <CardItemModel>{
             "internalName": "CardsB11",
@@ -41033,7 +41087,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Yum Yum Desert",
                 "order": 11
             },
-            "dropChance": 0.001
+            "dropChance": 0.001,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsB12", <CardItemModel>{
             "internalName": "CardsB12",
@@ -41062,7 +41118,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Yum Yum Desert",
                 "order": 12
             },
-            "dropChance": 0.04
+            "dropChance": 0.04,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsB13", <CardItemModel>{
             "internalName": "CardsB13",
@@ -41091,7 +41149,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Yum Yum Desert",
                 "order": 13
             },
-            "dropChance": 0.008
+            "dropChance": 0.008,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsB14", <CardItemModel>{
             "internalName": "CardsB14",
@@ -41120,7 +41180,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Yum Yum Desert",
                 "order": 14
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsC1", <CardItemModel>{
             "internalName": "CardsC1",
@@ -41149,7 +41211,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Easy Resources",
                 "order": 1
             },
-            "dropChance": 0.0002
+            "dropChance": 0.0002,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsC2", <CardItemModel>{
             "internalName": "CardsC2",
@@ -41178,7 +41242,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Easy Resources",
                 "order": 2
             },
-            "dropChance": 0.00013
+            "dropChance": 0.00013,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsC3", <CardItemModel>{
             "internalName": "CardsC3",
@@ -41207,7 +41273,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Easy Resources",
                 "order": 3
             },
-            "dropChance": 0.00011
+            "dropChance": 0.00011,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsC4", <CardItemModel>{
             "internalName": "CardsC4",
@@ -41236,7 +41304,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Easy Resources",
                 "order": 5
             },
-            "dropChance": 0.0004
+            "dropChance": 0.0004,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsC5", <CardItemModel>{
             "internalName": "CardsC5",
@@ -41265,7 +41335,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Easy Resources",
                 "order": 6
             },
-            "dropChance": 0.00029
+            "dropChance": 0.00029,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsC6", <CardItemModel>{
             "internalName": "CardsC6",
@@ -41294,7 +41366,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Easy Resources",
                 "order": 7
             },
-            "dropChance": 0.01
+            "dropChance": 0.00021,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsC7", <CardItemModel>{
             "internalName": "CardsC7",
@@ -41323,7 +41397,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Easy Resources",
                 "order": 8
             },
-            "dropChance": 0.00017
+            "dropChance": 0.00017,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsC8", <CardItemModel>{
             "internalName": "CardsC8",
@@ -41352,7 +41428,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Easy Resources",
                 "order": 9
             },
-            "dropChance": 0.002
+            "dropChance": 0.002,
+            "dropSource": "FishSmall",
+            "dropSourceKind": "Drop"
         }),
         new BaseItemBase("CardsC9", <CardItemModel>{
             "internalName": "CardsC9",
@@ -41381,7 +41459,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Easy Resources",
                 "order": 10
             },
-            "dropChance": 0.0018
+            "dropChance": 0.0018,
+            "dropSource": "FishSmall",
+            "dropSourceKind": "Drop"
         }),
         new BaseItemBase("CardsC10", <CardItemModel>{
             "internalName": "CardsC10",
@@ -41410,7 +41490,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Easy Resources",
                 "order": 11
             },
-            "dropChance": 0.0016
+            "dropChance": 0.0016,
+            "dropSource": "FishSmall",
+            "dropSourceKind": "Drop"
         }),
         new BaseItemBase("CardsC11", <CardItemModel>{
             "internalName": "CardsC11",
@@ -41439,7 +41521,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Easy Resources",
                 "order": 12
             },
-            "dropChance": 0.00042
+            "dropChance": 0.00042,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsC12", <CardItemModel>{
             "internalName": "CardsC12",
@@ -41468,7 +41552,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Easy Resources",
                 "order": 13
             },
-            "dropChance": 0.0003
+            "dropChance": 0.0003,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsC13", <CardItemModel>{
             "internalName": "CardsC13",
@@ -41479,7 +41565,9 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": undefined,
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsC14", <CardItemModel>{
             "internalName": "CardsC14",
@@ -41490,7 +41578,9 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": undefined,
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsC15", <CardItemModel>{
             "internalName": "CardsC15",
@@ -41501,7 +41591,9 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": undefined,
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsC16", <CardItemModel>{
             "internalName": "CardsC16",
@@ -41530,7 +41622,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Easy Resources",
                 "order": 4
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsD1", <CardItemModel>{
             "internalName": "CardsD1",
@@ -41559,7 +41653,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 2
             },
-            "dropChance": 6e-05
+            "dropChance": 6e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsD2", <CardItemModel>{
             "internalName": "CardsD2",
@@ -41588,7 +41684,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 1
             },
-            "dropChance": 8e-05
+            "dropChance": 8e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsD3", <CardItemModel>{
             "internalName": "CardsD3",
@@ -41617,7 +41715,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 3
             },
-            "dropChance": 6e-05
+            "dropChance": 6e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsD4", <CardItemModel>{
             "internalName": "CardsD4",
@@ -41646,7 +41746,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 4
             },
-            "dropChance": 6e-05
+            "dropChance": 6e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsD5", <CardItemModel>{
             "internalName": "CardsD5",
@@ -41675,7 +41777,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 7
             },
-            "dropChance": 0.00012
+            "dropChance": 0.00012,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsD6", <CardItemModel>{
             "internalName": "CardsD6",
@@ -41704,7 +41808,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 8
             },
-            "dropChance": 0.00013
+            "dropChance": 0.00013,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsD7", <CardItemModel>{
             "internalName": "CardsD7",
@@ -41733,7 +41839,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 6
             },
-            "dropChance": 0.00011
+            "dropChance": 0.00011,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsD8", <CardItemModel>{
             "internalName": "CardsD8",
@@ -41762,7 +41870,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 9
             },
-            "dropChance": 0.0001
+            "dropChance": 0.0001,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsD9", <CardItemModel>{
             "internalName": "CardsD9",
@@ -41791,7 +41901,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 19
             },
-            "dropChance": 0.00025
+            "dropChance": 0.00025,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsD10", <CardItemModel>{
             "internalName": "CardsD10",
@@ -41820,7 +41932,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 18
             },
-            "dropChance": 0.00028
+            "dropChance": 0.00028,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsD11", <CardItemModel>{
             "internalName": "CardsD11",
@@ -41849,7 +41963,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 13
             },
-            "dropChance": 0.0014
+            "dropChance": 0.0014,
+            "dropSource": "FishSmall",
+            "dropSourceKind": "Drop"
         }),
         new BaseItemBase("CardsD12", <CardItemModel>{
             "internalName": "CardsD12",
@@ -41860,7 +41976,9 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": undefined,
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsD13", <CardItemModel>{
             "internalName": "CardsD13",
@@ -41871,7 +41989,9 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": undefined,
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsD16", <CardItemModel>{
             "internalName": "CardsD16",
@@ -41900,7 +42020,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 5
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsD17", <CardItemModel>{
             "internalName": "CardsD17",
@@ -41929,7 +42051,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 23
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsD18", <CardItemModel>{
             "internalName": "CardsD18",
@@ -41958,7 +42082,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 24
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsD19", <CardItemModel>{
             "internalName": "CardsD19",
@@ -41987,7 +42113,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 27
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsD20", <CardItemModel>{
             "internalName": "CardsD20",
@@ -42016,7 +42144,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 28
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsD21", <CardItemModel>{
             "internalName": "CardsD21",
@@ -42045,7 +42175,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 29
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsE0", <CardItemModel>{
             "internalName": "CardsE0",
@@ -42074,7 +42206,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Frostbite Tundra",
                 "order": 1
             },
-            "dropChance": 0.01
+            "dropChance": 0.01,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsE1", <CardItemModel>{
             "internalName": "CardsE1",
@@ -42103,7 +42237,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Frostbite Tundra",
                 "order": 2
             },
-            "dropChance": 0.01
+            "dropChance": 0.008,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsE2", <CardItemModel>{
             "internalName": "CardsE2",
@@ -42132,7 +42268,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Frostbite Tundra",
                 "order": 3
             },
-            "dropChance": 0.004
+            "dropChance": 0.004,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsE3", <CardItemModel>{
             "internalName": "CardsE3",
@@ -42161,7 +42299,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Frostbite Tundra",
                 "order": 4
             },
-            "dropChance": 0.002
+            "dropChance": 0.002,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsE4", <CardItemModel>{
             "internalName": "CardsE4",
@@ -42190,7 +42330,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Frostbite Tundra",
                 "order": 5
             },
-            "dropChance": 0.01
+            "dropChance": 0.001,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsE5", <CardItemModel>{
             "internalName": "CardsE5",
@@ -42219,7 +42361,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Frostbite Tundra",
                 "order": 6
             },
-            "dropChance": 0.01
+            "dropChance": 0.0005,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsE6", <CardItemModel>{
             "internalName": "CardsE6",
@@ -42248,7 +42392,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Frostbite Tundra",
                 "order": 7
             },
-            "dropChance": 0.0003
+            "dropChance": 0.0003,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsE7", <CardItemModel>{
             "internalName": "CardsE7",
@@ -42277,7 +42423,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Frostbite Tundra",
                 "order": 8
             },
-            "dropChance": 0.01
+            "dropChance": 0.0001,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsE8", <CardItemModel>{
             "internalName": "CardsE8",
@@ -42306,7 +42454,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Frostbite Tundra",
                 "order": 9
             },
-            "dropChance": 0.0001
+            "dropChance": 0.0001,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsE9", <CardItemModel>{
             "internalName": "CardsE9",
@@ -42335,7 +42485,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Frostbite Tundra",
                 "order": 10
             },
-            "dropChance": 0.0001
+            "dropChance": 0.0001,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsE10", <CardItemModel>{
             "internalName": "CardsE10",
@@ -42364,7 +42516,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Frostbite Tundra",
                 "order": 11
             },
-            "dropChance": 0.0001
+            "dropChance": 0.0001,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsE11", <CardItemModel>{
             "internalName": "CardsE11",
@@ -42393,7 +42547,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Frostbite Tundra",
                 "order": 12
             },
-            "dropChance": 0.01
+            "dropChance": 0.0001,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsE12", <CardItemModel>{
             "internalName": "CardsE12",
@@ -42422,7 +42578,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Frostbite Tundra",
                 "order": 14
             },
-            "dropChance": 0.01
+            "dropChance": 0.01,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsE13", <CardItemModel>{
             "internalName": "CardsE13",
@@ -42451,7 +42609,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Frostbite Tundra",
                 "order": 15
             },
-            "dropChance": 0.0001
+            "dropChance": 0.0001,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsE14", <CardItemModel>{
             "internalName": "CardsE14",
@@ -42480,7 +42640,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Frostbite Tundra",
                 "order": 13
             },
-            "dropChance": 0.0001
+            "dropChance": 0.0001,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsE15", <CardItemModel>{
             "internalName": "CardsE15",
@@ -42509,7 +42671,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Frostbite Tundra",
                 "order": 16
             },
-            "dropChance": 0.008
+            "dropChance": 0.008,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF1", <CardItemModel>{
             "internalName": "CardsF1",
@@ -42520,7 +42684,9 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": undefined,
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF2", <CardItemModel>{
             "internalName": "CardsF2",
@@ -42549,7 +42715,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 10
             },
-            "dropChance": 0.0001
+            "dropChance": 0.0001,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF3", <CardItemModel>{
             "internalName": "CardsF3",
@@ -42578,7 +42746,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 25
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF4", <CardItemModel>{
             "internalName": "CardsF4",
@@ -42607,7 +42777,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 30
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF5", <CardItemModel>{
             "internalName": "CardsF5",
@@ -42636,7 +42808,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 31
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF6", <CardItemModel>{
             "internalName": "CardsF6",
@@ -42665,7 +42839,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 20
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF7", <CardItemModel>{
             "internalName": "CardsF7",
@@ -42694,7 +42870,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 21
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF8", <CardItemModel>{
             "internalName": "CardsF8",
@@ -42723,7 +42901,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 20
             },
-            "dropChance": 0.00025
+            "dropChance": 0.00025,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF9", <CardItemModel>{
             "internalName": "CardsF9",
@@ -42752,7 +42932,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 21
             },
-            "dropChance": 0.00025
+            "dropChance": 0.00025,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF10", <CardItemModel>{
             "internalName": "CardsF10",
@@ -42781,7 +42963,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 26
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF11", <CardItemModel>{
             "internalName": "CardsF11",
@@ -42810,7 +42994,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 26
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF12", <CardItemModel>{
             "internalName": "CardsF12",
@@ -42839,7 +43025,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 12
             },
-            "dropChance": 4e-05
+            "dropChance": 4e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF13", <CardItemModel>{
             "internalName": "CardsF13",
@@ -42868,7 +43056,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 11
             },
-            "dropChance": 1e-05
+            "dropChance": 1e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF14", <CardItemModel>{
             "internalName": "CardsF14",
@@ -42897,7 +43087,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 22
             },
-            "dropChance": 5e-05
+            "dropChance": 5e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF15", <CardItemModel>{
             "internalName": "CardsF15",
@@ -42926,7 +43118,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 14
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF16", <CardItemModel>{
             "internalName": "CardsF16",
@@ -42955,7 +43149,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 1
             },
-            "dropChance": 3e-05
+            "dropChance": 3e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF17", <CardItemModel>{
             "internalName": "CardsF17",
@@ -42984,7 +43180,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 22
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF18", <CardItemModel>{
             "internalName": "CardsF18",
@@ -43013,7 +43211,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 23
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF19", <CardItemModel>{
             "internalName": "CardsF19",
@@ -43042,7 +43242,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 24
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF20", <CardItemModel>{
             "internalName": "CardsF20",
@@ -43071,7 +43273,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 14
             },
-            "dropChance": 0.001
+            "dropChance": 0.001,
+            "dropSource": "FishMed",
+            "dropSourceKind": "Drop"
         }),
         new BaseItemBase("CardsF21", <CardItemModel>{
             "internalName": "CardsF21",
@@ -43100,7 +43304,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 15
             },
-            "dropChance": 0.0004
+            "dropChance": 0.0004,
+            "dropSource": "FishMed",
+            "dropSourceKind": "Drop"
         }),
         new BaseItemBase("CardsF22", <CardItemModel>{
             "internalName": "CardsF22",
@@ -43129,7 +43335,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 16
             },
-            "dropChance": 0.0001
+            "dropChance": 0.0001,
+            "dropSource": "FishMed",
+            "dropSourceKind": "Drop"
         }),
         new BaseItemBase("CardsF23", <CardItemModel>{
             "internalName": "CardsF23",
@@ -43158,7 +43366,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Medium Resources",
                 "order": 17
             },
-            "dropChance": 2.5e-05
+            "dropChance": 2.5e-05,
+            "dropSource": "FishMed",
+            "dropSourceKind": "Drop"
         }),
         new BaseItemBase("CardsF24", <CardItemModel>{
             "internalName": "CardsF24",
@@ -43187,7 +43397,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 5
             },
-            "dropChance": 1e-05
+            "dropChance": 1e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF25", <CardItemModel>{
             "internalName": "CardsF25",
@@ -43216,7 +43428,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 6
             },
-            "dropChance": 5e-06
+            "dropChance": 5e-06,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF26", <CardItemModel>{
             "internalName": "CardsF26",
@@ -43245,7 +43459,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 15
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF27", <CardItemModel>{
             "internalName": "CardsF27",
@@ -43274,7 +43490,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 16
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF28", <CardItemModel>{
             "internalName": "CardsF28",
@@ -43303,7 +43521,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 27
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF29", <CardItemModel>{
             "internalName": "CardsF29",
@@ -43332,7 +43552,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 2
             },
-            "dropChance": 3e-05
+            "dropChance": 3e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF30", <CardItemModel>{
             "internalName": "CardsF30",
@@ -43361,7 +43583,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 10
             },
-            "dropChance": 0.001
+            "dropChance": 0.001,
+            "dropSource": "FishBig",
+            "dropSourceKind": "Drop"
         }),
         new BaseItemBase("CardsF31", <CardItemModel>{
             "internalName": "CardsF31",
@@ -43390,7 +43614,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 11
             },
-            "dropChance": 0.0004
+            "dropChance": 0.0004,
+            "dropSource": "FishBig",
+            "dropSourceKind": "Drop"
         }),
         new BaseItemBase("CardsF32", <CardItemModel>{
             "internalName": "CardsF32",
@@ -43419,7 +43645,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 12
             },
-            "dropChance": 0.0001
+            "dropChance": 0.0001,
+            "dropSource": "FishBig",
+            "dropSourceKind": "Drop"
         }),
         new BaseItemBase("CardsF33", <CardItemModel>{
             "internalName": "CardsF33",
@@ -43448,7 +43676,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 13
             },
-            "dropChance": 2.5e-05
+            "dropChance": 2.5e-05,
+            "dropSource": "FishBig",
+            "dropSourceKind": "Drop"
         }),
         new BaseItemBase("CardsF34", <CardItemModel>{
             "internalName": "CardsF34",
@@ -43477,7 +43707,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 7
             },
-            "dropChance": 4e-08
+            "dropChance": 4e-08,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF35", <CardItemModel>{
             "internalName": "CardsF35",
@@ -43506,7 +43738,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 8
             },
-            "dropChance": 4e-08
+            "dropChance": 4e-08,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF36", <CardItemModel>{
             "internalName": "CardsF36",
@@ -43535,7 +43769,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 28
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF37", <CardItemModel>{
             "internalName": "CardsF37",
@@ -43564,7 +43800,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 17
             },
-            "dropChance": 5e-06
+            "dropChance": 5e-06,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF38", <CardItemModel>{
             "internalName": "CardsF38",
@@ -43593,7 +43831,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 18
             },
-            "dropChance": 1e-06
+            "dropChance": 1e-06,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF39", <CardItemModel>{
             "internalName": "CardsF39",
@@ -43622,7 +43862,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 3
             },
-            "dropChance": 2e-06
+            "dropChance": 2e-06,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF40", <CardItemModel>{
             "internalName": "CardsF40",
@@ -43651,7 +43893,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 9
             },
-            "dropChance": 1e-08
+            "dropChance": 1e-08,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF41", <CardItemModel>{
             "internalName": "CardsF41",
@@ -43680,7 +43924,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 30
             },
-            "dropChance": 0.0002
+            "dropChance": 0.0002,
+            "dropSource": "Spelunking0",
+            "dropSourceKind": "Drop"
         }),
         new BaseItemBase("CardsF42", <CardItemModel>{
             "internalName": "CardsF42",
@@ -43709,7 +43955,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 31
             },
-            "dropChance": 8e-05
+            "dropChance": 8e-05,
+            "dropSource": "Spelunking1",
+            "dropSourceKind": "Drop"
         }),
         new BaseItemBase("CardsF43", <CardItemModel>{
             "internalName": "CardsF43",
@@ -43738,7 +43986,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 32
             },
-            "dropChance": 3e-05
+            "dropChance": 3e-05,
+            "dropSource": "Spelunking2",
+            "dropSourceKind": "Drop"
         }),
         new BaseItemBase("CardsF44", <CardItemModel>{
             "internalName": "CardsF44",
@@ -43767,7 +44017,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 4
             },
-            "dropChance": 1e-06
+            "dropChance": 1e-06,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF45", <CardItemModel>{
             "internalName": "CardsF45",
@@ -43796,7 +44048,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 29
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF46", <CardItemModel>{
             "internalName": "CardsF46",
@@ -43825,7 +44079,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 19
             },
-            "dropChance": 1e-06
+            "dropChance": 1e-06,
+            "dropSource": "Bug15",
+            "dropSourceKind": "Drop"
         }),
         new BaseItemBase("CardsF47", <CardItemModel>{
             "internalName": "CardsF47",
@@ -43854,7 +44110,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 25
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsF48", <CardItemModel>{
             "internalName": "CardsF48",
@@ -43883,7 +44141,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 33
             },
-            "dropChance": 5e-06
+            "dropChance": 5e-06,
+            "dropSource": "Spelunking3",
+            "dropSourceKind": "Drop"
         }),
         new BaseItemBase("CardsF49", <CardItemModel>{
             "internalName": "CardsF49",
@@ -43912,7 +44172,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 34
             },
-            "dropChance": 1e-06
+            "dropChance": 1e-06,
+            "dropSource": "Spelunking4",
+            "dropSourceKind": "Drop"
         }),
         new BaseItemBase("CardsF50", <CardItemModel>{
             "internalName": "CardsF50",
@@ -43941,7 +44203,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hard Resources",
                 "order": 35
             },
-            "dropChance": 3e-07
+            "dropChance": 3e-07,
+            "dropSource": "Spelunking5",
+            "dropSourceKind": "Drop"
         }),
         new BaseItemBase("CardsF51", <CardItemModel>{
             "internalName": "CardsF51",
@@ -43952,7 +44216,9 @@ export const initSpecificItemRepo = () => {
             "kind": "Quest",
             "craftCategory": undefined,
             "cardData": undefined,
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsG1", <CardItemModel>{
             "internalName": "CardsG1",
@@ -43981,7 +44247,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hyperion Nebula",
                 "order": 1
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsG2", <CardItemModel>{
             "internalName": "CardsG2",
@@ -44010,7 +44278,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hyperion Nebula",
                 "order": 2
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsG3", <CardItemModel>{
             "internalName": "CardsG3",
@@ -44039,7 +44309,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hyperion Nebula",
                 "order": 3
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsG4", <CardItemModel>{
             "internalName": "CardsG4",
@@ -44068,7 +44340,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hyperion Nebula",
                 "order": 4
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsG5", <CardItemModel>{
             "internalName": "CardsG5",
@@ -44097,7 +44371,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hyperion Nebula",
                 "order": 6
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsG6", <CardItemModel>{
             "internalName": "CardsG6",
@@ -44126,7 +44402,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hyperion Nebula",
                 "order": 5
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsG7", <CardItemModel>{
             "internalName": "CardsG7",
@@ -44155,7 +44433,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hyperion Nebula",
                 "order": 7
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsG8", <CardItemModel>{
             "internalName": "CardsG8",
@@ -44184,7 +44464,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hyperion Nebula",
                 "order": 8
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsG9", <CardItemModel>{
             "internalName": "CardsG9",
@@ -44213,7 +44495,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hyperion Nebula",
                 "order": 9
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsG10", <CardItemModel>{
             "internalName": "CardsG10",
@@ -44242,7 +44526,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hyperion Nebula",
                 "order": 10
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsG11", <CardItemModel>{
             "internalName": "CardsG11",
@@ -44271,7 +44557,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hyperion Nebula",
                 "order": 11
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsG12", <CardItemModel>{
             "internalName": "CardsG12",
@@ -44300,7 +44588,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hyperion Nebula",
                 "order": 12
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsG13", <CardItemModel>{
             "internalName": "CardsG13",
@@ -44329,7 +44619,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hyperion Nebula",
                 "order": 13
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsG14", <CardItemModel>{
             "internalName": "CardsG14",
@@ -44358,7 +44650,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Hyperion Nebula",
                 "order": 14
             },
-            "dropChance": 0.008
+            "dropChance": 0.008,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsH1", <CardItemModel>{
             "internalName": "CardsH1",
@@ -44387,7 +44681,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Smolderin' Plateau",
                 "order": 1
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsH2", <CardItemModel>{
             "internalName": "CardsH2",
@@ -44416,7 +44712,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Smolderin' Plateau",
                 "order": 2
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsH3", <CardItemModel>{
             "internalName": "CardsH3",
@@ -44445,7 +44743,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Smolderin' Plateau",
                 "order": 3
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsH4", <CardItemModel>{
             "internalName": "CardsH4",
@@ -44474,7 +44774,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Smolderin' Plateau",
                 "order": 4
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsH5", <CardItemModel>{
             "internalName": "CardsH5",
@@ -44503,7 +44805,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Smolderin' Plateau",
                 "order": 5
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsH6", <CardItemModel>{
             "internalName": "CardsH6",
@@ -44532,7 +44836,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Smolderin' Plateau",
                 "order": 6
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsH7", <CardItemModel>{
             "internalName": "CardsH7",
@@ -44561,7 +44867,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Smolderin' Plateau",
                 "order": 7
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsH8", <CardItemModel>{
             "internalName": "CardsH8",
@@ -44590,7 +44898,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Smolderin' Plateau",
                 "order": 8
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsH9", <CardItemModel>{
             "internalName": "CardsH9",
@@ -44619,7 +44929,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Smolderin' Plateau",
                 "order": 9
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsH10", <CardItemModel>{
             "internalName": "CardsH10",
@@ -44648,7 +44960,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Smolderin' Plateau",
                 "order": 10
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsH11", <CardItemModel>{
             "internalName": "CardsH11",
@@ -44677,7 +44991,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Smolderin' Plateau",
                 "order": 11
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsH12", <CardItemModel>{
             "internalName": "CardsH12",
@@ -44706,7 +45022,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Smolderin' Plateau",
                 "order": 12
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsH13", <CardItemModel>{
             "internalName": "CardsH13",
@@ -44735,7 +45053,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Smolderin' Plateau",
                 "order": 13
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsH14", <CardItemModel>{
             "internalName": "CardsH14",
@@ -44764,7 +45084,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Smolderin' Plateau",
                 "order": 17
             },
-            "dropChance": 0.006
+            "dropChance": 0.006,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsH15", <CardItemModel>{
             "internalName": "CardsH15",
@@ -44793,7 +45115,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Smolderin' Plateau",
                 "order": 14
             },
-            "dropChance": 5e-05
+            "dropChance": 5e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsH16", <CardItemModel>{
             "internalName": "CardsH16",
@@ -44822,7 +45146,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Smolderin' Plateau",
                 "order": 15
             },
-            "dropChance": 5e-05
+            "dropChance": 5e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsH17", <CardItemModel>{
             "internalName": "CardsH17",
@@ -44851,7 +45177,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Smolderin' Plateau",
                 "order": 16
             },
-            "dropChance": 0.05
+            "dropChance": 0.05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsI1", <CardItemModel>{
             "internalName": "CardsI1",
@@ -44880,7 +45208,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Spirited Valley",
                 "order": 1
             },
-            "dropChance": 2.5e-05
+            "dropChance": 2.5e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsI2", <CardItemModel>{
             "internalName": "CardsI2",
@@ -44909,7 +45239,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Spirited Valley",
                 "order": 2
             },
-            "dropChance": 2e-05
+            "dropChance": 2e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsI3", <CardItemModel>{
             "internalName": "CardsI3",
@@ -44938,7 +45270,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Spirited Valley",
                 "order": 3
             },
-            "dropChance": 1.5e-05
+            "dropChance": 1.5e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsI4", <CardItemModel>{
             "internalName": "CardsI4",
@@ -44967,7 +45301,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Spirited Valley",
                 "order": 4
             },
-            "dropChance": 1e-05
+            "dropChance": 1e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsI5", <CardItemModel>{
             "internalName": "CardsI5",
@@ -44996,7 +45332,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Spirited Valley",
                 "order": 5
             },
-            "dropChance": 8e-06
+            "dropChance": 8e-06,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsI6", <CardItemModel>{
             "internalName": "CardsI6",
@@ -45025,7 +45363,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Spirited Valley",
                 "order": 6
             },
-            "dropChance": 6e-06
+            "dropChance": 6e-06,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsI7", <CardItemModel>{
             "internalName": "CardsI7",
@@ -45054,7 +45394,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Spirited Valley",
                 "order": 7
             },
-            "dropChance": 5e-06
+            "dropChance": 5e-06,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsI8", <CardItemModel>{
             "internalName": "CardsI8",
@@ -45083,7 +45425,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Spirited Valley",
                 "order": 8
             },
-            "dropChance": 3e-06
+            "dropChance": 3e-06,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsI9", <CardItemModel>{
             "internalName": "CardsI9",
@@ -45112,7 +45456,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Spirited Valley",
                 "order": 9
             },
-            "dropChance": 2e-06
+            "dropChance": 2e-06,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsI10", <CardItemModel>{
             "internalName": "CardsI10",
@@ -45141,7 +45487,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Spirited Valley",
                 "order": 10
             },
-            "dropChance": 1e-06
+            "dropChance": 1e-06,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsI11", <CardItemModel>{
             "internalName": "CardsI11",
@@ -45170,7 +45518,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Spirited Valley",
                 "order": 11
             },
-            "dropChance": 8e-07
+            "dropChance": 8e-07,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsI12", <CardItemModel>{
             "internalName": "CardsI12",
@@ -45199,7 +45549,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Spirited Valley",
                 "order": 12
             },
-            "dropChance": 6e-07
+            "dropChance": 6e-07,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsI13", <CardItemModel>{
             "internalName": "CardsI13",
@@ -45228,7 +45580,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Spirited Valley",
                 "order": 13
             },
-            "dropChance": 5e-07
+            "dropChance": 5e-07,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsI14", <CardItemModel>{
             "internalName": "CardsI14",
@@ -45257,7 +45611,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Spirited Valley",
                 "order": 14
             },
-            "dropChance": 4e-07
+            "dropChance": 4e-07,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsI15", <CardItemModel>{
             "internalName": "CardsI15",
@@ -45286,7 +45642,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Spirited Valley",
                 "order": 15
             },
-            "dropChance": 0.002
+            "dropChance": 0.002,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsJ1", <CardItemModel>{
             "internalName": "CardsJ1",
@@ -45315,7 +45673,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Shimmerfin Deep",
                 "order": 1
             },
-            "dropChance": 1e-05
+            "dropChance": 1e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsJ2", <CardItemModel>{
             "internalName": "CardsJ2",
@@ -45344,7 +45704,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Shimmerfin Deep",
                 "order": 2
             },
-            "dropChance": 6e-06
+            "dropChance": 6e-06,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsJ3", <CardItemModel>{
             "internalName": "CardsJ3",
@@ -45373,7 +45735,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Shimmerfin Deep",
                 "order": 3
             },
-            "dropChance": 2.5e-06
+            "dropChance": 2.5e-06,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsJ4", <CardItemModel>{
             "internalName": "CardsJ4",
@@ -45402,7 +45766,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Shimmerfin Deep",
                 "order": 4
             },
-            "dropChance": 1.5e-06
+            "dropChance": 1.5e-06,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsJ5", <CardItemModel>{
             "internalName": "CardsJ5",
@@ -45431,7 +45797,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Shimmerfin Deep",
                 "order": 5
             },
-            "dropChance": 1e-06
+            "dropChance": 1e-06,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsJ6", <CardItemModel>{
             "internalName": "CardsJ6",
@@ -45460,7 +45828,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Shimmerfin Deep",
                 "order": 6
             },
-            "dropChance": 1e-05
+            "dropChance": 1e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsJ7", <CardItemModel>{
             "internalName": "CardsJ7",
@@ -45489,7 +45859,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Shimmerfin Deep",
                 "order": 7
             },
-            "dropChance": 5e-07
+            "dropChance": 5e-07,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsJ8", <CardItemModel>{
             "internalName": "CardsJ8",
@@ -45518,7 +45890,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Shimmerfin Deep",
                 "order": 8
             },
-            "dropChance": 4e-07
+            "dropChance": 4e-07,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsJ9", <CardItemModel>{
             "internalName": "CardsJ9",
@@ -45547,7 +45921,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Shimmerfin Deep",
                 "order": 9
             },
-            "dropChance": 3e-07
+            "dropChance": 3e-07,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsJ10", <CardItemModel>{
             "internalName": "CardsJ10",
@@ -45576,7 +45952,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Shimmerfin Deep",
                 "order": 10
             },
-            "dropChance": 2e-07
+            "dropChance": 2e-07,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsJ11", <CardItemModel>{
             "internalName": "CardsJ11",
@@ -45605,7 +45983,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Shimmerfin Deep",
                 "order": 11
             },
-            "dropChance": 1.5e-07
+            "dropChance": 1.5e-07,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsJ12", <CardItemModel>{
             "internalName": "CardsJ12",
@@ -45634,7 +46014,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Shimmerfin Deep",
                 "order": 12
             },
-            "dropChance": 1e-07
+            "dropChance": 1e-07,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsJ13", <CardItemModel>{
             "internalName": "CardsJ13",
@@ -45663,7 +46045,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Shimmerfin Deep",
                 "order": 13
             },
-            "dropChance": 1e-05
+            "dropChance": 1e-05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsJ14", <CardItemModel>{
             "internalName": "CardsJ14",
@@ -45692,7 +46076,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Shimmerfin Deep",
                 "order": 14
             },
-            "dropChance": 7e-06
+            "dropChance": 7e-06,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsJ15", <CardItemModel>{
             "internalName": "CardsJ15",
@@ -45721,7 +46107,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Shimmerfin Deep",
                 "order": 15
             },
-            "dropChance": 5e-06
+            "dropChance": 5e-06,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsJ16", <CardItemModel>{
             "internalName": "CardsJ16",
@@ -45750,7 +46138,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Shimmerfin Deep",
                 "order": 16
             },
-            "dropChance": 3e-06
+            "dropChance": 3e-06,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsJ17", <CardItemModel>{
             "internalName": "CardsJ17",
@@ -45779,7 +46169,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Shimmerfin Deep",
                 "order": 17
             },
-            "dropChance": 1.5e-06
+            "dropChance": 1.5e-06,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsJ18", <CardItemModel>{
             "internalName": "CardsJ18",
@@ -45808,7 +46200,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Shimmerfin Deep",
                 "order": 18
             },
-            "dropChance": 7e-07
+            "dropChance": 7e-07,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsJ19", <CardItemModel>{
             "internalName": "CardsJ19",
@@ -45837,7 +46231,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Shimmerfin Deep",
                 "order": 19
             },
-            "dropChance": 5e-07
+            "dropChance": 5e-07,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsJ20", <CardItemModel>{
             "internalName": "CardsJ20",
@@ -45866,7 +46262,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Shimmerfin Deep",
                 "order": 20
             },
-            "dropChance": 2e-07
+            "dropChance": 2e-07,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsJ21", <CardItemModel>{
             "internalName": "CardsJ21",
@@ -45895,7 +46293,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Shimmerfin Deep",
                 "order": 21
             },
-            "dropChance": 1.5e-07
+            "dropChance": 1.5e-07,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsJ22", <CardItemModel>{
             "internalName": "CardsJ22",
@@ -45924,7 +46324,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Shimmerfin Deep",
                 "order": 22
             },
-            "dropChance": 1e-07
+            "dropChance": 1e-07,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsJ23", <CardItemModel>{
             "internalName": "CardsJ23",
@@ -45953,7 +46355,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Shimmerfin Deep",
                 "order": 23
             },
-            "dropChance": 1e-07
+            "dropChance": 1e-07,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsJ24", <CardItemModel>{
             "internalName": "CardsJ24",
@@ -45982,7 +46386,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Shimmerfin Deep",
                 "order": 24
             },
-            "dropChance": 3e-08
+            "dropChance": 3e-08,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsJ99", <CardItemModel>{
             "internalName": "CardsJ99",
@@ -46011,7 +46417,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Shimmerfin Deep",
                 "order": 25
             },
-            "dropChance": 1e-06
+            "dropChance": 1e-06,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsX0", <CardItemModel>{
             "internalName": "CardsX0",
@@ -46040,7 +46448,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Dungeons",
                 "order": 1
             },
-            "dropChance": 0.004
+            "dropChance": 0.004,
+            "dropSource": "frogP",
+            "dropSourceKind": "Dungeon"
         }),
         new BaseItemBase("CardsX1", <CardItemModel>{
             "internalName": "CardsX1",
@@ -46069,7 +46479,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Dungeons",
                 "order": 2
             },
-            "dropChance": 0.0025
+            "dropChance": 0.0025,
+            "dropSource": "frogD",
+            "dropSourceKind": "Dungeon"
         }),
         new BaseItemBase("CardsX2", <CardItemModel>{
             "internalName": "CardsX2",
@@ -46098,7 +46510,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Dungeons",
                 "order": 3
             },
-            "dropChance": 0.0025
+            "dropChance": 0.0025,
+            "dropSource": "frogY",
+            "dropSourceKind": "Dungeon"
         }),
         new BaseItemBase("CardsX3", <CardItemModel>{
             "internalName": "CardsX3",
@@ -46127,7 +46541,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Dungeons",
                 "order": 7
             },
-            "dropChance": 0.04
+            "dropChance": 0.04,
+            "dropSource": "frogGR",
+            "dropSourceKind": "Dungeon"
         }),
         new BaseItemBase("CardsX4", <CardItemModel>{
             "internalName": "CardsX4",
@@ -46156,7 +46572,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Dungeons",
                 "order": 8
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsX5", <CardItemModel>{
             "internalName": "CardsX5",
@@ -46185,7 +46603,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Dungeons",
                 "order": 9
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsX21", <CardItemModel>{
             "internalName": "CardsX21",
@@ -46214,7 +46634,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Dungeons",
                 "order": 10
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsX22", <CardItemModel>{
             "internalName": "CardsX22",
@@ -46243,7 +46665,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Dungeons",
                 "order": 6
             },
-            "dropChance": 0.004
+            "dropChance": 0.004,
+            "dropSource": "frogGG",
+            "dropSourceKind": "Dungeon"
         }),
         new BaseItemBase("CardsX6", <CardItemModel>{
             "internalName": "CardsX6",
@@ -46272,7 +46696,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Dungeons",
                 "order": 11
             },
-            "dropChance": 0.005
+            "dropChance": 0.005,
+            "dropSource": "target",
+            "dropSourceKind": "Dungeon"
         }),
         new BaseItemBase("CardsX7", <CardItemModel>{
             "internalName": "CardsX7",
@@ -46301,7 +46727,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Dungeons",
                 "order": 12
             },
-            "dropChance": 0.008
+            "dropChance": 0.008,
+            "dropSource": "rocky",
+            "dropSourceKind": "Dungeon"
         }),
         new BaseItemBase("CardsX8", <CardItemModel>{
             "internalName": "CardsX8",
@@ -46330,7 +46758,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Dungeons",
                 "order": 15
             },
-            "dropChance": 0.0025
+            "dropChance": 0.0025,
+            "dropSource": "cactus",
+            "dropSourceKind": "Dungeon"
         }),
         new BaseItemBase("CardsX9", <CardItemModel>{
             "internalName": "CardsX9",
@@ -46359,7 +46789,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Dungeons",
                 "order": 13
             },
-            "dropChance": 0.0025
+            "dropChance": 0.0025,
+            "dropSource": "steakR",
+            "dropSourceKind": "Dungeon"
         }),
         new BaseItemBase("CardsX10", <CardItemModel>{
             "internalName": "CardsX10",
@@ -46388,7 +46820,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Dungeons",
                 "order": 16
             },
-            "dropChance": 0.0025
+            "dropChance": 0.0025,
+            "dropSource": "potatoB",
+            "dropSourceKind": "Dungeon"
         }),
         new BaseItemBase("CardsX11", <CardItemModel>{
             "internalName": "CardsX11",
@@ -46417,7 +46851,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Dungeons",
                 "order": 17
             },
-            "dropChance": 0.02
+            "dropChance": 0.02,
+            "dropSource": "snakeZ",
+            "dropSourceKind": "Dungeon"
         }),
         new BaseItemBase("CardsX12", <CardItemModel>{
             "internalName": "CardsX12",
@@ -46446,7 +46882,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Dungeons",
                 "order": 18
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsX13", <CardItemModel>{
             "internalName": "CardsX13",
@@ -46475,7 +46913,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Dungeons",
                 "order": 19
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsX14", <CardItemModel>{
             "internalName": "CardsX14",
@@ -46504,7 +46944,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Dungeons",
                 "order": 4
             },
-            "dropChance": 0.0025
+            "dropChance": 0.0025,
+            "dropSource": "frogR",
+            "dropSourceKind": "Dungeon"
         }),
         new BaseItemBase("CardsX15", <CardItemModel>{
             "internalName": "CardsX15",
@@ -46533,7 +46975,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Dungeons",
                 "order": 5
             },
-            "dropChance": 0.0025
+            "dropChance": 0.0025,
+            "dropSource": "frogW",
+            "dropSourceKind": "Dungeon"
         }),
         new BaseItemBase("CardsX16", <CardItemModel>{
             "internalName": "CardsX16",
@@ -46562,7 +47006,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Dungeons",
                 "order": 14
             },
-            "dropChance": 0.07
+            "dropChance": 0.07,
+            "dropSource": "totem",
+            "dropSourceKind": "Dungeon"
         }),
         new BaseItemBase("CardsX17", <CardItemModel>{
             "internalName": "CardsX17",
@@ -46591,7 +47037,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Dungeons",
                 "order": 20
             },
-            "dropChance": 0.017
+            "dropChance": 0.017,
+            "dropSource": "iceknight",
+            "dropSourceKind": "Dungeon"
         }),
         new BaseItemBase("CardsX18", <CardItemModel>{
             "internalName": "CardsX18",
@@ -46620,7 +47068,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Dungeons",
                 "order": 21
             },
-            "dropChance": 0.02
+            "dropChance": 0.02,
+            "dropSource": "iceBossZ",
+            "dropSourceKind": "Dungeon"
         }),
         new BaseItemBase("CardsX19", <CardItemModel>{
             "internalName": "CardsX19",
@@ -46649,7 +47099,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Dungeons",
                 "order": 22
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsX20", <CardItemModel>{
             "internalName": "CardsX20",
@@ -46678,7 +47130,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Dungeons",
                 "order": 23
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsY0", <CardItemModel>{
             "internalName": "CardsY0",
@@ -46707,7 +47161,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Event",
                 "order": 1
             },
-            "dropChance": 0.05
+            "dropChance": 0.05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsY1", <CardItemModel>{
             "internalName": "CardsY1",
@@ -46736,7 +47192,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Event",
                 "order": 2
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsY2", <CardItemModel>{
             "internalName": "CardsY2",
@@ -46765,7 +47223,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Event",
                 "order": 3
             },
-            "dropChance": 0.05
+            "dropChance": 0.05,
+            "dropSource": "SummerEvent2",
+            "dropSourceKind": "Drop"
         }),
         new BaseItemBase("CardsY3", <CardItemModel>{
             "internalName": "CardsY3",
@@ -46794,7 +47254,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Event",
                 "order": 4
             },
-            "dropChance": 0.085
+            "dropChance": 0.085,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsY4", <CardItemModel>{
             "internalName": "CardsY4",
@@ -46823,7 +47285,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Event",
                 "order": 5
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsY5", <CardItemModel>{
             "internalName": "CardsY5",
@@ -46852,7 +47316,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Event",
                 "order": 6
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsY6", <CardItemModel>{
             "internalName": "CardsY6",
@@ -46881,7 +47347,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Event",
                 "order": 8
             },
-            "dropChance": 0.05
+            "dropChance": 0.05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsY7", <CardItemModel>{
             "internalName": "CardsY7",
@@ -46910,7 +47378,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Event",
                 "order": 9
             },
-            "dropChance": 0.05
+            "dropChance": 0.05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsY8", <CardItemModel>{
             "internalName": "CardsY8",
@@ -46939,7 +47409,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Event",
                 "order": 10
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsY9", <CardItemModel>{
             "internalName": "CardsY9",
@@ -46968,7 +47440,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Event",
                 "order": 11
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsY10", <CardItemModel>{
             "internalName": "CardsY10",
@@ -46997,7 +47471,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Event",
                 "order": 13
             },
-            "dropChance": 0.03
+            "dropChance": 0.03,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsY11", <CardItemModel>{
             "internalName": "CardsY11",
@@ -47026,7 +47502,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Event",
                 "order": 14
             },
-            "dropChance": 0.05
+            "dropChance": 0.05,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsY12", <CardItemModel>{
             "internalName": "CardsY12",
@@ -47055,7 +47533,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Event",
                 "order": 15
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsY13", <CardItemModel>{
             "internalName": "CardsY13",
@@ -47084,7 +47564,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Event",
                 "order": 12
             },
-            "dropChance": 0.03
+            "dropChance": 0.03,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsY14", <CardItemModel>{
             "internalName": "CardsY14",
@@ -47113,7 +47595,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Event",
                 "order": 16
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsY15", <CardItemModel>{
             "internalName": "CardsY15",
@@ -47142,7 +47626,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Event",
                 "order": 7
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsY16", <CardItemModel>{
             "internalName": "CardsY16",
@@ -47171,7 +47657,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Event",
                 "order": 17
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsY17", <CardItemModel>{
             "internalName": "CardsY17",
@@ -47200,7 +47688,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Event",
                 "order": 18
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsY18", <CardItemModel>{
             "internalName": "CardsY18",
@@ -47229,7 +47719,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Event",
                 "order": 19
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsY19", <CardItemModel>{
             "internalName": "CardsY19",
@@ -47258,7 +47750,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Event",
                 "order": 20
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsY20", <CardItemModel>{
             "internalName": "CardsY20",
@@ -47287,7 +47781,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Event",
                 "order": 21
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsY21", <CardItemModel>{
             "internalName": "CardsY21",
@@ -47316,7 +47812,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Event",
                 "order": 22
             },
-            "dropChance": 0
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsY22", <CardItemModel>{
             "internalName": "CardsY22",
@@ -47345,7 +47843,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Event",
                 "order": 23
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsY23", <CardItemModel>{
             "internalName": "CardsY23",
@@ -47374,7 +47874,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Event",
                 "order": 24
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsY24", <CardItemModel>{
             "internalName": "CardsY24",
@@ -47403,7 +47905,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Event",
                 "order": 25
             },
-            "dropChance": undefined
+            "dropChance": undefined,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsZ0", <CardItemModel>{
             "internalName": "CardsZ0",
@@ -47432,7 +47936,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 2
             },
-            "dropChance": 0.03
+            "dropChance": 0.03,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsZ1", <CardItemModel>{
             "internalName": "CardsZ1",
@@ -47461,7 +47967,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 3
             },
-            "dropChance": 0.03
+            "dropChance": 0.03,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsZ2", <CardItemModel>{
             "internalName": "CardsZ2",
@@ -47490,7 +47998,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 5
             },
-            "dropChance": 0.045
+            "dropChance": 0.04,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsZ3", <CardItemModel>{
             "internalName": "CardsZ3",
@@ -47519,7 +48029,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 10
             },
-            "dropChance": 0.025
+            "dropChance": 0.025,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsZ4", <CardItemModel>{
             "internalName": "CardsZ4",
@@ -47548,7 +48060,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 6
             },
-            "dropChance": 0.02
+            "dropChance": 0.02,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsZ5", <CardItemModel>{
             "internalName": "CardsZ5",
@@ -47577,7 +48091,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 8
             },
-            "dropChance": 0.024
+            "dropChance": 0.024,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsZ6", <CardItemModel>{
             "internalName": "CardsZ6",
@@ -47606,7 +48122,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 9
             },
-            "dropChance": 0.04
+            "dropChance": 0.04,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsZ7", <CardItemModel>{
             "internalName": "CardsZ7",
@@ -47635,7 +48153,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 11
             },
-            "dropChance": 0.016
+            "dropChance": 0.016,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsZ8", <CardItemModel>{
             "internalName": "CardsZ8",
@@ -47664,7 +48184,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 14
             },
-            "dropChance": 0.007
+            "dropChance": 0.007,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsZ9", <CardItemModel>{
             "internalName": "CardsZ9",
@@ -47693,7 +48215,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 15
             },
-            "dropChance": 0.004
+            "dropChance": 0.004,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsZ10", <CardItemModel>{
             "internalName": "CardsZ10",
@@ -47722,7 +48246,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 18
             },
-            "dropChance": 0.004
+            "dropChance": 0.004,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsZ11", <CardItemModel>{
             "internalName": "CardsZ11",
@@ -47751,7 +48277,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 19
             },
-            "dropChance": 0.002
+            "dropChance": 0.002,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsZ12", <CardItemModel>{
             "internalName": "CardsZ12",
@@ -47780,7 +48308,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 13
             },
-            "dropChance": 0.2
+            "dropChance": 0.2,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsZ13", <CardItemModel>{
             "internalName": "CardsZ13",
@@ -47809,7 +48339,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 17
             },
-            "dropChance": 0.2
+            "dropChance": 0.2,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsZ14", <CardItemModel>{
             "internalName": "CardsZ14",
@@ -47838,7 +48370,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 7
             },
-            "dropChance": 0.02
+            "dropChance": 0.02,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsZ15", <CardItemModel>{
             "internalName": "CardsZ15",
@@ -47867,7 +48401,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 12
             },
-            "dropChance": 0.02
+            "dropChance": 0.02,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsZ16", <CardItemModel>{
             "internalName": "CardsZ16",
@@ -47896,7 +48432,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 16
             },
-            "dropChance": 0.002
+            "dropChance": 0.002,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsZ17", <CardItemModel>{
             "internalName": "CardsZ17",
@@ -47925,7 +48463,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 20
             },
-            "dropChance": 0.003
+            "dropChance": 0.003,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsZ18", <CardItemModel>{
             "internalName": "CardsZ18",
@@ -47954,7 +48494,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 22
             },
-            "dropChance": 0.0008
+            "dropChance": 0.0008,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsZ19", <CardItemModel>{
             "internalName": "CardsZ19",
@@ -47983,7 +48525,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 23
             },
-            "dropChance": 0.0008
+            "dropChance": 0.0008,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsZ20", <CardItemModel>{
             "internalName": "CardsZ20",
@@ -48012,7 +48556,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 24
             },
-            "dropChance": 0.0008
+            "dropChance": 0.0008,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsZ21", <CardItemModel>{
             "internalName": "CardsZ21",
@@ -48041,7 +48587,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 26
             },
-            "dropChance": 0.001
+            "dropChance": 0.001,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsZ22", <CardItemModel>{
             "internalName": "CardsZ22",
@@ -48070,7 +48618,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 27
             },
-            "dropChance": 0.001
+            "dropChance": 0.0005,
+            "dropSource": "Boss6A",
+            "dropSourceKind": "Drop"
         }),
         new BaseItemBase("CardsZ23", <CardItemModel>{
             "internalName": "CardsZ23",
@@ -48099,7 +48649,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 28
             },
-            "dropChance": 0.001
+            "dropChance": 0.0001,
+            "dropSource": "Boss6A",
+            "dropSourceKind": "Drop"
         }),
         new BaseItemBase("CardsZ24", <CardItemModel>{
             "internalName": "CardsZ24",
@@ -48128,7 +48680,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 21
             },
-            "dropChance": 0.001
+            "dropChance": 0.001,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsZ25", <CardItemModel>{
             "internalName": "CardsZ25",
@@ -48157,7 +48711,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 25
             },
-            "dropChance": 0.001
+            "dropChance": 0.001,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsZ26", <CardItemModel>{
             "internalName": "CardsZ26",
@@ -48186,7 +48742,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 1
             },
-            "dropChance": 0.99
+            "dropChance": 0.99,
+            "dropSource": "",
+            "dropSourceKind": ""
         }),
         new BaseItemBase("CardsZ27", <CardItemModel>{
             "internalName": "CardsZ27",
@@ -48215,7 +48773,9 @@ export const initSpecificItemRepo = () => {
                 "category": "Bosses",
                 "order": 29
             },
-            "dropChance": 1e-07
+            "dropChance": 1e-07,
+            "dropSource": "",
+            "dropSourceKind": ""
         })    
 ]
 }

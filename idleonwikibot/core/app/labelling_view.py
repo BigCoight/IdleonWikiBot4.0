@@ -22,7 +22,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot.core.tools.labelling import check, evidence, preview, save
+from idleonwikibot.core.app import preparing
+from idleonwikibot.core.tools.labelling import check_job, evidence, preview, save
 from idleonwikibot.core.tools.labelling.existing import Opened, open_repository
 from idleonwikibot.core.tools.labelling.labels import (
     BONUS_SHAPES,
@@ -115,10 +116,14 @@ def _readers(label: str, exported_root: str) -> dict[str, list[str]] | None:
 
 def section_evidence(roots: Roots, label: str, section: str) -> evidence.SectionEvidence:
     """The evidence for every column of one section."""
-    keys, named = _keys(str(roots.exported / label / "repo"))
+    keys, named, readers = preparing.ready(
+        "label-evidence",
+        (str(roots.exported), label),
+        f"Reading the repositories of {label} and the handlers that read its tables",
+        lambda: (*_keys(str(roots.exported / label / "repo")), _readers(label, str(roots.exported))),
+    )
     return evidence.section_evidence(
-        section, section_data(roots, label, section), keys, named,
-        _readers(label, str(roots.exported)),
+        section, section_data(roots, label, section), keys, named, readers,
     )
 
 
@@ -230,7 +235,12 @@ def forget_repositories() -> None:
 
 
 def save_payload(roots: Roots, payload: dict[str, Any]) -> dict[str, Any]:
-    """Write the save, then check it with the code now on disk."""
+    """Write the save, and say how to check it with the code now on disk.
+
+    The check -- ruff, mypy, the test, the export, the wiki data -- takes tens
+    of seconds, so it is not run here: ``check`` is the argv the caller runs as
+    a job.
+    """
     try:
         wanted, plan, _ = _plan(roots, payload)
     except save.Refused as refused:
@@ -238,15 +248,14 @@ def save_payload(roots: Roots, payload: dict[str, Any]) -> dict[str, Any]:
     written = save.write(plan)
     forget_repositories()
     test = next((path for path in written if path.name.startswith("test_")), None)
-    steps = check.check(
-        plan.python, test, wanted.repository, str(payload["label"]),
-        roots.sections, roots.archive,
-    )
     return {
-        "ok": all(step.ok for step in steps),
+        "ok": True,
         "written": [path.as_posix() for path in written],
         "readers": plan.readers,
-        "steps": [asdict(step) for step in steps],
+        "check": check_job.argv(
+            plan.python, test, wanted.repository, str(payload["label"]),
+            roots.sections, roots.archive,
+        ),
     }
 
 
