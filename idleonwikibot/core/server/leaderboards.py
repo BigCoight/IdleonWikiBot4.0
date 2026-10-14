@@ -12,16 +12,13 @@ field ``d`` holding the ranked entries (``fetchTournamentLeaderboard`` and
 the next tournament or raid ends, so the day comes from ``_TOURNAMENT`` (``T``
 for tournaments, ``RD`` for raids) as read in the same run.
 
-**Entry layout** (``ActorEvents_741``, the leaderboard drawing and click code):
+**Entry layout.** ``d`` is a list of packed strings, best first:
 
-- tournament: ``[name, points, pet, pet, ...]``, the pets ``"id,level"`` strings;
-- raid: ``[name, pets survived, "a;b;c"]``. The client labels the second value
-  "Pets Survived"; no Pet Power value is stored in the entry, only the pet list
-  the tiebreak is made from.
+- tournament: ``"name,points,pet,pet,..."``, each pet one number;
+- raid: ``"name:survived,power:pet,flag;pet,flag;..."``, the pets that survived
+  (the client's "Pets Survived"), the Pet Power that breaks a tie, and the team.
 
-Either layout is accepted as a list or as a map keyed ``"0"``, ``"1"``, ... since
-the shape of the stored value is not in the client's code; anything else makes
-the board unreadable.
+A name holds no ``,`` or ``:``. Anything else makes the board unreadable.
 
 **A board is read only while its registration is open** (``C`` for tournaments,
 ``RC`` for raids): the client shows no results while it is closed, and the
@@ -31,8 +28,9 @@ skipped, never filled in.
 **Pets are stored as numbers.** Each pet token (``"id,level"``, or one
 ``;``-separated part of a raid entry) is numbered in ``leaderboard-pets.json``
 in order of first sight, and a line holds the numbers. The table only grows; a
-number is never reused. Tournament and raid entries are stored alike,
-``[name, score, [pet numbers]]``.
+number is never reused. An entry is stored as
+``[name, score, [pet numbers]]``, and a raid entry adds its Pet Power as a fourth
+value.
 
 **A line is appended when the top three differs from the board's last line**,
 whatever the day. The day is the one read in the same run; a final standing is
@@ -83,36 +81,49 @@ def board_id(kind: Kind, index: int) -> str:
     return f"{kind.letter}{index}"
 
 
-def _sequence(value: Any) -> list[Any] | None:
-    """A list, or a map keyed ``"0"``, ``"1"``, ... as a list. None for anything else."""
-    if isinstance(value, list):
-        return value
-    if isinstance(value, dict) and value and all(key.isdigit() for key in value):
-        ordered = sorted(value.items(), key=lambda pair: int(pair[0]))
-        if [int(key) for key, _ in ordered] == list(range(len(ordered))):
-            return [held for _, held in ordered]
-    return None
+def _number(text: str) -> int | float | None:
+    """``"12742"`` as 12742, ``"1.5"`` as 1.5; None when it is not a number."""
+    try:
+        return int(text)
+    except ValueError:
+        try:
+            return float(text)
+        except ValueError:
+            return None
+
+
+def _entry(kind: Kind, packed: Any) -> list[Any] | None:
+    """One packed entry as ``[name, score, [pet tokens]]`` (raids add the Pet Power)."""
+    if not isinstance(packed, str):
+        return None
+    if kind.letter == "T":
+        name, _, rest = packed.partition(",")
+        score_text, _, pets = rest.partition(",")
+        score = _number(score_text)
+        if not name or score is None:
+            return None
+        return [name, score, [pet for pet in pets.split(",") if pet]]
+    parts = packed.split(":", 2)
+    if len(parts) != 3 or not parts[0]:
+        return None
+    survived_text, _, power_text = parts[1].partition(",")
+    survived, power = _number(survived_text), _number(power_text)
+    if survived is None or power is None:
+        return None
+    return [parts[0], survived, [pet for pet in parts[2].split(";") if pet], power]
 
 
 def top_of(kind: Kind, fields: dict[str, Any]) -> list[list[Any]] | None:
     """The top entries of a decoded board document, or None when it cannot be read."""
-    entries = _sequence(fields.get("d"))
-    if not entries:
+    entries = fields.get("d")
+    if not isinstance(entries, list) or not entries:
         return None
     top: list[list[Any]] = []
-    for held in entries[:PLACES]:
-        entry = _sequence(held)
-        if entry is None or len(entry) < 2 or not isinstance(entry[0], str):
+    for packed in entries[:PLACES]:
+        entry = _entry(kind, packed)
+        if entry is None:
             return None
-        if not isinstance(entry[1], int | float):
-            return None
-        if kind.letter == "T":
-            top.append([entry[0], entry[1], [str(pet) for pet in entry[2:]]])
-        else:
-            pets = entry[2] if len(entry) > 2 else ""
-            if not isinstance(pets, str):
-                return None
-            top.append([entry[0], entry[1], [pet for pet in pets.split(";") if pet]])
+        top.append(entry)
     return top
 
 
@@ -128,12 +139,12 @@ def _numbered(top: list[list[Any]], table: dict[str, str]) -> list[list[Any]]:
     """``top`` with each pet token replaced by its number; new tokens extend ``table``."""
     numbers = {token: int(number) for number, token in table.items()}
     out: list[list[Any]] = []
-    for name, score, pets in top:
+    for name, score, pets, *power in top:
         for token in pets:
             if token not in numbers:
                 numbers[token] = len(numbers) + 1
                 table[str(numbers[token])] = token
-        out.append([name, score, [numbers[token] for token in pets]])
+        out.append([name, score, [numbers[token] for token in pets], *power])
     return out
 
 

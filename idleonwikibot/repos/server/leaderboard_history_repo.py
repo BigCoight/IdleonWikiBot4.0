@@ -28,7 +28,7 @@ class LeaderboardHistoryRepo(Repository[LeaderboardHistory]):
             last[(line["board"], line["day"])] = line
         for (board, day), line in last.items():
             kind = "tournament" if board.startswith("T") else "raid"
-            for place, (name, score, numbers) in enumerate(line["top"], start=1):
+            for place, (name, score, numbers, *power) in enumerate(line["top"], start=1):
                 held = [pets[str(number)] for number in numbers]
                 self.add(
                     f"{board}:{day}:{place}",
@@ -40,6 +40,7 @@ class LeaderboardHistoryRepo(Repository[LeaderboardHistory]):
                         place=place,
                         name=name,
                         score=score,
+                        pet_power=power[0] if power else None,
                         pets=held,
                         taken=str(line["at"]),
                     ),
