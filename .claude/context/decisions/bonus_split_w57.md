@@ -1,0 +1,29 @@
+# Bonus stats split by branch and item, notes page names (W57)
+
+Answered by the maintainer on 2026-10-15, after the survey (build 1.22 and the live wiki).
+
+1. **Talent Max Level is one list, the raised talent named in each row.** 23 bonuses raise a
+   talent's max level: 14 are plain sums into `SkillLevelsMAX[n]`, 9 are written through
+   `Math.max(100 + Math.min(...), ...)` (talents 114, 129, 294, 309, 474, 489, 39, Buncha Banana,
+   Quest KAPOW!). A term is a store by the assignment target it sits in, not by its stacking tag,
+   so the 9 leave Talent Points as well.
+   *Reason*: one list is found at once and keeps every row; the target talent is a field of the row.
+2. **`ExpMulti` and `ForgeStats` split by their numeric branches.** The `stat_formulas` fact reads
+   `N == e` branches. Class EXP loses its Alchemy-only terms to an Alchemy EXP stat; Forge splits
+   into Capacity, Speed and Extra Bar Chance, with `ForgeSpeeed` and `ForgeEtcDetails` added as
+   stat blocks; the oil barrels come from `ItemRepo`, so their hand rows go.
+   *Reason*: the speed and extra-bar bonuses live in those two functions and the branch has no
+   other home.
+3. **A stat's total over equipped items and obols is listed item by item.** The `TotalStats`
+   running total over `EquipmentOrder` becomes one grant per item or obol that carries the stat;
+   the unresolved `EtcBonuses`/`TotalStats` terms resolve the same way.
+4. **All Skill AFK Gains is a stat** holding the terms `AFKgainrates` shares across skills
+   (`AFKgainzzALL`, `AFKgainzzALLmulti`); each skill's list includes it instead of repeating
+   them. Default, not overruled.
+5. **Mechanic rows get `Data:Skilling Mechanics Notes`**, read by `Module:Bonuses` as a second notes
+   page.
+6. **Notes pages are moved to `Notes`**: `Data:Companion Notes`, `Data:Gem Shop Notes` (Title Case,
+   as the guide says), `Data:Talent Notes`, `Data:Tome Notes`. `Data:NPCNotes` is the guide's
+   acronym spelling and stays. Redirects are left; readers are repointed first.
+7. **The Mutation card's Chance To Evolve chip shows level 0** (`first_effect`, 13%), as the Cost
+   column does with `first_cost`.
