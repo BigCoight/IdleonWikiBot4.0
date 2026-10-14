@@ -25,6 +25,7 @@
 #                                        #   names (HEARTY_DIGGY -> Hearty Diggy)
 #   icon       = "item"                  # "item": {{ItemDisplay|<name>}}, the
 #                                        #   wiki's own picture and link
+#   (a path's "[]" takes the slot's entry, "[n]" entry n)
 #   curve      = "bonusCurve"            # the row's curve as its repository holds
 #                                        #   it (`BonusCurved.bonus_curve`); "a,b"
 #                                        #   picks by slot, "a@field,b@field" by the
@@ -885,6 +886,30 @@ name = "Skull Shop"
 curve = "bonus.bonusCurve"
 counter = "purchase"
 family = "World 2"
+
+[[system]]
+repository = "EquinoxUpgradeRepo"
+system = "Equinox"
+page = "Equinox"
+name = "{name}"
+curve = "bonusPerLevel"
+cut_from = "Total Bonus"
+family = "World 3"
+
+[[system]]
+repository = "ConstructionBuildingRepo"
+system = "Construction"
+page = "Construction"
+name = "{name}"
+curve = "bonusIncrement[0]"
+family = "World 3"
+
+[[system]]
+repository = "SailingCaptainBonusRepo"
+system = "Captains"
+page = "Sailing"
+name = "Captain Bonus"
+family = "World 5"
 
 [[system]]
 repository = "ClamworksPromotionRepo"
