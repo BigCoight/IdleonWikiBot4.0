@@ -56,27 +56,6 @@
   "reason": "the name the wiki shows for the row; the row's key is another name, so the note is the wiki's choice"
  },
  {
-  "page": "Data:Dungeons Notes",
-  "template": "enhancerTypes",
-  "row": "0",
-  "field": "name",
-  "reason": "the name the wiki shows for the row; the row's key is another name, so the note is the wiki's choice"
- },
- {
-  "page": "Data:Dungeons Notes",
-  "template": "enhancerTypes",
-  "row": "1",
-  "field": "name",
-  "reason": "the name the wiki shows for the row; the row's key is another name, so the note is the wiki's choice"
- },
- {
-  "page": "Data:Dungeons Notes",
-  "template": "enhancerTypes",
-  "row": "2",
-  "field": "name",
-  "reason": "the name the wiki shows for the row; the row's key is another name, so the note is the wiki's choice"
- },
- {
   "page": "Data:Event Pets Notes",
   "template": "gambles",
   "row": "Giftmas 2025",
@@ -182,83 +161,6 @@
   "reason": "a bonus list row whose stat formula is not yet read from the game (drawn as Not yet read from the game)"
  },
  {
-  "page": "Data:Skilling Notes",
-  "template": "catching",
-  "row": "Bug1",
-  "field": "wikiName",
-  "reason": "the name the wiki shows for the row; the row's key is another name, so the note is the wiki's choice"
- },
- {
-  "page": "Data:Skilling Notes",
-  "template": "catching",
-  "row": "Bug2",
-  "field": "wikiName",
-  "reason": "the name the wiki shows for the row; the row's key is another name, so the note is the wiki's choice"
- },
- {
-  "page": "Data:Skilling Notes",
-  "template": "catching",
-  "row": "Bug3",
-  "field": "wikiName",
-  "reason": "the name the wiki shows for the row; the row's key is another name, so the note is the wiki's choice"
- },
- {
-  "page": "Data:Skilling Notes",
-  "template": "catching",
-  "row": "Bug4",
-  "field": "wikiName",
-  "reason": "the name the wiki shows for the row; the row's key is another name, so the note is the wiki's choice"
- },
- {
-  "page": "Data:Skilling Notes",
-  "template": "catching",
-  "row": "Bug6",
-  "field": "wikiName",
-  "reason": "the name the wiki shows for the row; the row's key is another name, so the note is the wiki's choice"
- },
- {
-  "page": "Data:Skilling Notes",
-  "template": "catching",
-  "row": "Bug7",
-  "field": "wikiName",
-  "reason": "the name the wiki shows for the row; the row's key is another name, so the note is the wiki's choice"
- },
- {
-  "page": "Data:Skilling Notes",
-  "template": "catching",
-  "row": "Bug8",
-  "field": "wikiName",
-  "reason": "the name the wiki shows for the row; the row's key is another name, so the note is the wiki's choice"
- },
- {
-  "page": "Data:Skilling Notes",
-  "template": "catching",
-  "row": "Bug9",
-  "field": "wikiName",
-  "reason": "the name the wiki shows for the row; the row's key is another name, so the note is the wiki's choice"
- },
- {
-  "page": "Data:Skilling Notes",
-  "template": "catching",
-  "row": "Bug10",
-  "field": "wikiName",
-  "reason": "the name the wiki shows for the row; the row's key is another name, so the note is the wiki's choice"
- },
- {
-  "page": "Data:Skilling Notes",
-  "template": "catching",
-  "row": "Bug12",
-  "field": "wikiName",
-  "reason": "the name the wiki shows for the row; the row's key is another name, so the note is the wiki's choice"
- },
- {
-  "page": "Data:Skilling Notes",
-  "template": "catching",
-  "row": "Bug13",
-  "field": "wikiName",
-  "reason": "the name the wiki shows for the row; the row's key is another name, so the note is the wiki's choice"
- },
- {
   "page": "Data:Star Signs Notes",
   "template": "signs",
   "row": "All Rounderi",
@@ -305,34 +207,6 @@
   "template": "features",
   "row": "Frostbite Towndra/AC",
   "field": "name",
-  "reason": "the name the wiki shows for the row; the row's key is another name, so the note is the wiki's choice"
- },
- {
-  "page": "Data:Worship Notes",
-  "template": "totems",
-  "row": "2",
-  "field": "totem",
-  "reason": "the name the wiki shows for the row; the row's key is another name, so the note is the wiki's choice"
- },
- {
-  "page": "Data:Worship Notes",
-  "template": "totems",
-  "row": "3",
-  "field": "totem",
-  "reason": "the name the wiki shows for the row; the row's key is another name, so the note is the wiki's choice"
- },
- {
-  "page": "Data:Worship Notes",
-  "template": "totems",
-  "row": "4",
-  "field": "totem",
-  "reason": "the name the wiki shows for the row; the row's key is another name, so the note is the wiki's choice"
- },
- {
-  "page": "Data:Worship Notes",
-  "template": "totems",
-  "row": "5",
-  "field": "totem",
   "reason": "the name the wiki shows for the row; the row's key is another name, so the note is the wiki's choice"
  }
 ]
