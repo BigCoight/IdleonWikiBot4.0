@@ -206,3 +206,10 @@ def test_the_bell_s_ring_bonuses_and_clean_odds(extracted: Callable[[str], Versi
     bonuses = buff_caverns.bell_bonus_rows(source)
     assert (bonuses[0]["text"], bonuses[0]["perLevel"]) == ("+{% BUCKET|FILL RATE", 10)
     assert buff_caverns.bell_odds(source) == {"base": 0.6, "per": 0.8, "most": 0.9}
+
+
+def test_the_harp_s_note_shares_and_opal_odds(extracted: Callable[[str], Version]) -> None:
+    from idleonwikibot.core.wiki.source import Source
+    from idleonwikibot.subjects.caverns import buff_caverns
+
+    assert buff_caverns.harp_rows(Source.for_version(extracted("1.22")))["rules"] == {"divisor": 4, "opalBase": 0.2}
