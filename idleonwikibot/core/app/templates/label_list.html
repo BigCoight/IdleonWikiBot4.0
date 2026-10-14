@@ -1,36 +1,43 @@
 {% extends "base.html" %}
 {% block title %}Label {{ label }}{% endblock %}
 {% block content %}
-<h1>Label a table -- {{ label }}</h1>
+<div class="page-head">
+  <div>
+    <h1>Label a table</h1>
+    <p class="dim">Every section of {{ label }} a shape fits. Open one to name its columns and save it as a repository; open a repository to relabel it.</p>
+  </div>
+  <form method="get" action="/label" class="actions">
+    <select name="version" class="narrow" aria-label="version" onchange="this.form.submit()">
+      {% for v in versions %}<option value="{{ v.label }}" {% if v.label == label %}selected{% endif %}>{{ v.label }}</option>{% endfor %}
+    </select>
+  </form>
+</div>
 
-<form method="get" action="/label" class="toolbar">
-  <label class="dim">version <select name="version" style="width:auto"
-    onchange="this.form.submit()">
-    {% for v in versions %}<option value="{{ v.label }}" {% if v.label == label %}selected{% endif %}>{{ v.label }}</option>{% endfor %}
-  </select></label>
+<div class="toolbar">
   <input type="search" id="q" placeholder="filter sections...">
-  <label class="dim"><input type="checkbox" id="unread" checked> only tables nothing reads</label>
+  <label class="choice"><input type="checkbox" id="unread" checked> only tables nothing reads</label>
   <span id="count" class="count"></span>
-</form>
+</div>
 
-<p class="dim">Every row-shaped section of {{ label }}. Open one to name its columns
-  and save it as a repository; open a repository to relabel it.</p>
-
-<div class="scrolls">
-<table id="sections">
-  <thead><tr><th>Section</th><th>Rows</th><th>Width</th><th>Read by</th></tr></thead>
+<div class="table-box">
+<table id="sections" class="fixed">
+  <colgroup><col style="width:24%"><col style="width:16%"><col style="width:12%"><col style="width:8%"><col style="width:8%"><col></colgroup>
+  <thead><tr><th>Section</th><th>Levels</th><th>Likeliest shape</th><th>Rows</th><th>Columns</th><th>Read by</th></tr></thead>
   <tbody>
   {% for one in sections %}
   <tr data-name="{{ one.name|lower }}" data-read="{{ 1 if one.read_by else 0 }}">
-    <td><a href="/label?version={{ label|urlencode }}&section={{ one.name|urlencode }}"><code>{{ one.name }}</code></a></td>
+    <td title="{{ one.name }}"><a href="/label?version={{ label|urlencode }}&section={{ one.name|urlencode }}">{{ one.name }}</a></td>
+    <td title="{{ one.dimensions }}">{{ one.dimensions }}</td>
+    <td><span class="badge{{ ' badge-accent' if one.preset != 'flat' }}">{{ one.preset }}</span></td>
     <td>{{ one.rows }}</td>
     <td>{{ one.width }}</td>
-    <td>{% for repo in one.read_by %}<a href="/label?version={{ label|urlencode }}&repo={{ repo|urlencode }}"><code>{{ repo }}</code></a>{{ ", " if not loop.last }}{% else %}<span class="dim">nothing</span>{% endfor %}</td>
+    <td title="{{ one.read_by|join(', ') }}">{% for repo in one.read_by %}<a href="/label?version={{ label|urlencode }}&repo={{ repo|urlencode }}">{{ repo }}</a>{{ ", " if not loop.last }}{% else %}<span class="dim">nothing</span>{% endfor %}</td>
   </tr>
   {% endfor %}
   </tbody>
 </table>
 </div>
+<div class="empty" id="none" hidden><p>No section matches.</p></div>
 
 <script>
 function filter() {
@@ -43,9 +50,14 @@ function filter() {
     if (visible) shown += 1;
   }
   document.getElementById("count").textContent = `${shown} shown`;
+  document.getElementById("none").hidden = shown > 0;
 }
 document.getElementById("q").addEventListener("input", filter);
 document.getElementById("unread").addEventListener("change", filter);
+document.getElementById("sections").addEventListener("click", (event) => {
+  const row = event.target.closest("tr");
+  if (row && event.target.tagName !== "A") row.classList.toggle("open");
+});
 filter();
 </script>
 {% endblock %}

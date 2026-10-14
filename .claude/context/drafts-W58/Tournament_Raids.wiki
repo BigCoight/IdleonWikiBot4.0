@@ -1,0 +1,7 @@
+'''Raids''' are daily battles against an army of pets rather than against other players. Each difficulty has its own roster and its own loot: a win has a chance to reward each pet in its loot table.
+
+==Seasons==
+{{#invoke:Tournament|raid_seasons}}
+
+==Raids==
+{{#invoke:Tournament|raids}}

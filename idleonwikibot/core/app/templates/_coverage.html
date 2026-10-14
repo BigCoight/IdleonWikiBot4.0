@@ -1,12 +1,12 @@
 {# Shared by the two "Not yet read" pages and the update report. #}
 {% macro picker(action, page) %}
 <form method="get" action="{{ action }}" class="toolbar">
-  <label class="dim">version <select name="version" style="width:auto"
+  <label class="dim">version <select name="version"
     onchange="this.form.submit()">
     {% for v in page.versions %}<option value="{{ v.label }}" {% if v.label == page.label %}selected{% endif %}>{{ v.label }}</option>{% endfor %}
   </select></label>
   {% if action != "/report" %}
-  <label class="dim"><input type="checkbox" name="new" value="1" style="width:auto"
+  <label class="dim"><input type="checkbox" name="new" value="1"
     {% if page.new_only %}checked{% endif %} onchange="this.form.submit()">
     new in this build only</label>
   {% endif %}

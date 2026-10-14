@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 from idleonwikibot.core.tools.assets import asset_families
 from idleonwikibot.core.tools.assets.asset_family_report import (
     _claim,
@@ -126,3 +128,24 @@ def test_one_file_per_row_is_still_offered_outright() -> None:
 
     assert answered_outright(family)
     assert 'repo = "SushiRepo"' in _toml(family)
+
+
+def test_a_repository_whose_section_the_build_lacks_is_reported_not_raised(monkeypatch: pytest.MonkeyPatch) -> None:
+    from idleonwikibot.core.extract.errors import SectionNotFound
+
+    class FakeRepo:
+        pass
+
+    class Loader:
+        @staticmethod
+        def for_version(version: object) -> Loader:
+            return Loader()
+
+        def get(self, cls: type) -> None:
+            raise SectionNotFound("_server_leaderboard_history", "1.22")
+
+    monkeypatch.setattr(asset_families, "Loader", Loader)
+    monkeypatch.setattr(asset_families, "all_repositories", lambda: [FakeRepo])
+    unbuilt = asset_families.match_repositories({}, None)  # type: ignore[arg-type]
+    assert list(unbuilt) == ["Fake"]
+    assert "_server_leaderboard_history" in unbuilt["Fake"]

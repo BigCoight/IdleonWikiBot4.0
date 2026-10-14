@@ -481,11 +481,13 @@ Fourteen names, and everything under them.
 | `/api/jobs` | GET | What runs, what waits, and the jobs this process holds, as JSON. Every page asks every two seconds. |
 | `/api/jobs/<id>/events` | GET | One job as server-sent events: its lines and progress as they change, ending when the job does. `?from=` a line index; a reconnect resumes from `Last-Event-ID`. |
 | `/api/commit` | GET | The commit view's state: the branch, every changed file with its diff, the touched tests, and the last commit. |
+| `/api/capture/marks` | GET | Every span a fact reads on a build, with the fact's name: the capture view tints them. `?version=`; 202 while the facts are traced. |
 | `/blob/<digest>.png` | GET | One archived picture, unpacked. |
 | `/diff/<old>/<new>.png` | GET | The third pane: the newer picture with every changed pixel painted. 409 for a pair that cannot be aligned. |
 | `/run` | POST | Queue a command as a job; answers 202 with the job. |
 | `/jobs/cancel` | POST | Cancel a waiting job, or end a running one and every process it started. `job=` |
 | `/review/decide` | POST | Confirm or reject one name. |
+| `/label/rows` | POST | The rows and column analysis one shape reads from a section, as JSON; or why the section is not that shape. |
 | `/label/preview` | POST | What saving these labels would write, as JSON; or every reason it cannot. |
 | `/label/save` | POST | Write the labelled table's files, and queue their check as a job. |
 | `/capture/offer` | POST | The shapes that could read the selected code, each read on the build, as JSON. |

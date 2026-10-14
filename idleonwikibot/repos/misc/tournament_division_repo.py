@@ -1,0 +1,31 @@
+"""TournamentDivision."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.misc.tournament_division import TournamentDivision
+from idleonwikibot.repos.base import Repository
+
+#: The ``TournyStuff`` row naming the divisions, lowest first.
+NAMES = 13
+
+#: What pads the row past the divisions the game has.
+PADDING = "_"
+
+
+class TournamentDivisionRepo(Repository[TournamentDivision]):
+    """The tournament's divisions, lowest first, keyed by name.
+
+    ``TournyStuff[13]``: the screen names a player's division with it ("the
+    best division you reach, which is currently Gold"). Which divisions a
+    season opens, and the points each needs, are the server's
+    (``getTournamentDivReqs``).
+    """
+
+    sections = ("TournyStuff",)
+    category = "Misc"
+
+    def build(self) -> None:
+        for index, name in enumerate(self.section()[NAMES]):
+            if name == PADDING:
+                continue
+            self.add(str(name), TournamentDivision(index=index, name=str(name)))

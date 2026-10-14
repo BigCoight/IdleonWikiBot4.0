@@ -30,7 +30,8 @@ from idleonwikibot.core.app import views
 from idleonwikibot.core.app.server import ArchiveServer, Handler
 from idleonwikibot.core.store.archive import Archive
 
-pytestmark = pytest.mark.archive
+#: Minutes: it warms every cache on the real archive. Run at merge, not while iterating.
+pytestmark = [pytest.mark.archive, pytest.mark.slow]
 
 #: The slowest any warm response may be, in seconds.
 LIMIT = 2.0

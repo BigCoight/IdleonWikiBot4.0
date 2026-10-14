@@ -45,7 +45,7 @@ HANDLERS = {
 #: The routes that only take a POST. A page's script sends to them; the
 #: crawl sends each an empty body instead of a GET.
 POSTS = (
-    "/run", "/jobs/cancel", "/review/decide", "/label/preview", "/label/save",
+    "/run", "/jobs/cancel", "/review/decide", "/label/rows", "/label/preview", "/label/save",
     "/capture/offer", "/capture/save", "/commit", "/commit/undo", "/commit/push",
     "/commit/tests", "/subjects/draft", "/subjects/preview", "/subjects/write",
     "/updates/tick", "/questions/add",
@@ -85,6 +85,7 @@ def base(request: pytest.FixtureRequest, tmp_path: Path) -> Iterator[str]:
         ("127.0.0.1", 0), Handler, archive,
         exported_root=tmp_path / "exported", sections_root=tmp_path / "sections",
         job_logs=tmp_path / "jobs", run_log=tmp_path / "runs.jsonl", repo_root=repo,
+        history_root=tmp_path / "facts",
     )
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()

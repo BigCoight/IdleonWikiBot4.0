@@ -12,6 +12,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Data:Tournament Notes",
+  "revid": 104414,
+  "summary": "Notes page for the Tournament tables",
+  "how": "created by the bot"
+ },
+ {
   "title": "Death Bringer/Enemies Drops",
   "revid": 103971,
   "summary": "Death Bringer: each monster's bone drop in Wraith Form, drawn from the game's data",
@@ -378,6 +384,24 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Leaderboards",
+  "revid": 104418,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Leaderboards/data.json",
+  "revid": 104417,
+  "summary": "Generated from 1.22",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Leaderboards/doc",
+  "revid": 104419,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:LegendTalents/doc",
   "revid": 103389,
   "summary": "What this module is, and where its help is",
@@ -447,6 +471,24 @@
   "title": "Module:Orion/doc",
   "revid": 103404,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PetMart",
+  "revid": 104384,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PetMart/data.json",
+  "revid": 104382,
+  "summary": "Generated from 1.22",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PetMart/doc",
+  "revid": 104385,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
   "how": "created by the bot"
  },
  {
@@ -654,6 +696,24 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Tournament",
+  "revid": 104386,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Tournament/data.json",
+  "revid": 104383,
+  "summary": "Generated from 1.22",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Tournament/doc",
+  "revid": 104387,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Trapping/doc",
   "revid": 103485,
   "summary": "What this module is, and where its help is",
@@ -741,6 +801,18 @@
   "title": "Module:ZenithMarket/doc",
   "revid": 103425,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Pet Mart",
+  "revid": 104392,
+  "summary": "Create Pet Mart",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Pet Mart/History",
+  "revid": 104393,
+  "summary": "Create Pet Mart/History",
   "how": "created by the bot"
  },
  {
@@ -849,6 +921,30 @@
   "title": "Template:TomeTable/sandbox",
   "revid": 103928,
   "summary": "Draft of the next change: the game's own explanations and hints drawn from the data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tournament",
+  "revid": 104394,
+  "summary": "Create Tournament",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tournament Shop",
+  "revid": 104396,
+  "summary": "Redirect to Pet Mart",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tournament/Leaderboards",
+  "revid": 104422,
+  "summary": "Create the Tournament leaderboards page",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Tournament/Raids",
+  "revid": 104395,
+  "summary": "Create Tournament/Raids",
   "how": "created by the bot"
  },
  {
@@ -1182,6 +1278,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Pet Mart",
+  "revid": 104388,
+  "summary": "Sandbox draft: Pet Mart",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pet Mart/History",
+  "revid": 104389,
+  "summary": "Sandbox draft: Pet Mart/History",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Phone Rule/styles.css",
   "revid": 99569,
   "summary": "W19: phone rule for tables, TemplateStyles copy for testing",
@@ -1311,6 +1419,24 @@
   "title": "User:BigCoight/sandbox/Tooltip Marks/Changes",
   "revid": 104160,
   "summary": "Changes of the item tooltip and ribbon text drafts",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Tournament",
+  "revid": 104390,
+  "summary": "Sandbox draft: Tournament",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Tournament/Leaderboards",
+  "revid": 104420,
+  "summary": "Sandbox draft: Leaderboards page",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Tournament/Raids",
+  "revid": 104391,
+  "summary": "Sandbox draft: Tournament/Raids",
   "how": "created by the bot"
  },
  {

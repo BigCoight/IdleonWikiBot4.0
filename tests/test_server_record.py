@@ -35,18 +35,31 @@ def _document(day: int, price: int = 90) -> dict[str, Any]:
     return document
 
 
+VARS_DOCUMENT = {
+    "fields": {
+        "tgt_season": {"stringValue": "5"},
+        "tgt_EoS": {"integerValue": "1792353600"},
+        "tgt_req": {"arrayValue": {"values": [{"integerValue": "0"}, {"integerValue": "150"}]}},
+        "GemD1_LvMAX": {"integerValue": "42"},
+    }
+}
+
+
 class Fake:
-    """Answers the token exchange and the tournament document; keeps every request."""
+    """Answers the token exchange, the tournament document, the server
+    variables (or refuses them) and any leaderboards; keeps every request."""
 
     def __init__(
         self,
         document: dict[str, Any],
         refuse: bool = False,
         boards: dict[str, dict[str, Any]] | None = None,
+        variables: dict[str, Any] | None = VARS_DOCUMENT,
     ) -> None:
         self.document = document
         self.boards = boards or {}
         self.refuse = refuse
+        self.variables = variables
         self.requests: list[urllib.request.Request] = []
 
     def __call__(self, request: urllib.request.Request) -> tuple[int, bytes]:
@@ -56,6 +69,10 @@ class Fake:
                 return 400, json.dumps({"error": {"message": "TOKEN_EXPIRED"}}).encode()
             return 200, json.dumps({"id_token": "id", "refresh_token": TOKEN}).encode()
         assert request.get_method() == "GET"
+        if "_vars" in request.full_url:
+            if self.variables is None:
+                return 403, json.dumps({"error": {"status": "PERMISSION_DENIED"}}).encode()
+            return 200, json.dumps(self.variables).encode()
         for path, board in self.boards.items():
             if f"/{path}?" in request.full_url:
                 return 200, json.dumps(board).encode()
@@ -85,8 +102,32 @@ def test_a_day_is_appended_once_and_a_new_day_adds_a_line(tmp_path: Path) -> Non
         "upd": "2026-09-29T00:00:00Z",
         "shop": [[1, 100, 90], [2, 200, 100]],
         "lvl": [],
+        "t": 5,
+        "season": "5",
+        "eos": 1792353600,
+        "req": [0, 150],
     }
     assert len(path.read_text(encoding="utf-8").splitlines()) == 2
+
+
+def test_the_raids_are_kept_as_the_server_packs_them(tmp_path: Path) -> None:
+    document = _document(3)
+    document["fields"]["RD"] = {"integerValue": "114"}
+    document["fields"]["RR"] = {"arrayValue": {"values": [{"stringValue": "170,20"}, {"stringValue": "170,15;172,30"}]}}
+    document["fields"]["RL"] = {"arrayValue": {"values": [{"stringValue": "170,0;170,0"}, {"stringValue": "170,0;171,1"}]}}
+    path = tmp_path / record.HISTORY
+    record.run(_credentials(tmp_path), path, Fake(document), _now())
+    line = record.read_lines(path)[0]
+    assert line["rd"] == 114
+    assert line["rr"] == ["170,20", "170,15;172,30"]
+    assert line["rl"] == ["170,0;170,0", "170,0;171,1"]
+
+
+def test_refused_server_variables_leave_the_season_out_but_keep_the_day(tmp_path: Path) -> None:
+    path = tmp_path / record.HISTORY
+    assert record.run(_credentials(tmp_path), path, Fake(_document(3), variables=None), _now()).added
+    line = record.read_lines(path)[0]
+    assert "season" not in line and line["shop"]
 
 
 def test_a_missed_day_is_absent(tmp_path: Path) -> None:
@@ -141,21 +182,8 @@ def _str(text: str) -> dict[str, Any]:
     return {"stringValue": text}
 
 
-def _entry(*values: Any) -> dict[str, Any]:
-    wrapped = [
-        _str(one) if isinstance(one, str) else {"integerValue": str(one)}
-        for one in values
-    ]
-    return {"arrayValue": {"values": wrapped}}
-
-
-def _as_map(entry: dict[str, Any]) -> dict[str, Any]:
-    values = entry["arrayValue"]["values"]
-    return {"mapValue": {"fields": {str(n): one for n, one in enumerate(values)}}}
-
-
-def _board(*entries: dict[str, Any]) -> dict[str, Any]:
-    return {"fields": {"d": {"arrayValue": {"values": list(entries)}}}}
+def _board(*entries: str) -> dict[str, Any]:
+    return {"fields": {"d": {"arrayValue": {"values": [_str(one) for one in entries]}}}}
 
 
 def _boards_document(day: int = 7, raid_day: int = 9) -> dict[str, Any]:
@@ -167,18 +195,11 @@ def _boards_document(day: int = 7, raid_day: int = 9) -> dict[str, Any]:
 
 
 def _tournament_board(first: int = 900) -> dict[str, Any]:
-    return _board(
-        _as_map(_entry("Ann", first, "1,5", "2,6")),
-        _entry("Bob", 800),
-        _entry("Cy", 700),
-        _entry("Di", 600),
-    )
+    return _board(f"Ann,{first},13,37", "Bob,800", "Cy,700", "Di,600")
 
 
 def _raid_board() -> dict[str, Any]:
-    return _board(
-        _entry("Eve", 4, "a;b;c"), _entry("Fay", 3, "d;e"), _entry("Gil", 3, "f")
-    )
+    return _board("Eve:4,12742:a;b;c", "Fay:3,900:d;e", "Gil:3,800:f")
 
 
 def _read(path: Path) -> list[dict[str, Any]]:
@@ -205,10 +226,10 @@ def test_six_boards_are_read_and_a_changed_top_three_appends(tmp_path: Path) -> 
         ],
     }
     assert lines[3]["day"] == 9
-    assert lines[3]["top"][0] == ["Eve", 4, [3, 4, 5]]
+    assert lines[3]["top"][0] == ["Eve", 4, [3, 4, 5], 12742]
     assert leaderboards.read_pets(path.with_name(leaderboards.PETS)) == {
-        "1": "1,5",
-        "2": "2,6",
+        "1": "13",
+        "2": "37",
         "3": "a",
         "4": "b",
         "5": "c",
@@ -240,7 +261,7 @@ def test_an_unchanged_top_three_adds_nothing_even_on_a_new_day(tmp_path: Path) -
 
 def test_an_unreadable_or_closed_board_is_skipped(tmp_path: Path) -> None:
     path = tmp_path / record.HISTORY
-    broken = _board(_entry("Ann"))
+    broken = _board("Ann")
     boards = {"_T_LEAD/T0": broken, "_T_LEAD/T1": _board(), "_RD_LEAD/R0": _raid_board()}
     closed = _boards_document()
     closed["fields"]["RC"] = {"booleanValue": True}
@@ -272,7 +293,8 @@ def test_a_day_with_two_lines_keeps_the_last_in_the_repository(tmp_path: Path) -
         "tournament",
         0,
     )
-    assert first.pets == ["1,5", "2,6"]
+    assert first.pets == ["13", "37"]
+    assert first.pet_power is None
 
 
 # -- the repository -----------------------------------------------------------

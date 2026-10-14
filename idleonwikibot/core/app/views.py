@@ -1308,6 +1308,7 @@ class ReviewContext:
     tallies: list[SubjectTally]
     rows: list[ReviewRow]
     subjects: list[str]
+    unbuilt: dict[str, str]
 
     @property
     def rows_json(self) -> list[dict[str, Any]]:
@@ -1409,6 +1410,7 @@ def review_context(archive: Archive, label: str | None) -> ReviewContext:
         ],
         rows=[_review_row(row) for row in table.queue()],
         subjects=table.subjects,
+        unbuilt=table.unbuilt,
     )
 
 

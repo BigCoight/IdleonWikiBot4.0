@@ -29,6 +29,8 @@ class LeaderboardHistory(Model):
     name: str
     #: Tournament points, or for a raid the pets that survived.
     score: float
+    #: A raid's Pet Power, which breaks a tie on ``score``. None for a tournament.
+    pet_power: float | None = None
     #: The pets as the server lists them, one token each, in the server's order.
     pets: list[str] = []
     #: When the board was read, UTC.

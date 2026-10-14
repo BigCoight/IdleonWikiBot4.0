@@ -7,9 +7,10 @@ leaving every other byte of the file as it was: validators, methods, fields
 bound by ``held()`` and plain defaults included.
 
 **A hand-written ``build()`` is kept as written.** Only a repository whose
-``build()`` has the generated shape -- one loop over one section,
-``from_row``, ``add`` -- offers its key; any other is shown as source and not
-touched. ``never_shown`` is a class attribute the base class applies, so it is
+``build()`` is one the writer generates for some shape (:func:`.builds.recover`),
+or has the flat generated form -- one loop over one section, ``from_row``,
+``add`` -- offers its key; any other is shown as source and not touched. The
+shape itself is changed by hand: its levels are fields of the model. ``never_shown`` is a class attribute the base class applies, so it is
 offered on every repository.
 
 **A rename reaches what is certain and lists the rest.** It renames the field,
@@ -30,6 +31,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.core.extract.facts import FACTS_SECTION
+from idleonwikibot.core.tools.labelling import builds
 from idleonwikibot.core.tools.labelling.labels import (
     ColumnLabel,
     NeverShownLabel,
@@ -67,6 +69,9 @@ class Opened:
     spans: dict[str, FieldSpan]
     #: Whether ``build()`` has the generated shape, so the key may be changed.
     generated_build: bool
+    #: Whether it is exactly what :mod:`.builds` writes, so a key change
+    #: rewrites the whole method rather than its ``add`` line.
+    written_build: bool
     #: ``build()`` as written, shown read-only where it is not generated.
     build_source: str
     #: Fields the model holds that are not columns, kept as written.
@@ -103,12 +108,12 @@ def open_repository(repo_class: type[Repository[Any]]) -> Opened:
     lines = model_path.read_text(encoding="utf-8").splitlines()
     columns, spans, others = _columns(model_tree, lines)
     repo_text = repo_path.read_text(encoding="utf-8")
-    repo_tree = _class(ast.parse(repo_text), repo_class.__name__)
+    tree = ast.parse(repo_text)
+    repo_tree = _class(tree, repo_class.__name__)
     build = next(
         (one for one in repo_tree.body if isinstance(one, ast.FunctionDef) and one.name == "build"),
         None,
     )
-    key = _generated_key(build, model.__name__) if build is not None else None
     area = model_path.parent.relative_to(PACKAGE_ROOT / "models").as_posix().replace("/", ".")
     labels = TableLabels(
         name=model.__name__,
@@ -116,19 +121,25 @@ def open_repository(repo_class: type[Repository[Any]]) -> Opened:
         about=inspect.getdoc(model) or "",
         area=area,
         category=repo_class.category,
-        key=key or "",
         width=model.expected_width(),
         columns=columns,
         never_shown=[
             NeverShownLabel(one.field, one.value, one.reason) for one in repo_class.never_shown
         ],
     )
+    written = builds.recover(tree, build, labels) if build is not None else None
+    key = _generated_key(build, model.__name__) if build is not None and written is None else None
+    if written is not None:
+        labels = written
+    elif key is not None:
+        labels.key = key
     return Opened(
         labels=labels,
         model_path=model_path,
         repo_path=repo_path,
         spans=spans,
-        generated_build=key is not None,
+        generated_build=written is not None or key is not None,
+        written_build=written is not None,
         build_source=_source_of(repo_text, build) if build else "",
         other_fields=others,
     )
@@ -334,12 +345,17 @@ def repository_text(opened: Opened, wanted: TableLabels, text: str) -> str:
     tree = _class(ast.parse(text), wanted.repository)
     lines = text.splitlines()
     edits: list[Edit] = []
+    if wanted.shape != opened.labels.shape:
+        raise ValueError(
+            f"{wanted.repository} reads its section as {opened.labels.shape.preset}; "
+            f"a shape is changed by hand, with the model's level fields"
+        )
     if wanted.key != opened.labels.key:
         if not opened.generated_build:
             raise ValueError(
                 f"{wanted.repository}.build() is hand-written; its key is changed by hand"
             )
-        edits.append(_key_edit(tree, lines, wanted.key))
+        edits.append(_build_edit(tree, wanted) if opened.written_build else _key_edit(tree, lines, wanted.key))
     if wanted.never_shown != opened.labels.never_shown:
         edits.append(_never_shown_edit(tree, wanted))
     changed = apply(text, edits) if edits else text
@@ -365,6 +381,15 @@ def _key_edit(tree: ast.ClassDef, lines: list[str], key: str) -> Edit:
             replacement = f"{indent}self.add({argument}, row)"
             return Edit(node.lineno, node.end_lineno or node.lineno, replacement)
     raise ValueError("The generated build() has no self.add call")
+
+
+def _build_edit(tree: ast.ClassDef, wanted: TableLabels) -> Edit:
+    """The whole generated ``build()``, written again for ``wanted``'s key."""
+    method = next(
+        one for one in tree.body if isinstance(one, ast.FunctionDef) and one.name == "build"
+    )
+    text = "\n".join(builds.build(wanted).method)
+    return Edit(method.lineno, method.end_lineno or method.lineno, text)
 
 
 def _never_shown_edit(tree: ast.ClassDef, wanted: TableLabels) -> Edit:

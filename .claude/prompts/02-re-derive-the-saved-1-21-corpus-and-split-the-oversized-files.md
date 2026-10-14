@@ -62,7 +62,7 @@ BRIEF: .claude/tasks/02-re-derive-the-saved-1-21-corpus-and-split-the-oversized-
      stash, clean or move them. Say in your report that they were there.
 
 6. VERIFY. All three pass and you paste the output:
-         .venv/Scripts/python.exe -m pytest -q -n0 <the test files your change touches>
+         .venv/Scripts/python.exe -m pytest -q -n0 -m "not slow" <the test files your change touches>
          .venv/Scripts/python.exe -m ruff check <the files you changed>
          .venv/Scripts/python.exe -m mypy <the files you changed>
    - **Never run the whole suite** (`pytest -q` with no files): the

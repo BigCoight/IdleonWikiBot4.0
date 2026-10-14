@@ -1,6 +1,0 @@
-<includeonly><tr>
-<td id="{{{name}}}">[[File:FarmCrop{{{cropId}}}.png|link=]]</td>
-<td><b>{{{name}}}</b></td>
-<td>{{calculator|id={{{lvlId}}}|placeholder=Level|size=5}}<br>{{#if:{{{prefix|}}}|{{{prefix}}}|}}{{calculator|formula={{{formula}}}|type=plain|precision=3|style=color: #358510; font-weight: bold|default=}}{{{suffix}}}</td>
-<td>{{#invoke:ExoticMarket|when|{{{name}}}}}</td>
-</tr></includeonly>

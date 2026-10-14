@@ -4,7 +4,7 @@
 <h1>Data -- {{ label }}</h1>
 
 <form method="get" action="/data" class="toolbar">
-  <label class="dim">version <select name="version" style="width:auto"
+  <label class="dim">version <select name="version"
     onchange="this.form.submit()">
     {% for v in versions %}<option value="{{ v.label }}" {% if v.label == label %}selected{% endif %}>{{ v.label }}</option>{% endfor %}
   </select></label>
@@ -30,7 +30,7 @@
 {% else %}
 <p class="dim">{{ raw.total }} row{{ "" if raw.total == 1 else "s" }}, {{ raw.width }} column{{ "" if raw.width == 1 else "s" }}{% if raw.total > raw.rows|length %}; the first {{ raw.rows|length }} shown{% endif %}.</p>
 {% endif %}
-<div style="overflow-x:auto">
+<div class="scrolls">
 <table>
   <thead><tr><th>{{ "position" if raw.turned else "row" }}</th>{% for i in range(raw.width) %}<th>{{ ("row " ~ i) if raw.turned else i }}</th>{% endfor %}</tr></thead>
   <tbody>{% for row in raw.rows %}<tr><td class="dim">{{ loop.index0 }}</td>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</tbody>
@@ -44,13 +44,13 @@
 {% endif %}
 
 <div class="toolbar">
-  <label class="dim">repository <select id="repo" style="width:auto"></select></label>
+  <label class="dim">repository <select id="repo"></select></label>
   <input type="search" id="q" placeholder="search rows...">
   <span id="count" class="count"></span>
   <a id="label-link" href="#">open in the labelling screen</a>
 </div>
 <div id="links"></div>
-<div id="results" class="empty"><p>Reading {{ label }}'s data...</p></div>
+<div id="results" class="empty"><p class="loading">Reading {{ label }}'s data...</p></div>
 
 <script>
 const LABEL = {{ label|tojson }};

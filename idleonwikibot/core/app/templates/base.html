@@ -52,8 +52,8 @@
     --s-6: 2rem;
     --s-7: 3rem;
 
-    --radius: 6px;
-    --radius-sm: 4px;
+    --radius: 8px;
+    --radius-sm: 5px;
     --shadow: 0 1px 2px rgba(27, 31, 36, 0.06);
     --shadow-lift: 0 2px 8px rgba(27, 31, 36, 0.10);
 
@@ -220,12 +220,12 @@
 
   main {
     padding: var(--s-6) var(--s-5) var(--s-7);
-    max-width: 1100px;
+    max-width: 1440px;
     margin: 0 auto;
   }
 
   h1, h2, h3 { line-height: 1.25; letter-spacing: -0.015em; margin: 0 0 var(--s-3); }
-  h1 { font-size: var(--step-3); }
+  h1 { font-size: var(--step-3); margin-bottom: var(--s-4); }
   h2 { font-size: var(--step-2); margin-top: var(--s-6); }
   h3 { font-size: var(--step-1); margin-top: var(--s-5); }
   p { margin: 0 0 var(--s-3); }
@@ -284,7 +284,18 @@
      as large as AssetRepo's 18,311. The page furniture gets the spacing
      rhythm; these do not. A comfortable table you have to scroll twice
      as far through is not more usable. */
-  table { border-collapse: collapse; width: 100%; font-size: var(--step--1); }
+  table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    font-size: var(--step--1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    margin: 0 0 var(--s-4);
+  }
+  table tr:last-child > td { border-bottom: none; }
+  table table { border: none; margin: 0; }
   /* A table that will not fit scrolls inside its own box. `block` is what
      makes the box scrollable at all, and the sticky header above needs a
      min-width or a narrow table stops filling its column. */
@@ -307,7 +318,7 @@
        `background` is required or rows show through as they pass. */
     position: sticky;
     top: 52px;
-    background: var(--bg);
+    background: var(--panel);
     z-index: 1;
     box-shadow: inset 0 -1px 0 var(--border);
     border-bottom: none;
@@ -762,11 +773,27 @@
   .count { color: var(--dim); font-size: var(--step--1); font-weight: 400; }
   .toolbar {
     display: flex;
-    gap: var(--s-3);
+    gap: var(--s-2) var(--s-3);
     align-items: center;
     flex-wrap: wrap;
     margin-bottom: var(--s-4);
+    padding: var(--s-2) var(--s-3);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
   }
+  .toolbar select, .toolbar input[type="checkbox"], .actions select { width: auto; }
+  .toolbar label { font-size: var(--step--1); }
+  /* A long cell is cut to three lines; a click opens it. */
+  .clamp {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .clamp.open { display: block; }
+  .clamp:not(.open)::after { content: ""; }
   .side-by-side { display: flex; gap: var(--s-4); align-items: flex-start; flex-wrap: wrap; }
   .side-by-side figure { margin: 0; text-align: center; }
   /* The plate stays light in both themes, on purpose. The game's
@@ -877,20 +904,362 @@
   .marked-rule .line-changed { border-left-color: var(--danger); }
   .marked-rule .line-removed { border-left-color: var(--dim); }
 
+  /* --- Page layout ----------------------------------------------------- */
+  /* The title on the left, the page's own controls on the right. */
+  .page-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--s-3) var(--s-5);
+    margin-bottom: var(--s-5);
+  }
+  .page-head h1 { margin-bottom: var(--s-1); }
+  .page-head p { margin: 0; }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--s-2) var(--s-3);
+    margin: var(--s-6) 0 var(--s-2);
+  }
+  .section-head h2 { margin: 0; }
+  .hint { color: var(--dim); font-size: var(--step--1); margin: 0 0 var(--s-3); }
+
+  /* A side panel of settings and the work beside it. `minmax(0, 1fr)` so a
+     long value in the work column cannot widen the page past the screen. */
+  .with-side {
+    display: grid;
+    grid-template-columns: 21rem minmax(0, 1fr);
+    gap: var(--s-5);
+    align-items: start;
+  }
+  .with-side > .side {
+    position: sticky;
+    top: 64px;
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    padding-right: var(--s-1);
+  }
+  .main-col > .section-head:first-child { margin-top: 0; }
+  @media (max-width: 1000px) {
+    .with-side { grid-template-columns: minmax(0, 1fr); }
+    .with-side > .side { position: static; max-height: none; }
+  }
+
+  /* --- Panels and cards -------------------------------------------------- */
+  .panel {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--s-4);
+    box-shadow: var(--shadow);
+  }
+  .panel-title {
+    font-size: var(--step--1);
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--dim);
+    margin: 0 0 var(--s-3);
+  }
+  .stack { display: flex; flex-direction: column; gap: var(--s-3); }
+  .stack.tight { gap: var(--s-1); }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: var(--s-3);
+  }
+
+  /* --- Badges ------------------------------------------------------------ */
+  /* A short state beside a name: a suggestion, a count, a verdict. A badge
+     that does something is a button and looks like the same pill. */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 650;
+    line-height: 1.5;
+    padding: 0 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--dim);
+    background: var(--panel);
+    white-space: nowrap;
+    box-shadow: none;
+  }
+  button.badge { cursor: pointer; }
+  button.badge:hover { filter: brightness(0.97); box-shadow: none; }
+  .badge-accent { color: var(--accent); border-color: var(--accent); background: var(--bg); }
+  .badge-ok { color: var(--safe); border-color: var(--safe); background: var(--safe-bg); }
+  .badge-warn { color: var(--warn); border-color: var(--warn); background: var(--bg); }
+  .badge-danger { color: var(--danger); border-color: var(--danger); background: var(--danger-bg); }
+
+  /* --- Small form pieces ------------------------------------------------- */
+  label.stacked { display: block; font-size: var(--step--1); font-weight: 600; }
+  label.stacked > input, label.stacked > select { margin-top: var(--s-1); font-weight: 400; max-width: none; }
+  .inline-field {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    align-items: center;
+    gap: var(--s-2);
+    margin: var(--s-2) 0;
+    font-size: var(--step--1);
+  }
+  .inline-field > span { color: var(--dim); }
+  .inline-field input, .inline-field select { max-width: none; padding: 0.3rem 0.5rem; font-size: var(--step--1); }
+  .two-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-2); }
+  .two-fields input, .two-fields select { max-width: none; }
+  label.choice { display: flex; align-items: baseline; gap: var(--s-2); font-size: var(--step--1); cursor: pointer; }
+  label.choice input { width: auto; }
+  .field-label { font-size: var(--step--1); font-weight: 600; margin: 0 0 var(--s-1); }
+  .small { font-size: var(--step--1); }
+  select.narrow, input.narrow { width: auto; }
+  input[type="number"] {
+    font: inherit;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.45rem 0.65rem;
+    width: 100%;
+  }
+  button.small, .button.small { font-size: var(--step--1); padding: 0.2rem 0.65rem; }
+  ul.plain { list-style: none; padding: 0; margin: var(--s-2) 0; }
+
+  /* --- Tables that never scroll sideways -------------------------------- */
+  /* Fixed layout shares the width out evenly and every cell is cut to one
+     line; a click on a row opens it whole. The full value is also the
+     cell's title. */
+  .table-box {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg);
+  }
+  table.fixed { table-layout: fixed; }
+  table.fixed th { position: static; background: var(--panel); }
+  table.fixed td {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+  }
+  table.fixed tbody tr { cursor: pointer; }
+  table.fixed tr.open td { white-space: normal; overflow-wrap: anywhere; }
+  table.fixed tbody tr:last-child td { border-bottom: none; }
+  /* Any other table cell wraps a long unbroken value rather than widening
+     the page. */
+  td { overflow-wrap: break-word; }
+  /* Code in a cell is one long word as often as not; it breaks anywhere. */
+  td .mono, td.mono, td code { overflow-wrap: anywhere; }
+
+  /* --- Callouts by tone -------------------------------------------------- */
+  .note.warn-note { border-left-color: var(--warn); }
+  .note.ok-note { border-left-color: var(--safe); background: var(--safe-bg); }
+  .problems { margin: 0; padding-left: var(--s-5); }
+  .problems li { color: var(--warn); }
+
+  /* --- The labelling screen ---------------------------------------------- */
+  ol.levels { list-style: none; margin: 0 0 var(--s-3); padding: 0; font-size: var(--step--1); }
+  ol.levels li { display: flex; gap: var(--s-2); align-items: baseline; padding: 0.15rem 0; }
+  .level-depth {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--dim);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0 0.35rem;
+  }
+  .col-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--s-3);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+    min-width: 0;
+  }
+  .col-card.off { background: var(--panel); box-shadow: none; opacity: 0.75; }
+  .col-head { display: flex; align-items: center; gap: var(--s-2); min-width: 0; }
+  .col-index {
+    flex: none;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 650;
+    color: var(--bg);
+    background: var(--dim);
+    border-radius: var(--radius-sm);
+    padding: 0 0.4rem;
+  }
+  .col-name {
+    font-family: var(--mono);
+    font-weight: 650;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    min-width: 0;
+  }
+  .col-meta { margin: 0; color: var(--dim); font-size: 0.75rem; }
+  .col-card input, .col-card select { font-size: var(--step--1); padding: 0.3rem 0.5rem; max-width: none; }
+  ul.samples { list-style: none; margin: 0; padding: 0; font-family: var(--mono); font-size: 0.75rem; }
+  ul.samples li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s-2);
+    padding: 0.2rem 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  ul.samples li:last-child { border-bottom: none; }
+  /* A sample wraps -- the point is to read the game's text without scrolling
+     sideways -- up to three lines; "more" holds the rest. */
+  .sample {
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  ul.samples .tally { color: var(--dim); flex: none; }
+  details.more > summary, details.col-more > summary {
+    cursor: pointer;
+    font-size: 0.75rem;
+    color: var(--accent);
+    list-style: none;
+  }
+  details.col-more[open] { display: flex; flex-direction: column; gap: var(--s-2); }
+  details.file { margin: var(--s-2) 0; }
+  details.file > summary { cursor: pointer; font-size: var(--step--1); }
+  .never-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: var(--s-1); }
+  .never-row .wide { grid-column: 1 / -1; }
+  .never-row input, .never-row select { font-size: var(--step--1); padding: 0.3rem 0.5rem; max-width: none; }
+  .sticky-actions { padding: var(--s-2) 0; }
+  section.result { margin-top: var(--s-5); }
+  .inline-bar { display: inline-block; width: 6rem; height: 6px; vertical-align: middle; }
+  /* A placeholder while a page script reads: a bar sweeping under its words. */
+  .loading::after {
+    content: "";
+    display: block;
+    width: 12rem;
+    max-width: 100%;
+    height: 6px;
+    margin: var(--s-3) auto 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent) var(--panel);
+    background-size: 40% 100%;
+    background-repeat: no-repeat;
+    animation: sweep 1.4s ease-in-out infinite;
+  }
+  #state .loading::after { margin-left: 0; }
+  @keyframes sweep { 0% { background-position: -40% 0; } 100% { background-position: 140% 0; } }
+  @media (prefers-reduced-motion: reduce) { .loading::after { animation: none; } }
+  /* A value being prepared that a page script waits on: a bar under the header. */
+  #waiting {
+    position: fixed;
+    top: 60px;
+    right: var(--s-5);
+    width: min(28rem, 90vw);
+    padding: var(--s-3);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lift);
+    z-index: 40;
+    font-size: var(--step--1);
+  }
+  .inline-bar .progress-fill { display: block; }
+
+  /* --- The capture view -------------------------------------------------- */
+  /* The code wraps rather than scrolling sideways; the side panel holds the
+     offers, one card each, the largest structure first. */
+  .capture-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(20rem, 2fr);
+    gap: var(--s-4);
+    align-items: start;
+  }
+  .code-box {
+    max-height: 78vh;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .code-box pre.rule { margin: 0; border: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .capture-side { position: sticky; top: 64px; max-height: calc(100vh - 80px); overflow-y: auto; display: flex; flex-direction: column; gap: var(--s-3); }
+  #code span[data-n] { border-radius: 2px; cursor: pointer; }
+  #code span.captured { background: color-mix(in srgb, var(--safe) 16%, transparent); }
+  #code span.searched { background: color-mix(in srgb, var(--warn) 32%, transparent); outline: 1px solid var(--warn); }
+  #code span.hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  #code span.picked { background: color-mix(in srgb, var(--accent) 30%, transparent); outline: 1px solid var(--accent); }
+  ol.found-list { columns: 2; font-size: var(--step--1); margin: var(--s-2) 0; padding-left: var(--s-5); }
+  ol.found-list li { overflow-wrap: anywhere; }
+  ol.found-list li.here { font-weight: 650; }
+  .offer h3 { margin: 0; }
+  .tight-head { margin: 0 0 var(--s-2); }
+  .offer-summary { font-weight: 600; margin: 0 0 var(--s-2); }
+  .holes { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: var(--s-2); margin-bottom: var(--s-2); }
+  .hole { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--s-2); display: flex; flex-direction: column; gap: var(--s-1); min-width: 0; }
+  .hole.off { opacity: 0.6; }
+  .hole code { overflow-wrap: anywhere; }
+  .hole input, .hole select, .save-form input, .save-form select { font-size: var(--step--1); padding: 0.3rem 0.5rem; max-width: none; }
+  @media (max-width: 1000px) {
+    .capture-grid { grid-template-columns: minmax(0, 1fr); }
+    .capture-side { position: static; max-height: none; }
+  }
+
   /* --- The key to all of it -------------------------------------------- */
   .colour-key td:first-child { white-space: nowrap; }
   .colour-key pre.marked-rule { background: none; border: 0; padding: 0; }
   .colour-key code.rule { white-space: pre; }
 </style>
 <script>
+function esc(text) {
+  return String(text ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+}
+
 // An /api route answers 202 while what it reads is being prepared in the
-// background; ask again until it is ready.
+// background, with how far it is; the bar at the top of the page shows it, and
+// the page asks again until the value is ready.
 async function fetchReady(url) {
-  for (;;) {
-    const response = await fetch(url);
-    if (response.status !== 202) return response;
-    await new Promise((done) => setTimeout(done, 1000));
+  try {
+    for (;;) {
+      const response = await fetch(url);
+      if (response.status !== 202) return response;
+      showWaiting(await response.json());
+      await new Promise((done) => setTimeout(done, 1000));
+    }
+  } finally {
+    showWaiting(null);
   }
+}
+
+function showWaiting(info) {
+  let bar = document.getElementById("waiting");
+  if (!info) { if (bar) bar.hidden = true; return; }
+  if (!bar) {
+    bar = document.createElement("div");
+    bar.id = "waiting";
+    bar.innerHTML = `<div class="progress-head"><span class="what"></span><span class="count"></span></div>
+      <div class="progress-track"><div class="progress-fill"></div></div>`;
+    document.body.appendChild(bar);
+  }
+  bar.hidden = false;
+  bar.querySelector(".what").textContent = info.preparing + (info.stage ? `: ${info.stage}` : "");
+  bar.querySelector(".count").textContent = info.left === null || info.left === undefined
+    ? "" : `${info.elapsed} s, about ${info.left} s left`;
+  const track = bar.querySelector(".progress-track");
+  track.classList.toggle("waiting", info.fraction === null || info.fraction === undefined);
+  bar.querySelector(".progress-fill").style.width = info.fraction == null ? "" : `${Math.round(info.fraction * 1000) / 10}%`;
 }
 </script>
 {% block head %}{% endblock %}
@@ -925,6 +1294,31 @@ async function fetchReady(url) {
 
 <script>
 // ---------------------------------------------------------------------
+// A long table cell is cut to three lines and opened by a click, in every
+// table the page draws now or later. Cells holding a control are left alone.
+// ---------------------------------------------------------------------
+const CLAMP_FROM = 180;
+function clampCells(root) {
+  root.querySelectorAll("table:not(.fixed) td").forEach((cell) => {
+    if (cell.dataset.clamped || cell.querySelector("input, select, textarea, button, pre, table")) return;
+    cell.dataset.clamped = "1";
+    if (cell.textContent.length < CLAMP_FROM) return;
+    const box = document.createElement("div");
+    box.className = "clamp";
+    box.title = "click to open";
+    while (cell.firstChild) box.appendChild(cell.firstChild);
+    cell.appendChild(box);
+  });
+}
+document.addEventListener("click", (event) => {
+  const box = event.target.closest(".clamp");
+  if (box && !event.target.closest("a")) box.classList.toggle("open");
+});
+clampCells(document);
+new MutationObserver(() => clampCells(document.querySelector("main"))).observe(
+  document.querySelector("main"), {childList: true, subtree: true});
+
+// ---------------------------------------------------------------------
 // Navigation: one menu open at a time; a click outside or Escape closes it.
 // ---------------------------------------------------------------------
 const NAV_GROUPS = document.querySelectorAll(".nav-group");
@@ -942,9 +1336,6 @@ document.addEventListener("keydown", (event) => {
 // Jobs. Every long action is a job the server runs; a page follows one over
 // server-sent events and draws its bar from the progress the command reports.
 // ---------------------------------------------------------------------
-function esc(text) {
-  return String(text).replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-}
 
 // An error, a warning and an ending read differently in a log. Classified from
 // what the command wrote: `error:` is what `cli.common.fail` prints.

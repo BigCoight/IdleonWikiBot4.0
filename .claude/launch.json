@@ -4,8 +4,28 @@
     {
       "name": "app",
       "runtimeExecutable": ".venv/Scripts/python.exe",
-      "runtimeArgs": ["-m", "idleonwikibot", "app", "--port", "8765"],
+      "runtimeArgs": [
+        "-m",
+        "idleonwikibot",
+        "app",
+        "--port",
+        "8765"
+      ],
       "port": 8765
+    },
+    {
+      "name": "scratch-preview",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8770",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "C:\\Users\\AJZul\\AppData\\Local\\Temp\\claude\\C--Users-AJZul-Desktop-IdleonWork-IdleonWikiBot4-0\\e9796c5a-d007-4bae-b057-e168c0e74ab4\\scratchpad"
+      ],
+      "port": 8770
     }
   ]
 }

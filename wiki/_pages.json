@@ -1730,5 +1730,29 @@
  {
   "file": "Module_Vendors_doc.wiki",
   "title": "Module:Vendors/doc"
+ },
+ {
+  "file": "Module_PetMart.lua",
+  "title": "Module:PetMart"
+ },
+ {
+  "file": "Module_PetMart_doc.wiki",
+  "title": "Module:PetMart/doc"
+ },
+ {
+  "file": "Module_Tournament.lua",
+  "title": "Module:Tournament"
+ },
+ {
+  "file": "Module_Tournament_doc.wiki",
+  "title": "Module:Tournament/doc"
+ },
+ {
+  "file": "Module_Leaderboards.lua",
+  "title": "Module:Leaderboards"
+ },
+ {
+  "file": "Module_Leaderboards_doc.wiki",
+  "title": "Module:Leaderboards/doc"
  }
 ]

@@ -33,6 +33,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot import paths
+from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.core.extract.locate import Definition, find_definitions, parse
 from idleonwikibot.core.extract.manifest import read_manifest
 from idleonwikibot.core.extract.source import load_bundle
@@ -293,15 +294,26 @@ def _words(text: str) -> set[str]:
     return {word.lower() for word in re.findall(r"[A-Za-z]+", spaced)}
 
 
-def match_repositories(found: dict[str, Family], version: Version) -> None:
-    """Fill in the size and name-similarity candidates for each family."""
+def match_repositories(found: dict[str, Family], version: Version) -> dict[str, str]:
+    """Fill in the size and name-similarity candidates for each family.
+
+    Returns:
+        The repositories this build could not build, by name, with why: a build
+        extracted before a section existed lacks it, and its repository is left
+        out of the matching.
+    """
     loader = Loader.for_version(version)
     profiles: list[tuple[str, set[str], int, set[str]]] = []
+    unbuilt: dict[str, str] = {}
     for cls in all_repositories():
-        repo: Repository[Any] = loader.get(cls)
-        if not repo.as_list:
-            continue
         name = cls.__name__.removesuffix("Repo")
+        try:
+            repo: Repository[Any] = loader.get(cls)
+            if not repo.as_list:
+                continue
+        except SectionNotFound as error:
+            unbuilt[name] = str(error)
+            continue
         tokens = _words(name)
         sections = set(repo.resolved_sections())
         for section in sections:
@@ -327,6 +339,7 @@ def match_repositories(found: dict[str, Family], version: Version) -> None:
             if shared or score > 0.6:
                 family.similar.append((name, round(score, 2)))
         family.similar.sort(key=lambda pair: -pair[1])
+    return unbuilt
 
 
 def main() -> None:

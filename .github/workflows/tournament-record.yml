@@ -2,6 +2,7 @@
 # and the top three of each leaderboard in archive-server/leaderboard-history.jsonl.
 # Triggers are `schedule` and `workflow_dispatch` only: a pull request never runs
 # with the secret. A run that finds the day already recorded changes nothing.
+# The commit is rebased onto main before the push, since main may move during a run.
 name: tournament-record
 
 on:
@@ -52,5 +53,6 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add archive-server/tournament-history.jsonl archive-server/leaderboard-history.jsonl archive-server/leaderboard-pets.json
             git commit -m "Tournament shop and leaderboard history: new readings"
+            git pull --rebase --quiet
             git push
           fi

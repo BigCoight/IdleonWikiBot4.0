@@ -1,9 +1,0 @@
-<includeonly><!--
-  --><div class="GenericChild"><div class="bonusDiv gtc-container"><!--
-    -->{{#vardefine:t1|{{#invoke:String|replace|source={{{bonus}}}|pattern=]|replace={{GameCalculator|class=result2|type=plain|formula=10 + lvl|default=0}}|plain=true}}}}<!--
-    -->{{#vardefine:t2|{{#invoke:String|replace|source={{#var:t1}}|pattern={|replace={{GameCalculator|class=result1|type=plain|format=game|formula={{lc:{{{form}}}}}(lvl, {{{X1}}}, {{{X2}}})|default=0}}|plain=true}}}}<!--
-    --><div class="bonusHead">{{{name}}}</div>
-[[File:{{{name}}}.png|50px]] ({{GameCalculator|id=lvl|placeholder=Level|size=6|min=0|max={{{mlvl}}}}})  
-    <p>{{#var:t2}}</p><!--
-    --><p>Level up cost: {{GameCalculator|type=plain|format=full|formula={{{baseC}}} + lvl * {{{incC}}}|default={{{baseC}}}}} Cost to get to level: {{GameCalculator|type=plain|format=full|formula=guildtotal({{{baseC}}}, lvl, {{{incC}}})}}</p><!--  
-  --></div></div></includeonly>
