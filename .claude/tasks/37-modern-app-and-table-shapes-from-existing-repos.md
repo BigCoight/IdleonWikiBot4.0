@@ -56,7 +56,34 @@ world as one long line.
    yet read, data, label, capture, facts and fact in code, find, catalogue,
    changelog, rules, handlers, commands, commit. Python and hand-written
    JavaScript only, as now.
-5. **Screenshots in `docs/maintaining.md` retaken.**
+5. **Capture knows the structured shapes** (the maintainer, 2026-10-14). He
+   clicked `"Grasslands2"` inside the `Costs2TypeAnvilPA` threshold chain and
+   got one string piece, with "click the next piece". Capturing the chain meant
+   clicking every step by hand, though the Chain shape reads it whole. Today a
+   click takes the innermost expression, and the chain is offered only when the
+   whole ternary happens to be selected.
+   - **Look outward from the click.** On any click, test the enclosing
+     structures too: a threshold chain, an equality (keyed) chain, screen
+     fills, a dispatch branch, a pushed list. Offer the largest one that fits
+     first, as one action, with its preview ("Threshold chain: 26 steps,
+     `AnvilPAstats[2]` to item").
+   - **The anchor is filled in**: inside a dispatch branch, the fact anchors
+     on `Branch(block, key)` automatically.
+   - **Captured code is tinted.** Code an existing fact reads is marked, and a
+     click there says "already captured by `anvil_point_costs`", linking to
+     `/facts/code`. Uncaptured literals stay plain, so what's left shows at a
+     glance.
+   - **Pieces stay as the fallback**, for code no structure fits.
+   - **The searched string is highlighted** wherever it occurs in the drawn
+     code, and the view opens scrolled to its first occurrence. Today the
+     maintainer's highlight came from the browser's own Ctrl+F.
+   - **Fix what the screenshot of 2026-10-14 shows:**
+     - with 3 pieces selected, the holes table lists only one (the anchor
+       string) and "Preview with these holes" reads `{}`;
+     - the holes table scrolls sideways inside the panel;
+     - the function list names two different functions `make`. Name each one
+       by its behaviour and event, as `/handlers` does.
+6. **Screenshots in `docs/maintaining.md` retaken.**
 
 ## Acceptance
 
@@ -66,4 +93,7 @@ world as one long line.
   keys; one other nested section of depth 3 or more does too, if any exists.
 - No page scrolls sideways at 1280 px or 390 px wide. The crawler test still
   passes. A screenshot of each page is in the report.
+- On 1.22, one click on any string in the `Costs2TypeAnvilPA` chain offers the whole
+  chain first, anchored on its branch, and says it is already captured by
+  `anvil_point_costs`.
 - The touched tests, `ruff`, and `mypy --strict` on what you touch.
