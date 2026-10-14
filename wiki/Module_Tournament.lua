@@ -19,6 +19,17 @@ layout.seasons = {
         { kind = 'amount', head = 'Season', id = 'season', field = 'season' },
         { kind = 'plain', head = 'Start (UTC)', id = 'start', field = 'start', empty = 'Not recorded' },
         { kind = 'plain', head = 'End (UTC)', id = 'end', field = 'end' },
+        { kind = 'plain', head = 'Winner', id = 'winner', field = 'winner', empty = '' },
+    },
+}
+
+layout.raid_seasons = {
+    caption = 'Raids by Season',
+    form = 'table',
+    columns = {
+        { kind = 'plain', head = 'Raid', id = 'raid', field = 'raid' },
+        { kind = 'plain', head = 'Difficulty', id = 'difficulty', field = 'difficulty' },
+        { kind = 'plain', head = 'Seasons', id = 'seasons', field = 'seasons', empty = 'Not recorded' },
     },
 }
 

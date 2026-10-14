@@ -22,6 +22,7 @@ from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.misc.tournament_raid_names import TOURNAMENT_RAID_NAMES
 from idleonwikibot.models.server.tournament_raid_lineup import TournamentRaidLineup
 from idleonwikibot.models.server.tournament_raid_loot import TournamentRaidLoot
+from idleonwikibot.models.server.tournament_season import TournamentSeason
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.tournament_division_repo import TournamentDivisionRepo
 from idleonwikibot.repos.published import published
@@ -51,6 +52,15 @@ class Tournament(Subject):
             col.amount("Season", "season"),
             col.plain("Start (UTC)", "start", empty="Not recorded"),
             col.plain("End (UTC)", "end"),
+            col.plain("Winner", "winner", empty=""),
+        ],
+    )
+    raid_seasons = Table(
+        "raid_season_rows", key="raid", caption="Raids by Season", form="table",
+        columns=[
+            col.plain("Raid", "raid"),
+            col.plain("Difficulty", "difficulty"),
+            col.plain("Seasons", "seasons", empty="Not recorded"),
         ],
     )
     divisions = Table(
@@ -133,6 +143,18 @@ class Tournament(Subject):
                             "end": _shown(utc(float(str(end.value))))}
         return [rows[one] for one in sorted(rows)]
 
+    def raid_season_rows(self) -> list[dict[str, Any]]:
+        """Each difficulty, and the seasons whose recorded days held its latest loot and roster."""
+        found = raid_seasons(
+            self.source.repo(TournamentRaidLootHistoryRepo).as_list,
+            self.source.repo(TournamentRaidLineupHistoryRepo).as_list,
+            self.source.repo(TournamentSeasonRepo).as_list,
+        )
+        return [
+            {**raid, "seasons": ", ".join(str(one) for one in found.get(index, [])) or None}
+            for index, raid in enumerate(self._raids)
+        ]
+
     def division_rows(self) -> list[dict[str, Any]]:
         seasons = self.source.repo(TournamentSeasonRepo).as_list
         recorded = [one for one in seasons if one.division_points]
@@ -188,6 +210,28 @@ class Tournament(Subject):
                 })
             before[difficulty] = loot
         return rows
+
+
+def raid_seasons(
+    loot: Sequence[TournamentRaidLoot],
+    lineup: Sequence[TournamentRaidLineup],
+    seasons: Sequence[TournamentSeason],
+) -> dict[int, list[int]]:
+    """For each difficulty, the seasons with a recorded day whose loot and roster equal the newest day's."""
+    sets: dict[int, dict[int, tuple[list[tuple[str, int]], list[tuple[str, int, bool]]]]] = {}
+    for one in loot:
+        day = sets.setdefault(one.difficulty, {}).setdefault(one.shop_day or 0, ([], []))
+        day[0].append((one.companion_id or str(one.companion), one.one_in))
+    for entry in lineup:
+        day = sets.setdefault(entry.difficulty, {}).setdefault(entry.shop_day or 0, ([], []))
+        day[1].append((entry.companion_id or str(entry.companion), entry.count, entry.plus))
+    found: dict[int, list[int]] = {}
+    for difficulty, days in sets.items():
+        newest = days[max(days)]
+        same = {season.season for day, held in days.items() if held == newest
+                for season in seasons if season.first_day <= day <= season.last_day}
+        found[difficulty] = sorted(same)
+    return found
 
 
 def _shown(moment: str | None) -> str | None:

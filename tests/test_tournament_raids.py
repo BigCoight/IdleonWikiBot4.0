@@ -78,3 +78,20 @@ def test_a_season_starts_at_the_previous_season_s_end(tmp_path: Path) -> None:
     assert (five.start, five.end, five.first_day, five.last_day) == (None, "2026-10-18T20:00:00Z", 238, 239)
     assert six.start == "2026-10-18T20:00:00Z"
     assert six.division_points == [0, 16, 70]
+
+
+def test_a_raid_is_listed_under_each_season_that_held_its_newest_loot_and_roster(tmp_path: Path) -> None:
+    from idleonwikibot.subjects.tournament import raid_seasons
+
+    def day(number: int, season: str, loot: list[str]) -> dict[str, Any]:
+        return {"day": number, "at": "2026-10-14T06:47:34Z", "season": season, "eos": 1792353600 + int(season),
+                "rd": number, "rr": loot, "rl": LINEUP[:1]}
+
+    days = [day(238, "4", ["170,30"]), day(239, "5", ["170,20"]), day(240, "5", ["170,20"]), day(241, "6", ["170,20"])]
+    version = _version(tmp_path, days)
+    found = raid_seasons(
+        TournamentRaidLootHistoryRepo.load(version).as_list,
+        TournamentRaidLineupHistoryRepo.load(version).as_list,
+        TournamentSeasonRepo.load(version).as_list,
+    )
+    assert found == {0: [5, 6]}
