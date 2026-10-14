@@ -37,7 +37,7 @@ class Leaderboards(Subject):
             col.plain("Player", "name"),
             col.number("Score", "score", commas=True),
             col.number("Pet Power", "pet_power", commas=True, empty=""),
-            col.list_of("Pets", "pets", col.picture(file=PICTURE, size=24, id="picture"), sep=" "),
+            col.list_of("Pets", "pets", col.picture(file=PICTURE, size=24, id="picture"), sep=" ", role="long"),
         ],
     )
     players = Table(

@@ -32,6 +32,7 @@ layout.latest = {
             head = 'Pets',
             id = 'pets',
             field = 'pets',
+            role = 'long',
             each = { kind = 'picture', id = 'picture', field = 'picture_file', size = 24 },
             sep = ' ',
         },
