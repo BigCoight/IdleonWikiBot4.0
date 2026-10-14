@@ -13,6 +13,10 @@ read from the arithmetic around the term, never from its text:
 - ``power``: the base or exponent of ``pow``.
 - ``gate``: read in a test (``1 == x ? …``, ``2 < x``): it switches the stat
   rather than scaling it.
+- ``stored``: copied into a local, field or entry nothing in the rule reads
+  again (Talent Points writes each talent's max level, ``SkillLevelsMAX[n] =
+  100 + …``, and never reads it): not part of the stat. Reported only where it
+  is the term's sole place.
 
 A factor on the right of a ``/`` divides the stat instead (``divides``): Gaming
 Speed's bonuses shorten the growth time. Rounding (``floor``, ``round``,
@@ -178,9 +182,10 @@ def _held(writes: list[tuple[int, tuple[int, int] | None, str]], at: Node) -> st
 
 def _pushes(root: Node, source: bytes, tables: frozenset[str]) -> dict[tuple[int, int], str]:
     """Each value pushed onto a ``DNSM`` list, by its span, named as the entry it
-    becomes: the n-th push of a list is its entry n. A list whose pushes do not
-    all run on the same paths is not named, since which entry a value becomes
-    would be guessed."""
+    becomes: the n-th push of a list is its entry n. Where a list's pushes do
+    not all run on the same paths (Talent Points pushes tab 4 in one branch of
+    a test or the other), which entry a value becomes would be guessed, so each
+    is named as the whole list."""
     found: dict[str, list[Node]] = {}
     for node in _walk(root):
         function = node.child_by_field_name("function") if node.type == "call_expression" else None
@@ -194,10 +199,9 @@ def _pushes(root: Node, source: bytes, tables: frozenset[str]) -> dict[tuple[int
             found.setdefault(listed[0], []).append(arguments.named_children[0])
     out: dict[tuple[int, int], str] = {}
     for field, values in found.items():
-        if len({_branch(one) for one in values}) > 1:
-            continue
+        numbered = len({_branch(one) for one in values}) == 1
         for at, value in enumerate(sorted(values, key=lambda one: one.start_byte)):
-            out[(value.start_byte, value.end_byte)] = f"DNSM.{field}[{at}]"
+            out[(value.start_byte, value.end_byte)] = f"DNSM.{field}[{at}]" if numbered else f"DNSM.{field}"
     return out
 
 
@@ -425,12 +429,11 @@ def _kinds(node: Node, walk: _Walk) -> set[Stacking]:
             if parent.type == "augmented_assignment_expression":
                 members, group = max(members, 2), parent.start_byte
             writes = [] if local.startswith("DNSM.") else walk.writes.get(local, [])
-            found: set[Stacking] = set()
-            for read in _reads_of(walk, local):
-                if read.start_byte > child.end_byte and not _replaced(writes, child.end_byte, read):
-                    for outer in walk.place(read):
-                        found.add(_through(outer, members, group))
-            return found
+            later = [read for read in _reads_of(walk, local)
+                     if read.start_byte > child.end_byte and not _replaced(writes, child.end_byte, read)]
+            if not later:
+                return {Stacking("stored")}
+            return {_through(outer, members, group) for read in later for outer in walk.place(read)}
         if parent.type == "binary_expression":
             op = _op(parent, source)
             left, right = parent.child_by_field_name("left"), parent.child_by_field_name("right")
@@ -526,4 +529,7 @@ def term_stacking(code: str) -> dict[Term, set[Stacking]]:
         places = _kinds(node, walk) or {Stacking("unclassified", code=text_of(node.parent or node, source)[:160])}
         for one in places:
             found.setdefault(term, set()).add(Stacking("added") if one.kind == "whole" else one)
+    for places in found.values():
+        if len(places) > 1:
+            places.discard(Stacking("stored"))
     return found

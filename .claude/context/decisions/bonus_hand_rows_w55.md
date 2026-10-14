@@ -35,3 +35,12 @@ Answered by the maintainer on 2026-10-14, after the survey (`.claude/scratch/W55
    - a DNSM cache value read back in a test (70 grants, 4 stats).
 
    A `?` stays only where the stat has no formula in the code.
+
+## Later answers (2026-10-14)
+
+7. **A term whose value only goes to a store the rule never reads back is not a bonus to
+   that stat.** It leaves the stat's list. This affects 58 talents in Talent Points: the
+   Talent Points routine also writes each talent's max level (`SkillLevelsMAX[n] = 100 +
+   …`), which its sum never reads. A **Talent Max Level** stat that draws them in a list of
+   their own is a new task, beyond this brief.
+   *Reason*: listing them under Talent Points says they add points, which they do not.

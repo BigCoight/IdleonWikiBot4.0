@@ -103,3 +103,29 @@ def test_a_map_entry_written_through_a_local_holding_the_field_is_followed() -> 
     found = _named(code)
     assert found["Bonus('A', 0, 0)"] == {"added"}
     assert found["Bonus('C', 0, 0)"] == {"percent"}
+
+
+def test_a_value_only_stored_where_the_rule_never_reads_it_is_not_the_stats() -> None:
+    # Talent Points also writes each talent's max level and never reads it:
+    # those bonuses add no points, and a '?' or 'added' would say they do.
+    found = _named(f'var t=a.engine.getGameAttribute("SkillLevelsMAX");t[10]=100+{A};return {B}')
+    assert found["Bonus('A', 0, 0)"] == {"stored"}
+    assert found["Bonus('B', 0, 0)"] == {"added"}
+
+
+def test_a_value_pushed_onto_a_returned_list_is_the_stats() -> None:
+    # Talent Points pushes one entry per tab, tab 4 in one branch of a test or
+    # the other, and returns the list: every pushed term is part of the value.
+    code = (f"return {DNSM}.h.L=[],{DNSM}.h.L.push(5+{A}),"
+            f"1==x?{DNSM}.h.L.push({B}):{DNSM}.h.L.push(2+{C}),{DNSM}.h.L")
+    found = _named(code)
+    assert found["Bonus('A', 0, 0)"] == found["Bonus('C', 0, 0)"] == {"added"}
+
+
+def test_values_pushed_and_multiplied_back_are_numbered_by_push() -> None:
+    # Max MP pushes a base and a percent factor and returns L[0]*L[1].
+    code = (f"return {DNSM}.h.L=[],{DNSM}.h.L.push(10+{A}),{DNSM}.h.L.push(1+{B}/100),"
+            f"c.asNumber({DNSM}.h.L[0])*c.asNumber({DNSM}.h.L[1])")
+    found = _named(code)
+    assert found["Bonus('A', 0, 0)"] == {"multiplier"}
+    assert found["Bonus('B', 0, 0)"] == {"percent"}
