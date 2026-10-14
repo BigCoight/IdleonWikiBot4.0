@@ -27,3 +27,31 @@ Answered by the maintainer on 2026-10-15, after the survey (build 1.22 and the l
    acronym spelling and stays. Redirects are left; readers are repointed first.
 7. **The Mutation card's Chance To Evolve chip shows level 0** (`first_effect`, 13%), as the Cost
    column does with `first_cost`.
+
+## Measured on build 1.22 (2026-10-15)
+
+- **Stores** are read by the entry written into, not by the stacking tag. Through `Math.max` and
+  `Math.min` into the same entry, through a test that guards only the store (`0 < x && (S[658] = x)`),
+  and by computed key (`DNSM.L[i] = DNSM.L[i] + x` is read by any read of `L`). A rule that returns a
+  constant sets values and stores nothing. Result: 21 max-level bonuses (talents 81, 143, 51, 293, 368,
+  52, 488, 533, 53, 38 twice, 54, 114, 129, 294, 309, 474, 489, 39, Buncha Banana, Quest KAPOW!), none
+  left under Talent Points; FAST BOI TALENT, BUFF BOI TALENT and SMART BOI TALENT, which add into
+  `TalentDLbonus[i]`, return to Talent Points (the previous rule had dropped them as stored).
+- **Numeric branches**: `ExpMulti` 0, 5, 19, 999 and 1–14; `ForgeStats` 0–5. Class EXP loses the 11
+  Alchemy-only bonuses and the six `SkillStats` includes that belonged to other branches; `ExpMulti.5`
+  is Alchemy EXP (11 bonuses). `ForgeSpeeed` and `ForgeEtcDetails.BarsMade` are stat blocks: Forge Speed
+  has 4 oil barrels, the Brimstone Forge Slot and the Godshard card; Extra Bar Chance has 3 barrels and
+  the Brimstone Forge Slot. `FoodBonuses(·)` returns 1 for any `…ForgeEffectBonus`, so a barrel adds its
+  `Amount` percent unchanged.
+- **All Skill AFK Gains** is the Mining branch's shared statements (`AFKgainzzALL`, `AFKgainzzALLmulti`):
+  97 grants, 80 bonuses. Each skill's list keeps those rows, since an include draws a sentence, not rows.
+- **Worn items**: `TotalStats` sums `ItemDefinitions[item][stat]` over `EquipmentOrder` rows 0 and 1 into
+  `TotalStatsDN` before the stat's rule runs. Six totals (STR, AGI, WIS, LUK, Defence, Weapon Power) are
+  read: 390, 379, 334, 265, 283 and 383 items, 783 new bonuses (one per item, its stat line as text); a
+  bonus a list already named keeps its name and the item's stat line is `Name (Stats)`. Not read: the
+  obols (no obol reaches this loop), Accuracy, Dung_Power and the six skill Power stats (the loop tests the
+  equipped item's internal name against `PowerSuffixes`, which no repository holds).
+- **The data page** grows from 1,458,318 to 1,755,783 bytes of the 2,097,152 the wiki allows.
+- **Mechanic rows** (31) move to `Data:Skilling Mechanics Notes`; 15 hand rows go because their list now
+  draws the bonus from the data (Sharing Some Smarts, the Brimstone Forge Slot, 7 barrels, 6 AFK rows).
+  Three lists switch to the new stats: Alchemy EXP Gain, Forging, Skill AFK.
