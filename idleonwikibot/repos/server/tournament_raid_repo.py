@@ -41,44 +41,64 @@ def runs(entries: list[tuple[int, int]]) -> list[tuple[int, int, int]]:
     return found
 
 
-def add_raids(
-    repo: Repository[Any],
-    day: dict[str, Any],
-    kind: str,
-    model: type[TournamentRaidLoot] | type[TournamentRaidLineup],
-    prefix: str = "",
-) -> None:
-    """Add one day's loot (``kind`` ``"rr"``) or roster runs (``"rl"``): one model per entry or run."""
-    companions = repo.section("CompanionDB")
-    name = type(repo).__name__
+class Raids:
+    """One day's raid strings, read for a repository: each difficulty's entries, its companions named."""
 
-    def known(index: int) -> str | None:
-        if 0 <= index < len(companions):
-            return str(companions[index][COMPANION_ID])
-        repo.version.problem(f"{name} day {day.get('shop_day')}: no CompanionDB row {index!r}")
+    def __init__(self, repo: Repository[Any], day: dict[str, Any], kind: str) -> None:
+        self.repo = repo
+        self.day = day
+        self.kind = kind
+        self.companions = repo.section("CompanionDB")
+        self.when = {"raid_day": day.get("raid_day"), "shop_day": day.get("shop_day"), "taken": day["taken"]}
+
+    def known(self, index: int) -> str | None:
+        """The companion's id, or None with a problem where ``CompanionDB`` has no such row."""
+        if 0 <= index < len(self.companions):
+            return str(self.companions[index][COMPANION_ID])
+        self.repo.version.problem(
+            f"{type(self.repo).__name__} day {self.day.get('shop_day')}: no CompanionDB row {index!r}"
+        )
         return None
 
-    when = {"raid_day": day.get("raid_day"), "shop_day": day.get("shop_day"), "taken": day["taken"]}
-    for difficulty, text in enumerate(day.get(kind) or []):
-        try:
-            entries = packed(text)
-        except ValueError:
-            repo.version.problem(f"{name}: {kind} {difficulty} is not packed pairs: {text!r}")
-            continue
-        if kind == "rr":
-            for companion, one_in in entries:
-                companion_id = known(companion)
-                repo.add(
-                    f"{prefix}{difficulty}:{companion_id or companion}",
-                    model(difficulty=difficulty, companion=companion, companion_id=companion_id,
-                          one_in=one_in, **when),
+    def difficulties(self) -> list[tuple[int, list[tuple[int, int]]]]:
+        """Each difficulty's entries, a difficulty whose string is not packed pairs left out."""
+        found = []
+        for difficulty, text in enumerate(self.day.get(self.kind) or []):
+            try:
+                found.append((difficulty, packed(text)))
+            except ValueError:
+                self.repo.version.problem(
+                    f"{type(self.repo).__name__}: {self.kind} {difficulty} is not packed pairs: {text!r}"
                 )
-            continue
+        return found
+
+
+def add_loot(
+    repo: Repository[Any], day: dict[str, Any], model: type[TournamentRaidLoot], prefix: str = ""
+) -> None:
+    """Add one day's raid rewards (``rr``): one model per difficulty and companion."""
+    raids = Raids(repo, day, "rr")
+    for difficulty, entries in raids.difficulties():
+        for companion, one_in in entries:
+            companion_id = raids.known(companion)
+            repo.add(
+                f"{prefix}{difficulty}:{companion_id or companion}",
+                model(difficulty=difficulty, companion=companion, companion_id=companion_id,
+                      one_in=one_in, **raids.when),
+            )
+
+
+def add_lineup(
+    repo: Repository[Any], day: dict[str, Any], model: type[TournamentRaidLineup], prefix: str = ""
+) -> None:
+    """Add one day's raid rosters (``rl``): one model per difficulty and run."""
+    raids = Raids(repo, day, "rl")
+    for difficulty, entries in raids.difficulties():
         for order, (companion, plus, count) in enumerate(runs(entries), 1):
             repo.add(
                 f"{prefix}{difficulty}:{order}",
-                model(difficulty=difficulty, order=order, companion=companion, companion_id=known(companion),
-                      plus=plus == 1, count=count, **when),
+                model(difficulty=difficulty, order=order, companion=companion, companion_id=raids.known(companion),
+                      plus=plus == 1, count=count, **raids.when),
             )
 
 
@@ -99,7 +119,7 @@ class TournamentRaidLootRepo(Repository[TournamentRaidLoot]):
     category = "Server"
 
     def build(self) -> None:
-        add_raids(self, _reading(self), "rr", TournamentRaidLoot)
+        add_loot(self, _reading(self), TournamentRaidLoot)
 
 
 class TournamentRaidLineupRepo(Repository[TournamentRaidLineup]):
@@ -112,4 +132,4 @@ class TournamentRaidLineupRepo(Repository[TournamentRaidLineup]):
     category = "Server"
 
     def build(self) -> None:
-        add_raids(self, _reading(self), "rl", TournamentRaidLineup)
+        add_lineup(self, _reading(self), TournamentRaidLineup)

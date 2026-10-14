@@ -7,7 +7,7 @@ from typing import Any
 from idleonwikibot.models.server.tournament_raid_lineup import TournamentRaidLineupHistory
 from idleonwikibot.models.server.tournament_raid_loot import TournamentRaidLootHistory
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.server.tournament_raid_repo import add_raids
+from idleonwikibot.repos.server.tournament_raid_repo import add_lineup, add_loot
 from idleonwikibot.repos.server.tournament_shop_history_repo import HISTORY
 
 
@@ -31,7 +31,7 @@ class TournamentRaidLootHistoryRepo(Repository[TournamentRaidLootHistory]):
 
     def build(self) -> None:
         for day in _days(self, "rr"):
-            add_raids(self, day, "rr", TournamentRaidLootHistory, prefix=f"{day['shop_day']}:")
+            add_loot(self, day, TournamentRaidLootHistory, prefix=f"{day['shop_day']}:")
 
 
 class TournamentRaidLineupHistoryRepo(Repository[TournamentRaidLineupHistory]):
@@ -45,4 +45,4 @@ class TournamentRaidLineupHistoryRepo(Repository[TournamentRaidLineupHistory]):
 
     def build(self) -> None:
         for day in _days(self, "rl"):
-            add_raids(self, day, "rl", TournamentRaidLineupHistory, prefix=f"{day['shop_day']}:")
+            add_lineup(self, day, TournamentRaidLineupHistory, prefix=f"{day['shop_day']}:")
