@@ -22,6 +22,7 @@ import json
 from pathlib import Path
 
 from idleonwikibot.core.extract.report import SectionResult
+from idleonwikibot.core.server import leaderboards
 from idleonwikibot.core.server.bridge import TOURNAMENT, VARS
 from idleonwikibot.core.server.record import HISTORY, read_lines
 from idleonwikibot.core.server.snapshot import NoSnapshot, newest
@@ -31,6 +32,9 @@ SECTIONS = {VARS: "_server_vars", TOURNAMENT: "_server_tournament"}
 
 #: The tournament history, which is not a snapshot's document: every day recorded.
 HISTORY_SECTION = "_server_tournament_history"
+
+#: The leaderboard history: every line recorded, not a snapshot's document.
+LEADERBOARD_SECTION = "_server_leaderboard_history"
 
 
 def server_pass(
@@ -62,6 +66,29 @@ def server_pass(
                 offset=0,
                 status="extracted",
                 entries=len(days),
+            )
+        )
+    boards = leaderboards.read_lines(root / leaderboards.HISTORY)
+    if boards:
+        (destination / f"{LEADERBOARD_SECTION}.json").write_text(
+            json.dumps(
+                {
+                    "lines": boards,
+                    "pets": leaderboards.read_pets(root / leaderboards.PETS),
+                },
+                indent=indent,
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
+        results.append(
+            SectionResult(
+                name=LEADERBOARD_SECTION,
+                owner=leaderboards.HISTORY,
+                module=None,
+                offset=0,
+                status="extracted",
+                entries=len(boards),
             )
         )
     try:

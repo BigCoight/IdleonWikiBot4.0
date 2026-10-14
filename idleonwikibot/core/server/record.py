@@ -22,7 +22,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot.core.server import firestore
+from idleonwikibot.core.server import firestore, leaderboards
 from idleonwikibot.core.server.auth import Credentials, SignInRefused, id_token
 from idleonwikibot.core.server.bridge import TOURNAMENT
 from idleonwikibot.core.server.firestore import Opener, urlopen
@@ -46,6 +46,8 @@ class Recorded:
     day: int
     #: False when the day was already in the file.
     added: bool
+    #: The leaderboards a line was added for.
+    boards: tuple[str, ...] = ()
 
 
 def _rows(fields: dict[str, Any], columns: tuple[str, str, str]) -> list[list[int]]:
@@ -99,7 +101,7 @@ def run(
     opener: Opener = urlopen,
     now: Callable[[], datetime] = lambda: datetime.now(UTC),
 ) -> Recorded:
-    """Sign in, read ``_TOURNAMENT``, append the day.
+    """Sign in, read ``_TOURNAMENT``, append the day, then the leaderboards.
 
     Raises:
         SignInRefused: If the account could not sign in.
@@ -110,8 +112,17 @@ def run(
     status, body = firestore.get(TOURNAMENT, token, opener)
     if status != 200 or not isinstance(body, dict):
         raise RecordRefused(f"{TOURNAMENT}: the server answered HTTP {status}")
-    line = line_for(body, now())
-    return Recorded(line["day"], append(path, line))
+    taken = now()
+    line = line_for(body, taken)
+    added = append(path, line)
+    boards = leaderboards.record(
+        firestore.decode_document(body),
+        token,
+        path.with_name(leaderboards.HISTORY),
+        taken,
+        opener,
+    )
+    return Recorded(line["day"], added, tuple(boards))
 
 
 __all__ = ["HISTORY", "RecordRefused", "Recorded", "SignInRefused", "run"]
