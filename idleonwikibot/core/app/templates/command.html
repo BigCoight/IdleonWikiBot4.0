@@ -15,6 +15,12 @@
      harmless would let a new <code>forget</code> arrive as a one-click button.</p>
   <p class="dim">Classify it in <code>core/app/commands.py</code>.</p>
 </div>
+{% elif spec.tier.value == "writes-wiki" %}
+<div class="destructive">
+  <p><strong>With <code>--upload</code> this writes the live wiki.</strong></p>
+  <p>Without it, it plans or writes the account's own sandbox. Ticking
+     <code>--upload</code> asks for the batch typed back: that is the go for it.</p>
+</div>
 {% elif spec.tier.value == "writes-archive" %}
 <div class="destructive">
   <p><strong>This writes to <code>archive/</code>.</strong></p>
@@ -155,6 +161,7 @@
 const NAME = {{ spec.name|tojson }};
 const CONFIRM_BY = {{ spec.confirm_by|list|tojson }};
 const NEEDS_CONFIRM = {{ (spec.tier.value == "writes-archive")|tojson }};
+const WRITES_WIKI = {{ (spec.tier.value == "writes-wiki")|tojson }};
 
 const form = document.getElementById("form");
 const panel = document.getElementById("job");
@@ -170,7 +177,8 @@ function values() {
 // checks this again -- this only decides whether to show the box.
 function phrase() {
   const forced = (document.getElementById("force") || {}).checked;
-  if (!NEEDS_CONFIRM && !forced) return null;
+  const uploading = (document.getElementById("f-upload") || {}).checked;
+  if (WRITES_WIKI ? !uploading : !NEEDS_CONFIRM && !forced) return null;
   const data = new FormData(form);
   for (const dest of CONFIRM_BY) {
     const typed = (data.get(dest) || "").trim();

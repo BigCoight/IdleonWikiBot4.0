@@ -200,17 +200,35 @@ of a minute, so the first request for a label is slow and every later one is
 not. A bundle for a label cannot change, so keeping the built table is keeping
 a fact rather than caching a guess.
 
-### The update report — `/report`
+### Update day — `/report`
 
 Guide: [update day](maintaining.md#1-update-day).
 
-What the last `update` of a build found, from `update_report.json` beside its
-export: **what broke** (every fact that refused, every repository that failed to
-build, every repository with a problem the previous build did not record),
-**what's new** (how many entries of each "Not yet read" list are new in this
-build, linked to them filtered), and **what changed** (one line per comparison
-of the changelog, linked to the whole of it). An update is: run one command,
-read this page, work down it.
+One build's update page, and the front page while an update is due (a game is
+installed whose build is not captured: **Run update**) or half done (the newest
+build has a publish step not ticked).
+
+- **The checklist**: captured, new tables labelled or set aside, facts
+  captured, changelog published, subjects published, images uploaded,
+  committed. The first four and the last are measured on every draw (the
+  archive, `not_yet_read.json`, the fact histories, `git status`); the three
+  publishes are ticked by the run that did them, or by hand, and kept in
+  `generated/updates/<label>/checklist.json`. A publish that was not needed is
+  ticked by hand; until all three are ticked the front page opens here.
+- **What broke**: facts that refused or were read before and refuse now
+  (linked to `/facts/code`), repositories that failed, repositories with a new
+  problem (linked to Data).
+- **What's new**: new tables (linked to Label), new columns (Label, and a
+  question for the developer), new code-held data (linked to Capture, and to
+  `new-fact`).
+- **What changed**: the changelog's comparisons, every repository whose rows
+  moved (linked to its changelog page), every fact whose value changed in its
+  history, and the wiki subjects whose data page differs from the live wiki
+  (**Check against the wiki** runs `wiki-publish --batch subjects`).
+- **Publish to the wiki**: per batch -- changelog, subjects, images -- Plan,
+  Sandbox pass, and Publish. Publish shows each page and the sandbox change
+  list, and runs only with the batch typed back; see `wiki-publish` in
+  [maintaining](maintaining.md#publishing-from-the-app).
 
 ### Capture a fact — `/capture`
 
@@ -428,7 +446,7 @@ Fourteen names, and everything under them.
 | `/find` | GET | ([guide](maintaining.md#a-value-you-saw-in-the-game-find)) Find a value anywhere the game keeps one: section cells, rule and handler literals, exported rows, matched also as the game displays it. `?q=`, `?version=` (builds with a search index) |
 | `/catalogue` | GET | ([guide](maintaining.md#where-does-x-live-catalogue)) Every repository and fact, searchable by name and description. `?q=` |
 | `/catalogue/<name>` | GET | One repository's page: its source, columns and the code that reads each, its health across builds, the wiki pages that read it, its files. `?version=` |
-| `/report` | GET | What the last `update` of a build found: what broke, what is new, what changed. `?version=` |
+| `/report` | GET | A build's update page: its checklist, what broke, what is new, what changed, and publishing. `?version=` |
 | `/not-yet-read/tables` | GET | Tables no repository reads, columns the game reads that no repository exports, and exported columns still unnamed. `?version=`, `?new=1` for this build's new entries only |
 | `/not-yet-read/code` | GET | Literal data in the game's rules and handlers that no fact reads. `?version=`, `?new=1` |
 | `/capture` | GET | The capture view: a body drawn to click. `?version=`, and `?rule=`, `?handler=`, or `?find=` a string with `?at=` the function holding it |
@@ -468,6 +486,8 @@ Fourteen names, and everything under them.
 | `/commit/undo` | POST | Take back the app's last commit, keeping its changes. `{"confirm": "undo"}` |
 | `/commit/push` | POST | Push the branch, as a job. `{"confirm": "push"}` |
 | `/commit/tests` | POST | Run the touched tests as a job, once per set of changes. `{"start": true}` |
+| `/updates/tick` | POST | Tick or untick a publish step of a build's checklist by hand. `{"label": ..., "step": ..., "done": true}` |
+| `/questions/add` | POST | File a question on the developer question list. `{"about", "ask", "known", "underived"}` |
 | `/subjects/draft` | POST | Save a draft, refused where it cannot make a subject. The draft's JSON |
 | `/subjects/preview` | POST | Save a draft and render it as a job (`wiki-preview --draft`); nothing is written to the wiki. The draft's JSON |
 | `/subjects/write` | POST | Write the subject a draft makes, as `new-subject --draft` does, and run its test as a job; 409 naming a file in the way. The draft's JSON |

@@ -191,7 +191,10 @@ def confirmation_phrase(spec: CommandSpec, values: Mapping[str, str]) -> str | N
     label field falls back to its own name, which is still something the
     operator has to have read.
     """
-    if spec.tier is not Tier.WRITES_ARCHIVE and not _forced(spec, values):
+    if spec.tier is Tier.WRITES_WIKI:
+        if not values.get("upload", "").strip():
+            return None
+    elif spec.tier is not Tier.WRITES_ARCHIVE and not _forced(spec, values):
         return None
     for dest in spec.confirm_by:
         typed = values.get(dest, "").strip()
@@ -210,7 +213,5 @@ def check_confirmation(spec: CommandSpec, values: Mapping[str, str]) -> None:
     if wanted is None:
         return
     if values.get("confirm", "").strip() != wanted:
-        raise ConfirmationError(
-            f"{spec.name} writes to the archive, which has no second copy. "
-            f"Type {wanted!r} to confirm."
-        )
+        what = "the live wiki" if spec.tier is Tier.WRITES_WIKI else "the archive, which has no second copy"
+        raise ConfirmationError(f"{spec.name} writes to {what}. Type {wanted!r} to confirm.")
