@@ -23,6 +23,4 @@ A line that matches no row, or a call missing its closing
 ! Table !! Row !! Note
 {{TableNote|shop|Stamp Stack|also=Works like Sacred Methods Pack from [[Gem Shop]]}}
 {{TableNote|shop|Bubble Broth|also=Works like Sacred Methods Pack from [[Gem Shop]]}}
-{{TableNote|shop|Storage Chest|image=Event Shop Storage Chest.png}}
-{{TableNote|shop|Another Page|image=Extra Page.png}}
 |}

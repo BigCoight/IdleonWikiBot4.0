@@ -74,7 +74,9 @@ local function totems(area, worshipNotes)
     for at, one in ipairs(worship.totems) do
         if one.area == area then
             local named = (worshipNotes[tostring(at)] or {}).totem
-            out[#out + 1] = { kind = 'totem', name = named or ('Totem ' .. at), soul = one.soul }
+            local game = one.name ~= nil and one.name ~= '' and one.name or nil
+            out[#out + 1] = { kind = 'totem', name = named or game or ('Totem ' .. at), soul = one.soul,
+                file = not named and one.file or nil }
         end
     end
     return out
@@ -106,7 +108,7 @@ local function byRule(area, one)
         return 'vendor', { img = '[[File:' .. area .. ' Vendor.gif]]',
             name = '[[Vendors#' .. area .. '|' .. area .. ' Vendor]]', info = 'Vendor' }
     elseif one.kind == 'totem' then
-        return name, { img = '[[File:' .. name .. ' Totem.gif]]', name = '[[Worship|' .. name .. ']]',
+        return name, { img = '[[File:' .. (one.file or (name .. ' Totem.gif')) .. ']]', name = '[[Worship|' .. name .. ']]',
             info = '[[Worship]] Totem (Tower Defence)<br>Source for {{ItemDisplay|' .. one.soul .. '}}' }
     end
     return one.sprite, nil
@@ -131,6 +133,12 @@ local function rows(area, notes, worshipNotes)
     local out = {}
     for _, feature in ipairs(features(area, worshipNotes)) do
         local key, cells = byRule(area, feature)
+        -- The wiki's picture where the rule names another file or none (the data's file, link, noPicture).
+        if feature.file or feature.noPicture then
+            cells = cells or {}
+            cells.img = feature.noPicture and '' or
+                ('[[File:' .. feature.file .. (feature.link and ('|link=' .. feature.link) or '') .. ']]')
+        end
         local note = notes[area .. '/' .. key] or {}
         if note.hide == nil or note.hide == '' then
             cells = cells or {}

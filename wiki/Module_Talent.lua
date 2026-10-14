@@ -308,6 +308,10 @@ local function coded(T, book)
     if book.island then
         return book.island .. ' shop' .. (book.chance and (', ' .. T.chance(book.chance) .. ' a purchase') or '')
     end
+    if book.dream then
+        return book.name .. ', once Dream Cloud #' .. book.dream .. ' is done: ' .. T.chance(book.chance)
+            .. ' a purchase'
+    end
     if book.liquid then
         return book.name .. ': ' .. amount(book.cost) .. ' ' .. (LIQUIDS[book.liquid] or ('Liquid ' .. book.liquid))
             .. ' (the first purchase)'
@@ -330,6 +334,66 @@ local function feeds(t)
         end
     end
     return table.concat(lines, '<br>')
+end
+
+-- A name the game writes in capitals (a bubble's), as a title.
+local function titled(name)
+    return (tostring(name):lower():gsub("(%a)([%w']*)", function(first, rest) return first:upper() .. rest end))
+end
+
+-- How the talent screen totals bonus 1 in what it counts.
+local TOTALS = {
+    log10 = function() return 'bonus 1 × log10 of the amount' end,
+    steps = function(per) return 'bonus 1 × every ' .. amount(per) .. ' of the amount' end,
+    linear = function(per) return 'bonus 1 × the amount' .. ((per and per ~= 1) and (' / ' .. amount(per)) or '') end,
+    power = function() return 'bonus 1 to the power of the amount' end,
+}
+
+-- What the game's code does with a talent beyond its scaling, one line each: a bound on a bonus, how
+-- long its buff lasts, the attacks its cast picks, how the talent screen totals it, the skills it
+-- picks from, and the god Polytheism links.
+local function rules(T, t)
+    local lines = {}
+    for _, one in ipairs(t.bounds or {}) do
+        lines[#lines + 1] = 'Bonus ' .. one.bonus .. (one.most and (' at most ' .. amount(one.most))
+            or (' at least ' .. amount(one.least)))
+    end
+    local buff = t.buff
+    if buff and buff.seconds then
+        lines[#lines + 1] = 'Lasts ' .. duration(buff.seconds) .. (buff.raisedBy and
+            (', longer by {{TalentIcon|' .. buff.raisedBy .. '||y}}\'s bonus ' .. buff.raisedBonus .. ' in percent') or '')
+    elseif buff and buff.bonus then
+        lines[#lines + 1] = 'Lasts bonus ' .. buff.bonus .. ' seconds'
+    end
+    if t.casts then
+        local picks = {}
+        for _, one in ipairs(t.casts) do
+            picks[#picks + 1] = '{{TalentIcon|' .. one.talent .. '||y}} ' .. T.chance(one.chance)
+        end
+        lines[#lines + 1] = 'Casts ' .. table.concat(picks, ', ')
+    end
+    if t.screenTotal and TOTALS[t.screenTotal.scale] then
+        lines[#lines + 1] = 'Total bonus: ' .. TOTALS[t.screenTotal.scale](t.screenTotal.per)
+    end
+    if t.skills then
+        local skills = {}
+        for _, one in ipairs(t.skills) do skills[#skills + 1] = one end
+        lines[#lines + 1] = 'Skills: ' .. mw.text.listToText(skills)
+    end
+    if t.godByLevelModulo then
+        lines[#lines + 1] = 'Second god: the one at the level modulo ' .. t.godByLevelModulo
+    end
+    return table.concat(lines, '<br>')
+end
+
+-- A highest level the game sets in code rather than by a book: a bubble's level and a meal's bonus,
+-- or a base the boosters add to.
+local function capCell(t)
+    if t.capFrom then
+        return 'At least ' .. amount(t.capFrom.least) .. ': the ' .. titled(t.capFrom.bubble) .. " bubble's level + the "
+            .. t.capFrom.meal .. " meal's bonus"
+    end
+    if t.capBase and not t.maxLevel then return amount(t.capBase) end
 end
 
 -- The talents that raise a talent's highest level.
@@ -377,6 +441,15 @@ local function sourceCell(frame, T, t, note)
     local written = rendered(frame, note.Source)
     if written ~= '' then lines[#lines + 1] = written end
     return table.concat(lines, '<br>')
+end
+
+-- The parts that say something, in order.
+local function nonEmpty(parts)
+    local out = {}
+    for _, one in ipairs(parts) do
+        if one ~= nil and one ~= '' then out[#out + 1] = one end
+    end
+    return out
 end
 
 -- The icon grid above a tab: five to a row in the tab's order, a row break
@@ -428,7 +501,7 @@ local function cards(frame, talents, notes, caption)
             fill[mark] = found and PerLevel.text(found) or '0'
         end
         -- The highest level a book gives; a note's cap only where no book says.
-        local max = t.maxLevel or tonumber(note.Max)
+        local max = t.maxLevel or t.capBase or tonumber(note.Max)
         rows[#rows + 1] = {
             key = t.name,
             maxLevel = max,
@@ -441,12 +514,13 @@ local function cards(frame, talents, notes, caption)
                 enhancement = tostring(t.enhancement or ''):find('%a') and (t.enhancement .. (t.enhancedAt and
                     ('<br><small>On once {{TalentIcon|' .. t.enhancedAt.by .. '||y}}\'s bonus reaches '
                     .. t.enhancedAt.bonus .. '</small>') or '')) or '',
-                max = (max and (amount(max) .. grows(t.maxMore)) or rendered(frame, note.Max)) .. raisedBy(t),
+                max = (capCell(t) or (max and (amount(max) .. grows(t.maxMore))) or rendered(frame, note.Max))
+                    .. raisedBy(t),
                 mana = t.manaCost and amount(t.manaCost) or '',
                 action = t.actionTime and (amount(t.actionTime) .. ' Seconds') or '',
                 cooldown = t.cooldown and duration(t.cooldown) or '',
                 source = sourceCell(frame, T, t, note),
-                note = table.concat({ feeds(t), rendered(frame, note.Note) }, (t.feeds and note.Note) and '<br>' or ''),
+                note = table.concat(nonEmpty({ feeds(t), rules(T, t), rendered(frame, note.Note) }), '<br>'),
             },
         }
     end

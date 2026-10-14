@@ -37,23 +37,9 @@ A line that matches no row, or a call missing its closing
 {{TableNote|mining|Dreadlo|wikiName=Dreadlo Vein}}
 {{TableNote|mining|Godshard|wikiName=Godshard Vein}}
 {{TableNote|mining|Prehistrium|wikiName=Prehistrium Vein}}
-{{TableNote|mining|Marble|wikiName=Marble Vein|area={{Area|Equinox Valley}}}}
-{{TableNote|choppin|Tree11|wikiName=Equinox Willow Tree|area={{Area|Equinox Valley}}}}
+{{TableNote|mining|Marble|wikiName=Marble Vein}}
+{{TableNote|choppin|Tree11|wikiName=Equinox Willow Tree}}
 {{TableNote|choppin|Tree12|wikiName=Bamboo Tree}}
 {{TableNote|choppin|Tree13|wikiName=Effervescent Eucalyptus Tree}}
 {{TableNote|choppin|Tree14|wikiName=Ancient Seaweed Tree}}
-{{TableNote|catching|Bug1|wikiName=Fly Nest}}
-{{TableNote|catching|Bug2|wikiName=Butterfly Bar}}
-{{TableNote|catching|Bug3|wikiName=Sentient Bowl}}
-{{TableNote|catching|Bug4|wikiName=Grocery Bag}}
-{{TableNote|catching|Bug5|wikiName=Snowden}}
-{{TableNote|catching|Bug6|wikiName=Icicle Nest}}
-{{TableNote|catching|Bug7|wikiName=Bee Hive}}
-{{TableNote|catching|Bug8|wikiName=Fairy Hovel}}
-{{TableNote|catching|Bug9|wikiName=Scarab Nest}}
-{{TableNote|catching|Bug10|wikiName=Mote Hovel}}
-{{TableNote|catching|Bug11|area={{Area|Equinox Valley}}}}
-{{TableNote|catching|Bug12|wikiName=Ladybug Nest}}
-{{TableNote|catching|Bug13|wikiName=Firefly Nest}}
-{{TableNote|catching|Bug15|wikiName=Litterbug Nest}}
 |}

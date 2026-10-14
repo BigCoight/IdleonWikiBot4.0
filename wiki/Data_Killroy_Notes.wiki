@@ -27,7 +27,7 @@ A line that matches no row, or a call missing its closing <code><nowiki>}}</nowi
 {{TableNote|Shop|1|link=Black Pearl}}
 {{TableNote|Shop|2|link=Holy Pearl}}
 {{TableNote|Shop|4|link=Dungeon Loot Dice}}
-{{TableNote|Shop|5|link=Arcade|note='''(caps at 500 balls per week)'''}}
+{{TableNote|Shop|5|link=Arcade}}
 {{TableNote|Shop|6|link=Talent Book Library}}
 {{TableNote|Shop|7|link=Construction#Refinery}}
 {{TableNote|Shop|8|link=Pet Egg}}
@@ -43,11 +43,8 @@ A line that matches no row, or a call missing its closing <code><nowiki>}}</nowi
 {{TableNote|Readers|Spelunk.SpelunkingExpMulti|name=Spelunking EXP}}
 {{TableNote|Readers|Gallery.PodiumsOwned_Lv2|name=Lv2 podiums}}
 {{TableNote|Rooms|106|name=+1 Second Timer}}
-{{TableNote|Rooms|107|name=+ Talent Drops}}
 {{TableNote|Rooms|108|name=+1% Bonus Skulls}}
 {{TableNote|Rooms|109|name=Faster Respawn}}
-{{TableNote|Rooms|110|name=Dungeon Drops}}
-{{TableNote|Rooms|111|name=Pearl Drops}}
 {{TableNote|Prime|caption|text=Damage Multiplier For Total Kills}}
 {{TableNote|Prime|head|text=Only Unique Amount Of First Million Total Kills Are Shown}}
 |}

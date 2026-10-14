@@ -10,6 +10,7 @@ column means renaming a source here.
 * '''World''' — the game's, from the seven <code>RANDOlist</code> groupings.
 * '''Area''' and '''Type''' — the wiki's, published from the bot's override table so every page reads the same answer.
 * '''Total Quests''' and '''Dialogue Lines''' — counted from the game, so they cannot drift from the tables that list them.
+* '''Shown''' — when the game shows the NPC (a level, or some classes), read by [[Module:NPC]] from [[Module:NPC/data.json]]. Hidden for every other NPC.
 * '''Card''' — cards the game hands over at the first meeting (Bandit Bob's ten), read by [[Module:NPC]] from [[Module:NPC/data.json]]. Hidden for every other NPC.
 * '''Birth Weight, Starsign, Mother's Maiden Name''' — '''the running joke.''' Nothing in the game holds any of them; the bot rolls all three from the NPC's name so they never move. Not a record of anything.
 The note is '''not''' in the box. [[Template:npc]] did not put it there either
@@ -56,6 +57,10 @@ Sets the page's search thumbnail and summary through WikiSEO: that
 	</data>
 	<data source="DialogueLines">
 		<label>Dialogue Lines</label>
+	</data>
+	<data>
+		<label>Shown</label>
+		<default>{{#invoke:NPC|appears|{{{Name|{{PAGENAME}}}}}}}</default>
 	</data>
 	<data>
 		<label>Card</label>

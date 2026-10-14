@@ -36,5 +36,4 @@ A line that matches no row, or a call missing its closing
 {{!}}}
 }}
 {{TableNote|atoms|Lithium - Bubble Insta Expander|after='''Note: Adds W4-6 bubbles to the upgrade pool.'''}}
-{{TableNote|atoms|Silicon - Minehead Currency Printer|file=Silicon - Minehead Money Printer.png}}
 |}

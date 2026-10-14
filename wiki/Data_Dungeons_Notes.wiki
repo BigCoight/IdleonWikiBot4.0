@@ -29,7 +29,4 @@ A line that matches no row, or a call missing its closing
 {{TableNote|keychains|2|item=[[File:Cactus Chain.png{{!}}36px{{!}}link=]] Tier 2 [[Keychains{{!}}Keychain]]}}
 {{TableNote|keychains|3|item=[[File:Gilded Key Chain.png{{!}}36px{{!}}link=]] Tier 3 [[Keychains{{!}}Keychain]]}}
 {{TableNote|keychains|4|item=Tier 4 [[Keychains{{!}}Keychain]]}}
-{{TableNote|enhancerTypes|0|name=Weapon Enhancer}}
-{{TableNote|enhancerTypes|1|name=Armor Enhancer}}
-{{TableNote|enhancerTypes|2|name=Jewelry Enhancer}}
 |}

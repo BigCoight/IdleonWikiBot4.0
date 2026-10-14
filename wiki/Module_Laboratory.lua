@@ -25,6 +25,15 @@ layout.nodes = {
             field = 'text',
             without_totals = true,
             under = { { kind = 'plain', noted = { note = 'after' } } },
+            -- The bubbles No Bubble Left Behind levels, from the code that picks them.
+            draw = function(row, drawn)
+                if not row.bubbles_most then return drawn end
+                return drawn .. '<br><small>' .. row.bubbles_least .. ' to ' .. row.bubbles_most
+                    .. ' bubbles a day: the lowest at level ' .. row.least_level .. ' or more, below level '
+                    .. '{{Numdisplay|' .. row.below_level .. '}}, among the first ' .. row.first_bubbles
+                    .. ' of each cauldron (' .. row.wide_bubbles .. ' on a {{Chancedisplay|' .. row.wide_chance
+                    .. '}} roll with the atom bonus)</small>'
+            end,
         },
     },
 }

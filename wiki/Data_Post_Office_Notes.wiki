@@ -21,30 +21,6 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|boxes|Civil War Memory Box|picture=Fight Shipment}}
-{{TableNote|boxes|Locally Sourced Organs|picture=Health Shipment}}
-{{TableNote|boxes|Magician Starterpack|picture=Mana Shipment}}
-{{TableNote|boxes|Box of Unwanted Stats|picture=Utility Shipment}}
-{{TableNote|boxes|Dwarven Supplies|picture=Mine Shipment}}
-{{TableNote|boxes|Blacksmith Box|picture=Smith Shipment}}
-{{TableNote|boxes|Taped Up Timber|picture=Chop Shipment}}
-{{TableNote|boxes|Carepack From Mum|picture=Food Shipment}}
-{{TableNote|boxes|Sealed Fishheads|picture=Fish Shipment}}
-{{TableNote|boxes|Potion Package|picture=Alchemy Shipment}}
-{{TableNote|boxes|Bug Hunting Supplies|picture=Catching Shipment}}
-{{TableNote|boxes|Non Predatory Loot Box|picture=Drop Shipment}}
-{{TableNote|boxes|Deaths Storage Unit|picture=DMG Shipment}}
-{{TableNote|boxes|Utilitarian Capsule|picture=Utility2 Shipment}}
-{{TableNote|boxes|Lazzzy Lootcrate|picture=BigZ Shipment}}
-{{TableNote|boxes|Science Spare Parts|picture=Lab Shipment}}
-{{TableNote|boxes|Trapping Lockbox|picture=Trap Shipment}}
-{{TableNote|boxes|Construction Container|picture=Cons Shipment}}
-{{TableNote|boxes|Crate of the Creator|picture=WSP Shipment}}
-{{TableNote|boxes|Chefs Essentials|picture=Cooking Shipment}}
-{{TableNote|boxes|Myriad Crate|picture=Myriad Shipment}}
-{{TableNote|boxes|Scurvy C'arr'ate|picture=Scurvy Shipment}}
-{{TableNote|boxes|Box of Gosh|picture=Divine Shipment}}
-{{TableNote|boxes|Gaming Lootcrate|picture=Gaming Shipment}}
 {{TableNote|boxes|before Crate of the Creator|raw=<td colspan=5>'''The following Crates are unlocked via the [[Breeding#Pet Arena|Pet Arena]].'''</td>}}
 {{TableNote|boxes|before Scurvy C'arr'ate|raw=<td colspan=5>'''The following Crates are unlocked via [[Sailing]].'''</td>}}
 |}

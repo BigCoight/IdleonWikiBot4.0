@@ -26,13 +26,6 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|totems|1|totem=Goblin Gorfest}}
-{{TableNote|totems|2|totem=Wakawaka War}}
-{{TableNote|totems|3|totem=Acorn Assault}}
-{{TableNote|totems|4|totem=Frosty Firefight}}
-{{TableNote|totems|5|totem=Clash of Cans}}
-{{TableNote|totems|6|totem=Citric Conflict}}
-{{TableNote|totems|7|totem=Breezy Battle}}
 {{TableNote|totems|8|totem=Pufferblob Brawl}}
 {{TableNote|ranks|0|name=Normal}}
 {{TableNote|ranks|1|name=Copper}}

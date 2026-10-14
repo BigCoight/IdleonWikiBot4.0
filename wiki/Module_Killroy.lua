@@ -122,6 +122,7 @@ local function card(notes, offer, row)
     end
     local drops = rewardLine(offer)
     if drops then small[#small + 1] = drops end
+    if offer.weeklyLimit then small[#small + 1] = 'Sold ' .. T.amount(offer.weeklyLimit) .. ' times a week' end
     if note.note and note.note ~= '' then small[#small + 1] = note.note end
     if #small > 0 then body[#body + 1] = '<small>' .. table.concat(small, '<br>') .. '</small>' end
     return { row = row, column = offer.offer % PER_ROW, body = table.concat(body, '<br>') }
