@@ -3,14 +3,14 @@
 | | |
 | --- | --- |
 | **Task** | W58 — Tournament shop: how it works, and its history |
-| **Model** | **Sonnet 5.5** |
-| **Effort** | **`medium`** — `/effort medium` |
-| **Size** | **S** |
+| **Model** | **Opus** |
+| **Effort** | **`high`** — `/effort high` |
+| **Size** | **M** |
 | **Status** | **Ready.** Start it in a fresh session: the last one's permission checks refuse nearly every call. |
 
-**Why this model.** Sonnet 5.5: the code is committed; what is left is a fixed sequence, each step with its command and its check.
+**Why this model.** Opus: page 2 and the leaderboards are new design (question round, data shaped in the bot), beyond the fixed steps.
 
-**Why this effort.** `medium`: render checks at two widths, and stops for two gos.
+**Why this effort.** `high`: two new pages designed with the maintainer, render checks at two widths, stops for gos.
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim.
