@@ -23,10 +23,14 @@ from pathlib import Path
 
 from idleonwikibot.core.extract.report import SectionResult
 from idleonwikibot.core.server.bridge import TOURNAMENT, VARS
+from idleonwikibot.core.server.record import HISTORY, read_lines
 from idleonwikibot.core.server.snapshot import NoSnapshot, newest
 
 #: Each document read, and the section it is written as.
 SECTIONS = {VARS: "_server_vars", TOURNAMENT: "_server_tournament"}
+
+#: The tournament history, which is not a snapshot's document: every day recorded.
+HISTORY_SECTION = "_server_tournament_history"
 
 
 def server_pass(
@@ -43,11 +47,27 @@ def server_pass(
     """
     if not sha256:
         return []
+    results: list[SectionResult] = []
+    days = read_lines(root / HISTORY)
+    if days:
+        (destination / f"{HISTORY_SECTION}.json").write_text(
+            json.dumps({"days": days}, indent=indent, ensure_ascii=False),
+            encoding="utf-8",
+        )
+        results.append(
+            SectionResult(
+                name=HISTORY_SECTION,
+                owner=HISTORY,
+                module=None,
+                offset=0,
+                status="extracted",
+                entries=len(days),
+            )
+        )
     try:
         found = newest(root, sha256)
     except NoSnapshot:
-        return []
-    results: list[SectionResult] = []
+        return results
     for path, section in SECTIONS.items():
         reading = found.documents.get(path)
         if reading is None or reading.document is None:
