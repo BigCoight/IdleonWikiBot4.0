@@ -32,6 +32,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.facts.world4.jewel_rules import JEWEL_RULES
 from idleonwikibot.facts.world4.lab_board import LAB_BOARD
+from idleonwikibot.facts.world4.lab_bubble_levels import LAB_BUBBLE_LEVELS
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.misc.upgrades.tesseract_upgrade_repo import TesseractUpgradeRepo
 from idleonwikibot.repos.published import published
@@ -172,6 +173,18 @@ def both(text: str, value: float, with_node: float) -> str:
                   lambda found: f"({value:.10g}{found.group(2)}/{with_node:.10g}{found.group(2)})", said_)
 
 
+
+def _bubble_picks(source: Source) -> dict[str, dict[str, Any]]:
+    """The node that levels bubbles each day, by name: how many and which (`lab_bubble_levels`)."""
+    picks = source.repo(published(LAB_BUBBLE_LEVELS)).row()
+    if picks is None:
+        return {}
+    node = said(source.repo(LabBonusRepo).as_list[picks.node].name)
+    return {node: {"bubbles_least": picks.least_bubbles, "bubbles_most": picks.most_bubbles,
+                   "first_bubbles": picks.first_bubbles, "wide_bubbles": picks.wide_bubbles,
+                   "wide_chance": picks.wide_chance, "least_level": picks.least_level,
+                   "below_level": picks.below_level}}
+
 class Laboratory(Subject):
     """The Laboratory's mainframe nodes, jewels and chips; the board stays drawn by ``Module:Laboratory``."""
 
@@ -188,7 +201,9 @@ class Laboratory(Subject):
 
     def node_rows(self) -> list[dict[str, Any]]:
         # The wiki writes an id's spaces as underscores (Laboratory#Animal_Farm).
-        return [one | {"anchor": f'id="{one["name"]}"'} for one in _payload(self.source)["nodes"]]
+        picks = _bubble_picks(self.source)
+        return [one | {"anchor": f'id="{one["name"]}"'} | picks.get(one["name"], {})
+                for one in _payload(self.source)["nodes"]]
 
     def _priced(self, one: dict[str, Any]) -> dict[str, Any]:
         cost = one["cost"]
