@@ -1,4 +1,8 @@
-"""``wiki-sandbox`` -- list the bot's sandboxes, and delete named ones.
+"""``wiki-sandbox`` -- list the bot's sandboxes, write pages into one, delete named ones.
+
+``--write`` takes ``--page "<sub title>=<file>"`` pairs (or ``--pages-file``) and
+lists each title, its size and whether it is new or replaces a page; ``--upload``
+saves them. Only titles under ``User:<account>/sandbox/`` are written.
 
 Prints every sandbox the bot may delete (the account's ``User:`` sandbox, and
 the ``Module:`` and ``Template:`` pages named ``*/sandbox`` or ``*/test``) with
@@ -22,28 +26,29 @@ import argparse
 from pathlib import Path
 
 from idleonwikibot.core.cli.common import add_api, api_for, fail
-from idleonwikibot.core.wiki import sandbox
+from idleonwikibot.core.wiki import sandbox, sandbox_write
 from idleonwikibot.core.wiki.client import Refused, Wiki, WikiError
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
     command = subcommands.add_parser(
         "wiki-sandbox",
-        help="List the bot's sandbox pages, and with --delete delete the ones "
-        "named. Prints the plan and stops otherwise.",
+        help="List the bot's sandbox pages; with --write write local files into "
+        "the account's sandbox, with --delete delete the ones named. Prints "
+        "the plan and stops otherwise.",
     )
     command.add_argument(
         "--page",
         nargs="+",
         default=[],
         help="A page to delete: a full title (User:, Module: or Template:), or the "
-        "part after 'User:<account>/sandbox/'. "
-        "Several may follow the flag.",
+        "part after 'User:<account>/sandbox/'. With --write, '<sub title>=<file>' "
+        "pairs. Several may follow the flag.",
     )
     command.add_argument(
         "--pages-file",
         type=Path,
-        help="A file naming pages to delete, one per line, as --page takes them.",
+        help="A file naming pages, one per line, as --page takes them.",
     )
     command.add_argument(
         "--reason",
@@ -65,6 +70,17 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         action="store_true",
         help="Delete the named pages. Without this nothing is deleted.",
     )
+    command.add_argument(
+        "--write",
+        action="store_true",
+        help="Write the --page '<sub title>=<file>' pages under the account's "
+        "sandbox. Lists each and writes nothing without --upload.",
+    )
+    command.add_argument(
+        "--upload",
+        action="store_true",
+        help="With --write, save the pages and record the new ones in the ledger.",
+    )
     command.set_defaults(handler=run)
 
 
@@ -72,21 +88,23 @@ def run(args: argparse.Namespace) -> int:
     from idleonwikibot.core.wiki import upload
 
     wiki = Wiki(api_for(args.api))
+    if args.upload and not args.write:
+        return fail("--upload goes with --write")
     try:
         username, password = upload.credentials(None, args.credentials)
         if not username or not password:
             return fail("the credentials name no wiki account or password")
         wiki.log_in(username, password)
+        if args.write:
+            return _write(wiki, _asked(args), args.upload)
         ledger = wiki.ledger_of_pages()
         pages = sandbox.survey(wiki, ledger)
     except (upload.CredentialsProblem, WikiError) as error:
         return fail(error)
 
     prefix = wiki.sandbox()
-    asked = list(args.page)
-    if args.pages_file is not None:
-        asked += args.pages_file.read_text(encoding="utf-8").splitlines()
-    named = {_title(prefix, one) for one in asked if one.strip()}
+    asked = _asked(args)
+    named = {_title(prefix, one) for one in asked}
     known = {page.title for page in pages}
 
     if args.backfill:
@@ -135,6 +153,38 @@ def run(args: argparse.Namespace) -> int:
         except WikiError as error:
             return fail(error)
         print(f"  deleted {title}")
+    return 0
+
+
+def _asked(args: argparse.Namespace) -> list[str]:
+    """The pages named by ``--page`` and ``--pages-file``, blank lines dropped."""
+    asked = list(args.page)
+    if args.pages_file is not None:
+        asked += args.pages_file.read_text(encoding="utf-8").splitlines()
+    return [one for one in asked if one.strip()]
+
+
+def _write(wiki: Wiki, asked: list[str], upload_it: bool) -> int:
+    """List the pages ``--write`` names and, with ``--upload``, save them."""
+    if not asked:
+        return fail("--write needs --page '<sub title>=<file>' or --pages-file")
+    try:
+        writes = sandbox_write.plan(wiki, sandbox_write.split_pairs(asked))
+    except WikiError as error:
+        return fail(error)
+    for one in writes:
+        print(f"{one.title}: {len(one.text):,} bytes, {one.state}")
+    if not upload_it:
+        print("\nnothing was written. Pass --upload to save these pages.")
+        return 0
+    for one in writes:
+        try:
+            ok = sandbox_write.save(wiki, one)
+        except WikiError as error:
+            return fail(error)
+        print(f"saved {one.title}: {'ok' if ok else 'NOT FOUND'}")
+        if not ok:
+            return 1
     return 0
 
 

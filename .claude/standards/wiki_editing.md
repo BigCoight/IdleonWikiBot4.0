@@ -181,7 +181,7 @@ cap.
   save, then purge.
 - Changing a `#cargo_declare` needs **Recreate data**, which empties the table.
   The maintainer runs it. Then null-edit every page that calls the store
-  (`.claude/scratch/refill_written.py`, `.claude/scratch/null_edit_items.py`).
+  (`wiki-purge --embedding Template:ItemWrittenSourceStore --null-edit --missing-rows WrittenSourceData`; for the item search image `--embedding Template:ItemInfobox --namespace 0 --null-edit`).
 - **A module page is re-parsed by Cargo.** A `{{XStore}}` written in a Lua
   comment is taken as a call and stores a blank row. In module comments, name a
   store template without braces.
@@ -474,7 +474,7 @@ applied to every table of its kind.
   default caption in its own module. An article's `|caption=` stands over both.
 - **On a phone a table's caption wraps** and stays in view while the table
   scrolls, so its [Collapse] is on screen.
-- **The check and the sheet stay.** `.claude/scratch/card_check.py` renders
+- **The check and the sheet stay.** `wiki-check cards` renders
   every article drawing through `Module:GameTable` and reports a quantity
   after its item, a leaked placeholder, an empty field, a narrow table at full
   width, a nameless card and an untitled table; it reports nothing on a
@@ -537,7 +537,7 @@ applied to every table of its kind.
   `User:.../sandbox/<Subject>`. Pages there get no categories, because of the
   namespace guard above.
 - **After publishing:** purge every page that transcludes the changed template
-  or module (`.claude/scratch/purge_embedding.py "Template:X" --go`). Then parse a
+  or module (`wiki-purge --embedding "Template:X" --upload`). Then parse a
   sample and report measured counts: rows drawn, errors found, links resolved.
 
 ## Where the work is
@@ -567,10 +567,11 @@ applied to every table of its kind.
   presentation pages, once), `wiki-edit-once` (one article, one edit, no marker),
   `wiki-item-migrate`, `wiki-upload`, `wiki-changes`. Every one prints its plan
   and sends nothing without `--upload`.
-- Scripts, in `.claude/scratch/`:
-  `purge_embedding.py`, `null_edit_items.py`, `refill_written.py`, and
-  `npc_migrate.py`, the model for an article migration:
-  notes carried word for word, store calls counted before and after, text
+- Maintenance commands: `wiki-sandbox --write` (local files into the account's
+  sandbox, `--upload` to save), `wiki-purge` (purge or `--null-edit` the pages
+  that transclude a template), `wiki-check cards|help` (read-only),
+  `wiki-help-index`. Each prints its plan and sends nothing without `--upload`.
+- An article migration carries its notes word for word: notes carried word for word, store calls counted before and after, text
   between rows refused, idempotence checked, and the page re-read at write time.
 - **Use the default archive root.** A relative `--archive-root` loses the
   version labels.

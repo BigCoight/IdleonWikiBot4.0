@@ -227,6 +227,24 @@ urllib.parse.urlencode({
 
 `prop=limitreportdata` on a page returns the limit table above.
 
+
+### Commands for trying and tidying
+
+Each prints what it would do and sends nothing without `--upload` (`wiki-check` and
+`wiki-help-index` never write to the wiki).
+
+- `wiki-sandbox --write --page "<sub title>=<file>"` saves local files as pages
+  under `User:<account>/sandbox/` and enters the new ones in the ledger, so
+  `wiki-sandbox --delete` can remove them. A title outside that sandbox is refused.
+- `wiki-purge --embedding "Template:X"` purges every page that transcludes a
+  template; `--null-edit` saves each page's own text instead, which stores Cargo
+  rows and a page's search image (a purge stores neither); `--namespace 0` keeps
+  articles; `--missing-rows TABLE` keeps the pages that hold no row in a Cargo table.
+- `wiki-check cards` renders the pages drawn through `Module:GameTable` and reports
+  leaked placeholders, empty fields and untitled tables; `wiki-check help` compares
+  the `Help:Bot Data` pages in `wiki/` with the live templates.
+- `wiki-help-index --write` rebuilds the notes-page index in `wiki/Help_Bot_Data_Notes.wiki`.
+
 ## Adding a subject
 
 1. Build the rows in `core/wiki/data_pages.py`. Include a `nameKey`; see

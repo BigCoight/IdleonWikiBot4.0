@@ -698,10 +698,43 @@ python -m idleonwikibot wiki-lab-board --version 1.22
 ### `wiki-sandbox`
 
 Lists the bot account's sandbox pages, and with `--delete` deletes the ones
-named.
+named. With `--write`, `--page "<sub title>=<file>"` lists local files as pages
+under `User:<account>/sandbox/` (size, new or replaced) and `--upload` saves
+them.
 
 ```bash
 python -m idleonwikibot wiki-sandbox --page Spelunking --delete --reason "Draft published"
+python -m idleonwikibot wiki-sandbox --write --page "Pet Mart=Pet_Mart.wiki" --upload
+```
+
+### `wiki-purge`
+
+Purges every page that transcludes a template; `--null-edit` saves each page's
+own text instead (stores Cargo rows and a page's search image), `--namespace 0`
+keeps articles, `--missing-rows TABLE` keeps pages with no row in a Cargo table.
+Prints the count and sends nothing without `--upload`.
+
+```bash
+python -m idleonwikibot wiki-purge --embedding "Template:ItemInfobox" --namespace 0 --null-edit
+```
+
+### `wiki-check`
+
+Read-only checks of the live wiki: `cards` renders the pages drawn through
+`Module:GameTable` and reports leaked markup, empty fields and untitled tables;
+`help` compares the `Help:Bot Data` pages in `wiki/` with the live templates.
+
+```bash
+python -m idleonwikibot wiki-check cards --page Pets
+```
+
+### `wiki-help-index`
+
+Prints the notes-pages index of `Help:Bot Data/Notes`; `--write` rewrites it in
+`wiki/Help_Bot_Data_Notes.wiki`.
+
+```bash
+python -m idleonwikibot wiki-help-index
 ```
 
 ### `recover`
