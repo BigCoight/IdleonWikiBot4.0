@@ -2,6 +2,7 @@
 
     python -m idleonwikibot server fetch              # sign in, read, keep a snapshot
     python -m idleonwikibot server fetch --anonymous  # no account: `_vars` only
+    python -m idleonwikibot server record             # sign in, add today's shop to the history
     python -m idleonwikibot server show               # the newest snapshot
 
 ``fetch`` is the one command in this project that reads the game's server. It
@@ -19,7 +20,7 @@ from pathlib import Path
 
 from idleonwikibot.core.cli.common import fail
 from idleonwikibot.core.extract.source import GameNotFound
-from idleonwikibot.core.server import auth, fetch
+from idleonwikibot.core.server import auth, fetch, record
 from idleonwikibot.core.server.bridge import TOURNAMENT, VARS
 from idleonwikibot.core.server.snapshot import NoSnapshot, Snapshot, load, newest
 from idleonwikibot.core.wiki.upload import CredentialsProblem
@@ -54,6 +55,20 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     fetching.add_argument("--game-dir", type=Path, help="The game's install directory.")
     _add_root(fetching)
     fetching.set_defaults(handler=run_fetch)
+
+    recording = actions.add_parser(
+        "record",
+        help="Sign in as the bot account and add the tournament shop's shop day to "
+        "archive-server/tournament-history.jsonl, unless that day is there.",
+    )
+    recording.add_argument(
+        "--credentials",
+        type=Path,
+        help=f"The server credentials file. Default: ${auth.CREDENTIALS_VAR}, "
+        f"else {auth.CREDENTIALS} beside the checkout.",
+    )
+    _add_root(recording)
+    recording.set_defaults(handler=run_record)
 
     showing = actions.add_parser("show", help="Describe the newest snapshot.")
     showing.add_argument(
@@ -97,6 +112,19 @@ def run_fetch(args: argparse.Namespace) -> int:
             print(f"    new handler, not classified : {name}")
         for name in taken.gone:
             print(f"    classified, no longer defined: {name}")
+    return 0
+
+
+def run_record(args: argparse.Namespace) -> int:
+    path = args.credentials or auth.credentials_file()
+    try:
+        credentials = auth.read_credentials(path)
+        taken = record.run(credentials, args.server_archive / record.HISTORY)
+    except CredentialsProblem as problem:
+        return fail(problem)
+    except (auth.SignInRefused, record.RecordRefused) as error:
+        return fail(error)
+    print(f"shop day {taken.day}: {'added' if taken.added else 'already recorded'}")
     return 0
 
 
