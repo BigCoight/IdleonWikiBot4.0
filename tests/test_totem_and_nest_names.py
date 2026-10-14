@@ -33,3 +33,9 @@ def test_each_enhancer_tier_is_named_by_its_item(extracted: Callable[[str], Vers
     rows = Dungeons(Source.for_version(extracted("1.22")), "1.22").enhancer_rows()
     assert {one["tier"]: one["type_name"] for one in rows} == {
         "0": "Weapon Enhancer", "1": "Armor Enhancer", "2": "Jewelry Enhancer"}
+
+
+def test_a_node_a_map_s_code_places_works_there(extracted: Callable[[str], Version]) -> None:
+    nodes = {one.id: one for one in Source.for_version(extracted("1.22")).repo(SkillingNodeRepo).as_list}
+    assert nodes["Marble"].areas == ["Equinox Valley"]
+    assert nodes["Bug11"].areas == ["Equinox Valley"]

@@ -12,6 +12,7 @@ from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.code_rules import least_whole
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.misc.map_repo import MapRepo
+from idleonwikibot.repos.misc.scene_monster_repo import SceneMonsterRepo
 
 CHANCE = "ChanceToHarvest"
 
@@ -56,12 +57,17 @@ def _reaches(measure: Callable[[int], float], least: float, strictly: bool = Fal
 
 #: A catching node's id and its nest monster's, each followed by the same number.
 BUG, NEST = "Bug", "BugNest"
+#: The internal name of the game's filler map.
+FILLER = "Z"
 #: The ``afkType`` of a catching node.
 CATCHING = "CATCHING"
 
 
 class SkillingNodeRepo(Repository[SkillingNode]):
     """One row per node of the four skills, keyed by its monster id, in the game's order.
+
+    A node's maps are those whose table names it (``enemy``, ``afk_target_side``) and those whose own
+    code places it (`SceneMonsterRepo`).
 
     A catching node ``Bug<n>`` is drawn as nest ``BugNest<n>``, a monster of its own; the nest's name is
     the node's ``nest``. The game pairs them by number and puts nest ``n`` on the map ``BugNestCurrentMap``
@@ -73,16 +79,22 @@ class SkillingNodeRepo(Repository[SkillingNode]):
 
     monsters: MonsterRepo
     maps: MapRepo
+    scenes: SceneMonsterRepo
 
     def build(self) -> None:
         rules = self.rules(HARVEST_RULES)
         if rules is None:
             return
         areas: dict[str, list[str]] = {}
-        for one in self.maps.as_list:
+        maps = self.maps.as_list
+        for one in maps:
             for node in (str(one.enemy), str(one.afk_target_side)):
                 if node:
                     areas.setdefault(node, []).append(str(one.name).replace("_", " "))
+        # A node a map's own code places (Equinox Valley's dream nodes) works there too.
+        for placed in self.scenes.as_list:
+            if 0 <= int(placed.map) < len(maps):
+                areas.setdefault(str(placed.monster), []).append(str(maps[int(placed.map)].name).replace("_", " "))
         for monster in self.monsters.as_list:
             ore = SKILLS.get(str(monster.afk_type))
             if ore is None:
@@ -114,6 +126,7 @@ class SkillingNodeRepo(Repository[SkillingNode]):
         nest_maps = self.section("BugNestCurrentMap")
         maps = self.maps.as_list
         at = int(nest_maps[int(number) - 1]) if int(number) <= len(nest_maps) else -1
-        if areas and 0 <= at < len(maps) and str(maps[at].name).replace("_", " ") not in areas:
+        # Map 99 and the like are the game's filler ("Z"), and 999 is past the maps: no place to check.
+        if areas and 0 <= at < len(maps) and str(maps[at].internal_name) != FILLER                 and str(maps[at].name).replace("_", " ") not in areas:
             self.version.problem(f"SkillingNodeRepo: nest {NEST}{number} stands on map {at}, not on {node}'s maps")
         return str(nest.name).replace("_", " ")
