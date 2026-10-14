@@ -25,5 +25,6 @@ class TournamentSeason(Model):
     first_day: Count
     #: The last shop day the history recorded the season on.
     last_day: Count
-    #: The points each division needs, from the lowest, as last recorded.
+    #: The points each open division needs, from the lowest, as last recorded
+    #: (``getTournamentDivReqs``, the document's ``R``).
     division_points: list[int]

@@ -32,7 +32,7 @@ class TournamentSeasonRepo(Repository[TournamentSeason]):
                 continue
             number = int(line["season"])
             held = seen.setdefault(number, {"first_day": line["day"]})
-            held |= {"last_day": line["day"], "eos": float(line["eos"]), "req": line.get("req") or []}
+            held |= {"last_day": line["day"], "eos": float(line["eos"]), "points": line.get("r") or []}
         for number in sorted(seen):
             held = seen[number]
             before = seen.get(number - 1)
@@ -44,6 +44,6 @@ class TournamentSeasonRepo(Repository[TournamentSeason]):
                     start=utc(before["eos"]) if before else None,
                     first_day=held["first_day"],
                     last_day=held["last_day"],
-                    division_points=[int(one) for one in held["req"]],
+                    division_points=[int(one) for one in held["points"]],
                 ),
             )

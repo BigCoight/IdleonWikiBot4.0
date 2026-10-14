@@ -71,10 +71,10 @@ def test_a_season_starts_at_the_previous_season_s_end(tmp_path: Path) -> None:
     days = [
         {"day": 238, "at": "2026-10-14T06:47:34Z", "season": "5", "eos": 1792353600, "req": [0, 150]},
         {"day": 239, "at": "2026-10-15T06:47:34Z", "season": "5", "eos": 1792353600, "req": [0, 150]},
-        {"day": 244, "at": "2026-10-20T06:47:34Z", "season": "6", "eos": 1795000000, "req": [0, 160]},
+        {"day": 244, "at": "2026-10-20T06:47:34Z", "season": "6", "eos": 1795000000, "r": [0, 16, 70]},
     ]
     seasons = TournamentSeasonRepo.load(_version(tmp_path, days))
     five, six = seasons.get("5"), seasons.get("6")
     assert (five.start, five.end, five.first_day, five.last_day) == (None, "2026-10-18T20:00:00Z", 238, 239)
     assert six.start == "2026-10-18T20:00:00Z"
-    assert six.division_points == [0, 160]
+    assert six.division_points == [0, 16, 70]
