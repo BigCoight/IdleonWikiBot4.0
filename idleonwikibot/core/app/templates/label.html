@@ -279,7 +279,7 @@ function render() { renderNotice(); renderShape(); renderTableForm(); renderNeve
 // --- A new shape: its rows and columns from the server -------------------
 async function reshape() {
   const status = document.getElementById("status");
-  status.textContent = "reading the section...";
+  status.innerHTML = busy("reading the section");
   const response = await fetch("/label/rows", {
     method: "POST", headers: {"Content-Type": "application/json"},
     body: JSON.stringify({label: CTX.label, section: CTX.section, shape: LABELS.shape}),
@@ -296,6 +296,11 @@ async function reshape() {
   LABELS.columns = Array.from({length: width}, (_, i) => kept[i] || {index: i, exported: true, name: "", type: "", comment: "", asked: false, refers: "", bonus: null});
   LABELS.width = width;
   render();
+}
+
+// A wait with no count to show: a moving bar and what is happening.
+function busy(text) {
+  return `<span class="progress-track waiting inline-bar"><span class="progress-fill"></span></span> ${esc(text)}`;
 }
 
 function typed(t) { return t.tagName === "TEXTAREA" || (t.tagName === "INPUT" && (t.type === "text" || t.type === "number")); }
@@ -379,7 +384,7 @@ document.addEventListener("click", event => {
 async function send(what) {
   if (what === "save" && !confirm("Write these files into the checkout?")) return;
   const status = document.getElementById("status");
-  status.textContent = what === "save" ? "saving..." : "previewing...";
+  status.innerHTML = busy(what === "save" ? "saving" : "previewing");
   if (!LABELS.route || !LABELS.route.verdict) LABELS.route = null;
   const response = await fetch(`/label/${what}`, {
     method: "POST",

@@ -145,6 +145,7 @@ def section_evidence(
         (str(roots.exported), label),
         f"Reading the repositories of {label} and the handlers that read its tables",
         lambda: (*_keys(str(roots.exported / label / "repo")), _readers(label, str(roots.exported))),
+        expected=6.0,
     )
     return evidence.section_evidence(
         section, [one.cells for one in rows], keys, named, readers, shape,

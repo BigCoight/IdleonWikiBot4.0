@@ -1,47 +1,40 @@
 {% extends "base.html" %}
 {% block title %}Capture{% if context.title %} {{ context.title }}{% endif %}{% endblock %}
 {% block content %}
-<style>
-ol.found { margin: 0; padding-left: 2.2em; columns: 2; font-size: 0.9em; }
-  #code span[data-n] { border-radius: 2px; cursor: pointer; }
-  #code span.hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
-  #code span.picked { background: color-mix(in srgb, var(--accent) 28%, transparent); outline: 1px solid var(--accent); }
-  .capture-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(18rem, 2fr); gap: var(--s-3, 1rem); align-items: start; }
-  .capture-grid pre { max-height: 75vh; overflow: auto; }
-  #side { position: sticky; top: 0.5rem; }
-  #side input[type=text] { width: 100%; min-width: 7rem; }
-  #side input[type=number] { width: 4.5rem; }
-  #side .holes td { padding: 2px 4px; }
-  #side .holes th { position: static; }
-  @media (max-width: 900px) { .capture-grid { grid-template-columns: 1fr; } }
-</style>
-<h1>Capture a fact{% if context.title %} <span class="dim">-- {{ context.title }}</span>{% endif %}</h1>
-<p class="dim">Click a piece of the code, or select across it: the innermost expression under the click is taken.
-The shapes that could read it are offered with what each reads on {{ context.label }}. Name the holes, preview, save:
-the save writes the fact's declaration and a test made from the captured values.</p>
-
-<form method="get" action="/capture" class="toolbar">
-  <input type="search" name="find" value="{{ context.query.get('find', '') }}" placeholder="a string the code holds, e.g. CogSm">
-  <input type="hidden" name="version" value="{{ context.label }}">
-  <button type="submit">Open the code holding it</button>
-</form>
+<div class="page-head">
+  <div>
+    <h1>Capture a fact</h1>
+    <p class="dim">{% if context.title %}{{ context.title }} &middot; {% endif %}{{ context.label }}</p>
+  </div>
+  <form method="get" action="/capture" class="actions">
+    <input type="search" name="find" value="{{ context.query.get('find', '') }}" placeholder="a string the code holds, e.g. CogSm">
+    <input type="hidden" name="version" value="{{ context.label }}">
+    <button type="submit">Open the code holding it</button>
+  </form>
+</div>
+<p class="hint">Click the code. The largest structure around the click -- a threshold chain, an equality chain, a screen's fills -- is offered first, with what it reads on {{ context.label }}; the clicked pieces with holes come last. Tinted code is already read by a fact.</p>
 
 {% if context.found %}
-<p class="dim">{{ context.found_total }} function(s) hold that string{% if context.found_total > context.found|length %}; the first {{ context.found|length }} are listed, so narrow the string{% endif %}:</p>
-<ol class="found">
-{% for one in context.found %}<li><a class="mono" href="/capture?version={{ context.label|urlencode }}&amp;find={{ context.query.find|urlencode }}&amp;at={{ one.at }}">#{{ one.at + 1 }} {{ one.name or "(no name)" }}</a> <span class="dim">{{ one.length }} bytes</span></li>
-{% endfor %}</ol>
+<details class="listing" {% if not context.html %}open{% endif %}>
+  <summary>{{ context.found_total }} function{{ "s" if context.found_total != 1 }} hold that string{% if context.found_total > context.found|length %}; the first {{ context.found|length }} are listed{% endif %}</summary>
+  <ol class="found-list">
+  {% for one in context.found %}<li{% if context.query.get('at', '0')|int == one.at %} class="here"{% endif %}><a href="/capture?version={{ context.label|urlencode }}&amp;find={{ context.query.find|urlencode }}&amp;at={{ one.at }}">{{ one.name or "(no name)" }}</a> <span class="count">{{ one.length }} bytes</span></li>
+  {% endfor %}</ol>
+</details>
 {% endif %}
 
 {% if context.error %}
-<div class="note"><p>{{ context.error }}</p></div>
+<div class="note warn-note"><p>{{ context.error }}</p></div>
 {% elif context.html %}
 <div class="capture-grid">
-  <pre class="rule" id="code">{{ context.html|safe }}</pre>
-  <div id="side" class="card">
-    <p id="picked" class="dim">Nothing selected.</p>
-    <div id="offers"></div>
-  </div>
+  <div class="code-box"><pre class="rule" id="code">{{ context.html|safe }}</pre></div>
+  <aside class="side capture-side">
+    <section class="panel">
+      <div id="picked" class="small dim">Nothing selected.</div>
+      <p class="small dim" id="marks-state">Finding the code facts already read&hellip;</p>
+    </section>
+    <div id="offers" class="stack"></div>
+  </aside>
 </div>
 {% endif %}
 
@@ -51,15 +44,13 @@ const LABEL = {{ context.label|tojson }};
 const NODES = {{ (context.nodes or [])|tojson }};
 const SYSTEMS = {{ systems|tojson }};
 let OFFERS = null;
-const KIND_TITLES = {chain: "Threshold chain, run", keyed: "Equality chain, read by key", fills: "Screen fills, by key", pieces: "Pieces with holes"};
+const KIND_TITLES = {chain: "Threshold chain", keyed: "Equality chain, by key", fills: "Screen fills, by key", pieces: "The clicked pieces, with holes"};
 // The pieces selected, as [start, end] byte spans. A click replaces the last
 // piece unless "add another piece" was pressed, which keeps the ones before.
 let PIECES = [];
 let ADDING = false;
-
-function esc(s) {
-  return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-}
+// The answer to the newest ask only: an older answer arriving later is dropped.
+let ASKED = 0;
 
 // The innermost span holding both ends of a selection: the node a reader meant.
 function spanOf(selection, target) {
@@ -84,6 +75,50 @@ if (code) {
     const span = spanOf(window.getSelection(), e.target);
     if (span) pick(span);
   });
+  markSearched();
+  markCaptured();
+}
+
+// The searched string, wherever it is drawn, and the view opened on the first.
+function markSearched() {
+  if (!QUERY.find) return;
+  const wanted = JSON.stringify(QUERY.find);
+  const hits = [];
+  NODES.forEach((node, n) => {
+    if (node.kind === "str" && node.label === wanted) {
+      const span = code.querySelector(`span[data-n="${n}"]`);
+      if (span) { span.classList.add("searched"); hits.push(span); }
+    }
+  });
+  if (hits.length) {
+    const box = code.parentElement;
+    box.scrollTop = Math.max(0, hits[0].offsetTop - box.clientHeight / 3);
+  }
+}
+
+// Code a fact already reads, tinted, each span naming its fact.
+async function markCaptured() {
+  const state = document.getElementById("marks-state");
+  const response = await fetchReady(`/api/capture/marks?version=${encodeURIComponent(LABEL)}`);
+  if (!response.ok) { state.textContent = "The facts could not be traced on this build."; return; }
+  const marks = await response.json();
+  const index = new Map(NODES.map((node, n) => [`${node.start}:${node.end}`, n]));
+  let tinted = 0;
+  for (const mark of marks) {
+    const n = index.get(`${mark.start}:${mark.end}`);
+    if (n === undefined) continue;
+    const span = code.querySelector(`span[data-n="${n}"]`);
+    if (!span) continue;
+    span.classList.add("captured");
+    span.dataset.fact = mark.fact;
+    tinted += 1;
+  }
+  state.textContent = tinted ? `${tinted} spans here are read by facts already (tinted).` : "No fact reads this code yet.";
+}
+
+function capturedBy(span) {
+  const held = span.closest("span.captured") || span.querySelector("span.captured");
+  return held ? held.dataset.fact : null;
 }
 
 function pick(span) {
@@ -95,67 +130,82 @@ function pick(span) {
   ADDING = false;
   span.classList.add("picked");
   PIECES.push([node.start, node.end]);
-  document.getElementById("picked").innerHTML =
-    `${PIECES.length} piece${PIECES.length === 1 ? "" : "s"} selected; the last a <strong>${esc(node.kind)}</strong>
-     at bytes ${node.start}&ndash;${node.end}.
-     <button type="button" onclick="ADDING = true; this.textContent = 'click the next piece'">Add another piece</button>`;
+  const fact = capturedBy(span);
+  document.getElementById("picked").innerHTML = `
+    ${fact ? `<div class="note ok-note"><p>Already captured by <a href="/facts/code?fact=${encodeURIComponent(fact)}&version=${encodeURIComponent(LABEL)}"><code>${esc(fact)}</code></a>.</p></div>` : ""}
+    <p>${PIECES.length} piece${PIECES.length === 1 ? "" : "s"} selected; the last a <strong>${esc(node.kind)}</strong>.</p>
+    <button type="button" class="small secondary" onclick="ADDING = true; this.textContent = 'click the next piece'">Add another piece</button>`;
   ask(null);
 }
 
 async function ask(chosen) {
   const offers = document.getElementById("offers");
-  offers.innerHTML = "<p class='dim'>Reading the shapes on " + esc(LABEL) + "&hellip;</p>";
+  const asked = ++ASKED;
+  offers.innerHTML = `<div class="panel"><div class="progress" style="display:block">
+    <div class="progress-head"><span class="what">Reading the shapes on ${esc(LABEL)}</span></div>
+    <div class="progress-track waiting"><div class="progress-fill"></div></div></div></div>`;
   const response = await fetch("/capture/offer", {method: "POST", body: JSON.stringify(
     {query: QUERY, pieces: PIECES, chosen: chosen})});
-  if (!response.ok) { offers.innerHTML = `<p class="warn">${esc(await response.text())}</p>`; return; }
+  if (asked !== ASKED) return;
+  if (!response.ok) { offers.innerHTML = `<div class="note warn-note"><p>${esc(await response.text())}</p></div>`; return; }
   OFFERS = await response.json();
   draw();
 }
 
-function holeRow(offer, h, i) {
-  const types = ["Int", "Number", "Chance", "Text", "Words"];
-  return `<tr>
-    <td><input type="checkbox" data-i="${i}" data-f="hole" ${h.hole ? "checked" : ""}></td>
-    <td class="mono">${esc(h.code)}</td>
-    <td><input type="text" data-i="${i}" data-f="name" value="${esc(h.name)}"></td>
-    <td><select data-i="${i}" data-f="type">${types.map(t => `<option ${t === h.type ? "selected" : ""}>${t}</option>`).join("")}</select></td>
-    <td><input type="number" step="any" data-i="${i}" data-f="low" value="${h.low ?? ""}"></td>
-    <td><input type="number" step="any" data-i="${i}" data-f="high" value="${h.high ?? ""}"></td>
-  </tr>`;
+const TYPES = ["Int", "Number", "Chance", "Text", "Words"];
+function holeCard(h, i) {
+  const range = h.type === "Int" || h.type === "Number";
+  return `<div class="hole ${h.hole ? "" : "off"}">
+    <label class="choice"><input type="checkbox" data-i="${i}" data-f="hole" ${h.hole ? "checked" : ""}> <code>${esc(h.code)}</code></label>
+    <div class="two-fields">
+      <input type="text" data-i="${i}" data-f="name" value="${esc(h.name)}" aria-label="name">
+      <select data-i="${i}" data-f="type" aria-label="type">${TYPES.map(t => `<option ${t === h.type ? "selected" : ""}>${t}</option>`).join("")}</select>
+    </div>
+    ${range ? `<div class="two-fields">
+      <input type="number" step="any" data-i="${i}" data-f="low" value="${h.low ?? ""}" aria-label="low" placeholder="low">
+      <input type="number" step="any" data-i="${i}" data-f="high" value="${h.high ?? ""}" aria-label="high" placeholder="high"></div>` : ""}
+  </div>`;
 }
 
 function where() {
-  if (OFFERS.branch) return `declared on the rule's branch ${OFFERS.branch[0]}.${OFFERS.branch[1]}, read there alone`;
-  if (OFFERS.block) return `declared on the rule's function ${OFFERS.block}, read there alone`;
+  if (OFFERS.branch) return `declared on the branch ${OFFERS.branch[0]}.${OFFERS.branch[1]}`;
+  if (OFFERS.block) return `declared on the function ${OFFERS.block}`;
   return "declared on the code the page opened";
+}
+
+function anchorLine(o, k) {
+  const choices = o.anchors.map(([a, n]) => `<option value="${esc(a)}" ${a === o.anchor ? "selected" : ""}>"${esc(a)}" (${n} in the bundle)</option>`).join("");
+  if (o.anchors.length && o.kind === "pieces" && OFFERS.located)
+    return `<label class="inline-field"><span>anchor</span><select data-k="${k}" class="anchor"><option value="" ${o.anchor === null ? "selected" : ""}>none: ${esc(where())}</option>${choices}</select></label>`;
+  if (o.anchors.length && o.anchor !== null)
+    return `<label class="inline-field"><span>anchor</span><select data-k="${k}" class="anchor">${choices}</select></label>`;
+  return `<p class="small"><span class="badge badge-ok">anchor</span> ${esc(where())}</p>`;
 }
 
 function draw() {
   const offers = document.getElementById("offers");
   const existing = OFFERS.existing.length
-    ? `<p class="note">Already read by ${OFFERS.existing.map(e => `<a class="mono" href="/facts?fact=${encodeURIComponent(e.name)}">${esc(e.name)}</a>`).join(", ")}, whose record holds every value below.</p>`
+    ? `<div class="note ok-note"><p>Already captured by ${OFFERS.existing.map(e => `<a href="/facts/code?fact=${encodeURIComponent(e.name)}&version=${encodeURIComponent(LABEL)}"><code>${esc(e.name)}</code></a>`).join(", ")}, whose record holds every value below.</p></div>`
     : "";
   offers.innerHTML = existing + OFFERS.offers.map((o, k) => `
-    <section data-k="${k}">
-      <h3>${KIND_TITLES[o.kind]}</h3>
-      ${o.anchors.length && (o.kind === "pieces" && OFFERS.located) ? `<p>anchor <select data-k="${k}" class="anchor"><option value="" ${o.anchor === null ? "selected" : ""}>none: ${esc(where())}</option>${o.anchors.map(([a, n]) =>
-        `<option value="${esc(a)}" ${a === o.anchor ? "selected" : ""}>"${esc(a)}" (${n} in the bundle)</option>`).join("")}</select></p>`
-        : o.anchors.length && o.anchor !== null ? `<p>anchor <select data-k="${k}" class="anchor">${o.anchors.map(([a, n]) =>
-        `<option value="${esc(a)}" ${a === o.anchor ? "selected" : ""}>"${esc(a)}" (${n} in the bundle)</option>`).join("")}</select></p>`
-        : `<p class="dim">No anchor: ${esc(where())}.</p>`}
-      ${o.holds ? `<p class="dim">The chain is the one giving "${esc(o.holds)}" in the function holding the anchor: that string alone is in several chains.</p>` : ""}
-      ${o.pieces.map(p => `<pre class="rule">${esc(p)}</pre>`).join("")}
-      ${o.kind === "pieces" ? `<div class="scrolls"><table class="holes"><tr><th>hole</th><th>code</th><th>name</th><th>type</th><th>low</th><th>high</th></tr>
-        ${o.holes.map((h, i) => holeRow(o, h, i)).join("")}</table></div>
-        <p><button type="button" onclick="repreview(${k})">Preview with these holes</button></p>` : ""}
+    <section class="panel offer" data-k="${k}">
+      <div class="section-head tight-head"><h3>${KIND_TITLES[o.kind]}</h3>${k === 0 ? `<span class="badge badge-accent">first</span>` : ""}</div>
+      <p class="offer-summary">${esc(o.summary)}</p>
+      ${anchorLine(o, k)}
+      ${o.holds ? `<p class="hint">The chain is the one giving "${esc(o.holds)}" in the function holding the anchor: that string alone is in several chains.</p>` : ""}
+      <details class="file"><summary>pattern</summary>${o.pieces.map(p => `<pre class="rule">${esc(p)}</pre>`).join("")}</details>
+      ${o.kind === "pieces" ? `<p class="field-label">Holes</p><div class="holes">${o.holes.map(holeCard).join("") || `<p class="hint">No literal in the pieces.</p>`}</div>
+        <button type="button" class="small secondary" onclick="repreview(${k})">Preview with these holes</button>` : ""}
       ${o.refused ? `<p class="warn">Refuses on ${esc(LABEL)}: ${esc(o.refused)}</p>`
-        : `<p>Reads on ${esc(LABEL)} &mdash; the record <code>_customblocks.json</code> would hold:</p><pre>${esc(JSON.stringify(o.record, null, 1))}</pre>
-           <p><input type="text" placeholder="fact name, e.g. tiny_cog_roll" class="name" data-k="${k}">
-              <select class="system" data-k="${k}">${SYSTEMS.map(s => `<option>${esc(s)}</option>`).join("")}</select>
-              <input type="text" placeholder="what it is, in one line" class="about" data-k="${k}">
-              <button type="button" onclick="save(${k})">Save the declaration and its test</button></p>`}
+        : `<details class="file"><summary>the record it reads</summary><pre>${esc(JSON.stringify(o.record, null, 1))}</pre></details>
+           <div class="stack tight save-form">
+             <div class="two-fields"><input type="text" placeholder="fact name, e.g. tiny_cog_roll" class="name" data-k="${k}">
+               <select class="system" data-k="${k}">${SYSTEMS.map(s => `<option>${esc(s)}</option>`).join("")}</select></div>
+             <input type="text" placeholder="what it is, in one line" class="about" data-k="${k}">
+             <button type="button" class="small" onclick="save(${k})">Save the declaration and its test</button>
+           </div>`}
       <div class="saved" data-k="${k}"></div>
-    </section>`).join("<hr>");
+    </section>`).join("");
 }
 
 function chosenHoles(k) {

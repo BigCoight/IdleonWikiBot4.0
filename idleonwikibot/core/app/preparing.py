@@ -17,6 +17,11 @@ is started a moment after the ask that wanted it, which answers "preparing" at
 once and is sent first. Anywhere else -- a command, a test -- :func:`ready`
 waits for the value, as a plain call would.
 
+**How far a making is, is shown against how long the last one took.** A
+family remembers its last making's seconds (the caller's estimate before the
+first), and a making names the step it is on with :func:`step`; the
+"preparing" page draws both as a bar.
+
 **One value per family is held.** A family is one kind of value: a parsed
 bundle is about a gigabyte, so asking for another build's replaces the one
 held, as the capture view always has. A making that fails is forgotten, so the
@@ -56,9 +61,22 @@ def answering() -> Iterator[None]:
 class Preparing(Exception):
     """The value is being made; ask again shortly."""
 
-    def __init__(self, what: str) -> None:
+    def __init__(self, what: str, elapsed: float = 0.0, expected: float = 0.0, stage: str = "") -> None:
         super().__init__(what)
         self.what = what
+        self.elapsed = elapsed
+        self.expected = expected
+        self.stage = stage
+
+    def progress(self) -> dict[str, Any]:
+        """How far the making is, for the page's bar: never full before it is done."""
+        fraction = min(0.95, self.elapsed / self.expected) if self.expected else None
+        return {
+            "fraction": fraction,
+            "elapsed": round(self.elapsed),
+            "left": max(0, round(self.expected - self.elapsed)) if self.expected else None,
+            "stage": self.stage,
+        }
 
 
 @dataclass
@@ -67,24 +85,50 @@ class _Family:
     value: Any = None
     done: threading.Event = field(default_factory=threading.Event)
     error: BaseException | None = None
+    started: float = field(default_factory=time.monotonic)
+    #: The step the making is on, as it last said.
+    stage: str = ""
 
 
 _lock = threading.Lock()
 _families: dict[str, _Family] = {}
 
+#: How long each family's last making took, in seconds.
+_took: dict[str, float] = {}
 
-def _make(family: _Family, make: Callable[[], Any], delay: float) -> None:
+#: The family the current thread is making, for :func:`step`.
+_making = threading.local()
+
+
+def _make(name: str, family: _Family, make: Callable[[], Any], delay: float) -> None:
     time.sleep(delay)
+    _making.family = family
+    family.started = time.monotonic()
     try:
         family.value = make()
+        _took[name] = time.monotonic() - family.started
     except BaseException as error:  # noqa: BLE001 - handed to whoever asks next
         family.error = error
     finally:
         family.done.set()
+        _making.family = None
+
+
+def step(text: str) -> None:
+    """Name the step the value being made in this thread is on; nothing elsewhere."""
+    family = getattr(_making, "family", None)
+    if family is not None:
+        family.stage = text
 
 
 def ready[T](
-    family: str, key: Hashable, what: str, make: Callable[[], T], *, holds: bool = False
+    family: str,
+    key: Hashable,
+    what: str,
+    make: Callable[[], T],
+    *,
+    holds: bool = False,
+    expected: float = 0.0,
 ) -> T:
     """The value for ``key``, made once in the background.
 
@@ -94,6 +138,7 @@ def ready[T](
         what: What is being made, in the reader's words, for the page.
         make: Makes the value. Called once per key, in its own thread.
         holds: True when ``make`` holds the interpreter for long stretches.
+        expected: Seconds a making takes, until one has been timed.
 
     Raises:
         Preparing: Inside :func:`answering`, when the value is still being made.
@@ -107,11 +152,12 @@ def ready[T](
             held = _families[family] = _Family(key)
             delay = DELAY if request and holds else 0.0
             threading.Thread(
-                target=_make, args=(held, make, delay), name=f"prepare-{family}", daemon=True
+                target=_make, args=(family, held, make, delay), name=f"prepare-{family}", daemon=True
             ).start()
     assert held is not None
     if request and ((started and holds) or not held.done.wait(WAIT)):
-        raise Preparing(what)
+        elapsed = time.monotonic() - held.started
+        raise Preparing(what, max(0.0, elapsed), _took.get(family, expected), held.stage)
     held.done.wait()
     if held.error is not None:
         with _lock:
@@ -128,4 +174,4 @@ def forget(family: str) -> None:
         _families.pop(family, None)
 
 
-__all__ = ["DELAY", "WAIT", "Preparing", "answering", "forget", "ready"]
+__all__ = ["DELAY", "WAIT", "Preparing", "answering", "forget", "ready", "step"]

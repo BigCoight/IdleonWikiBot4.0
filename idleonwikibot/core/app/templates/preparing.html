@@ -3,9 +3,16 @@
 {% block head %}<meta http-equiv="refresh" content="2">{% endblock %}
 {% block content %}
 <h1>Preparing</h1>
+{% set p = progress or {} %}
 <div class="progress" style="display: block">
-  <div class="progress-head"><span class="what">{{ what }}</span></div>
-  <div class="progress-track waiting"><div class="progress-fill"></div></div>
+  <div class="progress-head">
+    <span class="what">{{ what }}</span>
+    <span class="count">{% if p.left is not none %}{{ p.elapsed }} s, about {{ p.left }} s left{% elif p.elapsed %}{{ p.elapsed }} s{% endif %}</span>
+  </div>
+  <div class="progress-track{% if p.fraction is none %} waiting{% endif %}">
+    <div class="progress-fill"{% if p.fraction is not none %} style="width: {{ (p.fraction * 100)|round(1) }}%"{% endif %}></div>
+  </div>
+  <div class="progress-now">{{ p.stage }}</div>
 </div>
 <p class="dim">This is made once, in the background, and kept. The page reloads
    itself every two seconds and opens as soon as it is ready.</p>
