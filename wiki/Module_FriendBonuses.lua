@@ -45,6 +45,8 @@ local function levelBox()
         'border:1px solid var(--contrast-3);border-radius:12px;padding:1px 4px 1px 8px;line-height:1.4"></span></span>'
 end
 
+local notes = T.notes('Data:Friend Bonuses Notes')
+
 local function levelTable()
     local curves, names, seen = values.curves or {}, {}, {}
     local heads, by = {}, {}
@@ -61,7 +63,9 @@ local function levelTable()
     for _, head in ipairs(heads) do out[#out + 1] = '! ' .. head end
     for row, name in ipairs(names) do
         out[#out + 1] = '|-'
-        out[#out + 1] = '| style="text-align:left" | ' .. name
+        -- A note's name= on the bonuses table names the row here too.
+        local note = notes.get('bonuses', name)
+        out[#out + 1] = '| style="text-align:left" | ' .. (note and note.name or name)
         for at = 1, #heads do
             local formula = by[at][name]
             out[#out + 1] = '| ' .. (formula and ('<span class="gtc-field" id="gtc-field-' .. BOX .. '_' .. at .. '_' .. row ..
