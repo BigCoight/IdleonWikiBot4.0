@@ -908,6 +908,19 @@ end
 --- A note's argument named after a column replaces that cell; `note` fills a
 --- column whose id is `note`; `row` is written on the row's own |- line.
 function p.draw(frame, spec)
+    -- An article's collapsed= on any module's call: any value but no starts the
+    -- table folded; no leaves it open.
+    local collapsed = frame.args and frame.args.collapsed
+    if collapsed and collapsed ~= '' then
+        local class = ' ' .. (spec.class or 'wikitable') .. ' '
+        if collapsed == 'no' then
+            class = class:gsub(' mw%-collapsed ', ' ')
+        else
+            if not class:find(' mw-collapsible ', 1, true) then class = class .. 'mw-collapsible ' end
+            if not class:find(' mw-collapsed ', 1, true) then class = class .. 'mw-collapsed ' end
+        end
+        spec.class = mw.text.trim(class)
+    end
     -- A row an editor's note hides (hide=yes) is left out; its data stays.
     if spec.notes then
         local kept = {}
