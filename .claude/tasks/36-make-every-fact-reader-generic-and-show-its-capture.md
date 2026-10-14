@@ -56,7 +56,21 @@ read on 1.22.
 4. **The remainder.** A reader that fits no shape stays hand-written, but uses
    the shared helpers, so it marks its spans. List each one, with why no shape
    fits, in `.claude/context/state/fact_shapes.md`.
-5. **The docs say shape first.** `docs/adding-a-data-type.md` and the guide say:
+5. **No regex over the bundle's source** (the maintainer, 2026-10-14: force tree
+   parsing). Measured roughly on main, counting regex calls per reader module:
+   154 facts read by the syntax tree only, 42 mix in regex, **35 use regex
+   only**. The heaviest are `anvil_recipe_unlocks` (39 calls), `justice_rules`
+   (30) and `boss_rules` (21), and two of those are among the facts that broke
+   across builds.
+   - Every reader finds its code through the syntax tree, or the canonical tree
+     for shapes. Never `re` over `source`, its decoded text, or a function's
+     text.
+   - **Allowed:** regex on a value the tree already isolated, such as a string
+     literal's contents (`"2 3 4"`).
+   - **A test enforces it.** It fails when a fact module applies `re` to the
+     bundle's bytes or text. Each allowed case is listed with its reason.
+   - Re-measure the counts after the change.
+6. **The docs say shape first.** `docs/adding-a-data-type.md` and the guide say:
    `/capture` or a shape first; a hand reader only when none fits, and it uses
    the helpers.
 
@@ -68,5 +82,6 @@ read on 1.22.
   span is marked".
 - `facts-history` before and after on every migrated fact: identical, or gained
   with the later value.
+- No fact reads the bundle's source with regex; the test passes, with its allow-list.
 - `_customblocks.json` identical on 1.22 and 1.00.
 - The touched tests, `ruff`, and `mypy --strict` on what you touch.
