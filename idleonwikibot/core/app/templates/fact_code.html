@@ -4,7 +4,9 @@
 <style>
   .fact-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(16rem, 1fr); gap: var(--s-3, 1rem); align-items: start; }
   .fact-grid pre { max-height: 75vh; overflow: auto; }
-  #side { position: sticky; top: 0.5rem; }
+  #side { position: sticky; top: 0.5rem; min-width: 0; }
+  /* A mark is labelled with the code it spans, which can be one long unbroken read. */
+  #marks li { overflow-wrap: anywhere; }
   #code span[data-label] { --mc: var(--accent); }
   #code span.m-piece { outline: 1px dashed var(--mc); outline-offset: 1px; }
   #code span.m-hole, #code span.m-step, #code span.m-key, #code span.m-arm { background: color-mix(in srgb, var(--mc) 30%, transparent); border-radius: 2px; }

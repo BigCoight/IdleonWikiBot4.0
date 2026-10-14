@@ -185,10 +185,12 @@ class Handler(SubjectRoutes, WorkRoutes):
                 self._send(status, "text/html; charset=utf-8", body)
         except preparing.Preparing as pending:
             if plain:
-                self._send(HTTPStatus.ACCEPTED, "application/json", _json({"preparing": pending.what}))
+                self._send(HTTPStatus.ACCEPTED, "application/json",
+                           _json({"preparing": pending.what, **pending.progress()}))
             else:
                 self._send(HTTPStatus.OK, "text/html; charset=utf-8",
-                           _html("preparing.html", what=pending.what, nav_section=None))
+                           _html("preparing.html", what=pending.what, progress=pending.progress(),
+                                 nav_section=None))
         except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
             return
         except Exception as error:  # noqa: BLE001 - answered with a page; printed in full
@@ -254,6 +256,9 @@ class Handler(SubjectRoutes, WorkRoutes):
             self._events(parts[2], query)
         elif parts[0] == "api" and len(parts) == 2 and parts[1] == "commit":
             self._api_commit()
+        elif parts[0] == "api" and parts[1:] == ["capture", "marks"]:
+            marks = capture_view.marks_payload(archive, query.get("version"))
+            self._send(HTTPStatus.OK, "application/json", _json(marks))
         elif parts[0] == "jobs" and len(parts) == 1:
             self._jobs_page()
         elif parts[0] == "jobs" and len(parts) == 2:
@@ -681,7 +686,7 @@ class Handler(SubjectRoutes, WorkRoutes):
         split = urlsplit(self.path)
         path = split.path.rstrip("/")
         if path not in (
-            "/run", "/jobs/cancel", "/review/decide", "/label/preview", "/label/save",
+            "/run", "/jobs/cancel", "/review/decide", "/label/rows", "/label/preview", "/label/save",
             "/capture/offer", "/capture/save",
             "/commit", "/commit/undo", "/commit/push", "/commit/tests",
             "/subjects/draft", "/subjects/preview", "/subjects/write",
@@ -754,7 +759,9 @@ class Handler(SubjectRoutes, WorkRoutes):
         try:
             payload = json.loads(body)
             roots = self.server.roots
-            if path == "/label/preview":
+            if path == "/label/rows":
+                answer = labelling_view.rows_payload(roots, payload)
+            elif path == "/label/preview":
                 answer = labelling_view.preview_payload(roots, payload)
             else:
                 answer = labelling_view.save_payload(roots, payload)

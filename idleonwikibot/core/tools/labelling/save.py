@@ -95,9 +95,9 @@ class SavePlan:
 
 
 def plan_new(
-    labels: TableLabels, row: list[object], evidence: dict[int, ColumnEvidence]
+    labels: TableLabels, data: Any, evidence: dict[int, ColumnEvidence]
 ) -> SavePlan:
-    """The plan for a table no repository reads yet.
+    """The plan for a table no repository reads yet; ``data`` is the whole section.
 
     Raises:
         Refused: With every problem in the labels, and every file that exists.
@@ -116,7 +116,7 @@ def plan_new(
     plan = SavePlan()
     plan.change(model_path, render.model_source(labels))
     plan.change(repo_path, render.repository_source(labels))
-    plan.change(test_path, render.test_source(labels, list(row)))
+    plan.change(test_path, render.test_source(labels, data))
     plan.python = [model_path, repo_path, test_path]
     plan.model_path = model_path
     _side_lists(plan, labels, evidence, {})
@@ -144,7 +144,7 @@ def plan_existing(
     before = {one.index: one for one in opened.labels.columns}
     after = {one.index: one for one in wanted.columns}
     settled = frozenset(index for index, one in before.items() if after.get(index) == one)
-    reasons = problems(wanted, settled)
+    reasons = problems(wanted)
     if reasons:
         raise Refused(reasons)
     plan = SavePlan()

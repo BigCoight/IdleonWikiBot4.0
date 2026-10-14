@@ -22,6 +22,7 @@ from idleonwikibot.core.tools.labelling.labels import (
     problems,
 )
 from idleonwikibot.core.tools.labelling.preview import compiled_model, preview
+from idleonwikibot.core.tools.labelling.shapes import Shape, rows
 
 #: `EvolvingBundles` on 1.22, its first five rows.
 BUNDLES = [
@@ -116,11 +117,12 @@ def test_every_column_is_decided_before_a_save() -> None:
     ]
 
 
-def test_an_unchanged_existing_column_is_not_asked_for_evidence() -> None:
+def test_a_column_saves_without_a_note() -> None:
+    # The note is optional: a column is decided by its name and type.
     labels = _labels()
     labels.columns[3].comment = ""
-    assert problems(labels) == ["Column 3: write the evidence: what the game does with the column"]
-    assert problems(labels, settled=frozenset({3})) == []
+    assert problems(labels) == []
+    assert "#:" not in render.model_source(labels).split("price_dollars")[0].split("shop_item")[1]
 
 
 def test_an_item_link_needs_its_route() -> None:
@@ -150,7 +152,7 @@ def test_the_rendered_model_reads_rows_as_labelled() -> None:
 
 
 def test_the_rendered_test_asserts_values_written_from_the_row() -> None:
-    text = render.test_source(_labels(), BUNDLES[0])
+    text = render.test_source(_labels(), BUNDLES)
     assert "    assert row.shop_item == 52" in text
     assert '    assert row.name.raw == "JELLY_JOY_PACK:"' in text
     assert all(len(line) <= render.WIDTH or "noqa" in line for line in text.splitlines())
@@ -159,7 +161,7 @@ def test_the_rendered_test_asserts_values_written_from_the_row() -> None:
 def test_the_preview_keys_rows_and_leaves_out_the_never_shown() -> None:
     labels = _labels()
     labels.never_shown = [NeverShownLabel("code", "bin_n", "no shop slot reaches it")]
-    shown = preview(labels, render.model_source(labels), BUNDLES)
+    shown = preview(labels, render.model_source(labels), rows(BUNDLES, Shape()))
     assert (shown.rows, shown.left_out, shown.problems) == (4, 1, [])
     assert list(json.loads(shown.json)) == ["bin_a", "bin_b", "bin_c", "bin_d"]
     assert "export interface GemShopEvolvingBundleModel" in shown.typescript

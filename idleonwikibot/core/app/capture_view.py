@@ -7,6 +7,12 @@ It is drawn from its canonical tree (:mod:`core.logic.canonical`), every node a
 span carrying its place in the bundle, so a click names one node exactly. The
 rule pages' own text is not touched.
 
+**The largest structure around a click is offered first**: a threshold chain,
+an equality chain or a screen's fills before the clicked pieces themselves, each
+with a line saying what it reads. A click inside a dispatch branch is declared
+on that branch (:mod:`.captured`), so no anchor is needed. Code a fact already
+reads is listed for the page to tint.
+
 **The bundle is parsed once per build and kept** for the app's life, one build
 at a time: a parse is 7 to 9 seconds and a click must not cost one. Every
 answer is computed on that build -- the newest unless the page names another
@@ -23,7 +29,7 @@ from typing import Any
 
 from tree_sitter import Node, Tree
 
-from idleonwikibot.core.app import preparing
+from idleonwikibot.core.app import captured, preparing
 from idleonwikibot.core.extract.code_literals import branch_value
 from idleonwikibot.core.extract.early_output import is_early, normalise
 from idleonwikibot.core.extract.facts import (
@@ -69,6 +75,18 @@ class Loaded:
         return {one.name: one.body for one in find_handlers(self.tree, self.source, set())}
 
     @cached_property
+    def shaped_records(self) -> dict[str, Any]:
+        """Every shaped fact's record on this build: read once, compared on every offer."""
+        shaped = tuple(fact for fact in all_facts() if isinstance(fact.read, (Pieces, Chain, Keyed)))
+        records, _refused = read_facts(self.tree, self.source, shaped)
+        return dict(records)
+
+    @cached_property
+    def classes(self) -> dict[str, str]:
+        """Each class variable by the name the bundle gives the class."""
+        return captured.class_names(self.source)
+
+    @cached_property
     def handler_names(self) -> dict[tuple[int, int], str]:
         """Each handler's name by the span of the function holding its body."""
         return {
@@ -86,18 +104,23 @@ def loaded(archive: Archive, label: str) -> Loaded:
     """
 
     def make() -> Loaded:
+        preparing.step("Reading the bundle")
         source = archive.read_bundle(archive.by_label(label).entry.sha256)
         if is_early(source):
             source = normalise(source)
+        preparing.step("Parsing it")
         found = Loaded(label, source, parse(source))
         # The two slow walks, made here rather than in the request that first
         # reads them.
-        _ = found.definitions, found.handlers
+        preparing.step("Finding its functions")
+        _ = found.definitions
+        preparing.step("Finding its handlers")
+        _ = found.handlers
         return found
 
     return preparing.ready(
         "bundle", (str(archive.root), label), f"Reading and parsing the bundle of {label}", make,
-        holds=True,
+        holds=True, expected=30.0,
     )
 
 
@@ -167,7 +190,8 @@ def found_bodies(load: Loaded, text: str) -> list[Node]:
 
 def function_name(load: Loaded, node: Node) -> str:
     """What the bundle calls the function ``node``: its handler name, the
-    ``_customBlock_`` or event it is assigned to, or the variable holding it;
+    ``_customBlock_`` or event it is assigned to -- named by its class where it
+    has one, ``scripts.ItemDefinitions.make`` -- or the variable holding it;
     empty for an anonymous one."""
     handler = load.handler_names.get((node.start_byte, node.end_byte))
     if handler is not None:
@@ -180,7 +204,13 @@ def function_name(load: Loaded, node: Node) -> str:
     if parent.type == "assignment_expression":
         left = parent.child_by_field_name("left")
         member = left.child_by_field_name("property") if left is not None and left.type == "member_expression" else left
-        return load.source[member.start_byte : member.end_byte].decode("utf-8", "replace") if member else ""
+        if member is None:
+            return ""
+        assigned = load.source[member.start_byte : member.end_byte].decode("utf-8", "replace")
+        owner = left.child_by_field_name("object") if left is not None and left.type == "member_expression" else None
+        if owner is not None and owner.type == "identifier":
+            return captured.qualified(load.source[owner.start_byte : owner.end_byte].decode(), assigned, load.classes)
+        return assigned
     if parent.type == "pair":
         key = parent.child_by_field_name("key")
         return load.source[key.start_byte : key.end_byte].decode("utf-8", "replace") if key else ""
@@ -263,12 +293,29 @@ def page_context(archive: Archive, query: dict[str, str]) -> dict[str, Any]:
     return context
 
 
+def marks_payload(archive: Archive, version: str | None) -> list[dict[str, Any]]:
+    """Every span a fact reads on the build, with the fact's name: the code to tint.
+
+    Every fact is traced once per build, in the background.
+    """
+    label = version or newest(archive)
+    load = loaded(archive, label)
+    return preparing.ready(
+        "fact-marks", (str(archive.root), label), f"Finding the code the facts read on {label}",
+        lambda: captured.fact_marks(load.tree, load.source, load.definitions),
+        expected=120.0,
+    )
+
+
 def offer_payload(archive: Archive, payload: dict[str, Any]) -> dict[str, Any]:
     """The shapes offered for the node a page selected, each previewed."""
     label, body, found = _offered(archive, payload)
     return {
         "label": label,
-        "offers": [asdict(one) for one in found],
+        "offers": [
+            {**asdict(one), "summary": captured.summary(one.kind, one.record, one.pieces)}
+            for one in found
+        ],
         "existing": _existing(loaded(archive, label), found),
         "branch": list(body.branch) if body.branch else None,
         "block": body.block,
@@ -281,12 +328,26 @@ def _offered(archive: Archive, payload: dict[str, Any]) -> tuple[str, Body, list
     query = {key: str(value) for key, value in payload.get("query", {}).items()}
     label = query.get("version") or newest(archive)
     load = loaded(archive, label)
-    body = opened(load, query)
+    pieces = [(int(start), int(end)) for start, end in payload["pieces"]]
+    body = _in_branch(load, opened(load, query), pieces)
     with remembering():
         tree = body_tree(body.node, load.source)
-        selected = [_selected(tree, int(start), int(end)) for start, end in payload["pieces"]]
+        selected = [_selected(tree, start, end) for start, end in pieces]
         where = Where(load.tree.root_node, body.node, body.branch, body.block)
-        return label, body, offers(selected, tree, where, load.source, payload.get("chosen"))
+        found = offers(selected, tree, where, load.source, payload.get("chosen"))
+    # The largest structure first: the pieces are the fallback.
+    return label, body, sorted(found, key=lambda one: one.kind == "pieces")
+
+
+def _in_branch(load: Loaded, body: Body, pieces: list[tuple[int, int]]) -> Body:
+    """The dispatch branch every piece sits in, as the body; else ``body`` as it is."""
+    if body.branch is not None or body.block is not None or not pieces:
+        return body
+    start, end = min(one[0] for one in pieces), max(one[1] for one in pieces)
+    located = captured.branch_at(body.node, function_name(load, body.node), load.source, start, end)
+    if located is None or not (located.node.start_byte <= start and end <= located.node.end_byte):
+        return body
+    return Body(f"rule {located.block}.{located.key}", located.node, (located.block, located.key))
 
 
 def _selected(tree: Canon, start: int, end: int) -> Canon:
@@ -307,8 +368,7 @@ def _existing(load: Loaded, found: list[Any]) -> list[dict[str, Any]]:
     values = [_leaves(one.record) for one in found if one.record is not None]
     if not values:
         return []
-    shaped = tuple(fact for fact in all_facts() if isinstance(fact.read, (Pieces, Chain, Keyed)))
-    records, _refused = read_facts(load.tree, load.source, shaped)
+    records = load.shaped_records
     return [
         {"name": name, "record": record}
         for name, record in records.items()

@@ -4,7 +4,7 @@
 <h1>Review -- {{ context.label }}</h1>
 
 <form method="get" action="/review" class="toolbar">
-  <label class="dim">version <select name="version" style="width:auto"
+  <label class="dim">version <select name="version"
     onchange="this.form.submit()">
     {% for v in context.versions %}<option value="{{ v.label }}" {% if v.label == context.label %}selected{% endif %}>{{ v.label }}</option>{% endfor %}
   </select></label>
@@ -28,18 +28,18 @@ there is no way to accept a page, a band or a subject at once, and that is
 deliberate.</p>
 
 <div class="toolbar">
-  <label class="dim">subject <select id="subject" style="width:auto">
+  <label class="dim">subject <select id="subject">
     <option value="">all subjects</option>
     {% for s in context.subjects %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
   </select></label>
   <input type="search" id="q" placeholder="search row, name, evidence...">
-  <label class="dim"><input type="checkbox" id="contested" style="width:auto">
+  <label class="dim"><input type="checkbox" id="contested">
     disagreements only</label>
   <span id="count" class="count"></span>
 </div>
 
 <div id="notice"></div>
-<div id="results" class="empty"><p>Reading {{ context.label }}&rsquo;s proposals&hellip;</p></div>
+<div id="results" class="empty"><p class="loading">Reading {{ context.label }}&rsquo;s proposals&hellip;</p></div>
 
 <script>
 const LABEL = {{ context.label|tojson }};

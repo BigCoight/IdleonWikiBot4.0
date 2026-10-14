@@ -54,3 +54,49 @@ labelling screen. Unnumbered: other workers are live.
   `exported/<label>/logic/_handlers.json`. Where the file is missing the screen
   names the command that writes it (`logic --markdown`, 7 min 22 s on 1.22) and
   does not start it.
+
+# Table shapes and the redesign (2026-10-14)
+
+The maintainer's answers of 2026-10-14, taken in the question round of the
+modern-app task. Unnumbered: other workers are live.
+
+## Nested rows
+
+- **Each level's position is a typed field, and the key joins them.**
+  `Hints[0][1]` saves as key `"0:1"`, `{world: 0, position: 1, title, text}`.
+  **Why:** the wiki filters on a field, never on a parsed key; the joined key is
+  the `f"{a}:{b}"` form 23 repositories already use.
+
+## The Evidence box
+
+- **Optional, and called a note.** A column's note is written beside the field
+  as a `#:` comment only when filled; Save no longer refuses a column without
+  one. Replaces the 2026-10-06 rule that every saved field carries one.
+  The column analysis (value counts, type suggestion, links, readers) stays: it
+  feeds the suggestion badge.
+
+## Which sections are saved
+
+- **No repository is committed by this task.** The maintainer labels `Hints`
+  (the in-game hints; no section is named `HintDesc` on 1.22) in the
+  screen. Tests save nested sections into a temporary checkout.
+
+## Screen widths
+
+- **The app is used on a PC only.** No phone layout; no page scrolls sideways
+  at 1280 px. The 390 px acceptance is dropped.
+
+## Decided without asking (overrule freely)
+
+- **Presets offered:** flat rows (keyed by position or a column), n-level
+  nesting (keyed per level, or flattened and keyed by a column), a dict keyed by
+  id, one element of a section (optionally split on a separator: packed
+  strings), a flat list cut into fixed-size groups, and parallel lists zipped.
+  136 of the 187 table-backed repositories on 1.22 have one of these shapes.
+  The rest (joined sections, repeated column groups, named constants, shared
+  base classes, custom) stay hand-written: their `build()` reads more than the
+  table.
+- **A reopened repository's key control is live when its `build()` is exactly
+  what the writer generates for some preset**: the levels are read from the
+  loops, the build is regenerated, and the texts compared.
+- **One stylesheet**, served by the app, replaces the per-template styles.

@@ -1,9 +1,11 @@
 """The labelling screen: a game table into a repository, by clicking.
 
-The page reads one row-shaped section of one build -- ``generated/sections/<label>/``,
-which a capture does not archive -- with each column's evidence from
+The page reads one section of one build -- ``generated/sections/<label>/``,
+which a capture does not archive -- measures its shape and offers the presets
+it fits (:mod:`core.tools.labelling.shapes`), with each column's analysis from
 :mod:`core.tools.labelling.evidence`, and either blank labels (a table nothing
-reads) or an existing repository's labels as its files declare them. Preview
+reads) or an existing repository's labels as its files declare them. A changed
+shape posts back for its rows and columns. Preview
 and save post the labels back; everything they compute is the labelling
 package's, so this module only routes and shapes JSON.
 
@@ -23,7 +25,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.core.app import preparing
-from idleonwikibot.core.tools.labelling import check_job, evidence, preview, save
+from idleonwikibot.core.tools.labelling import check_job, evidence, preview, save, shapes
 from idleonwikibot.core.tools.labelling.existing import Opened, open_repository
 from idleonwikibot.core.tools.labelling.labels import (
     BONUS_SHAPES,
@@ -33,6 +35,7 @@ from idleonwikibot.core.tools.labelling.labels import (
     ColumnLabel,
     TableLabels,
     from_json,
+    shape_from_json,
 )
 from idleonwikibot.core.tools.labelling.render import model_source
 from idleonwikibot.paths import PACKAGE_ROOT
@@ -54,9 +57,13 @@ class Roots:
 
 @dataclass(frozen=True, slots=True)
 class SectionRow:
-    """One row-shaped section in the list the screen opens from."""
+    """One section in the list the screen opens from, read as its likeliest shape."""
 
     name: str
+    #: The section's levels, e.g. ``4 x 10-26 x 2``.
+    dimensions: str
+    #: The likeliest preset, and the rows and columns it reads.
+    preset: str
     rows: int
     width: int
     #: The repositories reading it, by class name; empty for a table nothing reads.
@@ -64,7 +71,7 @@ class SectionRow:
 
 
 def section_rows(roots: Roots, label: str) -> list[SectionRow]:
-    """Every row-shaped section of a build, and which repositories read each."""
+    """Every section of a build a preset fits, and which repositories read each."""
     readers: dict[str, list[str]] = {}
     for repo in all_repositories():
         for name in repo.sections:
@@ -73,35 +80,50 @@ def section_rows(roots: Roots, label: str) -> list[SectionRow]:
     for path in sorted((roots.sections / label).glob("*.json")):
         if path.stem.startswith("_"):
             continue
-        rows = _rows(path)
-        if rows is not None:
-            width = max((len(row) for row in rows), default=0)
-            found.append(SectionRow(path.stem, len(rows), width, sorted(readers.get(path.stem, []))))
+        data = json.loads(path.read_text(encoding="utf-8"))
+        offered = shapes.presets(data)
+        try:
+            rows = shapes.rows(data, offered[0]) if offered else None
+        except shapes.ShapeError:
+            rows = None
+        if rows is None:
+            continue
+        found.append(
+            SectionRow(
+                path.stem,
+                dimensions(shapes.dimensions(data)),
+                offered[0].preset,
+                len(rows),
+                max((len(one.cells) for one in rows), default=0),
+                sorted(readers.get(path.stem, [])),
+            )
+        )
     return found
 
 
-def _rows(path: Path) -> list[list[Any]] | None:
-    """A section's rows, or None where it is not rows of values."""
-    data = json.loads(path.read_text(encoding="utf-8"))
-    if isinstance(data, list) and data and all(isinstance(row, list) for row in data):
-        return data
-    return None
+def dimensions(levels: list[shapes.Level]) -> str:
+    """A section's levels as sizes, outermost first: ``4 x 10-26 x 2``."""
+    sizes = [
+        str(one.smallest) if one.smallest == one.largest else f"{one.smallest}-{one.largest}"
+        for one in levels
+        if one.kind != "value"
+    ]
+    return " x ".join(sizes) or "one value"
 
 
-def section_data(roots: Roots, label: str, section: str) -> list[list[Any]]:
-    """One section's rows.
+def section_data(roots: Roots, label: str, section: str) -> Any:
+    """One section, as the extractor wrote it.
 
     Raises:
-        KeyError: If the build has no such section, or it is not rows of values.
+        KeyError: If the build has no such section.
     """
     path = roots.sections / label / f"{section}.json"
-    rows = _rows(path) if path.is_file() else None
-    if rows is None:
+    if not path.is_file():
         raise KeyError(
-            f"{label} has no row-shaped section {section!r} under {roots.sections}. "
+            f"{label} has no section {section!r} under {roots.sections}. "
             f"Run `extract --version {label}` if the build is not extracted."
         )
-    return rows
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 @lru_cache(maxsize=4)
@@ -114,17 +136,47 @@ def _readers(label: str, exported_root: str) -> dict[str, list[str]] | None:
     return evidence.column_readers(label, Path(exported_root))
 
 
-def section_evidence(roots: Roots, label: str, section: str) -> evidence.SectionEvidence:
-    """The evidence for every column of one section."""
+def section_evidence(
+    roots: Roots, label: str, section: str, shape: shapes.Shape, rows: list[shapes.Row]
+) -> evidence.SectionEvidence:
+    """The analysis of every column of the rows ``shape`` reads from one section."""
     keys, named, readers = preparing.ready(
         "label-evidence",
         (str(roots.exported), label),
         f"Reading the repositories of {label} and the handlers that read its tables",
         lambda: (*_keys(str(roots.exported / label / "repo")), _readers(label, str(roots.exported))),
+        expected=6.0,
     )
     return evidence.section_evidence(
-        section, section_data(roots, label, section), keys, named, readers,
+        section, [one.cells for one in rows], keys, named, readers, shape,
     )
+
+
+def shaped(roots: Roots, label: str, section: str, shape: shapes.Shape) -> dict[str, Any]:
+    """The rows and column analysis one shape reads, as the page draws them.
+
+    Raises:
+        ShapeError: If the section is not that shape.
+    """
+    rows = shapes.rows(section_data(roots, label, section), shape)
+    found = section_evidence(roots, label, section, shape, rows)
+    return {
+        "shape": asdict(shape),
+        "evidence": asdict(found),
+        "rows": [
+            {"place": list(one.place), "cells": [evidence.text(cell) for cell in one.cells]}
+            for one in rows[:ROWS_SHOWN]
+        ],
+    }
+
+
+def rows_payload(roots: Roots, payload: dict[str, Any]) -> dict[str, Any]:
+    """The rows and columns of a shape the page changed to; or why it does not fit."""
+    shape = shape_from_json(payload.get("shape") or {})
+    try:
+        return {"ok": True, **shaped(roots, str(payload["label"]), str(payload["section"]), shape)}
+    except shapes.ShapeError as error:
+        return {"ok": False, "problems": [str(error)]}
 
 
 def page_context(roots: Roots, label: str, section: str | None, repo: str | None) -> dict[str, Any]:
@@ -146,15 +198,21 @@ def page_context(roots: Roots, label: str, section: str | None, repo: str | None
         # than writing a second repository over the same table.
         with suppress(ValueError):
             opened = open_repository(by_name(read_by[0]))
-    rows = section_data(roots, label, section)
-    found = section_evidence(roots, label, section)
+    data = section_data(roots, label, section)
+    offered = shapes.presets(data)
+    shape = opened.labels.shape if opened else (offered[0] if offered else shapes.Shape())
+    try:
+        drawn = shaped(roots, label, section, shape)
+    except shapes.ShapeError as error:
+        drawn = {"shape": asdict(shape), "evidence": None, "rows": [], "problem": str(error)}
+    width = drawn["evidence"]["width"] if drawn["evidence"] else 0
     if opened is not None:
         labels = opened.labels
         declared = {one.index for one in labels.columns}
         labels.columns = sorted(
             [
                 *labels.columns,
-                *(ColumnLabel(index=i, exported=False) for i in range(found.width) if i not in declared),
+                *(ColumnLabel(index=i, exported=False) for i in range(width) if i not in declared),
             ],
             key=lambda one: one.index,
         )
@@ -162,8 +220,9 @@ def page_context(roots: Roots, label: str, section: str | None, repo: str | None
         labels = TableLabels(
             name="",
             section=section,
-            width=found.width,
-            columns=[ColumnLabel(index=i) for i in range(found.width)],
+            width=width,
+            columns=[ColumnLabel(index=i) for i in range(width)],
+            shape=shape,
         )
     return {
         "label": label,
@@ -171,8 +230,9 @@ def page_context(roots: Roots, label: str, section: str | None, repo: str | None
         "mode": "existing" if opened else "new",
         "read_by": read_by,
         "labels": labels.as_json(),
-        "evidence": asdict(found),
-        "rows": [[evidence.text(cell) for cell in row] for row in rows[:ROWS_SHOWN]],
+        **drawn,
+        "dimensions": [asdict(one) for one in shapes.dimensions(data)],
+        "presets": [asdict(one) for one in offered],
         "generated_build": opened.generated_build if opened else True,
         "build_source": opened.build_source if opened else "",
         "other_fields": opened.other_fields if opened else [],
@@ -182,6 +242,8 @@ def page_context(roots: Roots, label: str, section: str | None, repo: str | None
             "bonus_shapes": list(BONUS_SHAPES),
             "route_verdicts": list(ROUTE_VERDICTS),
             "areas": _areas(),
+            "presets": list(shapes.PRESETS),
+            "separators": list(shapes.SEPARATORS),
             "repositories": sorted(one.__name__ for one in all_repositories()),
         },
     }
@@ -196,16 +258,23 @@ def _areas() -> list[str]:
     )
 
 
-def _plan(roots: Roots, payload: dict[str, Any]) -> tuple[TableLabels, save.SavePlan, list[list[Any]]]:
+def _plan(
+    roots: Roots, payload: dict[str, Any]
+) -> tuple[TableLabels, save.SavePlan, list[shapes.Row]]:
     """The labels a page posted, and the save they plan."""
     label = str(payload["label"])
     wanted = from_json(payload["labels"])
-    rows = section_data(roots, label, wanted.section)
-    found = {one.index: one for one in section_evidence(roots, label, wanted.section).columns}
+    data = section_data(roots, label, wanted.section)
+    try:
+        rows = shapes.rows(data, wanted.shape)
+    except shapes.ShapeError as error:
+        raise save.Refused([str(error)]) from None
+    analysed = section_evidence(roots, label, wanted.section, wanted.shape, rows)
+    found = {one.index: one for one in analysed.columns}
     if payload.get("mode") == "existing":
         repo: type[Repository[Any]] = by_name(wanted.repository)
         return wanted, save.plan_existing(open_repository(repo), wanted, found), rows
-    return wanted, save.plan_new(wanted, rows[0], found), rows
+    return wanted, save.plan_new(wanted, data, found), rows
 
 
 def preview_payload(roots: Roots, payload: dict[str, Any]) -> dict[str, Any]:
@@ -262,8 +331,10 @@ def save_payload(roots: Roots, payload: dict[str, Any]) -> dict[str, Any]:
 __all__ = [
     "Roots",
     "SectionRow",
+    "dimensions",
     "page_context",
     "preview_payload",
+    "rows_payload",
     "save_payload",
     "section_rows",
 ]

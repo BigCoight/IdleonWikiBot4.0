@@ -5,6 +5,9 @@ its section. The labels arrive from the screen as JSON and are checked here
 before anything is rendered; :func:`problems` lists every reason a set of labels
 cannot be saved, all at once, so a person fixes them in one pass.
 
+**The shape says where the rows are** (:mod:`.shapes`): flat, nested, a dict,
+groups or parallel lists. Each level above a row is named, and becomes a field.
+
 **Every column is decided before a save.** A column is exported under a name,
 or marked not exported. A named column whose meaning the game does not settle
 is ``asked`` -- the name is then a proposal, and the column goes to the
@@ -20,6 +23,7 @@ import re
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
+from idleonwikibot.core.tools.labelling.shapes import PRESETS, SEPARATORS, Shape
 from idleonwikibot.models.base import Model
 
 #: The types a column may take, by the name `models.types` (or Python) gives them.
@@ -41,6 +45,10 @@ AREA_NAME = re.compile(r"[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)*")
 #: Names a field may not take: the base model's own attributes.
 RESERVED = frozenset(dir(Model)) | {"model_config", "Meta"}
 
+#: Names the generated ``build()`` uses for its own variables, which a level,
+#: a loop variable there, may not take.
+BUILD_NAMES = frozenset({"self", "raw", "row", "index", "error", "values", "found"})
+
 
 @dataclass(slots=True)
 class BonusChoice:
@@ -59,7 +67,7 @@ class ColumnLabel:
     exported: bool = True
     name: str = ""
     type: str = ""
-    #: The evidence written beside the field: what the game does with the column.
+    #: A note written beside the field as a ``#:`` comment; optional.
     comment: str = ""
     asked: bool = False
     #: The repository whose keys the column holds, by class name; empty for none.
@@ -101,6 +109,7 @@ class TableLabels:
     columns: list[ColumnLabel] = field(default_factory=list)
     never_shown: list[NeverShownLabel] = field(default_factory=list)
     route: RouteChoice | None = None
+    shape: Shape = field(default_factory=Shape)
 
     @property
     def repository(self) -> str:
@@ -148,19 +157,28 @@ def from_json(payload: dict[str, Any]) -> TableLabels:
             columns=columns,
             never_shown=[NeverShownLabel(**one) for one in payload.get("never_shown", [])],
             route=RouteChoice(**payload["route"]) if payload.get("route") else None,
+            shape=shape_from_json(payload.get("shape") or {}),
         )
     except (KeyError, TypeError) as error:
         raise ValueError(f"The labels are not complete: {error}") from None
 
 
-def problems(labels: TableLabels, settled: frozenset[int] = frozenset()) -> list[str]:
-    """Every reason these labels cannot be saved; empty when they can.
+def shape_from_json(payload: dict[str, Any]) -> Shape:
+    """A shape as the screen posts it."""
+    element = payload.get("element")
+    return Shape(
+        preset=str(payload.get("preset", "flat")),
+        levels=[str(one).strip() for one in payload.get("levels", [])],
+        element=None if element in (None, "") else int(element),
+        separator=str(payload.get("separator", "")),
+        single=bool(payload.get("single", False)),
+        group=int(payload.get("group", 0) or 0),
+        columns=[int(one) for one in payload.get("columns", [])],
+    )
 
-    Args:
-        settled: Columns an existing model already declares and the labels
-            leave unchanged. They are not asked for evidence they were written
-            without: the screen edits what it is told to, not the rest.
-    """
+
+def problems(labels: TableLabels) -> list[str]:
+    """Every reason these labels cannot be saved; empty when they can."""
     found = []
     if not CLASS_NAME.fullmatch(labels.name):
         found.append(f"{labels.name!r} is not a class name: CamelCase, e.g. EvolvingBundle")
@@ -168,9 +186,10 @@ def problems(labels: TableLabels, settled: frozenset[int] = frozenset()) -> list
         found.append(f"{labels.area!r} is not a folder name under models/ and repos/")
     if not labels.about:
         found.append("Say what one row is, in one line")
-    seen: set[str] = set()
+    seen: set[str] = set(labels.shape.levels)
+    found.extend(shape_problems(labels))
     for one in labels.columns:
-        found.extend(_column_problems(one, seen, one.index in settled))
+        found.extend(_column_problems(one, seen))
     names = labels.field_names()
     if labels.key and labels.key not in names:
         found.append(f"The key {labels.key!r} is not an exported column")
@@ -188,7 +207,36 @@ def problems(labels: TableLabels, settled: frozenset[int] = frozenset()) -> list
     return found
 
 
-def _column_problems(one: ColumnLabel, seen: set[str], settled: bool = False) -> list[str]:
+def shape_problems(labels: TableLabels) -> list[str]:
+    """Why the shape cannot be written: its preset, parameters and level names."""
+    shape = labels.shape
+    if shape.preset not in PRESETS:
+        return [f"{shape.preset!r} is not a shape: {', '.join(PRESETS)}"]
+    found = []
+    wanted = {"nested": None, "dict": 1}.get(shape.preset, 0)
+    if wanted is None and len(shape.levels) < 2:
+        found.append("A nested shape names at least two levels")
+    elif wanted is not None and len(shape.levels) != wanted:
+        found.append(f"A {shape.preset} shape names {wanted} level(s), not {len(shape.levels)}")
+    for name in shape.levels:
+        if not FIELD_NAME.fullmatch(name) or keyword.iskeyword(name):
+            found.append(f"Level {name!r} is not a snake_case field name")
+        elif name in RESERVED or name in BUILD_NAMES or name.startswith("in_"):
+            found.append(f"Level {name!r} is a name the model or its build() already uses")
+    if len(set(shape.levels)) != len(shape.levels):
+        found.append("Two levels share a name")
+    if shape.separator and shape.separator not in SEPARATORS:
+        found.append(f"Split on one of {' '.join(repr(one) for one in SEPARATORS)}")
+    if shape.preset == "groups" and shape.group < 1:
+        found.append("Say how many values make one row")
+    if shape.preset == "parallel" and len(shape.columns) != len(labels.columns):
+        found.append("Name one element of the section for each column")
+    if shape.element is not None and shape.preset == "parallel":
+        found.append("Parallel lists name their elements; leave the element empty")
+    return found
+
+
+def _column_problems(one: ColumnLabel, seen: set[str]) -> list[str]:
     """Why one column's label cannot be saved."""
     where = f"Column {one.index}"
     if not one.exported:
@@ -205,8 +253,6 @@ def _column_problems(one: ColumnLabel, seen: set[str], settled: bool = False) ->
     seen.add(one.name)
     if one.type not in TYPES:
         found.append(f"{where}: pick a type ({', '.join(TYPES)})")
-    if not one.comment and not settled:
-        found.append(f"{where}: write the evidence: what the game does with the column")
     if one.refers and not CLASS_NAME.fullmatch(one.refers):
         found.append(f"{where}: {one.refers!r} is not a repository's class name")
     if one.bonus is not None:
@@ -230,4 +276,6 @@ __all__ = [
     "TableLabels",
     "from_json",
     "problems",
+    "shape_from_json",
+    "shape_problems",
 ]
