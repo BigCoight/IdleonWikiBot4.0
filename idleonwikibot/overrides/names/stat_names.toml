@@ -680,3 +680,53 @@ name = "Crafted Item Stats"
 [[stat]]
 rule = "Screen.WorshipStartPoints"
 name = "Worship Tower Defence Starting Points"
+
+# Stats the Skilling bonus lists draw where they held only hand rows.
+
+[[stat]]
+rule = "Summoning.WinBonus"
+name = "Winner Bonus Multi"
+
+[[stat]]
+rule = "CookingR.CookingMealBonusMultioo"
+name = "Meal Bonus Multi"
+
+[[stat]]
+rule = "Breeding.TotalEggCapacity"
+name = "Egg Capacity"
+
+[[stat]]
+rule = "Breeding.FenceYardSlots"
+name = "Fenceyard Slots"
+
+[[stat]]
+rule = "Labb.GeneSpiralQTY"
+name = "DNA Gain"
+
+[[stat]]
+rule = "ArbitraryCode.MiningProwess"
+name = "Mining Prowess"
+
+[[stat]]
+rule = "ArbitraryCode.ChopProwess"
+name = "Choppin Prowess"
+
+[[stat]]
+rule = "ArbitraryCode.FishProwess"
+name = "Fishing Prowess"
+
+[[stat]]
+rule = "ArbitraryCode.CatchProwess"
+name = "Catching Prowess"
+
+[[stat]]
+rule = "SkillStats.SmithingSpecCraftPCT"
+name = "Extra Crafted Stat Chance"
+
+[[stat]]
+rule = "WorkbenchStuff.ExtraPrinting"
+name = "Printer Output Multi"
+
+[[stat]]
+rule = "TrappingStuffs.CollectAllPCT"
+name = "Remote Trap Collection"

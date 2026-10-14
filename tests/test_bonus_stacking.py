@@ -129,3 +129,9 @@ def test_values_pushed_and_multiplied_back_are_numbered_by_push() -> None:
     found = _named(code)
     assert found["Bonus('A', 0, 0)"] == {"multiplier"}
     assert found["Bonus('B', 0, 0)"] == {"percent"}
+
+
+def test_a_term_that_picks_an_entry_is_a_gate() -> None:
+    # Egg Capacity reads Breeding[0][3 + capacity - 1]: the term picks a slot.
+    found = _named(f'return a.engine.getGameAttribute("Breeding")[0][3+{A}-1]')
+    assert found["Bonus('A', 0, 0)"] == {"gate"}

@@ -11,8 +11,9 @@ read from the arithmetic around the term, never from its text:
 - ``multiplier group``: summed with others, the sum then a factor.
 - ``cap`` / ``floor``: an argument of ``min`` / ``max``.
 - ``power``: the base or exponent of ``pow``.
-- ``gate``: read in a test (``1 == x ? …``, ``2 < x``): it switches the stat
-  rather than scaling it.
+- ``gate``: read in a test (``1 == x ? …``, ``2 < x``) or as the index that
+  picks an entry (``Breeding[0][3 + x - 1]``): it switches the stat rather
+  than scaling it.
 - ``stored``: copied into a local, field or entry nothing in the rule reads
   again (Talent Points writes each talent's max level, ``SkillLevelsMAX[n] =
   100 + …``, and never reads it): not part of the stat. Reported only where it
@@ -153,6 +154,18 @@ def _leaves(node: Node, source: bytes) -> list[Node]:
     return [node]
 
 
+def _adds_one(node: Node, source: bytes, negated: bool = False) -> bool:
+    """Whether the sum ``node`` adds a literal 1 (``1 + x``), not subtracts one
+    (``3 + x - 1`` is no factor)."""
+    while node.type == "parenthesized_expression" and node.named_children:
+        node = node.named_children[0]
+    if node.type == "binary_expression" and _op(node, source) in ("+", "-"):
+        left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
+        return (left is not None and _adds_one(left, source, negated)) or (
+            right is not None and _adds_one(right, source, negated != (_op(node, source) == "-")))
+    return not negated and _is_one(node, source)
+
+
 def _is_one(node: Node, source: bytes) -> bool:
     return _number(node) and text_of(node, source).strip("()") == "1"
 
@@ -212,7 +225,7 @@ def _kinds(node: Node, walk: _Walk) -> set[Stacking]:
                 top = _sum_top(child, source)
                 leaves = _leaves(top, source)
                 terms = [one for one in leaves if not _number(one)]
-                if any(_is_one(one, source) for one in leaves):
+                if _adds_one(top, source):
                     inverted = _divides(top, source)
                     kind = "percent" if hundredths else "multiplier"
                     joined = _joined(top, walk)
@@ -247,7 +260,8 @@ def _kinds(node: Node, walk: _Walk) -> set[Stacking]:
                 return {Stacking("floor")}
             if called == "pow":
                 return {Stacking("power")}
-        if parent.type == "ternary_expression":
+        if parent.type == "ternary_expression" or (
+                parent.type == "subscript_expression" and parent.child_by_field_name("index") == child):
             return {Stacking("gate")}
         return {Stacking("unclassified", code=text_of(parent, source)[:160])}
 
