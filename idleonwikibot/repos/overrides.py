@@ -119,6 +119,7 @@ FOLDER_OF: dict[str, str] = {
     "embargoes": "wiki",
     "event_editions": "wiki",
     "talent_pictures": "wiki",
+    "table_pictures": "wiki",
     "glyphs": "wiki",
     "number_templates": "wiki",
     "wiki_bonus_tabs": "wiki",
