@@ -17,7 +17,7 @@ the game spells it), and each column to show your own text in. See
 The tables and their columns:
 * <code>floors</code>: row = the floor's number (1 to 12); columns <code>floor</code>, <code>boss</code>, <code>loot</code>, <code>stealth</code>, <code>door</code>, <code>coins</code>, <code>exp</code>
 * <code>untie</code>: row = the character's number (2 to 12); columns <code>character</code>, <code>floor</code>
-* <code>upgrades</code>: row = the upgrade's name; columns <code>upgrade</code>, <code>bonus</code>, <code>cost</code>
+* <code>upgrades</code>: row = the upgrade's name; columns <code>upgrade</code>, <code>requires</code>, <code>bonus</code>, <code>cost</code>
 * <code>emporium</code>: row = the Jade Emporium upgrade's name; columns <code>bonus</code>, <code>description</code>, <code>price</code>, <code>note</code>
 * <code>scientist</code> (on [[Farming]]): row = the Science upgrade's name; columns <code>image</code>, <code>name</code>, <code>bonus</code>
 * <code>helmets</code>: row = the helmet's name; columns <code>name</code>, <code>drop</code>, <code>source</code>

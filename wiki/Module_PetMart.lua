@@ -6,7 +6,7 @@
 -- to change a table, with worked examples; Module:GameTable/doc lists every
 -- option.
 --
--- An article draws a table with {{#invoke:PetMart|<table>}}. The tables: offer, pool, stats, discounts.
+-- An article draws a table with {{#invoke:PetMart|<table>}}. The tables: offer, pool, stats, discounts, bundles.
 
 local T = require('Module:GameTable')
 
@@ -91,6 +91,25 @@ layout.discounts = {
         { kind = 'amount', head = 'Discount', id = 'discount', field = 'discount', after = '% off' },
         { kind = 'amount', head = 'Times', id = 'times', field = 'times' },
         { kind = 'chance', head = 'Share of Offers', id = 'share', field = 'share' },
+    },
+}
+
+layout.bundles = {
+    caption = 'Pet Mart Bundles',
+    sortable = true,
+    columns = {
+        { kind = 'plain', head = 'Bundle', id = 'bundle', field = 'bundle' },
+        { kind = 'picture', head = 'Pet', id = 'picture', field = 'picture_file', size = 60, name = 'pet' },
+        { kind = 'amount', head = 'Offer Order', id = 'offered', field = 'offered', empty = '&mdash;' },
+        { kind = 'amount', head = 'Gems', id = 'gems', field = 'gems', after = 'x {{ItemDisplay|Gem}}' },
+        {
+            kind = 'amount',
+            head = 'Pet Crystals',
+            id = 'crystals',
+            field = 'crystals',
+            after = 'x {{ItemDisplay|Pet Crystal}}',
+        },
+        { kind = 'number', head = 'Price', id = 'price', field = 'price', before = '$', format = '%.2f' },
     },
 }
 

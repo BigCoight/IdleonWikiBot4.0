@@ -10,7 +10,9 @@
 -- p.floors     every floor: boss, loot (with what a Sneak Mastery rank adds),
 --              stealth for 0% detection, door HP, coin and EXP gain
 -- p.untie      the floor each character's Ninja Twin starts on
--- p.upgrades   the Ninja Knowledge upgrades: picture and name, bonus, cost
+-- p.upgrades   the Ninja Knowledge upgrades under a heading for each way they open
+--              (from the start, a Sneak Mastery rank, a Pillar Coral level): picture and
+--              name, what each needs, bonus, cost
 -- p.emporium   the Jade Emporium, in the Emporium's order: name, text, the price of
 --              its place, notes
 -- p.scientist  the Emporium's Science upgrades, for Farming's Scientist Blobulyte
@@ -154,11 +156,72 @@ function p.untie(frame)
         columns = { { id = 'character', head = 'Character ' }, { id = 'floor', head = 'Floor' } }, rows = rows })
 end
 
+-- Where the game's upgrades stand in the order a player can buy them: the ones
+-- open from the start first (an upgrade after the one it needs), then those a
+-- Sneak Mastery rank opens, then those a Pillar Coral level opens.
+local function opening(one)
+    if one.coralLevel then return 3, 0 end
+    if one.masteryRank then return 2, one.masteryRank end
+    return 1, 0
+end
+
+-- How far down its chain of prerequisites an upgrade stands.
+local function depths(list)
+    local byName, out = {}, {}
+    for _, one in ipairs(list) do byName[one.name] = one end
+    local function depth(one)
+        if out[one.name] == nil then
+            local before = one.needs and byName[one.needs]
+            out[one.name] = before and (depth(before) + 1) or 0
+        end
+        return out[one.name]
+    end
+    for _, one in ipairs(list) do depth(one) end
+    return out
+end
+
+local function requirement(one)
+    if one.coralLevel then
+        return '[[Coral Reef|Pillar Coral]] Level ' .. whole(one.coralLevel)
+    end
+    return one.needs and ('Needs ' .. one.needs) or 'Open from the start'
+end
+
+local function heading(group, step)
+    if group == 3 then return 'Pillar Coral Levels' end
+    if group == 2 then return 'Sneak Mastery Rank ' .. whole(step) end
+    return 'Open from the Start'
+end
+
 function p.upgrades(frame)
-    local rows = {}
-    for _, one in ipairs(T.rows('Sneaking', 'upgrades')) do
+    local list = {}
+    for _, one in ipairs(T.rows('Sneaking', 'upgrades')) do list[#list + 1] = one end
+    local deep = depths(list)
+    table.sort(list, function(a, b)
+        local groupA, stepA = opening(a)
+        local groupB, stepB = opening(b)
+        if groupA ~= groupB then return groupA < groupB end
+        if stepA ~= stepB then return stepA < stepB end
+        if deep[a.name] ~= deep[b.name] then return deep[a.name] < deep[b.name] end
+        return a.position < b.position
+    end)
+    local out, rows, at = {}, {}, nil
+    local function flush()
+        if #rows == 0 then return end
+        out[#out + 1] = '===' .. heading(at.group, at.step) .. '===\n' ..
+            T.draw(frame, { name = 'upgrades', notes = reader(), form = 'upgrade', title = false, caption = '&#32;',
+                columns = { { id = 'upgrade', head = 'Upgrade' }, { id = 'requires', head = 'Requires' },
+                    { id = 'bonus', head = 'Bonus' }, { id = 'cost', head = '{{Icons|Jade Coin|24px}} Cost' } },
+                rows = rows })
+        rows = {}
+    end
+    for _, one in ipairs(list) do
+        local group, step = opening(one)
+        if at and (at.group ~= group or at.step ~= step) then flush() end
+        at = { group = group, step = step }
         rows[#rows + 1] = { key = one.name, cells = {
             upgrade = '[[File:' .. one.name .. '.png|link=]]<br>' .. one.name,
+            requires = requirement(one),
             -- { is the bonus, } the bonus as a multiplier.
             bonus = T.text(one.text, { ['{'] = T.perLevel(one.perLevel),
                 ['}'] = '(1 + ' .. T.perLevel(one.perLevel / 100) .. ')' }),
@@ -171,9 +234,8 @@ function p.upgrades(frame)
                 string.format('%.10g', one.costExponent) .. 'x'),
         } }
     end
-    return T.draw(frame, { name = 'upgrades', notes = reader(), class = 'wikitable mw-collapsible',
-        columns = { { id = 'upgrade', head = 'Upgrade' }, { id = 'bonus', head = 'Bonus' },
-            { id = 'cost', head = '{{Icons|Jade Coin|24px}} Cost' } }, rows = rows })
+    flush()
+    return table.concat(out, '\n')
 end
 
 -- What an upgrade unlocks elsewhere, one line each: a lab bonus, an island's

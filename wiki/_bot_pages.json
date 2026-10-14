@@ -492,6 +492,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:PetMart/sandbox",
+  "revid": 104429,
+  "summary": "Draft: Pet Mart bundles table",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Poppy/doc",
   "revid": 103434,
   "summary": "What this module is, and where its help is",
@@ -603,6 +609,12 @@
   "title": "Module:Sneaking/doc",
   "revid": 103669,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Sneaking/sandbox",
+  "revid": 104428,
+  "summary": "Draft: upgrades under headings by when they open",
   "how": "created by the bot"
  },
  {
@@ -1278,9 +1290,21 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Pack Mule Crafter Guide",
+  "revid": 104432,
+  "summary": "Review draft",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Pet Mart",
   "revid": 104388,
   "summary": "Sandbox draft: Pet Mart",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pet Mart Bundles",
+  "revid": 104431,
+  "summary": "Review draft",
   "how": "created by the bot"
  },
  {
@@ -1371,6 +1395,12 @@
   "title": "User:BigCoight/sandbox/Sections",
   "revid": 103919,
   "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Sneaking Upgrades",
+  "revid": 104430,
+  "summary": "Review draft",
   "how": "created by the bot"
  },
  {
