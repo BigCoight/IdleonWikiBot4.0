@@ -50,7 +50,8 @@ and seasons are part of this task (decision 774).
    missing page, `wiki-pages` refuses `User:`), so the route is the one every
    earlier task used: a script of its own, modelled on main's
    `.claude/scratch/W54/sandbox.py`, written to
-   `.claude/scratch/W58/sandbox.py` in the worktree. A script that logs in is
+   `.claude/scratch/W58/sandbox.py` in the worktree (scratch is not committed;
+   if `wiki-sandbox --write` exists on `main` when you start, use it instead). A script that logs in is
    allowed; it is how sandbox pages are made.
    - Without `--go` it only prints each of the four titles
      (`User:BigCoight/sandbox/Pet Mart`, `.../Pet Mart/History`,
