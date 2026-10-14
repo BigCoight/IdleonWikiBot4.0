@@ -81,6 +81,42 @@ def stat_views() -> list[StatView]:
 
 
 @dataclass(frozen=True, slots=True)
+class StatStore:
+    """A list of what a rule stores rather than returns: Talent Points also writes
+    each talent's max level, and the terms that raise it are a stat of their own."""
+
+    rule: str
+    #: The game attribute the rule writes (``SkillLevelsMAX``).
+    into: str
+    name: str
+    #: The repository whose keys the written entries are indexed by (a talent's
+    #: id), so a row can say what it raises; "" for none.
+    labels: str
+
+    @property
+    def id(self) -> str:
+        return f"{self.rule}#{self.into}"
+
+
+def stat_stores() -> list[StatStore]:
+    """The ``[[store]]`` entries of ``overrides/names/stat_names.toml``.
+
+    Raises:
+        ValueError: If an entry has no evidence or its name is a stat's.
+    """
+    names = set(stat_names().values())
+    stores: list[StatStore] = []
+    for entry in load("stat_names").get("store", []):
+        if not entry.get("evidence"):
+            raise ValueError(f"stat_names store {entry}: needs evidence")
+        if entry["name"] in names:
+            raise ValueError(f"stat_names store {entry['name']!r} is also a stat's name")
+        stores.append(StatStore(str(entry["rule"]), str(entry["into"]), str(entry["name"]),
+                                str(entry.get("labels", ""))))
+    return stores
+
+
+@dataclass(frozen=True, slots=True)
 class _Direct:
     """What one rule's own formula reads, before other rules are followed."""
 
@@ -91,6 +127,8 @@ class _Direct:
     includes: list[tuple[str, bool, str, str]]
     unresolved: list[StatBonusTerm]
     places: RulePlaces
+    #: The grants whose value the rule only stores, each with where.
+    stored: list[StatBonusGrant]
 
 
 class StatBonusRepo(Repository[StatBonus]):
@@ -153,12 +191,42 @@ class StatBonusRepo(Repository[StatBonus]):
                                      places=self._places(mine.places, grants, held, place_names),
                                      targets=[StatBonusTarget(id=one, includes=aimed.get(one, []))
                                               for one in targets]))
+        for store in stat_stores():
+            if store.rule not in formulas.rules:
+                self.version.problem(f"stat_names.toml: store rule {store.rule} is not read")
+                continue
+            self._add_store(store, own(store.rule).stored, self._store_labels(store))
         unnamed = sorted(set(names) - set(self.by_key))
         if unnamed:
             self.version.problem(
                 f"stat_names.toml names {len(unnamed)} rule(s) that are not stats: "
                 + ", ".join(unnamed)
             )
+
+    def _store_labels(self, store: StatStore) -> dict[str, str]:
+        """The game's name for each entry the store writes, by the entry's index."""
+        if not store.labels:
+            return {}
+        by_name = {cls.__name__: cls for cls in all_repositories()}
+        repo_cls = by_name.get(store.labels)
+        if repo_cls is None or not repo_cls(self.version).sections_present():
+            self.version.problem(f"stat_names.toml: store labels {store.labels} cannot be built")
+            return {}
+        loaded = Loader.for_version(self.version).get(repo_cls)
+        return {key: str(row.model_dump(by_alias=True).get("name", key)) for key, row in loaded.items()}
+
+    def _add_store(self, store: StatStore, stored: list[StatBonusGrant], labels: Mapping[str, str]) -> None:
+        """The stat that lists what ``store.rule`` writes into ``store.into``."""
+        prefix = f"{store.into}["
+        grants: list[StatBonusGrant] = []
+        for one in stored:
+            if not one.into.startswith(prefix):
+                continue
+            index = one.into[len(prefix):].rstrip("]")
+            grants.append(one.model_copy(update={"into_name": labels.get(index, "")}))
+        if grants:
+            self.add(store.id, StatBonus(id=store.id, name=store.name, grants=grants, includes=[],
+                                         unresolved=[], places=[], targets=[]))
 
     @staticmethod
     def _expanded(
@@ -252,9 +320,13 @@ class StatBonusRepo(Repository[StatBonus]):
         grants: list[StatBonusGrant] = []
         includes: list[tuple[str, bool, str, str]] = []
         unresolved: list[StatBonusTerm] = []
+        stored: list[StatBonusGrant] = []
         percent = formulas.percent(rule)
         found = rule_places(rule_code(formulas.rules[rule]))
         stacking = {str(term): ways for term, ways in term_stacking(rule_code(formulas.rules[rule])).items()}
+
+        def stacking_of(term: str) -> set[Stacking]:
+            return stacking.get(term, set())
 
         def wheres(term: Term) -> list[str]:
             return [str(one) if one is not None else "" for one in found.terms.get(term) or [None]]
@@ -273,6 +345,10 @@ class StatBonusRepo(Repository[StatBonus]):
             if (term.kind == "save" and resolver.source_of(term) is None)                     or term.name in GUARD_CALLS or resolver.is_working(term):
                 continue
             if _stacks(stacking.get(str(term), set()), rule)["stacks"] == ["stored"]:
+                for into in sorted({one.into for one in stacking_of(str(term)) if one.kind == "stored"}):
+                    stored.extend(self._grant(term, row, resolver, False)
+                                  .model_copy(update={"into": into, "stacks": ["stored"]})
+                                  for row in resolver.rows(term)[1])
                 continue
             found_source, rows = resolver.rows(term)
             ways = _stacks(stacking.get(str(term), set()), rule)["stacks"]
@@ -288,7 +364,7 @@ class StatBonusRepo(Repository[StatBonus]):
                     grants.extend(self._grant(term, row, resolver, term in percent)
                                   .model_copy(update={"where": where, "target": aimed, **stacks})
                                   for row in rows)
-        return _Direct(grants, includes, unresolved, found)
+        return _Direct(grants, includes, unresolved, found, stored)
 
     @staticmethod
     def _grant(term: Term, row: Row, resolver: Resolver, percent: bool) -> StatBonusGrant:

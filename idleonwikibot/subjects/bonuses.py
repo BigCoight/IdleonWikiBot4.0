@@ -443,7 +443,8 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
         if vial:
             entry["vial"] = vial
         drawn[bonus] = entry
-    names = _distinct(drawn, feeds)
+    read = {_identity(grant) for stat in stats for grant in stat.grants if not grant.into}
+    names = _distinct(drawn, feeds, {one for one in feeds if one not in read})
     out = {}
     for bonus, entry in sorted(drawn.items(), key=lambda pair: names[pair[0]].lower()):
         base = entry.pop("base")
@@ -453,8 +454,14 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
     return out, names
 
 
-def _distinct(drawn: dict[_Bonus, dict[str, Any]], feeds: dict[_Bonus, list[str]]) -> dict[_Bonus, str]:
-    """Each bonus's name, told apart where a base name is shared."""
+def _distinct(drawn: dict[_Bonus, dict[str, Any]], feeds: dict[_Bonus, list[str]],
+              stored: set[_Bonus]) -> dict[_Bonus, str]:
+    """Each bonus's name, told apart where a base name is shared.
+
+    A bonus the formula reads keeps the base name when the others sharing it
+    are only stored (a talent's second effect that raises another talent's max
+    level): the name an article already uses stays, and the stored one takes
+    the stat it feeds as its qualifier."""
     by_base: dict[str, list[_Bonus]] = defaultdict(list)
     for bonus, entry in drawn.items():
         by_base[entry["base"]].append(bonus)
@@ -462,6 +469,13 @@ def _distinct(drawn: dict[_Bonus, dict[str, Any]], feeds: dict[_Bonus, list[str]
     for base, group in by_base.items():
         if len(group) == 1:
             names[group[0]] = base
+            continue
+        plain = [one for one in group if one not in stored]
+        if len(plain) == 1:
+            names[plain[0]] = base
+            for bonus in group:
+                if bonus in stored:
+                    names[bonus] = f"{base} ({feeds[bonus][0] if feeds[bonus] else bonus.key})"
             continue
         chosen: dict[_Bonus, str] = {}
         for bonus in group:
@@ -671,7 +685,11 @@ def _stat_list(
         "bonuses": list(dict.fromkeys(names[_identity(one)] for one in kept)),
         "includes": [by_rule.get(one) or one for one in includes],
     }
-    out["stacks"] = _stacks(kept, out["bonuses"], names)
+    # What a rule only stores has no place in a formula: its rows say what they
+    # raise, and the list draws no Stacks column.
+    stores = [one for one in grants if one.into]
+    if not stores:
+        out["stacks"] = _stacks(kept, out["bonuses"], names)
     percent = list(dict.fromkeys(names[_identity(one)] for one in kept if one.percent))
     if percent:
         out["percent"] = percent
@@ -682,6 +700,13 @@ def _stat_list(
     if places:
         out["places"] = places
     aimed = {names[_identity(one)]: TARGET_WORDS.get(one.target, one.target) for one in grants if one.target}
+    if stores:
+        raised: dict[str, list[str]] = defaultdict(list)
+        for one in stores:
+            if one.into_name and one.into_name not in raised[names[_identity(one)]]:
+                raised[names[_identity(one)]].append(one.into_name)
+        aimed.update({name: ", ".join(raises) for name, raises in raised.items()})
+        out["aim"] = "raises the max level of"
     if aimed:
         out["targets"] = aimed
     return out

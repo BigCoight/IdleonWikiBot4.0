@@ -54,6 +54,12 @@ class StatBonusGrant(Model):
     group: str = ""
     #: Its factor divides the stat rather than multiplying it.
     divides: bool = False
+    #: Where the term's value goes, on a stat built from what a rule stores
+    #: instead of what it returns (``SkillLevelsMAX[10]``); "" otherwise.
+    into: str = ""
+    #: The game's name for what ``into`` names (the talent whose max level it
+    #: raises); "" where the game has none.
+    into_name: str = ""
 
     class Meta:
         match_on = "term"

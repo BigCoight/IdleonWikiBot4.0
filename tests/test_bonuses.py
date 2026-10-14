@@ -498,3 +498,25 @@ def test_the_repositories_hold_the_bonus_curves(extracted: Callable[..., Version
     gem = loader.get(SneakingItemRepo).by_key["NjGem0"]
     assert gem.bonus_curve is not None and gem.bonus_curve.kind == "decay"
     assert all(one.bonus_curve is not None for one in loader.get(CompassUpgradeRepo).as_list)
+
+
+# ----------------------------------------------------------------------
+# What a rule stores instead of returns
+# ----------------------------------------------------------------------
+
+
+def test_the_talents_that_raise_a_max_level_are_a_stat_of_their_own(extracted: Callable[..., Version]) -> None:
+    from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+
+    repo = StatBonusRepo.load(extracted("1.22"))
+    raised = repo.require("TotalTalentPoints.TotalTalentPoints#SkillLevelsMAX")
+    points = repo.require("TotalTalentPoints.TotalTalentPoints")
+    assert raised.name == "Talent Max Level"
+    by_name = {(one.name, one.into_name) for one in raised.grants}
+    assert {("STR Summore", "Fist of Rage"), ("Beefy Bottles", "Critikill"),
+            ("Buncha Banana", "Toilet Paper Postage"), ("Quest KAPOW!", "Quest KAPOW!")} <= by_name
+    assert len(raised.grants) == 21
+    # None of them adds a point, and the bubbles that give the tabs points stay.
+    left = {one.name for one in points.grants}
+    assert not left & {one.name for one in raised.grants}
+    assert {"FAST BOI TALENT", "BUFF BOI TALENT", "SMART BOI TALENT"} <= left
