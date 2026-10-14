@@ -1,6 +1,6 @@
 # Task W60 — Sneaking upgrades by mastery, raid win chance, Pet Mart bundles, and a Pack Mule Crafter guide
 
-**Model:** Opus · **Size:** L · **Touches:** `Module:Sneaking` and its subject, `Module:Tournament` (Raids), a Pet Mart bundles table on `Gem Shop`, `Tasks/Blunder Hills`, repositories and code facts where none hold the data
+**Model:** Sonnet 5.5 · **Size:** M · **Touches:** `Module:Sneaking` and its subject, `Module:Tournament` (Raids), a Pet Mart bundles table on `Gem Shop`, `Tasks/Blunder Hills`, repositories and code facts where none hold the data
 
 **Read [`standards/wiki_editing.md`](../standards/wiki_editing.md) first.** **This task builds its own repositories and code facts**; a new fact is a shape (the guide). **Lean**: fewest calls, batched scripts, short reports.
 

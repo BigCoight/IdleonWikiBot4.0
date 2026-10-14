@@ -4,14 +4,14 @@
 | --- | --- |
 | **Task** | W60 — Sneaking upgrades by mastery, raid win chance, Pet Mart bundles, and a Pack Mule Crafter guide |
 | **Brief** | [`.claude/tasks/W60-sneaking-upgrades-by-mastery-raid-win-chance-pet-mart-bundles-and-pack-mule-crafter.md`](../tasks/W60-sneaking-upgrades-by-mastery-raid-win-chance-pet-mart-bundles-and-pack-mule-crafter.md) |
-| **Model** | **Opus** |
+| **Model** | **Sonnet 5.5** |
 | **Effort** | **`high`** — `/effort high` |
-| **Size** | **L** |
+| **Size** | **M** |
 | **Status** | **Ready.** The code lines and page plans are the first stop. Start it in a fresh session. |
 
-**Why this model.** Opus: mastery gates, the raid combat formula and an optimal crafting order traced in the game's code.
+**Why this model.** Sonnet 5.5: four stated items, each a lookup in the game's code (mastery gates, bundles, recipes, the raid fight) and a table or calculator in an existing subject; no open design.
 
-**Why this effort.** `high`: four items, one a search over recipes, one a probability estimate.
+**Why this effort.** `high`: the crafting order is a small search and the raid chance an estimate; the rest is routine.
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim.
