@@ -22,13 +22,26 @@ facts.
 **The sandbox page holds the calls, never their output**: what is reviewed is
 what an article would hold. ``--module GameTable/sandbox`` draws through a
 draft of the generic module instead.
+
+**``--draft <file> --render <dir>`` writes nothing to the wiki and needs no
+login.** It builds the draft's subject (``core/wiki/subject_draft.py``) and
+renders the sandbox page's text with ``action=parse``, the draft's data page
+swapped in by TemplateSandbox, through the live ``Module:GameTable`` and its
+styles. It saves the render, the site's stylesheets read through ``api.php``
+(``MediaWiki:Timeless.css`` holds the theme's colours) and a report of the
+problems the render shows and the pictures the wiki lacks, as
+``<dir>/<Subject>.html``, ``.css`` and ``.json``; the app's subject builder
+draws those at phone and desktop width. Any problem exits 1, after saving.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
+import re
 from pathlib import Path
 
+from idleonwikibot.core.cli import progress
 from idleonwikibot.core.cli.common import (
     add_api,
     add_archive_root,
@@ -39,15 +52,21 @@ from idleonwikibot.core.cli.common import (
 from idleonwikibot.core.cli.resolve import NotExtracted, sections_for
 from idleonwikibot.core.cli.wiki_update import log_in, send_pages
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
-from idleonwikibot.core.wiki import data_pages, update_plan
+from idleonwikibot.core.wiki import data_pages, update_checks, update_plan
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.subject_draft import SubjectDraft, subject_class
 from idleonwikibot.core.wiki.update_plan import SENDS, State
 from idleonwikibot.repos.version import Version
 
 #: Where a page title is read on the wiki.
 ARTICLE = "https://idleon.wiki/wiki/"
+#: The site's own stylesheets, read through api.php: the theme's colours are in
+#: the first. The skin's core stylesheet is served only by load.php and is not read.
+STYLES = ("MediaWiki:Timeless.css", "MediaWiki:Mobile.css")
+#: The title a draft is rendered as: outside the main namespace, so it gets no categories.
+PREVIEW_TITLE = "Help:Bot Data/Preview/{name}"
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -67,6 +86,11 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     preview.add_argument("--username", help="The wiki account.")
     preview.add_argument("--credentials", type=Path, help="A credentials file other than the default.")
     preview.add_argument("--upload", action="store_true", help="Actually send. Without this nothing is sent.")
+    preview.add_argument(
+        "--draft", type=Path,
+        help="Render a saved draft instead, writing nothing to the wiki; needs --render.",
+    )
+    preview.add_argument("--render", type=Path, help="With --draft: the folder the render and its report go to.")
     add_common(preview)
     add_archive_root(preview)
     preview.set_defaults(handler=run_wiki_preview)
@@ -101,7 +125,65 @@ def sandbox_text(subject: type[Subject], module: str) -> str:
     return "\n".join(lines)
 
 
+def render_problems(html: str) -> list[str]:
+    """What a render shows that it must not: errors, bad numbers, leaked braces, preformatted text."""
+    found = update_checks.problems(html)
+    # GameTable's TemplateStyles print their own closing braces inside <style>.
+    text = re.sub(r"<style[^>]*>.*?</style>", "", html, flags=re.S)
+    found += [name for sign, name in (("{{", "leaked {{"), ("}}", "leaked }}"), ("<pre", "<pre>")) if sign in text]
+    return found
+
+
+def run_draft_render(args: argparse.Namespace) -> int:
+    """Render a saved draft as the wiki would draw it, saving the render and its report."""
+    if args.render is None:
+        return fail("--draft needs --render, the folder the render goes to")
+    progress.stages("building the data page", "checking pictures", "rendering", "reading styles")
+    try:
+        draft = SubjectDraft.read(args.draft)
+        if draft.name.lower() != args.subject.lower():
+            raise ValueError(f"the draft is for {draft.name}, not {args.subject}")
+        made = subject_class(draft)
+        _directory, resolved = sections_for(Archive(args.archive_root), args.version or draft.build or None,
+                                            args.sections_root)
+        progress.stage("building the data page")
+        built = made(Source.for_version(Version(resolved.label, args.sections_root)), resolved.label)
+        page = built.page()
+        wiki = Wiki(api_for(args.api))
+        progress.stage("checking pictures")
+        missing = wiki.missing_files(built.pictures())
+        optional = wiki.missing_files(built.pictures(optional=True))
+        progress.stage("rendering")
+        html = wiki.rendered_with(PREVIEW_TITLE.format(name=draft.name), sandbox_text(made, "GameTable"),
+                                  page.title, page.text, "json")
+        progress.stage("reading styles")
+        css = "\n".join(f"/* {title} */\n{wiki.read(title) or ''}" for title in STYLES)
+    except (ValueError, KeyError, LookupError, MissingArtefact, NotExtracted, FileNotFoundError,
+            WikiError) as error:
+        return fail(error)
+    problems = render_problems(html)
+    report = {"subject": draft.name, "build": resolved.label, "bytes": len(page.text.encode("utf-8")),
+              "rows": {name: len(table.get("rows", []))
+                       for name, table in json.loads(page.text)["_tables"].items()},
+              "problems": problems, "missing": missing, "optional_missing": optional}
+    args.render.mkdir(parents=True, exist_ok=True)
+    (args.render / f"{draft.name}.html").write_text(html, encoding="utf-8")
+    (args.render / f"{draft.name}.css").write_text(css, encoding="utf-8")
+    (args.render / f"{draft.name}.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+    print(f"build {resolved.label}; {draft.name}: {page.title}, {report['bytes']:,} bytes, rows {report['rows']}")
+    for name in missing:
+        print(f"  not on the wiki: File:{name}")
+    for name in optional:
+        print(f"  not on the wiki, drawn only once uploaded: File:{name}")
+    for name in problems:
+        print(f"  the render shows: {name}")
+    print(f"rendered to {args.render / (draft.name + '.html')}; nothing was written to the wiki.")
+    return 1 if problems or missing else 0
+
+
 def run_wiki_preview(args: argparse.Namespace) -> int:
+    if args.draft is not None:
+        return run_draft_render(args)
     try:
         subject = find_subject(args.subject)
         _directory, resolved = sections_for(Archive(args.archive_root), args.version, args.sections_root)
@@ -166,4 +248,5 @@ def run_wiki_preview(args: argparse.Namespace) -> int:
     return 0
 
 
-__all__ = ["add_parser", "find_subject", "run_wiki_preview", "sandbox_text"]
+__all__ = ["add_parser", "find_subject", "render_problems", "run_draft_render", "run_wiki_preview",
+           "sandbox_text"]

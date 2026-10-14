@@ -7,6 +7,7 @@ writes pass ruff, mypy and pytest as written is checked by running the command
 
 from __future__ import annotations
 
+import argparse
 from collections.abc import Callable
 from pathlib import Path
 
@@ -69,3 +70,18 @@ def test_a_subject_is_found_by_its_name_in_either_case() -> None:
     assert wiki_preview.find_subject("divinity") is Divinity
     with pytest.raises(LookupError, match="Divinity"):
         wiki_preview.find_subject("Nowhere")
+
+
+def test_a_render_is_scanned_for_what_the_guide_forbids() -> None:
+    # GameTable's own TemplateStyles close their rules with braces inside
+    # <style>; reporting those would make every render read as broken.
+    clean = '<style>.gt-card{color:red}}</style><div class="gt-card">1.14 B</div>'
+    assert wiki_preview.render_problems(clean) == []
+    broken = '<span class="error">x</span>&lt;BAD NUMBER&gt; {{Tooltip|a}} <pre>x</pre>'
+    assert wiki_preview.render_problems(broken) == ["error", "<BAD NUMBER>", "leaked {{", "leaked }}", "<pre>"]
+
+
+def test_a_draft_render_needs_a_folder(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    args = argparse.Namespace(draft=tmp_path / "Divinity.json", render=None, subject="Divinity")
+    assert wiki_preview.run_wiki_preview(args) == 2
+    assert "--draft needs --render" in capsys.readouterr().err

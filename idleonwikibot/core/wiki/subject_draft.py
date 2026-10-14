@@ -267,6 +267,8 @@ def subject_class(draft: SubjectDraft) -> type[Subject]:
         where = f"{draft.name}.{table.name}"
         known = table_options(table, where)
         options = {name: decode(where, name, known[name], value) for name, value in table.options.items()}
+        if not table.columns:
+            raise ValueError(f"{where}: a drafted table needs a column")
         columns = [build_part(one, f"{where}[{at}]") for at, one in enumerate(table.columns)]
         try:
             body[table.name] = Table(repo, key=table.key, columns=columns, **options)
