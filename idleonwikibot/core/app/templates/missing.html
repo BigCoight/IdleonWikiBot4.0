@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ "Not made yet" if found else "Not found" }}{% endblock %}
+{% block content %}
+{% if found %}
+<h1>Not made yet</h1>
+<div class="note">
+  <p><code>{{ path }}</code> reads something that has not been written:</p>
+  <p><strong>{{ reason }}</strong></p>
+</div>
+<p>{{ why }}</p>
+<p class="actions">
+  <a class="button" href="/commands/{{ command|replace(' ', '/') }}">Run <code>{{ command }}</code></a>
+  <a class="button secondary" href="/commands">Every command</a>
+</p>
+{% else %}
+<h1>Nothing here</h1>
+<div class="note">
+  <p>Nothing answers at <code>{{ path }}</code>:</p>
+  <p><strong>{{ reason }}</strong></p>
+</div>
+<p class="actions">
+  <a class="button" href="/">Start page</a>
+  <a class="button secondary" href="/commands/{{ command|replace(' ', '/') }}">Run <code>{{ command }}</code></a>
+</p>
+{% endif %}
+{% endblock %}

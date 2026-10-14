@@ -54,6 +54,7 @@ import argparse
 import json
 from pathlib import Path
 
+from idleonwikibot.core.cli import progress
 from idleonwikibot.core.cli.common import add_archive_root, add_exported_root, fail
 from idleonwikibot.core.cli.resolve import add_version, bundle_for
 from idleonwikibot.core.extract.source import GameNotFound
@@ -64,6 +65,10 @@ from idleonwikibot.core.logic.residue import RESIDUE_FILE, counts
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos.overrides import save_indexes
+
+#: What ``--markdown`` reports as it goes. Without it, nothing is staged: the
+#: command prints one function, or the list of them, in seconds.
+MARKDOWN_STAGES = ("deciphering", "writing the rule pages", "writing the handler pages")
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -132,12 +137,16 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
 
 def run(args: argparse.Namespace) -> int:
     archive = Archive(args.archive_root)
+    if hasattr(args, "markdown"):
+        progress.stages(*MARKDOWN_STAGES)
     try:
         resolved = bundle_for(archive, args.version, args.bundle)
         resolved.report()
         source = resolved.source
         assert source is not None
         args.version = resolved.label or source.short_hash
+        if hasattr(args, "markdown"):
+            progress.stage(MARKDOWN_STAGES[0])
         decipherer = Decipherer(
             args.version, source.data, with_proposals=args.with_proposals
         )
@@ -237,6 +246,7 @@ def _report_atlas() -> None:
 
 def _write_markdown(args: argparse.Namespace, decipherer: Decipherer) -> int:
     destination = args.markdown or (EXPORTED_ROOT / args.version / "logic")
+    progress.stage(MARKDOWN_STAGES[1])
     written = write_all(args.version, destination, decipherer, args.colour)
     if decipherer.annotator.with_proposals:
         # `_rules.json` is what `archive capture` reads verbatim, and a capture
@@ -259,6 +269,7 @@ def _write_markdown(args: argparse.Namespace, decipherer: Decipherer) -> int:
     for name, count in sorted(counts(flagged).items()):
         print(f"    {name:20} {count:5}")
     _report_spans(decipherer)
+    progress.stage(MARKDOWN_STAGES[2])
     handlers = write_handler_export(args.version, destination, decipherer)
     # Two of the paths are the index and the records; the rest are pages.
     print(f"wrote {len(handlers) - 2} handler pages to {destination / PAGES}")

@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import argparse
 
-from idleonwikibot.core.app.server import serve
 from idleonwikibot.core.cli.common import add_archive_root
 
 
@@ -28,6 +27,11 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
 
 
 def run(args: argparse.Namespace) -> int:
+    # Imported here, not at the top: the app's job runner imports
+    # `core.cli.progress`, which loads this package, which would load the
+    # server it is still in the middle of loading.
+    from idleonwikibot.core.app.server import serve
+
     serve(
         port=args.port,
         archive_root=args.archive_root,

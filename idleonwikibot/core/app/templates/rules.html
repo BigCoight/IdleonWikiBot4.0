@@ -145,7 +145,7 @@ function fillFunctions() {
 const ASKED = new URLSearchParams(window.location.search).get("q");
 if (ASKED) document.getElementById("q").value = ASKED;
 
-fetch(`/api/${KIND}/${encodeURIComponent(LABEL)}`)
+fetchReady(`/api/${KIND}/${encodeURIComponent(LABEL)}`)
   .then(r => r.json())
   .then(payload => {
     ALL = payload.rules;

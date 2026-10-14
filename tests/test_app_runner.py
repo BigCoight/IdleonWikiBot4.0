@@ -1,17 +1,13 @@
-"""Building an argv from a form, guarding the run, and streaming the output.
+"""Building an argv from a form, and refusing what may not run.
 
-Two things here are load-bearing beyond the usual. The command line the page
-shows must be the command line that ran, or the app is a second implementation
-nobody is testing; and the output must arrive while the command is still going,
-or a ten-minute `update` cannot be told from a hang.
+The command line the page shows must be the command line that runs, or the app
+is a second implementation nobody is testing. Running it is the job runner's,
+and is tested in `test_app_jobs.py`.
 """
 
 from __future__ import annotations
 
-import json
 import sys
-import time
-from pathlib import Path
 
 import pytest
 
@@ -147,86 +143,3 @@ def test_force_pulls_a_run_up_to_typed_confirmation() -> None:
     runner.check_confirmation(spec, unforced)
     with pytest.raises(runner.ConfirmationError):
         runner.check_confirmation(_spec("update"), {"version": "1.21", "force": "on"})
-
-
-def test_a_second_run_is_refused_while_one_is_in_flight() -> None:
-    # Two concurrent runs would interleave writes into the archive. The refusal
-    # names what is already going, because "busy" is not something an operator
-    # can act on.
-    with (
-        runner.claim("python -m idleonwikibot update --version 1.21"),
-        pytest.raises(runner.BusyError) as caught,
-        runner.claim("python -m idleonwikibot export --version 1.20"),
-    ):
-        pass
-    assert "update --version 1.21" in str(caught.value)
-    assert runner.current() is None  # the slot is free again
-
-
-def test_the_slot_is_released_even_when_the_run_raises() -> None:
-    with pytest.raises(ZeroDivisionError), runner.claim(
-        "python -m idleonwikibot game"
-    ):
-        raise ZeroDivisionError
-    assert runner.current() is None
-
-
-def test_output_arrives_while_the_command_is_still_running(tmp_path: Path) -> None:
-    # The reason chunked encoding is here at all. `update` takes minutes, and a
-    # page that shows nothing until the process exits cannot be told from one
-    # that has hung -- so this asserts on *when* each line arrives, not just that
-    # both did.
-    script = "import time\nprint('first')\ntime.sleep(1.5)\nprint('second')\n"
-    seen: list[tuple[str, float]] = []
-    start = time.monotonic()
-    for line in runner.execute(
-        [sys.executable, "-c", script], log_path=tmp_path / "runs.jsonl"
-    ):
-        seen.append((line, time.monotonic() - start))
-
-    at = dict(seen)
-    assert at["first"] < 1.0, "the first line waited for the process to finish"
-    assert at["second"] >= 1.4
-
-
-def test_the_child_is_unbuffered_without_it_showing_in_the_command_line(
-    tmp_path: Path,
-) -> None:
-    # PYTHONUNBUFFERED goes in the environment rather than `-u` in the argv, so
-    # what is shown stays what a person would type. If it were a flag it would
-    # appear here.
-    lines = list(
-        runner.execute(
-            [sys.executable, "-c", "print('hi')"], log_path=tmp_path / "runs.jsonl"
-        )
-    )
-    assert lines[0].startswith("$ python -c ")
-    assert " -u " not in lines[0]
-
-
-def test_every_run_is_recorded(tmp_path: Path) -> None:
-    log = tmp_path / "runs.jsonl"
-    list(runner.execute([sys.executable, "-c", "raise SystemExit(3)"], log_path=log))
-    list(runner.execute([sys.executable, "-c", "pass"], log_path=log))
-
-    entries = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()]
-    assert [entry["exit_code"] for entry in entries] == [3, 0]
-    assert all(entry["command"].startswith("python -c") for entry in entries)
-
-    newest_first = runner.recent_runs(log_path=log)
-    assert [entry["exit_code"] for entry in newest_first] == [0, 3]
-
-
-def test_a_failing_command_reports_its_exit_code_rather_than_raising(
-    tmp_path: Path,
-) -> None:
-    lines = list(
-        runner.execute(
-            [sys.executable, "-c", "raise SystemExit(2)"], log_path=tmp_path / "r.jsonl"
-        )
-    )
-    assert lines[-1].startswith("[exit 2,")
-
-
-def test_recent_runs_of_an_absent_log_is_no_runs(tmp_path: Path) -> None:
-    assert runner.recent_runs(log_path=tmp_path / "never-written.jsonl") == []

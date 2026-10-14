@@ -13,9 +13,9 @@
    letters a hotfix itself, so the whole action is one word (decision 174). #}
 <div class="destructive">
   <p><strong>Installed build <code>{{ status.sha256[:12] }}</code> is not yet captured.</strong></p>
-  <p>Run the whole of patch day, which names the build itself:</p>
-  <pre>python -m idleonwikibot update</pre>
-  <p><a href="/commands/update">Or run it from here</a>.</p>
+  <p>Run the whole of patch day, which names the build itself.</p>
+  <p class="actions"><a class="button" href="/commands/update">Run update</a>
+     <span class="dim">or <code>python -m idleonwikibot update</code> in a terminal</span></p>
 </div>
 {% endif %}
 
@@ -27,7 +27,7 @@
   <p>The archive is the only copy there will ever be of an old build --
      Steam overwrites the bundle in place -- so the first capture is the
      one that makes every later comparison possible.</p>
-  <p><code>python -m idleonwikibot update</code></p>
+  <p class="actions"><a class="button" href="/commands/update">Run update</a></p>
 </div>
 {% else %}
 {# Grouped rather than 49 flat rows, and grouped by the game's own releases: a

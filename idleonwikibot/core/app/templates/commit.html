@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% from "_job.html" import job_panel %}
+{% block title %}Commit{% endblock %}
+{% block content %}
+<h1>Commit</h1>
+<p class="dim">What changed in this checkout since the last commit. Nothing is
+   committed until you press Commit; Push is a separate step and asks again.</p>
+<style>
+  .changed { margin: 0 0 var(--s-2); }
+  .changed > summary { display: flex; gap: var(--s-3); align-items: baseline; cursor: pointer; }
+  .changed .path { font-family: var(--mono); overflow-wrap: anywhere; }
+  .changed .code { font-family: var(--mono); color: var(--dim); min-width: 2em; }
+  .changed pre { max-height: 50vh; overflow: auto; white-space: pre; }
+  .diff-add { color: var(--safe); }
+  .diff-del { color: var(--danger); }
+  .diff-hunk { color: var(--generated); }
+  #message { min-height: 6rem; max-width: 46rem; font-family: var(--mono); }
+</style>
+
+<div id="state"><p class="dim">Reading the checkout...</p></div>
+
+<section id="files-section" hidden>
+  <h2>Changed <span class="count" id="file-count"></span></h2>
+  <p class="actions">
+    <button type="button" class="secondary" id="tick-all">Tick all</button>
+    <button type="button" class="secondary" id="tick-none">Tick none</button>
+  </p>
+  <div id="files"></div>
+
+  <h2>Touched tests</h2>
+  <p class="dim" id="tests-said"></p>
+  {{ job_panel("tests") }}
+
+  <h2>Message</h2>
+  <textarea id="message" spellcheck="true"></textarea>
+  <p class="actions" style="margin-top: var(--s-3)">
+    <button type="button" id="commit">Commit</button>
+    <span class="dim" id="commit-said"></span>
+  </p>
+</section>
+
+<h2>Last commit</h2>
+<div id="head"></div>
+{{ job_panel("push") }}
+{% endblock %}
+{% block scripts %}
+<script>
+let STATE = null;
+let TESTS = null;  // the touched tests' job, once it ends: its summary
+
+function diffHtml(text) {
+  return text.split("\n").map((line) => {
+    const kind = line.startsWith("@@") ? "diff-hunk"
+      : line.startsWith("+") && !line.startsWith("+++") ? "diff-add"
+      : line.startsWith("-") && !line.startsWith("---") ? "diff-del" : "";
+    return kind ? `<span class="${kind}">${esc(line)}</span>` : esc(line);
+  }).join("\n");
+}
+
+function ticked() {
+  return [...document.querySelectorAll("#files input:checked")].map((box) => box.value);
+}
+
+function drawHead(head) {
+  const box = document.getElementById("head");
+  if (!head) { box.innerHTML = `<p class="dim">This repository has no commits yet.</p>`; return; }
+  const why = head.undoable ? ""
+    : head.pushed ? "It is on a remote branch, so Undo leaves it alone; take it back with git revert."
+    : "It was not made by the app, so Undo leaves it alone.";
+  box.innerHTML = `<p><code>${esc(head.sha)}</code> ${esc(head.subject)}</p>
+    <p class="actions">
+      <button type="button" class="secondary" id="undo" ${head.undoable ? "" : "disabled"}>Undo this commit</button>
+      <button type="button" class="secondary" id="push">Push ${esc(STATE.branch)}</button>
+      <span class="dim">${esc(why)}</span>
+    </p>`;
+  document.getElementById("undo").onclick = undo;
+  document.getElementById("push").onclick = push;
+}
+
+async function load() {
+  const response = await fetch("/api/commit", {cache: "no-store"});
+  if (!response.ok) {
+    document.getElementById("state").innerHTML = `<div class="destructive"><pre>${esc(await response.text())}</pre></div>`;
+    return;
+  }
+  STATE = await response.json();
+  const state = document.getElementById("state");
+  state.innerHTML = `<p>On branch <code>${esc(STATE.branch)}</code>.</p>` +
+    (STATE.blocked ? `<div class="destructive"><p><strong>${esc(STATE.blocked)}</strong></p></div>` : "");
+  drawHead(STATE.head);
+  const section = document.getElementById("files-section");
+  if (!STATE.files.length) {
+    section.hidden = true;
+    state.innerHTML += `<div class="empty"><p><strong>Nothing has changed since the last commit.</strong></p>
+      <p>A label save, a capture or a command that writes into the checkout shows up here.</p></div>`;
+    return;
+  }
+  section.hidden = false;
+  document.getElementById("file-count").textContent = `${STATE.files.length} file${STATE.files.length === 1 ? "" : "s"}`;
+  document.getElementById("files").innerHTML = STATE.files.map((file, index) => `
+    <details class="changed card">
+      <summary>
+        <input type="checkbox" value="${esc(file.path)}" ${file.ticked ? "checked" : ""} aria-label="commit ${esc(file.path)}">
+        <span class="code">${esc(file.status.trim())}</span>
+        <span class="path">${esc(file.path)}</span>
+      </summary>
+      <pre>${diffHtml(file.diff) || "(no textual difference)"}</pre>
+    </details>`).join("");
+  document.querySelectorAll("#files input").forEach((box) => box.addEventListener("click", (event) => event.stopPropagation()));
+  const message = document.getElementById("message");
+  if (!message.value) message.value = "";
+  startTests();
+}
+
+async function startTests() {
+  const said = document.getElementById("tests-said");
+  const commit = document.getElementById("commit");
+  if (!STATE.tests.length) {
+    said.textContent = "No test file names a changed module.";
+    TESTS = null;
+    commit.disabled = false;
+    return;
+  }
+  said.textContent = `${STATE.tests.length} test file${STATE.tests.length === 1 ? "" : "s"}: ${STATE.tests.join(", ")}`;
+  commit.disabled = true;
+  const answer = await startJob(document.getElementById("tests"), "/commit/tests", JSON.stringify({start: true}),
+    (job) => { TESTS = job; commit.disabled = false; });
+  if (answer && answer.job && ["done", "failed", "cancelled"].includes(answer.job.status)) {
+    TESTS = answer.job;
+    commit.disabled = false;
+  }
+  if (!answer) commit.disabled = false;
+}
+
+async function post(url, body) {
+  const response = await fetch(url, {method: "POST", body: JSON.stringify(body)});
+  const text = await response.text();
+  if (!response.ok) { alert(text); return null; }
+  return JSON.parse(text);
+}
+
+document.getElementById("commit").onclick = async () => {
+  const files = ticked();
+  const message = document.getElementById("message").value.trim();
+  if (!message) { alert("Write a commit message first."); return; }
+  if (!files.length) { alert("Tick at least one file."); return; }
+  if (TESTS && TESTS.status !== "done" &&
+      !confirm(`The touched tests ended ${TESTS.status}. Commit anyway?`)) return;
+  const answer = await post("/commit", {message, files});
+  if (!answer) return;
+  document.getElementById("commit-said").textContent = `Committed ${answer.sha}.`;
+  document.getElementById("message").value = "";
+  load();
+};
+
+async function undo() {
+  if (!confirm(`Undo ${STATE.head.sha} "${STATE.head.subject}"? Its changes come back here, uncommitted.`)) return;
+  if (await post("/commit/undo", {confirm: "undo"})) load();
+}
+
+async function push() {
+  if (!confirm(`Push ${STATE.branch} to its remote? Other people can see it once it is pushed.`)) return;
+  await startJob(document.getElementById("push"), "/commit/push", JSON.stringify({confirm: "push"}), load);
+}
+
+document.getElementById("tick-all").onclick = () => document.querySelectorAll("#files input").forEach((box) => { box.checked = true; });
+document.getElementById("tick-none").onclick = () => document.querySelectorAll("#files input").forEach((box) => { box.checked = false; });
+load();
+</script>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}The page failed{% endblock %}
+{% block content %}
+<h1>The page failed</h1>
+<div class="destructive">
+  <p><code>{{ path }}</code> raised <strong>{{ kind }}</strong>:</p>
+  <pre>{{ reason }}</pre>
+</div>
+<p>The full traceback is printed in the terminal running the app. This is a
+   bug in the app, not in what you asked for.</p>
+<p class="actions"><a class="button secondary" href="/">Start page</a></p>
+{% endblock %}

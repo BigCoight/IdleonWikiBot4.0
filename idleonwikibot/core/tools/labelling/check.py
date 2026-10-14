@@ -9,6 +9,7 @@ temporary directory, and the wiki data pages of the subjects that read it.
 
 Run as a module, it prints those data pages: ``python -m
 idleonwikibot.core.tools.labelling.check <Repository> <label> <sections-root>``.
+The app runs the whole check as a job, through :mod:`.check_job`.
 """
 
 from __future__ import annotations
@@ -18,7 +19,7 @@ import json
 import subprocess
 import sys
 import tempfile
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -53,6 +54,14 @@ def _run(name: str, arguments: list[str]) -> Step:
     return Step(name, " ".join(["python", *arguments]), done.returncode == 0, output[-OUTPUT_SHOWN:])
 
 
+#: The steps, in the order they run. ``test`` is skipped for a save with no test.
+STEPS = ("ruff", "mypy", "test", "export", "wiki data")
+
+
+def _quiet(_: str) -> None:
+    return None
+
+
 def check(
     python: list[Path],
     test: Path | None,
@@ -62,13 +71,28 @@ def check(
     archive_root: Path,
 ) -> list[Step]:
     """Every step, in order; a step runs whether or not an earlier one failed."""
+    return list(steps(python, test, repository, label, sections_root, archive_root))
+
+
+def steps(
+    python: list[Path],
+    test: Path | None,
+    repository: str,
+    label: str,
+    sections_root: Path,
+    archive_root: Path,
+    progress: Callable[[str], None] = _quiet,
+) -> Iterator[Step]:
+    """Each step as it ends; ``progress`` is called with a step's name before it runs."""
     files = [str(path) for path in python if path.suffix == ".py"]
-    steps = [
-        _run("ruff", ["-m", "ruff", "check", *files]),
-        _run("mypy", ["-m", "mypy", *files]),
-    ]
+    progress("ruff")
+    yield _run("ruff", ["-m", "ruff", "check", *files])
+    progress("mypy")
+    yield _run("mypy", ["-m", "mypy", *files])
     if test is not None:
-        steps.append(_run("test", ["-m", "pytest", "-q", "-n0", str(test)]))
+        progress("test")
+        yield _run("test", ["-m", "pytest", "-q", "-n0", str(test)])
+    progress("export")
     with tempfile.TemporaryDirectory() as scratch:
         exported = _run(
             "export",
@@ -80,17 +104,13 @@ def check(
         )
         written = sorted(Path(scratch).rglob(f"repo/**/{repository}.json"))
         shown = written[0].read_text(encoding="utf-8")[:OUTPUT_SHOWN] if written else ""
-        steps.append(
-            Step(exported.name, exported.command, exported.ok and bool(written),
-                 f"{exported.output}\n\n{shown}".strip())
-        )
-    steps.append(
-        _run(
-            "wiki data",
-            ["-m", "idleonwikibot.core.tools.labelling.check", repository, label, str(sections_root)],
-        )
+        yield Step(exported.name, exported.command, exported.ok and bool(written),
+                   f"{exported.output}\n\n{shown}".strip())
+    progress("wiki data")
+    yield _run(
+        "wiki data",
+        ["-m", "idleonwikibot.core.tools.labelling.check", repository, label, str(sections_root)],
     )
-    return steps
 
 
 def readers(repository: str) -> list[Callable[..., Any]]:
@@ -126,4 +146,4 @@ if __name__ == "__main__":
     sys.exit(_print_pages(sys.argv[1], sys.argv[2], Path(sys.argv[3])))
 
 
-__all__ = ["Step", "check", "readers"]
+__all__ = ["STEPS", "Step", "check", "readers", "steps"]

@@ -2,15 +2,26 @@
 
 A local web app over the archive. It shows what a patch changed, lets you read
 the deciphered rules -- 1,069 of them on 1.20d -- and the exported rows, decide
-the names nobody has confirmed, and run the project's own commands with a form
-per command.
+the names nobody has confirmed, run the project's own commands as background
+jobs with a live progress bar, and commit what changed.
 
 **To work through an update in it, read [maintaining.md](maintaining.md)**: the
 task-ordered guide to these pages, with worked examples on 1.22. Each page
 below links to its section there.
 
 It is a *view*: every page calls the same functions the CLI calls, and nothing
-in it recomputes game data. Two pages write, and both are named below.
+in it recomputes game data. What writes is named below: a command run as a job,
+a review decision, a label or capture save, and a commit.
+
+**No page waits on work.** Anything that takes more than a moment -- a command,
+a label save's check, the touched tests, a push -- runs as a job, and the
+request that asks for it answers at once. What a page reads that takes seconds
+the first time -- a build's bundle parsed for `/capture`, a section's column
+evidence for `/label`, a build's rules laid out for `/rules` -- is made once in
+the background and kept: until it is ready the page says *Preparing* and
+reloads itself. Navigation is grouped by task:
+**Update**, **Data**, **Facts**, **Wiki** (the `wiki-*` commands) and
+**Tools** (Commands, Jobs, Commit).
 
 ## Starting it
 
@@ -47,24 +58,30 @@ nothing off this machine can reach it.
 ## With an empty archive
 
 Every page is a view over captures, so most of them have nothing to say until
-there is one. None of them pretends otherwise, and each names the command that
-would produce what it needs. Driven against an archive directory with nothing
-in it:
+there is one. None of them pretends otherwise: a page whose input is not made
+yet says what is missing and offers the command that makes it as a button.
+Driven against an archive directory with nothing in it:
 
 | Page | | What it says |
 | --- | --- | --- |
-| `/` | 200 | *"Nothing is captured yet."* — and why the first capture matters: Steam overwrites the bundle in place, so the archive is the only copy there will ever be of an old build. |
+| `/` | 200 | *"Nothing is captured yet."* — and why the first capture matters: Steam overwrites the bundle in place, so the archive is the only copy there will ever be of an old build. A **Run update** button. |
 | `/commands` | 200 | The whole command surface. It reads the argument parser, not the archive, so it works before anything exists. |
-| `/api/running` | 200 | `{}` |
-| `/changelog` | 404 | *"The archive holds 0 capture(s) and a changelog needs two."* |
-| `/rules` | 404 | *"No capture in the archive holds rules.json. It is written by: `python -m idleonwikibot logic --version --markdown`"* |
-| `/data` | 404 | *"No capture in the archive holds data.json. It is written by: `python -m idleonwikibot export --version`"* |
-| `/review` | 404 | *"No capture in the archive holds rules.json."* |
+| `/jobs`, `/commit` | 200 | Nothing running; the checkout's changes. Neither reads the archive. |
+| `/api/jobs` | 200 | `{"current": null, "waiting": [], "held": []}` |
+| `/changelog` | 200 | *Not made yet*: *"The archive holds 0 capture(s) and a changelog compares two."* — **Run `update`**. |
+| `/rules` | 200 | *Not made yet*: *"No capture in the archive holds rules.json. It is written by: `python -m idleonwikibot logic --version <a version> --markdown`"* — **Run `logic`**. |
+| `/data`, `/label` | 200 | *Not made yet*: *"No capture in the archive holds data.json. It is written by: `python -m idleonwikibot export --version <a version>`"* — **Run `export`** / **Run `extract`**. |
+| `/review` | 200 | *Not made yet*: *"No capture in the archive holds rules.json."* — **Run `naming`**. |
 
-A 404 here means *there is nothing to show you and here is what would make
-one*, not *this address is wrong*. The distinction is deliberate: a comparison
-that could not be made and one that found nothing are different answers, and
-only one of them is good news.
+**A 404 means nothing answers at that address** -- an unknown label, an unknown
+command, a mistyped path -- and its page says which, with a way back. A page
+that exists but whose input is not made yet is a 200 and says what makes it: a
+comparison that could not be made and an address that is wrong are different
+answers. A route that raises answers 500 with a page naming the error; the
+traceback goes to the terminal running the app. `tests/test_app_crawl.py`
+starts the app on a one-build archive and on an empty one, follows every link
+and form target from every page, and fails on any 404, any 5xx, or any
+response over 2 seconds.
 
 **`/review` needs more than a capture.** It reads the archived bundle *and* the
 extracted sections for that build, so a capture whose `generated/sections/<label>/`
@@ -267,12 +284,14 @@ Every command the CLI has, with a form per command generated from the argument
 parser itself. A command added to `cli/` gets a form the day it lands, carrying
 the help text `--help` prints — there is no second list to keep in step.
 
-**This page can run `update`.** The output streams into the page as it arrives,
-and above it is the exact `argv` the run uses, so what the app runs is provably
-what you would have typed. One run at a time, across every tab and the terminal
-alike; anything that reaches `archive/` asks you to type the capture's own label
-back, because typing `1.21` is an act about that capture where clicking OK is an
-act about nothing.
+**Every command runs as a job.** A command with nothing to fill in and nothing
+to confirm runs straight from its button on `/commands`; the rest open their
+form. The form shows the exact `argv` the job runs, so what the app runs is
+provably what you would have typed. Anything that reaches `archive/` asks you
+to type the capture's own label back, because typing `1.21` is an act about
+that capture where clicking OK is an act about nothing. The `wiki-*` commands
+are listed under their own heading, and still ask for typed confirmation:
+most of them write to the live wiki.
 
 **Three commands are withheld and the page says why rather than hiding them:**
 `archive forget` (the archive is the only directory with no second copy),
@@ -310,14 +329,64 @@ repository and a test for a new table; for an existing one it rewrites only
 the field lines that changed and keeps a hand-written `build()` as written. A
 rename is recorded in `overrides/names/renamed.toml` and follows the field's
 `bonus_fields.toml` path; code elsewhere that reads the old name is listed, not
-rewritten. Then it checks what it wrote, each step in its own process:
-`ruff`, `mypy` over the written files and those readers, the new test, an
-`export --only` of the repository, and the wiki data pages of any subject that
-reads it.
+rewritten. Then it checks what it wrote, as a job the page follows, each step
+in its own process: `ruff`, `mypy` over the written files and those readers,
+the new test, an `export --only` of the repository, and the wiki data pages of
+any subject that reads it. The written files are then listed on `/commit`.
+
+### Jobs — `/jobs`
+
+Every long action is a job, run in its own subprocess, one at a time. A job
+asked for while another runs **waits in a queue**, and the page says what it
+waits behind. **`update` never waits**: it is refused while anything runs or
+waits, naming it, because an `update` that started later than it was asked for
+could read a Steam install that changed in the meantime.
+
+A job's page shows a **bar** for how far it is -- *stage 3 of 10: exporting,
+61 / 150 repositories* -- a **Cancel** button, which ends the command and every
+process it started, and its **output** as it arrives. Leaving the page does not
+stop the job, and coming back follows it again from its first line; the strip at
+the foot of every page shows what is running wherever it was started.
+
+Each job's whole output is kept in `generated/jobs/<YYYYmmdd-HHMMSS>-<title>.log`,
+and the **newest 100 logs** are kept; older ones are removed when a job starts.
+Each finished job adds a line to `generated/runs.jsonl` naming its log and how
+it ended: `done`, `failed` or `cancelled`.
+
+**How a command reports progress.** Through `core.cli.progress`, the one hook:
+
+```python
+progress.stages(*STAGES)                 # once: the stages, in order
+progress.stage("exporting")              # a declared stage starts
+progress.note("no packed asset blob")    # a message; never shown as the stage
+count = progress.counter("repositories") # a (done, total, name) callback
+```
+
+At a terminal these print what they always printed. Run as a job, each report
+also prints one `@@progress {...}` line that the app reads and keeps out of the
+log. `update`, `extract`, `export`, `images`, `sprites`, `logic --markdown`,
+`facts-history` and `not-yet-read` report through it; a command that does not
+shows its output with a bar that moves without claiming a number.
+
+### Commit — `/commit`
+
+What changed in this checkout since the last commit: **every changed file with
+its diff**, each ticked except paths under `.claude/`. Opening the page runs
+the **touched tests** as a job -- the changed `tests/test_*.py` files and every
+test file that names a changed module -- and **Commit** waits for them; if any
+failed it asks a second time. Nothing is committed until Commit is pressed,
+with the message you write; the commit ends with the line
+`Committed-from: app`.
+
+**Push** is a separate button and asks again; it runs as a job. **Undo** takes
+back the last commit with `git reset --mixed HEAD~1`, so its changes return to
+this page -- only when that commit was made by the app and is on no remote
+branch. The page refuses on a detached HEAD or during a merge, rebase or
+cherry-pick.
 
 ## Every route it answers
 
-Twelve names, and everything under them.
+Fourteen names, and everything under them.
 
 | Route | Method | What it is |
 | --- | --- | --- |
@@ -337,25 +406,38 @@ Twelve names, and everything under them.
 | `/not-yet-read/code` | GET | Literal data in the game's rules and handlers that no fact reads. `?version=`, `?new=1` |
 | `/capture` | GET | The capture view: a body drawn to click. `?version=`, and `?rule=`, `?handler=`, or `?find=` a string with `?at=` the function holding it |
 | `/facts` | GET | Every fact's value over every archived build, as `facts-history` wrote it. `?fact=` for one |
-| `/commands` | GET | Every command. |
+| `/commands` | GET | Every command, with a button each. |
 | `/commands/<name>...` | GET | One command's form. |
+| `/jobs` | GET | What runs, what waits, what ran since the app started, and recent runs with their logs. |
+| `/jobs/<id>` | GET | One job, followed live; a job from before the app started shows its log. |
+| `/jobs/<id>/log` | GET | One job's whole log, as plain text. |
+| `/commit` | GET | The commit view. |
 | `/api/find` | GET | A search's hits, as JSON. `?q=`, `?version=` |
 | `/api/find-row` | GET | The exported row a search hit names, flattened. `?version=`, `?repo=`, `?key=` |
 | `/api/rules/<label>` | GET | That capture's rules, as JSON, for the rule browser's own search. |
 | `/api/handlers/<label>` | GET | That capture's handlers, as JSON, from its export; none where they were never written. |
 | `/api/data/<label>` | GET | That capture's exported rows, as JSON. |
 | `/api/data/<label>/links` | GET | Which rules read each repository's sections, all at once. |
-| `/api/running` | GET | What is running, or `{}`. Every page asks every two seconds. |
+| `/api/jobs` | GET | What runs, what waits, and the jobs this process holds, as JSON. Every page asks every two seconds. |
+| `/api/jobs/<id>/events` | GET | One job as server-sent events: its lines and progress as they change, ending when the job does. `?from=` a line index; a reconnect resumes from `Last-Event-ID`. |
+| `/api/commit` | GET | The commit view's state: the branch, every changed file with its diff, the touched tests, and the last commit. |
 | `/blob/<digest>.png` | GET | One archived picture, unpacked. |
 | `/diff/<old>/<new>.png` | GET | The third pane: the newer picture with every changed pixel painted. 409 for a pair that cannot be aligned. |
-| `/run` | POST | Start a command. |
+| `/run` | POST | Queue a command as a job; answers 202 with the job. |
+| `/jobs/cancel` | POST | Cancel a waiting job, or end a running one and every process it started. `job=` |
 | `/review/decide` | POST | Confirm or reject one name. |
 | `/label/preview` | POST | What saving these labels would write, as JSON; or every reason it cannot. |
-| `/label/save` | POST | Write the labelled table's files, then check them. |
+| `/label/save` | POST | Write the labelled table's files, and queue their check as a job. |
 | `/capture/offer` | POST | The shapes that could read the selected code, each read on the build, as JSON. |
 | `/capture/save` | POST | Read the chosen shape again and write the fact's declaration and its test. |
+| `/commit` | POST | Commit the ticked files with a message. `{"message": ..., "files": [...]}` |
+| `/commit/undo` | POST | Take back the app's last commit, keeping its changes. `{"confirm": "undo"}` |
+| `/commit/push` | POST | Push the branch, as a job. `{"confirm": "push"}` |
+| `/commit/tests` | POST | Run the touched tests as a job, once per set of changes. `{"start": true}` |
 
-`GET` is everything except those two, because everything else reads.
+`GET` is everything except those eleven, because everything else reads. Each
+POST refuses an empty body, so nothing reached by following a link can run,
+commit, push or save anything.
 
 ## Filling in what the game does not say
 

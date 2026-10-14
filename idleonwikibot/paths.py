@@ -110,6 +110,9 @@ CACHE_ROOT = GENERATED_ROOT / "cache"
 #: archive.
 RUN_LOG = GENERATED_ROOT / "runs.jsonl"
 
+#: Each job's full output, one file per job; the newest hundred are kept.
+JOB_LOGS = GENERATED_ROOT / "jobs"
+
 #: The version archive. The one directory in this repository that cannot be
 #: rebuilt from anything, and the only copy of the game files it holds.
 ARCHIVE_ROOT = REPO_ROOT / "archive"

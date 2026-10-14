@@ -10,6 +10,7 @@ from __future__ import annotations
 import gzip
 import io
 import json
+import sys
 import threading
 from collections.abc import Iterator
 from pathlib import Path
@@ -20,7 +21,7 @@ from urllib.request import Request, urlopen
 
 import pytest
 
-from idleonwikibot.core.app import commands, runner
+from idleonwikibot.core.app import commands
 from idleonwikibot.core.app.server import ArchiveServer, Handler
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
@@ -40,7 +41,13 @@ HANDLERS = {
 
 
 @pytest.fixture
-def running_server(tmp_path: Path) -> Iterator[str]:
+def served(tmp_path: Path) -> Iterator[ArchiveServer]:
+    """The app over a one-build archive, its jobs and run log under ``tmp_path``.
+
+    The run log is redirected because the suite would otherwise append to the
+    developer's own ``generated/runs.jsonl``, which is a record of what they
+    ran and not a scratch file.
+    """
     archive = Archive(tmp_path / "archive")
     directory = archive.root / "1.19"
     directory.mkdir(parents=True)
@@ -57,15 +64,23 @@ def running_server(tmp_path: Path) -> Iterator[str]:
         json.dumps(HANDLERS), encoding="utf-8"
     )
 
-    server = ArchiveServer(("127.0.0.1", 0), Handler, archive, exported_root=exported)
+    server = ArchiveServer(
+        ("127.0.0.1", 0), Handler, archive, exported_root=exported,
+        job_logs=tmp_path / "jobs", run_log=tmp_path / "runs.jsonl", repo_root=tmp_path,
+    )
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
-        yield f"http://127.0.0.1:{server.server_port}"
+        yield server
     finally:
         server.shutdown()
         server.server_close()
         thread.join(timeout=5)
+
+
+@pytest.fixture
+def running_server(served: ArchiveServer) -> str:
+    return f"http://127.0.0.1:{served.server_port}"
 
 
 def test_the_index_page_serves(running_server: str) -> None:
@@ -137,16 +152,8 @@ def test_an_unknown_route_is_reported_not_found(running_server: str) -> None:
 
 
 @pytest.fixture
-def quiet_run_log(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    """Point the run log at a temporary file.
-
-    Without this the suite appends to the developer's own
-    ``generated/runs.jsonl``, which is a record of what they ran and not a
-    scratch file.
-    """
-    log = tmp_path / "runs.jsonl"
-    monkeypatch.setattr(runner, "RUN_LOG", log)
-    return log
+def quiet_run_log(tmp_path: Path, served: ArchiveServer) -> Path:
+    return served.jobs.run_log
 
 
 def _post(base: str, fields: dict[str, str]) -> Any:
@@ -172,22 +179,51 @@ def test_a_withheld_command_has_no_page_and_says_why(running_server: str) -> Non
     assert "no second copy" in caught.value.read().decode("utf-8")
 
 
-def test_a_run_streams_its_command_line_then_its_exit_code(
-    running_server: str, tmp_path: Path, quiet_run_log: Path
-) -> None:
-    with _post(running_server, {"command": "game"}) as response:
-        assert response.status == 200
-        # Chunked, not buffered: a Content-Length here would mean the whole run
-        # was collected before anything was sent.
-        assert response.headers.get("Transfer-Encoding") == "chunked"
-        assert response.headers.get("Content-Length") is None
-        lines = [line.decode("utf-8").rstrip() for line in response]
+def _events(base: str, job_id: str) -> list[dict[str, Any]]:
+    """Every event a job's stream sends, until it ends."""
+    found: list[dict[str, Any]] = []
+    with urlopen(f"{base}/api/jobs/{job_id}/events", timeout=60) as response:
+        assert response.headers.get("Content-Type", "").startswith("text/event-stream")
+        for raw in response:
+            line = raw.decode("utf-8").rstrip("\n")
+            if line.startswith("data: ") and line != "data: {}":
+                found.append(json.loads(line[len("data: "):]))
+            if line == "event: end":
+                break
+    return found
 
+
+def test_a_run_answers_at_once_and_its_events_carry_it_to_the_end(
+    running_server: str, quiet_run_log: Path
+) -> None:
+    # The request returns before the command does: no request does long work
+    # inline. The page follows the job over the event stream instead.
+    with _post(running_server, {"command": "game"}) as response:
+        assert response.status == 202
+        job = json.loads(response.read())["job"]
+    assert job["command"] == "python -m idleonwikibot game"
+
+    events = _events(running_server, job["id"])
+    lines = [line for event in events for line in event["lines"]]
     assert lines[0] == "$ python -m idleonwikibot game"
     assert lines[-1].startswith("[exit ")
+    assert events[-1]["job"]["status"] in ("done", "failed")
     assert json.loads(quiet_run_log.read_text(encoding="utf-8"))["command"] == (
         "python -m idleonwikibot game"
     )
+
+
+def test_a_reload_reattaches_to_a_job_from_its_first_line(
+    running_server: str, quiet_run_log: Path
+) -> None:
+    # A second follower -- a reloaded page -- gets every line from the start.
+    with _post(running_server, {"command": "game"}) as response:
+        job = json.loads(response.read())["job"]
+    first = _events(running_server, job["id"])
+    again = _events(running_server, job["id"])
+    assert [line for event in again for line in event["lines"]] == [
+        line for event in first for line in event["lines"]
+    ]
 
 
 def test_an_archive_command_without_its_typed_confirmation_does_not_run(
@@ -211,14 +247,24 @@ def test_a_field_the_command_does_not_have_is_refused(running_server: str) -> No
     assert caught.value.code == 400
 
 
-def test_a_second_run_while_one_is_in_flight_is_refused(running_server: str) -> None:
-    with (
-        runner.claim("python -m idleonwikibot update --version 1.21"),
-        pytest.raises(HTTPError) as caught,
-    ):
-        _post(running_server, {"command": "game"})
-    assert caught.value.code == 409
-    assert "update --version 1.21" in caught.value.read().decode("utf-8")
+def test_an_update_while_a_job_runs_is_refused(
+    served: ArchiveServer, running_server: str, tmp_path: Path
+) -> None:
+    gate = tmp_path / "go"
+    blocker = served.jobs.submit(
+        "export",
+        [sys.executable, "-c",
+         f"import pathlib, time\nwhile not pathlib.Path({str(gate)!r}).exists(): time.sleep(0.02)"],
+        "python -m idleonwikibot export --version 1.21",
+    )
+    try:
+        with pytest.raises(HTTPError) as caught:
+            _post(running_server, {"command": "update", "version": "1.21", "confirm": "1.21"})
+        assert caught.value.code == 409
+        assert "export --version 1.21" in caught.value.read().decode("utf-8")
+    finally:
+        gate.write_text("", encoding="utf-8")
+    _events(running_server, blocker.id)
 
 
 def test_only_the_writing_routes_answer_a_post(running_server: str) -> None:

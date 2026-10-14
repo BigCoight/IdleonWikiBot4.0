@@ -1,125 +1,127 @@
-"""The page's progress bar reads the command's own output, and must keep doing it.
+"""The progress hook: what a terminal reads, and what the app reads.
 
-The app shows a real bar by parsing the line `core.cli.progress.Bar` already
-prints. Nothing was added to the CLI to feed the browser: the terminal and the
-page read the same number, so the app provably runs -- and shows -- what you
-would have typed.
-
-**The cost of that choice is a coupling, and this file is the whole of paying
-it.** The page holds a regular expression against a format the CLI owns. If the
-bar's rendering changes and nobody notices, the page silently stops showing
-progress: no error, no failing request, just a form that sits there for four
-minutes looking hung. `pytest`, `ruff` and `mypy` would all stay green.
-
-So these tests take the pattern **out of the template** rather than restating it,
-and feed it **real `Bar` output** rather than a fixture that looks like it. Both
-halves matter: a copied pattern drifts, and a hand-written sample proves only
-that the pattern matches itself.
+A person at a terminal reads the text a command prints; the app reads one
+machine line per report, printed only when the command runs as a job. The two
+are tested apart, because the app never parses the human text: rewording a
+stage must not be able to stop the page's bar.
 """
 
 from __future__ import annotations
 
+import ast
 import io
-import re
+import json
+from collections.abc import Iterator
 from contextlib import redirect_stdout
+from pathlib import Path
 
 import pytest
 
-from idleonwikibot.core.app.server import TEMPLATES_ROOT
-from idleonwikibot.core.cli.progress import Bar
-
-#: Where the page declares it. Read out of the template so the test cannot
-#: quietly disagree with the thing it is testing.
-DECLARED = re.compile(r"const BAR = /(?P<pattern>.+)/;")
+from idleonwikibot.core.cli import progress
+from idleonwikibot.core.store import update
 
 
-def page_pattern() -> re.Pattern[str]:
-    """The exact regex the command page uses, lifted from the template.
-
-    JavaScript and Python spell this subset of regex identically -- character
-    classes, groups, `\\s`, `\\d`, `\\S` -- so it can be compiled as-is. Anything
-    the two disagree about would fail here rather than in a browser, which is
-    the point of reading it rather than copying it.
-    """
-    source = (TEMPLATES_ROOT / "command.html").read_text(encoding="utf-8")
-    found = DECLARED.search(source)
-    assert found is not None, (
-        "The command page no longer declares `const BAR = /.../;`. The page "
-        "drives its progress bar from that pattern; if it has moved or been "
-        "renamed, this test cannot check the coupling any more."
-    )
-    return re.compile(found.group("pattern"))
+@pytest.fixture(autouse=True)
+def fresh() -> Iterator[None]:
+    progress.reset()
+    yield
+    progress.reset()
 
 
-def emitted(unit: str, total: int, done: int, name: str) -> str:
-    """One real line, straight out of `Bar`.
+@pytest.fixture
+def in_a_job(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv(progress.JOB_ENV, "1")
 
-    `live=False` is the shape the app receives: the tty path rewrites one line
-    with a carriage return, and a subprocess is not a tty.
-    """
-    bar = Bar(unit, total=total, live=False)
-    bar.done = done - 1
+
+def _printed(action: object) -> list[str]:
     captured = io.StringIO()
     with redirect_stdout(captured):
-        bar.step(name)
-    lines = captured.getvalue().splitlines()
-    assert lines, "Bar.step printed nothing, so there is no line to parse"
-    return lines[-1]
+        assert callable(action)
+        action()
+    return captured.getvalue().splitlines()
 
 
-class TestThePageCanReadTheBar:
-    @pytest.mark.parametrize(
-        ("unit", "total", "done", "name"),
-        [
-            # The three commands that actually have a denominator, at the counts
-            # they really reach: 150 repositories, ~15,000 pictures, 219 sheets.
-            ("repositories", 150, 61, "ItemDetailRepo"),
-            ("pictures", 14914, 7000, ""),
-            ("sheets", 219, 219, "mushG"),
-            # First and last, which are the two the arithmetic can get wrong.
-            ("repositories", 150, 1, "ArcadeBonusRepo"),
-            ("repositories", 150, 150, "WeeklyBossRepo"),
-        ],
-    )
-    def test_a_real_line_matches_and_carries_the_right_numbers(
-        self, unit: str, total: int, done: int, name: str
-    ) -> None:
-        found = page_pattern().match(emitted(unit, total, done, name))
-        assert found is not None, "the page would show no progress for this line"
-        assert int(found.group(1)) == done
-        assert int(found.group(2)) == total
-        assert found.group(3) == unit
-
-    def test_the_name_of_the_current_thing_survives(self) -> None:
-        # The bar says which repository is being exported, and that is the part
-        # a person watches when they want to know whether it is stuck.
-        found = page_pattern().match(emitted("repositories", 150, 61, "ItemDetailRepo"))
-        assert found is not None
-        assert found.group(4).strip() == "ItemDetailRepo"
+def _machine(lines: list[str]) -> list[dict[str, object]]:
+    return [json.loads(line[len(progress.MARKER):]) for line in lines if line.startswith(progress.MARKER)]
 
 
-class TestThePageDoesNotEatOrdinaryOutput:
-    """A matched line is swallowed, so a false match loses a line of the log."""
+def _count_to(count: progress.Counter, total: int, name: str) -> None:
+    for n in range(1, total + 1):
+        count(n, total, f"{name}{n}" if name else "")
 
-    @pytest.mark.parametrize(
-        "line",
-        [
-            "no --version given; using the newest capture: 1.20b",
-            "reading the archived bundle for 1.19  (59ac69500c88)",
-            "error: no such file: N.js",
-            "  bundle sha256     : 59ac69500c88",
-            "  sections          : 314",
-            "150 repositories -> generated/exported/1.20b  (712 files)",
-            "[exit 0, 4.2s]",
-            # The unmissable fallback block, which starts with the same
-            # punctuation family and must not be mistaken for a bar.
-            "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
-            "! The archive holds no capture called '9.99'",
-            # A rule that happens to mention a bracketed range.
-            "  save.Spelunk[5] + 1/2 of something",
-        ],
-    )
-    def test_an_ordinary_line_is_not_taken_for_a_bar(self, line: str) -> None:
-        assert page_pattern().match(line) is None, (
-            f"{line!r} would be swallowed as progress and never reach the log"
-        )
+
+def test_a_terminal_reads_what_it_always_read(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv(progress.JOB_ENV, raising=False)
+    progress.stages("extracting", "exporting")
+    lines = _printed(lambda: progress.stage("exporting"))
+    assert lines == ["  exporting ..."]
+
+
+def test_a_job_also_gets_the_stage_as_a_number_of_the_declared_ones(in_a_job: None) -> None:
+    progress.stages("naming the build", "extracting", "exporting")
+    lines = _printed(lambda: progress.stage("exporting"))
+    assert lines[0] == "  exporting ..."
+    assert _machine(lines) == [{
+        "stage": "exporting", "n": 3, "of": 3,
+        "done": None, "total": None, "unit": None, "now": "",
+    }]
+
+
+def test_a_message_never_shows_as_the_stage(in_a_job: None) -> None:
+    # `update` hands one callback both its stage names and its messages. A
+    # message read as a stage would tell the page the run is on a step it is
+    # not on.
+    progress.stages("extracting", "exporting")
+    progress.stage("extracting")
+    lines = _printed(lambda: progress.stage(
+        "no packed asset blob (missing); assets will not be hashed"))
+    assert lines == ["  no packed asset blob (missing); assets will not be hashed"]
+    assert _machine(lines) == []
+
+
+def test_a_count_carries_its_total_from_the_first_call(in_a_job: None) -> None:
+    progress.stages("exporting")
+    progress.stage("exporting")
+    count = progress.counter("repositories")
+    lines = _printed(lambda: _count_to(count, 150, "Repo"))
+    reported = _machine(lines)
+    assert reported[-1] == {
+        "stage": "exporting", "n": 1, "of": 1,
+        "done": 150, "total": 150, "unit": "repositories", "now": "Repo150",
+    }
+    # Throttled, but never so far that the last one is lost: a bar stopping one
+    # short of its total reads like a hang.
+    assert len(reported) < 150
+
+
+def test_the_terminal_bar_prints_about_a_twentieth_at_a_time_when_piped(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv(progress.JOB_ENV, raising=False)
+    count = progress.counter("repositories")
+    count.bar.live = False
+    lines = _printed(lambda: _count_to(count, 150, ""))
+    # Every 150 // 20 = 7th of them, and the first: 23 lines, not 150.
+    assert len(lines) == 150 // (150 // progress.STEPS) + 2
+    assert lines[-1].strip().startswith("[" + "#" * progress.WIDTH + "]")
+    assert lines[-1].strip().endswith("150/150 repositories")
+
+
+def _reported_literals(path: Path) -> set[str]:
+    """Every string literal a module passes to a callable named ``progress``."""
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    return {
+        node.args[0].value
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name) and node.func.id == "progress"
+        and node.args and isinstance(node.args[0], ast.Constant)
+        and isinstance(node.args[0].value, str)
+    }
+
+
+def test_every_declared_update_stage_is_one_the_pipeline_reports() -> None:
+    # A stage renamed in the pipeline and not in `STAGES` would print as a
+    # message and the bar would skip it without a word.
+    reported = _reported_literals(Path(update.__file__))
+    assert set(update.STAGES) <= reported, set(update.STAGES) - reported

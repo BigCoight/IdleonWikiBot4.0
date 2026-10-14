@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_job.html" import job_panel %}
 {% block title %}{{ spec.name }}{% endblock %}
 {% block content %}
 <p class="dim"><a href="/commands">&larr; Commands</a></p>
@@ -146,88 +147,19 @@
 </p>
 </form>
 
-{# A real bar, and only where a real count backs it. The number is parsed out of
-   the command's own streamed output, so the terminal and this page are reading
-   the same figure -- nothing was added to the CLI to feed the browser. #}
-<div class="progress" id="progress">
-  <div class="progress-head">
-    <span class="what" id="progress-what"></span>
-    <span class="count" id="progress-count"></span>
-  </div>
-  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-  <div class="progress-now" id="progress-now"></div>
-</div>
-
-<pre id="output" class="stream" style="display: none; max-height: 60vh; overflow-y: auto"></pre>
+{{ job_panel("job") }}
 <p id="after" style="display: none"></p>
-
+{% endblock %}
+{% block scripts %}
 <script>
 const NAME = {{ spec.name|tojson }};
 const CONFIRM_BY = {{ spec.confirm_by|list|tojson }};
 const NEEDS_CONFIRM = {{ (spec.tier.value == "writes-archive")|tojson }};
 
 const form = document.getElementById("form");
-const output = document.getElementById("output");
+const panel = document.getElementById("job");
+const button = document.getElementById("go");
 const after = document.getElementById("after");
-
-// An error and a progress line read the same before this. Classified from the
-// text the subprocess actually wrote -- the CLI's own conventions, not a
-// protocol invented for the page: `error:` is what `cli.common.fail` prints,
-// `!!!!` is the unmissable fallback block, `[###` is a real progress bar.
-function classOf(line) {
-  if (line.startsWith("[exit ")) {
-    return line.startsWith("[exit 0") ? "line-exit-ok" : "line-exit-bad";
-  }
-  if (/^\s*error:/.test(line) || line.startsWith("Traceback")) return "line-error";
-  if (line.startsWith("!")) return "line-warn";
-  if (/^\s*WARNING/.test(line)) return "line-warn";
-  if (/^\s*\[[#-]+\]/.test(line)) return "line-bar";
-  return "";
-}
-
-// The bar's own output, as `core.cli.progress.Bar` writes it:
-//
-//   [#########---------------]    61/150 repositories  ItemDetailRepo
-//
-// Parsed rather than replaced by a machine-readable line, so the CLI prints
-// exactly what it printed before and the page reads what a person reads --
-// decision 153's point that the app provably runs, and shows, what you would
-// have typed. `tests/test_app_progress.py` feeds real `Bar` output through this
-// same pattern, so changing either side breaks loudly rather than silently.
-const BAR = /^\s*\[[#-]+\]\s+(\d+)\/(\d+)\s+(\S+)\s*(.*)$/;
-
-const progress = document.getElementById("progress");
-
-function showProgress(done, total, unit, now) {
-  progress.style.display = "block";
-  document.getElementById("progress-what").textContent = NAME + " -- " + unit;
-  document.getElementById("progress-count").textContent = done + " / " + total;
-  const percent = total > 0 ? Math.min(100, (done / total) * 100) : 0;
-  document.getElementById("progress-fill").style.width = percent + "%";
-  document.getElementById("progress-now").textContent = now || "";
-  // The strip at the foot of every page shows the same run; give it the bar
-  // too, so progress is visible from whatever page you happen to be on.
-  const track = document.getElementById("run-track");
-  if (track) {
-    track.style.display = "inline-block";
-    document.getElementById("run-fill").style.width = percent + "%";
-  }
-}
-
-function append(line) {
-  const bar = BAR.exec(line);
-  if (bar) {
-    // Drives the real element and is kept out of the log: 150 of these would
-    // bury the lines that say something.
-    showProgress(Number(bar[1]), Number(bar[2]), bar[3], bar[4]);
-    return;
-  }
-  const span = document.createElement("span");
-  const kind = classOf(line);
-  if (kind) span.className = kind;
-  span.textContent = line + "\n";
-  output.appendChild(span);
-}
 
 function values() {
   return new URLSearchParams(new FormData(form));
@@ -256,71 +188,36 @@ function refresh() {
 form.addEventListener("input", refresh);
 refresh();
 
+// After the job: `update` writes a changelog, so offer the page it just wrote.
+// No arguments -- the changelog view defaults to the newest pair, which after
+// a capture is the one just made.
+function ended(job) {
+  button.disabled = false;
+  if (NAME === "update" && job.status === "done") {
+    after.style.display = "";
+    after.innerHTML = '<a class="button" href="/changelog">Open the changelog this run wrote</a>';
+  }
+}
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const button = document.getElementById("go");
   button.disabled = true;
-  output.style.display = "";
-  output.textContent = "";
   after.style.display = "none";
-  // A previous run's bar left showing would be a lie about this one.
-  progress.style.display = "none";
-  document.getElementById("progress-fill").style.width = "0%";
-
-  let response;
-  try {
-    response = await fetch("/run", {
-      method: "POST",
-      headers: {"Content-Type": "application/x-www-form-urlencoded"},
-      body: values(),
-    });
-  } catch (err) {
-    output.textContent = "Could not reach the server: " + err;
-    button.disabled = false;
-    return;
-  }
-
-  if (!response.ok) {
-    output.textContent = await response.text();
-    button.disabled = false;
-    return;
-  }
-
-  // Read as it arrives rather than awaiting response.text(): `update` takes
-  // minutes, and a page that shows nothing until it finishes cannot be told
-  // from one that has hung.
-  const reader = response.body.getReader();
-  const decoder = new TextDecoder();
-  let pending = "";
-  for (;;) {
-    const {done, value} = await reader.read();
-    if (done) break;
-    // stream: true so a multi-byte character split across two chunks is held
-    // back rather than decoded as two replacement characters.
-    pending += decoder.decode(value, {stream: true});
-    // Whole lines only. A line is classified by what it says, and half a line
-    // says the wrong thing -- "error" arriving in one chunk and the rest in the
-    // next would colour a line that is not one yet.
-    const lines = pending.split("\n");
-    pending = lines.pop();
-    for (const line of lines) append(line);
-    output.scrollTop = output.scrollHeight;
-  }
-  if (pending) append(pending);
-  button.disabled = false;
-  // The run is over, so the bar stops claiming to be live. It is left on
-  // screen at whatever it reached, because "150 of 150" is worth reading and
-  // a bar that vanishes on completion looks like one that failed.
-  const track = document.getElementById("run-track");
-  if (track) track.style.display = "none";
-
-  // `update` writes a changelog and the two halves have been separate until
-  // now: offer the page it just wrote. No arguments -- the changelog view
-  // defaults to the newest pair, which after a capture is the one just made.
-  if (NAME === "update" && output.textContent.includes("[exit 0")) {
-    after.style.display = "";
-    after.innerHTML = '<a href="/changelog">Open the changelog this run wrote</a>';
-  }
+  const answer = await startJob(panel, "/run", values(), ended);
+  if (!answer) button.disabled = false;
 });
+
+// A reload reattaches: the job runs in the server, not in this page.
+(async () => {
+  const response = await fetch("/api/jobs", {cache: "no-store"});
+  if (!response.ok) return;
+  const jobs = await response.json();
+  const mine = [jobs.current, ...jobs.waiting].find((job) => job && job.title === NAME)
+    || jobs.held.find((job) => job.title === NAME);
+  if (mine) {
+    if (mine.status === "running" || mine.status === "queued") button.disabled = true;
+    followJob(panel, mine.id, ended);
+  }
+})();
 </script>
 {% endblock %}

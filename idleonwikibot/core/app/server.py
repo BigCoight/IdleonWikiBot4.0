@@ -7,10 +7,17 @@ searches client-side -- a served page can hand a browser its own data and a
 :mod:`app.views`, which calls straight into the same modules the CLI does;
 nothing here computes game data of its own.
 
-The fourth is the command runner: a generated form per command and a streaming
-run view. It computes nothing either -- :mod:`app.commands` reads the parser and
-:mod:`app.runner` starts a subprocess, so what the app runs is the command line
-it shows you.
+The fourth is the command runner: a generated form per command, run as a
+background job (:mod:`app.jobs`) the page follows with a live bar, a cancel
+button and a log. It computes nothing either -- :mod:`app.commands` reads the
+parser and :mod:`app.runner` builds the argv, so what the app runs is the
+command line it shows you. No request does long work inline: work that takes
+more than a moment is a job, and the request that asks for it returns at once.
+The job and commit routes live in :mod:`app.work_routes`.
+
+A page whose artefact is not made yet says what is missing and offers the
+command that makes it (:func:`render.missing`); a route that raises answers
+with a page naming the error, and the traceback goes to the terminal.
 
 The labelling screen (:mod:`app.labelling_view`) turns a game table into a
 repository: it reads a build's sections, and its save writes the model, the
@@ -28,16 +35,16 @@ from __future__ import annotations
 
 import json
 import mimetypes
+import sys
+import threading
+import traceback
 import webbrowser
-from collections.abc import Iterable
 from dataclasses import asdict
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, unquote, urlsplit
-
-from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from idleonwikibot import paths
 from idleonwikibot.core.app import (
@@ -50,10 +57,14 @@ from idleonwikibot.core.app import (
     facts_view,
     find,
     handlers_view,
+    jobs,
     labelling_view,
+    preparing,
+    render,
     runner,
     views,
 )
+from idleonwikibot.core.app.work_routes import WorkRoutes
 from idleonwikibot.core.diff import pictures
 from idleonwikibot.core.export.find_index import INDEX_FILE
 from idleonwikibot.core.extract.images import NotAnImage
@@ -63,66 +74,17 @@ from idleonwikibot.core.store.images import picture_bytes
 
 TEMPLATES_ROOT = paths.TEMPLATES_ROOT
 
-_env = Environment(
-    loader=FileSystemLoader(TEMPLATES_ROOT),
-    autoescape=select_autoescape(["html"]),
-)
-
-
 #: How much of a section no repository reads the data page draws.
 RAW_ROWS = 500
 RAW_TEXT = 200_000
 #: Wider than this, with fewer rows than columns, a section is drawn turned.
 RAW_WIDE = 12
 
-#: Which top-level section each template belongs to, so the header can mark the
-#: current one. Declared rather than derived from the URL: `/commands/update` and
-#: `/changelog/data/ItemRepo` are both sub-pages, and a nav that lit up only on
-#: the exact path would go dark exactly when you had navigated somewhere.
-NAV_SECTION = {
-    "changelog.html": "/changelog",
-    "changelog_page.html": "/changelog",
-    "rederiving.html": "/changelog",
-    "rules.html": "/rules",
-    "data.html": "/data",
-    "find.html": "/find",
-    "catalogue.html": "/catalogue",
-    "catalogue_entry.html": "/catalogue",
-    "review.html": "/review",
-    "commands.html": "/commands",
-    "command.html": "/commands",
-    "not_yet_read_tables.html": "/not-yet-read/tables",
-    "not_yet_read_code.html": "/not-yet-read/tables",
-    "report.html": "/report",
-    "label.html": "/label",
-    "label_list.html": "/label",
-    "facts.html": "/facts",
-    "capture.html": "/capture",
-    "fact_code.html": "/facts",
-}
-
-
-def _html(name: str, **context: Any) -> bytes:
-    context.setdefault("nav_section", NAV_SECTION.get(name))
-    return _env.get_template(name).render(**context).encode("utf-8")
-
-
-def _json(payload: Any) -> bytes:
-    """A dataclass, a list of them, or plain JSON data, as UTF-8 bytes.
-
-    The archive's own JSON (``data.json``) is passed straight through; the
-    dataclasses `app.views` builds are not JSON-serialisable on their own, so
-    those get `dataclasses.asdict` first.
-    """
-    if hasattr(payload, "__dataclass_fields__"):
-        payload = asdict(payload)
-    elif isinstance(payload, list):
-        payload = [asdict(item) if hasattr(item, "__dataclass_fields__") else item for item in payload]
-    return json.dumps(payload).encode("utf-8")
-
-
-def _text(error: object) -> bytes:
-    return str(error).encode("utf-8")
+NAV_SECTION = render.NAV_SECTION
+_env = render._env
+_html = render.html
+_json = render.json_bytes
+_text = render.text
 
 
 class ArchiveServer(ThreadingHTTPServer):
@@ -135,6 +97,9 @@ class ArchiveServer(ThreadingHTTPServer):
         archive: Archive,
         exported_root: Path = paths.EXPORTED_ROOT,
         sections_root: Path = paths.SECTIONS_ROOT,
+        job_logs: Path = paths.JOB_LOGS,
+        run_log: Path = paths.RUN_LOG,
+        repo_root: Path = paths.REPO_ROOT,
     ) -> None:
         super().__init__(address, handler)
         self.archive = archive
@@ -144,41 +109,89 @@ class ArchiveServer(ThreadingHTTPServer):
         #: Where the labelling screen reads a build's sections, which a capture
         #: does not hold.
         self.sections_root = sections_root
+        #: The checkout the commit view shows, and where jobs run.
+        self.repo_root = repo_root
+        self.jobs = jobs.Jobs(job_logs, run_log, cwd=repo_root)
+        #: The touched-tests job for each set of changes, by its fingerprint.
+        self.test_runs: dict[str, str] = {}
+        #: Set once the package's repositories, facts and commands are imported.
+        #: Importing them takes seconds and happens once per process, so it is
+        #: done here, beside the server, rather than in the first request
+        #: that needs them.
+        self.warm = threading.Event()
+        threading.Thread(target=self._warm_up, name="warm-up", daemon=True).start()
+
+    def _warm_up(self) -> None:
+        from idleonwikibot.facts.registry import all_facts
+        from idleonwikibot.repos.registry import all_repositories
+
+        try:
+            all_repositories()
+            all_facts()
+            catalogue.entries()
+            render.nav()
+        finally:
+            self.warm.set()
 
     @property
     def roots(self) -> labelling_view.Roots:
         return labelling_view.Roots(self.sections_root, self.exported_root, self.archive.root)
 
 
-class Handler(BaseHTTPRequestHandler):
+class Handler(WorkRoutes):
     #: Narrows the base class's more general `socketserver.BaseServer` type --
     #: an `ArchiveServer` is the only kind this handler is ever attached to.
     server: ArchiveServer
 
-    #: Chunked transfer encoding is an HTTP/1.1 feature, and the run view needs
-    #: it: a ten-minute `update` has to appear while it runs, not at the end.
-    #: The base class defaults to 1.0. Every other response goes through `_send`,
-    #: which has always set an accurate `Content-Length`, so nothing else has to
-    #: change for the connection to stay in sync.
+    #: Every response but an event stream goes through `_send`, which sets an
+    #: accurate `Content-Length`, so the connection stays in sync and is kept.
+    #: An event stream says `Connection: close` and ends the connection.
     protocol_version = "HTTP/1.1"
 
     def log_message(self, format: str, *args: Any) -> None:
         pass  # noqa: A002 - stdlib's signature; a developer tool needs no access log
 
     def do_GET(self) -> None:
-        """Serve one request, turning a missing thing into a 404 with its reason.
+        """Serve one request; a missing thing is a page saying what makes it.
 
-        The three caught exceptions are all "you asked for something that is not
-        there" -- an unknown label, a bad query value, a capture that never held
-        the artefact. Anything else propagates and reaches the terminal, because
-        a local read-only app hiding its own bugs behind a 404 helps nobody.
+        An unknown name or a bad query value (``KeyError``, ``ValueError``) is a
+        404: nothing answers at that address. A file not made yet
+        (``FileNotFoundError``, ``MissingArtefact``) is the page that exists,
+        saying what is missing and offering the command that makes it. Any
+        other error is a 500 page naming it, with the traceback printed to the
+        terminal: a local app hiding its own bugs helps nobody, and an empty
+        response tells nobody anything. ``/api``, ``/blob`` and ``/diff`` are
+        read by scripts and answer in plain text.
         """
         split = urlsplit(self.path)
         query = {k: v[0] for k, v in parse_qs(split.query).items()}
+        plain = split.path.startswith(("/api/", "/blob/", "/diff/"))
         try:
-            self._route(split.path, query)
+            with preparing.answering():
+                self._route(split.path, query)
         except (KeyError, ValueError, FileNotFoundError, MissingArtefact) as error:
-            self._send(HTTPStatus.NOT_FOUND, "text/plain; charset=utf-8", str(error).encode("utf-8"))
+            absent = isinstance(error, (KeyError, ValueError))
+            status = HTTPStatus.NOT_FOUND if absent or plain else HTTPStatus.OK
+            if plain:
+                self._send(status, "text/plain; charset=utf-8", _text(error))
+            else:
+                body = render.missing(split.path, str(error), found=not absent)
+                self._send(status, "text/html; charset=utf-8", body)
+        except preparing.Preparing as pending:
+            if plain:
+                self._send(HTTPStatus.ACCEPTED, "application/json", _json({"preparing": pending.what}))
+            else:
+                self._send(HTTPStatus.OK, "text/html; charset=utf-8",
+                           _html("preparing.html", what=pending.what, nav_section=None))
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            return
+        except Exception as error:  # noqa: BLE001 - answered with a page; printed in full
+            traceback.print_exc(file=sys.stderr)
+            self._send(
+                HTTPStatus.INTERNAL_SERVER_ERROR,
+                "text/html; charset=utf-8",
+                render.failed(split.path, error),
+            )
 
     def _route(self, path: str, query: dict[str, str]) -> None:
         archive = self.server.archive
@@ -229,8 +242,20 @@ class Handler(BaseHTTPRequestHandler):
             self._api_data_links(archive, parts[2])
         elif parts[0] == "api" and len(parts) >= 3 and parts[1] == "data":
             self._api_data(archive, parts[2])
-        elif parts[0] == "api" and len(parts) == 2 and parts[1] == "running":
-            self._api_running()
+        elif parts[0] == "api" and len(parts) == 2 and parts[1] == "jobs":
+            self._api_jobs()
+        elif parts[0] == "api" and len(parts) == 4 and parts[1] == "jobs" and parts[3] == "events":
+            self._events(parts[2], query)
+        elif parts[0] == "api" and len(parts) == 2 and parts[1] == "commit":
+            self._api_commit()
+        elif parts[0] == "jobs" and len(parts) == 1:
+            self._jobs_page()
+        elif parts[0] == "jobs" and len(parts) == 2:
+            self._job_page(parts[1])
+        elif parts[0] == "jobs" and len(parts) == 3 and parts[2] == "log":
+            self._job_log(parts[1])
+        elif parts[0] == "commit" and len(parts) == 1:
+            self._commit_page()
         elif parts[0] == "capture" and len(parts) == 1:
             self._capture_page(archive, query)
         elif parts == ["facts", "code"]:
@@ -267,6 +292,12 @@ class Handler(BaseHTTPRequestHandler):
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
     def _changelog(self, archive: Archive, old: str | None, new: str | None) -> None:
+        held = len(views.picker_versions(archive))
+        if held < 2:
+            # Not made yet rather than not found: the next capture makes it.
+            raise FileNotFoundError(
+                f"The archive holds {held} capture(s) and a changelog compares two."
+            )
         try:
             context = views.changelog_context(archive, old, new)
         except views.NeedsRederiving as pending:
@@ -542,9 +573,18 @@ class Handler(BaseHTTPRequestHandler):
     # ------------------------------------------------------------------
 
     def _api_rules(self, archive: Archive, label: str) -> None:
-        context = views.rule_browser_context(archive, label)
-        payload = {"detailed": context.detailed, "rules": [asdict(r) for r in context.rules]}
-        self._send(HTTPStatus.OK, "application/json", _json(payload))
+        """One capture's rules laid out for the browser: seconds once, so prepared."""
+
+        def make() -> bytes:
+            context = views.rule_browser_context(archive, label)
+            return _json({"detailed": context.detailed, "rules": [asdict(r) for r in context.rules]})
+
+        held = archive.by_label(label).path(Artefact.RULES)
+        stamp = held.stat().st_mtime if held.is_file() else None
+        body = preparing.ready(
+            "rules", (str(archive.root), label, stamp), f"Laying out the rules of {label}", make
+        )
+        self._send(HTTPStatus.OK, "application/json", body)
 
     def _api_handlers(self, archive: Archive, label: str) -> None:
         """One capture's handlers, or none where they were never written.
@@ -571,30 +611,14 @@ class Handler(BaseHTTPRequestHandler):
     # commands
     # ------------------------------------------------------------------
 
-    def _api_running(self) -> None:
-        """What is running, for the strip every page shows.
-
-        Deliberately tiny and deliberately uncached: it is polled every two
-        seconds by every open tab, and the whole answer is a command line and a
-        timestamp. `{}` when nothing is running, rather than a 404 -- "nothing
-        is running" is an answer, and a 404 in the console every two seconds on
-        an idle app is noise nobody can act on.
-        """
-        running = runner.current()
-        payload = (
-            {}
-            if running is None
-            else {"command": running.command_line, "started": running.started}
-        )
-        self._send(HTTPStatus.OK, "application/json", _json(payload))
-
     def _commands_page(self) -> None:
         body = _html(
             "commands.html",
             groups=commands.by_group(),
             withheld=commands.WITHHELD,
-            running=runner.current(),
-            runs=runner.recent_runs(),
+            current=self.server.jobs.current(),
+            waiting=self.server.jobs.waiting(),
+            runs=self.server.jobs.recent_runs(),
         )
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
@@ -614,26 +638,37 @@ class Handler(BaseHTTPRequestHandler):
         body = _html(
             "command.html",
             spec=spec,
-            running=runner.current(),
             versions=views.version_choices(archive),
+            nav_section=render.section_for(f"/commands/{spec.slug}"),
         )
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
     def do_POST(self) -> None:
-        """Run a command, record a review decision, or preview or save labels.
+        """Start or cancel a job, record a review decision, save labels, or commit.
 
         GET is every other route because the rest of the app reads. These
-        change something on disk -- a subprocess, an override entry, the
-        labelled table's files -- so they are POSTs, and they are the only
-        places in the server a request can.
+        change something -- a job, an override entry, the labelled table's
+        files, a commit -- so they are POSTs, and they are the only places in
+        the server a request can.
         """
         split = urlsplit(self.path)
         path = split.path.rstrip("/")
-        if path not in ("/run", "/review/decide", "/label/preview", "/label/save", "/capture/offer", "/capture/save"):
+        if path not in (
+            "/run", "/jobs/cancel", "/review/decide", "/label/preview", "/label/save",
+            "/capture/offer", "/capture/save",
+            "/commit", "/commit/undo", "/commit/push", "/commit/tests",
+        ):
             self._send(HTTPStatus.NOT_FOUND, "text/plain; charset=utf-8", b"Not found.")
             return
         length = int(self.headers.get("Content-Length") or 0)
         body = self.rfile.read(length).decode("utf-8")
+        with preparing.answering():
+            self._post(path, body)
+
+    def _post(self, path: str, body: str) -> None:
+        if path.startswith("/commit"):
+            self._commit_post(path, body)
+            return
         if path.startswith("/label/"):
             self._label(path, body)
             return
@@ -643,6 +678,9 @@ class Handler(BaseHTTPRequestHandler):
         values = {k: v[0] for k, v in parse_qs(body, keep_blank_values=True).items()}
         if path == "/review/decide":
             self._decide(values)
+            return
+        if path == "/jobs/cancel":
+            self._cancel(values)
             return
         self._run(values)
 
@@ -659,7 +697,15 @@ class Handler(BaseHTTPRequestHandler):
                 answer = labelling_view.preview_payload(roots, payload)
             else:
                 answer = labelling_view.save_payload(roots, payload)
-        except (KeyError, ValueError) as error:
+                check = answer.pop("check", None)
+                if check is not None:
+                    job = self.server.jobs.submit("label check", check, runner.display(check))
+                    answer["job"] = job.summary()
+        except preparing.Preparing as pending:
+            self._send(HTTPStatus.SERVICE_UNAVAILABLE, "text/plain; charset=utf-8",
+                       _text(f"Still preparing: {pending.what}. Try again in a moment."))
+            return
+        except (KeyError, ValueError, jobs.Refused) as error:
             self._send(HTTPStatus.BAD_REQUEST, "text/plain; charset=utf-8", _text(error))
             return
         self._send(HTTPStatus.OK, "application/json", _json(answer))
@@ -677,6 +723,10 @@ class Handler(BaseHTTPRequestHandler):
                 answer = capture_view.offer_payload(archive, payload)
             else:
                 answer = capture_view.save_payload(archive, payload, paths.REPO_ROOT)
+        except preparing.Preparing as pending:
+            self._send(HTTPStatus.SERVICE_UNAVAILABLE, "text/plain; charset=utf-8",
+                       _text(f"Still preparing: {pending.what}. Try again in a moment."))
+            return
         except (KeyError, ValueError, FileNotFoundError, MissingArtefact) as error:
             self._send(HTTPStatus.BAD_REQUEST, "text/plain; charset=utf-8", _text(error))
             return
@@ -712,57 +762,6 @@ class Handler(BaseHTTPRequestHandler):
             )
             return
         self._send(HTTPStatus.OK, "text/plain; charset=utf-8", _text(written))
-
-    def _run(self, values: dict[str, str]) -> None:
-        """Check, claim the one run slot, and stream.
-
-        The order matters. Everything that can refuse does so before a single
-        byte of the response is written, because once the stream is open the
-        status line is already sent and a refusal can only be prose in the
-        output. So an unknown command is a 400, an unconfirmed one a 403, and a
-        second concurrent run a 409 -- all of them before `execute` starts.
-        """
-        try:
-            spec = commands.find(values.get("command", ""))
-            runner.check_confirmation(spec, values)
-            argv = runner.argv_for(spec, values)
-        except (KeyError, runner.ArgumentError) as error:
-            self._send(
-                HTTPStatus.BAD_REQUEST, "text/plain; charset=utf-8", _text(error)
-            )
-            return
-        except runner.ConfirmationError as error:
-            self._send(HTTPStatus.FORBIDDEN, "text/plain; charset=utf-8", _text(error))
-            return
-
-        try:
-            with runner.claim(runner.display(argv)):
-                self._stream(runner.execute(argv))
-        except runner.BusyError as error:
-            self._send(HTTPStatus.CONFLICT, "text/plain; charset=utf-8", _text(error))
-
-    def _stream(self, lines: Iterable[str]) -> None:
-        """Send lines as they arrive, chunked.
-
-        Buffering the whole run and sending it at the end would need no chunking
-        and would defeat the point: `update` takes minutes, and a page that
-        shows nothing until it finishes cannot be told from one that has hung.
-        """
-        self.send_response(HTTPStatus.OK)
-        self.send_header("Content-Type", "text/plain; charset=utf-8")
-        self.send_header("Transfer-Encoding", "chunked")
-        self.send_header("Cache-Control", "no-store")
-        self.end_headers()
-        for line in lines:
-            self._chunk(f"{line}\n".encode())
-        self.wfile.write(b"0\r\n\r\n")
-        self.wfile.flush()
-
-    def _chunk(self, payload: bytes) -> None:
-        self.wfile.write(f"{len(payload):x}\r\n".encode("ascii"))
-        self.wfile.write(payload)
-        self.wfile.write(b"\r\n")
-        self.wfile.flush()
 
     # ------------------------------------------------------------------
     # blobs
@@ -824,14 +823,6 @@ class Handler(BaseHTTPRequestHandler):
         self._send(HTTPStatus.OK, "image/png", data)
 
     # ------------------------------------------------------------------
-
-    def _send(self, status: HTTPStatus, content_type: str, body: bytes) -> None:
-        self.send_response(status)
-        self.send_header("Content-Type", content_type)
-        self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
-
 
 def serve(
     port: int = 8000, archive_root: Path = ARCHIVE_ROOT, open_browser: bool = True

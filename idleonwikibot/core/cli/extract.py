@@ -30,6 +30,7 @@ import argparse
 import time
 from pathlib import Path
 
+from idleonwikibot.core.cli import progress
 from idleonwikibot.core.cli.common import add_archive_root, add_common, fail
 from idleonwikibot.core.cli.resolve import Resolution, add_version, bundle_for
 from idleonwikibot.core.extract.facts_pass import facts_pass
@@ -39,6 +40,13 @@ from idleonwikibot.core.extract.runner import extract_bundle
 from idleonwikibot.core.extract.source import BundleSource, GameNotFound
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.facts.registry import all_facts
+
+#: What a full extraction reports. It discovers its candidates as it walks the
+#: bundle, so the extraction itself is one stage with no count.
+STAGES = ("reading the asset blob", "extracting")
+
+#: What ``--facts-only`` reports.
+FACTS_STAGES = ("parsing the bundle", "running the facts")
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -95,10 +103,13 @@ def run(args: argparse.Namespace) -> int:
     if args.only and not args.facts_only:
         return fail("--only rereads facts: give it with --facts-only")
     if args.facts_only:
+        progress.stages(*FACTS_STAGES)
         return _facts_only(source, args.sections_root / label, [args.only] if args.only else [])
 
     # The blob beside the bundle holds Stencyl's resource table, which is what
     # names `sprite-673-54.png`. Its absence costs those names, nothing else.
+    progress.stages(*STAGES)
+    progress.stage(STAGES[0])
     pak = None
     pak_error = None
     archived = _archived_pak(resolved) if args.pak is None else None
@@ -112,6 +123,7 @@ def run(args: argparse.Namespace) -> int:
         except (PakError, GameNotFound) as error:
             pak_error = error
 
+    progress.stage(STAGES[1])
     started = time.monotonic()
     report = extract_bundle(source, label, args.sections_root, pak=pak)
     elapsed = time.monotonic() - started
@@ -153,7 +165,10 @@ def _facts_only(source: BundleSource, destination: Path, only: list[str]) -> int
     if unknown:
         return fail(f"no fact is named {', '.join(unknown)}")
     started = time.monotonic()
-    results = facts_pass(parse(source.data), source.data, destination, indent=1, only=only)
+    progress.stage(FACTS_STAGES[0])
+    tree = parse(source.data)
+    progress.stage(FACTS_STAGES[1])
+    results = facts_pass(tree, source.data, destination, indent=1, only=only)
     for result in results:
         said = result.error or f"{result.entries} records"
         print(f"  {result.name:<34}: {result.status}, {said}")

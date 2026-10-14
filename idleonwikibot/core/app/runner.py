@@ -1,41 +1,21 @@
-"""Run the real command in a real subprocess, and stream what it prints.
+"""Build the argv a command form describes, and refuse what it may not run.
 
-Not the handler in-process, for three reasons and the third is the one that
-matters. A crash takes down a worker rather than the server. Output streams
-without any capture plumbing. And the app **provably runs what you would have
-typed**: :func:`argv_for` builds one argv, :func:`display` renders that same
-argv for the page, and the subprocess runs it. There is no second route into the
-pipeline for the app to drift down, because there is no second route at all.
+The app runs the real command in a real subprocess, as a job (:mod:`app.jobs`).
+:func:`argv_for` builds one argv, :func:`display` renders that same argv for the
+page, and the job runs it, so the app **provably runs what you would have
+typed**: there is no second route into the pipeline for the app to drift down.
 
-**One run at a time.** Two concurrent ``update`` runs would interleave writes
-into the archive, which is the one directory with no second copy. The lock is a
-refusal rather than a queue: a second run is told what is already going and
-declines. A queued ``update`` starting twenty minutes later, against a Steam
-install that may have changed underneath it, is worse than one that never
-started.
-
-**Every run is recorded**, to ``generated/runs.jsonl``. A terminal has
-scrollback; an app that makes these actions one click away has nothing unless it
-keeps a record, and needs one more for exactly that reason.
+A command that writes to ``archive/`` -- the one directory with no second copy
+-- runs only once its own label is typed back (:func:`check_confirmation`).
 """
 
 from __future__ import annotations
 
-import json
-import os
 import shlex
-import subprocess
 import sys
-import threading
-import time
-from collections.abc import Iterator, Mapping, Sequence
-from contextlib import contextmanager
-from dataclasses import dataclass
-from datetime import datetime
-from pathlib import Path
+from collections.abc import Mapping, Sequence
 
 from idleonwikibot.core.app.commands import ArgSpec, CommandSpec, Kind, Tier
-from idleonwikibot.paths import REPO_ROOT, RUN_LOG
 
 #: Form fields that are not arguments: which command to run, and the typed
 #: confirmation. Anything else the form sends that is not an argument is an
@@ -57,56 +37,6 @@ class ArgumentError(Exception):
 
 class ConfirmationError(Exception):
     """A command that writes to the archive was not confirmed by typing."""
-
-
-class BusyError(Exception):
-    """Something is already running, and only one thing runs at a time."""
-
-
-@dataclass(frozen=True, slots=True)
-class Running:
-    """What is running now, for the refusal message a second run gets."""
-
-    command_line: str
-    started: str
-
-
-_state_lock = threading.Lock()
-_current: Running | None = None
-
-
-def current() -> Running | None:
-    """What is running, or None. Safe to call from any thread."""
-    with _state_lock:
-        return _current
-
-
-@contextmanager
-def claim(command_line: str) -> Iterator[None]:
-    """Hold the one run slot, or refuse.
-
-    Raises:
-        BusyError: If a run is already in flight, naming it and when it started
-            -- "busy" on its own tells the operator nothing they can act on.
-    """
-    global _current
-    with _state_lock:
-        if _current is not None:
-            raise BusyError(
-                f"{_current.command_line} has been running since "
-                f"{_current.started}. One run at a time: two at once would "
-                f"interleave writes into the archive."
-            )
-        _current = Running(command_line, _now())
-    try:
-        yield
-    finally:
-        with _state_lock:
-            _current = None
-
-
-def _now() -> str:
-    return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
 
 def display(argv: Sequence[str]) -> str:
@@ -284,76 +214,3 @@ def check_confirmation(spec: CommandSpec, values: Mapping[str, str]) -> None:
             f"{spec.name} writes to the archive, which has no second copy. "
             f"Type {wanted!r} to confirm."
         )
-
-
-def _record(
-    log_path: Path, argv: Sequence[str], exit_code: int, started: str, elapsed: float
-) -> None:
-    """Append one line to the run log, and never fail the run over it."""
-    entry = {
-        "started": started,
-        "elapsed": round(elapsed, 2),
-        "exit_code": exit_code,
-        "command": display(argv),
-    }
-    log_path.parent.mkdir(parents=True, exist_ok=True)
-    with log_path.open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(entry) + "\n")
-
-
-def recent_runs(limit: int = 20, log_path: Path | None = None) -> list[dict[str, object]]:
-    """The last few runs, newest first. An absent log is no runs, not an error."""
-    log_path = log_path or RUN_LOG
-    if not log_path.is_file():
-        return []
-    lines = log_path.read_text(encoding="utf-8").splitlines()
-    out: list[dict[str, object]] = []
-    for line in reversed(lines):
-        if len(out) == limit:
-            break
-        if line.strip():
-            out.append(json.loads(line))
-    return out
-
-
-def execute(argv: Sequence[str], log_path: Path | None = None) -> Iterator[str]:
-    """Run argv, yielding the command line, then output as it arrives, then a summary.
-
-    The command line is the stream's own first line rather than something the
-    page renders separately, so what is shown and what ran cannot come apart.
-
-    ``PYTHONUNBUFFERED`` goes in the environment rather than ``-u`` in the argv:
-    without it the child buffers its stdout when it is a pipe and a ten-minute
-    ``update`` delivers everything at the end, which is the whole thing this is
-    for. Putting it in the environment keeps the argv exactly what a person
-    would type.
-
-    The log path is resolved here rather than in the signature so that a test
-    can redirect it: a default argument is bound once, at import, and a suite
-    that appended to the real ``generated/runs.jsonl`` would be writing into
-    the developer's own history.
-    """
-    log_path = log_path or RUN_LOG
-    line = display(argv)
-    yield f"$ {line}"
-    started = _now()
-    clock = time.monotonic()
-    process = subprocess.Popen(
-        list(argv),
-        cwd=REPO_ROOT,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        text=True,
-        bufsize=1,
-        env={**os.environ, "PYTHONUNBUFFERED": "1"},
-    )
-    assert process.stdout is not None
-    try:
-        for output in process.stdout:
-            yield output.rstrip("\n")
-    finally:
-        process.stdout.close()
-        exit_code = process.wait()
-    elapsed = time.monotonic() - clock
-    _record(log_path, argv, exit_code, started, elapsed)
-    yield f"[exit {exit_code}, {elapsed:.1f}s]"

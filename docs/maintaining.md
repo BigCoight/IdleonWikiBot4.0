@@ -12,7 +12,11 @@ Every example below was done in the app on build 1.22. Start the app with:
 python -m idleonwikibot app
 ```
 
-It opens on <http://127.0.0.1:8000/>. Each section names the page it uses.
+It opens on <http://127.0.0.1:8000/>. Each section names the page it uses. The
+header groups the pages by task: **Update**, **Data**, **Facts**, **Wiki** and
+**Tools**. Anything that takes more than a moment runs as a job: the page shows
+its stage and a bar, a **Cancel** button and its output, and the strip at the
+foot of every page shows what is running.
 
 ## Contents
 
@@ -28,12 +32,21 @@ It opens on <http://127.0.0.1:8000/>. Each section names the page it uses.
 
 ### Run `update`
 
-When Steam installs a new build, run `update`, either in a terminal or from
-`/commands` in the app:
+When Steam installs a new build, run `update`: **Update → Run update** in the
+app, or in a terminal:
 
 ```bash
 python -m idleonwikibot update
 ```
+
+In the app it runs as a job. The bar counts its ten stages -- naming the build,
+extracting, exporting (with a count of repositories), deciphering logic and the
+rest -- and the output arrives as it is printed. Leaving the page does not stop
+it, and coming back follows it again; its whole log stays on **Tools → Jobs**.
+`update` does not wait behind another job: while one runs, it is refused and
+says which.
+
+![update running as a job](images/update-job.png)
 
 It reads the installed build, extracts and exports it, and archives it. It
 compares the new build with the one before and lists what nothing reads. It
@@ -508,6 +521,18 @@ with the new, and compare the keys of every exported file. A new repository is
 are `format: false`. `renderer` is measured the same way, by comparing the
 deciphered rules' text. `release`, run on `main` after a merge, numbers the
 version from the notes; never edit `RELEASES.md` by hand.
+
+### Committing from the app
+
+**Tools → Commit** lists every file changed since the last commit, each with its
+diff, and runs the tests that touch them -- the changed test files and every
+test that names a changed module. Everything is ticked except `.claude/`. Write
+a message and press **Commit**; if a touched test failed it asks again.
+**Push** is a separate button and asks again. **Undo this commit** takes back
+the last commit the app made, while nothing came after it and it is not
+pushed; its changes come back to the list.
+
+![The commit view](images/commit.png)
 
 ### Refreshing `latest/`
 

@@ -68,16 +68,23 @@ class Tier(StrEnum):
 
 
 class Group(StrEnum):
-    """The four headings the board thinks in. The value is the heading."""
+    """The headings the board thinks in. The value is the heading."""
 
     CAPTURE = "Capture and compare"
     EXPORT = "Extract and export"
     INSPECT = "Inspect"
+    WIKI = "Wiki"
     MAINTAIN = "Maintain"
 
 
 #: The order the groups are listed in, which is patch day first.
-GROUP_ORDER = (Group.CAPTURE, Group.EXPORT, Group.INSPECT, Group.MAINTAIN)
+GROUP_ORDER = (Group.CAPTURE, Group.EXPORT, Group.INSPECT, Group.WIKI, Group.MAINTAIN)
+
+#: Commands named with this prefix are listed under :attr:`Group.WIKI` when
+#: nothing classifies them. Listing is all the prefix decides: an unclassified
+#: wiki command still asks for typed confirmation, because most of them write
+#: to the live wiki.
+WIKI_PREFIX = "wiki"
 
 
 @dataclass(frozen=True, slots=True)
@@ -209,6 +216,9 @@ CLASSIFIED: dict[str, Classification] = {
     # is the review view's job and it writes one entry at a time.
     "naming": Classification(Tier.WRITES_GENERATED, Group.INSPECT),
     "new-repo": Classification(Tier.WRITES_GENERATED, Group.EXPORT),
+    # Writes one history per fact under `generated/facts/history/`, and reads
+    # the archived bundles without writing to them.
+    "facts-history": Classification(Tier.WRITES_GENERATED, Group.EXPORT),
 }
 
 #: A command added to `cli/` since this table was last read appears anyway -- the
@@ -300,6 +310,8 @@ def _spec(path: tuple[str, ...], parser: argparse.ArgumentParser) -> CommandSpec
     name = " ".join(path)
     known = CLASSIFIED.get(name)
     classification = known or UNCLASSIFIED
+    if known is None and name.startswith(WIKI_PREFIX):
+        classification = Classification(UNCLASSIFIED.tier, Group.WIKI)
     return CommandSpec(
         path=path,
         help=(parser.description or "").strip(),
