@@ -434,8 +434,10 @@ python -m idleonwikibot server fetch
 ### `server record`
 
 Signs in and adds the tournament shop's current shop day to
-`archive-server/tournament-history.jsonl`, unless that day is already there. It
-needs no game install; the daily GitHub Actions run uses it. Setup (the
+`archive-server/tournament-history.jsonl`, unless that day is already there. It also adds a line to
+`archive-server/leaderboard-history.jsonl` for each tournament division and raid
+tier whose top three changed. Those named results are recorded by the
+maintainer's choice. It needs no game install; the daily GitHub Actions run uses it. Setup (the
 `IDLEON_REFRESH_TOKEN` secret, the first run, what a failed run means) is in
 *The daily tournament record* in [workflow.md](workflow.md).
 

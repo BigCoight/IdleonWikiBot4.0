@@ -1,4 +1,5 @@
-# Records the tournament shop's shop day in archive-server/tournament-history.jsonl.
+# Records the tournament shop's shop day in archive-server/tournament-history.jsonl
+# and the top three of each leaderboard in archive-server/leaderboard-history.jsonl.
 # Triggers are `schedule` and `workflow_dispatch` only: a pull request never runs
 # with the secret. A run that finds the day already recorded changes nothing.
 name: tournament-record
@@ -37,19 +38,19 @@ jobs:
           umask 077
           printf 'refresh_token = "%s"\n' "$IDLEON_REFRESH_TOKEN" > "$RUNNER_TEMP/idleon-server-credentials.toml"
           echo "IDLEON_SERVER_CREDENTIALS=$RUNNER_TEMP/idleon-server-credentials.toml" >> "$GITHUB_ENV"
-      - name: Record the shop day
+      - name: Record the shop day and the leaderboards
         run: python -m idleonwikibot server record
       - name: Remove the credentials
         if: always()
         run: rm -f "$RUNNER_TEMP/idleon-server-credentials.toml"
       - name: Commit the history when it changed
         run: |
-          if [ -z "$(git status --porcelain -- archive-server/tournament-history.jsonl)" ]; then
+          if [ -z "$(git status --porcelain -- archive-server/tournament-history.jsonl archive-server/leaderboard-history.jsonl archive-server/leaderboard-pets.json)" ]; then
             echo "nothing new"
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add archive-server/tournament-history.jsonl
-            git commit -m "Tournament shop history: new shop day"
+            git add archive-server/tournament-history.jsonl archive-server/leaderboard-history.jsonl archive-server/leaderboard-pets.json
+            git commit -m "Tournament shop and leaderboard history: new readings"
             git push
           fi

@@ -101,3 +101,19 @@ snapshot taken against the bundle.**
   snapshot needs the installed game (`fetch.installed`) that the runner lacks.
 - **The history repository covers the shop only.** A level-up can name a
   companion the shop also offers, so one `day:companionId` key cannot hold both.
+
+## Leaderboards (supersedes "leaderboards are not fetched")
+
+Named results are recorded by the maintainer's choice (2026-10-14).
+- **Addressing.** `_T_LEAD/T<n>` and `_RD_LEAD/R<n>` are one document per division
+  or tier index (`n` in 0..2), read by the client's init loop; `n` is not the day.
+  The day is `T` / `RD` from `_TOURNAMENT`, read in the same run.
+- **Read only while registration is open** (`C` / `RC` false); closed boards show
+  the previous standing.
+- **Entries.** Tournament `[name, points, pets...]`, raid `[name, pets survived,
+  "a;b;c"]`. No POW value is stored by the client; the pet list is kept instead.
+- **Pets are numbered.** Each pet token gets a number in
+  `archive-server/leaderboard-pets.json`; lines hold numbers, which keeps the
+  history small. The table only grows.
+- **Append rule.** A line is added when a board's top three differs from its last
+  line; a final standing is the last line for its day.

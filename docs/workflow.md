@@ -199,7 +199,8 @@ in once per run and keeps no token. `$IDLEON_SERVER_CREDENTIALS` or
 
 `.github/workflows/tournament-record.yml` runs `server record` every six hours
 and by hand, never on a pull request, and commits
-`archive-server/tournament-history.jsonl` when a new shop day was added. To set
+`archive-server/tournament-history.jsonl` when a new shop day was added, and
+`archive-server/leaderboard-history.jsonl` when a top three changed. To set
 it up, once:
 
 1. Take the refresh token as `server fetch` describes (`docs/commands.md`).

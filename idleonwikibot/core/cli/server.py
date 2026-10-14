@@ -125,6 +125,7 @@ def run_record(args: argparse.Namespace) -> int:
     except (auth.SignInRefused, record.RecordRefused) as error:
         return fail(error)
     print(f"shop day {taken.day}: {'added' if taken.added else 'already recorded'}")
+    print(f"leaderboards changed: {', '.join(taken.boards) or 'none'}")
     return 0
 
 
