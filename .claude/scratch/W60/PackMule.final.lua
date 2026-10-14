@@ -24,7 +24,7 @@ layout.levels = {
 }
 
 layout.crafts = {
-    caption = 'Items to Craft',
+    caption = '{list}',
     form = 'upgrade',
     columns = {
         { kind = 'item', head = 'Item', id = 'item', field = 'item' },
@@ -40,7 +40,16 @@ layout.crafts = {
                 kind = 'amount',
                 field = 'quantity',
                 after = 'x&#32;',
-                ['then'] = { { kind = 'link', field = 'item' } },
+                ['then'] = {
+                    {
+                        kind = 'picture',
+                        id = 'ingredient',
+                        field = 'ingredient_file',
+                        size = 24,
+                        name = 'item',
+                        name_link = true,
+                    },
+                },
             },
             sep = '<br>',
         },
@@ -48,7 +57,7 @@ layout.crafts = {
 }
 
 layout.materials = {
-    caption = 'Materials Needed',
+    caption = '{list}',
     form = 'upgrade',
     across = 5,
     columns = {

@@ -110,7 +110,7 @@
   },
   "crafts": {
    "key": "item",
-   "caption": "Items to Craft",
+   "caption": "{list}",
    "form": "upgrade",
    "filters": [
     "list"
@@ -156,8 +156,12 @@
       "after": "x&#32;",
       "then": [
        {
-        "kind": "link",
-        "field": "item"
+        "kind": "picture",
+        "id": "ingredient",
+        "field": "ingredient_file",
+        "size": 24,
+        "name": "item",
+        "name_link": true
        }
       ]
      },
@@ -174,6 +178,7 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Bean Slices.png",
        "item": "Bean Slices"
       }
      ]
@@ -187,6 +192,7 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Thread.png",
        "item": "Thread"
       }
      ]
@@ -200,6 +206,7 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Bean Slices.png",
        "item": "Bean Slices"
       }
      ]
@@ -213,6 +220,7 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Bean Slices.png",
        "item": "Bean Slices"
       }
      ]
@@ -226,10 +234,12 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Crimson String.png",
        "item": "Crimson String"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Cue Tape.png",
        "item": "Cue Tape"
       }
      ]
@@ -243,10 +253,12 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Bellows Token.png",
        "item": "Bellows Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Bill Brr Token.png",
        "item": "Bill Brr Token"
       }
      ]
@@ -260,10 +272,12 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Crude Oil.png",
        "item": "Crude Oil"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Grass Leaf.png",
        "item": "Grass Leaf"
       }
      ]
@@ -277,6 +291,7 @@
      "materials": [
       {
        "quantity": 2,
+       "ingredient_file": "1 HR Time Candy.png",
        "item": "1 HR Time Candy"
       }
      ]
@@ -290,14 +305,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Lonely Hunter Token.png",
        "item": "Lonely Hunter Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Hoggi Token.png",
        "item": "Hoggi Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Snouts Token.png",
        "item": "Snouts Token"
       }
      ]
@@ -311,14 +329,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Shuvelle Token.png",
        "item": "Shuvelle Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Yondergreen Token.png",
        "item": "Yondergreen Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Crystalswine Token.png",
        "item": "Crystalswine Token"
       }
      ]
@@ -332,18 +353,22 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Woodsman Token.png",
        "item": "Woodsman Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Glumlee Token.png",
        "item": "Glumlee Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Stiltzcho Token.png",
        "item": "Stiltzcho Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Funguy Token.png",
        "item": "Funguy Token"
       }
      ]
@@ -357,6 +382,7 @@
      "materials": [
       {
        "quantity": 4,
+       "ingredient_file": "Spore Cap.png",
        "item": "Spore Cap"
       }
      ]
@@ -370,18 +396,22 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Picnic Token.png",
        "item": "Picnic Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "TP Pete Token.png",
        "item": "TP Pete Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Sproutinald Token.png",
        "item": "Sproutinald Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Dazey Token.png",
        "item": "Dazey Token"
       }
      ]
@@ -395,18 +425,22 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Krunk Token.png",
        "item": "Krunk Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Tiki Chief Token.png",
        "item": "Tiki Chief Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Dog Bone Token.png",
        "item": "Dog Bone Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Papua Piggea Token.png",
        "item": "Papua Piggea Token"
       }
      ]
@@ -420,14 +454,17 @@
      "materials": [
       {
        "quantity": 2,
+       "ingredient_file": "Hot Dog.png",
        "item": "Hot Dog"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Copper Ore.png",
        "item": "Copper Ore"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Bleach Logs.png",
        "item": "Bleach Logs"
       }
      ]
@@ -441,18 +478,22 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Bandit Bob Token.png",
        "item": "Bandit Bob Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Snake Jar Token.png",
        "item": "Snake Jar Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Whattso Token.png",
        "item": "Whattso Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Cowbo Jones Token.png",
        "item": "Cowbo Jones Token"
       }
      ]
@@ -466,18 +507,22 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Loominadi Token.png",
        "item": "Loominadi Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Djonnut Token.png",
        "item": "Djonnut Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Scubidew Token.png",
        "item": "Scubidew Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Wellington Token.png",
        "item": "Wellington Token"
       }
      ]
@@ -491,18 +536,22 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Carpetiem Token.png",
        "item": "Carpetiem Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Goldric Token.png",
        "item": "Goldric Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Fishpaste Token.png",
        "item": "Fishpaste Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Cattleprod Token.png",
        "item": "Cattleprod Token"
       }
      ]
@@ -516,6 +565,7 @@
      "materials": [
       {
        "quantity": 2,
+       "ingredient_file": "2 HR Time Candy.png",
        "item": "2 HR Time Candy"
       }
      ]
@@ -529,6 +579,7 @@
      "materials": [
       {
        "quantity": 6,
+       "ingredient_file": "Frog Leg.png",
        "item": "Frog Leg"
       }
      ]
@@ -542,6 +593,7 @@
      "materials": [
       {
        "quantity": 6,
+       "ingredient_file": "Oak Logs.png",
        "item": "Oak Logs"
       }
      ]
@@ -555,10 +607,12 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Poison Froge.png",
        "item": "Poison Froge"
       },
       {
        "quantity": 5,
+       "ingredient_file": "Redox Salts.png",
        "item": "Redox Salts"
       }
      ]
@@ -572,10 +626,12 @@
      "materials": [
       {
        "quantity": 5,
+       "ingredient_file": "Butterfly.png",
        "item": "Butterfly"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Kebab Sticks.png",
        "item": "Kebab Sticks"
       }
      ]
@@ -589,10 +645,12 @@
      "materials": [
       {
        "quantity": 5,
+       "ingredient_file": "Iron Ore.png",
        "item": "Iron Ore"
       },
       {
        "quantity": 2,
+       "ingredient_file": "Small Mana Potion.png",
        "item": "Small Mana Potion"
       }
      ]
@@ -606,10 +664,12 @@
      "materials": [
       {
        "quantity": 5,
+       "ingredient_file": "Hermit Can.png",
        "item": "Hermit Can"
       },
       {
        "quantity": 2,
+       "ingredient_file": "Average Strength Potion.png",
        "item": "Average Strength Potion"
       }
      ]
@@ -623,10 +683,12 @@
      "materials": [
       {
        "quantity": 3,
+       "ingredient_file": "Golden Plop.png",
        "item": "Golden Plop"
       },
       {
        "quantity": 4,
+       "ingredient_file": "Woodular Circle.png",
        "item": "Woodular Circle"
       }
      ]
@@ -640,14 +702,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Easy FB Tundra NPC Token.png",
        "item": "Easy FB Tundra NPC Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Med FB Tundra NPC Token.png",
        "item": "Med FB Tundra NPC Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Hard FB Tundra NPC Token.png",
        "item": "Hard FB Tundra NPC Token"
       }
      ]
@@ -661,6 +726,7 @@
      "materials": [
       {
        "quantity": 8,
+       "ingredient_file": "Copper Ore.png",
        "item": "Copper Ore"
       }
      ]
@@ -674,14 +740,17 @@
      "materials": [
       {
        "quantity": 2,
+       "ingredient_file": "Woodular Circle.png",
        "item": "Woodular Circle"
       },
       {
        "quantity": 5,
+       "ingredient_file": "Distilled Water.png",
        "item": "Distilled Water"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Capitalist Case.png",
        "item": "Capitalist Case"
       }
      ]
@@ -695,10 +764,12 @@
      "materials": [
       {
        "quantity": 6,
+       "ingredient_file": "Jungle Logs.png",
        "item": "Jungle Logs"
       },
       {
        "quantity": 3,
+       "ingredient_file": "Small Life Potion.png",
        "item": "Small Life Potion"
       }
      ]
@@ -712,14 +783,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Easy Blunderhills NPC Token.png",
        "item": "Easy Blunderhills NPC Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Med Blunderhills NPC Token.png",
        "item": "Med Blunderhills NPC Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Hard Blunderhills NPC Token.png",
        "item": "Hard Blunderhills NPC Token"
       }
      ]
@@ -733,14 +807,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Easy Yumyum Dez NPC Token.png",
        "item": "Easy Yumyum Dez NPC Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Med Yumyum Dez NPC Token.png",
        "item": "Med Yumyum Dez NPC Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Hard Yumyum Dez NPC Token.png",
        "item": "Hard Yumyum Dez NPC Token"
       }
      ]
@@ -754,6 +831,7 @@
      "materials": [
       {
        "quantity": 3,
+       "ingredient_file": "4 HR Time Candy.png",
        "item": "4 HR Time Candy"
       }
      ]
@@ -767,10 +845,12 @@
      "materials": [
       {
        "quantity": 9,
+       "ingredient_file": "Golden Meat Pie.png",
        "item": "Golden Meat Pie"
       },
       {
        "quantity": 4,
+       "ingredient_file": "Nuget Cake.png",
        "item": "Nuget Cake"
       }
      ]
@@ -784,18 +864,22 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Golden Nomwich.png",
        "item": "Golden Nomwich"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Golden Hampter Gummy Candy.png",
        "item": "Golden Hampter Gummy Candy"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Pearler Shell.png",
        "item": "Pearler Shell"
       },
       {
        "quantity": 10,
+       "ingredient_file": "Ghost.png",
        "item": "Ghost"
       }
      ]
@@ -809,6 +893,7 @@
      "materials": [
       {
        "quantity": 20,
+       "ingredient_file": "Frog Leg.png",
        "item": "Frog Leg"
       }
      ]
@@ -822,10 +907,12 @@
      "materials": [
       {
        "quantity": 10,
+       "ingredient_file": "Forest Fibres.png",
        "item": "Forest Fibres"
       },
       {
        "quantity": 10,
+       "ingredient_file": "Fly.png",
        "item": "Fly"
       }
      ]
@@ -839,10 +926,12 @@
      "materials": [
       {
        "quantity": 12,
+       "ingredient_file": "Bean Slices.png",
        "item": "Bean Slices"
       },
       {
        "quantity": 10,
+       "ingredient_file": "Thread.png",
        "item": "Thread"
       }
      ]
@@ -856,10 +945,12 @@
      "materials": [
       {
        "quantity": 2,
+       "ingredient_file": "Mutant Crabbo.png",
        "item": "Mutant Crabbo"
       },
       {
        "quantity": 20,
+       "ingredient_file": "Redox Salts.png",
        "item": "Redox Salts"
       }
      ]
@@ -873,6 +964,7 @@
      "materials": [
       {
        "quantity": 2,
+       "ingredient_file": "12 HR Time Candy.png",
        "item": "12 HR Time Candy"
       }
      ]
@@ -886,10 +978,12 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Cedar Pendant.png",
        "item": "Cedar Pendant"
       },
       {
        "quantity": 25,
+       "ingredient_file": "Copper Bar.png",
        "item": "Copper Bar"
       }
      ]
@@ -903,6 +997,7 @@
      "materials": [
       {
        "quantity": 30,
+       "ingredient_file": "Copper Bar.png",
        "item": "Copper Bar"
       }
      ]
@@ -916,10 +1011,12 @@
      "materials": [
       {
        "quantity": 25,
+       "ingredient_file": "Talent Point Reset Fragment.png",
        "item": "Talent Point Reset Fragment"
       },
       {
        "quantity": 5,
+       "ingredient_file": "Distilled Water.png",
        "item": "Distilled Water"
       }
      ]
@@ -933,14 +1030,17 @@
      "materials": [
       {
        "quantity": 5,
+       "ingredient_file": "Melty Cube.png",
        "item": "Melty Cube"
       },
       {
        "quantity": 20,
+       "ingredient_file": "Snow Ball.png",
        "item": "Snow Ball"
       },
       {
        "quantity": 5,
+       "ingredient_file": "Iron Bar.png",
        "item": "Iron Bar"
       }
      ]
@@ -954,10 +1054,12 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Fishhead Pendant.png",
        "item": "Fishhead Pendant"
       },
       {
        "quantity": 30,
+       "ingredient_file": "Distilled Water.png",
        "item": "Distilled Water"
       }
      ]
@@ -971,14 +1073,17 @@
      "materials": [
       {
        "quantity": 5,
+       "ingredient_file": "Nuget Cake.png",
        "item": "Nuget Cake"
       },
       {
        "quantity": 20,
+       "ingredient_file": "Distilled Water.png",
        "item": "Distilled Water"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Googley Eyes.png",
        "item": "Googley Eyes"
       }
      ]
@@ -992,14 +1097,17 @@
      "materials": [
       {
        "quantity": 7,
+       "ingredient_file": "Ripped Tunic.png",
        "item": "Ripped Tunic"
       },
       {
        "quantity": 3,
+       "ingredient_file": "Minuteglass.png",
        "item": "Minuteglass"
       },
       {
        "quantity": 25,
+       "ingredient_file": "Distilled Water.png",
        "item": "Distilled Water"
       }
      ]
@@ -1013,14 +1121,17 @@
      "materials": [
       {
        "quantity": 4,
+       "ingredient_file": "Chaotic Amarok Slab.png",
        "item": "Chaotic Amarok Slab"
       },
       {
        "quantity": 10,
+       "ingredient_file": "Amarok Slab.png",
        "item": "Amarok Slab"
       },
       {
        "quantity": 25,
+       "ingredient_file": "Distilled Water.png",
        "item": "Distilled Water"
       }
      ]
@@ -1034,10 +1145,12 @@
      "materials": [
       {
        "quantity": 20,
+       "ingredient_file": "Copper Ore.png",
        "item": "Copper Ore"
       },
       {
        "quantity": 20,
+       "ingredient_file": "Trusty Nails.png",
        "item": "Trusty Nails"
       }
      ]
@@ -1051,14 +1164,17 @@
      "materials": [
       {
        "quantity": 10,
+       "ingredient_file": "Ripped Tunic.png",
        "item": "Ripped Tunic"
       },
       {
        "quantity": 10,
+       "ingredient_file": "Midnight Cookie.png",
        "item": "Midnight Cookie"
       },
       {
        "quantity": 25,
+       "ingredient_file": "Distilled Water.png",
        "item": "Distilled Water"
       }
      ]
@@ -1072,14 +1188,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Chizoars Blankie.png",
        "item": "Chizoars Blankie"
       },
       {
        "quantity": 15,
+       "ingredient_file": "Chizoar Stalagmite.png",
        "item": "Chizoar Stalagmite"
       },
       {
        "quantity": 30,
+       "ingredient_file": "Chizoar Spike.png",
        "item": "Chizoar Spike"
       }
      ]
@@ -1093,6 +1212,7 @@
      "materials": [
       {
        "quantity": 50,
+       "ingredient_file": "Oak Logs.png",
        "item": "Oak Logs"
       }
      ]
@@ -1106,6 +1226,7 @@
      "materials": [
       {
        "quantity": 50,
+       "ingredient_file": "Copper Ore.png",
        "item": "Copper Ore"
       }
      ]
@@ -1119,10 +1240,12 @@
      "materials": [
       {
        "quantity": 4,
+       "ingredient_file": "Crescent Scorpie.png",
        "item": "Crescent Scorpie"
       },
       {
        "quantity": 50,
+       "ingredient_file": "Redox Salts.png",
        "item": "Redox Salts"
       }
      ]
@@ -1136,10 +1259,12 @@
      "materials": [
       {
        "quantity": 15,
+       "ingredient_file": "Gold Ore.png",
        "item": "Gold Ore"
       },
       {
        "quantity": 2,
+       "ingredient_file": "Bullet.png",
        "item": "Bullet"
       }
      ]
@@ -1153,18 +1278,22 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Chizoars Caustic Scarf.png",
        "item": "Chizoars Caustic Scarf"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Strung Tooth of the Divine.png",
        "item": "Strung Tooth of the Divine"
       },
       {
        "quantity": 10,
+       "ingredient_file": "Kruk Cavity Tooth.png",
        "item": "Kruk Cavity Tooth"
       },
       {
        "quantity": 2,
+       "ingredient_file": "Lucky Lad.png",
        "item": "Lucky Lad"
       }
      ]
@@ -1178,14 +1307,17 @@
      "materials": [
       {
        "quantity": 30,
+       "ingredient_file": "Nomwich.png",
        "item": "Nomwich"
       },
       {
        "quantity": 20,
+       "ingredient_file": "Hot Dog.png",
        "item": "Hot Dog"
       },
       {
        "quantity": 10,
+       "ingredient_file": "Copper Ore.png",
        "item": "Copper Ore"
       }
      ]
@@ -1199,10 +1331,12 @@
      "materials": [
       {
        "quantity": 20,
+       "ingredient_file": "Copper Ore.png",
        "item": "Copper Ore"
       },
       {
        "quantity": 40,
+       "ingredient_file": "Bean Slices.png",
        "item": "Bean Slices"
       }
      ]
@@ -1216,10 +1350,12 @@
      "materials": [
       {
        "quantity": 10,
+       "ingredient_file": "Iron Bar.png",
        "item": "Iron Bar"
       },
       {
        "quantity": 50,
+       "ingredient_file": "Boring Brick.png",
        "item": "Boring Brick"
       }
      ]
@@ -1233,10 +1369,12 @@
      "materials": [
       {
        "quantity": 20,
+       "ingredient_file": "Iron Bar.png",
        "item": "Iron Bar"
       },
       {
        "quantity": 50,
+       "ingredient_file": "Glublin Ear.png",
        "item": "Glublin Ear"
       }
      ]
@@ -1250,10 +1388,12 @@
      "materials": [
       {
        "quantity": 70,
+       "ingredient_file": "Dune Soul.png",
        "item": "Dune Soul"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Distilled Water.png",
        "item": "Distilled Water"
       }
      ]
@@ -1267,6 +1407,7 @@
      "materials": [
       {
        "quantity": 75,
+       "ingredient_file": "Lucky Lad.png",
        "item": "Lucky Lad"
       }
      ]
@@ -1280,14 +1421,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Orange Tee.png",
        "item": "Orange Tee"
       },
       {
        "quantity": 25,
+       "ingredient_file": "Spore Cap.png",
        "item": "Spore Cap"
       },
       {
        "quantity": 50,
+       "ingredient_file": "Oak Logs.png",
        "item": "Oak Logs"
       }
      ]
@@ -1301,14 +1445,17 @@
      "materials": [
       {
        "quantity": 5,
+       "ingredient_file": "Nakeo Moleo.png",
        "item": "Nakeo Moleo"
       },
       {
        "quantity": 50,
+       "ingredient_file": "Redox Salts.png",
        "item": "Redox Salts"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Wooden Traps.png",
        "item": "Wooden Traps"
       }
      ]
@@ -1322,10 +1469,12 @@
      "materials": [
       {
        "quantity": 25,
+       "ingredient_file": "Iron Bar.png",
        "item": "Iron Bar"
       },
       {
        "quantity": 60,
+       "ingredient_file": "Jungle Logs.png",
        "item": "Jungle Logs"
       }
      ]
@@ -1339,14 +1488,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Silver Antique.png",
        "item": "Silver Antique"
       },
       {
        "quantity": 80,
+       "ingredient_file": "Gold Bar.png",
        "item": "Gold Bar"
       },
       {
        "quantity": 5,
+       "ingredient_file": "Ghost.png",
        "item": "Ghost"
       }
      ]
@@ -1360,14 +1512,17 @@
      "materials": [
       {
        "quantity": 6,
+       "ingredient_file": "Eternal Lord of The Undying Ember.png",
        "item": "Eternal Lord of The Undying Ember"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Natural Traps.png",
        "item": "Natural Traps"
       },
       {
        "quantity": 5,
+       "ingredient_file": "Dense Water.png",
        "item": "Dense Water"
       }
      ]
@@ -1381,10 +1536,12 @@
      "materials": [
       {
        "quantity": 50,
+       "ingredient_file": "Thread.png",
        "item": "Thread"
       },
       {
        "quantity": 50,
+       "ingredient_file": "Frog Leg.png",
        "item": "Frog Leg"
       }
      ]
@@ -1398,6 +1555,7 @@
      "materials": [
       {
        "quantity": 100,
+       "ingredient_file": "Copper Bar.png",
        "item": "Copper Bar"
       }
      ]
@@ -1411,6 +1569,7 @@
      "materials": [
       {
        "quantity": 100,
+       "ingredient_file": "Iron Ore.png",
        "item": "Iron Ore"
       }
      ]
@@ -1424,10 +1583,12 @@
      "materials": [
       {
        "quantity": 100,
+       "ingredient_file": "Crabbo.png",
        "item": "Crabbo"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Distilled Water.png",
        "item": "Distilled Water"
       }
      ]
@@ -1441,10 +1602,12 @@
      "materials": [
       {
        "quantity": 100,
+       "ingredient_file": "Ghost.png",
        "item": "Ghost"
       },
       {
        "quantity": 5,
+       "ingredient_file": "Sappy DNA Splicer.png",
        "item": "Sappy DNA Splicer"
       }
      ]
@@ -1458,14 +1621,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Copper Helmet.png",
        "item": "Copper Helmet"
       },
       {
        "quantity": 15,
+       "ingredient_file": "Iron Bar.png",
        "item": "Iron Bar"
       },
       {
        "quantity": 40,
+       "ingredient_file": "Thread.png",
        "item": "Thread"
       }
      ]
@@ -1479,14 +1645,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Copper Helmet.png",
        "item": "Copper Helmet"
       },
       {
        "quantity": 15,
+       "ingredient_file": "Iron Bar.png",
        "item": "Iron Bar"
       },
       {
        "quantity": 50,
+       "ingredient_file": "Bleach Logs.png",
        "item": "Bleach Logs"
       }
      ]
@@ -1500,10 +1669,12 @@
      "materials": [
       {
        "quantity": 30,
+       "ingredient_file": "Ice Age 3.png",
        "item": "Ice Age 3"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Bolstered DNA Splicer.png",
        "item": "Bolstered DNA Splicer"
       }
      ]
@@ -1517,14 +1688,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Orange Tee.png",
        "item": "Orange Tee"
       },
       {
        "quantity": 40,
+       "ingredient_file": "Red Spore Cap.png",
        "item": "Red Spore Cap"
       },
       {
        "quantity": 100,
+       "ingredient_file": "Bleach Logs.png",
        "item": "Bleach Logs"
       }
      ]
@@ -1538,10 +1712,12 @@
      "materials": [
       {
        "quantity": 25,
+       "ingredient_file": "Copper Ore.png",
        "item": "Copper Ore"
       },
       {
        "quantity": 120,
+       "ingredient_file": "Trusty Nails.png",
        "item": "Trusty Nails"
       }
      ]
@@ -1555,14 +1731,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Spore Tee.png",
        "item": "Spore Tee"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Orange Tee.png",
        "item": "Orange Tee"
       },
       {
        "quantity": 150,
+       "ingredient_file": "Thread.png",
        "item": "Thread"
       }
      ]
@@ -1576,14 +1755,17 @@
      "materials": [
       {
        "quantity": 2,
+       "ingredient_file": "Spore Tee.png",
        "item": "Spore Tee"
       },
       {
        "quantity": 2,
+       "ingredient_file": "Green Headband.png",
        "item": "Green Headband"
       },
       {
        "quantity": 150,
+       "ingredient_file": "Spore Cap.png",
        "item": "Spore Cap"
       }
      ]
@@ -1597,14 +1779,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Copper Helmet.png",
        "item": "Copper Helmet"
       },
       {
        "quantity": 15,
+       "ingredient_file": "Iron Bar.png",
        "item": "Iron Bar"
       },
       {
        "quantity": 80,
+       "ingredient_file": "Copper Ore.png",
        "item": "Copper Ore"
       }
      ]
@@ -1618,10 +1803,12 @@
      "materials": [
       {
        "quantity": 125,
+       "ingredient_file": "Slime Sludge.png",
        "item": "Slime Sludge"
       },
       {
        "quantity": 30,
+       "ingredient_file": "Copper Bar.png",
        "item": "Copper Bar"
       }
      ]
@@ -1635,10 +1822,12 @@
      "materials": [
       {
        "quantity": 10,
+       "ingredient_file": "Copper Bar.png",
        "item": "Copper Bar"
       },
       {
        "quantity": 150,
+       "ingredient_file": "Oak Logs.png",
        "item": "Oak Logs"
       }
      ]
@@ -1652,14 +1841,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Copper Boots.png",
        "item": "Copper Boots"
       },
       {
        "quantity": 100,
+       "ingredient_file": "Slime Sludge.png",
        "item": "Slime Sludge"
       },
       {
        "quantity": 40,
+       "ingredient_file": "Jungle Logs.png",
        "item": "Jungle Logs"
       }
      ]
@@ -1673,6 +1865,7 @@
      "materials": [
       {
        "quantity": 180,
+       "ingredient_file": "Fly.png",
        "item": "Fly"
       }
      ]
@@ -1686,6 +1879,7 @@
      "materials": [
       {
        "quantity": 180,
+       "ingredient_file": "Goldfish.png",
        "item": "Goldfish"
       }
      ]
@@ -1699,6 +1893,7 @@
      "materials": [
       {
        "quantity": 200,
+       "ingredient_file": "Jungle Logs.png",
        "item": "Jungle Logs"
       }
      ]
@@ -1712,10 +1907,12 @@
      "materials": [
       {
        "quantity": 200,
+       "ingredient_file": "Froge.png",
        "item": "Froge"
       },
       {
        "quantity": 3,
+       "ingredient_file": "Redox Salts.png",
        "item": "Redox Salts"
       }
      ]
@@ -1729,10 +1926,12 @@
      "materials": [
       {
        "quantity": 200,
+       "ingredient_file": "Forest Soul.png",
        "item": "Forest Soul"
       },
       {
        "quantity": 3,
+       "ingredient_file": "Redox Salts.png",
        "item": "Redox Salts"
       }
      ]
@@ -1746,14 +1945,17 @@
      "materials": [
       {
        "quantity": 100,
+       "ingredient_file": "Bleach Logs.png",
        "item": "Bleach Logs"
       },
       {
        "quantity": 50,
+       "ingredient_file": "Iron Ore.png",
        "item": "Iron Ore"
       },
       {
        "quantity": 60,
+       "ingredient_file": "Crude Oil.png",
        "item": "Crude Oil"
       }
      ]
@@ -1767,10 +1969,12 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Copper Helmet.png",
        "item": "Copper Helmet"
       },
       {
        "quantity": 150,
+       "ingredient_file": "Iron Bar.png",
        "item": "Iron Bar"
       }
      ]
@@ -1784,10 +1988,12 @@
      "materials": [
       {
        "quantity": 3,
+       "ingredient_file": "Torn Jeans.png",
        "item": "Torn Jeans"
       },
       {
        "quantity": 200,
+       "ingredient_file": "Iron Ore.png",
        "item": "Iron Ore"
       }
      ]
@@ -1801,10 +2007,12 @@
      "materials": [
       {
        "quantity": 125,
+       "ingredient_file": "Slime Sludge.png",
        "item": "Slime Sludge"
       },
       {
        "quantity": 100,
+       "ingredient_file": "Bleach Logs.png",
        "item": "Bleach Logs"
       }
      ]
@@ -1818,10 +2026,12 @@
      "materials": [
       {
        "quantity": 125,
+       "ingredient_file": "Slime Sludge.png",
        "item": "Slime Sludge"
       },
       {
        "quantity": 125,
+       "ingredient_file": "Trusty Nails.png",
        "item": "Trusty Nails"
       }
      ]
@@ -1835,10 +2045,12 @@
      "materials": [
       {
        "quantity": 250,
+       "ingredient_file": "Forest Soul.png",
        "item": "Forest Soul"
       },
       {
        "quantity": 5,
+       "ingredient_file": "Redox Salts.png",
        "item": "Redox Salts"
       }
      ]
@@ -1852,18 +2064,22 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Trimmed Rune Platelegs.png",
        "item": "Trimmed Rune Platelegs"
       },
       {
        "quantity": 20,
+       "ingredient_file": "Ripped Tunic.png",
        "item": "Ripped Tunic"
       },
       {
        "quantity": 2,
+       "ingredient_file": "Armor Upgrade Stone C.png",
        "item": "Armor Upgrade Stone C"
       },
       {
        "quantity": 3,
+       "ingredient_file": "Dootjat Eye.png",
        "item": "Dootjat Eye"
       }
      ]
@@ -1877,18 +2093,22 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Wooden Bow.png",
        "item": "Wooden Bow"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Gnarled Wand.png",
        "item": "Gnarled Wand"
       },
       {
        "quantity": 2,
+       "ingredient_file": "Wooden Spear.png",
        "item": "Wooden Spear"
       },
       {
        "quantity": 300,
+       "ingredient_file": "Thread.png",
        "item": "Thread"
       }
      ]
@@ -1902,14 +2122,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Sleek Shank.png",
        "item": "Sleek Shank"
       },
       {
        "quantity": 4,
+       "ingredient_file": "Glass Shard.png",
        "item": "Glass Shard"
       },
       {
        "quantity": 20,
+       "ingredient_file": "Distilled Water.png",
        "item": "Distilled Water"
       }
      ]
@@ -1923,10 +2146,12 @@
      "materials": [
       {
        "quantity": 200,
+       "ingredient_file": "Lost Batteries.png",
        "item": "Lost Batteries"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Double Barreled DNA Splicer.png",
        "item": "Double Barreled DNA Splicer"
       }
      ]
@@ -1940,10 +2165,12 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Strung Bludgeon.png",
        "item": "Strung Bludgeon"
       },
       {
        "quantity": 25,
+       "ingredient_file": "Distilled Water.png",
        "item": "Distilled Water"
       }
      ]
@@ -1957,10 +2184,12 @@
      "materials": [
       {
        "quantity": 200,
+       "ingredient_file": "Copper Bar.png",
        "item": "Copper Bar"
       },
       {
        "quantity": 180,
+       "ingredient_file": "Goldfish.png",
        "item": "Goldfish"
       }
      ]
@@ -1974,18 +2203,22 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Efaunt Helmet.png",
        "item": "Efaunt Helmet"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Fuscismatia.png",
        "item": "Fuscismatia"
       },
       {
        "quantity": 13,
+       "ingredient_file": "Minuteglass.png",
        "item": "Minuteglass"
       },
       {
        "quantity": 100,
+       "ingredient_file": "Ghost.png",
        "item": "Ghost"
       }
      ]
@@ -1999,18 +2232,22 @@
      "materials": [
       {
        "quantity": 100,
+       "ingredient_file": "Iron Bar.png",
        "item": "Iron Bar"
       },
       {
        "quantity": 100,
+       "ingredient_file": "Chain Link.png",
        "item": "Chain Link"
       },
       {
        "quantity": 100,
+       "ingredient_file": "Jungle Logs.png",
        "item": "Jungle Logs"
       },
       {
        "quantity": 100,
+       "ingredient_file": "Bullfrog Horn.png",
        "item": "Bullfrog Horn"
       }
      ]
@@ -2024,18 +2261,22 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Silver Stopwatch.png",
        "item": "Silver Stopwatch"
       },
       {
        "quantity": 1,
+       "ingredient_file": "BobGoldPickle Chain.png",
        "item": "BobGoldPickle Chain"
       },
       {
        "quantity": 20,
+       "ingredient_file": "Dense Water.png",
        "item": "Dense Water"
       },
       {
        "quantity": 400,
+       "ingredient_file": "Spontaneity Salts.png",
        "item": "Spontaneity Salts"
       }
      ]
@@ -2049,10 +2290,12 @@
      "materials": [
       {
        "quantity": 425,
+       "ingredient_file": "Butterfly.png",
        "item": "Butterfly"
       },
       {
        "quantity": 2,
+       "ingredient_file": "Distilled Water.png",
        "item": "Distilled Water"
       }
      ]
@@ -2066,10 +2309,12 @@
      "materials": [
       {
        "quantity": 425,
+       "ingredient_file": "Hermit Can.png",
        "item": "Hermit Can"
       },
       {
        "quantity": 2,
+       "ingredient_file": "Distilled Water.png",
        "item": "Distilled Water"
       }
      ]
@@ -2083,10 +2328,12 @@
      "materials": [
       {
        "quantity": 100,
+       "ingredient_file": "Peanut.png",
        "item": "Peanut"
       },
       {
        "quantity": 50,
+       "ingredient_file": "Gold Bar.png",
        "item": "Gold Bar"
       }
      ]
@@ -2100,18 +2347,22 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Silver Stopwatch.png",
        "item": "Silver Stopwatch"
       },
       {
        "quantity": 30,
+       "ingredient_file": "Midnight Cookie.png",
        "item": "Midnight Cookie"
       },
       {
        "quantity": 20,
+       "ingredient_file": "Dense Water.png",
        "item": "Dense Water"
       },
       {
        "quantity": 400,
+       "ingredient_file": "Spontaneity Salts.png",
        "item": "Spontaneity Salts"
       }
      ]
@@ -2125,14 +2376,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Birch Longbow.png",
        "item": "Birch Longbow"
       },
       {
        "quantity": 250,
+       "ingredient_file": "Gold Bar.png",
        "item": "Gold Bar"
       },
       {
        "quantity": 8,
+       "ingredient_file": "Distilled Water.png",
        "item": "Distilled Water"
       }
      ]
@@ -2146,6 +2400,7 @@
      "materials": [
       {
        "quantity": 500,
+       "ingredient_file": "Iron Ore.png",
        "item": "Iron Ore"
       }
      ]
@@ -2159,6 +2414,7 @@
      "materials": [
       {
        "quantity": 500,
+       "ingredient_file": "Bleach Logs.png",
        "item": "Bleach Logs"
       }
      ]
@@ -2172,6 +2428,7 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Bean Slices.png",
        "item": "Bean Slices"
       }
      ]
@@ -2185,6 +2442,7 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Thread.png",
        "item": "Thread"
       }
      ]
@@ -2198,6 +2456,7 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Bean Slices.png",
        "item": "Bean Slices"
       }
      ]
@@ -2211,6 +2470,7 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Bean Slices.png",
        "item": "Bean Slices"
       }
      ]
@@ -2224,10 +2484,12 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Crimson String.png",
        "item": "Crimson String"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Cue Tape.png",
        "item": "Cue Tape"
       }
      ]
@@ -2241,10 +2503,12 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Bellows Token.png",
        "item": "Bellows Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Bill Brr Token.png",
        "item": "Bill Brr Token"
       }
      ]
@@ -2258,14 +2522,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Lonely Hunter Token.png",
        "item": "Lonely Hunter Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Hoggi Token.png",
        "item": "Hoggi Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Snouts Token.png",
        "item": "Snouts Token"
       }
      ]
@@ -2279,18 +2546,22 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Woodsman Token.png",
        "item": "Woodsman Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Glumlee Token.png",
        "item": "Glumlee Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Stiltzcho Token.png",
        "item": "Stiltzcho Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Funguy Token.png",
        "item": "Funguy Token"
       }
      ]
@@ -2304,6 +2575,7 @@
      "materials": [
       {
        "quantity": 4,
+       "ingredient_file": "Spore Cap.png",
        "item": "Spore Cap"
       }
      ]
@@ -2317,18 +2589,22 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Picnic Token.png",
        "item": "Picnic Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "TP Pete Token.png",
        "item": "TP Pete Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Sproutinald Token.png",
        "item": "Sproutinald Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Dazey Token.png",
        "item": "Dazey Token"
       }
      ]
@@ -2342,18 +2618,22 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Krunk Token.png",
        "item": "Krunk Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Tiki Chief Token.png",
        "item": "Tiki Chief Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Dog Bone Token.png",
        "item": "Dog Bone Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Papua Piggea Token.png",
        "item": "Papua Piggea Token"
       }
      ]
@@ -2367,14 +2647,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Shuvelle Token.png",
        "item": "Shuvelle Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Yondergreen Token.png",
        "item": "Yondergreen Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Crystalswine Token.png",
        "item": "Crystalswine Token"
       }
      ]
@@ -2388,14 +2671,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Easy FB Tundra NPC Token.png",
        "item": "Easy FB Tundra NPC Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Med FB Tundra NPC Token.png",
        "item": "Med FB Tundra NPC Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Hard FB Tundra NPC Token.png",
        "item": "Hard FB Tundra NPC Token"
       }
      ]
@@ -2409,10 +2695,12 @@
      "materials": [
       {
        "quantity": 6,
+       "ingredient_file": "Jungle Logs.png",
        "item": "Jungle Logs"
       },
       {
        "quantity": 3,
+       "ingredient_file": "Small Life Potion.png",
        "item": "Small Life Potion"
       }
      ]
@@ -2426,14 +2714,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Easy Blunderhills NPC Token.png",
        "item": "Easy Blunderhills NPC Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Med Blunderhills NPC Token.png",
        "item": "Med Blunderhills NPC Token"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Hard Blunderhills NPC Token.png",
        "item": "Hard Blunderhills NPC Token"
       }
      ]
@@ -2447,10 +2738,12 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Cedar Pendant.png",
        "item": "Cedar Pendant"
       },
       {
        "quantity": 25,
+       "ingredient_file": "Copper Bar.png",
        "item": "Copper Bar"
       }
      ]
@@ -2464,10 +2757,12 @@
      "materials": [
       {
        "quantity": 5000,
+       "ingredient_file": "Froge.png",
        "item": "Froge"
       },
       {
        "quantity": 300,
+       "ingredient_file": "Dementia Bar.png",
        "item": "Dementia Bar"
       }
      ]
@@ -2481,18 +2776,22 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Dementia Helmet.png",
        "item": "Dementia Helmet"
       },
       {
        "quantity": 500,
+       "ingredient_file": "Spontaneity Salts.png",
        "item": "Spontaneity Salts"
       },
       {
        "quantity": 1000,
+       "ingredient_file": "Void Bar.png",
        "item": "Void Bar"
       },
       {
        "quantity": 5,
+       "ingredient_file": "Dense Water.png",
        "item": "Dense Water"
       }
      ]
@@ -2506,18 +2805,22 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Void Imperium Helmet.png",
        "item": "Void Imperium Helmet"
       },
       {
        "quantity": 25,
+       "ingredient_file": "Chizoar Spike.png",
        "item": "Chizoar Spike"
       },
       {
        "quantity": 1000,
+       "ingredient_file": "Blood Bone.png",
        "item": "Blood Bone"
       },
       {
        "quantity": 100,
+       "ingredient_file": "Purple Salt.png",
        "item": "Purple Salt"
       }
      ]
@@ -2531,18 +2834,22 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Chizoar Helmet.png",
        "item": "Chizoar Helmet"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Neutron Ice Ring.png",
        "item": "Neutron Ice Ring"
       },
       {
        "quantity": 10,
+       "ingredient_file": "Nullo Salt.png",
        "item": "Nullo Salt"
       },
       {
        "quantity": 60,
+       "ingredient_file": "Black Lense.png",
        "item": "Black Lense"
       }
      ]
@@ -2556,14 +2863,17 @@
      "materials": [
       {
        "quantity": 2,
+       "ingredient_file": "Hot Dog.png",
        "item": "Hot Dog"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Copper Ore.png",
        "item": "Copper Ore"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Bleach Logs.png",
        "item": "Bleach Logs"
       }
      ]
@@ -2577,10 +2887,12 @@
      "materials": [
       {
        "quantity": 100,
+       "ingredient_file": "Peanut.png",
        "item": "Peanut"
       },
       {
        "quantity": 50,
+       "ingredient_file": "Gold Bar.png",
        "item": "Gold Bar"
       }
      ]
@@ -2594,18 +2906,22 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Carrot Launcher.png",
        "item": "Carrot Launcher"
       },
       {
        "quantity": 30,
+       "ingredient_file": "Golden Peanut.png",
        "item": "Golden Peanut"
       },
       {
        "quantity": 12,
+       "ingredient_file": "Golden Plop.png",
        "item": "Golden Plop"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Bolt Cutters.png",
        "item": "Bolt Cutters"
       }
      ]
@@ -2619,6 +2935,7 @@
      "materials": [
       {
        "quantity": 6,
+       "ingredient_file": "Frog Leg.png",
        "item": "Frog Leg"
       }
      ]
@@ -2632,10 +2949,12 @@
      "materials": [
       {
        "quantity": 5,
+       "ingredient_file": "Iron Ore.png",
        "item": "Iron Ore"
       },
       {
        "quantity": 2,
+       "ingredient_file": "Small Mana Potion.png",
        "item": "Small Mana Potion"
       }
      ]
@@ -2649,14 +2968,17 @@
      "materials": [
       {
        "quantity": 12500,
+       "ingredient_file": "Frigid Soul.png",
        "item": "Frigid Soul"
       },
       {
        "quantity": 4,
+       "ingredient_file": "Jade Scarab.png",
        "item": "Jade Scarab"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Refurbished Cog.png",
        "item": "Refurbished Cog"
       }
      ]
@@ -2670,6 +2992,7 @@
      "materials": [
       {
        "quantity": 6,
+       "ingredient_file": "Oak Logs.png",
        "item": "Oak Logs"
       }
      ]
@@ -2683,6 +3006,7 @@
      "materials": [
       {
        "quantity": 8,
+       "ingredient_file": "Copper Ore.png",
        "item": "Copper Ore"
       }
      ]
@@ -2696,6 +3020,7 @@
      "materials": [
       {
        "quantity": 50,
+       "ingredient_file": "Oak Logs.png",
        "item": "Oak Logs"
       }
      ]
@@ -2709,6 +3034,7 @@
      "materials": [
       {
        "quantity": 50,
+       "ingredient_file": "Copper Ore.png",
        "item": "Copper Ore"
       }
      ]
@@ -2722,14 +3048,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Orange Tee.png",
        "item": "Orange Tee"
       },
       {
        "quantity": 25,
+       "ingredient_file": "Spore Cap.png",
        "item": "Spore Cap"
       },
       {
        "quantity": 50,
+       "ingredient_file": "Oak Logs.png",
        "item": "Oak Logs"
       }
      ]
@@ -2743,10 +3072,12 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Crude Oil.png",
        "item": "Crude Oil"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Grass Leaf.png",
        "item": "Grass Leaf"
       }
      ]
@@ -2760,6 +3091,7 @@
      "materials": [
       {
        "quantity": 20,
+       "ingredient_file": "Frog Leg.png",
        "item": "Frog Leg"
       }
      ]
@@ -2773,10 +3105,12 @@
      "materials": [
       {
        "quantity": 20,
+       "ingredient_file": "Copper Ore.png",
        "item": "Copper Ore"
       },
       {
        "quantity": 20,
+       "ingredient_file": "Trusty Nails.png",
        "item": "Trusty Nails"
       }
      ]
@@ -2790,14 +3124,17 @@
      "materials": [
       {
        "quantity": 30,
+       "ingredient_file": "Nomwich.png",
        "item": "Nomwich"
       },
       {
        "quantity": 20,
+       "ingredient_file": "Hot Dog.png",
        "item": "Hot Dog"
       },
       {
        "quantity": 10,
+       "ingredient_file": "Copper Ore.png",
        "item": "Copper Ore"
       }
      ]
@@ -2811,14 +3148,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Orange Tee.png",
        "item": "Orange Tee"
       },
       {
        "quantity": 40,
+       "ingredient_file": "Red Spore Cap.png",
        "item": "Red Spore Cap"
       },
       {
        "quantity": 100,
+       "ingredient_file": "Bleach Logs.png",
        "item": "Bleach Logs"
       }
      ]
@@ -2832,14 +3172,17 @@
      "materials": [
       {
        "quantity": 100,
+       "ingredient_file": "Bleach Logs.png",
        "item": "Bleach Logs"
       },
       {
        "quantity": 50,
+       "ingredient_file": "Iron Ore.png",
        "item": "Iron Ore"
       },
       {
        "quantity": 60,
+       "ingredient_file": "Crude Oil.png",
        "item": "Crude Oil"
       }
      ]
@@ -2853,10 +3196,12 @@
      "materials": [
       {
        "quantity": 12,
+       "ingredient_file": "Bean Slices.png",
        "item": "Bean Slices"
       },
       {
        "quantity": 10,
+       "ingredient_file": "Thread.png",
        "item": "Thread"
       }
      ]
@@ -2870,10 +3215,12 @@
      "materials": [
       {
        "quantity": 20,
+       "ingredient_file": "Copper Ore.png",
        "item": "Copper Ore"
       },
       {
        "quantity": 40,
+       "ingredient_file": "Bean Slices.png",
        "item": "Bean Slices"
       }
      ]
@@ -2887,10 +3234,12 @@
      "materials": [
       {
        "quantity": 50,
+       "ingredient_file": "Thread.png",
        "item": "Thread"
       },
       {
        "quantity": 50,
+       "ingredient_file": "Frog Leg.png",
        "item": "Frog Leg"
       }
      ]
@@ -2904,10 +3253,12 @@
      "materials": [
       {
        "quantity": 25,
+       "ingredient_file": "Copper Ore.png",
        "item": "Copper Ore"
       },
       {
        "quantity": 120,
+       "ingredient_file": "Trusty Nails.png",
        "item": "Trusty Nails"
       }
      ]
@@ -2921,14 +3272,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Spore Tee.png",
        "item": "Spore Tee"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Orange Tee.png",
        "item": "Orange Tee"
       },
       {
        "quantity": 150,
+       "ingredient_file": "Thread.png",
        "item": "Thread"
       }
      ]
@@ -2942,14 +3296,17 @@
      "materials": [
       {
        "quantity": 2,
+       "ingredient_file": "Spore Tee.png",
        "item": "Spore Tee"
       },
       {
        "quantity": 2,
+       "ingredient_file": "Green Headband.png",
        "item": "Green Headband"
       },
       {
        "quantity": 150,
+       "ingredient_file": "Spore Cap.png",
        "item": "Spore Cap"
       }
      ]
@@ -2963,10 +3320,12 @@
      "materials": [
       {
        "quantity": 10,
+       "ingredient_file": "Copper Bar.png",
        "item": "Copper Bar"
       },
       {
        "quantity": 150,
+       "ingredient_file": "Oak Logs.png",
        "item": "Oak Logs"
       }
      ]
@@ -2980,6 +3339,7 @@
      "materials": [
       {
        "quantity": 180,
+       "ingredient_file": "Fly.png",
        "item": "Fly"
       }
      ]
@@ -2993,6 +3353,7 @@
      "materials": [
       {
        "quantity": 180,
+       "ingredient_file": "Goldfish.png",
        "item": "Goldfish"
       }
      ]
@@ -3006,18 +3367,22 @@
      "materials": [
       {
        "quantity": 5,
+       "ingredient_file": "Orange Tee.png",
        "item": "Orange Tee"
       },
       {
        "quantity": 2,
+       "ingredient_file": "Blue Tee.png",
        "item": "Blue Tee"
       },
       {
        "quantity": 2,
+       "ingredient_file": "Purple Tee.png",
        "item": "Purple Tee"
       },
       {
        "quantity": 2,
+       "ingredient_file": "Green Tee.png",
        "item": "Green Tee"
       }
      ]
@@ -3031,6 +3396,7 @@
      "materials": [
       {
        "quantity": 30,
+       "ingredient_file": "Copper Bar.png",
        "item": "Copper Bar"
       }
      ]
@@ -3044,14 +3410,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Copper Helmet.png",
        "item": "Copper Helmet"
       },
       {
        "quantity": 15,
+       "ingredient_file": "Iron Bar.png",
        "item": "Iron Bar"
       },
       {
        "quantity": 40,
+       "ingredient_file": "Thread.png",
        "item": "Thread"
       }
      ]
@@ -3065,14 +3434,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Copper Helmet.png",
        "item": "Copper Helmet"
       },
       {
        "quantity": 15,
+       "ingredient_file": "Iron Bar.png",
        "item": "Iron Bar"
       },
       {
        "quantity": 50,
+       "ingredient_file": "Bleach Logs.png",
        "item": "Bleach Logs"
       }
      ]
@@ -3086,14 +3458,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Copper Helmet.png",
        "item": "Copper Helmet"
       },
       {
        "quantity": 15,
+       "ingredient_file": "Iron Bar.png",
        "item": "Iron Bar"
       },
       {
        "quantity": 80,
+       "ingredient_file": "Copper Ore.png",
        "item": "Copper Ore"
       }
      ]
@@ -3107,18 +3482,22 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Wooden Bow.png",
        "item": "Wooden Bow"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Gnarled Wand.png",
        "item": "Gnarled Wand"
       },
       {
        "quantity": 2,
+       "ingredient_file": "Wooden Spear.png",
        "item": "Wooden Spear"
       },
       {
        "quantity": 300,
+       "ingredient_file": "Thread.png",
        "item": "Thread"
       }
      ]
@@ -3132,10 +3511,12 @@
      "materials": [
       {
        "quantity": 200,
+       "ingredient_file": "Copper Bar.png",
        "item": "Copper Bar"
       },
       {
        "quantity": 180,
+       "ingredient_file": "Goldfish.png",
        "item": "Goldfish"
       }
      ]
@@ -3149,10 +3530,12 @@
      "materials": [
       {
        "quantity": 500,
+       "ingredient_file": "Jungle Logs.png",
        "item": "Jungle Logs"
       },
       {
        "quantity": 400,
+       "ingredient_file": "Fly.png",
        "item": "Fly"
       }
      ]
@@ -3166,10 +3549,12 @@
      "materials": [
       {
        "quantity": 25000,
+       "ingredient_file": "Acorn.png",
        "item": "Acorn"
       },
       {
        "quantity": 15,
+       "ingredient_file": "Woodular Circle.png",
        "item": "Woodular Circle"
       }
      ]
@@ -3183,6 +3568,7 @@
      "materials": [
       {
        "quantity": 100,
+       "ingredient_file": "Copper Bar.png",
        "item": "Copper Bar"
       }
      ]
@@ -3196,14 +3582,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Copper Boots.png",
        "item": "Copper Boots"
       },
       {
        "quantity": 100,
+       "ingredient_file": "Slime Sludge.png",
        "item": "Slime Sludge"
       },
       {
        "quantity": 40,
+       "ingredient_file": "Jungle Logs.png",
        "item": "Jungle Logs"
       }
      ]
@@ -3217,10 +3606,12 @@
      "materials": [
       {
        "quantity": 20,
+       "ingredient_file": "Iron Bar.png",
        "item": "Iron Bar"
       },
       {
        "quantity": 50,
+       "ingredient_file": "Glublin Ear.png",
        "item": "Glublin Ear"
       }
      ]
@@ -3234,10 +3625,12 @@
      "materials": [
       {
        "quantity": 125,
+       "ingredient_file": "Slime Sludge.png",
        "item": "Slime Sludge"
       },
       {
        "quantity": 30,
+       "ingredient_file": "Copper Bar.png",
        "item": "Copper Bar"
       }
      ]
@@ -3251,10 +3644,12 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Copper Helmet.png",
        "item": "Copper Helmet"
       },
       {
        "quantity": 150,
+       "ingredient_file": "Iron Bar.png",
        "item": "Iron Bar"
       }
      ]
@@ -3268,10 +3663,12 @@
      "materials": [
       {
        "quantity": 3,
+       "ingredient_file": "Torn Jeans.png",
        "item": "Torn Jeans"
       },
       {
        "quantity": 200,
+       "ingredient_file": "Iron Ore.png",
        "item": "Iron Ore"
       }
      ]
@@ -3285,10 +3682,12 @@
      "materials": [
       {
        "quantity": 125,
+       "ingredient_file": "Slime Sludge.png",
        "item": "Slime Sludge"
       },
       {
        "quantity": 100,
+       "ingredient_file": "Bleach Logs.png",
        "item": "Bleach Logs"
       }
      ]
@@ -3302,10 +3701,12 @@
      "materials": [
       {
        "quantity": 125,
+       "ingredient_file": "Slime Sludge.png",
        "item": "Slime Sludge"
       },
       {
        "quantity": 125,
+       "ingredient_file": "Trusty Nails.png",
        "item": "Trusty Nails"
       }
      ]
@@ -3319,14 +3720,17 @@
      "materials": [
       {
        "quantity": 3,
+       "ingredient_file": "Torn Jeans.png",
        "item": "Torn Jeans"
       },
       {
        "quantity": 275,
+       "ingredient_file": "Plank.png",
        "item": "Plank"
       },
       {
        "quantity": 700,
+       "ingredient_file": "Bleach Logs.png",
        "item": "Bleach Logs"
       }
      ]
@@ -3340,10 +3744,12 @@
      "materials": [
       {
        "quantity": 25,
+       "ingredient_file": "Iron Bar.png",
        "item": "Iron Bar"
       },
       {
        "quantity": 60,
+       "ingredient_file": "Jungle Logs.png",
        "item": "Jungle Logs"
       }
      ]
@@ -3357,6 +3763,7 @@
      "materials": [
       {
        "quantity": 100,
+       "ingredient_file": "Iron Ore.png",
        "item": "Iron Ore"
       }
      ]
@@ -3370,6 +3777,7 @@
      "materials": [
       {
        "quantity": 600,
+       "ingredient_file": "Iron Bar.png",
        "item": "Iron Bar"
       }
      ]
@@ -3383,14 +3791,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Copper Boots.png",
        "item": "Copper Boots"
       },
       {
        "quantity": 500,
+       "ingredient_file": "Trusty Nails.png",
        "item": "Trusty Nails"
       },
       {
        "quantity": 125,
+       "ingredient_file": "Iron Bar.png",
        "item": "Iron Bar"
       }
      ]
@@ -3404,10 +3815,12 @@
      "materials": [
       {
        "quantity": 10,
+       "ingredient_file": "Iron Bar.png",
        "item": "Iron Bar"
       },
       {
        "quantity": 50,
+       "ingredient_file": "Boring Brick.png",
        "item": "Boring Brick"
       }
      ]
@@ -3421,6 +3834,7 @@
      "materials": [
       {
        "quantity": 200,
+       "ingredient_file": "Jungle Logs.png",
        "item": "Jungle Logs"
       }
      ]
@@ -3434,6 +3848,7 @@
      "materials": [
       {
        "quantity": 500,
+       "ingredient_file": "Iron Ore.png",
        "item": "Iron Ore"
       }
      ]
@@ -3447,14 +3862,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Copper Platebody.png",
        "item": "Copper Platebody"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Steel Axe.png",
        "item": "Steel Axe"
       },
       {
        "quantity": 325,
+       "ingredient_file": "Bleach Logs.png",
        "item": "Bleach Logs"
       }
      ]
@@ -3468,14 +3886,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Iron Boots.png",
        "item": "Iron Boots"
       },
       {
        "quantity": 5,
+       "ingredient_file": "Amarok Slab.png",
        "item": "Amarok Slab"
       },
       {
        "quantity": 125,
+       "ingredient_file": "Grass Leaf.png",
        "item": "Grass Leaf"
       }
      ]
@@ -3489,10 +3910,12 @@
      "materials": [
       {
        "quantity": 2,
+       "ingredient_file": "Dirty Coal Miner Baggy Soot Pants.png",
        "item": "Dirty Coal Miner Baggy Soot Pants"
       },
       {
        "quantity": 500,
+       "ingredient_file": "Fly.png",
        "item": "Fly"
       }
      ]
@@ -3506,10 +3929,12 @@
      "materials": [
       {
        "quantity": 500,
+       "ingredient_file": "Glublin Ear.png",
        "item": "Glublin Ear"
       },
       {
        "quantity": 500,
+       "ingredient_file": "Iron Bar.png",
        "item": "Iron Bar"
       }
      ]
@@ -3523,10 +3948,12 @@
      "materials": [
       {
        "quantity": 2,
+       "ingredient_file": "Bleached Designer Wode Patch Pants.png",
        "item": "Bleached Designer Wode Patch Pants"
       },
       {
        "quantity": 500,
+       "ingredient_file": "Goldfish.png",
        "item": "Goldfish"
       }
      ]
@@ -3540,10 +3967,12 @@
      "materials": [
       {
        "quantity": 200,
+       "ingredient_file": "Froge.png",
        "item": "Froge"
       },
       {
        "quantity": 3,
+       "ingredient_file": "Redox Salts.png",
        "item": "Redox Salts"
       }
      ]
@@ -3557,10 +3986,12 @@
      "materials": [
       {
        "quantity": 200,
+       "ingredient_file": "Forest Soul.png",
        "item": "Forest Soul"
       },
       {
        "quantity": 3,
+       "ingredient_file": "Redox Salts.png",
        "item": "Redox Salts"
       }
      ]
@@ -3574,18 +4005,22 @@
      "materials": [
       {
        "quantity": 100,
+       "ingredient_file": "Iron Bar.png",
        "item": "Iron Bar"
       },
       {
        "quantity": 100,
+       "ingredient_file": "Chain Link.png",
        "item": "Chain Link"
       },
       {
        "quantity": 100,
+       "ingredient_file": "Jungle Logs.png",
        "item": "Jungle Logs"
       },
       {
        "quantity": 100,
+       "ingredient_file": "Bullfrog Horn.png",
        "item": "Bullfrog Horn"
       }
      ]
@@ -3599,10 +4034,12 @@
      "materials": [
       {
        "quantity": 425,
+       "ingredient_file": "Butterfly.png",
        "item": "Butterfly"
       },
       {
        "quantity": 2,
+       "ingredient_file": "Distilled Water.png",
        "item": "Distilled Water"
       }
      ]
@@ -3616,10 +4053,12 @@
      "materials": [
       {
        "quantity": 425,
+       "ingredient_file": "Hermit Can.png",
        "item": "Hermit Can"
       },
       {
        "quantity": 2,
+       "ingredient_file": "Distilled Water.png",
        "item": "Distilled Water"
       }
      ]
@@ -3633,6 +4072,7 @@
      "materials": [
       {
        "quantity": 500,
+       "ingredient_file": "Bleach Logs.png",
        "item": "Bleach Logs"
       }
      ]
@@ -3646,6 +4086,7 @@
      "materials": [
       {
        "quantity": 2000,
+       "ingredient_file": "Forest Fibres.png",
        "item": "Forest Fibres"
       }
      ]
@@ -3659,6 +4100,7 @@
      "materials": [
       {
        "quantity": 2000,
+       "ingredient_file": "Gold Ore.png",
        "item": "Gold Ore"
       }
      ]
@@ -3672,14 +4114,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Copper Helmet.png",
        "item": "Copper Helmet"
       },
       {
        "quantity": 2000,
+       "ingredient_file": "Fly.png",
        "item": "Fly"
       },
       {
        "quantity": 200,
+       "ingredient_file": "Gold Bar.png",
        "item": "Gold Bar"
       }
      ]
@@ -3693,10 +4138,12 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Poison Froge.png",
        "item": "Poison Froge"
       },
       {
        "quantity": 5,
+       "ingredient_file": "Redox Salts.png",
        "item": "Redox Salts"
       }
      ]
@@ -3710,10 +4157,12 @@
      "materials": [
       {
        "quantity": 10,
+       "ingredient_file": "Forest Fibres.png",
        "item": "Forest Fibres"
       },
       {
        "quantity": 10,
+       "ingredient_file": "Fly.png",
        "item": "Fly"
       }
      ]
@@ -3727,10 +4176,12 @@
      "materials": [
       {
        "quantity": 250,
+       "ingredient_file": "Forest Soul.png",
        "item": "Forest Soul"
       },
       {
        "quantity": 5,
+       "ingredient_file": "Redox Salts.png",
        "item": "Redox Salts"
       }
      ]
@@ -3744,14 +4195,17 @@
      "materials": [
       {
        "quantity": 300,
+       "ingredient_file": "Iron Bar.png",
        "item": "Iron Bar"
       },
       {
        "quantity": 650,
+       "ingredient_file": "Hermit Can.png",
        "item": "Hermit Can"
       },
       {
        "quantity": 3,
+       "ingredient_file": "Distilled Water.png",
        "item": "Distilled Water"
       }
      ]
@@ -3765,14 +4219,17 @@
      "materials": [
       {
        "quantity": 800,
+       "ingredient_file": "Forest Fibres.png",
        "item": "Forest Fibres"
       },
       {
        "quantity": 850,
+       "ingredient_file": "Butterfly.png",
        "item": "Butterfly"
       },
       {
        "quantity": 3,
+       "ingredient_file": "Distilled Water.png",
        "item": "Distilled Water"
       }
      ]
@@ -3786,14 +4243,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Copper Band.png",
        "item": "Copper Band"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Steel Band.png",
        "item": "Steel Band"
       },
       {
        "quantity": 1000,
+       "ingredient_file": "Slime Sludge.png",
        "item": "Slime Sludge"
       }
      ]
@@ -3807,14 +4267,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Copper Platebody.png",
        "item": "Copper Platebody"
       },
       {
        "quantity": 1500,
+       "ingredient_file": "Pocket Sand.png",
        "item": "Pocket Sand"
       },
       {
        "quantity": 250,
+       "ingredient_file": "Gold Bar.png",
        "item": "Gold Bar"
       }
      ]
@@ -3828,14 +4291,17 @@
      "materials": [
       {
        "quantity": 2,
+       "ingredient_file": "Woodular Circle.png",
        "item": "Woodular Circle"
       },
       {
        "quantity": 5,
+       "ingredient_file": "Distilled Water.png",
        "item": "Distilled Water"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Capitalist Case.png",
        "item": "Capitalist Case"
       }
      ]
@@ -3849,14 +4315,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Birch Longbow.png",
        "item": "Birch Longbow"
       },
       {
        "quantity": 250,
+       "ingredient_file": "Gold Bar.png",
        "item": "Gold Bar"
       },
       {
        "quantity": 8,
+       "ingredient_file": "Distilled Water.png",
        "item": "Distilled Water"
       }
      ]
@@ -3870,14 +4339,17 @@
      "materials": [
       {
        "quantity": 6,
+       "ingredient_file": "Amarok Slab.png",
        "item": "Amarok Slab"
       },
       {
        "quantity": 300,
+       "ingredient_file": "Chain Link.png",
        "item": "Chain Link"
       },
       {
        "quantity": 500,
+       "ingredient_file": "Bullfrog Horn.png",
        "item": "Bullfrog Horn"
       }
      ]
@@ -3891,14 +4363,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Quarterstaff.png",
        "item": "Quarterstaff"
       },
       {
        "quantity": 1000,
+       "ingredient_file": "Chain Link.png",
        "item": "Chain Link"
       },
       {
        "quantity": 8,
+       "ingredient_file": "Distilled Water.png",
        "item": "Distilled Water"
       }
      ]
@@ -3912,14 +4387,17 @@
      "materials": [
       {
        "quantity": 1250,
+       "ingredient_file": "Forest Fibres.png",
        "item": "Forest Fibres"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Steel Axe.png",
        "item": "Steel Axe"
       },
       {
        "quantity": 8,
+       "ingredient_file": "Distilled Water.png",
        "item": "Distilled Water"
       }
      ]
@@ -3933,6 +4411,7 @@
      "materials": [
       {
        "quantity": 2000,
+       "ingredient_file": "Butterfly.png",
        "item": "Butterfly"
       }
      ]
@@ -3946,6 +4425,7 @@
      "materials": [
       {
        "quantity": 2000,
+       "ingredient_file": "Hermit Can.png",
        "item": "Hermit Can"
       }
      ]
@@ -3959,10 +4439,12 @@
      "materials": [
       {
        "quantity": 600,
+       "ingredient_file": "Butterfly.png",
        "item": "Butterfly"
       },
       {
        "quantity": 20,
+       "ingredient_file": "Distilled Water.png",
        "item": "Distilled Water"
       }
      ]
@@ -3976,14 +4458,17 @@
      "materials": [
       {
        "quantity": 250,
+       "ingredient_file": "Hermit Can.png",
        "item": "Hermit Can"
       },
       {
        "quantity": 400,
+       "ingredient_file": "Megalodon Tooth.png",
        "item": "Megalodon Tooth"
       },
       {
        "quantity": 4,
+       "ingredient_file": "Distilled Water.png",
        "item": "Distilled Water"
       }
      ]
@@ -3997,14 +4482,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Golden Plop.png",
        "item": "Golden Plop"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Snakeskinventory Bag.png",
        "item": "Snakeskinventory Bag"
       },
       {
        "quantity": 777,
+       "ingredient_file": "Pocket Sand.png",
        "item": "Pocket Sand"
       }
      ]
@@ -4018,14 +4506,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Copper Platelegs.png",
        "item": "Copper Platelegs"
       },
       {
        "quantity": 500,
+       "ingredient_file": "Goldfish.png",
        "item": "Goldfish"
       },
       {
        "quantity": 300,
+       "ingredient_file": "Gold Bar.png",
        "item": "Gold Bar"
       }
      ]
@@ -4039,10 +4530,12 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Glass Shard.png",
        "item": "Glass Shard"
       },
       {
        "quantity": 1700,
+       "ingredient_file": "Chain Link.png",
        "item": "Chain Link"
       }
      ]
@@ -4056,14 +4549,17 @@
      "materials": [
       {
        "quantity": 3,
+       "ingredient_file": "The Stingers.png",
        "item": "The Stingers"
       },
       {
        "quantity": 5000,
+       "ingredient_file": "Cue Tape.png",
        "item": "Cue Tape"
       },
       {
        "quantity": 2000,
+       "ingredient_file": "Potty Rolls.png",
        "item": "Potty Rolls"
       }
      ]
@@ -4077,14 +4573,17 @@
      "materials": [
       {
        "quantity": 400,
+       "ingredient_file": "Meat Pie.png",
        "item": "Meat Pie"
       },
       {
        "quantity": 700,
+       "ingredient_file": "Icing Ironbite.png",
        "item": "Icing Ironbite"
       },
       {
        "quantity": 700,
+       "ingredient_file": "Saucy Logfries.png",
        "item": "Saucy Logfries"
       }
      ]
@@ -4098,14 +4597,17 @@
      "materials": [
       {
        "quantity": 5,
+       "ingredient_file": "Nuget Cake.png",
        "item": "Nuget Cake"
       },
       {
        "quantity": 20,
+       "ingredient_file": "Distilled Water.png",
        "item": "Distilled Water"
       },
       {
        "quantity": 1,
+       "ingredient_file": "Googley Eyes.png",
        "item": "Googley Eyes"
       }
      ]
@@ -4119,10 +4621,12 @@
      "materials": [
       {
        "quantity": 15,
+       "ingredient_file": "Gold Ore.png",
        "item": "Gold Ore"
       },
       {
        "quantity": 2,
+       "ingredient_file": "Bullet.png",
        "item": "Bullet"
       }
      ]
@@ -4136,10 +4640,12 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Rex Ring.png",
        "item": "Rex Ring"
       },
       {
        "quantity": 1000,
+       "ingredient_file": "Iron Bar.png",
        "item": "Iron Bar"
       }
      ]
@@ -4153,14 +4659,17 @@
      "materials": [
       {
        "quantity": 1,
+       "ingredient_file": "Iron Boots.png",
        "item": "Iron Boots"
       },
       {
        "quantity": 600,
+       "ingredient_file": "Gold Bar.png",
        "item": "Gold Bar"
       },
       {
        "quantity": 4,
+       "ingredient_file": "Distilled Water.png",
        "item": "Distilled Water"
       }
      ]
@@ -4177,7 +4686,7 @@
   },
   "materials": {
    "key": "item",
-   "caption": "Materials Needed",
+   "caption": "{list}",
    "form": "upgrade",
    "filters": [
     "list"

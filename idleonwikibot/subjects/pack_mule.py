@@ -32,10 +32,13 @@ LISTS: tuple[tuple[str, Order], ...] = (
     ("Lowest Level First", lambda name, one, cost: (one.level_req_to_craft, cost, name)),
 )
 
-#: A material of a recipe: its quantity before a link to its page. An item display carries a
-#: hover card that costs about 4.6 KB of the wiki's 2 MB include cap, so the recipe's own
-#: ingredients are links; the items to craft and the materials needed are item displays.
-MATERIAL = col.amount(field="quantity", after="x&#32;", then=[col.link(field="item")])
+#: A material of a recipe: its quantity before its picture and a link to its page. An item display
+#: carries a hover card that costs about 4.6 KB of the wiki's 2 MB include cap, and a list holds
+#: about 330 ingredients: the items to craft and the materials needed are item displays.
+MATERIAL = col.amount(
+    field="quantity", after="x&#32;",
+    then=[col.picture(file="{item}.png", size=24, name="item", name_link=True, id="ingredient")],
+)
 
 
 class PackMule(Subject):
@@ -51,7 +54,7 @@ class PackMule(Subject):
         ],
     )
     crafts = Table(
-        "craft_rows", key="item", filters=("list",), caption="Items to Craft", form="upgrade",
+        "craft_rows", key="item", filters=("list",), caption="{list}", form="upgrade",
         columns=[
             col.item("Item", "item"),
             col.amount("#", "order"),
@@ -61,7 +64,7 @@ class PackMule(Subject):
         ],
     )
     materials = Table(
-        "material_rows", key="item", filters=("list",), caption="Materials Needed", form="upgrade",
+        "material_rows", key="item", filters=("list",), caption="{list}", form="upgrade",
         columns=[
             col.item("Material", "item"),
             col.number("Quantity", "quantity", commas=True),

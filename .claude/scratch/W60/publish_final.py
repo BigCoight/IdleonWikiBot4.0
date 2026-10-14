@@ -33,7 +33,14 @@ print(base)
 tasks = (w.read("Tasks/Blunder Hills") or "").replace("\r\n", "\n")
 start, end = "==Pack Mule Crafter Guide==", "{{#invoke:Tasks|task|world=0|position=5|caption=Stamp Coolection}}"
 assert tasks.count(start) == 1 and tasks.count(end) == 1
-section = f"==Pack Mule Crafter Guide==\nThe items to craft for each level of the task, and the materials they take, worked out from the game's anvil recipes: [[{BASE}]].\n\n"
+section = (
+    "==Pack Mule Crafter Guide==
+"
+    "The items to craft for each level of the task, and the materials they take, worked out from the game's anvil recipes: "
+    f"[[{BASE}/Items to Craft|Items to Craft]] and [[{BASE}/Materials Needed|Materials Needed]], with the levels on [[{BASE}|the guide's page]].
+
+"
+)
 new_tasks = tasks[: tasks.index(start)] + section + tasks[tasks.index(end):]
 print("Tasks/Blunder Hills", len(tasks), "->", len(new_tasks))
 if not GO:
