@@ -56,3 +56,17 @@ Decisions for the app's subject builder (W56), from the question round of
 
 - Building waits on bot Task 31 (job runner, layout, navigation), not on
   main at `10a93ee9`.
+
+## Sign-off (2026-10-14, after Task 31 merged)
+
+5. **The build, as approved**: `core/wiki/subject_draft.py` holds the draft
+   model (JSON), a typed option schema for every kind and the table options,
+   the live subject class a draft makes and the Python source written from
+   it; `new-subject` writes through it (`--draft <file>`; its own draft opens
+   record fields), `wiki-preview --draft <file> --render <dir>` renders with
+   no login and no write, and `/subjects/new` in the app's Wiki group runs
+   both as jobs, the written subject's test queued after the write.
+6. **A record field opens into one column per chosen sub-field**, each with
+   `value=lambda row: row.<field>.<sub>` and the id `<field>_<sub>`; no hand
+   method is needed. A list of records stays one `list_of` column whose
+   `each` reads the record's sub-fields.
