@@ -66,6 +66,18 @@ STAT_BLOCKS: tuple[str, ...] = (
 #: compare numbers for other reasons, so a block is listed here, never found.
 NUMERIC_BLOCKS: tuple[str, ...] = ("ExpMulti", "ForgeStats")
 
+#: The total a dispatch function computes ahead of its branches and every branch
+#: reads, kept as a rule of its own: block -> (the rule's key, the branch whose
+#: shared statements compute it, what it is). ``AFKgainrates`` adds the away
+#: gain every skill shares into ``AFKgainzzALL``, and scales it by
+#: ``AFKgainzzALLmulti``; the Mining branch reads exactly those two, so its
+#: shared statements are the total's.
+SHARED_TOTALS: dict[str, tuple[str, str, str]] = {
+    "AFKgainrates": (
+        "AllSkills", "Mining",
+        'a.engine.getGameAttribute("DNSM").h.AFKgainzzALL*a.engine.getGameAttribute("DNSM").h.AFKgainzzALLmulti'),
+}
+
 #: Every ``_customBlock_<name> = function (...) {...}`` in the bundle, in one query.
 _FUNCTIONS = (
     "((assignment_expression left: (member_expression property: (property_identifier) @name)"
@@ -206,6 +218,7 @@ def block_rules(body: Node, source: bytes, block: str) -> tuple[dict[str, object
     definition = _definition(body, source)
     param = next((one for one in definition.parameters if one not in dispatch.taken[0].params), "")
     shared = shared_statements(body, param, source) if param else []
+    totals: dict[str, list[str]] = {}
     for branch in dispatch.taken:
         try:
             rule = rule_of_branch(branch, source)
@@ -213,9 +226,16 @@ def block_rules(body: Node, source: bytes, block: str) -> tuple[dict[str, object
             rule = _setting_rule(branch, source)
         said = [*branch.prelude, branch.body] if isinstance(rule, dict) else []
         before = shared_for(shared, branch.key, branch.body.start_byte, said, param, source)
+        totals[branch.key] = before
         if before and isinstance(rule, dict):
             rule = {**rule, "statements": [*before, *rule.get("statements", [])]}
         rules[branch.key] = rule
+    if block in SHARED_TOTALS:
+        key, donor, total = SHARED_TOTALS[block]
+        if totals.get(donor) and key not in rules:
+            rules[key] = {"inputs": [param], "statements": totals[donor], "expression": total}
+        else:
+            refused[f"{block}.{key}"] = f"the {donor} branch shares no statements, or {key} is a branch"
     return rules, refused
 
 

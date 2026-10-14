@@ -241,6 +241,10 @@ rule = "TotalStats.Drop_Rarity"
 name = "Drop Rate"
 
 [[stat]]
+rule = "AFKgainrates.AllSkills"
+name = "All Skill AFK Gains"
+
+[[stat]]
 rule = "AFKgainrates.Fighting"
 name = "Fighting AFK Gains"
 

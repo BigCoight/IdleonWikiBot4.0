@@ -572,3 +572,17 @@ def test_exp_and_forge_stats_are_split_by_branch(extracted: Callable[..., Versio
     assert {"Crude Oil", "Radioactive Waste", "Godshard Ore Card"} <= speed
     assert {"Toxic Sludge", "Magma Barrel", "Plasma Barrel"} <= bars
     assert "Crude Oil" not in bars and "Toxic Sludge" not in speed
+
+
+def test_what_every_skills_away_gain_shares_is_a_stat_of_its_own(extracted: Callable[..., Version]) -> None:
+    from idleonwikibot.repos.misc.stat_bonus_repo import StatBonusRepo
+
+    repo = StatBonusRepo.load(extracted("1.22"))
+    shared = repo.require("AFKgainrates.AllSkills")
+    assert shared.name == "All Skill AFK Gains"
+    terms = {one.term for one in shared.grants}
+    # The Mining branch reads the shared total and adds its own terms to it.
+    mining = {one.term for one in repo.require("AFKgainrates.Mining").grants}
+    assert terms <= mining and mining - terms
+    assert "ArcadeBonus(6)" in terms and "DNSM.AlchBubbles['MinFshAFK']" not in terms
+    assert "DNSM.AlchBubbles['MinFshAFK']" in mining
