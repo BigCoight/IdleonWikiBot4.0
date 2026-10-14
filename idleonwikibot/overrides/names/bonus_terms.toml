@@ -37,7 +37,8 @@
 #                                    #   via_match, its via_value is the text,
 #                                    #   and the text is matched against `match`
 #   normalise  = "same"              # "misc": an item misc stat without its number
-#   where      = "cauldron=Vials"    # only these rows ("!=" for all but these)
+#   where      = "cauldron=Vials"    # only these rows ("!=" for all but these;
+#                                    #   "a|b" for either)
 #   key_divisor, key_prefix          # a packed key (row*2+slot); text before the key
 #   key_min, key_max, key_offset     # only keys in [min, max), less the offset
 #   key_times  = 2                   # the key times this, less the offset (the
@@ -1296,6 +1297,54 @@ repository = "ClamworksPromotionRepo"
 match = "index"
 text = "bonus"
 evidence = "Thingies(\"ClamWorkBonus\", t) is 1 while OptionsListAccount[464] > t, the Clamworks promotion reached; ReefDayGains adds 20 * ClamWorkBonus(5), promotion 5's +20% extra Daily Coral."
+
+[[source]]
+call = "RiftStuff"
+dispatch = "RiftSkillETC"
+key = 1
+key_offset = -2
+key_min = 1
+key_max = 2
+repository = "RiftSkillMasteryFacts"
+match = "line"
+where = "skill!=18"
+text = "bonus"
+evidence = "RiftStuff('RiftSkillETC', t) sums RiftStuff('RiftSkillBonus,s', t + 2) over skills s = 0 to 17 (Spelunking, 18, is not counted): line 3 (+10% All Skill EXP) at t = 1, line 5 (+1% Printer Output) at t = 3, line 6 (+25% All Skill EXP) at t = 4"
+
+[[source]]
+call = "RiftStuff"
+dispatch = "RiftSkillETC"
+key = 1
+key_offset = -2
+key_min = 3
+key_max = 5
+repository = "RiftSkillMasteryFacts"
+match = "line"
+where = "skill!=18"
+text = "bonus"
+evidence = "RiftStuff('RiftSkillETC', t) sums RiftStuff('RiftSkillBonus,s', t + 2) over skills s = 0 to 17 (Spelunking, 18, is not counted): line 3 (+10% All Skill EXP) at t = 1, line 5 (+1% Printer Output) at t = 3, line 6 (+25% All Skill EXP) at t = 4"
+
+[[source]]
+call = "RiftStuff"
+dispatch = "RiftSkillETC"
+key = 1
+key_offset = -2
+key_min = 2
+key_max = 3
+repository = "RiftSkillMasteryFacts"
+match = "line"
+where = "skill!=0|2|3|5|6|8|18"
+text = "bonus"
+evidence = "RiftStuff('RiftSkillETC', 2) sums line 4 (+5% All Skill Efficiency) over the skills 0 to 17 the code does not skip: 0, 2, 3, 5, 6 and 8 are left out"
+
+[[source]]
+call = "RandomEvent"
+dispatch = "KillroyBonuses"
+key = 1
+repository = "KillroySkullShopRepo"
+match = "bonus.index"
+text = "description"
+evidence = "RandomEvent(\"KillroyBonuses\", t) is base + gain * L / (half + L), L the purchases in OptionsListAccount[228 + t] (467 + t - 3 from t = 3); the Skull Shop offer whose bonus index is t sells them (t = 0: Artifact Find Chance, OptionsListAccount[228])."
 
 [[source]]
 call = "RandomEvent"

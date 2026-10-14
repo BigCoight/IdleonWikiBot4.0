@@ -3,7 +3,8 @@ import json, pathlib, sys
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
 from idleonwikibot.subjects.bonuses import _payload
-p = _payload(Source.for_version(Version("1.22", pathlib.Path(sys.argv[1]))), "1.22")
+from fresh import fresh_version
+p = _payload(Source.for_version(fresh_version(sys.argv[1])), "1.22")
 pathlib.Path(".claude/scratch/W55/payload.json").write_text(json.dumps(p), encoding="utf-8")
 want = sys.argv[2]
 for stat in sys.argv[3:]:

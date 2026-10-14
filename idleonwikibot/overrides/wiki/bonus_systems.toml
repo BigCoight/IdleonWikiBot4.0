@@ -878,6 +878,15 @@ case = "title"
 family = "Account"
 
 [[system]]
+repository = "KillroySkullShopRepo"
+system = "Skull Shop"
+page = "Killroy"
+name = "Skull Shop"
+curve = "bonus.bonusCurve"
+counter = "purchase"
+family = "World 2"
+
+[[system]]
 repository = "ClamworksPromotionRepo"
 system = "The Clamworks"
 page = "The Clamworks"

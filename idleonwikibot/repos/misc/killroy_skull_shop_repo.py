@@ -30,6 +30,7 @@ from idleonwikibot.facts.misc.killroy_shop_rules import (
     Shown,
 )
 from idleonwikibot.facts.rules import GameRule, RuleBranch
+from idleonwikibot.models.common.level_curve import LevelCurve
 from idleonwikibot.models.enums.bonus_reading import BonusReading
 from idleonwikibot.models.misc.killroy_skull_shop_offer import (
     KillroyBonusReader,
@@ -243,6 +244,7 @@ def _bonus(rule: GameRule, shown: Shown, fact: KillroyShopRecord, description: s
         gain=gain,
         half=half,
         cap=base + gain,
+        bonus_curve=LevelCurve.decayed(gain, half, base),
         mark=mark,
         unit=unit,
         divisor=divisor,
