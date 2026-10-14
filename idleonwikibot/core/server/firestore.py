@@ -54,6 +54,22 @@ class ServerError(Exception):
     """The server answered, and the answer was not a document."""
 
 
+def read_only(opener: Opener) -> Opener:
+    """``opener``, refusing any Firestore request that is not a ``GET``.
+
+    The bot only reads. Firebase Auth's own sign-in and token requests go to
+    other hosts and pass.
+    """
+
+    def guarded(request: urllib.request.Request) -> tuple[int, bytes]:
+        host = urllib.parse.urlsplit(request.full_url).hostname
+        if host == "firestore.googleapis.com" and request.get_method() != "GET":
+            raise ServerError(f"a {request.get_method()} to Firestore: the bot only reads")
+        return opener(request)
+
+    return guarded
+
+
 def url(path: str) -> str:
     """The REST address of one document, ``collection/document``."""
     collection, _, document = path.partition("/")

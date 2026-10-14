@@ -73,14 +73,14 @@ def _add_root(parser: argparse.ArgumentParser) -> None:
 
 
 def run_fetch(args: argparse.Namespace) -> int:
-    credentials: tuple[str, str] | None = None
+    credentials: auth.Credentials | None = None
     if not args.anonymous:
         path = args.credentials or auth.credentials_file()
         try:
             credentials = auth.read_credentials(path)
         except CredentialsProblem as problem:
             return fail(
-                f"{problem}\nWrite `email` and `password` for the bot's account "
+                f"{problem}\nWrite `refresh_token`, or `email` and `password`, for the bot's account "
                 f"there, or run with --anonymous to read `_vars` only."
             )
     try:
