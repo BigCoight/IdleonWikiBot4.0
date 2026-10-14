@@ -17,6 +17,9 @@ is read, and three tests run:
 - **bonus row**: a row a bonus list's notes add although the list draws the
   same bonus from the game (``.claude/scratch/W43/bonus_rows.json``,
   ``duplicates``).
+- **hand row** (``notes_hand_rows.py``): a bonus list's hand row not traced in
+  ``.claude/scratch/W55/hand_rows_kept.json``, or one standing for a bonus its list
+  now draws from the game.
 - **drawn** (``--render``, ``notes_drawn.py``): each note against the cell the
   module draws with the notes page emptied; a note repeating that cell, or
   giving numbers it does not hold, fails.
@@ -49,6 +52,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from notes_cargo import cargo_flags  # noqa: E402
 from notes_drawn import drawn_flags  # noqa: E402
+from notes_hand_rows import hand_row_flags  # noqa: E402
 
 import idleonwikibot.subjects  # noqa: E402
 from idleonwikibot.core.extract.source import load_bundle  # noqa: E402
@@ -195,6 +199,7 @@ def main() -> int:
 
     data = json.loads(args.data.read_text(encoding="utf-8")) if args.data else None
     flagged += cargo_flags(wiki, list(notes(texts)), data)
+    flagged += hand_row_flags(wiki, texts, data)
     if args.render:
         flagged += drawn_flags(wiki, texts)
 
