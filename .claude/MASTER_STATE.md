@@ -94,7 +94,8 @@ open questions before writing code.
 
 | # | Task | Prompt | Model | Effort | Size | Status | Files |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| W58 | [Tournament shop: how it works, and its history](tasks/W58-tournament-shop-how-it-works-and-its-history.md) | [dispatch](prompts/W58-tournament-shop-how-it-works-and-its-history.md) | **Opus** | **high** | L | ✅ **Ready (page 1); page 2 after bot Task 34.** The maintainer, 2026-10-14: how the shop works (price rule, pool, today's offer dated), and its history (appearances, discounts, gaps; graphs later) | new subject, `Module:<Subject>`, two articles |
+| W59 | [Scratch wiki tools made commands, and a sandbox writer](tasks/W59-scratch-wiki-tools-made-commands-and-a-sandbox-writer.md) | [dispatch](prompts/W59-scratch-wiki-tools-made-commands-and-a-sandbox-writer.md) | **Sonnet 5.5** | **medium** | M | ✅ **Ready.** The maintainer via the Architect, 2026-10-14: scratch is no longer committed; its 7 kept tools become commands (`wiki-sandbox --write`, `wiki-purge`, `wiki-check`, `wiki-help-index`, Cargo refill), docs repointed, files removed | `core/cli/`, guide, `wiki/README.md` |
+| W58 | [Tournament shop: how it works, and its history](tasks/W58-tournament-shop-how-it-works-and-its-history.md) | [dispatch](prompts/W58-tournament-shop-how-it-works-and-its-history.md) | **Opus** | **high** | L | ✅ **Ready (page 1); page 2 unblocked (Task 34 merged).** The maintainer, 2026-10-14: how the shop works (price rule, pool, today's offer dated), and its history (appearances, discounts, gaps; graphs later); **plus leaderboard history** (`LeaderboardHistoryRepo`, top three of T0–T2 and R0–R2 per day), added 2026-10-14 | new subject, `Module:<Subject>`, two articles |
 | W57 | [Bonus stats split by branch and item, and issue #5's notes page names and Mutation default](tasks/W57-bonus-stats-split-by-branch-and-item-and-issue-5-notes-page-names.md) | [dispatch](prompts/W57-bonus-stats-split-by-branch-and-item-and-issue-5-notes-page-names.md) | **Opus** | **high** | L | ✅ **Ready.** From W55: Talent Max Level stat, a notes page for 31 mechanic rows, ExpMulti/ForgeStats split by branch, all-skill AFK stat, equipment and obol totals by item. Issue #5: `notes` pages renamed `Notes`; Mutation chip's level-0 default | `StatBonusRepo`, facts, `Module:Bonuses`, `Module:Gaming`, notes pages |
 
 
@@ -705,7 +706,7 @@ BRIEF: .claude/tasks/<NN>-<slug>.md
      stash, clean or move them. Say in your report that they were there.
 
 6. VERIFY. All three pass and you paste the output:
-         .venv/Scripts/python.exe -m pytest -q -n0 <the test files your change touches>
+         .venv/Scripts/python.exe -m pytest -q -n0 -m "not slow" <the test files your change touches>
          .venv/Scripts/python.exe -m ruff check <the files you changed>
          .venv/Scripts/python.exe -m mypy <the files you changed>
    - **Never run the whole suite** (`pytest -q` with no files): the

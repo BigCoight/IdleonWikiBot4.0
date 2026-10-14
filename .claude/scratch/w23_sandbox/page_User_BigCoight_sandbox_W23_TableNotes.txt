@@ -1,8 +1,0 @@
-<includeonly><div style="display:flex;flex-wrap:wrap;gap:.3rem .6rem;align-items:center;margin:.3rem 0;padding:.35rem .6rem;border:1px solid var(--accent-0);border-left-width:6px;border-radius:3px;background:var(--base-2);font-size:.8rem;line-height:1.4;clear:both"><span style="flex:none;padding:.05rem .4rem;border:1px solid var(--accent-0);border-radius:3px;background:var(--accent-3);font-size:.7rem;font-weight:bold;letter-spacing:.06em">DATA</span><div style="flex:1 1 11rem;min-width:0">Drawn from game data, so an edit to its tables or infobox does not stay.{{#if:{{{1|}}}|&#32;Add notes on {{#invoke:TableNotes|pages}} how.|{{#if:{{{note|}}}|&#32;Add a {{{what|note}}} with {{tl|{{{note}}}}} on this page.}}}} A wrong value: put {{tl|Outdated}} at the top and tell us on Discord. [[Help:Bot Data]]</div></div></includeonly><noinclude>
-The one notice every page with bot-drawn data carries. Draft for task W23.
-
-<pre>{{TableNotes|Boss}}                 names a notes page (system articles)
-{{TableNotes|Skill Mastery|Sailing}} names several
-{{TableNotes|note=NPCNote}}          names the template that holds the page's note (entity pages)
-{{TableNotes|note=ItemWrittenSourceStore|what=source}}</pre>
-</noinclude>

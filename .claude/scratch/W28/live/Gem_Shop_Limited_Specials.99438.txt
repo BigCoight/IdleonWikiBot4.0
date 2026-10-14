@@ -1,3 +1,0 @@
-List of previous Gem Shop Limited Specials.
-
-{{#invoke:LimitedSpecials|periods}}

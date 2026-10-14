@@ -17,6 +17,13 @@ The tournament shop on the wiki, as two pages:
 - **Bot Task 34** ([brief](34-record-the-tournament-shop-every-day.md), being scoped) adds `TournamentShopHistoryRepo`: one row per day per companion, recorded daily by a GitHub workflow into `archive-server/tournament-history.jsonl`. **Page 2 waits for it**; page 1 does not.
 - The price rule and the pool of what can appear: read from the game's code (a code fact where none exists, built with the Architect: the repository first), never from the snapshot alone.
 
+## Added 2026-10-14: leaderboard history (the maintainer, through the Master Architect)
+
+Page 2 is live (Pet Mart/History). Also on `main` (1c7e203c):
+`LeaderboardHistoryRepo` (`repo/Server/LeaderboardHistoryRepo.json`): the top three of the three tournament divisions (T0–T2) and three raid tiers (R0–R2), one row per board per day per place, keyed `board:day:place`; fields `board`, `kind` (tournament/raid), `index`, `day`, `place`, `name`, `score` (tournament points; raid pets survived), `petPower` (raid tiebreak; null for tournaments), `pets`, `taken`. A 6-hourly workflow adds readings.
+
+3. **Leaderboards**: the latest top three per board, and their history (who placed, scores over days), on the Tournament page or a subpage (ask). Players' names are published as the game's public leaderboard shows them; nothing else about a player. Statistics counted in the bot, as for page 2. Data gaps go to the Master Architect.
+
 ## How it runs
 
 1. **Read-only, a stop**: the price rule's and the pool's code lines; the existing wiki pages naming the tournament (Pets, Events/Shop, Tournament Ring, the Spike Hats) and how they should link; page names and layout drafts on the sandbox at 375 px and desktop.
