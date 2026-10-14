@@ -1,0 +1,536 @@
+[
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Percentage AGI",
+  "row": "Garb Of Un'Agi'Ng Quality",
+  "reason": "read inside the equipment and obol total the formula takes whole (TotalStatsDN, TotStatMAP), which no repository splits by item or talent"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Percentage AGI",
+  "row": "Shoeful Of Obol",
+  "reason": "read inside the equipment and obol total the formula takes whole (TotalStatsDN, TotStatMAP), which no repository splits by item or talent"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Percentage AGI",
+  "row": "Shoeful Of Obol (2)",
+  "reason": "read inside the equipment and obol total the formula takes whole (TotalStatsDN, TotStatMAP), which no repository splits by item or talent"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Liquid Cauldrons",
+  "row": "Cranium Cooking",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Bubble Cauldrons",
+  "row": "Cranium Cooking",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Bubble Cauldrons",
+  "row": "Ivory Bubble Cauldrons",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Alchemy EXP Gain",
+  "row": "Sharing Some Smarts",
+  "reason": "TalentCalc(493) is in ExpMulti's branch for skill 5 (Alchemy); the repository reads ExpMulti's branches as one stat, Class EXP, and has no Alchemy EXP stat"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "% All Stats",
+  "row": "Hyper Pyre Obol",
+  "reason": "not found in the code: no item of that name in ItemRepo"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "DNA Gains",
+  "row": "Genetic Splicing",
+  "reason": "not found in the code: breeding upgrade 1 says it helps unlock the next mob"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Shiny Chance/Speed",
+  "row": "Paint Bucket",
+  "reason": "not found in the code: no term in Breeding.ShinySpdMulti names it"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Shiny Chance/Speed",
+  "row": "Giant's Eye",
+  "reason": "not found in the code: no Sailing term in Breeding.ShinySpdMulti"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Catching EXP Gain",
+  "row": "Yea I Already Know",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Choppin AFK Gain and Capacity",
+  "row": "Choppin' Bag Stamp",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Library",
+  "row": "Skull Shop Purchase",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Printer and Samples",
+  "row": "More Sample Spaces",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Printer and Samples",
+  "row": "Printer Go Brrr",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Buildings",
+  "row": "Redox Rates",
+  "reason": "not found in the code: no talent term in WorkbenchStuff.PlayerBuildSpd"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Buildings",
+  "row": "Tower Building Slots",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Cogs",
+  "row": "Zen Cogs",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Cogs",
+  "row": "Fluorescent Flaggies",
+  "reason": "not found in the code: no flag rate stat"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Refinery",
+  "row": "Frostbite Merit",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Refinery",
+  "row": "Consturction Mastery",
+  "reason": "not found in the code: no Rift term in Refinery.CycleInitialTime"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Refinery",
+  "row": "Skull Shop Purchase",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Construction EXP Gain",
+  "row": "Geared for Success",
+  "reason": "not found in the code: no achievement term in WorkbenchStuff.PlayerConExp"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Crop Value",
+  "row": "Value GMO",
+  "reason": "not found in the code: no term in FarmingStuffs.CropsBonusValue names it"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "OverGrowth",
+  "row": "Overgrowth",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "OverGrowth",
+  "row": "OG Fertilizer",
+  "reason": "not found in the code: no term in FarmingStuffs.NextOGchance names it"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Farming Speed",
+  "row": "Speed GMO",
+  "reason": "not found in the code: no term in FarmingStuffs.GrowthRate names it"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Crop EVO",
+  "row": "Evolution GMO",
+  "reason": "not found in the code: no term in FarmingStuffs.NextCropChance names it"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Utility & Minigame",
+  "row": "Fuscismatia",
+  "reason": "not found in the code: no pendant term in SkillStats.FishingMinigame"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Forge Cap and Speed",
+  "row": "Forge Upgrades",
+  "reason": "FurnaceLevels[n] is read; ForgeUpgradeRepo holds no words for an upgrade"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Forging",
+  "row": "Smeltin' Erryday",
+  "reason": "forge speed and extra-bar chance are ForgeStats' other branches, which the repository reads as one stat, Forge Capacity"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Forging",
+  "row": "Forge Upgrades",
+  "reason": "forge speed and extra-bar chance are ForgeStats' other branches, which the repository reads as one stat, Forge Capacity"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Forging",
+  "row": "Brimstone Forge Slot",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Forging",
+  "row": "Forge Conveyor Belt",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Forging",
+  "row": "Crude Oil",
+  "reason": "forge speed and extra-bar chance are ForgeStats' other branches, which the repository reads as one stat, Forge Capacity"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Forging",
+  "row": "Eco Friendly Oil",
+  "reason": "forge speed and extra-bar chance are ForgeStats' other branches, which the repository reads as one stat, Forge Capacity"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Forging",
+  "row": "Radioactive Waste",
+  "reason": "forge speed and extra-bar chance are ForgeStats' other branches, which the repository reads as one stat, Forge Capacity"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Forging",
+  "row": "Glumlee's Special Tutorial Oil",
+  "reason": "forge speed and extra-bar chance are ForgeStats' other branches, which the repository reads as one stat, Forge Capacity"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Forging",
+  "row": "Toxic Sludge",
+  "reason": "forge speed and extra-bar chance are ForgeStats' other branches, which the repository reads as one stat, Forge Capacity"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Forging",
+  "row": "Magma Barrel",
+  "reason": "forge speed and extra-bar chance are ForgeStats' other branches, which the repository reads as one stat, Forge Capacity"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Forging",
+  "row": "Plasma Barrel",
+  "reason": "forge speed and extra-bar chance are ForgeStats' other branches, which the repository reads as one stat, Forge Capacity"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Forging",
+  "row": "Fossil Fuel Legislation Bribe",
+  "reason": "forge speed and extra-bar chance are ForgeStats' other branches, which the repository reads as one stat, Forge Capacity"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Gallery Bonus Multi",
+  "row": "Paragorgia Coral",
+  "reason": "not found in the code: no coral term in Gallery.GalleryBonusMulti"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Skill AFK",
+  "row": "Amarok Card",
+  "reason": "drawn in every skill's AFK Gains list; the all-skill part (AFKgainzzALL) is summed inside each skill's rule and is no stat of its own"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Skill AFK",
+  "row": "Bunny Card",
+  "reason": "drawn in every skill's AFK Gains list; the all-skill part (AFKgainzzALL) is summed inside each skill's rule and is no stat of its own"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Skill AFK",
+  "row": "Time Candy Chain",
+  "reason": "drawn in every skill's AFK Gains list; the all-skill part (AFKgainzzALL) is summed inside each skill's rule and is no stat of its own"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Skill AFK",
+  "row": "Keychains",
+  "reason": "drawn in every skill's AFK Gains list; the all-skill part (AFKgainzzALL) is summed inside each skill's rule and is no stat of its own"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Skill AFK",
+  "row": "Persephones Bouquet",
+  "reason": "drawn in every skill's AFK Gains list; the all-skill part (AFKgainzzALL) is summed inside each skill's rule and is no stat of its own"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Skill AFK",
+  "row": "Blunder Hero",
+  "reason": "drawn in every skill's AFK Gains list; the all-skill part (AFKgainzzALL) is summed inside each skill's rule and is no stat of its own"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Skill AFK",
+  "row": "Zerg Rushogen",
+  "reason": "drawn in every skill's AFK Gains list; the all-skill part (AFKgainzzALL) is summed inside each skill's rule and is no stat of its own"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Skill AFK",
+  "row": "Comatose Major (Hy-16)",
+  "reason": "drawn in every skill's AFK Gains list; the all-skill part (AFKgainzzALL) is summed inside each skill's rule and is no stat of its own"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Skill AFK",
+  "row": "AFKeylogging Bribe",
+  "reason": "drawn in every skill's AFK Gains list; the all-skill part (AFKgainzzALL) is summed inside each skill's rule and is no stat of its own"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Skill AFK",
+  "row": "Flurbo Shop Stats",
+  "reason": "drawn in every skill's AFK Gains list; the all-skill part (AFKgainzzALL) is summed inside each skill's rule and is no stat of its own"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Skill AFK",
+  "row": "Sleepy Skiller",
+  "reason": "drawn in every skill's AFK Gains list; the all-skill part (AFKgainzzALL) is summed inside each skill's rule and is no stat of its own"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Skilling EXP Gain",
+  "row": "Crystal Countdown",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Skilling EXP Gain",
+  "row": "Double EXP Scheme",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Skilling EXP Gain",
+  "row": "Black Pearl",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Laboratory Line Width",
+  "row": "Laboratory",
+  "reason": "the character's Laboratory level (Lv0[12]) is read, a level and no bonus row"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Mining AFK Gain and Capacity",
+  "row": "Lil' Mining Baggy Stamp",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Mining Power & Efficiency",
+  "row": "Big Pick",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Artifact Chance",
+  "row": "Ender Captain",
+  "reason": "not found in the code: no captain so named; the captain artifact bonus is drawn as Captain Bonus (Artifact Chance)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Anvil Production",
+  "row": "Infinity Hammer",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Anvil Production",
+  "row": "Anvil Production Pipeline",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Anvil Production",
+  "row": "Acme Anvil",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Crafting",
+  "row": "Blacksmith Box (Bonus 3)",
+  "reason": "not found in the code: no Post Office term in either crafting rule"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Smithing EXP",
+  "row": "Yea I Already Know",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Percentage STR",
+  "row": "'Str'Ess Tested Garb",
+  "reason": "read inside the equipment and obol total the formula takes whole (TotalStatsDN, TotStatMAP), which no repository splits by item or talent"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Percentage STR",
+  "row": "Fistful Of Obol",
+  "reason": "read inside the equipment and obol total the formula takes whole (TotalStatsDN, TotStatMAP), which no repository splits by item or talent"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Percentage STR",
+  "row": "Fistful Of Obol (2)",
+  "reason": "read inside the equipment and obol total the formula takes whole (TotalStatsDN, TotStatMAP), which no repository splits by item or talent"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Shiny Critters",
+  "row": "Shiny Chance",
+  "reason": "not found in the code: no Arcade term in TrappingStuffs.TotalRareChance"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Shiny Critters",
+  "row": "Shiny Snitch",
+  "reason": "not found in the code: no prayer term in TrappingStuffs.TotalRareChance"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Shiny Critters",
+  "row": "Come 'ere Critters!",
+  "reason": "2 * Tasks[1][2][5] is read; a task's level bonus has no words in the game's task data"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Trapping EXP Gain",
+  "row": "Yea I Already Know",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Trapping Power & Efficiency",
+  "row": "Trapping Obols",
+  "reason": "read inside the equipment and obol total the formula takes whole (TotalStatsDN, TotStatMAP), which no repository splits by item or talent"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Trapping Power & Efficiency",
+  "row": "Arcade Bonus",
+  "reason": "not found in the code: no Arcade term in skillstats2.TrappingEfficiency"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Percentage WIS",
+  "row": "Unt'Wis'Ted Robes",
+  "reason": "read inside the equipment and obol total the formula takes whole (TotalStatsDN, TotStatMAP), which no repository splits by item or talent"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Percentage WIS",
+  "row": "Occult Obols",
+  "reason": "read inside the equipment and obol total the formula takes whole (TotalStatsDN, TotStatMAP), which no repository splits by item or talent"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Percentage WIS",
+  "row": "Occult Obols (2)",
+  "reason": "read inside the equipment and obol total the formula takes whole (TotalStatsDN, TotStatMAP), which no repository splits by item or talent"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Utility",
+  "row": "Miniature Soul Apparatus",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Utility",
+  "row": "Prayer Slots",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Worship Tower Defense",
+  "row": "Dream_Upgrade_6",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Worship Tower Defense",
+  "row": "Carbon",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Worship Tower Defense",
+  "row": "Cannoli",
+  "reason": "points earned during a run, which no stat formula reads"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Worship Tower Defense",
+  "row": "Salt Lick (Bonus 7)",
+  "reason": "points earned during a run, which no stat formula reads"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Worship Tower Defense",
+  "row": "Fat Souls",
+  "reason": "not found in the code: no achievement term in Screen.WorshipStartPoints"
+ },
+ {
+  "page": "Data:Skilling Bonus Notes",
+  "list": "Worship Power & Efficiency",
+  "row": "Worship Obols",
+  "reason": "read inside the equipment and obol total the formula takes whole (TotalStatsDN, TotStatMAP), which no repository splits by item or talent"
+ },
+ {
+  "page": "Data:3D Printer Notes",
+  "list": "Sample Size Bonuses",
+  "row": "More Sample Spaces",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ },
+ {
+  "page": "Data:Crystal Monster Notes",
+  "list": "Guaranteed Crystal Spawns",
+  "row": "Skull Shop",
+  "reason": "a mechanic, not a bonus to the list's stat (moves to its own notes page)"
+ }
+]

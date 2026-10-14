@@ -42,6 +42,14 @@ _KEYS = (
     " property: (property_identifier) @key)"
     ' (#eq? @table "StarSigns") (#eq? @h "h"))'
 )
+#: The same read by a quoted key, ``<...>.StarSigns.h["57a"]``: a sign whose
+#: key starts with a digit (Breedabilli's ``57a`` and ``57b``).
+_KEYS_QUOTED = (
+    "((subscript_expression object: (member_expression object: (member_expression"
+    " property: (property_identifier) @table) property: (property_identifier) @h)"
+    " index: (string (string_fragment) @key))"
+    ' (#eq? @table "StarSigns") (#eq? @h "h"))'
+)
 
 
 def read_star_sign_keys(root: Node, source: bytes) -> Record:
@@ -57,7 +65,8 @@ def read_star_sign_keys(root: Node, source: bytes) -> Record:
         if not sign.isdigit():
             continue
         keys: list[str] = []
-        for read in matches(found["body"], _KEYS):
+        reads = [*matches(found["body"], _KEYS), *matches(found["body"], _KEYS_QUOTED)]
+        for read in sorted(reads, key=lambda one: one["key"].start_byte):
             key = text_of(read["key"], source)
             if key not in keys:
                 keys.append(key)

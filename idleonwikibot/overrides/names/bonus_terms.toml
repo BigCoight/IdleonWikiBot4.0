@@ -37,7 +37,8 @@
 #                                    #   via_match, its via_value is the text,
 #                                    #   and the text is matched against `match`
 #   normalise  = "same"              # "misc": an item misc stat without its number
-#   where      = "cauldron=Vials"    # only these rows ("!=" for all but these)
+#   where      = "cauldron=Vials"    # only these rows ("!=" for all but these;
+#                                    #   "a|b" for either)
 #   key_divisor, key_prefix          # a packed key (row*2+slot); text before the key
 #   key_min, key_max, key_offset     # only keys in [min, max), less the offset
 #   key_times  = 2                   # the key times this, less the offset (the
@@ -137,6 +138,18 @@ via_match = "id"
 via_value = "bonus"
 normalise = "misc"
 evidence = "EtcBonuses(e) returns DNSM.TotalStatsETCmap[IDforETCbonus[e]]; TotalStats(\"calcEtcBonuses\") fills that map from each equipped item's misc text (TotalStatsDT2) and its UQ value."
+
+[[source]]
+call = "EtcBonuses"
+key = 0
+repository = "DungeonKeychainBonusRepo"
+match = "bonuses[].bonus"
+text = "#match"
+via_repository = "EtcBonusRepo"
+via_match = "id"
+via_value = "bonus"
+normalise = "misc"
+evidence = "A keychain's definition holds no misc text of its own (UQ1txt \"0\"): calcEtcBonuses reads the equipped copy's rolled UQ1txt/UQ2txt instead, drawn from the DungKEYCHAINS rows of its tier (DungeonKeychainBonusRepo). EtcBonuses(\"52\") (AGI) counts Dumbphone Chain's \"Agi\"."
 
 [[source]]
 call = "CardBonusREAL"
@@ -667,6 +680,7 @@ evidence = "Holes(\"GambitBonuses\", t): gambit bonus t."
 call = "Holes"
 dispatch = "LampBonuses"
 key = 1
+key_max = 99
 key_times = 2
 key_offset = -4
 slot = 2
@@ -1255,6 +1269,56 @@ evidence = "HolesInfo[69] holds one villager line per cavern; entry 17 reads \"T
 # --- Save reads that are a shop's purchases ---------------------------------
 
 [[source]]
+call = "Holes"
+dispatch = "LampBonuses"
+key = 1
+key_min = 99
+key_max = 100
+key_times = 0
+key_offset = -7
+repository = "LampWishRepo"
+match = "#position"
+text = "desc"
+evidence = "Holes(\"LampBonuses\", 99) is 25 * Holes[21][7] (times the Zenith Market's bonus): the level of wish 7, Infinite Resources, read by the Well's Bucket Fill Rate."
+
+[[source]]
+save = "Dream"
+key = 0
+key_min = 2
+key_max = 16
+key_offset = 2
+repository = "EquinoxUpgradeRepo"
+match = "#position"
+text = "upgrade"
+evidence = "Dream[2 + t] is Equinox upgrade t's level: a full bar raises Dream[2 + RoyalG[3][6]] by one while below Dreamstuff(\"UpgMaxLV\", t). Laboratory Connection Range adds Dream[8], upgrade 6, Laboratory Fuse."
+
+[[source]]
+save = "TowerInfo"
+key = 0
+key_max = 27
+repository = "ConstructionBuildingRepo"
+match = "#position"
+text = "bonus"
+evidence = "TowerInfo[b] is building b's level for the 27 buildings: Library Checkout Speed adds 5 * TowerInfo[1], the Talent Book Library's +{% Checkout Refresh Speed, its bonusIncrement 5."
+
+[[source]]
+save = "Breeding"
+dispatch = "2"
+key = 1
+repository = "BreedingUpgradeRepo"
+match = "#position"
+text = "description"
+evidence = "Breeding[2][u] is breeding upgrade u's level: Breeding EXP adds 2 * Breeding[2][0], upgrade 0, No Upgrade Selected, whose text says it boosts breeding exp."
+
+[[source]]
+call = "CaptBonusCalc"
+key = 0
+repository = "SailingCaptainBonusRepo"
+match = "#position"
+text = "bonus"
+evidence = "CaptBonusCalc(e, t) totals the bonus of captain t whose first or second bonus type (Captains[t][1] or [2]) is e: Artifact Chance reads type 3, CaptainBonuses row 3, +{% Artifact Find Chance."
+
+[[source]]
 save = "Tasks"
 dispatch = "2"
 key = [1, 2]
@@ -1266,9 +1330,6 @@ evidence = "WorkbenchStuff(\"SampleSizeBONUS\") adds min(5, .5 * Tasks[2][2][4])
 [[source]]
 save = "GemItemsPurchased"
 key = 0
-# Only the Richelin Kitchen for now: every other purchase read would rename the rows it collides with.
-key_min = 120
-key_max = 121
 repository = "GemShopItemRepo"
 match = "purchaseIndex"
 text = "description"
@@ -1284,6 +1345,54 @@ repository = "ClamworksPromotionRepo"
 match = "index"
 text = "bonus"
 evidence = "Thingies(\"ClamWorkBonus\", t) is 1 while OptionsListAccount[464] > t, the Clamworks promotion reached; ReefDayGains adds 20 * ClamWorkBonus(5), promotion 5's +20% extra Daily Coral."
+
+[[source]]
+call = "RiftStuff"
+dispatch = "RiftSkillETC"
+key = 1
+key_offset = -2
+key_min = 1
+key_max = 2
+repository = "RiftSkillMasteryFacts"
+match = "line"
+where = "skill!=18"
+text = "bonus"
+evidence = "RiftStuff('RiftSkillETC', t) sums RiftStuff('RiftSkillBonus,s', t + 2) over skills s = 0 to 17 (Spelunking, 18, is not counted): line 3 (+10% All Skill EXP) at t = 1, line 5 (+1% Printer Output) at t = 3, line 6 (+25% All Skill EXP) at t = 4"
+
+[[source]]
+call = "RiftStuff"
+dispatch = "RiftSkillETC"
+key = 1
+key_offset = -2
+key_min = 3
+key_max = 5
+repository = "RiftSkillMasteryFacts"
+match = "line"
+where = "skill!=18"
+text = "bonus"
+evidence = "RiftStuff('RiftSkillETC', t) sums RiftStuff('RiftSkillBonus,s', t + 2) over skills s = 0 to 17 (Spelunking, 18, is not counted): line 3 (+10% All Skill EXP) at t = 1, line 5 (+1% Printer Output) at t = 3, line 6 (+25% All Skill EXP) at t = 4"
+
+[[source]]
+call = "RiftStuff"
+dispatch = "RiftSkillETC"
+key = 1
+key_offset = -2
+key_min = 2
+key_max = 3
+repository = "RiftSkillMasteryFacts"
+match = "line"
+where = "skill!=0|2|3|5|6|8|18"
+text = "bonus"
+evidence = "RiftStuff('RiftSkillETC', 2) sums line 4 (+5% All Skill Efficiency) over the skills 0 to 17 the code does not skip: 0, 2, 3, 5, 6 and 8 are left out"
+
+[[source]]
+call = "RandomEvent"
+dispatch = "KillroyBonuses"
+key = 1
+repository = "KillroySkullShopRepo"
+match = "bonus.index"
+text = "description"
+evidence = "RandomEvent(\"KillroyBonuses\", t) is base + gain * L / (half + L), L the purchases in OptionsListAccount[228 + t] (467 + t - 3 from t = 3); the Skull Shop offer whose bonus index is t sells them (t = 0: Artifact Find Chance, OptionsListAccount[228])."
 
 [[source]]
 call = "RandomEvent"

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model
+from idleonwikibot.models.common.level_curve import LevelCurve
 from idleonwikibot.models.enums.bonus_reading import BonusReading
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
@@ -58,6 +59,9 @@ class KillroyShopBonus(Model):
     half: Numeric
     #: ``base + gain``, which the bonus approaches and never reaches.
     cap: Numeric
+    #: The rule as a curve over the purchases: ``decay``, ``base + gain · L /
+    #: (half + L)``.
+    bonus_curve: LevelCurve | None = None
     #: ``"{"`` or ``"}"``: the mark in the text the shop fills.
     mark: str
     #: What follows the mark: ``x`` (a multiplier) or ``%``.

@@ -11,15 +11,24 @@ read from the arithmetic around the term, never from its text:
 - ``multiplier group``: summed with others, the sum then a factor.
 - ``cap`` / ``floor``: an argument of ``min`` / ``max``.
 - ``power``: the base or exponent of ``pow``.
-- ``gate``: read in a test (``1 == x ? …``, ``2 < x``): it switches the stat
-  rather than scaling it.
+- ``gate``: read in a test (``1 == x ? …``, ``2 < x``) or as the index that
+  picks an entry (``Breeding[0][3 + x - 1]``): it switches the stat rather
+  than scaling it.
+- ``stored``: copied into a local, field or entry nothing in the rule reads
+  again (Talent Points writes each talent's max level, ``SkillLevelsMAX[n] =
+  100 + …``, and never reads it): not part of the stat. Reported only where it
+  is the term's sole place.
 
 A factor on the right of a ``/`` divides the stat instead (``divides``): Gaming
 Speed's bonuses shorten the growth time. Rounding (``floor``, ``round``,
-``ceil``), parentheses, ``asNumber`` and the branches of a choice are looked
-through. A term held in a local first (``var e = a + b; return 1 + e / 100``)
-is followed to where the local is read. A place none of these describe is
-``unclassified``, with the code around it, never guessed.
+``ceil``), parentheses, ``asNumber``, the branches of a choice, the ``.h`` step
+of a map read (``DNSM.h.AlchBubbles.h.W6``) and the last value of a comma
+sequence are looked through. A term held in a local first
+(``var e = a + b; return 1 + e / 100``) is followed to where the local is read,
+and so is a map entry written through a local bound to a ``DNSM`` field
+(``t = DNSM.h.TotStatMAP; t.h[e] = i; return DNSM.h.TotStatMAP.h[e]``). A place
+none of these describe is ``unclassified``, with the code around it, never
+guessed.
 """
 
 from __future__ import annotations
@@ -28,12 +37,25 @@ from dataclasses import dataclass
 
 from tree_sitter import Node
 
-from idleonwikibot.core.bonuses.terms import Term, _aliases, _table_field, term_nodes
+from idleonwikibot.core.bonuses.flow import (
+    _field_locals,
+    _local,
+    _Names,
+    _property,
+    _pushes,
+    _read_index,
+    _reads_of,
+    _replaced,
+    _write_index,
+)
+from idleonwikibot.core.bonuses.terms import Term, _aliases, term_nodes
 from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.locate import parse
 
 #: Calls that change a value's rounding, not how it stacks.
 ROUNDING = ("floor", "round", "ceil", "asNumber")
+#: Calls whose result moves with each argument: a roll between two bounds.
+RANGES = ("randomInt",)
 #: Where a walk stops: the statement that holds the expression.
 STOPS = ("statement_block", "program", "function_expression", "function_declaration",
          "expression_statement", "return_statement")
@@ -69,15 +91,34 @@ def _up(node: Node, source: bytes) -> Node:
     """``node`` widened over what does not change how it stacks."""
     while node.parent is not None:
         parent = node.parent
-        if parent.type in ("parenthesized_expression", "unary_expression")                 or (parent.type == "subscript_expression" and parent.child_by_field_name("object") == node):
-            node = parent
-        elif parent.type == "arguments" and _callee(parent.parent, source) in ROUNDING:
+        if parent.type == "arguments" and _callee(parent.parent, source) in ROUNDING + RANGES:
             node = parent.parent  # type: ignore[assignment]
-        elif parent.type == "ternary_expression" and parent.child_by_field_name("condition") != node:
+        elif _transparent(parent, node, source):
             node = parent
         else:
             break
     return node
+
+
+def _transparent(parent: Node, node: Node, source: bytes) -> bool:
+    """Whether ``parent`` passes ``node``'s value on unchanged in how it stacks:
+    parentheses, a sign, an index or the ``.h`` step of a map read, a branch of
+    a choice, the last value of a comma sequence, ``x|0``."""
+    holds = parent.child_by_field_name("object") == node
+    if parent.type in ("parenthesized_expression", "unary_expression"):
+        return True
+    if parent.type == "subscript_expression":
+        return holds
+    if parent.type == "member_expression":
+        return holds and "h" in (_property(parent, source), _property(node, source))
+    if parent.type == "ternary_expression":
+        return parent.child_by_field_name("condition") != node
+    if parent.type == "sequence_expression":
+        return parent.named_children[-1] == node
+    right = parent.child_by_field_name("right")
+    return parent.type == "binary_expression" and _op(parent, source) == "|" \
+        and parent.child_by_field_name("left") == node \
+        and right is not None and text_of(right, source) == "0"
 
 
 def _divides(node: Node, source: bytes) -> bool:
@@ -88,44 +129,6 @@ def _divides(node: Node, source: bytes) -> bool:
             inverted = not inverted
         node = _up(node.parent, source)
     return inverted
-
-
-def _name(node: Node, source: bytes, aliases: frozenset[str]) -> str:
-    """What a local or field is called, a ``DNSM`` field by its field whatever alias reads it."""
-    field = _table_field(node, source, aliases)
-    return f"DNSM.{field[0]}" if field is not None else text_of(node, source)
-
-
-def _local(node: Node, source: bytes, aliases: frozenset[str]) -> str | None:
-    """The local ``node`` is assigned to, where it is a declaration's or assignment's whole value."""
-    parent = node.parent
-    if parent is None:
-        return None
-    if parent.type == "variable_declarator" and parent.child_by_field_name("value") == node:
-        name = parent.child_by_field_name("name")
-        return _name(name, source, aliases) if name is not None else None
-    if parent.type == "assignment_expression" and parent.child_by_field_name("right") == node:
-        left = parent.child_by_field_name("left")
-        return _name(left, source, aliases) if left is not None else None
-    return None
-
-
-def _read_index(root: Node, source: bytes, aliases: frozenset[str]) -> dict[str, list[Node]]:
-    """Every read of every local or ``DNSM`` field, by its name, in source order."""
-    found: dict[str, list[Node]] = {}
-    stack = [root]
-    while stack:
-        node = stack.pop()
-        if node.type in ("identifier", "member_expression"):
-            parent = node.parent
-            written = parent is not None and (
-                (parent.type == "variable_declarator" and parent.child_by_field_name("name") == node)
-                or (parent.type == "assignment_expression" and parent.child_by_field_name("left") == node))
-            if not written:
-                found.setdefault(_name(node, source, aliases), []).append(node)
-                continue
-        stack.extend(node.children)
-    return found
 
 
 def _number(node: Node | None) -> bool:
@@ -151,6 +154,18 @@ def _leaves(node: Node, source: bytes) -> list[Node]:
     return [node]
 
 
+def _adds_one(node: Node, source: bytes, negated: bool = False) -> bool:
+    """Whether the sum ``node`` adds a literal 1 (``1 + x``), not subtracts one
+    (``3 + x - 1`` is no factor)."""
+    while node.type == "parenthesized_expression" and node.named_children:
+        node = node.named_children[0]
+    if node.type == "binary_expression" and _op(node, source) in ("+", "-"):
+        left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
+        return (left is not None and _adds_one(left, source, negated)) or (
+            right is not None and _adds_one(right, source, negated != (_op(node, source) == "-")))
+    return not negated and _is_one(node, source)
+
+
 def _is_one(node: Node, source: bytes) -> bool:
     return _number(node) and text_of(node, source).strip("()") == "1"
 
@@ -160,8 +175,11 @@ class _Walk:
 
     def __init__(self, source: bytes, root: Node) -> None:
         self.source = source
-        self.aliases = _aliases(root, source)
-        self.reads = _read_index(root, source, self.aliases)
+        tables = _aliases(root, source)
+        self.names = _Names(tables, _field_locals(root, source, tables),
+                            _pushes(root, source, tables))
+        self.reads = _read_index(root, source, self.names)
+        self.writes = _write_index(root, source, self.names)
         self._places: dict[tuple[int, int], set[Stacking]] = {}
 
     def place(self, node: Node) -> set[Stacking]:
@@ -173,7 +191,7 @@ class _Walk:
 
 
 def _kinds(node: Node, walk: _Walk) -> set[Stacking]:
-    source, aliases = walk.source, walk.aliases
+    source, names = walk.source, walk.names
     child = _up(node, source)
     members = 1
     group = 0
@@ -182,17 +200,23 @@ def _kinds(node: Node, walk: _Walk) -> set[Stacking]:
         parent = child.parent
         if parent is None or parent.type in STOPS:
             return {Stacking("added" if members > 1 else "whole")}
-        local = _local(child, source, aliases)
+        local = _local(child, source, names)
         if local is not None:
-            # Followed to every later read. A local copied into a field nothing
-            # here reads again is a store, not part of the value, and a local
-            # read back into itself adds nothing it has not already said.
-            found: set[Stacking] = set()
-            for read in walk.reads.get(local, []):
-                if read.start_byte > child.end_byte:
-                    for outer in walk.place(read):
-                        found.add(_through(outer, members, group))
-            return found
+            # Followed to every later read; a plain local only until it is
+            # assigned again. A DNSM field is not cut off by its own writes:
+            # the rule's code places a field's reset (`X = 0`) ahead of the
+            # return that reads it, where the game runs it after. A local
+            # copied into a field nothing here reads again is a store, not part
+            # of the value, and a local read back into itself adds nothing it
+            # has not already said. `s += x` sums x into s.
+            if parent.type == "augmented_assignment_expression":
+                members, group = max(members, 2), parent.start_byte
+            writes = [] if local.startswith("DNSM.") else walk.writes.get(local, [])
+            later = [read for read in _reads_of(walk.reads, local)
+                     if read.start_byte > child.end_byte and not _replaced(writes, child.end_byte, read)]
+            if not later:
+                return {Stacking("stored")}
+            return {_through(outer, members, group) for read in later for outer in walk.place(read)}
         if parent.type == "binary_expression":
             op = _op(parent, source)
             left, right = parent.child_by_field_name("left"), parent.child_by_field_name("right")
@@ -201,7 +225,7 @@ def _kinds(node: Node, walk: _Walk) -> set[Stacking]:
                 top = _sum_top(child, source)
                 leaves = _leaves(top, source)
                 terms = [one for one in leaves if not _number(one)]
-                if any(_is_one(one, source) for one in leaves):
+                if _adds_one(top, source):
                     inverted = _divides(top, source)
                     kind = "percent" if hundredths else "multiplier"
                     joined = _joined(top, walk)
@@ -236,7 +260,8 @@ def _kinds(node: Node, walk: _Walk) -> set[Stacking]:
                 return {Stacking("floor")}
             if called == "pow":
                 return {Stacking("power")}
-        if parent.type == "ternary_expression":
+        if parent.type == "ternary_expression" or (
+                parent.type == "subscript_expression" and parent.child_by_field_name("index") == child):
             return {Stacking("gate")}
         return {Stacking("unclassified", code=text_of(parent, source)[:160])}
 
@@ -245,7 +270,7 @@ def _joined(factor: Node, walk: _Walk, seen: frozenset[str] = frozenset()) -> st
     """Where a factor kept in a local is summed with other terms when it is read
     back (``s = 1 + a/100; t.h.X = s; s = t.h.X + b/100``): that sum's place; ""
     otherwise. A read that is copied whole into another local is followed."""
-    local = _local(_up(factor, walk.source), walk.source, walk.aliases)
+    local = _local(_up(factor, walk.source), walk.source, walk.names)
     if local is None or local in seen:
         return ""
     for read in walk.reads.get(local, []):
@@ -288,4 +313,7 @@ def term_stacking(code: str) -> dict[Term, set[Stacking]]:
         places = _kinds(node, walk) or {Stacking("unclassified", code=text_of(node.parent or node, source)[:160])}
         for one in places:
             found.setdefault(term, set()).add(Stacking("added") if one.kind == "whole" else one)
+    for places in found.values():
+        if len(places) > 1:
+            places.discard(Stacking("stored"))
     return found

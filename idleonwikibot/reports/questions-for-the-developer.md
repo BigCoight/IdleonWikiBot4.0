@@ -874,3 +874,28 @@ Why this one is written out rather than found: the list ends before the upgrades
 `Breeding[1][w]` counts the mobs open in world `w`. A new mob in an open world opens at `Breeding[1][w] = max(found + 2, Breeding[1][w])`, and World 4's first opens when the Massive Troll falls (`TrollDed`: `Breeding[1][3] = 1` where it is 0). Nothing sets `Breeding[1][1]` or `Breeding[1][2]` by number, and `PetStats` rows (`mushR 3 2 10 3 5`, `jarSand 16 2 10 3 7`) carry no column naming a mob that opens another world. Players report Sandy Pot opening with Red Mushroom, and Sheepie with Pincermin.
 
 Why this one is written out rather than found: the value is written through a world number computed elsewhere, and no rule ties it to a mob.
+
+
+### Where do these bonuses reach the stat they describe?
+
+*About the formulas of the stats named below.*
+
+Each bonus is described as raising a stat, and the formula that computes that stat reads no term for it. A guess, where one exists, is in brackets.
+
+- **Evolution GMO, Value GMO, Speed GMO, OG Fertilizer** (Farming): crop evolution chance, crop value, growth speed and overgrowth chance read no term for them. (Read elsewhere, per crop owned?)
+- **Paint Bucket** (Breeding): shiny level speed reads none. **Giant's Eye** (Sailing): shiny breeding chance reads no sailing term.
+- **Genetic Splicing** (Breeding upgrade 1): described as more DNA; the upgrade's own text says it helps unlock the next mob.
+- **Shiny Chance** (Arcade) and **Shiny Snitch** (Prayer): the shiny critter chance reads neither.
+- **Arcade bonus "Trapping Efficiency"**: trapping efficiency reads no arcade term.
+- **Fat Souls** (W3 achievement): Worship Tower Defence starting points read no achievement.
+- **Geared for Success** (W3 achievement): Construction EXP reads no achievement.
+- **Paragorgia Coral** (Coral Reef): the gallery bonus multiplier reads no coral term.
+- **Construction Mastery** (Rift): refinery cycle time reads no rift term.
+- **Redox Rates** (Squire talent): build speed reads no talent.
+- **Fluorescent Flaggies** (Gem Shop): no flag rate formula is found.
+- **Blacksmith Box, third bonus** (Post Office): neither crafted-item formula reads it.
+- **Fuscismatia** (pendant, "Purple Depth"): the fishing minigame reads no pendant.
+- **Ender Captain** (Sailing): no captain so named; captains add Artifact Find Chance by their bonus type.
+- **Hyper Pyre Obol**: no item of that name.
+
+Why this one is written out rather than found: each is described on the wiki and absent from the formula it describes.
