@@ -148,6 +148,8 @@ def summary(kind: str, record: Any, pieces: list[str]) -> str:
         return f"Equality chain: {len(record)} keys"
     if kind == "fills" and isinstance(record, dict):
         return f"Screen fills: {len(record)} keys"
+    if kind != "pieces":
+        return {"chain": "Threshold chain", "keyed": "Equality chain", "fills": "Screen fills"}.get(kind, kind)
     return f"Pieces: {len(pieces)} pattern{'s' if len(pieces) != 1 else ''}"
 
 

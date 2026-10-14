@@ -194,6 +194,7 @@ function draw() {
       ${anchorLine(o, k)}
       ${o.holds ? `<p class="hint">The chain is the one giving "${esc(o.holds)}" in the function holding the anchor: that string alone is in several chains.</p>` : ""}
       <details class="file"><summary>pattern</summary>${o.pieces.map(p => `<pre class="rule">${esc(p)}</pre>`).join("")}</details>
+      ${o.kind === "pieces" && !o.holes.some(h => h.hole) ? `<p class="hint">Nothing is holed, so the pieces read nothing: tick a literal, select the code around it, or take a structure above.</p>` : ""}
       ${o.kind === "pieces" ? `<p class="field-label">Holes</p><div class="holes">${o.holes.map(holeCard).join("") || `<p class="hint">No literal in the pieces.</p>`}</div>
         <button type="button" class="small secondary" onclick="repreview(${k})">Preview with these holes</button>` : ""}
       ${o.refused ? `<p class="warn">Refuses on ${esc(LABEL)}: ${esc(o.refused)}</p>`

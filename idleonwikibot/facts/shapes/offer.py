@@ -4,7 +4,7 @@ Given the node selected in a body's canonical tree, this proposes the shapes
 that could read it and what each would read on the build loaded:
 
 - **pieces**: the node as a pattern, its numbers holes -- its strings, where
-  it holds no number. A literal ``0`` or ``1`` stays written
+  it holds no number and a string is not the whole piece. A literal ``0`` or ``1`` stays written
   (``ResearchStuff("Grid_Bonus", 69, 0)``: the ``0`` is an argument, not a
   value), and the person ticks any literal in or out;
 - **chain**: where the node is, or sits in, a threshold chain, the chain run
@@ -144,9 +144,15 @@ def hole_offers(selected: list[Canon]) -> list[HoleOffer]:
         kind, low, high = _suggested_type(node.value)
         holed = isinstance(node.value, float) and node.value not in WRITTEN
         offers.append(HoleOffer(node.start, node.end, node.label, node.value, holed, name, kind, low, high))
-    # Pieces of strings alone hold no number to read; their strings are the values.
+    # Pieces of strings alone hold no number to read; their strings are the
+    # values -- all but a string that is a whole piece, which as a hole would
+    # leave a pattern of nothing but the hole.
+    whole = {(piece.start, piece.end) for piece in selected}
     if not any(one.hole for one in offers):
-        offers = [replace(one, hole=True) if isinstance(one.value, str) else one for one in offers]
+        offers = [
+            replace(one, hole=True) if isinstance(one.value, str) and (one.start, one.end) not in whole else one
+            for one in offers
+        ]
     return offers
 
 

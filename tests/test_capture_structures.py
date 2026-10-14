@@ -75,14 +75,21 @@ def test_a_chain_says_what_it_reads_as_the_game_names_it() -> None:
     assert summary("pieces", {}, ["a", "b", "c"]) == "Pieces: 3 patterns"
 
 
-def test_pieces_of_strings_alone_hold_their_strings() -> None:
-    # Three strings of the chain, clicked: no number to read, so the strings are the values.
+def test_a_piece_with_no_number_holds_its_strings() -> None:
+    # `"YourClass" == e`: no number to read, so the string is the value.
+    raw = SOURCE.encode()
+    tree = body_tree(_function(raw), raw)
+    test = next(
+        one for one in tree.walk()
+        if one.kind == "binary" and any(child.value == "YourClass" for child in one.children)
+    )
+    assert [(one.value, one.hole) for one in hole_offers([test])] == [("YourClass", True)]
+
+
+def test_a_string_that_is_the_whole_piece_stays_written() -> None:
+    # As a hole it would leave a pattern of nothing but the hole, which reads nothing.
     raw = SOURCE.encode()
     tree = body_tree(_function(raw), raw)
     strings = [one for one in tree.walk() if one.kind == "str" and str(one.value).startswith("Grasslands")]
-    offered = hole_offers(strings)
-    assert [(one.value, one.hole) for one in offered] == [
-        ("Grasslands1", True),
-        ("Grasslands2", True),
-        ("Grasslands3", True),
-    ]
+    assert [one.hole for one in hole_offers(strings)] == [False, False, False]
+    assert summary("chain", None, ["x"]) == "Threshold chain"
