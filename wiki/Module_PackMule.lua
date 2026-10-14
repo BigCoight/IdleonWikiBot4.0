@@ -1,0 +1,60 @@
+-- Module:PackMule: lays out the tables of Module:PackMule/data.json.
+--
+-- IdleonWikiBot writes the data page from the game's own files: the rows, and
+-- nothing about how they look. This module is the wiki's: it says how each
+-- table looks, and IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how
+-- to change a table, with worked examples; Module:GameTable/doc lists every
+-- option.
+--
+-- An article draws a table with {{#invoke:PackMule|<table>}}. The tables: levels, crafts, materials.
+
+local T = require('Module:GameTable')
+
+local layout = {}
+
+layout.levels = {
+    caption = 'Levels',
+    form = 'table',
+    columns = {
+        { kind = 'amount', head = 'Level', id = 'level', field = 'level' },
+        { kind = 'amount', head = 'Items', id = 'items', field = 'items' },
+        { kind = 'amount', head = 'Smithing Level, Fewest Materials', id = 'fewest', field = 'fewest' },
+        { kind = 'amount', head = 'Smithing Level, Lowest Level First', id = 'lowest', field = 'lowest' },
+    },
+}
+
+layout.crafts = {
+    caption = 'Items to Craft',
+    form = 'table',
+    columns = {
+        { kind = 'amount', head = '#', id = 'order', field = 'order' },
+        { kind = 'link', head = 'Item', id = 'item', field = 'item' },
+        { kind = 'amount', head = 'Smithing Level', id = 'smithing', field = 'smithing' },
+        {
+            kind = 'list',
+            head = 'Materials',
+            id = 'materials',
+            field = 'materials',
+            each = {
+                kind = 'amount',
+                field = 'quantity',
+                after = 'x&#32;',
+                ['then'] = { { kind = 'link', field = 'item' } },
+            },
+            sep = ', ',
+        },
+        { kind = 'amount', head = 'Task Level', id = 'reaches', field = 'reaches', empty = '' },
+    },
+}
+
+layout.materials = {
+    caption = 'Materials Needed',
+    form = 'table',
+    sortable = true,
+    columns = {
+        { kind = 'link', head = 'Material', id = 'item', field = 'item' },
+        { kind = 'number', head = 'Quantity', id = 'quantity', field = 'quantity', commas = true },
+    },
+}
+
+return T.subject('PackMule', layout)

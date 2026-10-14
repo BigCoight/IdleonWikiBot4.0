@@ -474,6 +474,24 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:PackMule",
+  "revid": 104446,
+  "summary": "Lays out the Pack Mule Crafter lists",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PackMule/data.json",
+  "revid": 104445,
+  "summary": "Pack Mule Crafter lists: the recipes to craft, in order, and the materials they take",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:PackMule/doc",
+  "revid": 104447,
+  "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:PetMart",
   "revid": 104384,
   "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",

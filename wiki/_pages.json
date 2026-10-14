@@ -1754,5 +1754,13 @@
  {
   "file": "Module_Leaderboards_doc.wiki",
   "title": "Module:Leaderboards/doc"
+ },
+ {
+  "file": "Module_PackMule.lua",
+  "title": "Module:PackMule"
+ },
+ {
+  "file": "Module_PackMule_doc.wiki",
+  "title": "Module:PackMule/doc"
  }
 ]
