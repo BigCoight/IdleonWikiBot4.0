@@ -1,6 +1,6 @@
 # Task 32: Update day and publishing, from the app
 
-**Model:** Opus · **Effort:** `medium` · **Size:** L · **Depends on:** Task 31
+**Model:** Opus · **Effort:** `medium` · **Size:** L (part 0 first) · **Depends on:** Task 31
 (jobs, progress, commit button) · **Touches:** `core/app/`, `core/store/` (the
 update report), the app wiring of the wiki publish commands, `core/tools/` (a
 `new-fact` draft), `tests/`, `docs/maintaining.md`
@@ -14,6 +14,21 @@ The maintainer, 2026-10-14, wants a streamlined update day, all in the app:
 - publish the changelog and the changed subjects to the wiki.
 
 ## What to build
+
+0. **No page stalls on real data** (the maintainer, 2026-10-14: "we should never
+   have stalls"). `/changelog` builds its whole comparison inside the request:
+   **32.8 s** on 1.21 to 1.22 (`views.changelog_context`, which runs
+   `build_changelog` and `diff_assets`), recomputed on every visit. Task 31's
+   crawler test runs on fixtures, where every page is fast, so it missed this.
+   - **Measure every route on the real 1.22 archive** (the crawler, run against
+     main's data rather than a fixture), and list each one over 2 s.
+   - **Each slow page is computed once, by a job:** the first visit starts a
+     Task 31 job with progress and shows the bar; the result is cached on disk,
+     keyed by the two captures' hashes and the code's format and renderer
+     versions; later visits read the cache in under a second.
+   - **A crawler mode against the real archive**, marked `archive`, that fails
+     on any page over 2 s once its cache is warm.
+
 
 1. **An update page per build.** It is the app's front page after a new build.
    - It detects when the installed game is a build not yet captured, and offers
@@ -49,6 +64,10 @@ The maintainer, 2026-10-14, wants a streamlined update day, all in the app:
    list.
 
 ## Acceptance
+
+- `/changelog` on 1.21 to 1.22: the first visit shows a progress bar and never
+  waits inside the request; later visits answer in under a second. Every
+  route on the real archive answers in under 2 s with a warm cache.
 
 - On 1.22 against 1.21, the update page lists what's new, changed and broken,
   and every link opens.
