@@ -41,6 +41,8 @@ from idleonwikibot.repos.server.tournament_raid_repo import (
 from idleonwikibot.repos.server.tournament_season_repo import TournamentSeasonRepo, utc
 
 PICTURE = "{name} Idle.gif"
+#: The season columns only the wiki's notes fill: the game names no winner.
+_UNNAMED = {"major_winner": None, "gold_winner": None, "raid_first": None}
 
 
 class Tournament(Subject):
@@ -133,7 +135,7 @@ class Tournament(Subject):
 
     def season_rows(self) -> list[dict[str, Any]]:
         rows = {
-            one.season: {"season": one.season, "start": _shown(one.start), "end": _shown(one.end)}
+            one.season: {"season": one.season, "start": _shown(one.start), "end": _shown(one.end), **_UNNAMED}
             for one in self.source.repo(TournamentSeasonRepo).as_list
         }
         variables = self.source.repo(ServerVarRepo)
@@ -142,7 +144,7 @@ class Tournament(Subject):
             season = int(str(number.value))
             before = rows.get(season - 1)
             rows[season] = {"season": season, "start": before["end"] if before else None,
-                            "end": _shown(utc(float(str(end.value))))}
+                            "end": _shown(utc(float(str(end.value)))), **_UNNAMED}
         return [rows[one] for one in sorted(rows)]
 
     def raid_season_rows(self) -> list[dict[str, Any]]:
